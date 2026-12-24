@@ -1,0 +1,45 @@
+{
+ "note": "Same numbers in, same numbers out, to 1e-4 m and radians. seed 1887. tide = level in metres and whether it rises.",
+ "hash": [
+  {
+   "seed": 1887,
+   "place": "wildplace.st_peters",
+   "spot": "group.the_south.a",
+   "bucket": 0,
+   "salt": 161,
+   "placeHash": 1452985685,
+   "spotHash": 655130442,
+   "unit": 0.816356293624267
+  },
+  {
+   "seed": 1887,
+   "place": "haulout.st_peters.whelps",
+   "spot": "w1_a",
+   "bucket": 12,
+   "salt": 81,
+   "placeHash": 3762371177,
+   "spotHash": 2344957149,
+   "unit": 0.8021777223329991
+  },
+  {
+   "seed": -5,
+   "place": "x",
+   "spot": "y",
+   "bucket": -3,
+   "salt": 7,
+   "placeHash": 4245442695,
+   "spotHash": 4228665076,
+   "unit": 0.6027580313384533
+  },
+  {
+   "seed": 2147483647,
+   "place": "wildplace.south_water",
+   "spot": "group.pilots",
+   "bucket": 8589934597,
+   "salt": 168,
+   "placeHash": 2122561467,
+   "spotHash": 3719395541,
+   "unit": 0.8650027725379914
+  }
+ ]
+}

@@ -305,7 +305,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             var go = new GameObject("R3 attached figure"); _objects.Add(go);
             go.transform.SetParent(hull.PosedMesh, false);
             var figure = go.AddComponent<IsoCharacterFigureRenderer>();
-            var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>("Assets/_Project/Data/Characters/Skin/fisher.asset");
+            var def = CharacterBuilderDef.LoadShipped().BuildForPreset("fisher").Visual.Skin;
             figure.Configure(def);
             // Select an authored animated clip, not synthetic skinning in the test.
             var clip = def.Clips.First(c => c.FrameCount > 1);

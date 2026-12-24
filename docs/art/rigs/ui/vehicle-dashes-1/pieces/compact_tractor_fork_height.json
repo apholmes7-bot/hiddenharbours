@@ -1,0 +1,93 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.compact_tractor_fork_height",
+ "dash": "vehicle_dash.compact_tractor",
+ "kind": "instrument",
+ "size": [38, 56],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/compact_tractor_fork_height_body.png",
+  "cell": [38, 56],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "needle",
+   "at": [7, 6],
+   "frames": 41,
+   "columns": 41,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [11, 45],
+   "drive": "frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body",
+   "value": {
+    "value": "fork.height",
+    "source": "ForkCarrier.LiftMeters",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [
+    [8, 48],
+    [8, 47],
+    [8, 46],
+    [8, 45],
+    [8, 44],
+    [8, 43],
+    [8, 42],
+    [8, 41],
+    [8, 40],
+    [8, 39],
+    [8, 38],
+    [8, 37],
+    [8, 36],
+    [8, 35],
+    [8, 34],
+    [8, 33],
+    [8, 32],
+    [8, 31],
+    [8, 30],
+    [8, 29],
+    [8, 28],
+    [8, 27],
+    [8, 26],
+    [8, 25],
+    [8, 24],
+    [8, 23],
+    [8, 22],
+    [8, 21],
+    [8, 20],
+    [8, 19],
+    [8, 18],
+    [8, 17],
+    [8, 16],
+    [8, 15],
+    [8, 14],
+    [8, 13],
+    [8, 12],
+    [8, 11],
+    [8, 10],
+    [8, 9],
+    [8, 8]
+   ],
+   "sweep_deg": null,
+   "sheet": "sheets/compact_tractor_fork_height_needle.png"
+  }
+ ],
+ "speed_scale": {
+  "zero": 0.06,
+  "full": 1.26,
+  "unit": "metres",
+  "mark": "the height to travel at"
+ },
+ "bytes": 196408
+}

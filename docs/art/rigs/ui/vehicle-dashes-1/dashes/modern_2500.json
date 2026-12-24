@@ -1,0 +1,156 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.modern_2500",
+ "title": "Modern pickup, 2500",
+ "shape": "band",
+ "size": [1280, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.modern_2500",
+   "top_speed": 12,
+   "reverse": 4.2
+  }
+ ],
+ "speed_full_scale": 13.5,
+ "stack": [
+  {
+   "piece": "dash_piece.modern_2500_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_2500_driver",
+   "at": [176, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_2500_centre",
+   "at": [506, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_2500_passenger",
+   "at": [806, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_2500_paint",
+   "at": [0, 6],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.modern_2500_speed",
+   "at": [320, 20],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.modern_2500_clock",
+   "at": [534, 24],
+   "layer": "instrument",
+   "slot": "clock"
+  },
+  {
+   "piece": "dash_piece.modern_2500_lamps",
+   "at": [536, 87],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.modern_2500_screen",
+   "at": [600, 24],
+   "layer": "instrument"
+  },
+  {
+   "piece": "dash_piece.modern_2500_lamp_switch",
+   "at": [470, 62],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.modern_2500_wheel",
+   "at": [246, 20],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [320, 20, 72, 66],
+   "holds": "dash_piece.modern_2500_speed",
+   "blank": "dash_piece.modern_2500_blank"
+  },
+  {
+   "name": "clock",
+   "rect": [534, 24, 56, 62],
+   "holds": "dash_piece.modern_2500_clock",
+   "blank": "dash_piece.modern_2500_clock_blank"
+  }
+ ],
+ "tile": "dash_piece.modern_2500_tile",
+ "phone": {
+  "rows": 104,
+  "x": 40,
+  "width": 844,
+  "pedals_from": 752,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [252, 34, 66, 70],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [394, 34, 60, 70],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [334, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [462, 52, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [56, 58, 96, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [52, 6],
+  "rows": [
+   "lllllll....llwwwll...llllllll.......................",
+   "dddddddllllwwddwwdlllddddddddlllllllllllllllllllllll",
+   "ddddddddddwwddfddwddddfddddddddddddddddddddddddddddd",
+   "ddddddddddwdddddddwddddddddddddddddddddddddddddddddd",
+   "dddddddddwdddddddddddddddddddddddddddddddddddddddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 9365604
+}

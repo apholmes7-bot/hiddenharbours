@@ -1,0 +1,451 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.car_ferry",
+ "no": 32,
+ "name": "Car ferry",
+ "kind": "band",
+ "hulls": [
+  "boat.island_ferry",
+  "boat.island_ferry_2"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 4,
+  "spokes": 3,
+  "lever": "left"
+ },
+ "tells": "the wheel dead centre with a post right behind it, a radar at each end, three red levers to port, everything even-handed",
+ "trim": {
+  "default": "coal-black",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "coal-black": {
+    "day": [
+     "#7d252b",
+     "#903934",
+     "#a14c3d",
+     "#ba6954"
+    ],
+    "night": [
+     "#261018",
+     "#2b161c",
+     "#2f1c1f",
+     "#362527"
+    ],
+    "lamp1": [
+     "#7a2112",
+     "#892d16",
+     "#973919",
+     "#ab4b22"
+    ],
+    "lamp2": [
+     "#511714",
+     "#5b2118",
+     "#652a1b",
+     "#723724"
+    ]
+   },
+   "harbour-blue": {
+    "day": [
+     "#8a332e",
+     "#a04b3b",
+     "#b56148",
+     "#ca7d62"
+    ],
+    "night": [
+     "#29141a",
+     "#2f1c1e",
+     "#352223",
+     "#3b2b2c"
+    ],
+    "lamp1": [
+     "#842a13",
+     "#963918",
+     "#a7461d",
+     "#b85827"
+    ],
+    "lamp2": [
+     "#581e15",
+     "#64291a",
+     "#70341f",
+     "#7b4129"
+    ]
+   },
+   "bank-green": {
+    "day": [
+     "#807d0b",
+     "#a39531",
+     "#c4ab4e",
+     "#dbbf6b"
+    ],
+    "night": [
+     "#272b0d",
+     "#30321b",
+     "#393825",
+     "#3f3e30"
+    ],
+    "lamp1": [
+     "#7c5806",
+     "#986615",
+     "#b37420",
+     "#c5802b"
+    ],
+    "lamp2": [
+     "#524108",
+     "#664c17",
+     "#785622",
+     "#84602d"
+    ]
+   },
+   "north-grey": {
+    "day": [
+     "#984622",
+     "#af6233",
+     "#c57c45",
+     "#d69462"
+    ],
+    "night": [
+     "#2d1a15",
+     "#33221b",
+     "#392a22",
+     "#3e312c"
+    ],
+    "lamp1": [
+     "#90350f",
+     "#a24715",
+     "#b4571c",
+     "#c16627"
+    ],
+    "lamp2": [
+     "#602711",
+     "#6c3417",
+     "#78401e",
+     "#824c29"
+    ]
+   },
+   "shell-white": {
+    "day": [
+     "#846d0a",
+     "#a88322",
+     "#c99a46",
+     "#d9ad65"
+    ],
+    "night": [
+     "#28260d",
+     "#312c15",
+     "#3a3322",
+     "#3f392d"
+    ],
+    "lamp1": [
+     "#804e06",
+     "#9c5b0f",
+     "#b7691d",
+     "#c47528"
+    ],
+    "lamp2": [
+     "#553908",
+     "#684411",
+     "#7b4e1f",
+     "#83572a"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/32_car_ferry_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/32_car_ferry_trim.png",
+   "cell": [1140, 5],
+   "at": [70, 93],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/32_car_ferry_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/32_car_ferry_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/32_car_ferry_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_ship3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 90,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red3",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 90,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red3",
+     "w": 116,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "new:BowRamp",
+     "piece": "bow_ramp",
+     "w": 112,
+     "plate": 88,
+     "touch": true,
+     "proposal": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red3",
+     "w": 116,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "radar_bare"
+ ],
+ "damage": "the middle bay kicked in",
+ "note": "two radars: the game's strip has been given one so far, see the intake",
+ "memory_mb": 9.1
+}

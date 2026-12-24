@@ -19,10 +19,13 @@ MonoBehaviour:
   ClosesHour: 17
   CheckRealSeconds: 1
   NightSortingOrder: 32765
+  LitFromHour: 0
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  Keeper: {fileID: 0}
   Pieces:
   - Id: front.night
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 0, y: 0}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -32,44 +35,71 @@ MonoBehaviour:
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
     GlowRangeMetres: 1.25
     GlowIntensity: 1
-    NightSprite: {fileID: 4095159877803962755, guid: b10815c61dce4c7167d7ea0bfd4c4928, type: 3}
-    NightSpriteWhileOpen: {fileID: 4308008020574509775, guid: 9fa53052d121e698b259d23424a83a78, type: 3}
-  - Id: front.lamp_sign0
+    NightSprite: {fileID: 21300000, guid: 3f097de7d1286b82e06489e671165982, type: 3}
+    GlowsOnlyWhileOpen: 0
+    NightOnlyWhileOpen: 0
+    NightUntilHour: 0
+    NightSpriteWhileOpen: {fileID: 0}
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}
+  - Id: front.lamp_nmc_fishing_gear_w
     Sprite: {fileID: 0}
-    Offset: {x: 2.6499996, y: -0.4187498}
+    Opacity: 1
+    Offset: {x: -2.656, y: -0.375}
     SortingOrder: 0
     OnlyWhileOpen: 0
     HideWhileInside: 1
     Glows: 1
     GlowOffset: {x: 0, y: 0}
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
-    GlowRangeMetres: 1.25
+    GlowRangeMetres: 0.45
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    GlowsOnlyWhileOpen: 0
+    NightOnlyWhileOpen: 0
+    NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
-  - Id: front.lamp_sign1
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}
+  - Id: front.lamp_nmc_fishing_gear_c
     Sprite: {fileID: 0}
-    Offset: {x: 0, y: -0.4187498}
+    Opacity: 1
+    Offset: {x: 0, y: -0.375}
     SortingOrder: 0
     OnlyWhileOpen: 0
     HideWhileInside: 1
     Glows: 1
     GlowOffset: {x: 0, y: 0}
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
-    GlowRangeMetres: 1.25
+    GlowRangeMetres: 0.45
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    GlowsOnlyWhileOpen: 0
+    NightOnlyWhileOpen: 0
+    NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
-  - Id: front.lamp_sign2
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}
+  - Id: front.lamp_nmc_fishing_gear_e
     Sprite: {fileID: 0}
-    Offset: {x: -2.65, y: -0.4187498}
+    Opacity: 1
+    Offset: {x: 2.656, y: -0.375}
     SortingOrder: 0
     OnlyWhileOpen: 0
     HideWhileInside: 1
     Glows: 1
     GlowOffset: {x: 0, y: 0}
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
-    GlowRangeMetres: 1.25
+    GlowRangeMetres: 0.45
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    GlowsOnlyWhileOpen: 0
+    NightOnlyWhileOpen: 0
+    NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}

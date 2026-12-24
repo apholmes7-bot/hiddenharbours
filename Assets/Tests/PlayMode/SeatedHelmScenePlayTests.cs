@@ -65,6 +65,8 @@ namespace HiddenHarbours.Tests.PlayMode
         /// picker first. Everything after that is the scene's: the boarding press, the helm press, the camera.</summary>
         [UnityTest] public IEnumerator JetSki_RealHelm_EightHeadings_HandedToThePicker() => Plate("JetSki", handToPicker: true);
 
+        [UnityTest] public IEnumerator Dory_RowsFromTheThwart() => Plate("Dory", handToPicker: true);
+
         IEnumerator Plate(string file, bool handToPicker = false)
         {
             WharfNightStage.RequireAGraphicsDevice();
@@ -135,21 +137,38 @@ namespace HiddenHarbours.Tests.PlayMode
             var presenter = player.GetComponent<DeckRiderMeshPresenter>();
             Assert.IsNotNull(rider); Assert.IsNotNull(presenter);
             var input = boat.GetComponent<DevBoatInput>(); if (input != null) input.enabled = false;
-            boat.Stop(); boat.enabled = false;
+            boat.Stop();
+            // The dory rows through the sweep, so her controller stays on. She is
+            // already in open water, clear of the pier, where the picker put her.
+            bool rowing = file == "Dory";
+            if (!rowing) boat.enabled = false;
+            for (int i = 0; i < 4; i++) yield return null;
             yield return _stage.FrameOn(player.transform.position);
             var follow = _stage.Camera.GetComponent<CameraFollow>();
             if (follow != null) follow.enabled = false;
             var presence = boat.GetComponent<IHullPresence>();
             Assert.IsNotNull(presence);
+            if (rowing) Time.timeScale = 1f;
             var csv = new StringBuilder("hull,heading,state,origin_x,origin_y,origin_z,mesh_drawn\n");
             for (int heading = 0; heading < 8; heading++)
             {
                 boat.transform.rotation = Quaternion.Euler(0,0,-heading*45f);
-                for (int i = 0; i < 6; i++) yield return null;
-                Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey,
-                    presenter.NotDrawingReason);
+                for (int i = 0; i < 6; i++)
+                {
+                    if (rowing) boat.SetOarInput(1f, 1f, false);
+                    yield return null;
+                }
+                if (rowing)
+                {
+                    Assert.IsTrue(presenter.Rowing, presenter.NotDrawingReason);
+                    Assert.AreEqual("row_oars", presenter.DrawnStateKey);
+                }
+                else
+                {
+                    Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey, presenter.NotDrawingReason);
+                    Assert.Less(Vector3.Distance(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal), .0001f);
+                }
                 Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
-                Assert.Less(Vector3.Distance(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal), .0001f);
                 var p = rider.DeckStandRigLocal;
                 csv.Append(hull.Id).Append(',').Append(heading*45).Append(',').Append(presenter.DrawnStateKey)
                     .Append(',').Append(p.x.ToString("R",System.Globalization.CultureInfo.InvariantCulture))
@@ -162,6 +181,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 cam.orthographicSize = Mathf.Max(2.8f, Mathf.Max(picture.height, picture.width / cam.aspect) * .65f);
                 cam.transform.position = new Vector3(picture.center.x, picture.center.y, cam.transform.position.z);
                 for (int i = 0; i < 3; i++) yield return null;
+                if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-helmProfile") >= 0 && heading != 2)
+                    continue;
                 var bytes = _stage.Capture();
                 var texture = new Texture2D(_stage.Width,_stage.Height,TextureFormat.RGBA32,false);
                 texture.LoadRawTextureData(bytes); texture.Apply();

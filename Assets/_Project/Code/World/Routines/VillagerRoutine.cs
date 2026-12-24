@@ -357,8 +357,17 @@ namespace HiddenHarbours.World
             Vector2 drawn = _hold.Step(pose.Position, Time.deltaTime, today.CatchUpSpeedMetresPerSecond);
 
             // The position. Z is left alone — the Y-sort owns the draw order and nothing here is 3D.
-            Vector3 p = transform.position;
-            transform.position = new Vector3(drawn.x, drawn.y, p.z);
+            // A free travelling couple is placed once, after the venue clock ticks.
+            // Writing the hour pose here too would split the hold between Update and LateUpdate.
+            bool placedWithPartner = !pose.Walking && !_hold.IsActive &&
+                today.DoingAt(pose.BlockIndex) is NpcDanceActivityDef dance && dance.TravelsInHold &&
+                dance.Band && dance.Band.Circuit.IsSet && dance.Band.PlaysAt(clock.HourOfDay) &&
+                TryGetComponent(out NpcFigureStand stand) && stand.isActiveAndEnabled;
+            if (!placedWithPartner)
+            {
+                Vector3 p = transform.position;
+                transform.position = new Vector3(drawn.x, drawn.y, p.z);
+            }
 
             // Boot prints (GroundPrintMade) only while she is OUTDOORS by the clock (or held in a talk
             // outdoors); indoors or away she lays none and her trail restarts at the door.

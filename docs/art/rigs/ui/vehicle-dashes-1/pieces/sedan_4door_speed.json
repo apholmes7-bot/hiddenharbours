@@ -1,0 +1,93 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.sedan_4door_speed",
+ "dash": "vehicle_dash.sedan_4door",
+ "kind": "instrument",
+ "size": [80, 52],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/sedan_4door_speed_body.png",
+  "cell": [80, 52],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "needle",
+   "at": [11, 11],
+   "frames": 41,
+   "columns": 34,
+   "lines_per_state": 2,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [59, 35],
+   "drive": "frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body",
+   "value": {
+    "value": "speed",
+    "source": "VehicleController.SpeedMetersPerSecond, its size",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [
+    [13, 34],
+    [13, 32],
+    [14, 31],
+    [14, 29],
+    [15, 27],
+    [16, 25],
+    [17, 24],
+    [18, 22],
+    [20, 21],
+    [21, 19],
+    [22, 18],
+    [24, 17],
+    [25, 16],
+    [27, 15],
+    [29, 14],
+    [31, 14],
+    [32, 13],
+    [34, 13],
+    [36, 12],
+    [38, 12],
+    [40, 12],
+    [42, 12],
+    [44, 12],
+    [46, 13],
+    [48, 13],
+    [49, 14],
+    [51, 14],
+    [53, 15],
+    [55, 16],
+    [56, 17],
+    [58, 18],
+    [59, 19],
+    [60, 21],
+    [62, 22],
+    [63, 24],
+    [64, 25],
+    [65, 27],
+    [66, 29],
+    [66, 31],
+    [67, 32],
+    [67, 34]
+   ],
+   "sweep_deg": [-78, 78],
+   "sheet": "sheets/sedan_4door_speed_needle.png"
+  }
+ ],
+ "speed_scale": {
+  "zero": 0,
+  "full": 15.5,
+  "unit": "metres a second",
+  "note": "marks only; reverse reads the same way"
+ },
+ "bytes": 1189920
+}

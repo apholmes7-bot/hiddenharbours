@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CharacterRamps10
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterRampsDef
   Id: ramps.character_iso10
-  SourceRig: docs/art/rigs/character/rig10/Art/characterIsoRig10.js
-  SourceOptions: characterIsoRig10 10.3's own palettes, read in V8 (sha256 b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447)
+  SourceRig: docs/art/rigs/character/rig13/Art/characterIsoRig13.js
+  SourceOptions: characterIsoRig13 13.0's own palettes, read in V8 (sha256 3adae0372c72444d8e5f19d1c9bba95c7370fdf0259b8bbc4df72ca526003753)
   Axes:
   - Axis: skin
     DefaultKey: fair
@@ -163,6 +163,54 @@ MonoBehaviour:
         rgba: 4284244597
       - serializedVersion: 2
         rgba: 4285561486
+    - Id: ramp.skin.deep_light
+      Key: deep_light
+      Label: Deep_light
+      Shades:
+      - serializedVersion: 2
+        rgba: 4279904581
+      - serializedVersion: 2
+        rgba: 4280564318
+      - serializedVersion: 2
+        rgba: 4281421690
+      - serializedVersion: 2
+        rgba: 4282607766
+      - serializedVersion: 2
+        rgba: 4283793584
+      - serializedVersion: 2
+        rgba: 4285110984
+    - Id: ramp.skin.ebony_light
+      Key: ebony_light
+      Label: Ebony_light
+      Shades:
+      - serializedVersion: 2
+        rgba: 4279903549
+      - serializedVersion: 2
+        rgba: 4280562775
+      - serializedVersion: 2
+        rgba: 4281353586
+      - serializedVersion: 2
+        rgba: 4282275987
+      - serializedVersion: 2
+        rgba: 4283198902
+      - serializedVersion: 2
+        rgba: 4284121808
+    - Id: ramp.skin.deep10
+      Key: deep10
+      Label: Deep10
+      Shades:
+      - serializedVersion: 2
+        rgba: 4279376944
+      - serializedVersion: 2
+        rgba: 4279904581
+      - serializedVersion: 2
+        rgba: 4280564318
+      - serializedVersion: 2
+        rgba: 4281421690
+      - serializedVersion: 2
+        rgba: 4282607766
+      - serializedVersion: 2
+        rgba: 4283793584
   - Axis: hair
     DefaultKey: blond
     Ramps:
@@ -292,6 +340,342 @@ MonoBehaviour:
         rgba: 4291811027
       - serializedVersion: 2
         rgba: 4292600287
+    - Id: ramp.hair.jet
+      Key: jet
+      Label: Jet
+      Shades:
+      - serializedVersion: 2
+        rgba: 4278913287
+      - serializedVersion: 2
+        rgba: 4279505166
+      - serializedVersion: 2
+        rgba: 4280359703
+      - serializedVersion: 2
+        rgba: 4281477667
+      - serializedVersion: 2
+        rgba: 4282793011
+    - Id: ramp.hair.chestnut
+      Key: chestnut
+      Label: Chestnut
+      Shades:
+      - serializedVersion: 2
+        rgba: 4279641146
+      - serializedVersion: 2
+        rgba: 4280169042
+      - serializedVersion: 2
+        rgba: 4280762988
+      - serializedVersion: 2
+        rgba: 4281553797
+      - serializedVersion: 2
+        rgba: 4282739362
+    - Id: ramp.hair.strawberry
+      Key: strawberry
+      Label: Strawberry
+      Shades:
+      - serializedVersion: 2
+        rgba: 4280437370
+      - serializedVersion: 2
+        rgba: 4281098390
+      - serializedVersion: 2
+        rgba: 4282022580
+      - serializedVersion: 2
+        rgba: 4283603670
+      - serializedVersion: 2
+        rgba: 4286233068
+    - Id: ramp.hair.ash
+      Key: ash
+      Label: Ash
+      Shades:
+      - serializedVersion: 2
+        rgba: 4281547327
+      - serializedVersion: 2
+        rgba: 4282798166
+      - serializedVersion: 2
+        rgba: 4284246127
+      - serializedVersion: 2
+        rgba: 4285760138
+      - serializedVersion: 2
+        rgba: 4287536806
+    - Id: ramp.hair.blond_g1
+      Key: blond_g1
+      Label: Blond_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4282345078
+      - serializedVersion: 2
+        rgba: 4282479247
+      - serializedVersion: 2
+        rgba: 4283469227
+      - serializedVersion: 2
+        rgba: 4285249490
+      - serializedVersion: 2
+        rgba: 4287615461
+    - Id: ramp.hair.sand_g1
+      Key: sand_g1
+      Label: Sand_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4283393133
+      - serializedVersion: 2
+        rgba: 4284512903
+      - serializedVersion: 2
+        rgba: 4286093220
+      - serializedVersion: 2
+        rgba: 4287935681
+      - serializedVersion: 2
+        rgba: 4289645784
+    - Id: ramp.hair.black_g1
+      Key: black_g1
+      Label: Black_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4282005811
+      - serializedVersion: 2
+        rgba: 4282861122
+      - serializedVersion: 2
+        rgba: 4284242515
+      - serializedVersion: 2
+        rgba: 4285689703
+      - serializedVersion: 2
+        rgba: 4287137149
+    - Id: ramp.hair.brown_g1
+      Key: brown_g1
+      Label: Brown_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4282271562
+      - serializedVersion: 2
+        rgba: 4283127391
+      - serializedVersion: 2
+        rgba: 4284181368
+      - serializedVersion: 2
+        rgba: 4285037450
+      - serializedVersion: 2
+        rgba: 4286223012
+    - Id: ramp.hair.auburn_g1
+      Key: auburn_g1
+      Label: Auburn_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4282007120
+      - serializedVersion: 2
+        rgba: 4282666345
+      - serializedVersion: 2
+        rgba: 4283522437
+      - serializedVersion: 2
+        rgba: 4284510624
+      - serializedVersion: 2
+        rgba: 4285564857
+    - Id: ramp.hair.ginger_g1
+      Key: ginger_g1
+      Label: Ginger_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4281942628
+      - serializedVersion: 2
+        rgba: 4282667905
+      - serializedVersion: 2
+        rgba: 4283787678
+      - serializedVersion: 2
+        rgba: 4285038778
+      - serializedVersion: 2
+        rgba: 4286224080
+    - Id: ramp.hair.jet_g1
+      Key: jet_g1
+      Label: Jet_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4281611311
+      - serializedVersion: 2
+        rgba: 4282335036
+      - serializedVersion: 2
+        rgba: 4283519052
+      - serializedVersion: 2
+        rgba: 4284900445
+      - serializedVersion: 2
+        rgba: 4286150254
+    - Id: ramp.hair.chestnut_g1
+      Key: chestnut_g1
+      Label: Chestnut_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4282074446
+      - serializedVersion: 2
+        rgba: 4282733670
+      - serializedVersion: 2
+        rgba: 4283787393
+      - serializedVersion: 2
+        rgba: 4284906906
+      - serializedVersion: 2
+        rgba: 4286091955
+    - Id: ramp.hair.strawberry_g1
+      Key: strawberry_g1
+      Label: Strawberry_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4282604662
+      - serializedVersion: 2
+        rgba: 4283330704
+      - serializedVersion: 2
+        rgba: 4284582829
+      - serializedVersion: 2
+        rgba: 4286228940
+      - serializedVersion: 2
+        rgba: 4288267233
+    - Id: ramp.hair.ash_g1
+      Key: ash_g1
+      Label: Ash_g1
+      Shades:
+      - serializedVersion: 2
+        rgba: 4283257425
+      - serializedVersion: 2
+        rgba: 4284376681
+      - serializedVersion: 2
+        rgba: 4285956226
+      - serializedVersion: 2
+        rgba: 4287535773
+      - serializedVersion: 2
+        rgba: 4289115062
+    - Id: ramp.hair.blond_g2
+      Key: blond_g2
+      Label: Blond_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284248178
+      - serializedVersion: 2
+        rgba: 4284776331
+      - serializedVersion: 2
+        rgba: 4286159526
+      - serializedVersion: 2
+        rgba: 4287937991
+      - serializedVersion: 2
+        rgba: 4289713114
+    - Id: ramp.hair.sand_g2
+      Key: sand_g2
+      Label: Sand_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284772206
+      - serializedVersion: 2
+        rgba: 4285760391
+      - serializedVersion: 2
+        rgba: 4287471523
+      - serializedVersion: 2
+        rgba: 4289182654
+      - serializedVersion: 2
+        rgba: 4290695379
+    - Id: ramp.hair.black_g2
+      Key: black_g2
+      Label: Black_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284111698
+      - serializedVersion: 2
+        rgba: 4284967269
+      - serializedVersion: 2
+        rgba: 4286546556
+      - serializedVersion: 2
+        rgba: 4288125587
+      - serializedVersion: 2
+        rgba: 4289441447
+    - Id: ramp.hair.brown_g2
+      Key: brown_g2
+      Label: Brown_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284244317
+      - serializedVersion: 2
+        rgba: 4285100660
+      - serializedVersion: 2
+        rgba: 4286483086
+      - serializedVersion: 2
+        rgba: 4287799460
+      - serializedVersion: 2
+        rgba: 4288984250
+    - Id: ramp.hair.auburn_g2
+      Key: auburn_g2
+      Label: Auburn_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284112224
+      - serializedVersion: 2
+        rgba: 4284902777
+      - serializedVersion: 2
+        rgba: 4286219156
+      - serializedVersion: 2
+        rgba: 4287601583
+      - serializedVersion: 2
+        rgba: 4288720836
+    - Id: ramp.hair.ginger_g2
+      Key: ginger_g2
+      Label: Ginger_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284112746
+      - serializedVersion: 2
+        rgba: 4284903556
+      - serializedVersion: 2
+        rgba: 4286351776
+      - serializedVersion: 2
+        rgba: 4287799995
+      - serializedVersion: 2
+        rgba: 4288984783
+    - Id: ramp.hair.jet_g2
+      Key: jet_g2
+      Label: Jet_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4283914320
+      - serializedVersion: 2
+        rgba: 4284704355
+      - serializedVersion: 2
+        rgba: 4286217592
+      - serializedVersion: 2
+        rgba: 4287730830
+      - serializedVersion: 2
+        rgba: 4288980640
+    - Id: ramp.hair.chestnut_g2
+      Key: chestnut_g2
+      Label: Chestnut_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284178527
+      - serializedVersion: 2
+        rgba: 4284903543
+      - serializedVersion: 2
+        rgba: 4286351762
+      - serializedVersion: 2
+        rgba: 4287799724
+      - serializedVersion: 2
+        rgba: 4288984258
+    - Id: ramp.hair.strawberry_g2
+      Key: strawberry_g2
+      Label: Strawberry_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284378226
+      - serializedVersion: 2
+        rgba: 4285169292
+      - serializedVersion: 2
+        rgba: 4286683815
+      - serializedVersion: 2
+        rgba: 4288394948
+      - serializedVersion: 2
+        rgba: 4289973464
+    - Id: ramp.hair.ash_g2
+      Key: ash_g2
+      Label: Ash_g2
+      Shades:
+      - serializedVersion: 2
+        rgba: 4284704609
+      - serializedVersion: 2
+        rgba: 4285692280
+      - serializedVersion: 2
+        rgba: 4287403155
+      - serializedVersion: 2
+        rgba: 4289048493
+      - serializedVersion: 2
+        rgba: 4290364611
   - Axis: eyes
     DefaultKey: sea
     Ramps:
@@ -1014,20 +1398,20 @@ MonoBehaviour:
       rgba: 4281155683
     - serializedVersion: 2
       rgba: 4282144124
-  - Id: ramp.fixed.boot
-    Key: boot
-    Label: Boot
+  - Id: ramp.fixed.hose
+    Key: hose
+    Label: Hose
     Shades:
     - serializedVersion: 2
-      rgba: 4279702288
+      rgba: 4280098339
     - serializedVersion: 2
-      rgba: 4280754461
+      rgba: 4280953908
     - serializedVersion: 2
-      rgba: 4282004011
+      rgba: 4281875527
     - serializedVersion: 2
-      rgba: 4283319613
+      rgba: 4282862939
     - serializedVersion: 2
-      rgba: 4284701778
+      rgba: 4283916144
   - Id: ramp.fixed.brass
     Key: brass
     Label: Brass
@@ -1042,6 +1426,20 @@ MonoBehaviour:
       rgba: 4282951113
     - serializedVersion: 2
       rgba: 4285187299
+  - Id: ramp.fixed.cap
+    Key: cap
+    Label: Cap
+    Shades:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
   - Id: ramp.fixed.ink
     Key: ink
     Label: Ink

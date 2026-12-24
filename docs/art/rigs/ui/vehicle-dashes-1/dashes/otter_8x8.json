@@ -1,0 +1,121 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.otter_8x8",
+ "title": "Eight-wheeler",
+ "shape": "pod",
+ "size": [512, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.otter_8x8",
+   "top_speed": 8,
+   "reverse": 3
+  }
+ ],
+ "speed_full_scale": 9,
+ "stack": [
+  {
+   "piece": "dash_piece.otter_8x8_tub",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.otter_8x8_paint",
+   "at": [0, 34],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.otter_8x8_speed",
+   "at": [178, 14],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.otter_8x8_track_right",
+   "at": [280, 14],
+   "layer": "instrument",
+   "slot": "track_right"
+  },
+  {
+   "piece": "dash_piece.otter_8x8_lamps",
+   "at": [232, 14],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.otter_8x8_stick",
+   "at": [112, 57],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.otter_8x8_wet",
+   "at": [0, 0],
+   "layer": "wet"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [178, 14, 54, 54],
+   "holds": "dash_piece.otter_8x8_speed",
+   "blank": "dash_piece.otter_8x8_blank"
+  },
+  {
+   "name": "track_right",
+   "rect": [280, 14, 54, 54],
+   "holds": "dash_piece.otter_8x8_track_right",
+   "blank": "dash_piece.otter_8x8_track_right_blank"
+  }
+ ],
+ "tile": null,
+ "phone": {
+  "rows": 104,
+  "x": null,
+  "width": 512,
+  "pedals_from": null,
+  "note": "centred"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [110, 60, 72, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [330, 60, 72, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "lamps",
+   "rect": [234, 22, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [21, 6],
+  "rows": [
+   ".......llllll........",
+   "..llllldfdddflllll...",
+   ".lddddddddddddddddll.",
+   "ldddwwwwwwwwwwwwddddl",
+   "ddddddddddddddddddddd",
+   "ddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 7070088
+}

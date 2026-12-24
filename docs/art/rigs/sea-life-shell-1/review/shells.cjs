@@ -1,0 +1,13 @@
+'use strict';
+/* The shellfish, today beside new:   node review/shells.cjs */
+const fs = require('fs'), path = require('path'), U = require('../lib/util.cjs'), { ROOT, KIT } = U, A = (f) => { const p = path.join(ROOT, 'Assets/_Project/Art', f); return fs.existsSync(p) ? U.readPng(p) : null; }, N = (f) => U.readPng(path.join(KIT, 'sheets', f));
+const im = U.image(1330, 1500, '#a89a7c'), INK = '#2b2620'; let y = 10; U.text(im, 10, y, 'shellfish: today left, new right. lays and handfuls 8x and 1x', INK, 2); y += 20;
+for (const k of ['clam', 'mussel', 'oyster', 'scallop', 'quahog', 'surfclam']) { U.text(im, 10, y + 20, k, INK, 2); const a = A(`Fishing/Storage/Shell2_${k}.png`), b = A(`Fishing/Storage/Shell2Hand_${k}.png`); if (a) { U.blit(im, a, 110, y, 8); U.blit(im, b, 390, y, 8); }
+  U.blit(im, N(`Shell2_${k}.png`), 560, y, 8); U.blit(im, N(`Shell2Hand_${k}.png`), 840, y, 8); U.blit(im, N(`Shell2_${k}.png`), 1000, y + 20, 1); U.blit(im, N(`Shell2Hand_${k}.png`), 1050, y + 20, 1); y += 70; }
+U.text(im, 10, y, 'alive: mussel and oyster part and shut, over the sea at 1.3 m. sink, hole, squirt', INK, 2); y += 18;
+U.rect(im, 10, y, 1310, 134, '#61817b'); U.blit(im, N('ShellLive_mussel_open.png'), 14, y + 3, 4, { linear: true }); U.blit(im, N('ShellLive_oyster_open.png'), 540, y + 3, 4, { linear: true }); U.blit(im, N('ShellLive_mussel_open.png'), 1080, y + 10, 1, { linear: true }); U.blit(im, N('ShellLive_oyster_open.png'), 1080, y + 60, 1, { linear: true }); y += 140;
+U.rect(im, 10, y, 1310, 200, '#8b7f6d'); U.blit(im, N('ShellLive_clam_sink.png'), 14, y + 3, 4); U.blit(im, A('Sprites/ClamHole.png'), 660, y + 3, 3); U.blit(im, N('ClamHole.png'), 760, y + 3, 3); U.blit(im, A('Sprites/ClamSquirt.png'), 14, y + 100, 3); U.blit(im, N('ClamSquirt.png'), 420, y + 100, 3); U.blit(im, N('ClamSquirt.png'), 900, y + 130, 1); y += 206;
+U.text(im, 10, y, 'beds: today, then new, 4x. three new pieces joined and a mixed join, 2x and 1x', INK, 2); y += 18;
+const ROCK = '#7d5a47'; ['Mussel', 'Oyster'].forEach((k, i) => { ['Full', 'Part', 'Bare'].forEach((s, j) => { const x = 10 + j * 262; U.rect(im, x, y + i * 330, 258, 324, ROCK); U.blit(im, A(`Sprites/Shore/ShellfishBeds/${k}Bed_${s}_A.png`), x, y + i * 330, 4); U.blit(im, N(`${k}Bed_${s}_A.png`), x, y + i * 330 + 163, 4); });
+  U.rect(im, 800, y + i * 330, 516, 324, ROCK); [['Full_A', 'Full_B', 'Full_C'], ['Part_B', 'Full_A', 'Bare_C']].forEach((r, a) => r.forEach((n, b) => { U.blit(im, N(`${k}Bed_${n}.png`), 804 + b * 128, y + i * 330 + 4 + a * 80, 2); U.blit(im, N(`${k}Bed_${n}.png`), 804 + b * 64, y + i * 330 + 190 + a * 40, 1); })); });
+U.writePng(path.join(KIT, 'review/shells.png'), im); console.log('shells.png');

@@ -32,7 +32,6 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class HeldRodStowTests
     {
         private const string RodPath = "Assets/_Project/Data/Tools/Rod.asset";
-        private const string FisherPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         private const string ConfigPath = "Assets/_Project/Data/Config/GameConfig.asset";
         private const float LineWidthPx = 1.5f;
 
@@ -522,7 +521,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var figure = new GameObject("HeldRodStowTestsFisher").AddComponent<IsoCharacterFigureRenderer>();
             _figures.Add(figure);
-            figure.Configure(Load<CharacterSkinDef>(FisherPath));
+            figure.Configure(ShippedCharacterSkin.Fisher);
             figure.Visible = true;
             Assert.IsTrue(figure.IsConfigured, "harness: the fisher figure did not configure");
             return figure;

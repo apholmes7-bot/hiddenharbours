@@ -49,7 +49,7 @@ namespace HiddenHarbours.Boats
             }
 
             transform.rotation = Quaternion.Euler(0f, 0f, -_wreck.HeadingDegrees);
-            _rig = BoatHullSkinner.Apply(gameObject, _wreck.Hull.Visual, boat: null,
+            _rig = BoatHullSkinner.Apply(gameObject, _wreck.BeachedVisual ? _wreck.BeachedVisual : _wreck.Hull.Visual, boat: null,
                                          new BoatHullSkinner.Options
                                          {
                                              SkipOars = true,

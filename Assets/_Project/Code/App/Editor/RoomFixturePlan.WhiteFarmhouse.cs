@@ -6,8 +6,8 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class RoomFixturePlan
     {
-        /// <summary>The white farmhouse, set on a diagonal: its front door wall faces south-west.</summary>
-        public const Compass WhiteFarmhouseDoor = Compass.SouthWest;
+        /// <summary>The white farmhouse: its front door wall faces south.</summary>
+        public const Compass WhiteFarmhouseDoor = Compass.South;
 
         // The farmhouse is a family house: a bath along the back wall instead of a shower, so its closet is
         // wider and deeper (2.3 x 2.6 m) and the toilet and basin stand along the right wall.

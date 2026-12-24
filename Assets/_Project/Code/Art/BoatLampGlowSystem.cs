@@ -189,7 +189,8 @@ namespace HiddenHarbours.Art
                     // A deck light's and a pole flood's pools are drawn out aft (rig -y) along her length; a lantern's is round.
                     Vector3 lens = posed.TransformPoint(work[w].LensMetres);
                     Vector4 aim = Vector4.zero;
-                    if (work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.DeckLight)
+                    if (work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.DeckLight ||
+                        work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.RigFlood)
                         aim = PoolAxis(lens, posed.TransformPoint(work[w].LensMetres + Vector3.down), plane, scale, look.DeckLightAftStretch);
                     else if (work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.PoleFlood)
                         aim = PoolAxis(lens, posed.TransformPoint(work[w].LensMetres + Vector3.down), plane, scale, look.PoleFloodAftStretch);

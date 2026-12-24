@@ -17,6 +17,7 @@ namespace HiddenHarbours.Tools.RigBaking
     /// </summary>
     public static partial class CharacterSkinAssetBaker
     {
+        public const string RowStrokeContractPath13 = "docs/art/rigs/character/contracts13/row-stroke.contract.json";
         public const string RowStrokeContractPath = "docs/art/rigs/character/rig10/row-stroke.contract.json";
         public const string RowStrokeSchema = "row-stroke@1";
 
@@ -31,9 +32,9 @@ namespace HiddenHarbours.Tools.RigBaking
             public float ms;
         }
 
-        public static RowStrokeContract ReadRowStrokeContract()
+        public static RowStrokeContract ReadRowStrokeContract(string path = RowStrokeContractPath)
         {
-            string abs = Path.Combine(RigCatalog.RepoRoot, RowStrokeContractPath);
+            string abs = Path.Combine(RigCatalog.RepoRoot, path);
             var c = JsonUtility.FromJson<RowStrokeContract>(File.ReadAllText(abs));
             if (c == null || c.schema != RowStrokeSchema || string.IsNullOrEmpty(c.state) ||
                 string.IsNullOrEmpty(c.source) || c.strokesInSource < 1 || c.frames < RowStrokeMinFrames || !(c.ms > 0))
@@ -46,8 +47,9 @@ namespace HiddenHarbours.Tools.RigBaking
 
         static void AppendRowStroke(IRigScriptHost host, CharacterSkinDef def, RigBone[] bones, bool enable)
         {
-            var contract = ReadRowStrokeContract();
-            string sha = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot, RowStrokeContractPath));
+            string path = CharacterSkinExtractor.KitOf(host) == CharacterRigKit.Rig13 ? RowStrokeContractPath13 : RowStrokeContractPath;
+            var contract = ReadRowStrokeContract(path);
+            string sha = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot, path));
             var rc = CharacterSkinExtractor.ReadSubLoopClip9(host, def.Preset, contract.source, bones,
                                                              contract.frames, contract.strokesInSource, contract.ms);
             float worst = 0; string at = "";

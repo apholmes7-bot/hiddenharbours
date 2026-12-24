@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
@@ -24,10 +25,10 @@ namespace HiddenHarbours.Tests.EditMode
         const string SkipperVisualPath = "Assets/_Project/Data/Characters/SkipperIso.asset";
         const string StPetersScene = "Assets/_Project/Scenes/StPeters.unity";
         const string BasilRig10SkinPath = "Assets/_Project/Data/Characters/Skin/basil.asset";
-        static string Rig12SkinId => CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, "basil");
+        static string Rig13SkinId => CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig13, "basil");
 
-        // The seated boat states the rig 12 skins do not bake yet (the intake doc: "stay ashore").
-        static readonly string[] SeatedBoatStatesRig12LacksYet =
+        // The five player boat clips remain separate while Basil skippers no boat.
+        static readonly string[] PlayerBoatStates =
         {
             "drive_helm_bowrider", "drive_helm_express_cruiser", "drive_helm_go_fast", "astride_helm_jet_ski", "row_oars",
         };
@@ -37,6 +38,76 @@ namespace HiddenHarbours.Tests.EditMode
             var npc = AssetDatabase.LoadAssetAtPath<NpcDef>($"{Npcs}/{asset}.asset");
             Assert.IsNotNull(npc, $"no NpcDef at {Npcs}/{asset}.asset");
             return npc;
+        }
+
+        static IEnumerable<string> ActivityClips(NpcActivityDef activity)
+        {
+            NpcClipRotation rotation;
+            switch (activity)
+            {
+                case NpcAnglingActivityDef angling:
+                    yield return angling.Script.LandClipKey;
+                    var show = angling.Script.ShowCatch;
+                    yield return show.TurnClipKey;
+                    yield return show.ClipKey;
+                    yield return show.StowClipKey;
+                    foreach (var key in show.StowClipKeysByFacing ?? Array.Empty<string>()) yield return key;
+                    yield break;
+                case NpcChoreographyActivityDef job:
+                    yield return job.CarryWalkState;
+                    foreach (var step in job.Opening.Concat(job.Loop).Concat(job.Closing)) yield return step.State;
+                    yield break;
+                case NpcBeatLoopActivityDef part:
+                    yield return part.StateKey;
+                    yield break;
+                case NpcStoreBoardActivityDef board:
+                    yield return board.ReachState;
+                    yield break;
+                case NpcBarKeeperActivityDef bar:
+                    foreach (var task in bar.Tasks)
+                    {
+                        yield return task.PickUp;
+                        yield return task.Loop;
+                        yield return task.PutDown;
+                    }
+                    yield break;
+                case NpcSeatedActivityDef seat:
+                    yield return seat.PoseState;
+                    yield return seat.SitDownState;
+                    yield return seat.StandUpState;
+                    yield return seat.DrinkRestState;
+                    rotation = seat.Rotation;
+                    break;
+                case NpcStandingActivityDef standing:
+                    yield return standing.DrinkRestState;
+                    rotation = standing.Rotation;
+                    break;
+                default:
+                    throw new NotSupportedException(activity.GetType().Name);
+            }
+            if (rotation == null) yield break;
+            yield return rotation.SipState;
+            foreach (var choice in rotation.Clips) yield return choice.StateKey;
+        }
+
+        [Test]
+        public void EveryVillagerDrawsTheClipsNamedByTheirActivities()
+        {
+            int checkedClips = 0;
+            foreach (var (npc, activity) in CharacterSkinAssetBaker.RoutineActivities())
+            {
+                var skin = npc.Build.Visual.Skin;
+                foreach (string key in ActivityClips(activity).Where(k => !string.IsNullOrEmpty(k)))
+                {
+                    // The counter rotation skips unavailable fidgets. Marguerite has her own pair.
+                    if (npc.Id == "npc.marguerite_leblanc" && activity.Id == "npc_activity.store_counter_tending"
+                        && key == "idleScratch") continue;
+                    Assert.IsTrue(skin.TryGetClip(key, out _) && skin.DrawsAsMesh(key),
+                        $"{npc.Id} / {activity.Id} needs {key} on {skin.Id}");
+                    checkedClips++;
+                }
+            }
+            Assert.Positive(checkedClips);
         }
 
         [Test]
@@ -49,9 +120,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(basil.Build.Visual, "Basil's build has no visual def");
             Assert.AreEqual("visual.basil_iso", basil.Build.Visual.Id);
             Assert.IsNotNull(basil.Build.Visual.Skin, "Basil's visual def links no skin, so he would draw as sprites");
-            // Basil moved to rig 12 in villager batch 2 (2026-12-11): his visual names his own outfit's rig 12 skin,
-            // and the rig 10 skin he wore until then stays in place.
-            Assert.AreEqual(Rig12SkinId, basil.Build.Visual.Skin.Id);
+            Assert.AreEqual(Rig13SkinId, basil.Build.Visual.Skin.Id);
             Assert.AreEqual("basil", basil.Build.Visual.Skin.Preset);
             Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(BasilRig10SkinPath), "Basil's rig 10 skin is gone");
             Assert.IsTrue(basil.Build.Visual.Skin.IsUsable(), "Basil's skin does not read as usable");
@@ -68,22 +137,17 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("char_build.hector_bernard", hector.Build.Id);
             Assert.AreEqual("hector_bernard", hector.Build.Preset);
             Assert.IsNotNull(hector.Build.Visual?.Skin, "Hector's visual def links no skin");
-            // Hector moved to rig 12 (2026-12-15): his visual names his own outfit's rig 12 skin, and the rig 10 skin
-            // he wore until then stays in place.
-            Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, "hector_bernard"), hector.Build.Visual.Skin.Id);
+            Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig13, "hector_bernard"), hector.Build.Visual.Skin.Id);
             Assert.AreEqual("hector_bernard", hector.Build.Visual.Skin.Preset);
             Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CharacterSkinDef>("Assets/_Project/Data/Characters/Skin/hector_bernard.asset"),
                 "Hector's rig 10 skin is gone");
+            foreach (string path in new[] { SkipperVisualPath, BasilVisualPath })
+                Assert.AreNotSame(AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(path).Skin, hector.Build.Visual.Skin);
             Assert.AreNotEqual("charskin.skipper", hector.Build.Visual.Skin.Id);
             Assert.AreNotEqual("charskin.basil", hector.Build.Visual.Skin.Id);
         }
 
-        /// <summary>
-        /// Basil draws as a mesh in every state the skipper does and every state his own rig 10 skin did, so he
-        /// never drops to sprites mid-routine. The one exception is the seated boat states rig 12 does not bake
-        /// yet (the three drive helms, the jet ski and the oars): allowed missing only while Basil skippers no
-        /// boat, which is held here too. Any other missing state fails.
-        /// </summary>
+        // Compare working states separately from personal fidgets and player-only boat poses.
         [Test]
         public void BasilsSkin_IsNotTheSkippersAndDrawsTheSameStates()
         {
@@ -95,13 +159,16 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreNotSame(skipper, basil);
             Assert.AreNotEqual(skipper.Id, basil.Id);
 
+            var idles = IdleFidgetLibraryDef.Shipped.Fidgets
+                .Where(f => f != null && f.Kind == IdleFidgetDef.Channel.Clip).Select(f => f.ClipKey).ToHashSet();
+            foreach (string key in new[] { "idleSky", "idleCap" })
+                Assert.IsTrue(basil.DrawsAsMesh(key) && basil.TryGetClip(key, out _), key);
             foreach (var (name, other) in new[] { ("the skipper", skipper), ("his rig 10 skin", rig10) })
             {
                 var missing = other.MeshStates.Except(basil.MeshStates).OrderBy(s => s, StringComparer.Ordinal).ToList();
-                var unexpected = missing.Where(s => Array.IndexOf(SeatedBoatStatesRig12LacksYet, s) < 0).ToList();
+                var unexpected = missing.Where(s => Array.IndexOf(PlayerBoatStates, s) < 0 && !idles.Contains(s)).ToList();
                 CollectionAssert.IsEmpty(unexpected,
-                    $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}. He would fall to sprites " +
-                    "mid-routine");
+                    $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}");
             }
 
             string basilVisual = AssetDatabase.GetAssetPath(Npc("BasilSamson").Build.Visual);

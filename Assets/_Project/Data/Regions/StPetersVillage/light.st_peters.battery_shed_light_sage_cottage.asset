@@ -21,4 +21,5 @@ MonoBehaviour:
   Preset: "Worklight"
   LitBy: "a gear night"
   Reach: 5.2
+  IntensityScale: 1
   CastsShadow: 1

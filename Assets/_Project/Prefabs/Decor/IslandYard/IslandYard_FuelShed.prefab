@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8141803558602589454}
   - component: {fileID: 3719484038301877546}
   - component: {fileID: 2965603488331000886}
+  - component: {fileID: 7850684324089373986}
   m_Layer: 0
   m_Name: IslandYard_FuelShed
   m_TagString: Untagged
@@ -60,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: e41a93ddb4d64064a90f725ea27b61c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1204
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2048614841727850387, guid: 35d94c6ef4a44ca191647448debc65c4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 366dd01ef99502846b794da923db9b1b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -149,8 +150,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.214286}
-    oldSize: {x: 2.4375, y: 2.625}
+    pivot: {x: 0.5, y: 0.346774}
+    oldSize: {x: 3.6875, y: 3.875}
     newSize: {x: 2.4375, y: 2.625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -163,3 +164,20 @@ PolygonCollider2D:
       - {x: 1.1, y: 0.4499513}
       - {x: -1.1, y: 0.4499513}
   m_UseDelaunayMesh: 1
+--- !u!114 &7850684324089373986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4735777571461851780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 566388fab64545bfb3c024c9d2ed3d49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SpriteLightBinder
+  _lightSheet: {fileID: 2800000, guid: 0d37338fe06b9a54899a60d09725269c, type: 3}
+  _normalSheet: {fileID: 2800000, guid: 39169b95765bfb94081afa15e458e1f9, type: 3}
+  _rimGateSheet: {fileID: 0}
+  _rimGateChannel: 0
+  _emitSheet: {fileID: 2800000, guid: b6e2e49f1a16ebf458ee883ee6c2ac7e, type: 3}

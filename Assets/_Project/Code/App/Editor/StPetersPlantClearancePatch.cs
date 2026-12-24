@@ -29,6 +29,8 @@ namespace HiddenHarbours.App.Editor
         {
             var def = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(Path);
             string next = PlantClearance.Encode(Build(def));
+            // Closing the preview scene can unload an unreferenced definition.
+            def = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(Path);
             bool changed = next != def.Clearance.Mask;
             if (write && changed)
             {
@@ -72,6 +74,30 @@ namespace HiddenHarbours.App.Editor
             {
                 var line = TerrainPlanDerivation.PathLineOf(plan,src,path).R;
                 for (int i = 1; i < line.Length; i++) Road(Point(line[i-1]),Point(line[i]),path.Width/2);
+            }
+            var village = new HallSquarePlan();
+            foreach (var path in village.Rows("paths"))
+            {
+                var line = HallSquarePlan.Line(path.Get("pts"));
+                for (int i = 1; i < line.Length; i++) Road(line[i-1],line[i],path.Get("widthMetres").Float("width")/2);
+            }
+            // A centre point misses both gables of a house. Rasterise the whole footprint,
+            // including the front edge where tall flowers can project through the steps.
+            foreach (var row in village.Rows("buildings"))
+            {
+                if (row.Get("id").Text == "fog_bell") continue;
+                var bounds = row.Get("footprint")?.Items;
+                if (bounds == null) continue;
+                float x0 = bounds[0].Float("west"), x1 = bounds[2].Float("east");
+                float y0 = bounds[1].Float("south"), y1 = bounds[3].Float("north");
+                for (float y = y0; y <= y1 + d.CellSize; y += d.CellSize)
+                    Stroke(new Vector2(x0,y),new Vector2(x1,y),c.Fixture,PlantZone.Clear);
+            }
+            var outline = HallSquarePlan.Line(village.Data.Get("square").Get("outline"));
+            for (int i = 0; i < result.Length; i++)
+            {
+                var p = d.Origin + new Vector2(i%d.Width+.5f,i/d.Width+.5f)*d.CellSize;
+                if (VillageGeometry.Contains(outline,p)) result[i] |= (byte)PlantZone.Clear;
             }
             var lanes = StPetersRoutines.BuildLaneTable();
             for (int i = 0; i < lanes.Count; i++)
@@ -174,7 +200,7 @@ namespace HiddenHarbours.App.Editor
                     // The picking host is at the scene origin. Tavern street has per-piece margins.
                     if (root.name == StPetersLayerRefresh.PickingBedsRootName ||
                         root.name == StPetersLayerRefresh.TavernStreetRootName) continue;
-                    if (prop.IsMatch(t.name) || t.GetComponent<IInteractable>() != null)
+                    if (root.name == StPetersLayerRefresh.SquareRoot && t.parent != null || prop.IsMatch(t.name) || t.GetComponent<IInteractable>() != null)
                     {
                         Fixture(p);
                         fixtures++;

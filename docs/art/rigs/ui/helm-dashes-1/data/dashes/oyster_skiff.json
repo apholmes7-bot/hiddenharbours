@@ -1,0 +1,201 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.oyster_skiff",
+ "no": 11,
+ "name": "Oyster skiff",
+ "kind": "stern",
+ "hulls": [
+  "boat.oyster_skiff"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 0,
+  "lever": "tiller"
+ },
+ "tells": "straight wall sides under a wide flat rail, a slatted crate at one hand, tongs at the other",
+ "trim": {
+  "default": "shore-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "shore-white": {
+    "day": [
+     "#183524",
+     "#20472f",
+     "#39714c",
+     "#4c8760"
+    ],
+    "night": [
+     "#0a1516",
+     "#0d1a1a",
+     "#132724",
+     "#192e2c"
+    ],
+    "lamp1": [
+     "#292b10",
+     "#303614",
+     "#44501f",
+     "#535e26"
+    ],
+    "lamp2": [
+     "#191f12",
+     "#1e2716",
+     "#2b3b21",
+     "#364528"
+    ]
+   },
+   "oyster-grey": {
+    "day": [
+     "#9aa2a6",
+     "#b7bfbf",
+     "#e4e9e3",
+     "#f0f3ed"
+    ],
+    "night": [
+     "#2e3645",
+     "#353e4e",
+     "#424b5b",
+     "#454e5e"
+    ],
+    "lamp1": [
+     "#916e41",
+     "#a8804b",
+     "#cc9a58",
+     "#d6a15c"
+    ],
+    "lamp2": [
+     "#615243",
+     "#71604d",
+     "#89745a",
+     "#90785e"
+    ]
+   },
+   "bay-green": {
+    "day": [
+     "#7e652c",
+     "#9d8038",
+     "#d0b35e",
+     "#e0c779"
+    ],
+    "night": [
+     "#262319",
+     "#2e2b1d",
+     "#3c3b2b",
+     "#404135"
+    ],
+    "lamp1": [
+     "#7b4913",
+     "#945917",
+     "#bc7926",
+     "#c98530"
+    ],
+    "lamp2": [
+     "#513515",
+     "#624219",
+     "#7e5a28",
+     "#876432"
+    ]
+   },
+   "river-blue": {
+    "day": [
+     "#9aa2a6",
+     "#b7bfbf",
+     "#e4e9e3",
+     "#f0f3ed"
+    ],
+    "night": [
+     "#2e3645",
+     "#353e4e",
+     "#424b5b",
+     "#454e5e"
+    ],
+    "lamp1": [
+     "#916e41",
+     "#a8804b",
+     "#cc9a58",
+     "#d6a15c"
+    ],
+    "lamp2": [
+     "#615243",
+     "#71604d",
+     "#89745a",
+     "#90785e"
+    ]
+   },
+   "barn-red": {
+    "day": [
+     "#9aa2a6",
+     "#b7bfbf",
+     "#e4e9e3",
+     "#f0f3ed"
+    ],
+    "night": [
+     "#2e3645",
+     "#353e4e",
+     "#424b5b",
+     "#454e5e"
+    ],
+    "lamp1": [
+     "#916e41",
+     "#a8804b",
+     "#cc9a58",
+     "#d6a15c"
+    ],
+    "lamp2": [
+     "#615243",
+     "#71604d",
+     "#89745a",
+     "#90785e"
+    ]
+   }
+  }
+ },
+ "tiller": "dory_tiller",
+ "stern": {
+  "sheet": "sheets/dashes/11_oyster_skiff_stern.png",
+  "cell": [384, 96],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "at": [0, 160],
+  "pivot": [192, 216],
+  "canvas": [384, 256],
+  "trim": {
+   "sheet": "sheets/dashes/11_oyster_skiff_trim.png",
+   "cell": [180, 9],
+   "at": [104, 28],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "lists": {
+  "now": {
+   "pieces": []
+  },
+  "full": {
+   "pieces": [
+    {
+     "kind": "new:PortableTank",
+     "piece": "portable_tank_bare",
+     "at": [268, 112]
+    }
+   ]
+  },
+  "phone": {
+   "pieces": []
+  }
+ },
+ "phone_drops": [
+  "portable_tank_bare"
+ ],
+ "damage": "the rail bitten through, a slat gone",
+ "memory_mb": 0.9
+}

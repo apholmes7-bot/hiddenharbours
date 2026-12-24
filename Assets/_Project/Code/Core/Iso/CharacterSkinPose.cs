@@ -205,18 +205,31 @@ namespace HiddenHarbours.Core
             FinishSkin(world, bindposes, skin);
         }
 
+        // Interpolate bone locals so a tool and the hand that holds it travel together.
+        static CharacterSkinDef.BoneKey Sample(in CharacterSkinDef.SkinClip clip, int frame, int b, int n, float fraction)
+        {
+            var key = clip.KeyOf(frame, b, n);
+            if (fraction > 0f && frame + 1 < clip.FrameCount)
+            {
+                var next = clip.KeyOf(frame + 1, b, n);
+                key.Position = Vector3.Lerp(key.Position, next.Position, fraction);
+                key.Rotation = Quaternion.Slerp(key.Rotation, next.Rotation, fraction);
+            }
+            return key;
+        }
+
         /// <summary>
         /// The first half of <see cref="ComposeSkinMatrices"/>: one frame's bone locals composed into
         /// figure-space matrices, <c>world[b] = parent &lt; 0 ? local : world[parent] * local</c>. What
         /// the look measures from (<see cref="LookAtFrame"/>) before it turns anything.
         /// </summary>
         public static void ComposeWorld(in CharacterSkinDef.SkinClip clip, int frame,
-                                        CharacterSkinDef.Bone[] bones, Matrix4x4[] world, float deckWeight = 1f)
+                                        CharacterSkinDef.Bone[] bones, Matrix4x4[] world, float deckWeight = 1f, float fraction = 0f)
         {
             int n = bones.Length;
             for (int b = 0; b < n; b++)
             {
-                CharacterSkinDef.BoneKey k = clip.KeyOf(frame, b, n);
+                CharacterSkinDef.BoneKey k = Sample(clip, frame, b, n, fraction);
                 if (deckWeight < 1f)
                 {
                     // Frame zero is level in every deck clip. Blend bone locals
@@ -252,13 +265,13 @@ namespace HiddenHarbours.Core
         /// </summary>
         public static void ApplyTurn(in CharacterSkinDef.SkinClip clip, int frame,
                                      CharacterSkinDef.Bone[] bones, Matrix4x4[] world,
-                                     int neck, Quaternion neckTurn, int head, Quaternion headTurn)
+                                     int neck, Quaternion neckTurn, int head, Quaternion headTurn, float fraction = 0f)
         {
             int n = bones.Length;
             if (neck < 0 || neck >= n) return;
             for (int b = neck; b < n; b++)
             {
-                CharacterSkinDef.BoneKey k = clip.KeyOf(frame, b, n);
+                CharacterSkinDef.BoneKey k = Sample(clip, frame, b, n, fraction);
                 Quaternion r = b == neck ? k.Rotation * neckTurn : b == head ? k.Rotation * headTurn : k.Rotation;
                 var local = Matrix4x4.TRS(k.Position, r, Vector3.one);
                 int p = bones[b].Parent;
@@ -361,7 +374,7 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Skin the bind mesh through <paramref name="skin"/> into the output arrays — two influences
+        /// Skin the bind mesh through <paramref name="skin"/> into the output arrays — up to three influences
         /// per vertex (<see cref="CharacterSkinDef.MaxBoneInfluences"/>), position and normal.
         ///
         /// <para>The normal is transformed by the same matrix and re-normalised rather than by the
@@ -385,6 +398,12 @@ namespace HiddenHarbours.Core
                     Matrix4x4 m1 = skin[w.boneIndex1];
                     pos += m1.MultiplyPoint3x4(srcVerts[v]) * w.weight1;
                     nrm += m1.MultiplyVector(srcNorms[v]) * w.weight1;
+                }
+                if (w.weight2 != 0f)
+                {
+                    Matrix4x4 m2 = skin[w.boneIndex2];
+                    pos += m2.MultiplyPoint3x4(srcVerts[v]) * w.weight2;
+                    nrm += m2.MultiplyVector(srcNorms[v]) * w.weight2;
                 }
                 outVerts[v] = pos;
                 outNorms[v] = nrm.sqrMagnitude > 1e-12f ? nrm.normalized : Vector3.up;
@@ -419,6 +438,13 @@ namespace HiddenHarbours.Core
                     x = (double)a.x * w.weight0 + (double)b.x * w.weight1;
                     y = (double)a.y * w.weight0 + (double)b.y * w.weight1;
                     z = (double)a.z * w.weight0 + (double)b.z * w.weight1;
+                    if (w.weight2 != 0f)
+                    {
+                        Vector3 third = skin[w.boneIndex2].MultiplyVector(bindNormals[i]);
+                        x += (double)third.x * w.weight2;
+                        y += (double)third.y * w.weight2;
+                        z += (double)third.z * w.weight2;
+                    }
                     double l = Math.Sqrt(x * x + y * y + z * z);
                     if (!(l > 0)) l = 1;
                     x /= l;
@@ -480,6 +506,7 @@ namespace HiddenHarbours.Core
                         BoneWeight w = weights[v];
                         Vector3 p = skin[w.boneIndex0].MultiplyPoint3x4(verts[v]) * w.weight0;
                         if (w.weight1 != 0f) p += skin[w.boneIndex1].MultiplyPoint3x4(verts[v]) * w.weight1;
+                        if (w.weight2 != 0f) p += skin[w.boneIndex2].MultiplyPoint3x4(verts[v]) * w.weight2;
                         extent = WidenExtent(extent, p, sinE, cosE);
                     }
                 }

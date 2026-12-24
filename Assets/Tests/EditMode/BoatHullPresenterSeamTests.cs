@@ -179,6 +179,7 @@ namespace HiddenHarbours.Tests.EditMode
             "visual.purse_seiner_iso",
             "visual.coast_guard_lifeboat_iso",
             "visual.scallop_dragger_iso",
+            "visual.mussel_boat_iso",
             "visual.deck_barge_iso",
             "visual.harbour_tug_iso",
 

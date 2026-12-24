@@ -16,6 +16,13 @@ function catalogText(cat) {
   const entry = (e) => ' {' + Object.keys(e).map(k => (k === 'cells' ? '\n  ' : '') + JSON.stringify(k) + ': ' + (k === 'cells' ? list(e[k]) + '\n ' : JSON.stringify(e[k]))).join(', ') + '}';
   return '{\n' + Object.keys(cat2).map(k => JSON.stringify(k) + ': ' + (k === 'species' || k === 'pieces' ? '[\n' + cat2[k].map(entry).join(',\n') + '\n]' : k === 'loose' ? entry(cat2[k]).trim() : JSON.stringify(cat2[k]))).join(',\n') + '\n}\n';
 }
+/* the owner's four rulings on the floating weed, word for word from the file this one replaces. The game's tests look for them */
+const RULED = {
+  "TornMat.dragTail": "was _confirm: a mat has no clear trailing end; the longest protruding scrap tip was baked — confirm, or rule that runtime picks the down-drift snag instead. RULED: KEEP THE BAKED TIP (owner, 2026-07-23) — the longest-scrap tip stands as dragTail; no runtime down-drift picking.",
+  "golden_rows": "was _confirm: brief reads sun-golden as the kelp signature set; the golden row is baked for all four species anyway (same structure, zero extra art) — rule which rows ship. RULED: ALL FOUR SPECIES SHIP THEIR GOLDEN ROWS (owner, 2026-07-23) — every species keeps the row; runtime may weight kelp toward golden.",
+  "snag_radius": "was _confirm: snag points are exact frond-tip px; no catch radius is defined anywhere in the kit contracts — 0.1 m proposed as the engine default, confirm. RULED: 0.1 m IS THE ENGINE DEFAULT (owner, 2026-07-23) — recorded as the ruled default catch radius; it becomes tunable data in the runtime drift feature.",
+  "stranded_set": "was _confirm: beach/stranded recolour deliberately excluded (existing Shore/Seaweed* rockweed tiers already dress the wrack line) — confirm. RULED: EXCLUSION CONFIRMED (owner, 2026-07-23) — the existing Shore/Seaweed* rockweed tiers own the wrack line; no stranded recolour set ships."
+};
 /* DriftWeed.json in the old kit's own form; what its reader takes is unchanged: sheet, cell sizes, sizeM, and the points */
 function driftWeed() {
   const NOTE = { Bladderwrack: 'Forking straps with air bladders thrown out round a knot, the longer ones trailing', SugarKelp: 'One or two torn ruffled ribbons with a pale middle and a stub of stalk', Eelgrass: 'A few loose blades, combed one way', TornMat: 'Knotted wrack, bladderwrack, a kelp scrap and eelgrass torn up together' }, LATIN = { TornMat: 'mixed' };
@@ -27,6 +34,7 @@ function driftWeed() {
   }
   const J = { kit: 'drift-weed', generated: 'shore plant rig 6', scale_px_per_m: R.PPU, y_foreshorten: Math.round(R.SE * 1000) / 1000, conventions: 'No outline, no dither, binary alpha, light from the upper left. Flat on the water, seen from the south at 40 degrees. The same straps, blades and tones as the growing plants of shorePlantRig6.js.', derivedFromRigSha256: rigSha256,
     frame: { px: 'cell-local, origin top-left, +x right, +y down-screen', m: 'metres on the water from the buoy: mx=(x-buoy.x)/32, my=(y-buoy.y)/(32*0.643) (+y toward the south)', pivot: 'buoy: the pixel to set on the water' }, ramp_rows: R.FLOAT_ROWS, ramp_row_note: 'The same drawing in three colours. Six tones a row, dark to light.', species };
+  J._ruled = RULED;
   return { text: JSON.stringify(J, null, 1) + '\n', sheets };
 }
 module.exports = { catalogText, driftWeed };

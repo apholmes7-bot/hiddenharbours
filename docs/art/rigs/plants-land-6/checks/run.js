@@ -1,5 +1,5 @@
 'use strict';
-/* The checks.   node checks/run.js [part ...]      parts: look groups sizes walk cover catalog same      (none = all, in separate processes)
+/* The checks.   node checks/run.js [part ...]      parts: look groups sizes walk cover planted catalog same      (none = all, in separate processes)
    Every check is also run on something broken, and must fail there: rig 5.1 where the fault was rig 5.1's, else a spoiled copy. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { fork } = require('child_process');
 const KIT = path.join(__dirname, '..'), OLD = path.join(KIT, '..', 'plants');
@@ -108,7 +108,12 @@ function same(share) {
   check('same seed, same plant: two bakes are byte for byte equal [' + (share[0] + 1) + ' of ' + share[1] + ']', bad, keys.length + ' sets'); if (process.send) process.send({ hashes });
   if (share[0] === 0) { const o = { stage: 'mature', season: 'summer', variant: 0 }, a = sha(R.view(R.frame('Lupin', o), 'unlit')), q = R.frame('Lupin', o).v.tone; for (let i = 0; i < q.length; i += 5) q[i]--; breaks('one leaf tone nudged', sha(R.view(R.frame('Lupin', o), 'unlit')) !== a ? ['Lupin differs between two bakes'] : []); R.clearCache(); }
 }
-const PARTS = { look, groups, sizes, walk, cover, catalog }, args = process.argv.slice(2).filter(a => !a.startsWith('--')), SPLIT = 4;
+/* the same pieces laid as the game lays them on St Peters, with its row step of 0.71 in the map */
+function planted() {
+  const M = require('./meadow.js'), judge = (c) => c < 0.75 ? ['covers only ' + (c * 100).toFixed(0) + ' %'] : [], now = M.cover('summer'), near = M.cover('summer', { y: 0.5 });
+  check('planted: the meadow as the game lays it covers three quarters of the ground', judge(now), (now * 100).toFixed(1) + ' %; with a row step of 0.50 it would be ' + (near * 100).toFixed(1) + ' %'); breaks('rows half as far apart again', judge(M.cover('summer', { y: 1.06 })));
+}
+const PARTS = { look, groups, sizes, walk, cover, planted, catalog }, args = process.argv.slice(2).filter(a => !a.startsWith('--')), SPLIT = 4;
 if (args.length) { for (const a of args) { const m = /^same(?::(\d+))?$/.exec(a); m ? same(m[1] == null ? [0, 1] : [+m[1], SPLIT]) : PARTS[a](); } console.log(results.filter(x => x).length + ' of ' + results.length + ' as they should be'); process.exitCode = results.every(x => x) ? 0 : 1; }
 else {
   const jobs = [...Object.keys(PARTS), ...Array.from({ length: SPLIT }, (_, i) => 'same:' + i)], all = {}; let left = jobs.length, bad = 0;
