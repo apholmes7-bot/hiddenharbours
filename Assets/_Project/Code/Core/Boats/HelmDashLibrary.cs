@@ -23,6 +23,17 @@ namespace HiddenHarbours.Core
 
         private static Dictionary<string, string> s_index;
 
+        // Dashes lent by a test: found before the index, and never unloaded.
+        private static Dictionary<string, HelmDashDef> s_lent;
+
+        /// <summary>Test seam: hand <paramref name="hullId"/> a dash made in code (<see cref="ResetIndex"/>
+        /// takes every one back). It is the lender's to destroy.</summary>
+        public static void Lend(string hullId, HelmDashDef dash)
+        {
+            if (s_lent == null) s_lent = new Dictionary<string, HelmDashDef>(StringComparer.Ordinal);
+            s_lent[hullId] = dash;
+        }
+
         /// <summary>The asset name the index gives <paramref name="hullId"/>, or null.</summary>
         public static string NameFor(string hullId)
         {
@@ -38,6 +49,7 @@ namespace HiddenHarbours.Core
         /// <summary>Load <paramref name="hullId"/>'s own dash, or null when she has none.</summary>
         public static HelmDashDef Load(string hullId)
         {
+            if (s_lent != null && hullId != null && s_lent.TryGetValue(hullId, out HelmDashDef lent)) return lent;
             string name = NameFor(hullId);
             if (name == null) return null;
             var dash = Resources.Load<HelmDashDef>(ResourcesFolder + "/" + name);
@@ -45,14 +57,23 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Free a dash <see cref="Load"/> returned, and the pictures only a dash uses: her stern and her
-        /// tiller. The pieces she shares with the strips (the gear lamps) stay.
+        /// Free a dash <see cref="Load"/> returned, and the pictures only a dash uses: her stern, her
+        /// panel and her tiller. The pieces she shares with the strips (the gear lamps, the gauges) stay.
         /// Reads nothing after: the next <see cref="Load"/> comes fresh from disk.
         /// </summary>
         public static void Unload(HelmDashDef dash)
         {
-            if (dash == null) return;
+            if (dash == null || (s_lent != null && s_lent.ContainsValue(dash))) return;
             Free(dash.Stern.Sheet);
+            Free(dash.Tile.Sheet);
+            Free(dash.Caps.Sheet);
+            Free(dash.PlateSheet);
+            for (int i = 0; dash.Strips != null && i < dash.Strips.Length; i++)
+            {
+                Free(dash.Strips[i].Panel.Sheet);
+                Free(dash.Strips[i].Sill.Sheet);
+                Free(dash.Strips[i].Trim.Sheet);
+            }
             FreePiece(dash.Tiller);
             FreePiece(dash.FuelTank);
             Free(dash);
@@ -91,6 +112,10 @@ namespace HiddenHarbours.Core
 
         /// <summary>Forget the index (domain reload off, or a test).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void ResetIndex() => s_index = null;
+        public static void ResetIndex()
+        {
+            s_index = null;
+            s_lent = null;
+        }
     }
 }

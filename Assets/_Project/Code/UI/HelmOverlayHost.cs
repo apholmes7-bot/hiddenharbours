@@ -14,8 +14,8 @@ namespace HiddenHarbours.UI
     /// centre: the outboard TILLER, or the lone binnacle LEVER.
     ///
     /// <para><b>Her own dash.</b> A hull the index names (<see cref="HelmDashLibrary"/>) draws her own
-    /// tiller card (<see cref="HelmTillerCard"/>). One dash is loaded, when her helm is taken, and let go
-    /// when she is left; the strip's pixel copies go with it.</para>
+    /// tiller card (<see cref="HelmTillerCard"/>) or her own strip (<see cref="HelmOwnStrip"/>). One dash
+    /// is loaded, when her helm is taken, and let go when she is left; the strip's pixel copies go with it.</para>
     ///
     /// <para><b>No focus.</b> The click-to-focus state (owner addition 2026-08-03) retired with the
     /// dash card: the band's wheel, lever and anchor switch are live at the band's own scale, and a
@@ -100,6 +100,8 @@ namespace HiddenHarbours.UI
 
         // Her own dash: the hull it was looked up for (null = no boat), what was found, and its card.
         private HelmTillerCard _tillerCard;
+        private HelmOwnStrip _ownStrip;
+        private bool _appliedOwn;
         private string _dashHull;
         private HelmDashDef _dash;
 
@@ -118,6 +120,9 @@ namespace HiddenHarbours.UI
 
         /// <summary>The hull's own tiller card (test seam: the lean, the lit steps and the lamps).</summary>
         public HelmTillerCard TillerCard => _tillerCard;
+
+        /// <summary>What stands behind the pieces of the hull's own strip (test seam).</summary>
+        public HelmOwnStrip OwnStrip => _ownStrip;
 
         /// <summary>The band's painter and controls (test seam: pieces, wheel angle, steer session).</summary>
         public HelmBandController BandController => _bandCtl;
@@ -208,6 +213,7 @@ namespace HiddenHarbours.UI
             bandRect.anchoredPosition = Vector2.zero;
             bandRect.sizeDelta = Vector2.zero;
             _panel = NewBandImage("Panel", out _panelRect);
+            _ownStrip = new HelmOwnStrip(_bandGo.transform);
             for (int i = 0; i < _pieceImages.Length; i++)
             {
                 _pieceImages[i] = NewBandImage("Piece" + i, out _pieceRects[i]);
@@ -263,6 +269,7 @@ namespace HiddenHarbours.UI
             _dashHull = hullId;
             _dash = HelmDashLibrary.Load(hullId);
             _tillerCard.Bind(_dash);
+            _ownStrip.Bind(_dash, hullId);
         }
 
         // Stepping back onto her deck keeps her dash; going ashore, or behind a road wheel, lets it go.
@@ -278,6 +285,7 @@ namespace HiddenHarbours.UI
             if (_dashHull == null) return;
             _dashHull = null;
             _tillerCard.Unbind();
+            _ownStrip.Unbind();
             HelmDashLibrary.Unload(_dash);
             _dash = null;
             HelmPieceBlit.ResetCache();
@@ -317,6 +325,9 @@ namespace HiddenHarbours.UI
             // A lever hull with a console draws the BAND (every rig the fleet has); a hull only falls
             // back to the lone lever card if it has no console at all.
             HelmFit fit = helm.Fit;
+            // Her own places, where her dash lists them and the strip can draw them; else her helm's.
+            bool own = HelmBandGeometry.CanDraw(fit.Rig, _ownStrip.Layout);
+            if (own) fit = fit.WithBandLayout(_ownStrip.Layout);
             bool band = style == HelmControlStyle.Lever
                         && (HelmBandGeometry.CanDraw(fit.Rig, fit.BandLayout) || HelmBandGeometry.HasBand(fit.Rig));
             if (band != _bandShown)
@@ -350,7 +361,9 @@ namespace HiddenHarbours.UI
                 if (_bandCtl.ReadsWind) glance = WithWind(in glance, seat);
                 if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
-                ApplyBand(sw, sh);
+                ApplyBand(sw, sh, own);
+                if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown);
+                else _ownStrip.Show(false);
 
                 _bandUp = true;
                 PublishFootprint(FootprintOf(HelmCardKind.Band, default, sh));
@@ -456,16 +469,19 @@ namespace HiddenHarbours.UI
 
         // Hand the band's pieces to their images: rects only when the screen or the rig moved,
         // textures only when something was uploaded, tints only when the panel lights switched.
-        private void ApplyBand(int sw, int sh)
+        private void ApplyBand(int sw, int sh, bool own)
         {
             int count = _bandCtl.PieceCount;
-            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig || _bandCtl.Band != _appliedBand;
+            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig || _bandCtl.Band != _appliedBand
+                         || own != _appliedOwn;
             if (moved)
             {
                 Place(_panelRect, HelmBandLayout.BandRect(sw, sh));
+                _panel.enabled = !own;         // her own panel, and the sea over an open boat's rail
                 for (int i = 0; i < _pieceImages.Length; i++)
                 {
-                    bool on = i < count;
+                    // Her end caps are cut from her own sheet, behind the pieces.
+                    bool on = i < count && !(own && _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap);
                     GameObject go = _pieceImages[i].gameObject;
                     if (go.activeSelf != on) go.SetActive(on);
                     if (!on) continue;
@@ -478,6 +494,7 @@ namespace HiddenHarbours.UI
                 _appliedH = sh;
                 _appliedRig = _bandCtl.Rig;
                 _appliedBand = _bandCtl.Band;
+                _appliedOwn = own;
                 _appliedUploads = -1;
                 _appliedNight = -1;
             }

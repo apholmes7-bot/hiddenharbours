@@ -160,6 +160,10 @@ namespace HiddenHarbours.Core
                  "Read only when the band carries such a piece.")]
         public HelmBandDialSpec Dials = HelmBandDialSpec.Default;
 
+        /// <summary>Leave an empty mount clear, because what stands behind the strip shows its blank plate.
+        /// Set only on a layout made in memory from a hull's own dash; never authored.</summary>
+        [NonSerialized] public bool ClearEmptyMounts;
+
         /// <summary>Does this layout name <paramref name="rig"/> as one it is the default band for?</summary>
         public bool IsDefaultFor(ConsoleRigKind rig)
         {

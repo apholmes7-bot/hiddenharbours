@@ -596,6 +596,88 @@ namespace HiddenHarbours.Tests.PlayMode
             _boat.transform.position = home;
         }
 
+        // ---- P10: a hull's own strip ----------------------------------------------------------------
+
+        /// <summary>
+        /// P10: the own strip's drawing, on a dash made in code from the art's sheets (the console skiff's
+        /// panel, tiles, caps and plates, with the shared gauges on them): at four screen widths by day, and
+        /// by night at 1080p, with nothing bought and then with a sounder and a compass. The dash is a
+        /// stand-in for the plate; the game does not carry it.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P10_AHullsOwnStrip_AtEveryWidth_TheSeaOverHerRail()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            yield return Stage();
+            BoatHullDef hull = LoadHull("ConsoleSkiff");
+            HelmDashDef dash = SheetDash("05_console_skiff", hull.Id);
+            HelmDashLibrary.Lend(hull.Id, dash);
+            try
+            {
+                yield return Board(hull);
+                Steam(40f, 3f);
+                foreach (Vector2Int s in new[] { P720, P1080, P1440, P4K })
+                {
+                    yield return SetScreen(s);
+                    yield return Settle(SettleSeconds);
+                    Assert.IsNotNull(_host.OwnStrip.Strip, "her own strip is drawn");
+                    yield return Shoot("P10", $"own_{s.x}x{s.y}_day", BandRect(), "her own strip, nothing bought");
+                }
+                yield return SetScreen(P1080);
+                foreach (string id in FullKit(hull)) InstrumentLocker.Add(_save.Current, hull.Id, id);
+                yield return DayAndNight("P10", "own_full", P1080, "her own strip, everything her helm can carry");
+            }
+            finally
+            {
+                HelmDashLibrary.ResetIndex();
+            }
+        }
+
+        /// <summary>A strip dash from one record's sheets, read off the art folder: nothing is imported.</summary>
+        private HelmDashDef SheetDash(string file, string hullId)
+        {
+            var dash = ScriptableObject.CreateInstance<HelmDashDef>();
+            _spawned.Add(dash);
+            dash.Id = "helm_dash.plate";
+            dash.HullIds = new[] { hullId };
+            dash.Tile = Sheet(file + "_tile", 64);
+            dash.Caps = Sheet(file + "_caps", 16);
+            dash.PlateSheet = Sheet(file + "_plates", 112).Sheet;
+            dash.Plates = new[]
+            {
+                new HelmDashPlate { Width = 88, BlankX = 64, SeatX = 448 }, new HelmDashPlate { Width = 112, BlankX = 152, SeatX = 536 },
+                new HelmDashPlate { Width = 120, BlankX = 264, SeatX = 648 },
+            };
+            HelmBandLayoutDef shared = HelmBandLayoutDef.ShippedFor(ConsoleRigKind.Console);
+            dash.Wheel = shared.WheelArt;
+            dash.Strips = new[]
+            {
+                new HelmDashStrip
+                {
+                    Panel = Sheet(file + "_panel", 1280),
+                    LeftOfWheel = shared.LeftOfWheel.Select(s => Slot(s, shared.SwitchBank)).ToArray(),
+                    RightOfWheel = shared.RightOfWheel.Select(s => Slot(s, null)).ToArray(),
+                },
+            };
+            return dash;
+        }
+
+        private static HelmDashSlot Slot(HelmBandSlot s, string[] bank) => new HelmDashSlot
+        {
+            Kind = s.Kind, Width = s.Width, Plate = s.Kind == HelmBandPieceKind.Cap ? 0 : s.Width,
+            Piece = s.Kind == HelmBandPieceKind.Drive ? null : s.Art,
+            Gear = s.Kind == HelmBandPieceKind.Drive ? s.Art : null,
+            Switches = s.Kind == HelmBandPieceKind.Switches ? bank : null,
+        };
+
+        private HelmDashPicture Sheet(string file, int cellW)
+        {
+            var t = new Texture2D(2, 2, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            _spawned.Add(t);
+            Assert.IsTrue(t.LoadImage(File.ReadAllBytes("docs/art/rigs/ui/helm-dashes-1/sheets/dashes/" + file + ".png")), file);
+            return new HelmDashPicture { Sheet = t, Cell = new Vector2Int(cellW, HelmBandGeometry.H) };
+        }
+
         // ---- P5: the raised cards (Q1, answer B) ----------------------------------------------------
 
         [UnityTest]

@@ -25,7 +25,8 @@ namespace HiddenHarbours.Core
     /// <summary>
     /// <b>One hull's own dash, as data</b> (rule 2): what stands at the bottom of the screen while she is
     /// steered. An outboard boat's is a CARD: her tiller, drawn at each lean about its clamp, with the gear
-    /// lamps beside it and her stern behind it.
+    /// lamps beside it and her stern behind it. A boat with a wheel has a STRIP: her panel across the whole
+    /// width, with her own places either side of the wheel (<see cref="HelmDashStrip"/>).
     ///
     /// <para>One hull, one dash. The shipped ones live in <c>Data/Resources/Boats/HelmDashes</c> and are
     /// found by hull id through <see cref="HelmDashLibrary"/>, one at a time: a dash's pictures are large,
@@ -77,6 +78,57 @@ namespace HiddenHarbours.Core
 
         [Tooltip("Where the fuel tank's top-left sits in the card, px, y down.")]
         public Vector2Int FuelTankAt;
+
+        [Header("Strip (boats with a wheel)")]
+        [Tooltip("The strip, one version per group of sister hulls.")]
+        public HelmDashStrip[] Strips = Array.Empty<HelmDashStrip>();
+
+        [Tooltip("Her wheel (empty = the shared wheel).")]
+        public HelmPieceDef Wheel;
+
+        [Tooltip("Her panel past its own width: two cells across, the left one repeats to port of the panel " +
+                 "and the right one to starboard. Cell = one of them.")]
+        public HelmDashPicture Tile;
+
+        [Tooltip("Her end caps, at the screen's edges: two cells across, port then starboard. Cell = one of them.")]
+        public HelmDashPicture Caps;
+
+        [Tooltip("Her plate sheet: one row per state, a strip's height each.")]
+        public Texture2D PlateSheet;
+
+        [Tooltip("Where each width of her plates lies in the plate sheet.")]
+        public HelmDashPlate[] Plates = Array.Empty<HelmDashPlate>();
+
+        /// <summary>The strip <paramref name="hullId"/> draws: the version that names her, else the one that
+        /// names nobody; null when the dash has none for her, or that one has no panel.</summary>
+        public HelmDashStrip StripFor(string hullId)
+        {
+            if (Strips == null) return null;
+            HelmDashStrip any = null;
+            for (int i = 0; i < Strips.Length; i++)
+            {
+                HelmDashStrip s = Strips[i];
+                if (s == null) continue;
+                if (s.Names(hullId)) return s.Panel.IsSet ? s : null;
+                if (any == null && (s.HullIds == null || s.HullIds.Length == 0)) any = s;
+            }
+            return any != null && any.Panel.IsSet ? any : null;
+        }
+
+        /// <summary>Where the plate of <paramref name="width"/> px starts in the plate sheet; false when she
+        /// has none that wide.</summary>
+        public bool TryPlate(int width, bool blank, out int x)
+        {
+            x = 0;
+            if (PlateSheet == null || Plates == null || width < 1) return false;
+            for (int i = 0; i < Plates.Length; i++)
+            {
+                if (Plates[i].Width != width) continue;
+                x = blank ? Plates[i].BlankX : Plates[i].SeatX;
+                return true;
+            }
+            return false;
+        }
 
         /// <summary>Does <paramref name="hullId"/> wear this dash?</summary>
         public bool Serves(string hullId)
