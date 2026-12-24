@@ -41,6 +41,8 @@ namespace HiddenHarbours.Tests.PlayMode
             public void BeginNewGame() { Current = SaveMigration.NewGame(); LoadedExistingSave = false; }
         }
 
+        private static bool HasGraphics => SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+
         private Camera _camera;
         private RenderTexture _screen;
 
@@ -91,9 +93,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 _camera.depth = 100f;
                 _camera.transform.position = new Vector3(0f, 5000f, -10f);
             }
+            // Without a graphics device the target keeps its size but cannot be made, and Unity logs that.
+            // Where things stand does not depend on it, so the measuring goes on.
+            if (!HasGraphics) LogAssert.ignoreFailingMessages = true;
             var old = _screen;
             _screen = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
-            _screen.Create();
+            if (HasGraphics) _screen.Create();
             _camera.targetTexture = _screen;
             if (old != null) { old.Release(); Object.Destroy(old); }
             foreach (string name in new[] { "TitlePicture_Canvas", "TitleScreen_Canvas" })
@@ -331,6 +336,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             string folder = System.Environment.GetEnvironmentVariable(PlateFolder);
             if (string.IsNullOrEmpty(folder)) Assert.Ignore("Set " + PlateFolder + " to a folder.");
+            if (!HasGraphics) Assert.Ignore("Pictures need a graphics device.");
             if (SaveStore.DefaultPath == SaveStore.ActivePath) Assert.Ignore("Requires an isolated HH_TEST_RUN_SAVE.");
             Directory.CreateDirectory(folder);
             LogAssert.ignoreFailingMessages = true;
