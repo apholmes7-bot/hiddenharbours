@@ -176,6 +176,16 @@ namespace HiddenHarbours.Boats
             return false;
         }
 
+        /// <summary>A saved boat is laid clear of the drawn wall where she lay along it: a hand's breadth off the
+        /// planks, never the length of the berth away to its mark.</summary>
+        public void LayOffTheWall(Transform boat, BoatHullDef hull, string region)
+        {
+            var slot = hull != null ? At(region, boat.position) : null;
+            if (slot == null || !slot.HasDrawnWall || !slot.Fits(hull)) return;
+            boat.position += (Vector3)slot.FenderOffset(HullFootprint.FromBowDirection(boat.position, boat.up,
+                hull.LengthMeters, HullPresence.HalfBeamOf(hull)));
+        }
+
         public bool FitAtMark(Transform boat, BoatHullDef hull, bool canDecline, string region)
         {
             var slot = At(region, boat.position);

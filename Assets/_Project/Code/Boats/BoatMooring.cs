@@ -310,7 +310,7 @@ namespace HiddenHarbours.Boats
                     Vector2 offset = slot.FenderOffset(outline);
                     if (offset.sqrMagnitude > 0f && _boat.Berths.IntersectsDeck(_boat.BerthRegionId, outline))
                     {
-                        _rb.position += offset;
+                        _rb.position += Glide(offset);
                         var normal = offset.normalized;
                         _rb.linearVelocity -= normal * Mathf.Min(0f, Vector2.Dot(normal, _rb.linearVelocity));
                     }
@@ -318,6 +318,19 @@ namespace HiddenHarbours.Boats
             }
             _lastHullPosition = _rb.position;
             _hasHullPosition = true;
+        }
+
+        private float _glidAt = float.NegativeInfinity;
+
+        /// <summary>This physics step's share of the way off the wall: she eases there, she does not jump. The
+        /// guard runs more than once a step, and only the first moves her.</summary>
+        private Vector2 Glide(Vector2 offset)
+        {
+            float speed = Settings.BerthGlideMetresPerSecond;
+            if (speed <= 0f) return offset;
+            if (Time.fixedTime == _glidAt) return Vector2.zero;
+            _glidAt = Time.fixedTime;
+            return Vector2.ClampMagnitude(offset, speed * Time.fixedDeltaTime);
         }
 
         private static void RemoveOutwardVelocity(Rigidbody2D body, Vector2 centre)

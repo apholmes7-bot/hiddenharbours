@@ -138,6 +138,96 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsEmpty(failures, string.Join("\n", failures));
         }
 
+        /// <summary>The fastest a boat tied up by hand may be seen to ease off the wall, metres a second.</summary>
+        private const float GlideAtMost = 1.5f;
+        /// <summary>What the swell and a taut line may add to one look at her, metres.</summary>
+        private const float OneLookMetres = 0.03f;
+
+        private float _worstJump;
+        private Vector2 _wasAt;
+        private float _wasTime;
+
+        /// <summary>Watch where she lies, picture by picture, for some seconds; the furthest she moves past a glide.</summary>
+        private IEnumerator WatchHer(float seconds)
+        {
+            float until = Time.time + seconds;
+            while (Time.time < until)
+            {
+                yield return null;
+                float moved = Vector2.Distance(_dory.transform.position, _wasAt);
+                _worstJump = Mathf.Max(_worstJump, moved - GlideAtMost * (Time.fixedTime - _wasTime) - OneLookMetres);
+                _wasAt = _dory.transform.position;
+                _wasTime = Time.fixedTime;
+            }
+        }
+
+        /// <summary>He rows her in himself and lays her where a hull touches the fenders by plan: drawn over the
+        /// planks. Tied up she eases to the wall's drawn foot; a save and a load leave her there.</summary>
+        [UnityTest, Timeout(2_400_000)]
+        public IEnumerator BroughtInByHandAtTheCreek_SheEasesToTheWall_AndASaveAndLoadLeavesHerThere()
+        {
+            yield return Begin();
+            var failures = new List<string>();
+            yield return BoardAtThePier();
+            yield return TakeTheOars();
+            DeepWaterBuoy(out Vector2 mark);
+            foreach (string hull in CreekHulls)
+            {
+                PutHer(mark - Vector2.up * LineSpacingMetres);
+                yield return Wear(hull);
+                yield return TravelTo(NineMileCreekId, NineMileCreek);
+                yield return Hold(0f);
+                float beam = _dory.GetComponent<IHullPresence>().Footprint.HalfBeam;
+                var byHand = new Vector2(NineMileCreekGroundPlan.BerthX - 1f, NineMileCreekGroundPlan.FenderLineY - beam);
+                PutHer(byHand);
+                yield return Frames(5);
+                yield return Press(ControlMode.OnDeck);
+                Vector2 before = _dory.transform.position;
+                float over = OffTheWall(out _);
+                if (!LooksAshore()) { failures.Add($"{hull}: no way ashore from where he laid her"); continue; }
+                _worstJump = 0f;
+                _wasAt = before;
+                _wasTime = Time.fixedTime;
+                _switcher.BeginInteract();
+                for (int i = 0; i < 20 && _switcher.Mode != ControlMode.OnFoot; i++) yield return WatchHer(0.5f);
+                _switcher.ConfigureDeckFacing(null);
+                yield return WatchHer(3f);
+                float off = OffTheWall(out _);
+                Say($"by hand, {hull}: laid at {Fmt(byHand)}, {over:0.00} m off the wall's drawn foot; ashore {_switcher.Mode == ControlMode.OnFoot}, " +
+                    $"she lies {off:0.00} m off at {Fmt(_dory.transform.position)}, worst jump {_worstJump:0.00} m");
+                if (_switcher.Mode != ControlMode.OnFoot) failures.Add($"{hull}: he does not get ashore");
+                if (_worstJump > 0f) failures.Add($"{hull}: tied up by hand she jumps {_worstJump:0.00} m past a glide");
+                if (float.IsNaN(off) || off < -SameHeightMetres || off > 1f) failures.Add($"{hull}: tied up she lies {off:0.00} m off the wall");
+                yield return Shoot($"by-hand-{hull}");
+                if (!_switcher.ToggleMooring()) failures.Add($"{hull}: he cannot let go her line");
+                yield return WatchHer(1f);
+
+                var travel = Object.FindFirstObjectByType<RegionTravelCoordinator>();
+                Vector2 saved = _dory.transform.position;
+                travel.RestoreBoat(((IWorldWhereabouts)travel).Boat);
+                yield return Frames(5);
+                float moved = Vector2.Distance(saved, _dory.transform.position);
+                if (moved > SameHeightMetres) failures.Add($"{hull}: a save and a load move her {moved:0.00} m");
+                // Saved the moment he tied her: still over the planks. She is laid off, not taken along the wall.
+                travel.RestoreBoat(new Whereabouts(NineMileCreekId, byHand, -90f));
+                yield return Frames(5);
+                off = OffTheWall(out _);
+                float along = Mathf.Abs(_dory.transform.position.x - byHand.x);
+                Say($"by hand, {hull}: save and load moved her {moved:0.00} m; saved over the planks she is {off:0.00} m off, {along:0.00} m along");
+                if (float.IsNaN(off) || off < -SameHeightMetres || off > 0.25f || along > 0.1f)
+                    failures.Add($"{hull}: saved as he tied her she is laid {off:0.00} m off the wall and {along:0.00} m along it");
+
+                yield return Press(ControlMode.OnDeck);
+                if (_switcher.Mode != ControlMode.OnDeck) Assert.Fail($"{hull}: he is not back aboard");
+                _player.GetComponent<HiddenHarbours.Player.DeckWalkController>()
+                    .SnapTo((Vector2)(_switcher.HelmWorldPosition - _dory.transform.position));
+                yield return Frames(5);
+                if (_switcher.TakesTheHelmOnThisPress()) yield return Press(ControlMode.Aboard);
+                yield return TravelTo(StPetersId, StPeters);
+            }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
         private static void SeekToHour(int day, float hour) =>
             GameServices.Clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
 
