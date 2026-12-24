@@ -57,6 +57,11 @@ namespace HiddenHarbours.App.Editor
         /// the lawn in front of it does not get.</summary>
         public const float BackSetMarginMetres = 0.6f;
 
+        /// <summary>The gap in Aunt Ginny's rail where the plot path comes through (m): a cart's width, no
+        /// leaf. Her rail runs up the screen, so at the kit's own 1.8 m the near post and its shadow lay
+        /// over the path it had been opened for and the fence read as shut.</summary>
+        public const float GinnyGapMetres = 3.0f;
+
         /// <summary>
         /// The table.
         ///
@@ -184,7 +189,7 @@ namespace HiddenHarbours.App.Editor
                 float fraction = Vector2.Dot(normal, path[i-1] - a) / Vector2.Dot(normal, b - a);
                 var gate = Vector2.Lerp(a, b, fraction);
                 return new Yard(yard.Name, yard.Owner, yard.OwnerRadiusMetres, yard.Polygon, yard.Fence,
-                    new[] { gate }, yard.Reason, yard.Mown);
+                    new[] { gate }, yard.Reason, yard.Mown, GinnyGapMetres);
             }
             throw new System.InvalidOperationException("The plot path must cross Ginny's front rail.");
         }

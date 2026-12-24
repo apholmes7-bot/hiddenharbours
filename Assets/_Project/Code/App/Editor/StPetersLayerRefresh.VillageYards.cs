@@ -15,8 +15,14 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class StPetersLayerRefresh
     {
-        // The narrow refresh leaves all non-yard roots and the Hall Square paint alone.
-        public static void ApplyYardBoundaries()
+        /// <summary>The dry run of <see cref="ApplyYardBoundaries"/>, for <c>-executeMethod</c>: it logs what
+        /// the step would write and leaves the scene alone.</summary>
+        public static void PreviewYardBoundaries() => YardBoundariesStep(false);
+
+        /// <summary>Restand every yard fence and its walls, and nothing else in the scene.</summary>
+        public static void ApplyYardBoundaries() => YardBoundariesStep(true);
+
+        static void YardBoundariesStep(bool write)
         {
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (SceneManager.GetSceneAt(i).path == ScenePath) throw new Refusal("Close St Peters first");
@@ -30,8 +36,9 @@ namespace HiddenHarbours.App.Editor
             if (RefreshYards(SceneYaml.Parse(next)).Render() != next)
                 throw new Refusal("Yard boundaries changed on the second run");
             if (File.ReadAllText(ScenePath) != before) throw new Refusal("St Peters changed during the patch");
-            if (next != before) File.WriteAllText(ScenePath, next, new UTF8Encoding(false));
-            Debug.Log("Yard boundaries changed=" + (next != before));
+            if (write && next != before) File.WriteAllText(ScenePath, next, new UTF8Encoding(false));
+            Debug.Log($"Yard boundaries {(write ? "applied" : "dry run")}: changed={next != before}, " +
+                      $"{Encoding.UTF8.GetByteCount(before)} to {Encoding.UTF8.GetByteCount(next)} bytes");
         }
 
         static SceneYaml RefreshYards(SceneYaml scene)
@@ -152,7 +159,7 @@ namespace HiddenHarbours.App.Editor
                         var hinge = new Vector2(-inward.y, inward.x);
                         var kit = YardKit.Load();
                         float bearing = Mathf.Repeat(planned.OutwardBearing + 90f,360f);
-                        var leafCentre = planned.Position + hinge * (YardPlan.GateWidthMetres / 2)
+                        var leafCentre = planned.Position + hinge * (row.Yard.GateWidthMetres / 2)
                             + new Vector2(inward.x,inward.y * IsoGround.GroundDepthScale) * (kit.Find(planned.Key).footprintWidthMetres / 2);
                         piece = new YardDressing.PlannedPiece(planned.Key,planned.Role,leafCentre,
                             YardCatalog.FacingFor(kit,bearing),bearing);
