@@ -98,6 +98,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(624, steps);
         }
 
+        [TestCase(true, LandPhase.Walk)]
+        [TestCase(false, LandPhase.Alert)]
+        public void OwnerCanChooseHowLongToToleratePathTraffic(bool leave, LandPhase expected)
+        {
+            var k = Read<LandHabits>("red_fox_habits").react;
+            var visitor = new LandVisitor { Distance = 8, ClosingSpeed = 3, OnPath = true };
+            var s = k.React(default, visitor, 1, .1, leave);
+            Assert.AreEqual(LandPhase.Alert, s.Phase);
+            s = k.React(s, visitor, 1, k.alertSeconds, leave);
+            Assert.AreEqual(expected, s.Phase);
+            visitor.ClosingSpeed = 5.5;
+            Assert.AreEqual(LandPhase.Flee, k.React(s, visitor, 1, .1, leave).Phase);
+            visitor.Distance = 4;
+            visitor.ClosingSpeed = 0;
+            Assert.AreEqual(LandPhase.Walk, k.React(s, visitor, 1, .1, leave).Phase);
+        }
+
         [Test]
         public void WindAndArrivalChangeTheEscape()
         {
