@@ -64,6 +64,8 @@ namespace HiddenHarbours.Core
         [Min(0f)] public float GoSeconds = 0.35f;
         [Tooltip("On: the whole view goes soft while he aims. Off: only what is inside the brackets.")]
         public bool WholeView;
+        [Tooltip("The view while he aims is soft from this quality level up (Project Settings > Quality, 0 = the lowest). The kept picture is soft at every level.")]
+        [Min(0)] public int ViewFromQualityLevel = 2;
 
         /// <summary>Is there anything to do at all?</summary>
         public bool IsOn => Look != PhotoSoftLook.Off;

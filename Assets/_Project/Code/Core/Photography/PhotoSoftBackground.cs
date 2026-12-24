@@ -77,21 +77,40 @@ namespace HiddenHarbours.Core
 
         static float Light(Vector3 c) => c.x * 0.299f + c.y * 0.587f + c.z * 0.114f;
 
-        /// <summary>The colour at the nearest step of light, so a soft ground lies in flat patches. Its tint is kept
-        /// to whole steps of the kept picture's own colours (PhotoThumbnail): otherwise an even sea would come out
-        /// of the album in patches of brown and green.</summary>
+        /// <summary>The colour at the nearest step of light, so a soft ground lies in flat patches, as the nearest
+        /// one the kept picture can hold (PhotoThumbnail). Its tint counts more than its light: cut off channel by
+        /// channel, dark rock would come out of the album green and an even sea in patches.</summary>
         static Vector3 Stepped(Vector3 c, int steps)
         {
             float light = Light(c) / 255f;
             if (steps < 1 || light < 0.004f) return c;
-            float flat = Mathf.Min(steps - 0.5f, Mathf.Floor(light * steps) + 0.5f) / steps * 256f;
-            light *= 255f;
-            return new Vector3(flat + Tint(c.x - light, 8f), flat + Tint(c.y - light, 4f), flat + Tint(c.z - light, 8f));
+            float flat = Mathf.Min(steps - 0.5f, Mathf.Floor(light * steps) + 0.5f) / steps * 255f;
+            return Keepable(c * (flat / (light * 255f)));
         }
 
-        // Red and blue are kept to eight, green to four of 256.
-        static float Tint(float off, float step) => Mathf.Round(off / step) * step;
+        const float TintCounts = 9f;
 
+        /// <summary>The colour of the kept picture nearest to <paramref name="c"/>.</summary>
+        static Vector3 Keepable(Vector3 c)
+        {
+            float light = Light(c);
+            int r0 = Mathf.RoundToInt(c.x * 31f / 255f), g0 = Mathf.RoundToInt(c.y * 63f / 255f), b0 = Mathf.RoundToInt(c.z * 31f / 255f);
+            Vector3 best = c;
+            float least = float.MaxValue;
+            for (int r = Math.Max(0, r0 - 1); r <= Math.Min(31, r0 + 1); r++)
+                for (int g = Math.Max(0, g0 - 1); g <= Math.Min(63, g0 + 1); g++)
+                    for (int b = Math.Max(0, b0 - 1); b <= Math.Min(31, b0 + 1); b++)
+                    {
+                        var at = new Vector3((r << 3) | (r >> 2), (g << 2) | (g >> 4), (b << 3) | (b >> 2));
+                        float off = Light(at) - light;
+                        float x = at.x - c.x - off, y = at.y - c.y - off, z = at.z - c.z - off;
+                        float far = off * off + TintCounts * (x * x + y * y + z * z);
+                        if (far >= least) continue;
+                        least = far;
+                        best = at;
+                    }
+            return best;
+        }
         /// <summary>A smooth mean of the ground round each pixel, as shares of a whole pixel.</summary>
         static Vector4[] Blur(Vector4[] from, int w, int h, float spread)
         {

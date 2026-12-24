@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PhotoSoftBackground
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.PhotoSoftBackgroundDef
   Id: photo_soft_background.box_camera
-  Look: 0
+  Look: 2
   BlurMetres: 0.12
   LightSteps: 32
   SoftAtTheAnimal: 0.25
@@ -32,3 +32,4 @@ MonoBehaviour:
   ComeSeconds: 0.35
   GoSeconds: 0.35
   WholeView: 0
+  ViewFromQualityLevel: 2

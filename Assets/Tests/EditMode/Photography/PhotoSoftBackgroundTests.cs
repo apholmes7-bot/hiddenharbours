@@ -136,11 +136,11 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheShippedOneIsOff_UntilALookIsChosen()
+        public void TheShippedLookIsSoftAndCalm()
         {
             var shipped = PhotoSoftBackgroundDef.Load();
             Assert.IsNotNull(shipped);
-            Assert.IsFalse(shipped.IsOn);
+            Assert.AreEqual(PhotoSoftLook.SoftAndCalm, shipped.Look);
         }
 
         static WildlifeSighting At(float x, int key = 1, WildlifePose pose = WildlifePose.Resting)
@@ -213,7 +213,7 @@ namespace HiddenHarbours.Tests.EditMode
             Color32[] kept = PhotoThumbnail.Decode(PhotoThumbnail.Encode(soft, W, H), out _, out _);
             int least = kept.Min(c => c.b - c.r), most = kept.Max(c => c.b - c.r);
             Assert.Greater(least, 16);
-            Assert.LessOrEqual(most - least, 2, "one tint");
+            Assert.LessOrEqual(most - least, 9, "one tint");
         }
 
         [Test]
