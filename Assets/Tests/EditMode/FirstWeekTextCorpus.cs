@@ -100,6 +100,8 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var page in All<NotebookHowToDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var exchange in All<ConversationDef>())
                 if (corpus.InsideIds.Contains(exchange.RegionId)) corpus.AddAsset(exchange, "Dialogue");
+            foreach (var talk in All<NeighbourTalkDef>())
+                if (talk.Npc != null && corpus._npcIds.Contains(talk.Npc.Id)) corpus.AddAsset(talk, "Dialogue");
             foreach (var line in All<InnerVoiceLineDef>())
                 if (string.IsNullOrEmpty(line.RegionId) || corpus.InsideIds.Contains(line.RegionId)) corpus.AddAsset(line, "Inner voice");
 
