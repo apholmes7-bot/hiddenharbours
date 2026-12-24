@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e368e6c335a85d31a9022450c760ec8a, type: 3}
+  m_Name: CoastalBirdLibrary
+  m_EditorClassIdentifier: 
+  Species:
+  - {fileID: 11400000, guid: 66e2727ac8600d166a1fd0f921d4fd85, type: 2}
+  - {fileID: 11400000, guid: 6c4b510b4a850cf88e29a97428b20df2, type: 2}
+  - {fileID: 11400000, guid: a66a4ecf90dc0b4b1d6d28805bf13ce4, type: 2}
+  - {fileID: 11400000, guid: a63a51b0061e3da515730c25dbab868e, type: 2}
+  Places:
+  - {fileID: 11400000, guid: 6a54961dc46a7a29b89f7b65a6dc32c1, type: 2}
+  - {fileID: 11400000, guid: d432c827d84a618b27ed87bf3baf693d, type: 2}
+  - {fileID: 11400000, guid: 99e3c5acd6880ff44a4830887bb8a35e, type: 2}
+  - {fileID: 11400000, guid: e5c4ad8cbc9547fbfe940baa4543848c, type: 2}

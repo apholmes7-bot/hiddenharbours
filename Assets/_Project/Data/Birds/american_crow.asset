@@ -1,0 +1,289 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128a8e13c2a07968213267e084af6f5d, type: 3}
+  m_Name: american_crow
+  m_EditorClassIdentifier: 
+  Id: bird.american_crow
+  Profile:
+    species: bird.american_crow
+    habit: forager
+    night:
+    - 20.5
+    - 5
+    season:
+    - 1
+    - 0.9
+    - 1
+    - 1
+    day:
+    - x: 5
+      y: 0
+    - x: 5.8
+      y: 1
+    - x: 19.5
+      y: 1
+    - x: 20.4
+      y: 0
+    storm:
+    - 0.4
+    - 0.8
+    shelter_keep: 0.34
+    fog_keep: 0.6
+    gale_tell_h: 1
+    day_jitter: 0.15
+    cruise: 7.5
+    lift: 2.5
+    climb: 1
+    sink: 1.5
+    alt:
+    - 4
+    - 8
+    out_m: 90
+    round_s: 120
+    walk_s: 80
+    turn_s: 16
+    wander_m: 3.2
+    run_ms: 1.2
+    lift_run: 0.5
+    drop_m: 5
+    idle_s: 5
+    idle:
+    - state: peck
+      weight: 0.62
+    - state: stand
+      weight: 0.24
+    - state: call
+      weight: 0.07
+    - state: preen
+      weight: 0.07
+    react:
+      slow_ms: 0.6
+      fast_ms: 1.4
+      still_ms: 0.05
+      warn_s: 0.4
+      crouch_s: 0.19
+      back_s: 3
+      flee_radius_m: 5
+      flee_hasty_m: 10
+      alert_margin_m: 4
+      settle_after_s: 6
+      return_after_s: 40
+      relocate_m:
+      - 24
+      - 40
+    clips:
+    - state: fly
+      frames: 8
+      ms: 80
+      v: 7.5
+      baked_z:
+      - 0.017
+      - 0.002
+      - -0.015
+      - -0.027
+      - -0.018
+      - 0
+      - 0.024
+      - 0.03
+      loop: 1
+      surface: air
+    - state: glide
+      frames: 2
+      ms: 300
+      v: 7
+      baked_z:
+      - 0
+      - 0
+      loop: 1
+      surface: air
+    - state: land
+      frames: 6
+      ms: 105
+      v: 1.6
+      travel: 0.5
+      baked_z:
+      - 0.48
+      - 0.385
+      - 0.295
+      - 0.23
+      - 0.178
+      - 0.185
+      loop: 0
+      surface: ground
+    - state: stand
+      frames: 4
+      ms: 480
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      - 0.185
+      - 0.185
+      loop: 1
+      surface: ground
+    - state: walk
+      frames: 8
+      ms: 85
+      v: 0.42
+      baked_z:
+      - 0.179
+      - 0.185
+      - 0.191
+      - 0.185
+      - 0.179
+      - 0.185
+      - 0.191
+      - 0.185
+      loop: 1
+      surface: ground
+    - state: perch
+      frames: 2
+      ms: 560
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      loop: 1
+      surface: perch
+    - state: takeoff
+      frames: 4
+      ms: 105
+      v: 2.5
+      travel: 0.9
+      baked_z:
+      - 0.155
+      - 0.245
+      - 0.35
+      - 0.455
+      loop: 0
+      surface: ground
+    - state: peck
+      frames: 3
+      ms: 150
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      - 0.185
+      loop: 1
+      surface: ground
+    - state: pick
+      frames: 3
+      ms: 260
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      - 0.165
+      loop: 0
+      surface: ground
+    - state: lift
+      frames: 3
+      ms: 115
+      v: 1.5
+      travel: 0.5
+      baked_z:
+      - 0.17
+      - 0.255
+      - 0.35
+      loop: 0
+      surface: ground
+    - state: carry
+      frames: 8
+      ms: 75
+      v: 3
+      baked_z:
+      - 0.017
+      - 0.002
+      - -0.015
+      - -0.027
+      - -0.018
+      - 0
+      - 0.024
+      - 0.03
+      loop: 1
+      surface: air
+    - state: drop
+      frames: 3
+      ms: 170
+      v: 0.5
+      baked_z:
+      - 0
+      - 0
+      - 0
+      loop: 0
+      surface: air
+    - state: preen
+      frames: 3
+      ms: 240
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      - 0.185
+      loop: 1
+      surface: ground
+    - state: call
+      frames: 3
+      ms: 200
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      - 0.185
+      loop: 0
+      surface: ground
+    - state: alert
+      frames: 1
+      ms: 380
+      v: 0
+      baked_z:
+      - 0.185
+      loop: 1
+      surface: ground
+    - state: crouch
+      frames: 1
+      ms: 190
+      v: 0
+      baked_z:
+      - 0.148
+      loop: 0
+      surface: ground
+    - state: alarm
+      frames: 3
+      ms: 80
+      v: 3.5
+      travel: 0.8
+      baked_z:
+      - 0.225
+      - 0.345
+      - 0.465
+      loop: 0
+      surface: ground
+    - state: settle
+      frames: 2
+      ms: 240
+      v: 0
+      baked_z:
+      - 0.185
+      - 0.185
+      loop: 0
+      surface: ground
+    - state: sleep
+      frames: 1
+      ms: 900
+      v: 0
+      baked_z:
+      - 0.16
+      loop: 1
+      surface: perch
+  Waterline: 0

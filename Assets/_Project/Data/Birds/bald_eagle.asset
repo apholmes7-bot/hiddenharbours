@@ -1,0 +1,246 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128a8e13c2a07968213267e084af6f5d, type: 3}
+  m_Name: bald_eagle
+  m_EditorClassIdentifier: 
+  Id: bird.bald_eagle
+  Profile:
+    species: bird.bald_eagle
+    habit: pass
+    night:
+    - 20.8
+    - 5
+    territorial: 1
+    season:
+    - 1
+    - 1
+    - 1
+    - 1
+    day:
+    - x: 0
+      y: 1
+    - x: 24
+      y: 1
+    storm:
+    - 0.6
+    - 0.99
+    shelter_keep: 1
+    fog_keep: 1
+    gale_tell_h: 1
+    day_jitter: 0
+    cruise: 8
+    lift: 2.5
+    climb: 1
+    sink: 1.5
+    alt:
+    - 6
+    - 10
+    out_m: 110
+    idle_s: 9
+    idle:
+    - state: perch
+      weight: 0.46
+    - state: look_down
+      weight: 0.4
+    - state: preen
+      weight: 0.09
+    - state: call
+      weight: 0.05
+    react:
+      slow_ms: 0.6
+      fast_ms: 1.4
+      still_ms: 0.05
+      warn_s: 0.7
+      crouch_s: 0.3
+      back_s: 4
+      flee_radius_m: 8
+      flee_hasty_m: 16
+      alert_margin_m: 4
+      settle_after_s: 6
+      return_after_s: 40
+      relocate_m:
+      - 24
+      - 40
+    clips:
+    - state: fly
+      frames: 8
+      ms: 110
+      v: 8
+      baked_z:
+      - 0.078
+      - 0.053
+      - 0.025
+      - 0.005
+      - 0.02
+      - 0.05
+      - 0.09
+      - 0.1
+      loop: 1
+      surface: air
+    - state: glide
+      frames: 2
+      ms: 420
+      v: 7.5
+      baked_z:
+      - 0.05
+      - 0.05
+      loop: 1
+      surface: air
+    - state: perch
+      frames: 4
+      ms: 900
+      v: 0
+      baked_z:
+      - 0.296
+      - 0.296
+      - 0.296
+      - 0.296
+      loop: 1
+      surface: perch
+    - state: look_down
+      frames: 3
+      ms: 700
+      v: 0
+      baked_z:
+      - 0.296
+      - 0.296
+      - 0.296
+      loop: 1
+      surface: perch
+    - state: preen
+      frames: 3
+      ms: 320
+      v: 0
+      baked_z:
+      - 0.296
+      - 0.296
+      - 0.296
+      loop: 1
+      surface: perch
+    - state: call
+      frames: 3
+      ms: 260
+      v: 0
+      baked_z:
+      - 0.296
+      - 0.296
+      - 0.296
+      loop: 0
+      surface: perch
+    - state: stretch
+      frames: 2
+      ms: 480
+      v: 0
+      baked_z:
+      - 0.296
+      - 0.296
+      loop: 0
+      surface: perch
+    - state: launch
+      frames: 4
+      ms: 150
+      v: 3
+      travel: 1.8
+      baked_z:
+      - 0.265
+      - 0.27
+      - 0.3
+      - 0.38
+      loop: 0
+      surface: perch
+    - state: snatch
+      frames: 5
+      ms: 130
+      v: 5
+      travel: 3.2
+      baked_z:
+      - 0.48
+      - 0.36
+      - 0.27
+      - 0.4
+      - 0.48
+      loop: 0
+      surface: water
+    - state: carry
+      frames: 8
+      ms: 110
+      v: 7
+      baked_z:
+      - 0.078
+      - 0.053
+      - 0.025
+      - 0.005
+      - 0.02
+      - 0.05
+      - 0.09
+      - 0.1
+      loop: 1
+      surface: air
+    - state: land
+      frames: 6
+      ms: 140
+      v: 1.6
+      travel: 0.8
+      baked_z:
+      - 0.44
+      - 0.43
+      - 0.41
+      - 0.38
+      - 0.285
+      - 0.296
+      loop: 0
+      surface: perch
+    - state: alert
+      frames: 1
+      ms: 500
+      v: 0
+      baked_z:
+      - 0.296
+      loop: 1
+      surface: perch
+    - state: crouch
+      frames: 1
+      ms: 300
+      v: 0
+      baked_z:
+      - 0.255
+      loop: 0
+      surface: perch
+    - state: alarm
+      frames: 3
+      ms: 110
+      v: 3.5
+      travel: 1.2
+      baked_z:
+      - 0.37
+      - 0.48
+      - 0.6
+      loop: 0
+      surface: perch
+    - state: settle
+      frames: 2
+      ms: 320
+      v: 0
+      baked_z:
+      - 0.296
+      - 0.296
+      loop: 0
+      surface: perch
+    - state: sleep
+      frames: 1
+      ms: 1000
+      v: 0
+      baked_z:
+      - 0.296
+      loop: 1
+      surface: perch
+  Waterline: 0

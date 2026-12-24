@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128a8e13c2a07968213267e084af6f5d, type: 3}
+  m_Name: great_blue_heron
+  m_EditorClassIdentifier: 
+  Id: bird.great_blue_heron
+  Profile:
+    species: bird.great_blue_heron
+    habit: wader
+    night:
+    - 21.2
+    - 4.6
+    territorial: 1
+    season:
+    - 0.9
+    - 1
+    - 0.9
+    - 0
+    day:
+    - x: 4
+      y: 0.6
+    - x: 5
+      y: 1.4
+    - x: 7
+      y: 1.4
+    - x: 9
+      y: 1
+    - x: 17.5
+      y: 1
+    - x: 19
+      y: 1.4
+    - x: 21
+      y: 1.4
+    - x: 22
+      y: 0.6
+    storm:
+    - 0.35
+    - 0.75
+    shelter_keep: 0.34
+    fog_keep: 0.8
+    gale_tell_h: 1
+    day_jitter: 0.1
+    cruise: 7.5
+    lift: 2.5
+    climb: 1
+    sink: 1.5
+    alt:
+    - 3
+    - 6
+    out_m: 90
+    cycle_s: 42
+    poise_s:
+    - 2
+    - 10
+    spread_s: 12
+    depth:
+    - 0.04
+    - 0.22
+    depth_mid: 0.13
+    edge_change_m: 0.15
+    first_flood_m: 0.35
+    flood_look_s: 75
+    idle_s: 12
+    idle:
+    - state: stand_dry
+      weight: 0.6
+    - state: preen
+      weight: 0.4
+    react:
+      slow_ms: 0.6
+      fast_ms: 1.4
+      still_ms: 0.05
+      warn_s: 0.6
+      crouch_s: 0.3
+      back_s: 3
+      flee_radius_m: 6.5
+      flee_hasty_m: 16
+      alert_margin_m: 4
+      settle_after_s: 6
+      return_after_s: 40
+      relocate_m:
+      - 24
+      - 40
+    clips:
+    - state: fly
+      frames: 8
+      ms: 130
+      v: 7.5
+      baked_z:
+      - 0.115
+      - 0.092
+      - 0.068
+      - 0.049
+      - 0.063
+      - 0.09
+      - 0.126
+      - 0.135
+      loop: 1
+      surface: air
+    - state: glide
+      frames: 2
+      ms: 400
+      v: 7
+      baked_z:
+      - 0.09
+      - 0.094
+      loop: 1
+      surface: air
+    - state: takeoff
+      frames: 4
+      ms: 160
+      v: 2.5
+      travel: 1.6
+      baked_z:
+      - 0.43
+      - 0.56
+      - 0.74
+      - 0.9
+      loop: 0
+      surface: ground
+    - state: land
+      frames: 6
+      ms: 145
+      v: 1.6
+      travel: 0.8
+      baked_z:
+      - 0.95
+      - 0.82
+      - 0.72
+      - 0.6
+      - 0.49
+      - 0.52
+      loop: 0
+      surface: ground
+    - state: stand
+      frames: 3
+      ms: 900
+      v: 0
+      baked_z:
+      - 0.52
+      - 0.52
+      - 0.52
+      loop: 1
+      surface: wading
+    - state: stalk
+      frames: 8
+      ms: 300
+      v: 0.18
+      baked_z:
+      - 0.499
+      - 0.505
+      - 0.511
+      - 0.505
+      - 0.499
+      - 0.505
+      - 0.511
+      - 0.505
+      loop: 1
+      surface: wading
+    - state: poise
+      frames: 2
+      ms: 800
+      v: 0
+      baked_z:
+      - 0.495
+      - 0.495
+      loop: 1
+      surface: wading
+    - state: strike
+      frames: 4
+      ms: 90
+      v: 0
+      baked_z:
+      - 0.495
+      - 0.48
+      - 0.47
+      - 0.5
+      loop: 0
+      surface: wading
+    - state: roost
+      frames: 2
+      ms: 1100
+      v: 0
+      baked_z:
+      - 0.515
+      - 0.515
+      loop: 1
+      surface: perch
+    - state: swallow
+      frames: 4
+      ms: 420
+      v: 0
+      baked_z:
+      - 0.52
+      - 0.52
+      - 0.52
+      - 0.52
+      loop: 0
+      surface: wading
+    - state: stand_dry
+      frames: 2
+      ms: 900
+      v: 0
+      baked_z:
+      - 0.52
+      - 0.52
+      loop: 1
+      surface: ground
+    - state: walk_dry
+      frames: 8
+      ms: 190
+      v: 0.42
+      baked_z:
+      - 0.494
+      - 0.5
+      - 0.506
+      - 0.5
+      - 0.494
+      - 0.5
+      - 0.506
+      - 0.5
+      loop: 1
+      surface: ground
+    - state: preen
+      frames: 3
+      ms: 360
+      v: 0
+      baked_z:
+      - 0.52
+      - 0.52
+      - 0.52
+      loop: 1
+      surface: ground
+    - state: alert
+      frames: 1
+      ms: 500
+      v: 0
+      baked_z:
+      - 0.52
+      loop: 1
+      surface: wading
+    - state: alert_dry
+      frames: 1
+      ms: 500
+      v: 0
+      baked_z:
+      - 0.52
+      loop: 1
+      surface: ground
+    - state: crouch
+      frames: 1
+      ms: 300
+      v: 0
+      baked_z:
+      - 0.425
+      loop: 0
+      surface: ground
+    - state: alarm
+      frames: 3
+      ms: 110
+      v: 3.5
+      travel: 1.2
+      baked_z:
+      - 0.56
+      - 0.74
+      - 0.9
+      loop: 0
+      surface: ground
+    - state: settle
+      frames: 2
+      ms: 320
+      v: 0
+      baked_z:
+      - 0.52
+      - 0.52
+      loop: 0
+      surface: wading
+  Waterline: 0.12

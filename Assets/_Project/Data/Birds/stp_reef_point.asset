@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f086576addfd87a453e6075b7280e7f, type: 3}
+  m_Name: stp_reef_point
+  m_EditorClassIdentifier: 
+  Id: birdplace.stp_reef_point
+  RegionId: region.st_peters
+  Species: {fileID: 11400000, guid: a66a4ecf90dc0b4b1d6d28805bf13ce4, type: 2}
+  Site:
+    id: birdplace.stp_reef_point
+    away:
+      x: 0.262948
+      y: 0.96481
+    cap: 22
+    typical: 19
+    water:
+    - 78
+    - 113
+    - 4
+    - 2
+  Centre:
+    x: 78
+    y: 113

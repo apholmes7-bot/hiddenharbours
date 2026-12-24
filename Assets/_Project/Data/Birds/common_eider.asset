@@ -1,0 +1,408 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128a8e13c2a07968213267e084af6f5d, type: 3}
+  m_Name: common_eider
+  m_EditorClassIdentifier: 
+  Id: bird.common_eider
+  Profile:
+    species: bird.common_eider
+    habit: raft
+    night:
+    - 21.2
+    - 4.8
+    season:
+    - 0.8
+    - 0.6
+    - 0.85
+    - 1
+    day:
+    - x: 0
+      y: 0.95
+    - x: 24
+      y: 0.95
+    storm:
+    - 0.5
+    - 0.95
+    shelter_keep: 0.7
+    fog_keep: 1
+    gale_tell_h: 1
+    day_jitter: 0.1
+    cruise: 9
+    lift: 2.5
+    climb: 1
+    sink: 1.5
+    alt:
+    - 1.5
+    - 2.5
+    out_m: 100
+    wave_s: 60
+    wave_p: 0.75
+    lag_s: 0.9
+    under_s:
+    - 14
+    - 24
+    across: 6
+    spacing_m: 1.5
+    share: 0.45
+    land_water: splash
+    lift_water: patter
+    idle_s: 8
+    idle:
+    - state: float
+      weight: 0.7
+    - state: preen_float
+      weight: 0.16
+    - state: stretch
+      weight: 0.07
+    - state: call
+      weight: 0.07
+    react:
+      slow_ms: 0.6
+      fast_ms: 1.4
+      still_ms: 0.05
+      warn_s: 0.5
+      crouch_s: 0.2
+      back_s: 3
+      flee_radius_m: 7
+      flee_hasty_m: 14
+      alert_margin_m: 4
+      settle_after_s: 6
+      return_after_s: 40
+      relocate_m:
+      - 24
+      - 40
+    clips:
+    - state: fly
+      frames: 8
+      ms: 50
+      v: 9
+      baked_z:
+      - 0.011
+      - 0.001
+      - -0.01
+      - -0.018
+      - -0.012
+      - 0
+      - 0.016
+      - 0.02
+      loop: 1
+      surface: air
+      hen: fly_hen
+    - state: glide
+      frames: 2
+      ms: 240
+      v: 8
+      baked_z:
+      - 0
+      - 0
+      loop: 1
+      surface: air
+      hen: fly_hen
+    - state: dive
+      frames: 4
+      ms: 115
+      v: 0.8
+      travel: 0.3
+      baked_z:
+      - 0.02
+      - 0.03
+      - 0
+      - -0.11
+      loop: 0
+      surface: water
+      hen: dive_hen
+    - state: surface
+      frames: 3
+      ms: 130
+      v: 0.2
+      travel: 0.1
+      baked_z:
+      - -0.15
+      - -0.05
+      - 0.04
+      loop: 0
+      surface: water
+      hen: surface_hen
+    - state: splash
+      frames: 5
+      ms: 115
+      v: 2.5
+      travel: 1.2
+      baked_z:
+      - 0.27
+      - 0.17
+      - 0.06
+      - 0.025
+      - 0.02
+      loop: 0
+      surface: water
+      hen: splash_hen
+    - state: float
+      frames: 4
+      ms: 460
+      v: 0.35
+      baked_z:
+      - 0.02
+      - 0.026
+      - 0.02
+      - 0.014
+      loop: 1
+      surface: water
+      hen: float_hen
+    - state: patter
+      frames: 4
+      ms: 80
+      v: 3
+      baked_z:
+      - 0.125
+      - 0.139
+      - 0.125
+      - 0.139
+      loop: 1
+      surface: water
+      hen: patter_hen
+    - state: stand
+      frames: 3
+      ms: 640
+      v: 0
+      baked_z:
+      - 0.17
+      - 0.17
+      - 0.17
+      loop: 1
+      surface: ground
+    - state: walk
+      frames: 8
+      ms: 95
+      v: 0.25
+      baked_z:
+      - 0.164
+      - 0.17
+      - 0.176
+      - 0.17
+      - 0.164
+      - 0.17
+      - 0.176
+      - 0.17
+      loop: 1
+      surface: ground
+    - state: land
+      frames: 6
+      ms: 110
+      v: 1.6
+      travel: 0.6
+      baked_z:
+      - 0.5
+      - 0.4
+      - 0.3
+      - 0.22
+      - 0.162
+      - 0.17
+      loop: 0
+      surface: ground
+    - state: takeoff
+      frames: 4
+      ms: 110
+      v: 2.5
+      travel: 1.1
+      baked_z:
+      - 0.15
+      - 0.225
+      - 0.33
+      - 0.44
+      loop: 0
+      surface: ground
+    - state: preen_float
+      frames: 3
+      ms: 260
+      v: 0
+      baked_z:
+      - 0.02
+      - 0.02
+      - 0.02
+      loop: 1
+      surface: water
+      hen: preen_hen
+    - state: stretch
+      frames: 3
+      ms: 300
+      v: 0
+      baked_z:
+      - 0.07
+      - 0.08
+      - 0.02
+      loop: 0
+      surface: water
+      hen: float_hen
+    - state: call
+      frames: 3
+      ms: 240
+      v: 0
+      baked_z:
+      - 0.02
+      - 0.02
+      - 0.02
+      loop: 0
+      surface: water
+      hen: float_hen
+    - state: sleep_float
+      frames: 1
+      ms: 900
+      v: 0
+      baked_z:
+      - 0.02
+      loop: 1
+      surface: water
+      hen: sleep_hen
+    - state: alert_float
+      frames: 1
+      ms: 400
+      v: 0
+      baked_z:
+      - 0.02
+      loop: 1
+      surface: water
+      hen: alert_hen
+    - state: alert
+      frames: 1
+      ms: 400
+      v: 0
+      baked_z:
+      - 0.17
+      loop: 1
+      surface: ground
+    - state: crouch
+      frames: 1
+      ms: 220
+      v: 0
+      baked_z:
+      - 0.135
+      loop: 0
+      surface: ground
+    - state: alarm
+      frames: 3
+      ms: 85
+      v: 3.5
+      travel: 0.9
+      baked_z:
+      - 0.205
+      - 0.325
+      - 0.445
+      loop: 0
+      surface: ground
+    - state: settle
+      frames: 2
+      ms: 260
+      v: 0
+      baked_z:
+      - 0.02
+      - 0.02
+      loop: 0
+      surface: water
+    - state: float_hen
+      frames: 4
+      ms: 460
+      v: 0.35
+      baked_z:
+      - 0.02
+      - 0.026
+      - 0.02
+      - 0.014
+      loop: 1
+      surface: water
+    - state: dive_hen
+      frames: 4
+      ms: 115
+      v: 0.8
+      travel: 0.3
+      baked_z:
+      - 0.02
+      - 0.03
+      - 0
+      - -0.11
+      loop: 0
+      surface: water
+    - state: surface_hen
+      frames: 3
+      ms: 130
+      v: 0.2
+      travel: 0.1
+      baked_z:
+      - -0.15
+      - -0.05
+      - 0.04
+      loop: 0
+      surface: water
+    - state: fly_hen
+      frames: 8
+      ms: 50
+      v: 9
+      baked_z:
+      - 0.011
+      - 0.001
+      - -0.01
+      - -0.018
+      - -0.012
+      - 0
+      - 0.016
+      - 0.02
+      loop: 1
+      surface: air
+    - state: preen_hen
+      frames: 3
+      ms: 260
+      v: 0
+      baked_z:
+      - 0.02
+      - 0.02
+      - 0.02
+      loop: 1
+      surface: water
+    - state: sleep_hen
+      frames: 1
+      ms: 900
+      v: 0
+      baked_z:
+      - 0.02
+      loop: 1
+      surface: water
+    - state: alert_hen
+      frames: 1
+      ms: 400
+      v: 0
+      baked_z:
+      - 0.02
+      loop: 1
+      surface: water
+    - state: patter_hen
+      frames: 4
+      ms: 80
+      v: 3
+      baked_z:
+      - 0.125
+      - 0.139
+      - 0.125
+      - 0.139
+      loop: 1
+      surface: water
+    - state: splash_hen
+      frames: 3
+      ms: 130
+      v: 2.5
+      travel: 0.9
+      baked_z:
+      - 0.17
+      - 0.06
+      - 0.025
+      loop: 0
+      surface: water
+  Waterline: 0
