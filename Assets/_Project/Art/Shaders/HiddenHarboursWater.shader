@@ -9912,12 +9912,14 @@ Shader "HiddenHarbours/Water"
                     // Cut the two layers on the same churn, after rounding. The deposited
                     // foam retains its own clock and openings. Leave sand and shallow bars alone.
                     float brokenCover = 1.0;
-                    if (_SurfUndertone.x > 0.0 && surfShoreX >= _SurfJoin.x && surfBank <= 0.0
+                    if (_SurfUndertone.x > 0.0 && surfShoreX >= _SurfJoin.x && surfBank < 0.5
                         && lipTravel > 0.0 && _SurfShoreOpen.y > 0.0)
                     {
                         float field = lerp(surfOpenField, drainField, saturate(_SurfUndertone.w));
-                        float cut = _SurfUndertone.x + _SurfUndertone.y * surfLipBehind;
-                        float edge = smoothstep(cut, cut + max(_SurfUndertone.z, 1e-4), field);
+                        // The holes shrink to nothing up a shallow bank, and their rim is one flat tone.
+                        float bankOpen = 1.0 - saturate(2.0 * surfBank);
+                        float cut = (_SurfUndertone.x + _SurfUndertone.y * surfLipBehind) * bankOpen;
+                        float edge = field >= cut + _SurfUndertone.z * bankOpen ? 1.0 : field >= cut ? saturate(_ShoreFoamEdgeTone) : 0.0;
                         brokenCover = lerp(1.0, edge, shoreSurf);
                         cover *= brokenCover;
                     }
