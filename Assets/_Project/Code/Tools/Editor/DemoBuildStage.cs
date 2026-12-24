@@ -36,7 +36,7 @@ namespace HiddenHarbours.Tools.Editor
             Active = true;
             // Filter actual object references, never serialized text or positions in a roster.
             Filter("Resources/CoopSpike/Settings.asset", "Roster");
-            // The ambient punt also advertises the mainland yard's upgraded motor.
+            // Keep the ambient punt without the mainland yard's purchase variants.
             Filter("Data/Boats/Punt.asset", "PurchaseVariants");
             Filter("Resources/FuelSpeedProfileLibrary.asset", "Profiles");
             Filter("Data/Resources/Boats/BoatVoyageLibrary.asset", "Voyages");
@@ -66,16 +66,7 @@ namespace HiddenHarbours.Tools.Editor
             using var data = new SerializedObject(asset);
             var entries = data.FindProperty(field);
             if (entries == null || !entries.isArray) throw new BuildFailedException(path + " lacks " + field);
-            exclude ??= DemoPayload.Excluded;
-            for (int i = entries.arraySize - 1; i >= 0; i--)
-            {
-                var item = entries.GetArrayElementAtIndex(i);
-                string target = AssetDatabase.GetAssetPath(item.objectReferenceValue);
-                if (string.IsNullOrEmpty(target)) throw new BuildFailedException(path + " has a missing " + field);
-                if (!exclude(target)) continue;
-                item.objectReferenceValue = null;
-                entries.DeleteArrayElementAtIndex(i);
-            }
+            FilterReferences(entries, path, field, exclude);
             if (!data.hasModifiedProperties) return;
             string original = Backup + "/" + path;
             Directory.CreateDirectory(Path.GetDirectoryName(original));
@@ -89,6 +80,21 @@ namespace HiddenHarbours.Tools.Editor
             });
             data.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.SaveAssetIfDirty(asset);
+        }
+
+        internal static void FilterReferences(SerializedProperty entries, string path, string field,
+            Func<string, bool> exclude)
+        {
+            exclude ??= DemoPayload.Excluded;
+            for (int i = entries.arraySize - 1; i >= 0; i--)
+            {
+                var item = entries.GetArrayElementAtIndex(i);
+                string target = AssetDatabase.GetAssetPath(item.objectReferenceValue);
+                if (string.IsNullOrEmpty(target)) throw new BuildFailedException(path + " has a missing " + field);
+                if (!exclude(target)) continue;
+                item.objectReferenceValue = null;
+                entries.DeleteArrayElementAtIndex(i);
+            }
         }
 
         void SetAside(string path)
