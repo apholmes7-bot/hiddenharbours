@@ -18,6 +18,20 @@ namespace HiddenHarbours.Player
     {
         private static Camera _capture;
 
+        /// <summary>Only the album print is reframed. Scoring and the viewfinder keep the entire frame.</summary>
+        public static Rect AlbumFrame(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
+        {
+            var subject = def != null ? def.Subject(best.SubjectId) : null;
+            if (subject == null) return frame;
+            float w = subject.CropWidthMetres, h = subject.CropHeightMetres;
+            if (!(w > 0f && h > 0f && w <= frame.width && h <= frame.height)) return frame;
+            return new Rect(Mathf.Clamp(best.WorldPosition.x - w * 0.5f, frame.xMin, frame.xMax - w),
+                            Mathf.Clamp(best.WorldPosition.y - h * 0.5f, frame.yMin, frame.yMax - h), w, h);
+        }
+
+        public static string Take(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
+            => Take(def, AlbumFrame(def, frame, best));
+
         /// <summary>The stored thumbnail of <paramref name="frame"/> (world metres), or null when there is
         /// nothing to render with.</summary>
         public static string Take(PhotoCameraDef def, Rect frame)

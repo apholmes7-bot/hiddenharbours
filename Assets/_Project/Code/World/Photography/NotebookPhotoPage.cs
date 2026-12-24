@@ -36,7 +36,7 @@ namespace HiddenHarbours.World
                     if (sub == null) continue;
                     lines.Add(string.Format(CultureInfo.InvariantCulture, def.AlbumSubjectFormat,
                                             Capitalised(def.CountedName(sub.SubjectId, sub.Count)),
-                                            def.PoseWord((WildlifePose)sub.Pose)));
+                                            def.PoseWord(sub.SubjectId, (WildlifePose)sub.Pose)));
                 }
                 lines.Add(Capitalised(def.QualityWord(p.Score)));
                 lines.Add(WhenLine(def, p.GameTimeSeconds, p.RegionId, secondsPerDay));
