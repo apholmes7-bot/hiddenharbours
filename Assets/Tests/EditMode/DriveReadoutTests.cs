@@ -1,3 +1,4 @@
+using System.Reflection;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
@@ -95,15 +96,16 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Shader.SetGlobalColor("_DayNightTint", Color.gray * 0.1f);
             var lamps = Fit();
+            var refresh = typeof(RoadLamps).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
             _door.ReleaseControls();
-            lamps.SendMessage("LateUpdate");
+            refresh.Invoke(lamps, null);
             Assert.IsFalse(lamps.HeadlampsLit);
             _door.SetDriveInput(0, 0, true);
-            lamps.SendMessage("LateUpdate");
+            refresh.Invoke(lamps, null);
             Assert.IsTrue(_door.Reading.Brake);
             Assert.IsTrue(_door.Reading.HeadlampsLit);
             _door.ReleaseControls();
-            lamps.SendMessage("LateUpdate");
+            refresh.Invoke(lamps, null);
             Assert.IsTrue(_drive.Brake);
             Assert.IsFalse(_door.RunningLights);
             Assert.IsFalse(_door.Reading.Brake);

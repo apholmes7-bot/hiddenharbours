@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
 using HiddenHarbours.Vehicles;
@@ -555,7 +556,8 @@ namespace HiddenHarbours.Tests.EditMode
             job.Configure(new[] { new ForkJobStep(ForkJobStepKind.Reverse, null, 2) });
             Assert.IsTrue(job.Begin());
             job.Tick();
-            job.SendMessage("OnDisable");
+            typeof(ForkJobRunner).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(job, null);
             CheckParked();
 
             Assert.IsTrue(job.Begin());
