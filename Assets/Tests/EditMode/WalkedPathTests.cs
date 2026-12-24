@@ -29,14 +29,17 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(map.Contains("region.nine_mile_creek", new Vector2(96,55.5f)));
         }
 
+        sealed class Region : IWalkedRegion { public string RegionId => "test"; }
+
         [Test]
         public void IncludesHalfWidthPlusMarginAndCapsEnds()
         {
             var map = ScriptableObject.CreateInstance<WalkedPathMap>();
-            var previous = GameServices.CurrentRegionId;
+            var region = new Region();
             try
             {
-                GameServices.CurrentRegionId = map.RegionId = "test";
+                map.RegionId = region.RegionId;
+                WalkedPaths.Enter(region);
                 map.Paths = new[] { new WalkedPathMap.Line { Width = 2,
                     Points = new[] { Vector2.zero, Vector2.right * 5 } } };
                 WalkedPaths.Register(map);
@@ -49,7 +52,7 @@ namespace HiddenHarbours.Tests.EditMode
             finally
             {
                 WalkedPaths.Unregister(map);
-                GameServices.CurrentRegionId = previous;
+                WalkedPaths.Leave(region);
                 Object.DestroyImmediate(map);
             }
         }
