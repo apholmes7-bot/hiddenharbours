@@ -74,7 +74,7 @@ namespace HiddenHarbours.Art
     /// allocation.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class GullFlock : MonoBehaviour, IBirdPresence
+    public sealed class GullFlock : MonoBehaviour, IBirdPresence, IWildlifePresence
     {
         /// <summary>The most authored places one region may hold (the content test holds every region
         /// to it): the schedule evaluates all of them a few times a second.</summary>
@@ -298,6 +298,7 @@ namespace HiddenHarbours.Art
 
         private void OnDisable()
         {
+            WildlifePresences.Unregister(this);
             // A disabled flock is a silent one. Only this flock's own registration is cleared, so a
             // second flock a fixture made keeps its own.
             if (ReferenceEquals(GameServices.BirdPresence, this)) GameServices.BirdPresence = null;
@@ -414,6 +415,7 @@ namespace HiddenHarbours.Art
         {
             if (_birds == null || _birds.Length == 0 || _behaviour == null) return;
 
+            WildlifePresences.Register(this);   // again after a new session has emptied the list
             if (!ViewRectWorld(out Rect view)) { HideAll(); return; }
 
             // The game's pause holds the flock: once laid out, no bird is stepped, decides or is drawn
@@ -1776,6 +1778,34 @@ namespace HiddenHarbours.Art
         }
 
         // ── the birds the calls follow (IBirdPresence) ──────────────────────────────────────────────
+
+        /// <summary>The gulls drawn now, for a camera (<see cref="IWildlifePresence"/>).</summary>
+        public int Count
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; _birds != null && i < _birds.Length; i++)
+                    if (_birds[i].Renderer != null && _birds[i].Renderer.gameObject.activeSelf) n++;
+                return n;
+            }
+        }
+
+        /// <inheritdoc/>
+        public int CopySightings(WildlifeSighting[] into)
+        {
+            if (into == null || _birds == null || _behaviour == null) return 0;
+            BirdPhotoState[] table = _library != null ? _library.Photo : null;
+            int n = 0;
+            for (int i = 0; i < _birds.Length && n < into.Length; i++)
+            {
+                Bird b = _birds[i];
+                if (b.Renderer == null || !b.Renderer.gameObject.activeSelf) continue;
+                into[n++] = BirdPhotoStates.Sight(table, _behaviour.IdOf(b.Sim.State), b.Sim.AltitudeMetres > 0.0, _config.SpeciesId,
+                                                  b.Node.position, i);
+            }
+            return n;
+        }
 
         /// <inheritdoc/>
         public Rect ViewWorld => _viewWorld;

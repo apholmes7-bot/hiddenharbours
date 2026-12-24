@@ -14,10 +14,10 @@ namespace HiddenHarbours.Core
         /// <summary>Out on its spot, head up, watching something come closer.</summary>
         Alert = 1,
 
-        /// <summary>Going from its spot into the water, or back up out of it.</summary>
+        /// <summary>Going from its spot into the water, or back up out of it. A bird: on the wing.</summary>
         Sliding = 2,
 
-        /// <summary>In the water with its head up: a bobbing head that looks about.</summary>
+        /// <summary>In the water with its head up: a bobbing head that looks about. A bird: afloat, or wading.</summary>
         Swimming = 3,
 
         /// <summary>Going under, or under: only the ring it left shows.</summary>
@@ -30,7 +30,7 @@ namespace HiddenHarbours.Core
     /// </summary>
     public readonly struct WildlifeSighting
     {
-        /// <summary>The kind of animal, as its species def id (<c>wildlife.grey_seal</c>): the
+        /// <summary>The kind of animal, as its species' id (<c>wildlife.grey_seal</c>, <c>bird.american_crow</c>): the
         /// SUBJECT a photo is of. Stable once merged.</summary>
         public readonly string SubjectId;
 

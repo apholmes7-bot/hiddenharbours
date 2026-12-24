@@ -798,13 +798,14 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(cam.ValidationError(), Is.Null);
             // Keep the shipped subject list tied to real species assets.
             var species = new HashSet<string>(
-                new[] { SpeciesDefTypeName, nameof(LandSpeciesDef), "SeaMammalDef" }
+                new[] { SpeciesDefTypeName, nameof(LandSpeciesDef), "SeaMammalDef", "BirdSpeciesDef" }
                     .SelectMany(type => AssetDatabase.FindAssets("t:" + type, new[] { "Assets/_Project/Data" }))
                     .Select(g => AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(g)))
                     .Where(a => a != null)
                     .Select(a => new SerializedObject(a).FindProperty("Id"))
                     .Where(p => p != null)
                     .Select(p => p.stringValue));
+            species.Add(HiddenHarbours.Art.GullConfig.Default.SpeciesId);   // the gull lives in its haunts' data
             Assert.That(species, Does.Contain(Seal), "the grey seal species def under Assets/_Project/Data");
             foreach (PhotoSubjectEntry s in cam.Subjects)
                 Assert.That(species, Does.Contain(s.SubjectId), $"the camera names {s.SubjectId}, which no species def has");

@@ -18,7 +18,7 @@ namespace HiddenHarbours.Core
     [Serializable]
     public sealed class PhotoSubjectEntry
     {
-        [Tooltip("The subject id, exactly as the wildlife seam reports it (wildlife.snake_case).")]
+        [Tooltip("The subject id, exactly as the wildlife seam reports it: its species' own id (wildlife.snake_case, bird.snake_case).")]
         public string SubjectId = "";
 
         [Tooltip("What the album calls one of them (\"grey seal\").")]
@@ -33,6 +33,11 @@ namespace HiddenHarbours.Core
         [Tooltip("Album only. Leave both dimensions at zero for the full viewfinder.")]
         [Min(0f)] public float CropWidthMetres;
         [Min(0f)] public float CropHeightMetres;
+
+        [Tooltip("How near is near enough for this one: sharp to here, metres. Zero in both uses the camera's own.")]
+        [Min(0f)] public float FullQualityDistanceMetres;
+        [Tooltip("As far off as this or farther it is only a speck.")]
+        [Min(0f)] public float FarDistanceMetres;
 
         [Tooltip("Named moments (moment.snake_case) replace the pose quality for this subject only.")]
         public List<PhotoMomentEntry> Moments = new List<PhotoMomentEntry>();
@@ -360,6 +365,9 @@ namespace HiddenHarbours.Core
                     if (ratio < 1f - CropAspectTolerance || ratio > 1f + CropAspectTolerance)
                         return s.SubjectId + " crop must match the thumbnail aspect within 2%.";
                 }
+                if ((s.FullQualityDistanceMetres != 0f || s.FarDistanceMetres != 0f)
+                    && !(s.FullQualityDistanceMetres > 0f && s.FarDistanceMetres > s.FullQualityDistanceMetres))
+                    return s.SubjectId + " needs a far distance past its near one, or two zeros.";
                 if (s.Moments != null)
                 {
                     var ids = new HashSet<string>(StringComparer.Ordinal);
