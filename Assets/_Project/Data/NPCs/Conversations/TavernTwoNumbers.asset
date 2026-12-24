@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe34eef480b74a4891fdec95103fd6f3, type: 3}
+  m_Name: TavernTwoNumbers
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ConversationDef
+  Id: conversation.tavern_two_numbers
+  Participants:
+  - {fileID: 11400000, guid: cd9e215725ba4c428cc8b414cb5711d3, type: 2}
+  - {fileID: 11400000, guid: 1812e1b614eb4f5da2ad5be5808f804f, type: 2}
+  Lines:
+  - SpeakerIndex: 0
+    Text: "You write your spots down, Junior?"
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: "I don't need to. The clams squirt at me."
+    Voice: {fileID: 0}
+  - SpeakerIndex: 0
+    Text: "Every one of them says that, the year before they buy a Loran."
+    Voice: {fileID: 0}
+  RegionId: region.st_peters
+  StationId: station.st_peters.tavern_bar_c
+  RadiusMetres: 2.0
+  EarliestHour: 21.1
+  LatestHour: 21.25
+  Repeatable: 0
+  GapSeconds: 3600

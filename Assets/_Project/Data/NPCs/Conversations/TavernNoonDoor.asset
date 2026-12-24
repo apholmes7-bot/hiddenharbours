@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe34eef480b74a4891fdec95103fd6f3, type: 3}
+  m_Name: TavernNoonDoor
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ConversationDef
+  Id: conversation.tavern_noon_door
+  Participants:
+  - {fileID: 11400000, guid: 2f8985f554ea4c9c84e248e9b8be1859, type: 2}
+  - {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
+  Lines:
+  - SpeakerIndex: 0
+    Text: "Noon on the dot. You could set the school clock by that door."
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: "I have. Twice. Your clock was the one that was wrong."
+    Voice: {fileID: 0}
+  RegionId: region.st_peters
+  StationId: station.st_peters.tavern_bar_c
+  RadiusMetres: 5.0
+  EarliestHour: 12.35
+  LatestHour: 12.5
+  Repeatable: 0
+  GapSeconds: 3600
