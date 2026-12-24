@@ -18,7 +18,7 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// The neighbours in the running game: walk up to six of them at six moments of the first week, press, and read
+    /// The neighbours in the running game: walk up to seven of them at seven moments of the first week, press, and read
     /// what they say; then stand by while Junior and Eileen talk of the tide. With a graphics device each bubble is
     /// photographed too, first with the old greeting and then with the day's line.
     /// </summary>
@@ -40,7 +40,7 @@ namespace HiddenHarbours.Tests.PlayMode
             public void Save() { }
         }
 
-        struct Case { public string Picture, Line; public int Day; public float Hour; public bool OwnWind; }
+        struct Case { public string Picture, Line; public int Day; public float Hour; public bool OwnWind, AfterHint; }
 
         static readonly Case[] Cases =
         {
@@ -49,6 +49,7 @@ namespace HiddenHarbours.Tests.PlayMode
             new Case { Picture = "3-fog-indoors-tuesday", Line = "rose.tuesday", Day = 1, Hour = 14.6f },
             new Case { Picture = "4-drying-day-friday", Line = "dougie.friday", Day = 4, Hour = 11f },
             new Case { Picture = "5-wind-coming-saturday", Line = "alban.blow_coming", Day = 5, Hour = 19f, OwnWind = true },
+            new Case { Picture = "8-ginny-wednesday", Line = "ginny.wednesday", Day = 2, Hour = 10f, AfterHint = true },
         };
 
         WharfNightStage _stage;
@@ -166,7 +167,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest, Timeout(900000)]
-        public IEnumerator SixNeighbours_SpeakToTheirMoment_InTheRunningGame()
+        public IEnumerator SevenNeighbours_SpeakToTheirMoment_InTheRunningGame()
         {
             yield return Load();
             WindProfileDef own = AssetDatabase.LoadAssetAtPath<WindProfileDef>(WindPath);
@@ -175,7 +176,14 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 WindField.SetValue(_env, c.OwnWind ? own : _windBefore);
                 NeighbourTalkDef def = WhoSays(c.Line, out string expected);
-                yield return Say(c.Picture, c.Day, c.Hour, def, said => CollectionAssert.Contains(said, expected, c.Line));
+                yield return Say(c.Picture, c.Day, c.Hour, def, said =>
+                {
+                    CollectionAssert.Contains(said, expected, c.Line);
+                    if (!c.AfterHint) return;
+                    StoryGateTalk gate = StoryGates.TalkWith(def.Npc.Id, new SaveFlagStore());
+                    Assert.AreEqual(StoryGateTalkKind.Hint, gate.Kind, "her gate is open to her from the first day");
+                    Assert.AreEqual(said.IndexOf(expected) - 1, said.IndexOf(gate.Lines[0]), "the first thing still to do, then the day");
+                });
             }
             WindField.SetValue(_env, _windBefore);
 
@@ -210,6 +218,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // He has met this one neighbour and nobody else: whom he has met is a deed too, and comes before the day.
             _save.Flags.Clear();
             _save.Flags.Add(ArrivalOpening.ArrivedFlagKey);
+            _save.Flags.Add("st_peters.first_week");   // as every new game has it
             if (!string.IsNullOrEmpty(def.Npc.CompletionFlag)) _save.Flags.Add(def.Npc.CompletionFlag);
             yield return At(day, hour);
             Interactable who = Neighbour(def.Npc.Id);

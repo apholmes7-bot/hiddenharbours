@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
 using HiddenHarbours.World;
@@ -27,7 +28,9 @@ namespace HiddenHarbours.Tests.EditMode
         const string WindPath = "Assets/_Project/Data/Wind/Wind_StPeters.asset";
         const string ClaimsPath = "Assets/Tests/EditMode/Fixtures/neighbour-talk-claims.json";
         const string Here = "region.st_peters";
+        const string BesidePath = "Assets/Tests/EditMode/Fixtures/neighbour-talk-beside-tasks.txt";
         const float Step = 0.25f, Tiny = 1e-3f;
+        const int Year = 4 * GameConfig.DefaultDaysPerSeason;
         static readonly string[] DayNames = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
 
         [Serializable] class Claims { public Claim[] Rows; }
@@ -115,6 +118,8 @@ namespace HiddenHarbours.Tests.EditMode
         public void SetUp()
         {
             GameServices.Reset();
+            InteractionGate.Reset();
+            InteractActorProbe.Reset();
             NeighbourTalk.Use(null, null);
             _talks = NeighbourTalk.People.ToArray();
             _set = NeighbourTalk.Settings;
@@ -127,6 +132,12 @@ namespace HiddenHarbours.Tests.EditMode
         {
             WindOf(_windBefore);
             NeighbourTalk.Use(null, null);
+            StoryGates.Load(null);
+            DemoBuild.Override = null;
+            InteractionGate.Reset();
+            InteractActionClaim.Reset();
+            InteractOffer.Reset();
+            InteractActorProbe.Reset();
             GameServices.Reset();
             foreach (Object o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
@@ -149,7 +160,16 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- where people are ------------------------------------------------------------------------
 
+        readonly Dictionary<(string, int, float), Stand> _stood = new Dictionary<(string, int, float), Stand>();
+
         Stand Where(string npcId, int day, float hour)
+        {
+            var asked = (npcId, day, hour);
+            if (!_stood.TryGetValue(asked, out Stand at)) _stood[asked] = at = WorkOut(npcId, day, hour);
+            return at;
+        }
+
+        Stand WorkOut(string npcId, int day, float hour)
         {
             var nowhere = new Stand();
             if (!_people.TryGetValue(npcId, out Person p)) return nowhere;
@@ -214,7 +234,12 @@ namespace HiddenHarbours.Tests.EditMode
         float View(int day, double hour) => _env.VisibilityAt(T(day, hour));
         float Blow(int day, double hour) => _env.WaveWindAt(T(day, hour)).Wind.magnitude;
 
-        float LowOf(int day) => Enumerable.Range(0, 24 * 12).Min(i => Sea(day, i / 12.0));
+        readonly Dictionary<int, float> _lows = new Dictionary<int, float>();
+        float LowOf(int day)
+        {
+            if (!_lows.TryGetValue(day, out float low)) _lows[day] = low = Enumerable.Range(0, 24 * 12).Min(i => Sea(day, i / 12.0));
+            return low;
+        }
 
         bool LowWithin(int day, double hour, double hours)
         {
@@ -249,12 +274,15 @@ namespace HiddenHarbours.Tests.EditMode
                 case "lowest of the week": return Enumerable.Range(monday, 7).All(d => LowOf(d) >= LowOf(day) - 1e-4f);
                 case "tides shrink all week": return Enumerable.Range(monday + 1, 6).All(d => LowOf(d) > LowOf(d - 1));
                 case "smaller than Monday": return LowOf(day) > LowOf(monday);
+                case "lower next week": return LowOf(day + 7) < LowOf(day);
                 case "wind easy": return Blow(day, hour) < 3.6f;
                 case "blowing": return AnyIn(day, hour - 1, hour + 1, h => Blow(day, h) >= 8f);
                 case "blow coming": return AnyIn(day, hour, hour + 5, h => Blow(day, h) >= 8f);
                 case "blew last night": return AnyIn(day - 1, 20, 30, h => Blow(day - 1, h) >= 11f);
                 case "dory on the slip": return SlipDoryStory.IsOnTheSlip(save);
                 case "names a day": return day < 7;
+                case "summer": return GameCalendar.AtSeconds(T(day, hour), _config).Season == Season.HighSummer;
+                case "not winter": return GameCalendar.AtSeconds(T(day, hour), _config).Season != Season.HardWinter;
                 default: throw new ArgumentException("the sheet claims '" + must + "' and no sum here can tell");
             }
         }
@@ -271,13 +299,15 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         /// <summary>Every quarter of an hour from <paramref name="days"/> at which the line may be said.</summary>
-        IEnumerable<(int day, float hour, NeighbourTalkFakes.Save save)> Moments(NeighbourTalkDef who, int index, int days)
+        IEnumerable<(int day, float hour, NeighbourTalkFakes.Save save)> Moments(NeighbourTalkDef who, int index, int days,
+            Func<int, NeighbourTalkFakes.Save> saveOn = null)
         {
             NeighbourLine line = who.Lines[index];
             string id = who.Npc.Id;
             for (int day = 0; day < days; day++)
             {
-                NeighbourTalkFakes.Save save = SaveFor(line, id, day);
+                if (line.When.Days != 0 && ((int)line.When.Days & (1 << (day % 7))) == 0) continue;
+                NeighbourTalkFakes.Save save = saveOn != null ? saveOn(day) : SaveFor(line, id, day);
                 var him = new NeighbourTalk.Listener("p1", save, save, _perDay);
                 for (float hour = 0f; hour < 24f; hour += Step)
                 {
@@ -295,29 +325,48 @@ namespace HiddenHarbours.Tests.EditMode
             var wrong = new List<string>();
             for (int i = 0; i < who.Lines.Length; i++)
             {
-                NeighbourLine line = who.Lines[i];
-                if (!_claims.TryGetValue(line.Id, out Claim c)) { wrong.Add(line.Id + " is not on the sheet"); continue; }
-                if (c.Deed != "" && !(line.Needs ?? Array.Empty<NeighbourDeedDef>()).Any(d => d.Id == c.Deed))
-                    wrong.Add(line.Id + " speaks of " + c.Deed + " and does not ask for it");
-                if (c.Day == 0) continue;
+                wrong.AddRange(WordsAgainstDeeds(who.Lines[i]));
                 foreach ((int day, float hour, NeighbourTalkFakes.Save save) in Moments(who, i, days))
-                {
-                    string at = $"{line.Id} on {DayNames[day % 7]} of week {day / 7 + 1} at {hour:0.00}";
-                    if (day % 7 + 1 != c.Day) wrong.Add(at + " is on the wrong day");
-                    if (hour < c.From - Tiny || hour > c.To + Tiny) wrong.Add(at + $" is outside {c.From:0.00} to {c.To:0.00}");
-                    string place = Where(who.Npc.Id, day, hour).Station;
-                    if (place != c.Place) wrong.Add(at + " is said at " + (place ?? "no place") + ", not " + c.Place);
-                    foreach (string must in c.Must)
-                        if (!IsSo(must, day, hour, save)) wrong.Add(at + " claims '" + must + "'");
-                    foreach (string also in c.Also)
-                    {
-                        string[] other = also.Split('@');
-                        string there = Where(other[0], day, hour).Station;
-                        if (there != other[1]) wrong.Add(at + " speaks of " + other[0] + " at " + other[1] + ", who is at " + (there ?? "no place"));
-                    }
-                }
+                    wrong.AddRange(UntrueAt(who, who.Lines[i], day, hour, save));
             }
             return wrong;
+        }
+
+        static readonly Regex OneDay = new Regex(@"\b(today|tonight|this (morning|noon|afternoon|evening)|yesterday)\b", RegexOptions.IgnoreCase),
+            Digging = new Regex(@"\b(clams?|digs?|digging|dug)\b", RegexOptions.IgnoreCase),
+            Witness = new Regex(@"\bI (saw|watched) you\b|\bI had you in the glass\b", RegexOptions.IgnoreCase);
+
+        /// <summary>What a line's words say of the deed itself, whatever the hour.</summary>
+        IEnumerable<string> WordsAgainstDeeds(NeighbourLine line)
+        {
+            if (!_claims.TryGetValue(line.Id, out Claim c)) { yield return line.Id + " is not on the sheet"; yield break; }
+            NeighbourDeedDef[] needs = line.Needs ?? Array.Empty<NeighbourDeedDef>();
+            if (c.Deed != "" && !needs.Any(d => d.Id == c.Deed)) yield return line.Id + " speaks of " + c.Deed + " and does not ask for it";
+            if (c.Day != 0) yield break;
+            bool daily = needs.Any(d => d.Kind == NeighbourDeedKind.GaveThemToday || d.Kind == NeighbourDeedKind.Muddy || d.Kind == NeighbourDeedKind.SleptLastNight);
+            if (!daily && OneDay.IsMatch(line.Text)) yield return line.Id + " names a day for a deed of any day";
+            if (needs.Any(d => d.Id == "neighbour_deed.shellfish_sold") && Digging.IsMatch(line.Text.Replace("tidy digger", "")))
+                yield return line.Id + " says clams or digging, and he may have sold mussels";
+            if (Witness.IsMatch(line.Text)) yield return line.Id + " was not there to see it";
+        }
+
+        /// <summary>Everything the sheet says this line claims, at one moment it may be said.</summary>
+        IEnumerable<string> UntrueAt(NeighbourTalkDef who, NeighbourLine line, int day, float hour, NeighbourTalkFakes.Save save)
+        {
+            if (!_claims.TryGetValue(line.Id, out Claim c)) yield break;
+            string at = $"{line.Id} on {DayNames[day % 7]} of week {day / 7 + 1} at {hour:0.00}";
+            if (c.Day != 0 && day % 7 + 1 != c.Day) yield return at + " is on the wrong day";
+            if (c.To > 0f && (hour < c.From - Tiny || hour > c.To + Tiny)) yield return at + $" is outside {c.From:0.00} to {c.To:0.00}";
+            string place = Where(who.Npc.Id, day, hour).Station;
+            if (c.Place != "" && (place == null || !c.Place.Split(' ').Contains(place))) yield return at + " is said at " + (place ?? "no place") + ", not " + c.Place;
+            foreach (string must in c.Must)
+                if (!IsSo(must, day, hour, save)) yield return at + " claims '" + must + "'";
+            foreach (string also in c.Also)
+            {
+                string[] other = also.Split('@');
+                string there = Where(other[0], day, hour).Station;
+                if (there != other[1]) yield return at + " speaks of " + other[0] + " at " + other[1] + ", who is at " + (there ?? "no place");
+            }
         }
 
         NeighbourTalkDef Copy(NeighbourTalkDef def, Func<NeighbourLine, NeighbourLine> spoil)
@@ -380,16 +429,39 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void NoLineIsSaid_WhenWhatItClaimsIsNotSo([Values(false, true)] bool meantWind)
+        public void NoLineIsSaid_WhenWhatItClaimsIsNotSo_AllTheYearRound([Values(false, true)] bool meantWind)
         {
             if (meantWind) MeantWind();
-            List<string> wrong = _talks.SelectMany(t => Untruths(t, 21)).ToList();
-            Assert.AreEqual(0, wrong.Count, wrong.Count + " untrue moments in three weeks\n" + First(wrong));
+            Assert.GreaterOrEqual(Year, 56);
+            List<string> wrong = _talks.SelectMany(t => Untruths(t, Year)).ToList();
+            Assert.AreEqual(0, wrong.Count, wrong.Count + " untrue moments in a year\n" + First(wrong));
         }
 
         [Test]
-        public void TakeAnAskAway_AndTheSheetFindsTheLineOut(
-            [Values("days", "week one", "hours", "place", "tide", "sky", "wind", "deed", "fog earlier")] string ask)
+        public void ALineThatRemembers_IsNeverSaidToAManWhoHasNotDoneIt()
+        {
+            var wrong = new List<string>();
+            int asked = 0;
+            foreach (NeighbourTalkDef t in _talks)
+                for (int i = 0; i < t.Lines.Length; i++)
+                {
+                    NeighbourLine line = t.Lines[i];
+                    if (_claims[line.Id].Day != 0) continue;
+                    asked++;
+                    if (Moments(t, i, 14, _ => new NeighbourTalkFakes.Save()).Any()) wrong.Add(line.Id + " is said to a man who has done nothing");
+                    if (!Moments(t, i, 14).Any()) wrong.Add(line.Id + " is not said to a man who has done it");
+                }
+            Assert.Greater(asked, 150);
+            CollectionAssert.IsEmpty(wrong);
+        }
+
+        /// <summary>
+        /// Every line, one ask at a time. An ask taken away that lets the line be said at more moments must bring
+        /// out something untrue; else the ask does nothing for the words, or nothing here would notice.
+        /// </summary>
+        [Test]
+        public void TakeAnyAskAway_FromAnyLine_AndTheSheetFindsItOut(
+            [Values("days", "week one", "hours", "place", "hours and place", "tide", "sky", "wind", "deed", "fog earlier", "fog gone", "season")] string ask)
         {
             MeantWind();
             NeighbourLine Spoil(NeighbourLine l)
@@ -399,34 +471,264 @@ namespace HiddenHarbours.Tests.EditMode
                     case "days": l.When.Days = 0; break;
                     case "week one": l.When.LastDay = 0; break;
                     case "hours": l.When.FromHour = l.When.ToHour = 0f; break;
-                    case "place": l.Stations = null; l.When.FromHour = l.When.ToHour = 0f; break;
+                    case "place": l.Stations = null; break;
+                    case "hours and place": l.Stations = null; l.When.FromHour = l.When.ToHour = 0f; break;
                     case "tide": l.When.Tide = 0; break;
                     case "sky": l.When.Sky = 0; break;
                     case "wind": l.When.Wind = 0; break;
                     case "deed": l.Needs = null; break;
                     case "fog earlier": l.When.FogEarlierFrom = l.When.FogEarlierTo = 0f; break;
+                    case "fog gone": l.When.FogGoneBy = 0f; break;
+                    case "season": l.When.Seasons = 0; break;
                 }
                 return l;
             }
             bool Asks(NeighbourLine l) => ask switch
             {
+                "days" => l.When.Days != 0,
                 "week one" => l.When.LastDay > 0,
+                "hours" => l.When.AsksHours,
+                "place" => l.Stations != null && l.Stations.Length > 0,
+                "hours and place" => l.When.AsksHours && l.Stations != null && l.Stations.Length > 0,
                 "tide" => l.When.Tide != 0,
                 "sky" => l.When.Sky != 0,
                 "wind" => l.When.Wind != 0,
                 "deed" => l.Needs != null && l.Needs.Length > 0,
                 "fog earlier" => l.When.AsksFogEarlier,
-                _ => true,
+                "fog gone" => l.When.FogGoneBy > 0f,
+                _ => l.When.Seasons != 0,
             };
             int found = 0;
-            foreach (NeighbourTalkDef t in _talks.Where(t => t.Lines.Any(Asks)))
-            {
-                NeighbourTalkDef copy = Copy(t, Spoil);
-                copy.Lines = copy.Lines.Where((_, i) => Asks(t.Lines[i])).ToArray();
-                found += Untruths(copy, 21).Count;
-                if (found > 0) break;
-            }
+            var idle = new List<string>();
+            var unseen = new List<string>();
+            foreach (NeighbourTalkDef t in _talks)
+                for (int i = 0; i < t.Lines.Length; i++)
+                {
+                    NeighbourLine line = t.Lines[i];
+                    if (!Asks(line)) continue;
+                    NeighbourTalkDef copy = Copy(t, Spoil);
+                    if (WordsAgainstDeeds(copy.Lines[i]).Any()) { found++; continue; }
+                    var before = new HashSet<(int, float)>(Moments(t, i, Year).Select(m => (m.day, m.hour)));
+                    var more = Moments(copy, i, Year).Where(m => !before.Contains((m.day, m.hour))).ToList();
+                    if (more.Count == 0) idle.Add(line.Id);
+                    else if (more.Any(m => UntrueAt(copy, copy.Lines[i], m.day, m.hour, m.save).Any())) found++;
+                    else unseen.Add(line.Id + "  \"" + line.Text + "\"");
+                }
+            TestContext.WriteLine($"{ask}: {found} lines found out; {idle.Count} may be said no oftener without it: {string.Join(", ", idle)}");
             Assert.Greater(found, 0, "no line needs its '" + ask + "' ask, or nothing here would notice");
+            CollectionAssert.IsEmpty(unseen, "said at more moments without '" + ask + "', and nothing noticed");
+        }
+
+        // ---- through a real talk -----------------------------------------------------------------------
+
+        static void Wake(Component c) => c.GetType().GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(c, null);
+
+        /// <summary>As a player's first week stands: the week has begun and he has met this person.</summary>
+        static NeighbourTalkFakes.Save InTheWeek(NeighbourTalkFakes.Save save, NpcDef npc)
+        {
+            NeighbourTalkFakes.Flag(save, "st_peters.first_week");
+            if (!string.IsNullOrEmpty(npc.CompletionFlag)) NeighbourTalkFakes.Flag(save, npc.CompletionFlag);
+            return save;
+        }
+
+        void TheWeekIsOn()
+        {
+            GameServices.Clock = _clock;
+            GameServices.Environment = _env;
+            GameServices.Config = _config;
+            GameServices.IslandWeek = new IslandWeekProgress(Resources.Load<IslandWeekRulesDef>(CatchRecords.IslandWeekResourcesPath));
+            StoryGates.Load(null);
+            DemoBuild.Override = true;
+        }
+
+        /// <summary>Press, and read every bubble to its end as he would, leaving by the last row.</summary>
+        static List<string> HearOut(WorldInteractor interactor, DialoguePresenter bubble)
+        {
+            var said = new List<string>();
+            Assert.IsTrue(interactor.BeginInteract(), "would not talk");
+            for (int page = 0; page < 60 && bubble.IsShowing; page++)
+            {
+                if (bubble.IsFilling) bubble.Advance();
+                if (bubble.IsChoosing)
+                {
+                    for (int n = 0; n < 20 && bubble.SelectedOption < bubble.Options.Count - 1; n++) { bubble.MoveSelection(-1f); bubble.MoveSelection(0f); }
+                    Assert.AreEqual(bubble.Options.Count - 1, bubble.SelectedOption, "the row to say goodbye");
+                }
+                else said.Add(bubble.VisibleText);
+                bubble.Advance();
+            }
+            Assert.IsFalse(bubble.IsShowing, "the talk never ended");
+            return said;
+        }
+
+        [Test]
+        public void EveryLine_IsHeardInTheFirstWeek_InARealTalk()
+        {
+            MeantWind();
+            TheWeekIsOn();
+            var never = new List<string>();
+            var beside = new Dictionary<string, int>();
+            foreach (NeighbourTalkDef who in _talks)
+            {
+                var player = new GameObject("player");
+                var speaker = new GameObject(who.Npc.Id);
+                var host = new GameObject("talk");
+                _made.Add(player); _made.Add(speaker); _made.Add(host);
+                speaker.transform.position = new Vector3(0.5f, 0f, 0f);
+                var it = speaker.AddComponent<Interactable>();
+                it.Configure(who.Npc);
+                var bubble = host.AddComponent<DialoguePresenter>();
+                Wake(bubble);
+                var interactor = host.AddComponent<WorldInteractor>();
+                Wake(interactor);
+                interactor.Configure(player.transform, bubble, new[] { it }, 1.8f);
+                var stand = speaker.AddComponent<KeeperRound>();
+                var here = ScriptableObject.CreateInstance<RoutineDef>();
+                _made.Add(here);
+                here.Entries = Array.Empty<RoutineEntry>();
+                var asset = new SerializedObject(stand);
+                asset.FindProperty("_routine").objectReferenceValue = here;
+                asset.ApplyModifiedPropertiesWithoutUndo();
+
+                for (int i = 0; i < who.Lines.Length; i++)
+                {
+                    NeighbourLine line = who.Lines[i];
+                    var m = Moments(who, i, 7, day => InTheWeek(SaveFor(line, who.Npc.Id, day), who.Npc)).FirstOrDefault();
+                    if (m.save == null) { never.Add(line.Id + ": no moment"); continue; }
+                    NeighbourTalk.Use(null, null);
+                    GameServices.Save = m.save;
+                    (_clock.Day, _clock.Hour) = (m.day, m.hour);
+                    string station = Where(who.Npc.Id, m.day, m.hour).Station;
+                    here.Entries = station == null ? Array.Empty<RoutineEntry>() : new[] { new RoutineEntry { StationId = station } };
+                    Assert.AreEqual(station, NeighbourTalk.StationOf(it), "where he finds them");
+                    bool heard = false;
+                    int talks = 0;
+                    for (; talks < who.Lines.Length + 4 && !heard; talks++)
+                    {
+                        List<string> said = HearOut(interactor, bubble);
+                        heard = said.Contains(line.Text);
+                        string read = who.Npc.Dialogue.WeatherRead != null ? WeatherRead.TodayLine(who.Npc.Dialogue.WeatherRead) : null;
+                        if (!string.IsNullOrEmpty(read) && said[said.Count - 1] == read) said.RemoveAt(said.Count - 1);
+                        if (heard) Assert.AreEqual(line.Text, said[said.Count - 1], "after every other word but the read of the weather");
+                    }
+                    beside[line.Id] = talks;
+                    if (!heard) never.Add($"{line.Id}: {talks} talks on {DayNames[m.day]} at {m.hour:0.00} and not a word of it");
+                }
+            }
+            TestContext.WriteLine("talks until it is heard, most first: " + string.Join(", ", beside.OrderByDescending(b => b.Value).Take(20).Select(b => b.Key + " " + b.Value)));
+            CollectionAssert.IsEmpty(never);
+        }
+
+        [Test]
+        public void Ginny_SaysHerLine_AfterTheGatesWord_ButNotInTheWordItself_NorTheNightBeforeTheWeatherTurns()
+        {
+            TheWeekIsOn();
+            DemoBuild.Override = false;
+            NeighbourTalkDef ginny = _talks.Single(t => t.Npc.Id == "npc.aunt_ginny");
+            StoryGateDef gate = StoryGates.All.Single(g => g.NpcId == ginny.Npc.Id);
+            var player = new GameObject("player");
+            var host = new GameObject("talk");
+            _made.Add(player); _made.Add(host);
+            var it = host.AddComponent<Interactable>();
+            it.Configure(ginny.Npc);
+            var bubble = host.AddComponent<DialoguePresenter>();
+            Wake(bubble);
+            var interactor = host.AddComponent<WorldInteractor>();
+            Wake(interactor);
+            interactor.Configure(player.transform, bubble, new[] { it }, 1.8f);
+            string[] hers = ginny.Lines.Select(l => l.Text).ToArray();
+
+            NeighbourTalkFakes.Save save = InTheWeek(new NeighbourTalkFakes.Save(), ginny.Npc);
+            GameServices.Save = save;
+            save.Data.OwnedLicenses.Add("license.cod");
+            (_clock.Day, _clock.Hour) = (2, 19f);
+            List<string> said = HearOut(interactor, bubble);
+            Assert.IsTrue(gate.TryNote("tasks.st_peters.mend_dory", out StoryGateNote note));
+            int hint = said.IndexOf(note.SpokenHint);
+            Assert.GreaterOrEqual(hint, 0, "the first thing still to do");
+            Assert.AreEqual(hint + 1, said.Count - 1, "and one line after it");
+            CollectionAssert.Contains(hers, said[said.Count - 1]);
+            Assert.AreEqual(hint + 1, HearOut(interactor, bubble).Count, "heard to its end, it is not said again: only her greeting and the hint");
+
+            save.Data.OwnedBoats.Add("boat.dory");
+            save.Data.RepairedBoats.Add("boat.dory");
+            NeighbourTalkFakes.Flag(save, IslandWeekFactRecorder.FishFromDoryKey);
+            NeighbourTalkFakes.Flag(save, IslandWeekFactRecorder.ShellfishSoldKey);
+            (_clock.Day, _clock.Hour) = (7, 19f);
+            Assert.AreEqual(StoryGateTalkKind.Word, StoryGates.TalkWith(ginny.Npc.Id, save).Kind);
+            CollectionAssert.AreEqual(gate.Word.FirstLines, HearOut(interactor, bubble), "the word is alone in her bubble");
+
+            Assert.IsTrue(save.GetFlag(gate.SetsFlag), "and given");
+            said = HearOut(interactor, bubble);
+            Assert.AreEqual(gate.PendingDialogue.FirstLines.Last(), said[said.Count - 1], "nothing after it that night");
+            CollectionAssert.IsEmpty(said.Intersect(hers));
+        }
+
+        // ---- beside a task's words -----------------------------------------------------------------------
+
+        /// <summary>What a task says in this talk, or null in a talk that gives or closes one (nobody adds a line there).</summary>
+        static string TaskWords(string npcId, NeighbourTalkFakes.Save save)
+        {
+            GameServices.Save = save;
+            StoryGateTalk gate = StoryGates.TalkWith(npcId, save);
+            if (gate.Kind == StoryGateTalkKind.Word || gate.IsPendingMorning) return null;
+            if (gate.Kind == StoryGateTalkKind.Hint) return string.Join(" ", gate.Lines);
+            string[] words = SupplyRunTalk.WithTellerLines(npcId, Array.Empty<string>(), save, save, out string given);
+            words = PhotoRequestTalk.WithLines(npcId, words, save, save, out Action heard);
+            return given != null || heard != null ? null : string.Join(" ", words);
+        }
+
+        /// <summary>
+        /// No sum can tell whether two sentences quarrel, so somebody reads them: every line that can follow a
+        /// task's words in one talk is on a list (<c>Fixtures/neighbour-talk-beside-tasks.txt</c>) of pairs that
+        /// have been read together. A new or changed line, or a changed task, brings a pair that is not on it.
+        /// </summary>
+        [Test]
+        public void EveryLineBesideATasksWords_HasBeenReadWithThem()
+        {
+            TheWeekIsOn();
+            MeantWind();
+            NeighbourDeedDef[] deeds = _talks.SelectMany(t => t.Lines).SelectMany(l => (l.Needs ?? Array.Empty<NeighbourDeedDef>()).Concat(l.Unless ?? Array.Empty<NeighbourDeedDef>())).Distinct().ToArray();
+            NeighbourDeedDef Deed(string name) => deeds.Single(d => d.Id == "neighbour_deed." + name);
+            var stories = new Dictionary<string, string[]>
+            {
+                ["npc.aunt_ginny"] = new[] { "dory_mended", "cod_licence", "fish_from_dory", "shellfish_sold" },
+                ["npc.basil_samson"] = new[] { "dory_bought", "dory_needs_named", "plank_hung", "seam_caulked", "dory_painted" },
+                ["npc.odile_marchand"] = new[] { "seals_asked", "seals_done" },
+            };
+            string[] carriers = StoryGates.All.Select(g => g.NpcId)
+                .Concat(Resources.LoadAll<SupplyRunDef>(SupplyRunDef.ResourcesFolder).Select(r => r.TellerNpcId))
+                .Concat(PhotoRequestTalk.Requests().Select(r => r.GiverNpcId)).Where(n => _talks.Any(t => t.Npc.Id == n)).Distinct().ToArray();
+            CollectionAssert.AreEquivalent(stories.Keys, carriers, "somebody else carries a task's words now");
+            var pairs = new SortedSet<string>(StringComparer.Ordinal);
+            foreach (KeyValuePair<string, string[]> story in stories)
+            {
+                NeighbourTalkDef who = _talks.Single(t => t.Npc.Id == story.Key);
+                for (int held = 0; held < 1 << story.Value.Length; held++)
+                    for (int i = 0; i < who.Lines.Length; i++)
+                    {
+                        NeighbourLine line = who.Lines[i];
+                        NeighbourTalkFakes.Save SaveOn(int day)
+                        {
+                            NeighbourTalkFakes.Save save = InTheWeek(SaveFor(line, who.Npc.Id, day), who.Npc);
+                            for (int b = 0; b < story.Value.Length; b++)
+                                if ((held & (1 << b)) != 0) NeighbourTalkFakes.Do(Deed(story.Value[b]), save, who.Npc.Id, day, _perDay);
+                            return save;
+                        }
+                        foreach ((int _, float hour, NeighbourTalkFakes.Save save) in Moments(who, i, 9, SaveOn))
+                        {
+                            if (hour != Mathf.Floor(hour) && line.When.Days == 0) continue;   // by the hour is enough for these
+                            string words = TaskWords(who.Npc.Id, save);
+                            if (!string.IsNullOrEmpty(words)) pairs.Add(line.Id + " | " + words + " | " + line.Text);
+                        }
+                    }
+            }
+            Assert.Greater(pairs.Count, 60);
+            string now = string.Join("\n", pairs);
+            TestContext.WriteLine("SAID TOGETHER\n" + now);
+            var read = new HashSet<string>(File.Exists(BesidePath) ? File.ReadAllLines(BesidePath).Where(l => l.Trim() != "") : Array.Empty<string>(), StringComparer.Ordinal);
+            CollectionAssert.IsEmpty(pairs.Where(p => !read.Contains(p)), "read these together, and put them on the list when they agree");
+            CollectionAssert.IsEmpty(read.Where(p => !pairs.Contains(p)), "no longer said together: take them off the list");
         }
 
         [Test]

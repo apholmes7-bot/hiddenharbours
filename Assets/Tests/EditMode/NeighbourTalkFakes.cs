@@ -55,6 +55,12 @@ namespace HiddenHarbours.Tests.EditMode
             public void Set(string key, bool value) => SetFlag(key, value);
         }
 
+        /// <summary>Set a flag as the shipped save keeps it: readable by name, and in the save's own list.</summary>
+        internal static void Flag(Save save, string key)
+        {
+            if (save.Flags.Add(key)) save.Data.OnboardingFlags.Add(new SaveFlag(key, true));
+        }
+
         /// <summary>Make a deed so in this save, the way the game itself records it, for one person on one day.</summary>
         internal static void Do(NeighbourDeedDef deed, Save save, string npcId, int day, float secondsPerDay)
         {
@@ -62,7 +68,7 @@ namespace HiddenHarbours.Tests.EditMode
             string key = deed.Keys != null && deed.Keys.Length > 0 ? deed.Keys[0] : "";
             switch (deed.Kind)
             {
-                case NeighbourDeedKind.Flags: foreach (string k in deed.Keys) save.Flags.Add(k); break;
+                case NeighbourDeedKind.Flags: foreach (string k in deed.Keys) Flag(save, k); break;
                 case NeighbourDeedKind.BoatBought: d.OwnedBoats.Add(key); save.Flags.Add(SlipDoryStory.OnTheSlipFlag); break;
                 case NeighbourDeedKind.BoatMended:
                 case NeighbourDeedKind.BoatAfloat: d.OwnedBoats.Add(key); d.RepairedBoats.Add(key); break;
