@@ -13,6 +13,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
+using SwimPose = HiddenHarbours.Player.SwimPose;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
