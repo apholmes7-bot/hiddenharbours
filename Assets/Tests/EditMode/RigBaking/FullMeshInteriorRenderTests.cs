@@ -120,7 +120,7 @@ namespace HiddenHarbours.Tests.RigBaking
 
             foreach (FleetHull hull in HullMeshFleet.Hulls)
             {
-                if (!RigMeshAssetBaker.IsMeshInteriorHull(hull.GlobalName)) continue;
+                if (!RigMeshAssetBaker.IsMeshInteriorHull(hull)) continue;
                 if (!PackNames.TryGetValue(hull.Key, out string name))
                     throw new InvalidOperationException(
                         $"'{hull.Key}' ({hull.GlobalName}) is converted by RigMeshAssetBaker." +

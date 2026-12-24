@@ -52,7 +52,6 @@ namespace HiddenHarbours.Tests.RigBaking
         /// </summary>
         static readonly HashSet<string> Dines = new HashSet<string>(StringComparer.Ordinal)
         {
-            "interior.cape_islander_iso",
             "interior.coastal_packet_iso",
             "interior.lobster_boat_iso",
             "interior.tanker_iso",
@@ -60,8 +59,9 @@ namespace HiddenHarbours.Tests.RigBaking
             "interior.lobster_inshore_open_fundy_iso",
             "interior.lobster_inshore_hardtop_newfoundland_iso",
             "interior.lobster_inshore_open_newfoundland_iso",
-            "interior.lobster_inshore_hardtop_northumberland_iso",
             "interior.lobster_inshore_open_northumberland_iso",
+            "interior.lobster_inshore_hardtop_northumberland_iso",
+            "interior.cape_islander_iso",
             "interior.lobster_standard_hardtop_fundy_iso",
             "interior.lobster_standard_open_fundy_iso",
         };
@@ -348,7 +348,7 @@ namespace HiddenHarbours.Tests.RigBaking
             var faults = new List<string>();
             foreach (BoatInteriorDef def in KitDefs())
             {
-                if (string.IsNullOrEmpty(def.SourceSidecar)) continue;
+                if (string.IsNullOrEmpty(def.SourceSidecar) || def.SourceSidecar.EndsWith(".walk.json", StringComparison.Ordinal)) continue;   // a walk is held by HullWalkImportParityTests
                 string path = System.IO.Path.Combine(root, def.SourceSidecar);
                 if (!System.IO.File.Exists(path)) { faults.Add($"{def.Id}: sidecar {def.SourceSidecar} missing"); continue; }
                 object json = DeckSidecarJson.Parse(System.IO.File.ReadAllText(path));

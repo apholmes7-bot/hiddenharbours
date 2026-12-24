@@ -37,9 +37,9 @@ namespace HiddenHarbours.Tests.PlayMode
         string _output;
         HiddenHarbours.Environment.GameClock _clock;
 
-        static BoatHullDef Hull(string name) => AssetDatabase.LoadAssetAtPath<BoatHullDef>(Boats + name + ".asset");
+        protected static BoatHullDef Hull(string name) => AssetDatabase.LoadAssetAtPath<BoatHullDef>(Boats + name + ".asset");
 
-        IEnumerator Load(string scene, string variable = null)
+        protected IEnumerator Load(string scene, string variable = null)
         {
             _output = System.Environment.GetEnvironmentVariable(variable ?? PhotoVariable);
             if (string.IsNullOrEmpty(_output)) Assert.Ignore($"Set {variable ?? PhotoVariable} to capture {Subject}.");
@@ -69,7 +69,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _stage = null;
         }
 
-        MooredBoat Spawn(string name, Vector2 at, float heading, bool crew = false)
+        protected MooredBoat Spawn(string name, Vector2 at, float heading, bool crew = false)
         {
             var owner = _stage.Track(ScriptableObject.CreateInstance<BoatOwnerDef>());
             owner.Boat = Hull(name);
@@ -87,7 +87,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return boat;
         }
 
-        IEnumerator Grab(string name, Vector2 at)
+        protected IEnumerator Grab(string name, Vector2 at)
         {
             yield return _stage.ReFrameOn(at);
             for (int i = 0; i < 3; i++) yield return null;

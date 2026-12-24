@@ -487,7 +487,7 @@ namespace HiddenHarbours.Tests.EditMode
                 .Where(d => d.Anchors != null && d.Anchors.Any(a => a != null && a.Action == BoatBunk.SleepAction))
                 .OrderBy(d => d.Id, System.StringComparer.Ordinal)
                 .ToArray();
-            Assert.GreaterOrEqual(defs.Length, 22, "premise: the 22 kit hulls all sleep");
+            Assert.GreaterOrEqual(defs.Length, 20, "premise: the 20 hulls still on the kit all sleep");
 
             var faults = new List<string>();
             foreach (BoatInteriorDef def in defs)

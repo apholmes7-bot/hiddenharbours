@@ -140,7 +140,7 @@ namespace HiddenHarbours.Tests
                 Assert.AreEqual(index, room);
                 AssertLegacyLine(row.Key, room.Value, entryPoint, entryNormal);
             }
-            Assert.AreEqual(27, Legacy.Count);
+            Assert.AreEqual(25, Legacy.Count);
         }
 
         internal static void AssertLegacyLine(string name, int index, Vector2 point, Vector2 normal)
@@ -154,12 +154,10 @@ namespace HiddenHarbours.Tests
         // Fixed float bits from the pre-change Phase A census, not the method under test.
         private static readonly Dictionary<string, int[]> Legacy = new Dictionary<string, int[]>
         {
-            { "CapeIslanderIso", new[] { 0, 1022739072, 1058139013, -2147483648, -1082130432 } },
             { "CoastalPacketIso", new[] { 1, -1080033280, -1047595581, 0, 1065353216 } },
             { "LobsterBoatIso", new[] { 0, -1124744576, 1058977874, -2147483648, -1082130432 } },
             { "LobsterInshoreHardtopFundyIso", new[] { 0, -1130113248, 1066930274, -2147483648, -1082130432 } },
             { "LobsterInshoreHardtopNewfoundlandIso", new[] { 0, -1127965824, 1059128869, -2147483648, -1082130432 } },
-            { "LobsterInshoreHardtopNorthumberlandIso", new[] { 0, -1129576416, 1048039129, -2147483648, -1082130432 } },
             { "LobsterInshoreOpenFundyIso", new[] { 0, -1130113248, 1066930274, -2147483648, -1082130432 } },
             { "LobsterInshoreOpenNewfoundlandIso", new[] { 0, -1127965824, 1059128869, -2147483648, -1082130432 } },
             { "LobsterInshoreOpenNorthumberlandIso", new[] { 0, -1129576416, 1048039129, -2147483648, -1082130432 } },
