@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2730eaa576ed426a82de9bc8cd677da8, type: 3}
+  m_Name: vehicle_dash.enduro_250
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.VehicleDashDef
+  Id: vehicle_dash.enduro_250
+  Size: {x: 400, y: 144}
+  FullScaleMetersPerSecond: 13.5
+  Stack:
+  - Piece: {fileID: 11400000, guid: 90f8a96f3c2bee54b918933de16542b3, type: 2}
+    At: {x: 100, y: 0}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: 01eb23dc231a58e4eaf33b439af9e817, type: 2}
+    At: {x: 156, y: 100}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: e0be59738301c894980a8d28220eafc3, type: 2}
+    At: {x: 170, y: 5}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: b597da86c6da51d4fbce0ee8550d77d3, type: 2}
+    At: {x: 173, y: 44}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: 58a57ff5cbc3cec4388338f3efeb039b, type: 2}
+    At: {x: 2, y: 16}
+    AtSteer: []

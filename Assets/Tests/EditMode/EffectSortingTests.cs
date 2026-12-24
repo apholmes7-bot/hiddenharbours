@@ -383,6 +383,7 @@ namespace HiddenHarbours.Tests.EditMode
             "Assets/_Project/Code/UI/HelmOverlayHost.cs|_sortingOrder|60",
             "Assets/_Project/Code/UI/RadarOverlayHost.cs|_sortingOrder|64",
             "Assets/_Project/Code/UI/SounderOverlayHost.cs|_sortingOrder|62",
+            "Assets/_Project/Code/UI/VehicleDashHost.cs|_sortingOrder|60",
         };
 
         [Test] public void NoNewSortingOrderLiteral_InTheBandsLowFloor()
