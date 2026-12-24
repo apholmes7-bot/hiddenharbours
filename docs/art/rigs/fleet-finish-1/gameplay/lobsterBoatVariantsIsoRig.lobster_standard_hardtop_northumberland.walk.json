@@ -5,7 +5,7 @@
  "hull": "lobster_standard_hardtop_northumberland",
  "label": "Standard lobster boat, hardtop, the Strait",
  "kind": "cabin",
- "derivedFromRigSha256": "f1e804ab911ff4bb334b3315a23b4e2f5a87febbf0b3f2524a0ac605b6ef4a5a",
+ "derivedFromRigSha256": "a1a3f8d72ca8ecd6153ca2395cb34b2488b8bdaa4f157ede9840d48e6a5b30d8",
  "authoring": "Written by the rig: LobsterBoatVariantsIso.byId('lobster_standard_hardtop_northumberland').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -954,20 +954,36 @@
     "door": "wheelhouse_door",
     "poly": [
      [
-      -0.131,
+      -0.254,
+      0.01
+     ],
+     [
+      0.2,
       0.01
      ],
      [
       0.077,
-      0.01
+      0.133
      ],
      [
       0.077,
+      0.457
+     ],
+     [
+      0.14,
+      0.52
+     ],
+     [
+      -0.194,
       0.52
      ],
      [
       -0.131,
-      0.52
+      0.457
+     ],
+     [
+      -0.131,
+      0.133
      ]
     ],
     "holes": [],
@@ -1407,7 +1423,19 @@
     "x": 0,
     "y": 2.25,
     "z": 2.9504
-   }
+   },
+   "searchlight": {
+    "x": 0,
+    "y": 4.12,
+    "z": 3.4454
+   },
+   "deckFloods": [
+    {
+     "x": 0,
+     "y": -0.8,
+     "z": 3.1904
+    }
+   ]
   },
   "cabinGlow": {
    "x": 0,
@@ -1430,7 +1458,8 @@
     "y": -5.72,
     "z": 1.22
    }
-  ]
+  ],
+  "berths": []
  },
  "interact": [
   {
@@ -1556,7 +1585,7 @@
    },
    "reach": {
     "x": -0.5,
-    "y": 1.22,
+    "y": 1.24,
     "z": 0.5
    },
    "area": "house"
@@ -1581,6 +1610,7 @@
   {
    "id": "pantry_locker",
    "action": "food_storage",
+   "kitchen_storage": "kitchen_storage.pantry_locker",
    "label": "Cupboard",
    "prompt": "Open",
    "at": {
@@ -1615,6 +1645,7 @@
   {
    "id": "cooler",
    "action": "food_storage",
+   "kitchen_storage": "kitchen_storage.cooler",
    "label": "Cooler",
    "prompt": "Open",
    "at": {
@@ -1630,8 +1661,26 @@
    "area": "house"
   },
   {
-   "id": "chair",
+   "id": "seat",
    "action": "sit",
+   "furniture": [
+    [
+     -0.21,
+     1.63
+    ],
+    [
+     0.21,
+     1.63
+    ],
+    [
+     0.21,
+     2.05
+    ],
+    [
+     -0.21,
+     2.05
+    ]
+   ],
    "label": "Chair",
    "prompt": "Sit",
    "at": {
@@ -1677,8 +1726,8 @@
     "z": 0.96
    },
    "reach": {
-    "x": 0.18,
-    "y": 2.14,
+    "x": 0.28,
+    "y": 1.76,
     "z": 0.5
    },
    "area": "house",
