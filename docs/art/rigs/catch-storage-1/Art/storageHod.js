@@ -34,10 +34,10 @@
     if (step === 0) { ring(0.6, Z0); ring(0.34, 0.075); } else { pts.push(...pr(poly(0.93, Z0)), ...pr(poly(0.93, [0, 0.045, 0.115, 0.165][step]))); if (step === 1) ring(0.5, 0.085); if (step === 2) ring(0.5, 0.15); if (step === 3) { ring(0.86, 0.23); ring(0.5, 0.295); } }
     const h = hull(pts), m = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(h, x + 0.5, y + 0.5)) m[y * W + x] = 1; return (memo[key] = m); }
   const views = [];
-  const c = { id: 'hod', W, H, cx: CX, cy: CY, steps: ['few', 'half', 'full', 'brim'], half: [LX * 0.9, LY * 0.9], gap: 0.062, share: [1, 1, 1, 1], floor: Z0, loose: 3, looks: ['clam', 'mussel', 'oyster', 'shell'], target: [1, 1, 1, 1], tall: true,
+  const c = { id: 'hod', W, H, cx: CX, cy: CY, steps: ['few', 'half', 'full', 'brim'], half: [LX * 0.9, LY * 0.9], gap: 0.062, share: [1, 1, 1, 1], floor: Z0, loose: 3, looks: ['clam', 'mussel', 'oyster', 'shell'], target: [1, 1, 1, 1], airy: true,
     surface: (s) => [0.03, 0.07, 0.14, 0.23][s], zone: (s, d) => { const m = solid(s, d); return (x, y) => m[y * W + x]; }, solid,
     view: (d) => views[d] || (views[d] = { w: W, h: H, rgba: new Uint8ClampedArray(W * H * 4), part: Array.from(solid(3, d), (v) => (v ? 'in' : null)) }),
-    // under the shells: the darkest tone of their own card, so no ground shows through the heap
-    bed: (rgba, v, d, n, laid) => { const m = solid(n, d), k = laid.length ? laid[0].k : 'clam', col = root.StorageAnimals.CARD[k].ramps.shell[k === 'mussel' ? 0 : 1]; for (let i = 0; i < W * H; i++) if (m[i]) F.put(rgba, i, col); } };
+    // under the shells no ground shows through the heap: the dark inside under pale clams, else a dark tone of the shells' own card
+    bed: (rgba, v, d, n, laid) => { const m = solid(n, d), k = laid.length ? laid[0].k : 'clam', col = k === 'clam' || laid.some((a) => a.k === 'clam') ? '#3a434a' : root.StorageAnimals.CARD[k].ramps.shell[k === 'mussel' ? 0 : 1]; for (let i = 0; i < W * H; i++) if (m[i]) F.put(rgba, i, col); } };
   root.CatchContainers.hod = c; root.StorageHod = { W, H, cx: CX, cy: CY, back: (d) => layer(d, false), front: (d) => layer(d, true), dims: { l: 2 * LX, w: 2 * LY, h: HZ }, container: c };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -41,7 +41,7 @@
 /* the pail as a container for CatchFill */
 (function (root) {
   'use strict'; const P = root.StoragePail;
-  const c = P.container = { id: 'pail', W: P.W, H: P.H, cx: P.cx, cy: P.cy, steps: ['few', 'half', 'full', 'brim'], half: [0.115, 0.115], round: true, gap: 0.068, view: P.view, floor: 0,
+  const c = P.container = { id: 'pail', W: P.W, H: P.H, cx: P.cx, cy: P.cy, steps: ['few', 'half', 'full', 'brim'], half: [0.115, 0.115], round: true, gap: 0.068, airy: true, view: P.view, floor: 0,
     // the surface, in metres above the ground: a pixel or more a step.  These are pixels first (24.5 to the metre upright), not litres
     surface: (step) => [0.185, 0.225, 0.262, 0.325][step], mound: () => 29,
     // for the faces: the inside is a cone 0.095 m in radius at the floor and 0.12 at the lip

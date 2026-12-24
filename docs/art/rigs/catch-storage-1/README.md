@@ -54,8 +54,10 @@ Some pictures of the game are read. If one is a text file of three lines: `git l
 
 ## How it works
 
-- **No animal is drawn here.** Each is a picture of its own rig, copied pixel for pixel, cut only by a rim, a slat or a neighbour. A lying fish is `deck` column 0, a standing one `tail`, crabs and lobsters `lay`, shells `renderItem`.
+- **No animal is drawn here.** Each is a picture of its own rig, copied pixel for pixel, cut only by a rim, a slat or a neighbour. A lying fish is `deck` column 0, a standing one `tail`, crabs and lobsters `lay`, shells `renderItem`. One more: `belly`, a herring lying a little further over, pale side up. The rig draws it too; only the turn is set (`lib/animals.cjs`). It is used in the dry blue tray, where blue backs vanish.
 - **A fuller step is the step before with more on top.** The list is one list; `few` is its beginning. So nothing that is in ever moves.
+- **What went in first stays in sight:** at least half of it still shows at the next step, and a mixed load keeps its main colour at every step. A second crab or cod may slip in behind the first.
+- **Cod in the pail are told by the fork.** 1, 2, 3, then 5 tails, side on, each at its own height, one pale side to us and the last bent over the rim. They look the same in every facing.
 - **The surface rises.** Each step may fill the mouth up to a row of its own. Only tails, claws and feelers may pass the rim; at `brim` a round mound does.
 - **No crumbs.** An animal is not laid where a cut would leave a patch of it under four pixels. Small shells count with their own kind: they are clumps.
 - **Each facing has its own arrangement** of the same animals. `tools/search.cjs` tries some hundreds and keeps the one with the clearest steps, claws over the rim and dark gaps between bodies. The faces use the arrangement of dir 0.
@@ -70,7 +72,7 @@ stand with the ground under their middle at 0,0,0, x along the long side, y away
 
 | | Faces |
 |---|---|
-| Hand pail | 68 empty, up to 230 at brim (at most 250) |
+| Hand pail | 68 empty, up to 218 at brim (at most 250) |
 | Deck tray, dry, on ice, lidded | at most 400 |
 | Open crate; two shut crates | at most 400 |
 

@@ -43,15 +43,16 @@
     const mats = {}, faces = []; let used = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || a - b), sum = 0; const keep = [];
     for (const i of used) { const a = animal(laid[i].k, laid[i].z); if (sum + a.faces.length > max) continue; sum += a.faces.length; keep.push(i); }
     keep.sort((a, b) => a - b); void n;
-    for (const i of keep) { const a = laid[i], an = animal(a.k, a.z), m = a.pic.im, zs = Math.max(low || 0, c.surface(a.step)) + (a.up || 0) / 24.5 * 0.5, mx = a.X + m.w / 2, my = a.Y + m.h / 2, h = (C.SHELLS[a.k] ? (a.h || 0) : a.head) * -Math.PI / 4;
+    for (const i of keep) { const a = laid[i], an = animal(a.k, a.z), m = a.pic.im, zs = Math.max(low || 0, c.surface(a.step)) + (a.up || 0) / 24.5 * 0.5, mx = a.X + m.w / 2, my = a.Y + m.h / 2, h = (C.SHELLS[a.k] || (c.turnCost && !C.CRUST[a.k]) ? (a.h || 0) : a.head) * -Math.PI / 4;
       Object.assign(mats, an.mats); const ch = Math.cos(h), sh = Math.sin(h);
       const x = (mx - c.cx) / 32; let move;
       if (a.pic.stand) { const foot = (c.cy - (a.Y + m.h)) / 32, y = Math.max(-c.half[1], Math.min(c.half[1], (foot - (c.floor || 0) * F.CE) / F.SE)) * 0.6; // head down on the floor, tail up, its back turned to its heading
         move = (p) => { const u = p[0], v = p[2] - 0.02; return [x * 0.75 + u * Math.cos(h) - v * Math.sin(h), y + u * Math.sin(h) + v * Math.cos(h), (c.floor || 0) + 0.005 + an.len / 2 - p[1]]; }; }
       else { const y = Math.max(-c.half[1], Math.min(c.half[1], ((c.cy - my) / 32 - zs * F.CE) / F.SE)); move = (p) => [x + p[0] * ch - p[1] * sh, y + p[0] * sh + p[1] * ch, zs + p[2]]; }
+      // (in the tray the fish of the faces lie along it, without the slant a single picture may give them)
       // nothing goes through the wall: under the rim it is drawn in, and what is too long for the mouth lies over the rim
       const keep = c.wall ? (p) => c.wall(p, a.pic.stand) : (p) => p;
-      for (const f of an.faces) { const v = f.v.map((p) => keep(move(p)).map(r5)), g = Object.assign({}, f, { v, n: F.normal(v).map(r5), part: 'catch', animal: i }); if (!f.twoSided) { const t0 = move([0, 0, 0]), t1 = move(f.n), d = t1.map((q, j) => q - t0[j]); if (d[0] * g.n[0] + d[1] * g.n[1] + d[2] * g.n[2] < 0) { g.v = g.v.slice().reverse(); g.n = F.normal(g.v).map(r5); } } faces.push(g); } }
+      for (const f of an.faces) { const v = f.v.map((p) => keep(move(p)).map(r5)), g = Object.assign({}, f, { v, n: F.normal(v).map(r5), part: 'catch', animal: i }); if (a.s === 'belly') g.mat = g.mat.replace('_SIDE', '_BELLY').replace('_BACK', '_SIDE'); if (!f.twoSided) { const t0 = move([0, 0, 0]), t1 = move(f.n), d = t1.map((q, j) => q - t0[j]); if (d[0] * g.n[0] + d[1] * g.n[1] + d[2] * g.n[2] < 0) { g.v = g.v.slice().reverse(); g.n = F.normal(g.v).map(r5); } } faces.push(g); } }
     return { faces, mats, animals: keep.length, of: count.size };
   }
   function pail(step, look) { const P = root.StoragePail, fs = P.faces({ held: true }), dz = -(P.dims.high + P.dims.bail), got = step === 'empty' ? { faces: [], mats: {}, animals: 0 } : lay(P.container, look, step, 250 - fs.length);

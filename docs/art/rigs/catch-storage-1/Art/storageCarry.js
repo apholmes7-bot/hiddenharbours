@@ -39,7 +39,7 @@
     crust: [[['lobster', 0], ['lobster', 0], ['crab', 0]], [['lobster', 0], ['lobster', 0], ['crab', 0], ['crab', 0], ['lobster', 0]]],
   };
   tray.plan = (look, rnd) => { if (!T[look]) return null; const out = [], h = tray.half, crust = look === 'crust';
-    T[look].forEach((list, step) => list.forEach(([k, z], i) => { const n = list.length, a = (i + rnd()) / n; out.push({ step, k, z, s: crust ? 'lay' : 'deck', h: crust ? Math.floor(rnd() * 8) : (rnd() < 0.5 ? 2 : 6), turn: crust ? [0] : [0, 1, -1], x: (rnd() * 2 - 1) * h[0] * (k === 'cod' ? 0.25 : 0.75), y: (1 - 2 * a) * h[1] * 0.85, up: 0 }); }));
+    T[look].forEach((list, step) => list.forEach(([k, z], i) => { const n = list.length, a = (i + rnd()) / n; out.push({ step, k, z, s: crust ? 'lay' : 'deck', h: crust ? Math.floor(rnd() * 8) : (rnd() < 0.5 ? 2 : 6), turn: crust ? [0] : [0, 1, -1], x: (rnd() * 2 - 1) * h[0] * (k === 'cod' ? 0.25 : 0.75), y: (1 - 2 * a) * h[1] * 0.85, up: 0, back: step === 1 && k === 'cod' && i === 0 }); }));
     return out; };
   root.CatchContainers.tray = tray; root.CatchContainers.tote = tote;
   root.StorageCarry = { N, CX, CY, tray, tote, ICE, ice, cell, D, marks };

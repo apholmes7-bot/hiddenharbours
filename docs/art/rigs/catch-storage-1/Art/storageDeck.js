@@ -29,7 +29,7 @@
   const paint = (faces, d, mats) => F.paint(faces, mats || MATS, { w: N, h: N, cx: CX, cy: CY, dir: d });
   const top = (z, d) => once('top' + z + '|' + d, () => paint(tub().concat([q(...rect(L / 2 - T, W / 2 - T, z), 'ICE', 0, 'surface')]), d).part);
   function tray(id, iced) {
-    const c = { id, seeds: 'deck', W: N, H: N, cx: CX, cy: CY, steps: ['few', 'half', 'full', 'brim'], half: [L / 2 - T - 0.02, W / 2 - T - 0.02], floor: 0.02, loose: 3, turnCost: 5, apart: 0.25, gap: 0.075, share: [1, 1, 1, 1], target: [0.28, 0.5, 0.78, 0.95], looks: ['fish', 'silver', 'ground', 'flat', 'shell', 'crust'], iced,
+    const c = { id, W: N, H: N, cx: CX, cy: CY, steps: ['few', 'half', 'full', 'brim'], half: [L / 2 - T - 0.02, W / 2 - T - 0.02], floor: 0.02, loose: 3, turnCost: 5, apart: 0.25, gap: 0.075, share: [1, 1, 1, 1], target: [0.28, 0.5, 0.78, 0.95], looks: ['fish', 'silver', 'ground', 'flat', 'shell', 'crust'], iced,
       view: (d) => once('view' + d, () => { const v = paint(tub(), d); return { w: N, h: N, rgba: v.rgba, part: v.part }; }), surface: (s) => FILL[Math.max(0, s)], mound: (d) => c.lowest(d) - 3,
       lowest: (d) => once('low' + d, () => { const p = c.view(d).part; return Math.floor(p.findIndex((k) => k === 'in' || k === 'rim') / N); }),
       zone: (s, d, small) => { const t = top(FILL[Math.min(s, 3)], d); if (s < 3 && !small) return (x, y) => t[y * N + x] === 'surface'; const cut = small ? [0.38, 0.56, 0.78, 1][s] : 1, B = F.cam(d);
@@ -37,7 +37,7 @@
         return (x, y) => { const z = FILL[s], sy = (CY - y - 0.5) / 32, sx = (x + 0.5 - CX) / 32, gy = (sy - (z + (s === 3 ? 0.055 : 0)) * F.CE) / F.SE, X = sx * B.c + gy * B.s, Y = -sx * B.s + gy * B.c, r = Math.hypot(X / 0.37, Y / 0.22) / 1.42; return s === 3 ? r <= 0.8 || t[y * N + x] === 'surface' : t[y * N + x] === 'surface' && r <= cut; }; },
       wall: (p) => { const x = Math.max(-L / 2 + T, Math.min(L / 2 - T, p[0])), y = Math.max(-W / 2 + T, Math.min(W / 2 - T, p[1])); return (x === p[0] && y === p[1]) || p[2] >= H + 0.004 ? p : Math.abs(p[0] - x) + Math.abs(p[1] - y) > 0.012 ? [p[0], p[1], H + 0.006] : [x, y, p[2]]; } };
     if (iced) c.bed = (rgba, v, d, n) => { const p = once('ice' + n + '|' + d, () => paint(tub().concat(ice(FILL[Math.max(0, n)])), d)); for (let i = 0; i < N * N; i++) if (p.part[i] === 'ice') rgba.set(p.rgba.subarray(i * 4, i * 4 + 4), i * 4); };
-    c.plan = trayPlan; return c;
+    c.plan = (look, rnd) => trayPlan(look, rnd, iced); return c;
   }
   const PLAN = {
     ground: [[['cod', 1]], [['cod', 0]], [['cod', 0], ['cod', 1]], [['cod', 1], ['cod', 0], ['cod', 1]]],
@@ -46,7 +46,8 @@
     fish: [[['cod', 0]], [['herring', 1], ['herring', 2], ['herring', 1]], [['cod', 1], ['herring', 1]], [['cod', 0], ['cod', 1], ['herring', 2], ['cod', 0]]],
     crust: [[['lobster', 0], ['crab', 0]], [['lobster', 0]], [['lobster', 0], ['crab', 0], ['lobster', 0]], [['lobster', 0], ['crab', 0], ['lobster', 0]]],
   };
-  function trayPlan(look, rnd) { if (!PLAN[look]) return null; const out = [], crust = look === 'crust'; PLAN[look].forEach((list, step) => list.forEach(([k, z], i) => { const a = (i + rnd()) / list.length; out.push({ step, k, z, s: crust ? 'lay' : 'deck', h: crust ? Math.floor(rnd() * 8) : rnd() < 0.5 ? 2 : 6, turn: crust ? [0] : [0, 1, -1], x: (rnd() * 2 - 1) * 0.35 * (k === 'cod' ? 0.25 : 0.75), y: (1 - 2 * a) * 0.2 * (step === 3 ? 0.7 : 0.9), up: 0 }); })); return out; }
+  // blue herring sink into dry blue plastic: there the first two and every other one lie pale belly up; on white ice they show their backs
+  function trayPlan(look, rnd, iced) { if (!PLAN[look]) return null; const out = [], crust = look === 'crust'; PLAN[look].forEach((list, step) => list.forEach(([k, z], i) => { const a = (i + rnd()) / list.length; out.push({ step, k, z, s: crust ? 'lay' : k === 'herring' && !iced && (step + i) % 5 < 3 && !(step === 0 && i === 2) ? 'belly' : 'deck', h: crust ? Math.floor(rnd() * 8) : rnd() < 0.5 ? 2 : 6, turn: crust ? [0] : [0, 1, -1], x: (rnd() * 2 - 1) * 0.35 * (k === 'cod' ? 0.25 : 0.75), y: (1 - 2 * a) * 0.2 * (step === 3 ? 0.7 : 0.9), up: 0, back: step === 1 && (k === 'cod' || k === 'flounder' || crust) }); })); return out; }
 
   // ---- the lid ----------------------------------------------------------------------------------------------------------------
   function lidFaces() { const l0 = rect(L / 2 + 0.012, W / 2 + 0.012, H - 0.03), l1 = rect(L / 2 + 0.012, W / 2 + 0.012, H + 0.02), p1 = rect(L / 2 - 0.05, W / 2 - 0.05, H + 0.021), M = 'LIDPLASTIC', f = walls(rect(L / 2, W / 2, 0), rect(L / 2, W / 2, H - 0.03), 'PLASTIC', -0.45, 'wall').concat(tub().filter((g) => g.part === 'wall' && g.edge), walls(l0, l1, M, -0.8, 'lid'));
@@ -74,7 +75,7 @@
 
   // ---- faces --------------------------------------------------------------------------------------------------------------------
   const r5 = (c) => +(+c).toFixed(5), tidy = (id, extra, mats, faces) => Object.assign({ id, units: 'metres', grip: null, ground: [0, 0, 0], light: 'tone step = round(light x 3 + 2.7 + tone), 0 to 4', keyline: false }, extra, { materials: mats, faces: faces.map((f) => { const v = f.v.length === 3 ? f.v.concat([f.v[2]]) : f.v, o = { v: v.map((p) => p.map(r5)), n: (f.n || F.normal(f.v)).map(r5), mat: f.mat, tone: r5(f.tone || 0), part: f.part || 'crate' }; if (f.edge) o.edge = r5(f.edge); if (f.twoSided) o.twoSided = true; return o; }) });
-  function trayFaces(step, look, iced) { const c = root.CatchContainers.deck, n = c.steps.indexOf(step), base = tub().concat(iced ? ice(FILL[Math.max(0, n)]) : []), got = n < 0 ? { faces: [], mats: {}, animals: 0 } : HE.lay(c, look, step, 400 - base.length, iced ? FILL[n] : 0); return tidy('deck_tray', { step, look: look || null, ice: !!iced, animals: got.animals }, Object.assign({ PLASTIC: MATS.PLASTIC }, iced ? { ICE: MATS.ICE } : {}, got.mats), base.concat(got.faces)); }
+  function trayFaces(step, look, iced) { const c = root.CatchContainers.deck, n = c.steps.indexOf(step), base = tub().concat(iced ? ice(FILL[Math.max(0, n)]) : []), got = n < 0 ? { faces: [], mats: {}, animals: 0 } : HE.lay(iced ? root.CatchContainers.deckIce : c, look, step, 400 - base.length, iced ? FILL[n] : 0); return tidy('deck_tray', { step, look: look || null, ice: !!iced, animals: got.animals }, Object.assign({ PLASTIC: MATS.PLASTIC }, iced ? { ICE: MATS.ICE } : {}, got.mats), base.concat(got.faces)); }
   // today's crate faces: its own bias b is the tone, its own depth nudge db the edge
   const crateFaces = (dz) => CR.faces().map((f) => ({ v: f.v.map((p) => [p[0], p[1], p[2] + (dz || 0)]), mat: f.mat, tone: f.b || 0, edge: f.db || 0, part: 'crate' }));
   function openFaces(step) { const c = root.CatchContainers.open, side = crateFaces().filter((f) => f.mat !== 'SEAM' && f.mat !== 'LID'), base = side.concat(inner()), got = step === 'empty' ? { faces: [], mats: {}, animals: 0 } : HE.lay(c, 'lobster', step, 400 - base.length); return tidy('open_crate', { step, look: step === 'empty' ? null : 'lobster', animals: got.animals }, Object.assign({}, R, CMATS, got.mats), base.concat(got.faces)); }

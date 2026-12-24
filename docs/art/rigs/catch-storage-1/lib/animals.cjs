@@ -21,7 +21,11 @@ function load() {
   const g = shellKit.load(), f = finKit.host(), F = f.FishIso2, X = f.Finfish1, A = today(), memo = new Map(), sc = {};
   const once = (k, make) => { if (!memo.has(k)) memo.set(k, make(k)); return memo.get(k); };
   const scales = (sp) => sc[sp] || (sc[sp] = fishScales(F, A, sp));
+  /* `belly`: a fish lying still on its side, turned a little further so that its pale belly faces up.  The rig's own body, colours and
+     pixels: only the turn is set, in the rig's own table, and put back. */
+  const belly = (sp, size, row) => { const P = F.POSE.roll, was = P[0]; P[0] = { roll: row < 4 ? 1.9 : -1.9 }; try { return X.detail(row, { species: sp, anim: 'roll', frame: 0, waterZ: null, scale: scales(sp)[size] }).rgba; } finally { P[0] = was; } };
   const fish = (sp, size, state, row) => once(`${sp}.${size}.${state}.${row}`, (k) => {
+    if (state === 'belly') return crop(belly(sp, size, row), X.CELL.W, X.CELL.H, F.pivot.x, F.pivot.y, k);
     const c = X.detail(row, { species: sp, [X.REST[state] ? 'rest' : 'anim']: state, frame: 0, scale: scales(sp)[size] }).rgba;
     return crop(c, X.CELL.W, X.CELL.H, F.pivot ? F.pivot.x : X.CELL.W / 2, F.pivot ? F.pivot.y : X.CELL.H / 2, k); });
   const C = g.Crustacean2, SH = g.Shellfish2;

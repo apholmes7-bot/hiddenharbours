@@ -26,7 +26,8 @@ function plan() {
   const SC = g.StorageCarry, cap = (s) => s[0].toUpperCase() + s.slice(1), carry = (name, l, s, d, draw, R) => { let im = null; const get = () => im || (im = trim(draw(), SC.CX, SC.CY)), o = { group: 'carry', file: name, replaces: R, look: l, step: s, facing: FACE[cw(d)], layout: 'one picture, trimmed', make: get }; Object.defineProperty(o, 'cell', { enumerable: true, get: () => [get().w, get().h] }); Object.defineProperty(o, 'pivot', { enumerable: true, get: () => [get().px, get().py] }); add(o); };
   D8.forEach((d) => { const FC = FACE[cw(d)]; for (const [id, n, plain] of [['tray', 'CarryFishTray', 'fish'], ['tote', 'CarryClamTote', 'shell']]) { carry(`${n}_Empty_${FC}.png`, null, 'empty', d, () => ({ w: SC.N, h: SC.N, rgba: B[id].view(d).rgba }), true);
       for (const l of B[id].looks) for (const s of B[id].steps) carry(`${n}_${cap(s)}${l === plain ? '' : '_' + l}_${FC}.png`, l, s, d, () => fill(id, l, s, d), l === plain); }
-    for (const k of ['lobster', 'crab']) for (const s of ['part', 'full']) carry(`CarryLobsterCrate_${cap(s)}${k === 'crab' ? '_crab' : ''}_${FC}.png`, k, s, d, () => g.StorageCrate.view(k, s, d), false); });
+    for (const k of ['lobster', 'crab']) for (const s of ['part', 'full']) carry(`CarryLobsterCrate_${cap(s)}${k === 'crab' ? '_crab' : ''}_${FC}.png`, k, s, d, () => g.StorageCrate.view(k, s, d), false);
+    for (const k of ['lobster', 'crab']) for (const s of ['part', 'full']) carry(`CarryLobsterCrateOpen_${cap(s)}${k === 'crab' ? '_crab' : ''}_${FC}.png`, k, s, d, () => fill('carryOpen', k, s, d), false); });
   // on deck
   const SD = g.StorageDeck, T = { group: 'deck', cell: [48, 48], pivot: [24, 30], layout: '8 cells clockwise from north', replaces: false };
   add({ ...T, file: 'DeckTray_Empty.png', step: 'empty', make: () => join(D8.map((k) => ({ w: 48, h: 48, rgba: B.deck.view(cw(k)).rgba }))) });

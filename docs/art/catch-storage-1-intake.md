@@ -1,6 +1,6 @@
 # Catch storage 1: what the game side has to do
 
-The kit is `docs/art/rigs/catch-storage-1/`: 551 pictures and masks in `sheets/`, 108 files of faces in `held/`, and `manifest.json` with every file's
+The kit is `docs/art/rigs/catch-storage-1/`: 615 pictures and masks in `sheets/`, 108 files of faces in `held/`, and `manifest.json` with every file's
 size, cell, pivot, layout, look, step and whether it replaces a picture (**R**) or is new (**N**). Made and checked with plain Node only.
 **No game test, no editor and no import has been run.**
 
@@ -10,7 +10,7 @@ size, cell, pivot, layout, look, step and whether it replaces a picture (**R**) 
 |---|---|
 | `Bucket_pail_*.png` (R 13, N 76), `Hod2_*.png` (R 6, N 12) | `Fishing/Storage/` |
 | `LaidTool_clam_bucket_*.png` (R 2, N 3) | `Fishing/Iso/LaidTools/` |
-| `CarryFishTray_*`, `CarryClamTote_*` (R 48), their looks and `CarryLobsterCrate_Part/Full*` (N) | `Sprites/DeckGear/Carry/` |
+| `CarryFishTray_*`, `CarryClamTote_*` (R 48), their looks `CarryLobsterCrate_Part/Full*` and `CarryLobsterCrateOpen_*` (N) | `Sprites/DeckGear/Carry/` |
 | `DeckTray_*`, `DeckCrateOpen_*`, `DeckCrateStack` (N) | a place of your choice; `DeckCrate.png` stays as it is |
 | `Appliance_chestFreezer*.png` (R 2) | `Resources/Appliances/` |
 | `codFlake.png`, `herringSticks.png` (R), `_bare` (N) | `Sprites/Wharf/Decor/` |
@@ -26,10 +26,10 @@ size, cell, pivot, layout, look, step and whether it replaces a picture (**R**) 
 2. Stop the old bakers from writing the old pictures back: `CatchStorageBaker.cs` (pails), `CatchPass2StorageBaker.cs` and `tools/flat-tones/bake-catch-pictures.cjs` (hod).
 3. `codFlake.recipe.json` and `herringSticks.recipe.json` hold the sheet's hash: renew both. `tools/rig-recipes/nmc-flat-decor.cjs` would write the old sheets back.
 4. `CatchFillMath.BucketGroupFor` and the picture list of `BucketFillPresenter.cs` know three looks: teach them the thirteen. Until then `fish`, `shell` and `crust` are fair for their whole group.
-5. A mixed load: use the mixed look when the second kind is about a third or more; else the look of the commonest.
+5. A mixed load, advice: show the mixed look from about a third of the second kind; below that, the look of the commonest.
 6. `LaidToolDef.cs` knows empty and shellfish: add mussels, fish and crabs.
 7. Held pail: bake the meshes from `held/pail_*.json`. No dark line (`RigMeshExtractor.cs` asks for one today).
-8. A look for the hod, the tray, the tote and the crate; import the crate's part and full.
+8. A look for the hod, the tray, the tote and the crate; import the crate's part and full. **Two sets to choose from:** `CarryLobsterCrate_Part/Full` has its lid on, the catch seen through the slats; `CarryLobsterCrateOpen_Part/Full` is the same crate carried without its lid, the lobsters or crabs in plain sight. The open one reads far better.
 9. Deck tray: eight facings or the mesh; `_ice` when there is ice in it, `DeckTray_Lid` for the lid. `DeckContainerPresenter.cs` shows one upright picture for every heading today.
 10. Neighbours' crate: `crateOpen_*.json` on the pot boats, `DeckCrateOpen_*` at the landing, `DeckCrateStack` where two stand.
 11. Lying fish in the freezer, on the board and in crates: column 0 of `Fish_<sp>_deck.png` only. The other columns are a fish in mid flop.
@@ -42,13 +42,16 @@ size, cell, pivot, layout, look, step and whether it replaces a picture (**R**) 
 ## 3. Things noticed
 
 - **Two dark specks on the old cod flake's wood** (its posts showing between the slats) are today's own pixels. The wood was not to be touched, so they stay.
-- The shop window's own marble slab in the fish market (`stage`) still shows two of the old stamped fish. It is not on the list of pictures to replace.
+- The two large fish in the market's front window, one grey and one orange, are still the old shapes. They belong to the window's slab (`stage`), which is not among the seven pictures replaced here. They need a pass of their own.
 - `herringSticks` can not be drawn bare by its own rig. The kit makes that one change in memory; an option in the rig would be better.
-- **Sizes against capacity.** The fish tray counts 12 fish and is 0.80 m long. A middle cod of the new kit is 30 pixels, 0.94 m: it does not fit in at all, and is drawn slantwise with its tail over the end. Twelve herring lie in it easily, twelve cod do not. Whether size should count is a question for the owner.
+- **Sizes against capacity.** The fish tray counts 12 fish and is 0.80 m long. A middle cod of the new kit is 30 pixels, 0.94 m: it does not fit in at all, and is drawn slantwise with its tail over the end. Twelve herring lie in it easily, twelve cod do not. See the open question.
 
-## 4. Open questions
+## 4. Decided
 
-1. A light cod stands head down in the pail, its tail well over the rim. Allowed, or no cod in a pail? Recommended: allowed.
-2. The neighbours' crates open while they work, or shut as today? Recommended: open at the hauler, shut when stacked.
-3. A mixed pail: from what share does the mixed look show? Recommended: a third.
-4. The clams are chalk white on a pale lip, the quietest look in the pail. Leave, or a darker pail? Recommended: leave; the steps read.
+- A light cod may stand head down in the pail, its tail out.
+- The neighbours' crates: open at the hauler, shut when stacked.
+- The mixed look shows from about a third of the second kind (step 5 above).
+
+## 5. Open question
+
+**Should a fish's size count toward what fits?** Today a tray takes 12 fish of any size. It changes numbers in the game's data, so it is not decided here. The kit's advice: yes, later.

@@ -8,12 +8,16 @@ function score(g, c, look, seed, d) {
     if (!small) { miss += laid.notes.length; if (laid.notes.length > 3) return { total: -1e9, worst: 0, miss }; }
     let last = 0; c.steps.forEach((s, k) => { const r = C.compose(c, laid, s, d); let inn = 0, all = 0; const seen = new Map(); for (let i = 0; i < r.own.length; i++) if (r.own[i] >= 0) { all++; if (ok[i] === 1) inn++; seen.set(r.own[i], (seen.get(r.own[i]) || 0) + 1); }
       if (last) { const gr = all / last; worst = Math.min(worst, gr); if (gr < 1.22) total -= 12 + 60 * (1.22 - gr); } last = all;
-      total -= Math.abs(inn / mouth - (c.target || [0.4, 0.66, 0.92, 0.97])[k]) * 4;
+      total -= Math.abs(inn / mouth - (c.airy && look === 'clam' ? [0.3, 0.5, 0.72, 0.8] : c.target || [0.4, 0.66, 0.92, 0.97])[k]) * 4;
       let over = 0, claws = 0; for (let i = 0; i < r.own.length; i++) if (r.own[i] >= 0 && ok[i] === 2) { over++; const a = laid[r.own[i]], q = (Math.floor(i / c.W) - a.Y) * a.pic.im.w + i % c.W - a.X; if (g.CatchFill.CRUST[a.k] && r.view.part[i] !== 'x' && a.pic.claw && a.pic.claw(q)) claws++; }
       total += Math.min(claws, 8) * 0.25; if (k === (c.brim == null ? c.steps.length - 1 : c.brim)) total += Math.min(over, 24) * 0.25;
       if (look === 'shell' && k) { let m = 0; for (const [id, n] of seen) if (laid[id].k === 'mussel') m += n; total -= Math.abs(m / all - 0.36) * 14; }
       if (!small) { let clear = 0; for (const [id, n] of seen) if (laid[id].step === k) clear = Math.max(clear, n / laid[id].pic.im.n); total += clear * 1.5; } }); }
-  for (const a of C.settle(c, look, d, seed)) if (a.pic.stand) total -= [3, 1, 0, 1, 3, 1, 0, 1][a.k === 'flounder' ? 2 : a.head] * 0.7;
+  { const laid = C.settle(c, look, d, seed), main = { crust: 'lobster', fish: 'cod', shell: 'clam' }[look]; let few = 0; c.steps.forEach((s, k) => { const r = C.compose(c, laid, s, d), W = c.W; let one = 0, all = 0, mine = 0;
+    for (let i = 0; i < r.own.length; i++) if (r.own[i] >= 0) { all++; if (!laid[r.own[i]].step) one++; if (laid[r.own[i]].k === main) mine++; }
+    if (!k) few = one; else total -= Math.max(0, (k === 1 ? 0.62 : 0.4) - one / few) * 60; if (main && mine < all * 0.55) total -= 8 + (0.55 - mine / all) * 60; if (main && k && mine > all * 0.88) total -= (mine / all - 0.88) * 80;
+    // the fork of every standing tail: whole, and clear of its neighbours
+    laid.forEach((a, n) => { if (!a.pic.stand || a.step > k || a.k !== 'cod') return; let see = 0, of = 0, near = 0; for (let y = 0; y < 4; y++) for (let x = 0; x < a.pic.im.w; x++) { if (!a.pic.im.rgba[(y * a.pic.im.w + x) * 4 + 3]) continue; of++; const i = (a.Y + y) * W + a.X + x; if (r.own[i] === n) { see++; for (const j of [i - 1, i + 1, i - W, i + W]) if (r.own[j] >= 0 && r.own[j] !== n) near++; } } total += 4 * see / of - near * 0.35; }); }); }
   return { total: total - miss * 6, worst, miss };
 }
 function best(cid, look, tries) { const { g } = load(), c = g.CatchContainers[cid]; const out = { seed: [], total: 0, worst: 9, miss: 0 }; for (let d = 0; d < 8; d++) { let b = null; for (let s = 1; s <= tries; s++) { const r = score(g, c, look, s, d); if (!b || r.total > b.total) b = Object.assign({ seed: s }, r); } out.seed.push(b.seed); out.total += b.total; out.worst = Math.min(out.worst, b.worst); out.miss += b.miss; } return out; }
