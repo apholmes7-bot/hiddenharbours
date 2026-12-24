@@ -7193,7 +7193,8 @@ Shader "HiddenHarbours/Water"
                     float rim = step(dot(q, q), 1.0) * (1.0 - step(max(outside.x, outside.y), 1.0));
                     // Keep the far arc a tone dimmer until the last fade. Then turn the cut
                     // about the centre by a fixed angle per strike. Crossings keep the brighter rim.
-                    float tone = ceil((1.0 - life) * tones);
+                    // A strike opens from one dim speck: brightest as the ring forms, not at the first cell.
+                    float tone = min(ceil((1.0 - life) * tones), radius + 1.0);
                     float fade = step(1.0, delta.y);
                     if (_RainRingArcSpread > 0.0 && tone == 1.0)
                     {

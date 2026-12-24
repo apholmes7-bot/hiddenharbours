@@ -424,7 +424,7 @@ Material:
     - _SunGlintCrisp: {r: 2, g: 0.75, b: 1, a: 2}
     - _CapLipEnds: {r: 0.15, g: 0.05, b: 0.065, a: 0.012}
     - _ArtCellSnap: {r: 1, g: 0, b: 0, a: 0}
-    - _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}
+    - _RainSpeckSoft: {r: 0.45, g: 0, b: 0, a: 0}
     - _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}
     - _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}
     - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}
