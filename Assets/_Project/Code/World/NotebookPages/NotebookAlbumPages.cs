@@ -70,10 +70,19 @@ namespace HiddenHarbours.World
                 Print(pen, photos[i].Number, x, y, w, h);
 
                 int line = top + tall;
-                pen.TextMiddle(line, Shorter(photos[i].Caption, letters), NotebookPageInk.Ink);
+                string caption = photos[i].Caption, pose = photos[i].StripPose ?? "", day = photos[i].CaptionWhen, lead = "";
+                if (pose.Length > 0)
+                {
+                    // What it was doing goes after its name, or where that is too long before the day.
+                    string both = caption + ", " + pose.ToLowerInvariant();
+                    if (both.Length <= letters) caption = both;
+                    else lead = day.Length > 0 ? pose + ", " : pose;
+                }
+                pen.TextMiddle(line, Shorter(caption, letters), NotebookPageInk.Ink);
                 var when = new List<string>();
-                NotebookPhotoGrid.WrapWords(photos[i].CaptionWhen, letters, when);
-                if (when.Count > under - 1) when = new List<string> { DayOf(photos[i].CaptionWhen) };
+                if (lead.Length > 0 && day.Length > 0) day = char.ToLowerInvariant(day[0]) + day.Substring(1);
+                NotebookPhotoGrid.WrapWords(lead + day, letters, when);
+                if (when.Count > under - 1) when = new List<string> { lead + DayOf(day) };
                 for (int k = 0; k < when.Count; k++) pen.TextMiddle(line + 1 + k, when[k], NotebookPageInk.Pencil);
             }
         }

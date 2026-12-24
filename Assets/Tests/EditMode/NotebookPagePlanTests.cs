@@ -289,8 +289,7 @@ namespace HiddenHarbours.Tests.World.EditMode
         [TestCase("fish.soft_shell_clam", 22.5f, 21.5f), TestCase("fish.northern_quahog", 17f, 16f)]
         [TestCase("fish.atlantic_surf_clam", 22.7f, 22.4f), TestCase("fish.blue_mussel", 26.2f, 25f)]
         [TestCase("fish.american_oyster", 22.3f, 21.5f), TestCase("fish.sea_scallop", 23.2f, 22.2f)]
-        [TestCase("fish.lobster", 12.4f, 10.8f), TestCase("fish.rock_crab", 17.6f, 17.5f)]
-        [TestCase("fish.green_crab", 19f, 17f)]
+
         public void EachKindHasItsOwnLength_NearTheDrawingAndTheAnimal(string id, float drawn, float real)
         {
             NotebookAnimalDef def = Shipped().Animals.Single(a => a.SubjectId == id);
@@ -307,13 +306,14 @@ namespace HiddenHarbours.Tests.World.EditMode
         }
 
         [Test]
-        public void EveryCatchHasALengthOfItsOwn()
+        public void EveryCatchHasALengthOfItsOwn_AndOneTheGaugeReadsHasNone()
         {
             foreach (NotebookAnimalDef a in Shipped().Animals.Where(a => a.Chapter != NotebookChapter.Seen))
             {
-                Assert.Greater(a.CmAtOneKg, 0f, a.Name);
+                if (a.Chapter == NotebookChapter.Claws) Assert.AreEqual(0f, a.CmAtOneKg, a.Name + ": kept by weight alone");
+                else Assert.Greater(a.CmAtOneKg, 0f, a.Name);
                 NotebookMeasure measure = a.Chapter == NotebookChapter.Shells ? NotebookMeasure.Shell
-                                        : a.Chapter == NotebookChapter.Claws ? NotebookMeasure.Carapace : NotebookMeasure.NoseToTail;
+                                        : a.Chapter == NotebookChapter.Claws ? NotebookMeasure.ByWeight : NotebookMeasure.NoseToTail;
                 Assert.AreEqual(measure, a.Measure, a.Name);
             }
         }
@@ -324,8 +324,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             Assert.AreEqual(CatchSize.LengthMeters(3f, 0.52f), NotebookFieldGuide.LengthOf(new NotebookMet { BestKg = 3f }, 0.52f), 1e-6f);
         }
 
-        [TestCase("fish.soft_shell_clam", 0.09f, "shell 10 cm"), TestCase("fish.lobster", 1.1f, "carapace 12 cm")]
-        [TestCase("fish.rock_crab", 0.32f, "carapace 12 cm"), TestCase("fish.atlantic_cod", 9.4f, "102 cm")]
+        [TestCase("fish.soft_shell_clam", 0.09f, "shell 10 cm"), TestCase("fish.atlantic_cod", 9.4f, "102 cm")]
         public void ThePageSaysWhatWasMeasured_AtEverySize(string id, float kg, string label)
         {
             NotebookAnimalDef def = Shipped().Animals.Single(a => a.SubjectId == id);
@@ -336,6 +335,71 @@ namespace HiddenHarbours.Tests.World.EditMode
                 // The smallest page has no room for the stick under a tall animal, and then gives the weight alone.
                 if (lines > 6 || words.Any(w => w.EndsWith(" cm"))) CollectionAssert.Contains(words, label, $"{cols} x {lines}");
             }
+        }
+
+        /// <summary>The gauge on deck says "Keeper (95 mm)" of the animal in his hand and the record keeps only the
+        /// weight, so a length worked out here would be a second answer to a thing he has just measured.</summary>
+        [TestCase("fish.lobster", 1.1f), TestCase("fish.rock_crab", 0.32f), TestCase("fish.green_crab", 0.06f)]
+        public void WhatTheGaugeMeasured_ThePageGivesByWeightAlone_AtEverySize(string id, float kg)
+        {
+            NotebookAnimalDef def = Shipped().Animals.Single(a => a.SubjectId == id);
+            var met = new NotebookMet { SubjectId = id, Name = def.Name, Def = def, Count = 1, BestKg = kg };
+            foreach ((int cols, int lines) in NotebookPageFixture.Sizes())
+            {
+                List<string> words = NotebookPageFixture.Lettered(NotebookFieldGuide.Draw(new[] { met }, 0.52f, cols, lines)).ToList();
+                CollectionAssert.Contains(words, WeightFormat.Text(kg), $"{cols} x {lines}");
+                Assert.IsFalse(words.Any(w => w.Contains(" cm") || w.Contains(" mm") || w.Contains("carapace")),
+                               $"{cols} x {lines}: {string.Join(" | ", words)}");
+            }
+        }
+
+        // ---- what is written -------------------------------------------------------------------------------------
+
+        /// <summary>A note may not name an animal he may never have met. Its own name is his already.</summary>
+        [Test]
+        public void NoNoteNamesAnotherAnimal()
+        {
+            List<NotebookAnimalDef> all = Shipped().Animals.ToList();
+            var named = new List<string>();
+            foreach (NotebookAnimalDef page in all)
+            {
+                var words = new HashSet<string>(page.ShortText.Concat(page.LongText)
+                    .SelectMany(t => t.ToLowerInvariant().Split(' ', '.', ',', '\'', ';', ':', '-')));
+                string own = Kind(page);
+                foreach (NotebookAnimalDef other in all)
+                    if (Kind(other) != own && (words.Contains(Kind(other)) || words.Contains(Kind(other) + "s")))
+                        named.Add($"{page.Name} names a {Kind(other)}");
+            }
+            Assert.IsEmpty(named, string.Join("; ", named));
+        }
+
+        private static string Kind(NotebookAnimalDef a) => a.Name.Split(' ').Last().ToLowerInvariant();
+
+        /// <summary>The album lost this once: what the animal was doing, where its name is long.</summary>
+        [Test]
+        public void ThePoseStandsUnderTheLargePrint_AtEverySize()
+        {
+            var photo = new NotebookPhotoEntry(1, "", new List<string>(), "Harbour porpoise", "Day 104, The Harbour Mouth", "",
+                                               default, "Rolling");
+            foreach ((int cols, int lines) in NotebookPageFixture.Sizes())
+            {
+                List<string> words = NotebookPageFixture.Lettered(NotebookAlbumPages.Draw(new[] { photo }, 48, 34, cols, lines)).ToList();
+                string all = string.Join(" | ", words);
+                StringAssert.Contains("Harbour porpoise", all, $"{cols} x {lines}");
+                StringAssert.Contains("rolling", all.ToLowerInvariant(), $"{cols} x {lines}");
+                StringAssert.Contains("ay 104", all, $"{cols} x {lines}");
+            }
+        }
+
+        [Test]
+        public void TheLineUnderAHeadingIsAsLongAsItsWords_AtEverySize()
+        {
+            foreach ((int cols, int lines) in NotebookPageFixture.Sizes())
+                foreach ((string name, List<NotebookPageDrawing> spreads) in NotebookPageFixture.Everything(cols, lines))
+                    foreach (NotebookPageDrawing s in spreads)
+                        foreach (NotebookMark rule in s.Marks.Where(m => m.Kind == NotebookMarkKind.Fill && m.Y == NotebookPen.HeadRuleY && m.H == 1))
+                            foreach (NotebookMark t in s.Marks.Where(m => m.Kind == NotebookMarkKind.Text && m.Leaf == rule.Leaf && m.Y < rule.Y))
+                                Assert.LessOrEqual(t.X + t.W, rule.X + rule.W, $"{name} at {cols} x {lines}: '{t.Text}'");
         }
 
         // ---- it fits ---------------------------------------------------------------------------------------------

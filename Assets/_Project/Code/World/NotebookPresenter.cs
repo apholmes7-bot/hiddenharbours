@@ -543,8 +543,8 @@ namespace HiddenHarbours.World
             return NotebookLayout.Fit(Mathf.RoundToInt(w * RoomFraction), Mathf.RoundToInt(h * RoomFraction));
         }
 
-        /// <summary>Select a stub. Turning to a tab always opens it at its FIRST spread — a book
-        /// remembers where its ribbon is, not where every tab was left.</summary>
+        /// <summary>Select a stub. The tab opens at its first spread; a press on a closed group's stub goes back
+        /// to where that group was left instead (<see cref="OpenChip"/>), for as long as the book is open.</summary>
         public void SelectTab(int index)
         {
             if (_tabs.Count == 0) return;
@@ -781,6 +781,7 @@ namespace HiddenHarbours.World
         /// </summary>
         private void DrawPurse(int x, int y, int pageW)
         {
+            if (_plain) return;   // the album is unruled paper with prints on it; every other page has the money
             if (Drawing != null)
             {
                 // A drawn page letters its own heading there, so the purse stands at the leaf's foot.
@@ -820,7 +821,7 @@ namespace HiddenHarbours.World
                     if (row.HasBox)
                     {
                         bool ticked = row.State == NotebookStepState.Done;
-                        DrawBox(page, titleX + 1, rowY + NotebookKit.BaselineRow - BoxPx + 1, ticked);
+                        DrawBox(page, titleX, rowY + NotebookKit.BaselineRow - BoxPx + 1, ticked);
 
                         if (row.State == NotebookStepState.Current)
                         {

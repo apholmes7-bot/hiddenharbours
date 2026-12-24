@@ -26,7 +26,7 @@ MonoBehaviour:
   - 'Low on the flat.'
   - 'Hard shell. Rake.'
   LongText:
-  - 'Lower on the flat than the clams.'
+  - 'Down the flat, near low water.'
   - 'Hard shell. Dig it or rake it.'
   Plates:
   - Key: NotebookPages/ShellPlate_northern_quahog_large

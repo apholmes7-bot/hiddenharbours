@@ -26,7 +26,7 @@ MonoBehaviour:
   - 'Creek fish.'
   - 'Runs in the cold.'
   LongText:
-  - 'A small brown cod of the creek.'
+  - 'Small and brown. Up the creeks.'
   - 'Runs in to spawn in the cold.'
   Plates:
   - Key: NotebookPages/FishPlate_tomcod_large

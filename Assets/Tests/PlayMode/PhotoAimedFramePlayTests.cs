@@ -52,7 +52,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator TheKeptPictureIsTheAimedFrame_FreshWarmedAndAfterTheViewChangesSize()
+        public IEnumerator TheKeptPictureIsTheAimedFrame_FreshWarmed_AtEverySize_AtTheHelm_AtTheWheel_ZoomedAndShaking()
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
                 Assert.Ignore("The capture needs a graphics device.");
@@ -97,6 +97,50 @@ namespace HiddenHarbours.Tests.PlayMode
                 finally { UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Drawn; }
             }
             Assert.Greater(snapped, 0, "the main camera snaps on foot in at least one of these views");
+
+            // The other ways the main camera can stand while he has the camera up.
+            Show(main, new Vector2Int(1280, 720));
+            float onFoot = main.orthographicSize;
+            follow.OnActiveBoatChanged(new ActiveBoatChanged("boat.test_photo", 22.5f, 6f));
+            follow.OnControlModeChanged(new ControlModeChanged(ControlMode.Aboard));
+            follow.TickZoom(200d);
+            yield return null;
+            yield return null;
+            Check(main, def, $"at the helm, still going out, half height {main.orthographicSize:0.00}", wrong);
+            yield return new WaitForSecondsRealtime(3f);
+            Assert.AreEqual(CameraFraming.Boat, follow.Framing);
+            Assert.Greater(main.orthographicSize, onFoot, "the helm's view is wider");
+            Check(main, def, $"at the helm, half height {main.orthographicSize:0.00}, snapping {snapping.enabled}", wrong);
+
+            Vector3 still = main.transform.position;
+            follow.OnBoatGrounded(new BoatGrounded(null, 1f));
+            for (int i = 0; i < 60 && (!follow.FeelApplied || main.transform.position == still); i++) yield return null;
+            Assert.IsTrue(follow.FeelApplied, "she struck, and the view shakes");
+            for (int i = 0; i < 4; i++)
+            {
+                Check(main, def, $"shaking, {(Vector2)(main.transform.position - still)} off", wrong);
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(2f);
+
+            follow.OnActiveVehicleChanged(new ActiveVehicleChanged("vehicle.test_photo", 16.875f));
+            follow.OnControlModeChanged(new ControlModeChanged(ControlMode.Driving));
+            follow.TickZoom(300d);
+            yield return new WaitForSecondsRealtime(3f);
+            Assert.AreEqual(CameraFraming.Vehicle, follow.Framing);
+            Check(main, def, $"at the wheel, half height {main.orthographicSize:0.00}, snapping {snapping.enabled}", wrong);
+
+            follow.OnControlModeChanged(new ControlModeChanged(ControlMode.OnFoot));
+            follow.TickZoom(400d);
+            yield return new WaitForSecondsRealtime(3f);
+            foreach (int notches in new[] { 1, -1 })
+            {
+                float before = main.orthographicSize;
+                Assert.IsTrue(follow.NudgePlayerZoom(notches), "the wheel is his on foot");
+                yield return new WaitForSecondsRealtime(2f);
+                Assert.AreNotEqual(before, main.orthographicSize);
+                Check(main, def, $"the wheel turned {notches}, half height {main.orthographicSize:0.00}, snapping {snapping.enabled}", wrong);
+            }
             Assert.IsEmpty(wrong, string.Join("; ", wrong));
         }
 

@@ -657,6 +657,12 @@ namespace HiddenHarbours.UI
                                  in ChartplotterPrefs prefs, in ChartplotterSettings cfg,
                                  in NavRigState st, Rect card, bool max)
         {
+            if (HelmPointer.StandsDown)
+            {
+                if (_measureDragging) { _measureDragging = false; _measure = NavMeasureState.Off; }
+                return;
+            }
+
             var kb = Keyboard.current;
 
             // While the name editor is open it owns the keyboard entirely: Esc cancels the EDIT (not

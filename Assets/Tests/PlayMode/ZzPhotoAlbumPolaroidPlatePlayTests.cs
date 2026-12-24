@@ -466,12 +466,12 @@ namespace HiddenHarbours.Tests.PlayMode
             uiCamera.targetTexture = uiTarget;
             uiCamera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
 
-            var overlays = new List<(Canvas canvas, Camera camera, float distance)>();
+            var overlays = new List<(Canvas canvas, Camera camera, float distance, string sorting)>();
             var layers = new List<(GameObject go, int layer)>();
             foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
             {
                 if (!canvas.isActiveAndEnabled || !canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
-                overlays.Add((canvas, canvas.worldCamera, canvas.planeDistance));
+                overlays.Add((canvas, canvas.worldCamera, canvas.planeDistance, canvas.sortingLayerName));
                 foreach (Transform t in canvas.GetComponentsInChildren<Transform>(true))
                 {
                     layers.Add((t.gameObject, t.gameObject.layer));
@@ -480,6 +480,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = uiCamera;
                 canvas.planeDistance = 1f;
+                // An overlay canvas has no sorting layer: only the order counts, and the book's is above the
+                // HUD's. A camera canvas obeys the layer first, so all of them go on one.
+                canvas.sortingLayerName = ReadingSurface.Layer;
             }
             yield return null;
             Canvas.ForceUpdateCanvases();
@@ -551,7 +554,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (overlay.canvas == null) continue;
                     overlay.canvas.renderMode = RenderMode.ScreenSpaceOverlay;
                     overlay.canvas.worldCamera = overlay.camera;
-                    overlay.canvas.planeDistance = overlay.distance;
+                    overlay.canvas.planeDistance = overlay.distance; overlay.canvas.sortingLayerName = overlay.sorting;
                 }
                 foreach (var held in layers)
                     if (held.go != null) held.go.layer = held.layer;

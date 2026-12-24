@@ -18,15 +18,15 @@ MonoBehaviour:
   Chapter: 2
   Order: 3
   GrownCm: 0
-  CmAtOneKg: 18
+  CmAtOneKg: 0
   Measure: 2
   SpanFrom: 0.32
   SpanTo: 0.685
   ShortText:
-  - 'Eats young clams.'
+  - 'Came from away.'
   - 'Never throw back.'
   LongText:
-  - 'Came from away. Eats young clams.'
+  - 'Came from away. Eats anything.'
   - 'Keep it. Never throw it back.'
   Plates:
   - Key: NotebookPages/ShellPlate_green_crab_large

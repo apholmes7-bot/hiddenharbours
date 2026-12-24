@@ -307,9 +307,10 @@ namespace HiddenHarbours.World
             {
                 if (met.BestKg > 0f)
                 {
+                    bool weightAlone = close || metres <= 0f;
                     Row(right, 0, NotebookPageStrings.Best,
-                        close ? WeightFormat.Text(met.BestKg) : NotebookNumbers.Length(metres));
-                    if (!close) right.TextRight(1, WeightFormat.Text(met.BestKg), NotebookPageInk.Ink);
+                        weightAlone ? WeightFormat.Text(met.BestKg) : NotebookNumbers.Length(metres));
+                    if (!weightAlone) right.TextRight(1, WeightFormat.Text(met.BestKg), NotebookPageInk.Ink);
                 }
                 if (met.LetGo > 0)
                     Row(right, close ? 1 : 3, NotebookPageStrings.LetGo, NotebookNumbers.Whole(met.LetGo));
@@ -339,7 +340,7 @@ namespace HiddenHarbours.World
             {
                 if (met.BestKg > 0f)
                     Row(pen, Facts + 1, NotebookPageStrings.Best,
-                        NotebookNumbers.Length(metres) + ", " + WeightFormat.Text(met.BestKg));
+                        (metres > 0f ? NotebookNumbers.Length(metres) + ", " : "") + WeightFormat.Text(met.BestKg));
                 if (met.LetGo > 0) Row(pen, Facts + 2, NotebookPageStrings.LetGo, NotebookNumbers.Whole(met.LetGo));
             }
             if (met.Def != null) Notes(pen, met.Def.LongText, NotesLine, 2, pen.Letters);
@@ -362,10 +363,12 @@ namespace HiddenHarbours.World
         /// How long it is, metres: the cube law (<see cref="CatchSize.LengthMeters(float,float)"/>) with the
         /// animal's own number, since a clam and a cod of one weight are not one length. A catch with no page has
         /// only <paramref name="coefficient"/>, the game's one number for how a fish is held. One that is only
-        /// looked at is the length of a grown animal.
+        /// looked at is the length of a grown animal. 0 is no length: a lobster or a crab, which the gauge on deck
+        /// has measured and the record has not kept (<see cref="NotebookMeasure.ByWeight"/>).
         /// </summary>
         public static float LengthOf(NotebookMet met, float coefficient) =>
             met.IsSeen ? met.Def.GrownCm / 100f
+            : met.Def != null && met.Def.Measure == NotebookMeasure.ByWeight ? 0f
             : CatchSize.LengthMeters(met.BestKg, met.Def != null && met.Def.CmAtOneKg > 0f ? met.Def.CmAtOneKg / 100f : coefficient);
 
         // ---- the picture and the stick -----------------------------------------------------------------
@@ -387,15 +390,15 @@ namespace HiddenHarbours.World
 
         private static void DrawPicture(NotebookPen pen, NotebookMet met, float metres, int line, int lines)
         {
-            const int Under = 2;                                   // the stick and the length
+            int under = metres > 0f ? 2 : 0;                       // the stick and the length
             const int OverTheFirstLine = 3;                        // clear paper under the heading's line
             int cell = NotebookKit.CellWidth, cols = pen.Letters, wide = cols + 3;
-            int high = (lines - Under) * NotebookKit.Pitch + OverTheFirstLine;
+            int high = (lines - under) * NotebookKit.Pitch + OverTheFirstLine;
             if (!Pick(met.Def, wide * cell - 2, high, out NotebookPlate plate)) return;
 
             int w = plate.Drawn.width, h = plate.Drawn.height;
-            int need = Math.Min(lines - Under, (h + NotebookKit.Pitch) / NotebookKit.Pitch);
-            int top = line + (lines - need - Under) / 2;
+            int need = Math.Min(lines - under, (h + NotebookKit.Pitch) / NotebookKit.Pitch);
+            int top = line + (lines - need - under) / 2;
             bool insideMargin = w <= cols * cell - 1;
             int x = insideMargin ? NotebookPen.XOf(0) + (cols * cell - 1 - w) / 2
                                  : NotebookPen.XOf(-3) + (wide * cell - w) / 2;
@@ -407,8 +410,7 @@ namespace HiddenHarbours.World
             Stick(pen, x0, x1, stickY, metres * 100f);
             string label = NotebookNumbers.Length(metres);
             string over = met.IsSeen ? NotebookPageStrings.Grown
-                        : met.Def.Measure == NotebookMeasure.Shell ? NotebookPageStrings.AcrossShell
-                        : met.Def.Measure == NotebookMeasure.Carapace ? NotebookPageStrings.OverCarapace : null;
+                        : met.Def.Measure == NotebookMeasure.Shell ? NotebookPageStrings.AcrossShell : null;
             if (over != null) label = NotebookNumbers.Format(over, label);
             int at = (int)Math.Round((x1 - NotebookPen.TitleX) / (double)cell) - (label.Length + 1) / 2;
             pen.Text(Math.Max(0, Math.Min(cols - label.Length, at)), top + need + 1, label, NotebookPageInk.Ink);

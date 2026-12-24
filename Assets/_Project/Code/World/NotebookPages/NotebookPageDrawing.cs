@@ -172,11 +172,12 @@ namespace HiddenHarbours.World
             return n;
         }
 
-        /// <summary>The heading and the inked line under it.</summary>
+        /// <summary>The heading and the inked line under it, never shorter than the words.</summary>
         public void Head(string text)
         {
             Text(0, -1, text, NotebookPageInk.Ink);
-            Fill(TitleX, HeadRuleY, NotebookKit.PageWidthFor(_page.Cols) - 6 - TitleX, 1, NotebookPageInk.Ink);
+            int rule = Math.Max(NotebookKit.PageWidthFor(_page.Cols) - 6 - TitleX, text.Length * NotebookKit.CellWidth);
+            Fill(TitleX, HeadRuleY, rule, 1, NotebookPageInk.Ink);
         }
 
         public void Fill(int x, int y, int w, int h, Color32 c)

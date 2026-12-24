@@ -18,7 +18,7 @@ MonoBehaviour:
   Chapter: 2
   Order: 2
   GrownCm: 0
-  CmAtOneKg: 17.6
+  CmAtOneKg: 0
   Measure: 2
   SpanFrom: 0.265
   SpanTo: 0.735

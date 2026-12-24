@@ -20,8 +20,9 @@ namespace HiddenHarbours.World
         NoseToTail = 0,
         /// <summary>Across the shell at its widest.</summary>
         Shell = 1,
-        /// <summary>The back shell only: eye socket to the back edge of a lobster, side to side of a crab.</summary>
-        Carapace = 2,
+        /// <summary>By weight alone. The gauge on deck reads a lobster's or a crab's length off the animal in his
+        /// hand, and the record does not keep that reading: the page gives no length rather than another one.</summary>
+        ByWeight = 2,
     }
 
     /// <summary>One drawing of an animal: the picture's Resources key and the part of it that is drawn on,
@@ -64,13 +65,13 @@ namespace HiddenHarbours.World
         [Min(0f)] public float GrownCm;
 
         [Tooltip("Caught animals: how long one of 1 kg is, centimetres, over the measure below. Length goes as the cube " +
-                 "root of the weight. For the page only: the hands, the art and the legal gauge have their own numbers.")]
+                 "root of the weight. For the page only: the hands and the art have their own numbers. 0 for one kept by weight alone.")]
         [Min(0f)] public float CmAtOneKg;
 
         [Tooltip("What that length is measured over. Anything but nose to tail is named beside the measuring stick.")]
         public NotebookMeasure Measure;
 
-        [Tooltip("The part of the drawn width the length runs over (a clam without its neck, a lobster's carapace).")]
+        [Tooltip("The part of the drawn width the length runs over (a clam without its neck).")]
         [Range(0f, 1f)] public float SpanFrom;
         [Range(0f, 1f)] public float SpanTo = 1f;
 
