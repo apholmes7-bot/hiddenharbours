@@ -20,6 +20,7 @@ namespace HiddenHarbours.Art
             public readonly Vector2[] Positions = new Vector2[Samples];
             public Vector2 Now, Before;
             public bool Quiet;
+            public double SampleTime;
         }
         readonly Walker[] _walkers = new Walker[GullFlock.MaxTrackedHulls];
 
@@ -29,7 +30,7 @@ namespace HiddenHarbours.Art
             return quiet ? Min(speed,carefulSpeed) : speed;
         }
 
-        void ReadThreats(bool reset)
+        void ReadThreats(bool reset, double time)
         {
             var people = OnFootPresences.Active;
             for (int i = 0; i < _walkers.Length; i++)
@@ -45,12 +46,16 @@ namespace HiddenHarbours.Art
                 if (reset || w.Person != p)
                 {
                     w.Person = p;
+                    w.SampleTime = time;
                     w.Now = now;
                     for (int j = 0; j < Samples; j++) w.Positions[j] = now;
                 }
                 w.Before = w.Positions[_history];
                 w.Positions[_history] = now;
-                w.Quiet = QuietPaths && Vector2.Distance(w.Now,now) <= _library.MaxWalkingSpeed*Tick &&
+                // Physics publishes whole steps. Two render samples can straddle one extra step.
+                double allowance = _library.MaxWalkingSpeed*(time-w.SampleTime+Time.fixedDeltaTime);
+                w.SampleTime = time;
+                w.Quiet = QuietPaths && Vector2.Distance(w.Now,now) <= allowance &&
                     WalkedPaths.IsOnPath(now) && WalkedPaths.IsOnPath(w.Now);
                 w.Now = now;
             }

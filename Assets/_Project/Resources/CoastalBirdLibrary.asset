@@ -24,7 +24,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e5c4ad8cbc9547fbfe940baa4543848c, type: 2}
   CombinedLimit: 48
   QuietPaths: 1
-  MaxWalkingSpeed: 3.25
+  MaxWalkingSpeed: 3.75
   FullWindSpeed: 4
   ShellGravity: 9.81
   BillReach: 0.2

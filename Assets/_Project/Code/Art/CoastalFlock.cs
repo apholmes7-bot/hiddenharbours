@@ -174,7 +174,10 @@ namespace HiddenHarbours.Art
         }
         public double Fog(double t) => _fog;
 
-        void LateUpdate()
+        internal BirdFright.Phase Reaction(int index) => _birds[index].Fright.Mode;
+        internal BirdPose Decision(int index) => _birds[index].Start;
+
+        internal void LateUpdate()
         {
             var clock = GameServices.Clock;
             var env = GameServices.Environment;
@@ -196,7 +199,7 @@ namespace HiddenHarbours.Art
                 var sample = env.Sample();
                 _wind = sample.WindVector;
                 _fog = 1-sample.Visibility;
-                ReadThreats(reset);
+                ReadThreats(reset,now);
                 for (int i = 0; i < _birds.Length; i++) Decide(_birds[i],i,reset);
             }
 
