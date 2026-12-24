@@ -231,6 +231,8 @@ namespace HiddenHarbours.Art
         }
         static readonly List<IsoFacetHullRenderer> s_Hulls = new List<IsoFacetHullRenderer>();
         static readonly List<IsoCharacterFigureRenderer> s_Figures = new List<IsoCharacterFigureRenderer>();
+        /// <summary>Every enabled mesh figure, ashore or aboard.</summary>
+        internal static IReadOnlyList<IsoCharacterFigureRenderer> Figures => s_Figures;
         internal static int Count => s_Hulls.Count;
         /// <summary>Whether the mesh mirror pass has anything to draw for this camera: a hull, or (only while the
         /// calm mirror runs) a figure standing ashore.</summary>
