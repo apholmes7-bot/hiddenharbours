@@ -959,11 +959,22 @@ namespace HiddenHarbours.App
 
         public void OnBoatPurchased(BoatPurchased purchase)
         {
-            if (string.IsNullOrEmpty(purchase.DeliveryBerthId)) return;   // she takes the old boat's place
-            string why = Deliver(purchase);
+            bool named = !string.IsNullOrEmpty(purchase.DeliveryBerthId);
+            string why = named ? Deliver(purchase) : TakeTheOldBoatsPlace(purchase);
             if (why != null)
                 Debug.LogError($"[Boat delivery] {purchase.BoatId} is paid for ({purchase.PricePaid}) and did not " +
-                               $"reach {purchase.DeliveryBerthId}: {why}.", this);
+                               $"reach {(named ? purchase.DeliveryBerthId : "the place of the boat he had")}: {why}.", this);
+        }
+
+        /// <summary>An offer that names no berth puts the hull where the player's boat already lies. A boat in
+        /// sight hears the sale and changes herself (<see cref="OwnedFleet"/>). One left in another region is
+        /// hidden and off the bus, so the same change is made for her here, where she lies. Null when she is
+        /// his, or on a rig with no boat to change.</summary>
+        string TakeTheOldBoatsPlace(BoatPurchased purchase)
+        {
+            if (_boat == null || _boat.gameObject.activeInHierarchy) return null;
+            if (!_boat.TryGetComponent<OwnedFleet>(out var fleet)) return "the boat has no fleet";
+            return fleet.ApplyPurchase(purchase.BoatId) != null ? null : "the fleet has no hull with that id";
         }
 
         /// <summary>Lay a bought boat at the berth her offer names. The money is already gone, so every way

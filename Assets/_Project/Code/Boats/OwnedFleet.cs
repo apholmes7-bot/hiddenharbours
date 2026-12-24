@@ -140,7 +140,16 @@ namespace HiddenHarbours.Boats
         {
             // The travel code handles a delivery as one operation, even if this
             // boat is inactive in another region. Never try to fit her at the old berth.
-            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyHull(FindHull(e.BoatId));
+            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyPurchase(e.BoatId);
+        }
+
+        /// <summary>Put a bought hull on this boat where she lies. The travel code calls it for a boat hidden
+        /// in another region, which does not hear the sale. Null when the id is unknown: nothing changed.</summary>
+        public BoatHullDef ApplyPurchase(string boatId)
+        {
+            var hull = FindHull(boatId);
+            ApplyHull(hull);
+            return hull;
         }
 
         public BoatHullDef ApplyDelivery(string boatId)
