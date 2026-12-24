@@ -1,0 +1,53 @@
+{
+ "id": "float_bar",
+ "name": "the floating bar",
+ "record": "structure.cmb_float_bar",
+ "use": "work",
+ "who": "two behind the counter",
+ "theOneBigThing": "the counter it already has",
+ "outside": "CmbWater_barFloat_bar_0.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.6,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "Loose pieces only. The counter, stools, tables and stage are the float’s own pictures.",
+  "Shut in winter: the set shut takes the glass and the ice away and puts cloths on the counter."
+ ],
+ "storeys": {
+  "ground": {
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the deck", "areas": [ { "x0": -4.8, "x1": 4.8, "y0": -8.8, "y1": 8.8 } ], "floor": "pale", "wall": "whiteBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [],
+   "windows": [],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "iceBinBar", "picture": "rf_iceBinBar_S", "x": 2.9, "y": -6.75, "faces": "south", "blocks": { "x0": 2.45, "x1": 3.35, "y0": -7.05, "y1": -6.45 }, "sortsAt": 6.45 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "bottleRack", "picture": "rf_bottleRack_S", "x": -2.45, "y": -6.75, "faces": "south", "blocks": { "x0": -3.25, "x1": -1.65, "y0": -6.95, "y1": -6.55 }, "sortsAt": 6.55 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampTableM", "picture": "rf_lampTableM_53177_S", "options": { "mat": "rfTeal" }, "x": -3.1, "y": -5.35, "z": 0.95, "faces": "south", "sortsAt": "just after what it stands on", "name": "counter lamp" }
+   ],
+   "places": { "lamps": [ { "of": "counter lamp", "at": [ -3.1, -5.35, 1.31 ] } ] },
+   "lampsLit": { "evening": [ "counter lamp" ], "night": [] },
+   "festive": [],
+   "sets": {
+    "shut": {
+     "note": "winter: everything loose is indoors, cloths on the counter",
+     "takeAway": "everything",
+     "add": [
+      { "kit": "shop-fittings-1", "key": "dustCloth", "options": { "w": 3.4, "d": 0.8, "mat": "sfTeal" }, "x": 1.7, "y": -5.5, "faces": "south", "sortsAt": 5.1 },
+      { "kit": "shop-fittings-1", "key": "dustCloth", "options": { "w": 3.4, "d": 0.8, "mat": "sfTeal" }, "x": -1.72, "y": -5.5, "faces": "south", "sortsAt": 5.1 }
+     ],
+     "places": {}
+    }
+   }
+  }
+ }
+}

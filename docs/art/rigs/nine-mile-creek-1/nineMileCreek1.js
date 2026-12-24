@@ -57,10 +57,10 @@
   function blank(w, h, px, py) { return { w, h, px, py, rgba: new Uint8ClampedArray(w * h * 4) }; }
   function set(im, x, y, c) { if (x < 0 || y < 0 || x >= im.w || y >= im.h) return; if (typeof c === 'string') c = hex(c); const i = (y * im.w + x) * 4; im.rgba[i] = c[0]; im.rgba[i + 1] = c[1]; im.rgba[i + 2] = c[2]; im.rgba[i + 3] = 255; }
   /* no speck: a run of one colour smaller than `least` takes the colour most of its rim has (or goes clear) */
-  function tidy(im, least, keep) { least = least || 4; const { w, h, rgba } = im, N = w * h, col = new Int32Array(N); for (let i = 0; i < N; i++) col[i] = rgba[i * 4 + 3] ? (rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]) : -1;
+  function tidy(im, least, keep, preserveMask) { least = least || 4; const { w, h, rgba } = im, N = w * h, col = new Int32Array(N); for (let i = 0; i < N; i++) col[i] = rgba[i * 4 + 3] ? (rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]) : -1;
     for (let pass = 0; pass < 6; pass++) { const seen = new Uint8Array(N); let did = 0;
       for (let s = 0; s < N; s++) { if (seen[s] || col[s] < 0 || (keep && keep[s])) continue; const c = col[s], q = [s]; seen[s] = 1; const rim = new Map(); for (let k = 0; k < q.length; k++) { const i = q[k], x = i % w, y = (i - x) / w; for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1]) { if (j < 0) continue; if (col[j] === c && !(keep && keep[j])) { if (!seen[j]) { seen[j] = 1; q.push(j); } } else rim.set(col[j], (rim.get(col[j]) || 0) + 1); } }
-        if (q.length >= least) continue; let best = -2, bn = 0; for (const [k, n] of rim) { const v = k < 0 ? n * 0.6 : n; if (v > bn) { bn = v; best = k; } } if (best === -2) best = -1; for (const i of q) col[i] = best; did++; }
+        if (q.length >= least) continue; let best = -2, bn = 0; for (const [k, n] of rim) { if (preserveMask && k < 0) continue; const v = k < 0 ? n * 0.6 : n; if (v > bn) { bn = v; best = k; } } if (best === -2 && preserveMask) continue; if (best === -2) best = -1; for (const i of q) col[i] = best; did++; }
       if (!did) break; }
     for (let i = 0; i < N; i++) { const a = i * 4, c = col[i]; if (c < 0) rgba[a] = rgba[a + 1] = rgba[a + 2] = rgba[a + 3] = 0; else { rgba[a] = c >> 16; rgba[a + 1] = (c >> 8) & 255; rgba[a + 2] = c & 255; rgba[a + 3] = 255; } } return im; }
   /* smooth value noise, seeded, 0..1 */

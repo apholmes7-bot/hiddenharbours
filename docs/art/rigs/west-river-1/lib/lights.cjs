@@ -1,0 +1,19 @@
+'use strict';
+/* Every light of the region that stands by a way, a yard or the water, in region metres: at, the ground or deck it stands on is read from the
+   height picture, `up` is the lamp's own height over it. Colour and reach are for the game's own lights: no light is painted into a picture. */
+const WARM = '#f6d68b', GAS = '#e8c078', FIRE = '#f0a050', WHITE = '#e6e2c8', RED = '#d8483c', GREEN = '#5fb878';
+const pole = (n, x, y, side) => ({ id: 'lamp.wsr_' + n, kind: 'pole', at: [x, y], up: 5.2, colour: WARM, reach: 11, side, way: 'road.wsr.route_91' });
+const LAMPS = [
+  pole('road_1', -208.4, -262, 'E'), pole('road_2', -208.4, -205, 'E'), pole('road_3', -208.4, -148, 'E'),
+  ...[['bridge_sw', -217.6, -90.8], ['bridge_se', -208.4, -90.8], ['bridge_nw', -217.6, -32.2], ['bridge_ne', -208.4, -32.2]].map(([n, x, y]) => ({ id: 'lamp.wsr_' + n, kind: 'pole', at: [x, y], up: 4.6, colour: WARM, reach: 10, way: 'road.wsr.route_91' })),
+  { id: 'lamp.wsr_span_s', kind: 'mark', at: [-213, -76], over: 5, up: 0, colour: RED, reach: 4, way: 'the river', what: 'the span\'s south side, on both faces of the bridge' }, { id: 'lamp.wsr_span_n', kind: 'mark', at: [-213, -50], over: 5, up: 0, colour: RED, reach: 4, way: 'the river', what: 'the span\'s north side' }, { id: 'lamp.wsr_span_mid', kind: 'mark', at: [-213, -63], over: 5.3, up: 0, colour: GREEN, reach: 4, way: 'the river', what: 'the middle of the span' },
+  pole('road_4', -205.4, 14, 'E'), pole('road_5', -166.6, 44.4, 'N'), pole('road_6', -108, 47, 'N'), pole('road_7', -55, 47.4, 'N'), pole('road_8', 0, 46.4, 'N'), pole('road_9', 49, 45.8, 'N'), pole('road_10', 98, 41.6, 'N'), pole('road_11', 130.6, 37.6, 'N'), pole('road_12', 180, 36.2, 'N'), pole('road_13', 226, 36.4, 'N'),
+  { id: 'lamp.wsr_stand', kind: 'bulb', at: [248, 42.8], up: 2.1, colour: WARM, reach: 5, way: 'road.wsr.route_91', what: 'the stand\'s bulb, under its roof' }, pole('road_14', 292, 36.6, 'N'), pole('road_15', 338, 36.6, 'N'), pole('road_16', 375, 36.6, 'N'),
+  { id: 'lamp.wsr_landing_pole', kind: 'pole', at: [125.4, -21.4], up: 5.2, colour: WARM, reach: 11, way: 'lane.wsr_landing_lane' }, { id: 'lamp.wsr_shed_door', kind: 'wall', at: [106.4, -38.2], up: 2.9, colour: WARM, reach: 6, way: 'yard.wsr_landing' }, { id: 'lamp.wsr_pier_head', kind: 'post', at: [116.9, -60.6], over: 3.2, up: 3, colour: WARM, reach: 9, way: 'pier.wsr_landing' },
+  { id: 'lamp.wsr_mill_door', kind: 'wall', at: [28.6, -40.2], up: 2.8, colour: WARM, reach: 6, way: 'yard.wsr_mill' }, { id: 'lamp.wsr_covered_bulb', kind: 'bulb', inside: true, at: [40, -62], over: 3.3, up: 2.9, colour: WARM, reach: 5, way: 'lane.wsr_mill_lane' },
+  { id: 'lamp.wsr_camp_1', kind: 'post', at: [-53.4, -9], up: 3, colour: GAS, reach: 7, way: 'lane.wsr_camp_lane' }, { id: 'lamp.wsr_camp_2', kind: 'post', at: [-45.6, -62], up: 3, colour: GAS, reach: 7, way: 'lane.wsr_camp_lane' }, { id: 'lamp.wsr_camp_fire', kind: 'fire', at: [-50, -100], up: .4, colour: FIRE, reach: 7, way: 'path.wsr_beach_path' },
+  { id: 'lamp.wsr_farm_yard', kind: 'pole', at: [268, 96.6], up: 5.2, colour: WARM, reach: 11, way: 'lane.wsr_river_farm_lane' }, { id: 'lamp.wsr_upper_yard', kind: 'pole', at: [-65, 114], up: 5.2, colour: WARM, reach: 11, way: 'lane.wsr_upper_farm_lane' },
+  { id: 'lamp.wsr_lease_sw', kind: 'mark', at: [262, -168], over: .4, up: 1.2, floats: true, colour: WHITE, reach: 3, way: 'the river' }, { id: 'lamp.wsr_lease_se', kind: 'mark', at: [320, -190], over: .4, up: 1.2, floats: true, colour: WHITE, reach: 3, way: 'the river' }];
+/* the ways that must never be dark for more than 60 m: the ways' lines and where along them a light counts */
+const LIT = [['road.wsr.route_91', 12], ['lane.wsr_landing_lane', 14], ['lane.wsr_camp_lane', 12], ['path.wsr_beach_path', 12]];
+module.exports = { LAMPS, LIT };

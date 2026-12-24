@@ -1,0 +1,578 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_outfitter",
+ "picture": "nmRoom_outfitter",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [8, 11],
+ "floorM": 0.15,
+ "outline": [
+  [-4, 0],
+  [4, 0],
+  [4, 11],
+  [-4, 11]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-0.6, 0.26],
+   "to": [0.6, 0.26],
+   "room": "outfitter"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-3.7, 0.06],
+   "to": [-0.67, 0.06]
+  },
+  {
+   "from": [0.67, 0.06],
+   "to": [3.7, 0.06]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "outfitter",
+   "name": "The outfitter",
+   "kind": "shop",
+   "areas": [
+    [-3.8, 3.8, 0, 6.6],
+    [-3.8, 0.7, 6.6, 10.8]
+   ]
+  },
+  {
+   "id": "outfitter_back",
+   "name": "The bicycle workshop",
+   "kind": "back",
+   "areas": [
+    [0.7, 3.8, 6.6, 10.8]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "n": 6.6,
+   "e0": 0.7,
+   "e1": 3.8,
+   "heightM": 0.9,
+   "doors": [
+    [0.82, 1.77]
+   ]
+  },
+  {
+   "e": 0.7,
+   "n0": 6.529999999999999,
+   "n1": 10.8,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "n": 8.850000000000001,
+   "e0": 0.77,
+   "e1": 1.8699999999999999,
+   "heightM": 0.9,
+   "doors": [
+    [0.83, 1.75]
+   ]
+  },
+  {
+   "e": 1.8699999999999999,
+   "n0": 8.780000000000001,
+   "n1": 10.8,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [
+  {
+   "e": 2.8,
+   "n0": 8.35,
+   "n1": 10.8,
+   "w": 0.95,
+   "rail": "W"
+  }
+ ],
+ "backDoors": [
+  {
+   "e0": 2.06,
+   "e1": 2.74,
+   "mat": "sfRed"
+  }
+ ],
+ "rows": [
+  {
+   "id": "toilet.0",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [1.32, 10.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 10.05
+  },
+  {
+   "id": "bikeStand.1",
+   "piece": "bikeStand",
+   "picture": "sf_bikeStand_804c7_S",
+   "from": "shop-fittings-1",
+   "at": [3.05, 6.92],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.4, 0.45],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.7
+  },
+  {
+   "id": "canoeWall.2",
+   "piece": "canoeWall",
+   "picture": "sf_canoeWall_804c7_S",
+   "from": "shop-fittings-1",
+   "at": [-1.6, 10.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [4, 0.8],
+   "topM": 2.3,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 10.8
+  },
+  {
+   "id": "paddleRack.3",
+   "piece": "paddleRack",
+   "picture": "sf_paddleRack_4a571_S",
+   "from": "shop-fittings-1",
+   "at": [-3, 10.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.4, 0.14],
+   "topM": 1.6,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 10.8
+  },
+  {
+   "id": "oilskinRail.4",
+   "piece": "oilskinRail",
+   "picture": "sf_oilskinRail_af915_S",
+   "from": "shop-fittings-1",
+   "at": [-0.2, 10.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.4, 0.5],
+   "topM": 1.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 10.15
+  },
+  {
+   "id": "stage.5",
+   "piece": "stage",
+   "picture": "sf_stage_c69e0_S",
+   "from": "shop-fittings-1",
+   "at": [-2.2, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.9, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "kayakShow.6",
+   "piece": "kayakShow",
+   "picture": "sf_kayakShow_S",
+   "from": "shop-fittings-1",
+   "at": [-2.2, 0.5],
+   "z": 0.5,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.6, 0.5],
+   "topM": 1.05,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 0.25
+  },
+  {
+   "id": "stage.7",
+   "piece": "stage",
+   "picture": "sf_stage_f52cc_S",
+   "from": "shop-fittings-1",
+   "at": [2.2, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.9, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "doormat.8",
+   "piece": "doormat",
+   "picture": "sf_doormat_f73ec_S",
+   "from": "shop-fittings-1",
+   "at": [0, 0.85],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.1, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.55
+  },
+  {
+   "id": "stepShelf.9",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_outdoor_929b7_E",
+   "from": "shop-fittings-1",
+   "at": [-3.45, 4.9],
+   "z": 0,
+   "face": "E",
+   "goods": "outdoor",
+   "footprint": [0.65, 2.4],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.7
+  },
+  {
+   "id": "island.10",
+   "piece": "island",
+   "picture": "sf_island_outdoor_dad86_S",
+   "from": "shop-fittings-1",
+   "at": [-0.95, 5.6],
+   "z": 0,
+   "face": "S",
+   "goods": "outdoor",
+   "footprint": [1.6, 0.7],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5.25
+  },
+  {
+   "id": "counter.11",
+   "piece": "counter",
+   "picture": "sf_counter_ea941_S",
+   "from": "shop-fittings-1",
+   "at": [2.2, 4.95],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.2, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.65
+  },
+  {
+   "id": "till.12",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [2.95, 4.95],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.75
+  },
+  {
+   "id": "stepShelf.13",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_boots_a8b25_W",
+   "from": "shop-fittings-1",
+   "at": [3.45, 2.6],
+   "z": 0,
+   "face": "W",
+   "goods": "boots",
+   "footprint": [0.65, 2],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.6
+  },
+  {
+   "id": "bikeStand.14",
+   "piece": "bikeStand",
+   "picture": "sf_bikeStand_47df7_S",
+   "from": "shop-fittings-1",
+   "at": [-1.6, 2.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.4, 0.45],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.13
+  },
+  {
+   "id": "sconce.15",
+   "piece": "sconce",
+   "picture": "sf_sconce_6fcaf_S",
+   "from": "shop-fittings-1",
+   "at": [-3.6, 10.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 10.8
+  },
+  {
+   "id": "deskLamp.16",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_804c7_S",
+   "from": "shop-fittings-1",
+   "at": [1.35, 5],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.9
+  }
+ ],
+ "keepers": [
+  {
+   "room": "outfitter",
+   "at": [2.2, 5.85],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "outfitter": [
+   [1.6, 4],
+   [-1.6, 8.8],
+   [-1.9, 3.4]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "counter.11",
+    "at": [2.2, 4.15],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.11",
+    "at": [2.2, 5.7],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "paddleRack.3",
+    "at": [-3, 10.2],
+    "face": "N"
+   },
+   {
+    "row": "oilskinRail.4",
+    "at": [-0.2, 9.65],
+    "face": "N"
+   },
+   {
+    "row": "stage.5",
+    "at": [-2.2, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "stage.7",
+    "at": [2.2, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "stepShelf.9",
+    "at": [-2.62, 4.9],
+    "face": "W"
+   },
+   {
+    "row": "island.10",
+    "at": [-0.95, 4.75],
+    "face": "N"
+   },
+   {
+    "row": "island.10",
+    "at": [-0.95, 6.45],
+    "face": "S"
+   },
+   {
+    "row": "stepShelf.13",
+    "at": [2.63, 2.6],
+    "face": "E"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.0",
+    "use": "toilet",
+    "at": [1.32, 9.7],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "sconce.15",
+   "at": [-3.6, 10.64, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": true,
+   "flicker": false
+  },
+  {
+   "row": "deskLamp.16",
+   "at": [1.35, 5, 1.3],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "outfitter",
+    "at": [-1.9, 1.65],
+    "night": false
+   },
+   {
+    "room": "outfitter",
+    "at": [-1.9, 4.949999999999999],
+    "night": false
+   },
+   {
+    "room": "outfitter",
+    "at": [1.8999999999999995, 1.65],
+    "night": false
+   },
+   {
+    "room": "outfitter",
+    "at": [1.8999999999999995, 4.949999999999999],
+    "night": false
+   },
+   {
+    "room": "outfitter",
+    "at": [-1.5499999999999998, 8.7],
+    "night": false
+   },
+   {
+    "room": "outfitter_back",
+    "at": [2.25, 8.7],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_c191d_S",
+    "from": "shop-fittings-1",
+    "at": [-2.2, 0.5],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_c191d_S",
+    "from": "shop-fittings-1",
+    "at": [2.2, 0.5],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "blind",
+    "picture": "sf_blind_81192_S",
+    "from": "shop-fittings-1",
+    "at": [2.4000000000000004, 10.8],
+    "z": 0,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_7c764_S",
+   "from": "shop-fittings-1",
+   "at": [2.2, 4.95],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.5499999999999998, 10.8],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [2.09, 6.529999999999999],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-3.3, 7.2],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

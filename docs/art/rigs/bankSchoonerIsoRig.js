@@ -584,7 +584,9 @@
       const dz = (s0.y + s1.y) / 2 < BREAK_Y ? DECK : FDECK; if (Math.max(s0.kz, s1.kz) > dz - 0.15) continue;
       const h0 = deckHalf(s0.y, dz), h1 = deckHalf(s1.y, dz);
       B.sec = 'bulwark';
-      B.face([[side * h0, s0.y, dz], [side * h1, s1.y, dz], X.skin(side, u1, 1, 1), X.skin(side, u0, 1, 1)], 'bulwark', -0.4, 0.004, [-side, 0, 0.1]);
+      // at the taffrail the bulwark's inside stops 0.03 m short of the transom's plane, so it never lies against it
+      { const off = i === 0 ? 0.03 : 0, t0 = X.skin(side, u0, 1, 1);
+        B.face([[side * h0, s0.y + off, dz], [side * h1, s1.y, dz], X.skin(side, u1, 1, 1), [t0[0], t0[1] + off, t0[2]]], 'bulwark', -0.4, 0.004, [-side, 0, 0.1]); }
       B.sec = dz === DECK ? 'deck' : 'fdeck';
       for (let k = 0; k < NPL; k++) { const a = k / NPL, b = (k + 1) / NPL;   // the planks run with her sides; every other strake a tone apart
         B.face([[side * h0 * a, s0.y, dz], [side * h0 * b, s0.y, dz], [side * h1 * b, s1.y, dz], [side * h1 * a, s1.y, dz]], (k % 2) ? 'deck' : 'deck2', 0, 0, [0, 0, 1]); } }
@@ -595,7 +597,9 @@
       B.face([[-w, st.y + TH, DECK], [w, st.y + TH, DECK], [st.ws - TH, st.y + TH, st.kz + st.dep], [-(st.ws - TH), st.y + TH, st.kz + st.dep]], 'bulwark', -0.2, 0.004, [0, 1, 0]); }
     // the break of the fo'c'sle: a bulkhead across the deck, and a flight of steps up it on each side
     B.sec = 'fbreak';
-    { const w = deckHalf(BREAK_Y, FDECK); B.face([[-w, BREAK_Y, DECK], [w, BREAK_Y, DECK], [w, BREAK_Y, FDECK], [-w, BREAK_Y, FDECK]], 'bulwark', -0.5, 0.004, [0, -1, 0]); }
+    // Follow the flare down to the narrower main deck so the pale corners stay inside the shell.
+    { const w = deckHalf(BREAK_Y, FDECK), foot = deckHalf(BREAK_Y, DECK);
+      B.face([[-foot, BREAK_Y, DECK], [foot, BREAK_Y, DECK], [w, BREAK_Y, FDECK], [-w, BREAK_Y, FDECK]], 'bulwark', -0.5, 0.004, [0, -1, 0]); }
     B.sec = 'stairs';
     { const rise = (FDECK - DECK) / 5; for (const s of [-1, 1]) for (let k = 0; k < 4; k++) B.box([s * 1.6, BREAK_Y - 0.12 - 0.24 * (3 - k), DECK + (k + 1) * rise / 2], [0.36, 0.12, (k + 1) * rise / 2], 'wood', 0.1, 0.01); }
     // the fish hatch: a coaming and a tarpaulined cover; abaft it the gurry kids, two open pens for the dressing
@@ -965,8 +969,18 @@
       qa: { fitCheck: fc, flotation: Object.assign({ designKg: 358000, note: 'the loft under DWL, sea water: a deep, heavy-displacement banker, loaded' }, X.hydro(DWL)) } };
   };
 
+  // Project the three drawn boxes with the same camera and rock as render.
+  // There is no masthead lamp on this rig.
+  function navMounts(dir, opts) {
+    const basis = camBasis(Object.assign(poseOf(opts || {}), { dir }));
+    const at = ([x, y, z]) => {
+      const p = projVert(x, y, z, basis, CELL);
+      return { x:p.sx, y:p.sy };
+    };
+    return { port:at(LAMPS.port), star:at(LAMPS.starboard), stern:at(LAMPS.stern) };
+  }
   const H = { W: CELL.W, H: CELL.H, PX, DIRS: 8, pivot: { x: CELL.cx, y: CELL.cy }, defaultElev: DEFAULT_ELEV, KEYLINE_DEFAULT, order: ORDER.slice(),
-    id: HULL_ID, label: LABEL, kind: 'ship', LV, RO, GHOST_ROLES, ROCK, rock: rockMotion,
+    id: HULL_ID, label: LABEL, kind: 'ship', LV, RO, GHOST_ROLES, ROCK, rock: rockMotion, navMounts,
     PAINTS, matsFor, schemeIds: PAINTS.map((p) => p.id), defaultScheme: DEFAULT_SCHEME,
     faceList, partFaces, interiorFaces, doorFaces, geometry, walk: walkOf, fitCheck, render, renderCut,
     DWL, cockpitZ: COCKPIT_Z, loa: L, L, GAIN, BIAS, LN, BAYER, loft: X, hydro: X.hydro, HOUSE: { trunk: TRUNK, rooms: ROOM }, TAGS: { dory: TAG_DORY }, RAMPS: ALL_RAMPS,

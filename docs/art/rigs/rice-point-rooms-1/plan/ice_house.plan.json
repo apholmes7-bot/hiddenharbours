@@ -1,0 +1,117 @@
+{
+ "id": "ice_house",
+ "name": "the ice house",
+ "record": "structure.rpt_ice_house",
+ "use": "work",
+ "who": "whoever is shovelling",
+ "theOneBigThing": "a bin of ice from wall to wall",
+ "outside": "RptHarbour_iceHouse.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.05,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "One goes in by the double door; the man door is drawn shut and the bin’s ladder stands behind it.",
+  "A ladder, not a stair, goes up to the machine room."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/RptRoom_ice_house.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the ice bin", "areas": [ { "x0": -3.3, "x1": 3.3, "y0": -3.3, "y1": 3.3 } ], "floor": "iceFloor", "wall": "insul" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 1.4, 3.5 ], "drawnWidth": 1.96, "clear": 1.8 },
+    { "wall": "south", "onScreen": "south", "at": [ -2.45, 3.5 ], "drawnWidth": 0.86, "clear": 0, "shut": true }
+   ],
+   "windows": [],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "iceBinBig",
+     "picture": "rf_iceBinBig_feb28_S",
+     "options": { "w": 4.6 },
+     "x": 0.95,
+     "y": -2.25,
+     "faces": "south",
+     "blocks": { "x0": -1.35, "x1": 3.25, "y0": -3.25, "y1": -1.25 },
+     "sortsAt": 1.25
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "loftLadder", "picture": "rf_loftLadder_S", "x": -2.85, "y": -1.1, "faces": "south", "blocks": { "x0": -3.2, "x1": -2.5, "y0": -1.55, "y1": -0.65 }, "sortsAt": 0.65, "name": "ladder" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "sawsAndTongs", "picture": "rf_sawsAndTongs_S", "x": -2.35, "y": -3.3, "faces": "south", "sortsAt": "wall" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "iceBlockStack", "picture": "rf_iceBlockStack_S", "x": -2.2, "y": 2.75, "faces": "south", "blocks": { "x0": -3.2, "x1": -1.2, "y0": 2.25, "y1": 3.25 }, "sortsAt": -3.25 },
+    { "kit": "home-furniture-1", "key": "fishCrates", "colourway": "grey", "x": 2.85, "y": 0.6, "faces": "east", "frame": 2, "blocks": { "x0": 2.58, "x1": 3.12, "y0": 0.2, "y1": 1 }, "sortsAt": -1 },
+    { "kit": "home-furniture-1", "key": "fishCrates", "colourway": "grey", "x": 2.85, "y": 1.6, "faces": "east", "frame": 2, "blocks": { "x0": 2.58, "x1": 3.12, "y0": 1.2, "y1": 2 }, "sortsAt": -2 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampPost", "picture": "rf_lampPost_S", "x": -1.7, "y": -2.9, "faces": "south", "blocks": { "x0": -1.88, "x1": -1.52, "y0": -3.08, "y1": -2.72 }, "sortsAt": 2.72, "name": "bin lamp" },
+    { "kit": "shop-fittings-1", "key": "doormat", "options": { "w": 1.6, "d": 0.7 }, "x": 1.4, "y": 2.85, "faces": "south", "sortsAt": "floor" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "bin lamp", "at": [ -1.7, -2.8, 1.6 ] }
+    ],
+    "stand": [
+     { "on": "rf:iceBinBig", "at": [ 0.95, -0.9 ] },
+     { "on": "rf:loftLadder", "at": [ -2.85, -0.2 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "bin lamp" ], "night": [ "bin lamp" ] },
+   "festive": [],
+   "sets": {}
+  },
+  "upper": {
+   "picture": [
+    "sheets/RptRoom_ice_house_upper.png"
+   ],
+   "floorAboveGroundFloor": 3.35,
+   "rooms": [
+    { "name": "the machine room", "areas": [ { "x0": -3.3, "x1": 3.3, "y0": -3.3, "y1": 3.3 } ], "floor": "patchedGrey", "wall": "patchBlue" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": -1.6, "width": 1, "sill": 0.6, "head": 1.6, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [
+    { "what": "the ladder’s hatch", "blocks": { "x0": -3.25, "x1": -2.4, "y0": -1.9, "y1": -0.9 } }
+   ],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "iceMachine", "picture": "rf_iceMachine_S", "x": 1.95, "y": -1.2, "faces": "south", "blocks": { "x0": 0.65, "x1": 3.25, "y0": -1.8, "y1": -0.6 }, "sortsAt": 0.6 },
+    { "kit": "home-furniture-1", "key": "toolBoard", "colourway": "full", "x": 2.2, "y": -3.3, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "workBench", "colourway": "plain", "x": -1.6, "y": -2.95, "faces": "south", "frame": 4, "blocks": { "x0": -2.4, "x1": -0.8, "y0": -3.27, "y1": -2.63 }, "sortsAt": 2.63 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampBulb", "picture": "rf_lampBulb_S", "x": 0.6, "y": -3.3, "z": 0.1, "faces": "south", "sortsAt": "wall", "name": "machine bulb" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "iceChute", "picture": "rf_iceChute_E", "x": -1.85, "y": 0.35, "faces": "east", "blocks": { "x0": -3.15, "x1": -0.55, "y0": -0.15, "y1": 0.85 }, "sortsAt": -0.85 },
+    { "kit": "home-furniture-1", "key": "oilDrum", "colourway": "blue", "x": 2.75, "y": -2.95, "faces": "south", "frame": 4, "blocks": { "x0": 2.3, "x1": 3.2, "y0": -3.27, "y1": -2.63 }, "sortsAt": 2.63 },
+    { "kit": "home-furniture-1", "key": "oilDrum", "colourway": "red", "x": 2.75, "y": 2.2, "faces": "east", "frame": 2, "blocks": { "x0": 2.43, "x1": 3.07, "y0": 1.75, "y1": 2.65 }, "sortsAt": -2.65 },
+    { "kit": "shop-fittings-1", "key": "engine", "x": 1.4, "y": 2.75, "faces": "north", "blocks": { "x0": 0.9, "x1": 1.9, "y0": 2.4, "y1": 3.1 }, "sortsAt": -3.1 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "ropeCoils", "picture": "rf_ropeCoils_S", "x": -2.4, "y": 2.8, "faces": "south", "blocks": { "x0": -3.15, "x1": -1.65, "y0": 2.4, "y1": 3.2 }, "sortsAt": -3.2 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "hookRail", "picture": "rf_hookRail_4009d_S", "options": { "w": 1.1, "on": "coats" }, "x": -0.7, "y": -3.3, "z": 0.2, "faces": "south", "sortsAt": "wall" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "machine bulb", "at": [ 0.6, -2.98, 2.04 ] }
+    ],
+    "stand": [
+     { "on": "rf:iceMachine", "at": [ 2.55, 0 ] },
+     { "on": "home:workBench", "at": [ -1.6, -2.25 ] },
+     { "on": "shop:engine", "at": [ 1.4, 1.95 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "machine bulb" ], "night": [] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

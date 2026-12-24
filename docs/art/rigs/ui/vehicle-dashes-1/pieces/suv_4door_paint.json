@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.suv_4door_paint",
+ "dash": "vehicle_dash.suv_4door",
+ "kind": "paint",
+ "size": [162, 54],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [162, 54],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.suv_4door_forest_green"
+     ],
+     "ramp": [
+      "#1c2e22",
+      "#24392b",
+      "#2f4836",
+      "#3c5944",
+      "#4f6e56",
+      "#68876c"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.suv_4door_midnight_blue"
+     ],
+     "ramp": [
+      "#0c1420",
+      "#132235",
+      "#20344b",
+      "#304c64",
+      "#4d6d83",
+      "#7895a5"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.suv_4door_silver"
+     ],
+     "ramp": [
+      "#5a6064",
+      "#6f767a",
+      "#878e92",
+      "#a0a7aa",
+      "#b9bfc1",
+      "#d0d5d6"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.suv_4door_faded_red"
+     ],
+     "ramp": [
+      "#4f2725",
+      "#63322f",
+      "#7a3f3b",
+      "#914e49",
+      "#a8625b",
+      "#bf786f"
+     ]
+    }
+   ],
+   "sheet": "sheets/suv_4door_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 279936
+}

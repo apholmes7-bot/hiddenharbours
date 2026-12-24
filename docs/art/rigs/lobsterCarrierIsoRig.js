@@ -425,8 +425,10 @@
 
     // ================= THE WORKING DECK: stern to the wheelhouse's front ==================================
     TAG('main_deck','floor',{ blk:'fit' });
-    { const N=14, y0=YS+TH, y1=FYb;
-      for(let i=0;i<N;i++){ const ya=lerp(y0,y1,i/N), yb=lerp(y0,y1,(i+1)/N), xa=dwY(ya)+0.04, xb=dwY(yb)+0.04;
+    // Take the plate to the inner skin, just under the liner. The walk's
+    // narrower clearance leaves a slit of red hull along the crate aisle.
+    { const N=14, y0=YS+TH, y1=FYb, edge=y=>halfAt(y,DECK,true)+0.02;
+      for(let i=0;i<N;i++){ const ya=lerp(y0,y1,i/N), yb=lerp(y0,y1,(i+1)/N), xa=edge(ya), xb=edge(yb);
         for(const [fa,fb,b] of [[-1,-0.38,0.15],[-0.38,0.38,-0.15],[0.38,1,0.15]])
           fo([[fa*xa,ya,DECK],[fb*xa,ya,DECK],[fb*xb,yb,DECK],[fa*xb,yb,DECK]],'deck',b,0,[0,0,1]); } }
     // the washboards: the side decks at the sheer, from the wheelhouse's after end forward to the foredeck
@@ -787,6 +789,14 @@
   const renderLids=layer(2), renderDerrick=layer(3), renderLoad=layer(4), renderHook=layer(6);
   const _scr=(dir,opts,pts)=>{ const B=camBasis(Object.assign({}, norm(opts), {dir})); return pts.map(m=>{ const p=projVert(m.x,m.y,m.z,B); return { x:p.sx, y:p.sy }; }); };
   // nav lights: sidelights on the roof's edges, the stern light on the visor, the masthead light
+  // One lit wheelhouse. The flat window probe takes a single aft strip:
+  // use the wider port pane, never a strip spanning the door between panes.
+  const HOUSE = {
+    soleZ:WZ0, door:WDOOR, hx:HXw, yAft:WYa, yFwd:FYb, roofZ:ROOFZ, eaveZ:WZ1,
+    front:{ yBot:FYb, yTop:FYt, zBot:WZ0, glass:{ z0:GZ0, z1:GZ1, panes:W_FRONT } },
+    sideGlass:{ z0:GZ0, z1:GZ1, runs:W_SIDE },
+    aftGlass:{ x0:W_AFT[0][0], x1:W_AFT[0][1], z0:GZ0, z1:GZ1, panes:W_AFT }
+  };
   const NAV = { port:{ x:-(HXw+0.02), y:1.60, z:ROOFZ+0.12 }, star:{ x:HXw+0.02, y:1.60, z:ROOFZ+0.12 }, stern:{ x:0, y:WYa-0.30, z:ROOFZ+0.07 }, mast:{ x:0, y:MAST.y+0.13, z:MAST.zt } };
   function navMounts(dir, opts){ const p=_scr(dir,opts,[NAV.port,NAV.star,NAV.stern,NAV.mast]); return { port:p[0], star:p[1], stern:p[2], mast:p[3] }; }
 
@@ -1248,6 +1258,8 @@
     const aAt=(id)=>areas.find(a=>a.id===id), cs=aAt('cuddy_sole').poly;
 
     const vx=(y)=>q3(xHi(y)-0.07);
+    // Take the after berth from the wide end of the companion foot.
+    // Leave the narrow forward end for the V-berth.
     const berths=[
       { id:A.id, interact:A.id, kind:'midberth', topZ:q3(A.top), head:'port', deckheadZ:q3(CU.zt), poly:nlRect(A.x0+0.03, A.y0+0.03, A.x1-0.03, A.y1-0.03) },
       { id:V.id, interact:V.id, kind:'vberth', topZ:q3(V.top), head:'aft', deckheadZ:q3(CU.zt), poly:[[-vx(V.y0),q3(V.y0+0.02)],[vx(V.y0),q3(V.y0+0.02)],[vx(V.y1),q3(V.y1-0.02)],[-vx(V.y1),q3(V.y1-0.02)]] },
@@ -1258,7 +1270,7 @@
         note:'seated in the helm chair: anchors.helm is the seat, anchors.wheel the hub, anchors.pilot the feet' },
       { id:'wheelhouse_door', action:'open_close', label:'Wheelhouse door', prompt:'Open · shut', state:'doorOpen', clearAt:DOOR_SPECS[0].clearAt,
         at:nlPt({ x:(WDOOR.x0+WDOOR.x1)/2, y:WYa, z:(WDOOR.z0+WDOOR.z1)/2 }), reach:{ x:q3((WDOOR.x0+WDOOR.x1)/2), y:q3(WYa-R-0.20), z:DECK }, area:'working_deck' },
-      { id:A.id, action:'sleep', label:'Berth', prompt:'Turn in', at:{ x:q3((A.x0+A.x1)/2), y:q3((A.y0+A.y1)/2), z:q3(A.top) }, reach:{ x:q3(cs[0][0]+0.03), y:q3((A.y0+A.y1)/2), z:CU.z0 }, area:'cuddy_sole' },
+      { id:A.id, action:'sleep', label:'Berth', prompt:'Turn in', at:{ x:q3((A.x0+A.x1)/2), y:q3((A.y0+A.y1)/2), z:q3(A.top) }, reach:{ x:q3((cs[0][0]+cs[1][0])/2), y:q3(cs[0][1]+0.03), z:CU.z0 }, area:'cuddy_sole' },
       { id:V.id, action:'sleep', label:'V-berth', prompt:'Turn in', at:{ x:0, y:q3((V.y0+V.y1)/2), z:q3(V.top) }, reach:{ x:q3(cs[0][0]+0.03), y:q3(cs[3][1]-0.03), z:CU.z0 }, area:'cuddy_sole' },
       { id:'tank_port', action:'open_close', label:'Port tank', prompt:'Open · shut the lids', state:'lids', at:nlPt({ x:(Tp.x0+Tp.x1)/2, y:tm, z:DECK+TANK.h }), reach:{ x:q3(Tp.x1+R+0.05), y:q3(tm), z:DECK }, area:'working_deck',
         note:'the lids are thrown back outboard from the aisle; lobsters go in and come out in their crates' },
@@ -1270,7 +1282,7 @@
       { id:'derrick', action:'operate', label:'Derrick', prompt:'Swing out · in', state:'derrick', at:nlPt({ x:MAST.x, y:MAST.y-0.16, z:ROOFZ+0.30 }), reach:{ x:-0.45, y:q3(WYa-R-0.20), z:DECK }, area:'working_deck',
         note:'the fall’s winch is on the mast at the house top’s after end: its control hangs under the visor by the door' },
       { id:'derrick_hook', action:'sling', label:'Derrick hook', prompt:'Hook on · cast off a crate', state:'hook', at:nlPt({ x:Q0.hook[0], y:Q0.hook[1], z:Q0.hook[2] }), reach:{ x:0, y:q3(Q0.hook[1]), z:DECK }, area:'working_deck' },
-      { id:'crates', action:'load_unload', label:'Crate stacks', prompt:'Stack · shift crates', state:'load', at:nlPt({ x:0, y:-5.9, z:DECK }), reach:{ x:0, y:q3(TANK.y0-R-0.30), z:DECK }, area:'working_deck' },
+      { id:'crates', action:'load_unload', label:'Crate stacks', prompt:'Stack · shift crates', state:'load', at:nlPt({ x:0, y:-5.9, z:DECK }), reach:{ x:0, y:STACKS[4][1], z:DECK }, area:'working_deck' },
       { id:'slip_table', action:'use', label:'Slip table', prompt:'Write the slip', at:{ x:q3((-BR.x+CHART.x1)/2), y:q3((CHART.y0+CHART.y1)/2), z:q3(BR.z0+0.95) }, reach:{ x:q3(CHART.x1+R+0.05), y:q3((CHART.y0+CHART.y1)/2), z:BR.z0 }, area:'wheelhouse' },
     ];
     const cleats=[{ id:'bow', type:'samson_post', pos:nlV([0,SAMSON.y,FD+0.34]) }];
@@ -1314,7 +1326,7 @@
   const HULL_OBJ={ id:HULL_ID, label:HULL_LABEL, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV },
     schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL, cockpitZ:DECK, loa:LOA,
-    DIRS:8, navMounts, station };
+    DIRS:8, navMounts, HOUSE, station };
   const HULLS={ lobster_carrier:HULL_OBJ };
   function byId(id){ return HULLS[id]||null; }
 
@@ -1323,7 +1335,7 @@
     HULL, BOOT, CREAM, DECKF, WOOD, GLAS, BUFF, STEEL, IRON, SAFE, KEY,
     render, renderCut, renderLids, renderDerrick, renderLoad, renderHook,
     allFaces:(o)=>{ const s=stateOf(o||{}); return assemble(s).F.concat(doorFaces(s.door)); },
-    ROCK, rock:rockMotion, HELM, navMounts, DOOR:WDOOR, WDOOR, geometry, doorFaces, LEVEL_IDS:LV,
+    ROCK, rock:rockMotion, HELM, navMounts, HOUSE, DOOR:WDOOR, WDOOR, geometry, doorFaces, LEVEL_IDS:LV,
     WHEEL_GEO, WHEEL_HUB, PILOT, derrickPose,
     loft:{ station, skin, dfrac, bowRake, L, TH, DECK, FD, NSEG, shade:{ GAIN, BIAS, LN, BAYER, KEY, EDGE:0.30 }, cell:{ W, H, cx, cy, S } },
     SCHEMES, schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, SLOTS,

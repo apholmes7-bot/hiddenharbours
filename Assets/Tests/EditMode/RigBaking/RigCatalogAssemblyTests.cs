@@ -170,6 +170,8 @@ namespace HiddenHarbours.Tests.RigBaking
             // Its own body, so no prerequisite. Ordinal order puts it between rig 11 and rig 9.
             new Snapshot("characterRig12", "docs/art/rigs/character/rig12/Art/characterIsoRig12.js",
                          "CharacterIso12", AzimuthConvention.Clockwise),
+            new Snapshot("characterRig13", "docs/art/rigs/character/rig13/Art/characterIsoRig13.js",
+                         "CharacterIso13", AzimuthConvention.Clockwise),
             // Added by the character rig intake, PR 1 (2026-09-25): Claude Design's kit v9.2, landed
             // as delivered. Its own body, so no prerequisite; its poses and checks are sidecars that
             // CharacterSkinExtractor.Load9 runs, not entries.
@@ -365,8 +367,8 @@ namespace HiddenHarbours.Tests.RigBaking
                          "TalkCue", AzimuthConvention.Clockwise, "character"),
             // Added by the tavern hand props (2026-12-13): the props rig 12's tavern clips hold, painted by rig 12
             // (its prerequisite; the held bake reads its cell, scale and light off CharacterIso12).
-            new Snapshot("tavernProps", "docs/art/rigs/character/rig12-tavern-clips/Art/tavernProps.js",
-                         "TavernProps", AzimuthConvention.Clockwise, "characterRig12"),
+            new Snapshot("tavernProps", "docs/art/rigs/character/rig13/Art/tavernProps.js",
+                         "TavernProps", AzimuthConvention.Clockwise, "characterRig13"),
             new Snapshot("trap", "docs/art/rigs/deck-loop-kit/Art/trapIsoRig.js",
                          "TrapIso", AzimuthConvention.Clockwise, "deckIsoSolid"),
             new Snapshot("trapFauna", "docs/art/rigs/deck-loop-kit/Art/trapFaunaRig.js",

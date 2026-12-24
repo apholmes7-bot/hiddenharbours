@@ -1,0 +1,345 @@
+{
+ "schema": "hidden-harbours/land-animal@1",
+ "sheet": "Beaver_water.png",
+ "rig": "beaverIsoRig.js",
+ "global": "BeaverIso",
+ "speciesIdProposed": "wildlife.beaver",
+ "note": "The swimming states. Baked wet: what is under the water line is tinted and half clear.",
+ "rigSha256": "fd0bf73aad36d6ad87cfb905720e36cff3076b1a079cc8db0ef3f41acaf025d1",
+ "sheetRgbaSha256": "4a4bd4814980e252ef99af1856b2fa17f6a9e99f621178e36388c1f4217b8d62",
+ "cell": {
+  "w": 64,
+  "h": 64
+ },
+ "pivotTopLeft": {
+  "x": 32,
+  "y": 46
+ },
+ "pivotNormalisedBottomLeft": {
+  "x": 0.5,
+  "y": 0.28125
+ },
+ "rows": 8,
+ "columns": 29,
+ "size": [
+  1856,
+  512
+ ],
+ "pixelsPerUnit": 32,
+ "facingsAreCounterClockwise": false,
+ "rowNote": "Row r is heading r: 0 north (away from the camera), 45 degrees a row, clockwise. All eight are drawn; none is a mirror. The pivot is the ground (or the water line) under the body.",
+ "spriteName": "beaver_water_<state>_<frame>_d<row>",
+ "groundShadow": false,
+ "bodyMetres": {
+  "length": 1,
+  "withTail": 1,
+  "shoulder": 0.32
+ },
+ "states": {
+  "swim": {
+   "firstColumn": 0,
+   "frames": 6,
+   "ms": 130,
+   "v": 0.8,
+   "loop": true,
+   "water": true,
+   "camera": "Swimming",
+   "note": "a head, a strip of back and a wake",
+   "strideMetresPerLoop": 0.624
+  },
+  "haul": {
+   "firstColumn": 6,
+   "frames": 6,
+   "ms": 150,
+   "v": 0.55,
+   "loop": true,
+   "water": true,
+   "camera": "Swimming",
+   "moment": "dragging a branch to the lodge",
+   "part": "swim",
+   "note": "the branch across its mouth",
+   "strideMetresPerLoop": 0.495
+  },
+  "float": {
+   "firstColumn": 12,
+   "frames": 2,
+   "ms": 640,
+   "v": 0,
+   "loop": true,
+   "water": true,
+   "camera": "Swimming"
+  },
+  "surface": {
+   "firstColumn": 14,
+   "frames": 4,
+   "ms": 140,
+   "v": 0,
+   "loop": false,
+   "water": true,
+   "next": "float",
+   "camera": "Swimming"
+  },
+  "dive": {
+   "firstColumn": 18,
+   "frames": 5,
+   "ms": 120,
+   "v": 0,
+   "loop": false,
+   "water": true,
+   "next": "under",
+   "camera": "Diving",
+   "note": "then it is not drawn"
+  },
+  "slap": {
+   "firstColumn": 23,
+   "frames": 6,
+   "ms": 90,
+   "v": 0,
+   "loop": false,
+   "water": true,
+   "next": "under",
+   "camera": "Diving",
+   "note": "the alarm: the tail comes down flat, a splash, and it is gone. The host plays it when it is frightened in the water"
+  }
+ },
+ "transitions": [
+  [
+   "drag",
+   "haul"
+  ],
+  [
+   "walk",
+   "swim"
+  ],
+  [
+   "swim",
+   "walk"
+  ],
+  [
+   "run",
+   "dive"
+  ],
+  [
+   "run",
+   "swim"
+  ],
+  [
+   "swim",
+   "float"
+  ],
+  [
+   "float",
+   "swim"
+  ],
+  [
+   "swim",
+   "dive"
+  ],
+  [
+   "haul",
+   "dive"
+  ],
+  [
+   "haul",
+   "float"
+  ],
+  [
+   "float",
+   "dive"
+  ],
+  [
+   "swim",
+   "slap"
+  ],
+  [
+   "float",
+   "slap"
+  ],
+  [
+   "haul",
+   "slap"
+  ],
+  [
+   "dive",
+   "under"
+  ],
+  [
+   "slap",
+   "under"
+  ],
+  [
+   "under",
+   "surface"
+  ],
+  [
+   "surface",
+   "float"
+  ],
+  [
+   "surface",
+   "swim"
+  ]
+ ],
+ "moments": {
+  "dragging a branch to the lodge": {
+   "states": [
+    "drag",
+    "haul"
+   ],
+   "hours": [
+    [
+     18,
+     5
+    ]
+   ],
+   "hold_min_s": 0
+  }
+ },
+ "order": [
+  {
+   "col": 0,
+   "state": "swim",
+   "frame": 0
+  },
+  {
+   "col": 1,
+   "state": "swim",
+   "frame": 1
+  },
+  {
+   "col": 2,
+   "state": "swim",
+   "frame": 2
+  },
+  {
+   "col": 3,
+   "state": "swim",
+   "frame": 3
+  },
+  {
+   "col": 4,
+   "state": "swim",
+   "frame": 4
+  },
+  {
+   "col": 5,
+   "state": "swim",
+   "frame": 5
+  },
+  {
+   "col": 6,
+   "state": "haul",
+   "frame": 0
+  },
+  {
+   "col": 7,
+   "state": "haul",
+   "frame": 1
+  },
+  {
+   "col": 8,
+   "state": "haul",
+   "frame": 2
+  },
+  {
+   "col": 9,
+   "state": "haul",
+   "frame": 3
+  },
+  {
+   "col": 10,
+   "state": "haul",
+   "frame": 4
+  },
+  {
+   "col": 11,
+   "state": "haul",
+   "frame": 5
+  },
+  {
+   "col": 12,
+   "state": "float",
+   "frame": 0
+  },
+  {
+   "col": 13,
+   "state": "float",
+   "frame": 1
+  },
+  {
+   "col": 14,
+   "state": "surface",
+   "frame": 0
+  },
+  {
+   "col": 15,
+   "state": "surface",
+   "frame": 1
+  },
+  {
+   "col": 16,
+   "state": "surface",
+   "frame": 2
+  },
+  {
+   "col": 17,
+   "state": "surface",
+   "frame": 3
+  },
+  {
+   "col": 18,
+   "state": "dive",
+   "frame": 0
+  },
+  {
+   "col": 19,
+   "state": "dive",
+   "frame": 1
+  },
+  {
+   "col": 20,
+   "state": "dive",
+   "frame": 2
+  },
+  {
+   "col": 21,
+   "state": "dive",
+   "frame": 3
+  },
+  {
+   "col": 22,
+   "state": "dive",
+   "frame": 4
+  },
+  {
+   "col": 23,
+   "state": "slap",
+   "frame": 0
+  },
+  {
+   "col": 24,
+   "state": "slap",
+   "frame": 1
+  },
+  {
+   "col": 25,
+   "state": "slap",
+   "frame": 2
+  },
+  {
+   "col": 26,
+   "state": "slap",
+   "frame": 3
+  },
+  {
+   "col": 27,
+   "state": "slap",
+   "frame": 4
+  },
+  {
+   "col": 28,
+   "state": "slap",
+   "frame": 5
+  }
+ ]
+}

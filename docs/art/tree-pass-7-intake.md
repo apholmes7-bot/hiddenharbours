@@ -6,6 +6,56 @@ with no editor, no graphics card and no C# tools. This page is the list for whoe
 
 File names below are pass 6's intake as it stands on main; each needs a pass 7 twin or a wider rule.
 
+## Decided
+
+1. **The game learns the two-picture year first** (section 3). Until it does, only the wood trees and the apple fit.
+2. **The trees are replanted by place, not swapped** (section 7): yard conifers at the front edge of a wood, one or two big
+   trees to a yard, mixed kinds on a shore.
+3. **A lighter leaf pattern is tried later, on its own,** once these trees have been seen in the game.
+4. **The village street's old apple needs no drawing of its own.** `AppleTree` `yard` has blossom, fruit and bare states.
+
+## Ready for the game side
+
+Every sheet there is. Height is in the game's own metres, the shortest and the tallest drawing. The last column has one number
+a drawing; see "South of a path" in section 7. `node docs/art/tree-rig-kit-v7/checks/run.js table` prints it.
+
+| Species | Stand (key) | Drawings | Height in the game, m | Sheet, px | South of a path, m |
+|---|---|---|---|---|---|
+| RedMaple | wood (`mature`) | 4 | 11.6 to 12.4 | 728 x 335 | 6, 6, 6, 5.5 |
+| RedMaple | yard (`yard`) | 2 | 8.8 to 9.6 | 616 x 273 | 1, 0.75 |
+| RedSpruce | wood (`mature`) | 4 | 11.8 to 13 | 476 x 331 | 3, 2, 4.5, 2 |
+| RedSpruce | yard (`yard`) | 2 | 9.3 to 10.6 | 318 x 271 | no, no |
+| BlackSpruce | wood (`mature`) | 4 | 6 to 7.1 | 300 x 183 | 0.75, no, 6, no |
+| BlackSpruce | shore (`coast`) | 2 | 2.7 to 3.7 | 208 x 105 | no, no |
+| BalsamFir | wood (`mature`) | 4 | 9 to 10.6 | 380 x 269 | 1.25, no, 2.75, no |
+| BalsamFir | shore (`coast`) | 2 | 3.8 to 5 | 200 x 139 | no, no |
+| WhitePine | wood (`mature`) | 4 | 15.4 to 16.5 | 704 x 421 | 6, 6, 6, 6 |
+| WhitePine | yard (`yard`) | 2 | 11.7 to 13 | 470 x 340 | no, no |
+| WhiteCedar | wood (`mature`) | 4 | 7.6 to 8.1 | 412 x 210 | 0.75, no, 2, no |
+| WhiteCedar | yard (`yard`) | 2 | 5.6 to 6.2 | 228 x 166 | no, no |
+| Tamarack | wood (`mature`) | 4 | 9.4 to 10.8 | 400 x 275 | 2.25, no, 2.75, 4 |
+| Tamarack | shore (`coast`) | 2 | 4 to 5.1 | 258 x 144 | no, no |
+| WhiteBirch | wood (`mature`) | 4 | 10.2 to 10.9 | 688 x 290 | 6, 6, 6, 5.25 |
+| WhiteBirch | yard (`yard`) | 2 | 8.1 to 8.8 | 418 x 250 | 0.75, 1 |
+| WhiteBirch | shore (`coast`) | 2 | 3.9 to 5.1 | 366 x 160 | 0.75, no |
+| RedOak | wood (`mature`) | 4 | 12.7 to 13.6 | 924 x 374 | 6, 6, 6, 5.75 |
+| RedOak | yard (`yard`) | 2 | 9.4 to 9.8 | 720 x 291 | 0.75, no |
+| TremblingAspen | wood (`mature`) | 4 | 10.6 to 11.7 | 544 x 309 | 6, 6, 6, 5.75 |
+| TremblingAspen | yard (`yard`) | 2 | 8.2 to 9.1 | 370 x 248 | 1.25, 0.75 |
+| AppleTree | yard (`yard`) | 2 | 4.4 to 4.7 | 410 x 137 | no, no |
+| MountainAsh | yard (`yard`) | 2 | 4.4 to 4.9 | 268 x 143 | no, no |
+| SugarMaple | wood (`mature`) | 4 | 12.8 to 13.9 | 720 x 373 | 6, 6, 6, 6 |
+| SugarMaple | yard (`yard`) | 2 | 9.7 to 10.6 | 482 x 293 | 1.5, 0.75 |
+| WhiteSpruce | wood (`mature`) | 4 | 11.4 to 12.4 | 500 x 316 | 1.75, 2.75, 2, 1.75 |
+| WhiteSpruce | yard (`yard`) | 2 | 8.4 to 9.8 | 296 x 252 | no, no |
+| WhiteSpruce | shore (`coast`) | 3 | 4.6 to 6.9 | 363 x 180 | no, no, 2 |
+| DeadSpruce | anywhere (`dead`) | 2 | 9.3 to 10.8 | 208 x 274 | 6, 6 |
+| BrokenTrunk | anywhere (`dead`) | 1 | 5.3 | 50 x 139 | 6 |
+| StumpFresh | anywhere (`dead`) | 1 | 0.5 | 43 x 23 | 6 |
+| StumpOld | anywhere (`dead`) | 1 | 0.6 | 45 x 26 | 6 |
+| FallenTrunk | anywhere (`dead`) | 2 | lies, 5.5 to 7.2 long | 514 x 86 | yes, it hides nobody |
+| RootPlate | anywhere (`dead`) | 1 | lies, 5.2 long | 156 x 114 | yes, it hides nobody |
+
 ## What stays exactly as it is
 
 Species keys, state names, shape names, the 112-day year tables, `seasonAt(key, day, u)`, the peak-colour pick, the channels
@@ -19,7 +69,7 @@ pass 6, value by value. The top bit of `_form` blue is never set, so today's sha
 
 `<Key>_<habit>_<shape>[_mask|_normal|_form|_snow].png` and `<Key>_ramps.png`, as before, where the second word is now a
 **habit**: `mature`, `yard`, `coast` or `dead`. Drawings stand side by side: four in a `mature` sheet, two in `yard` and
-`coast`, one or two in `dead`.
+`coast` (three in the white spruce's `coast`), one or two in `dead`. Read the count from the sidecar.
 
 | Reads it today | What must change |
 |---|---|
@@ -33,7 +83,7 @@ pass 6, value by value. The top bit of `_form` blue is never set, so today's sha
 Three more kinds of sheet are new and optional, for what falls (section 5): `<Key>_litter[_mask|_normal|_form|_snow].png`,
 `<Key>_leaf.png` and `Snow_clump.png`. `falls: false` leaves them out.
 
-Baked: `TREE_BAKE7({ dir, year: 'two' })` writes 304 PNGs and `Trees7.json`. `year: 'four'` adds `thin` and `fall`, which is
+Baked: `TREE_BAKE7({ dir, year: 'two' })` writes 314 PNGs and `Trees7.json`. `year: 'four'` adds `thin` and `fall`, which is
 all today's reader needs.
 
 ## 2. New species
@@ -84,8 +134,9 @@ The steps are chosen by the day, so a tree changes between days, not while the p
 
 `TreeSheetCleanup` runs after the rig. Three things to know before it runs on pass 7:
 
-- It adds snow caps to limbs at high cover. Pass 7's own caps are in the snow byte already; look at a bare tree in deep snow
-  before keeping both.
+- It adds snow caps to limbs at high cover. **Leave that step out for every pass 7 tree:** bare limbs
+  and twigs, a conifer's dead ones and the dead spruces' too, carry their own broken white lines, and forks their own heaps,
+  in the snow byte. A second set would close the gaps and could cut twigs loose.
 - It clears lone pixels sheet by sheet. Pass 7 has none in the sheets, so it should report 0; anything else is a fault.
 - It must leave `_form` alpha alone. As far as reading it can tell, it does.
 
@@ -141,17 +192,17 @@ At 10 bytes a pixel, as the game holds a tree today (`checks/run.js memory`).
 | Tamarack (two pictures) | 2.20 (100 x 275) |  | 0.74 (129 x 144) | 2.94 |
 | WhiteBirch (two pictures) | 3.99 (172 x 290) | 2.09 (209 x 250) | 1.17 (183 x 160) | 7.25 |
 | RedOak (two pictures) | 6.91 (231 x 374) | 4.19 (360 x 291) |  | 11.10 |
-| TremblingAspen (two pictures) | 3.36 (136 x 309) |  |  | 3.36 |
+| TremblingAspen (two pictures) | 3.36 (136 x 309) | 1.84 (185 x 248) |  | 5.20 |
 | AppleTree (two pictures) |  | 1.12 (205 x 137) |  | 1.12 |
 | MountainAsh (two pictures) |  | 0.77 (134 x 143) |  | 0.77 |
 | SugarMaple (two pictures) | 5.37 (180 x 373) | 2.82 (241 x 293) |  | 8.20 |
-| WhiteSpruce | 1.58 (125 x 316) | 0.75 (148 x 252) | 0.39 (121 x 162) | 2.72 |
+| WhiteSpruce | 1.58 (125 x 316) | 0.75 (148 x 252) | 0.65 (121 x 180) | 2.98 |
 | Dead wood, eight drawings | | | | 1.28 |
 | What falls | | | | 0.89 |
-| **All** | **35.27** | **17.94** | **2.80** | **58.18** |
+| **All** | **35.27** | **19.78** | **3.06** | **60.28** |
 | Limit (pass 6 today) | | | | 70.55 |
-| Left over | | | | 12.37 |
-| The same with four pictures | | | | 101.17 |
+| Left over | | | | 10.27 |
+| The same with four pictures | | | | 105.10 |
 
 Nothing was cut to get there. No sheet side is near 2048 px (the widest is 924 px). The two-picture year is what pays
 for the new habits: **taking pass 7 in with four pictures costs 101.2 MB, 30.6 MB over the limit.** To run on today's reader
@@ -167,15 +218,27 @@ Not done here, and the reason the habits exist.
   own metres an oak's crown is 10 to 11 m wide, a red maple's 8 to 9, a sugar maple's or a birch's 6 to 7, an apple's 5 to 6,
   a mountain ash's 3 to 4.
 - **A shore:** `coast`, mixed species, close together, tallest at the back. There are two drawings of each, and they all lean
-  the same way, so a row of one species shows it.
+  the same way, so a row of one species shows it. The white spruce has a third, taller and straighter: put it among the others.
+- **South of a path.** A tree on the south side of a path stands in front of the people on it. `SOUTH_OF_PATH_m` in each
+  sidecar, and the last column of the table above, say how far north of the trunk foot the middle of the path may run, in
+  metres, with nobody on it half hidden for longer than 0.75 m. It was measured up to 6 m, in leaf. `proofs/south-of-path.png`
+  shows it.
+  - **Yes, right beside the path:** the wood (`mature`) red maple, sugar maple, red oak, white birch, trembling aspen and white
+    pine, every drawing; dead standing trees, stumps and lying pieces.
+  - **Yes, for a path close by (2 to 4.5 m):** red spruce 1 to 4, white spruce 2 and 3, balsam fir 3, tamarack 1, 3 and 4,
+    white cedar 3, all `mature`; and white spruce `coast` 3. Black spruce 3 is so narrow that it hides nobody as far as was measured.
+  - **No:** every `yard` tree, conifers above all, and every other `coast` tree. Put them north of the path. The nearest misses
+    are yard sugar maple 1, at 1.5 m, and yard aspen 1, at 1.25 m.
+  - Past 6 m a high crown can hide people again, until the path is 1.19 times the tree's height away.
+
 - **Dead wood:** a few in a hundred trees, inside a wood. A stump or a fallen trunk near a path; the fresh stump only where
   someone cuts wood.
 - **A replant must choose habits, not only swap sheets.** Today's trees are all `mature`, the yards' too.
 
 ## 8. In order
 
-1. Bake with four pictures, `mature` and the apple only, and look at a grove plate against pass 6. No reader change.
-2. The two-picture reader, on the red maple, against the reference bytes and beside four pictures.
+1. The two-picture reader, on the red maple, against the reference bytes and beside four pictures.
+2. Bake with two pictures and look at a grove plate against pass 6, summer, peak and deep snow, by day and by night.
 3. The Defs, the importer and the renderer by habit; then `yard`, `coast` and the new species.
 4. Dead wood: its shadow class, its sort rule, its footprints.
 5. The replant, with a dry run first, as pass 6 did it.

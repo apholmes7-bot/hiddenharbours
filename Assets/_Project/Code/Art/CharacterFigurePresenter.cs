@@ -726,6 +726,10 @@ namespace HiddenHarbours.Art
             }
             if (stand is ICharacterFigureClipPropStand station && config != null && config.MeshHandToolInHand)
                 station.TryGetClipPropSurface(out life.PropSurface);
+            // A stow moves the hand across the body in a few keys. Sample between them
+            // so the catch follows the fist continuously, even on a fast scrub.
+            if (inBeat && !float.IsNaN(beatScrub) && stateKey.StartsWith("carryStow_", StringComparison.Ordinal))
+                life.FrameFraction = Mathf.Clamp01(beatScrub) * clip.FrameCount - frame;
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
             DressAshore(stand);
             bool posed = driven || working

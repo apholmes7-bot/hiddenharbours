@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: keyscene.rpt_point_ledges
   DisplayName: the point at spring low
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_point_ledges
-  Placed: 0
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91,
+    scene keyscene.rpt_point_ledges
+  Placed: 1
   Pieces:
   - Id: structure.rpt_point_house
     Kind: building
@@ -45,7 +46,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[10,8,7.5]'
     - Key: rpt.note
-      Value: 'a storey-and-a-half house on the point''s bank top, its front to the ledges; the home for sale (Data/Homes/RicePointPointHouse.asset names it); a residence: kitchen and bathroom'
+      Value: 'a storey-and-a-half house on the point''s bank top, its front to the
+        ledges; the home for sale (Data/Homes/RicePointPointHouse.asset names it);
+        a residence: kitchen and bathroom'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -77,7 +80,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[1.5,1.55,5]'
     - Key: rpt.note
-      Value: 'a port-hand day beacon on the bank top at the point''s tip: a green square board with a white border on a creosoted post, to the south, the approach by the gut (red right returning); no light, no number'
+      Value: 'a port-hand day beacon on the bank top at the point''s tip: a green
+        square board with a white border on a creosoted post, to the south, the approach
+        by the gut (red right returning); no light, no number'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -103,7 +108,8 @@ MonoBehaviour:
     Collider: 
     Variants:
     - today
-    WhenTide: '{"below":-0.531,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    WhenTide: '{"below":-0.531,"note":"the pool''s rim, bared below it (ground plan,
+      water.pools)"}'
     Words: []
     Options:
     - Key: pool
@@ -113,7 +119,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[6.2,3.8,0.01]'
     - Key: rpt.note
-      Value: 'rockweed and barnacles round the pool on ledge 1 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+      Value: 'rockweed and barnacles round the pool on ledge 1 (its water is the
+        ground''s still texture): flat on the ledge at the rim''s height'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -139,7 +146,8 @@ MonoBehaviour:
     Collider: 
     Variants:
     - today
-    WhenTide: '{"below":-0.596,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    WhenTide: '{"below":-0.596,"note":"the pool''s rim, bared below it (ground plan,
+      water.pools)"}'
     Words: []
     Options:
     - Key: pool
@@ -149,7 +157,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[5.1,3.7,0.01]'
     - Key: rpt.note
-      Value: 'rockweed and barnacles round the pool on ledge 2 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+      Value: 'rockweed and barnacles round the pool on ledge 2 (its water is the
+        ground''s still texture): flat on the ledge at the rim''s height'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -175,7 +184,8 @@ MonoBehaviour:
     Collider: 
     Variants:
     - today
-    WhenTide: '{"below":-0.567,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    WhenTide: '{"below":-0.567,"note":"the pool''s rim, bared below it (ground plan,
+      water.pools)"}'
     Words: []
     Options:
     - Key: pool
@@ -185,7 +195,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[5.2,5,0.01]'
     - Key: rpt.note
-      Value: 'rockweed and barnacles round the pool on ledge 3 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+      Value: 'rockweed and barnacles round the pool on ledge 3 (its water is the
+        ground''s still texture): flat on the ledge at the rim''s height'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -211,7 +222,8 @@ MonoBehaviour:
     Collider: 
     Variants:
     - today
-    WhenTide: '{"below":-0.62,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    WhenTide: '{"below":-0.62,"note":"the pool''s rim, bared below it (ground plan,
+      water.pools)"}'
     Words: []
     Options:
     - Key: pool
@@ -221,7 +233,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[4.9,4.1,0.01]'
     - Key: rpt.note
-      Value: 'rockweed and barnacles round the pool on ledge 4 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+      Value: 'rockweed and barnacles round the pool on ledge 4 (its water is the
+        ground''s still texture): flat on the ledge at the rim''s height'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -247,7 +260,8 @@ MonoBehaviour:
     Collider: 
     Variants:
     - today
-    WhenTide: '{"below":-0.61,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    WhenTide: '{"below":-0.61,"note":"the pool''s rim, bared below it (ground plan,
+      water.pools)"}'
     Words: []
     Options:
     - Key: pool
@@ -257,7 +271,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[4.3,3.6,0.01]'
     - Key: rpt.note
-      Value: 'rockweed and barnacles round the pool on ledge 5 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+      Value: 'rockweed and barnacles round the pool on ledge 5 (its water is the
+        ground''s still texture): flat on the ledge at the rim''s height'
     - Key: rpt.group
       Value: E
     - Key: rpt.groundZ
@@ -628,4 +643,16 @@ MonoBehaviour:
       Value: 4.865
   Lights: []
   RetiredIds: []
-  PlacementIds: []
+  PlacementIds:
+  - structure.rpt_point_house
+  - aid.rpt_point_day_mark
+  - prop.rpt_pool_rim_1
+  - prop.rpt_pool_rim_2
+  - prop.rpt_pool_rim_3
+  - prop.rpt_pool_rim_4
+  - prop.rpt_pool_rim_5
+  - prop.rpt_point_house_clothesline
+  - prop.rpt_point_house_wood
+  - prop.rpt_point_bench
+  - prop.rpt_yard_chop_1
+  - prop.rpt_yard_path_4

@@ -30,7 +30,7 @@ namespace HiddenHarbours.Tests.RigBaking
         [Test]
         public void EveryMigratedVisualHasMatchingOutfits()
         {
-            foreach (var o in CharacterOutfits.Rig12Villagers)
+            foreach (var o in CharacterOutfits.Rig13Villagers)
             {
                 var v = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
                     $"Assets/_Project/Data/Characters/{o.Stem}Iso.asset");
@@ -46,7 +46,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void CastRepaintsAndDefaultOutfitsShareOnePaletteWithoutEmbeddedMeshes()
         {
             TextAsset page = null;
-            foreach (var o in CharacterOutfits.Rig12Villagers)
+            foreach (var o in CharacterOutfits.Rig13Villagers)
             {
                 var build = AssetDatabase.LoadAssetAtPath<CharacterBuildDef>(
                     $"Assets/_Project/Data/Characters/VillagerBuilds/{o.Stem}Build.asset");
@@ -119,13 +119,14 @@ namespace HiddenHarbours.Tests.RigBaking
         [TestCase("winter")]
         public void EveryBindFitsEveryClip(string weather)
         {
-            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            foreach (var person in CharacterOutfits.Rig13Villagers)
             {
+                string key = person.Key;
                 var def = AssetDatabase.LoadAssetAtPath<CharacterAttireDef>(
                     $"Assets/_Project/Data/Characters/Weather/{key}_{weather}.asset");
                 Assert.IsNotNull(def, key);
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
-                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig12, key));
+                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig13, key));
                 Assert.AreSame(skin, def.Wearer);
                 Assert.IsTrue(skin.IsUsable());
                 Mesh bind = def.Expand();

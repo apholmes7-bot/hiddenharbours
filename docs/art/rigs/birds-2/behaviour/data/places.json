@@ -1,0 +1,776 @@
+{
+ "note": "Places for the reference schedule, metres, x east, y north. Centres follow the brief and the game's own haunt and terrain files; perches, water boxes and shore lines inside them are reviewed on paper only: the game side puts perches and water on the real ground.",
+ "regions": [
+  {
+   "id": "region.st_peters",
+   "places": [
+    {
+     "id": "birdplace.stp_reef_point",
+     "kind": "rock_ledge",
+     "centre": [75, 83],
+     "half": [14, 12],
+     "away": [0.262948, 0.96481],
+     "birds": {
+      "cormorant": {
+       "cap": 5,
+       "typical": 3.6,
+       "perches": [
+        [68, 74.5],
+        [70.5, 74],
+        [73, 73.2],
+        [76.5, 72.2],
+        [80, 71.4]
+       ],
+       "water": [79, 92, 14, 7]
+      },
+      "eider": {
+       "cap": 22,
+       "typical": 19,
+       "water": [78, 106, 10, 5]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_wharf",
+     "kind": "wharf",
+     "centre": [206, 6],
+     "half": [12, 8],
+     "away": [0.6, -0.8],
+     "birds": {
+      "cormorant": {
+       "cap": 2,
+       "typical": 1.4,
+       "perches": [
+        [215, -1],
+        [215, 3],
+        [212, -1.6]
+       ],
+       "water": [222, -10, 12, 8]
+      }
+     },
+     "sheltered": true
+    },
+    {
+     "id": "birdplace.stp_lantern_stack",
+     "kind": "rock_ledge",
+     "centre": [224, 58],
+     "half": [4, 4],
+     "away": [0.957826, 0.287348],
+     "birds": {
+      "cormorant": {
+       "cap": 3,
+       "typical": 2.2,
+       "perches": [
+        [223, 57.5],
+        [224.6, 58.6],
+        [225.4, 57]
+       ],
+       "water": [240, 54, 12, 9]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_harbour_stack",
+     "kind": "rock_ledge",
+     "centre": [192, -38],
+     "half": [4, 4],
+     "away": [0.8, -0.6],
+     "birds": {
+      "cormorant": {
+       "cap": 3,
+       "typical": 2.0,
+       "perches": [
+        [191.3, -38.4],
+        [192.6, -37.4],
+        [193, -39]
+       ],
+       "water": [203, -52, 12, 9]
+      },
+      "eider": {
+       "cap": 14,
+       "typical": 11,
+       "water": [206, -66, 10, 5],
+       "seasons": [0.6, 0, 0.8, 1]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_lagoon_flats",
+     "kind": "sheltered_water",
+     "centre": [-42.5, 42],
+     "half": [22, 26],
+     "away": [-0.50262, 0.864507],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.6,
+       "edge": {
+        "u": [0.1, 0.9],
+        "below": -0.4
+       },
+       "bank": [
+        [-55, 30],
+        [-46, 42],
+        [-36, 54]
+       ]
+      },
+      "tern": {
+       "cap": 6,
+       "typical": 4.5,
+       "beach": [
+        [-47, 41]
+       ],
+       "water": [-60, 58, 12, 12]
+      },
+      "blackduck": {
+       "cap": 6,
+       "typical": 5,
+       "shore": {
+        "u": [0.1, 0.9],
+        "bed": [-1.45, 1.2]
+       },
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "shore": {
+      "from": [-61, 20],
+      "to": [-24, 64],
+      "out": [-0.765, 0.644],
+      "knots": [
+       [12, 2.4],
+       [6, 1.2],
+       [0, 0],
+       [-6, -0.7],
+       [-14, -1],
+       [-30, -1.2],
+       [-48, -1.45],
+       [-60, -1.8],
+       [-68, -2.4]
+      ]
+     },
+     "territory": "stp_west",
+     "freezes": true,
+     "sheltered": true
+    },
+    {
+     "id": "birdplace.stp_lagoon_marsh",
+     "kind": "marsh_pond",
+     "centre": [-5, 74],
+     "half": [16, 10],
+     "away": [-0.50262, 0.864507],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.6,
+       "pans": [
+        [
+         -13,
+         68,
+         2.4,
+         1.6,
+         1.0
+        ],
+        [
+         -6,
+         72,
+         1.9,
+         1.3,
+         1.0
+        ],
+        [
+         6,
+         72.5,
+         2.2,
+         1.5,
+         1.0
+        ],
+        [
+         -18,
+         80.5,
+         1.6,
+         1.1,
+         1.0
+        ]
+       ],
+       "bank": [
+        [-10, 65],
+        [0, 70],
+        [-15, 75]
+       ]
+      },
+      "blackduck": {
+       "cap": 6,
+       "typical": 4.5,
+       "shore": {
+        "u": [0.2, 0.8],
+        "bed": [-1.2, 1.6]
+       },
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "shore": {
+      "from": [-24, 64],
+      "to": [18, 91],
+      "out": [-0.541, 0.841],
+      "knots": [
+       [44, 2.3],
+       [34, 2.05],
+       [24, 1.85],
+       [14, 1.6],
+       [9, 1.25],
+       [6, 0.95],
+       [4.5, 0.62],
+       [3, 0.28],
+       [0, 0],
+       [-12, -0.35],
+       [-25, -0.75],
+       [-40, -1.2],
+       [-52, -1.7],
+       [-60, -2.4]
+      ]
+     },
+     "territory": "stp_west",
+     "freezes": true,
+     "sheltered": true
+    },
+    {
+     "id": "birdplace.stp_bog_pond",
+     "kind": "marsh_pond",
+     "centre": [46, 49],
+     "half": [6, 4],
+     "away": [-0.6, 0.8],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.6,
+       "pans": [
+        [42.4, 47.6, 1.0, 0.8],
+        [43.6, 50.6, 1.0, 0.7]
+       ],
+       "bank": [
+        [41, 51.5],
+        [44, 53.2]
+       ]
+      },
+      "blackduck": {
+       "cap": 2,
+       "typical": 1.4,
+       "pond": [48.5, 49, 2.0, 2.2],
+       "spread": 0.8,
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "territory": "stp_west",
+     "freezes": true
+    },
+    {
+     "id": "birdplace.stp_fen_pool",
+     "kind": "marsh_pond",
+     "centre": [108, 51],
+     "half": [7, 5],
+     "away": [0.50262, 0.864507],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.6,
+       "pans": [
+        [107.4, 47.9, 1.2, 0.8],
+        [112.6, 50.2, 1.4, 1.0]
+       ],
+       "bank": [
+        [108.5, 55.6],
+        [114, 54]
+       ]
+      },
+      "blackduck": {
+       "cap": 2,
+       "typical": 1.4,
+       "pond": [109, 51.8, 3.0, 1.8],
+       "spread": 0.8,
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "territory": "stp_east",
+     "freezes": true
+    },
+    {
+     "id": "birdplace.stp_ginnys_cove",
+     "kind": "mud_flat",
+     "centre": [115, 92],
+     "half": [20, 18],
+     "away": [0.19996, 0.979804],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.6,
+       "edge": {
+        "u": [0.5, 0.95],
+        "below": -0.2
+       },
+       "bank": [
+        [112, 77.5],
+        [122, 77.5],
+        [130, 77.8]
+       ]
+      },
+      "blackduck": {
+       "cap": 8,
+       "typical": 6,
+       "shore": {
+        "u": [0.15, 0.4],
+        "bed": [-1.6, 0.6]
+       },
+       "seasons": [0, 0, 0.4, 1]
+      }
+     },
+     "shore": {
+      "from": [86, 74],
+      "to": [135, 75],
+      "out": [-0.02, 0.9998],
+      "knots": [
+       [10, 6],
+       [7, 4.2],
+       [5, 2.6],
+       [4, 1.9],
+       [3, 1.4],
+       [1.5, 0.6],
+       [0, 0.25],
+       [-15, -0.2],
+       [-30, -0.7],
+       [-45, -1.2],
+       [-55, -1.6],
+       [-62, -2.4]
+      ]
+     },
+     "territory": "stp_east"
+    },
+    {
+     "id": "birdplace.stp_ne_bar",
+     "kind": "tidal_bar",
+     "centre": [233, 75],
+     "half": [10, 10],
+     "away": [0.707107, 0.707107],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 0.9,
+       "pans": [
+        [
+         229.5,
+         73.5,
+         1.6,
+         1.0,
+         -0.6
+        ],
+        [
+         238.5,
+         82,
+         1.6,
+         1.0,
+         -0.6
+        ]
+       ],
+       "bank": [
+        [236, 78.2],
+        [229, 71]
+       ]
+      },
+      "tern": {
+       "cap": 12,
+       "typical": 9,
+       "beach": [
+        [236, 78],
+        [229, 71]
+       ],
+       "water": [246, 70, 16, 14]
+      }
+     },
+     "territory": "stp_ne_bar"
+    },
+    {
+     "id": "birdplace.stp_crossing_flats",
+     "kind": "tidal_flat",
+     "centre": [-74, 1],
+     "half": [14, 12],
+     "away": [-0.6, -0.8],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 0.9,
+       "pans": [
+        [
+         -79,
+         4,
+         1.8,
+         1.2,
+         -0.8
+        ],
+        [
+         -69,
+         -4,
+         1.8,
+         1.2,
+         -0.8
+        ]
+       ],
+       "bank": [
+        [-66, 7],
+        [-82, 8]
+       ]
+      },
+      "tern": {
+       "cap": 8,
+       "typical": 6,
+       "beach": [
+        [-66, 8]
+       ],
+       "water": [-84, -12, 14, 8]
+      }
+     },
+     "territory": "stp_west"
+    },
+    {
+     "id": "birdplace.stp_north_wood",
+     "kind": "tree_line",
+     "centre": [134, 42],
+     "half": [10, 6],
+     "away": [0.301131, 0.953583],
+     "birds": {
+      "eagle": {
+       "cap": 1,
+       "typical": 1.5,
+       "bough": [
+        134,
+        42,
+        6
+       ],
+       "water": [120, 98, 12, 6]
+      }
+     },
+     "territory": "stp_eagle"
+    },
+    {
+     "id": "birdplace.stp_old_man",
+     "kind": "rock_ledge",
+     "centre": [70, -79.5],
+     "half": [6, 6],
+     "away": [0.406138, -0.913812],
+     "birds": {
+      "blackback": {
+       "cap": 3,
+       "typical": 2.2,
+       "perches": [
+        [69.2, -79.2],
+        [71.4, -79.8],
+        [70.4, -78.2]
+       ],
+       "water": [78, -92, 10, 6]
+      },
+      "guillemot": {
+       "cap": 6,
+       "typical": 4.6,
+       "perches": [
+        [67.4, -81.2],
+        [68.6, -81.8],
+        [70, -82],
+        [71.4, -81.8],
+        [72.5, -81],
+        [73, -79.8]
+       ],
+       "water": [72, -91, 12, 6]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_sisters",
+     "kind": "rock_ledge",
+     "centre": [-49.5, -43],
+     "half": [7, 7],
+     "away": [-0.50702, -0.861934],
+     "birds": {
+      "blackback": {
+       "cap": 2,
+       "typical": 1.4,
+       "perches": [
+        [-52, -40],
+        [-47, -46]
+       ],
+       "water": [-52, -56, 9, 5]
+      },
+      "guillemot": {
+       "cap": 4,
+       "typical": 3,
+       "perches": [
+        [-53.5, -42],
+        [-50.4, -41.6],
+        [-48.4, -47.6],
+        [-45.6, -47.4]
+       ],
+       "water": [-46, -56, 10, 5]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_mussel_bed",
+     "kind": "mussel_bed",
+     "centre": [-233, 0],
+     "half": [14, 16],
+     "away": [0.301131, 0.953583],
+     "birds": {
+      "crow": {
+       "cap": 5,
+       "typical": 4.4,
+       "perches": [
+        [-226, 9]
+       ],
+       "bed": [-233, 0, 11, 13],
+       "tide": {
+        "below": -0.4,
+        "ramp": 0.8,
+        "high_keep": 0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "region.nine_mile_creek",
+   "places": [
+    {
+     "id": "birdplace.nmc_breakwater",
+     "kind": "rock_ledge",
+     "centre": [109, -2],
+     "half": [50, 5],
+     "away": [0.980581, -0.196116],
+     "birds": {
+      "cormorant": {
+       "cap": 5,
+       "typical": 3.4,
+       "perches": [
+        [96, -1.5],
+        [101, -2.2],
+        [107, -1.8],
+        [113, -2.4],
+        [120, -1.9]
+       ],
+       "water": [112, -14, 18, 7]
+      },
+      "eider": {
+       "cap": 22,
+       "typical": 18,
+       "water": [116, -30, 12, 6]
+      }
+     }
+    },
+    {
+     "id": "birdplace.nmc_weather_ledges",
+     "kind": "rock_ledge",
+     "centre": [37, -34],
+     "half": [7, 14],
+     "away": [0.913812, -0.406138],
+     "birds": {
+      "cormorant": {
+       "cap": 4,
+       "typical": 2.6,
+       "perches": [
+        [39, -28],
+        [40, -33],
+        [39.5, -38],
+        [41, -43]
+       ],
+       "water": [56, -38, 12, 10]
+      },
+      "eider": {
+       "cap": 14,
+       "typical": 11,
+       "water": [66, -52, 8, 6],
+       "seasons": [0.6, 0.5, 0.8, 1]
+      },
+      "blackback": {
+       "cap": 2,
+       "typical": 1.5,
+       "perches": [
+        [36, -26],
+        [36.5, -40]
+       ],
+       "water": [56, -26, 8, 5]
+      },
+      "guillemot": {
+       "cap": 5,
+       "typical": 3.6,
+       "perches": [
+        [41, -30],
+        [41.4, -32],
+        [41.6, -35],
+        [41.8, -37],
+        [41.8, -40]
+       ],
+       "water": [54, -40, 9, 7]
+      }
+     }
+    },
+    {
+     "id": "birdplace.nmc_barachois",
+     "kind": "marsh_pond",
+     "centre": [-20, 132],
+     "half": [43, 25],
+     "away": [-0.8, 0.6],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.6,
+       "pans": [
+        [-52, 128, 3, 2],
+        [8, 138, 3, 2],
+        [-18, 152, 3, 2]
+       ],
+       "bank": [
+        [-58, 124],
+        [14, 143],
+        [-14, 157]
+       ]
+      },
+      "blackduck": {
+       "cap": 12,
+       "typical": 11,
+       "pond": [-20, 132, 24, 12],
+       "spread": 1.8,
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "territory": "nmc_barachois",
+     "freezes": true,
+     "sheltered": true
+    },
+    {
+     "id": "birdplace.nmc_marsh_pool",
+     "kind": "marsh_pond",
+     "centre": [-26, 58],
+     "half": [8, 6],
+     "away": [-0.8, 0.6],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.1,
+       "pans": [
+        [-31, 57, 1.6, 1.1],
+        [-21, 60, 1.6, 1.1]
+       ],
+       "bank": [
+        [-26, 63.5],
+        [-34, 60]
+       ]
+      },
+      "blackduck": {
+       "cap": 5,
+       "typical": 3.5,
+       "pond": [-26, 58, 5, 3],
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "territory": "nmc_pools",
+     "freezes": true
+    },
+    {
+     "id": "birdplace.nmc_landing_flats",
+     "kind": "tidal_flat",
+     "centre": [98, -153],
+     "half": [45, 13],
+     "away": [0.6, -0.8],
+     "birds": {
+      "heron": {
+       "cap": 1,
+       "typical": 1.0,
+       "pans": [
+        [
+         85,
+         -156,
+         2,
+         1.3,
+         -0.8
+        ],
+        [
+         112,
+         -158,
+         2,
+         1.3,
+         -0.8
+        ]
+       ],
+       "bank": [
+        [80, -143],
+        [104, -142]
+       ]
+      },
+      "tern": {
+       "cap": 14,
+       "typical": 10,
+       "beach": [
+        [92, -143],
+        [108, -143]
+       ],
+       "water": [100, -164, 20, 9]
+      },
+      "blackduck": {
+       "cap": 10,
+       "typical": 8,
+       "pond": [90, -166, 14, 4],
+       "spread": 1.6,
+       "seasons": [0, 0, 0.3, 1]
+      },
+      "crow": {
+       "cap": 3,
+       "typical": 2.2,
+       "perches": [
+        [70, -142]
+       ],
+       "bed": [74, -152, 10, 6],
+       "tide": {
+        "below": -0.4,
+        "ramp": 0.8,
+        "high_keep": 0
+       }
+      }
+     },
+     "territory": "nmc_south"
+    },
+    {
+     "id": "birdplace.nmc_camp_pond",
+     "kind": "marsh_pond",
+     "centre": [-92, 18],
+     "half": [8, 6],
+     "away": [-0.8, 0.6],
+     "birds": {
+      "blackduck": {
+       "cap": 5,
+       "typical": 3.5,
+       "pond": [-92, 18, 4, 2.5],
+       "seasons": [1, 1, 1, 0]
+      }
+     },
+     "freezes": true
+    },
+    {
+     "id": "birdplace.nmc_pine",
+     "kind": "tree_line",
+     "centre": [-58.5, 268.5],
+     "half": [8, 6],
+     "away": [0.6, -0.8],
+     "birds": {
+      "eagle": {
+       "cap": 1,
+       "typical": 1.5,
+       "bough": [
+        -58.5,
+        268.5,
+        6
+       ]
+      }
+     },
+     "territory": "nmc_eagle"
+    }
+   ]
+  }
+ ]
+}

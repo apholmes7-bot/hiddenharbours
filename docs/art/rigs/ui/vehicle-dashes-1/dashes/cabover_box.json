@@ -1,0 +1,139 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.cabover_box",
+ "title": "Cabover box truck",
+ "shape": "band",
+ "size": [1088, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.cabover_box",
+   "top_speed": 10,
+   "reverse": 3.4
+  }
+ ],
+ "speed_full_scale": 11.5,
+ "stack": [
+  {
+   "piece": "dash_piece.cabover_box_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.cabover_box_driver",
+   "at": [132, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.cabover_box_centre",
+   "at": [472, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.cabover_box_passenger",
+   "at": [812, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.cabover_box_paint",
+   "at": [0, 20],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.cabover_box_speed",
+   "at": [262, 8],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.cabover_box_lamps",
+   "at": [435, 46],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.cabover_box_lamp_switch",
+   "at": [626, 47],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.cabover_box_wheel",
+   "at": [146, 56],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [262, 8, 56, 46],
+   "holds": "dash_piece.cabover_box_speed",
+   "blank": "dash_piece.cabover_box_blank"
+  }
+ ],
+ "tile": "dash_piece.cabover_box_tile",
+ "phone": {
+  "rows": 104,
+  "x": 0,
+  "width": 844,
+  "pedals_from": 712,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [146, 60, 100, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [334, 60, 96, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [268, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [617, 40, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [14, 58, 80, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [44, 6],
+  "rows": [
+   "..........lll...............................",
+   "lllllllllldfdlllllllllllllllllllllllllllllll",
+   "ddddddwwwwwwwwwwwddddddddddddddddddddddddddd",
+   "dddddwwdddddddddwddddddddddddddddddddddddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 8753380
+}

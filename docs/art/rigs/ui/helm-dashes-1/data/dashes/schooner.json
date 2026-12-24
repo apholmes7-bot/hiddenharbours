@@ -1,0 +1,261 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.schooner",
+ "no": 35,
+ "name": "Schooner",
+ "kind": "band",
+ "hulls": [
+  "boat.bank_schooner"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 8,
+  "spokesFrom": "none drawn in the rig: proposed",
+  "lever": "none",
+  "switches": false
+ },
+ "tells": "no panel at all: a great oak wheel before its box, a wooden binnacle with a brass hood, a coil on the pin rail, open deck",
+ "trim": {
+  "default": "banker-black",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "banker-black": {
+    "day": [
+     "#7a6228",
+     "#987c34",
+     "#cdae5a",
+     "#dec274"
+    ],
+    "night": [
+     "#252217",
+     "#2d2a1c",
+     "#3b3929",
+     "#403f33"
+    ],
+    "lamp1": [
+     "#784711",
+     "#905716",
+     "#ba7624",
+     "#c8822e"
+    ],
+    "lamp2": [
+     "#4f3413",
+     "#604018",
+     "#7d5826",
+     "#866130"
+    ]
+   },
+   "white-stripe": {
+    "day": [
+     "#808c8e",
+     "#a4afae",
+     "#dde3dc",
+     "#eeefe8"
+    ],
+    "night": [
+     "#272f3c",
+     "#303a48",
+     "#404958",
+     "#444d5d"
+    ],
+    "lamp1": [
+     "#7c6138",
+     "#997744",
+     "#c79756",
+     "#d49e5a"
+    ],
+    "lamp2": [
+     "#52483a",
+     "#665846",
+     "#867158",
+     "#8f765c"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#808c8e",
+     "#a4afae",
+     "#dde3dc",
+     "#eeefe8"
+    ],
+    "night": [
+     "#272f3c",
+     "#303a48",
+     "#404958",
+     "#444d5d"
+    ],
+    "lamp1": [
+     "#7c6138",
+     "#997744",
+     "#c79756",
+     "#d49e5a"
+    ],
+    "lamp2": [
+     "#52483a",
+     "#665846",
+     "#867158",
+     "#8f765c"
+    ]
+   },
+   "spruce-green": {
+    "day": [
+     "#7a6228",
+     "#987c34",
+     "#cdae5a",
+     "#dec274"
+    ],
+    "night": [
+     "#252217",
+     "#2d2a1c",
+     "#3b3929",
+     "#403f33"
+    ],
+    "lamp1": [
+     "#784711",
+     "#905716",
+     "#ba7624",
+     "#c8822e"
+    ],
+    "lamp2": [
+     "#4f3413",
+     "#604018",
+     "#7d5826",
+     "#866130"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/35_schooner_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/35_schooner_trim.png",
+   "cell": [1280, 5],
+   "at": [0, 62],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/35_schooner_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/35_schooner_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/35_schooner_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_schooner8",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 286,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 286,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 286,
+     "plate": 112,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [],
+ "damage": "the wheel box split, the binnacle glass gone",
+ "note": "no electrics, so no switches: her anchor is let go by hand or by key",
+ "memory_mb": 13.9
+}

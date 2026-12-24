@@ -1,0 +1,8 @@
+'use strict';
+/* gate.cjs: the first two buildings beside what they must match: their own outsides, the tavern's barroom and one home of Rooms 1. All at 1x. */
+const { outside, board, column, H, A, P, PPL } = require('./sheets.cjs'), fs = require('fs'), path = require('path'), out = path.join(__dirname, 'gate.png');
+const L = []; let x = 10; const c = A.byId('clubhouse'), n = A.byId('net_loft'), at = (im, X, Y) => L.push({ im, x: X, y: Y });
+const co = outside(c), cd = P.compose(c, 'ground', { people: PPL(c, 'ground') }), ce = P.compose(c, 'ground', { people: PPL(c, 'ground'), at: 'evening' }); at(co, 10, 10); at(cd.im, 10 + co.px - cd.ox, co.h - 20); at(ce.im, 10 + co.px - cd.ox, co.h + cd.im.h - 50);
+x = 10 + co.w + 20; const no = outside(n); at(no, x, 10); const lv = ['ground', 'upper'].map(k => ['', 'evening'].map(t => P.compose(n, k, { people: PPL(n, k), at: t || undefined }))); let y = no.h + 6; at(lv[1][0].im, x + no.px - lv[1][0].ox + 300, 10); at(lv[1][1].im, x + no.px - lv[1][1].ox + 600, 10); at(lv[0][0].im, x + no.px - lv[0][0].ox, y); at(lv[0][1].im, x + no.px - lv[0][1].ox + 300, y);
+const sis = (b, f) => H.unpng(fs.readFileSync(path.join(process.env.ROOM_SISTERS, b, 'docs/art/rigs', f))), cut = (im, x0, y0, w, h) => { const r = new Uint8Array(w * h * 4); for (let j = 0; j < h; j++) r.set(im.rgba.subarray(((y0 + j) * im.w + x0) * 4, ((y0 + j) * im.w + x0 + w) * 4), j * w * 4); return { w, h, rgba: r }; };
+at(cut(H.unpng(fs.readFileSync(path.join(H.RIGS, 'tavern-flat-and-bar-kit/review/tavern-mock-rooms.png'))), 24, 410, 630, 356), x, y + 440); at(cut(sis('rooms-1', 'st-peters-rooms-1/review/rooms-2-homes.png'), 470, 68, 250, 274), x + 640, y + 480); board(L, out);

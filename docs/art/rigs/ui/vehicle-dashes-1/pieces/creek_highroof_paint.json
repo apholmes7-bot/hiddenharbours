@@ -1,0 +1,71 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.creek_highroof_paint",
+ "dash": "vehicle_dash.creek_highroof",
+ "kind": "paint",
+ "size": [168, 58],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 2,
+   "columns": 2,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [168, 58],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.creek_highroof_chandler",
+      "vehiclepaint.creek_highroof_blue",
+      "vehiclepaint.creek_highroof_cold_chandler",
+      "vehiclepaint.creek_highroof_cold_blue",
+      "vehiclepaint.creek_highroof_ladder_chandler",
+      "vehiclepaint.creek_highroof_ladder_blue"
+     ],
+     "ramp": [
+      "#33454a",
+      "#43585d",
+      "#556d72",
+      "#6a848a",
+      "#849ea3",
+      "#a3b9bd"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.creek_highroof_red",
+      "vehiclepaint.creek_highroof_cold_red",
+      "vehiclepaint.creek_highroof_ladder_red"
+     ],
+     "ramp": [
+      "#4a130f",
+      "#671b14",
+      "#88271c",
+      "#a33124",
+      "#bd4230",
+      "#d25a42"
+     ]
+    }
+   ],
+   "sheet": "sheets/creek_highroof_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 155904
+}

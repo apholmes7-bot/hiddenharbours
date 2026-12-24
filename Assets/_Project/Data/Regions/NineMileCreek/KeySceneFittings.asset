@@ -21,6 +21,11 @@ MonoBehaviour:
   - none
   - day
   LampLooks:
+  - Colour: '#ffd39a'
+    Preset: HungLantern
+    FittingWidthMetres: 0.16
+    IntensityAtPreset: 1.5
+    Note: Main Street paired shades over the shop signs
   - Colour: '#ffcf86'
     Preset: HungLantern
     FittingWidthMetres: 0.25
