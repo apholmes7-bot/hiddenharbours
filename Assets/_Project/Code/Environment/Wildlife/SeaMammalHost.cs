@@ -82,7 +82,11 @@ namespace HiddenHarbours.Environment
 
         void OnDestroy()
         {
-            if (_material != null) Destroy(_material);
+            if (_material != null)
+            {
+                if (Application.isPlaying) Destroy(_material);
+                else DestroyImmediate(_material);
+            }
             _installed = false;
         }
 

@@ -57,6 +57,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Directory.CreateDirectory(output);
                 yield return SceneSettle.Load("StPeters", LoadSceneMode.Single);
                 for (int i = 0; i < 5; i++) yield return null;
+                Assert.IsTrue(WildlifePresences.IsOpen("region.st_peters"), "The island anchor must open its swimming route");
                 var follow = Object.FindAnyObjectByType<CameraFollow>();
                 cam = follow != null ? follow.GetComponent<Camera>() : Camera.main;
                 Assert.IsNotNull(cam);
