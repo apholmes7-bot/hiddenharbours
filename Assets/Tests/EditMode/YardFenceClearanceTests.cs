@@ -1,0 +1,292 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art.Editor;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace HiddenHarbours.Tests.EditMode
+{
+    // Read saved objects (including prefab instances) independently of the builders.
+    public sealed class YardFenceClearanceTests
+    {
+        const string Ginny = StPetersYards.GinnyPlotYard;
+        const float CentreTolerance = .1f, ExtraWidth = .2f;
+        static readonly string[] Island = { "WhiteFarmhouse", "WhiteGable", "School", "SageCottage", "HarbourGable", "RedSaltbox", Ginny };
+        static readonly string[] Creek = { "ParishHall", "HouseSouth", "HouseNorthWest", "HouseNorth",
+            "yard.nmc_sale_house_bungalow", "yard.nmc_sale_house_saltbox", "yard.nmc_sale_house_centre_gable" };
+
+        Scene _island, _creek;
+        StPetersVillageTestData _village;
+        float _epsilon, _offset;
+        static IEnumerable<T> All<T>(Scene scene) where T : Component =>
+            scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<T>(true));
+        static IEnumerable<PropertyBoundary> Walls(Scene scene) =>
+            All<PropertyBoundary>(scene).Where(w => !w.Reason.StartsWith("The quay edge:", StringComparison.Ordinal));
+        static string Name(PropertyBoundary w) => w.Reason.Split(':')[0];
+
+        [OneTimeSetUp]
+        public void Open()
+        {
+            _village = StPetersVillageTestData.Load();
+            _epsilon = _village.T("EPSILON");
+            _offset = _village.T("FENCE_OFF");
+            _island = EditorSceneManager.OpenPreviewScene(StPetersLayerRefresh.ScenePath);
+            _creek = EditorSceneManager.OpenPreviewScene("Assets/_Project/Scenes/NineMileCreek.unity");
+        }
+
+        [OneTimeTearDown]
+        public void Close()
+        {
+            if (_island.IsValid()) EditorSceneManager.ClosePreviewScene(_island);
+            if (_creek.IsValid()) EditorSceneManager.ClosePreviewScene(_creek);
+        }
+
+        [Test]
+        public void NoUnlistedBoundaries()
+        {
+            CollectionAssert.AreEquivalent(Island, Walls(_island).Select(Name));
+            CollectionAssert.AreEquivalent(Creek, Walls(_creek).Select(Name));
+            CollectionAssert.AreEquivalent(Island, StPetersYards.Yards.Where(y => y.Fence != YardFence.None).Select(y => y.Name));
+            CollectionAssert.AreEquivalent(Creek, NineMileCreekYards.Yards.Where(y => y.Fence != YardFence.None).Select(y => y.Name)
+                .Concat(NmcSaleHouseYards.All().Where(d => d.Fence != YardFence.None).Select(d => d.Id))
+                .Concat(new[] { "HouseSouth", "HouseNorthWest", "HouseNorth" }));
+        }
+
+        static IEnumerable<(Vector2 a, Vector2 b)> Edges(IEnumerable<Vector2[]> runs)
+        {
+            foreach (var line in runs)
+                for (int i = 1; i < line.Length; i++) yield return (line[i - 1], line[i]);
+        }
+
+        // VillageGeometry measures in ground metres. Cancel its projection for the mainland baker.
+        static Vector2 Map(Vector2 p, bool creek) => creek ? new Vector2(p.x, p.y * IsoGround.GroundDepthScale) : p;
+
+        static float Gap(List<Vector2[]> runs, Vector2[] line, float width = 0, bool creek = false, bool flat = false)
+        {
+            float gap = float.PositiveInfinity;
+            foreach (var (x, y) in Edges(runs))
+            foreach (var (u, v) in Edges(new[] { line }))
+            {
+                var a = Map(x, creek); var b = Map(y, creek);
+                var c = Map(u, creek); var d = Map(v, creek);
+                if (flat && u != v)
+                {
+                    var side = Map(Vector2.Perpendicular((v - u).normalized) * (width / 2), creek);
+                    var strip = new[] { c + side, d + side, d - side, c - side };
+                    gap = Mathf.Min(gap, VillageGeometry.PolygonDistance(new[] { a, b }, strip));
+                }
+                else gap = Mathf.Min(gap, VillageGeometry.SegmentDistance(a, b, c, d) - width / 2);
+            }
+            return gap;
+        }
+
+        [Test]
+        public void FormerFarmhouseCutsGreenRow()
+        {
+            var diamond = new[] { new Vector2(20.65f,18.14f), new Vector2(32.88f,26),
+                new Vector2(20.65f,33.86f), new Vector2(8.41f,26) };
+            var road = _village.Routes.Single(r => r.Id == "route.stpeters.school_lane");
+            var gap = Gap(new List<Vector2[]> { new GroundPolygon(diamond).ClosedRun() }, road.Points, road.WidthMetres);
+            TestContext.Out.WriteLine($"Former WhiteFarmhouse / {road.Id}: {gap:F3} m");
+            Assert.That(gap, Is.EqualTo(-2f).Within(_epsilon));
+        }
+
+        [TestCaseSource(nameof(Island))]
+        [TestCaseSource(nameof(Creek))]
+        public void YardKeepsClear(string name)
+        {
+            bool creek = Creek.Contains(name);
+            var scene = creek ? _creek : _island;
+            var wall = Walls(scene).Single(w => Name(w) == name);
+            var saved = wall.WorldRuns();
+            var errors = new List<string>();
+            var colliders = wall.GetComponentsInChildren<PolygonCollider2D>();
+            Assert.AreEqual(wall.SegmentCount, colliders.Length, name + " saved collision strips");
+            foreach (var (a,b) in Edges(saved))
+            {
+                var mid = (a+b)/2;
+                var delta = colliders.Min(c => Vector2.Distance(mid,
+                    c.transform.TransformPoint(c.offset + c.points.Aggregate(Vector2.zero,(sum,p) => sum+p)/c.points.Length)));
+                if (delta > _epsilon) errors.Add($"{name} / collision strip at {mid}: shifted {delta:F3} m");
+            }
+            var sources = new Dictionary<string,List<Vector2[]>> { ["scene"] = saved };
+            Yard yard = default;
+            string key = null;
+            if (!creek)
+            {
+                yard = StPetersYards.Require(name);
+                StPetersVillageYards.TryKey(name, out key);
+                sources.Add("data", yard.FenceRuns());
+            }
+            else if (name == "ParishHall") sources.Add("data", NineMileCreekYards.Require(name).FenceRuns());
+            else if (name.StartsWith("yard.", StringComparison.Ordinal))
+            {
+                var def = NmcSaleHouseYards.All().Single(d => d.Id == name);
+                var site = NmcSaleHouses.All.Single(s => s.Name == def.BuildingName).Centre;
+                sources.Add("data", NmcSaleHouseYards.BlockingRuns(def).Select(r => r.Select(p => p + site).ToArray()).ToList());
+            }
+
+            foreach (var source in sources)
+            {
+                var runs = source.Value;
+                void Check(string thing, float metres, float minimum = 0)
+                {
+                    if (metres < minimum - _epsilon || (minimum == 0 && metres <= _epsilon))
+                        errors.Add($"{name} {source.Key} / {thing}: {metres:F3} m (needs {minimum:F3} m clear)");
+                }
+                if (creek) CreekRoads(name, runs, Check);
+                else
+                {
+                    void Road(string id, Vector2[] p, float width, bool own)
+                    {
+                        float gap = Gap(runs, p, width);
+                        // The kitchen leaves just .97 m to the farm walk. The bluff path ends at the harbour gate approach.
+                        float need = own ? 0 : _offset;
+                        if (name == "RedSaltbox" && id == "route.stpeters.farm_walk") need = .35f;
+                        if (name == "HarbourGable" && id == "route.stpeters.bluff_path") need = .385f;
+                        Check(id, gap, need);
+                        if (!own) return;
+                        var ends = runs.SelectMany(r => new[] { r[0], r[r.Length - 1] }).ToArray();
+                        int crossings = 0;
+                        foreach (var (a,b) in Edges(new[] { yard.Polygon.ClosedRun() }))
+                        foreach (var (c,d) in Edges(new[] { p }))
+                        {
+                            if (!VillageGeometry.Intersects(a,b,c,d)) continue;
+                            crossings++;
+                            var normal = Vector2.Perpendicular(d-c);
+                            float scale = Vector2.Dot(b-a,normal);
+                            if (Mathf.Abs(scale) < _epsilon) { errors.Add(name + " runs along " + id); continue; }
+                            var crossing = a + (b-a) * (Vector2.Dot(c-a,normal)/scale);
+                            var posts = ends.OrderBy(q => (q-crossing).sqrMagnitude).Take(2).ToArray();
+                            float distance = VillageGeometry.Distance((posts[0]+posts[1])/2, crossing);
+                            if (distance > CentreTolerance + _epsilon) errors.Add($"{name} {source.Key} / {id}: gate misses by {distance:F3} m");
+                            Check(id + " gate width", VillageGeometry.Distance(posts[0], posts[1]), width + ExtraWidth);
+                        }
+                        if (crossings == 0) errors.Add(name + " has lost its approach " + id);
+                    }
+                    foreach (var r in _village.Routes)
+                        Road(r.Id, r.Points, r.WidthMetres, key != null ? r.LotId == "lot.st_peters." + key : r.Id == "route.stpeters.plot_path");
+                    var terrain = AssetDatabase.LoadAssetAtPath<RegionTerrainPlanDef>("Assets/_Project/Data/Terrain/StPetersPlan/TerrainPlan_StPeters.asset");
+                    foreach (var path in terrain.Paths)
+                    {
+                        var points = path.Points.Length > 0 ? path.Points : path.LineSource.EndsWith("VillageToBarHeadPath")
+                            ? StPetersRoutines.BarHeadRoadCentre(path) : StPetersStarterSplat.VillageToSlipPath();
+                        bool own = name == Ginny && path.Id.StartsWith("path.stp_ginnys_") &&
+                            Edges(new[] { yard.Polygon.ClosedRun() }).Any(edge => Edges(new[] { points }).Any(e =>
+                                VillageGeometry.Intersects(edge.a, edge.b, e.a, e.b)));
+                        Road(path.Id, points, path.Width, own);
+                    }
+                    foreach (var line in StPetersGrass.WalkedPaths) Road("starter paint", line, StPetersStarterSplat.PathWidthMetres, false);
+                    foreach (var lot in _village.Lots)
+                    {
+                        var bounds = _village.Plan.Footprints.Single(f => f.Id == lot.FootprintId).LocalBounds;
+                        var hull = VillageGeometry.Rectangle(bounds).Select(p => p + lot.Position).ToArray();
+                        Check(lot.Id + " wall", PolygonGap(runs, hull), _village.T("YARD_HOLD"));
+                        var door = lot.Position + lot.DoorOffset;
+                        Check(lot.Id + " door", Gap(runs, new[] { door, door }));
+                        if (lot.Id != "lot.st_peters." + key) Check(lot.Id, PolygonGap(runs, lot.Outline), _village.T("YARD_GAP"));
+                    }
+                }
+                // Non-blocking planted pieces still occupy a site. The four rose hedges
+                // are the saltbox's planted east border, not another plot.
+                foreach (var tree in All<HiddenHarbours.Art.TreeTrunkAnchor>(scene))
+                {
+                    Vector2 p = tree.transform.position;
+                    Check(tree.name + " trunk", Gap(runs, new[] { p, p }, creek: creek));
+                }
+                foreach (var plant in All<Transform>(scene))
+                {
+                    string id = plant.name;
+                    if (name == "RedSaltbox" && (id == "rose_hedge_13" || id == "rose_hedge_14.52" ||
+                        id == "rose_hedge_16.04" || id == "rose_hedge_17.56")) continue;
+                    if (id.Contains("hedge") || id.Contains("bed_") || id.Contains("vegetables") || id.Contains("planter") ||
+                        id.Contains("clothesline") || id == "farm_potato" || id == "farm_cabbage" || id.Contains("doorstep"))
+                    {
+                        Vector2 p = plant.position;
+                        Check(id, Gap(runs, new[] { p, p }, creek: creek));
+                    }
+                }
+                foreach (var poly in All<PolygonCollider2D>(scene))
+                {
+                    if (poly.isTrigger || poly.GetComponentInParent<PropertyBoundary>() != null) continue;
+                    for (int i = 0; i < poly.pathCount; i++)
+                    {
+                        var points = poly.GetPath(i).Select(q => Map(poly.transform.TransformPoint(q + poly.offset), creek)).ToArray();
+                        if (points.Length < 3) continue;
+                        float hold = poly.name.EndsWith("_cellarHatch") || poly.name.EndsWith("_backKitchen") ||
+                            poly.name.EndsWith("_wallWoodshed") || poly.name == "root_cellar" ? _village.T("YARD_HOLD") : 0;
+                        // The existing school shed ends .37 m inside its rail. Keep that clearance.
+                        if (name == "School" && poly.name == "school_wallWoodshed") hold = .37f;
+                        Check(poly.name, PolygonGap(runs, points, creek), hold);
+                    }
+                }
+            }
+            if (sources.TryGetValue("data", out var data))
+            {
+                var actual = saved.SelectMany(r => r).ToArray();
+                var expected = data.SelectMany(r => r).ToArray();
+                if (!data.Select(r => r.Length).SequenceEqual(saved.Select(r => r.Length))) errors.Add(name + " saved run topology differs");
+                else for (int i = 0; i < actual.Length; i++)
+                {
+                    float delta = Vector2.Distance(actual[i], expected[i]);
+                    if (delta > _epsilon) errors.Add($"{name} saved vertex {i} differs by {delta:F3} m");
+                }
+            }
+            Assert.That(errors, Is.Empty, string.Join("\n", errors));
+        }
+
+        static float PolygonGap(List<Vector2[]> runs, Vector2[] polygon, bool creek = false) =>
+            Edges(runs).Min(e => VillageGeometry.PolygonDistance(new[] { Map(e.a, creek), Map(e.b, creek) }, polygon));
+
+        void CreekRoads(string name, List<Vector2[]> runs, Action<string,float,float> check)
+        {
+            var net = NineMileCreekRoadNetwork.Load();
+            foreach (var r in net.Routes.Concat(net.Flares).Concat(net.Forecourt.Routes))
+            {
+                // Pending the mainland road refresh. Only the named obsolete runs may cross these particular strips.
+                if (name == "HouseSouth" && (r.Id == "drive.nmc_plaza_east" || r.Id == "lot.nmc_plaza_parking" || r.Id == "walk.nmc_plaza_flats_back")) continue;
+                if (name == "ParishHall" && r.Id == "walk.nmc_parish_hall") continue;
+                float need = name == "yard.nmc_sale_house_bungalow" && r.Id == "flare.nmc_shore_lane_l_4" ? .24f : _offset;
+                check(r.Id, Gap(runs, r.Points, r.Width, true, r.Ends == "flat"), need);
+            }
+            var wharf = AssetDatabase.LoadAssetAtPath<KeySceneDef>("Assets/_Project/Data/KeyScenes/KeyScene_nmc_wharf.asset");
+            string boards = wharf.Pieces.SelectMany(p => p.Options).Single(o => o.Key == "nmc.plan.boardwalks").Value;
+            foreach (var board in (List<object>)MiniJson.Parse(boards))
+            {
+                string id = MiniJson.String(board, "id");
+                if (name == "HouseNorthWest" && id == "boardwalk.nmc_town_south") continue;
+                var line = MiniJson.List(board, "pts").Cast<List<object>>().Select(p => new Vector2((float)(double)p[0], (float)(double)p[1])).ToArray();
+                check(id, Gap(runs, line, MiniJson.Float(board, "width"), true), _offset);
+            }
+        }
+
+        [Test]
+        public void EverySavedLaneIncludingItsBendsClearsTheWalls()
+        {
+            var errors = new List<string>();
+            foreach (var scene in new[] { _island, _creek })
+            {
+                var lanes = All<RoutineLanes>(scene).ToArray();
+                Assert.IsNotEmpty(lanes, scene.name);
+                foreach (var t in lanes)
+                foreach (var wall in Walls(scene))
+                for (int i = 0; i < t.NodeCount; i++)
+                {
+                    if (t.NodeParents[i] < 0) continue;
+                    var line = new[] { t.NodePositions[i] }.Concat(t.Via.Skip(t.ViaStart[i]).Take(t.ViaCount[i]))
+                        .Append(t.NodePositions[t.NodeParents[i]]).ToArray();
+                    float gap = Gap(wall.WorldRuns(), line, creek: scene == _creek);
+                    if (gap <= _epsilon) errors.Add($"{Name(wall)} / {t.NodeNames[i]}: {gap:F3} m");
+                }
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+    }
+}
