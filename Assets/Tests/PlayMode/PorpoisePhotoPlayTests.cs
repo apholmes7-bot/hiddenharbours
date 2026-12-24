@@ -7,6 +7,7 @@ using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
 using HiddenHarbours.Player;
+using SwimPose = HiddenHarbours.Environment.SwimPose;
 using HiddenHarbours.Tests.Support;
 using HiddenHarbours.World;
 using NUnit.Framework;
@@ -95,7 +96,7 @@ namespace HiddenHarbours.Tests.PlayMode
             ShellFlow.ContinueGame();
             yield return Settle();
             HiddenHarbours.UI.TitleScreen.CloseIfOpen();
-            foreach (var o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsSortMode.None)) o.enabled = false;
+            foreach (var o in Object.FindObjectsByType<ArrivalOpening>()) o.enabled = false;
             GameServices.OpeningCinematicRunning = false;
             InteractionGate.Reset();
             _camera = Camera.main;
@@ -115,8 +116,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _clock.SeekTo(750);
             Assert.AreEqual(12345, GameServices.Environment.WorldSeed);
             _host = Resources.FindObjectsOfTypeAll<SeaMammalHost>().Single();
-            _controls = Object.FindFirstObjectByType<ControlSwitcher>();
-            var boat = Object.FindObjectsByType<BoatController>(FindObjectsSortMode.None)
+            _controls = Object.FindAnyObjectByType<ControlSwitcher>();
+            var boat = Object.FindObjectsByType<BoatController>()
                 .First(b => b.Hull != null && b.Hull.Id == "boat.dory");
             _boat = boat.GetComponent<Rigidbody2D>();
             boat.GetComponent<BoatMooring>()?.Stow();
@@ -158,6 +159,207 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             back = default;
             return false;
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator CliffAndApproach()
+        {
+            if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("HH_PORPOISE")) ||
+                SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("Capture with HH_PORPOISE and a graphics device");
+            yield return Island();
+            Assert.IsTrue(FindRoll(out var back));
+            double roll = _clock.TotalSeconds;
+            _camera.transform.position = new Vector3(178.8f, -18.9f, -10);
+            yield return PorpoiseWaterlinePlayTests.Grab(_target, Path.Combine(_output, "cliff.png"));
+            _camera.orthographicSize = 8.4375f;
+            yield return PorpoiseWaterlinePlayTests.Grab(_target, Path.Combine(_output, "cliff-wide.png"));
+
+            var deck = BoatDeckAreas.Resolve(_boat.gameObject);
+            var walk = GameServices.PlayerTransform.GetComponent<DeckWalkController>();
+            walk.SnapToDeckLocal(new Vector2(deck.HelmStationLocalMeters.x, deck.HelmStationLocalMeters.y));
+            yield return Settle();
+            Assert.IsTrue(TimedBoarding.Interact(_controls));
+            Assert.AreEqual(ControlMode.Aboard, _controls.Mode);
+            var input = _boat.GetComponentInChildren<DevBoatInput>(true);
+            _camera.orthographicSize = 7.03125f;
+            _clock.SeekTo(roll - 1);
+            _boat.constraints = RigidbodyConstraints2D.None;
+            Vector2 delta = back - Watch;
+            _boat.rotation = Vector2.SignedAngle(Vector2.up, delta);
+            _boat.linearVelocity = delta.normalized * 2;
+            _clock.IsPaused = false;
+            while (_clock.TotalSeconds < roll + .25)
+            {
+                input.DriveOars(1, 1, false);
+                _camera.transform.position = new Vector3(_boat.position.x, _boat.position.y, -10);
+                yield return null;
+            }
+            _clock.IsPaused = true;
+            Assert.Greater(Vector2.Distance(Watch, _boat.position), .5f);
+            yield return PorpoiseWaterlinePlayTests.Grab(_target, Path.Combine(_output, "approach.png"));
+            input.DriveOars(0, 0, false);
+        }
+
+        // Opt in only on the measurement machine. Use runtime copies of the data for the
+        // alternative schedules and restore the host before returning to the game.
+        [UnityTest, Timeout(600000)]
+        public IEnumerator FirstWeekAndFrameCost()
+        {
+            if (System.Environment.GetEnvironmentVariable("HH_PORPOISE_WEEK") != "1")
+                Assert.Ignore("Long first-week benchmark");
+            yield return Island();
+            var original = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var place = Object.Instantiate(original);
+            place.Species = Object.Instantiate(original.Species);
+            // Build the same host in isolation, with its own route and six slots.
+            _host.enabled = false;
+            var live = _host;
+            var root = new GameObject("Swimmer measurement");
+            _host = root.AddComponent<SeaMammalHost>();
+            _host.enabled = false;
+            typeof(SeaMammalHost).GetMethod("Build",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .Invoke(_host, new object[] { place });
+            try
+            {
+                for (int option = 0; option < 3; option++)
+                {
+                    place.Groups = option == 0 ? original.Groups : new[] { original.Groups[0] };
+                    place.LapShare = 1f / (option + 1);
+                    for (int day = 0; day < 7; day++)
+                    {
+                        int still = CountDay(day, false, false, out int deck, out _);
+                        int cliff = CountDay(day, true, false, out _, out _);
+                        int drift = CountDay(day, false, true, out _, out float distance);
+                        Debug.Log($"[week] {(char)('a' + option)} {day+1} {still} {deck} {cliff} {drift} {distance:F1}");
+                    }
+                    yield return null;
+                }
+                Move(_boat, Watch);
+                place.Groups = original.Groups;
+                place.LapShare = 1;
+                Assert.IsTrue(FindRoll(out _));
+                place.Species.MinGroup = 3;
+                var second = original.Groups[1];
+                second.Phase = original.Groups[0].Phase;
+                place.Groups = new[] { original.Groups[0], second };
+                // Centre on the first group as it passes the watch point.
+                double at = _clock.TotalSeconds;
+                var probe = new SwimPose[3];
+                var route = new SwimRoute(place, GameServices.Config);
+                var sea = GameServices.Environment;
+                for (; at < _clock.TotalSeconds + 2 * place.Seconds; at += .125)
+                {
+                    route.Sample(12345, place.Groups[0], at, at, sea.WaterLevelAt(at), sea.SeaState01At(at),
+                        t => sea.WaterLevelAt(t), probe);
+                    if (probe[0].Moment && Vector2.Distance(probe[0].Position.World, Watch) < 12) break;
+                }
+                _clock.SeekTo(at);
+                _camera.transform.position = new Vector3(Watch.x, Watch.y + TidalRide.ScreenRise(sea.WaterLevelAt(at), 0), -10);
+                _camera.orthographicSize = 7.03125f;
+                place.LapShare = 0;
+                yield return Measure(0);
+                place.LapShare = 1;
+                yield return Measure(6);
+                var sheets = place.Species.Roll.Pictures.Concat(place.Species.Travel.Pictures)
+                    .SelectMany(c => new[] { c.Above?.texture, c.Under.texture, c.Deep?.texture, c.Height })
+                    .Concat(place.Species.Wake.Frames.Concat(place.Species.Ring.Frames).Select(s => s.texture))
+                    .Where(t => t != null).Distinct().ToArray();
+                Assert.AreEqual(7, sheets.Length);
+                Debug.Log("[week] texture bytes " + sheets.Sum(t => UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(t)));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(place.Species);
+                Object.DestroyImmediate(place);
+                _host = live;
+                live.enabled = true;
+            }
+        }
+
+        // Count consecutive sightings as one visit until twelve clear seconds pass.
+        // Integrate the dory's free drift in open water, stopping at grounding. No steering.
+        int CountDay(int day, bool land, bool drift, out int deck, out float distance)
+        {
+            const float dt = .125f;
+            double hour = GameServices.Config.SecondsPerDay / 24d;
+            double last = -100, lastDeck = -100;
+            var sea = GameServices.Environment;
+            Vector2 position = Watch, v = Vector2.zero;
+            var hull = _boat.GetComponent<BoatController>().Hull;
+            float mass = _boat.mass, damping = _boat.linearDamping;
+            Vector2 bow = _boat.transform.up;
+            int visits = 0;
+            deck = 0;
+            _camera.orthographicSize = land ? 8.4375f : 7.03125f;
+            Move(_boat, Watch);
+            bool stopped = false;
+            for (double t = (24 * day + 5) * hour; t < (24 * day + 20) * hour; t += dt)
+            {
+                _clock.SeekTo(t);
+                float water = sea.WaterLevelAt(t);
+                if (drift && !stopped)
+                {
+                    var env = sea.Sample();
+                    Vector2 force = BoatMooring.DriftForce(v, bow, env.WindVector, env.CurrentVector,
+                        hull.ForwardDrag, hull.LateralDrag, hull.WindExposure) * BoatController.ForceFeelScale
+                        + BoatController.BodyDampingCurrentForce(env.CurrentVector, mass, damping);
+                    v = (v + dt * force / mass) / (1 + dt * damping);
+                    var next = position + v * dt;
+                    stopped = water - GameServices.TidalTerrain.ElevationAt(next) <= hull.DraughtMeters;
+                    if (!stopped) position = next;
+                    _boat.position = position;
+                    _boat.transform.position = position;
+                }
+                Vector2 eye = land ? new Vector2(178.8f, -18.9f) : position + Vector2.up * TidalRide.ScreenRise(water, 0);
+                _camera.transform.position = new Vector3(eye.x, eye.y, -10);
+                _host.Refresh(_camera);
+                int count = _host.CopySightings(_seen);
+                for (int i = 0; i < count; i++)
+                {
+                    if (!_seen[i].Visible) continue;
+                    Vector2 delta = _seen[i].WorldPosition - eye;
+                    if (Mathf.Abs(delta.x) > _camera.orthographicSize * _camera.aspect ||
+                        Mathf.Abs(delta.y) > _camera.orthographicSize) continue;
+                    if (t - last > 12) visits++;
+                    last = t;
+                    if (Mathf.Abs(delta.x) > 10 || Mathf.Abs(delta.y) > 5.625f) continue;
+                    if (t - lastDeck > 12) deck++;
+                    lastDeck = t;
+                }
+            }
+            distance = (position - Watch).magnitude;
+            return visits;
+        }
+
+        IEnumerator Measure(int expected)
+        {
+            for (int i = 0; i < 20; i++) { _host.Refresh(_camera); yield return null; }
+            Assert.AreEqual(expected, _host.Count);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            long ticks = 0, worst = 0, bytes = 0;
+            int frames = 0;
+            double last = 0, slow = 0;
+            while (last < 60)
+            {
+                long alloc = System.GC.GetAllocatedBytesForCurrentThread();
+                long before = watch.ElapsedTicks;
+                _host.Refresh(_camera);
+                long took = watch.ElapsedTicks - before;
+                bytes += System.GC.GetAllocatedBytesForCurrentThread() - alloc;
+                ticks += took;
+                worst = System.Math.Max(worst, took);
+                frames++;
+                yield return null;
+                double now = watch.Elapsed.TotalSeconds;
+                slow = System.Math.Max(slow, now - last);
+                last = now;
+            }
+            double ms = 1000d / System.Diagnostics.Stopwatch.Frequency;
+            Debug.Log($"[week] {expected} visible {frames} frames mean {last*1000/frames:F4} worst {slow*1000:F4} ms " +
+                $"host mean {ticks*ms/frames:F5} worst {worst*ms:F5} ms allocated {bytes} bytes");
         }
 
         [UnityTest, Timeout(240000)]

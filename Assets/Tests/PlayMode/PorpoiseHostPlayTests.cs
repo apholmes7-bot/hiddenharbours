@@ -2,6 +2,7 @@ using System.IO;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
 using HiddenHarbours.Player;
+using SwimPose = HiddenHarbours.Environment.SwimPose;
 using NUnit.Framework;
 using UnityEngine;
 
