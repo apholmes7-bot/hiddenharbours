@@ -15,13 +15,14 @@ namespace HiddenHarbours.Tests.PlayMode
     // from half past seven to half past eleven for a film. Local evidence only, as the older pictures of the blow.
     public partial class WharfBuildingPass2PlatePlayTests
     {
-        const int GaleFilmCuts = 10;
-        const float GaleFilmCutSeconds = 4f;
+        // The film: half past seven to half past eleven in twenty seconds, then two looks at real speed.
+        const float GaleLapseSeconds = 20f, GaleCutSeconds = 8f;
+        static readonly float[] GaleCuts = { 21f, 23f };
 
         static readonly (string Name, float Hours)[] GaleTimes =
         {
             // Hours after TUESDAY's midnight, which is where PinTheHour counts from.
-            ("calm_friday_2300", 3 * 24 + 23f), ("saturday_2100", 4 * 24 + 21f), ("gale_saturday_2300", 4 * 24 + 23f),
+            ("calm_friday_2300", 3 * 24 + 23f), ("saturday_2100", 4 * 24 + 21f), ("calm_friday_2100", 3 * 24 + 21f), ("gale_saturday_2300", 4 * 24 + 23f),
         };
 
         [UnityTest, Timeout(3600000)]
@@ -39,7 +40,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var chimney = Object.FindAnyObjectByType<ChimneySmoke>();
             var stations = new System.Collections.Generic.List<(string Name, Vector2 At)>(BlowStations());
             stations[0] = ("pier", OnTheHalfMetre(stations[0].At + new Vector2(2f, 0f)));
-            if (chimney != null) stations.Add(("village", OnTheHalfMetre((Vector2)chimney.transform.position + new Vector2(0f, 2f))));
+            if (chimney != null) stations.Add(("chimney", OnTheHalfMetre((Vector2)chimney.transform.position + new Vector2(0f, 1f))));
             // The tree that stands nearest a lamp, so its crown can be seen at night.
             float nearest = float.MaxValue; Vector2 tree = default;
             foreach (var trunk in Object.FindObjectsByType<TreeTrunkAnchor>(FindObjectsInactive.Exclude))
@@ -72,19 +73,32 @@ namespace HiddenHarbours.Tests.PlayMode
                 string film = Path.Combine(dir, "film");
                 Directory.CreateDirectory(film);
                 int frame = 0;
-                for (int cut = 0; cut < GaleFilmCuts; cut++)
+                float hour = GameServices.Config.SecondsPerDay / 24f;
+                yield return PinTheHour(4 * 24 + 19.5f, 6f);
+                yield return FrameOn(stations[0].At, tall);
+                yield return RunFor(2f);
+                Time.captureFramerate = FilmFramesPerSecond;
+                // The evening goes by; the boats and the wet keep their own pace, or they would only flicker.
+                GameServices.Clock.TimeScale = 4f * hour / GaleLapseSeconds;
+                for (int f = 0; f < FilmFramesPerSecond * GaleLapseSeconds; f++)
                 {
-                    yield return PinTheHour(4 * 24 + 19.5f + 4f * cut / (GaleFilmCuts - 1), 6f);
+                    yield return null;
+                    WriteWindFrame(Path.Combine(film, $"{frame++:00000}.png"));
+                }
+                foreach (float at in GaleCuts)
+                {
+                    Time.captureFramerate = 0;
+                    yield return PinTheHour(4 * 24 + at, 6f);
                     yield return FrameOn(stations[0].At, tall);
                     yield return RunFor(3f);
                     Time.captureFramerate = FilmFramesPerSecond;
-                    for (int f = 0; f < FilmFramesPerSecond * GaleFilmCutSeconds; f++)
+                    for (int f = 0; f < FilmFramesPerSecond * GaleCutSeconds; f++)
                     {
                         yield return null;
                         WriteWindFrame(Path.Combine(film, $"{frame++:00000}.png"));
                     }
-                    Time.captureFramerate = 0;
                 }
+                Time.captureFramerate = 0;
                 Debug.Log("[GalePlates] PLATES_COMPLETE " + dir);
             }
             finally
@@ -98,6 +112,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Time.timeScale = 1f;
             GameServices.Clock.TimeScale = 1f;
+            GameServices.Clock.IsPaused = false;
             float until = Time.time + seconds;
             while (Time.time < until) yield return null;
         }
