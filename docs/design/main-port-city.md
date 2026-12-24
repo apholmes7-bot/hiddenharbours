@@ -146,11 +146,11 @@ Nine more mini regions are cut from it at full size, beside the eight of the wat
 |---|---|---|---|
 | 9 · [North River bridge](../art/rigs/main-port-city-kit/proofs/region/9-north-bridge-day.png) | 136 × 92 m | Route 91 climbs over the water on six piers, with lamps and flower baskets. A lobster boat passes under the middle span. Red banks, salt marsh and small boats on moorings. | P3, the road in. P1, a tidal river. |
 | 10 · [West River](../art/rigs/main-port-city-kit/proofs/region/10-west-river-day.png) | 136 × 100 m | Oyster lines, a lease scow, a mussel boat, and two docks at the end of a farm lane. | P3, crews at work. P4, a farm that runs by itself. |
-| 11 · [River shore](../art/rigs/main-port-city-kit/proofs/region/11-river-shore-day.png) | 76 × 136 m | The back of Battery Wood: the picnic shelter, the old battery, and the city’s moorings in the North River. | P5, shelter. P1, watching the tide. |
-| 12 · [Old streets](../art/rigs/main-port-city-kit/proofs/region/12-old-streets-day.png) | 136 × 92 m | Painted rows, the clinic, the gym and houses with gardens, hedges and washing lines, and allotments behind the school. | P3, home and work. P5, home after a rough run. |
-| 13 · [Freight yards](../art/rigs/main-port-city-kit/proofs/region/13-freight-yards-day.png) | 184 × 92 m | The timber yard, the rail shed and its siding, the truck shop, and the tank yard on the city’s side. | P4, dispatch. P2, freight for the big hulls. |
+| 11 · [River shore](../art/rigs/main-port-city-kit/proofs/region/11-river-shore-day.png) | 76 × 136 m | The back of Battery Wood: the picnic shelter with its one lamp, the old battery, and the city’s moorings in the North River. | P5, shelter. P1, watching the tide. |
+| 12 · [Old streets](../art/rigs/main-port-city-kit/proofs/region/12-old-streets-day.png) | 136 × 92 m | Painted rows, the clinic, the gym and houses with gardens, hedges and washing lines. The school and its allotments lie further east, outside this cut. | P3, home and work. P5, home after a rough run. |
+| 13 · [Freight yards](../art/rigs/main-port-city-kit/proofs/region/13-freight-yards-day.png) | 184 × 92 m | The timber yard, the rail shed, an old siding with grass between its rails, the truck shop, and the tank yard on the city’s side. | P4, dispatch. P2, freight for the big hulls. |
 | 14 · [East River bridge](../art/rigs/main-port-city-kit/proofs/region/14-east-bridge-day.png) | 160 × 92 m | The raised road to the far bank, with its walks, lamps and channel lights. A lobster boat comes down through it. Sailing boats lie below. | P1, a shoaling river. P3, traffic. |
-| 15 · [Far bank](../art/rigs/main-port-city-kit/proofs/region/15-far-bank-day.png) | 116 × 92 m | The service station, the truck dealer and a row of shore houses. | P3, a small neighbourhood. |
+| 15 · [Far bank](../art/rigs/main-port-city-kit/proofs/region/15-far-bank-day.png) | 116 × 92 m | The service station, the truck dealer and a row of shore houses, with lamps along the road and the lane. | P3, a small neighbourhood. |
 | 16 · [Rocky Point](../art/rigs/main-port-city-kit/proofs/region/16-rocky-point-day.png) | 144 × 100 m | The light on its red cliff, the oil house, spruce and birch. | P1, the mark to steer by. |
 | 17 · [Racetrack](../art/rigs/main-port-city-kit/proofs/region/17-racetrack-day.png) | 136 × 92 m | A clay oval with a small stand and a judges’ box. | P3, a day off. |
 
@@ -162,6 +162,33 @@ What changed from the first chart, and why:
 - **The West River’s mouth is further north**, so that its stream meets the North River clear of the moorings.
 - **The road on the west bank stops at a farm lane.** The first chart hinted at a second Route 91 crossing over the West River. It would stand off this map.
 - **The tank yard stays on the city’s side** of the East River bridge, as first drawn.
+- **The rail siding is out of use.** The line that fed it is gone. Grass and saplings stand between the rusted rails, and three cars were left standing on it. Freight comes by road and sea. The shed keeps its old RAIL FREIGHT board.
+
+### Where it meets its neighbours
+
+The region’s centre is planned at (1020, 858) in the shared world frame. It covers x 380 to 1660 and y 498 to 1218 there. World x is chart x plus 600, and world y is 956 less chart y.
+
+The south edge meets the harbour mouth, whose own plan sets the ground heights along that edge first. The two were compared on 23 December:
+
+| Along the south edge, chart x | Here | Harbour mouth |
+|---|---:|---:|
+| Shore of Rocky Point | 225.8 | 225.8 |
+| Shore of the far bank | 789.4 | 789.5 |
+| Middle of the far road | 937.6 | 937.4 |
+| Bearing of the far road | 199° | 198° |
+
+These pictures hold no ground heights, so the heights could not be compared. When this region’s ground is built, take the harbour mouth’s row of heights. The shores and the road already meet its own, so nothing is redrawn.
+
+### Where animals would stand
+
+No kit has cows, sheep or horses yet, so every pasture is empty. The game’s hens could stand by the henhouse on the far bank farm. These places are meant for them, by chart x and y:
+
+| Animals | Place |
+|---|---|
+| Cows | The fenced field west of the North River, x −220 to −168, y −124 to −76. The field south of the far bank farm, x 1008 to 1060, y 72 to 128, and the narrow one beside the far road there, x 956 to 978, y 80 to 150 |
+| Sheep | One pasture north of the old streets, x 314 to 404, y −176 to −130, and one west of them across Boatyard Hill, x 100 to 156, y −86 to −42. The strip by the far road, x 948 to 990, y 262 to 340 |
+| Horses | The racetrack, the field between it and the old siding, x 566 to 686, y −116 to −72, and the one east of that, x 724 to 800, y −88 to −58 |
+| None yet | The marsh pasture on the west bank, just south of the North River bridge’s ramp, x −144 to −128, y −178 to −120. It has no fence |
 
 ### Cost of the harbour
 
@@ -193,8 +220,8 @@ Costs are **planning envelopes in MiB**, RGBA32, one south-camera facing, no mip
 | Street furniture | Market stalls and string lights; cast lamp 0.6 × 0.6; café table and shade 2.4 × 2.4 | Lamp emitter, table unlit | 0.37 | | | 0.5 |
 | Signs | Bar blade 1.2 × 0.25; fascia 4 × 0.2 | Same-pivot letter masks, hours | | | | 0.5 |
 | Bridges | Two road bridges from one design, 168 m with their ramps, from the town bridge’s own parts | Lamps on both walks, channel lamps on the south side | | | 1.1 | |
-| Racetrack and siding | Rails, stand and judges’ box; track, three cars and a buffer | None | | | 0.8 | |
-| **Total new, 33.8 of 38** | Excludes reused assets, hulls, interiors and review sheets | | **18.9** | **8.2** | **6.7** | **2.0** |
+| Racetrack and siding | Rails, stand and judges’ box; disused track, three cars and a buffer | None | | | 1.1 | |
+| **Total new, 34.1 of 38** | Excludes reused assets, hulls, interiors and review sheets | | **18.9** | **8.2** | **7.0** | **2.0** |
 
 The 51 buildings of the old streets, the yards, the far bank and Battery Wood use 51 designs. Five are row fronts the waterfront already has. Twenty-two are new and the port’s own. The other 24 are houses, flats, barns and highway shops the game already has. The region column counts each different 8 px tile once, with light as one channel. As whole pictures those pieces need 11.7 MiB. The region also has to load about 10.7 MiB, by the same count, of the game’s existing art: those houses and shops, plants, farm and golf pieces and small boats. The first two columns left such reused pieces out, so this one does too.
 
@@ -219,10 +246,8 @@ The 51 buildings of the old streets, the yards, the far bank and Battery Wood us
 - Keep every building: 162, against the 96 first set.
 - Join the waterfront to the original chart, with the North, East and West Rivers.
 - Boats up to lobster-boat size pass under the bridges.
-
-Still to decide:
-
-- **The way in from the north-west.** The North River has a road bridge here, as on the first chart. The world plan also allows for a ferry. The bridge is drawn; a ferry landing could stand in its place or beside it.
-- **The top of the map.** The old streets hold their 34 buildings and stop at fields. If the city should fill the map to its north edge, that is more buildings than the 162.
+- Keep the road bridge over the North River, as on the first chart. A small ferry landing may stand beside it one day. None is drawn.
+- Keep farmland up to the north edge of the map. No more houses there.
+- Traffic keeps to the right, and no vehicle drives on a brick walk.
 
 [Proofs, rig sources and local import sequence](../art/rigs/main-port-city-kit/README.md)

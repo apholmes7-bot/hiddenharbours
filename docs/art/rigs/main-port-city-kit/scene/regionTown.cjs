@@ -73,10 +73,20 @@ yard('boxcarRed', 'rt_car', { m: 'barn', no: '4127' }, MINE, 0);
 yard('boxcarGreen', 'rt_car', { m: 'doorG', no: '3085' }, MINE, 0);
 yard('tankcar', 'rt_car', { kind: 'tank', m: 'steel', no: '716' }, MINE, 0);
 yard('bufferStop', 'rt_stop', {}, MINE, 0);
-/* one length of track, cut to 512 columns so that the next begins on the next pixel */
-add('railTrack', () => { const c = stores().stores('railTrack', 'rt_track', {}, { ...MINE, version: '1.0.0', clean: true, own: true, storeys: [], steady: /./, noShadow: true }), x0 = c.px - 256, W = 512;
+/* one length of track, cut to 512 columns so that the next begins on the next pixel. Nothing has run here for years: grass stands between the rails and
+   creeps in over the shoulders, in the greens of the open ground (day, dusk, share). Three lengths, each grown over in its own way; toward its ends every
+   length turns to one common growth, so any may follow any other */
+const SOD = [['5a6b44', '3d4846', .5], ['607244', '404b46', .72], ['556744', '3b4646', .84], ['4c5f3e', '384244', .95], ['667748', '424d48', 1.01]].map(([a, b, n]) => [[a, b].map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16))), n]);
+function grow(c, seed) { const { soft, hash } = require('./regionLand.cjs'), w = c.w, h = c.h, n = (x, y, s) => soft(x / 34, y / 13, s) * .56 + soft(x / 9, y / 6, s + 1) * .3 + soft(x / 2.2, y / 2.6, s + 2) * .14;
+  const row = (y) => { const m = new Map(); let t = 0; for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!c.day[i + 3]) continue; t++; const k = c.day[i] << 16 | c.day[i + 1] << 8 | c.day[i + 2]; m.set(k, (m.get(k) || 0) + 1); } return t === w && Math.max(...m.values()) > .9 * t; };
+  const rails = [...Array(h).keys()].filter(row), a = rails[0], b = rails[rails.length - 1], mid = (a + b) / 2;
+  for (let y = 0; y < h; y++) { if (rails.includes(y)) continue; for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!c.day[i + 3]) continue; const X = x > w / 2 ? x - w : x, end = Math.max(0, 1 - Math.min(x, w - x) / 70), Y = y + 2.4 * hash(X, 3, seed > 0 && !end ? seed : 0), v = n(X + 900, Y, 610) * end + n(x, Y, 620 + seed * 9) * (1 - end);
+    const out = y < a ? (a - y) / a : y > b ? (y - b) / (h - b) : 0, bar = out ? .6 - .3 * out : .43 + .06 * Math.abs(y - mid) / (b - a) * 2; if (v < bar) continue;
+    const g = soft(x / 7, y / 4, 640 + seed) * .6 + hash(x >> 1, y >> 1, 650 + seed) * .4, [q] = v < bar + .018 ? SOD[3] : SOD.find(e => g < e[1]); for (const [k, buf] of [c.day, c.dusk].entries()) for (let z = 0; z < 3; z++) buf[i + z] = q[k][z]; } }
+  return c; }
+for (const [k, v] of ['a', 'b', 'c'].entries()) add('railTrack_' + v, () => { const c = stores().stores('railTrack_' + v, 'rt_track', {}, { ...MINE, version: '1.0.0', clean: true, own: true, storeys: [], steady: /./, noShadow: true }), x0 = c.px - 256, W = 512;
   const cut = (b) => { const o = new Uint8ClampedArray(W * c.h * 4); for (let y = 0; y < c.h; y++) for (let x = 0; x < W; x++) { const X = Math.max(0, Math.min(c.w - 1, x + x0)), i = (y * c.w + X) * 4; o.set(b.subarray(i, i + 4), (y * W + x) * 4); } return o; };
-  evenDusk(c); return Object.assign(c, { day: cut(c.day), dusk: cut(c.dusk), glow: null, w: W, px: 256, front: c.py, metres: { w: 16, d: 3.6, h: .27 } }); });
+  evenDusk(c); return grow(Object.assign(c, { day: cut(c.day), dusk: cut(c.dusk), glow: null, w: W, px: 256, front: c.py, metres: { w: 16, d: 3.6, h: .27 } }), k + 1); });
 
 function pieces(h) { const NS = h.NmcStores, { md, TEX, F, box, plate, flat, stick, cyl, letters } = NS.lib, { rail } = h.NmcShoreLane.lib, { def, slope, hip } = h.CityLandmarks.lib, TAU = 2 * Math.PI, fl = Math.floor;
   Object.assign(NS.RAMP, { turf: ['#313d25', '#3c4a2b', '#455531', '#4e5f37', '#57693c', '#5f7241'], ballast: ['#4a4641', '#5a554f', '#6a655d', '#7b756c', '#8c867c', '#9d978c'], trod: ['#4b3f2f', '#5d4f3b', '#706049', '#837257', '#968567', '#a89878'] });
@@ -161,7 +171,7 @@ function pieces(h) { const NS = h.NmcStores, { md, TEX, F, box, plate, flat, sti
   def('rt_track', 'Rail siding', [-8.2, 8.2, -2, 2], function (C) { const L = 16, k = 128, q = (i, s) => 1.62 + hsh(i % k, s) * .16 + hsh(fl((i % k) / 4), s + 3) * .14, e = (i) => -L / 2 + L * i / k;
     const bed = (P) => F(C, P, 'ballast', { tag: 'track.bed', tex: stones, uv: P.map(p => [p[0] + 8, p[1] + 4]) }); bed([[-8.1, -1.55, 0], [8.1, -1.55, 0], [8.1, 1.55, 0], [-8.1, 1.55, 0]]); for (let i = -1; i <= k; i++) { const j = (i + k) % k; bed([[e(i), -q(j, 51), 0], [e(i + 1), -q(j, 51), 0], [e(i + 1), -1.55, 0], [e(i), -1.55, 0]]); bed([[e(i), 1.55, 0], [e(i + 1), 1.55, 0], [e(i + 1), q(j, 57), 0], [e(i), q(j, 57), 0]]); }
     for (let i = 0; i < 25; i++) { const x = -L / 2 + .32 + i * .64, w = (hsh(i, 61) - .5) * .12; box(C, x - .12, x + .12, -1.28 + w, 1.28 + w, 0, .1, hsh(i, 62) < .25 ? 'deckW' : 'pileD', { tag: 'track.tie', topB: hsh(i, 63) > .7 ? 1 : 0 }); }
-    for (const n of [-.72, .72]) { box(C, -L / 2 - .1, L / 2 + .1, n - .07, n + .07, .1, .13, 'sheetR', { tag: 'track.foot', noE: true, noW: true }); box(C, -L / 2 - .1, L / 2 + .1, n - .04, n + .04, .13, .27, 'sheetR', { tag: 'track.rail', top: 'steel', topB: 1, noE: true, noW: true }); }
+    for (const n of [-.72, .72]) { box(C, -L / 2 - .1, L / 2 + .1, n - .07, n + .07, .1, .13, 'sheetR', { tag: 'track.foot', noE: true, noW: true }); box(C, -L / 2 - .1, L / 2 + .1, n - .04, n + .04, .13, .27, 'sheetR', { tag: 'track.rail', top: 'sheetR', topB: 1, noE: true, noW: true }); }
     C.dims = { w: L, d: 3.6, h: .27, floor: 0 }; });
 
   /* a freight car, box or tank, 12.2 m over the ends of its body. It stands at rail height already, .27 m over the bed */

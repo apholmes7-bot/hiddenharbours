@@ -28,13 +28,13 @@ The joined waterfront now stands in its own country: the first chart’s neck of
 | 10 · West River | 0 | 7 | 0 | 4 | 6 |
 | 11 · River shore | 2 | 6 | 0 | 5 | 113 |
 | 12 · Old streets | 15 | 0 | 10 | 27 | 58 |
-| 13 · Freight yards | 3 | 0 | 10 | 11 | 27 |
+| 13 · Freight yards | 3 | 0 | 10 | 11 | 29 |
 | 14 · East River bridge | 0 | 12 | 4 | 12 | 9 |
 | 15 · Far bank | 7 | 0 | 9 | 6 | 58 |
 | 16 · Rocky Point | 0 | 5 | 3 | 9 | 65 |
 | 17 · Racetrack | 0 | 0 | 10 | 27 | 19 |
 | The rest | 24 | 74 | 39 | 63 | 4,455 |
-| **All** | **162** | **274** | **225** | **467** | **5,372** |
+| **All** | **162** | **274** | **225** | **467** | **5,374** |
 
 “Waterfront” is the eight regions in the next section. “The rest” is the country between the cuts, shown in the whole picture only.
 
@@ -64,7 +64,7 @@ The joined waterfront now stands in its own country: the first chart’s neck of
 | Oyster skiffs, lease scow, mussel boat, canoes, herons | Each from its newest standalone rig | Nothing |
 | Fields, marsh, mud, bars and rivers | Ground pass 10 and terrain pass 9 with its tide | Nothing |
 
-New drawing, and why nothing older could be extended: a **racetrack** with its rail, stand and judges’ box, a **siding** with two box cars and a tank car, and the **battery, shelter and fishing stand** in Battery Wood. No kit has them. All are built from the town builder’s own boxes, boards and shingles.
+New drawing, and why nothing older could be extended: a **racetrack** with its rail, stand and judges’ box, a disused **siding** with two box cars and a tank car, and the **battery, shelter and fishing stand** in Battery Wood. No kit has them. All are built from the town builder’s own boxes, boards and shingles.
 
 ### Texture cost of the region
 
@@ -75,10 +75,10 @@ RGBA32, one facing, each cell once. The tile column counts each different 8 px t
 | Buildings of the port’s own | 22 | 11.74 | 4.56 | 0.26 |
 | Bridges | 2 | 19.76 | 0.99 | 0.07 |
 | Racetrack | 34 | 1.46 | 0.52 | 0.00 |
-| Rail siding | 5 | 0.86 | 0.31 | 0.00 |
+| Rail siding | 7 | 1.16 | 0.61 | 0.00 |
 | Pieces from other kits | 142 | 28.45 | 10.09 | 0.59 |
 
-The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 38. The last row is art other towns already use. It is not new, but this region must load it too.
+The port’s own new art comes to 7.0 MiB, which brings the city to 34.1 of its 38. The last row is art other towns already use. It is not new, but this region must load it too.
 
 ### What changed on the waterfront
 
@@ -90,12 +90,12 @@ The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 
 - **Trailers with their trucks.** Three that stood alone on the shore road are trucks now.
 - **Lines ashore.** Five more boats at the Fish Quay are tied up. The bows of three boats were open in the pictures and are closed, and the green buoys no longer rust orange.
 - **Small moves after a second look.** The Customs House stands 2.8 m further east, clear of the chart shop it cut into. The mole road opens on to the terminal yard, where a kerb had closed it. The power poles along the Long Quay stand between shop fronts, not before doors and signs.
+- **A forklift off the brick.** The one by the boat shed stood with its forks on the promenade’s brick. It stands 1.2 m further back.
 - Every other building and berth is where it was.
 
 ### What still reads wrong in the region
 
-- The rail siding has no line in or out. It is two tracks between buffers.
-- The rail shed, the barns and some of the garages have no lit window at dusk. River shore has no lamp at all, so it goes very dark.
+- The rail shed, the barns and some of the garages have no lit window at dusk.
 - The service station, the truck dealer and the sheds light up cool green-white at dusk, from their own kits, beside the town’s warm windows.
 - Two old-street houses keep a faint, thin orange line along the roof ridge at dusk.
 - The bridges’ brick walks read a little like planks, as they do on the town bridge they come from. Paving changes in a hard line at each bridge end, and where the highway turns into Boatyard Hill.
@@ -105,13 +105,14 @@ The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 
 - The wet band on the beaches ends in a hard upright edge in a few places. That is the shore kit’s, and is written down for a later job.
 - The river flats dry at low water, so only small open boats lie on them. Keel boats are moored in the deeper water at the mouths.
 
-Every mini region was looked at whole and at native size, by day and at dusk, and doubtful places at four times. A second look went over them again after the first round of mends. All 15 cuts between mini regions were drawn a second time in one go, by day and at dusk, and differ by no pixel. No fixed light in the region is brighter than the Exchange clock. The plan was checked by script for buildings that overlap, vehicles off the road, people in water, moorings in the marked channels, and boats too tall for the bridge above them.
+Every mini region was looked at whole and at native size, by day and at dusk, and doubtful places at four times. A second look went over them again after the first round of mends. All 15 cuts between mini regions were drawn a second time in one go, by day and at dusk, and differ by no pixel. No fixed light in the region is brighter than the Exchange clock. The plan was checked by script for buildings that overlap, vehicles off the road, on its left side or on brick, people in water, moorings in the marked channels, and boats too tall for the bridge above them.
 
 ### Rebuild the region
 
 ```sh
 scene/build.sh /tmp/landing region
 for w in region region-joins port; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
+node scene/checks.cjs /tmp/landing/cells          # traffic on the right, nothing on brick
 python3 chart.py && python3 scene/harbour_chart.py proofs
 ```
 
