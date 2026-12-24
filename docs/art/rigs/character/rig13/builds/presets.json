@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-builds@2",
  "rig": "characterIsoRig13.js",
  "exportSymbol": "CharacterIso13",
- "derivedFromRigSha256": "3adae0372c72444d8e5f19d1c9bba95c7370fdf0259b8bbc4df72ca526003753",
+ "derivedFromRigSha256": "e46c89f4b7a76799653750a10da3b85417cf00d90dff9a9fb7ff599f839d2417",
  "posesDerivedFromRigSha256": "bca4449dbc9ab6ca93b001602759ca8f275a367d993c900b67dab12bf4f9ba21",
  "revision": "13.0",
  "authoring": "Generated from CharacterIso13.normBuild() for every CAST key. Do not hand-edit.",

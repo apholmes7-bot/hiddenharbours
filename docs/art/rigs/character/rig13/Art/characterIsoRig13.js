@@ -289,11 +289,13 @@
 
   /* ============================ palettes (KTC master ramps, dark -> light) ============================ */
   const SKINS = { porcelain:['#7a4a3e','#9a6353','#b8806c','#d29e88','#e6bda9','#f4dccb'], fair:['#6b4028','#8a5636','#a8724a','#c98d63','#e0a981','#f0c9a2'],
-    rose:['#75402f','#96573f','#b47254','#d18f6d','#e7ae8d','#f6cfb4'], olive:['#4d3c22','#68522f','#85703f','#a28c55','#bda872','#d6c497'],
+    rose:['#75402f','#96573f','#b47254','#d18f6d','#e7ae8d','#f6cfb4'], olive:['#523820','#6f4f2e','#8d6a41','#ab8757','#c6a375','#dec09a'],
     tan:['#59331f','#754628','#936036','#b07d4a','#cc9a63','#e2b57e'], bronze:['#4a2a17','#63391f','#80502c','#9d6a3d','#b98653','#d1a271'],
     umber:['#3a2116','#4f2f1e','#68422a','#835838','#9e7049','#b98c60'], deep:['#301c12','#45291a','#5e3a24','#7a4f31','#966843','#b08055'],
-    ebony:['#221a1a','#332727','#473838','#5d4b48','#75625c','#8e7a70'],
-    /* 12.4: `deep` and `ebony` are 10.3's ramps again, colour for colour: a person saved with either looks as on 10.3. The two ramps 12.3
+    ebony:['#231713','#35231c','#4a3128','#604236','#78574a','#917062'],
+    /* 13.0, agreed 2026-12-24: `olive` read green and `ebony` grey-purple on the villagers' sheet; both are warmer. Olive is as light as it was, step for step; ebony is a little darker (1 to 3 in 100). 10.3 had olive
+       '#4d3c22' '#68522f' '#85703f' '#a28c55' '#bda872' '#d6c497' and ebony '#221a1a' '#332727' '#473838' '#5d4b48' '#75625c' '#8e7a70'.
+       12.4: `deep` is 10.3's ramp again, colour for colour: a person saved with it looks as on 10.3. The two ramps 12.3
        drew under those names (each one step up its own ladder) are kept as new, appended keys for the creator. */
     deep_light:['#45291a','#5e3a24','#7a4f31','#966843','#b08055','#c89a69'],
     ebony_light:['#3d251a','#573424','#724530','#93583e','#b66d4c','#d0825a'] };   /* 12.3: deep and ebony are each one step up their own ladder, in the ramp itself. 12.1 and 12.2 drew these two skins a tone up by a rule the game cannot make (it swaps whole ramps at fixed steps); these are the tones the 12.2 sheets showed. ebony is the warm ramp of 12.2 (10.3: a grey-brown, '#221a1a' to '#8e7a70'). */
@@ -456,7 +458,7 @@
     if(Bt.shorts) o.shorts=true; if(Bt.cropped) o.cropped=true; if(Bt.skirt){ o.skirt=Bt.skirt; o.legMat='hose'; o.boot=Math.min(G.boot,0.12); } return o; }
   /* hats: the canonical head z their lowest ring sits at, front / side / back */
   const HATS = { none:null, watchcap:{ F:1.432, S:1.40, B:1.36, e:0.024 }, souwester:{ F:1.455, S:1.42, B:1.38, e:0.024 }, ballcap:{ F:1.46, S:1.44, B:1.41, e:0.020 },
-    kerchief:{ F:1.462, S:1.385, B:1.28, e:0.026 }, flatcap:{ F:1.45, S:1.44, B:1.43, e:0.028 }, hood:{ F:1.445, S:1.20, B:1.16, e:0.032 },
+    kerchief:{ F:1.466, S:1.392, B:1.372, e:0.026 }, flatcap:{ F:1.45, S:1.44, B:1.43, e:0.028 }, hood:{ F:1.445, S:1.20, B:1.16, e:0.032 },
     tophat:{ F:1.445, S:1.445, B:1.445, e:0.022, h:0.22, look:{ hatCol:'black' } }, bowler:{ F:1.44, S:1.44, B:1.44, e:0.022, look:{ hatCol:'black' } },
     captain:{ F:1.445, S:1.445, B:1.445, e:0.024, look:{ hatCol:'white' } }, sunhat:{ F:1.462, S:1.462, B:1.462, e:0.020, look:{ hatCol:'straw' } },
     bucket:{ F:1.44, S:1.44, B:1.44, e:0.024 }, beret:{ F:1.455, S:1.455, B:1.455, e:0.018 } };
@@ -489,11 +491,10 @@
     /* 13.0, appended */
     pigtails:{ F:1.440, C:1.425, N:1.26 }, braids:{ F:1.480, C:1.43, N:1.24 }, perm:{ F:1.440, C:1.43, N:1.235 }, chignon:{ F:1.488, C:1.42, N:1.26 }, mullet:{ F:1.452, C:1.43, N:1.20 }, curly:{ F:1.445, C:1.42, N:1.24 } };
   const HAIR_T = 1.425;
-  /* 12.3 HAIR UNDER A KERCHIEF. The kerchief's back corners end at (S+B)/2 = 1.325 and the bun's hair ran down to 1.26, so a patch of hair
-     showed on each side of the knot: on a white-haired elder with a large head, two white dots on the back of the head. Under a hat listed
-     here the hair region's nape line is raised to `nape` (above the hat's back corners) and the two low back bands are not drawn: the nape
-     below the kerchief is skin. */
-  const HAIR_UNDER = { kerchief:{ nape:1.335 } };
+  /* 12.3 HAIR UNDER A HAT. Under a hat listed here the hair region's nape line is raised to `nape` and the two low back bands are not drawn. Rig 12
+     listed the kerchief, whose square back let two dots of hair out at its corners. 13.0: the kerchief's back is cut away to a point, as a folded
+     square hangs, and the hair on both sides of the point is meant to be seen, so nothing is listed. */
+  const HAIR_UNDER = {};
   function underHat(HL, hat){ const U=HAIR_UNDER[hat]; if(HL && U && HL.N!=null) HL.N=Math.max(HL.N, U.nape); return HL; }
   function hairlineOf(style, fringeZ, earTop){ const h=HAIRLINES[style]; if(!h) return null;
     if(h.horseshoe) return { style, horseshoe:h.horseshoe.slice(), mat:h.mat, E:earTop, earFront:EAR.front, earBack:EAR.back };
@@ -552,6 +553,8 @@
   /* 12.3: every hat's shell but the hood's is HAT_EDGE (m) thicker (a thicker hood hides the brows at one facing). On the long head the flat cap's lower edge ran exactly through pixel centres at the
      big size, and the pixel fell to the cap at E and to the hair at W (the E-is-W-mirrored check, 1 px) */
   const HAT_EDGE = 0.0015;
+  const HAT_ROUND = 0.018;   /* 13.0: m added to a hat ring's corner cut */
+  const HAT_IN = 0.006, HAT_SWELL = 0.5;   /* 13.0: m the hair lies inside a hat's cloth; how fast it may stand out below the hat's edge (not under a kerchief: that is tied close) */
   /* 12.4: where a hat meets the hair (the sides and the back of its lower edge: HAT_BAND.sides) it carries a band HAT_BAND.dz m tall in
      HAT_BAND.mat, one tone down the hat's own ramp, so a pale hat over pale hair still has an edge. In the mesh: nothing for the bake to add.
      The hood has none (no hair shows under it); the sun hat's and the bucket's band is the crown's foot above the brim. `on` is for the
@@ -1168,7 +1171,8 @@
       return (HSt==='buzz'||HSt==='fade') ? 'buzz' : 'skin'; };
     /* the skull, cut along the hairline: a face that crosses a boundary is split there (and a side plane at the ear's front and back),
        and every piece inside the hair region takes the hair's material. The cuts lie in the faces' own planes, so the shape is unchanged. */
-    const SKR=HRb.map(r=>oct(0,0,hz(r[0]),r[1],r[2],r[3],r[4]));
+    /* 13.0: under a hat the top of the skull is drawn in (TUCK), rounded and its cap let down: nobody sees it, and the crown over it can then round in and sit low */
+    const TUCK=HAT && b.hat!=='hood' ? 0.86 : 1, SKR=HRb.map((r,i)=>{ const s=TUCK===1 || i<4 ? 1 : i===4 ? TUCK : 0.60; if(TUCK===1 || i<3) return oct(0,0,hz(r[0]),r[1],r[2],r[3],r[4]); return oct(0,0,hz(r[0])-(i===5 ? 0.021 : 0),r[1]*s,r[2]*s,r[3]*s, i===3 ? r[4]+0.012 : Math.max(r[4], 0.57*Math.min(r[1],r[2],r[3]))*s); });
     const cutPoly=(P,ax,v)=>{ const lo=[], hi=[]; for(let i=0;i<P.length;i++){ const a=P[i], c=P[(i+1)%P.length], da=a[ax]-v, dc=c[ax]-v;
         if(da<=1e-12) lo.push(a); if(da>=-1e-12) hi.push(a);
         if((da<-1e-12 && dc>1e-12) || (da>1e-12 && dc<-1e-12)){ const t=da/(da-dc); const p=[a[0]+(c[0]-a[0])*t, a[1]+(c[1]-a[1])*t, a[2]+(c[2]-a[2])*t]; lo.push(p); hi.push(p); } }
@@ -1280,31 +1284,52 @@
 /*HAIR13-END*/
     /* ---------------- hats ---------------- */
     if(HAT){ const e=HAT.e, hm='hat';
-      const ringV=(zl,ee)=>{ const R=zl.map(zc=>ringAt(zc,ee)); return R.map((r,i)=>r[i]); };
+      /* 13.0: a hat's rings have wider corners than the skull's (HAT_ROUND), so from any side its outline draws in at the top instead of standing square */
+      const HR_=b.hat==='hood' ? 0 : HAT_ROUND, ringH=(zc,ee)=>oct(0,0,hz(zc), hwAt(zc)+ee, fAt(zc)+ee, kAt(zc)+ee, cAt(zc)+ee*0.4+HR_);
+      const ringV=(zl,ee)=>{ const R=zl.map(zc=>ringH(zc,ee)); return R.map((r,i)=>r[i]); };
       const lowZ=[(HAT.F+HAT.S)/2,HAT.F,HAT.F,(HAT.F+HAT.S)/2,(HAT.S+HAT.B)/2,HAT.B,HAT.B,(HAT.S+HAT.B)/2];
+      /* 13.0: hair under a hat is pressed down. Above the hat's lower edge it lies HAT_IN inside the hat's own cloth, and over the band it is drawn in
+         under the crown, so no lock shows through; below the edge it may stand out by HAT_SWELL of the length it hangs down, so it swells from
+         under the band and no corner of it stands beside the crown. The edge is taken where the lock is, side by side round the shell's foot. */
+      if(b.hat!=='hood'){ const LO=ringV(lowZ,e), top0=hz(1.420), R0=ringAt(1.47,-0.012), xM=Math.max(...R0.map(p=>p[0])), yM=Math.max(...R0.map(p=>p[1])), yN=-Math.min(...R0.map(p=>p[1]));
+        const meet=(R,p)=>{ for(let k=0;k<8;k++){ const A=R[k], C=R[(k+1)%8], a=A[0]*p[1]-A[1]*p[0], c=C[0]*p[1]-C[1]*p[0]; if((a>=0)!==(c>=0)){ const t=a/(a-c), x=lerp(A[0],C[0],t), y=lerp(A[1],C[1],t); if(x*p[0]+y*p[1]>0) return [Math.hypot(x,y), lerp(A[2],C[2],t)]; } } return null; };
+        for(const f of F) if(f.part==='hair') f.v=f.v.map(p=>{ const q=Math.hypot(p[0],p[1]), m=meet(LO,p); if(q<1e-6 || !m) return p; const d=m[1]-p[2];
+          if(d>0){ const s=Math.min(1,(m[0]-HAT_IN+(b.hat==='kerchief' ? 0 : d*HAT_SWELL))/q); return [p[0]*s, p[1]*s, p[2]]; }
+          const h=meet(ringH(Math.min(1.46,zcOf(p[2])),e),p); let s=Math.min(1,(h[0]-HAT_IN)/q); if(p[2]<=Math.max(top0,m[1]+0.004)) return [p[0]*s, p[1]*s, p[2]];
+          s=Math.min(s, 0.84/Math.max(1e-6,Math.hypot(p[0]/xM, p[1]/(p[1]>0?yM:yN)))); return [p[0]*s, p[1]*s, Math.min(p[2], hz(1.466))]; }); }
       /* a quad whose ring is tilted is not planar; it is fanned from its centre so its mirror image rasterises the same */
       const quad=(q,mat)=>{ const n=vnorm(vcross(vsub(q[1],q[0]),vsub(q[2],q[0]))), off=Math.abs(vdot(n,vsub(q[3],q[0])));
         if(off<0.0008) return put(q, same(4,HD), mat, 'hat', { inside:[0,0,hz(1.40)], db:0.004 }); const m=cen(q); for(let i=0;i<4;i++) put([q[i],q[(i+1)%4],m], same(3,HD), mat, 'hat', { inside:[0,0,hz(1.40)], db:0.004 }); };
       const shell=(zlA,zlB,ee,mat,sides)=>{ const A=ringV(zlA,ee), Bq=ringV(zlB,ee); for(const k of (sides||[0,1,2,3,4,5,6,7])){ const k2=(k+1)%8; quad([A[k],A[k2],Bq[k2],Bq[k]], mat); } return Bq; };
       const top=(zc,dz,ee,mat,fw)=>{ const P=oct(0,(fw||0)/2,hz(zc)+dz, hwAt(zc)+ee, fAt(zc)+ee+(fw||0)/2, kAt(zc)+ee-(fw||0)/2, cAt(zc)+ee*0.4); return P; };
       const cap=(A,P,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; put([A[k],A[k2],P[k2],P[k]], same(4,HD), mat, 'hat', { inside:[0,0,hz(1.44)], db:0.004 }); } put(P, same(8,HD), mat, 'hat', { inside:[0,0,hz(1.40)], db:0.004 }); };
+      /* 13.0 A CROWN IS ROUND. Every soft crown went straight up to a lid nearly as wide as the head, so from the front and from behind it was a box.
+         dome closes a ring through steps that draw in, [zc, lift, share of the skull's width there, forward]. */
+      const rnd=(w,f,k)=>0.57*Math.min(w,(f+k)/2), crown=(zc,dz,s,y)=>{ const w=hwAt(zc)*s, f=fAt(zc)*s, k=kAt(zc)*s; return oct(0,y||0,hz(zc)+dz,w,f,k,rnd(w,f,k)); };   /* a round ring: s of the skull's own width there */
+      const above=(T,R,d)=>T.map((p,i)=>[p[0],p[1],Math.max(p[2],R[i][2]+d)]);   /* never lower than the ring under it (a brim lifted over a beard) */
+      const dome=(A,steps,mat)=>{ let R=A; steps.forEach((s)=>{ const T=above(crown(s[0],s[1],s[2],s[3]),R,0.004); for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([R[k],R[k2],T[k2],T[k]], mat); } R=T; }); put(R, same(8,HD), mat, 'hat', { inside:[0,0,hz(1.40)], db:0.004 }); };
       const up=(zl,d)=>zl.map(z=>Math.min(1.50,z+d));
-      const HB=HAT_BAND.on, bandZ=up(lowZ,HAT_BAND.dz), rest=[0,1,2,3,4,5,6,7].filter(k=>HAT_BAND.sides.indexOf(k)<0);
+      const upZ=lowZ.map(z=>Math.max(1.46,z+0.012));   /* where the shell stops and the crown starts to draw in, always above its own lower edge */
+      const HB=HAT_BAND.on, BSD=b.hat==='kerchief' ? [3,7] : HAT_BAND.sides, bandZ=up(lowZ,HAT_BAND.dz).map((z,i)=>Math.min(z,upZ[i])), rest=[0,1,2,3,4,5,6,7].filter(k=>BSD.indexOf(k)<0);
       /* the shell from the lower edge up to zlB, its foot in the band's material on the band's sides */
-      const shellB=(zlB,ee,mat)=>{ if(!HB) return shell(lowZ,zlB,ee,mat); shell(lowZ,bandZ,ee,HAT_BAND.mat,HAT_BAND.sides); shell(lowZ,bandZ,ee,mat,rest); return shell(bandZ,zlB,ee,mat); };
-      const wallB=(A,Bq,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([A[k],A[k2],Bq[k2],Bq[k]], HB && HAT_BAND.sides.indexOf(k)>=0 ? HAT_BAND.mat : mat); } };
-      if(b.hat==='watchcap'){ const c1=up(lowZ,0.035); if(HB){ shell(lowZ,c1,e+0.004,HAT_BAND.mat,HAT_BAND.sides); shell(lowZ,c1,e+0.004,'hatL',rest); } else shell(lowZ,c1,e+0.004,'hatL'); const A=shell(c1,[1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.030,e*0.6,hm), hm); }
-      else if(b.hat==='souwester'){ const A=shellB([1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.024,e*0.7,hm), hm);
+      const shellB=(zlB,ee,mat)=>{ if(!HB) return shell(lowZ,zlB,ee,mat); shell(lowZ,bandZ,ee,HAT_BAND.mat,BSD); shell(lowZ,bandZ,ee,mat,rest); return shell(bandZ,zlB,ee,mat); };
+      const wall8=(A,Bq,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([A[k],A[k2],Bq[k2],Bq[k]], mat); } };   /* from one ring to the next with no gap: the roll of the watch cap stood 4 mm off its crown and the head showed between */
+      const wallB=(A,Bq,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([A[k],A[k2],Bq[k2],Bq[k]], HB && BSD.indexOf(k)>=0 ? HAT_BAND.mat : mat); } };
+      if(b.hat==='watchcap'){ const c1=bandZ; if(HB){ shell(lowZ,c1,e+0.004,HAT_BAND.mat,HAT_BAND.sides); shell(lowZ,c1,e+0.004,'hatL',rest); } else shell(lowZ,c1,e+0.004,'hatL'); const A=ringV(upZ,e); wall8(ringV(c1,e+0.004),A,hm); dome(A,[[1.50,0.002,1.02],[1.522,0.016,0.95]],hm); }
+      else if(b.hat==='souwester'){ const A=shellB(upZ,e,hm); dome(A,[[1.50,0.002,1.02],[1.522,0.014,0.95]],hm);
         const R=ringV(lowZ,e), out=[0.034,0.022,0.022,0.034,0.080,0.100,0.100,0.080], drop=[0.012,0.006,0.006,0.012,0.032,0.040,0.040,0.032], O=R.map((p,i)=>{ const d=vnorm([p[0],p[1],0]); return [p[0]+d[0]*out[i], p[1]+d[1]*out[i], p[2]-drop[i]]; });
         for(let k=0;k<8;k++){ const k2=(k+1)%8, q=[R[k],R[k2],O[k2],O[k]], m=cen(q); for(let i=0;i<4;i++) put([q[i],q[(i+1)%4],m], same(3,HD), 'hatL', 'hat', { inside:[m[0],m[1],m[2]-0.2] }); } }
-      else if(b.hat==='ballcap'){ const A=shellB([1.50,1.50,1.50,1.50,1.50,1.50,1.50,1.50],e,hm); cap(A, top(1.522,0.020,e*0.7,hm), hm);
-        const zb=hz(HAT.F), yb=fAt(HAT.F)+e; put([[-0.075,yb-0.004,zb],[0.075,yb-0.004,zb],[0.062,yb+0.056,zb+0.006],[-0.062,yb+0.056,zb+0.006]], same(4,HD), 'hatL', 'hat', { inside:[0,yb,zb-0.2] }); }
-      else if(b.hat==='kerchief'){ const A=shellB([1.49,1.49,1.49,1.49,1.49,1.49,1.49,1.49],e*0.8,hm); cap(A, top(1.522,0.010,e*0.55,hm), hm);
-        /* 13.0: a square of cotton folded to a triangle: a rolled front edge, a knot at the nape and the point hanging over the neck */
-        const yk=-(kAt(1.28)+e), zk=hz(1.30), w=0.120; put([[-w,yk+0.014,zk+0.070],[w,yk+0.014,zk+0.070],[0,yk-0.012,zk-0.150]], same(3,HD), 'hatL', 'hat', { inside:[0,0,zk], db:0.004 });
-        tet([[-0.040,yk-0.012,zk+0.030],[0.040,yk-0.012,zk+0.030],[0,yk-0.034,zk+0.018]],[0,yk-0.014,zk-0.030],'hatD'); }
-      else if(b.hat==='flatcap'){ const A=shellB([1.49,1.49,1.49,1.49,1.49,1.49,1.49,1.49],e,hm); cap(A, top(1.50,0.022*zs+0.008,e+0.004,hm,0.05), hm);
-        const zb=hz(HAT.F), yb=fAt(HAT.F)+e; put([[-0.068,yb-0.004,zb+0.004],[0.068,yb-0.004,zb+0.004],[0.056,yb+0.050,zb-0.006],[-0.056,yb+0.050,zb-0.006]], same(4,HD), 'hatD', 'hat', { inside:[0,yb,zb-0.2] }); }
+      else if(b.hat==='ballcap'){ const A=shellB(upZ,e,hm); dome(A,[[1.50,0.002,1.02],[1.522,0.012,0.95]],hm);
+        const zb=hz(HAT.F), yb=fAt(HAT.F)+e; put([[-0.075,yb-0.004,zb],[0.075,yb-0.004,zb],[0.060,yb+0.050,zb-0.006],[-0.060,yb+0.050,zb-0.006]], same(4,HD), 'hatL', 'hat', { inside:[0,yb,zb-0.2] }); }
+      else if(b.hat==='kerchief'){ const A=shellB(upZ,e,hm); dome(A,[[1.50,0.010,0.98],[1.522,0.016,0.92]],hm);
+        /* 13.0: a square of cotton folded to a triangle: it rounds over the head, its back edge draws in to a point over the nape, hair on both sides
+           of it, and the two ends are tied in a knot under the point. The point is one tone up from the crown and the knot one down, the same on both sides (the light check mirrors E on W). */
+        const yk=-(kAt(1.33)+e+0.006), zt=hz(1.40), zp=hz(1.225), w=hwAt(1.36)*0.86, yt=-(kAt(1.40)+e+0.002), pt=[0,yk-0.004,zp];
+        for(const g of [-1,1]) put([[0,yt-0.004,zt],[g*w,yt+0.020,zt],pt], same(3,HD), 'hatL', 'hat', { inside:[0,0,zt], db:0.006 });
+        for(const g of [-1,1]) put([[0,yk-0.016,zp+0.034],[g*0.052,yk-0.020,zp+0.018],[g*0.040,yk-0.016,zp-0.030]], same(3,HD), 'hatD', 'hat', { inside:[0,0,zp], db:0.010 }); }
+      else if(b.hat==='flatcap'){ const A=shellB(upZ,e,hm), tilt=(T,s)=>T.map(p=>[p[0],p[1],p[2]-s*(p[1]+0.03)]);   /* a low crown, highest behind, that slopes down onto the peak */
+        { const B0=above(tilt(crown(1.46,0.018,1.24,0.014),0.10),A,0.006), B1=above(tilt(crown(1.50,0.004,1.12,0.012),0.10),B0,0.004), B2=above(tilt(crown(1.522,0.006,0.95,0.010),0.10),B1,0.002); for(const [P,Q2] of [[A,B0],[B0,B1],[B1,B2]]) for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([P[k],P[k2],Q2[k2],Q2[k]], hm); } put(B2, same(8,HD), hm, 'hat', { inside:[0,0,hz(1.40)], db:0.004 }); }
+        const zb=hz(HAT.F), yb=fAt(HAT.F)+e; put([[-0.068,yb-0.004,zb+0.004],[0.068,yb-0.004,zb+0.004],[0.058,yb+0.050,zb-0.012],[-0.058,yb+0.050,zb-0.012]], same(4,HD), 'hatD', 'hat', { inside:[0,yb,zb-0.2] }); }
       else if(b.hat==='hood'){ const Z=(v)=>[v,v,v,v,v,v,v,v], F0=F.length;
         /* 13.0: a hood is cloth over the head, not a cap: it comes to a soft point behind the crown, a seam runs down the back of it, its edge
            stands off the face as a rim, and it falls to the shoulders in one piece, widening as it goes. Its tones are set, not lit: the crown
@@ -1327,21 +1352,23 @@
         const F5=F.length, hk=(1+D.kH)/2, hf=0.88;
         loft('hood',[ { pts:oct(0,-0.014,zm(1.020),0.150*nw*hk,0.086*nw*hf,0.122*nw*hk,0.044*hk), sk:NK, mat:'hat' }, { pts:oct(0,-0.010,zm(1.120),0.124*nw*hk,0.092*nw*hf,0.110*nw*hk,0.040*hk), sk:NK, mat:'hat' }, { pts:oct(0,-0.006,zm(1.205),0.098*nw*hk,0.090*nw*hf,0.090*nw*hk,0.032*hk), sk:NK } ], { top:'hatD' }); flat(F5); }
       else { /* the 9.1 hats sit level, so every ring is an octagon parallel to the head's and every quad between two rings is planar */
-        const zb=HAT.F, z0=hz(zb), P={ w:hwAt(zb)+e, f:fAt(zb)+e, k:kAt(zb)+e, c:cAt(zb)+e*0.4 }, zTop=hz(1.522);
-        const O8=(z,dw,df,dk)=>{ df=df==null?dw:df; dk=dk==null?dw:dk; return oct(0,0,z,P.w+dw,P.f+df,P.k+dk,P.c+0.586*Math.min(dw,df,dk)); };
+        const zb=HAT.F, z0=hz(zb), P={ w:hwAt(zb)+e, f:fAt(zb)+e, k:kAt(zb)+e, c:cAt(zb)+e*0.4+HAT_ROUND }, zTop=hz(1.522);
+        const O8=(z,dw,df,dk,dc)=>{ df=df==null?dw:df; dk=dk==null?dw:dk; return oct(0,0,z,P.w+dw,P.f+df,P.k+dk,P.c+0.586*Math.min(dw,df,dk)+(dc||0)); };
         const wall=(A,Bq,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8; quad([A[k],A[k2],Bq[k2],Bq[k]], mat); } };
         const lid=(T,mat)=>put(T, same(8,HD), mat, 'hat', { inside:[0,0,T[0][2]-0.2], db:0.004 });
         const brim=(A,O,mat)=>{ for(let k=0;k<8;k++){ const k2=(k+1)%8, q=[A[k],A[k2],O[k2],O[k]], m=cen(q); put(q, same(4,HD), mat, 'hat', { inside:[m[0],m[1],m[2]-0.2], db:0.004 }); } };
-        if(b.hat==='tophat'){ const A1=O8(z0+0.034,0), T=O8(z0+HAT.h,0.008); wall(O8(z0,0),A1,'hatD'); wall(A1,T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0+0.004,0.050,0.026),hm); }
-        else if(b.hat==='bowler'){ const A1=O8(z0+0.040,0.004); wallB(O8(z0,0),A1,hm); cap(A1, top(1.522,0.040,e*0.5,hm), hm); brim(O8(z0+0.004,0),O8(z0+0.010,0.030,0.024),hm); }
-        else if(b.hat==='captain'){ const A1=O8(z0+0.066,0), T=O8(Math.max(zTop+0.014,z0+0.100),0.020,0.026,0.014);
-          wall(O8(z0,0),A1,'cap'); wall(A1,T,hm); lid(T,hm);
+        if(b.hat==='tophat'){ const A1=O8(z0+0.034,0), W1=O8(z0+HAT.h-0.016,-0.006), T=O8(z0+HAT.h,-0.022); wall(O8(z0,0),A1,'hatD'); wall(A1,W1,hm); wall(W1,T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0+0.004,0.052,0.028,0.044,0.010),hm); }
+        else if(b.hat==='bowler'){ const A1=O8(z0+0.030,0.002); wallB(O8(z0,0),A1,hm); dome(A1,[[1.48,0.012,1.06],[1.50,0.028,0.98],[1.522,0.036,0.90]],hm); brim(O8(z0+0.004,0),O8(z0+0.010,0.036,0.026,0.032,0.008),hm); }
+        else if(b.hat==='captain'){ const A1=O8(z0+0.044,0), W1=O8(z0+0.064,0.014,0.022,0.008,0.012), T=O8(zTop+0.004,-0.046,-0.036,-0.052,0.020);   /* 13.0: a lower band, a crown that stands out over it and rounds in on top */
+          wall(O8(z0,0),A1,'cap'); wall(A1,W1,hm); wall(W1,T,hm); lid(T,hm);
           put([[-0.068,P.f-0.004,z0+0.004],[0.068,P.f-0.004,z0+0.004],[0.056,P.f+0.050,z0-0.010],[-0.056,P.f+0.050,z0-0.010]], same(4,HD), 'cap', 'hat', { inside:[0,P.f,z0-0.2] });
-          put([[-0.020,P.f+0.002,z0+0.014],[0.020,P.f+0.002,z0+0.014],[0.020,P.f+0.002,z0+0.056],[-0.020,P.f+0.002,z0+0.056]], same(4,HD), 'brass', 'hat', { inside:[0,0,z0], db:0.012 }); }
-        else if(b.hat==='sunhat'){ const A1=O8(z0+0.034,-0.004); wallB(O8(z0,0),A1,hm); cap(A1, top(1.522,0.026,e*0.6,hm), hm); brim(O8(z0+0.004,0),O8(z0-0.008,0.080,0.034,0.074),'hatL'); }
-        else if(b.hat==='bucket'){ const T=O8(zTop+0.016,-0.014), Tb=HB ? O8(z0+HAT_BAND.dz,-0.014*HAT_BAND.dz/(zTop+0.016-z0)) : null; if(HB){ wallB(O8(z0,0),Tb,hm); wall(Tb,T,hm); } else wall(O8(z0,0),T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0-0.026,0.046,0.026,0.044),'hatD'); }
-        else if(b.hat==='beret'){ const A1=O8(z0+0.018,0), W1=O8(z0+0.048,0.040,0.030,0.046), T=O8(zTop+0.022,-0.010);
-          wall(O8(z0,0),A1,'hatD'); wall(A1,W1,hm); wall(W1,T,hm); lid(T,hm); } } }
+          put([[-0.020,P.f+0.002,z0+0.008],[0.020,P.f+0.002,z0+0.008],[0.020,P.f+0.002,z0+0.050],[-0.020,P.f+0.002,z0+0.050]], same(4,HD), 'brass', 'hat', { inside:[0,0,z0], db:0.012 }); }
+        else if(b.hat==='sunhat'){ const A1=O8(z0+0.024,-0.004); wallB(O8(z0,0),A1,hm); dome(A1,[[1.50,0.002,1.0],[1.522,0.014,0.92]],hm); brim(O8(z0+0.004,0),O8(z0-0.008,0.084,0.036,0.078,0.034),'hatL'); }
+        else if(b.hat==='bucket'){ const S1=O8(zTop-0.018,-0.022,-0.022,-0.022,0.010), T=O8(zTop+0.008,-0.058,-0.058,-0.058,0.014), Tb=O8(z0+HAT_BAND.dz,-0.010); if(HB) wallB(O8(z0,0),Tb,hm); else wall(O8(z0,0),Tb,hm); wall(Tb,S1,hm); wall(S1,T,hm); lid(T,hm); brim(O8(z0+0.004,0),O8(z0-0.026,0.048,0.026,0.046,0.012),'hatD'); }
+        else if(b.hat==='beret'){ /* 13.0: a soft round of felt pulled down at the back, with its stalk. It leans back, not sideways: the light check mirrors E on W */
+          const lean=(R,s)=>R.map(p=>[p[0],p[1],p[2]+s*(p[1]+0.02)]), A1=O8(z0+0.016,0), W1=lean(O8(z0+0.050,0.036,0.024,0.040,0.012),0.14), W2=lean(O8(zTop+0.004,-0.004,-0.006,0,0.010),0.10), T=lean(O8(zTop+0.020,-0.060),0.05);
+          wall(O8(z0,0),A1,'hatD'); wall(A1,W1,hm); wall(W1,W2,hm); wall(W2,T,hm); lid(T,hm);
+          const c=cen(T), r=0.014; for(const [a,d] of [[[-r,-r],[r,-r]],[[r,-r],[r,r]],[[r,r],[-r,r]],[[-r,r],[-r,-r]]]) put([[c[0]+a[0],c[1]+a[1],c[2]],[c[0]+d[0],c[1]+d[1],c[2]],[c[0],c[1],c[2]+0.040]], same(3,HD), 'hatD', 'hat', { inside:c }); } } }
     /* ---------------- 10.2: the beard's mass (BEARDS); its marks are laid with the face's, below ---------------- */
     if(BS.mass){ const M=BS.mass, px=1/(PX*D.kH), row=RS/D.kH, zT=hz(1.205), zC=hz(1.135), zB=fz(1.155)-M.drop*row, e=0.006;
       const wT=Math.max(hwAt(1.205)*M.w, 0.6*px), wC=Math.max(hwAt(1.135)*Math.min(1.2,M.w*1.25), (M.wMid||0.6)*px), wB=(M.wEnd||0.5)*px;
