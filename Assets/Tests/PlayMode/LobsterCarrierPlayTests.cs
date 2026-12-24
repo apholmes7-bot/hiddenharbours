@@ -39,10 +39,13 @@ namespace HiddenHarbours.Tests.PlayMode
             deck.ConfigureDeckInput(input);
             deck.SnapToDeckLocal(new Vector2(.25f, 1.15f));
 
-            IEnumerator Plate(string file, bool overlay)
+            var presenter = deck.GetComponent<DeckRiderMeshPresenter>();
+            yield return null;
+            while (presenter.HelmMove.Active) yield return null;
+
+            IEnumerator Plate(string file, bool overlay, bool original = false)
             {
                 for (int f = 0; f < 15; f++) yield return null;
-                var presenter = deck.GetComponent<DeckRiderMeshPresenter>();
                 Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
                 Vector3 focus = presenter.PresentationRoot.position;
                 camera.transform.position = new Vector3(boat.position.x, focus.y + .5f, camera.transform.position.z);
@@ -50,7 +53,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var pixels = _stage.Capture();
                 if (overlay)
                 {
-                    var (centre, radius) = route.CatchAt(true, def);
+                    var (centre, radius) = original ? (route.FromPoint, def.RouteEndReach) : route.CatchAt(true, def);
                     // Project the floor through the same lens as the rider. Tint only walkable pixels.
                     Vector2 Screen(Vector2 local) => camera.WorldToScreenPoint(presenter.PresentationRoot.position +
                         (Vector3)DeckAreaMath.DeckToWorld(local - deck.DeckLocalPosition, 0f,
@@ -74,16 +77,15 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 _stage.SavePlate(file + ".png", pixels);
             }
-            // With no per-end tuning the original 85 mm catch is still in force.
-            // Restore it immediately after the matched exposure, even if the camera fails.
-            var authored = route.FromReach;
+            // Match the pose and roll for both projections. The old catch used the hull
+            // default at the imported point, with no offset.
+            Time.timeScale = 0;
             try
             {
-                route.FromReach = default;
-                yield return Plate("wheelhouse-before", true);
+                yield return Plate("wheelhouse-before", true, true);
+                yield return Plate("wheelhouse-after", true);
             }
-            finally { route.FromReach = authored; }
-            yield return Plate("wheelhouse-after", true);
+            finally { Time.timeScale = 1; }
             float previous = Time.captureDeltaTime;
             try
             {
