@@ -1,19 +1,7 @@
 fileFormatVersion: 2
 guid: 3d7ac169972004a45859395a8345be1a
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -2488588054552512822
-    second: trike_200_speed_body_0
-  - first:
-      213: -129795200011548562
-    second: trike_200_speed_body_1
-  - first:
-      213: -3571330643364752964
-    second: trike_200_speed_body_2
-  - first:
-      213: 4437309675133017956
-    second: trike_200_speed_body_3
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,95 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: trike_200_speed_body_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 49
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ac6fd187952c67dd0800000000000000
-      internalID: -2488588054552512822
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_speed_body_1
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 0
-        width: 49
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e68c2c904ffd23ef0800000000000000
-      internalID: -129795200011548562
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_speed_body_2
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 0
-        width: 49
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cb1d6ca93b5107ec0800000000000000
-      internalID: -3571330643364752964
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_speed_body_3
-      rect:
-        serializedVersion: 2
-        x: 144
-        y: 0
-        width: 48
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 46f15b0c3ad749d30800000000000000
-      internalID: 4437309675133017956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -222,11 +122,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      trike_200_speed_body_0: -2488588054552512822
-      trike_200_speed_body_1: -129795200011548562
-      trike_200_speed_body_2: -3571330643364752964
-      trike_200_speed_body_3: 4437309675133017956
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

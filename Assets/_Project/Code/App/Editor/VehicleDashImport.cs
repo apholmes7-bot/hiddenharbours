@@ -98,6 +98,15 @@ namespace HiddenHarbours.App.Editor
             importer.filterMode = FilterMode.Point;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
+            // The initial PNG import can auto-slice the strip. Single mode leaves those cuts
+            // and both name maps serialized even though the dash samples the whole texture.
+            using (var settings = new SerializedObject(importer))
+            {
+                settings.FindProperty("m_SpriteSheet.m_Sprites").ClearArray();
+                settings.FindProperty("m_SpriteSheet.m_NameFileIdTable").ClearArray();
+                settings.FindProperty("m_InternalIDToNameTable").ClearArray();
+                settings.ApplyModifiedPropertiesWithoutUndo();
+            }
             importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }

@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: 69864ab4d079dbb4296c81e48af410be
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -1610781263177091266
-    second: enduro_250_frame_body_0
-  - first:
-      213: -6172802528746900149
-    second: enduro_250_frame_body_1
-  - first:
-      213: -8420185206749242401
-    second: enduro_250_frame_body_2
-  - first:
-      213: 7577380028983777956
-    second: enduro_250_frame_body_3
-  - first:
-      213: 230966432581924169
-    second: enduro_250_frame_body_4
-  - first:
-      213: -9157802233521414255
-    second: enduro_250_frame_body_5
-  - first:
-      213: 3025191319908720548
-    second: enduro_250_frame_body_6
-  - first:
-      213: -8883177729818727830
-    second: enduro_250_frame_body_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -132,183 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: enduro_250_frame_body_0
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 77
-        width: 90
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e377975b9fa55a9e0800000000000000
-      internalID: -1610781263177091266
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_1
-      rect:
-        serializedVersion: 2
-        x: 255
-        y: 77
-        width: 90
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b4578651eccc55aa0800000000000000
-      internalID: -6172802528746900149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_2
-      rect:
-        serializedVersion: 2
-        x: 455
-        y: 77
-        width: 90
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fdb56b0aa2e752b80800000000000000
-      internalID: -8420185206749242401
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_3
-      rect:
-        serializedVersion: 2
-        x: 655
-        y: 77
-        width: 90
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4aa97bb5df2482960800000000000000
-      internalID: 7577380028983777956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_4
-      rect:
-        serializedVersion: 2
-        x: 40
-        y: 0
-        width: 121
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 945b5192fbe843300800000000000000
-      internalID: 230966432581924169
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_5
-      rect:
-        serializedVersion: 2
-        x: 240
-        y: 0
-        width: 121
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 19f5da38363f8e080800000000000000
-      internalID: -9157802233521414255
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_6
-      rect:
-        serializedVersion: 2
-        x: 440
-        y: 0
-        width: 121
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4af11c03a73abf920800000000000000
-      internalID: 3025191319908720548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enduro_250_frame_body_7
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 0
-        width: 121
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a6a6e797bec98b480800000000000000
-      internalID: -8883177729818727830
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -322,15 +122,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      enduro_250_frame_body_0: -1610781263177091266
-      enduro_250_frame_body_1: -6172802528746900149
-      enduro_250_frame_body_2: -8420185206749242401
-      enduro_250_frame_body_3: 7577380028983777956
-      enduro_250_frame_body_4: 230966432581924169
-      enduro_250_frame_body_5: -9157802233521414255
-      enduro_250_frame_body_6: 3025191319908720548
-      enduro_250_frame_body_7: -8883177729818727830
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

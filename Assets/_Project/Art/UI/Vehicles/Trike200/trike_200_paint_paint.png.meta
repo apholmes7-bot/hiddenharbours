@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: bd9e3f85cac310e4eb609e52df511ed6
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 4051453970303567862
-    second: trike_200_paint_paint_0
-  - first:
-      213: 1427384924365377477
-    second: trike_200_paint_paint_1
-  - first:
-      213: -5490069152137646102
-    second: trike_200_paint_paint_2
-  - first:
-      213: 3221661964404786917
-    second: trike_200_paint_paint_3
-  - first:
-      213: -5871340543945696700
-    second: trike_200_paint_paint_4
-  - first:
-      213: 595481908747035504
-    second: trike_200_paint_paint_5
-  - first:
-      213: 7223366183873808962
-    second: trike_200_paint_paint_6
-  - first:
-      213: 8742512219140390814
-    second: trike_200_paint_paint_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -132,183 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: trike_200_paint_paint_0
-      rect:
-        serializedVersion: 2
-        x: 3
-        y: 39
-        width: 110
-        height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6f74ac3abe7a93830800000000000000
-      internalID: 4051453970303567862
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_1
-      rect:
-        serializedVersion: 2
-        x: 3
-        y: 0
-        width: 110
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5cfcb8ea6071fc310800000000000000
-      internalID: 1427384924365377477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_2
-      rect:
-        serializedVersion: 2
-        x: 119
-        y: 39
-        width: 110
-        height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aef618a913b5fc3b0800000000000000
-      internalID: -5490069152137646102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_3
-      rect:
-        serializedVersion: 2
-        x: 119
-        y: 0
-        width: 110
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5e60cbecc74a5bc20800000000000000
-      internalID: 3221661964404786917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_4
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 39
-        width: 110
-        height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 44a94ca02eec48ea0800000000000000
-      internalID: -5871340543945696700
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_5
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 0
-        width: 110
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 073e90914a3934800800000000000000
-      internalID: 595481908747035504
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_6
-      rect:
-        serializedVersion: 2
-        x: 351
-        y: 39
-        width: 110
-        height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24a0e50f54d8e3460800000000000000
-      internalID: 7223366183873808962
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: trike_200_paint_paint_7
-      rect:
-        serializedVersion: 2
-        x: 351
-        y: 0
-        width: 110
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e9fff522b84a35970800000000000000
-      internalID: 8742512219140390814
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -322,15 +122,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      trike_200_paint_paint_0: 4051453970303567862
-      trike_200_paint_paint_1: 1427384924365377477
-      trike_200_paint_paint_2: -5490069152137646102
-      trike_200_paint_paint_3: 3221661964404786917
-      trike_200_paint_paint_4: -5871340543945696700
-      trike_200_paint_paint_5: 595481908747035504
-      trike_200_paint_paint_6: 7223366183873808962
-      trike_200_paint_paint_7: 8742512219140390814
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

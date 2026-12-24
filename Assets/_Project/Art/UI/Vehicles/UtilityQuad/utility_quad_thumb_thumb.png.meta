@@ -1,22 +1,7 @@
 fileFormatVersion: 2
 guid: 7a107a082cbc574428f5b52c7648d72d
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 2622097399148354782
-    second: utility_quad_thumb_thumb_0
-  - first:
-      213: 4953442211306130665
-    second: utility_quad_thumb_thumb_1
-  - first:
-      213: -7296602010612555676
-    second: utility_quad_thumb_thumb_2
-  - first:
-      213: 1809033000772208218
-    second: utility_quad_thumb_thumb_3
-  - first:
-      213: 8709349040001349527
-    second: utility_quad_thumb_thumb_4
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -123,117 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: utility_quad_thumb_thumb_0
-      rect:
-        serializedVersion: 2
-        x: 3
-        y: 0
-        width: 20
-        height: 60
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: edc96ba21bf836420800000000000000
-      internalID: 2622097399148354782
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_thumb_thumb_1
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 33
-        width: 23
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9ecc35c52792eb440800000000000000
-      internalID: 4953442211306130665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_thumb_thumb_2
-      rect:
-        serializedVersion: 2
-        x: 63
-        y: 37
-        width: 26
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 460a90261234dba90800000000000000
-      internalID: -7296602010612555676
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_thumb_thumb_3
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 3
-        width: 23
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a568cf5fde9fa1910800000000000000
-      internalID: 1809033000772208218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_thumb_thumb_4
-      rect:
-        serializedVersion: 2
-        x: 63
-        y: 7
-        width: 26
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7977b2acec2ddd870800000000000000
-      internalID: 8709349040001349527
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -247,12 +122,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      utility_quad_thumb_thumb_0: 2622097399148354782
-      utility_quad_thumb_thumb_1: 4953442211306130665
-      utility_quad_thumb_thumb_2: -7296602010612555676
-      utility_quad_thumb_thumb_3: 1809033000772208218
-      utility_quad_thumb_thumb_4: 8709349040001349527
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

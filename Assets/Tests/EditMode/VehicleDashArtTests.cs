@@ -144,6 +144,13 @@ namespace HiddenHarbours.Tests.EditMode
                     File.ReadAllBytes(file));
                 Assert.AreEqual(size, new Vector2Int(sheet.width, sheet.height), file);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(file);
+                Assert.AreEqual(SpriteImportMode.Single, importer.spriteImportMode, file);
+                using (var settings = new SerializedObject(importer))
+                {
+                    Assert.Zero(settings.FindProperty("m_SpriteSheet.m_Sprites").arraySize, file);
+                    Assert.Zero(settings.FindProperty("m_SpriteSheet.m_NameFileIdTable").arraySize, file);
+                    Assert.Zero(settings.FindProperty("m_InternalIDToNameTable").arraySize, file);
+                }
                 Assert.AreEqual(32, importer.spritePixelsPerUnit);
                 Assert.AreEqual(FilterMode.Point, importer.filterMode);
                 Assert.AreEqual(TextureWrapMode.Clamp, importer.wrapMode);

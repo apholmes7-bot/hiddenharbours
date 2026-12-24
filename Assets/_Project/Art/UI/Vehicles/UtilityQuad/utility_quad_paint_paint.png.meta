@@ -1,31 +1,7 @@
 fileFormatVersion: 2
 guid: 9f57d89eab6a096438286162477946a9
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -1649896162975737682
-    second: utility_quad_paint_paint_0
-  - first:
-      213: 4225364865538998304
-    second: utility_quad_paint_paint_1
-  - first:
-      213: 2520248279667838404
-    second: utility_quad_paint_paint_2
-  - first:
-      213: -4395431057084819065
-    second: utility_quad_paint_paint_3
-  - first:
-      213: 7410835645697211970
-    second: utility_quad_paint_paint_4
-  - first:
-      213: -1883875400956431104
-    second: utility_quad_paint_paint_5
-  - first:
-      213: -2169297461741477364
-    second: utility_quad_paint_paint_6
-  - first:
-      213: -6952427869734226030
-    second: utility_quad_paint_paint_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -132,183 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_0
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 107
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea81d896e246a19e0800000000000000
-      internalID: -1649896162975737682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_1
-      rect:
-        serializedVersion: 2
-        x: 181
-        y: 107
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0204ed055f283aa30800000000000000
-      internalID: 4225364865538998304
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_2
-      rect:
-        serializedVersion: 2
-        x: 361
-        y: 107
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4cd046f1578b9f220800000000000000
-      internalID: 2520248279667838404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_3
-      rect:
-        serializedVersion: 2
-        x: 541
-        y: 107
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7895db7ddba4003c0800000000000000
-      internalID: -4395431057084819065
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_4
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 1
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24eb59661c398d660800000000000000
-      internalID: 7410835645697211970
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_5
-      rect:
-        serializedVersion: 2
-        x: 181
-        y: 1
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00535e4dd412bd5e0800000000000000
-      internalID: -1883875400956431104
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_6
-      rect:
-        serializedVersion: 2
-        x: 361
-        y: 1
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c022eb4b37b15e1e0800000000000000
-      internalID: -2169297461741477364
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utility_quad_paint_paint_7
-      rect:
-        serializedVersion: 2
-        x: 541
-        y: 1
-        width: 178
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 29737f120b3048f90800000000000000
-      internalID: -6952427869734226030
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -322,15 +122,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      utility_quad_paint_paint_0: -1649896162975737682
-      utility_quad_paint_paint_1: 4225364865538998304
-      utility_quad_paint_paint_2: 2520248279667838404
-      utility_quad_paint_paint_3: -4395431057084819065
-      utility_quad_paint_paint_4: 7410835645697211970
-      utility_quad_paint_paint_5: -1883875400956431104
-      utility_quad_paint_paint_6: -2169297461741477364
-      utility_quad_paint_paint_7: -6952427869734226030
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
