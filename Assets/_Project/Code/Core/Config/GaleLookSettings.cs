@@ -54,11 +54,15 @@ namespace HiddenHarbours.Core
         [Tooltip("How solid a streak is outside it.")]
         [Range(0f, 1f)] public float StreakAlphaUnlit;
 
+        [Tooltip("How much sooner chimney smoke is torn off and gone in the full gale.")]
+        [Min(0f)] public float SmokeHurry;
+        [Tooltip("How many times thicker chimney smoke shows in the full gale.")]
+        [Min(0f)] public float SmokeThickness;
         [Tooltip("The wet's colour by day; the hour's light is laid over it.")]
         public Color WetByDay;
-        [Tooltip("Its colour inside a lamp's light. Keep it cool and dim, or it reads as sparks.")]
+        [Tooltip("What a lamp's light adds to it. Keep it cool and dim, or it reads as sparks.")]
         public Color WetByLamp;
-        [Tooltip("The least it shows in full dark.")]
+        [Tooltip("What it shows with no light on it at all; the hour's light comes on top.")]
         public Color WetInTheDark;
         [Tooltip("How much of the lamp's own colour it takes.")]
         [Range(0f, 1f)] public float WetLampTint;
@@ -70,13 +74,13 @@ namespace HiddenHarbours.Core
             StartsAtWind = 6f, FullAtWind = 12f,
             PlantLeanMetres = 0.32f, PlantShakeMetres = 0.12f,
             TreeLeanMetres = 0.5f, TreeShakeMetres = 0.15f,
-            SmokeBend = 1.5f,
+            SmokeBend = 3.5f,
             BoatSurgeMetres = 0.35f, BoatYawDegrees = 6f,
             LampSprayDim = 0.45f, LampWatersideMetres = 7f,
-            StreakCount = 120, StreaksPerSecond = 220f, StreakPixels = 20,
-            StreakAlphaLit = 0.95f, StreakAlphaUnlit = 0.6f,
-            WetByDay = new Color(0.68f, 0.76f, 0.79f, 1f), WetByLamp = new Color(0.25f, 0.32f, 0.36f, 1f),
-            WetInTheDark = new Color(0.1f, 0.14f, 0.17f, 1f), WetLampTint = 0.15f, DropsPerSlap = 7,
+            StreakCount = 128, StreaksPerSecond = 320f, SmokeHurry = 1f, SmokeThickness = 1.5f, StreakPixels = 20,
+            StreakAlphaLit = 0.95f, StreakAlphaUnlit = 0.85f,
+            WetByDay = new Color(0.72f, 0.78f, 0.8f, 1f), WetByLamp = new Color(0.14f, 0.13f, 0.11f, 1f),
+            WetInTheDark = new Color(0.14f, 0.18f, 0.2f, 1f), WetLampTint = 0.15f, DropsPerSlap = 7,
         };
 
         /// <summary>How much of it shows at a wind: 0 up to the start, climbing evenly to 1.</summary>

@@ -1315,19 +1315,21 @@ MonoBehaviour:
     PlantShakeMetres: 0.12
     TreeLeanMetres: 0.5
     TreeShakeMetres: 0.15
-    SmokeBend: 1.5
+    SmokeBend: 3.5
     BoatSurgeMetres: 0.35
     BoatYawDegrees: 6
     LampSprayDim: 0.45
     LampWatersideMetres: 7
-    StreakCount: 120
-    StreaksPerSecond: 220
+    StreakCount: 128
+    StreaksPerSecond: 320
     StreakPixels: 20
     StreakAlphaLit: 0.95
-    StreakAlphaUnlit: 0.6
-    WetByDay: {r: 0.68, g: 0.76, b: 0.79, a: 1}
-    WetByLamp: {r: 0.25, g: 0.32, b: 0.36, a: 1}
-    WetInTheDark: {r: 0.1, g: 0.14, b: 0.17, a: 1}
+    StreakAlphaUnlit: 0.85
+    SmokeHurry: 1
+    SmokeThickness: 1.5
+    WetByDay: {r: 0.72, g: 0.78, b: 0.8, a: 1}
+    WetByLamp: {r: 0.14, g: 0.13, b: 0.11, a: 1}
+    WetInTheDark: {r: 0.14, g: 0.18, b: 0.2, a: 1}
     WetLampTint: 0.15
     DropsPerSlap: 7
   WashVisuals:

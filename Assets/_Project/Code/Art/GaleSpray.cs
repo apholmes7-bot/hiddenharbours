@@ -35,7 +35,7 @@ namespace HiddenHarbours.Art
         private const float SlowTickSeconds = 0.5f;
         private const int TriesPerStreak = 5;
         private const int MaxLamps = 24;
-        private const float CameraZOffset = 1f;
+        private const float DepthOffset = 0.01f;   // nearer the camera than any lamp's quad, for the tie in order
         // The runs, drawn once: every way a streak can lie, in a few lengths (shares of the longest).
         private const int Ways = 16;
         private const int DropPixels = 3;
@@ -79,9 +79,10 @@ namespace HiddenHarbours.Art
         private void Awake()
         {
             _group = gameObject.AddComponent<SortingGroup>();
-            // Above the night's shade: a streak carries its own light, as a snowflake does. Under it, a lit streak
-            // would come out darker than the lamp it flies through.
-            _group.sortingOrder = SortingBands.SunShade + 1;
+            // Above the night's shade and over the lamps' own light too, so its colour is just what is chosen for it:
+            // under them a lamp made it four times brighter, and it flew by like sparks.
+            _group.sortingOrder = SceneLight.MaxSortingOrder;
+            _group.sortAtRoot = true;
         }
 
         private void OnDisable() => Still();
@@ -139,7 +140,7 @@ namespace HiddenHarbours.Art
             float halfHeight = cam.orthographic ? cam.orthographicSize : 8f;
             var half = new Vector2(halfHeight * cam.aspect, halfHeight);
 
-            _carry += look.StreaksPerSecond * gale * (0.25f + 1.5f * gust) * dt;
+            _carry += look.StreaksPerSecond * gale * (0.5f + 1.25f * gust) * dt;
             int spawn = Mathf.Min(8, Mathf.FloorToInt(_carry));
             _carry = Mathf.Min(_carry - spawn, 1f);
             for (int k = 0; k < spawn; k++) Spawn(look, ground, level, centre, half, dir, wind.magnitude);
@@ -150,7 +151,7 @@ namespace HiddenHarbours.Art
                 Slap(look, ground, level, centre, half, dir, wind.magnitude);
             }
 
-            Draw(look, dt, gale);
+            Draw(look, dt, gale, LightMath.CameraDepthZ(cam.transform.position.z, cam.transform.forward.z, cam.nearClipPlane, DepthOffset));
         }
 
         private void Spawn(in GaleLookSettings look, ITidalTerrain ground, float level, Vector2 centre, Vector2 half,
@@ -178,7 +179,7 @@ namespace HiddenHarbours.Art
                 if (Mathf.Abs(at.x - centre.x) > half.x + 4f || Mathf.Abs(at.y - centre.y) > half.y + 4f) continue;
 
                 float size = AmbientParticleMath.Hash01(salt, 89);
-                Vector2 v = dir * (windMs * (0.7f + 0.5f * size)) + Vector2.down * (0.6f + 1.6f * AmbientParticleMath.Hash01(salt, 43));
+                Vector2 v = dir * (windMs * (0.7f + 0.5f * size)) + Vector2.down * (windMs * (0.1f + 0.3f * AmbientParticleMath.Hash01(salt, 43)));
                 Fly(new Streak
                 {
                     Pos = at,
@@ -260,11 +261,12 @@ namespace HiddenHarbours.Art
             return here > -1.2f && here < 1.5f && ground.ElevationAt(at - dir * 5f) < level;
         }
 
-        private void Draw(in GaleLookSettings look, float dt, float gale)
+        private void Draw(in GaleLookSettings look, float dt, float gale, float depth)
         {
+            transform.position = new Vector3(0f, 0f, depth);
             Color night = AmbientGlobals.DayNightTint;
             // The hour's own light on it, and never quite black: salt water is the last thing to go dark.
-            Color dark = Brighter(look.WetByDay * night, look.WetInTheDark);
+            Color dark = Within(look.WetByDay * night + look.WetInTheDark, look.WetByDay);
             bool rooms = ShownRoofedRooms.Count > 0;
             const float pixel = 1f / GamePixelsPerMetre;
             for (int i = 0; i < _pool.Length; i++)
@@ -294,7 +296,7 @@ namespace HiddenHarbours.Art
                 }
 
                 float lit = 0f;
-                Color colour = dark;
+                var lampColour = Color.clear;
                 for (int k = 0; k < _lampCount; k++)
                 {
                     SceneLight lamp = _lamps[k];
@@ -303,24 +305,25 @@ namespace HiddenHarbours.Art
                     float near = 1f - Mathf.Clamp01((s.Pos - lamp.WorldOrigin).magnitude / reach);
                     if (near <= lit) continue;
                     lit = near;
-                    colour = Color.Lerp(look.WetByLamp, lamp.Color * look.WetByLamp.maxColorComponent, look.WetLampTint);
+                    lampColour = Color.Lerp(look.WetByLamp, lamp.Color * look.WetByLamp.maxColorComponent, look.WetLampTint);
                 }
                 float lamplight = lit <= 0f ? 0f : (lit > 0.35f ? 1f : 0.6f);   // flat steps, no glow
-                if (lit > 0f) colour = Brighter(dark, Color.Lerp(dark, colour, lamplight));
+                Color colour = Within(dark + lampColour * lamplight, look.WetByDay);
                 // Short and flat: whole on, a touch thinner in its last fifth, gone.
                 float edge = s.Age > s.Life * 0.8f ? 0.5f : 1f;
                 colour.a = Mathf.Lerp(look.StreakAlphaUnlit, look.StreakAlphaLit, lamplight) * s.Solid * edge
                            * Mathf.Lerp(0.6f, 1f, gale);
 
-                r.transform.position = new Vector3(low.x, low.y, -CameraZOffset);
+                r.transform.position = new Vector3(low.x, low.y, depth);
                 if (!ReferenceEquals(r.sprite, s.Shape)) r.sprite = s.Shape;
                 r.color = colour;
                 if (!r.enabled) r.enabled = true;
             }
         }
 
-        private static Color Brighter(Color a, Color b) =>
-            new Color(Mathf.Max(a.r, b.r), Mathf.Max(a.g, b.g), Mathf.Max(a.b, b.b), 1f);
+        /// <summary>Never brighter than it is by day: nothing here may glow.</summary>
+        private static Color Within(Color a, Color most) =>
+            new Color(Mathf.Min(a.r, most.r), Mathf.Min(a.g, most.g), Mathf.Min(a.b, most.b), 1f);
 
         private void FindLampsByTheWater(ITidalTerrain ground, float level, float within)
         {
@@ -362,7 +365,7 @@ namespace HiddenHarbours.Art
                 var go = new GameObject("streak");
                 go.transform.SetParent(transform, false);
                 var r = go.AddComponent<SpriteRenderer>();
-                r.sortingOrder = SortingBands.SunShade + 1;
+                r.sortingOrder = SceneLight.MaxSortingOrder;
                 r.enabled = false;
                 _renderers[i] = r;
             }

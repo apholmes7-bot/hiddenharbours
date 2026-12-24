@@ -25,6 +25,12 @@ namespace HiddenHarbours.Tests.PlayMode
             ("calm_friday_2300", 3 * 24 + 23f), ("saturday_2100", 4 * 24 + 21f), ("calm_friday_2100", 3 * 24 + 21f), ("gale_saturday_2300", 4 * 24 + 23f),
         };
 
+        // The smoke thins out in the dark, so it is looked at while there is light on it.
+        static readonly (string Name, float Hours)[] SmokeTimes =
+        {
+            ("calm_friday_2030", 3 * 24 + 20.5f), ("saturday_2030", 4 * 24 + 20.5f), ("saturday_2100", 4 * 24 + 21f),
+        };
+
         [UnityTest, Timeout(3600000)]
         public IEnumerator StPeters_SaturdaysGale_BesideACalmEvening()
         {
@@ -37,10 +43,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _look = "gale";
             float tall = CameraFollow.WorldHeightAtZoom(PlateHeightPx, 2, 32);
             var spray = Resources.FindObjectsOfTypeAll<GaleSpray>()[0];
-            var chimney = Object.FindAnyObjectByType<ChimneySmoke>();
             var stations = new System.Collections.Generic.List<(string Name, Vector2 At)>(BlowStations());
             stations[0] = ("pier", OnTheHalfMetre(stations[0].At + new Vector2(2f, 0f)));
-            if (chimney != null) stations.Add(("chimney", OnTheHalfMetre((Vector2)chimney.transform.position + new Vector2(0f, 1f))));
             // The tree that stands nearest a lamp, so its crown can be seen at night.
             float nearest = float.MaxValue; Vector2 tree = default;
             foreach (var trunk in Object.FindObjectsByType<TreeTrunkAnchor>(FindObjectsInactive.Exclude))
@@ -106,6 +110,47 @@ namespace HiddenHarbours.Tests.PlayMode
                 Time.captureFramerate = 0;
                 Time.timeScale = 1f;
             }
+        }
+
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator StPeters_ChimneySmoke_InTheGale()
+        {
+            RequireAGraphicsDevice();
+            string dir = System.Environment.GetEnvironmentVariable(WindPlatesVariable);
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore($"SKIPPED: set {WindPlatesVariable} to a folder to shoot the gale.");
+            Directory.CreateDirectory(dir);
+            yield return LoadRegion(StPeters);
+            EnsureTheFollow();
+            _look = "gale";
+            float tall = CameraFollow.WorldHeightAtZoom(PlateHeightPx, 2, 32);
+            try
+            {
+                foreach (var time in SmokeTimes)
+                {
+                    int n = 0;
+                    foreach (var smoke in Object.FindObjectsByType<ChimneySmoke>(FindObjectsInactive.Exclude))
+                    {
+                        if (n == 2) break;   // two chimneys are enough
+                        yield return PinTheHour(time.Hours, 6f);
+                        yield return FrameOn(OnTheHalfMetre(smoke.transform.position), tall);
+                        yield return RunFor(4f);
+                        Vector2 sum = Vector2.zero; float most = 0f; int puffs = 0;
+                        foreach (var r in smoke.GetComponentsInChildren<SpriteRenderer>())
+                            if (r.name == "puff") { sum += (Vector2)r.transform.position; puffs++; most = Mathf.Max(most, r.color.a); }
+                        Debug.Log($"[GalePlates] smoke {n} {time.Name}: {smoke.transform.root.name}/{smoke.name}, {puffs} puffs, thickest {most:0.00}, {GameServices.Environment.Sample().WindVector.magnitude:0.0} m/s");
+                        if (puffs > 0)
+                        {
+                            yield return FrameOn(OnTheHalfMetre(sum / puffs + new Vector2(0f, -1f)), tall);
+                            yield return ShadersReady();
+                            yield return RunFor(2f);
+                            WriteWindFrame(Path.Combine(dir, $"smoke{n}_{time.Name}.png"));
+                        }
+                        GameServices.Clock.TimeScale = 0f;
+                        n++;
+                    }
+                }
+            }
+            finally { Time.timeScale = 1f; }
         }
 
         static IEnumerator RunFor(float seconds)

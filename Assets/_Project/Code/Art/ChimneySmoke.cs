@@ -131,8 +131,14 @@ namespace HiddenHarbours.Art
             float brightness = AmbientParticleMath.DayNightBrightness(tint);
             float dayOpacity = AmbientParticleMath.DayNightOpacity(brightness, _config.NightFade);
 
+            // In a gale it is torn off faster and lies flat and thick down the wind. And it stands out: the night's
+            // shade over the picture darkens it once, not twice.
+            float gale = AmbientGlobals.Gale01, hurry = 1f + gale * GameServices.GaleLook.SmokeHurry;
+            dayOpacity = Mathf.Lerp(dayOpacity, 1f, gale);
+            tint = Color.Lerp(tint, Color.white, gale);
+
             // --- emit (steady rate, integrated carry; recycle round-robin) ---
-            _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * dt;
+            _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * hurry * dt;
             int toEmit = Mathf.FloorToInt(_emitCarry);
             if (toEmit > 0) _emitCarry -= toEmit;
             for (int k = 0; k < toEmit; k++) Emit(flue);
@@ -149,15 +155,15 @@ namespace HiddenHarbours.Art
                 }
 
                 p.Age += dt;
-                if (p.Age >= p.Lifetime) { p.Alive = false; sr.gameObject.SetActive(false); continue; }
+                if (p.Age * hurry >= p.Lifetime) { p.Alive = false; sr.gameObject.SetActive(false); continue; }
 
                 Vector2 pos = AmbientParticleMath.SmokePosition(
                     p.Origin, p.Age, _config.RiseSpeed, wind, _config.WindResponse, _config.SwayAmp, p.Seed);
 
-                float life = AmbientParticleMath.Life01(p.Age, p.Lifetime);
+                float life = AmbientParticleMath.Life01(p.Age * hurry, p.Lifetime);
                 float env01 = AmbientParticleMath.LifeEnvelope(life, _config.FadeIn, _config.FadeOut);
                 float size = _config.StartSize * p.SizeJit * Mathf.Lerp(1f, Mathf.Max(1f, _config.Spread), life);
-                float alpha = Mathf.Clamp01(_config.MaxAlpha * env01 * dayOpacity);
+                float alpha = Mathf.Clamp01(_config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * env01 * dayOpacity);
 
                 var t = sr.transform;
                 t.position = new Vector3(pos.x, pos.y, 0f);
