@@ -47,6 +47,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 GameServices.Clock.SeekTo(SecondsAt(hour));
                 GameServices.Clock.TimeScale = 1f;
+                GameServices.Clock.IsPaused = false;   // the scene waits at its title, on a held clock
                 for (int i = 0; i < 6; i++) yield return null;
                 float settle = Time.time + 4f;
                 while (Time.time < settle) yield return null;

@@ -1318,11 +1318,16 @@ MonoBehaviour:
     BoatYawDegrees: 6
     LampSprayDim: 0.45
     LampWatersideMetres: 7
-    StreakCount: 80
-    StreaksPerSecond: 140
-    StreakPixels: 18
-    StreakAlphaLit: 0.85
-    StreakAlphaUnlit: 0.5
+    StreakCount: 120
+    StreaksPerSecond: 220
+    StreakPixels: 20
+    StreakAlphaLit: 0.95
+    StreakAlphaUnlit: 0.6
+    WetByDay: {r: 0.68, g: 0.76, b: 0.79, a: 1}
+    WetByLamp: {r: 0.25, g: 0.32, b: 0.36, a: 1}
+    WetInTheDark: {r: 0.1, g: 0.14, b: 0.17, a: 1}
+    WetLampTint: 0.15
+    DropsPerSlap: 7
   WashVisuals:
     Enabled: 1
     FillSeconds: 1.6

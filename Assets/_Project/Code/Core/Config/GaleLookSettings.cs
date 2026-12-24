@@ -54,6 +54,17 @@ namespace HiddenHarbours.Core
         [Tooltip("How solid a streak is outside it.")]
         [Range(0f, 1f)] public float StreakAlphaUnlit;
 
+        [Tooltip("The wet's colour by day; the hour's light is laid over it.")]
+        public Color WetByDay;
+        [Tooltip("Its colour inside a lamp's light. Keep it cool and dim, or it reads as sparks.")]
+        public Color WetByLamp;
+        [Tooltip("The least it shows in full dark.")]
+        public Color WetInTheDark;
+        [Tooltip("How much of the lamp's own colour it takes.")]
+        [Range(0f, 1f)] public float WetLampTint;
+        [Tooltip("Drops that jump over a pier's edge when a sea slaps it.")]
+        [Range(0, 16)] public int DropsPerSlap;
+
         public static GaleLookSettings Default => new GaleLookSettings
         {
             StartsAtWind = 6f, FullAtWind = 12f,
@@ -62,8 +73,10 @@ namespace HiddenHarbours.Core
             SmokeBend = 1.5f,
             BoatSurgeMetres = 0.35f, BoatYawDegrees = 6f,
             LampSprayDim = 0.45f, LampWatersideMetres = 7f,
-            StreakCount = 80, StreaksPerSecond = 140f, StreakPixels = 18,
-            StreakAlphaLit = 0.85f, StreakAlphaUnlit = 0.5f,
+            StreakCount = 120, StreaksPerSecond = 220f, StreakPixels = 20,
+            StreakAlphaLit = 0.95f, StreakAlphaUnlit = 0.6f,
+            WetByDay = new Color(0.68f, 0.76f, 0.79f, 1f), WetByLamp = new Color(0.25f, 0.32f, 0.36f, 1f),
+            WetInTheDark = new Color(0.1f, 0.14f, 0.17f, 1f), WetLampTint = 0.15f, DropsPerSlap = 7,
         };
 
         /// <summary>How much of it shows at a wind: 0 up to the start, climbing evenly to 1.</summary>

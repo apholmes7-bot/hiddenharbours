@@ -6,8 +6,12 @@ namespace HiddenHarbours.Art
 {
     /// <summary>
     /// <b>Blown wet, and the lamps it crosses.</b> In a hard wind the edge of the sea comes ashore: a few short,
-    /// flat, hard-edged streaks fly with the wind across the shore line and through the light of the lamps that
-    /// stand by the water, in gusts, and each gust takes a share of those lamps' light as it goes by.
+    /// flat runs of whole pixels fly with the wind across the shore line and through the light of the lamps that
+    /// stand by the water, in gusts, and each gust takes a share of those lamps' light as it goes by. In the
+    /// hardest gusts a few drops jump low over a pier's edge.
+    ///
+    /// <para>It is water, not sparks: cool, dim, never turned off the pixel grid. None is drawn over a room whose
+    /// roof is cut away, and it hangs still in a pause.</para>
     ///
     /// <para>A lamp on a fixed post does not swing, so its light is what moves. A lamp away from the water is left
     /// alone. Under <see cref="GaleLookSettings.StartsAtWind"/> nothing here draws and no lamp is touched.</para>
@@ -22,7 +26,9 @@ namespace HiddenHarbours.Art
         {
             public bool Alive;
             public Vector2 Pos;
-            public float Speed, Fall, Age, Life, Length, Solid;
+            public Vector2 Velocity;
+            public float Gravity, Age, Life, Solid;
+            public Sprite Shape;
         }
 
         private const float GamePixelsPerMetre = 32f;
@@ -30,14 +36,21 @@ namespace HiddenHarbours.Art
         private const int TriesPerStreak = 5;
         private const int MaxLamps = 24;
         private const float CameraZOffset = 1f;
-        private const float UnlitFloor = 0.2f;
-        private const float LampTint = 0.16f;     // more of the lamp than this and the wet reads as sparks
+        // The runs, drawn once: every way a streak can lie, in a few lengths (shares of the longest).
+        private const int Ways = 16;
+        private const int DropPixels = 3;
+        private static readonly float[] Lengths = { 0.2f, 0.35f, 0.55f, 0.75f, 1f };
+        // A sea against the pier.
+        private const float SlapGust = 0.3f, SlapEverySeconds = 1.3f, DropGravity = 7f;
+        private const int SlapSeed = 133, EdgeTries = 24;
 
         private Streak[] _pool;
         private SpriteRenderer[] _renderers;
         private SortingGroup _group;
-        private Sprite _pixel;
-        private float _carry, _nextSlowTick;
+        private Sprite[] _runs;      // [way * Lengths + length], then one drop per way
+        private Texture2D _sheet;
+        private int _longest;
+        private float _carry, _nextSlowTick, _nextSlap;
         private float _seconds;      // its own running time: it stops when the game does
         private int _cursor, _salt, _alive;
 
@@ -73,16 +86,25 @@ namespace HiddenHarbours.Art
 
         private void OnDisable() => Still();
 
+        private void OnDestroy() => ForgetTheRuns();
+
         private void Update() => Tick(Time.deltaTime);
 
         /// <summary>One step. Public so a test can walk it without waiting on frames.</summary>
         public void Tick(float dt)
         {
+            // In a pause the air stands with the sea; behind the title's own picture there is none of it at all.
+            if (GameServices.Clock != null && GameServices.Clock.IsPaused)
+            {
+                if (ShellFlow.AtTitle && (_alive > 0 || _lampCount > 0)) Still();
+                return;
+            }
+
             _seconds += dt;
             float seconds = _seconds;
             var env = GameServices.Environment;
             GaleLookSettings look = GameServices.GaleLook;
-            Vector2 wind = env != null && GameServices.Clock != null ? env.Sample().WindVector : Vector2.zero;
+            Vector2 wind = env != null && GameServices.Clock != null ? LocalWeather.Shade(env.Sample()).WindVector : Vector2.zero;
             float gale = look.Strength01(wind.magnitude);
             if (gale <= 0f)
             {
@@ -93,7 +115,7 @@ namespace HiddenHarbours.Art
             Camera cam = AmbientGlobals.ResolveCamera();
             ITidalTerrain ground = GameServices.TidalTerrain;
             if (cam == null || ground == null) { Still(); return; }
-            EnsurePool(Mathf.Max(1, look.StreakCount));
+            EnsurePool(Mathf.Max(1, look.StreakCount), Mathf.Clamp(look.StreakPixels, 4, 32));
 
             float level = env.WaterLevelAt(GameServices.Clock.TotalSeconds);
             if (seconds >= _nextSlowTick)
@@ -122,7 +144,13 @@ namespace HiddenHarbours.Art
             _carry = Mathf.Min(_carry - spawn, 1f);
             for (int k = 0; k < spawn; k++) Spawn(look, ground, level, centre, half, dir, wind.magnitude);
 
-            Draw(look, dt, dir, gale, centre, half);
+            if (seconds >= _nextSlap && GaleBeat.Gust01(seconds, SlapSeed) * gale > SlapGust)
+            {
+                _nextSlap = seconds + SlapEverySeconds;
+                Slap(look, ground, level, centre, half, dir, wind.magnitude);
+            }
+
+            Draw(look, dt, gale);
         }
 
         private void Spawn(in GaleLookSettings look, ITidalTerrain ground, float level, Vector2 centre, Vector2 half,
@@ -149,23 +177,81 @@ namespace HiddenHarbours.Art
                 }
                 if (Mathf.Abs(at.x - centre.x) > half.x + 4f || Mathf.Abs(at.y - centre.y) > half.y + 4f) continue;
 
-                int i = _cursor;
-                _cursor = (_cursor + 1) % _pool.Length;
                 float size = AmbientParticleMath.Hash01(salt, 89);
-                if (!_pool[i].Alive) _alive++;
-                _pool[i] = new Streak
+                Vector2 v = dir * (windMs * (0.7f + 0.5f * size)) + Vector2.down * (0.6f + 1.6f * AmbientParticleMath.Hash01(salt, 43));
+                Fly(new Streak
                 {
-                    Alive = true,
                     Pos = at,
-                    Speed = windMs * (0.7f + 0.5f * size),
-                    Fall = 0.6f + 1.6f * AmbientParticleMath.Hash01(salt, 43),
+                    Velocity = v,
                     Life = 0.35f + 0.4f * AmbientParticleMath.Hash01(salt, 23),
-                    Length = Mathf.Max(3f, Mathf.Round(look.StreakPixels * (0.35f + 0.65f * size))),
-                    Solid = 0.55f + 0.45f * size,
-                };
+                    Shape = _runs[Way(v) * Lengths.Length + Mathf.Min(Lengths.Length - 1, (int)(size * Lengths.Length))],
+                    Solid = 0.7f + 0.3f * size,
+                });
                 return;
             }
         }
+
+        private void Fly(Streak s)
+        {
+            int i = _cursor;
+            _cursor = (_cursor + 1) % _pool.Length;
+            if (!_pool[i].Alive) _alive++;
+            s.Alive = true;
+            _pool[i] = s;
+        }
+
+        /// <summary>A sea against the pier: a few drops jump low over an edge the wind comes in at, and are gone.</summary>
+        private void Slap(in GaleLookSettings look, ITidalTerrain ground, float level, Vector2 centre, Vector2 half,
+                          Vector2 dir, float windMs)
+        {
+            for (int attempt = 0; attempt < EdgeTries; attempt++)
+            {
+                int salt = ++_salt;
+                Vector2 on = centre + new Vector2((AmbientParticleMath.Hash01(salt, 5) * 2f - 1f) * half.x,
+                                                  (AmbientParticleMath.Hash01(salt, 17) * 2f - 1f) * half.y);
+                if (!StandableSurfaces.TryGetDeckElevationNow(on, out _)) continue;
+                for (int side = 0; side < 4; side++)
+                {
+                    Vector2 outward = side == 0 ? Vector2.up : side == 1 ? Vector2.left : side == 2 ? Vector2.right : Vector2.down;
+                    if (Vector2.Dot(outward, -dir) < 0.05f) continue;
+                    // Out from here to where the deck ends, if the sea is there.
+                    for (float d = 0.25f; d <= 1.5f; d += 0.25f)
+                    {
+                        Vector2 p = on + outward * d;
+                        if (StandableSurfaces.TryGetDeckElevationNow(p, out _)) continue;
+                        if (ground.ElevationAt(p) >= level) break;
+                        var along = new Vector2(-outward.y, outward.x);
+                        for (int k = 0; k < look.DropsPerSlap; k++)
+                        {
+                            float a = AmbientParticleMath.Hash01(salt + k, 61), b = AmbientParticleMath.Hash01(salt + k, 83);
+                            Vector2 v = dir * (windMs * (0.12f + 0.12f * a)) + Vector2.up * (1.2f + 1.3f * b);
+                            Fly(new Streak
+                            {
+                                Pos = p - outward * 0.15f + along * ((a * 2f - 1f) * 0.9f),
+                                Velocity = v,
+                                Gravity = DropGravity,
+                                Life = 0.3f + 0.25f * b,
+                                Shape = _runs[Ways * Lengths.Length + Way(v)],
+                                Solid = 1f,
+                            });
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+
+        /// <summary>Which of the drawn ways a flight lies nearest to.</summary>
+        private static int Way(Vector2 v)
+        {
+            int k = Mathf.RoundToInt(Mathf.Atan2(v.y, v.x) / Mathf.PI * Ways);
+            return ((k % Ways) + Ways) % Ways;
+        }
+
+        /// <summary>Does any of it lie over a room whose roof is cut away?</summary>
+        private static bool OverAnOpenRoom(Vector2 low, Vector2 size) =>
+            ShownRoofedRooms.AnyCovers(low) || ShownRoofedRooms.AnyCovers(low + size) || ShownRoofedRooms.AnyCovers(low + size * 0.5f)
+            || ShownRoofedRooms.AnyCovers(low + new Vector2(size.x, 0f)) || ShownRoofedRooms.AnyCovers(low + new Vector2(0f, size.y));
 
         /// <summary>The edge of the sea: shallow or barely dry ground here, and water up the wind of it.</summary>
         private static bool TornOffTheShore(ITidalTerrain ground, float level, Vector2 at, Vector2 dir)
@@ -174,13 +260,13 @@ namespace HiddenHarbours.Art
             return here > -1.2f && here < 1.5f && ground.ElevationAt(at - dir * 5f) < level;
         }
 
-        private void Draw(in GaleLookSettings look, float dt, Vector2 dir, float gale, Vector2 centre, Vector2 half)
+        private void Draw(in GaleLookSettings look, float dt, float gale)
         {
             Color night = AmbientGlobals.DayNightTint;
-            var wet = new Color(0.86f, 0.93f, 0.96f);
-            // Salt water in the air is the last thing to go dark: it never falls below a dim grey.
-            night = new Color(Mathf.Max(night.r, UnlitFloor), Mathf.Max(night.g, UnlitFloor), Mathf.Max(night.b, UnlitFloor * 1.15f));
-            float pixel = 1f / GamePixelsPerMetre;
+            // The hour's own light on it, and never quite black: salt water is the last thing to go dark.
+            Color dark = Brighter(look.WetByDay * night, look.WetInTheDark);
+            bool rooms = ShownRoofedRooms.Count > 0;
+            const float pixel = 1f / GamePixelsPerMetre;
             for (int i = 0; i < _pool.Length; i++)
             {
                 ref Streak s = ref _pool[i];
@@ -194,11 +280,21 @@ namespace HiddenHarbours.Art
                     if (r.enabled) r.enabled = false;
                     continue;
                 }
-                Vector2 v = dir * s.Speed + Vector2.down * s.Fall;
-                s.Pos += v * dt;
+                s.Velocity.y -= s.Gravity * dt;
+                s.Pos += s.Velocity * dt;
+                Vector2 size = s.Shape.bounds.size;
+                var low = new Vector2(Mathf.Round((s.Pos.x - size.x * 0.5f) * GamePixelsPerMetre) * pixel,
+                                      Mathf.Round((s.Pos.y - size.y * 0.5f) * GamePixelsPerMetre) * pixel);
+                if (rooms && OverAnOpenRoom(low, size))
+                {
+                    s.Alive = false;
+                    _alive--;
+                    r.enabled = false;
+                    continue;
+                }
 
                 float lit = 0f;
-                Color colour = wet * night;
+                Color colour = dark;
                 for (int k = 0; k < _lampCount; k++)
                 {
                     SceneLight lamp = _lamps[k];
@@ -207,25 +303,24 @@ namespace HiddenHarbours.Art
                     float near = 1f - Mathf.Clamp01((s.Pos - lamp.WorldOrigin).magnitude / reach);
                     if (near <= lit) continue;
                     lit = near;
-                    colour = Color.Lerp(wet, lamp.Color, LampTint);
+                    colour = Color.Lerp(look.WetByLamp, lamp.Color * look.WetByLamp.maxColorComponent, look.WetLampTint);
                 }
                 float lamplight = lit <= 0f ? 0f : (lit > 0.35f ? 1f : 0.6f);   // flat steps, no glow
-                if (lit > 0f) colour = Color.Lerp(wet * night, colour, lamplight);
+                if (lit > 0f) colour = Brighter(dark, Color.Lerp(dark, colour, lamplight));
                 // Short and flat: whole on, a touch thinner in its last fifth, gone.
                 float edge = s.Age > s.Life * 0.8f ? 0.5f : 1f;
                 colour.a = Mathf.Lerp(look.StreakAlphaUnlit, look.StreakAlphaLit, lamplight) * s.Solid * edge
                            * Mathf.Lerp(0.6f, 1f, gale);
 
-                Transform t = r.transform;
-                t.SetPositionAndRotation(
-                    new Vector3(Mathf.Round(s.Pos.x * GamePixelsPerMetre) * pixel,
-                                Mathf.Round(s.Pos.y * GamePixelsPerMetre) * pixel, -CameraZOffset),
-                    Quaternion.Euler(0f, 0f, Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg));
-                t.localScale = new Vector3(s.Length * pixel, pixel, 1f);
+                r.transform.position = new Vector3(low.x, low.y, -CameraZOffset);
+                if (!ReferenceEquals(r.sprite, s.Shape)) r.sprite = s.Shape;
                 r.color = colour;
                 if (!r.enabled) r.enabled = true;
             }
         }
+
+        private static Color Brighter(Color a, Color b) =>
+            new Color(Mathf.Max(a.r, b.r), Mathf.Max(a.g, b.g), Mathf.Max(a.b, b.b), 1f);
 
         private void FindLampsByTheWater(ITidalTerrain ground, float level, float within)
         {
@@ -253,14 +348,12 @@ namespace HiddenHarbours.Art
             return false;
         }
 
-        private void EnsurePool(int count)
+        private void EnsurePool(int count, int longest)
         {
+            if (_runs == null || _longest != longest) DrawTheRuns(longest);
             if (_pool != null && _pool.Length == count) return;
             if (_renderers != null)
                 for (int i = 0; i < _renderers.Length; i++) if (_renderers[i] != null) Destroy(_renderers[i].gameObject);
-            if (_pixel == null)
-                _pixel = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * 0.5f, 1, 0,
-                                       SpriteMeshType.FullRect);
             _pool = new Streak[count];
             _renderers = new SpriteRenderer[count];
             _cursor = _alive = 0;
@@ -269,11 +362,61 @@ namespace HiddenHarbours.Art
                 var go = new GameObject("streak");
                 go.transform.SetParent(transform, false);
                 var r = go.AddComponent<SpriteRenderer>();
-                r.sprite = _pixel;
                 r.sortingOrder = SortingBands.SunShade + 1;
                 r.enabled = false;
                 _renderers[i] = r;
             }
+        }
+
+        /// <summary>Draws every run once, as stepped lines of whole pixels: nothing is turned or stretched after.</summary>
+        private void DrawTheRuns(int longest)
+        {
+            Still();
+            ForgetTheRuns();
+            _longest = longest;
+            int cell = longest + 2, kinds = Lengths.Length + 1;
+            _sheet = new Texture2D(cell * Ways, cell * kinds, TextureFormat.RGBA32, false)
+            {
+                name = "GaleSpray.Runs", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave,
+            };
+            var ink = new Color32[_sheet.width * _sheet.height];
+            _runs = new Sprite[Ways * kinds];
+            for (int way = 0; way < Ways; way++)
+                for (int kind = 0; kind < kinds; kind++)
+                {
+                    int length = kind < Lengths.Length ? Mathf.Max(DropPixels, Mathf.RoundToInt(longest * Lengths[kind])) : DropPixels;
+                    float a = way * Mathf.PI / Ways, c = Mathf.Cos(a), s = Mathf.Sin(a);   // half a turn is enough: a run has no front
+                    float major = Mathf.Max(Mathf.Abs(c), Mathf.Abs(s));
+                    int steps = Mathf.Max(1, Mathf.RoundToInt((length - 1) * major));
+                    int wide = Mathf.RoundToInt(Mathf.Abs(c) / major * steps) + 1, high = Mathf.RoundToInt(Mathf.Abs(s) / major * steps) + 1;
+                    int x0 = way * cell, y0 = kind * cell;
+                    for (int i = 0; i <= steps; i++)
+                    {
+                        int x = Mathf.RoundToInt(i / (float)steps * (wide - 1)), y = Mathf.RoundToInt(i / (float)steps * (high - 1));
+                        if (c < 0f) x = wide - 1 - x;
+                        ink[(y0 + y) * _sheet.width + x0 + x] = new Color32(255, 255, 255, 255);
+                    }
+                    int at = kind < Lengths.Length ? way * Lengths.Length + kind : Ways * Lengths.Length + way;
+                    _runs[at] = Sprite.Create(_sheet, new Rect(x0, y0, wide, high), Vector2.zero, GamePixelsPerMetre, 0, SpriteMeshType.FullRect);
+                    _runs[at].hideFlags = HideFlags.HideAndDontSave;
+                }
+            _sheet.SetPixels32(ink);
+            _sheet.Apply(false, true);
+        }
+
+        private void ForgetTheRuns()
+        {
+            if (_runs != null) foreach (Sprite old in _runs) Drop(old);
+            Drop(_sheet);
+            _runs = null;
+            _sheet = null;
+        }
+
+        private static void Drop(Object o)
+        {
+            if (o == null) return;
+            if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
         }
 
         /// <summary>The wind has dropped: nothing flying, every lamp as it was.</summary>
