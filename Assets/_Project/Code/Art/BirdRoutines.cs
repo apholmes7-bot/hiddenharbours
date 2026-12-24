@@ -205,13 +205,19 @@ namespace HiddenHarbours.Art
             return d*w == 0 ? 0 : Max(-1,Min(1,(dx*wx+dy*wy)/(d*w)*Min(1,w/full)));
         }
 
+        static double WindScale(double wind) =>
+            wind >= 0 ? Lerp(1,1.5,Min(1,wind)) : Lerp(1,.7,Min(1,-wind));
+
+        public static double FleeRadius(in BirdReaction k, double closing, double wind) =>
+            (closing > k.fast_ms ? k.flee_hasty_m : k.flee_radius_m)*WindScale(wind);
+
         public void Step(in BirdReaction k, double distance, double closing, double wind, double dt)
         {
             if (dt <= 0) return;
             Age += dt;
-            double scale = wind >= 0 ? Lerp(1,1.5,Min(1,wind)) : Lerp(1,.7,Min(1,-wind));
+            double scale = WindScale(wind);
             double warn = (closing <= k.slow_ms ? k.flee_radius_m : k.flee_hasty_m)*scale+k.alert_margin_m*scale;
-            double go = (closing > k.fast_ms ? k.flee_hasty_m : k.flee_radius_m)*scale;
+            double go = FleeRadius(k,closing,wind);
             Still = closing <= k.still_ms ? Still+dt : 0;
             Calm = distance < (k.flee_hasty_m+k.alert_margin_m)*scale ? 0 : Calm+dt;
             switch (Mode)

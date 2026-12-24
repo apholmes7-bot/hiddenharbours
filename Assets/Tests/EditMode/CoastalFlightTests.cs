@@ -53,7 +53,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual("fly",p.State);
                 Assert.AreEqual("glide",pass.At(library.Eagle.Profile,42,d,h+.05,75).State);
                 Assert.AreEqual(p.X,pass.At(library.Eagle.Profile,42,d,h+.01,75).X);
-                Assert.IsFalse(pass.At(library.Eagle.Profile,42,d,h+1,75).Here);
+                Assert.Greater(p.X,380);
+                Assert.Less(pass.Route[^1].x,-380);
+                Assert.IsFalse(pass.At(library.Eagle.Profile,42,d,h+2,75).Here);
             }
             Assert.That(days,Is.InRange(200,300));
         }

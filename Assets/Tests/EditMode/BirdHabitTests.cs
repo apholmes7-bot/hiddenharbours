@@ -114,7 +114,7 @@ namespace HiddenHarbours.Tests.EditMode
                 var args = (Rows)row["in"];
                 var region = regions.Single(r => r.Any(p => p.id == (string)args[1]));
                 var site = region.Single(p => p.id == (string)args[1]);
-                var ctx = new BirdHabits((int)(double)args[0],sp,region,site,(int)(double)args[2],this);
+                var ctx = new BirdHabits((int)(double)args[0],sp,region,site,(int)(double)args[2],this,secondsPerDay:1800);
                 var pose = ctx.Schedule(Number(args[3]));
                 var expected = (Rows)row["out"];
                 string label = string.Join(" ",args);

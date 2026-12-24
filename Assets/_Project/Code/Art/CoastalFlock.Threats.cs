@@ -132,7 +132,7 @@ namespace HiddenHarbours.Art
             var k = bird.Place.Species.Profile.react;
             var drawn = fright.Mode == Phase.Calm ? p : bird.Origin;
             Vector2 target = new((float)drawn.X,(float)drawn.Y);
-            double distance = double.PositiveInfinity, closing = 0, wind = 0;
+            double distance = double.PositiveInfinity, closing = 0, wind = 0, nearest = double.PositiveInfinity;
             var away = bird.Place.Site.away;
             foreach (var w in _walkers)
             {
@@ -140,7 +140,9 @@ namespace HiddenHarbours.Art
                 double d = Vector2.Distance(target,w.Now);
                 double speed = ClosingSpeed(w.Before,w.Now,target,w.Quiet,k.slow_ms);
                 double along = BirdFright.WindAlong(drawn.X-w.Now.x,drawn.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
-                if (d >= distance) continue;
+                double relative = d/BirdFright.FleeRadius(k,speed,along);
+                if (relative >= nearest) continue;
+                nearest = relative;
                 distance = d; closing = speed; wind = along;
                 if (d > 0) away = new((drawn.X-w.Now.x)/d,(drawn.Y-w.Now.y)/d);
             }
@@ -198,6 +200,8 @@ namespace HiddenHarbours.Art
                 bird.Origin = drawn;
                 bird.Away = away;
             }
+            if (old != Phase.Away && fright.Mode == Phase.Away && !double.IsInfinity(distance))
+                bird.Away = away;
             bird.Start = ReactionPose(bird,p,fright.Age);
             bird.End = ReactionPose(bird,q,fright.Age+Tick);
         }

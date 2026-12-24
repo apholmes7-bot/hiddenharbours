@@ -143,7 +143,7 @@ namespace HiddenHarbours.Art
                 BirdPoint Footing(BirdPoint point, double tide) =>
                     place.Footing(point,(float)tide,GameServices.TidalTerrain,GameServices.StillWater);
                 for (int slot = 0; slot < place.Site.cap; slot++)
-                    _birds[i++].Schedule = new BirdHabits(seed,place.Species.Profile,sites,place.Site,slot,this,Footing);
+                    _birds[i++].Schedule = new BirdHabits(seed,place.Species.Profile,sites,place.Site,slot,this,Footing,GameServices.SecondsPerDay);
             }
         }
 

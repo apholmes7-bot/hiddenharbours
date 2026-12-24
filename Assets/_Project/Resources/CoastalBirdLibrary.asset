@@ -33,11 +33,13 @@ MonoBehaviour:
   Eagle: {fileID: 11400000, guid: a63a51b0061e3da515730c25dbab868e, type: 2}
   Pass:
     Route:
+    - {x: 420, y: 236}
     - {x: 112, y: 76}
     - {x: 64, y: 51}
     - {x: 18, y: 44}
     - {x: -10, y: 62}
     - {x: -75, y: 78}
+    - {x: -420, y: 163}
     Chance: 0.5
     EarliestHour: 7
     LatestHour: 18

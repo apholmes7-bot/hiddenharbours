@@ -109,7 +109,7 @@ namespace HiddenHarbours.Art
         readonly Func<BirdPoint,double,BirdPoint> _footing;
         readonly uint _place, _species;
         readonly bool _hen;
-        const double Hour = 75, DaySeconds = 24 * Hour;
+        readonly double Hour, DaySeconds;
         const double Diagonal = 0.7071067811865476;
         static readonly BirdPoint[] Directions = {
             new(0,1), new(Diagonal,Diagonal), new(1,0), new(Diagonal,-Diagonal),
@@ -117,8 +117,10 @@ namespace HiddenHarbours.Art
         };
 
         public BirdHabits(int seed, BirdProfile species, BirdSite[] sites, BirdSite site, int slot, IBirdWorld world,
-            Func<BirdPoint,double,BirdPoint> footing = null)
+            Func<BirdPoint,double,BirdPoint> footing = null,
+            double secondsPerDay = HiddenHarbours.Core.GameConfig.DefaultSecondsPerDay)
         {
+            DaySeconds = secondsPerDay; Hour = DaySeconds/24;
             _seed = seed; _slot = slot; _world = world; _footing = footing; _site = site; _territories = sites;
             _sp = species; _place = GullHash.Id(site.id); _species = GullHash.Id(species.species);
             _hen = Draw(slot, 0, 21) < species.share;
@@ -137,7 +139,7 @@ namespace HiddenHarbours.Art
 
         double Draw(int a, int b, int tag) => Unit(_seed, _place, _species, a, b, tag);
         double Pick(double[] bounds, int n, int tag) => Lerp(bounds[0], bounds[1], Draw(_slot, n, tag));
-        static double Clock(double t) => (t - Floor(t / DaySeconds) * DaySeconds) / Hour;
+        double Clock(double t) => (t - Floor(t / DaySeconds) * DaySeconds) / Hour;
         int BirdDay(double t) => _world.Day(t - 3 * Hour);
         bool Night(double t) => Clock(t) >= _sp.night[0] || Clock(t) < _sp.night[1];
         double Length(string name) => _sp.Clip(name).Length;
