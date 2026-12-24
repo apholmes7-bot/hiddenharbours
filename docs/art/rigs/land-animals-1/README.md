@@ -10,7 +10,8 @@ node docs/art/rigs/land-animals-1/checks/run.js --prove    # breaks each check o
 node docs/art/rigs/land-animals-1/bake.cjs                 # the sheets, contracts and props, from the rigs
 node docs/art/rigs/land-animals-1/tools/places.cjs --write # places/*.json from places/points.json
 node docs/art/rigs/land-animals-1/tools/vectors.cjs --write
-node docs/art/rigs/land-animals-1/checks/render.js audit outlines gate film raccoon beaver coyote family
+node docs/art/rigs/land-animals-1/checks/render.js audit outlines gate film raccoon beaver coyote silver family
+node docs/art/rigs/land-animals-1/checks/render.js mask away coming grass den lodge wake    # the second pass, old beside new
 ```
 
 Node 18 or later, no packages. The places need the three height pictures: `git lfs pull --include "<path>"`; the tool names the path.
@@ -28,7 +29,8 @@ After a change to a rig: vectors, bake, checks, in that order.
 | `habits.js`, `habits/*.json` | the engine, and every number of one species in one file |
 | `habits/vectors/` | 280 recorded schedule rows and 8 reaction runs per species, and hash rows |
 | `places/` | one file per den; `points.json` is the hand-set source of all of them |
-| `proofs/` | the review sheets |
+| `proofs/` | the review sheets; `a1` to `a7` lay old beside new, one for each point of the second pass |
+| `checks/before.json` | a few states as they were before the second pass, recorded once; the new checks are proved on them |
 
 ## The animals
 
@@ -95,11 +97,36 @@ it, the host should walk it to the cover `coverFor` gives, and only then stop dr
 One fox, the one in the fields of Nine Mile Creek, wears a silver coat (`coat` in its place file; `schedule` returns it). Same frames,
 same habits, same species. Its back is drawn lighter than life, so that it still shows on dark ground.
 
+## The second pass
+
+Seven things were made better before the animals go into the game. No id, state, cell, pivot, heading, frame count or frame time changed, nor any habit or place.
+
+1. **Raccoon.** Its head is drawn by hand for the eight ways it can face (`HEAD` in the rig) and set on the posed body at its own depth. A light
+   brow, a dark band over both eyes two pixels deep, a light muzzle. The tail is carried higher, so that its rings show in every frame.
+2. **Coyote from behind.** Hand-drawn head with two ears and a dark step at the neck, shoulders wider than the hips. North-east and north-west
+   only needed the new body; their heads were good and stay.
+3. **Fox coming and going.** Hand-drawn head for north and south, white chest, darker root to the brush. In the pounce the body is shorter, the
+   paws stand out to the sides and the brush swings, so it is no stick.
+4. **Found in the grass.** `EDGE` in each rig: the upper edge goes a step up, the foot a step down, inside the shape. The white hare got a grey-blue under side.
+5. **Fox den.** Grain and tufts of the ground, and four tones: `foxDen` is summer, `foxDen_spring`, `foxDen_autumn` and `foxDen_snow` the others.
+6. **Beaver lodge.** About 40 thicker sticks instead of 170, in wood and grey with a few peeled, mud between them, a foot in pieces with short ripples.
+7. **Beaver in the water.** Short bent pieces that slide back and are gone inside the cell; when it floats, four small bows, never a closed ring.
+
+**Where the list was a little off:** the standing red fox and the raccoon already had a light enough upper edge; the hare, the beaver, the coyote and the silver fox
+from behind did not. What hides a fox at the edge of a meadow is the grass standing before it, not its colours.
+
 ## What still reads wrong
 
 - Due south the hare's ears lie over its back: it reads by the black tips, less by its outline.
+- **In tall grass nothing helps.** Where middle or tall meadow grass stands before a hare, raccoon or beaver, only an ear is left. That is a matter of places.
+- The brown hare at dusk is still the hardest to find. That is what its coat is for; look for the ears.
+- In two or three frames of the pounce seen from behind, the fox's head is down behind its own body: rump, brush and paws only.
+- The coyote from behind is narrow, as it is in life. At 1x it reads by ears, neck and black tail tip, less by its outline.
+- Due south, running, the fox is still long for its width; the face carries it.
+- The spring den is a little fresher than today's grass, which has one green for spring and summer.
+- The mask is stronger than in life. At this size a softer one is lost again.
 - Due north the legs of raccoon and beaver are only a foot at each side.
 - A leg crossing at an odd angle is drawn in the nearest of eight headings, as for the hens, so the feet drift sideways a little.
 - The fox in mid-pounce hangs well above its pivot. Without the game's shadow on the ground it looks like flying.
 - The silver fox's back is light enough to show at night; by day its white brush tip stands out a little less for it.
-- The swimming beaver's wake is part of its frames: it ends with the cell.
+- The splash of the tail slap is still a crown of hard white points; it was not among the seven.
