@@ -1,0 +1,2262 @@
+fileFormatVersion: 2
+guid: ff103b383dee0ba438d65925763e0443
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3648002184703575038
+    second: trike_200_speed_needle_0
+  - first:
+      213: -2347890441555691152
+    second: trike_200_speed_needle_1
+  - first:
+      213: -2477661392457463512
+    second: trike_200_speed_needle_2
+  - first:
+      213: -8566244192546364071
+    second: trike_200_speed_needle_3
+  - first:
+      213: 9045826473742829356
+    second: trike_200_speed_needle_4
+  - first:
+      213: -3066934621817480961
+    second: trike_200_speed_needle_5
+  - first:
+      213: 1933846448589393987
+    second: trike_200_speed_needle_6
+  - first:
+      213: -7798511712540398865
+    second: trike_200_speed_needle_7
+  - first:
+      213: 5454225615072994285
+    second: trike_200_speed_needle_8
+  - first:
+      213: -2446546878798046254
+    second: trike_200_speed_needle_9
+  - first:
+      213: 8061795654894129219
+    second: trike_200_speed_needle_10
+  - first:
+      213: 5457376853378522172
+    second: trike_200_speed_needle_11
+  - first:
+      213: 6769384055987192749
+    second: trike_200_speed_needle_12
+  - first:
+      213: -6634545763663952322
+    second: trike_200_speed_needle_13
+  - first:
+      213: -1218951050351019326
+    second: trike_200_speed_needle_14
+  - first:
+      213: 8909555563669594886
+    second: trike_200_speed_needle_15
+  - first:
+      213: -2804825256551942877
+    second: trike_200_speed_needle_16
+  - first:
+      213: -7129481993303297504
+    second: trike_200_speed_needle_17
+  - first:
+      213: -4428652741975815509
+    second: trike_200_speed_needle_18
+  - first:
+      213: -2902174024093982588
+    second: trike_200_speed_needle_19
+  - first:
+      213: 895564359152475825
+    second: trike_200_speed_needle_20
+  - first:
+      213: -4129514665523052350
+    second: trike_200_speed_needle_21
+  - first:
+      213: -4689449384908127586
+    second: trike_200_speed_needle_22
+  - first:
+      213: 2949213417773405188
+    second: trike_200_speed_needle_23
+  - first:
+      213: 3790084448804526560
+    second: trike_200_speed_needle_24
+  - first:
+      213: 6696734611500980109
+    second: trike_200_speed_needle_25
+  - first:
+      213: -3063321864469530607
+    second: trike_200_speed_needle_26
+  - first:
+      213: -5748709313883694776
+    second: trike_200_speed_needle_27
+  - first:
+      213: 3520168135162254948
+    second: trike_200_speed_needle_28
+  - first:
+      213: 968974163869860122
+    second: trike_200_speed_needle_29
+  - first:
+      213: 2366338147823145573
+    second: trike_200_speed_needle_30
+  - first:
+      213: -2549564455012974105
+    second: trike_200_speed_needle_31
+  - first:
+      213: -2961627018839366299
+    second: trike_200_speed_needle_32
+  - first:
+      213: -9095482901280218892
+    second: trike_200_speed_needle_33
+  - first:
+      213: -5456278262276586199
+    second: trike_200_speed_needle_34
+  - first:
+      213: -5294224156734967341
+    second: trike_200_speed_needle_35
+  - first:
+      213: 5810279335929672947
+    second: trike_200_speed_needle_36
+  - first:
+      213: -3413664611631819270
+    second: trike_200_speed_needle_37
+  - first:
+      213: -6413759607327479391
+    second: trike_200_speed_needle_38
+  - first:
+      213: -5954179627998715125
+    second: trike_200_speed_needle_39
+  - first:
+      213: -4606289487166760085
+    second: trike_200_speed_needle_40
+  - first:
+      213: -237333952794641137
+    second: trike_200_speed_needle_41
+  - first:
+      213: 8202066568445138104
+    second: trike_200_speed_needle_42
+  - first:
+      213: -2215633169870574044
+    second: trike_200_speed_needle_43
+  - first:
+      213: -2505105248994833895
+    second: trike_200_speed_needle_44
+  - first:
+      213: 5408278915751505658
+    second: trike_200_speed_needle_45
+  - first:
+      213: 5060713447422757549
+    second: trike_200_speed_needle_46
+  - first:
+      213: 2184126682614538519
+    second: trike_200_speed_needle_47
+  - first:
+      213: 2049529697714347775
+    second: trike_200_speed_needle_48
+  - first:
+      213: 5727808598207548973
+    second: trike_200_speed_needle_49
+  - first:
+      213: -2970292741257105766
+    second: trike_200_speed_needle_50
+  - first:
+      213: 7932862876258794642
+    second: trike_200_speed_needle_51
+  - first:
+      213: -4889457461551013675
+    second: trike_200_speed_needle_52
+  - first:
+      213: 4687831965764306455
+    second: trike_200_speed_needle_53
+  - first:
+      213: -6334116093636630906
+    second: trike_200_speed_needle_54
+  - first:
+      213: 1845370102354522204
+    second: trike_200_speed_needle_55
+  - first:
+      213: -8943441966700736854
+    second: trike_200_speed_needle_56
+  - first:
+      213: -4364048806517234849
+    second: trike_200_speed_needle_57
+  - first:
+      213: -395874069672723832
+    second: trike_200_speed_needle_58
+  - first:
+      213: 6350086617369411327
+    second: trike_200_speed_needle_59
+  - first:
+      213: -795268215158753736
+    second: trike_200_speed_needle_60
+  - first:
+      213: -3576912053898799489
+    second: trike_200_speed_needle_61
+  - first:
+      213: 3984408074787374243
+    second: trike_200_speed_needle_62
+  - first:
+      213: 3978688494041382075
+    second: trike_200_speed_needle_63
+  - first:
+      213: 8004083899764654389
+    second: trike_200_speed_needle_64
+  - first:
+      213: -3932514648890696863
+    second: trike_200_speed_needle_65
+  - first:
+      213: -7086640484212706437
+    second: trike_200_speed_needle_66
+  - first:
+      213: 7750391863860682458
+    second: trike_200_speed_needle_67
+  - first:
+      213: 953880347928497813
+    second: trike_200_speed_needle_68
+  - first:
+      213: 1957981053242985449
+    second: trike_200_speed_needle_69
+  - first:
+      213: -8664193411804283228
+    second: trike_200_speed_needle_70
+  - first:
+      213: 178398400622320800
+    second: trike_200_speed_needle_71
+  - first:
+      213: -3684868716127711395
+    second: trike_200_speed_needle_72
+  - first:
+      213: 2813086087119917282
+    second: trike_200_speed_needle_73
+  - first:
+      213: -4141282845632507787
+    second: trike_200_speed_needle_74
+  - first:
+      213: 973015621523857800
+    second: trike_200_speed_needle_75
+  - first:
+      213: 8399025424976733742
+    second: trike_200_speed_needle_76
+  - first:
+      213: 8635727438863452493
+    second: trike_200_speed_needle_77
+  - first:
+      213: -1830050891404232645
+    second: trike_200_speed_needle_78
+  - first:
+      213: 6320234006816892320
+    second: trike_200_speed_needle_79
+  - first:
+      213: -8301218226322387682
+    second: trike_200_speed_needle_80
+  - first:
+      213: 6119398547987257187
+    second: trike_200_speed_needle_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: trike_200_speed_needle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 22
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20cf4e84751bf5dc0800000000000000
+      internalID: -3648002184703575038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 24
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079b983451e9a6fd0800000000000000
+      internalID: -2347890441555691152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_2
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 25
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8298fdc37149d9dd0800000000000000
+      internalID: -2477661392457463512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_3
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 26
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9556504fa469e1980800000000000000
+      internalID: -8566244192546364071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_4
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 28
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c270443404b398d70800000000000000
+      internalID: 9045826473742829356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 28
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8d835f53f0075d0800000000000000
+      internalID: -3066934621817480961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_6
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 28
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340525a591766da10800000000000000
+      internalID: 1933846448589393987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_7
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 28
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea6e4d6aee16c390800000000000000
+      internalID: -7798511712540398865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_8
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 28
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de323479c4d41bb40800000000000000
+      internalID: 5454225615072994285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_9
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 28
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbd6ea739e1c0ed0800000000000000
+      internalID: -2446546878798046254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_10
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 28
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34090c55f6041ef60800000000000000
+      internalID: 8061795654894129219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_11
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 27
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3cd01f655f7cbb40800000000000000
+      internalID: 5457376853378522172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_12
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 27
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da34f45eeeea1fd50800000000000000
+      internalID: 6769384055987192749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_13
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 27
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36ccbe77cb5de3a0800000000000000
+      internalID: -6634545763663952322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_14
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 27
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cafc3d5a7a651fe0800000000000000
+      internalID: -1218951050351019326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_15
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 27
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603a12f849915ab70800000000000000
+      internalID: 8909555563669594886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_16
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 27
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3257d2e2a424319d0800000000000000
+      internalID: -2804825256551942877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_17
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 27
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022fc9496edfe0d90800000000000000
+      internalID: -7129481993303297504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_18
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 27
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baac8f09bc34a82c0800000000000000
+      internalID: -4428652741975815509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_19
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 27
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4802389f91869b7d0800000000000000
+      internalID: -2902174024093982588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_20
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 27
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be98cc2a0fad6c00800000000000000
+      internalID: 895564359152475825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_21
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 27
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c08bb27a4401b6c0800000000000000
+      internalID: -4129514665523052350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_22
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 27
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92806451aabbeeb0800000000000000
+      internalID: -4689449384908127586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_23
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 27
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40413355af5bde820800000000000000
+      internalID: 2949213417773405188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_24
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 27
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9d9b7b9b5199430800000000000000
+      internalID: 3790084448804526560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_25
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 27
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d875499f5a49fec50800000000000000
+      internalID: 6696734611500980109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_26
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 27
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1183b939ef4ec75d0800000000000000
+      internalID: -3063321864469530607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_27
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 27
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8499bf4465b7830b0800000000000000
+      internalID: -5748709313883694776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_28
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 27
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466defda4462ad030800000000000000
+      internalID: 3520168135162254948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_29
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 27
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a118ef14edc727d00800000000000000
+      internalID: 968974163869860122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_30
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 28
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562547f020ce6d020800000000000000
+      internalID: 2366338147823145573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_31
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 28
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e14df6e2a02e9cd0800000000000000
+      internalID: -2549564455012974105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_32
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 28
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56561e0faef26e6d0800000000000000
+      internalID: -2961627018839366299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_33
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 28
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0ad80cd7a56c180800000000000000
+      internalID: -9095482901280218892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_34
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 28
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925815d34d76744b0800000000000000
+      internalID: -5456278262276586199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_35
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 28
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d13580fd232786b0800000000000000
+      internalID: -5294224156734967341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_36
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 28
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f471e7954242a050800000000000000
+      internalID: 5810279335929672947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_37
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 26
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af51d514f1a30a0d0800000000000000
+      internalID: -3413664611631819270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_38
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 25
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a92f726e9fbdf6a0800000000000000
+      internalID: -6413759607327479391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_39
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 24
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03e448cc218e5da0800000000000000
+      internalID: -5954179627998715125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_40
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 22
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b1fc8dd1c2310c0800000000000000
+      internalID: -4606289487166760085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d39820702d4bcf0800000000000000
+      internalID: -237333952794641137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_42
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4974c661893d170800000000000000
+      internalID: 8202066568445138104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_43
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 2
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42eaa45fe5d7041e0800000000000000
+      internalID: -2215633169870574044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_44
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 3
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a42b47c041c3dd0800000000000000
+      internalID: -2505105248994833895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_45
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 5
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe6a9305011e0b40800000000000000
+      internalID: 5408278915751505658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_46
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 5
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa0daf41144b3640800000000000000
+      internalID: 5060713447422757549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_47
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 5
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71121b555a39f4e10800000000000000
+      internalID: 2184126682614538519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_48
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 5
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe90e4b664617c10800000000000000
+      internalID: 2049529697714347775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_49
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 5
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ec695a2934d7f40800000000000000
+      internalID: 5727808598207548973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_50
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 5
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ee2763d7667c6d0800000000000000
+      internalID: -2970292741257105766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_51
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cf94f71c0371e60800000000000000
+      internalID: 7932862876258794642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_52
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 4
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d06edb1858252cb0800000000000000
+      internalID: -4889457461551013675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_53
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 4
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7164a1ee5568e0140800000000000000
+      internalID: 4687831965764306455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_54
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 4
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68624b0f8f2b818a0800000000000000
+      internalID: -6334116093636630906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_55
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 4
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50b7f5b4521c9910800000000000000
+      internalID: 1845370102354522204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_56
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 4
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae4b796ae282e380800000000000000
+      internalID: -8943441966700736854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_57
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 4
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53a2117bb8cf63c0800000000000000
+      internalID: -4364048806517234849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_58
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 4
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a7e5d81a2918af0800000000000000
+      internalID: -395874069672723832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_59
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 4
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffef341622a002850800000000000000
+      internalID: 6350086617369411327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_60
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 4
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836bd4695c3a6f4f0800000000000000
+      internalID: -795268215158753736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_61
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 4
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f769c8230714c5ec0800000000000000
+      internalID: -3576912053898799489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_62
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 4
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a446e1a8067b4730800000000000000
+      internalID: 3984408074787374243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_63
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 4
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc3547fa14273730800000000000000
+      internalID: 3978688494041382075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_64
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 4
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53145ed36e7341f60800000000000000
+      internalID: 8004083899764654389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_65
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 4
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b99de13c6ec69c0800000000000000
+      internalID: -3932514648890696863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_66
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 4
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b737997b60237ad90800000000000000
+      internalID: -7086640484212706437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_67
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 4
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade5e7b365cee8b60800000000000000
+      internalID: 7750391863860682458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_68
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 4
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e01806f1ddc3d00800000000000000
+      internalID: 953880347928497813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_69
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 4
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb4e73e4652c2b10800000000000000
+      internalID: 1957981053242985449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_70
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 4
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ae30203ff992c780800000000000000
+      internalID: -8664193411804283228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_71
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 5
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac5791766cc97200800000000000000
+      internalID: 178398400622320800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_72
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 5
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f024b0d67bcdcc0800000000000000
+      internalID: -3684868716127711395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_73
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 5
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0506154e61a0720800000000000000
+      internalID: 2813086087119917282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_74
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 5
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570d7af71353786c0800000000000000
+      internalID: -4141282845632507787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_75
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 5
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881e5d17d88d08d00800000000000000
+      internalID: 973015621523857800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_76
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 5
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e266633cf155f8470800000000000000
+      internalID: 8399025424976733742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_77
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 5
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49cc820a5448d770800000000000000
+      internalID: 8635727438863452493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_78
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 3
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38b6f8096a5a96e0800000000000000
+      internalID: -1830050891404232645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_79
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 2
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a52aa9d75bf5b750800000000000000
+      internalID: 6320234006816892320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_80
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d4e0141062ccc80800000000000000
+      internalID: -8301218226322387682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trike_200_speed_needle_81
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 0
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36752d3be887ce450800000000000000
+      internalID: 6119398547987257187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      trike_200_speed_needle_0: -3648002184703575038
+      trike_200_speed_needle_1: -2347890441555691152
+      trike_200_speed_needle_10: 8061795654894129219
+      trike_200_speed_needle_11: 5457376853378522172
+      trike_200_speed_needle_12: 6769384055987192749
+      trike_200_speed_needle_13: -6634545763663952322
+      trike_200_speed_needle_14: -1218951050351019326
+      trike_200_speed_needle_15: 8909555563669594886
+      trike_200_speed_needle_16: -2804825256551942877
+      trike_200_speed_needle_17: -7129481993303297504
+      trike_200_speed_needle_18: -4428652741975815509
+      trike_200_speed_needle_19: -2902174024093982588
+      trike_200_speed_needle_2: -2477661392457463512
+      trike_200_speed_needle_20: 895564359152475825
+      trike_200_speed_needle_21: -4129514665523052350
+      trike_200_speed_needle_22: -4689449384908127586
+      trike_200_speed_needle_23: 2949213417773405188
+      trike_200_speed_needle_24: 3790084448804526560
+      trike_200_speed_needle_25: 6696734611500980109
+      trike_200_speed_needle_26: -3063321864469530607
+      trike_200_speed_needle_27: -5748709313883694776
+      trike_200_speed_needle_28: 3520168135162254948
+      trike_200_speed_needle_29: 968974163869860122
+      trike_200_speed_needle_3: -8566244192546364071
+      trike_200_speed_needle_30: 2366338147823145573
+      trike_200_speed_needle_31: -2549564455012974105
+      trike_200_speed_needle_32: -2961627018839366299
+      trike_200_speed_needle_33: -9095482901280218892
+      trike_200_speed_needle_34: -5456278262276586199
+      trike_200_speed_needle_35: -5294224156734967341
+      trike_200_speed_needle_36: 5810279335929672947
+      trike_200_speed_needle_37: -3413664611631819270
+      trike_200_speed_needle_38: -6413759607327479391
+      trike_200_speed_needle_39: -5954179627998715125
+      trike_200_speed_needle_4: 9045826473742829356
+      trike_200_speed_needle_40: -4606289487166760085
+      trike_200_speed_needle_41: -237333952794641137
+      trike_200_speed_needle_42: 8202066568445138104
+      trike_200_speed_needle_43: -2215633169870574044
+      trike_200_speed_needle_44: -2505105248994833895
+      trike_200_speed_needle_45: 5408278915751505658
+      trike_200_speed_needle_46: 5060713447422757549
+      trike_200_speed_needle_47: 2184126682614538519
+      trike_200_speed_needle_48: 2049529697714347775
+      trike_200_speed_needle_49: 5727808598207548973
+      trike_200_speed_needle_5: -3066934621817480961
+      trike_200_speed_needle_50: -2970292741257105766
+      trike_200_speed_needle_51: 7932862876258794642
+      trike_200_speed_needle_52: -4889457461551013675
+      trike_200_speed_needle_53: 4687831965764306455
+      trike_200_speed_needle_54: -6334116093636630906
+      trike_200_speed_needle_55: 1845370102354522204
+      trike_200_speed_needle_56: -8943441966700736854
+      trike_200_speed_needle_57: -4364048806517234849
+      trike_200_speed_needle_58: -395874069672723832
+      trike_200_speed_needle_59: 6350086617369411327
+      trike_200_speed_needle_6: 1933846448589393987
+      trike_200_speed_needle_60: -795268215158753736
+      trike_200_speed_needle_61: -3576912053898799489
+      trike_200_speed_needle_62: 3984408074787374243
+      trike_200_speed_needle_63: 3978688494041382075
+      trike_200_speed_needle_64: 8004083899764654389
+      trike_200_speed_needle_65: -3932514648890696863
+      trike_200_speed_needle_66: -7086640484212706437
+      trike_200_speed_needle_67: 7750391863860682458
+      trike_200_speed_needle_68: 953880347928497813
+      trike_200_speed_needle_69: 1957981053242985449
+      trike_200_speed_needle_7: -7798511712540398865
+      trike_200_speed_needle_70: -8664193411804283228
+      trike_200_speed_needle_71: 178398400622320800
+      trike_200_speed_needle_72: -3684868716127711395
+      trike_200_speed_needle_73: 2813086087119917282
+      trike_200_speed_needle_74: -4141282845632507787
+      trike_200_speed_needle_75: 973015621523857800
+      trike_200_speed_needle_76: 8399025424976733742
+      trike_200_speed_needle_77: 8635727438863452493
+      trike_200_speed_needle_78: -1830050891404232645
+      trike_200_speed_needle_79: 6320234006816892320
+      trike_200_speed_needle_8: 5454225615072994285
+      trike_200_speed_needle_80: -8301218226322387682
+      trike_200_speed_needle_81: 6119398547987257187
+      trike_200_speed_needle_9: -2446546878798046254
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

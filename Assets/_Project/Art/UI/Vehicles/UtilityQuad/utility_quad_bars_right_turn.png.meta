@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: c7aa030dfe70f844b8c68a6ef0755d77
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7042098682533352179
+    second: utility_quad_bars_right_turn_0
+  - first:
+      213: -4832987899700075625
+    second: utility_quad_bars_right_turn_1
+  - first:
+      213: -2134841778879428202
+    second: utility_quad_bars_right_turn_2
+  - first:
+      213: -1441795733835565481
+    second: utility_quad_bars_right_turn_3
+  - first:
+      213: 5428579654435206585
+    second: utility_quad_bars_right_turn_4
+  - first:
+      213: 1261583040329632107
+    second: utility_quad_bars_right_turn_5
+  - first:
+      213: -7737782611221856287
+    second: utility_quad_bars_right_turn_6
+  - first:
+      213: -4558004561403075850
+    second: utility_quad_bars_right_turn_7
+  - first:
+      213: -1671294940276791714
+    second: utility_quad_bars_right_turn_8
+  - first:
+      213: -8346727556998228380
+    second: utility_quad_bars_right_turn_9
+  - first:
+      213: -208664048628018578
+    second: utility_quad_bars_right_turn_10
+  - first:
+      213: 824867817494444746
+    second: utility_quad_bars_right_turn_11
+  - first:
+      213: -1967804485318074507
+    second: utility_quad_bars_right_turn_12
+  - first:
+      213: 5743140175759660878
+    second: utility_quad_bars_right_turn_13
+  - first:
+      213: -8994125716145454720
+    second: utility_quad_bars_right_turn_14
+  - first:
+      213: 1928412671354123587
+    second: utility_quad_bars_right_turn_15
+  - first:
+      213: 1091810388956263206
+    second: utility_quad_bars_right_turn_16
+  - first:
+      213: -6409246316096374729
+    second: utility_quad_bars_right_turn_17
+  - first:
+      213: -979492618659739853
+    second: utility_quad_bars_right_turn_18
+  - first:
+      213: -5434565870017773575
+    second: utility_quad_bars_right_turn_19
+  - first:
+      213: 2300983787688197397
+    second: utility_quad_bars_right_turn_20
+  - first:
+      213: -6521775551140182330
+    second: utility_quad_bars_right_turn_21
+  - first:
+      213: 8792833983687956861
+    second: utility_quad_bars_right_turn_22
+  - first:
+      213: -1496615388879765608
+    second: utility_quad_bars_right_turn_23
+  - first:
+      213: -9038266167283266907
+    second: utility_quad_bars_right_turn_24
+  - first:
+      213: 3133490615776345786
+    second: utility_quad_bars_right_turn_25
+  - first:
+      213: 9222090059348547746
+    second: utility_quad_bars_right_turn_26
+  - first:
+      213: 879308999514116760
+    second: utility_quad_bars_right_turn_27
+  - first:
+      213: -7822625697111539540
+    second: utility_quad_bars_right_turn_28
+  - first:
+      213: 7839769011524062160
+    second: utility_quad_bars_right_turn_29
+  - first:
+      213: 6635299731949425687
+    second: utility_quad_bars_right_turn_30
+  - first:
+      213: 7260160773273934487
+    second: utility_quad_bars_right_turn_31
+  - first:
+      213: 1651051980231350101
+    second: utility_quad_bars_right_turn_32
+  - first:
+      213: -8629878874175473961
+    second: utility_quad_bars_right_turn_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 443
+        width: 289
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f295ade07f8ab160800000000000000
+      internalID: 7042098682533352179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_1
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 443
+        width: 291
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793ad9a8c17cdecb0800000000000000
+      internalID: -4832987899700075625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_2
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 443
+        width: 292
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6998a3686b48f52e0800000000000000
+      internalID: -2134841778879428202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_3
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 443
+        width: 293
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756be064b66bdfbe0800000000000000
+      internalID: -1441795733835565481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_4
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 443
+        width: 293
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5f5811f60365b40800000000000000
+      internalID: 5428579654435206585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_5
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 443
+        width: 293
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69418d471b028110800000000000000
+      internalID: 1261583040329632107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_6
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 443
+        width: 292
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef3dec26bfdd9490800000000000000
+      internalID: -7737782611221856287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 358
+        width: 291
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2a5f03007beb0c0800000000000000
+      internalID: -4558004561403075850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_8
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 357
+        width: 291
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56e4e15b1e5ec8e0800000000000000
+      internalID: -1671294940276791714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_9
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 357
+        width: 290
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466182082877a2c80800000000000000
+      internalID: -8346727556998228380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_10
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 357
+        width: 288
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62d120472daa1df0800000000000000
+      internalID: -208664048628018578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_11
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 355
+        width: 286
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca7860e8e4827b00800000000000000
+      internalID: 824867817494444746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_12
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 351
+        width: 284
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f12391f34f0b4e0800000000000000
+      internalID: -1967804485318074507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_13
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 348
+        width: 282
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47dd67bf8bb3bf40800000000000000
+      internalID: 5743140175759660878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 278
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081c1f760527e2380800000000000000
+      internalID: -8994125716145454720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_15
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 257
+        width: 276
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345bc608b1913ca10800000000000000
+      internalID: 1928412671354123587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_16
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 254
+        width: 273
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623b1db93c3e62f00800000000000000
+      internalID: 1091810388956263206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 289
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7383813ee68cd07a0800000000000000
+      internalID: -6409246316096374729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_18
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 188
+        width: 291
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3374ba427a42862f0800000000000000
+      internalID: -979492618659739853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_19
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 188
+        width: 292
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fff021822b8494b0800000000000000
+      internalID: -5434565870017773575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_20
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 188
+        width: 293
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d7613509cbeef10800000000000000
+      internalID: 2300983787688197397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_21
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 188
+        width: 293
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c64679a0bffd75a0800000000000000
+      internalID: -6521775551140182330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_22
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 188
+        width: 293
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7914b6fbeb660a70800000000000000
+      internalID: 8792833983687956861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_23
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 188
+        width: 292
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f3074bb34fa3be0800000000000000
+      internalID: -1496615388879765608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 103
+        width: 291
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa46a1cec0a19280800000000000000
+      internalID: -9038266167283266907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_25
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 102
+        width: 291
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe7e54fc156c7b20800000000000000
+      internalID: 3133490615776345786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_26
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 102
+        width: 290
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8912a5c027bff70800000000000000
+      internalID: 9222090059348547746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_27
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 102
+        width: 288
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892d7d350eee33c00800000000000000
+      internalID: 879308999514116760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_28
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 100
+        width: 286
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca003d0ef53707390800000000000000
+      internalID: -7822625697111539540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_29
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 96
+        width: 284
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dbc10d01647ccc60800000000000000
+      internalID: 7839769011524062160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_30
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 93
+        width: 282
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714171d63f1551c50800000000000000
+      internalID: 6635299731949425687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5
+        width: 278
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ad73fd1c541c460800000000000000
+      internalID: 7260160773273934487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_32
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 2
+        width: 276
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55715634707b9e610800000000000000
+      internalID: 1651051980231350101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: utility_quad_bars_right_turn_33
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 0
+        width: 273
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d67f1213e28c3880800000000000000
+      internalID: -8629878874175473961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      utility_quad_bars_right_turn_0: 7042098682533352179
+      utility_quad_bars_right_turn_1: -4832987899700075625
+      utility_quad_bars_right_turn_10: -208664048628018578
+      utility_quad_bars_right_turn_11: 824867817494444746
+      utility_quad_bars_right_turn_12: -1967804485318074507
+      utility_quad_bars_right_turn_13: 5743140175759660878
+      utility_quad_bars_right_turn_14: -8994125716145454720
+      utility_quad_bars_right_turn_15: 1928412671354123587
+      utility_quad_bars_right_turn_16: 1091810388956263206
+      utility_quad_bars_right_turn_17: -6409246316096374729
+      utility_quad_bars_right_turn_18: -979492618659739853
+      utility_quad_bars_right_turn_19: -5434565870017773575
+      utility_quad_bars_right_turn_2: -2134841778879428202
+      utility_quad_bars_right_turn_20: 2300983787688197397
+      utility_quad_bars_right_turn_21: -6521775551140182330
+      utility_quad_bars_right_turn_22: 8792833983687956861
+      utility_quad_bars_right_turn_23: -1496615388879765608
+      utility_quad_bars_right_turn_24: -9038266167283266907
+      utility_quad_bars_right_turn_25: 3133490615776345786
+      utility_quad_bars_right_turn_26: 9222090059348547746
+      utility_quad_bars_right_turn_27: 879308999514116760
+      utility_quad_bars_right_turn_28: -7822625697111539540
+      utility_quad_bars_right_turn_29: 7839769011524062160
+      utility_quad_bars_right_turn_3: -1441795733835565481
+      utility_quad_bars_right_turn_30: 6635299731949425687
+      utility_quad_bars_right_turn_31: 7260160773273934487
+      utility_quad_bars_right_turn_32: 1651051980231350101
+      utility_quad_bars_right_turn_33: -8629878874175473961
+      utility_quad_bars_right_turn_4: 5428579654435206585
+      utility_quad_bars_right_turn_5: 1261583040329632107
+      utility_quad_bars_right_turn_6: -7737782611221856287
+      utility_quad_bars_right_turn_7: -4558004561403075850
+      utility_quad_bars_right_turn_8: -1671294940276791714
+      utility_quad_bars_right_turn_9: -8346727556998228380
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

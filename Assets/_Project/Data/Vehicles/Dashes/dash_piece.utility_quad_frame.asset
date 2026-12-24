@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8456d75e87964783b422a3fbbf45322b, type: 3}
+  m_Name: dash_piece.utility_quad_frame
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.DashPieceDef
+  Id: dash_piece.utility_quad_frame
+  Size: {x: 288, y: 144}
+  Body: {fileID: 2800000, guid: aa559bc8fae25bd4a8f7b4e360959fbf, type: 3}
+  Parts: []

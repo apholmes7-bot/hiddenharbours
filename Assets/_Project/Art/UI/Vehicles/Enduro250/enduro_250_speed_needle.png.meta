@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: cd1c34f1620d6a242810f38f8f90a551
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1857274747779985313
+    second: enduro_250_speed_needle_0
+  - first:
+      213: 4881826349224308302
+    second: enduro_250_speed_needle_1
+  - first:
+      213: -139864735221227503
+    second: enduro_250_speed_needle_2
+  - first:
+      213: -6962228902402386101
+    second: enduro_250_speed_needle_3
+  - first:
+      213: -6937873577439290205
+    second: enduro_250_speed_needle_4
+  - first:
+      213: 4839015185261641848
+    second: enduro_250_speed_needle_5
+  - first:
+      213: -8700759810201430846
+    second: enduro_250_speed_needle_6
+  - first:
+      213: -1650836778231065820
+    second: enduro_250_speed_needle_7
+  - first:
+      213: 1095031147197408323
+    second: enduro_250_speed_needle_8
+  - first:
+      213: 7920036327477506960
+    second: enduro_250_speed_needle_9
+  - first:
+      213: 6436277685766005538
+    second: enduro_250_speed_needle_10
+  - first:
+      213: -7799998853317488867
+    second: enduro_250_speed_needle_11
+  - first:
+      213: -6155800856043213295
+    second: enduro_250_speed_needle_12
+  - first:
+      213: 6957110025705707037
+    second: enduro_250_speed_needle_13
+  - first:
+      213: -4965560713535711843
+    second: enduro_250_speed_needle_14
+  - first:
+      213: 4959570012002405910
+    second: enduro_250_speed_needle_15
+  - first:
+      213: -9026188622349687205
+    second: enduro_250_speed_needle_16
+  - first:
+      213: 2531429068401835587
+    second: enduro_250_speed_needle_17
+  - first:
+      213: -9197821555723679942
+    second: enduro_250_speed_needle_18
+  - first:
+      213: 7178338436263468491
+    second: enduro_250_speed_needle_19
+  - first:
+      213: 9109728987831490158
+    second: enduro_250_speed_needle_20
+  - first:
+      213: -7324878524275495598
+    second: enduro_250_speed_needle_21
+  - first:
+      213: 5326378263647266673
+    second: enduro_250_speed_needle_22
+  - first:
+      213: -3886262012751910474
+    second: enduro_250_speed_needle_23
+  - first:
+      213: -2818714079446892588
+    second: enduro_250_speed_needle_24
+  - first:
+      213: 6546917208523490431
+    second: enduro_250_speed_needle_25
+  - first:
+      213: -868425585927685623
+    second: enduro_250_speed_needle_26
+  - first:
+      213: -8038467287290728323
+    second: enduro_250_speed_needle_27
+  - first:
+      213: -7591054113798912259
+    second: enduro_250_speed_needle_28
+  - first:
+      213: -5213477037332130988
+    second: enduro_250_speed_needle_29
+  - first:
+      213: 2053128871492260423
+    second: enduro_250_speed_needle_30
+  - first:
+      213: -5911207793871725672
+    second: enduro_250_speed_needle_31
+  - first:
+      213: 7376476674111217000
+    second: enduro_250_speed_needle_32
+  - first:
+      213: 748945502903558864
+    second: enduro_250_speed_needle_33
+  - first:
+      213: -5387754396267867100
+    second: enduro_250_speed_needle_34
+  - first:
+      213: -6011172411090971929
+    second: enduro_250_speed_needle_35
+  - first:
+      213: 3638068082165181095
+    second: enduro_250_speed_needle_36
+  - first:
+      213: 105276408519442053
+    second: enduro_250_speed_needle_37
+  - first:
+      213: 9052683003945902084
+    second: enduro_250_speed_needle_38
+  - first:
+      213: -1623321288358124115
+    second: enduro_250_speed_needle_39
+  - first:
+      213: -2668228366255114625
+    second: enduro_250_speed_needle_40
+  - first:
+      213: 6176392433555826551
+    second: enduro_250_speed_needle_41
+  - first:
+      213: 2549749693267179773
+    second: enduro_250_speed_needle_42
+  - first:
+      213: 5402278658383178038
+    second: enduro_250_speed_needle_43
+  - first:
+      213: -8283259236856652777
+    second: enduro_250_speed_needle_44
+  - first:
+      213: 4623992512411967998
+    second: enduro_250_speed_needle_45
+  - first:
+      213: 1698628724628028958
+    second: enduro_250_speed_needle_46
+  - first:
+      213: 636650535947846520
+    second: enduro_250_speed_needle_47
+  - first:
+      213: 5741179563035262195
+    second: enduro_250_speed_needle_48
+  - first:
+      213: -6353285596072994708
+    second: enduro_250_speed_needle_49
+  - first:
+      213: -230268786619851414
+    second: enduro_250_speed_needle_50
+  - first:
+      213: -306810758721561732
+    second: enduro_250_speed_needle_51
+  - first:
+      213: -3820027352641564673
+    second: enduro_250_speed_needle_52
+  - first:
+      213: -5440382611982750168
+    second: enduro_250_speed_needle_53
+  - first:
+      213: -1283391810931854513
+    second: enduro_250_speed_needle_54
+  - first:
+      213: 6672420612857294547
+    second: enduro_250_speed_needle_55
+  - first:
+      213: 1980890032364378164
+    second: enduro_250_speed_needle_56
+  - first:
+      213: -2685515640736866851
+    second: enduro_250_speed_needle_57
+  - first:
+      213: 1626708435909905003
+    second: enduro_250_speed_needle_58
+  - first:
+      213: -8587591946338932261
+    second: enduro_250_speed_needle_59
+  - first:
+      213: -223882217381318200
+    second: enduro_250_speed_needle_60
+  - first:
+      213: -8399354845777121386
+    second: enduro_250_speed_needle_61
+  - first:
+      213: -435913811361982615
+    second: enduro_250_speed_needle_62
+  - first:
+      213: -4201917196870533973
+    second: enduro_250_speed_needle_63
+  - first:
+      213: 7575533996635979477
+    second: enduro_250_speed_needle_64
+  - first:
+      213: -4276799904779485640
+    second: enduro_250_speed_needle_65
+  - first:
+      213: 5074680372313803182
+    second: enduro_250_speed_needle_66
+  - first:
+      213: 5792814839083913780
+    second: enduro_250_speed_needle_67
+  - first:
+      213: -564541023873662096
+    second: enduro_250_speed_needle_68
+  - first:
+      213: 2956343247163134659
+    second: enduro_250_speed_needle_69
+  - first:
+      213: 8014741489418266110
+    second: enduro_250_speed_needle_70
+  - first:
+      213: 1715374652565560133
+    second: enduro_250_speed_needle_71
+  - first:
+      213: 2673430759454664122
+    second: enduro_250_speed_needle_72
+  - first:
+      213: -1377355358430348400
+    second: enduro_250_speed_needle_73
+  - first:
+      213: -3418698151883796794
+    second: enduro_250_speed_needle_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1afaab7fa8d56c910800000000000000
+      internalID: 1857274747779985313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_1
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 25
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e28a8133bbfb340800000000000000
+      internalID: 4881826349224308302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_2
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 25
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110e88ca3c91f0ef0800000000000000
+      internalID: -139864735221227503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_3
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 25
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47195363b1316f90800000000000000
+      internalID: -6962228902402386101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_4
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 25
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac99206db8b7bf90800000000000000
+      internalID: -6937873577439290205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_5
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 25
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870cd3c3ca2a72340800000000000000
+      internalID: 4839015185261641848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_6
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 25
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4d2fc1d01b04780800000000000000
+      internalID: -8700759810201430846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_7
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 25
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423136b52bc0719e0800000000000000
+      internalID: -1650836778231065820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_8
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 25
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 344a0b2d605523f00800000000000000
+      internalID: 1095031147197408323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_9
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 25
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0937c73e31f99ed60800000000000000
+      internalID: 7920036327477506960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_10
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 25
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2232bdf4470425950800000000000000
+      internalID: 6436277685766005538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_11
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 0
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f8e8b7e56d0c390800000000000000
+      internalID: -7799998853317488867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_12
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 25
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11eaf7b7cb3329aa0800000000000000
+      internalID: -6155800856043213295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_13
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 0
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d165f7145be9c8060800000000000000
+      internalID: 6957110025705707037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_14
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 25
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d959117f6d8c61bb0800000000000000
+      internalID: -4965560713535711843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_15
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 0
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e451426aee3d440800000000000000
+      internalID: 4959570012002405910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_16
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 25
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b56ac2155498cb280800000000000000
+      internalID: -9026188622349687205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_17
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 0
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e703c5351712320800000000000000
+      internalID: 2531429068401835587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_18
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 25
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37c8a7f606ca5080800000000000000
+      internalID: -9197821555723679942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_19
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 0
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd540b76c49e9360800000000000000
+      internalID: 7178338436263468491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_20
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 25
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6656cfbf324c6e70800000000000000
+      internalID: 9109728987831490158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_21
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 0
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25deba18acdc85a90800000000000000
+      internalID: -7324878524275495598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_22
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 25
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 177ae087fc81be940800000000000000
+      internalID: 5326378263647266673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_23
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 0
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9e3d92a49311ac0800000000000000
+      internalID: -3886262012751910474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_24
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 0
+        width: 9
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dffc2b9a7ae1e8d0800000000000000
+      internalID: -2818714079446892588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_25
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 0
+        width: 8
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f744feb93825bda50800000000000000
+      internalID: 6546917208523490431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_26
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 0
+        width: 7
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a7becd78bb2f3f0800000000000000
+      internalID: -868425585927685623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_27
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 0
+        width: 7
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7030728790a17090800000000000000
+      internalID: -8038467287290728323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_28
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 0
+        width: 7
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df68f3ca08827a690800000000000000
+      internalID: -7591054113798912259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_29
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 0
+        width: 8
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4539929b14206a7b0800000000000000
+      internalID: -5213477037332130988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_30
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 0
+        width: 9
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7421567a4dd2e7c10800000000000000
+      internalID: 2053128871492260423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_31
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 25
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b51c494db27fda0800000000000000
+      internalID: -5911207793871725672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_32
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d9a5ee3728e5660800000000000000
+      internalID: 7376476674111217000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_33
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 25
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d261b087f9c46a00800000000000000
+      internalID: 748945502903558864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_34
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 0
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42497611ce9da35b0800000000000000
+      internalID: -5387754396267867100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_35
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 25
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e25b496a86049ca0800000000000000
+      internalID: -6011172411090971929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_36
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 0
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa642a35a30d7230800000000000000
+      internalID: 3638068082165181095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_37
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 25
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58eb705f554067100800000000000000
+      internalID: 105276408519442053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_38
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 0
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400696a9a3791ad70800000000000000
+      internalID: 9052683003945902084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_39
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 25
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5a51393edc879e0800000000000000
+      internalID: -1623321288358124115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_40
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 0
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f763eb1107c88fad0800000000000000
+      internalID: -2668228366255114625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_41
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 25
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7776183c134f6b550800000000000000
+      internalID: 6176392433555826551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_42
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 0
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8f95d36d7826320800000000000000
+      internalID: 2549749693267179773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_43
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 25
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6396a9a31dfb8fa40800000000000000
+      internalID: 5402278658383178038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_44
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 0
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c9fa45c93fb0d80800000000000000
+      internalID: -8283259236856652777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_45
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 25
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1a16ae0b8bb2040800000000000000
+      internalID: 4623992512411967998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_46
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 25
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e7ab843ddb29710800000000000000
+      internalID: 1698628724628028958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_47
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 25
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873cb311a46d5d800800000000000000
+      internalID: 636650535947846520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_48
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 25
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcf27ef464ccaf40800000000000000
+      internalID: 5741179563035262195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_49
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 25
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c689679596894d7a0800000000000000
+      internalID: -6353285596072994708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_50
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 25
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6dd9a232cbedccf0800000000000000
+      internalID: -230268786619851414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_51
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 25
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b12219d3dfdbbf0800000000000000
+      internalID: -306810758721561732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_52
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 25
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff0685bc598cfac0800000000000000
+      internalID: -3820027352641564673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_53
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 25
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e6e8ab6d0ef74b0800000000000000
+      internalID: -5440382611982750168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_54
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 25
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43f2c992f9703ee0800000000000000
+      internalID: -1283391810931854513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de6a550233399c50800000000000000
+      internalID: 6672420612857294547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_56
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 0
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438d03e3df88d7b10800000000000000
+      internalID: 1980890032364378164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_57
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd9f13d0c12bbad0800000000000000
+      internalID: -2685515640736866851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_58
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 0
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a8a8b24ba339610800000000000000
+      internalID: 1626708435909905003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_59
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 0
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd96672bf9eb2d880800000000000000
+      internalID: -8587591946338932261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_60
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 0
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1b5793f4c94ecf0800000000000000
+      internalID: -223882217381318200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_61
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 0
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69faffaf44f7f6b80800000000000000
+      internalID: -8399354845777121386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_62
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 0
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9671519b2b253f9f0800000000000000
+      internalID: -435913811361982615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_63
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 0
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac3de8729acfa5c0800000000000000
+      internalID: -4201917196870533973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_64
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 0
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5def1657804b12960800000000000000
+      internalID: 7575533996635979477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_65
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 0
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83eb1346521c5a4c0800000000000000
+      internalID: -4276799904779485640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_66
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 0
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9496c69e2ec6640800000000000000
+      internalID: 5074680372313803182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_67
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 0
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432553d8766346050800000000000000
+      internalID: 5792814839083913780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_68
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 0
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07300ea0ee85a28f0800000000000000
+      internalID: -564541023873662096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_69
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 0
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c29849158a070920800000000000000
+      internalID: 2956343247163134659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_70
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 0
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef56c53bbe41a3f60800000000000000
+      internalID: 8014741489418266110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_71
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 0
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b11e6782c3ec710800000000000000
+      internalID: 1715374652565560133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_72
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 0
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5e5ec7c1fe91520800000000000000
+      internalID: 2673430759454664122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_73
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 0
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b374b5996a2ece0800000000000000
+      internalID: -1377355358430348400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enduro_250_speed_needle_74
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 0
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce8ea6d4285e80d0800000000000000
+      internalID: -3418698151883796794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      enduro_250_speed_needle_0: 1857274747779985313
+      enduro_250_speed_needle_1: 4881826349224308302
+      enduro_250_speed_needle_10: 6436277685766005538
+      enduro_250_speed_needle_11: -7799998853317488867
+      enduro_250_speed_needle_12: -6155800856043213295
+      enduro_250_speed_needle_13: 6957110025705707037
+      enduro_250_speed_needle_14: -4965560713535711843
+      enduro_250_speed_needle_15: 4959570012002405910
+      enduro_250_speed_needle_16: -9026188622349687205
+      enduro_250_speed_needle_17: 2531429068401835587
+      enduro_250_speed_needle_18: -9197821555723679942
+      enduro_250_speed_needle_19: 7178338436263468491
+      enduro_250_speed_needle_2: -139864735221227503
+      enduro_250_speed_needle_20: 9109728987831490158
+      enduro_250_speed_needle_21: -7324878524275495598
+      enduro_250_speed_needle_22: 5326378263647266673
+      enduro_250_speed_needle_23: -3886262012751910474
+      enduro_250_speed_needle_24: -2818714079446892588
+      enduro_250_speed_needle_25: 6546917208523490431
+      enduro_250_speed_needle_26: -868425585927685623
+      enduro_250_speed_needle_27: -8038467287290728323
+      enduro_250_speed_needle_28: -7591054113798912259
+      enduro_250_speed_needle_29: -5213477037332130988
+      enduro_250_speed_needle_3: -6962228902402386101
+      enduro_250_speed_needle_30: 2053128871492260423
+      enduro_250_speed_needle_31: -5911207793871725672
+      enduro_250_speed_needle_32: 7376476674111217000
+      enduro_250_speed_needle_33: 748945502903558864
+      enduro_250_speed_needle_34: -5387754396267867100
+      enduro_250_speed_needle_35: -6011172411090971929
+      enduro_250_speed_needle_36: 3638068082165181095
+      enduro_250_speed_needle_37: 105276408519442053
+      enduro_250_speed_needle_38: 9052683003945902084
+      enduro_250_speed_needle_39: -1623321288358124115
+      enduro_250_speed_needle_4: -6937873577439290205
+      enduro_250_speed_needle_40: -2668228366255114625
+      enduro_250_speed_needle_41: 6176392433555826551
+      enduro_250_speed_needle_42: 2549749693267179773
+      enduro_250_speed_needle_43: 5402278658383178038
+      enduro_250_speed_needle_44: -8283259236856652777
+      enduro_250_speed_needle_45: 4623992512411967998
+      enduro_250_speed_needle_46: 1698628724628028958
+      enduro_250_speed_needle_47: 636650535947846520
+      enduro_250_speed_needle_48: 5741179563035262195
+      enduro_250_speed_needle_49: -6353285596072994708
+      enduro_250_speed_needle_5: 4839015185261641848
+      enduro_250_speed_needle_50: -230268786619851414
+      enduro_250_speed_needle_51: -306810758721561732
+      enduro_250_speed_needle_52: -3820027352641564673
+      enduro_250_speed_needle_53: -5440382611982750168
+      enduro_250_speed_needle_54: -1283391810931854513
+      enduro_250_speed_needle_55: 6672420612857294547
+      enduro_250_speed_needle_56: 1980890032364378164
+      enduro_250_speed_needle_57: -2685515640736866851
+      enduro_250_speed_needle_58: 1626708435909905003
+      enduro_250_speed_needle_59: -8587591946338932261
+      enduro_250_speed_needle_6: -8700759810201430846
+      enduro_250_speed_needle_60: -223882217381318200
+      enduro_250_speed_needle_61: -8399354845777121386
+      enduro_250_speed_needle_62: -435913811361982615
+      enduro_250_speed_needle_63: -4201917196870533973
+      enduro_250_speed_needle_64: 7575533996635979477
+      enduro_250_speed_needle_65: -4276799904779485640
+      enduro_250_speed_needle_66: 5074680372313803182
+      enduro_250_speed_needle_67: 5792814839083913780
+      enduro_250_speed_needle_68: -564541023873662096
+      enduro_250_speed_needle_69: 2956343247163134659
+      enduro_250_speed_needle_7: -1650836778231065820
+      enduro_250_speed_needle_70: 8014741489418266110
+      enduro_250_speed_needle_71: 1715374652565560133
+      enduro_250_speed_needle_72: 2673430759454664122
+      enduro_250_speed_needle_73: -1377355358430348400
+      enduro_250_speed_needle_74: -3418698151883796794
+      enduro_250_speed_needle_8: 1095031147197408323
+      enduro_250_speed_needle_9: 7920036327477506960
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
