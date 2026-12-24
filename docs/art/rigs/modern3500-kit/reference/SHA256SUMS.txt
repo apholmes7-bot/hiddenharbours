@@ -1,6 +1,6 @@
 23ed1a5edbdf27970bd7ab0824f27fd15fd4cbcb5ddab0229447d58a768ca574  ../modern3500.rig.js
 636a13e6663d0ab358acd30cbb42a0a33a7abf8fa1d2d114fcda17e2e1d29bd0  ../modern3500.contract.json
-bd1710e85954a620b3548b4dfa022afd00bdb79cff0a3705275dd905e55031b6  ../preview.html
+a99c9abaefc538b4cdd939f2abf0d589e013db102359d295faa9cdfd6c9c6bbb  ../preview.html
 d10a087014330306813391116ef6a92db5a1e2efecf0abc96d7f0e9090127fdd  ../README.md
 07f85edb651ac02109f093da7961904c5388cbc528f73b88b2d992f6d67b33e4  ../../gameplay/vehicles/modern3500.rig.gameplay.json
 56b6903ca45d7813129388d358ee9a042c0f57e99ef6674061b1229c2145c445  Modern3500_doors_W.png
