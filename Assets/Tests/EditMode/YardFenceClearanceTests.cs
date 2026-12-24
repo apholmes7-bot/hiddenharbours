@@ -151,6 +151,24 @@ namespace HiddenHarbours.Tests.EditMode
                 yard = StPetersYards.Require(name);
                 StPetersVillageYards.TryKey(name, out key);
                 sources.Add("data", yard.FenceRuns());
+                if (key != null)
+                {
+                    var lot = _village.Lots.Single(l => l.Id == "lot.st_peters." + key);
+                    CollectionAssert.AreEqual(lot.Outline, yard.Polygon.Vertices, name + " lot disagrees with yard");
+                    Assert.AreEqual(lot.Gate, yard.Gates.Single(), name + " lot gate disagrees with yard");
+                }
+                if (name is "WhiteFarmhouse" or "WhiteGable" or "RedSaltbox")
+                {
+                    var piece = _village.Plan.Pieces.Single(p => p.Id == "prop.stp_vl_fence_" + key);
+                    var panels = wall.transform.parent.Cast<Transform>()
+                        .Where(t => t.name.StartsWith(piece.Piece + "_", StringComparison.Ordinal)).ToArray();
+                    Assert.AreEqual(panels.Length, piece.CasterAnchors.Length, name + " fence caster count");
+                    foreach (var anchor in piece.CasterAnchors)
+                    {
+                        float delta = panels.Min(t => VillageGeometry.Distance(t.position,anchor));
+                        if (delta > _epsilon) errors.Add($"{name} / caster at {anchor}: panel is {delta:F3} m away");
+                    }
+                }
             }
             else if (name == "ParishHall") sources.Add("data", NineMileCreekYards.Require(name).FenceRuns());
             else if (name.StartsWith("yard.", StringComparison.Ordinal))
@@ -275,6 +293,24 @@ namespace HiddenHarbours.Tests.EditMode
 
         void CreekRoads(string name, List<Vector2[]> runs, Action<string,float,float> check)
         {
+            foreach (var def in NmcSaleHouseYards.All())
+            {
+                var site = NmcSaleHouses.All.Single(s => s.Name == def.BuildingName).Centre;
+                foreach (var walk in def.Walks)
+                {
+                    var path = walk.Path.Select(p => site + p).ToArray();
+                    check(walk.Id, Gap(runs, path, creek: true), 0);
+                    if (def.Id != name) continue;
+                    foreach (var gate in def.Gates)
+                    {
+                        var ends = runs.SelectMany(r => new[] { r[0], r[r.Length-1] })
+                            .OrderBy(p => (p-site-gate).sqrMagnitude).Take(2).ToArray();
+                        var centre = (ends[0]+ends[1])/2;
+                        float miss = Edges(new[] { path }).Min(e => NmcSaleHouseYards.DistanceToSegment(centre,e.a,e.b));
+                        Assert.LessOrEqual(miss, CentreTolerance, $"{name} / {walk.Id}: gate misses by {miss:F3} m");
+                    }
+                }
+            }
             var net = NineMileCreekRoadNetwork.Load();
             foreach (var r in net.Routes.Concat(net.Flares).Concat(net.Forecourt.Routes))
             {

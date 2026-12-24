@@ -67,7 +67,7 @@ P.roadsUnchanged = ['bar_road', 'slip_road', 'landing'];
 
 // ---- fences: a run between two points, walked in panels; gates are the only holes ---------------------------------------------------------------
 P.fences = [];
-// Walk the lot counterclockwise from the front opening, retaining the turns beside the cellar.
+// Walk the lot counterclockwise from the front opening.
 const yard = (id, of, kind, outline, gx, widthMetres = 1.8) => {
   const y = outline[0][1], half = widthMetres / 2;
   const points = [[gx + half, y], ...outline.slice(1), outline[0], [gx - half, y]];
@@ -76,7 +76,7 @@ const yard = (id, of, kind, outline, gx, widthMetres = 1.8) => {
   P.fences.push({ id, of, kind, runs, gates: [{ at: [gx, y], widthMetres, leaf: kind, open: true }] });
 };
 yard('fence_red_saltbox', 'red_saltbox', 'postRail', [[19.2, 12.3], [30.1, 12.3], [30.1, 22.4], [19.2, 22.4]], 23.4);
-yard('fence_white_farmhouse', 'white_farmhouse', 'picket', [[32.7, 12.2], [47.4, 12.2], [47.4, 16.4], [48.7, 16.4], [48.7, 21.8], [32.7, 21.8]], 39.2);
+yard('fence_white_farmhouse', 'white_farmhouse', 'picket', [[32.7, 12.2], [47.4, 12.2], [47.4, 21.8], [32.7, 21.8]], 39.2);
 yard('fence_white_gable', 'white_gable', 'picket', [[47.4, 29.985], [58.5, 29.985], [58.5, 40.1], [47.4, 40.1]], 53);
 P.fences.push({ id: 'fence_green', of: 'green', kind: 'postRail', runs: [[[-16.3, 26.45], [-12.7, 26.45]], [[-10.1, 26.45], [-0.7, 26.45]]], gates: [{ at: [-11.4, 26.45], widthMetres: 2.6, leaf: null, open: true, note: 'open, across from the school gate' }] });
 P.fencesUnchanged = ['School', 'SageCottage', 'HarbourGable'];
@@ -104,7 +104,7 @@ const YR = (n, o, cell) => ({ yard: n, o: o || {}, cell: cell == null ? 4 : cell
 const GP = 'Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_';
 cluster('chopping_basil', 'a chopping corner', [-32.2, 4.05], [[pc('woodRow'), 0, 0]], 'Basil’s stove burns wood; it is the only fire he has');
 cluster('flowers_rose', 'a flower corner', [28.0, 13.5], [[pc('flowerBorder'), 0.0, 0.7], [YR('hydrangea'), 1.0, -0.2], [YR('trellisVine'), -0.9, 1.0], [gm(WD + 'wheelbarrow', '_5'), -0.7, -0.35]], 'Rose keeps the island’s best garden, and everybody passes it');
-cluster('wash_farm', 'a wash corner', [45.4, 18.6], [[pc('washPulley'), -0.3, 1.0], [pc('washTub'), -1.2, -0.2], [pc('buckets'), 0.2, -0.5], [pc('basket', { crop: 'linen' }), 1.1, -0.2]], 'the farmhouse washes for four, in sight of the lane');
+cluster('wash_farm', 'a wash corner', [45.4, 18.6], [[pc('washPulley'), -1.6, 2.3], [pc('washTub'), -1.2, -0.2], [pc('buckets'), 0.2, -0.5], [pc('basket', { crop: 'linen' }), 0.5, 1.0]], 'the farmhouse washes for four, in sight of the lane');
 cluster('wash_harbour', 'a wash corner', [-10.6, 44.2], [[pc('washTub'), 0.2, 0.5], [pc('buckets'), -0.8, 0.1], [pc('stool'), 1.2, 0.0]], 'two men and one tub, in the lee of the house');
 cluster('mending_flakes', 'a mending corner', [37.6, 32.6], [[pc('meshHorse'), 0, 0.3], [pc('stool'), 0.3, -0.5], [gm(WD + 'buoyRack', '_4'), 2.0, 0.6], [gm(WD + 'netPile', '_4'), -1.3, -0.5], [pc('buckets'), 1.0, -0.8]], 'the cannery hands, between the flakes');
 cluster('mending_boathouse', 'a boat corner', [168.9, -13.8], [[gm(YD + 'sawhorses', '_d4'), 0, 0.3], [gm(WD + 'crateStack', '_4'), -1.0, 1.1], [pc('buckets'), 0.7, -0.5]], 'planks and paint for whatever lies in the boathouse');
