@@ -30,6 +30,22 @@ MonoBehaviour:
   - SubjectId: wildlife.grey_seal
     DisplayName: 'grey seal'
     PluralName: 'grey seals'
+  - SubjectId: wildlife.red_fox
+    DisplayName: red fox
+    PluralName: red foxes
+    CropWidthMetres: 0
+    CropHeightMetres: 0
+    PoseWords: ['', '', 'running', '', '']
+    Moments:
+    - Id: moment.fox_pounce
+      Quality: 1
+  - SubjectId: wildlife.snowshoe_hare
+    DisplayName: snowshoe hare
+    PluralName: snowshoe hares
+    CropWidthMetres: 0
+    CropHeightMetres: 0
+    PoseWords: ['', '', 'bounding', '', '']
+    Moments: []
   Places:
   - RegionId: region.st_peters
     Name: 'St Peters'

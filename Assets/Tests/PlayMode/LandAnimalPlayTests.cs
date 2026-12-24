@@ -99,6 +99,18 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [Test]
+        public void OnlyTheListenAndPounceCarryTheMoment()
+        {
+            Tick(600);
+            Assert.AreEqual("moment.fox_pounce", _seen[0].MomentId);
+            Tick(603.5);
+            Assert.AreEqual("moment.fox_pounce", _seen[0].MomentId);
+            Tick(613);
+            Assert.IsEmpty(_seen[0].MomentId);
+            Assert.AreEqual(WildlifePose.Resting, _seen[0].Pose);
+        }
+
+        [Test]
         public void GaleWalksToCoverBeforeHiding()
         {
             Tick(600);

@@ -362,7 +362,8 @@ namespace HiddenHarbours.Environment
                 "Sliding" => WildlifePose.Sliding,
                 _ => WildlifePose.Resting
             };
-            _sightings[Count++] = new WildlifeSighting(a.Species.Id, at, camera, a.Key);
+            _sightings[Count++] = new WildlifeSighting(a.Species.Id, at, camera, a.Key,
+                pose.Motion.moment == "the pounce" ? "moment.fox_pounce" : "");
         }
     }
 }
