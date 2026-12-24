@@ -122,7 +122,9 @@ namespace HiddenHarbours.App.Editor
             var rootTr = scene.TransformOf(root);
             RequireIdentity(rootTr, YardDressing.RootName);
             var owned = new HashSet<long>();
-            var keep = rootTr.FieldRefs("m_Children");
+            // Each group keeps its place among its siblings, so a refresh in any order leaves the same scene.
+            var order = rootTr.FieldRefs("m_Children");
+            var standing = new Dictionary<string, long>();
             foreach (var row in rows)
             {
                 if (row.Plan.YardName != row.Yard.Name || row.Plan.Fence != row.Yard.Fence ||
@@ -134,15 +136,20 @@ namespace HiddenHarbours.App.Editor
                 foreach (var child in children)
                 {
                     owned.UnionWith(scene.SubtreeOf(child.FileId));
-                    keep.Remove(scene.TransformOf(child).FileId);
+                    standing[row.Yard.Name] = scene.TransformOf(child).FileId;
                 }
             }
             var ids = new IdAllocator(scene, owned);
             var wanted = new List<Wanted>();
             foreach (var row in rows.OrderBy(r => r.Yard.Name, StringComparer.Ordinal))
             {
-                if (!row.Plan.Fenced) continue;
                 string name = row.Yard.Name;
+                int place = standing.TryGetValue(name, out long old) ? order.IndexOf(old) : -1;
+                if (!row.Plan.Fenced)
+                {
+                    if (place >= 0) order.RemoveAt(place);
+                    continue;
+                }
                 long Next(string part, string type) => ids.Next("VillageYards/" + name + "/" + part + "/" + type);
                 long go = Next("", "GameObject"), tr = Next("", "Transform");
                 var children = new List<long>();
@@ -171,8 +178,8 @@ namespace HiddenHarbours.App.Editor
                     children.Add(pt);
                     wanted.Add(Want(GameObjectYaml(pg, part, new[] { pt, sr, sort }), name + "/" + part, "GameObject"));
                     wanted.Add(Want(TransformYaml(pt, pg, piece.Position, new List<long>(), tr), name + "/" + part, "Transform"));
-                    int order = YSortSprite.OrderFor(piece.Position.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
-                    wanted.Add(Want(SpriteRendererYaml(sr, pg, assets.Material, sprite, order), name + "/" + part, "SpriteRenderer"));
+                    int sortOrder = YSortSprite.OrderFor(piece.Position.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
+                    wanted.Add(Want(SpriteRendererYaml(sr, pg, assets.Material, sprite, sortOrder), name + "/" + part, "SpriteRenderer"));
                     wanted.Add(Want(MonoBehaviourYaml(sort, pg, assets.ScriptFor(typeof(YSortSprite)), new[]
                     {
                         "  _dynamic: 0", "  _baseOrder: " + F(SortingBands.DecorBase), "  _orderPerUnit: " + F(SortingBands.OrdersPerMetre),
@@ -217,10 +224,11 @@ namespace HiddenHarbours.App.Editor
                 }
                 wanted.Add(Want(GameObjectYaml(go, name, new[] { tr }), name, "GameObject"));
                 wanted.Add(Want(TransformYaml(tr, go, Vector2.zero, children, rootTr.FileId), name, "Transform"));
-                keep.Add(tr);
+                if (place >= 0) order[place] = tr;
+                else order.Add(tr);
             }
             var patch = new LayerPatch(step, YardDressing.RootName, root.FileId);
-            patch.Edit(rootTr, SetRefList(rootTr.Text, "m_Children", keep), "Yards active boundaries");
+            patch.Edit(rootTr, SetRefList(rootTr.Text, "m_Children", order), "Yards active boundaries");
             var wantedIds = new HashSet<long>(wanted.Select(w => w.FileId));
             foreach (var doc in scene.Docs.Where(d => owned.Contains(d.FileId) && !wantedIds.Contains(d.FileId)))
                 patch.Delete(doc, NameOfExisting(scene, doc));
