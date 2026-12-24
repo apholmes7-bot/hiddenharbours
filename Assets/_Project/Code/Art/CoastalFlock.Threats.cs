@@ -108,7 +108,7 @@ namespace HiddenHarbours.Art
             if (fright.Mode == Phase.Rejoin && bird.End.Here)
             {
                 // End is the position the last interpolation actually reached.
-                if (p.Here && bird.End.X == p.X && bird.End.Y == p.Y) fright.Mode = Phase.Calm;
+                if (p.Here && !Diving(p) && bird.End.X == p.X && bird.End.Y == p.Y) fright.Mode = Phase.Calm;
                 else bird.Origin = bird.End;
             }
             if (!p.Here && fright.Mode == Phase.Calm)
@@ -268,6 +268,16 @@ namespace HiddenHarbours.Art
             double pace = sp.Clip(walk).v;
             var a = bird.Origin;
             double dx = q.X-a.X, dy = q.Y-a.Y, d = BirdHabits.Hyp(dx,dy);
+            if (wet && (Diving(p) || Diving(q)))
+            {
+                // His plan is under water. He swims above it and takes his day up again when it surfaces.
+                double step = Min(d,pace*Tick);
+                int heading = d > step ? BirdHabits.Heading(dx,dy) : q.Dir;
+                bird.Start = bird.Schedule.Dress(new(walk,bird.Fright.Age,a.Point,heading,surface:a.Surface));
+                bird.End = bird.Schedule.Dress(new(walk,bird.Fright.Age+Tick,d > step ?
+                    a.Point.Along(new(dx/d,dy/d),step) : q.Point,heading,surface:a.Surface));
+                return;
+            }
             if (q.Here && !p.Wing && !q.Wing && !q.Hidden && q.Surface == a.Surface &&
                 d <= pace*sp.react.settle_after_s)
             {
@@ -309,6 +319,9 @@ namespace HiddenHarbours.Art
             bird.Fright.Age = 0;
             JoinFlight(bird);
         }
+
+        // From the first picture of a dive to the last one of coming up again.
+        static bool Diving(in BirdPose p) => p.Hidden || p.State is "dive" or "dive_hen" or "surface" or "surface_hen";
 
         static void JoinFlight(Bird bird)
         {
