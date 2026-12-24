@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEditor;
+using UnityEditor.SceneManagement;
+using HiddenHarbours.Economy;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Boats;
@@ -20,6 +22,37 @@ namespace HiddenHarbours.Tests.EditMode
     public class OwnedFleetTests
     {
         private readonly List<Object> _spawned = new();
+
+        [Test]
+        public void EveryListedBoatResolvesInTheCommittedStartingFleet()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Project/Scenes/StPeters.unity");
+            try
+            {
+                var fleets = new List<OwnedFleet>();
+                foreach (var root in scene.GetRootGameObjects())
+                    fleets.AddRange(root.GetComponentsInChildren<OwnedFleet>(true));
+                Assert.AreEqual(1, fleets.Count);
+                using var fleet = new SerializedObject(fleets[0]);
+                var registry = fleet.FindProperty("_registry");
+                var ids = new HashSet<string>();
+                foreach (SerializedProperty entry in registry)
+                {
+                    var hull = (BoatHullDef)entry.objectReferenceValue;
+                    ids.Add(hull.Id);
+                    if (hull.PurchaseVariants == null) continue;
+                    foreach (var variant in hull.PurchaseVariants)
+                        ids.Add(variant.Id);
+                }
+
+                var offers = Resources.LoadAll<ShipwrightOffer>("Catalog");
+                Assert.IsNotEmpty(offers);
+                foreach (var offer in offers)
+                    if (offer.Catalog.Listed)
+                        Assert.IsTrue(ids.Contains(offer.BoatId), $"Paying for {offer.BoatId} grants no hull");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
 
         [SetUp]
         public void SetUp()
