@@ -42,6 +42,7 @@ namespace HiddenHarbours.Environment
         [Range(0f, 1f)] [SerializeField] private float _devSeaState01 = 1f;
 
         private IGameClock _clock;
+        private string _regionHere;   // the region last reported; null until one is (then the home scene's)
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>Dev-only runtime access to the storm override (mirrors the Inspector fields), so a
@@ -62,11 +63,21 @@ namespace HiddenHarbours.Environment
         /// </summary>
         public WindProfile ActiveWindProfile
         {
-            get => _windProfileAsset != null
+            get => WindAssetBlowsHere
                  ? WindProfileDef.Resolve(_windProfileAsset, name)
                  : _activeWindProfile;
             set => _activeWindProfile = value;
         }
+        /// <summary>The joined asset, unless it names another region than the one standing: this service is
+        /// carried across regions, and a region's own wind must not follow it over the water.</summary>
+        private bool WindAssetBlowsHere =>
+            _windProfileAsset != null && _windProfileAsset.BlowsIn(_regionHere);
+
+        /// <summary>The wind law every read at an ARBITRARY time samples, the same one <see cref="Sample"/>
+        /// blows. Reading the asset directly avoids fetching the component name at every tap; an
+        /// unauthored one is healed by <see cref="WeatherModel.SampleWind"/>.</summary>
+        private WindProfile WindLaw => WindAssetBlowsHere ? _windProfileAsset.Profile : _activeWindProfile;
+
         public CurrentProfile ActiveCurrentProfile { get => _activeCurrentProfile; set => _activeCurrentProfile = value; }
 
         private void Awake()
@@ -75,12 +86,21 @@ namespace HiddenHarbours.Environment
                 Debug.LogError("[EnvironmentService] No GameConfig assigned.", this);
         }
 
+        private void OnEnable() => EventBus.Subscribe<RegionReported>(OnRegionReported);
+        private void OnDisable() => EventBus.Unsubscribe<RegionReported>(OnRegionReported);
+        private void OnRegionReported(RegionReported r) => StandIn(r.RegionId);
+
+        /// <summary>Answer for this region from now on: its wind, not the last one's.</summary>
+        public void StandIn(string regionId) => _regionHere = regionId;
+
         private IGameClock Clock => _clock ??= GameServices.Clock;
 
         public EnvironmentSample Sample()
         {
             double t = Clock?.TotalSeconds ?? 0.0;
-            WeatherModel.Sample(t, _worldSeed, _config, ActiveWindProfile, out Vector2 wind, out SeaState sea, out float vis);
+            // The law itself, not ActiveWindProfile: that one names this component in case the asset is empty, and a
+            // name is a new string at every read.
+            WeatherModel.Sample(t, _worldSeed, _config, WindLaw, out Vector2 wind, out SeaState sea, out float vis);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             // ---- DEV SEA-STATE OVERRIDE (ADR 0027 P0) — editor/dev builds only, default OFF ----------
@@ -121,10 +141,7 @@ namespace HiddenHarbours.Environment
         {
             double secondsPerHour = _config != null
                 ? _config.SecondsPerDay / 24.0 : GameConfig.DefaultSecondsPerDay / 24.0;
-            // Reading the asset directly avoids fetching the component name at every tap.
-            WindProfile profile = _windProfileAsset != null
-                ? _windProfileAsset.Profile : _activeWindProfile;
-            Vector2 wind = WeatherModel.SampleWind(gameTimeSeconds, _worldSeed, secondsPerHour, profile);
+            Vector2 wind = WeatherModel.SampleWind(gameTimeSeconds, _worldSeed, secondsPerHour, WindLaw);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_devForceSeaState && DemoBuild.DevShortcutsAllowed)
             {
@@ -142,10 +159,7 @@ namespace HiddenHarbours.Environment
         public float VisibilityAt(double gameTimeSeconds)
         {
             if (_config == null) return 1f;
-            // Reading the asset directly avoids fetching the component name at every tap.
-            WindProfile profile = _windProfileAsset != null
-                ? _windProfileAsset.Profile : _activeWindProfile;
-            WeatherModel.Sample(gameTimeSeconds, _worldSeed, _config, profile, out _, out _, out float visibility);
+            WeatherModel.Sample(gameTimeSeconds, _worldSeed, _config, WindLaw, out _, out _, out float visibility);
             return visibility;
         }
 
@@ -183,8 +197,7 @@ namespace HiddenHarbours.Environment
             float secondsPerHour = _config != null
                 ? _config.SecondsPerHour
                 : GameConfig.DefaultSecondsPerDay / 24f;
-            Vector2 wind = WeatherModel.SampleWind(totalSeconds, _worldSeed, secondsPerHour,
-                                                   _activeWindProfile);
+            Vector2 wind = WeatherModel.SampleWind(totalSeconds, _worldSeed, secondsPerHour, WindLaw);
             return WeatherModel.SeaState01(wind.magnitude);
         }
     }

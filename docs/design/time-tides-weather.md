@@ -462,6 +462,11 @@ A region's weather at time `t` is a small struct, all derived from `(worldSeed, 
 - **Gusts:** a higher-frequency, lower-amplitude noise term adds short-lived gusts on top of `baseSpeed` (matters for sail craft and broaching — see `boats-and-navigation.md`).
 - **Prevailing wind** per region gives each place character (e.g. Ironbound's prevailing nor'wester; sou'westers in High Summer). Fronts (§4.5) temporarily override/boost it (e.g. a nor'easter ahead of a storm).
 
+- **Where each region's wind comes from (2026-12-24).** The St Peters scene's `EnvironmentService` holds
+  `Data/Wind/Wind_StPeters.asset` (up to 24 m/s, 13.5 of it for passing weather), joined by the named step
+  `StPetersLayerRefresh.IslandWind` and by `StPetersBuilder`. The asset names St Peters in `OnlyInRegionId`, because the
+  service is carried along when the player sails: in every other region the scene's inline wind (5.7 m/s at most) still
+  blows. In the first week that gives one blow: over 8 m/s from Saturday 20:00 to Sunday 06:00, 15.5 at the peak.
 ### 4.3 Sea state scale (named tiers — canon "calm→gale")
 
 We use a Beaufort-flavored, **Maritime-named** scale. `seaState` is driven mostly by sustained `windSpeed` (with fetch/region modifiers; offshore builds bigger seas than a sheltered cove for the same wind):

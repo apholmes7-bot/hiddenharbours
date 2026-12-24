@@ -264,7 +264,11 @@ namespace HiddenHarbours.App
             if (!_live.Contains(this)) _live.Add(this);
             WalkedPaths.Enter(this);
             WildlifePresences.OpenRegion(this, _regionId);
-            if (!string.IsNullOrEmpty(_regionId)) GameServices.CurrentRegionId = _regionId;
+            if (!string.IsNullOrEmpty(_regionId))
+            {
+                GameServices.CurrentRegionId = _regionId;
+                EventBus.Publish(new RegionReported(_regionId));   // the carried environment service: whose wind blows
+            }
 
             // The region's EXTENT rides the same report, for the same reason: consumers that outlive
             // the region scene (the persistent camera's bounds clamp) cannot carry a rectangle of
