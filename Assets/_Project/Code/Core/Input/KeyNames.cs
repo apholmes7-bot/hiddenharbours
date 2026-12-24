@@ -24,6 +24,7 @@ namespace HiddenHarbours.Core
         public const string Space = "Space";
         public const string Backspace = "Backspace";
         public const string Randomise = "R";
+        public const string Undo = "Z";
         public const string Arrows = "Arrows";
         public const string UpDown = "Up/down";
         public const string LeftRight = "Left/right";
@@ -40,6 +41,7 @@ namespace HiddenHarbours.Core
         public const string PadStick = "stick";
         public const string PadDpad = "d-pad";
         public const string PadShoulders = "shoulders";
+        public const string PadLeftTrigger = "LT";
 
         // ---- both hands -------------------------------------------------------------------------
         public const string BackEither = Back + "/" + PadBack;            // Esc/B
