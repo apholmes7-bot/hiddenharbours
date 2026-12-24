@@ -21,6 +21,7 @@ namespace HiddenHarbours.Tests.PlayMode
     {
         WharfNightStage _stage;
         readonly string _output = System.Environment.GetEnvironmentVariable("HH_DASH_OUTPUT");
+        readonly string _pauseOutput = System.Environment.GetEnvironmentVariable("HH_DASH_PAUSE_OUTPUT");
 
         Keyboard _keyboard;
         InputSettings _original, _temporary;
@@ -33,6 +34,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TearDown()
         {
             Time.captureFramerate = 0;
+            PauseMenu.CloseIfOpen();
             if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
             if (_original != null) InputSystem.settings = _original;
             if (_temporary != null) Object.Destroy(_temporary);
@@ -117,19 +119,50 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.AreEqual(1, door.Reading.Steer, machine.Name);
                 yield return Keys(38, Key.D);
                 Assert.AreEqual(-1, door.Reading.Steer, machine.Name);
+                if (machine.Name == StPetersMachines.QuadName)
+                {
+                    yield return Keys(35, Key.Space);
+                    yield return At(22 * 60);
+                    Assert.IsTrue(door.Reading.Brake && door.Reading.HeadlampsLit);
+                    yield return PausePicture("quad-night-before-pause");
+                    yield return Keys(3, Key.Escape);
+                    Assert.IsTrue(PauseMenu.IsOpen);
+                    Assert.IsFalse(door.RunningLights);
+                    yield return Keys(3);
+                    yield return Keys(3, Key.Escape);
+                    Assert.IsFalse(PauseMenu.IsOpen);
+                    Assert.AreSame(door, driver.DrivenSeat);
+                    Assert.IsFalse(door.Reading.Brake);
+                }
                 yield return Keys(35, Key.Space);
                 Assert.IsTrue(door.Reading.Brake);
+                if (machine.Name == StPetersMachines.QuadName)
+                {
+                    Assert.IsTrue(door.Reading.HeadlampsLit);
+                    yield return PausePicture("quad-night-after-pause");
+                    yield return At(12 * 60);
+                }
                 yield return Keys(15, Key.S);
                 Assert.Less(door.Reading.SpeedMetersPerSecond, 0, machine.Name);
                 yield return Keys(35, Key.Space);
                 yield return Keys(3, Key.E);
                 yield return Keys(3);
                 Assert.AreEqual(ControlMode.OnFoot, driver.Mode, machine.Name);
+                driver.DriveInput(1, 0, false);
+                Assert.IsTrue(door.GetComponent<VehicleController>().Brake);
+                Assert.IsFalse(door.RunningLights);
+                Assert.IsFalse(door.Reading.Brake || door.Reading.HeadlampsLit);
                 Assert.IsTrue(HelmFootprint.Current.IsNone);
                 Assert.IsNull(_host.GetComponentInChildren<RawImage>());
                 if (CaptureEnabled && machine.Name == StPetersMachines.QuadName)
                     yield return Capture("quad-off", 1280, 720);
             }
+        }
+
+        IEnumerator PausePicture(string name)
+        {
+            if (!string.IsNullOrEmpty(_pauseOutput) && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+                yield return Capture(name, 1280, 720, output: _pauseOutput);
         }
 
         static IEnumerator At(int minute)
@@ -235,9 +268,10 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // Route the overlay through the game camera only for the exposure.
-        IEnumerator Capture(string name, int width, int height, bool enlarged = false)
+        IEnumerator Capture(string name, int width, int height, bool enlarged = false, string output = null)
         {
-            Directory.CreateDirectory(_output);
+            output ??= _output;
+            Directory.CreateDirectory(output);
             var camera = Camera.main;
             var old = camera.targetTexture;
             var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
@@ -273,7 +307,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     RenderTexture.active = target;
                     image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                    File.WriteAllBytes(Path.Combine(_output, name + ".png"), image.EncodeToPNG());
+                    File.WriteAllBytes(Path.Combine(output, name + ".png"), image.EncodeToPNG());
                 }
                 finally
                 {

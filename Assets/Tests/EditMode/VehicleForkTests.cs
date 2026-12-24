@@ -541,6 +541,40 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void FinishedOrInterruptedJobCannotDriveAgainWithoutBegin()
+        {
+            Machine m = BuildMachine(Forks());
+            var door = m.Go.AddComponent<VehicleDoor>();
+            var job = m.Go.AddComponent<ForkJobRunner>();
+            job.Configure(new[] { new ForkJobStep(ForkJobStepKind.Reverse, null, 0) });
+            Assert.IsTrue(job.Begin());
+            job.Tick();
+            Assert.IsTrue(job.Done);
+            CheckParked();
+
+            job.Configure(new[] { new ForkJobStep(ForkJobStepKind.Reverse, null, 2) });
+            Assert.IsTrue(job.Begin());
+            job.Tick();
+            job.SendMessage("OnDisable");
+            CheckParked();
+
+            Assert.IsTrue(job.Begin());
+            DriveSeats.Release(door);
+            CheckParked();
+
+            void CheckParked()
+            {
+                job.Tick();
+                Assert.IsFalse(job.Running);
+                Assert.IsFalse(door.RunningLights);
+                Assert.IsTrue(m.Controller.Brake);
+                Assert.IsFalse(door.Reading.Brake);
+                Assert.IsFalse(door.Reading.HeadlampsLit);
+                Assert.Zero(m.Controller.Throttle);
+            }
+        }
+
+        [Test]
         public void EveryRefusal_HasPlainWords()
         {
             foreach (ForkRefusal r in System.Enum.GetValues(typeof(ForkRefusal)))

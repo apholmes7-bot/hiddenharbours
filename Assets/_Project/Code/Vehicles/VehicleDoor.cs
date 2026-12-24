@@ -236,6 +236,8 @@ namespace HiddenHarbours.Vehicles
         {
             if (_controller == null) _controller = GetComponent<VehicleController>();
             if (_controller == null) return;
+            // A modal releases the controls without unseating the rider. Input resumes without TakeControls.
+            _driving = true;
             _controller.Throttle = Mathf.Clamp(throttle, -1f, 1f);
             _controller.SteerDemand = Mathf.Clamp(steer, -1f, 1f);
             _controller.Brake = brake;
@@ -427,6 +429,12 @@ namespace HiddenHarbours.Vehicles
         {
             Interactables.Unregister(this);
             if (_altSide != null) Interactables.Unregister(_altSide);
+        }
+
+        private void OnDestroy()
+        {
+            // The seat can disappear while the controller survives.
+            if (_driving && _controller != null) ReleaseControls();
         }
     }
 }

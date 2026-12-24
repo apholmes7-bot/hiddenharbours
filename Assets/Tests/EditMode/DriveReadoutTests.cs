@@ -91,6 +91,27 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void FirstInputAfterModalRestoresLightsUntilDismount()
+        {
+            Shader.SetGlobalColor("_DayNightTint", Color.gray * 0.1f);
+            var lamps = Fit();
+            _door.ReleaseControls();
+            lamps.SendMessage("LateUpdate");
+            Assert.IsFalse(lamps.HeadlampsLit);
+            _door.SetDriveInput(0, 0, true);
+            lamps.SendMessage("LateUpdate");
+            Assert.IsTrue(_door.Reading.Brake);
+            Assert.IsTrue(_door.Reading.HeadlampsLit);
+            _door.ReleaseControls();
+            lamps.SendMessage("LateUpdate");
+            Assert.IsTrue(_drive.Brake);
+            Assert.IsFalse(_door.RunningLights);
+            Assert.IsFalse(_door.Reading.Brake);
+            Assert.IsFalse(_door.Reading.HeadlampsLit);
+            Assert.IsFalse(lamps.HeadlampsLit);
+        }
+
+        [Test]
         public void LostSeatReturnsEmpty()
         {
             IDriveReadout held = _door;
