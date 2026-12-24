@@ -1,0 +1,194 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "towed_bodies",
+  "label": "hydraulic lobster inshore open northumberland",
+  "id": "yard.hydraulic_lobster_inshore_open_northumberland",
+  "kg": 1505,
+  "hulls": [
+    "boat.lobster_inshore_open_northumberland"
+  ],
+  "contacts": [
+    {
+      "x": -0.9328000000000001,
+      "y": -2.064,
+      "z": 0.619,
+      "width": 0.32,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0.9328000000000001,
+      "y": -2.064,
+      "z": 0.619,
+      "width": 0.32,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": -0.9328000000000001,
+      "y": 2.064,
+      "z": 0.9057010669723969,
+      "width": 0.32,
+      "length": 0.32,
+      "m": -1.2,
+      "angle": -50.19442890773481,
+      "gap": 0.0009999999999997997
+    },
+    {
+      "x": 0.9328000000000001,
+      "y": 2.064,
+      "z": 0.9057010669723969,
+      "width": 0.32,
+      "length": 0.32,
+      "m": 1.2,
+      "angle": 50.19442890773481,
+      "gap": 0.0009999999999997997
+    },
+    {
+      "x": 0,
+      "y": -2.5799999999999996,
+      "z": 0.6214558139534884,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000096
+    },
+    {
+      "x": 0,
+      "y": -0.86,
+      "z": 0.619,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": 0.8599999999999998,
+      "z": 0.6249767410940511,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0009999999999999686
+    },
+    {
+      "x": 0,
+      "y": 2.5799999999999996,
+      "z": 0.7145198473432304,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0009999999999999731
+    }
+  ],
+  "points": {
+    "work": [
+      2.1784,
+      3.526,
+      0
+    ],
+    "pin": [
+      0,
+      4.926,
+      0.4
+    ]
+  },
+  "axes": {
+    "port": {
+      "delta": [
+        -0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=port"
+    },
+    "starboard": {
+      "delta": [
+        0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=starboard"
+    }
+  },
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "cg": [
+    0,
+    0
+  ],
+  "margin": 0.7728,
+  "coupling": {
+    "type": "drawbar_pin",
+    "pos": [
+      0,
+      4.926,
+      0.4
+    ],
+    "vehicle": "tractor",
+    "enabled": false,
+    "source": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
+    "offset": [
+      0,
+      6.366,
+      0
+    ]
+  },
+  "size": [
+    3.8268,
+    8.552,
+    1.097701066972397
+  ],
+  "fresh": [
+    "teal",
+    "galv",
+    "rubber",
+    "iron",
+    "red",
+    "wood"
+  ],
+  "aged": [
+    "rust",
+    "galv",
+    "rubber",
+    "iron",
+    "red",
+    "grey"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 334,
+      "H": 276,
+      "pivot": {
+        "x": 167,
+        "y": 138
+      },
+      "defaultElev": 40
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "haulout",
+  "label": "stand lease scow",
+  "id": "yard.stand_lease_scow",
+  "kg": 164,
+  "hulls": [
+    "boat.lease_scow"
+  ],
+  "contacts": [
+    {
+      "x": -0.795,
+      "y": -1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0.795,
+      "y": -1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": -0.795,
+      "y": 1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0.795,
+      "y": 1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": -2.4,
+      "z": 0.738759375,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000542
+    },
+    {
+      "x": 0,
+      "y": -0.8,
+      "z": 0.737,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": 0.7999999999999998,
+      "z": 0.737,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": 2.4,
+      "z": 0.7541674575509207,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000356
+    }
+  ],
+  "points": {
+    "work": [
+      2,
+      0,
+      0
+    ]
+  },
+  "axes": {
+    "screw_0": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_0"
+    },
+    "screw_1": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_1"
+    },
+    "screw_2": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_2"
+    },
+    "screw_3": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_3"
+    }
+  },
+  "origin": [
+    0,
+    0,
+    0.738
+  ],
+  "cg": [
+    0,
+    0
+  ],
+  "margin": 0.645,
+  "size": [
+    2.3557665542877215,
+    5.177,
+    0.7541674575509207
+  ],
+  "fresh": [
+    "teal",
+    "iron",
+    "galv",
+    "wood"
+  ],
+  "aged": [
+    "rust",
+    "iron",
+    "galv",
+    "grey"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 180,
+      "H": 158,
+      "pivot": {
+        "x": 90,
+        "y": 79
+      },
+      "defaultElev": 40
+    }
+  }
+}

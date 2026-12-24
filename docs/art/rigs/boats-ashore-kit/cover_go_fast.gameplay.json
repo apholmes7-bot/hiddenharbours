@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover go fast",
+  "id": "yard.cover_go_fast",
+  "kg": 44,
+  "hulls": [
+    "boat.go_fast"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.7000000000000002,
+      0,
+      -1.0342226260035812
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    1.0342226260035812
+  ],
+  "size": [
+    2.4499998650253754,
+    12.711592242773065,
+    2.044174728896449
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 444,
+      "H": 420,
+      "pivot": {
+        "x": 222,
+        "y": 210
+      },
+      "defaultElev": 40
+    }
+  }
+}

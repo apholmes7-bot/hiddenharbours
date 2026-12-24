@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover bowrider",
+  "id": "yard.cover_bowrider",
+  "kg": 22,
+  "hulls": [
+    "boat.bowrider"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.745,
+      0,
+      -1.03
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    1.03
+  ],
+  "size": [
+    2.537692307692308,
+    6.380000000000001,
+    1.6861402681162598
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 246,
+      "H": 272,
+      "pivot": {
+        "x": 123,
+        "y": 136
+      },
+      "defaultElev": 40
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "haulout",
+  "label": "hand slip",
+  "id": "yard.hand_slip",
+  "kg": 42,
+  "hulls": [
+    "boat.dory",
+    "boat.dory_outboard"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      0.55,
+      8.4,
+      0
+    ]
+  },
+  "axes": {},
+  "profile": "village",
+  "default": true,
+  "cradle": "wood_dory",
+  "cradleOffset": [
+    0,
+    0,
+    0.16
+  ],
+  "hullOffset": [
+    0,
+    0,
+    0.78
+  ],
+  "size": [
+    1.4,
+    10.210999999999999,
+    0.8160000000000001
+  ],
+  "fresh": [
+    "wood",
+    "galv",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "galv",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 556,
+      "H": 406,
+      "pivot": {
+        "x": 278,
+        "y": 203
+      },
+      "defaultElev": 40
+    }
+  }
+}

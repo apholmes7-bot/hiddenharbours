@@ -1,0 +1,63 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "jack dolly",
+  "id": "yard.jack_dolly",
+  "kg": 19,
+  "hulls": [],
+  "contacts": [],
+  "points": {
+    "work": [
+      1,
+      0,
+      0
+    ]
+  },
+  "axes": {
+    "jack": {
+      "delta": [
+        0,
+        0,
+        0.23
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=jack"
+    }
+  },
+  "size": [
+    0.316,
+    0.23,
+    0.92
+  ],
+  "fresh": [
+    "rubber",
+    "galv",
+    "teal",
+    "iron"
+  ],
+  "aged": [
+    "rubber",
+    "galv",
+    "rust",
+    "iron"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 26,
+      "H": 78,
+      "pivot": {
+        "x": 13,
+        "y": 39
+      },
+      "defaultElev": 40
+    }
+  }
+}
