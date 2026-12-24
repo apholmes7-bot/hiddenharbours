@@ -18,6 +18,7 @@ MonoBehaviour:
   Range:
     den: den
     heading: 4
+    apart: 1.5
     coat: 
     slots:
     - a

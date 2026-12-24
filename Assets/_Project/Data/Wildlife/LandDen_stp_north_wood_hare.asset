@@ -18,6 +18,7 @@ MonoBehaviour:
   Range:
     den: form
     heading: 6
+    apart: 1.5
     coat: 
     slots:
     - a

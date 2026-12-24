@@ -29,6 +29,8 @@ namespace HiddenHarbours.Environment
 
         public string den, coat;
         public int heading;
+        // Metres between two that stand. The kit has no such rule: nought leaves its recorded answers alone.
+        public double apart;
         public string[] slots, bask, cover;
         public LandPoint[] nodes;
         public Leg[] legs;

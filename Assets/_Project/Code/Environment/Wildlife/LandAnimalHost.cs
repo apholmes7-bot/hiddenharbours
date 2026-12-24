@@ -24,6 +24,8 @@ namespace HiddenHarbours.Environment
             public LandRoutes.Escape Escape;
             public double LeavingAt, Lag, Joined;
             public bool Joining, Far, Flooded;
+            // The coat he came out in. Nobody sees him change it.
+            public string Coat;
             public SpriteRenderer Renderer;
             public int Key;
         }
@@ -204,6 +206,7 @@ namespace HiddenHarbours.Environment
                     a.Joining = a.Flooded = a.Drawn.Present = false;
                     a.Schedule.DaySeconds = GameServices.SecondsPerDay;
                     a.Schedule.SeasonDays = GameServices.DaysPerSeason;
+                    a.Coat = null;
                 }
                 // Unseen, he keeps the island's time. In view a warning only holds his up, so he
                 // takes up the same step, listen or pounce again.
@@ -223,6 +226,13 @@ namespace HiddenHarbours.Environment
                     a.Drawn = plan;
                     a.Drawn.Present = abroad;
                     if (!abroad) a.Drawn.At = a.Den;
+                    else if (Watched(plan.At, a.Species.Habits.react.leave))
+                    {
+                        // A game that opens beside his spot finds him gone to ground already.
+                        a.Drawn.Present = false;
+                        a.Drawn.At = a.Den;
+                        a.Mind.Phase = LandPhase.Hidden;
+                    }
                 }
                 if (think) Decide(a, abroad, wind, dt, flow);
                 Move(a, plan, abroad, frame, flow);
@@ -258,6 +268,13 @@ namespace HiddenHarbours.Environment
             }
         }
 
+        bool Watched(LandPoint at, double metres)
+        {
+            foreach (var w in _walkers)
+                if ((World(at) - w.At).magnitude < metres) return true;
+            return false;
+        }
+
         static Vector2 World(LandPoint p) => new((float)p.x, (float)p.y);
 
         // Evaluate each visitor from the same pre-tick mind. A runner must still scare the
@@ -282,7 +299,10 @@ namespace HiddenHarbours.Environment
             foreach (var w in _walkers)
             {
                 Vector2 from = World(here) - w.At;
-                double d = from.magnitude / k.WindScale(new LandPoint(from.x, from.y), wind);
+                double scent = k.WindScale(new LandPoint(from.x, from.y), wind);
+                // Wind towards the animal widens its circle past the nearest path. A walk on one stays quiet.
+                if (w.Path && w.Velocity.magnitude <= k.sprintSpeed) scent = Math.Min(1, scent);
+                double d = from.magnitude / scent;
                 double speed = Vector2.Dot(w.Velocity, from.normalized);
                 bool moving = speed > k.stillSpeed;
                 // Someone running along the path is as loud as someone running at him.
@@ -313,9 +333,19 @@ namespace HiddenHarbours.Environment
                 case LandPhase.Return:
                     if (visible) break;
                     if (!abroad) a.Mind = default;
-                    else ComeOut(a);
+                    else if (Clear(a)) ComeOut(a);
+                    else a.Mind = before;
                     break;
             }
+        }
+
+        // One at a time out of the same hole: the next waits until the last is well away from it.
+        bool Clear(Animal a)
+        {
+            foreach (var other in _pool)
+                if (other != a && other.Routes == a.Routes && other.Drawn.Present &&
+                    other.Drawn.At.Distance(a.Drawn.At) < a.Routes.Range.apart) return false;
+            return true;
         }
 
         static void ComeOut(Animal a)
@@ -424,9 +454,14 @@ namespace HiddenHarbours.Environment
             var pose = a.Drawn;
             var sr = a.Renderer;
             if (sr.enabled != pose.Present) sr.enabled = pose.Present;
-            if (!pose.Present) return;
+            if (!pose.Present)
+            {
+                a.Coat = null;
+                return;
+            }
+            a.Drawn.Coat = a.Coat ??= pose.Coat;
             int index = pose.Heading * a.Species.Habits.columns + pose.Motion.firstColumn + pose.Frame;
-            var cells = pose.Coat == "winter" ? a.Species.WinterCells : a.Species.Cells;
+            var cells = a.Coat == "winter" ? a.Species.WinterCells : a.Species.Cells;
             if (sr.sprite != cells[index]) sr.sprite = cells[index];
             Vector2 at = World(pose.At);
             Put(sr, at);

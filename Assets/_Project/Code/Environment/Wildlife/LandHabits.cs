@@ -95,6 +95,8 @@ namespace HiddenHarbours.Environment
         private readonly uint _species, _placeHash, _individual;
         private readonly int _slot;
         private readonly double[] _lengths;
+        // Whoever has a lower number at the same place chooses first.
+        private readonly LandSchedule[] _first;
 
         public LandSchedule(LandHabits habits, LandRoutes routes, string species, string place, string slot)
         {
@@ -109,6 +111,9 @@ namespace HiddenHarbours.Environment
             foreach (var book in habits.books)
                 foreach (var phrase in book.phrases) longest = Max(longest, phrase.items.Length);
             _lengths = new double[longest];
+            _first = new LandSchedule[_place.apart > 0 ? _slot : 0];
+            for (int i = 0; i < _first.Length; i++)
+                _first[i] = new LandSchedule(habits, routes, species, place, _place.slots[i]);
         }
 
         private double Unit(int seed, long k, uint salt) => SealHash.Unit(seed, _placeHash, _individual, k, salt);
@@ -116,7 +121,40 @@ namespace HiddenHarbours.Environment
         private static int Mod(long n, int length) => (int)((n % length + length) % length);
         public static int Facing(double dx, double dy) => Mod((long)Floor(Atan2(dx, dy) / (PI / 4) + 0.5), 8);
 
+        // The timetable of the kit, moved on to the next spot while somebody who chose first stands on it.
         private (string node, string kind, int season) Plan(int seed, long k, double start, int today, int season)
+        {
+            var plan = Choose(seed, k, start, today, season, 0);
+            for (int next = 1; Taken(plan.node, plan.kind, seed, k, start, today, season); next++)
+            {
+                if (next > _place.nodes.Length) return (_place.den, "home", plan.season);
+                plan = Choose(seed, k, start, today, season, next);
+            }
+            return plan;
+        }
+
+        private bool Taken(string node, string kind, int seed, long k, double start, int today, int season)
+        {
+            if (kind == "home") return false;
+            double beat = _habits.beatSeconds;
+            var at = _place.nodes[_place.Index(node)];
+            foreach (var other in _first)
+            {
+                other.DaySeconds = DaySeconds;
+                other.SeasonDays = SeasonDays;
+                // Their beats start at different moments, so his one touches two of the other's.
+                double ahead = (Unit(seed, 0, Phase) - other.Unit(seed, 0, Phase)) * beat;
+                long from = k + (long)Floor(ahead / beat);
+                for (long j = from; j <= from + 1; j++)
+                {
+                    var plan = other.Plan(seed, j, start + (j - k) * beat - ahead, today, season);
+                    if (plan.kind != "home" && at.Distance(_place.nodes[_place.Index(plan.node)]) < _place.apart) return true;
+                }
+            }
+            return false;
+        }
+
+        private (string node, string kind, int season) Choose(int seed, long k, double start, int today, int season, int next)
         {
             long day = (long)Floor(start / DaySeconds);
             double hour = ((start % DaySeconds + DaySeconds) % DaySeconds) / (DaySeconds / 24);
@@ -130,7 +168,7 @@ namespace HiddenHarbours.Environment
                 {
                     long block = (long)Floor((double)k / b.beats);
                     if (Unit(seed, block, Bask) < b.share)
-                        return (_place.bask[(int)(Unit(seed, block, Spot) * _place.bask.Length)], "bask", season);
+                        return (_place.bask[((int)(Unit(seed, block, Spot) * _place.bask.Length) + next) % _place.bask.Length], "bask", season);
                 }
                 return (_place.den, "home", season);
             }
@@ -143,12 +181,13 @@ namespace HiddenHarbours.Environment
                 int n = _place.lookouts.Length;
                 int choice = (int)(Shared(seed, night * 4 + i, Lookout) * n);
                 var points = _place.lookouts[(choice + _slot) % n].nodes;
-                return (points[Mod(k, points.Length)], "moment", season);
+                for (; next >= points.Length; next -= points.Length) points = _place.lookouts[(++choice + _slot) % n].nodes;
+                return (points[Mod(k + next, points.Length)], "moment", season);
             }
 
             int count = 0, mask = 1 << season;
             foreach (var r in _place.roam) if ((r.seasons & mask) != 0) count++;
-            int pick = ((int)(Shared(seed, k, Roam) * count) + _slot) % count;
+            int pick = ((int)(Shared(seed, k, Roam) * count) + _slot + next) % count;
             foreach (var r in _place.roam)
                 if ((r.seasons & mask) != 0 && pick-- == 0) return (r.node, "roam", season);
             throw new InvalidOperationException("No seasonal food");
