@@ -120,6 +120,9 @@ namespace HiddenHarbours.Tests.PlayMode
             _host = Object.FindAnyObjectByType<LandAnimalHost>();
             Assert.IsNotNull(_host, "nothing brought the animals to St Peters");
             _library = Resources.Load<LandAnimalLibrary>("LandAnimals");
+            ShellFlow.ContinueGame();
+            foreach (var opening in Object.FindObjectsByType<ArrivalOpening>()) opening.enabled = false;
+            Object.FindAnyObjectByType<PlayerWalkController>().enabled = true;
             _walker = OnFootPresences.Active.Single();
             _walker.GetComponent<Rigidbody2D>().simulated = false;
 
@@ -372,6 +375,13 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Debug.Log($"LAND CHECK 200 warmed decisions {total} bytes");
             Assert.Zero(total);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 1; i <= 3600; i++)
+            {
+                _clock.SeekTo(start + 40 + i / 60.0);
+                _host.Update();
+            }
+            Debug.Log($"LAND CHECK {watch.Elapsed.TotalMilliseconds / 3600:F4} ms a frame at 60 frames a second");
         }
 
         [UnityTearDown]

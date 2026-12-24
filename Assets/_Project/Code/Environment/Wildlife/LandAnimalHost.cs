@@ -429,7 +429,8 @@ namespace HiddenHarbours.Environment
             var cells = pose.Coat == "winter" ? a.Species.WinterCells : a.Species.Cells;
             if (sr.sprite != cells[index]) sr.sprite = cells[index];
             Vector2 at = World(pose.At);
-            Put(sr, at);            WildlifePose camera = pose.Motion.camera switch
+            Put(sr, at);
+            WildlifePose camera = pose.Motion.camera switch
             {
                 "Alert" => WildlifePose.Alert,
                 "Sliding" => WildlifePose.Sliding,

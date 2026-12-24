@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using HiddenHarbours.App;
 using HiddenHarbours.Art;
@@ -61,6 +62,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Object.FindAnyObjectByType<CameraFollow>().enabled = false;
             _lens = (Behaviour)_stage.Camera.GetComponent("PixelPerfectCamera");
             _lens.enabled = true;
+            if (_player.TryGetComponent<IsoCharacterSprite>(out var skin)) skin.HoldSpeed(0);
         }
 
         // The plants and the snow change with the calendar's own events, and a seek raises none.
@@ -192,35 +194,45 @@ namespace HiddenHarbours.Tests.PlayMode
             Directory.CreateDirectory(Path.Combine(_root, "stills"));
             File.WriteAllText(Path.Combine(_root, "shots.txt"), "seed " + _oldSeed + "\n");
             var barren = LandAnimalIslandTests.PathOf("BarrenPath");
+            var missing = new System.Collections.Generic.List<string>();
+            var still = new[] { "stand", "listen", "sit", "alert" };
             foreach (var (name, hour, states) in new[]
             {
-                ("Barren-0800", 7.7, new[] { "stand", "trot", "walk" }), ("Barren-1800", 17.9, new[] { "trot", "walk", "listen" }),
-                ("Barren-2030", 20.3, new[] { "pounce" })
+                ("Barren-0800", 8, still), ("Barren-0900", 9, still),
+                ("Barren-1800", 18, new[] { "trot", "walk" }), ("Barren-2030", 20.5, new[] { "pounce" })
             })
             {
-                var shot = Find(0, 2, hour, 0, states, barren, 9, 9, 4.6f);
+                var shot = Find(0, 2, hour, 0, states, barren, 8.5f, 8, 4.6f);
+                if (shot.t < 0) { missing.Add(name); continue; }
                 yield return Settle(_oldSeed, shot.t);
                 foreach (bool wide in new[] { false, true })
                     yield return Pair(name + (wide ? "-wide" : ""), shot.t, shot.stand, shot.stand, wide);
             }
-            var pounce = Find(0, 2, 8, 0, new[] { "pounce" }, barren, 9, 9, 4.6f);
-            yield return Settle(_oldSeed, pounce.t);
-            _host.enabled = true;
-            for (int i = 0; i < 16; i++)
+            foreach (var (name, hour) in new[] { ("Pounce", 8.0), ("Pounce-dusk", 18.5) })
             {
-                yield return Pair("Pounce-" + i.ToString("D2"), pounce.t - .2 + i * .1, pounce.stand, pounce.stand, false);
+                var pounce = Find(0, 2, hour, 0, new[] { "pounce" }, barren, 8.5f, 8, 4.6f);
+                if (pounce.t < 0) { missing.Add(name); continue; }
+                yield return Settle(_oldSeed, pounce.t);
+                for (int i = 0; i < 12; i++)
+                    yield return Pair(name + "-" + i.ToString("D2"), pounce.t - .4 + i * .1, pounce.stand, pounce.stand, false);
             }
 
             var walk = LandAnimalIslandTests.PathOf("GinnysWoodshedWalk");
             var sitting = new[] { "upright", "feed", "stand", "alert", "wash", "hop" };
-            var ginny = Find(2, 4, 7.7, 0, new[] { "upright", "feed" }, walk, 16, 14, 7);
-            yield return Settle(_oldSeed, ginny.t);
-            yield return Pair("Ginny-walk-wide", ginny.t, ginny.stand, ginny.stand, true);
+            foreach (var (name, hour, far) in new[] { ("Ginny-walk", 17.9, 8f), ("Ginny-walk-wide", 7.7, 16f) })
+            {
+                var ginny = Find(2, 4, hour, 0, new[] { "upright", "feed" }, walk, far, 14, 7);
+                // Without the wheel out, the woodshed walk may never show one: shots.txt says so.
+                if (ginny.t < 0) { if (far > 8) missing.Add(name); continue; }
+                yield return Settle(_oldSeed, ginny.t);
+                yield return Pair(name, ginny.t, ginny.stand, ginny.stand, far > 8);
+            }
             double winter = Snow();
             foreach (var (name, first) in new[] { ("North-wood", 2), ("East-wood", 4) })
             foreach (bool snow in new[] { false, true })
             {
                 var hare = Find(first, first + 2, 7.7, snow ? (int)winter : 0, sitting, null, 0, 0, 0);
+                if (hare.t < 0) { missing.Add(name); continue; }
                 yield return Settle(_oldSeed, hare.t);
                 yield return Pair(name + (snow ? "-winter" : ""), hare.t, hare.stand, hare.stand + Vector2.up * 3, false);
             }
@@ -234,15 +246,26 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             yield return Timing(barren);
             if (System.Environment.GetEnvironmentVariable("LAND_STILLS_ONLY") == "1") yield break;
-            var pass = Rehearse(barren, "path");
-            yield return Settle(_oldSeed, pass.t);
-            yield return Film("kit", pass, barren, true);
-            yield return Film("path", pass, barren, true);
+            // The walk on which the two rules part: the kit sends him off, ours lets him stay.
+            var route = barren;
+            var pass = Rehearse(route, "path");
+            if (!pass.found) pass = Rehearse(route = Enumerable.Reverse(barren).ToArray(), "path");
+            if (!pass.found) missing.Add("the two rules apart");
+            else
+            {
+                yield return Settle(_oldSeed, pass.t);
+                yield return Film("kit", pass, route, true);
+                yield return Film("path", pass, route, true);
+            }
             var stay = Rehearse(barren, "stop");
-            yield return Settle(_oldSeed, stay.t);
-            yield return Film("stop", stay, barren, true);
-            yield return Film("hunt", stay, barren, false);
-            yield return Film("approach", stay, barren, true);
+            if (!stay.found) missing.Add("the hunt");
+            else
+            {
+                yield return Settle(_oldSeed, stay.t);
+                yield return Film("stop", stay, barren, false);
+                yield return Film("approach", stay, barren, true);
+            }
+            Assert.IsEmpty(missing, string.Join(", ", missing));
         }
 
         double Snow()
@@ -268,8 +291,9 @@ namespace HiddenHarbours.Tests.PlayMode
         (double t, Vector2 stand, int who) Find(int first, int last, double hour, int day, string[] states,
             Vector2[] path, float far, float across, float up)
         {
+            foreach (double span in new[] { 45.0, 120 })
             for (int d = day; d < day + 21; d++)
-            for (double s = 0; s < 45; s += .25)
+            for (double s = 0; s < span; s += .25)
             {
                 double t = (d + hour / 24) * GameServices.SecondsPerDay + s;
                 Restart();
@@ -278,7 +302,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     var a = _host.Drawn(i);
                     if (!a.Present || Array.IndexOf(states, a.Motion.state) < 0) continue;
-                    if (a.Motion.state == "pounce" && a.Frame != 4) continue;
+                    if (a.Motion.state == "pounce" && (a.Frame != 4 || a.Heading % 4 == 0)) continue;
                     var at = new Vector2((float)a.At.x, (float)a.At.y);
                     if (path == null) return (t, at + Vector2.down * 7, i);
                     float best = far;
@@ -294,8 +318,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (stand != Elsewhere) return (t, stand, i);
                 }
             }
-            Assert.Fail("nothing to see after " + hour);
-            return default;
+            File.AppendAllText(Path.Combine(_root, "shots.txt"), $"nothing to see after {hour} within {far} m\n");
+            return (-1, default, 0);
         }
 
         static Vector2 Route(string name, Vector2[] path, float from, Vector2 fox, float seconds)
@@ -305,12 +329,14 @@ namespace HiddenHarbours.Tests.PlayMode
             return name == "approach" && seconds > 5 ? Vector2.MoveTowards(stop, fox, (seconds - 5) * 3) : stop;
         }
 
-        static int Tenths(string name) => name is "stop" or "hunt" ? 200 : name == "approach" ? 90 : 100;
+        static int Tenths(string name) => name == "stop" ? 200 : name == "approach" ? 90 : 100;
 
         // Play the walk through unseen, and keep the first morning or evening on which it shows its point.
-        (double t, float from, Vector2 fox, int who) Rehearse(Vector2[] path, string name)
+        (bool found, double t, float from, Vector2 fox, int who) Rehearse(Vector2[] path, string name)
         {
             float length = LandAnimalIslandTests.Length(path);
+            int walks = 0, sent = 0, scared = 0;
+            (bool found, double t, float from, Vector2 fox, int who) best = default;
             for (int d = 0; d < 28; d++)
             foreach (double hour in new[] { 7.5, 8, 17.2, 18, 18.6 })
             for (double s = 0; s < 36; s += 4)
@@ -330,24 +356,45 @@ namespace HiddenHarbours.Tests.PlayMode
                         if (gap < near) { near = gap; from = m - 13; }
                     }
                     if (near < 5.4f || near > 8 || from < 0) continue;
-                    Restart();
-                    bool alert = false, left = false, hunts = false;
-                    for (int i = 0; i < Tenths(name); i++)
+                    (bool alert, bool gone, bool moves, bool hunts) Play(bool kit)
                     {
-                        Set(_oldSeed, t + i / 10.0, Route(name, path, from, fox, i / 10f), default);
-                        var mood = _host.Reaction(who);
-                        alert |= mood == LandPhase.Alert;
-                        left |= mood is LandPhase.Walk or LandPhase.Flee || _host.Drawn(who).Motion.v > 0;
-                        hunts |= i > 100 && mood == LandPhase.Calm && _host.Drawn(who).Motion.state == "pounce";
+                        Restart();
+                        _fox.LeaveAfterPathAlert = kit;
+                        bool alert = false, gone = false, moves = false, hunts = false;
+                        for (int i = 0; i < Tenths(name); i++)
+                        {
+                            Set(_oldSeed, t + i / 10.0, Route(name, path, from, fox, i / 10f), default);
+                            var mood = _host.Reaction(who);
+                            alert |= mood == LandPhase.Alert;
+                            gone |= mood is LandPhase.Walk or LandPhase.Flee;
+                            moves |= _host.Drawn(who).Motion.v > 0;
+                            hunts |= i > 100 && mood == LandPhase.Calm && _host.Drawn(who).Motion.state == "pounce";
+                        }
+                        _fox.LeaveAfterPathAlert = _original;
+                        return (alert, gone, moves, hunts);
                     }
-                    if (alert && !left && (hunts || name == "path")) return (t, from, fox, who);
+                    var ours = Play(false);
+                    bool good = ours.alert && !ours.gone && (name == "path" || !ours.moves && ours.hunts);
+                    if (name == "path")
+                    {
+                        bool kit = Play(true).gone;
+                        walks++;
+                        if (kit) sent++;
+                        if (ours.gone) scared++;
+                        good &= kit;
+                    }
+                    if (good && !best.found) best = (true, t, from, fox, who);
+                    if (good && name != "path") return best;
                     Restart();
                     Set(_oldSeed, t, Elsewhere, default);
                 }
             }
-            Assert.Fail("no morning shows " + name);
-            return default;
+            string line = $"{name}: {walks} walks past, sent off by the kit rule {sent}, by ours {scared}";
+            Debug.Log("LAND CHECK " + line);
+            File.AppendAllText(Path.Combine(_root, "shots.txt"), line + "\n");
+            return best;
         }
+
         void Lens(bool wide, Vector2 centre)
         {
             _lens.GetType().GetProperty("refResolutionY").SetValue(_lens, wide ? 540 : 360);
@@ -368,6 +415,8 @@ namespace HiddenHarbours.Tests.PlayMode
         // The same frame without and with them. Settle has put the plants into their season.
         IEnumerator Pair(string name, double t, Vector2 walker, Vector2 centre, bool wide)
         {
+            // The passenger's seat of the morning crossing is still on him.
+            if (_player.TryGetComponent<IsoCharacterSprite>(out var skin)) skin.Stance = CharacterStance.Free;
             Lens(wide, centre);
             _player.Face(Facing.Up);
             _host.enabled = false;
@@ -423,6 +472,7 @@ namespace HiddenHarbours.Tests.PlayMode
         IEnumerator Timing(Vector2[] path)
         {
             var shot = Find(0, 2, 7.7, 0, new[] { "stand", "listen", "trot" }, path, 9, 9, 4.6f);
+            Assert.GreaterOrEqual(shot.t, 0);
             yield return Settle(_oldSeed, shot.t);
             Lens(false, shot.stand);
             foreach (bool on in new[] { false, true, true, false, false, true })
@@ -445,7 +495,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // Ten pictures a second, three rendered frames to each, so the walker's gait keeps the film's time.
-        IEnumerator Film(string name, (double t, float from, Vector2 fox, int who) shot, Vector2[] path, bool wide)
+        IEnumerator Film(string name, (bool found, double t, float from, Vector2 fox, int who) shot, Vector2[] path, bool wide)
         {
             Directory.CreateDirectory(Path.Combine(_root, name));
             var skin = _player.GetComponent<IsoCharacterSprite>();
@@ -475,7 +525,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Save(name + "/" + (i / 3).ToString("D3"), wide);
                 Note(name + i / 3 + " path=" + WalkedPaths.IsOnPath(at) + " " + _host.Reaction(shot.who));
             }
-            if (skin) skin.ReleaseSpeed();
+            if (skin) skin.HoldSpeed(0);
             Time.captureFramerate = rate;
             Time.timeScale = 0;
             body.simulated = true;
