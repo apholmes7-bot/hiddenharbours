@@ -76,30 +76,30 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             new Body
             {
-                Pick = "flatbed28", Label = "Flatbed Trailer 28 ft", Faces = 1633,
+                Pick = "flatbed28", Label = "Flatbed Trailer 28 ft", Faces = 1361,
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                RollPerSide = 177, Stations = new[] { -2.90 }, DoorFaces = 0,
+                RollPerSide = 41, Stations = new[] { -2.90 }, DoorFaces = 0,
                 UsedRamps = 9, UsedRampsAllBuilds = 9,
             },
             new Body
             {
-                Pick = "flatbed53", Label = "Flatbed Trailer 53 ft", Faces = 2950,
+                Pick = "flatbed53", Label = "Flatbed Trailer 53 ft", Faces = 2406,
                 CellW = 640, CellH = 480, PivotX = 320, PivotY = 300,
-                RollPerSide = 354, Stations = new[] { -6.70, -5.50 }, DoorFaces = 0,
+                RollPerSide = 82, Stations = new[] { -6.70, -5.50 }, DoorFaces = 0,
                 UsedRamps = 9, UsedRampsAllBuilds = 9,
             },
             new Body
             {
-                Pick = "reefer28", Label = "Reefer Trailer 28 ft", Faces = 1610,
+                Pick = "reefer28", Label = "Reefer Trailer 28 ft", Faces = 1338,
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                RollPerSide = 177, Stations = new[] { -2.90 }, DoorFaces = 144,
+                RollPerSide = 41, Stations = new[] { -2.90 }, DoorFaces = 144,
                 UsedRamps = 15, UsedRampsAllBuilds = 16,
             },
             new Body
             {
-                Pick = "reefer53", Label = "Reefer Trailer 53 ft", Faces = 2433,
+                Pick = "reefer53", Label = "Reefer Trailer 53 ft", Faces = 1889,
                 CellW = 640, CellH = 480, PivotX = 320, PivotY = 300,
-                RollPerSide = 354, Stations = new[] { -6.70, -5.50 }, DoorFaces = 144,
+                RollPerSide = 82, Stations = new[] { -6.70, -5.50 }, DoorFaces = 144,
                 UsedRamps = 15, UsedRampsAllBuilds = 16,
             },
         };
@@ -503,10 +503,8 @@ namespace HiddenHarbours.Tests.RigBaking
         /// the rig publishes only ONE wheel anchor per side, so the second station has no anchor to
         /// be named after.
         ///
-        /// <para>Measured: the two stations sit 1.20 m apart and each moves 177 faces (127 before the
-        /// 2026-09-18 re-cut), so a window anywhere from ±0.32 to ±0.88 takes one axle and clears its
-        /// neighbour — re-measured on the re-cut, the stations still span −7.02…−6.38 and
-        /// −5.82…−5.18. The pups assert ONE station, so a tandem appearing on a single-axle pup
+        /// <para>Measured: the two stations sit 1.20 m apart and each moves 41 faces on the four-port rim. The rolling disc and ports stay within
+        /// 0.31 m of the station, so the existing ±0.55 m window clears its neighbour. The pups assert ONE station, so a tandem appearing on a single-axle pup
         /// cannot pass unnoticed.</para>
         /// </summary>
         [Test]

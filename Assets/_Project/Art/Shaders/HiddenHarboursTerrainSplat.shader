@@ -4,11 +4,11 @@
 // painted height data the water shader and the walk gate read (the _HeightTex vocabulary of
 // HiddenHarboursWater.shader, verbatim), classifies elevation into the StPetersShoreMap band
 // ladder with SOFT metre-scale edges, and shades each material from the terrain material kit
-// (docs/art/rigs/terrain — 21 plan-projection materials x 3 intensity steps, packed into ONE
+// (docs/art/rigs/terrain — 24 plan-projection materials plus two grass variants, three steps each, packed into ONE
 // Texture2DArray by TerrainTexArrayBuilder). World-space sampling with per-cell hashed offsets
 // on the kit's offset-allowed materials means repetition cannot align by construction.
 //
-// PAINTED OVERRIDES (PR 2): six splat maps carry twenty-one 0..1 channels, one per material. A
+// PAINTED OVERRIDES (PR 2): six splat maps carry twenty-four 0..1 channels, one per material. A
 // channel's value is BOTH the blend weight against the height-derived bands AND the position on
 // that material's intensity ladder (_Lo -> base -> _Hi; the kit designs low intensity to READ
 // sparse — README §2 — so one number does both jobs honestly). Unpainted ground renders the
@@ -36,10 +36,9 @@
 // ramp, and TerrainLight6 relights a tile per texel under the sky: Include/TerrainLight6.hlsl, statement
 // for statement from docs/art/rigs/terrain/pass9/terrainLight6.js, whose C# twin the tests hold to the
 // rig byte for byte. With the maps bound (_RelightLoaded, pushed by TerrainSplatSurface.ConfigureRelight)
-// a material whose tiles have maps renders the rig's bytes for each ladder step, lerped by the albedo's
-// own k: the ladder is kept, and a channel still picks the step. A tile without maps (the lawn's) and
-// every material while _RelightLoaded is 0 take the albedo path unchanged. Left out on purpose: ground
-// snow (the plan's decision 4) and the shoreline foam and tide (decision 5: the sea plane owns them). The
+// a channel picks one step and both paths use the same slice. Tiles without maps and
+// every material while _RelightLoaded is 0 use albedo. Snow follows the relight, and the
+// sea plane owns shoreline foam and tide. The
 // three inputs TerrainLight6 added default to unset: occ 0 and skyv 1 (_TLOccSkyv black), seaDir 1
 // (_TLSeaDir 0). The pass 9 kit's Path took index 20, F.r, the first channel of a sixth map, _SplatF,
 // when Path's tiles joined the array (slice 60).
@@ -129,13 +128,13 @@ Shader "HiddenHarbours/TerrainSplat"
         _RoadOrigin ("Road floor grid origin xy in world metres and z px per metre", Vector) = (0, 0, 32, 0)
         _RoadGrid   ("Road floor grid in chunks", Vector) = (0, 0, 0, 0)
 
-        [Header(Painted splat maps. Twenty one channels across six textures)]
+        [Header(Painted splat maps. Twenty four channels across six textures)]
         [NoScaleOffset] _SplatA ("Splat A. Grass Marram Sand Shingle", 2D) = "black" {}
         [NoScaleOffset] _SplatB ("Splat B. Ripple Shelf Silt Dirt", 2D) = "black" {}
         [NoScaleOffset] _SplatC ("Splat C. Marsh Sedge Foreshore Talus", 2D) = "black" {}
         [NoScaleOffset] _SplatD ("Splat D. Ledge Rockweed Musselbed Oysterreef", 2D) = "black" {}
         [NoScaleOffset] _SplatE ("Splat E. Eelgrass Irishmoss Lawn Mud", 2D) = "black" {}
-        [NoScaleOffset] _SplatF ("Splat F. Path", 2D) = "black" {}
+        [NoScaleOffset] _SplatF ("Splat F. Path Woodsfloor Heath Tilled", 2D) = "black" {}
 
         [Header(Band floors in metres. Builder pushes StPetersShoreMap)]
         _FloorPaint   ("Paint floor", Float) = -1.95
@@ -353,6 +352,7 @@ Shader "HiddenHarbours/TerrainSplat"
             //   18 lawn                                                          (the mown dooryard)
             //   19 mud                                                           (the px kit, E.a)
             //   20 path                                                          (terrain pass 9, F.r)
+            //   21 woodsfloor 22 heath 23 tilled (F.gba). Two more grass triplets start at 72 and 75.
             //  ONE array since the px flip (2026-09-17, owner ruling A2): every material samples
             //  _DetailArr256 at 8 m, and the old MAT_ARRAY selector retired with the 512 array.
             //  MAT_SLICE: base slice (the _Lo step; +1 base, +2 _Hi — the kit ladder, README §2). The
@@ -368,15 +368,15 @@ Shader "HiddenHarbours/TerrainSplat"
             //  The relight's maps (terrain pass 9) are built in the albedo array's slice order, so
             //  MAT_SLICE addresses them too, and TSA_MatUV's offset moves a material's maps with its albedo.
             // =========================================================================================
-            static const float MAT_SLICE[21]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60 };
-            static const float MAT_METRES[21] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
-            static const float MAT_OFFSET[21] = { 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1 };
+            static const float MAT_SLICE[24]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60, 63, 66, 69 };
+            static const float MAT_METRES[24] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
+            static const float MAT_OFFSET[24] = { 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1 };
 
             // The one place the material count lives for the fragment's local arrays and loops. The
             // three tables above must stay LITERAL-sized (the pin test parses their declared length
             // out of this source), but an array declared 18 and walked to 14 renders nothing for the
             // beds and says nothing about it — so the loops read this instead of a repeated digit.
-            #define HH_MAT_COUNT 21
+            #define HH_MAT_COUNT 24
             // The shared include's copy of the tables stands down (W4-4): these, pinned literal here,
             // are the ones, and ShallowsFloorShaderTests hold that copy equal to them.
             #define TSA_TABLES_DEFINED
@@ -412,8 +412,7 @@ Shader "HiddenHarbours/TerrainSplat"
             // The blends drawn: one material per art texel where the weights are fractions (terrain blends).
             #include "Assets/_Project/Art/Shaders/Include/TerrainPixelTrueBlend.hlsl"
 
-            // The same material RELIT (terrain pass 9): TSA_SampleMat's ladder bracket, each step's texel
-            // relit by TerrainLight6 from the kit's maps, and the two steps lerped by the same k. The
+            // Relight the same slice that TSA_SampleMat would use. The
             // rig returns sRGB bytes; the albedo array samples sRGB into linear, so the bytes are
             // linearised to land where the albedo would. The maps are LOADed whole texels (data, never
             // filtered), so no derivatives are needed inside the branch.
@@ -422,23 +421,8 @@ Shader "HiddenHarbours/TerrainSplat"
                 float2 t = floor(frac(TSA_MatUV(i, wp)) * TL6_TILE);
                 int2 T = int2((int)t.x, (TL6_TILE - 1) - (int)t.y);   // the array's rows run up the tile, the rig's down
 
-                float f = saturate(intensity) * 2.0;
-                float a = floor(min(f, 1.999));
-                float k = f - a;
-                int s0 = (int)(MAT_SLICE[i] + a);
-                int s1 = (int)min(s0 + 1.0, MAT_SLICE[i] + 2.0);
-
-                // One relight body, run once or twice: the relight is large, and two inlined copies
-                // would double the program for a step most texels never blend.
-                int steps = k > 1e-3 ? 2 : 1;
-                float3 c = float3(0, 0, 0);
-                [loop]
-                for (int st = 0; st < steps; st++)
-                {
-                    float share = steps == 1 ? 1.0 : (st == 0 ? 1.0 - k : k);
-                    c += share * TL6SrgbToLinear(TL6Relight(st == 0 ? s0 : s1, T, W, sky, occ, skyv));
-                }
-                return c;
+                int slice = (int)TSA_Slice(i, wp, intensity);
+                return TL6SrgbToLinear(TL6Relight(slice, T, W, sky, occ, skyv));
             }
 
             // The relight's sky, once per fragment. The sun is the day/night cycle's while it runs,
@@ -508,7 +492,7 @@ Shader "HiddenHarbours/TerrainSplat"
                 // seat ruling s15, 11-07: physical protection on a wall's strand;
                 // the S11 procedural foot exclusion elsewhere, including fixtures without walls.
                 float protectedFoot = SL_FootGuard(uv, max(w[5], max(w[11], w[12])));
-                float2 weightWP = SL_Prepare(wp, uv, protectedFoot, w[0] + w[7] + w[18] + w[19],
+                float2 weightWP = SL_Prepare(wp, uv, protectedFoot, w[0] + w[7] + w[18] + w[19] + w[21] + w[22] + w[23],
                     max(w[2], w[3]), shoreAddresses);
                 float2 weightUV = (weightWP - _HeightWorldMin.xy) / max(_HeightWorldSize.xy, float2(1e-3, 1e-3));
                 float weightE = e;
@@ -585,8 +569,8 @@ Shader "HiddenHarbours/TerrainSplat"
                         // Terrain pass 9, the maps bound: the relight's sky, the texel on the world's
                         // pixel grid (the rig's X east and Y SOUTH, where it anchors its noise and
                         // hashes) and the two per-texel inputs, once per fragment. Then every material
-                        // present, relit when its tiles have maps and from the albedo when not (the
-                        // lawn's). A real loop: unrolled, the relight would be inlined twenty-one times.
+                        // present, relit when its tiles have maps and from the albedo otherwise.
+                        // A real loop: unrolled, the relight would be inlined twenty-four times.
                         TL6Sky sky = TerrainSky();
                         int2 W = int2((int)floor((wp.x - _TLOrigin.x) * ppm), (int)floor((_TLOrigin.y - wp.y) * ppm));
                         float2 os = SAMPLE_TEXTURE2D_LOD(_TLOccSkyv, sampler_TLOccSkyv, uv, 0).rg;
@@ -647,6 +631,10 @@ Shader "HiddenHarbours/TerrainSplat"
                     col += w[15] * lerp(_ShelfColA.rgb,   _ShingleColB.rgb, grain);   // oysterreef
                     col += w[16] * lerp(_MarramColA.rgb,  _GrassColB.rgb,   grain);   // eelgrass
                     col += w[17] * lerp(_RippleColA.rgb,  _ShelfColB.rgb,   grain);   // irishmoss
+                    col += w[18] * lerp(_GrassColA.rgb, _GrassColB.rgb, grain);
+                    col += w[21] * lerp(_ShelfColA.rgb, _GrassColA.rgb, grain);
+                    col += w[22] * lerp(_MarramColA.rgb, _GrassColB.rgb, grain);
+                    col += w[23] * lerp(_ShelfColA.rgb, _SandColB.rgb, grain);
                     col += w[19] * lerp(_ShelfColA.rgb,   _SandColB.rgb,    grain);   // mud, on dirt's pair
                     col += w[20] * lerp(_ShingleColA.rgb, _SandColB.rgb,    grain);   // path, stones on sand
                 }
@@ -669,7 +657,7 @@ Shader "HiddenHarbours/TerrainSplat"
                     float fleck = SnowGrain(px);
                     float chip = SnowGrain(floor(px / 3));
                     float bank = TSA_VNoise(wpx * _SnowCoast.z * 5.0, 41.0);
-                    float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
+                    float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18] + w[21] + w[22] + w[23];
                     float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
                     float crumble = .22 * (chip - .5) + .15 * (fleck - .5);
                     float2 bankUV = (wp - _SnowBankRect.xy) * _SnowBankRect.zw;
@@ -707,7 +695,7 @@ Shader "HiddenHarbours/TerrainSplat"
                     // Winter stubble keeps the native ground's grain. A surviving
                     // bank favours lee sides, hedges and local depressions.
                     float value = dot(col,float3(.26,.62,.12));
-                    col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(field));
+                    col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(w[1] + w[9] + w[12]));
                     // Only soften the three-pixel gaps in settled, open snow.
                     // Keep the original crumble for coasts, tracks and drift texture.
                     if (!RF4Covered && field >= .999 && track <= 0 && !any(coverBank)

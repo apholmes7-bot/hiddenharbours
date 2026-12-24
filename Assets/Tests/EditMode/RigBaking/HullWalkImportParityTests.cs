@@ -12,6 +12,89 @@ namespace HiddenHarbours.Tests.RigBaking
     public sealed class HullWalkImportParityTests
     {
         [Test]
+        public void ReimportPreservesEveryWalkInterior()
+        {
+            const string folder = "Assets/_Project/Data/Boats/Interiors";
+            using var host = RigScriptHostFactory.Create();
+            int checkedRooms = 0;
+            foreach (string path in Directory.GetFiles(folder, "*.asset"))
+            {
+                string stem = Path.GetFileNameWithoutExtension(path);
+                var prior = AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(path.Replace('\\', '/'));
+                if (prior == null || prior.SourceSidecar?.EndsWith(".walk.json") != true) continue;
+                var hull = HullMeshFleet.Hulls.Single(h => Path.GetFileName(h.MeshAssetPath) == stem + "HullMesh.asset");
+                var rig = RigMeshExtractor.ExtractFrom(host, hull.ScriptPath, hull.GlobalName, hull: hull.Extraction);
+                var deck = ScriptableObject.CreateInstance<BoatDeckDef>();
+                var room = ScriptableObject.CreateInstance<BoatInteriorDef>();
+                try
+                {
+                    // Repeat Import's copy and populate on transient objects. The save path leaves
+                    // byte-identical serialized rooms untouched, including omitted default fields.
+                    EditorUtility.CopySerialized(prior, room);
+                    var result = HullWalkSidecarImporter.Populate(rig.Walk, rig, stem, deck, room);
+                    Assert.IsTrue(result.Ok, string.Join("; ", result.Refusals));
+                    Assert.AreEqual(JsonUtility.ToJson(prior), JsonUtility.ToJson(room), stem);
+                    checkedRooms++;
+
+                    // Distinct values ensure even an all-default multi-door hull catches an index copy.
+                    var doors = new[] { room.Door }.Concat(room.AdditionalDoors)
+                        .Where(d => !string.IsNullOrEmpty(d?.Id)).ToArray();
+                    for (int i = 0; i < doors.Length; i++)
+                    {
+                        doors[i].PullConeDegrees = 31 + i;
+                        doors[i].PullReachClearWidths = 2 + i;
+                        doors[i].CrossingConeDegrees = 51 + i;
+                        doors[i].CrossingSettleSeconds = .1f * (i + 1);
+                    }
+                    if (doors.Length < 2) continue;
+                    string expected = JsonUtility.ToJson(room);
+                    room.Door = doors.Last();
+                    room.AdditionalDoors = doors.Take(doors.Length - 1).Reverse().ToArray();
+                    Assert.IsTrue(HullWalkSidecarImporter.Populate(rig.Walk, rig, stem, deck, room).Ok, stem);
+                    Assert.AreEqual(expected, JsonUtility.ToJson(room), stem);
+                }
+                finally { Object.DestroyImmediate(deck); Object.DestroyImmediate(room); }
+            }
+            Assert.GreaterOrEqual(checkedRooms, 15);
+        }
+
+        /// <summary>The real import, onto the real file: a room it reads back unchanged keeps its bytes. The
+        /// side dragger's file is older than the stair reaches and leaves them out, so saving her unchanged
+        /// room would write them in; the carrier's has every field. Whatever the import wrote, a room or a
+        /// deck, is put back as it was.</summary>
+        [TestCase("LobsterCarrierIso")]
+        [TestCase("SideDraggerIso")]
+        public void ImportLeavesAnUnchangedRoomFileByteForByte(string stem)
+        {
+            string roomPath = "Assets/_Project/Data/Boats/Interiors/" + stem + ".asset";
+            string deckPath = DeckSidecarImporter.DeckAssetPath(stem);
+            var before = new[] { roomPath, deckPath }.ToDictionary(p => p, File.ReadAllBytes);
+            Assert.That(File.ReadAllText(roomPath).Contains("FromReach:"), Is.EqualTo(stem == "LobsterCarrierIso"),
+                "premise: only the carrier's file names the stair reaches");
+            var hull = HullMeshFleet.Hulls.Single(h => Path.GetFileName(h.MeshAssetPath) == stem + "HullMesh.asset");
+            var mesh = ScriptableObject.CreateInstance<HullMeshDef>();
+            try
+            {
+                using var host = RigScriptHostFactory.Create();
+                var rig = RigMeshExtractor.ExtractFrom(host, hull.ScriptPath, hull.GlobalName, hull: hull.Extraction);
+                var result = HullWalkSidecarImporter.Import(rig, stem, mesh, new BoatVisualDef[0]);
+                Assert.IsTrue(result.Ok, string.Join("; ", result.Refusals));
+                Assert.That(File.ReadAllBytes(roomPath).SequenceEqual(before[roomPath]), Is.True,
+                    roomPath + " was rewritten though nothing in the room had changed");
+            }
+            finally
+            {
+                Object.DestroyImmediate(mesh);
+                foreach (var file in before)
+                {
+                    if (File.ReadAllBytes(file.Key).SequenceEqual(file.Value)) continue;
+                    File.WriteAllBytes(file.Key, file.Value);
+                    AssetDatabase.ImportAsset(file.Key, ImportAssetOptions.ForceUpdate);
+                }
+            }
+        }
+
+        [Test]
         public void DeckBarge_IsAWalkableTowWithoutDriveOrPropWash()
         {
             var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/DeckBarge.asset");

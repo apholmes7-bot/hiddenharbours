@@ -66,7 +66,7 @@ namespace HiddenHarbours.Tests.PlayMode
         // ON the centre, not near it: far inside the 1/128 m step of the grid the camera snaps to at zoom 4.
         const float OnTheCentreMetres = 0.001f;
 
-        const int FullArmDepth = 63;   // since terrain pass 9 (2026-09-26): 21 materials x 3 steps, Path the 21st
+        const int FullArmDepth = 78;   // since terrain pass 9 (2026-09-26): 21 materials x 3 steps, Path the 21st
         const int BaseArmDepth = 36;   // main at 40f4656f: 12 materials x 3 steps (the other 7 in a 512 array)
 
         // Scored at -2.087 m on the play frame: deck 10%, water 2%; Grass 47, Shingle 25, Rockweed 7, Talus 5, Shelf 4.
@@ -164,7 +164,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
             {
                 Scene s = SceneManager.GetSceneAt(i);
-                if (s.IsValid() && s != clean && (s.name == StPeters || s.name == NineMileCreek))
+                if (s.IsValid() && s != clean && (s.name == StPeters || s.name == NineMileCreek || s.name == "Cumberland" || s.name == "RicePoint"))
                     yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(s);
             }
 
@@ -365,6 +365,174 @@ namespace HiddenHarbours.Tests.PlayMode
         //  The region, the hour and the frame
         // =============================================================================================
 
+        [UnityTest, Timeout(600000)]
+        public IEnumerator GroundYear()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("HH_GROUND_PLATES");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set HH_GROUND_PLATES to capture the seasonal survey.");
+            RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+            string pass = System.Environment.GetEnvironmentVariable("HH_GROUND_COMPARISON");
+            bool compare = !string.IsNullOrEmpty(pass);
+            foreach (string region in new[] { StPeters, NineMileCreek, "Cumberland", "RicePoint" })
+            {
+                if (compare && (region == "Cumberland" || (pass == "before" && region == "RicePoint"))) continue;
+                yield return LoadRegion(region);
+                var follow = FindPersistentFollow();
+                _cam = follow.GetComponent<Camera>();
+                follow.enabled = false;
+                _w = compare ? 1920 : 512;
+                _h = compare ? 1080 : 288;
+                _rt = new RenderTexture(_w, _h, 24, RenderTextureFormat.ARGBHalf);
+                _rt.Create();
+                _cam.targetTexture = _rt;
+                if (compare) follow.SetFraming(follow.WorldHeightFor(CameraFraming.OnFoot), 0f);
+                else _cam.orthographicSize = _h / 64f;
+                var clock = GameServices.Clock;
+                clock.TimeScale = 0;
+                var env = GameServices.Environment;
+                var noons = Enumerable.Range(1, GameServices.DaysPerSeason - 1);
+                float Water(int d) => env.WaterLevelAt((d + 0.5) * GameServices.Config.SecondsPerDay);
+                int low = noons.OrderBy(Water).First();
+                int mid = noons.OrderBy(d => Mathf.Abs(Water(d) - env.ActiveTideProfile.MeanLevel)).First();
+                foreach (var (hour, day, light) in compare
+                    ? new[] { (12, low, "low"), (12, mid, "middle"), (12, 8, "summer"), (18, 8, "sunset"),
+                              (12, 41, "autumn"), (12, 69, "winter") }
+                    : new[] { (12, 9, "summer"), (18, 41, "sunset"), (12, 69, "winter"), (23, 9, "night") })
+                {
+                    bool tide = light == "low" || light == "middle";
+                    if ((pass == "before" && !tide) || (tide && region == "RicePoint")) continue;
+                    clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
+                    yield return new WaitForSeconds(0.45f);
+                    for (int i = 0; i < 8; i++) yield return null;
+                    Debug.Log($"GroundYear {region} {light} {clock.Season} {clock.HourOfDay} {Shader.GetGlobalColor("_DayNightTint")}");
+                    foreach (var (place, px, py) in Stations(region))
+                    {
+                        // The field survey point is now woodland. Use the open meadow and the
+                        // sandward side of the flats so the flood still leaves ground in view.
+                        var (x, y) = compare && region == StPeters && place == "field" ? (-15, -27)
+                            : compare && !tide && place == "flats" ? (-53, 31) : (px, py);
+                        if (compare)
+                        {
+                            if (tide && place != "flats" && place != "shore") continue;
+                            bool noon = light == "summer" &&
+                                (place == "tavern" || place == "saltbox-north" || place == "market");
+                            if (!tide && !noon && place != "square" && place != "farm" && place != "field" &&
+                                place != "flats" && place != "cottage" && place != "pasture") continue;
+                            if ((light == "winter" || light == "autumn") && place != "farm" && place != "field") continue;
+                        }
+                        _cam.transform.position = new Vector3(x, y, _cam.transform.position.z);
+                        yield return SettleAfterMove();
+                        FindTheGround(new Vector2(x, y));
+                        if (place == (compare ? "farm" : "saltbox") && light == "summer")
+                        {
+                            foreach (var tex in Resources.FindObjectsOfTypeAll<Texture2DArray>())
+                                if (tex.width == 256 && tex.depth >= 60)
+                                    Debug.Log($"GroundYear array {tex.name} {tex.depth} {tex.format} {tex.mipmapCount} {UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(tex)}");
+                            var frames = new float[60];
+                            for (int i = 0; i < frames.Length; i++) { yield return null; frames[i] = Time.unscaledDeltaTime * 1000; }
+                            System.Array.Sort(frames);
+                            Debug.Log($"GroundYear {place} ms median {frames[30]} p90 {frames[54]} {SystemInfo.graphicsDeviceName}");
+                        }
+                        var look = new MaterialPropertyBlock();
+                        _ground.GetPropertyBlock(look);
+                        var cover = look.GetTexture("_GroundPaint");
+                        if (pass != "old" && pass != "before")
+                        {
+                            Assert.IsNotNull(cover);
+                            Assert.AreEqual(1520, cover.width);
+                            var floor = new MaterialPropertyBlock();
+                            _surface.WriteGroundFloor(floor);
+                            Assert.AreSame(cover, floor.GetTexture("_GroundPaint"), "the same painted cells below water");
+                        }
+                        if (compare)
+                        {
+                            var ramp = look.GetTexture("_RelightRamp");
+                            var weather = env.Sample();
+                            Debug.Log($"GroundMatch {region} {place} {light} at={x},{y} height={2*_cam.orthographicSize} day={day} seed={env.WorldSeed} wind={weather.WindVector} vis={weather.Visibility} water={env.WaterLevelAt(clock.TotalSeconds)} ramp={ramp.width}x{ramp.height} year={look.GetVector("_GroundYear")} relit={look.GetFloat("_RelightLoaded")}");
+                        }
+                        Assert.AreEqual(1f, look.GetFloat("_RelightLoaded"));
+                        if (place == "square" || place == "tavern")
+                            Assert.AreEqual(0f, look.GetFloat("_RoadLoaded"), place);
+                        if (place == "cottage" && light != "night")
+                        {
+                            Assert.IsTrue(SunCasterInstaller.Instance.Installed.Any(s =>
+                                s != null && s.name == "sageCottage" && s.IsDrawing),
+                                "The cottage must cast a visible shadow before the shutter opens.");
+                            if (compare) Assert.AreEqual(1f, look.GetFloat("_RoadLoaded"), place);
+                        }
+                        SaveGroundView(dir, $"{region}-{place}-{light}");
+                        if (pass == "final" && place == "cottage" && light == "summer")
+                        {
+                            // Record the same lawn unobstructed for comparison with the original survey.
+                            var roads = _surface.GetComponentInChildren<RoadFloorStreamer>();
+                            Assert.IsNotNull(roads);
+                            roads.enabled = false;
+                            try
+                            {
+                                for (int i = 0; i < 4; i++) yield return null;
+                                _ground.GetPropertyBlock(look);
+                                Assert.AreEqual(0f, look.GetFloat("_RoadLoaded"));
+                                SaveGroundView(dir, $"{region}-{place}-{light}-without-roads");
+                            }
+                            finally { roads.enabled = true; }
+                        }
+                    }
+                }
+                follow.enabled = true;
+                _cam.targetTexture = null;
+                _rt.Release();
+                Object.DestroyImmediate(_rt);
+                _rt = null;
+                clock.TimeScale = 1;
+            }
+        }
+
+        static IEnumerator SettleAfterMove()
+        {
+            // A survey jump can outrun the distance scan. Wait for the new road plan too.
+            SunCasterInstaller.Instance.ScanLoadedScenes();
+            for (int i = 0; i < 4; i++) yield return null;
+            foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+            foreach (var roads in root.GetComponentsInChildren<RoadFloorStreamer>())
+            {
+                if (!roads.Open) continue;
+                // Held includes pending decodes. Give uploads 120 more frames after the last increase.
+                int held = roads.Held;
+                for (int quiet = 0; quiet < 120;)
+                {
+                    yield return null;
+                    quiet = roads.Held > held ? 0 : quiet + 1;
+                    held = roads.Held;
+                }
+                Debug.Log($"Ground roads settled with {held} chunks.");
+            }
+        }
+
+        void SaveGroundView(string directory, string name)
+        {
+            var picture = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
+            picture.LoadRawTextureData(Capture());
+            picture.Apply();
+            File.WriteAllBytes(Path.Combine(directory, name + ".png"), picture.EncodeToPNG());
+            Object.DestroyImmediate(picture);
+        }
+
+        static (string, int, int)[] Stations(string region)
+        {
+            switch (region)
+            {
+                case StPeters: return new[] { ("saltbox",25,6), ("farm",21,23), ("square",3,30), ("tavern",-16,4),
+                    ("garden",-16,19), ("school",-11,32), ("sage",84,26), ("wharf",189,-6),
+                    ("field",57,4), ("flats",-74,31), ("west",-40,-25) };
+                case NineMileCreek: return new[] { ("cottage",-208,58), ("saltbox-north",-148,194),
+                    ("camp",-5,-28), ("shore",52,-75), ("market",92,124), ("creek",-47,48),
+                    ("inland",-157,90), ("west",-240,110) };
+                case "Cumberland": return new[] { ("golf",-101,105), ("green",356,196), ("field",124,30) };
+                default: return new[] { ("pasture",103,62), ("coast",-77,-59) };
+            }
+        }
+
         static void RequireAGraphicsDevice()
         {
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
@@ -524,6 +692,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 8; i++) yield return null;
             yield return SettleCamera(_cam);
             yield return EaseOntoTheCentre(at);
+            yield return SettleAfterMove();
 
             Time.timeScale = 0f;
             for (int i = 0; i < 2; i++) yield return null;

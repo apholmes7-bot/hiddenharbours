@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEditor;
+using UnityEditor.SceneManagement;
+using HiddenHarbours.Economy;
+using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Boats;
@@ -20,6 +23,50 @@ namespace HiddenHarbours.Tests.EditMode
     public class OwnedFleetTests
     {
         private readonly List<Object> _spawned = new();
+
+        [Test]
+        public void EveryListedBoatResolvesInTheCommittedStartingFleet()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Project/Scenes/StPeters.unity");
+            try
+            {
+                var fleets = new List<OwnedFleet>();
+                foreach (var root in scene.GetRootGameObjects())
+                    fleets.AddRange(root.GetComponentsInChildren<OwnedFleet>(true));
+                Assert.AreEqual(1, fleets.Count);
+                using var fleet = new SerializedObject(fleets[0]);
+                var registry = fleet.FindProperty("_registry");
+                var ids = new Dictionary<string, BoatHullDef>();
+                foreach (SerializedProperty entry in registry)
+                {
+                    var hull = (BoatHullDef)entry.objectReferenceValue;
+                    ids[hull.Id] = hull;
+                    if (hull.PurchaseVariants == null) continue;
+                    foreach (var variant in hull.PurchaseVariants)
+                        ids[variant.Id] = variant;
+                }
+
+                var offers = Resources.LoadAll<ShipwrightOffer>("Catalog");
+                Assert.IsNotEmpty(offers);
+                var berths = new List<PlayerBerth>(Resources.LoadAll<PlayerBerth>("PlayerBerths"));
+                var home = Resources.Load<PlayerBerth>("PlayerBerths/StPetersHead");
+                foreach (var offer in offers)
+                {
+                    if (!offer.Catalog.Listed) continue;
+                    Assert.IsTrue(ids.TryGetValue(offer.BoatId, out var hull), $"Paying for {offer.BoatId} grants no hull");
+                    if (string.IsNullOrEmpty(offer.DeliveryBerthId))
+                    {
+                        Assert.IsTrue(home.Fits(hull),
+                            $"{offer.BoatId} is too big for the berth a load puts her at, and her offer names no other");
+                        continue;
+                    }
+                    var berth = berths.Find(b => b.Id == offer.DeliveryBerthId);
+                    Assert.IsNotNull(berth, $"{offer.BoatId} is delivered to {offer.DeliveryBerthId}, which is no berth");
+                    Assert.IsTrue(berth.Fits(hull), $"{offer.BoatId} does not fit {offer.DeliveryBerthId}");
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
 
         [SetUp]
         public void SetUp()
@@ -85,6 +132,332 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         // ---- tests --------------------------------------------------------------------------
+
+        [Test]
+        public void MusselSale_RefusesOneCoinShort_ThenRestoresOwnedAndPaid()
+        {
+            var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/MusselBoatOffer");
+            Assert.AreEqual(15800, offer.Price);
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var punt = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            var (fleet, boat, hold, _) = MakeFleet(new[] { dory, punt }, dory);
+            var tank = boat.gameObject.AddComponent<BoatFuelTank>();
+            tank.Configure(dory);
+            var shop = new GameObject("Yard");
+            _spawned.Add(shop);
+            var wallet = shop.AddComponent<HiddenHarbours.Player.PlayerWallet>();
+            var seller = shop.AddComponent<Shipwright>();
+            var travel = shop.AddComponent<RegionTravelCoordinator>();
+            travel.Configure(null, boat.transform, null, null);
+            var service = shop.AddComponent<SaveService>();
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic;
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid() + ".json");
+            var previousSave = GameServices.Save;
+            var previousWallet = GameServices.Wallet;
+            try
+            {
+                typeof(SaveService).GetMethod("Open", flags).Invoke(service, new object[] { path });
+                GameServices.Save = service;
+                GameServices.Wallet = wallet;
+                EventBus.Subscribe<BoatPurchased>(travel.OnBoatPurchased);
+                EventBus.Subscribe((System.Action<BoatPurchased>)typeof(SaveService).GetMethod("OnBoatPurchased", flags)
+                    .CreateDelegate(typeof(System.Action<BoatPurchased>), service));
+                service.Current.OwnedBoats = new List<string> { dory.Id };
+                service.Current.ActiveHullId = dory.Id;
+                InstrumentLocker.Add(service.Current, dory.Id, BoatEquipment.FishFinderId);
+                Assert.IsTrue(hold.TryAdd(new CatchItem("fish.atlantic_cod", "Atlantic cod", FishCategory.InshoreGroundfish, 1f, 10, .5f)));
+                wallet.Add(15799);
+                Assert.IsFalse(seller.TryBuy(offer, wallet));
+                Assert.AreEqual(15799, wallet.Money);
+                Assert.AreSame(dory, boat.Hull);
+                Assert.AreEqual(dory.Id, service.Current.ActiveHullId);
+                CollectionAssert.AreEqual(new[] { dory.Id }, service.Current.OwnedBoats);
+
+                wallet.Add(38);
+                Assert.IsTrue(seller.TryBuy(offer, wallet));
+                Assert.AreEqual(37, wallet.Money);
+                Assert.AreEqual(50, hold.CapacityUnits);
+                Assert.AreEqual(1, hold.UsedUnits);
+                Assert.AreEqual("diesel", tank.Grade);
+                Assert.AreEqual(65, tank.Litres);
+                service.Save();
+                var loaded = SaveStore.Read(path);
+                Assert.AreEqual(37, loaded.Money);
+                Assert.AreEqual(offer.BoatId, loaded.ActiveHullId);
+                CollectionAssert.AreEquivalent(new[] { dory.Id, offer.BoatId }, loaded.OwnedBoats);
+                Assert.IsTrue(InstrumentLocker.Owns(loaded, dory.Id, BoatEquipment.FishFinderId));
+                Assert.IsFalse(InstrumentLocker.Owns(loaded, offer.BoatId, BoatEquipment.FishFinderId));
+
+                boat.SetHull(dory);
+                fleet.RestoreFromSave(loaded);
+                Assert.AreEqual(offer.BoatId, boat.Hull.Id);
+                var rows = new List<BuyRow>();
+                var arms = new BuyCatalog.SellerArms(seller, null, null, null, null, null, null);
+                var stock = new BuyCatalog.CatalogStock(new[] { offer }, null, null, null, null, null, null);
+                BuyCatalog.BuildFrom(arms, stock, offer.Price, loaded, null, rows);
+                Assert.IsTrue(rows[0].Quote.Owned);
+                Assert.IsFalse(BuyCatalog.Confirm(rows[0]));
+                Assert.AreEqual(37, wallet.Money);
+
+                var legacy = MakeFleet(new[] { dory }, dory);
+                legacy.fleet.RestoreFromSave(loaded);
+                Assert.AreSame(dory, legacy.boat.Hull);
+            }
+            finally
+            {
+                GameServices.Save = previousSave;
+                GameServices.Wallet = previousWallet;
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
+        public void MusselWheel_HasDepthAndAcceptsGpsAndFinderButNotLoran()
+        {
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/MusselBoat.asset");
+            Assert.AreEqual(SounderKind.Depth, BoatEquipment.EffectiveFit(hull, null).Sounder);
+            var fit = BoatEquipment.EffectiveFit(hull, new[] { BoatEquipment.GpsId, BoatEquipment.FishFinderId,
+                BoatEquipment.LoranId, BoatEquipment.DepthSounderId });
+            Assert.IsTrue(fit.Gps);
+            Assert.AreEqual(SounderKind.Fish, fit.Sounder);
+            Assert.IsFalse(fit.Loran);
+        }
+
+        [TestCase("wharf", false)]
+        [TestCase("wharf", true)]
+        [TestCase("island", false)]
+        [TestCase("island", true)]
+        [TestCase("aground", false)]
+        [TestCase("aground", true)]
+        public void DeliveryUsesTheNewHullAtTheCreek(string start, bool travelFirst)
+        {
+            var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/MusselBoatOffer");
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var punt = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            var (fleet, boat, hold, _) = MakeFleet(new[] { dory, punt }, dory);
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            var root = new GameObject("Travel");
+            _spawned.Add(root);
+            var travel = root.AddComponent<RegionTravelCoordinator>();
+            travel.Configure(null, boat.transform, null, null);
+            var creek = root.AddComponent<HiddenHarbours.World.PaintedTidalTerrain>();
+            creek.Map = NineMileCreekBuilder.LoadGround();
+            var originalRegion = GameServices.CurrentRegionId;
+            int count = Object.FindObjectsByType<OwnedFleet>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+            var notices = new List<string>();
+            void Notice(DevNotice n) => notices.Add(n.Text);
+            EventBus.Subscribe<DevNotice>(Notice);
+            try
+            {
+                GameServices.CurrentRegionId = slot.RegionId;
+                Vector2 mark = slot.Centre(dory);
+                if (start == "island") mark = StPetersBuilder.DoryMooredPos;
+                if (start == "aground")
+                {
+                    mark = new Vector2(198, 124);
+                    Assert.Greater(creek.ElevationAt(mark), NineMileCreekMainland.SpringLowWater);
+                }
+                travel.RestoreBoat(new Whereabouts(start == "island" ? "region.st_peters" : slot.RegionId, mark, -90));
+                Assert.AreEqual(start != "island", boat.gameObject.activeSelf);
+                EventBus.Clear<BoatPurchased>();
+                if (!travelFirst && boat.gameObject.activeSelf) EventBus.Subscribe<BoatPurchased>(fleet.OnBoatPurchased);
+                EventBus.Subscribe<BoatPurchased>(travel.OnBoatPurchased);
+                if (travelFirst && boat.gameObject.activeSelf) EventBus.Subscribe<BoatPurchased>(fleet.OnBoatPurchased);
+                var wallet = root.AddComponent<HiddenHarbours.Player.PlayerWallet>();
+                wallet.Add(offer.Price);
+                Assert.IsTrue(root.AddComponent<Shipwright>().TryBuy(offer, wallet));
+                Assert.IsTrue(boat.gameObject.activeSelf);
+                Assert.AreEqual(slot.RegionId, travel.BoatRegionId);
+                Assert.AreEqual("boat.mussel_boat", boat.Hull.Id);
+                Assert.AreSame(boat.Hull, hold.Hull);
+                Assert.AreEqual(slot.Centre(boat.Hull), (Vector2)boat.transform.position);
+                Assert.AreEqual(0, Mathf.DeltaAngle(-slot.Heading, boat.transform.eulerAngles.z), .001f);
+                Assert.Greater(NineMileCreekMainland.SpringLowWater - creek.ElevationAt(boat.transform.position),
+                    boat.Hull.DraughtMeters);
+                Assert.AreEqual(count, Object.FindObjectsByType<OwnedFleet>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length);
+                Assert.IsFalse(notices.Exists(n => n.Contains("Too big")));
+            }
+            finally
+            {
+                GameServices.CurrentRegionId = originalRegion;
+                EventBus.Unsubscribe<DevNotice>(Notice);
+            }
+        }
+
+        // The save holds which boat is in use and not where she lies. Both listeners hear the load, in either
+        // order, and the berth at the head of the St Peters pier is where every boat starts.
+        [TestCase("MusselBoat", false)]
+        [TestCase("MusselBoat", true)]
+        [TestCase("Dory", false)]
+        [TestCase("Dory", true)]
+        [TestCase("Punt", false)]
+        [TestCase("Punt", true)]
+        public void Load_LaysABoatWhereSheCanBeReached(string asset, bool travelFirst)
+        {
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var punt = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            var saved = AssetDatabase.LoadAssetAtPath<BoatHullDef>($"Assets/_Project/Data/Boats/{asset}.asset");
+            bool delivered = asset == "MusselBoat";
+            var (fleet, boat, hold, _) = MakeFleet(new[] { dory, punt }, dory);
+            var creek = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            var home = new Whereabouts("region.st_peters", StPetersBuilder.DoryMooredPos, -StPetersBuilder.DoryMooredHeadingDegrees);
+            var root = new GameObject("Travel");
+            _spawned.Add(root);
+            var travel = root.AddComponent<RegionTravelCoordinator>();
+            travel.Configure(null, boat.transform, null, null);
+            var hears = (System.Action<GameLoaded>)typeof(RegionTravelCoordinator).GetMethod("OnGameLoaded",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .CreateDelegate(typeof(System.Action<GameLoaded>), travel);
+            var (region, save, where, lookup) = (GameServices.CurrentRegionId, GameServices.Save,
+                GameServices.Whereabouts, BoatDeliveries.Lookup);
+            var notices = new List<string>();
+            void Notice(DevNotice n) => notices.Add(n.Text);
+            EventBus.Subscribe<DevNotice>(Notice);
+            try
+            {
+                GameServices.CurrentRegionId = home.RegionId;
+                GameServices.Whereabouts = travel;
+                GameServices.Save = new RestoreSaveStub(new SaveData { ActiveHullId = saved.Id });
+                // Where she lies with no berth named for her: a boat that fits must still lie exactly there.
+                BoatDeliveries.Lookup = null;
+                travel.RestoreBoat(home);
+                fleet.RestoreFromSave(GameServices.Save.Current);
+                Vector3 mark = boat.transform.position;
+                float heading = boat.transform.eulerAngles.z;
+                Assert.AreEqual(delivered, notices.Exists(n => n.Contains("Too big")));
+                notices.Clear();
+                boat.SetHull(dory);
+                hold.SetHull(dory);
+
+                BoatDeliveryOffers.Register();
+                travel.RestoreBoat(home);
+                Assert.IsTrue(boat.gameObject.activeSelf);
+                Assert.AreEqual((Vector3)home.LocalPosition, boat.transform.position);
+                if (travelFirst) EventBus.Subscribe(hears);
+                EventBus.Subscribe<GameLoaded>(fleet.OnGameLoaded);
+                if (!travelFirst) EventBus.Subscribe(hears);
+
+                EventBus.Publish(new GameLoaded());
+
+                Assert.AreEqual(saved.Id, boat.Hull.Id);
+                Assert.AreSame(boat.Hull, hold.Hull);
+                Assert.AreEqual(!delivered, boat.gameObject.activeSelf, "she shows only in the region she lies in");
+                Assert.AreEqual(delivered ? creek.RegionId : home.RegionId, travel.BoatRegionId);
+                Assert.AreEqual(delivered ? (Vector3)creek.Centre(saved) : mark, boat.transform.position);
+                Assert.AreEqual(0, Mathf.DeltaAngle(delivered ? -creek.Heading : heading, boat.transform.eulerAngles.z), .001f);
+                Assert.IsFalse(notices.Exists(n => n.Contains("Too big")));
+                Assert.AreEqual(delivered ? 1 : 0, notices.Count, string.Join(" | ", notices));
+                if (delivered) StringAssert.StartsWith("The Mussel Boat is at the ", notices[0]);
+            }
+            finally
+            {
+                (GameServices.CurrentRegionId, GameServices.Save, GameServices.Whereabouts, BoatDeliveries.Lookup) =
+                    (region, save, where, lookup);
+                EventBus.Unsubscribe<DevNotice>(Notice);
+            }
+        }
+
+        /// <summary>
+        /// Most offers name no berth: the hull goes where the player's boat already lies. Left in the other
+        /// region she is hidden and off the bus, so the sale must reach her another way. She has to end up
+        /// exactly as if he had been standing beside her, and still be his after he takes her wheel, saves
+        /// and continues.
+        /// </summary>
+        [TestCase("PuntOffer")]
+        [TestCase("PuntUpgradedOffer")]
+        [TestCase("DoryOutboardOffer")]
+        public void AHullWithNoNamedBerth_BoughtOutOfSight_LiesWhereTheBoatWasLeft(string asset)
+        {
+            var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/" + asset);
+            Assert.IsTrue(string.IsNullOrEmpty(offer.DeliveryBerthId), "fixture: this offer names no berth");
+            var hulls = System.Array.ConvertAll(new[] { "Dory", "DoryOutboard", "Punt" }, n =>
+                AssetDatabase.LoadAssetAtPath<BoatHullDef>($"Assets/_Project/Data/Boats/{n}.asset"));
+            var dory = hulls[0];
+            var mooring = new Whereabouts("region.st_peters", StPetersBuilder.DoryMooredPos, -StPetersBuilder.DoryMooredHeadingDegrees);
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic;
+            System.Action<T> Hears<T>(SaveService save, string method) => (System.Action<T>)typeof(SaveService)
+                .GetMethod(method, flags).CreateDelegate(typeof(System.Action<T>), save);
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid() + ".json");
+            var (region, previousSave) = (GameServices.CurrentRegionId, GameServices.Save);
+            var lay = new List<(Vector3 at, float heading)>();
+            try
+            {
+                foreach (bool inSight in new[] { true, false })
+                {
+                    if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+                    EventBus.Clear<ActiveBoatChanged>();
+                    var (fleet, boat, hold, _) = MakeFleet(hulls, dory);
+                    var root = new GameObject("Travel");
+                    _spawned.Add(root);
+                    var travel = root.AddComponent<RegionTravelCoordinator>();
+                    travel.Configure(null, boat.transform, null, null);
+                    GameServices.CurrentRegionId = inSight ? mooring.RegionId : "region.nine_mile_creek";
+                    travel.RestoreBoat(mooring);
+                    Assert.AreEqual(inSight, boat.gameObject.activeSelf);
+                    if (!inSight) EventBus.Unsubscribe<BoatPurchased>(fleet.OnBoatPurchased);   // as her OnDisable does
+                    EventBus.Subscribe<BoatPurchased>(travel.OnBoatPurchased);
+
+                    var service = root.AddComponent<SaveService>();
+                    typeof(SaveService).GetMethod("Open", flags).Invoke(service, new object[] { path });
+                    GameServices.Save = service;
+                    service.Current.OwnedBoats = new List<string> { dory.Id };
+                    service.Current.ActiveHullId = dory.Id;
+                    EventBus.Subscribe(Hears<BoatPurchased>(service, "OnBoatPurchased"));
+                    EventBus.Subscribe(Hears<ActiveBoatChanged>(service, "OnActiveBoatChanged"));
+
+                    var wallet = root.AddComponent<HiddenHarbours.Player.PlayerWallet>();
+                    wallet.Add(offer.Price);
+                    Assert.IsTrue(root.AddComponent<Shipwright>().TryBuy(offer, wallet));
+                    Assert.AreEqual(0, wallet.Money);
+                    // He comes back to her and takes the wheel, which names the hull she wears.
+                    EventBus.Publish(new ActiveBoatChanged(boat.Hull.Id, boat.Hull.CameraWorldHeightMeters, boat.Hull.LengthMeters));
+                    Assert.AreEqual(offer.BoatId, service.Current.ActiveHullId,
+                        $"paid {offer.Price}, {(inSight ? "in sight of" : "out of sight of")} the boat, and it is not the boat he sails");
+                    Assert.AreEqual(offer.BoatId, boat.Hull.Id);
+                    Assert.AreSame(boat.Hull, hold.Hull);
+                    Assert.AreEqual(mooring.RegionId, travel.BoatRegionId);
+                    Assert.AreEqual(inSight, boat.gameObject.activeSelf, "she shows only in the region she lies in");
+                    lay.Add((boat.transform.position, boat.transform.eulerAngles.z));
+
+                    service.Save();
+                    var loaded = SaveStore.Read(path);
+                    Assert.AreEqual(0, loaded.Money);
+                    CollectionAssert.AreEquivalent(new[] { dory.Id, offer.BoatId }, loaded.OwnedBoats);
+                    var again = MakeFleet(hulls, dory);
+                    again.boat.BerthRegionId = mooring.RegionId;
+                    again.boat.transform.SetPositionAndRotation(mooring.LocalPosition, Quaternion.Euler(0, 0, mooring.HeadingDegrees));
+                    again.fleet.RestoreFromSave(loaded);
+                    Assert.AreEqual(offer.BoatId, again.boat.Hull.Id, "and a Continue puts him back in her");
+                    Assert.IsFalse(again.boat.Berths.IntersectsDeck(mooring.RegionId, again.boat.transform, again.boat.Hull));
+                }
+                Assert.AreEqual(lay[0], lay[1], "the same place, whether he saw her change or not");
+            }
+            finally
+            {
+                (GameServices.CurrentRegionId, GameServices.Save) = (region, previousSave);
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+            }
+        }
+
+        [TestCase("boat.nobody", "", "no hull with that id")]
+        [TestCase("boat.mussel_boat", "player_berth.nowhere", "no berth has that id")]
+        [TestCase("boat.nobody", "player_berth.nine_mile_creek_apron", "no hull with that id")]
+        [TestCase("", "player_berth.nine_mile_creek_apron", "no boat")]
+        public void ADeliveryThatFails_SaysSoInTheLog(string id, string berth, string reason)
+        {
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var (_, boat, _, _) = MakeFleet(new[] { dory }, dory);
+            var root = new GameObject("Travel");
+            _spawned.Add(root);
+            var travel = root.AddComponent<RegionTravelCoordinator>();
+            if (id != "") travel.Configure(null, boat.transform, null, null);
+            if (berth == "") boat.gameObject.SetActive(false);   // left in another region
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex(reason));
+            travel.OnBoatPurchased(new BoatPurchased(id, 15800, default, berth));
+            Assert.AreSame(dory, boat.Hull);
+        }
 
         [TestCase(false, TestName = "Restore_PreservesClearMooringInsideApproach")]
         [TestCase(true, TestName = "Restore_MovesHullCuttingDeckToBerth")]

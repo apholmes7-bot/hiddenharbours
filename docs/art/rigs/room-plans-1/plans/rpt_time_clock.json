@@ -1,0 +1,46 @@
+{
+ "form":1,
+ "id":"rpt.time_clock",
+ "place":"rice_point",
+ "building":"time_clock",
+ "name":"the time clock",
+ "use":"work",
+ "record":"structure.rpt_time_clock",
+ "from":{"kit":"rice-point-rooms-1","plan":"plan/time_clock.plan.json","dialect":"house plus"},
+ "people":"every hand, twice a day",
+ "special":["the clock itself, straight in from the door"],
+ "notes":["One standing place, straight in from the door. No route is asked of it."],
+ "assumed":null,
+ "outside":"RptLanding_timeClockShed.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[1.8,1.5],
+ "ground":[0,0],
+ "floor":0.02,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[{"file":"docs/art/rigs/rice-point-rooms-1/sheets/RptRoom_time_clock.png","size":[62,92],"pivot":[31,74],"pivotZ":0,"strips":null}],
+   "strips":[],
+   "outline":[[[-0.9,-0.75],[0.9,-0.75],[0.9,0.75],[-0.9,0.75]]],
+   "rooms":[{"id":"clock_booth","name":"the clock booth","kind":null,"floor":"driftE","wall":"slateBoard","areas":[[-0.7,-0.55,0.7,0.55]]}],
+   "partitions":[],
+   "doorways":[],
+   "doors":[{"wall":"south","at":[0.4,0.75],"line":[[-0.1,0.75],[0.9,0.75]],"clear":1,"drawn":0.92,"shut":false,"main":true,"room":"clock_booth"}],
+   "windows":[{"wall":"south","at":-0.45,"width":0.54,"sill":0.98,"head":1.63,"drawn":false,"chosen":false}],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"timeClock.0","kit":"resort-and-harbour-fittings-1","key":"timeClock","picture":"rf_timeClock_S","at":[0.38,-0.55],"z":0,"faces":"south","high":1.75,"rect":[0.17,-0.55,0.59,-0.35],"blocks":false,"mount":"wall","layer":"wall","near":0},
+    {"id":"cardRack.1","kit":"resort-and-harbour-fittings-1","key":"cardRack","picture":"rf_cardRack_S","at":[-0.12,-0.55],"z":0,"faces":"south","high":1.75,"rect":[-0.37,-0.55,0.13,-0.43],"blocks":false,"mount":"wall","layer":"wall","near":0},
+    {"id":"boothStove.2","kit":"resort-and-harbour-fittings-1","key":"boothStove","name":"stove","picture":"rf_boothStove_S","at":[-0.46,-0.26],"z":0,"faces":"south","high":2.3,"rect":[-0.67,-0.47,-0.25,-0.05],"blocks":true,"mount":"ground","layer":"stand","near":-0.05}
+   ],
+   "places":[],
+   "lamps":[{"id":"boothStove.2","name":"stove","at":[-0.46,-0.06],"z":0.4,"drawn":true}],
+   "lit":{"evening":["boothStove.2"],"night":["boothStove.2"]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}

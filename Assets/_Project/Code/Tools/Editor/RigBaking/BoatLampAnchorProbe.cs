@@ -291,7 +291,17 @@ namespace HiddenHarbours.Tools.RigBaking
             // ---- the two the rig publishes no anchor for, placed against her published HOUSE ---------
             HouseBox house = ReadHouse(host, g, opts);
 
-            if (house.HasGlowRoom)
+            Vector3 RigLamp(string name)
+            {
+                string lens = $"{g}.walk().anchors.lamps.{name}";
+                return new Vector3((float)host.EvaluateNumber(lens + ".x"),
+                                   (float)host.EvaluateNumber(lens + ".y"),
+                                   (float)host.EvaluateNumber(lens + ".z"));
+            }
+
+            if (hull.HasRigLamps)
+                m.Stations.Add(new Station(HullLampKind.CabinGlow, RigLamp("cabin"), 0, "anchors.lamps.cabin"));
+            else if (house.HasGlowRoom)
                 m.Stations.Add(new Station(HullLampKind.CabinGlow,
                     new Vector3(0f, house.GlowY, house.GlowZ), 0,
                     "HOUSE " + house.GlowRoom + " box centre, at her glass band"));
@@ -309,10 +319,13 @@ namespace HiddenHarbours.Tools.RigBaking
 
             if (house.HasConnedRoof)
             {
-                float mountY = house.ConnedRoofFrontY - SearchlightBracketAftMetres;
+                Vector3 lens = hull.HasRigLamps ? RigLamp("searchlight") : default;
+                float mountY = hull.HasRigLamps ? lens.y : house.ConnedRoofFrontY - SearchlightBracketAftMetres;
                 m.BeamClearanceMetres = mountY + ShippedBeamRangeMetres - m.StemY;
                 if (!hull.AllowSearchlight)
                     m.SearchlightRefusal = "The roof carries work floods only.";
+                else if (hull.HasRigLamps && ClearsHerOwnStem(m.BeamClearanceMetres))
+                    m.Stations.Add(new Station(HullLampKind.Spotlight, lens, 0, "anchors.lamps.searchlight"));
                 else if (ClearsHerOwnStem(m.BeamClearanceMetres))
                 {
                     float seat = SeatOnHerTop(hull.MeshAssetPath, mountY, house.ConnedRoofZ, out bool lifted);

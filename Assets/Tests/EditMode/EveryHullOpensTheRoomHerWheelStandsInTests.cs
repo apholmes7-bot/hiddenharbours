@@ -71,6 +71,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["ExpressCruiser"] = "house",
             ["LobsterBoat"] = "house_sole",
             ["MusselBoat"] = "wheelhouse",
+            ["LobsterCarrier"] = "bridge",
             ["CoastalPacket"] = "bridge_sole",
             ["Tanker"] = "bridge_sole",
         };
