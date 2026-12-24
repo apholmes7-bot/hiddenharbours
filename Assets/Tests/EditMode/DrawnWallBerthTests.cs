@@ -1,0 +1,203 @@
+using System.Collections.Generic;
+using HiddenHarbours.App;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace HiddenHarbours.Tests.EditMode
+{
+    /// <summary>At a quay face drawn below its lip a hull lies with her drawn side at the wall's drawn foot, whatever
+    /// her beam and whatever the tide: no strip of water on the wall, and no hull drawn over the planks.</summary>
+    public class DrawnWallBerthTests
+    {
+        const string Creek = "region.nine_mile_creek", RicePoint = "region.rice_point";
+        const string BerthFolder = "Assets/_Project/Data/Resources/PlayerBerths/";
+        const string FacePath = "Assets/_Project/Data/Regions/Fenders/FenderRun_RicePointFace.asset";
+
+        /// <summary>Two art pixels at 32 px/m.</summary>
+        const float DrawnTolerance = 2f / 32f;
+        static readonly float[] Waters = { -2.2f, 0f, 2.2f };
+
+        static IEnumerable<BoatHullDef> Hulls()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:BoatHullDef", new[] { "Assets/_Project/Data/Boats" }))
+                yield return AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(guid));
+        }
+
+        static PlayerBerth Slot(string name) => AssetDatabase.LoadAssetAtPath<PlayerBerth>(BerthFolder + name + ".asset");
+
+        static Vector2 Drawn(Vector2 centre, Vector2 at, float water) => new Vector2(at.x,
+            centre.y + (at.y - centre.y) * IsoGround.GroundDepthScale + water * IsoGround.HeightScale);
+
+        static HullFootprint Laid(PlayerBerth slot, BoatHullDef hull) => HullFootprint.FromHeading(slot.Centre(hull),
+            slot.Heading, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+
+        [Test]
+        public void AtNineMileCreek_EveryHullTheBerthTakes_LiesAtTheDrawnFootOfTheWall_AtEveryTide()
+        {
+            var slot = Slot("NineMileCreekApron");
+            int laid = 0;
+            var faults = new List<string>();
+            foreach (var hull in Hulls())
+            {
+                if (!slot.Fits(hull)) continue;
+                laid++;
+                var her = Laid(slot, hull);
+                foreach (float water in Waters)
+                {
+                    float wall = TidalFaceWaterline.WaterlineWorldY(NineMileCreekGroundPlan.NorthFaceY,
+                        NineMileCreekGroundPlan.DeckElevation, water);
+                    float side = Drawn(her.Center, her.Center + Vector2.up * her.HalfBeam, water).y;
+                    if (Mathf.Abs(side - wall) > DrawnTolerance)
+                        faults.Add($"{hull.Id} at {water:0.0}: her side is drawn {side - wall:0.00} m above the wall's foot");
+                }
+            }
+            Assert.GreaterOrEqual(laid, 20);
+            Assert.IsEmpty(faults, string.Join("\n", faults));
+        }
+
+        [TestCase("Dory")]
+        [TestCase("LobsterBoat")]
+        [TestCase("CapeIslander")]
+        public void AtRicePoint_SheLiesAlongTheSlantedFace_ClearOfThePlanks(string asset)
+        {
+            var run = AssetDatabase.LoadAssetAtPath<WharfFenderRunDef>(FacePath);
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/" + asset + ".asset");
+            var arrival = AssetDatabase.LoadAssetAtPath<LandScenePlanDef>(RicePointBuilder.PlanPath).BoatStart;
+            var go = new GameObject();
+            try
+            {
+                // Where a passage sets her down: on the region's arrival, on whatever heading she had.
+                go.transform.SetPositionAndRotation(arrival, Quaternion.Euler(0f, 0f, -90f));
+                Assert.IsTrue(new BerthChart().FitAtMark(go.transform, hull, false, RicePoint));
+                var her = HullFootprint.FromBowDirection(go.transform.position, go.transform.up, hull.LengthMeters,
+                    HullPresence.HalfBeamOf(hull));
+                float nearest = float.PositiveInfinity;
+                foreach (float water in Waters)
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Vector2 at = Drawn(her.Center, her.Corner(i), water);
+                        float foot = run.LipYAt(at.x) - (run.DeckElevationMetres - water) * IsoGround.HeightScale;
+                        nearest = Mathf.Min(nearest, (foot - at.y) / Mathf.Sqrt(1f + run.LipSlope * run.LipSlope));
+                    }
+                Assert.That(nearest, Is.EqualTo(0f).Within(DrawnTolerance),
+                    $"{asset} lies {nearest:0.00} m off the drawn foot of the face");
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void ABoatSavedOnTheOldBerthLine_IsLaidAtTheFootOfTheWall()
+        {
+            var chart = new BerthChart();
+            var slot = Slot("NineMileCreekApron");
+            var go = new GameObject();
+            try
+            {
+                foreach (var hull in Hulls())
+                {
+                    if (!slot.Fits(hull)) continue;
+                    float beam = HullPresence.HalfBeamOf(hull);
+                    go.transform.SetPositionAndRotation(new Vector2(NineMileCreekGroundPlan.BerthX,
+                        NineMileCreekGroundPlan.FenderLineY - beam), Quaternion.Euler(0f, 0f, -90f));
+                    Assert.IsTrue(chart.FitAtMark(go.transform, hull, false, Creek), hull.Id);
+                    float wall = TidalFaceWaterline.WaterlineWorldY(NineMileCreekGroundPlan.NorthFaceY,
+                        NineMileCreekGroundPlan.DeckElevation, 0f);
+                    Assert.That(go.transform.position.y + beam * IsoGround.GroundDepthScale,
+                        Is.EqualTo(wall).Within(DrawnTolerance), hull.Id);
+                    Assert.IsFalse(chart.IntersectsDeck(Creek, go.transform, hull), hull.Id + " lies clear of the neighbours");
+                    Vector3 at = go.transform.position;
+                    chart.FitAtMark(go.transform, hull, false, Creek);
+                    Assert.AreEqual(at, go.transform.position, hull.Id + " stays where she was laid");
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void EveryReachToTheWharf_IsMeasuredFromTheOldBerthLine()
+        {
+            var chart = new BerthChart();
+            var slot = Slot("NineMileCreekApron");
+            var go = new GameObject();
+            try
+            {
+                foreach (var hull in Hulls())
+                {
+                    if (!slot.Fits(hull)) continue;
+                    slot.Place(go.transform, hull, false);
+                    Vector2 side = (Vector2)go.transform.position + chart.PlanSide(Creek, go.transform, hull)
+                                   + Vector2.up * HullPresence.HalfBeamOf(hull);
+                    Assert.That(side.x, Is.EqualTo(NineMileCreekGroundPlan.BerthX).Within(1e-3f), hull.Id);
+                    Assert.That(side.y, Is.EqualTo(NineMileCreekGroundPlan.FenderLineY).Within(1e-3f), hull.Id);
+                    // An untied boat eases off in the wind; what he could reach by plan must not run off faster.
+                    Vector2 shift = chart.PlanSide(Creek, go.transform, hull);
+                    go.transform.position += Vector3.down;
+                    Assert.That(Vector2.Distance(shift, chart.PlanSide(Creek, go.transform, hull)), Is.LessThan(1e-3f),
+                        hull.Id + " a metre off");
+                    go.transform.position += Vector3.down * 3f;
+                    Assert.AreEqual(Vector2.zero, chart.PlanSide(Creek, go.transform, hull), hull.Id + " off the wall");
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void TheBerthsKnowTheWallsAsTheyAreDrawn()
+        {
+            var creek = Slot("NineMileCreekApron");
+            Assert.That(creek.LipElevation, Is.EqualTo(NineMileCreekGroundPlan.DeckElevation).Within(0.05f));
+            Assert.That(creek.Face.y, Is.EqualTo(NineMileCreekGroundPlan.NorthFaceY));
+            var rice = Slot("RicePointFace");
+            var run = AssetDatabase.LoadAssetAtPath<WharfFenderRunDef>(FacePath);
+            Assert.That(rice.LipElevation, Is.EqualTo(run.DeckElevationMetres));
+            Assert.That(rice.Face.y, Is.EqualTo(run.LipYAt(rice.Face.x)).Within(0.02f), "the berth's mark is on the lip");
+            Assert.That(Mathf.Tan((90f - rice.WallBearing) * Mathf.Deg2Rad), Is.EqualTo(run.LipSlope).Within(0.01f));
+            foreach (string timber in new[] { "StPetersHead", "StPetersLadder" })
+                Assert.IsFalse(Slot(timber).HasDrawnWall, timber + " is a timber pier, drawn at its plan");
+        }
+
+        sealed class Sea : IEnvironmentService
+        {
+            public float Level;
+            public int WorldSeed => 1;
+            public TideProfile ActiveTideProfile { get; set; }
+            public EnvironmentSample Sample() => new EnvironmentSample(Vector2.zero, Vector2.zero, Level, default, 1f, 0f);
+            public float TideHeightAt(double seconds) => Level;
+            public float WaterLevelAt(double seconds) => Level;
+        }
+
+        [Test]
+        public void AFloatsPicture_RisesWithTheTide_AsTheHullsDo_AndHerPlaceDoesNot()
+        {
+            var sea = new Sea();
+            var root = new GameObject("float");
+            try
+            {
+                GameServices.Reset();
+                GameServices.Environment = sea;
+                var picture = new GameObject("Visual");
+                picture.transform.SetParent(root.transform, false);
+                root.transform.position = new Vector3(3f, 7f, 0f);
+                var wave = root.AddComponent<BuoyWaveVisual>();
+                wave.Configure(picture.AddComponent<SpriteRenderer>(), picture.transform);
+                foreach (float water in Waters)
+                {
+                    sea.Level = water;
+                    Assert.That(wave.TideRiseNow(), Is.EqualTo(TidalRide.ScreenRise(water, 0f)).Within(1e-4f));
+                    Assert.AreEqual(new Vector3(3f, 7f, 0f), root.transform.position);
+                }
+            }
+            finally
+            {
+                GameServices.Reset();
+                Object.DestroyImmediate(root);
+            }
+        }
+    }
+}

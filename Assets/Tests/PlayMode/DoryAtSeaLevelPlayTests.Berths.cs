@@ -1,0 +1,185 @@
+using System.Collections;
+using System.Collections.Generic;
+using HiddenHarbours.App;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
+using HiddenHarbours.Fishing;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>The berths and the floating marks, in the shipped scenes by the game's own travel.</summary>
+    public partial class DoryAtSeaLevelPlayTests
+    {
+        /// <summary>The narrowest, a lobster boat and the widest the berth at the creek takes.</summary>
+        private static readonly string[] CreekHulls = { "Dory", "LobsterInshoreOpenNorthumberland", "CapeIslander" };
+        private static readonly string[] RicePointHulls = { "Dory", "LobsterBoat" };
+
+        private static string Tide(float water) => water < 0f ? "low" : water > 0f ? "high" : "middle";
+
+        private float OffTheWall(out PlayerBerth slot)
+        {
+            var boat = _dory.GetComponent<BoatController>();
+            slot = boat.Berths.At(boat.BerthRegionId, _dory.transform.position);
+            return slot == null ? float.NaN : slot.DrawnClearance(HullFootprint.FromBowDirection(_dory.transform.position,
+                _dory.transform.up, boat.Hull.LengthMeters, HullPresence.HalfBeamOf(boat.Hull)));
+        }
+
+        /// <summary>The reach of the root key as the game ships it (ControlSwitcher).</summary>
+        private const float PainterReachMetres = 4f;
+
+        private float PainterEndOffHerPicture()
+        {
+            foreach (LineRenderer line in Object.FindObjectsByType<LineRenderer>(FindObjectsSortMode.None))
+            {
+                if (line.name != "MooringRope" || !line.enabled || line.positionCount == 0) continue;
+                Vector2 end = line.GetPosition(line.positionCount - 1);
+                return Vector2.Distance(end, (Vector2)_dory.transform.position + Vector2.up * PictureHeight(_dory));
+            }
+            return float.PositiveInfinity;
+        }
+
+        /// <summary>She has just come in: against the wall as drawn, and ashore and aboard again by the key.</summary>
+        private IEnumerator CheckBerth(string where, string hull, bool ladder, List<string> failures)
+        {
+            float off = OffTheWall(out PlayerBerth slot);
+            Say($"{where}, {hull}: arrived at {Fmt(_dory.transform.position)}, {off:0.00} m off the wall's drawn foot");
+            // The sixty frames since she was laid let her ride a hand's breadth.
+            if (slot == null || off < -SameHeightMetres || off > 0.25f) failures.Add($"{where}, {hull}: {off:0.00} m off the wall's drawn foot");
+            yield return new WaitForSeconds(4f);     // the view comes to rest on her
+            foreach (float water in Waters)
+            {
+                yield return Hold(water);
+                yield return Shoot($"berth-{where}-{hull}-{Tide(water)}");
+                yield return Press(ControlMode.OnDeck);
+                bool looks = LooksAshore();
+                if (looks) yield return Press(ControlMode.OnFoot);
+                bool ashore = _switcher.Mode == ControlMode.OnFoot;
+                _switcher.ConfigureDeckFacing(null);
+                if (ashore)
+                {
+                    // The painter in his hand, then dropped: she stays at the wall and he on the wharf.
+                    yield return new WaitForSeconds(1f);
+                    off = OffTheWall(out _);
+                    if (float.IsNaN(off) || off < -SameHeightMetres || off > 1f)
+                        failures.Add($"{where}, {hull}, {Tide(water)}: on her painter she lies {off:0.00} m off the wall");
+                    float loose = PainterEndOffHerPicture();
+                    if (loose > SameHeightMetres) failures.Add($"{where}, {hull}, {Tide(water)}: the painter ends {loose:0.00} m off her as drawn");
+                    // The line's reach is counted to her middle where the plan has her side, half a metre off the
+                    // face. The widest hull's middle is past it there, so he drops hers only a step nearer.
+                    float middle = Vector2.Distance(_player.position,
+                        (Vector2)_dory.transform.position + _dory.GetComponent<BoatController>().BerthPlanSide);
+                    bool dropped = _switcher.CanToggleMooring(), far = middle > PainterReachMetres;
+                    Say($"{where}, {hull}, {Tide(water)}: {middle:0.00} m from her plan middle, line dropped {dropped}");
+                    if (dropped) _switcher.ToggleMooring();
+                    yield return new WaitForSeconds(1f);
+                    off = OffTheWall(out _);
+                    if (dropped == far || float.IsNaN(off) || off < -SameHeightMetres || off > 1f)
+                        failures.Add($"{where}, {hull}, {Tide(water)}: line dropped {dropped}, she lies {off:0.00} m off the wall");
+                    yield return Shoot($"berth-{where}-{hull}-{Tide(water)}-ashore");
+                }
+                yield return Press(ControlMode.OnDeck);
+                bool back = _switcher.Mode == ControlMode.OnDeck;
+                Say($"{where}, {hull}, {Tide(water)}: ashore {ashore}, back aboard {back}");
+                if (ladder && !(ashore && back)) failures.Add($"{where}, {hull}, {Tide(water)}: ashore {ashore}, back aboard {back}");
+                if (!back) Assert.Fail($"{where}, {hull}, {Tide(water)}: he is not back aboard");
+                _player.GetComponent<HiddenHarbours.Player.DeckWalkController>()
+                    .SnapTo((Vector2)(_switcher.HelmWorldPosition - _dory.transform.position));
+                yield return Frames(5);
+                if (_switcher.TakesTheHelmOnThisPress()) yield return Press(ControlMode.Aboard);
+            }
+        }
+
+        [UnityTest, Timeout(2_400_000)]
+        public IEnumerator AtTheCreeksWall_EachHullLiesAtItsDrawnFoot_AndTheWayAshoreStillWorks()
+        {
+            yield return Begin();
+            var failures = new List<string>();
+            yield return BoardAtThePier();
+            yield return TakeTheOars();
+            DeepWaterBuoy(out Vector2 mark);
+            foreach (string hull in CreekHulls)
+            {
+                PutHer(mark - Vector2.up * LineSpacingMetres);
+                yield return Wear(hull);
+                yield return TravelTo(NineMileCreekId, NineMileCreek);
+                yield return CheckBerth("nine-mile-creek", hull, true, failures);
+
+                // A save made on the old line, half a metre off the face by plan.
+                Vector2 laid = _dory.transform.position;
+                float beam = _dory.GetComponent<IHullPresence>().Footprint.HalfBeam;
+                Object.FindFirstObjectByType<RegionTravelCoordinator>().RestoreBoat(new Whereabouts(NineMileCreekId,
+                    new Vector3(NineMileCreekGroundPlan.BerthX, NineMileCreekGroundPlan.FenderLineY - beam, 0f), -90f));
+                yield return Frames(5);
+                float off = OffTheWall(out _);
+                Say($"nine-mile-creek, {hull}: loaded from the old line she lies {off:0.00} m off the wall, was {Fmt(laid)}, is {Fmt(_dory.transform.position)}");
+                if (float.IsNaN(off) || Mathf.Abs(off) > SameHeightMetres) failures.Add($"{hull}: loaded from the old line, {off:0.00} m off the wall");
+                yield return TravelTo(StPetersId, StPeters);
+            }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
+        [UnityTest, Timeout(2_400_000)]
+        public IEnumerator AtRicePointsFace_EachHullLiesAlongIt_ClearOfThePlanks()
+        {
+            yield return Begin();
+            var failures = new List<string>();
+            yield return BoardAtThePier();
+            yield return TakeTheOars();
+            DeepWaterBuoy(out Vector2 mark);
+            foreach (string hull in RicePointHulls)
+            {
+                PutHer(mark - Vector2.up * LineSpacingMetres);
+                yield return Wear(hull);
+                yield return TravelTo(RicePointId, RicePoint);
+                yield return CheckBerth("rice-point", hull, false, failures);
+                yield return TravelTo(StPetersId, StPeters);
+            }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
+        [UnityTest, Timeout(1_200_000)]
+        public IEnumerator HaulingAPot_TheBuoyIsDrawnOnTheSeaBesideHer_AndItsPlaceDoesNotMove()
+        {
+            yield return Begin();
+            var failures = new List<string>();
+            yield return BoardAtThePier();
+            DeepWaterBuoy(out Vector2 mark);
+            PutHer(mark - Vector2.up * LineSpacingMetres);
+            var service = Object.FindFirstObjectByType<PlacedTrapService>();
+            var haul = Object.FindFirstObjectByType<TrapHaulController>();
+            var trap = AssetDatabase.LoadAssetAtPath<TrapDef>("Assets/_Project/Data/Traps/LobsterTrap.asset");
+            foreach (float water in Waters)
+            {
+                yield return Hold(water);
+                Vector2 set = (Vector2)_player.position + new Vector2(1.2f, 1f);
+                PlacedTrap pot = service.PlaceTrap(trap, null, set, StPetersId);
+                yield return Frames(10);
+                BuoyWaveVisual buoy = null;
+                foreach (BuoyWaveVisual b in Object.FindObjectsByType<BuoyWaveVisual>(FindObjectsSortMode.None))
+                    if (((Vector2)b.transform.position - set).sqrMagnitude < 1e-4f) buoy = b;
+                Assert.IsNotNull(buoy, "the pot's buoy");
+                float drawn = buoy.GetComponentInChildren<SpriteRenderer>().transform.position.y - set.y;
+                float hers = PictureHeight(_dory), owed = water * IsoGround.HeightScale;
+                bool began = haul.TryStartHaul();
+                for (int i = 0; i < 12; i++) { haul.TickHaul(1f / 60f, true); yield return null; }
+                LineRenderer rope = null;
+                foreach (LineRenderer line in haul.GetComponentsInChildren<LineRenderer>(true)) if (line.name == "HaulRope") rope = line;
+                float end = rope.GetPosition(rope.positionCount - 1).y - set.y;
+                Say($"hauling, water {water:0.0}: buoy drawn {drawn:0.00}, she {hers:0.00}, rope's end {end:0.00}, sea {owed:0.00}, haul began {began}");
+                if (!began) failures.Add($"water {water:0.0}: a pot in reach starts no haul");
+                if (Mathf.Abs(drawn - hers) > SameHeightMetres) failures.Add($"water {water:0.0}: the buoy is drawn at {drawn:0.00}, she at {hers:0.00}");
+                if (Mathf.Abs(end - owed) > SameHeightMetres) failures.Add($"water {water:0.0}: the rope ends at {end:0.00}, the sea is at {owed:0.00}");
+                yield return Shoot($"haul-{Tide(water)}", 30);
+                haul.CancelHaul();
+                service.RemoveTrap(pot);
+                yield return Frames(5);
+            }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+    }
+}

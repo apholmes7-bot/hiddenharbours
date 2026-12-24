@@ -32,7 +32,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// transforms and renderer bounds, so the assertions need no graphics device. Pictures are written only
     /// by the explicit cases, and only when <c>HH_DORY_LEVEL_PLATES</c> names a folder.</para>
     /// </summary>
-    public class DoryAtSeaLevelPlayTests
+    public partial class DoryAtSeaLevelPlayTests
     {
         private const string StPeters = "StPeters", NineMileCreek = "NineMileCreek";
         private const string StPetersId = "region.st_peters", NineMileCreekId = "region.nine_mile_creek";
@@ -160,8 +160,9 @@ namespace HiddenHarbours.Tests.PlayMode
                     $"the buoy's {drawnBuoy - buoyBase:0.00} m");
                 if (Mathf.Abs(hers - theirs) > SameHeightMetres)
                     failures.Add($"water {water:0.0}: she is drawn {theirs - hers:0.00} m below the neighbour's boat on her own line");
-                if (Mathf.Abs(drawnBuoy - buoyBase) > SameHeightMetres)
-                    failures.Add($"water {water:0.0}: the buoy's picture moved {drawnBuoy - buoyBase:0.00} m; it is the fixed mark here");
+                float tide = (water - Waters[0]) * IsoGround.HeightScale;
+                if (Mathf.Abs(drawnBuoy - buoyBase - tide) > SameHeightMetres)
+                    failures.Add($"water {water:0.0}: the buoy's picture rose {drawnBuoy - buoyBase:0.00} m, the tide {tide:0.00} m");
             }
 
             // On her deck, at her berth and out on the water, his figure is well inside the view.
@@ -275,7 +276,10 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             var walk = _player.GetComponent<DeckWalkController>();
             Vector2 fore = _dory.transform.up;
-            for (float along = -2f; along <= 2f; along += 0.5f)
+            // Let go of a wheel in a house, he is counted inside it; the way ashore is from her open deck.
+            var rooms = _dory.GetComponent<BoatInterior>();
+            if (rooms != null && rooms.IsInside) rooms.TryExit();
+            for (float along = -4f; along <= 2f; along += 0.5f)
             {
                 walk.SnapTo(fore * along);
                 for (float bearing = 0f; bearing < 360f; bearing += 30f)
@@ -317,13 +321,16 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (float water in new[] { Waters[0], Waters[2] })
             {
                 PutHer(at);
+                // Heading east at every place: his stroke then runs across the picture and is not read as height.
+                _dory.transform.rotation = Quaternion.Euler(0f, 0f, -90f);
                 yield return Hold(water);
                 string when = $"{where}, {hull}, water {water:0.0}";
                 var ride = _dory.GetComponent<HullTideRide>();
                 float owed = water * IsoGround.HeightScale;
                 float foam = _dory.GetComponent<IHullPresence>().PictureRise;
                 float picture = PictureHeight(_dory);
-                float rider = FigureDrawnBounds().min.y - _dory.transform.position.y;
+                // From his seat by plan, so that a swing of her stern is not read as height.
+                float rider = FigureDrawnBounds().min.y - _switcher.HelmWorldPosition.y;
 
                 var body = _dory.GetComponent<Rigidbody2D>();
                 for (int i = 0; i < 180; i++)
