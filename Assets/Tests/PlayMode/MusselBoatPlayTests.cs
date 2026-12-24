@@ -287,6 +287,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Grab("stopped", boat.transform.position);
             var injector = boat.GetComponentInChildren<FoamInjector>();
             Assert.IsFalse(injector.TrailFromBow, "Following tide alone moved the wake to the bow");
+            Time.timeScale = 1; // ReFrameOn pauses after each exposure.
             rb.linearVelocity = -Vector2.right * top * .45f;
             yield return new WaitForSeconds(1);
             Assert.IsTrue(injector.TrailFromBow, "Real reverse still sheds from the bow");
