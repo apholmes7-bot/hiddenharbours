@@ -116,6 +116,17 @@ namespace HiddenHarbours.Environment
             return false;
         }
 
+        /// <summary>Settles a rise on its first frame. The steps that follow keep to it, and a fright
+        /// finds the animal rolling, so it sinks out of the roll.</summary>
+        public void Judge(SeaMammalDef animal, SwimHull[] boats, int count, SwimPose want)
+        {
+            Hold = Blocked(animal, boats, count, want);
+            _wasSurface = true;
+            if (Hold) return;
+            Pose.Stroke = want.Stroke;
+            Pose.Frame = want.Frame;
+        }
+
         void Travel(SeaMammalDef animal)
         {
             Pose.Stroke = SwimStroke.Travel;

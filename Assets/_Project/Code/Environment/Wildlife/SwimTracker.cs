@@ -20,7 +20,7 @@ namespace HiddenHarbours.Environment
             // What is left between the picture and the timetable after a fright, and how long it takes.
             public SwimPoint Shift;
             public double Sunk, Turned, Since, Settle;
-            public bool Active, Judged, Held;
+            public bool Active, Judged;
         }
 
         readonly SwimPlaceDef _place;
@@ -182,14 +182,15 @@ namespace HiddenHarbours.Environment
             SwimPose pose = want;
             if (slot.Memory.Mode == SwimMode.Calm)
             {
-                // Judge a rise on its first frame, not at the next half second.
-                if (!want.Surface) slot.Judged = slot.Held = false;
+                // Judge a rise once, on its first frame. A boat that turns or hurries later on may still
+                // frighten the animal, but does not call back a roll that has begun.
+                if (!want.Surface) slot.Judged = false;
                 else if (!slot.Judged)
                 {
                     slot.Judged = true;
-                    slot.Held = slot.Memory.Blocked(_animal, boats, count, want);
+                    slot.Memory.Judge(_animal, boats, count, want);
                 }
-                if (want.Mark >= 0 && (!want.Surface || slot.Held || slot.Memory.Hold))
+                if (want.Mark >= 0 && (!want.Surface || slot.Memory.Hold))
                 {
                     // Stay under for the length of the roll, from its first depth to its last.
                     SwimClip roll = _animal.Clip(_place.Marks[want.Mark].Stroke);
@@ -207,6 +208,7 @@ namespace HiddenHarbours.Environment
                 }
                 return pose;
             }
+            slot.Judged = false;
             // The decision stands at the tick. Its last stride carries the picture on to the next one,
             // and on a sharp turn the picture rounds the corner rather than hurry.
             double u = Clamp((at - _tick) / Tick, 0, 1), reach = Max(_animal.FleeSpeed, _animal.ReturnSpeed) * Tick;

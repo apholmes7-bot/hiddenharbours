@@ -214,6 +214,50 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(passes, 8, "they must swim past the shut marks");
         }
 
+        // She lies still when the rise is judged, and sets off while the back is out.
+        [Test]
+        public void ADorySettingOffDuringARollDoesNotCutItShort()
+        {
+            var place = Place;
+            var animal = place.Species;
+            var watch = Tracker(place, Still);
+            var starts = new System.Collections.Generic.List<(int animal, double at, SwimPoint from, double heading)>();
+            var up = new bool[watch.Count];
+            for (double t = 300; t < 1500; t += Frame)
+            {
+                watch.Advance(Seed, t, t, null, 0);
+                for (int i = 0; i < up.Length; i++)
+                {
+                    bool rolls = watch.TryGet(i, out SwimPose p) && p.Surface;
+                    if (rolls && !up[i] && t > 310) starts.Add((i, t, p.Position, p.Heading));
+                    up[i] = rolls;
+                }
+            }
+            Assert.Greater(starts.Count, 50);
+            foreach (var roll in starts)
+            {
+                // Near enough for a second look to call the rise off, too far to frighten anybody at once.
+                var bow = SwimPoint.Forward(roll.heading) * -1;
+                var boats = new[] { Dory(roll.from - bow * 22.5, bow) };
+                var tracker = Tracker(place, Still);
+                var last = default(SwimPose);
+                int frames = 0;
+                for (double t = roll.at - 2; t < roll.at + 1.7; t += Frame)
+                {
+                    if (last.Surface) boats[0].Velocity = bow * 3;
+                    boats[0].Centre += boats[0].Velocity * Frame;
+                    tracker.Advance(Seed, t, t, boats, 1);
+                    Assert.IsTrue(tracker.TryGet(roll.animal, out SwimPose p));
+                    if (last.Surface && !p.Surface)
+                        Assert.IsTrue(last.Frame == animal.Clip(last.Stroke).Depth.Length - 1 || last.Depth > animal.Sunk,
+                            $"animal {roll.animal} cut off at {t:F2}, frame {last.Frame}, {last.Depth:F2} m down, {tracker.Mode(roll.animal)}");
+                    if (p.Surface) frames++;
+                    last = p;
+                }
+                Assert.Greater(frames, 60, $"animal {roll.animal} rolled at {roll.at:F2}");
+            }
+        }
+
         [Test]
         public void EveryMomentRoundTheStartOfALapHasAnAnswer()
         {
