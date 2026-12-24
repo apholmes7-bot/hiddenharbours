@@ -136,6 +136,23 @@ namespace HiddenHarbours.Vehicles
                  "four that makes her feel HEAVY rather than merely feeble.")]
         [Range(0.1f, 1f)] public float TowingCoastFraction = 0.6f;
 
+        [Header("Walls and fences (VehicleWallContact)")]
+        [Tooltip("She stops at whatever a person on foot cannot walk through: walls, fences, a hull on the " +
+                 "slip. Her size there is the art's own solid box, laid flat on the ground.\n\n" +
+                 "Off, she drives through them, as every machine did before the three rides at St Peters. The " +
+                 "work fleet is still off: a scheduled trip follows its line and never looks for a wall.")]
+        public bool StopsAtWalls;
+
+        [Tooltip("The angle between her nose and the face of a wall at which she stops dead, degrees. Under it " +
+                 "she slides along and keeps a share of her top speed, all of it at 0. Lower stops her at " +
+                 "gentler slants; 90 lets her scrape round nearly anything.")]
+        [Range(5f, 90f)] public float WallStopDegrees = 60f;
+
+        [Tooltip("How much of each corner of her solid box is empty air and does not count, metres along each " +
+                 "side. A dirt bike's box is as wide as her grips all the way to the front wheel; a quad's is " +
+                 "nearly all tyre. Rounder slides off a gate post, squarer catches on it.")]
+        [Min(0f)] public float SolidCornerMeters = 0.15f;
+
         [Header("Skid steer (a machine with no steering axle — SkidSteerMath)")]
         [Tooltip("How fast she spins ON THE SPOT at full stick, degrees per second, on the ground. " +
                  "The skid machine's whole steering feel in one number: a differential's yaw rate " +

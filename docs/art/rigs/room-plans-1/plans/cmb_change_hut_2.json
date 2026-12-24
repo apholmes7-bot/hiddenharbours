@@ -1,0 +1,63 @@
+{
+ "form":1,
+ "id":"cmb.change_hut_2",
+ "place":"cumberland",
+ "building":"change_hut_2",
+ "name":"change hut 2",
+ "use":"work",
+ "record":"structure.cmb_change_hut_2",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/change_hut_2.plan.json","dialect":"house plus"},
+ "people":"bathers",
+ "special":["towels on their hooks: a blue and a white"],
+ "notes":["Record, picture and room all face 4.","Two cubicles; the shower is outside, and the last bay is a shut cupboard."],
+ "assumed":null,
+ "outside":"CmbShore_ChangeHut_2.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[4.1,3.1],
+ "ground":[0,0],
+ "floor":0.12,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_change_hut_2.png",
+     "size":[136,128],
+     "pivot":[68,93],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_change_hut_2_parts.png"
+    }
+   ],
+   "strips":[{"id":"part1","cell":[0,0,4,75],"pivot":[22,50],"near":1.35},{"id":"part2","cell":[5,0,4,75],"pivot":[-18,50],"near":1.35}],
+   "outline":[[[-2.05,-1.55],[2.05,-1.55],[2.05,1.55],[-2.05,1.55]]],
+   "rooms":[
+    {"id":"west_cubicle","name":"the west cubicle","kind":null,"floor":"driftE","wall":"seaBoard","areas":[[0.635,-1.35,1.85,1.35]]},
+    {"id":"middle_cubicle","name":"the middle cubicle","kind":null,"floor":"driftE","wall":"seaBoard","areas":[[-0.635,-1.35,0.635,1.35]]},
+    {"id":"cupboard","name":"the cupboard","kind":null,"floor":"driftE","wall":"seaBoard","areas":[[-1.85,-1.35,-0.635,1.35]]}
+   ],
+   "partitions":[{"rect":[0.575,-1.35,0.695,1.35],"high":0.9,"near":1.35,"strip":"part1"},{"rect":[-0.695,-1.35,-0.575,1.35],"high":0.9,"near":1.35,"strip":"part2"}],
+   "doorways":[],
+   "doors":[
+    {"wall":"south","at":[1.27,1.55],"line":[[0.77,1.55],[1.77,1.55]],"clear":1,"drawn":0.75,"shut":false,"main":true,"room":"west_cubicle"},
+    {"wall":"south","at":[0,1.55],"line":[[-0.5,1.55],[0.5,1.55]],"clear":1,"drawn":0.75,"shut":false,"main":false,"room":"middle_cubicle"}
+   ],
+   "windows":[],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"hookBench.0","kit":"resort-and-harbour-fittings-1","key":"hookBench","options":{"mat":"rfWhite","towel":"rfSea"},"picture":"rf_hookBench_b1a5c_S","at":[1.24,-1.08],"z":0,"faces":"south","high":1.75,"rect":[0.74,-1.29,1.74,-0.87],"blocks":true,"mount":"ground","layer":"stand","near":-0.87},
+    {"id":"hookBench.1","kit":"resort-and-harbour-fittings-1","key":"hookBench","options":{"mat":"rfWhite","towel":"rfLinen"},"picture":"rf_hookBench_f198e_S","at":[0,-1.08],"z":0,"faces":"south","high":1.75,"rect":[-0.5,-1.29,0.5,-0.87],"blocks":true,"mount":"ground","layer":"stand","near":-0.87},
+    {"id":"duckboard.2","kit":"resort-and-harbour-fittings-1","key":"duckboard","options":{"w":0.9,"d":0.9},"picture":"rf_duckboard_8a599_S","at":[1.24,0.4],"z":0,"faces":"south","high":0.05,"rect":[0.79,-0.05,1.69,0.85],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"duckboard.3","kit":"resort-and-harbour-fittings-1","key":"duckboard","options":{"w":0.9,"d":0.9},"picture":"rf_duckboard_8a599_S","at":[0,0.4],"z":0,"faces":"south","high":0.05,"rect":[-0.45,-0.05,0.45,0.85],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"mopBucket.4","kit":"shop-fittings-1","key":"mopBucket","picture":"sf_mopBucket_S","at":[-1.3,-0.6],"z":0,"faces":"south","high":1.4,"rect":[-1.525,-0.8,-1.075,-0.4],"blocks":true,"mount":"ground","layer":"stand","near":-0.4}
+   ],
+   "places":[{"use":"sit","on":"hookBench.0","at":[1.24,-1.06],"z":0.45,"faces":"south"},{"use":"sit","on":"hookBench.1","at":[0,-1.06],"z":0.45,"faces":"south"}],
+   "lamps":[],
+   "lit":{"evening":[],"night":[]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}

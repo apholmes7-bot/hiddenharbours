@@ -585,6 +585,13 @@ namespace HiddenHarbours.Tests.PlayMode
             ShipwrightOffer outboard = hector.Offer;
             Afford(outboard.Price, "the outboard");
             before = wallet.Money;
+            // A new game's first dory is still on the island slip, and no other hull is sold before she is launched.
+            // Bought and mended at the yard, she can be. The slip is not on this core, so the launch is made by the
+            // call its press makes; the press itself is NmcVendorAnchorsPlayTests' and SlipDoryMendAndLaunchPlayTests'.
+            Assert.That(hector.TryBuy(), Is.False, "Hector sold an outboard with the first dory still on the slip.");
+            Assert.That(wallet.Money, Is.EqualTo(before), "a refused sale took money.");
+            Assert.That(SlipDoryStory.TryLaunch(GameServices.Save, dory.BoatId, SlipDoryStory.HostHere),
+                        Is.EqualTo(SlipDoryLaunchResult.Launched), "bought and mended at the yard, she would not launch.");
             Assert.That(hector.TryBuy(), Is.True, "Hector would not sell the outboard.");
             Assert.That(before - wallet.Money, Is.EqualTo(outboard.Price), "the outboard cost something other than its price.");
             Assert.That(save.OwnedBoats, Does.Contain(outboard.BoatId), "bought, and the outboard is not owned.");
@@ -943,6 +950,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 (Stalled ? ", stalled" : "") + (TimedOut ? ", timed out" : "") + (Why != null ? $", {Why}" : "");
         }
 
+        // Reuse the same depth and collision planner on the persistent player's walk from the yard.
+        internal static IEnumerator WalkFromYard(PlayerWalkController player, HeldWalkIntents input, Vector2 to)
+        {
+            var route = new NineMileCreekLoopPlayTests
+            {
+                _walk = player, _held = input, _rb = player.GetComponent<Rigidbody2D>(),
+                _foot = player.GetComponent<CircleCollider2D>()
+            };
+            return route.WalkLeg(to, StepOffArriveMetres, "from the yard to the ladder");
+        }
+
         IEnumerator WalkLeg(Vector2 body, float arrive, string leg)
         {
             var walk = new Walk();
@@ -1058,7 +1076,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>A grid A* in body positions: a node is open where the depth at the body is wadeable and her
         /// foot circle (offset below the body) touches no solid collider but her own.</summary>
-        sealed class Planner
+        internal sealed class Planner
         {
             readonly Rigidbody2D _self;
             readonly Vector2 _footOffset;

@@ -436,8 +436,13 @@ namespace HiddenHarbours.Player
             string stateKey = moveKey;
             bool fellBack = false;
             int rowFrame = 0;
+            Vector3 bunkLocal = default;
+            float bunkYaw = 0f;
+            bool sleeping = !clipPose && _rider != null && _rider.TryBunkPose(out bunkLocal, out bunkYaw)
+                         && skin.TryGetClip("sleep", out _);
             string seatedKey = _rider != null ? _rider.SeatedHelmStateKey : null;
-            if (!clipPose && !string.IsNullOrEmpty(seatedKey)) stateKey = seatedKey;
+            if (sleeping) stateKey = "sleep";
+            else if (!clipPose && !string.IsNullOrEmpty(seatedKey)) stateKey = seatedKey;
             // At the oars and they are stroking: he rows, frame-locked to the blade. Resting oars
             // fall through to the state map, which gives his idle back.
             else if (!clipPose && _rowing.TryPose(skin, stand, character.Stance, out string rowKey, out rowFrame))
@@ -453,7 +458,7 @@ namespace HiddenHarbours.Player
             }
             FellBackToGait = fellBack;
             ApplyTwoHand(skin, character, meshOnly,
-                         apply: !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
+                         apply: !sleeping && !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
 
             var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
                 hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, _rider != null ? _rider.DeckFooting : config.DeckStances.CrewFooting);
@@ -507,7 +512,13 @@ namespace HiddenHarbours.Player
             // Placed BEFORE the pose: at the oars the pose is solved onto the oar handles, which the boat
             // answers on her own posed mesh, and the root's place on that mesh is what takes them into
             // the figure's frame.
-            Place(stand, skin, clipPose, moveHeading);
+            if (sleeping && stateKey == "sleep")
+            {
+                FigureLocalMetres = bunkLocal;
+                FigureYawDegrees = bunkYaw;
+                _figureRoot.SetLocalPositionAndRotation(bunkLocal, Quaternion.AngleAxis(bunkYaw, Vector3.forward));
+            }
+            else Place(stand, skin, clipPose, moveHeading);
 
             // At the oars, rowing or resting on them: sat on the thwart (resting, his hands let go).
             bool atOars = Rowing || (!clipPose && string.IsNullOrEmpty(seatedKey) && character.Stance == CharacterStance.Oars);
@@ -552,7 +563,7 @@ namespace HiddenHarbours.Player
             // after the move so neither the blend nor the next pose inherits it.
             if (_rider != null && hull.CutawayShown.Opens)
             {
-                float depth = _rider.HelmRoomDepth;
+                float depth = _rider.RoomDepth;
                 if (depth > 0f) _figureRoot.position -= Vector3.forward * depth;
             }
             if (!_figure.SetPose(stateKey, frame, life)) { Stop($"could not pose '{stateKey}' frame {frame}"); return; }

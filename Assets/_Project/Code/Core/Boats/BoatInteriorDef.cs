@@ -340,6 +340,26 @@ namespace HiddenHarbours.Core
         [Tooltip("Where she stands on ToLevel at the other end — hull-local metres.")]
         public Vector3 ToPoint = Vector3.zero;
 
+        [Serializable]
+        public struct EndReach
+        {
+            [Tooltip("Zero uses the hull reach at the landing point.")]
+            [Min(0f)] public float RadiusMetres;
+            [Tooltip("Shift the catch in hull metres without moving the arrival point.")]
+            public Vector2 OffsetMetres;
+        }
+
+        public EndReach FromReach;
+        public EndReach ToReach;
+
+        public (Vector3 centre, float radius) CatchAt(bool from, BoatInteriorDef interior)
+        {
+            Vector3 point = from ? FromPoint : ToPoint;
+            EndReach reach = from ? FromReach : ToReach;
+            if (reach.RadiusMetres <= 0f) return (point, interior.RouteEndReach);
+            return (point + (Vector3)reach.OffsetMetres, reach.RadiusMetres);
+        }
+
         [Tooltip("Why this route is not placed, naming the end and the metres. Empty when Placed.")]
         public string NotPlacedBecause = "";
     }

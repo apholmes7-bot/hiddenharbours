@@ -99,6 +99,10 @@ namespace HiddenHarbours.World
         public readonly string Caption;
         public readonly string CaptionWhen;
 
+        // For a species whose name cannot fit the strip, write its pose there
+        // and leave the whole counted name beside the date.
+        public readonly string StripPose;
+
         /// <summary>The stored thumbnail (<see cref="PhotoThumbnail"/>), or empty: the card is then drawn
         /// with no picture in it.</summary>
         public readonly string Thumbnail;
@@ -109,13 +113,14 @@ namespace HiddenHarbours.World
             : this(number, head, lines, "", "", "", default) { }
 
         public NotebookPhotoEntry(int number, string head, IReadOnlyList<string> lines, string caption,
-                                  string captionWhen, string thumbnail, NotebookPolaroidStyle style)
+                                  string captionWhen, string thumbnail, NotebookPolaroidStyle style, string stripPose = null)
         {
             Number = number;
             Head = head ?? "";
             Lines = lines;
             Caption = caption ?? "";
             CaptionWhen = captionWhen ?? "";
+            StripPose = stripPose;
             Thumbnail = thumbnail ?? "";
             Style = style;
         }
@@ -162,7 +167,8 @@ namespace HiddenHarbours.World
         public List<string> CaptionLines(in NotebookPhotoEntry photo)
         {
             var lines = new List<string>();
-            if (!photo.Style.WritesOnTheCard) WrapWords(photo.Caption, SlotCols, lines);
+            if (!photo.Style.WritesOnTheCard || !string.IsNullOrEmpty(photo.StripPose))
+                WrapWords(photo.Caption, SlotCols, lines);
             WrapWords(photo.CaptionWhen, SlotCols, lines);
             return lines;
         }
@@ -170,7 +176,7 @@ namespace HiddenHarbours.World
         /// <summary>The line written ON <paramref name="photo"/>'s card, as people write on a Polaroid's
         /// strip; empty when the card has no strip for it (it is then written under).</summary>
         public static string OnCardCaption(in NotebookPhotoEntry photo) =>
-            photo.Style.WritesOnTheCard ? Shortened(photo.Caption, photo.Style.OnCardCols) : "";
+            photo.Style.WritesOnTheCard ? Shortened(photo.StripPose ?? photo.Caption, photo.Style.OnCardCols) : "";
 
         /// <summary>
         /// <paramref name="text"/> cut to <paramref name="cols"/> characters by whole words, never by

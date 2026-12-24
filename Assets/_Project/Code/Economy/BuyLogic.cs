@@ -50,17 +50,23 @@ namespace HiddenHarbours.Economy
         /// <summary>The row is counted and its shelf is empty: nothing to sell, whatever the purse.</summary>
         public bool SoldOut => OnShelf == 0;
 
-        /// <summary>True iff Confirm should be enabled: not already owned, affordable, and on the shelf.</summary>
-        public bool CanBuy => !Owned && Affordable && !SoldOut;
+        /// <summary>The seller holds the sale back for now, whatever the purse: no hull but the dory on the slip
+        /// is sold while the game keeps the player's boat out of the world (<see cref="Shipwright.HoldsBack"/>).</summary>
+        public readonly bool HeldBack;
 
-        public BuyQuote(BuyRowKind kind, int price, bool owned, bool affordable, int onShelf = NotCounted)
+        /// <summary>True iff Confirm should be enabled: not already owned, affordable, on the shelf, and not
+        /// held back.</summary>
+        public bool CanBuy => !Owned && Affordable && !SoldOut && !HeldBack;
+
+        public BuyQuote(BuyRowKind kind, int price, bool owned, bool affordable, int onShelf = NotCounted,
+                        bool heldBack = false)
         {
-            Kind = kind; Price = price; Owned = owned; Affordable = affordable;
+            Kind = kind; Price = price; Owned = owned; Affordable = affordable; HeldBack = heldBack;
             OnShelf = onShelf < 0 ? NotCounted : onShelf;
         }
 
         /// <summary>The same quote, counted against a shelf holding <paramref name="onShelf"/> items.</summary>
-        public BuyQuote OnShelfOf(int onShelf) => new BuyQuote(Kind, Price, Owned, Affordable, onShelf);
+        public BuyQuote OnShelfOf(int onShelf) => new BuyQuote(Kind, Price, Owned, Affordable, onShelf, HeldBack);
     }
 
     /// <summary>
@@ -109,12 +115,14 @@ namespace HiddenHarbours.Economy
         /// Quote a boat offer through its whole life:
         /// not owned → BUY at <paramref name="price"/>; owned + damaged + unrepaired → REPAIR at
         /// <paramref name="repairCost"/> (the St Peters dory flow); owned and usable → owned, nothing to buy.
+        /// <paramref name="heldBack"/> stops the BUY only.
         /// </summary>
         public static BuyQuote Boat(int price, int repairCost, int money,
-            bool owned, bool startsDamaged, bool repaired)
+            bool owned, bool startsDamaged, bool repaired, bool heldBack = false)
         {
             if (!owned)
-                return new BuyQuote(BuyRowKind.Boat, price, owned: false, affordable: money >= price);
+                return new BuyQuote(BuyRowKind.Boat, price, owned: false, affordable: money >= price,
+                                    heldBack: heldBack);
             if (startsDamaged && !repaired)
                 return new BuyQuote(BuyRowKind.BoatRepair, repairCost, owned: false, affordable: money >= repairCost);
             return new BuyQuote(BuyRowKind.Boat, price, owned: true, affordable: money >= price);

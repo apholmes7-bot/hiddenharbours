@@ -341,6 +341,12 @@ namespace HiddenHarbours.Boats
                  "Draw the pilot in that depth plane only while the cutaway is open.")]
         public bool HelmUsesRoomDepth;
 
+        [Tooltip("Use the cutaway room depth when walking inside this hull.")]
+        public bool WalkUsesRoomDepth;
+
+        [Tooltip("Sleep pose calibration for walked cabins with measured mattresses and pillows.")]
+        public HiddenHarbours.Core.CharacterOffDeckMountsDef BunkMounts;
+
         [Header("Interior (ADR 0038 — the cabin, if she has been measured)")]
         [Tooltip("This hull's imported BoatInteriorDef, or none. Wired here for the same reason " +
                  "HullMesh is: the hull poses her and Art draws her, so the LINK belongs on the asset " +
