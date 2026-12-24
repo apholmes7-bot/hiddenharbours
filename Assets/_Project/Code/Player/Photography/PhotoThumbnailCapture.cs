@@ -40,12 +40,17 @@ namespace HiddenHarbours.Player
         /// </summary>
         public static void TakeLater(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best, Action<string> kept)
         {
-            RenderTexture drawn = Draw(def, AlbumFrame(def, frame, best));
+            Rect print = AlbumFrame(def, frame, best);
+            RenderTexture drawn = Draw(def, print);
             if (drawn == null) return;
+            // As it was at the press, whatever comes into focus before the card has finished.
+            PhotoSoftBackgroundDef soft = PhotoFocus.Def;
+            float amount = PhotoFocus.Amount;
+            Vector3 calm = PhotoFocus.Calm;
             int sourceW = drawn.width, sourceH = drawn.height, w = def.ThumbnailWidthPx, h = def.ThumbnailHeightPx;
             if (!SystemInfo.supportsAsyncGPUReadback)
             {
-                string now = Read(drawn, w, h);
+                string now = Read(drawn, w, h, print.width, soft, amount, calm);
                 RenderTexture.ReleaseTemporary(drawn);
                 kept(now);
                 return;
@@ -53,7 +58,7 @@ namespace HiddenHarbours.Player
             Waiting.Add(AsyncGPUReadback.Request(drawn, 0, TextureFormat.RGBA32, read =>
             {
                 Waiting.RemoveAll(r => r.done);
-                try { if (!read.hasError) kept(Keep(read.GetData<Color32>().ToArray(), sourceW, sourceH, w, h)); }
+                try { if (!read.hasError) kept(Keep(read.GetData<Color32>().ToArray(), sourceW, sourceH, w, h, print.width, soft, amount, calm)); }
                 finally { RenderTexture.ReleaseTemporary(drawn); }
             }));
         }
@@ -71,7 +76,7 @@ namespace HiddenHarbours.Player
         {
             RenderTexture drawn = Draw(def, frame);
             if (drawn == null) return null;
-            try { return Read(drawn, def.ThumbnailWidthPx, def.ThumbnailHeightPx); }
+            try { return Read(drawn, def.ThumbnailWidthPx, def.ThumbnailHeightPx, frame.width, PhotoFocus.Def, PhotoFocus.Amount, PhotoFocus.Calm); }
             finally { RenderTexture.ReleaseTemporary(drawn); }
         }
 
@@ -108,17 +113,19 @@ namespace HiddenHarbours.Player
             try
             {
                 cam.targetTexture = target;
+                PhotoFocus.Print = cam;   // what is in focus comes out in the alpha
                 cam.Render();
                 return target;
             }
             finally
             {
+                PhotoFocus.Print = null;
                 cam.targetTexture = null;
                 RenderTexture.active = previous;
             }
         }
 
-        private static string Read(RenderTexture drawn, int w, int h)
+        private static string Read(RenderTexture drawn, int w, int h, float metres, PhotoSoftBackgroundDef soft, float amount, Vector3 calm)
         {
             RenderTexture previous = RenderTexture.active;
             var read = new Texture2D(drawn.width, drawn.height, TextureFormat.RGBA32, false);
@@ -126,7 +133,7 @@ namespace HiddenHarbours.Player
             {
                 RenderTexture.active = drawn;
                 read.ReadPixels(new Rect(0, 0, drawn.width, drawn.height), 0, 0, false);
-                return Keep(read.GetPixels32(), drawn.width, drawn.height, w, h);
+                return Keep(read.GetPixels32(), drawn.width, drawn.height, w, h, metres, soft, amount, calm);
             }
             finally
             {
@@ -135,10 +142,12 @@ namespace HiddenHarbours.Player
             }
         }
 
-        private static string Keep(Color32[] source, int sourceW, int sourceH, int w, int h)
+        private static string Keep(Color32[] source, int sourceW, int sourceH, int w, int h, float metres,
+                                   PhotoSoftBackgroundDef soft, float amount, Vector3 calm)
         {
             var small = new Color32[w * h];
-            return PhotoThumbnail.Average(source, sourceW, sourceH, small, w, h) ? PhotoThumbnail.Encode(small, w, h) : null;
+            return PhotoSoftBackground.Average(soft, amount, calm, w / metres, source, sourceW, sourceH, small, w, h)
+                ? PhotoThumbnail.Encode(small, w, h) : null;
         }
         private static Camera CaptureCamera()
         {

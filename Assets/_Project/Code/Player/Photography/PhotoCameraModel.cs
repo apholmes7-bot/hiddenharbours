@@ -91,6 +91,15 @@ namespace HiddenHarbours.Player
             Aim = PhotoScoring.ClampAim(_def, Aim + axis * (_def.AimSpeedMetresPerSecond * dt));
         }
 
+        /// <summary>One frame of what the camera has in focus (<see cref="PhotoFocus"/>). Allocates nothing.</summary>
+        public void Focus(PhotoSoftBackgroundDef soft, Vector2 standingAt, float now, float dt)
+        {
+            if (!IsUp || soft == null || !soft.IsOn) { PhotoFocus.Clear(); return; }
+            Rect frame = FrameFor(standingAt);
+            int n = WildlifePresences.CopyInFrame(PhotoFocus.ReadFrame(soft, frame), _scratch, _inFrame, true);
+            PhotoFocus.Step(_def, soft, standingAt, frame, _inFrame, n, now, dt);
+        }
+
         /// <summary>The patch of world the picture takes in, for a camera at <paramref name="standingAt"/>.</summary>
         public Rect FrameFor(Vector2 standingAt) => PhotoScoring.FrameAt(_def, standingAt + Aim);
 

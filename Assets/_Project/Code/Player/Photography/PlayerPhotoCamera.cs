@@ -134,6 +134,7 @@ namespace HiddenHarbours.Player
 
             _model.Steer(intents.Aim, Time.unscaledDeltaTime);
             Show(def, actor.Position);
+            _model.Focus(PhotoSoftBackgroundDef.Load(), actor.Position, now, Time.unscaledDeltaTime);
 
             if (!intents.Shutter) return;
             SaveData save = GameServices.Save?.Current;
@@ -169,6 +170,7 @@ namespace HiddenHarbours.Player
             {
                 _model.Lower();
                 PhotoViewfinder.Hide();
+                PhotoFocus.Clear();
             }
             if (_claimedMove)
             {
