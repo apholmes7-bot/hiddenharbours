@@ -27,6 +27,7 @@ Shader "HiddenHarbours/Water"
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
         _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _StillBandWander ("Cut-off water: how far its depth bands wander (metres of depth, 0 = unchanged)", Range(0,0.5)) = 0
         // PondShadow reads these once per camera, after the caustic mask.
         _PondShadowRelief ("Still water cast shadow reduction (0 = unchanged)", Range(0,1)) = 0
         _PondShadowWeather ("Still water shadow clear sky exponent (0 = unchanged)", Float) = 0
@@ -2119,6 +2120,7 @@ Shader "HiddenHarbours/Water"
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
                 float  _PondDepthSoftening;
+                float  _StillBandWander;
                 float  _PondShadowRelief;
                 float  _PondShadowWeather;
                 float  _CreekShadowKeep;
@@ -7741,6 +7743,9 @@ Shader "HiddenHarbours/Water"
                 // the licence to do it again. The lines are killed by DITHERING the band edge (below), which
                 // addresses the actual cause — texture quantization — instead of drowning it in noise.
                 float depthC = depth + shoreN * _ShoreNoise * shoreSlope * shoreEdge;   // cosmetic; == depth when _ShoreNoise = 0
+                // A creek's and a pond's flat depth tones met on ruled seams and rings. Their edges wander here, in cut-off
+                // water only, and not at all at its rim: the still edge does not move.
+                depthC += shoreN * _StillBandWander * (1.0 - seaReach) * saturate(depth / 0.1);
 
                 // The SWASH, by contrast, does get a floored slope (owner judge pass 2026-08-01). The slope
                 // scaling is right in principle — it makes the authored amplitude read as CONTOUR metres on
