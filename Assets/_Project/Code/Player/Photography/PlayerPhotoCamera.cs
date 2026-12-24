@@ -137,7 +137,7 @@ namespace HiddenHarbours.Player
             if (outcome == PhotoShotOutcome.Kept && _model.LastKept != null)
             {
                 // The album's little Polaroid: rendered before the viewfinder flash is drawn, once per shutter.
-                string thumbnail = PhotoThumbnailCapture.Take(def, _model.FrameFor(actor.Position));
+                string thumbnail = PhotoThumbnailCapture.Take(def, _model.FrameFor(actor.Position), _model.LastResults[0]);
                 PhotoAlbumRows.SetThumbnail(save, _model.LastKept.Number, thumbnail);
             }
             PhotoViewfinder.Shot(_model.LineFor(outcome), now + def.FlashSeconds, now + def.ResultShowSeconds);

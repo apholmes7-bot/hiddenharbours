@@ -44,18 +44,25 @@ namespace HiddenHarbours.Core
         /// follow the same seal from one read to the next.</summary>
         public readonly int Key;
 
+        /// <summary>Optional species-specific moment, for this sighting only. For sea mammals report
+        /// Swimming while at least 0.10 m of back shows, even on the way down (fair at best, 55 solo
+        /// or 67 in a group). A raised humpback tail is Swimming with moment.humpback_tail_up
+        /// (quality 1). With nothing above water report Diving, never photographed, whatever the moment.</summary>
+        public readonly string MomentId;
+
         /// <summary>True while it is out of the water (resting, alert, or sliding on the rock).</summary>
         public bool OnLand => Pose <= WildlifePose.Sliding;
 
         /// <summary>True when there is anything of it to see: everything but a seal already under.</summary>
         public bool Visible => Pose != WildlifePose.Diving;
 
-        public WildlifeSighting(string subjectId, Vector2 worldPosition, WildlifePose pose, int key)
+        public WildlifeSighting(string subjectId, Vector2 worldPosition, WildlifePose pose, int key, string momentId = "")
         {
             SubjectId = subjectId;
             WorldPosition = worldPosition;
             Pose = pose;
             Key = key;
+            MomentId = momentId ?? "";
         }
     }
 
