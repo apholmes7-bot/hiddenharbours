@@ -474,6 +474,26 @@ namespace HiddenHarbours.Tests.EditMode
             CollectionAssert.IsEmpty(silent, $"seed {_env.WorldSeed}: never to be heard in the first week");
         }
 
+        [Test]
+        public void EveryLineOfTheFirstWeek_CanBeHeard_InFortyGames()
+        {
+            _env.StandIn(Here);
+            var silent = new Dictionary<string, List<int>>();
+            int drawn = 1000;
+            for (int game = 0; game < 40; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                foreach (NeighbourTalkDef t in _talks)
+                    for (int i = 0; i < t.Lines.Length; i++)
+                    {
+                        if (Moments(t, i, 7, step: 0.05f).Any()) continue;
+                        if (!silent.TryGetValue(t.Lines[i].Id, out List<int> games)) silent[t.Lines[i].Id] = games = new List<int>();
+                        games.Add(_env.WorldSeed);
+                    }
+            }
+            CollectionAssert.IsEmpty(silent.Select(n => $"{n.Key}: not in {n.Value.Count} of 40 games, as seed {n.Value[0]}"));
+        }
+
         /// <summary>A seed sets when a neighbour leaves, never where he goes: in 500 games everyone has his day, with
         /// the same stops in the same order as in the authored one.</summary>
         [Test]
@@ -816,6 +836,42 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        bool PlaysOn(ConversationDef c, int day)
+        {
+            (_clock.Day, _clock.Hour) = (day, ConversationSchedule.StartHourFor(_env.WorldSeed, day, c.Id, c.EarliestHour, c.LatestHour));
+            for (; _clock.Hour <= c.LatestHour + Tiny; _clock.Hour += 1f / 60f)
+            {
+                if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
+                if (!_stations.TryFind(c.StationId, out RoutineStationEntry s)) return false;
+                if (c.Participants.All(p => { Stand at = Where(p.Id, day, _clock.Hour); return at.Present && Vector2.Distance(at.At, s.Position) <= c.RadiusMetres; }))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>A game sets the minute a talk may begin and the minutes its two people come and go. In none may the
+        /// first week pass without it.</summary>
+        [Test]
+        public void EveryTalkOverheard_CanBeHeardInTheFirstWeek_OfFiveHundredGames()
+        {
+            _env.StandIn(Here);
+            ConversationDef[] talks = Resources.Load<ConversationLibrary>("ConversationLibrary").Conversations.Where(c => c != null && c.RegionId == Here).ToArray();
+            Assert.Greater(talks.Length, 22);
+            var never = new Dictionary<string, List<int>>();
+            int drawn = 1000;
+            for (int game = 0; game < 500; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                foreach (ConversationDef c in talks)
+                    if (!Enumerable.Range(0, 7).Any(d => PlaysOn(c, d)))
+                    {
+                        if (!never.TryGetValue(c.Id, out List<int> games)) never[c.Id] = games = new List<int>();
+                        games.Add(_env.WorldSeed);
+                    }
+            }
+            CollectionAssert.IsEmpty(never.Select(n => $"{n.Key}: not in {n.Value.Count} of 500 games, as seed {n.Value[0]}"));
+        }
+
         [Test]
         public void EveryTalkOverheard_FindsBothPeopleStandingThere_OnSomeDayOfTheWeek(
             [Values(WorldSeeds.Authored, 1, 42, 2026, 900001, 7654321)] int drawn)
@@ -826,18 +882,6 @@ namespace HiddenHarbours.Tests.EditMode
             var library = Resources.Load<ConversationLibrary>("ConversationLibrary");
             ConversationDef[] talks = library.Conversations.Where(c => c != null && c.RegionId == Here).ToArray();
             Assert.Greater(talks.Length, 22);
-            bool PlaysOn(ConversationDef c, int day)
-            {
-                (_clock.Day, _clock.Hour) = (day, ConversationSchedule.StartHourFor(_env.WorldSeed, day, c.Id, c.EarliestHour, c.LatestHour));
-                for (; _clock.Hour <= c.LatestHour + Tiny; _clock.Hour += 1f / 60f)
-                {
-                    if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
-                    if (!_stations.TryFind(c.StationId, out RoutineStationEntry s)) return false;
-                    if (c.Participants.All(p => { Stand at = Where(p.Id, day, _clock.Hour); return at.Present && Vector2.Distance(at.At, s.Position) <= c.RadiusMetres; }))
-                        return true;
-                }
-                return false;
-            }
             var table = new StringBuilder("OVERHEARD, days of the first week it can play\n");
             var never = new List<string>();
             foreach (ConversationDef c in talks.OrderBy(c => c.Id))
