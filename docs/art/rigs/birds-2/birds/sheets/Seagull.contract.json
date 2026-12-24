@@ -2,9 +2,9 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Seagull.png",
   "rig": "docs/art/rigs/birds-2/seagullIsoRig.js",
   "global": "SeagullIso",
-  "derivedFromRigSha256": "6203ace018ea48ab33468a7626b2ef17b191beb87ebe243a09dc1865c646c0f0",
+  "derivedFromRigSha256": "08004f20112dc6a732338d5f8c5eea0c01fb13e9ce0ae46e9f0c8d84fd90f15d",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
-  "sheetRgbaSha256": "d8a0be34ada482a3aafb4887d23652acfd8f4f38e82485e9bbaeabc10e67110b",
+  "sheetRgbaSha256": "9d614987830024e0fff2011d6cd2e2be04efa222631048f14c15c224c6883260",
   "cell": {
     "w": 56,
     "h": 64

@@ -11,7 +11,7 @@
     "x": 27,
     "y": 17
    },
-   "rgbaSha256": "00e1b9224a713d91eab316f7fcbeb524c44121bbd2f0ecebe34b3308da3bb342",
+   "rgbaSha256": "0b5d1875e9081bd32d4992df7d0feb4da1b4a71f0aeba9ea91bf2dc36f5b8a5e",
    "mouth": {
     "x": 0,
     "y": -0.3,
@@ -26,7 +26,37 @@
     "x": 27,
     "y": 17
    },
-   "rgbaSha256": "22534d76d0742d888c02f4f9d29620b4c05b656ab76d101235ce9aa902f0f7c2",
+   "rgbaSha256": "fb62b8312f65b2cdb8ad6c3f924f52a80babdbd254c6c6d2815be583b1dead8f",
+   "mouth": {
+    "x": 0,
+    "y": -0.3,
+    "heading": 4
+   }
+  },
+  "foxDen_spring": {
+   "file": "foxDen_spring.png",
+   "w": 57,
+   "h": 39,
+   "pivotTopLeft": {
+    "x": 27,
+    "y": 17
+   },
+   "rgbaSha256": "83787d01bd345630189e2582b7385ce411a5ddefa97d99281d63c2bc806b2806",
+   "mouth": {
+    "x": 0,
+    "y": -0.3,
+    "heading": 4
+   }
+  },
+  "foxDen_autumn": {
+   "file": "foxDen_autumn.png",
+   "w": 57,
+   "h": 39,
+   "pivotTopLeft": {
+    "x": 27,
+    "y": 17
+   },
+   "rgbaSha256": "81be4cdc83dbd4a64846f7e4d2cf69cc69f1b142d691815a72a263b8533125df",
    "mouth": {
     "x": 0,
     "y": -0.3,
@@ -41,7 +71,7 @@
     "x": 62,
     "y": 48
    },
-   "rgbaSha256": "7a787ae65ba1168495f81b0fe5cf5fd6223e8ff2dc0361747e709ce581836f2b",
+   "rgbaSha256": "2f3a9629e2c91f91618f0c4b2a9512beeda2c7804707013e0a909c6a052f4a11",
    "across": 4,
    "door": {
     "x": 0.4,
@@ -57,7 +87,7 @@
     "x": 62,
     "y": 48
    },
-   "rgbaSha256": "c4ecf56d559fd238abba1358c6235032d6e93d082935fa291818b33eac6e9c0f",
+   "rgbaSha256": "b7cf913028a236c366e45afd88008140a8ff224b936aa9c31cde3ddb27989134",
    "across": 4,
    "door": {
     "x": 0.4,

@@ -1,0 +1,5 @@
+'use strict';
+/* Lights the road blocks and ground tiles ahead, a share at a time: node prep.cjs <i>/<n> [season]. Everything else finds them ready. */
+const L = require('./lib/land.cjs'), T = require('./lib/tiles.cjs'), P = require('./lib/paint.cjs'), [i, n] = (process.argv[2] || '0/1').split('/').map(Number), season = process.argv[3] || 'summer'; L.build(); const R = P.ROUTES(), jobs = [];
+for (const hour of (process.env.HOURS || 'day,dusk').split(',')) { const seen = new Set(); for (const r of R) for (const p of r.pts.concat(r.pts.slice(1).map((b, k) => [(b[0] + r.pts[k][0]) / 2, (b[1] + r.pts[k][1]) / 2]))) for (const u of [-200, 0, 200]) for (const v of [-200, 0, 200]) { const x = Math.floor((p[0] + u) / T.B), y = Math.floor((p[1] + v) / T.B), k = x + ',' + y; if (!seen.has(k)) { seen.add(k); jobs.push(() => T.roadBlock(R, x, y, hour)); } } for (const set of (process.env.SETS || 'today').split(',')) for (const k of L.KINDS) for (let s = 0; s < 3; s++) for (let v = 0; v < (k === 'grass' ? 3 : 1); v++) jobs.push(() => T.lit(set, k, s, v, hour, season)); }
+jobs.forEach((j, k) => { if (k % n === i) j(); });

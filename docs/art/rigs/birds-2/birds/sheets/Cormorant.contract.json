@@ -2,7 +2,7 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Cormorant.png",
   "rig": "docs/art/rigs/birds-2/cormorantIsoRig.js",
   "global": "CormorantIso",
-  "derivedFromRigSha256": "801afa038407b92dd3045e2d785d00dbed4a3a064a5f74b13157decf9873edc4",
+  "derivedFromRigSha256": "8c5b6c187b1561bb63bde46ec7a761d125237ac5f7de035b64f4d85f84dc5149",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
   "sheetRgbaSha256": "00d02f27452e8bbf4703265a69f427def181ced6635c818125188c0746c7650a",
   "cell": {

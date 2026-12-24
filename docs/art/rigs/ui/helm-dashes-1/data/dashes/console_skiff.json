@@ -1,0 +1,495 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.console_skiff",
+ "no": 5,
+ "name": "Console skiff",
+ "kind": "band",
+ "hulls": [
+  "boat.console_skiff"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 1,
+  "spokes": 8,
+  "lever": "right"
+ },
+ "tells": "a plain white box standing on bare boards in the open, a stripe across it, a low screen, one lever on its side",
+ "trim": {
+  "default": "harbour-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "harbour-white": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "dory-buff": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "sand-canvas": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "spruce-shade": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "teal-console": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/05_console_skiff_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/05_console_skiff_trim.png",
+   "cell": [830, 9],
+   "at": [269, 114],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/05_console_skiff_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/05_console_skiff_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/05_console_skiff_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_bare",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 72,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 72,
+     "plate": 64,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "tach_bare",
+  "fuel_bare"
+ ],
+ "damage": "the box holed and its screen cracked",
+ "note": "no sounder place: an owned sounder would need one, see the intake",
+ "memory_mb": 6.1
+}

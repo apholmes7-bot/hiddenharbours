@@ -1,0 +1,76 @@
+{
+  "schema": "hidden-harbours/land-starter-paint@1",
+  "bands": [
+    {
+      "below": -2.2,
+      "channel": 6
+    },
+    {
+      "below": -0.6,
+      "channel": 19
+    },
+    {
+      "below": 0.8,
+      "channel": 6
+    },
+    {
+      "below": 2.2,
+      "channel": 8
+    },
+    {
+      "below": 7,
+      "channel": 0
+    }
+  ],
+  "marsh": [
+    {
+      "centre": [
+        117,
+        -189
+      ],
+      "radii": [
+        99,
+        49
+      ],
+      "rotation": 0,
+      "channel": 8
+    },
+    {
+      "centre": [
+        -334,
+        19
+      ],
+      "radii": [
+        22,
+        47
+      ],
+      "rotation": 0,
+      "channel": 8
+    },
+    {
+      "centre": [
+        -299,
+        194
+      ],
+      "radii": [
+        41,
+        18
+      ],
+      "rotation": 0,
+      "channel": 8
+    },
+    {
+      "centre": [
+        342,
+        -263
+      ],
+      "radii": [
+        42,
+        9
+      ],
+      "rotation": 0,
+      "channel": 8
+    }
+  ],
+  "stillChannel": 19
+}

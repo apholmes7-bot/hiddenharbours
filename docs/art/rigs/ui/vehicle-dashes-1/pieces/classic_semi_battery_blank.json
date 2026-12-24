@@ -1,0 +1,22 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.classic_semi_battery_blank",
+ "dash": "vehicle_dash.classic_semi",
+ "kind": "blank",
+ "size": [35, 35],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/classic_semi_battery_blank_body.png",
+  "cell": [35, 35],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [],
+ "bytes": 19600
+}
