@@ -271,12 +271,13 @@ skeleton. Its `PLAN.md` holds the measurements this section rests on. The owner'
 
 - **The twelve starters may be baked as further finished bodies,** beside the ten of §4, and
   offered to the player. This is the second way §4 names, a bake per offered body.
-  - They are the twelve people in `data/starters.json`, and no others. All twelve are grown up, so
-    the ruling on children (§1) stands.
+  - They are the twelve people in `data/starters.json`, and no others. None of them is a child
+    (three are youths, which the player may be), so the ruling on children (§1) stands.
   - §4's rule holds for them: structure is baked, colour is a lookup, and a recipe names the body
     it starts from.
   - The recipe has seven colour fields and a starter has up to thirteen. Proposed: skin, hair and
-    eyes can be changed at first, and the clothes stay as they are drawn.
+    eyes can be changed at first, and the clothes stay as they are drawn. This needs paint rules for
+    the starters' own materials, which the contract does not have.
 - **Candidate A gets a trial, on one starter, on a test body.** The building step is written in C#
   for that starter and compared with the baked one, surface by surface and on the screen.
   - The trial ships nothing and saves nothing.
@@ -291,7 +292,10 @@ What does not change:
   person within 10 pixels in only 37 of 300 people, because a hat, a coat or a boot changes the
   piece under it.
 - **The save.** This section adds no field and no version.
-- **The refusals of §6.** The builder refuses every body that is not baked.
+- **What is not baked is refused.** The builder still refuses every body that is not baked.
 
 What comes first: rig 13's rounder hats and two warmer skins (pull request 1990) change the rig's
 script, so its bodies have to be baked again. The starters are drawn over that rig, and come after.
+
+The table bake and the tests of §5, §6 and §10 hold exactly the rig's ten presets today. They have
+to learn the twelve, with the parts kit as their reference.

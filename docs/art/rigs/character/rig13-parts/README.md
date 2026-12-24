@@ -52,11 +52,13 @@ A head is about eight pixels wide, so some choices are only a hint. `data/parts.
 
 - **Noses and mouths** are a pixel or two. They are worth having in the creator's large view; in the game they are a hint.
 - **Eye colour** is one pixel in the foot of each eye. The rest of the eye stays dark, so that it reads on every skin. On black hair and dark skin the brown colours are hard to tell apart.
+  On `ebony` no eye colour shows at all, and on `deep` it is barely a hint.
 - **A mole by the mouth** is one faint pixel, and on some heads not even that.
 - Some **short cuts** are close to each other in black hair, and the shaved sides on dark skin.
 - **Some cuts read from one side only**: a *Low knot* is nearly a plain band of hair, a *High bun* is nearly a cap from behind, and *Full and round* hair over shaved sides is a wide cap from behind.
 - **The hood** covers one pixel of the eye from the side. **The top hat** is narrow. The *Wrapped cloth* has its knot on one side, so its picture must not be mirrored.
 - **Close plaits** step a little when the head is turned half way.
+- **On a slender body** the raised arm comes away from the shoulder by a pixel when a catch is held up (5 of 104 pictures). None of the twelve starters has that build.
 - **A long front lock** hangs away from the head when swimming.
 - **The two long coats** stand out wide on somebody who sits astride.
 

@@ -59,7 +59,7 @@ It ends by saying that it is looked at again when the shape has to vary, and nam
 | Beards | 11 | 29, 112 | 3 of 11 | 10, 20 | 0.09 MB | 0.23 MB |
 | Eyes, brows, nose, mouth, glasses, details | 51 | 30, 142 | 20 of 51 | 6, 24 | 0.46 MB | 0.89 MB |
 
-Together **244 pieces: 5.2 MB with one shape of each, 9.2 MB with up to three, 12.2 MB with every shape** (two bytes a number, not squeezed). For comparison: a finished body of today is 3.3 MB in the project, but most of that is movements. Its shape alone is about half a megabyte, written as text.
+Together **244 pieces: 5.2 MB with one shape of each, 9.2 MB with up to three, 12.2 MB with every shape** (two bytes a number, not squeezed). For comparison: a finished body of today is about 3.7 MB in the project, but most of that is movements. Its shape alone is about half a megabyte, written as text.
 
 82 pieces do not have the same surfaces on every body: 20 of them have two shapes, 34 three or four, 26 five to sixteen, and the full and the long beard 44. `changes_with` in `data/pieces.json` names the choices that change a piece;
 for nine it is empty, because only one choice was changed at a time. In 17 pieces the layers did not come within 4 mm, because too few of the 48 bodies share a shape: seven are off by less than a third of a pixel, ten by half a pixel to two
@@ -106,7 +106,8 @@ The village's own people have about 620, and at most 773. Curls alone can go ove
 1. **The twelve starters as finished bodies.** They are one figure each, like every body today, so players get twelve new people without a new way of building them. Rig 13 is in the game since 2026-12-23 (pull request 1938). Three things come first:
    - This kit is drawn over rig 13 **with the rounder hats and the two warmer skins** (pull request 1990). The people in the game were baked before those, so they have to be baked again with them first.
    - The baking tool has to load this folder too and accept the starters' names. Today it refuses a name that is not on the rig's own list. This has not been tried.
-   - A choice of which colours of a starter can be changed. A starter has a colour for each of its pieces, up to thirteen, and today's saved look has seven. The advice: skin, hair and eyes at first, which it has already, and the clothes as they are drawn. A starter then needs no new saved field, only a row of its own in the creator's tables.
+   - A choice of which colours of a starter can be changed. A starter has a colour for each of its pieces, up to thirteen, and today's saved look has seven. The advice: skin, hair and eyes at first, which it has already, and the clothes as they are drawn. A starter then needs no new saved field, but more than a row in the creator's tables. The builder refuses a body with a material it has no paint rule for, and every starter has some (`eye`, `eye1` and `legs` at least).
+     Each new material needs a rule: the eyes by skin and eye colour together, the other mixes of skin and hair, and "as baked" for clothes and shoes, which the call that draws the player (`TryBuild`) cannot do yet. Leave the eye row out on `ebony`, where it changes nothing.
 
    Each is about 4 MB with the movements a player's body has now (the ten in the game are 3.0 to 3.9 MB), and about 8 MB with all 223, an estimate. They could stand in the creator beside the eight bodies there are now.
 2. **A trial of the building step in the game**, for one starter: build it there, and compare it with the baked one, surface by surface and on the screen. It can be tried on a test body. It answers the only question that matters: is the second copy of the building step worth its upkeep?
