@@ -172,6 +172,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Economy.SupplyChain.FishTruckRunDef", new[] { "fishrun" } },
             { "HiddenHarbours.Economy.SupplyDef", new[] { "supply" } },
             { "HiddenHarbours.Economy.VehicleOffer", new[] { "vehicleoffer" } },
+            { "HiddenHarbours.Environment.LandDenDef", new[] { "den" } },
+            { "HiddenHarbours.Environment.LandSpeciesDef", new[] { "wildlife" } },
             { "HiddenHarbours.Environment.SealHauloutDef", new[] { "haulout" } },
             { "HiddenHarbours.Environment.WildlifeSpeciesDef", new[] { "wildlife" } },
             { "HiddenHarbours.Environment.SeaMammalDef", new[] { "wildlife" } },

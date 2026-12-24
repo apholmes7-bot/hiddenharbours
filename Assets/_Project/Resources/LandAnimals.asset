@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65dec0abeea74b3e91bb9321aa0144af, type: 3}
+  m_Name: LandAnimals
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandAnimalLibrary
+  SceneName: StPeters
+  ThinkSeconds: 0.1
+  ResetAfterSeconds: 2
+  MouthRadius: 0.5
+  Precipitation: {x: 0.65, y: 0.4, z: 0.3}
+  Places:
+  - {fileID: 11400000, guid: 7531280843ea480eaf6ff3ac3285e814, type: 2}
+  - {fileID: 11400000, guid: 9b2afbb80ce64cc19acf1bf6ac2dac00, type: 2}
+  - {fileID: 11400000, guid: 1ccbc90e6a8142fdbb730ddc9967fac0, type: 2}
+  - {fileID: 11400000, guid: a2f60cc27cd849ffbd755032a28685f5, type: 2}
+  DenBySeason:
+  - {fileID: 21300000, guid: 297c80d45f3d4f3a99bb7112643570ba, type: 3}
+  - {fileID: 21300000, guid: 270764f478f24c19a3417804e31dda80, type: 3}
+  - {fileID: 21300000, guid: 58a846850a7449d1bafef4a91a61639d, type: 3}
+  - {fileID: 21300000, guid: f491fb1349cc4a468b1762186e1ef788, type: 3}
