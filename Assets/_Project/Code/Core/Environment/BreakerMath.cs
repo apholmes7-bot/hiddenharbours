@@ -256,7 +256,7 @@ namespace HiddenHarbours.Core
             WashLipAgeFloor = 0.4f,
             WashLipBackwashAge = 0.5f,
             WashLipWidthVary = 0.75f,
-            WashLipStillFresh = 0.75f,
+            WashLipStillFresh = 0.25f,
             RunUpCoefficient = 1f,
             RunUpCapMeters = 0.35f,
         };
