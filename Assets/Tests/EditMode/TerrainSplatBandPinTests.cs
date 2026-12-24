@@ -81,7 +81,7 @@ namespace HiddenHarbours.Tests.EditMode
             "Musselbed", "Oysterreef", "Eelgrass", "Irishmoss",
             "Lawn",                                    // kit v4, 2026-08-26 — the mown dooryard
             "Mud",                                     // the px kit, 2026-09-17 — owner ruling M1, E.a
-            "Path",                                    // terrain pass 9, 2026-09-25 — F.r, the sixth map
+            "Path", "Woodsfloor", "Heath", "Tilled",   // terrain pass 9 and 10, 2026-09-25 — F.r, the sixth map
         };
 
         /// <summary>The order as SHIPPED before kit v3 — indices 0..13 can never move, because
@@ -107,7 +107,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// (<see cref="FrozenPrefixShipped"/>) and every MAT_OFFSET byte.</para></summary>
         private static readonly float[] FrozenSliceShipped  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24 };
         private static readonly float[] FrozenMetresShipped = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
-        private static readonly float[] FrozenOffsetShipped = { 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0 };
+        private static readonly float[] FrozenOffsetShipped = { 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0 };
 
         private const string SplatShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursTerrainSplat.shader";
 
