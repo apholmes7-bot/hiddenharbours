@@ -27,11 +27,11 @@ MonoBehaviour:
   Gate: {x: 53.0, y: 29.985}
   Approach: {x: 53.0, y: 28.3}
   Outline:
-  - {x: 48.0, y: 29.985}
+  - {x: 47.4, y: 29.985}
   - {x: 58.5, y: 29.985}
-  - {x: 58.5, y: 40.5}
-  - {x: 48.0, y: 40.5}
+  - {x: 58.5, y: 40.1}
+  - {x: 47.4, y: 40.1}
   SetbackMetres: 0.5
-  FrontageMetres: 10.5
-  DepthMetres: 16.358
+  FrontageMetres: 11.1
+  DepthMetres: 15.736
   WalkId: "route.stpeters.white_gable_walk"

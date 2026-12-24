@@ -14,12 +14,13 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class StPetersVillagePlanTests
     {
         [Test]
-        public void G01_RoutineTreeHas29NodesAndLeavesFivePlayerLinksOutsideIt()
+        public void G01_RoutineTreeHas30NodesAndLeavesFivePlayerLinksOutsideIt()
         {
             var d = Load();
-            // Six new junctions serve the hall and the two ends of the residential street.
-            Check(d.Plan.Tree.Length == 29, 1, d.Plan.Id, "29 routine nodes");
-            Check(d.Plan.Tree.Select(n => n.Node).Distinct().Count() == 29, 1, d.Plan.Id, "unique routine nodes");
+            // Six new junctions serve the hall and the two ends of the residential street, a seventh the
+            // farmhouse's washing line, which is reached through its own front gate.
+            Check(d.Plan.Tree.Length == 30, 1, d.Plan.Id, "30 routine nodes");
+            Check(d.Plan.Tree.Select(n => n.Node).Distinct().Count() == 30, 1, d.Plan.Id, "unique routine nodes");
             var nodes = d.Plan.Tree.ToDictionary(n => n.Node);
             Check(d.Plan.Tree.Count(n => string.IsNullOrEmpty(n.Parent)) == 1, 1, d.Plan.Id, "one root");
             foreach (var node in d.Plan.Tree)
