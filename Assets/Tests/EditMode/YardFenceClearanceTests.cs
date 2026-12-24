@@ -99,14 +99,41 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         // The before plates show continuous grass at these four paint-only lines.
-        // Recheck the saved path channel at the actual crossing. A later ground bake
-        // which paints one of them must also cut a gate there.
-        TerrainPlanPng.Image _paint;
+        // Recheck the saved paint at the actual crossing. A later ground bake
+        // which paints one of them must also cut a gate there. A trodden walk is painted
+        // in either of two slots: the path's own, or plain dirt.
+        TerrainPlanPng.Image[] _paint;
+        bool Trodden(Vector2 p, GroundFileDef grid)
+        {
+            var slots = new[] { TerrainPlanZones.Path, StPetersStarterSplat.Dirt };
+            _paint ??= slots.Select(s => TerrainPlanPng.ReadFile(TerrainSplatAssets.PathOf(s / 4))).ToArray();
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var map = _paint[i];
+                int col = (int)(map.Width * Mathf.InverseLerp(grid.RectMin.x, grid.RectMax.x, p.x));
+                int row = (int)(map.Height * Mathf.InverseLerp(grid.RectMax.y, grid.RectMin.y, p.y));
+                for (int y = row-2; y <= row+2; y++)
+                for (int x = col-2; x <= col+2; x++)
+                    if (map.Samples[(y * map.Width + x) * map.Channels + slots[i] % 4] != 0) return true;
+            }
+            return false;
+        }
+
+        // At Ginny's rail the plot path is worn dirt alone; on the green it is laid path. Both must read as trodden.
+        [Test]
+        public void PaintedWalksReadAsTroddenInEitherSlot()
+        {
+            var grid = StPetersTerrainPlan.LoadPlan().Ground;
+            var plot = _village.Routes.Single(r => r.Id == "route.stpeters.plot_path").Points;
+            var gate = StPetersYards.Require(Ginny).Gates[0];
+            Assert.IsTrue(Trodden(gate, grid), "the plot path at Ginny's gate " + gate);
+            Assert.IsTrue(Trodden(Vector2.Lerp(plot[plot.Length-3], plot[plot.Length-2], .5f), grid), "the plot path out on the green");
+        }
+
         bool UnpaintedCrossing(PathDef path, GroundPolygon yard, GroundFileDef grid)
         {
             if (!path.PaintOnly || !(path.Id is "path.stp_ginnys_north_walk" or "path.stp_ginnys_hens_walk"
                 or "path.stp_ginnys_woodshed_walk" or "path.stp_ginnys_garden_row")) return false;
-            _paint ??= TerrainPlanPng.ReadFile(TerrainSplatAssets.PathOf(TerrainPlanZones.Path / 4));
             bool crosses = false;
             foreach (var (a,b) in Edges(new[] { yard.ClosedRun() }))
             foreach (var (c,d) in Edges(new[] { path.Points }))
@@ -114,12 +141,7 @@ namespace HiddenHarbours.Tests.EditMode
                 if (!VillageGeometry.Intersects(a,b,c,d)) continue;
                 var normal = Vector2.Perpendicular(d-c);
                 var p = a + (b-a) * (Vector2.Dot(c-a,normal) / Vector2.Dot(b-a,normal));
-                int col = (int)(_paint.Width * Mathf.InverseLerp(grid.RectMin.x, grid.RectMax.x, p.x));
-                int row = (int)(_paint.Height * Mathf.InverseLerp(grid.RectMax.y, grid.RectMin.y, p.y));
-                for (int y = row-2; y <= row+2; y++)
-                for (int x = col-2; x <= col+2; x++)
-                    if (_paint.Samples[(y * _paint.Width + x) * _paint.Channels + TerrainPlanZones.Path % 4] != 0)
-                        return false;
+                if (Trodden(p, grid)) return false;
                 crosses = true;
             }
             return crosses;
@@ -349,6 +371,111 @@ namespace HiddenHarbours.Tests.EditMode
                     float gap = Gap(wall.WorldRuns(), line, creek: scene == _creek);
                     if (gap <= _epsilon) errors.Add($"{Name(wall)} / {t.NodeNames[i]}: {gap:F3} m");
                 }
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+
+        // A villager leaves the lane at a station's junction and walks straight to it, by the door when it is indoors.
+        [Test]
+        public void EveryWalkFromTheLaneToAStationClearsTheWalls()
+        {
+            var errors = new List<string>();
+            foreach (var scene in new[] { _island, _creek })
+            {
+                int walked = 0;
+                foreach (var table in All<RoutineStations>(scene))
+                foreach (var stop in table.Stations)
+                {
+                    // Where the game's own director looks for them. The mainland's visitor stops have no lanes to leave.
+                    var lanes = table.GetComponent<RoutineLanes>();
+                    if (lanes == null && table.transform.parent != null) lanes = table.transform.parent.GetComponentInChildren<RoutineLanes>(true);
+                    if (stop.OutOfSight || lanes == null) continue;
+                    int node = Array.IndexOf(lanes.NodeNames, stop.LaneNodeName);
+                    Assert.GreaterOrEqual(node, 0, stop.Id + " hangs off no junction");
+                    var line = new List<Vector2> { lanes.NodePositions[node] };
+                    if (stop.Indoors) line.Add(stop.Interior.DoorWorld);
+                    line.Add(stop.Position);
+                    walked++;
+                    foreach (var wall in Walls(scene))
+                    {
+                        float gap = Gap(wall.WorldRuns(), line.ToArray(), creek: scene == _creek);
+                        if (gap <= _epsilon) errors.Add($"{Name(wall)} / {stop.LaneNodeName} to {stop.Id}: {gap:F3} m");
+                    }
+                }
+                Assert.Greater(walked, 0, scene.name + " has no stations");
+                TestContext.Out.WriteLine($"{scene.name}: {walked} stations");
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+
+        // The things set out round the village, measured by the width drawn on the ground line they stand on.
+        // Buildings and what is built onto them keep the wall distance, checked above, and people move.
+        const float PropHoldMetres = .4f, DrawnTolerance = .005f;
+        static readonly string[] PropRoots = { "StPetersHallSquare", "StPetersVillageCommons", "Shoreline" };
+        static readonly string[] BuiltOn = { "Village_dress_", "_backKitchen", "_leanTo", "_wallWoodshed", "_cellarHatch" };
+        static readonly (string yard, string prop, float metres)[] CloseProps =
+        {
+            // The gates' own leaves and the hedge planted along Rose's east rail belong to the fence.
+            ("School", "gate_school", .02f), ("HarbourGable", "gate_harbour", .08f), ("RedSaltbox", "gate_rose", .08f),
+            ("RedSaltbox", "rose_hedge_13", 0), ("RedSaltbox", "rose_hedge_14.52", 0),
+            ("RedSaltbox", "rose_hedge_16.04", 0), ("RedSaltbox", "rose_hedge_17.56", 0),
+            // A field boulder the east rail runs over, Junior's gear by his rail, and the barrow at the cellar.
+            ("WhiteGable", "FieldRock_bs", 0), ("SageCottage", "gear_junior_3", .21f), ("WhiteFarmhouse", "cellar_barrow", .11f),
+        };
+
+        readonly Dictionary<Sprite, Vector2> _drawn = new Dictionary<Sprite, Vector2>();
+        Vector2 DrawnSpan(Sprite sprite)
+        {
+            if (_drawn.TryGetValue(sprite, out var span)) return span;
+            string path = AssetDatabase.GetAssetPath(sprite.texture);
+            var image = new Texture2D(2, 2);
+            try
+            {
+                Assert.IsTrue(image.LoadImage(System.IO.File.ReadAllBytes(path)), path);
+                Assert.AreEqual(sprite.texture.width, image.width, path);
+                var rect = sprite.rect;
+                var pixels = image.GetPixels32();
+                int low = int.MaxValue, high = -1;
+                for (int y = (int)rect.yMin; y < (int)rect.yMax; y++)
+                for (int x = (int)rect.xMin; x < (int)rect.xMax; x++)
+                {
+                    if (pixels[y * image.width + x].a == 0) continue;
+                    low = Mathf.Min(low, x); high = Mathf.Max(high, x + 1);
+                }
+                Assert.GreaterOrEqual(high, 0, path + " is empty");
+                span = new Vector2(low - rect.xMin - sprite.pivot.x, high - rect.xMin - sprite.pivot.x) / sprite.pixelsPerUnit;
+            }
+            finally { UnityEngine.Object.DestroyImmediate(image); }
+            return _drawn[sprite] = span;
+        }
+
+        IEnumerable<(string name, Vector2[] line)> Props()
+        {
+            foreach (var art in All<SpriteRenderer>(_island))
+            {
+                if (art.sprite == null) continue;
+                string root = art.transform.root.name;
+                if (!PropRoots.Contains(root) || BuiltOn.Any(art.name.Contains) || art.GetComponent<HiddenHarbours.Art.TreeTrunkAnchor>() != null) continue;
+                var span = DrawnSpan(art.sprite);
+                yield return (art.name, new Vector2[] { art.transform.TransformPoint(new Vector3(span.x, 0)),
+                    art.transform.TransformPoint(new Vector3(span.y, 0)) });
+            }
+        }
+
+        [Test]
+        public void PropsStandOffTheFencesByTheirDrawnWidth()
+        {
+            var errors = new List<string>();
+            var props = Props().ToArray();
+            Assert.IsTrue(props.Any(p => p.name.StartsWith("hens_flakes")), "the hen pen is among the props");
+            foreach (var close in CloseProps) Assert.IsTrue(props.Any(p => p.name == close.prop), close.prop + " is gone: drop its exception");
+            foreach (var wall in Walls(_island))
+            foreach (var (name, line) in props)
+            {
+                float gap = Gap(wall.WorldRuns(), line);
+                if (gap < PropHoldMetres * 2) TestContext.Out.WriteLine($"{Name(wall)} / {name}: {gap:F2} m, x {line[0].x:F2} to {line[1].x:F2} at y {line[0].y:F2}");
+                float need = CloseProps.Where(c => c.yard == Name(wall) && c.prop == name).Select(c => c.metres).DefaultIfEmpty(PropHoldMetres).Single();
+                if (gap < need - DrawnTolerance) errors.Add($"{Name(wall)} / {name}: {gap:F2} m (needs {need:F2})");
             }
             Assert.IsEmpty(errors, string.Join("\n", errors));
         }
