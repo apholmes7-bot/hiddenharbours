@@ -120,6 +120,97 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- tests --------------------------------------------------------------------------
 
+        [Test]
+        public void MusselSale_RefusesOneCoinShort_ThenRestoresOwnedAndPaid()
+        {
+            var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/MusselBoatOffer");
+            Assert.AreEqual(15800, offer.Price);
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var punt = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            var (fleet, boat, hold, _) = MakeFleet(new[] { dory, punt }, dory);
+            var tank = boat.gameObject.AddComponent<BoatFuelTank>();
+            tank.Configure(dory);
+            var shop = new GameObject("Yard");
+            _spawned.Add(shop);
+            var wallet = shop.AddComponent<HiddenHarbours.Player.PlayerWallet>();
+            var seller = shop.AddComponent<Shipwright>();
+            var travel = shop.AddComponent<RegionTravelCoordinator>();
+            travel.Configure(null, boat.transform, null, null);
+            var service = shop.AddComponent<SaveService>();
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic;
+            string path = System.IO.Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid() + ".json");
+            var previousSave = GameServices.Save;
+            var previousWallet = GameServices.Wallet;
+            try
+            {
+                typeof(SaveService).GetMethod("Open", flags).Invoke(service, new object[] { path });
+                GameServices.Save = service;
+                GameServices.Wallet = wallet;
+                EventBus.Subscribe<BoatPurchased>(travel.OnBoatPurchased);
+                EventBus.Subscribe((System.Action<BoatPurchased>)typeof(SaveService).GetMethod("OnBoatPurchased", flags)
+                    .CreateDelegate(typeof(System.Action<BoatPurchased>), service));
+                service.Current.OwnedBoats = new List<string> { dory.Id };
+                service.Current.ActiveHullId = dory.Id;
+                InstrumentLocker.Add(service.Current, dory.Id, BoatEquipment.FishFinderId);
+                Assert.IsTrue(hold.TryAdd(new CatchItem("fish.atlantic_cod", "Atlantic cod", FishCategory.InshoreGroundfish, 1f, 10, .5f)));
+                wallet.Add(15799);
+                Assert.IsFalse(seller.TryBuy(offer, wallet));
+                Assert.AreEqual(15799, wallet.Money);
+                Assert.AreSame(dory, boat.Hull);
+                Assert.AreEqual(dory.Id, service.Current.ActiveHullId);
+                CollectionAssert.AreEqual(new[] { dory.Id }, service.Current.OwnedBoats);
+
+                wallet.Add(38);
+                Assert.IsTrue(seller.TryBuy(offer, wallet));
+                Assert.AreEqual(37, wallet.Money);
+                Assert.AreEqual(50, hold.CapacityUnits);
+                Assert.AreEqual(1, hold.UsedUnits);
+                Assert.AreEqual("diesel", tank.Grade);
+                Assert.AreEqual(65, tank.Litres);
+                service.Save();
+                var loaded = SaveStore.Read(path);
+                Assert.AreEqual(37, loaded.Money);
+                Assert.AreEqual(offer.BoatId, loaded.ActiveHullId);
+                CollectionAssert.AreEquivalent(new[] { dory.Id, offer.BoatId }, loaded.OwnedBoats);
+                Assert.IsTrue(InstrumentLocker.Owns(loaded, dory.Id, BoatEquipment.FishFinderId));
+                Assert.IsFalse(InstrumentLocker.Owns(loaded, offer.BoatId, BoatEquipment.FishFinderId));
+
+                boat.SetHull(dory);
+                fleet.RestoreFromSave(loaded);
+                Assert.AreEqual(offer.BoatId, boat.Hull.Id);
+                var rows = new List<BuyRow>();
+                var arms = new BuyCatalog.SellerArms(seller, null, null, null, null, null, null);
+                var stock = new BuyCatalog.CatalogStock(new[] { offer }, null, null, null, null, null, null);
+                BuyCatalog.BuildFrom(arms, stock, offer.Price, loaded, null, rows);
+                Assert.IsTrue(rows[0].Quote.Owned);
+                Assert.IsFalse(BuyCatalog.Confirm(rows[0]));
+                Assert.AreEqual(37, wallet.Money);
+
+                var legacy = MakeFleet(new[] { dory }, dory);
+                legacy.fleet.RestoreFromSave(loaded);
+                Assert.AreSame(dory, legacy.boat.Hull);
+            }
+            finally
+            {
+                GameServices.Save = previousSave;
+                GameServices.Wallet = previousWallet;
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
+        public void MusselWheel_HasDepthAndAcceptsGpsAndFinderButNotLoran()
+        {
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/MusselBoat.asset");
+            Assert.AreEqual(SounderKind.Depth, BoatEquipment.EffectiveFit(hull, null).Sounder);
+            var fit = BoatEquipment.EffectiveFit(hull, new[] { BoatEquipment.GpsId, BoatEquipment.FishFinderId,
+                BoatEquipment.LoranId, BoatEquipment.DepthSounderId });
+            Assert.IsTrue(fit.Gps);
+            Assert.AreEqual(SounderKind.Fish, fit.Sounder);
+            Assert.IsFalse(fit.Loran);
+        }
+
         [TestCase("wharf", false)]
         [TestCase("wharf", true)]
         [TestCase("island", false)]
