@@ -62,6 +62,8 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>Every nav mark in the region is a GameObject named with this prefix.</summary>
         private const string NavMarkPrefix = "NavMark_";
+        /// <summary>Light quads are given bounds of 1e6 m so they never cull; no hull is this wide.</summary>
+        private const float NeverCulledMetres = 1000f;
 
         /// <summary>The clear water every mark keeps from her drawn hull and from him, at every tide (the
         /// owner's floor, 2026-12-03; the plan side is StPetersNavMarks.BerthClearWaterMetres).</summary>
@@ -520,6 +522,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!Drawn(r)) continue;
                 if (!(r is MeshRenderer) && !(r is SpriteRenderer)) continue;
                 if (r.transform.IsChildOf(player) || Path(r.transform).Contains("MeshCharacter")) continue;
+                if (r.bounds.size.x > NeverCulledMetres) continue;   // her lamps' light quads, not her outline
                 if (r.name == "HullOverlay") continue;   // a quad well beyond her inked hull, not her outline
                 if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
             }
