@@ -48,6 +48,209 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator BuyWithDoryAtStPeters() => BuyAtYard(true);
 
+        /// <summary>
+        /// He walks over to the Creek with his dory tied up at St Peters and buys a hull whose offer names no
+        /// berth. She is his boat when he walks home, she is still his after he takes her wheel, and a Continue
+        /// puts him back in her. She lies where a sale with his boat in sight lays her: the outboard hull at the
+        /// mooring he left, the longer punt at the wharf head, because at that mooring she would cut the deck.
+        /// </summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator ThePunt_BoughtWithTheDoryAtStPeters() =>
+            BuyOutOfSight(TheYard_WalkUpAndTalk_OpensTheBoatBook(), "boat.punt", true);
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator HectorsOutboard_BoughtWithTheDoryAtStPeters() =>
+            BuyOutOfSight(Hector_WalkUpAndTalk_OpensTheOutboardBook(), "boat.dory_outboard", false);
+
+        IEnumerator BuyOutOfSight(IEnumerator toTheBook, string id, bool atTheHead)
+        {
+            purchase = walkedOver = true;
+            proof = System.Environment.GetEnvironmentVariable("HH_SALE_PROOF");
+            yield return toTheBook;
+            BoatController boat = HisBoat();
+            Vector3 mooring = boat.transform.position;
+            Assert.AreEqual(Dory, boat.Hull.Id);
+            Assert.AreEqual(Island, GameServices.Whereabouts.Boat.RegionId, "he left her at St Peters");
+            Assert.IsFalse(boat.gameObject.activeSelf);
+            Buy(Object.FindAnyObjectByType<CatalogBookPresenter>(), id);
+            Debug.Log($"Yard sale out of sight: {id} is paid for; his boat is at {GameServices.Whereabouts.Boat} and is {boat.Hull.Id}");
+            yield return HomeToTheIsland();
+            Assert.IsTrue(boat.gameObject.activeSelf, "his boat is where he left her");
+            yield return Picture($"bought-{id.Substring(5)}-at-the-island.png", boat.transform.position + new Vector3(-3, -1));
+            yield return TakeHerWheel(boat);
+            Debug.Log($"Yard sale out of sight: at the wheel of {boat.Hull.Id}; owned {string.Join(", ", ledger.Current.OwnedBoats)}; in use {ledger.Current.ActiveHullId}");
+            Assert.AreEqual(id, ledger.Current.ActiveHullId, "the hull he paid for is not the boat he sails");
+            Assert.AreEqual(id, boat.Hull.Id);
+            CollectionAssert.AreEquivalent(new[] { Dory, id }, ledger.Current.OwnedBoats);
+            Vector2 berth = atTheHead ? Resources.Load<PlayerBerth>("PlayerBerths/StPetersHead").Centre(boat.Hull) : (Vector2)mooring;
+            Assert.That(Vector2.Distance(berth, boat.transform.position), Is.LessThan(1), $"she lies at {boat.transform.position}");
+
+            ledger.Save();
+            yield return LoadFromDisk("a purchase out of sight", id);
+            Assert.AreEqual(id, restored.Hull.Id);
+            Assert.AreEqual(Island, GameServices.Whereabouts.Boat.RegionId);
+            Assert.IsTrue(restored.gameObject.activeSelf);
+            Assert.That(Vector2.Distance(berth, restored.transform.position), Is.LessThan(1), $"after a Continue she lies at {restored.transform.position}");
+            yield return TakeHerWheel(restored);
+            Assert.AreEqual(id, ledger.Current.ActiveHullId);
+        }
+
+        /// <summary>
+        /// A new game, with the first dory still on the slip: the yard sells that dory and no other hull. He
+        /// pays for her and for the repair out of the yard's book, walks home, launches her at the slip, and
+        /// she is his one boat, at her mooring, there and after a Continue.
+        /// </summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator TheYardsDory_BoughtBeforeTheLaunch_IsMendedAndLaunched()
+        {
+            beforeLaunch = purchase = walkedOver = true;
+            proof = System.Environment.GetEnvironmentVariable("HH_SALE_PROOF");
+            yield return TheYard_WalkUpAndTalk_OpensTheBoatBook();
+            BoatController boat = HisBoat();
+            Assert.IsFalse(boat.gameObject.activeSelf, "a new game keeps his boat out of the world");
+            var book = Object.FindAnyObjectByType<CatalogBookPresenter>();
+            TurnTo(book, Dory);
+            if (Pictures) yield return BookPicture(book, "before-launch-dory.png", 1);
+            OnlyTheDoryIsForSale(book);
+            Buy(book, Dory);
+            CollectionAssert.AreEqual(new[] { Dory }, ledger.Current.OwnedBoats);
+            Assert.AreEqual(BuyRowKind.BoatRepair, TurnTo(book, Dory).Quote.Kind);
+            OnlyTheDoryIsForSale(book);
+            Buy(book, Dory);
+            Assert.IsTrue(RepairLedger.IsRepaired(ledger.Current, Dory));
+            OnlyTheDoryIsForSale(book);
+            Assert.IsFalse(boat.gameObject.activeSelf, "she is still on the slip");
+
+            yield return HomeToTheIsland();
+            Assert.IsFalse(boat.gameObject.activeSelf);
+            var station = Object.FindAnyObjectByType<SlipDory>().GetComponent<DoryMendingStation>();
+            DoryMendingStationDef slip = station.Station;
+            Assert.IsTrue(station.IsAvailable);
+            Assert.AreEqual(slip.LaunchLabel, station.VerbLabel, "mended at the yard, so the slip offers the launch");
+            Assert.AreEqual(DoryMendingStationResult.Launched, station.Press(player.transform, GameServices.BagHands));
+            yield return SceneSettle.Frames();
+            void HerBerth(BoatController his)
+            {
+                Assert.IsFalse(SlipDoryStory.IsOnTheSlip(ledger));
+                Assert.IsTrue(his.gameObject.activeSelf);
+                Assert.AreEqual(Dory, his.Hull.Id);
+                Assert.AreEqual(slip.LaunchRegionId, GameServices.Whereabouts.Boat.RegionId);
+                Assert.That(Vector2.Distance(slip.LaunchBerth, his.transform.position), Is.LessThan(.5f));
+                Assert.AreEqual(Dory, ledger.Current.ActiveHullId);
+                CollectionAssert.AreEqual(new[] { Dory }, ledger.Current.OwnedBoats);
+            }
+            HerBerth(boat);
+            yield return Picture("after-launch.png", boat.transform.position + new Vector3(-3, -1));
+            yield return TakeHerWheel(boat);
+            HerBerth(boat);
+
+            ledger.Save();
+            yield return LoadFromDisk("the launch of the yard's dory", Dory);
+            HerBerth(restored);
+        }
+
+        static BoatController HisBoat() =>
+            Object.FindObjectsByType<OwnedFleet>(FindObjectsInactive.Include).Single().GetComponent<BoatController>();
+
+        /// <summary>Turn the open book's pages to a boat.</summary>
+        static BuyRow TurnTo(CatalogBookPresenter book, string id)
+        {
+            for (int i = 0; i < book.Book.Shelf.Count && book.Book.Current.Id != id; i++)
+            {
+                book.Book.Move(-1);
+                book.Book.Move(0);
+            }
+            Assert.AreEqual(id, book.Book.Current.Id);
+            return book.Book.Current;
+        }
+
+        /// <summary>Confirm a boat's row, and pay just its price.</summary>
+        static void Buy(CatalogBookPresenter book, string id)
+        {
+            BuyRow row = TurnTo(book, id);
+            int purse = GameServices.Wallet.Money;
+            Assert.IsTrue(row.Quote.CanBuy, $"{id}: {book.Book.StatusFor(row)}");
+            Assert.IsTrue(book.Confirm());
+            Assert.AreEqual(purse - row.Quote.Price, GameServices.Wallet.Money);
+        }
+
+        void OnlyTheDoryIsForSale(CatalogBookPresenter book)
+        {
+            int purse = GameServices.Wallet.Money;
+            string held = "";
+            foreach (BuyRow row in book.Book.Shelf.ToArray())
+            {
+                if (row.Id == Dory) continue;
+                Assert.AreEqual(CatalogBook.HeldBackStatus, book.Book.StatusFor(TurnTo(book, row.Id)));
+                Assert.IsFalse(book.Confirm(), $"{row.Id} was sold with the dory still on the slip");
+                CollectionAssert.DoesNotContain(ledger.Current.OwnedBoats, row.Id);
+                held += row.Id + " ";
+            }
+            Assert.AreEqual(purse, GameServices.Wallet.Money);
+            Debug.Log($"Yard before the launch: held back {held}");
+        }
+
+        /// <summary>Shut the book and go home on foot: his boat is not brought and not moved.</summary>
+        IEnumerator HomeToTheIsland()
+        {
+            Object.FindAnyObjectByType<CatalogBookPresenter>().Close();
+            Object.FindAnyObjectByType<DialoguePresenter>().Close();
+            Time.timeScale = 1;
+            yield return WalkOver(Island, "StPeters", StPetersBuilder.FromNineMileCreekArrivalKey);
+        }
+
+        /// <summary>The other region by the bar's own way in, as the walk between them has it.</summary>
+        static IEnumerator WalkOver(string regionId, string scene, string wayIn)
+        {
+            yield return SceneSettle.Frames();
+            var loader = Object.FindAnyObjectByType<RegionSceneLoader>();
+            Assert.IsTrue(loader.Registry.TryGet(regionId, out RegionDef to));
+            GameServices.PendingArrivalKey = wayIn;
+            Assert.IsTrue(loader.Travel(to));
+            for (float end = Time.realtimeSinceStartup + 90; SceneManager.GetActiveScene().name != scene &&
+                Time.realtimeSinceStartup < end;) yield return null;
+            Assert.AreEqual(scene, SceneManager.GetActiveScene().name);
+            yield return SceneSettle.Frames();
+            Assert.AreEqual(regionId, GameServices.CurrentRegionId);
+        }
+
+        /// <summary>Aboard from the wharf beside her, and to the wheel or the oars.</summary>
+        IEnumerator TakeHerWheel(BoatController boat)
+        {
+            void Put(Vector2 at)
+            {
+                player.transform.position = at;
+                player.GetComponent<Rigidbody2D>().position = at;
+                Physics2D.SyncTransforms();
+            }
+            Time.timeScale = 1;
+            var control = Object.FindAnyObjectByType<ControlSwitcher>();
+            Put((Vector2)boat.transform.position + new Vector2(0, -1.6f));
+            yield return SceneSettle.Frames();
+            Assert.IsTrue(control.WithinBoardReach(), $"player {player.transform.position}, boat {boat.transform.position}");
+            Assert.IsTrue(TimedBoarding.Interact(control));
+            Assert.AreEqual(ControlMode.OnDeck, control.Mode);
+            BoatDeckDef deck = BoatDeckAreas.Resolve(boat.gameObject);
+            player.GetComponent<DeckWalkController>().SnapToDeckLocal(
+                new Vector2(deck.HelmStationLocalMeters.x, deck.HelmStationLocalMeters.y));
+            yield return SceneSettle.Frames();
+            Assert.IsTrue(TimedBoarding.Interact(control));
+            Assert.AreEqual(ControlMode.Aboard, control.Mode, $"player {player.transform.position}, wheel {control.HelmWorldPosition}");
+            yield return null;
+        }
+
+        IEnumerator Picture(string name, Vector3 at)
+        {
+            if (!Pictures) yield break;
+            Time.timeScale = 1;
+            yield return stage.FrameOn(at);
+            yield return SceneSettle.Frames();
+            stage.SavePlate(name, stage.Capture());
+            Time.timeScale = 1;
+            stage.Camera.GetComponent<CameraFollow>().Target = player.transform;
+        }
+
+        const string Dory = "boat.dory";
         const string Mussel = "boat.mussel_boat";
         const string Island = "region.st_peters";
         const string WhereSheLies = "The Mussel Boat is at the Nine Mile Creek wharf.";
@@ -92,9 +295,10 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>
         /// The whole promise of the sale, on the real scenes and with real key presses: buy her, load the
         /// save from the start, walk from St Peters over the bared bar to the Creek, climb aboard, take the
-        /// wheel and sail. Then every other way to leave her (asleep aboard at sea, a quit at sea, moored in
-        /// another harbour) is loaded in turn, and each time she lies at the Creek berth and he is ashore on
-        /// the island that berth can be walked to from.
+        /// wheel and sail. Then the other saves that can hold her (a night's sleep aboard at sea, asked for by
+        /// the call a bunk makes, a quit at sea, and one written with her put down in another region) are loaded
+        /// in turn, and each time she lies at the Creek berth and he is ashore on the island that berth can be
+        /// walked to from.
         /// </summary>
         [UnityTest, Timeout(900000)]
         public IEnumerator ContinueAcrossTheBar()
@@ -190,7 +394,7 @@ namespace HiddenHarbours.Tests.PlayMode
             System.IO.File.Copy(ledger.SavePath, atSea, true);
 
             // ---- the other ways to leave her ----------------------------------------------------------------
-            // Asleep aboard: the real sleep clock and its own write.
+            // Asleep aboard: the bunk's request made here, then the real sleep clock and its own write.
             clock.TimeScale = 1;
             Assert.IsTrue(SleepFlow.Begin(new RestSaveRequested("bunk", player.transform.position, 0,
                 false, "bunk", true, Mussel, restored.transform.position, restored.transform.eulerAngles.z)));
@@ -205,15 +409,30 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return ContinueFromDisk("a quit at sea");
             Assert.AreEqual(litres, restored.GetComponent<BoatFuelTank>().Litres, .01f, "What the run burned is still gone");
 
+            // Not sailed or made fast there: the travel code is told she is, and the save is written.
             GameServices.Whereabouts.RestoreBoat(new Whereabouts("region.rice_point", Vector2.zero, 0));
             Assert.AreEqual("region.rice_point", GameServices.Whereabouts.Boat.RegionId);
             ledger.Save();
-            yield return ContinueFromDisk("a mooring in another harbour");
+            yield return ContinueFromDisk("a save with her in another region");
         }
 
-        /// <summary>Put the core away, load the save on disk from the start scene and press Continue. She must
-        /// lie at the Creek berth, out of sight, and he must be told so once.</summary>
+        /// <summary>Continue the save on disk. She must lie at the Creek berth, out of sight, and he must be
+        /// told so once.</summary>
         IEnumerator ContinueFromDisk(string from)
+        {
+            yield return LoadFromDisk(from, Mussel);
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            Assert.AreEqual(Mussel, restored.Hull.Id);
+            Assert.AreEqual(slot.RegionId, GameServices.Whereabouts.Boat.RegionId, "She lies in the Creek");
+            Assert.That(Vector2.Distance(slot.Centre(restored.Hull), GameServices.Whereabouts.Boat.LocalPosition), Is.LessThan(.01f));
+            Assert.IsFalse(restored.gameObject.activeSelf, "She is not in St Peters");
+            Assert.AreEqual(1, notices.Count(n => n == WhereSheLies), string.Join(" | ", notices));
+        }
+
+        readonly System.Collections.Generic.List<string> notices = new System.Collections.Generic.List<string>();
+
+        /// <summary>Put the core away, load the save on disk from the start scene and press Continue.</summary>
+        IEnumerator LoadFromDisk(string from, string inUse)
         {
             string path = ledger.SavePath;
             keys = default;
@@ -221,9 +440,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return stage.TearDown();
             stage = new WharfNightStage("StPeters", proof ?? "YardContinue", 640);
             ledger.Open(path);
-            Assert.AreEqual(Mussel, ledger.Current.ActiveHullId);
+            Assert.AreEqual(inUse, ledger.Current.ActiveHullId);
             GameServices.Save = ledger;
-            var notices = new System.Collections.Generic.List<string>();
+            notices.Clear();
             void Notice(DevNotice e) => notices.Add(e.Text);
             EventBus.Subscribe<DevNotice>(Notice);
             try
@@ -234,18 +453,12 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             finally { EventBus.Unsubscribe<DevNotice>(Notice); }
             player = Object.FindAnyObjectByType<PlayerWalkController>();
-            restored = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
-            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            restored = HisBoat();
             Debug.Log($"Yard Continue after {from}: player {GameServices.Whereabouts.Player}, boat {GameServices.Whereabouts.Boat}, notices {string.Join(" | ", notices)}");
             Assert.AreEqual(Island, GameServices.CurrentRegionId);
             Assert.AreEqual(ControlMode.OnFoot, Object.FindAnyObjectByType<ControlSwitcher>().Mode);
             Assert.Less(TidalWalkability.DepthNow(player.transform.position), player.WadeDepth, "He stands ashore");
-            Assert.AreEqual(Mussel, restored.Hull.Id);
-            Assert.AreEqual(slot.RegionId, GameServices.Whereabouts.Boat.RegionId, "She lies in the Creek");
-            Assert.That(Vector2.Distance(slot.Centre(restored.Hull), GameServices.Whereabouts.Boat.LocalPosition), Is.LessThan(.01f));
-            Assert.IsFalse(restored.gameObject.activeSelf, "She is not in St Peters");
             Assert.IsFalse(notices.Any(n => n.Contains("Too big")));
-            Assert.AreEqual(1, notices.Count(n => n == WhereSheLies), string.Join(" | ", notices));
         }
 
         /// <summary>Walk her deck with the keys to a point in her own frame (x to starboard, y to the bow).</summary>
@@ -315,8 +528,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Fail($"Stalled at {body.position} toward {goal}");
         }
 
-        /// <summary>While the first dory is still on the slip the yard sells no hull: the book says what to do
-        /// first and the purse is not touched.</summary>
+        /// <summary>While the first dory is still on the slip the yard sells no other hull: the book says what to
+        /// do first and the purse is not touched.</summary>
         [UnityTest]
         public IEnumerator YardBeforeLaunch()
         {
@@ -326,6 +539,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         bool beforeLaunch;
         bool purchase;
+        bool walkedOver;
         // HH_SALE_PROOF names a folder for pictures. It decides about pictures and nothing else.
         bool Pictures => !string.IsNullOrEmpty(proof) && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
         IEnumerator BuyAtYard(bool island)
@@ -351,31 +565,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 book.Book.Move(0);
             }
             Assert.AreEqual(id, book.Book.Current.Id);
-            if (pictures)
-            {
-                typeof(CatalogBookPresenter).GetMethod("Draw", System.Reflection.BindingFlags.NonPublic |
-                    System.Reflection.BindingFlags.Instance).Invoke(book, null);
-                Time.timeScale = 1;
-                yield return stage.FrameOn(player.transform.position + Vector3.down);
-                foreach (Canvas canvas in Object.FindObjectsByType<Canvas>())
-                {
-                    if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
-                    if (canvas.name != "Catalog_Canvas") continue;
-                    canvas.GetComponent<UnityEngine.UI.CanvasScaler>().scaleFactor = 2;
-                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                    canvas.worldCamera = stage.Camera;
-                    canvas.planeDistance = 1;
-                    canvas.sortingLayerID = SortingLayer.layers.Last().id;
-                    canvas.sortingOrder += 30000;
-                }
-                yield return SceneSettle.Frames();
-                stage.SavePlate(beforeLaunch ? "before-launch.png" : "03-yard-mussel-boat.png", stage.Capture());
-            }
+            if (pictures) yield return BookPicture(book, beforeLaunch ? "before-launch.png" : "03-yard-mussel-boat.png");
             int purse = GameServices.Wallet.Money;
             if (beforeLaunch)
             {
                 foreach (BuyRow row in book.Book.Shelf)
-                    Assert.IsFalse(row.Quote.CanBuy, $"{row.Id} is for sale with the dory still on the slip");
+                    Assert.AreEqual(row.Id == Dory, row.Quote.CanBuy, $"{row.Id} with the dory still on the slip");
                 Assert.IsFalse(book.Confirm());
                 Assert.AreEqual(CatalogBook.HeldBackStatus, book.Book.StatusFor(book.Book.Current));
                 Assert.AreEqual(purse, GameServices.Wallet.Money);
@@ -449,6 +644,27 @@ namespace HiddenHarbours.Tests.PlayMode
             line.CastOff();
         }
 
+        IEnumerator BookPicture(CatalogBookPresenter book, string name, float size = 2)
+        {
+            typeof(CatalogBookPresenter).GetMethod("Draw", System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance).Invoke(book, null);
+            Time.timeScale = 1;
+            yield return stage.FrameOn(player.transform.position + Vector3.down);
+            foreach (Canvas canvas in Object.FindObjectsByType<Canvas>())
+            {
+                if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                if (canvas.name != "Catalog_Canvas") continue;
+                canvas.GetComponent<UnityEngine.UI.CanvasScaler>().scaleFactor = size;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = stage.Camera;
+                canvas.planeDistance = 1;
+                canvas.sortingLayerID = SortingLayer.layers.Last().id;
+                canvas.sortingOrder += 30000;
+            }
+            yield return SceneSettle.Frames();
+            stage.SavePlate(name, stage.Capture());
+        }
+
         IEnumerator Sail(BoatController boat, Vector2 target, int thrust)
         {
             var body = boat.GetComponent<Rigidbody2D>();
@@ -506,13 +722,16 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return stage.Load();
             if (purchase)
             {
-                yield return SceneSettle.Load("NineMileCreek", LoadSceneMode.Single);
-                ShellFlow.Reset();
-                GameServices.OpeningCinematicRunning = false;
-                yield return stage.SetNight(14f);
-                var boat = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
-                var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
-                GameServices.Whereabouts.RestoreBoat(new Whereabouts(slot.RegionId, slot.Centre(boat.Hull), -slot.Heading));
+                if (!walkedOver)
+                {
+                    yield return SceneSettle.Load("NineMileCreek", LoadSceneMode.Single);
+                    ShellFlow.Reset();
+                    GameServices.OpeningCinematicRunning = false;
+                    yield return stage.SetNight(14f);
+                    var boat = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
+                    var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+                    GameServices.Whereabouts.RestoreBoat(new Whereabouts(slot.RegionId, slot.Centre(boat.Hull), -slot.Heading));
+                }
                 ledger = Object.FindAnyObjectByType<SaveService>();
                 Assert.IsNotNull(ledger);
                 priorPath = ledger.SavePath;
@@ -525,12 +744,25 @@ namespace HiddenHarbours.Tests.PlayMode
                 var record = (Action<BoatPurchased>)Delegate.CreateDelegate(typeof(Action<BoatPurchased>), ledger, "OnBoatPurchased");
                 EventBus.Unsubscribe(record);
                 EventBus.Subscribe(record);
-                GameServices.Wallet.Add(20000);
-                if (beforeLaunch)
+                if (beforeLaunch) SlipDoryStory.BeginForNewGame(ledger);
+                if (walkedOver)
                 {
-                    SlipDoryStory.BeginForNewGame(ledger);
-                    EventBus.Publish(new GameLoaded());
+                    // The game as he plays it: Continue on the island, then over to the Creek on foot, with
+                    // the island and whatever boat he has there still loaded behind him.
+                    var helm = (Action<ActiveBoatChanged>)Delegate.CreateDelegate(typeof(Action<ActiveBoatChanged>), ledger, "OnActiveBoatChanged");
+                    EventBus.Unsubscribe(helm);
+                    EventBus.Subscribe(helm);
+                    if (!beforeLaunch) (ledger.Current.OwnedBoats, ledger.Current.ActiveHullId) =
+                        (new System.Collections.Generic.List<string> { Dory }, Dory);
+                    ledger.SetFlag(ArrivalOpening.ArrivedFlagKey, true);
+                    if (ShellFlow.AtTitle) ShellFlow.ContinueGame();
+                    else EventBus.Publish(new GameLoaded());
+                    yield return SceneSettle.Frames();
+                    yield return stage.SetNight(14f);
+                    yield return WalkOver("region.nine_mile_creek", "NineMileCreek", NineMileCreekBuilder.BarArrivalKey);
                 }
+                else if (beforeLaunch) EventBus.Publish(new GameLoaded());
+                GameServices.Wallet.Add(20000);
             }
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
             InteractionGate.Reset();
@@ -552,6 +784,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             beforeLaunch = false;
             purchase = false;
+            walkedOver = false;
             held?.Release();
             if (player != null) player.ConfigureWalkInput(null);
             Time.timeScale = 1f;
