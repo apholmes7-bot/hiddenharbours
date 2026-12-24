@@ -11,8 +11,8 @@ namespace HiddenHarbours.Player
     /// hands back the stored string. Never a blend: one source pixel per thumbnail pixel.
     ///
     /// <para><b>Once per shutter, never per frame.</b> The render target and read-back texture are made for
-    /// the one picture and released straight after. With no main camera (a headless test) it gives null and
-    /// the picture keeps an empty thumbnail; the record is kept either way.</para>
+    /// the one picture and released straight after. With no main camera or no graphics device (a headless test) it
+    /// gives null and the picture keeps an empty thumbnail; the record is kept either way.</para>
     /// </summary>
     public static class PhotoThumbnailCapture
     {
@@ -39,6 +39,8 @@ namespace HiddenHarbours.Player
             if (def == null || frame.width <= 0f || frame.height <= 0f) return null;
             Camera main = Camera.main;
             if (main == null) return null;
+            // Without a graphics device (the build machine) a render of the island takes the editor down.
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
 
             int sourceW = Mathf.Max(1, Mathf.RoundToInt(frame.width * FigurePixelGrid.ArtPixelsPerMetre));
             int sourceH = Mathf.Max(1, Mathf.RoundToInt(frame.height * FigurePixelGrid.ArtPixelsPerMetre));
