@@ -780,7 +780,7 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             CharacterSkinAssetBaker.SkinBake bake = Proven;
             CharacterSkinDef def = bake.Def;
-            Assert.AreEqual(CharacterSkinDef.MaxBoneInfluences, def.MaxInfluences,
+            Assert.AreEqual(2, def.MaxInfluences, // The legacy fisher has two, even with three supported.
                 "the def must carry the measured influence width, not a convenient one");
 
             BoneWeight[] weights = def.BindMesh.boneWeights;
@@ -1234,6 +1234,8 @@ namespace HiddenHarbours.Tests.RigBaking
             Vector3 p = skin[w.boneIndex0].MultiplyPoint3x4(v) * w.weight0;
             if (influences > 1 && w.weight1 != 0f)
                 p += skin[w.boneIndex1].MultiplyPoint3x4(v) * w.weight1;
+            if (influences > 2 && w.weight2 != 0f)
+                p += skin[w.boneIndex2].MultiplyPoint3x4(v) * w.weight2;
             return p;
         }
 

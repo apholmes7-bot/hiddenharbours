@@ -1,0 +1,386 @@
+{
+  "sheet": "docs/art/rigs/birds-2/birds/sheets/Guillemot.png",
+  "rig": "docs/art/rigs/birds-2/guillemotIsoRig.js",
+  "global": "GuillemotIso",
+  "derivedFromRigSha256": "b783c1d42197c62b76cc76dbf4b03b76313ed0a64cf0131f86e1d56077aff138",
+  "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
+  "sheetRgbaSha256": "838677424cdce1d057cb4a831fd040ad8ec3c49a25f7fa1e48a8c5995a58f041",
+  "cell": {
+    "w": 28,
+    "h": 48
+  },
+  "pivotTopLeft": {
+    "x": 14,
+    "y": 34
+  },
+  "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.2916666666666667
+  },
+  "rows": 8,
+  "columns": 71,
+  "pixelsPerUnit": 32,
+  "requiredMaxTextureSize": 4096,
+  "rigConvention": "Clockwise",
+  "facingsAreCounterClockwise": false,
+  "spriteName": "guillemot_<anim>_<frame>_d<row>",
+  "order": [
+    {
+      "col": 0,
+      "anim": "fly",
+      "frame": 0
+    },
+    {
+      "col": 1,
+      "anim": "fly",
+      "frame": 1
+    },
+    {
+      "col": 2,
+      "anim": "fly",
+      "frame": 2
+    },
+    {
+      "col": 3,
+      "anim": "fly",
+      "frame": 3
+    },
+    {
+      "col": 4,
+      "anim": "fly",
+      "frame": 4
+    },
+    {
+      "col": 5,
+      "anim": "fly",
+      "frame": 5
+    },
+    {
+      "col": 6,
+      "anim": "fly",
+      "frame": 6
+    },
+    {
+      "col": 7,
+      "anim": "fly",
+      "frame": 7
+    },
+    {
+      "col": 8,
+      "anim": "glide",
+      "frame": 0
+    },
+    {
+      "col": 9,
+      "anim": "glide",
+      "frame": 1
+    },
+    {
+      "col": 10,
+      "anim": "dive",
+      "frame": 0
+    },
+    {
+      "col": 11,
+      "anim": "dive",
+      "frame": 1
+    },
+    {
+      "col": 12,
+      "anim": "dive",
+      "frame": 2
+    },
+    {
+      "col": 13,
+      "anim": "dive",
+      "frame": 3
+    },
+    {
+      "col": 14,
+      "anim": "surface",
+      "frame": 0
+    },
+    {
+      "col": 15,
+      "anim": "surface",
+      "frame": 1
+    },
+    {
+      "col": 16,
+      "anim": "surface",
+      "frame": 2
+    },
+    {
+      "col": 17,
+      "anim": "splash",
+      "frame": 0
+    },
+    {
+      "col": 18,
+      "anim": "splash",
+      "frame": 1
+    },
+    {
+      "col": 19,
+      "anim": "splash",
+      "frame": 2
+    },
+    {
+      "col": 20,
+      "anim": "splash",
+      "frame": 3
+    },
+    {
+      "col": 21,
+      "anim": "float",
+      "frame": 0
+    },
+    {
+      "col": 22,
+      "anim": "float",
+      "frame": 1
+    },
+    {
+      "col": 23,
+      "anim": "float",
+      "frame": 2
+    },
+    {
+      "col": 24,
+      "anim": "patter",
+      "frame": 0
+    },
+    {
+      "col": 25,
+      "anim": "patter",
+      "frame": 1
+    },
+    {
+      "col": 26,
+      "anim": "patter",
+      "frame": 2
+    },
+    {
+      "col": 27,
+      "anim": "patter",
+      "frame": 3
+    },
+    {
+      "col": 28,
+      "anim": "land",
+      "frame": 0
+    },
+    {
+      "col": 29,
+      "anim": "land",
+      "frame": 1
+    },
+    {
+      "col": 30,
+      "anim": "land",
+      "frame": 2
+    },
+    {
+      "col": 31,
+      "anim": "land",
+      "frame": 3
+    },
+    {
+      "col": 32,
+      "anim": "land",
+      "frame": 4
+    },
+    {
+      "col": 33,
+      "anim": "land",
+      "frame": 5
+    },
+    {
+      "col": 34,
+      "anim": "stand",
+      "frame": 0
+    },
+    {
+      "col": 35,
+      "anim": "stand",
+      "frame": 1
+    },
+    {
+      "col": 36,
+      "anim": "stand",
+      "frame": 2
+    },
+    {
+      "col": 37,
+      "anim": "stand",
+      "frame": 3
+    },
+    {
+      "col": 38,
+      "anim": "perch",
+      "frame": 0
+    },
+    {
+      "col": 39,
+      "anim": "perch",
+      "frame": 1
+    },
+    {
+      "col": 40,
+      "anim": "takeoff",
+      "frame": 0
+    },
+    {
+      "col": 41,
+      "anim": "takeoff",
+      "frame": 1
+    },
+    {
+      "col": 42,
+      "anim": "takeoff",
+      "frame": 2
+    },
+    {
+      "col": 43,
+      "anim": "takeoff",
+      "frame": 3
+    },
+    {
+      "col": 44,
+      "anim": "walk",
+      "frame": 0
+    },
+    {
+      "col": 45,
+      "anim": "walk",
+      "frame": 1
+    },
+    {
+      "col": 46,
+      "anim": "walk",
+      "frame": 2
+    },
+    {
+      "col": 47,
+      "anim": "walk",
+      "frame": 3
+    },
+    {
+      "col": 48,
+      "anim": "walk",
+      "frame": 4
+    },
+    {
+      "col": 49,
+      "anim": "walk",
+      "frame": 5
+    },
+    {
+      "col": 50,
+      "anim": "walk",
+      "frame": 6
+    },
+    {
+      "col": 51,
+      "anim": "walk",
+      "frame": 7
+    },
+    {
+      "col": 52,
+      "anim": "preen",
+      "frame": 0
+    },
+    {
+      "col": 53,
+      "anim": "preen",
+      "frame": 1
+    },
+    {
+      "col": 54,
+      "anim": "preen",
+      "frame": 2
+    },
+    {
+      "col": 55,
+      "anim": "gulp",
+      "frame": 0
+    },
+    {
+      "col": 56,
+      "anim": "gulp",
+      "frame": 1
+    },
+    {
+      "col": 57,
+      "anim": "gulp",
+      "frame": 2
+    },
+    {
+      "col": 58,
+      "anim": "gulp",
+      "frame": 3
+    },
+    {
+      "col": 59,
+      "anim": "flap",
+      "frame": 0
+    },
+    {
+      "col": 60,
+      "anim": "flap",
+      "frame": 1
+    },
+    {
+      "col": 61,
+      "anim": "flap",
+      "frame": 2
+    },
+    {
+      "col": 62,
+      "anim": "alert",
+      "frame": 0
+    },
+    {
+      "col": 63,
+      "anim": "alert_float",
+      "frame": 0
+    },
+    {
+      "col": 64,
+      "anim": "crouch",
+      "frame": 0
+    },
+    {
+      "col": 65,
+      "anim": "alarm",
+      "frame": 0
+    },
+    {
+      "col": 66,
+      "anim": "alarm",
+      "frame": 1
+    },
+    {
+      "col": 67,
+      "anim": "alarm",
+      "frame": 2
+    },
+    {
+      "col": 68,
+      "anim": "settle",
+      "frame": 0
+    },
+    {
+      "col": 69,
+      "anim": "settle",
+      "frame": 1
+    },
+    {
+      "col": 70,
+      "anim": "sleep",
+      "frame": 0
+    }
+  ],
+  "note": "Row r is facing r (dir 0 = bill toward north, +45 deg per row, CLOCKWISE: the herring gull's convention, declared by the rig and not yet measured in-engine). The pivot is a CONTACT POINT: rock or perch top when standing, the water surface when swimming, the point directly below the bird when airborne. Altitude is a screen offset, never a scale.",
+  "wetStates": "dive, surface, splash, float, patter, gulp, flap, alert_float carry waterZ:0 in their own pose and are baked WET."
+}

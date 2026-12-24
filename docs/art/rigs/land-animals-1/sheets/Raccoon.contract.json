@@ -1,0 +1,601 @@
+{
+ "schema": "hidden-harbours/land-animal@1",
+ "sheet": "Raccoon.png",
+ "rig": "raccoonIsoRig.js",
+ "global": "RaccoonIso",
+ "speciesIdProposed": "wildlife.raccoon",
+ "rigSha256": "38d611891eb604677b44a0d4f83189b8c662216cb5da52b548596d75bdad86bb",
+ "sheetRgbaSha256": "631e60a6fbb91da53f737f5658b7a5bba940657645a690b5e43afc47f78b2773",
+ "cell": {
+  "w": 64,
+  "h": 64
+ },
+ "pivotTopLeft": {
+  "x": 32,
+  "y": 46
+ },
+ "pivotNormalisedBottomLeft": {
+  "x": 0.5,
+  "y": 0.28125
+ },
+ "rows": 8,
+ "columns": 54,
+ "size": [
+  3456,
+  512
+ ],
+ "pixelsPerUnit": 32,
+ "facingsAreCounterClockwise": false,
+ "rowNote": "Row r is heading r: 0 north (away from the camera), 45 degrees a row, clockwise. All eight are drawn; none is a mirror. The pivot is the ground (or the water line) under the body.",
+ "spriteName": "raccoon_<state>_<frame>_d<row>",
+ "groundShadow": false,
+ "bodyMetres": {
+  "length": 0.8,
+  "withTail": 0.8,
+  "shoulder": 0.3
+ },
+ "states": {
+  "stand": {
+   "firstColumn": 0,
+   "frames": 2,
+   "ms": 640,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "walk": {
+   "firstColumn": 2,
+   "frames": 8,
+   "ms": 100,
+   "v": 0.55,
+   "loop": true,
+   "camera": "Resting",
+   "note": "the flat-footed shuffle",
+   "strideMetresPerLoop": 0.44
+  },
+  "trot": {
+   "firstColumn": 10,
+   "frames": 8,
+   "ms": 70,
+   "v": 1.4,
+   "loop": true,
+   "camera": "Resting",
+   "note": "going between bins; also to cover",
+   "strideMetresPerLoop": 0.784
+  },
+  "run": {
+   "firstColumn": 18,
+   "frames": 6,
+   "ms": 60,
+   "v": 6,
+   "loop": true,
+   "camera": "Sliding",
+   "note": "the flight, a humped gallop: faster than life (a raccoon does about 6.7 at best), so that a sprint (5.5) never catches it",
+   "strideMetresPerLoop": 2.16
+  },
+  "alert": {
+   "firstColumn": 24,
+   "frames": 2,
+   "ms": 520,
+   "v": 0,
+   "loop": true,
+   "camera": "Alert"
+  },
+  "sitdown": {
+   "firstColumn": 26,
+   "frames": 2,
+   "ms": 140,
+   "v": 0,
+   "loop": false,
+   "next": "sit",
+   "reverse": "stand",
+   "camera": "Resting"
+  },
+  "sit": {
+   "firstColumn": 28,
+   "frames": 2,
+   "ms": 700,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "liedown": {
+   "firstColumn": 30,
+   "frames": 2,
+   "ms": 170,
+   "v": 0,
+   "loop": false,
+   "next": "sleep",
+   "reverse": "sit",
+   "camera": "Resting"
+  },
+  "sleep": {
+   "firstColumn": 32,
+   "frames": 2,
+   "ms": 1100,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "feed": {
+   "firstColumn": 34,
+   "frames": 4,
+   "ms": 170,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting",
+   "note": "both hands feeling about before it: clams on the flats, the foot of a bin"
+  },
+  "climb": {
+   "firstColumn": 38,
+   "frames": 6,
+   "ms": 130,
+   "v": 0,
+   "loop": false,
+   "next": "look",
+   "reverse": "stand",
+   "travel": 0.65,
+   "travelFrames": [
+    2,
+    6
+   ],
+   "rise": 1.02,
+   "camera": "Sliding",
+   "moment": "paws in the bin",
+   "part": "in",
+   "note": "pivot on the ground beside the bin; the rise is in the drawing. Played backwards it climbs down"
+  },
+  "look": {
+   "firstColumn": 44,
+   "frames": 2,
+   "ms": 620,
+   "v": 0,
+   "loop": true,
+   "perch": true,
+   "hold_s": [
+    1.5,
+    3
+   ],
+   "next": "reach",
+   "camera": "Alert",
+   "moment": "paws in the bin",
+   "part": "hold",
+   "note": "crouched on the edge, looking round. Pivot = the surface under its feet"
+  },
+  "reach": {
+   "firstColumn": 46,
+   "frames": 8,
+   "ms": 160,
+   "v": 0,
+   "loop": true,
+   "perch": true,
+   "cycles": [
+    2,
+    3
+   ],
+   "next": "look",
+   "camera": "Resting",
+   "moment": "paws in the bin",
+   "part": "act",
+   "note": "both arms in to the shoulder. What is under the edge before it is not drawn: the bin is in front"
+  }
+ },
+ "transitions": [
+  [
+   "stand",
+   "walk"
+  ],
+  [
+   "walk",
+   "stand"
+  ],
+  [
+   "walk",
+   "trot"
+  ],
+  [
+   "trot",
+   "walk"
+  ],
+  [
+   "trot",
+   "stand"
+  ],
+  [
+   "stand",
+   "trot"
+  ],
+  [
+   "trot",
+   "run"
+  ],
+  [
+   "run",
+   "trot"
+  ],
+  [
+   "alert",
+   "run"
+  ],
+  [
+   "stand",
+   "alert"
+  ],
+  [
+   "alert",
+   "stand"
+  ],
+  [
+   "alert",
+   "trot"
+  ],
+  [
+   "walk",
+   "alert"
+  ],
+  [
+   "trot",
+   "alert"
+  ],
+  [
+   "feed",
+   "alert"
+  ],
+  [
+   "sit",
+   "alert"
+  ],
+  [
+   "stand",
+   "sitdown"
+  ],
+  [
+   "sitdown",
+   "sit"
+  ],
+  [
+   "sit",
+   "stand"
+  ],
+  [
+   "sit",
+   "liedown"
+  ],
+  [
+   "liedown",
+   "sleep"
+  ],
+  [
+   "sleep",
+   "sit"
+  ],
+  [
+   "sleep",
+   "alert"
+  ],
+  [
+   "stand",
+   "feed"
+  ],
+  [
+   "feed",
+   "stand"
+  ],
+  [
+   "stand",
+   "climb"
+  ],
+  [
+   "climb",
+   "look"
+  ],
+  [
+   "climb",
+   "stand"
+  ],
+  [
+   "look",
+   "reach"
+  ],
+  [
+   "reach",
+   "look"
+  ],
+  [
+   "look",
+   "climb"
+  ],
+  [
+   "reach",
+   "climb"
+  ]
+ ],
+ "moments": {
+  "paws in the bin": {
+   "states": [
+    "climb",
+    "look",
+    "reach"
+   ],
+   "hours": [
+    [
+     21,
+     4
+    ]
+   ],
+   "hold_min_s": 1.5
+  }
+ },
+ "order": [
+  {
+   "col": 0,
+   "state": "stand",
+   "frame": 0
+  },
+  {
+   "col": 1,
+   "state": "stand",
+   "frame": 1
+  },
+  {
+   "col": 2,
+   "state": "walk",
+   "frame": 0
+  },
+  {
+   "col": 3,
+   "state": "walk",
+   "frame": 1
+  },
+  {
+   "col": 4,
+   "state": "walk",
+   "frame": 2
+  },
+  {
+   "col": 5,
+   "state": "walk",
+   "frame": 3
+  },
+  {
+   "col": 6,
+   "state": "walk",
+   "frame": 4
+  },
+  {
+   "col": 7,
+   "state": "walk",
+   "frame": 5
+  },
+  {
+   "col": 8,
+   "state": "walk",
+   "frame": 6
+  },
+  {
+   "col": 9,
+   "state": "walk",
+   "frame": 7
+  },
+  {
+   "col": 10,
+   "state": "trot",
+   "frame": 0
+  },
+  {
+   "col": 11,
+   "state": "trot",
+   "frame": 1
+  },
+  {
+   "col": 12,
+   "state": "trot",
+   "frame": 2
+  },
+  {
+   "col": 13,
+   "state": "trot",
+   "frame": 3
+  },
+  {
+   "col": 14,
+   "state": "trot",
+   "frame": 4
+  },
+  {
+   "col": 15,
+   "state": "trot",
+   "frame": 5
+  },
+  {
+   "col": 16,
+   "state": "trot",
+   "frame": 6
+  },
+  {
+   "col": 17,
+   "state": "trot",
+   "frame": 7
+  },
+  {
+   "col": 18,
+   "state": "run",
+   "frame": 0
+  },
+  {
+   "col": 19,
+   "state": "run",
+   "frame": 1
+  },
+  {
+   "col": 20,
+   "state": "run",
+   "frame": 2
+  },
+  {
+   "col": 21,
+   "state": "run",
+   "frame": 3
+  },
+  {
+   "col": 22,
+   "state": "run",
+   "frame": 4
+  },
+  {
+   "col": 23,
+   "state": "run",
+   "frame": 5
+  },
+  {
+   "col": 24,
+   "state": "alert",
+   "frame": 0
+  },
+  {
+   "col": 25,
+   "state": "alert",
+   "frame": 1
+  },
+  {
+   "col": 26,
+   "state": "sitdown",
+   "frame": 0
+  },
+  {
+   "col": 27,
+   "state": "sitdown",
+   "frame": 1
+  },
+  {
+   "col": 28,
+   "state": "sit",
+   "frame": 0
+  },
+  {
+   "col": 29,
+   "state": "sit",
+   "frame": 1
+  },
+  {
+   "col": 30,
+   "state": "liedown",
+   "frame": 0
+  },
+  {
+   "col": 31,
+   "state": "liedown",
+   "frame": 1
+  },
+  {
+   "col": 32,
+   "state": "sleep",
+   "frame": 0
+  },
+  {
+   "col": 33,
+   "state": "sleep",
+   "frame": 1
+  },
+  {
+   "col": 34,
+   "state": "feed",
+   "frame": 0
+  },
+  {
+   "col": 35,
+   "state": "feed",
+   "frame": 1
+  },
+  {
+   "col": 36,
+   "state": "feed",
+   "frame": 2
+  },
+  {
+   "col": 37,
+   "state": "feed",
+   "frame": 3
+  },
+  {
+   "col": 38,
+   "state": "climb",
+   "frame": 0
+  },
+  {
+   "col": 39,
+   "state": "climb",
+   "frame": 1
+  },
+  {
+   "col": 40,
+   "state": "climb",
+   "frame": 2
+  },
+  {
+   "col": 41,
+   "state": "climb",
+   "frame": 3
+  },
+  {
+   "col": 42,
+   "state": "climb",
+   "frame": 4
+  },
+  {
+   "col": 43,
+   "state": "climb",
+   "frame": 5
+  },
+  {
+   "col": 44,
+   "state": "look",
+   "frame": 0
+  },
+  {
+   "col": 45,
+   "state": "look",
+   "frame": 1
+  },
+  {
+   "col": 46,
+   "state": "reach",
+   "frame": 0
+  },
+  {
+   "col": 47,
+   "state": "reach",
+   "frame": 1
+  },
+  {
+   "col": 48,
+   "state": "reach",
+   "frame": 2
+  },
+  {
+   "col": 49,
+   "state": "reach",
+   "frame": 3
+  },
+  {
+   "col": 50,
+   "state": "reach",
+   "frame": 4
+  },
+  {
+   "col": 51,
+   "state": "reach",
+   "frame": 5
+  },
+  {
+   "col": 52,
+   "state": "reach",
+   "frame": 6
+  },
+  {
+   "col": 53,
+   "state": "reach",
+   "frame": 7
+  }
+ ]
+}

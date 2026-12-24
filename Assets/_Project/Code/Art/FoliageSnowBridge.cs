@@ -219,6 +219,7 @@ namespace HiddenHarbours.Art
                         string sheet = source.name;
                         if (sheet == "CmbYard_CanteenShut") sheet = "CmbShore_Canteen";
                         if (creek || sheet.StartsWith("Cmb", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("Rpt", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||

@@ -1,0 +1,234 @@
+{
+ "name": "BlackBack",
+ "rig": "blackbackIsoRig.js",
+ "global": "BlackBackIso",
+ "sprite": "blackback",
+ "plate": {
+  "rows": [
+   {
+    "ground": "rock",
+    "items": [
+     [
+      "gull",
+      "stand",
+      0
+     ],
+     [
+      "bird",
+      "stand",
+      0
+     ],
+     [
+      "bird",
+      "walk",
+      2
+     ],
+     [
+      "bird",
+      "call",
+      2
+     ]
+    ]
+   },
+   {
+    "ground": "sea",
+    "items": [
+     [
+      "gull",
+      "float",
+      0
+     ],
+     [
+      "bird",
+      "float",
+      0
+     ],
+     [
+      "bird",
+      "peck",
+      2
+     ]
+    ]
+   },
+   {
+    "ground": "air",
+    "alt": 28,
+    "items": [
+     [
+      "gull",
+      "fly",
+      1
+     ],
+     [
+      "bird",
+      "fly",
+      0
+     ],
+     [
+      "bird",
+      "glide",
+      0
+     ]
+    ]
+   }
+  ],
+  "signature": {
+   "anim": "call",
+   "frame": 2,
+   "ground": "rock"
+  }
+ },
+ "gate": {
+  "facings": [
+   [
+    "rock",
+    "stand",
+    0
+   ],
+   [
+    "sand",
+    "stand",
+    0
+   ],
+   [
+    "rock",
+    "call",
+    2
+   ],
+   [
+    "sea",
+    "float",
+    0
+   ],
+   [
+    "air",
+    "fly",
+    0,
+    18
+   ],
+   [
+    "air",
+    "fly",
+    4,
+    18
+   ],
+   [
+    "air",
+    "glide",
+    0,
+    18
+   ],
+   [
+    "rock",
+    "land",
+    2
+   ]
+  ],
+  "clipDir": {
+   "alarm": 3
+  },
+  "shore": [
+   [
+    "stand",
+    0,
+    2,
+    560,
+    395
+   ],
+   [
+    "call",
+    2,
+    3,
+    612,
+    376
+   ],
+   [
+    "stand",
+    1,
+    5,
+    690,
+    396
+   ],
+   [
+    "float",
+    0,
+    2,
+    120,
+    490
+   ],
+   [
+    "fly",
+    0,
+    2,
+    240,
+    474,
+    60
+   ],
+   [
+    "fly",
+    3,
+    2,
+    300,
+    480,
+    70
+   ],
+   [
+    "glide",
+    0,
+    7,
+    460,
+    470,
+    80
+   ],
+   [
+    "walk",
+    2,
+    2,
+    380,
+    450
+   ]
+  ],
+  "motion": [
+   [
+    "fly",
+    2,
+    "air"
+   ],
+   [
+    "glide",
+    3,
+    "air"
+   ],
+   [
+    "call",
+    2,
+    "rock"
+   ],
+   [
+    "stand",
+    2,
+    "rock"
+   ],
+   [
+    "walk",
+    2,
+    "rock"
+   ],
+   [
+    "land",
+    2,
+    "rock"
+   ],
+   [
+    "takeoff",
+    2,
+    "rock"
+   ],
+   [
+    "float",
+    2,
+    "sea"
+   ]
+  ]
+ }
+}

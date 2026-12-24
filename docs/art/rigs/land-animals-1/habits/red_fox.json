@@ -1,0 +1,16 @@
+{
+ "id": "wildlife.red_fox", "idIsProposal": true, "displayName": "Red fox", "idle": "stand",
+ "beatSeconds": 50,
+ "travel": { "farMetres": 9, "far": "trot", "near": "walk" },
+ "out": [[4.5, 9], [17, 1]],
+ "momentHours": [[5, 8], [18, 22]],
+ "share": 1,
+ "bask": { "all": { "hours": [10, 15], "beats": 6, "share": 0.35 } },
+ "acts": {
+  "moment": { "filler": "stand", "phrases": [[{ "s": "stand", "t": [0.8, 1.6] }, { "s": "listen", "t": [4.2, 6] }, { "s": "pounce" }, { "s": "stand", "t": [1, 2] }, { "s": "listen", "t": [4.2, 6], "turn": 4 }, { "s": "pounce", "turn": 4 }, { "s": "stand", "t": [0.8, 1.4], "turn": 4 }]] },
+  "roam": { "filler": "stand", "phrases": [[{ "s": "stand", "t": [1, 3], "free": 1 }, { "s": "feed", "t": [4, 8], "free": 1 }], [{ "s": "sitdown" }, { "s": "sit", "t": [6, 14] }, { "s": "sitdown", "rev": true }], [{ "s": "alert", "t": [1.5, 3], "free": 1 }, { "s": "stand", "t": [1, 2], "free": 1 }]] },
+  "bask": { "filler": "sleep", "phrases": [[{ "s": "sitdown" }, { "s": "sit", "t": [2, 5] }, { "s": "liedown" }, { "s": "sleep", "t": [24, 28] }]] }
+ },
+ "staysHome": { "wind": 15, "sea01": 0.85, "rain": 0.85, "snow": 0.85, "visibility": 0.05 },
+ "react": { "look": 10, "leave": 5, "upwind": 1.5, "downwind": 0.7, "fullScentWind": 4, "stillSpeed": 0.15, "startleSpeed": 1.4, "sprintSpeed": 3.4, "alertSeconds": 3, "settleSeconds": 6, "walkSeconds": 16, "fleeSeconds": 6, "hideSeconds": 25, "returnSeconds": 12 }
+}

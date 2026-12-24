@@ -1,0 +1,178 @@
+{
+ "species": "bird.american_crow",
+ "habit": "forager",
+ "night": [
+  20.5,
+  5.0
+ ],
+ "presence": {
+  "season": [
+   1,
+   0.9,
+   1,
+   1
+  ],
+  "day": [
+   [
+    5,
+    0
+   ],
+   [
+    5.8,
+    1
+   ],
+   [
+    19.5,
+    1
+   ],
+   [
+    20.4,
+    0
+   ]
+  ],
+  "storm": [
+   0.4,
+   0.8
+  ],
+  "shelter_keep": 0.34,
+  "fog_keep": 0.6,
+  "gale_tell_h": 1,
+  "day_jitter": 0.15
+ },
+ "flight": {
+  "cruise": 7.5,
+  "lift": 2.5,
+  "climb": 1.0,
+  "sink": 1.5,
+  "alt": [
+   4,
+   8
+  ],
+  "out_m": 90
+ },
+ "idle": [
+  [
+   "peck",
+   0.62
+  ],
+  [
+   "stand",
+   0.24
+  ],
+  [
+   "call",
+   0.07
+  ],
+  [
+   "preen",
+   0.07
+  ]
+ ],
+ "idle_s": 5,
+ "forage": {
+  "round_s": 120,
+  "walk_s": 80,
+  "turn_s": 16,
+  "wander_m": 3.2,
+  "climb": 1.0,
+  "run_ms": 1.2,
+  "lift_run": 0.5,
+  "drop_m": 5
+ },
+ "react": {
+  "slow_ms": 0.6,
+  "fast_ms": 1.4,
+  "still_ms": 0.05,
+  "warn_s": 0.4,
+  "crouch_s": 0.19,
+  "back_s": 3
+ },
+ "sidecar": {
+  "FLOCK": {
+   "note": "A few, spread over the bed, each minding its own shells. flee_radius_m is where the game looks: the careful distance on foot; flee_hasty_m the hasty one.",
+   "size": [
+    1,
+    5
+   ],
+   "spacing_m": 4,
+   "alt_m": [
+    4,
+    12
+   ],
+   "flee_radius_m": 5,
+   "flee_hasty_m": 10,
+   "alert_margin_m": 4,
+   "settle_after_s": 6,
+   "return_after_s": 40,
+   "relocate_m": [
+    24,
+    40
+   ]
+  },
+  "DROP": {
+   "note": "pick, lift, carry up to height_m, drop. The falling mussel is the page's: it leaves the bill at f1 and falls straight. For show only: the player's mussels are not touched.",
+   "height_m": 5,
+   "falls_at": {
+    "state": "drop",
+    "frame": 1
+   }
+  },
+  "LAND": {
+   "note": "Ends in stand, or perch on a wreck, pile or ridge.",
+   "needs_clear_m": [
+    0.93,
+    0.5
+   ],
+   "approach_into_wind": true,
+   "min_flat_m": 0.15
+  },
+  "PERCH": {
+   "note": "The pivot is the top of the perch.",
+   "rules": {
+    "min_width_m": 0.04,
+    "flat_ok_min_m": 0.15,
+    "max_slope_deg": 35,
+    "clearance_above_m": 0.4
+   },
+   "candidates": [
+    "wreck_rib",
+    "piling",
+    "fence_post",
+    "roof_ridge",
+    "rock"
+   ],
+   "exit": "takeoff"
+  },
+  "PHOTO": {
+   "picture": [
+    "carry"
+   ],
+   "held_s": {
+    "carry": 4.6
+   },
+   "comes_every_s": 125,
+   "when": "at low water on the mussel bed",
+   "scores_proposed": {
+    "carry": 1.0,
+    "drop": 1.0,
+    "pick": 0.95,
+    "lift": 0.85,
+    "peck": 0.85,
+    "call": 0.9,
+    "walk": 0.8,
+    "stand": 0.75,
+    "perch": 0.75,
+    "preen": 0.8,
+    "fly": 0.65,
+    "glide": 0.7,
+    "land": 0.75,
+    "takeoff": 0.7,
+    "alert": 0.6,
+    "crouch": 0.5,
+    "alarm": 0.5,
+    "settle": 0.7,
+    "sleep": 0.65
+   }
+  }
+ }
+}

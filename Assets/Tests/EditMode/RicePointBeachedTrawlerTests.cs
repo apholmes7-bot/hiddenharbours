@@ -113,9 +113,11 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheSceneHoldsHerOnce_WhereTheDefSays_SolidWithAPlaceToLookFromEachSide()
         {
+            // Opening a single scene may unload assets retained only by test locals.
+            var scene = EditorSceneManager.OpenScene(RicePointBuilder.LoadPlan().ScenePath, OpenSceneMode.Single);
             var plan = RicePointBuilder.LoadPlan();
             var wreck = Wreck();
-            var scene = EditorSceneManager.OpenScene(plan.ScenePath, OpenSceneMode.Single);
+            Physics2D.SyncTransforms();
             var placed = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<BeachedWreck>(true)).ToArray();
             Assert.That(placed.Length, Is.EqualTo(1));
             var she = placed[0];
@@ -123,9 +125,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(she.name, Is.EqualTo(wreck.Id));
             Assert.That((Vector2)she.transform.position, Is.EqualTo(wreck.Position));
             Assert.That(Vector2.Angle(she.transform.up, wreck.Along), Is.LessThan(0.01f), "her bow lies on the Def's bearing");
-            var solid = she.GetComponent<BoxCollider2D>();
+            var solid = she.GetComponent<PolygonCollider2D>();
             Assert.That(solid, Is.Not.Null);
-            Assert.That(solid.size, Is.EqualTo(BeachedWreck.SolidSize(wreck)));
+            Assert.That(solid.points.Length, Is.EqualTo(wreck.SolidOutline.Length).And.GreaterThan(4));
+            Assert.That(wreck.BeachedVisual.HasHullMesh(), Is.True);
+            for (int i = 0; i < solid.points.Length; i++)
+                Assert.That(Vector2.Distance(she.transform.TransformVector(solid.points[i]), wreck.SolidOutline[i]), Is.LessThan(.001f));
             Assert.That(solid.isTrigger, Is.False);
 
             var looks = she.GetComponentsInChildren<Interactable>(true);
@@ -135,9 +140,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var look in looks)
             {
                 Assert.That(look.Npc, Is.SameAs(npc));
-                Vector2 local = she.transform.InverseTransformPoint(look.transform.position);
-                Assert.That(Mathf.Abs(local.x), Is.GreaterThan(solid.size.x * 0.5f), "you stand outside her to look");
-                Assert.That(Mathf.Abs(local.x) - solid.size.x * 0.5f, Is.LessThan(RicePointWrecks.LookRadiusMetres),
+                Vector2 foot = look.transform.position;
+                float gap = Vector2.Distance(foot, solid.ClosestPoint(foot));
+                Assert.That(gap, Is.GreaterThan(0), "you stand outside her to look");
+                Assert.That(gap, Is.LessThan(RicePointWrecks.LookRadiusMetres),
                     "and near enough that the look reaches from her side");
                 Assert.That(field.ElevationAt(look.transform.position), Is.GreaterThan(LowestTide(plan)), "on ground that dries");
             }

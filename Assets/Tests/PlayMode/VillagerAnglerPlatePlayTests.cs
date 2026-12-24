@@ -1783,7 +1783,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // so the same tide, lighting, cast and catch checks exercise the shipped rod.
             RoutineDef source = routine.Routine;
             int rod = Array.FindIndex(source.Entries, e =>
-                e.StationId == "station.st_peters.wharf_head" && e.Doing != null);
+                e.StationId == "station.st_peters.wharf_head" && e.Doing is NpcAnglingActivityDef);
             Assert.That(rod, Is.InRange(1, source.Entries.Length - 2), "Basil needs his wharf rod shift");
             double spd = GameServices.Config.SecondsPerDay;
             double original = _clock.TotalSeconds;

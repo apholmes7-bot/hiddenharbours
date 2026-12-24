@@ -58,14 +58,20 @@ Full-grown only, four looks each, all four seasons. The key is the main species 
 | `SoftRush.stand` `TussockSedge.stand` | 1 to 3 | rushes with blue flag; sedge with marsh marigold |
 
 The pivot of a piece is on its **front** foot line, so it sorts against a walking person by its near edge. A person inside a
-piece is therefore covered by its height **and** its depth together. That is why the meadow pieces get shallower as they get
-taller (0.95, 0.58 and 0.42 m deep): a villager is seen from the belt up in all three.
+piece is therefore covered by its height **and** its depth together. That is why the standing grass of a meadow piece is a narrow
+strip at the front (0.50 m deep in the middle height, 0.36 m in the tall one) with only low grass behind it: a villager is seen from
+the belt up in all three.
+
+The low grass of the short, middle and tall pieces also **spills 0.36 m forward over the root line**. The game lays its rows further apart
+than a piece is deep; without the spill each row shows a foot line and stands like a hedge. A person in front of the root is drawn
+over the spill, so it hides nobody. In winter there is no spill. `proofs/10-meadow-as-planted.png` shows the meadow laid by the game's own
+rule and numbers (`checks/meadow.js`).
 
 ## The year
 
 - **Spring:** pale new leaves, thinner crowns. Blossom on serviceberry, rhodora, blueberry, leatherleaf and elderberry.
 - **Summer:** full leaf; lupin, fireweed, daisy, buttercup, rose. Unripe and first fruit.
-- **Autumn:** blueberry and huckleberry red, sumac scarlet, dogwood wine, rose orange, hazelnut and willow yellow, grass tawny over a green foot,
+- **Autumn:** blueberry and huckleberry red, sumac scarlet, dogwood a dull wine red, rose orange, hazelnut and willow yellow, grass tawny over a green foot,
   bracken brown, fireweed white with seed.
 - **Winter:** bare stems that rise from the foot, dry stalks and seed heads, the meadow beaten down and grey tan, never gold. Two looks of the four are nearly buried, so a field has clear snow a metre or two wide.
   Autumn keeps the foot of the stand green, so the two seasons cannot be mistaken for each other. A good third of the drift stalks are gone. The
@@ -87,7 +93,8 @@ leaves in autumn) and bog cranberry (small pink flowers, red fruit in autumn). `
 | `SHA256SUMS.txt` | the hashes of the files here, proofs left out |
 | `checks/run.js` | all checks, about 20 s. `--write` refreshes the catalog and the hashes, `catalog --table` prints memory |
 | `checks/table.js` | the two tables of the intake document, made from the catalog |
-| `checks/render.js` | the proofs, `node checks/render.js audit gate lane laneyear year groups young new` |
+| `checks/render.js` | the proofs, `node checks/render.js audit gate lane laneyear ground10 planted year groups young new` |
+| `checks/meadow.js` | the meadow laid by the game's rule and numbers, used by the `planted` check and proof |
 | `checks/game.js` | the baked maps lit by the game shader's own sum, in plain numbers |
 
 Node 18 or newer, no packages.
@@ -103,14 +110,15 @@ Node 18 or newer, no packages.
 | largest to smallest leaf mass, shrubs over 1 m | 3 x | 4 x at least |
 | two woody species with the same middle and lit tone | none | none closer than 10 in RGB |
 | pixels with no neighbour of their colour | 7 % | 0 %, see below |
-| two looks of a piece, shared outline | 0.6 | 0.59 at worst, see below |
+| two looks of a piece, shared outline | 0.6 | 0.60 at worst, see below |
 | straight edge, blades let off | 6 px | 6 px or less |
-| short meadow on 20 x 20 m, no look twice within 3 m | 90 % | 90.5 % |
-| the same field in winter, open snow | two thirds | 70 % |
-| of that field, in clear patches a metre wide or more | 15 % | 20 % |
-| a villager in short, middle and tall meadow, hidden above the belt | 10 % | 9, 3 and 6 % in the worst of 60 places |
+| short meadow on 20 x 20 m, no look twice within 3 m | 90 % | 91.9 % |
+| the meadow as the game lays it, row step 0.71 in the map | 75 % | 78.6 % |
+| the same field in winter, open snow | two thirds | 71 % |
+| of that field, in clear patches a metre wide or more | 15 % | 21 % |
+| a villager in short, middle and tall meadow, hidden above the belt | 10 % | 9, 7 and 7 % in the worst of 60 places |
 | outline, dither, pixel size | none, none, one | as asked |
-| memory | 80 MB | 52.9 MB |
+| memory | 80 MB | 53.3 MB |
 | every key, stage, season, variant and depth of today | all | all; five depths, one picture |
 | two bakes | equal | byte for byte |
 
@@ -121,23 +129,25 @@ Three of these need a word, because the number alone says too much.
   baked maps: a pixel clearly brighter or darker than all its neighbours is 5.6 % of rig 5.1's summer picture and 0.2 % of
   rig 6's.
 - **Shared outline** is measured with the two looks standing on the same root point, as the game would draw them. The root is
-  up to 16 % of the width off the middle, differently for each look. Laid middle on middle, twelve of the 28 pieces share
+  up to 16 % of the width off the middle, differently for each look. Laid middle on middle, thirteen of the 28 pieces share
   between 0.6 and 0.73.
 - **Cover** uses `short` and `shortflowers` together, eight looks. Four looks alone cannot cover a field and also stay 3 m
   apart. The spacing (1.81 m across, 0.78 m deep, every second row shifted) is in the check and in the intake document.
 
-The limits for the villager (10 %) and for the snow (two thirds, 15 %) are mine, not from the brief.
+The limits for the villager (10 %), the snow (two thirds, 15 %) and the meadow as planted (75 %) are mine, not from the brief.
 
-`proofs/3-lane-new-ground.png` is the same lane in summer, autumn and winter on the grass of ground pass 10. That kit is read, not
-copied. Until it lies beside this one, name its file: `GROUND10=/path/to/groundRig10.js node checks/render.js ground10`.
+`proofs/3-lane-new-ground.png` is the same lane in summer, autumn and winter on the grass of ground pass 10. That kit is read from
+`docs/art/rigs/ground-10/`, not copied. To use another copy: `GROUND10=/path/to/groundRig10.js node checks/render.js ground10`.
 
 The lane pictures use the tone steps the game ships for its patches (`PlantClump_StPeters.asset`), spread by noise. The light and
 dark drifts in them are the game's tints, not extra pages.
 
 ## What still reads wrong
 
-- The meadow is still a step lighter than the ground and the trees, as sunlit grass is: on average 123 short, 112 middle and 106 tall,
+- The meadow is still a step lighter than the ground and the trees, as sunlit grass is: on average 122 short, 120 middle and 117 tall,
   on ground of 95 beside a birch crown of 74 (summer noon, 0 to 255). It no longer is the lightest thing in the picture.
+- With the game's present row step a fifth of the ground still shows between the meadow pieces. They no longer stand in rows, but
+  the field is broken grass, not a closed sward.
 - Bracken reads as fern, but its fronds stand in arches that are a little too regular.
 - Goldenrod's winter heads are flat pads.
 - Huckleberry and blueberry are both red in autumn and differ only in height.
