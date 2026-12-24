@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe34eef480b74a4891fdec95103fd6f3, type: 3}
+  m_Name: AWorm
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ConversationDef
+  Id: conversation.a_worm
+  Participants:
+  - {fileID: 11400000, guid: 6d49bfc650414c5c8358a8bd99608cb5, type: 2}
+  - {fileID: 11400000, guid: 1812e1b614eb4f5da2ad5be5808f804f, type: 2}
+  Lines:
+  - SpeakerIndex: 0
+    Text: 'You missed one.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: 'That''s a worm.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 0
+    Text: 'It''s a big worm.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: 'Go home, Da.'
+    Voice: {fileID: 0}
+  RegionId: region.st_peters
+  StationId: station.st_peters.flats_dig_b
+  RadiusMetres: 3
+  EarliestHour: 15.9167
+  LatestHour: 16.8333
+  When:
+    Days: 0
+    Seasons: 0
+    FirstDay: 0
+    LastDay: 0
+    FromHour: 0
+    ToHour: 0
+    Tide: 0
+    Sky: 0
+    Wind: 0
+    FogEarlierFrom: 0
+    FogEarlierTo: 0
+    FogGoneBy: 0
+  Repeatable: 0
+  GapSeconds: 3600

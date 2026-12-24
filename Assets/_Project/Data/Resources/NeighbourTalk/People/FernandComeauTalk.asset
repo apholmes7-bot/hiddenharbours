@@ -1,0 +1,325 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: FernandComeauTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.fernand_comeau
+  Npc: {fileID: 11400000, guid: af30118630634b70915595e0e002c834, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: fernand.monday
+    Text: 'She''s out with the mail, so it''s me. If the price is wrong, it''s wrong in your favour.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.1667
+      ToHour: 14.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.tuesday
+    Text: 'I can''t see the end of our own path. If the sea''s come up it, nobody''s said.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.1667
+      ToHour: 14.3333
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.wednesday
+    Text: 'The order''s in the envelope and the envelope''s in her apron. Whatever you forgot, it''s too late now.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 18.3333
+      ToHour: 20.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.green_e
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.thursday
+    Text: 'Every barrel on that step I lifted twice. Once would do, but then there''s where she wants it.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 18.3333
+      ToHour: 20.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.green_e
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.friday
+    Text: 'Ice is going out of here faster than I can chop it. That''s summer, and I''ll not complain.'
+    When:
+      Days: 16
+      Seasons: 2
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.1667
+      ToHour: 14.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.sunday
+    Text: 'She counts the till and I count the days till Christmas. Neither one of us says so.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 18.3333
+      ToHour: 20.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.green_e
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.store_purchase
+    Text: 'I''ve you down for a purchase. I wrote it neat, in case you want to look.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 033a92dd29da09581b86bb8f8867294f, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: fernand.shellfish_sold
+    Text: 'Your clams went on my ice, first bucket and all. I put them at the front.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    - {fileID: 11400000, guid: 0f0c71bd6fce3751d53481e240c39622, type: 2}
+    AgainAfterDays: 0
+  - Id: fernand.dory_bought
+    Text: 'You''ve bought the dory, so you''ll be wanting ice before long. I''ll keep a corner.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: fernand.dory_needs_named
+    Text: 'I went through the back room for you. No plank, but I found a lamp I''d been blaming on the boat.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 24db554651a3a1c3edc510bd024a3baf, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    AgainAfterDays: 0
+  - Id: fernand.dory_afloat
+    Text: 'I hear she''s floating. I''d come and look, but then who''d mind the ice?'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: d437d06da41f62cdbb69743efe59abfe, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: fernand.fish_from_dory
+    Text: 'Fish from your own boat goes on the clean ice. That''s a rule I made just now.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: fernand.rod_owned
+    Text: 'You''ve a rod. Mind the tip in the doorway, it''s the doorway that wins.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs:
+    - {fileID: 11400000, guid: ff5ba7f82890837f659261b23191a820, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: fernand.gave_them_today
+    Text: 'One present a day is what a man can carry in his head. I''ll write it down.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: fernand.met_marguerite
+    Text: 'You''ll have met my wife. I''m the one behind her, mostly.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: f1bcc47f95176b387a8b63ea1056e5a2, type: 2}
+    Unless: []
+    AgainAfterDays: 0

@@ -1,0 +1,322 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: BernadettePitreTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.bernadette_pitre
+  Npc: {fileID: 11400000, guid: a2107d58882945999a61793b5ee70c9f, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: bernadette.monday
+    Text: 'So you are the nephew. Sit, I have come a long way to look at you.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: bernadette.tuesday
+    Text: 'My shoes are dry for once. I am going to dance on them before that changes.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.wednesday
+    Text: 'Lionel counts with his lips. If you watch, you can see me get there first.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.thursday
+    Text: 'I sold hooks all day and thought about this chair. Do not tell the hooks.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.friday
+    Text: 'A flat sea all the way over. I could have done my accounts.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.blowing
+    Text: 'We are not going home in that. Hubert, find two blankets and say nothing.'
+    When:
+      Days: 32
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 2
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.sunday
+    Text: 'I should be home with my feet up. I have decided this counts.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_table_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.dory_bought
+    Text: 'You bought the dory from Basil. Good, he would have sold me the regrets with it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: bernadette.dory_mended
+    Text: 'They tell me she is tight. When she needs gear, you know what I will charge you.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: bernadette.fish_from_dory
+    Text: 'A fish from your own boat. Ned told me about his first one for thirty years.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: bernadette.shellfish_sold
+    Text: 'You are in the clam trade. Somebody has to be.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: bernadette.rod_owned
+    Text: 'I hear you have a rod. Keep the hook dry and the opinions drier.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: ff5ba7f82890837f659261b23191a820, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: bernadette.met_lionel
+    Text: 'You have met Lionel. If he offers to explain it again, dance.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3530c651e37e34453f42708ede6b06c2, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: bernadette.gave_them_today
+    Text: 'One present an evening. After that I have to be nice to you.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: bernadette.pots_set
+    Text: 'You are setting pots. Then we will be seeing one another, you and I and my bait.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 69f4cc73e56efee3add0f10d0d1b559b, type: 2}
+    Unless: []
+    AgainAfterDays: 0

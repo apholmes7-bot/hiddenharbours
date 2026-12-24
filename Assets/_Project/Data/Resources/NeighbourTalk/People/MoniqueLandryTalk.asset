@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: MoniqueLandryTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.monique_landry
+  Npc: {fileID: 11400000, guid: 483cfc44e11f40d1a2b6f0de2cefe4e4, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: monique.friday
+    Text: 'The beans are standing up straight. I''m not saying a word to them.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8.1667
+      ToHour: 11.4167
+      Tide: 0
+      Sky: 0
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.garden_rows_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: monique.sunday
+    Text: 'All of us in and all of us clean. Look quick, it''s nearly over.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 19.75
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.white_gable_dooryard_b
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: monique.met_paul
+    Text: 'You''ve met Paul. If he offers you the ladder, say no.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 0489e381905eca94a77078904c239a6d, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: monique.fish_from_dory
+    Text: 'Fish from your own boat. That''s a different taste, isn''t it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: monique.gave_them_today
+    Text: 'You''ve fed us once today. Let me catch up.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: monique.muddy
+    Text: 'You look like one of mine. There''s a basin by the door.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.white_gable_dooryard_b
+    Needs:
+    - {fileID: 11400000, guid: 4d30077d59b9534aae6549f80ff26629, type: 2}
+    Unless: []
+    AgainAfterDays: 7

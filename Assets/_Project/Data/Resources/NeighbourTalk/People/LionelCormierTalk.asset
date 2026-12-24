@@ -1,0 +1,342 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: LionelCormierTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.lionel_cormier
+  Npc: {fileID: 11400000, guid: cd9e215725ba4c428cc8b414cb5711d3, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: lionel.monday
+    Text: 'One, two, three. That is all a waltz is, and I have been late for the two for years.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.tuesday
+    Text: 'This noon I could not see my own sign. Tonight you could read by the stars.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 4
+      Wind: 0
+      FogEarlierFrom: 11.5
+      FogEarlierTo: 13.5
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.wednesday
+    Text: 'Pauline does not dance. She sends me out, and asks who led.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.thursday
+    Text: 'A crate came for me today with nothing in it but straw. I have written to them politely.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.friday
+    Text: 'I set three clocks by that stage. It is the only thing out here that is on time.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.saturday
+    Text: 'I have pressed my trousers twice. It is only a tavern, but it is Saturday.'
+    When:
+      Days: 32
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.blowing
+    Text: 'I have looked at the water, and we are staying. Pauline will know, she has a window.'
+    When:
+      Days: 32
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 2
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.sunday
+    Text: 'Tomorrow I sell fuses. Tonight I am a dangerous man.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 21.05
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.dory_bought
+    Text: 'You have a boat. You will want to know where you are in it, but that can wait.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: lionel.dory_mended
+    Text: 'She is sound, they say. Then you have done the hard part without a single wire.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: lionel.fish_from_dory
+    Text: 'Your first fish from her. Write down where, even if you only write it on your hand.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: lionel.photo_taken
+    Text: 'You have a camera. Look after the glass, it is the only part that cannot forgive you.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: c8ccbc5516e012749a1f744dbfeae397, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: lionel.seals_done
+    Text: 'I am told Miss Marchand counts her seals every day. I approve of that.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: lionel.met_bernadette
+    Text: 'You have met Bernadette. She is leading, you know, whatever I tell people.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 0cb345e91f12e796702af20177118e1c, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: lionel.gave_them_today
+    Text: 'You have been kind once this evening. I will write it down with the other numbers.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: lionel.shellfish_sold
+    Text: 'I hear that you dig. A useful trade, it cannot be unplugged.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0

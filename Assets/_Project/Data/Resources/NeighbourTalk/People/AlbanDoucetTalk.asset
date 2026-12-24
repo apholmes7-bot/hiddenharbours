@@ -1,0 +1,343 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: AlbanDoucetTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.alban_doucet
+  Npc: {fileID: 11400000, guid: bc9c8a0662304f61255adbf294a07f35, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: alban.monday
+    Text: 'I saw you come ashore. Half past seven, and you looked back twice.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 9
+      ToHour: 11.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.light_tower_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: alban.tuesday
+    Text: 'This is my trade, this. On a clear day I am a man with a clean window.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 12.25
+      ToHour: 13.75
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.light_yard
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.wednesday
+    Text: 'Eleven steps to the first landing, and thirty more. I count them so they stay the same.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 14.25
+      ToHour: 20.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.light_tower_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.thursday
+    Text: 'It will lift by three. It has the look of a thing with somewhere to be.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.25
+      ToHour: 11.75
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 14.5
+    Stations:
+    - station.st_peters.light_tower_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.friday
+    Text: 'I can see the mainland, and it can see me. We leave it at that.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 12.25
+      ToHour: 13.75
+      Tide: 0
+      Sky: 4
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.light_yard
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.blow_coming
+    Text: 'Go home by the inside path. I will be up with her all night, and I do not want your company.'
+    When:
+      Days: 32
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 18.5
+      ToHour: 19.75
+      Tide: 0
+      Sky: 0
+      Wind: 4
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.light_tower_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.sunday
+    Text: 'I wrote up the week. Seven lines, and you are in two of them.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 9
+      ToHour: 11.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.light_tower_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.dory_bought
+    Text: 'You bought the dory. I will look for a small boat, then, and not a drifting one.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: alban.dory_painted
+    Text: 'That is the tower''s paint she is wearing. It sits well on her.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 27ab8d5771a816872fb13355b5fa79ce, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: alban.dory_mended
+    Text: 'I put the glass on her from up there. She sits level.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: alban.fish_from_dory
+    Text: 'I had you in the glass when you hauled it. I did not wave, you were busy.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: alban.photo_taken
+    Text: 'You may take the tower. Stand back, she does not fit up close.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: c8ccbc5516e012749a1f744dbfeae397, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: alban.seals_done
+    Text: 'You have been down with Odile. We nod, she and I, and that has done us for years.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: alban.gave_them_today
+    Text: 'That is my supper seen to. Do not walk it twice in a day.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: alban.shellfish_sold
+    Text: 'They tell me you dig. I see a lantern on the flats some nights.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: alban.slept_last_night
+    Text: 'You slept well. I know, because your lamp went out and stayed out.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 8ea367e5f25d57b04f3958fd28818f25, type: 2}
+    Unless: []
+    AgainAfterDays: 0

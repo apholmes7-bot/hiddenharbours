@@ -1,0 +1,345 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: AuntGinnyTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.aunt_ginny
+  Npc: {fileID: 11400000, guid: 86882db9ae6d45fdb962f86b99592991, type: 2}
+  GreetingLeadsUntil: {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+  Lines:
+  - Id: ginny.monday
+    Text: 'She''ll not go lower than this all week, child. Get your boots on.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 7.5833
+      ToHour: 9
+      Tide: 4
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: ginny.tuesday
+    Text: 'You can''t hurry a fog. Go and see is anybody wanting a hand.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 12
+      ToHour: 14.5
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: ginny.wednesday
+    Text: 'If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow''s too late.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8
+      ToHour: 16.5
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: ginny.thursday
+    Text: 'Boat day. Fernand will be sore by noon and proud of it by supper.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8
+      ToHour: 16.5
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: ginny.friday
+    Text: 'Hardly a breath on her. A morning like this is lent to you, not given.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8.5
+      ToHour: 12
+      Tide: 0
+      Sky: 2
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: ginny.sunday
+    Text: 'There''s nothing wants doing today that won''t keep. Sit, if you know how.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 9
+      ToHour: 16.5
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: ginny.after_the_blow
+    Text: 'I heard that wind lie down about five. I was awake to hear it, and so was half the island.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 7
+      ToHour: 9
+      Tide: 0
+      Sky: 0
+      Wind: 8
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.ginny_village_mark
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: ginny.shellfish_sold
+    Text: 'You sold your first bucket. Marguerite told Fernand, and Fernand told the green.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    - {fileID: 11400000, guid: 0f0c71bd6fce3751d53481e240c39622, type: 2}
+    AgainAfterDays: 0
+  - Id: ginny.licence_fee_fronted
+    Text: 'That fee''s down in the book under my name, child. I''m not counting, I''m only saying.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 65faab1c3bccad63306314b81aeb08c5, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: ginny.letter_read
+    Text: 'You''ve read Ned''s letter, then. He wrote it out four times before he''d let me see it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: f943e4447fb9a5d8b9214042f157f8ae, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: ginny.dory_bought
+    Text: 'So you''ve bought yourself trouble with oars. Ned would have done the very same.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: ginny.dory_mended
+    Text: 'She''s tight, and you did it yourself. Show me those hands.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: ginny.fish_from_dory
+    Text: 'A fish out of your own boat. Sit down and tell it slow.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: ginny.cod_licence
+    Text: 'You''ve your cod licence. I''ll move the big pot to where I can reach it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 80370520a156cae6c9809aa95c3c98d3, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: ginny.seals_done
+    Text: 'Odile showed you her seals, did she? She doesn''t do that for everybody.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: ginny.muddy
+    Text: 'Wash first, child. The flats can stay out on the step.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.cottage_garden
+    - station.st_peters.cottage_step
+    Needs:
+    - {fileID: 11400000, guid: 4d30077d59b9534aae6549f80ff26629, type: 2}
+    Unless: []
+    AgainAfterDays: 7

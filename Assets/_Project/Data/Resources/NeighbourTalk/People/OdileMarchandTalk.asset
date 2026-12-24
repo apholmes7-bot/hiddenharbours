@@ -1,0 +1,344 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: OdileMarchandTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.odile_marchand
+  Npc: {fileID: 11400000, guid: 60cc0f7d7e8fbc9744aee13120d72fae, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: odile.monday
+    Text: 'The rocks are baring. Sit down slowly, and they will not mind you.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 17.75
+      ToHour: 19.5
+      Tide: 18
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_lookout_bench
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.tuesday
+    Text: 'I cannot see them, but I can hear them breathe. That is nearly better.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.25
+      ToHour: 12
+      Tide: 16
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_lookout_bench
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.wednesday
+    Text: 'There is a young one that waits to be last. Bring your camera, and leave the talk.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.25
+      ToHour: 12.75
+      Tide: 16
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_lookout_bench
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.thursday
+    Text: 'The terns came over the roof at five. I was up, it would have been rude not to be.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 7.25
+      ToHour: 9.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_cottage_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.friday
+    Text: 'No wind, so keep your voice down. They hear a boot on grass.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.25
+      ToHour: 12.75
+      Tide: 16
+      Sky: 0
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_lookout_bench
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.sunday
+    Text: 'I counted them twice and got two numbers. I have kept the larger.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.3333
+      ToHour: 12.75
+      Tide: 16
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_lookout_bench
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.after_the_blow
+    Text: 'They sat that night out better than we did. Every one is back on its own rock.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.3333
+      ToHour: 12.75
+      Tide: 16
+      Sky: 0
+      Wind: 8
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.whelps_lookout_bench
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.seals_done
+    Text: 'I have your picture on the wall over the kettle. The third one from the left is looking at you.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: odile.seals_asked
+    Text: 'There is no hurry with the picture. Come at low water, and come alone.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 42f244b592e66d530f710133b9cf0ef8, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
+    AgainAfterDays: 0
+  - Id: odile.photo_taken
+    Text: 'Show me what you took. ...Yes, you waited, I can tell.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: c8ccbc5516e012749a1f744dbfeae397, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: odile.dory_needs_named
+    Text: 'I had a plank by, and a boat I do not row. One of them can still be of use.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 24db554651a3a1c3edc510bd024a3baf, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    AgainAfterDays: 0
+  - Id: odile.plank_hung
+    Text: 'That is my plank in the side of your boat. It looks better there.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: odile.dory_mended
+    Text: 'She is mended. Then keep her well off the rocks, and row past softly.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: odile.fish_from_dory
+    Text: 'You took one fish and came home. The gannets do not have your manners.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: odile.gave_them_today
+    Text: 'You have been kind once today. Once is just right.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: odile.shellfish_sold
+    Text: 'You are out on the flats, then. If a plover shouts at you, walk where it is not.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0

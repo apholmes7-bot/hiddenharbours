@@ -1,0 +1,325 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: PaulLandryTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.paul_landry
+  Npc: {fileID: 11400000, guid: ef55f0cf4d2446b58b2c6fe9d47238b2, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: paul.monday
+    Text: 'Don''t come under the ladder. It''s not luck, it''s Raymond passing up the hammer.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.1667
+      ToHour: 11.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.harbour_dooryard_b
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.tuesday
+    Text: 'I''m shingling by feel. It''ll be a surprise for everybody when this lifts.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.75
+      ToHour: 14.75
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.white_gable_dooryard_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.wednesday
+    Text: 'Rene wants the leak over Dougie''s bed left alone. I''ve not told Dougie.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 9.1667
+      ToHour: 11.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.harbour_dooryard_b
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.thursday
+    Text: 'New nails off the boat. I''ve been like a boy at Christmas since noon.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.75
+      ToHour: 17.8333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.white_gable_dooryard_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.friday
+    Text: 'Best roof day of the week, so it''s my own roof gets it. Don''t tell the harbour gable.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.75
+      ToHour: 17.8333
+      Tide: 0
+      Sky: 18
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.white_gable_dooryard_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.sunday
+    Text: 'I sat on my own step all evening and mended nothing. It took some doing.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 19.5833
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.white_gable_dooryard_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.after_the_blow
+    Text: 'Eleven shingles down at this house and none at mine. I''ll be smug till dinner.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 9.1667
+      ToHour: 11.75
+      Tide: 0
+      Sky: 0
+      Wind: 8
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.harbour_dooryard_b
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: paul.dory_bought
+    Text: 'I had a look at your planking. She''s better than my kitchen.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: paul.dory_needs_named
+    Text: 'If it''s nails you''re after, copper''s the thing. Mine would weep down her side in a week.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 24db554651a3a1c3edc510bd024a3baf, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    AgainAfterDays: 0
+  - Id: paul.plank_hung
+    Text: 'That patch is tight. If you ever tire of water, I''ve a roof.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: paul.dory_mended
+    Text: 'You put her right by hand. I''ll shake it, when I''ve put this hammer down.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.harbour_dooryard_b
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: paul.shellfish_sold
+    Text: 'You''re selling clams. Good, then you''ll be able to pay me when your roof goes.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: paul.fish_from_dory
+    Text: 'A fish from your own dory. Monique will ask how big, so have it ready.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: paul.met_monique
+    Text: 'You''ve met Monique. Then you''ve been told where to put your feet.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: b98014b94a30c0c4bcadd32fe0b22475, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: paul.gave_them_today
+    Text: 'That''s one supper you''ve saved me today. I''ll owe you a shingle.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7

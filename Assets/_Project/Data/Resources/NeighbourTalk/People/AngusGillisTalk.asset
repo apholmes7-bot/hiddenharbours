@@ -1,0 +1,344 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: AngusGillisTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.angus_gillis
+  Npc: {fileID: 11400000, guid: 5db3b957dab246c690b124962e23bc1c, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: angus.monday
+    Text: 'That''s as much beach as we''ll see all week. She''s coming back for it now.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 9.1667
+      ToHour: 10.5
+      Tide: 1
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_lookout
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: angus.tuesday
+    Text: 'Low at nine, near enough. I''m not standing here for the view.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 8.5
+      ToHour: 9.8333
+      Tide: 4
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_lookout
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: angus.wednesday
+    Text: 'Theresa''s at the salt, so it''s bought bread and nobody to tell me to sit straight.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.2667
+      ToHour: 13.55
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_customer_c
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: angus.thursday
+    Text: 'Fog came down on the bed this morning. I picked by feel and got the same as ever.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 20.5
+      ToHour: 21.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 10.5
+      FogEarlierTo: 12
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.cream_dooryard_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: angus.friday
+    Text: 'You could hear a mussel shut on a morning like this.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8.5
+      ToHour: 10.5
+      Tide: 0
+      Sky: 0
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_lookout
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: angus.saturday
+    Text: 'She''s slow to bare today. I''ll be late for my own dinner.'
+    When:
+      Days: 32
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 8.5
+      ToHour: 11.5
+      Tide: 2
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_lookout
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: angus.sunday
+    Text: 'Smoked fish and nobody talking. That''s a Sunday done right.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 20.5
+      ToHour: 21.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.cream_dooryard_a
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: angus.shellfish_sold
+    Text: 'First bucket sold. Theresa says that makes you one of us, and she''d know.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: angus.dory_bought
+    Text: 'Basil''s old dory, is it. He''ll have told you her faults, and then told you them again.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: angus.seam_caulked
+    Text: 'I saw you at that seam. Oakum''s like mussels: twist, don''t pull.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 7dc5420b1d8d783b519c4c9df74d2f8e, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: angus.dory_mended
+    Text: 'I had a good look at your seams on my way by. I couldn''t find one to complain of.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: angus.fish_from_dory
+    Text: 'You caught your own fish out of your own boat. There''s men gone west who miss that.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: angus.met_theresa
+    Text: 'You''ve met Theresa, then. So you''ve wiped your boots.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 0239576316e40f37a63839ab2d495a28, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 4d30077d59b9534aae6549f80ff26629, type: 2}
+    AgainAfterDays: 0
+  - Id: angus.gave_them_today
+    Text: 'That''s you generous once today. Go on home before it gets to be a habit.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: angus.muddy
+    Text: 'That''s honest mud. Don''t let Theresa see it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 4d30077d59b9534aae6549f80ff26629, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: angus.dug_on_flats
+    Text: 'I''ve counted your holes out there. You''re a tidy digger, and I thank you for it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: d67db55e06c15985de492c98f89ec6dd, type: 2}
+    Unless: []
+    AgainAfterDays: 0
