@@ -98,6 +98,17 @@ function check(pages) {
         if ((c[2] === 'yes') !== d[1]) bad.push(`${at}: the save ${d[1] ? 'does' : 'does not'} keep this`);
       }
     });
+    // the supper: walks to the hall by the island's own paths, and what is said there
+    let kind = '';
+    text.split('\n').forEach((l, i) => {
+      const at = `${file}:${i + 1}`; if (!l.startsWith('|')) { kind = ''; return; } if (!kind) { kind = l; return; } if (/^\|[-|: ]+\|$/.test(l)) return;
+      const c = cells(l);
+      if (kind.startsWith('| Who | Leaves | From | At the hall')) {
+        const k = key(c[0]), a = w.PLACES['station.st_peters.' + BACK[c[2]]]; if (!w.PEOPLE[k] || !a) return bad.push(`${at}: who, or from where?`);
+        const t = mins(c[1]) + 60 * w.len(w.route(a, w.PLACES['station.st_peters.hall_step'])) / w.PEOPLE[k].speed / w.PER_HOUR; n.walk = (n.walk || 0) + 1;
+        if (Math.abs(t - mins(c[3])) > 2) bad.push(`${at}: ${c[0]} would be at the hall at ${w.clock(t / 60)}, not ${c[3]}`);
+      } else if (kind.startsWith('| At | Who | Line |')) { if (!w.PEOPLE[key(c[1])]) bad.push(`${at}: who?`); n.day++; const words = split(c[3]); line(at, c[2].replace(/^"|"$/g, ''), SOFT, words); facts(at, words, 6, mins(c[0]), mins(c[0])); }
+    });
     // talks: a heading, a line of facts, then the words
     for (const t of text.matchAll(/^### (.+)\n\n(?:[^-#>\n].*\n)*\n?- Where: (.+)\n- Who: (.+)\n- When: (.+?), (\d\d:\d\d) to (\d\d:\d\d)\n- Must be true: (.+)\n\n((?:> .+\n?)+)/gm)) {
       const at = `${file}, "${t[1]}"`, two = t[3].split(' and ').map(key), days = t[4] === 'any day' ? [1, 2, 3, 4, 5, 6, 7] : t[4].split(/, | and /).map(d => w.DAYS.indexOf(d) + 1), from = mins(t[5]), to = mins(t[6]), words = split(t[7]);
