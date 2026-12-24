@@ -53,7 +53,9 @@ namespace HiddenHarbours.Tests.PlayMode
         public void Start()
         {
             GameServices.Reset();
-            _host = SeaMammalHost.Instance;
+            var hosts = Resources.FindObjectsOfTypeAll<SeaMammalHost>();
+            Assert.AreEqual(1, hosts.Length);
+            _host = hosts[0];
             Assert.IsNotNull(_host);
             _camera = new GameObject("Swimmer test view").AddComponent<Camera>();
             _camera.orthographic = true;
@@ -64,7 +66,7 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Clock = _clock;
             GameServices.Environment = new Calm();
             GameServices.Config = _config = ScriptableObject.CreateInstance<GameConfig>();
-            GameServices.CurrentRegionId = Region;
+            WildlifePresences.OpenRegion(_camera, Region);
         }
 
         [TearDown]
@@ -89,9 +91,10 @@ namespace HiddenHarbours.Tests.PlayMode
             int n = Read();
             Assert.Positive(n);
             var snapshot = (WildlifeSighting[])_rows.Clone();
-            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            WildlifePresences.CloseRegion(_camera);
+            WildlifePresences.OpenRegion(_camera, "region.nine_mile_creek");
             Assert.Zero(Read());
-            GameServices.CurrentRegionId = Region;
+            WildlifePresences.OpenRegion(_camera, Region);
             Assert.AreEqual(n, Read());
             CollectionAssert.AreEqual(snapshot, _rows);
             string path = Path.Combine("Temp", "PorpoiseHost-" + System.Guid.NewGuid() + ".json");

@@ -9,7 +9,7 @@ namespace HiddenHarbours.Environment
     public sealed class SeaMammalHost : MonoBehaviour, IWildlifePresence
     {
         public const double Tick = .5;
-        public static SeaMammalHost Instance { get; private set; }
+        static bool _installed;
         public int Count { get; private set; }
         public int Capacity => _slots?.Length ?? 0;
         public int WaveReads { get; private set; }
@@ -45,13 +45,13 @@ namespace HiddenHarbours.Environment
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
         {
-            if (Instance != null) return;
+            if (_installed) return;
             var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
             if (place == null || place.Species == null) return;
             var host = new GameObject("Swimmer groups") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(host);
-            Instance = host.AddComponent<SeaMammalHost>();
-            Instance.Build(place);
+            host.AddComponent<SeaMammalHost>().Build(place);
+            _installed = true;
         }
 
         void Build(SwimPlaceDef place)
@@ -83,7 +83,7 @@ namespace HiddenHarbours.Environment
         void OnDestroy()
         {
             if (_material != null) Destroy(_material);
-            if (Instance == this) Instance = null;
+            _installed = false;
         }
 
         void Clear()
@@ -139,7 +139,7 @@ namespace HiddenHarbours.Environment
             var sea = GameServices.Environment;
             var config = GameServices.Config;
             if (_place == null || clock == null || sea == null || config == null ||
-                GameServices.CurrentRegionId != _place.RegionId ||
+                !WildlifePresences.IsOpen(_place.RegionId) ||
                 clock.Season < _place.Species.FirstSeason || clock.Season > _place.Species.LastSeason)
             {
                 Clear();
