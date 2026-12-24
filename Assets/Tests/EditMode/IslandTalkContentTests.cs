@@ -139,8 +139,25 @@ namespace HiddenHarbours.Tests.EditMode
             InteractOffer.Reset();
             InteractActorProbe.Reset();
             GameServices.Reset();
+            ForgetTheDays();
             foreach (Object o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
+        }
+
+        /// <summary>Another game: its seed is in its save, as it is in play. What was worked out for the last one goes.</summary>
+        void InTheGameOf(int seed)
+        {
+            var save = new NeighbourTalkFakes.Save();
+            save.Data.WorldSeed = seed;
+            GameServices.Save = save;
+            Assert.AreEqual(seed != 0 ? seed : WorldSeeds.Authored, _env.WorldSeed);
+            ForgetTheDays();
+        }
+
+        void ForgetTheDays()
+        {
+            _stood.Clear();
+            foreach (Person p in _people.Values) p.Days.Clear();
         }
 
         /// <summary>Swap the wind in memory; the scene is never saved.</summary>
@@ -300,7 +317,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Every quarter of an hour from <paramref name="days"/> at which the line may be said.</summary>
         IEnumerable<(int day, float hour, NeighbourTalkFakes.Save save)> Moments(NeighbourTalkDef who, int index, int days,
-            Func<int, NeighbourTalkFakes.Save> saveOn = null)
+            Func<int, NeighbourTalkFakes.Save> saveOn = null, float step = Step)
         {
             NeighbourLine line = who.Lines[index];
             string id = who.Npc.Id;
@@ -309,7 +326,7 @@ namespace HiddenHarbours.Tests.EditMode
                 if (line.When.Days != 0 && ((int)line.When.Days & (1 << (day % 7))) == 0) continue;
                 NeighbourTalkFakes.Save save = saveOn != null ? saveOn(day) : SaveFor(line, id, day);
                 var him = new NeighbourTalk.Listener("p1", save, save, _perDay);
-                for (float hour = 0f; hour < 24f; hour += Step)
+                for (float hour = 0f; hour < 24f; hour += step)
                 {
                     Stand at = Where(id, day, hour);
                     if (!at.Present) continue;
@@ -435,6 +452,45 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(Year, 56);
             List<string> wrong = _talks.SelectMany(t => Untruths(t, Year)).ToList();
             Assert.AreEqual(0, wrong.Count, wrong.Count + " untrue moments in a year\n" + First(wrong));
+        }
+
+        [Test]
+        public void NoLineIsUntrue_AllTheYearRound_InOtherGames([Values(1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(_env.FairSeed(drawn));
+            Assert.AreNotEqual(WorldSeeds.Authored, _env.WorldSeed);
+            List<string> wrong = _talks.SelectMany(t => Untruths(t, Year)).ToList();
+            Assert.AreEqual(0, wrong.Count, $"seed {_env.WorldSeed}: {wrong.Count} untrue moments in a year\n" + First(wrong));
+        }
+
+        [Test]
+        public void EveryLineOfTheFirstWeek_CanBeHeard_InOtherGames([Values(1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(_env.FairSeed(drawn));
+            string[] silent = _talks.SelectMany(t => Enumerable.Range(0, t.Lines.Length)
+                .Where(i => !Moments(t, i, 7, step: 0.05f).Any()).Select(i => t.Lines[i].Id)).ToArray();
+            CollectionAssert.IsEmpty(silent, $"seed {_env.WorldSeed}: never to be heard in the first week");
+        }
+
+        /// <summary>A seed sets when a neighbour leaves, never where he goes: in 500 games everyone has his day, with
+        /// the same stops in the same order as in the authored one.</summary>
+        [Test]
+        public void NoVillagerIsLost_InFiveHundredGames()
+        {
+            string Stops(RoutinePlan plan) => plan == null ? "none" : string.Join(" > ", (string[])StationIds.GetValue(plan));
+            Person[] walkers = _people.Values.Where(p => p.Keeper == null).ToArray();
+            Assert.Greater(walkers.Length, 15);
+            var authored = walkers.Select(p => Enumerable.Range(0, 7).Select(d => Stops(PlanOf(p, d))).ToArray()).ToArray();
+            int drawn = 1000;
+            for (int game = 0; game < 500; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                int day = game % 7;
+                for (int i = 0; i < walkers.Length; i++)
+                    Assert.AreEqual(authored[i][day], Stops(PlanOf(walkers[i], day)), $"seed {_env.WorldSeed}, day {day + 1}: {walkers[i].Routine.Id}");
+            }
         }
 
         [Test]
