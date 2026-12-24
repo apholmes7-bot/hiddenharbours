@@ -358,16 +358,25 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>
-        /// Does <paramref name="levelId"/> carry a route she can take — placed, and with neither end
-        /// <see cref="RouteEnd.None"/>? This is what switches the walk onto a level: a floor with no way
-        /// off it but her door is walked on the deck areas exactly as it always was, which is what keeps
-        /// the cape and the lobster boat (whose one companionway is unplaced) walking bit-for-bit as
-        /// before.
+        /// A placed route with two usable ends, or a single wheelhouse with its own door directly
+        /// onto the deck. Older cabins with unplaced stairs still walk on their deck polygons.
         /// </summary>
         public static bool CarriesATakeableRoute(ICabinFloors floors, BoatDeckDef deck, string levelId)
         {
             BoatInteriorDef def = floors != null ? floors.Def : null;
             if (def == null || def.Routes == null || string.IsNullOrEmpty(levelId)) return false;
+            // A rig can supply the wheelhouse sole separately from the outdoor deck without any
+            // stairs. Only stand her there if the helm is inside and the door gives a way out.
+            if (def.Routes.Length == 0 && def.Levels != null && def.Levels.Length == 1 &&
+                deck != null && deck.HasHelmStation && def.Door != null && def.Door.ClearWidthMeters > 0f)
+            {
+                var room = def.Levels[0];
+                Vector3 helm = deck.HelmStationLocalMeters;
+                return room != null && room.Id == levelId && room.IsUsable() &&
+                       Mathf.Abs(helm.z - room.SoleZMeters) <= def.FloorTolerance &&
+                       DeckAreaMath.Contains(room.Outline, helm) &&
+                       BoatCabinThreshold.TryWallLine(def, def.Door, out _, out _, out _);
+            }
             for (int i = 0; i < def.Routes.Length; i++)
             {
                 BoatInteriorRoute r = def.Routes[i];

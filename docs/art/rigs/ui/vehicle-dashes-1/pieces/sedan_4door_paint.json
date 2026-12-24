@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.sedan_4door_paint",
+ "dash": "vehicle_dash.sedan_4door",
+ "kind": "paint",
+ "size": [132, 48],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [132, 48],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.sedan_4door_harbour_blue"
+     ],
+     "ramp": [
+      "#33454a",
+      "#43585d",
+      "#556d72",
+      "#6a848a",
+      "#849ea3",
+      "#a3b9bd"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.sedan_4door_maroon"
+     ],
+     "ramp": [
+      "#3a1517",
+      "#4e1c1f",
+      "#652528",
+      "#7c3033",
+      "#923f41",
+      "#a65253"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.sedan_4door_beige"
+     ],
+     "ramp": [
+      "#8a6f3c",
+      "#a6884b",
+      "#c2a35f",
+      "#d8bd7c",
+      "#e9d59d",
+      "#f5e7c1"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.sedan_4door_silver_grey"
+     ],
+     "ramp": [
+      "#5a6064",
+      "#6f767a",
+      "#878e92",
+      "#a0a7aa",
+      "#b9bfc1",
+      "#d0d5d6"
+     ]
+    }
+   ],
+   "sheet": "sheets/sedan_4door_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 202752
+}

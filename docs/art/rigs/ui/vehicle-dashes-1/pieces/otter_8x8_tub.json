@@ -1,0 +1,22 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.otter_8x8_tub",
+ "dash": "vehicle_dash.otter_8x8",
+ "kind": "body",
+ "size": [512, 144],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/otter_8x8_tub_body.png",
+  "cell": [512, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [],
+ "bytes": 1179648
+}

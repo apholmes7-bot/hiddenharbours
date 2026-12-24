@@ -1,0 +1,109 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.aero_semi_lamps",
+ "dash": "vehicle_dash.aero_semi",
+ "kind": "lamps",
+ "size": [83, 47],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/aero_semi_lamps_body.png",
+  "cell": [83, 47],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "frames": 6,
+   "columns": 6,
+   "lines_per_state": 1,
+   "rows": [
+    "day and night"
+   ],
+   "cell": [21, 17],
+   "drive": "draw frame i at lamps[i].at while its value is true; none in off or broken",
+   "lamps": [
+    {
+     "lamp": "brake",
+     "picture": "brake",
+     "colour": "red",
+     "frame": 0,
+     "at": [6, 5],
+     "value": {
+      "value": "brake",
+      "source": "VehicleController.Brake",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "headlamps",
+     "picture": "head",
+     "colour": "green",
+     "frame": 1,
+     "at": [31, 5],
+     "value": {
+      "value": "headlamps",
+      "source": "RoadLamps: someone at the wheel (VehicleDoor.RunningLights) and the dark",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "reverse",
+     "picture": "reverse",
+     "colour": "white",
+     "frame": 2,
+     "at": [56, 5],
+     "value": {
+      "value": "reverse",
+      "source": "VehicleController.SpeedMetersPerSecond below zero",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "hood",
+     "picture": "hood",
+     "colour": "amber",
+     "frame": 3,
+     "at": [6, 25],
+     "value": {
+      "value": "open.hood",
+      "source": "VehicleDoors, group hood",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "doors",
+     "picture": "door",
+     "colour": "red",
+     "frame": 4,
+     "at": [31, 25],
+     "value": {
+      "value": "open.cab_doors",
+      "source": "VehicleDoors, groups drive and ride",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "coupled",
+     "picture": "coupled",
+     "colour": "green",
+     "frame": 5,
+     "at": [56, 25],
+     "value": {
+      "value": "trailer.coupled",
+      "source": "VehicleHitch.IsCoupled, or BallHitch.Trailer",
+      "status": "live"
+     }
+    }
+   ],
+   "sheet": "sheets/aero_semi_lamps_lit.png"
+  }
+ ],
+ "bytes": 70984
+}

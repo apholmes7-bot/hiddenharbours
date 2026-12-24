@@ -292,6 +292,33 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return CheckAlongside();
         }
 
+        [UnityTest]
+        public IEnumerator MusselBoat_ClimbAboardAndReturnToTheWharf([Values(-1, 0, 1)] int tide)
+        {
+            ((FixedTide)GameServices.Environment).Level = StPetersBuilder.TideMean + tide * StPetersBuilder.TideAmplitude;
+            var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/MusselBoat.asset");
+            var root = _boat.gameObject;
+            _boat.SetHull(hull);
+            BoatHullSkinner.ApplyHull(root, root.AddComponent<SpriteRenderer>(), hull, _boat);
+            _deck = hull.Visual.Deck;
+            yield return null;
+            // The ladder meets the open waist, clear of the boom and the stacks of totes.
+            root.transform.position = _ladder.transform.position + Vector3.down *
+                (hull.Visual.HullMesh.WatertightHalfBeamMeters + StPetersBuilder.AlongsideFenderGapMetres);
+            _playerGo.transform.position = _ladder.transform.position;
+            yield return null;
+            Assert.IsTrue(_switcher.BeginInteract(), "board");
+            yield return SettleAnyMove();
+            Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode);
+            FaceTheWharf();
+            yield return null;
+            Assert.IsTrue(_switcher.BeginInteract(), "return");
+            yield return SettleAnyMove();
+            Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode);
+            Assert.IsTrue(StPetersWharf.WholeFootprint().Contains(_playerGo.transform.position));
+            Assert.IsTrue(_mooring.IsHeld);
+        }
+
         private static readonly string[] OtherHullFiles = { "Dory", "DoryOutboard", "Punt" };
 
         [UnityTest]

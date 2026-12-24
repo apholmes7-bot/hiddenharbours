@@ -3,8 +3,8 @@
 (function (root) {
   const Q = root.Quadruped;
   const COATS = {
-    summer: { coat: ['#4e3f30', '#69553f', '#876e50', '#a18664', '#b99e7a'], pale: ['#7f725e', '#9c8e77', '#b9ab92', '#cfc3ab', '#e0d6c2'], foot: ['#776850', '#958469', '#b3a183', '#c9b89a', '#dccdb1'], dark: ['#1b1614', '#241d1a', '#2e2622', '#39302b', '#453a34'] },
-    winter: { coat: ['#8794a6', '#a7b2c0', '#c8d0d9', '#e3e7ea', '#f7f7f3'], pale: ['#8f9bac', '#aeb8c5', '#ced5dc', '#e7eaec', '#f9f9f5'], foot: ['#8f9bac', '#aeb8c5', '#ced5dc', '#e7eaec', '#f9f9f5'], dark: ['#1b1719', '#241f21', '#2e282a', '#393234', '#453d3f'] },
+    summer: { coat: ['#3f3226', '#5a4733', '#7d6448', '#a18664', '#bda27e', '#dcc7a5'], pale: ['#7f725e', '#9c8e77', '#b9ab92', '#cfc3ab', '#e0d6c2', '#ebe3d2'], foot: ['#776850', '#958469', '#b3a183', '#c9b89a', '#dccdb1'], dark: ['#1b1614', '#241d1a', '#2e2622', '#39302b', '#453a34'] },
+    winter: { coat: ['#6f7f95', '#8d9bae', '#b4c0cd', '#dde3e8', '#f7f7f3'], pale: ['#6f7f95', '#8d9bae', '#adb9c7', '#d6dde4', '#f7f7f3'], foot: ['#6f7f95', '#8d9bae', '#a9b5c4', '#ccd5dd', '#e9edef'], dark: ['#1b1719', '#241f21', '#2e282a', '#393234', '#453d3f'] },
   };
   const BODY = { label: 'Snowshoe hare', length_m: 0.50, total_m: 0.50, height_m: 0.24, side_px: [16, 16], mass_kg: 1.6, width_m: 0.15,
     sh: [0.080, 0.128], hip: [-0.105, 0.128], chest: 0.066, waist: 0.080, haunch: 0.092, wide: 0.92, arch: 0.040, breast: [0.015, 0.054], rump: [0.028, 0.062],
@@ -17,7 +17,7 @@
   const matOf = {
     trunk: (h) => h.n[2] < -0.45 ? 'pale' : 'coat', breast: (h) => h.n[2] < -0.1 ? 'pale' : 'coat', neck: 'coat', head: (h) => h.z < -0.024 ? 'pale' : 'coat', muzzle: (h) => h.z < -0.010 ? 'pale' : 'coat',
     ear: (e) => e.t > 0.86 ? 'dark' : e.front ? 'pale' : 'coat', fore: (k) => k < 1 ? 'coat' : 'foot', hind: (k) => k < 2 ? 'coat' : 'foot', tail: () => 'pale' };
-  const D = { W: 48, H: 48, pivot: [24, 35], BODY, matOf, EYE: '#120e0d' };
+  const D = { EDGE: { foot: 0.085, rows: 5, least: 5, second: 4, skip: ['dark'] }, W: 48, H: 48, pivot: [24, 35], BODY, matOf, EYE: '#120e0d' };
   // ---- states ------------------------------------------------------------------------------------------------------
   D.ANIMS = { stand: { n: 2, ms: 620 }, creep: { n: 6, ms: 110 }, hop: { n: 6, ms: 85 }, run: { n: 6, ms: 45 }, alert: { n: 2, ms: 480 }, rise: { n: 3, ms: 110 }, upright: { n: 4, ms: 520 }, feed: { n: 4, ms: 160 }, wash: { n: 4, ms: 170 }, sit: { n: 2, ms: 760 }, liedown: { n: 2, ms: 160 }, sleep: { n: 2, ms: 1100 } };
   D.AORDER = ['stand', 'creep', 'hop', 'run', 'alert', 'rise', 'upright', 'feed', 'wash', 'sit', 'liedown', 'sleep'];

@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.aero_semi_swing",
+ "dash": "vehicle_dash.aero_semi",
+ "kind": "instrument",
+ "size": [88, 52],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/aero_semi_swing_body.png",
+  "cell": [88, 52],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "needle",
+   "at": [17, 13],
+   "frames": 41,
+   "columns": 37,
+   "lines_per_state": 2,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [55, 35],
+   "drive": "frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body",
+   "value": {
+    "value": "trailer.swing",
+    "source": "the trailer's heading less the tractor's, against VehicleHitch.JackknifeCapDegrees",
+    "status": "live"
+   },
+   "off_frame": 20,
+   "tips": [
+    [19, 28],
+    [19, 27],
+    [20, 26],
+    [21, 24],
+    [22, 23],
+    [23, 22],
+    [24, 21],
+    [26, 20],
+    [27, 19],
+    [28, 19],
+    [29, 18],
+    [31, 17],
+    [32, 16],
+    [34, 16],
+    [35, 15],
+    [36, 15],
+    [38, 15],
+    [39, 14],
+    [41, 14],
+    [42, 14],
+    [44, 14],
+    [46, 14],
+    [47, 14],
+    [49, 14],
+    [50, 15],
+    [52, 15],
+    [53, 15],
+    [54, 16],
+    [56, 16],
+    [57, 17],
+    [59, 18],
+    [60, 19],
+    [61, 19],
+    [62, 20],
+    [64, 21],
+    [65, 22],
+    [66, 23],
+    [67, 24],
+    [68, 26],
+    [69, 27],
+    [69, 28]
+   ],
+   "sweep_deg": [-58, 58],
+   "sheet": "sheets/aero_semi_swing_needle.png"
+  }
+ ],
+ "speed_scale": {
+  "zero": "folded to the left",
+  "full": "folded to the right",
+  "unit": "share of the angle at which she would jackknife"
+ },
+ "bytes": 1212816
+}

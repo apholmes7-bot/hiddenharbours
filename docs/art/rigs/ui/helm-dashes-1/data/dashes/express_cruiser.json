@@ -1,0 +1,482 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.express_cruiser",
+ "no": 26,
+ "name": "Express cruiser",
+ "kind": "band",
+ "hulls": [
+  "boat.express_cruiser"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 1,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "two screens side by side to port of the wheel, the helm hard over to starboard, the wet bar's stone edge and tap at the left",
+ "trim": {
+  "default": "express-navy",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "express-navy": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "harbour-white": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "champagne": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "seafoam": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#788083",
+     "#979ea2",
+     "#b4bcbf",
+     "#ced6d8"
+    ],
+    "night": [
+     "#242b38",
+     "#2d3443",
+     "#353d4e",
+     "#3c4557"
+    ],
+    "lamp1": [
+     "#765934",
+     "#8f6c40",
+     "#a67f4b",
+     "#bb8f54"
+    ],
+    "lamp2": [
+     "#4e4236",
+     "#5f5042",
+     "#6f5e4d",
+     "#7d6b56"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/26_express_cruiser_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/26_express_cruiser_trim.png",
+   "cell": [944, 4],
+   "at": [262, 127],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/26_express_cruiser_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/26_express_cruiser_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/26_express_cruiser_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_yacht3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_chrome2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_chrome2",
+     "w": 104,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_chrome2",
+     "w": 100,
+     "plate": 88,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "tach_twin_bare"
+ ],
+ "damage": "the bar top cracked, the panel torn",
+ "memory_mb": 10.7
+}

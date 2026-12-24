@@ -45,10 +45,10 @@
     { id:'settle', n:2, ms:260, surface:'water', gull:'float', motion:{ v:0, vz:0, alt:[0,0], next:'float' }, keys:[[0,sw({ hdy:0.055, hdz:0.140, na:0.95, ne:1.1 })],[1,sw({ puff:0.8, tl:0.6, hy:0.2, hdz:0.110 })]] },
   ];
   const SP={
-    file:'blackduckIsoRig.js', global:'BlackDuckIso', cell:[40,56], pivotY:40, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1,
+    file:'blackduckIsoRig.js', global:'BlackDuckIso', cell:[40,56], pivotY:40, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, billEdge:1, lineWeight:0.3,
     TRUNK:{ nose:0.030, rump:0.03, st:[[0.130,0.045,0.040,-0.045],[0.085,0.072,0.062,-0.070],[0.010,0.086,0.072,-0.084],[-0.075,0.076,0.066,-0.070],[-0.140,0.048,0.050,-0.040],[-0.180,0.026,0.036,-0.014]], mat:(i,s)=>'brown' },
     NECK:{ seg:4, r:t=>0.042-0.010*t, mat:(t,s)=>t>0.35?'head':'brown' },
-    HEAD:{ root:[0,0.115,0.028], follow:0.4, r:0.044, l:1.30, w:0.86, mat:(i,s)=>s>0.62?'crown':'head', eye:[0.012,0.010], eyeSee:0.22, eyeTone:2, tip:[0,0.110,-0.016],
+    HEAD:{ root:[0,0.115,0.028], follow:0.4, front:0.190, r:0.044, l:1.30, w:0.86, mat:(i,s)=>i===0||(s>0.5&&i<3)?'crown':'head', eye:[0.012,0.010], eyeSee:0.22, eyeTone:2, tip:[0,0.110,-0.016],
       bill:(r)=>[{ a:[0.012,0.050,-0.008],b:[0.014,0.104,-0.018],mat:'bill',tone:3 },{ a:[-0.012,0.050,-0.008],b:[-0.014,0.104,-0.018],mat:'bill',tone:3 }], lines:[] },
     WING:{ root:[0.052,0.055,0.040], arm:0.125, fore:0.145, hand:0.170, chord:[0.140,0.142,0.122,0.078,0.014], lead:0.32, covert:0.55, under:(i,j)=>i===3?'brown':'white', upper:(i,j)=>j===1&&i===1?'violet':'brown',
       shell:[[0.110,0.026,0.054,0.066,0.036,0.074,0.004],[0.055,0.010,0.080,0.086,0.050,0.094,-0.012],[-0.030,0.006,0.080,0.088,0.048,0.094,-0.014],[-0.110,0.005,0.066,0.064,0.042,0.070,0.000],[-0.175,0.004,0.052,0.036,0.040,0.038,0.018],[-0.215,0.002,0.044,0.012,0.038,0.012,0.030]], shellMat:(i,j)=>i===2&&j===2?'violet':'brown' },

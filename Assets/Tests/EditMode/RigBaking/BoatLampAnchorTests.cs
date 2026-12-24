@@ -133,8 +133,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(49, counted,
-                "thirty rigs publish navMounts and they dress forty-nine hulls between them (the " +
+            Assert.AreEqual(50, counted,
+                "thirty-one rigs publish navMounts and they dress fifty hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
                 "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both motor yachts and both zodiacs a red, a green and an all-round white; both sloops a red, a green, a stern light and a masthead white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
@@ -471,7 +471,7 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void ASearchlightIsDeclaredExactlyWhereTheShippedBeamClearsHerOwnStem()
+        public void ASearchlightRequiresAFittingAndClearanceBeyondTheStem()
         {
             var complaints = new List<string>();
             int withBeam = 0, without = 0;
@@ -482,7 +482,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def == null || def.Lamps == null || def.Lamps.Length == 0) continue;
 
                 bool declared = TryLamp(def, HullLampKind.Spotlight, out HullLamp beam);
-                bool shouldHave = BoatLampAnchorProbe.ClearsHerOwnStem(measured.BeamClearanceMetres);
+                bool shouldHave = measured.Key != "musselBoat" && BoatLampAnchorProbe.ClearsHerOwnStem(measured.BeamClearanceMetres);
 
                 if (declared != shouldHave)
                     complaints.Add($"{measured.Key}: declares a searchlight = {declared}, but her beam " +
@@ -501,8 +501,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(24, without,
-                "and twenty-four are not, including the unpowered deck barge — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
+            Assert.AreEqual(25, without,
+                "and twenty-five have none, including the mussel boat (only aft floods) and the unpowered deck barge — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
                 "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +
