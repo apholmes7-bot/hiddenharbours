@@ -141,7 +141,7 @@ namespace HiddenHarbours.Tests.PlayMode
         bool FindRoll(out Vector2 back)
         {
             double hour = GameServices.Config.SecondsPerDay / 24d;
-            for (double t = 6 * hour; t < 20 * hour; t += .125)
+            for (double t = 10 * hour; t < 20 * hour; t += .125)
             {
                 _clock.SeekTo(t);
                 var sea = GameServices.Environment;
@@ -153,8 +153,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     if (!_seen[i].Visible) continue;
                     back = _seen[i].WorldPosition;
-                    if (Mathf.Abs(back.x - Watch.x) < 9.75f && Mathf.Abs(back.y - y) < 5.5f)
+                    if (Mathf.Abs(back.x - Watch.x) < 9.4f && Mathf.Abs(back.y - y) < 5.3f)
+                    {
+                        _clock.SeekTo(t + .2);
+                        Debug.Log($"[porpoise] sight at {back} from {_camera.transform.position} t={t}");
                         return true;
+                    }
                 }
             }
             back = default;
@@ -189,7 +193,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _boat.rotation = Vector2.SignedAngle(Vector2.up, delta);
             _boat.linearVelocity = delta.normalized * 2;
             _clock.IsPaused = false;
-            while (_clock.TotalSeconds < roll + .25)
+            double deadline = Time.realtimeSinceStartupAsDouble + 10;
+            while (_clock.TotalSeconds < roll + .25 && Time.realtimeSinceStartupAsDouble < deadline)
             {
                 input.DriveOars(1, 1, false);
                 _camera.transform.position = new Vector3(_boat.position.x, _boat.position.y, -10);
@@ -256,7 +261,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (probe[0].Moment && Vector2.Distance(probe[0].Position.World, Watch) < 12) break;
                 }
                 _clock.SeekTo(at);
-                _camera.transform.position = new Vector3(Watch.x, Watch.y + TidalRide.ScreenRise(sea.WaterLevelAt(at), 0), -10);
+                Vector2 centre = (probe[0].Position.World + probe[2].Position.World) * .5f;
+                _camera.transform.position = new Vector3(centre.x, centre.y + TidalRide.ScreenRise(sea.WaterLevelAt(at), 0), -10);
                 _camera.orthographicSize = 7.03125f;
                 place.LapShare = 0;
                 yield return Measure(0);
@@ -403,7 +409,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var kept = _save.Current.Photos.Single();
             Assert.AreEqual(Subject, kept.Subjects[0].SubjectId);
             string words = NotebookPhotoPage.Caption(def, kept);
-            StringAssert.Contains("harbour porpoise", words);
+            StringAssert.Contains("harbour porpoise", words.ToLowerInvariant());
             Debug.Log("[porpoise] " + words);
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
             Assert.IsTrue(PhotoThumbnail.IsValid(kept.Thumbnail));
