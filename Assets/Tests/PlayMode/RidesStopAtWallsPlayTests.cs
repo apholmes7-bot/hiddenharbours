@@ -602,6 +602,12 @@ namespace HiddenHarbours.Tests.PlayMode
                         float length = Length(line), from = half, to = length - half;
                         if (to - from < 0.5f) { from = 0f; to = length; }
 
+                        // A line that ends at a door or in a bed: she sets out from, and is asked to reach, the
+                        // first place on it she can stand. Put down inside a wall she would be let out of it.
+                        float set = from, stop = to;
+                        while (set < stop && !Stands(m, line, set)) set += 0.1f;
+                        while (stop > set && !Stands(m, line, stop)) stop -= 0.1f;
+
                         float room = float.PositiveInfinity;
                         Vector2 where = line[0];
                         Collider2D beside = null;
@@ -615,20 +621,21 @@ namespace HiddenHarbours.Tests.PlayMode
                             beside = near;
                         }
 
-                        string ridden = Ride(m, line, from, to);
+                        string ridden = stop - set < 0.5f ? "she fits nowhere on it" : Ride(m, line, set, stop);
                         bool through = ridden == "through";
                         if (!through)
                         {
                             // The line on the plan runs through something. Is there a way round it to the far end?
-                            Vector2[] round = WayRound(m, line, from, to);
+                            Vector2[] round = WayRound(m, line, set, stop);
                             string again = round == null ? "no way round" : Ride(m, round, 0f, Length(round));
                             if (again == "through")
                             {
                                 through = true;
-                                ridden += $"; round it, through ({Length(round):0} m for {to - from:0} m)";
+                                ridden += $"; round it, through ({Length(round):0} m for {stop - set:0} m)";
                             }
                             else ridden += "; " + (round == null ? again : "round it, " + again);
                         }
+                        if (set - from + to - stop > 0.5f) ridden += $"; ends short, {set - from:0.0} and {to - stop:0.0} m";
                         table.Add(string.Join("\t", way.Name, way.Kind, name.Replace("AtTheStore", ""), back ? "back" : "out",
                             room >= 3f ? "over 3" : room.ToString("0.00", CultureInfo.InvariantCulture),
                             $"{where.x:0.0},{where.y:0.0}", PathOf(beside), ridden));
@@ -723,6 +730,11 @@ namespace HiddenHarbours.Tests.PlayMode
             return null;
         }
 
+        static bool Stands(VehicleController m, Vector2[] line, float s)
+        {
+            Vector2 at = Along(line, s, out Vector2 course);
+            return Clearance(m, at, course, out _) >= Room;
+        }
         /// <summary>Ride the line with pedals and wheel, a tick at a time.</summary>
         static string Ride(VehicleController m, Vector2[] line, float from, float to)
         {
