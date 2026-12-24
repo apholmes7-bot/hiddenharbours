@@ -200,7 +200,81 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append("music clock set aside: the band keeps ").Append(band.FallbackBpm.ToString("F0", CultureInfo.InvariantCulture))
                   .Append(" bpm on the game clock\n");
             yield return Lens(1f);
+#if UNITY_EDITOR
+            if (Arg("-tavernFramePairs") is string skinPath)
+            {
+                yield return FramePairs(output, skinPath, clock, ground, downbeat, band);
+                yield break;
+            }
+#endif
             double perDay = clock.Config.SecondsPerDay;
+            if (Arg("-stageKitchen") != null)
+            {
+                var hidden = new List<Renderer>();
+                void Hide(Transform root)
+                {
+                    foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                        if (!r.forceRenderingOff)
+                        {
+                            r.forceRenderingOff = true;
+                            hidden.Add(r);
+                        }
+                }
+                Hide(player);
+                foreach (var v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+                    Hide(v.transform);
+                double noon = 1.5 * perDay;
+                Vector2 kitchen = ground + new Vector2(4.1f, 1.12f);
+                Vector2 platform = ground + new Vector2(-2.75f, 2.85f);
+                try
+                {
+                    yield return Still(clock, output, "room-noon", ground, noon, report);
+                    yield return Lens(0.405f);
+                    yield return Still(clock, output, "stage-noon", platform, noon, report);
+                    yield return Lens(0.56f);
+                yield return Still(clock, output, "kitchen-noon", kitchen, noon, report);
+                }
+                finally { foreach (var r in hidden) if (r) r.forceRenderingOff = false; }
+                yield return Lens(0.3f);
+                yield return Still(clock, output, "kitchen-cook", ground + new Vector2(4f, 2.9f), (1d + StoveHour / 24d) * perDay, report);
+                if (Arg("-kitchenBeats") != null)
+                {
+                    var keeper = Array.Find(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
+                        v => v.Routine && v.Routine.Id == "routine.hubert_gaudet");
+                    Assert.IsNotNull(keeper);
+                    var npc = keeper.Routine.Npc;
+                    var lengths = new TavernClipSchedule.SkinClipLengths(npc.Build.Visual.Skin);
+                    var entry = Array.Find(keeper.Routine.Entries, e => e.StationId == "station.st_peters.tavern_stove");
+                    var cook = (NpcBarKeeperActivityDef)entry.Doing;
+                    foreach (var desired in new[] { "stirPot", "tasteSpoon" })
+                    {
+                        bool found = false;
+                        for (double t = (1 + (entry.StartHour + .075) / 24) * perDay;
+                             t < (1 + (entry.StartHour + .37) / 24) * perDay; t += .05)
+                        {
+                            if (!TavernClipSchedule.TryKeeperStep(cook.Tasks, cook.RestSeconds, t,
+                                FigureKeyHash.Of(npc.Id), in lengths, out var key, out var scrub) ||
+                                key != desired || scrub < .45f || scrub > .55f) continue;
+                            yield return Still(clock, output, desired, ground + new Vector2(4f, 2.9f), t, report);
+                            var mesh = keeper.GetComponent<CharacterFigurePresenter>().AshoreFigure;
+                            Assert.AreEqual(desired, mesh.DrawnStateKey);
+                            report.AppendLine(desired + " frame " + mesh.DrawnFrame);
+                            found = true;
+                            break;
+                        }
+                        Assert.IsTrue(found, desired);
+                    }
+                }
+                yield return Lens(1f);
+                yield return Still(clock, output, "01-taproom-night", ground, downbeat, report);
+                yield return Lens(0.405f);
+                yield return Still(clock, output, "stage-night", platform, downbeat, report);
+                yield return Lens(0.56f);
+                yield return Still(clock, output, "kitchen-night", kitchen, downbeat, report);
+                Report(report, "the band", players, clock, band);
+                File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
+                yield break;
+            }
             yield return Still(clock, output, "00-taproom-by-day-game-lens", ground + TaproomLook, (1.0 + DayHour / 24.0) * perDay, report);
             yield return Still(clock, output, "05-taproom-1300-keeper-at-the-stove-game-lens", ground + TaproomLook,
                                (1.0 + StoveHour / 24.0) * perDay, report);

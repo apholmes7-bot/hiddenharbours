@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RouteDef
   Id: "route.stpeters.red_saltbox_walk"
   Class: "footpath"
-  WidthMetres: 1.1
+  WidthMetres: 1.5
   Points:
-  - {x: 13.25, y: 20.3}
-  - {x: 14.4, y: 20.3}
-  - {x: 18.216, y: 18.03}
+  - {x: 23.4, y: 11}
+  - {x: 23.4, y: 15.21}
   LotId: "lot.st_peters.red_saltbox"

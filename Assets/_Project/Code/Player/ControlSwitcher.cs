@@ -1580,7 +1580,7 @@ namespace HiddenHarbours.Player
             // Framing first, then the mode — the order TakeHelm publishes in, and for its reason: the
             // camera stores the framing on the first signal and commits it on the second, so a mode that
             // arrived first would commit the previous framing for a frame.
-            EventBus.Publish(new ActiveVehicleChanged(seat.VehicleId, seat.CameraWorldHeightMeters));
+            EventBus.Publish(new ActiveVehicleChanged(seat.VehicleId, seat.CameraWorldHeightMeters, seat));
             EventBus.Publish(new ControlModeChanged(ControlMode.Driving));
             return true;
         }
@@ -2874,7 +2874,7 @@ namespace HiddenHarbours.Player
 
                 ApplyPlayerFor(ControlMode.Driving);
                 RideVehicle();
-                EventBus.Publish(new ActiveVehicleChanged(_seat.VehicleId, _seat.CameraWorldHeightMeters));
+                EventBus.Publish(new ActiveVehicleChanged(_seat.VehicleId, _seat.CameraWorldHeightMeters, _seat));
                 EventBus.Publish(new ControlModeChanged(ControlMode.Driving));
                 return;
             }

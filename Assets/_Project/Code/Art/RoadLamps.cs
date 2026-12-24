@@ -6,13 +6,25 @@ namespace HiddenHarbours.Art
 {
     // Use the mesh's own projection for lens height and heading. SceneLight supplies the night gate.
     [DefaultExecutionOrder(200)]
-    public sealed class RoadLamps : MonoBehaviour
+    public sealed class RoadLamps : MonoBehaviour, IHeadlampStatus
     {
         Transform _pose;
         IRoadLightSwitch _power;
         IRoadEngine _engine;
         Vector3[] _sockets;
         SceneLight[] _lights;
+        static readonly int Tint = Shader.PropertyToID("_DayNightTint");
+        SceneLight _head;
+
+        public bool HeadlampsLit
+        {
+            get
+            {
+                if (_head == null || !_head.isActiveAndEnabled) return false;
+                float luma = LightMath.Luminance(Shader.GetGlobalColor(Tint));
+                return _head.NightGateNow(luma, luma >= BoatLampGlowSystem.CycleActiveLuminance) > 0f;
+            }
+        }
 
         public void Clear()
         {
@@ -24,6 +36,7 @@ namespace HiddenHarbours.Art
                     if (Application.isPlaying) Destroy(light.gameObject);
                     else DestroyImmediate(light.gameObject);
                 }
+            _head = null;
             _lights = null;
             _sockets = null;
         }
@@ -75,6 +88,7 @@ namespace HiddenHarbours.Art
                     light.SetThrow(0, def.ThrowFullMetres);
                 }
                 if (!head) light.PoolMaxGain = def.TailPoolGain;
+                if (i == 0 && heads.Length > 0) _head = light;
                 _lights[i] = light;
             }
             LateUpdate();

@@ -71,7 +71,7 @@ namespace HiddenHarbours.Vehicles
         /// <summary>Which step is running (−1 before the job starts; the step count when it is done).</summary>
         public int StepIndex => _index;
 
-        public bool Running => _index >= 0 && _index < _steps.Length && !Failed;
+        public bool Running { get; private set; }
         public bool Done => _steps.Length > 0 && _index >= _steps.Length;
 
         /// <summary>True when a refusal stopped the job; <see cref="FailedReason"/> says which.</summary>
@@ -96,6 +96,7 @@ namespace HiddenHarbours.Vehicles
         /// <summary>Take the seat and start at the first step. False when somebody else holds the seat.</summary>
         public bool Begin()
         {
+            if (_steps.Length == 0) return false;
             if (_forks == null) _forks = GetComponent<ForkCarrier>();
             if (_controller == null) _controller = GetComponent<VehicleController>();
             _seat = GetComponent<VehicleDoor>();
@@ -107,6 +108,7 @@ namespace HiddenHarbours.Vehicles
             Failed = false;
             FailedReason = ForkRefusal.None;
             _index = 0;
+            Running = true;
             _stepStarted = false;
             return true;
         }
@@ -117,6 +119,13 @@ namespace HiddenHarbours.Vehicles
         public void Tick()
         {
             if (!Running || _controller == null || _forks == null) return;
+            // Only a job that started without a door may drive the controller directly.
+            if (_index >= _steps.Length ||
+                (_seat != null && (!_seat.IsAlive || !ReferenceEquals(DriveSeats.DriverOf(_seat), this))))
+            {
+                Finish();
+                return;
+            }
             ForkJobStep step = _steps[_index];
             if (!_stepStarted) StartStep(step);
 
@@ -236,11 +245,18 @@ namespace HiddenHarbours.Vehicles
 
         private void Finish()
         {
+            // OnDisable can interrupt a step. Re-enabling must not resume it without Begin.
+            if (!Running) return;
+            Running = false;
             if (_forks != null) _forks.LiftDemand = 0f;
-            if (_seat != null && _seat.IsAlive && ReferenceEquals(DriveSeats.DriverOf(_seat), this))
+            if (_seat != null && _seat.IsAlive)
             {
-                _seat.ReleaseControls();
-                DriveSeats.Release(_seat);
+                var driver = DriveSeats.DriverOf(_seat);
+                if (driver == null || ReferenceEquals(driver, this))
+                {
+                    _seat.ReleaseControls();
+                    DriveSeats.Release(_seat);
+                }
             }
             _route?.Release();
         }

@@ -78,6 +78,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 "CharacterIso13.STOW.showClips.concat(CharacterIso13.STOW.clips,CharacterIso13.STOW.carryClips)",
                 "CharacterIso13.STOW.carryClips"),
             Module13("tavern", "TAVERN.VERSION==='1.2.0'", "CharacterIso13.TAVERN.clips", "CharacterIso13.TAVERN.clips"),
+            Module13("kitchen", "KITCHEN.clips.length===2", "CharacterIso13.KITCHEN.clips"),
             Module13("tavernHold", "TAVERN_HOLD.clips.length===12", "CharacterIso13.TAVERN_HOLD.clips"),
             Module13("closing", "CLOSING.clips.length===5", "CharacterIso13.CLOSING.clips"),
             Module13("life", "LIFE!=null", "CharacterIso13.LIFE.names()"),

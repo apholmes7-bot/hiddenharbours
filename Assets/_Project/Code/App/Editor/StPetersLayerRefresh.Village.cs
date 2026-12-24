@@ -116,9 +116,18 @@ namespace HiddenHarbours.App.Editor
                 {
                     if (float.IsNaN(def.Reach) || float.IsInfinity(def.Reach) || def.Reach <= 0f)
                         throw new Refusal("Village light has invalid reach: " + name);
+                    if (def.KitPiece == "firePit")
+                    {
+                        long hours = Next(name,"VillageHearthHours");
+                        components.Add(hours);
+                        wanted.Add(Want(MonoBehaviourYaml(hours,go,assets.ScriptFor(typeof(VillageHearthHours)),
+                            new[] { "  _supperHour: 18" }),name,"VillageHearthHours"));
+                    }
                     var kind = StPetersVillageLights.Preset(def.Preset);
                     var look = LightPresets.For(kind);
-                    float width = post ? LampPosts.LanternPostFittingWidthMetres : 0f;
+                    var tint = StPetersVillageLights.FittingColour(def.KitPiece);
+                    string colour = "{r: " + F(tint.r) + ", g: " + F(tint.g) + ", b: " + F(tint.b) + ", a: " + F(tint.a) + "}";
+                    float width = StPetersVillageLights.FittingWidth(def.KitPiece);
                     float height = StPetersVillageLights.FittingHeight(name, def.KitPiece);
                     long lamp = Next(name, "SceneLight"), preset = Next(name, "PreconfiguredLight");
                     components.AddRange(new[] { lamp, preset });
@@ -126,8 +135,8 @@ namespace HiddenHarbours.App.Editor
                     {
                         "  _shape: " + Int((int)look.Shape), "  _coneHalfAngle: 30",
                         "  _range: " + F(width > 0f ? LightPresets.BloomForFitting(width) : look.Range),
-                        "  _color: {r: " + F(look.Color.r) + ", g: " + F(look.Color.g) + ", b: " + F(look.Color.b) + ", a: " + F(look.Color.a) + "}",
-                        "  _intensity: " + F(look.Intensity), "  _edgeSoftness: " + F(look.EdgeSoftness),
+                        "  _color: " + colour,
+                        "  _intensity: " + F(look.Intensity * def.IntensityScale), "  _edgeSoftness: " + F(look.EdgeSoftness),
                         "  _angularSoftness: 0.4", "  _coreBoost: 1", "  _gateThreshold: 0.12", "  _gateSoftness: 0.35", "  _gateFallback: 1",
                         "  _flickerAmount: " + F(look.FlickerAmount), "  _flickerSpeed: 1", "  _sortingOrder: " + Int(SceneLight.MaxSortingOrder),
                         "  _cameraDepthOffset: " + F(SceneLight.DefaultCameraDepthOffset),
@@ -137,8 +146,8 @@ namespace HiddenHarbours.App.Editor
                     }), name, "SceneLight"));
                     wanted.Add(Want(MonoBehaviourYaml(preset, go, assets.ScriptFor(typeof(PreconfiguredLight)), new[]
                     {
-                        "  _preset: " + Int((int)kind), "  _intensityScale: 1", "  _fittingWidthMetres: " + F(width),
-                        "  _reachOverrideMetres: " + F(def.Reach),
+                        "  _preset: " + Int((int)kind), "  _intensityScale: " + F(def.IntensityScale), "  _fittingWidthMetres: " + F(width),
+                        "  _reachOverrideMetres: " + F(def.Reach), "  _fittingColour: " + colour,
                     }), name, "PreconfiguredLight"));
                 }
                 wanted.Add(Want(GameObjectYaml(go, name, components), name, "GameObject"));
@@ -220,7 +229,12 @@ namespace HiddenHarbours.App.Editor
             var wanted = new List<Wanted>();
             foreach (string group in groups)
             {
-                var places = rows.Where(r => r.Group == group && StPetersVillageDressing.Places(r))
+                // The old commons pieces are superseded by the square and west garden.
+                var places = rows.Where(r => r.Group == group && StPetersVillageDressing.Places(r) &&
+                    !(group == "commons.st_peters.square" && (r.Piece.Id.StartsWith("prop.stp_vl_common_") ||
+                        r.Piece.Id == "light.st_peters.fire_pit_square")) && !(group == "commons.st_peters.west_garden" &&
+                    (r.Piece.Id.Contains("garden_beds") || r.Piece.Id.Contains("tool_shed") ||
+                    r.Piece.Id.EndsWith("bench_03") || r.Piece.Id.EndsWith("bench_04"))))
                     .OrderBy(r => r.Piece.Id, StringComparer.Ordinal).ToArray();
                 if (places.Length == 0) continue;
                 long groupGo = Next(group, "", "GameObject"), groupTr = Next(group, "", "Transform");
