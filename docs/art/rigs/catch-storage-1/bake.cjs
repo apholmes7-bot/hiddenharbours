@@ -38,8 +38,8 @@ function plan() {
   for (const s of B.open.steps) add({ ...O, file: `DeckCrateOpen_${cap(s)}.png`, look: 'lobster', step: s, make: () => join(D8.map((k) => fill('open', 'lobster', s, cw(k)))) });
   add({ ...O, file: 'DeckCrateStack.png', cell: [36, SD.stackCell.h], pivot: [SD.stackCell.px, SD.stackCell.py], step: 'shut, two high', make: () => join(D8.map((k) => SD.stack(k))) });
   // the later parts add their own rows
-  for (const k of ['StorageMarket', 'StorageCold', 'StorageDried', 'StoragePallets']) if (g[k]) for (const o of g[k].plan({ I, join, load })) add(o);
-  if (g.StorageSnow) for (const o of g.StorageSnow.plan(out, { I, join, load })) add(o);
+  for (const k of ['market', 'cold', 'dried', 'pallets']) for (const o of require(`./lib/${k}.cjs`).plan({ join })) add(o);
+  for (const o of require('./lib/snow.cjs').plan(out)) add(o);
   // faces
   const J = (file, make, o) => add(Object.assign({ kind: 'faces', group: 'held', file, replaces: false, make }, o));
   J('pail_empty.json', () => g.StorageHeld.pail('empty'), { step: 'empty', max: 250 });

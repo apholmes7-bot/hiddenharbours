@@ -37,12 +37,13 @@
   function shell(k) { const s = { clam: [0.036, 0.024, 0.024], mussel: [0.034, 0.02, 0.022], oyster: [0.05, 0.036, 0.022], scallop: [0.05, 0.048, 0.02] }[k], q = [[-s[1], -s[0] * 0.7], [s[1], -s[0]], [s[1] * 0.8, s[0]], [-s[1] * 0.8, s[0] * 0.8]]; return { faces: slab(q, 0, s[2], 0.62, k.toUpperCase(), -2), mats: { [k.toUpperCase()]: CARD[k].ramps.shell }, len: s[0] * 2 }; }
   function animal(k, z) { const key = k + (z || 0); return memo[key] || (memo[key] = C.SHELLS[k] ? shell(k) : k === 'lobster' ? lobster() : C.CRUST[k] ? crab(k) : fish(k, z || 0)); }
   const r5 = (c) => +(+c).toFixed(5);
-  function lay(c, look, step, max) {
+  // low: nothing lies below this height, for an animal rests on the ice and not in it
+  function lay(c, look, step, max, low) {
     const laid = C.settle(c, look, 0), n = c.steps.indexOf(step), seen = C.compose(c, laid, step, 0).own, count = new Map(); for (const o of seen) if (o >= 0) count.set(o, (count.get(o) || 0) + 1);
     const mats = {}, faces = []; let used = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || a - b), sum = 0; const keep = [];
     for (const i of used) { const a = animal(laid[i].k, laid[i].z); if (sum + a.faces.length > max) continue; sum += a.faces.length; keep.push(i); }
     keep.sort((a, b) => a - b); void n;
-    for (const i of keep) { const a = laid[i], an = animal(a.k, a.z), m = a.pic.im, zs = c.surface(a.step) + (a.up || 0) / 24.5 * 0.5, mx = a.X + m.w / 2, my = a.Y + m.h / 2, h = (C.SHELLS[a.k] ? (a.h || 0) : a.head) * -Math.PI / 4;
+    for (const i of keep) { const a = laid[i], an = animal(a.k, a.z), m = a.pic.im, zs = Math.max(low || 0, c.surface(a.step)) + (a.up || 0) / 24.5 * 0.5, mx = a.X + m.w / 2, my = a.Y + m.h / 2, h = (C.SHELLS[a.k] ? (a.h || 0) : a.head) * -Math.PI / 4;
       Object.assign(mats, an.mats); const ch = Math.cos(h), sh = Math.sin(h);
       const x = (mx - c.cx) / 32; let move;
       if (a.pic.stand) { const foot = (c.cy - (a.Y + m.h)) / 32, y = Math.max(-c.half[1], Math.min(c.half[1], (foot - (c.floor || 0) * F.CE) / F.SE)) * 0.6; // head down on the floor, tail up, its back turned to its heading
