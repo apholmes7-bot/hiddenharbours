@@ -24,7 +24,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             new Vector2Int(1280, 720), new Vector2Int(1920, 1080), new Vector2Int(2560, 1440),
             new Vector2Int(3440, 1440), new Vector2Int(844, 390), new Vector2Int(1024, 768),
-            new Vector2Int(1366, 768), new Vector2Int(1920, 1200), new Vector2Int(3840, 2160), new Vector2Int(640, 360),
+            new Vector2Int(1366, 768), new Vector2Int(1600, 900), new Vector2Int(1920, 1200), new Vector2Int(3840, 2160), new Vector2Int(640, 360),
         };
 
         private static TitlePictureDef Shipped()
@@ -161,7 +161,7 @@ namespace HiddenHarbours.Tests.EditMode
         private static TitleLayout.PictureWindow Window(TitleLayout at)
         {
             TitlePictureDef def = Shipped();
-            return at.Window(1296, 736, def.SpareEdge, def.SafeMiddle);
+            return at.Window(1296, 736, def);
         }
 
         [Test]
@@ -199,7 +199,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Rect(title, "build").x, at.StampX("v0.1.0   build 4f9c2a1"), "stamp");
 
             JToken window = title["window"];
-            Assert.AreEqual(new RectInt((int)window["x"], (int)window["y"], (int)window["w"], (int)window["h"]), Window(at).Shown);
+            // At 1920x1080 the kit's own window shows only the roof of the moored boat, so ours stands lower.
+            int top = h == 1080 ? 101 : (int)window["y"];
+            Assert.AreEqual(new RectInt((int)window["x"], top, (int)window["w"], (int)window["h"]), Window(at).Shown);
 
             TitleLayout.CardRects card = at.Card(ShellStrings.ConfirmNewGameBody);
             RectInt page = Rect(again, "page");
@@ -262,6 +264,46 @@ namespace HiddenHarbours.Tests.EditMode
                 for (int j = i + 1; j < things.Count; j++)
                     Assert.IsFalse(a.Overlaps(things[j].At), $"{where}: {things[i].Name} {a} on {things[j].Name} {things[j].At}");
             }
+        }
+
+        /// <summary>Counted on the painting itself, with the front layer slid to its worst place.</summary>
+        [Test]
+        public void TheMooredBoat_IsWellSeen_OrNotThereAtAll()
+        {
+            TitlePictureDef def = Shipped();
+            int slide = Mathf.Abs(def.Layers[def.Layers.Length - 1].SlidePixels);
+            var near = new Texture2D(2, 2);
+            try
+            {
+                near.LoadImage(File.ReadAllBytes(Art + "/" + def.Hour + "/near.png"));
+                Color32[] pixels = near.GetPixels32();
+                bool Hers(int x, int y) => x >= 860 && y >= 520 && pixels[(near.height - 1 - y) * near.width + x].a > 250;
+                int all = 0;
+                for (int y = 0; y < near.height; y++) for (int x = 0; x < near.width; x++)
+                    if (Hers(x, y)) { all++; Assert.GreaterOrEqual(y, def.BoatTop, "she starts there"); }
+                Assert.Greater(all, 20000, "the boat is found");
+
+                foreach (Vector2Int size in Windows)
+                {
+                    var at = new TitleLayout(size.x, size.y);
+                    TitleLayout.PictureWindow window = Window(at);
+                    RectInt shown = window.Shown;
+                    Assert.LessOrEqual(shown.yMin, 136, size + ": the whole lighthouse, to its cross");
+                    int drawnTo = window.Boat ? near.height : def.BoatTop, line = shown.yMin + at.BarTop / window.Scale;
+                    foreach (int slid in new[] { -slide, slide })
+                    {
+                        int over = 0, under = 0;
+                        for (int y = shown.yMin; y < Mathf.Min(shown.yMax, drawnTo); y++)
+                            for (int x = Mathf.Max(0, shown.xMin - slid); x < Mathf.Min(near.width, shown.xMax - slid); x++)
+                                if (Hers(x, y)) { if (y < line) over++; else under++; }
+                        float share = over / (float)all;
+                        TestContext.WriteLine($"[boat] {size.x}x{size.y} slid {slid}: {share:P0} over the line, window top {shown.yMin}, drawn {window.Boat}");
+                        if (over == 0) Assert.AreEqual(0, under, size + ": nor behind the foot bar");
+                        else Assert.GreaterOrEqual(share, 0.33f, size.ToString());
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(near); }
         }
 
         [Test]

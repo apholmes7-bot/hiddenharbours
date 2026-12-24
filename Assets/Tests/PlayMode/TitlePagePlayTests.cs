@@ -116,6 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             new Vector2Int(1280, 720), new Vector2Int(1920, 1080), new Vector2Int(2560, 1440),
             new Vector2Int(3440, 1440), new Vector2Int(844, 390), new Vector2Int(1024, 768),
+            new Vector2Int(1366, 768), new Vector2Int(1600, 900), new Vector2Int(1920, 1200),
         };
 
         // ---- the page on every screen -------------------------------------------------------------------
@@ -383,6 +384,32 @@ namespace HiddenHarbours.Tests.PlayMode
             TitleScreen.CloseIfOpen();
             SceneManager.CreateScene("TitlePlatesAfter");
             yield return SceneManager.UnloadSceneAsync("StPeters");
+        }
+
+        /// <summary>Set HH_TITLE_FILM to a folder for sixty seconds of the drift, thirty pictures a second.</summary>
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator Film_OfTheDrift()
+        {
+            string folder = System.Environment.GetEnvironmentVariable("HH_TITLE_FILM");
+            if (string.IsNullOrEmpty(folder)) Assert.Ignore("Set HH_TITLE_FILM to a folder.");
+            if (!HasGraphics) Assert.Ignore("Pictures need a graphics device.");
+            Directory.CreateDirectory(folder);
+            yield return OpenTitle(existing: true);
+            yield return OnAScreenOf(1280, 720);
+            var harbour = Object.FindObjectsByType<TitleHarbour>().Single();
+            harbour.enabled = false;    // the film's clock moves it, not this machine's
+            var pixels = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            for (int frame = 0; frame < 1800; frame++)
+            {
+                harbour.Drift(1f / 30f);
+                yield return null;
+                RenderTexture before = RenderTexture.active;
+                RenderTexture.active = _screen;
+                pixels.ReadPixels(new Rect(0f, 0f, 1280f, 720f), 0, 0);
+                RenderTexture.active = before;
+                File.WriteAllBytes(Path.Combine(folder, $"f{frame:0000}.png"), pixels.EncodeToPNG());
+            }
+            Object.Destroy(pixels);
         }
 
         private IEnumerator Photograph(string folder, string name)

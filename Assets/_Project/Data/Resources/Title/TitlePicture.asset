@@ -28,5 +28,8 @@ MonoBehaviour:
     y: 134
     width: 640
     height: 360
+  BoatTop: 536
+  BoatLine: 607
+  LightTop: 124
   SpareEdge: 8
   DriftPixelsPerSecond: 0.6

@@ -44,12 +44,19 @@ namespace HiddenHarbours.UI
         {
             if (_layers == null) return;
             Vector2 picture = _layers[0].sprite.rect.size;
-            _window = layout.Window((int)picture.x, (int)picture.y, _def.SpareEdge, _def.SafeMiddle);
+            _window = layout.Window((int)picture.x, (int)picture.y, _def);
             for (int i = 0; i < _layers.Length; i++)
             {
                 _layers[i].rectTransform.sizeDelta = _layers[i].sprite.rect.size * _window.Scale;
                 Place(i);
             }
+
+            // The boat is the lowest thing on the front layer, so leaving her out is drawing it only that far down.
+            Image front = _layers[_layers.Length - 1];
+            front.type = _window.Boat ? Image.Type.Simple : Image.Type.Filled;
+            front.fillMethod = Image.FillMethod.Vertical;
+            front.fillOrigin = (int)Image.OriginVertical.Top;
+            front.fillAmount = _def.BoatTop / picture.y;
         }
 
         private void Update() => Drift(Mathf.Min(Time.unscaledDeltaTime, LongestFrame));
