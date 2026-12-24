@@ -122,5 +122,44 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 3; i <= 600 && _host.Count > 0; i++) Tick(600 + i * .1, gale:true);
             Assert.Zero(_host.Count);
         }
+
+        // A gust can fall and rise again before he is home. He keeps to his way, waits his while in
+        // cover, and walks back to wherever his timetable has got to.
+        [Test]
+        public void AGaleThatPassesMidwayNeitherTurnsHimRoundNorPutsHimBack()
+        {
+            Tick(600);
+            var start = _host.Drawn(0).At;
+            double walked = 0;
+            LandPoint cover = default;
+            bool home = false, back = false;
+            for (int i = 1; i <= 1200 && !back; i++)
+            {
+                var a = _host.Drawn(0);
+                bool gust = i < 4 || i > 12 && i < 20;
+                Tick(600 + i * .1, gale:gust);
+                var b = _host.Drawn(0);
+                double step = a.At.Distance(b.At);
+                Assert.Less(step, .31, "moved without walking at " + i);
+                walked += step;
+                if (a.Present && !b.Present)
+                {
+                    home = true;
+                    cover = b.At;
+                    Assert.Greater(cover.Distance(start), 5);
+                }
+                if (home && !a.Present && b.Present) Assert.Less(cover.Distance(b.At), .5);
+                if (home && b.Present && _host.Reaction(0) == LandPhase.Calm)
+                {
+                    var plan = new LandSchedule(Fox.Species.Habits, new LandRoutes(Fox.Range), Fox.Species.Id, Fox.Id, "a")
+                        .Schedule(6, 600 + i * .1, 600 + i * .1, 0, 1, Clear);
+                    back = plan.Present && plan.At.Distance(b.At) < 1e-6 && plan.Motion.state == b.Motion.state;
+                }
+            }
+            Assert.True(home, "never reached cover");
+            Assert.True(back, "never came back to his timetable");
+        }
+
+        static LandDenDef Fox => Resources.Load<LandAnimalLibrary>("LandAnimals").Places[0];
     }
 }

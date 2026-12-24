@@ -84,7 +84,9 @@ namespace HiddenHarbours.Environment
     /// has a tidal cutoff, swim legs or a carrying state. Each query needs only two beats.</summary>
     public sealed class LandSchedule
     {
-        private const double Day = 1800, Hour = Day / 24;
+        // The game's calendar. The defaults are the ones the recorded answers were made with.
+        public double DaySeconds = 1800;
+        public int SeasonDays = 28;
         private const uint Phase = 0x71, Lookout = 0x73, Spot = 0x74, Roam = 0x75, Bask = 0x76,
             Heading = 0x77, Length = 0x78, Action = 0x79;
         private readonly LandRoutes _routes;
@@ -116,9 +118,9 @@ namespace HiddenHarbours.Environment
 
         private (string node, string kind, int season) Plan(int seed, long k, double start, int today, int season)
         {
-            long day = (long)Floor(start / Day);
-            double hour = ((start % Day + Day) % Day) / Hour;
-            if (day < today && today % 28 == 0) season = Mod(season - 1, 4);
+            long day = (long)Floor(start / DaySeconds);
+            double hour = ((start % DaySeconds + DaySeconds) % DaySeconds) / (DaySeconds / 24);
+            if (day < today && today % SeasonDays == 0) season = Mod(season - 1, 4);
             bool outside = false;
             foreach (var w in _habits.outings) outside |= w.Contains(hour);
             if (!outside)

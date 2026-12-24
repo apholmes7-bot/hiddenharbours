@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using HiddenHarbours.Environment;
 using NUnit.Framework;
@@ -129,6 +130,30 @@ namespace HiddenHarbours.Tests.EditMode
             var escape = map.CoverFor(new LandPoint(34, 67), new LandPoint(34, 64), k.leave);
             Assert.AreEqual("den", escape.Points[^1].key);
             Assert.AreEqual(2.2, escape.Metres, 1e-6);
+        }
+
+        [Test]
+        public void TheWayBackKeepsToTheProvenLegs()
+        {
+            var range = Read<LandRange>("stp_barren_fox");
+            var map = new LandRoutes(range);
+            foreach (var goal in range.nodes)
+            foreach (var leg in range.legs)
+            {
+                var a = range.nodes[range.Index(leg.a)];
+                var at = a.Towards(range.nodes[range.Index(leg.b)], .3);
+                double metres = map.Toward(at, goal, out var next), walked = 0;
+                for (int i = 0; i < 2000 && at.Distance(goal) > 1e-6; i++)
+                {
+                    double step = System.Math.Min(.2, at.Distance(next));
+                    at = at.Towards(next, step / at.Distance(next));
+                    walked += step;
+                    Assert.LessOrEqual(range.legs.Min(l => at.FromSegment(range.nodes[range.Index(l.a)],
+                        range.nodes[range.Index(l.b)])), 1e-6, goal.key);
+                    map.Toward(at, goal, out next);
+                }
+                Assert.AreEqual(metres, walked, 1e-6, leg.a + "-" + leg.b + " to " + goal.key);
+            }
         }
     }
 }

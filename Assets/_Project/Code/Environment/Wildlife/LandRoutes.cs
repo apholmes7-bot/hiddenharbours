@@ -111,27 +111,56 @@ namespace HiddenHarbours.Environment
             }
         }
 
-        public Escape CoverFor(LandPoint start, LandPoint person, double leave)
+        // The two ends of the leg he stands on. A pounce can finish off the leg: then the
+        // closest node alone, with b = -1.
+        private void Ends(LandPoint at, out int a, out int b)
         {
             var nodes = Range.nodes;
             double closest = double.PositiveInfinity;
-            int a = -1, b = -1;
+            a = b = -1;
             foreach (var leg in Range.legs)
             {
                 int i = Range.Index(leg.a), j = Range.Index(leg.b);
-                double d = start.FromSegment(nodes[i], nodes[j]);
+                double d = at.FromSegment(nodes[i], nodes[j]);
                 if (d >= closest - 1e-9) continue;
                 closest = d;
                 a = i;
                 b = j;
             }
-            // A pounce can finish off the leg. Rejoin at the closest node.
-            if (closest > 0.6)
+            if (closest <= 0.6) return;
+            b = -1;
+            for (int i = 0; i < nodes.Length; i++)
+                if (a < 0 || at.Distance(nodes[i]) < at.Distance(nodes[a])) a = i;
+        }
+
+        /// <summary>Metres along the proven ways from one spot to another, and the first point to walk to.
+        /// Ask again after every step: the goal is an animal's timetable, and it moves.</summary>
+        public double Toward(LandPoint from, LandPoint to, out LandPoint next)
+        {
+            next = to;
+            Ends(from, out int a, out int b);
+            Ends(to, out int c, out int d);
+            if (a == c && b == d && b >= 0) return from.Distance(to);
+            var nodes = Range.nodes;
+            double best = double.PositiveInfinity;
+            for (int i = 0; i < (b < 0 ? 1 : 2); i++)
+            for (int j = 0; j < (d < 0 ? 1 : 2); j++)
             {
-                b = -1;
-                for (int i = 0; i < nodes.Length; i++)
-                    if (a < 0 || start.Distance(nodes[i]) < start.Distance(nodes[a])) a = i;
+                int first = i == 0 ? a : b, last = j == 0 ? c : d;
+                var way = _paths[first, last];
+                double near = from.Distance(nodes[first]);
+                double metres = near + way.Metres + nodes[last].Distance(to);
+                if (metres >= best - 1e-9) continue;
+                best = metres;
+                next = near > 1e-6 ? nodes[first] : way.Points.Length > 1 ? way.Points[1] : to;
             }
+            return best;
+        }
+
+        public Escape CoverFor(LandPoint start, LandPoint person, double leave)
+        {
+            var nodes = Range.nodes;
+            Ends(start, out int a, out int b);
             var best = new Escape { Cost = double.PositiveInfinity };
             foreach (string cover in Range.cover)
             {
