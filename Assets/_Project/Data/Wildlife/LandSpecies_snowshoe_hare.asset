@@ -1,0 +1,285 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82b4d360771486fa6d5634c5d208479, type: 3}
+  m_Name: LandSpecies_snowshoe_hare
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandSpeciesDef
+  Id: wildlife.snowshoe_hare
+  DisplayName: Snowshoe hare
+  Habits:
+    beatSeconds: 40
+    idle: stand
+    winterCoat: 1
+    travel:
+      farMetres: 3
+      far: hop
+      near: creep
+    outings:
+    - start: 4.5
+      end: 9.5
+    - start: 17.5
+      end: 1
+    momentHours:
+    - start: 5
+      end: 9
+    - start: 18
+      end: 22
+    bask:
+      beats: 0
+      share: 0
+      hours:
+        start: 0
+        end: 0
+    staysHome:
+      wind: 15
+      sea01: 0.85
+      rain: 0.85
+      snow: 0.85
+      visibility: 0.05
+    react:
+      look: 10
+      leave: 5
+      upwind: 1.5
+      downwind: 0.7
+      fullScentWind: 4
+      stillSpeed: 0.15
+      startleSpeed: 1.4
+      sprintSpeed: 3.4
+      alertSeconds: 3
+      settleSeconds: 6
+      walkSeconds: 14
+      fleeSeconds: 4
+      hideSeconds: 25
+      returnSeconds: 12
+    books:
+    - kind: moment
+      filler: feed
+      phrases:
+      - items:
+        - state: feed
+          min: 2
+          max: 4
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: rise
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: upright
+          min: 5.5
+          max: 9
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: rise
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 1
+        - state: feed
+          min: 2
+          max: 5
+          turn: 0
+          free: 0
+          reverse: 0
+      - items:
+        - state: stand
+          min: 1
+          max: 2
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: wash
+          min: 2
+          max: 4
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: stand
+          min: 0.8
+          max: 1.6
+          turn: 0
+          free: 0
+          reverse: 0
+    - kind: roam
+      filler: stand
+      phrases:
+      - items:
+        - state: feed
+          min: 5
+          max: 9
+          turn: 0
+          free: 1
+          reverse: 0
+        - state: alert
+          min: 1.5
+          max: 3
+          turn: 0
+          free: 1
+          reverse: 0
+      - items:
+        - state: stand
+          min: 1
+          max: 2
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: wash
+          min: 2
+          max: 5
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: sit
+          min: 4
+          max: 8
+          turn: 0
+          free: 0
+          reverse: 0
+    columns: 43
+    motions:
+    - state: stand
+      firstColumn: 0
+      frames: 2
+      ms: 620
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: creep
+      firstColumn: 2
+      frames: 6
+      ms: 110
+      v: 0.36
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: hop
+      firstColumn: 8
+      frames: 6
+      ms: 85
+      v: 1.6
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: run
+      firstColumn: 14
+      frames: 6
+      ms: 45
+      v: 8
+      loop: 1
+      camera: Sliding
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: alert
+      firstColumn: 20
+      frames: 2
+      ms: 480
+      v: 0
+      loop: 1
+      camera: Alert
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: rise
+      firstColumn: 22
+      frames: 3
+      ms: 110
+      v: 0
+      loop: 0
+      camera: Alert
+      moment: sitting up, ears high
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: upright
+      firstColumn: 25
+      frames: 4
+      ms: 520
+      v: 0
+      loop: 1
+      camera: Alert
+      moment: sitting up, ears high
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: feed
+      firstColumn: 29
+      frames: 4
+      ms: 160
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: wash
+      firstColumn: 33
+      frames: 4
+      ms: 170
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: sit
+      firstColumn: 37
+      frames: 2
+      ms: 760
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: liedown
+      firstColumn: 39
+      frames: 2
+      ms: 160
+      v: 0
+      loop: 0
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: sleep
+      firstColumn: 41
+      frames: 2
+      ms: 1100
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+  LeaveAfterPathAlert: 1
