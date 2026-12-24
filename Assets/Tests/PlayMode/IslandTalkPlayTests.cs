@@ -25,6 +25,8 @@ namespace HiddenHarbours.Tests.PlayMode
     public sealed class IslandTalkPlayTests
     {
         const string Plates = "IslandTalk";
+        /// <summary>At this height the bubble is drawn at its own size, one for one, and its letters stay whole.</summary>
+        const int PlateHeight = 831;
         const string WindPath = "Assets/_Project/Data/Wind/Wind_StPeters.asset";
         static readonly Vector2 TalkFrom = new Vector2(-1.1f, -0.3f);
         static readonly FieldInfo WindField = typeof(EnvironmentService).GetField("_windProfileAsset", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -67,7 +69,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _framed = false;
             _saveBefore = GameServices.Save;
             GameServices.Save = _save = new PlaySave();
-            _stage = new WharfNightStage("StPeters", Plates);
+            _stage = new WharfNightStage("StPeters", Plates, PlateHeight);
             yield return _stage.Load();
             ShellFlow.ContinueGame();
             foreach (var opening in Object.FindObjectsByType<ArrivalOpening>(FindObjectsSortMode.None)) opening.enabled = false;
