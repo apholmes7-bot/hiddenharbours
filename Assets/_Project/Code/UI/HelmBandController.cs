@@ -180,7 +180,17 @@ namespace HiddenHarbours.UI
         /// <summary>A lever's arms are the parts named so (lever_chrome, lever_a, lever_port).</summary>
         public const string LeverPrefix = "lever_";
         public static bool IsLever(string part) => part != null && part.StartsWith(LeverPrefix, System.StringComparison.Ordinal);
-        private readonly HelmPieceDef[] _art = new HelmPieceDef[Max];
+        // Two engines' needles, and the gear lamps drawn on a lever's own box.
+        public const string PortNeedlePart = "needle_port", StbdNeedlePart = "needle_stbd";
+        public const string GearPart = "gear", GearLampPart = "gear_lamp";
+        private const int LeverAt = Max;                    // the drive's own lever stands past the pieces' art
+        private readonly HelmPieceDef[] _art = new HelmPieceDef[Max + 1];
+        // The drive's own lever.
+        private int[] _leverParts = System.Array.Empty<int>();
+        private float[] _leverY = System.Array.Empty<float>();   // the grip's height at each step, falling as the drive rises
+        private int _leverGear = -1;                        // the gear lamps' part on the lever, or -1
+        private float _leverGrab;                           // how far below its order's height the grip was taken, px
+        private int _leverX;                                // where the lever starts in the drive piece, px
         // The switch bank drawn from art (resolved on a layout change): each socket's off frame (or the
         // cap's), which socket is the anchor's (−1 for none), the cap frame, and the anchor's hit box in
         // switches-piece px.
@@ -252,6 +262,15 @@ namespace HiddenHarbours.UI
         /// <summary>Is the <paramref name="i"/>th piece drawn from imported art (its layout names art the
         /// band can read)? For the drive this is its gear column; the lever stays rig-drawn.</summary>
         public bool ArtShown(int i) => i >= 0 && i < Max && _art[i] != null;
+
+        /// <summary>What the drawn screens show; a strip with none never reads them.</summary>
+        public HelmDashScreens Screens { get; } = new HelmDashScreens();
+
+        /// <summary>The drive's own lever (null = the lever the rig draws).</summary>
+        public HelmPieceDef LeverShown => _art[LeverAt];
+
+        /// <summary>The drawn step of the drive's own lever (test seam).</summary>
+        public int LeverStepShown => LeverShown != null ? _shownLeverKey : -1;
 
         /// <summary>Texture uploads since construction (test seam: rule 7's "only on a change").</summary>
         public int UploadCount { get; private set; }
@@ -352,10 +371,13 @@ namespace HiddenHarbours.UI
                 _art[i] = null;
                 _partA[i] = _partB[i] = -1;
             }
+            _art[LeverAt] = null;
+            Screens.Reset();
             for (int i = 0; i < _count; i++)
             {
                 HelmBandPiece p = _band[i];
                 HelmPieceDef art = p.Art;
+                if (p.Lever != null) ResolveLever(p.Lever, p.W - (art != null ? HelmBandGeometry.GearW : 0), p.W, art != null);
                 int room = p.Kind == HelmBandPieceKind.Drive ? HelmBandGeometry.GearW : p.W;
                 if (art != null && PartsFor(p.Kind, art, out int a, out int b)
                     && (p.Kind != HelmBandPieceKind.Switches || ResolveBank(art, a, p.W))
@@ -370,6 +392,90 @@ namespace HiddenHarbours.UI
                 else if (p.Kind == HelmBandPieceKind.Switches) _cropSwitches = true;
                 else if (p.Kind == HelmBandPieceKind.Fuel) _cropFuel = true;
             }
+        }
+
+        // A hull's own lever: its arms, the gear lamps on its box, and the heights a drag reads. The grips hang
+        // still near full ahead, so each step is held at least a pixel above the last: every order can be reached.
+        private void ResolveLever(HelmPieceDef lever, int room, int slotW, bool column)
+        {
+            int arms = 0;
+            for (int i = 0; lever.Parts != null && i < lever.Parts.Length; i++) if (IsLever(lever.Parts[i].Name)) arms++;
+            if (arms == 0 || !HelmPieceBlit.TryPrepare(lever, room)) return;
+            _leverParts = new int[arms];
+            arms = 0;
+            for (int i = 0; i < lever.Parts.Length; i++) if (IsLever(lever.Parts[i].Name)) _leverParts[arms++] = i;
+            HelmPiecePart arm = lever.Parts[_leverParts[0]];
+            if (arm.PivotEach == null || arm.PivotEach.Length != arm.Frames) return;
+            _leverY = new float[arm.Frames];
+            for (int f = 0; f < arm.Frames; f++)
+            {
+                float y = arm.AtFor(f).y + arm.PivotEach[f].y;
+                _leverY[f] = f == 0 ? y : Mathf.Min(y, _leverY[f - 1] - 1f);
+            }
+            _leverGear = lever.PartIndex(GearPart);
+            if (_leverGear < 0) _leverGear = lever.PartIndex(GearLampPart);
+            _leverX = (slotW - lever.Size.x - (column ? HelmBandGeometry.GearW : 0)) / 2;
+            _art[LeverAt] = lever;
+        }
+
+        /// <summary>The step of <paramref name="frames"/> a lever shows at a drive of -1..1 (the art's own drive).</summary>
+        public static int LeverStep(float drive, int frames) => HelmPieceBlit.NeedleFrame((drive + 1f) / 2f, frames);
+
+        /// <summary>The order the drive's own lever stands for with its grip at this height of the piece, px.</summary>
+        public float LeverOrderAt(float y)
+        {
+            int last = _leverY.Length - 1;
+            if (last < 1) return 0f;
+            if (y >= _leverY[0]) return -1f;
+            for (int f = 1; f <= last; f++)
+                if (y >= _leverY[f]) return (f - (y - _leverY[f]) / (_leverY[f - 1] - _leverY[f])) * 2f / last - 1f;
+            return 1f;
+        }
+
+        // Where the grip of an order stands on that same scale.
+        private float LeverHeightOf(float drive)
+        {
+            float at = Mathf.Clamp01((drive + 1f) / 2f) * (_leverY.Length - 1);
+            int f = Mathf.Min((int)at, _leverY.Length - 2);
+            return Mathf.Lerp(_leverY[f], _leverY[f + 1], at - f);
+        }
+
+        // Is the press on one of the lever's grips, as drawn now?
+        private bool IsOnOwnGrip(Vector2 dl, float drive, float reach)
+        {
+            HelmPieceDef lever = LeverShown;
+            for (int i = 0; i < _leverParts.Length; i++)
+            {
+                HelmPiecePart arm = lever.Parts[_leverParts[i]];
+                if (arm.PivotEach == null || arm.PivotEach.Length != arm.Frames) continue;
+                int f = LeverStep(drive, arm.Frames);
+                Vector2 grip = arm.AtFor(f) + arm.PivotEach[f];
+                grip.x += _leverX;
+                if ((dl - grip).sqrMagnitude <= reach * reach) return true;
+            }
+            return false;
+        }
+
+        // The order under the pointer, on whichever lever this strip draws.
+        private float OrderAt(Vector2 dl) => LeverShown != null
+            ? LeverOrderAt(dl.y - _leverGrab) : HelmOverlayLayout.LeverSigAt(HelmBandGeometry.DriveToLeverCell(dl));
+
+        private bool IsOnLever(Vector2 dl) => LeverShown != null
+            ? dl.x >= _leverX && dl.x < _leverX + LeverShown.Size.x && dl.y >= 0f && dl.y <= HelmBandGeometry.H
+            : HelmBandGeometry.IsInDriveWindow(dl);
+
+        /// <summary>Read the drawn screens this strip shows, on their slow step.</summary>
+        public void ReadScreens(IHelmInstruments seat, in HelmFit fit, float headingDeg, float time, in HelmOverlaySettings cfg)
+        {
+            bool any = false;
+            Vector2Int glass = default;
+            for (int i = 0; i < _count; i++)
+            {
+                if (_art[i] == null || !_band[i].IsPlate) continue;
+                any = true;
+                if (_band[i].Kind == HelmBandPieceKind.GpsPlate) glass = _art[i].Screen.size;
+            }
+            if (any) Screens.Read(seat, in fit, headingDeg, time, glass, in cfg);
         }
 
         // The switch bank the layout names, in the art's socket order: every name must be one the art
@@ -447,7 +553,14 @@ namespace HiddenHarbours.UI
                     return a >= 0;
                 case HelmBandPieceKind.Tach:
                     a = art.PartIndex(NeedlePart);
-                    return a >= 0;
+                    if (a >= 0) return true;
+                    a = art.PartIndex(PortNeedlePart);
+                    b = art.PartIndex(StbdNeedlePart);
+                    return a >= 0 && b >= 0;
+                case HelmBandPieceKind.SounderPlate:
+                case HelmBandPieceKind.RadarPlate:
+                case HelmBandPieceKind.GpsPlate:
+                    return HelmDashScreenPaint.Has(kind, art);
                 case HelmBandPieceKind.Fuel:
                     a = art.PartIndex(NeedlePart);
                     b = art.PartIndex(LampPart);
@@ -476,7 +589,7 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>Let go of the pixel copies this strip does not draw from (the last strip's).</summary>
-        public void KeepOnlyItsArt() => HelmPieceBlit.KeepOnly(_art, _count);
+        public void KeepOnlyItsArt() => HelmPieceBlit.KeepOnly(_art, _art.Length);
 
         /// <summary>Forget everything shown (hull swap, style change) so the next paint is full.</summary>
         public void Invalidate()
@@ -564,6 +677,7 @@ namespace HiddenHarbours.UI
             int fuelKey = HelmDashGeometry.FuelKey(fuel01);
             float rpm01 = running ? Mathf.Clamp01(0.11f + 0.89f * Mathf.Abs(drive)) : 0f;
             int driveKey = LeverRigGeometry.QuantizeKey(drive);
+            int leverKey = LeverShown != null ? LeverStep(drive, _leverY.Length) : driveKey;
             int wheelKey = WheelRigGeometry.QuantizeKey(_spin.Deg);
             int headingKey = DrawSurface.JsRound(CompassRigRender.Norm(headingDeg));
             HelmLeverFinish finish = helm.LeverFinish;
@@ -635,6 +749,7 @@ namespace HiddenHarbours.UI
                         _shownHeadingKey = headingKey;
                         _shownCompassNight = night;
                     }
+                    else if (p.Kind == HelmBandPieceKind.SounderPlate) _shownLit[i] = fit.Sounder != SounderKind.None && glance.AlarmLit;
                     else if (p.Kind == HelmBandPieceKind.WindDial) _shownWindDialFrame = DialFrameOf(key);
                     else if (p.Kind == HelmBandPieceKind.WindSpeed) _shownWindSpeedFrame = DialFrameOf(key);
                     else if (p.Kind == HelmBandPieceKind.SpeedLog) _shownSpeedLogFrame = DialFrameOf(key);
@@ -650,11 +765,11 @@ namespace HiddenHarbours.UI
                         _shownRim = rim;
                         break;
                     case HelmBandPieceKind.Drive:
-                        if (!all && driveKey == _shownLeverKey && finish == _shownFinish && gear == _shownGear
+                        if (!all && leverKey == _shownLeverKey && finish == _shownFinish && gear == _shownGear
                             && night == _shownDriveNight) break;
-                        PaintDrive(_surfaces[i], drive, finish, gear, night, art, _partA[i]);
+                        PaintDrive(_surfaces[i], drive, finish, gear, night, art, _partA[i], leverKey);
                         Upload(i);
-                        _shownLeverKey = driveKey;
+                        _shownLeverKey = leverKey;
                         _shownFinish = finish;
                         _shownGear = gear;
                         _shownDriveNight = night;
@@ -734,25 +849,52 @@ namespace HiddenHarbours.UI
         // The lever through its window, then the gear column: the imported gear lamps when the layout
         // names them (frame 0 ahead, 1 neutral, 2 astern, exactly one lit at a manned helm), else the letter.
         private void PaintDrive(DrawSurface piece, float drive, HelmLeverFinish finish, int gear, bool night,
-                                HelmPieceDef gearArt, int litPart)
+                                HelmPieceDef gearArt, int litPart, int step)
         {
-            LeverRigRender.Render(_leverCell, drive, finish);
+            HelmPieceState state = HelmPieceBlit.StateFor(night);
+            int lamp = gear > 0 ? 0 : (gear < 0 ? 2 : 1), x = HelmBandGeometry.GearX;
             piece.Clear();
-            for (int y = 0; y < piece.Height; y++)
-                System.Array.Copy(_leverCell.Pixels,
-                                  (HelmBandGeometry.DriveWindowY + y) * _leverCell.Width + HelmBandGeometry.DriveWindowX,
-                                  piece.Pixels, y * piece.Width, HelmBandGeometry.DriveWindowW);
+            if (LeverShown != null)
+            {
+                PaintLever(piece, LeverShown, step, lamp, state, night ? 1 : 0);
+                if (gearArt == null) return;
+                x = _leverX + LeverShown.Size.x;
+            }
+            else
+            {
+                LeverRigRender.Render(_leverCell, drive, finish);
+                int w = Mathf.Min(piece.Width, HelmBandGeometry.DriveWindowW);
+                for (int y = 0; y < piece.Height; y++)
+                    System.Array.Copy(_leverCell.Pixels,
+                                      (HelmBandGeometry.DriveWindowY + y) * _leverCell.Width + HelmBandGeometry.DriveWindowX,
+                                      piece.Pixels, y * piece.Width, w);
+            }
             if (gearArt != null)
             {
-                HelmPieceState state = HelmPieceBlit.StateFor(night);
-                int x = HelmBandGeometry.GearX;
                 HelmPieceBlit.Body(piece, x, gearArt, state);
-                HelmPieceBlit.Part(piece, x, gearArt, litPart, gear > 0 ? 0 : (gear < 0 ? 2 : 1), 0);
+                HelmPieceBlit.Part(piece, x, gearArt, litPart, lamp, 0);
                 HelmPieceBlit.Overlay(piece, x, gearArt, state);
                 return;
             }
             string letter = gear > 0 ? GearForward : (gear < 0 ? GearReverse : GearNeutral);
             HelmBandPlateRender.GearLetter(piece, HelmBandGeometry.GearX, HelmBandGeometry.GearW, letter, night);
+        }
+
+        // Her own lever: every arm at the one step (two levers move together), and the gear lamps on its box,
+        // one column for each x its record names.
+        private void PaintLever(DrawSurface piece, HelmPieceDef lever, int step, int lamp, HelmPieceState state, int row)
+        {
+            HelmPieceBlit.Body(piece, _leverX, lever, state);
+            for (int i = 0; i < _leverParts.Length; i++) HelmPieceBlit.Part(piece, _leverX, lever, _leverParts[i], step, row);
+            if (_leverGear >= 0)
+            {
+                HelmPiecePart gear = lever.Parts[_leverGear];
+                int columns = gear.Sockets != null ? gear.Sockets.Length : 0;
+                if (columns == 0) HelmPieceBlit.Part(piece, _leverX, lever, _leverGear, lamp, row);
+                for (int c = 0; c < columns; c++)
+                    HelmPieceBlit.PartAt(piece, _leverX + gear.Sockets[c].x, gear.AtFor(lamp).y, lever, _leverGear, lamp, row);
+            }
+            HelmPieceBlit.Overlay(piece, _leverX, lever, state);
         }
 
         // An art piece's change key: the frames it would draw and the panel lights, packed into one int.
@@ -777,6 +919,13 @@ namespace HiddenHarbours.UI
                 case HelmBandPieceKind.Switches:
                     // Only the anchor is live: its rocker thrown, or the blank cap on a hull with no hook.
                     return ((anchorFitted ? 2 : 0) + (anchorDown ? 1 : 0)) * 2 + n;
+                case HelmBandPieceKind.SounderPlate:
+                    if (fit.Sounder == SounderKind.None) return -2 + n;
+                    return (Screens.SounderStamp * 2 + (glance.AlarmLit ? 1 : 0)) * 2 + n;
+                case HelmBandPieceKind.RadarPlate:
+                    return fit.Radar ? Screens.RadarStamp * 2 + n : -2 + n;
+                case HelmBandPieceKind.GpsPlate:
+                    return fit.Gps ? Screens.ChartStamp * 2 + n : -2 + n;
                 case HelmBandPieceKind.WindDial:
                     // The art's own drive: frame round((awa + 180) / step), frame 0 with the wind dead astern.
                     return DialKey(glance.HasWind
@@ -809,7 +958,7 @@ namespace HiddenHarbours.UI
         private void PaintArt(int i, HelmBandPieceKind kind, HelmPieceDef art, in HelmFit fit, int key, bool night)
         {
             DrawSurface s = _surfaces[i];
-            if (kind == HelmBandPieceKind.Compass && fit.Compass == CompassMount.None)
+            if (key < 0)                            // nothing fitted: her blank plate shows, or the blank housing
             {
                 PaintEmpty(s, night);
                 return;
@@ -829,6 +978,19 @@ namespace HiddenHarbours.UI
                 case HelmBandPieceKind.Wheel:
                     HelmPieceBlit.Part(s, x, art, _partA[i], frames % art.Parts[_partA[i]].Frames, row);
                     HelmPieceBlit.Part(s, x, art, _partB[i], frames, row);
+                    break;
+                case HelmBandPieceKind.Tach:
+                    HelmPieceBlit.Part(s, x, art, _partA[i], frames, row);
+                    if (_partB[i] >= 0) HelmPieceBlit.Part(s, x, art, _partB[i], frames, row);
+                    break;
+                case HelmBandPieceKind.SounderPlate:
+                    HelmDashScreenPaint.Sounder(s, x, art, Screens, (frames & 1) == 1, row);
+                    break;
+                case HelmBandPieceKind.RadarPlate:
+                    HelmDashScreenPaint.Radar(s, x, art, Screens, row);
+                    break;
+                case HelmBandPieceKind.GpsPlate:
+                    HelmDashScreenPaint.Plotter(s, x, art, Screens, row);
                     break;
                 case HelmBandPieceKind.Cap:
                     break;                              // a housing only
@@ -986,8 +1148,11 @@ namespace HiddenHarbours.UI
 
         private static void CopyRegion(DrawSurface src, int sx, int sy, DrawSurface dst)
         {
-            for (int y = 0; y < dst.Height; y++)
-                System.Array.Copy(src.Pixels, (sy + y) * src.Width + sx, dst.Pixels, y * dst.Width, dst.Width);
+            // A cut that runs past the drawing (a place narrower or wider than the shared strip's) is left short.
+            int skip = Mathf.Max(0, -sx), w = Mathf.Min(dst.Width, src.Width - sx) - skip;
+            for (int y = 0; w > 0 && y < dst.Height; y++)
+                if (sy + y >= 0 && sy + y < src.Height)
+                    System.Array.Copy(src.Pixels, (sy + y) * src.Width + sx + skip, dst.Pixels, y * dst.Width + skip, w);
         }
 
         private void Upload(int i)
@@ -1054,11 +1219,14 @@ namespace HiddenHarbours.UI
 
             int di = _band.IndexOf(HelmBandPieceKind.Drive);
             if (di >= 0 && HelmBandLayout.ToPieceLocal(screen, _rects[di], _k, out Vector2 dl)
-                && HelmBandGeometry.IsInDriveWindow(dl))
+                && IsOnLever(dl))
             {
-                Vector2 cell = HelmBandGeometry.DriveToLeverCell(dl);
-                float sig = HelmOverlayLayout.LeverSigAt(cell);
-                if (HelmOverlayLayout.IsOnGrip(cell, helm.Drive, cfg.GrabRadiusPx))
+                bool grip = LeverShown != null ? IsOnOwnGrip(dl, helm.Drive, cfg.GrabRadiusPx)
+                    : HelmOverlayLayout.IsOnGrip(HelmBandGeometry.DriveToLeverCell(dl), helm.Drive, cfg.GrabRadiusPx);
+                // Taking hold of her own lever changes nothing: the order moves as the hand does from there.
+                _leverGrab = grip && LeverShown != null ? dl.y - LeverHeightOf(helm.Drive) : 0f;
+                float sig = OrderAt(dl);
+                if (grip)
                 {
                     _leverDragging = true;       // continuous drag, live while held
                     helm.DragDrive(sig);
@@ -1110,7 +1278,7 @@ namespace HiddenHarbours.UI
                 if (held && di >= 0)
                 {
                     HelmBandLayout.ToPieceLocal(screen, _rects[di], _k, out Vector2 dl);
-                    helm.DragDrive(HelmOverlayLayout.LeverSigAt(HelmBandGeometry.DriveToLeverCell(dl)));
+                    helm.DragDrive(OrderAt(dl));
                 }
                 else
                 {

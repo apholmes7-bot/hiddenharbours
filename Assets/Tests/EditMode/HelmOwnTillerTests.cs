@@ -86,7 +86,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var seen = new HashSet<string>();
             HelmDashDef[] all = Resources.LoadAll<HelmDashDef>(HelmDashLibrary.ResourcesFolder);
-            Assert.AreEqual(Boats.Length, all.Sum(d => d.HullIds.Length));
+            Assert.AreEqual(Boats.Length + HelmOwnDashTests.OwnStrips, all.Sum(d => d.HullIds.Length));
             foreach (HelmDashDef dash in all)
                 foreach (string hull in dash.HullIds)
                 {

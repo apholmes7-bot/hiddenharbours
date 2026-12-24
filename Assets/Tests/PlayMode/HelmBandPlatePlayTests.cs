@@ -94,6 +94,16 @@ namespace HiddenHarbours.Tests.PlayMode
             public float ElevationAt(Vector2 worldPos) => Elevation;
         }
 
+        /// <summary>A winding shore a cable to the north-east of her, and a shoal off it.</summary>
+        private sealed class ShoreTerrain : ITidalTerrain
+        {
+            public float ElevationAt(Vector2 at)
+            {
+                float off = (at.x - Station.x) * 0.6f + (at.y - Station.y) - 45f + 25f * Mathf.Sin(at.x * 0.03f) + 12f * Mathf.Sin(at.y * 0.09f);
+                return Mathf.Clamp(off * 0.12f, -14f, 3f);
+            }
+        }
+
         private sealed class FlatEnv : IEnvironmentService
         {
             public float Level = 0f;   // mean water
@@ -315,6 +325,7 @@ namespace HiddenHarbours.Tests.PlayMode
                      })
             {
                 BoatHullDef hull = LoadHull(file);
+                HelmDashLibrary.Lend(hull.Id, null);      // the shared strip: these boats have their own now
                 yield return Board(hull, FullKit(hull));
                 HelmBandLayoutDef shipped = hull.Helm.BandLayout;
                 Assert.IsNotNull(shipped, tag + ": the helm names its band");
@@ -350,6 +361,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 finally
                 {
                     hull.Helm.BandLayout = shipped;
+                    HelmDashLibrary.ResetIndex();
                     _relay.DragDrive(0f);
                     _relay.EndDrag();
                     Object.Destroy(bare);
@@ -659,6 +671,48 @@ namespace HiddenHarbours.Tests.PlayMode
             finally
             {
                 HelmDashLibrary.ResetIndex();
+            }
+        }
+
+        /// <summary>
+        /// P11: every strip the game ships, one hull for each, under way at 1080p: nothing bought by day, then
+        /// everything her helm can carry by day and by night.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P11_EveryBoatsOwnStrip_BareAndBought_ByDayAndByNight()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            GameServices.TidalTerrain = new ShoreTerrain();
+            yield return Stage();
+            yield return SetScreen(P1080);
+            foreach ((string file, string tag) in new[]
+                     {
+                         ("MusselBoat", "mussel"), ("CapeIslander", "cape"), ("LobsterBoat", "lobster"),
+                         ("LobsterInshoreOpenFundy", "inshore_fundy"), ("LobsterInshoreHardtopNorthumberland", "inshore_northumberland"),
+                         ("LobsterStandardOpenNewfoundland", "standard_newfoundland"), ("LobsterOffshoreHardtopFundy", "offshore_fundy"),
+                         ("ConsoleSkiff", "console"), ("SportSkiff", "sport"), ("SportSkiffTwin", "sport_twin"),
+                         ("SportSkiffMk2", "sport_mk2"), ("ZodiacHurricane", "hurricane"), ("ZodiacFrc", "frc"),
+                     })
+            {
+                BoatHullDef hull = LoadHull(file);
+                if (HelmDashLibrary.NameFor(hull.Id) == null) continue;    // not loaded here: the helm loads and frees it
+                yield return Board(hull);
+                Steam(40f, 3f);
+                _relay.DragDrive(0.6f);
+                _relay.EndDrag();
+                yield return Settle(SettleSeconds);
+                Assert.IsNotNull(_host.OwnStrip.Strip, tag + ": her own strip is drawn");
+                yield return Shoot("P11", tag + "_bare_day", BandRect(), tag + ": nothing bought, by day");
+                foreach (string id in FullKit(hull)) InstrumentLocker.Add(_save.Current, hull.Id, id);
+                yield return Settle(SettleSeconds);
+                yield return Shoot("P11", tag + "_full_day", BandRect(), tag + ": everything her helm can carry, by day");
+                SetNight(true);
+                yield return null;
+                yield return null;
+                yield return Shoot("P11", tag + "_full_night", BandRect(), tag + ": everything her helm can carry, by night");
+                SetNight(false);
+                _relay.DragDrive(0f);
+                _relay.EndDrag();
             }
         }
 

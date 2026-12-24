@@ -139,18 +139,28 @@ namespace HiddenHarbours.UI
         /// </summary>
         public static void Copy(DrawSurface dst, int dx, int dy, Texture2D sheet, int sx, int sy, int w, int h)
         {
+            if (dst != null) CopyWithin(dst, new RectInt(0, 0, dst.Width, dst.Height), dx, dy, sheet, sx, sy, w, h);
+        }
+
+        /// <summary><see cref="Copy"/>, kept inside <paramref name="glass"/> (surface px): what a drawn screen
+        /// shows never runs over its own rim.</summary>
+        public static void CopyWithin(DrawSurface dst, RectInt glass, int dx, int dy, Texture2D sheet, int sx, int sy,
+                                      int w, int h)
+        {
             if (dst == null || sheet == null || s_pixels == null
                 || !s_pixels.TryGetValue(sheet, out Color32[] src)) return;
             int sw = sheet.width, sh = sheet.height;
+            int left = Mathf.Max(0, glass.xMin), right = Mathf.Min(dst.Width, glass.xMax);
+            int top = Mathf.Max(0, glass.yMin), bottom = Mathf.Min(dst.Height, glass.yMax);
             for (int y = 0; y < h; y++)
             {
                 int ty = dy + y, fy = sy + y;
-                if (ty < 0 || ty >= dst.Height || fy < 0 || fy >= sh) continue;
+                if (ty < top || ty >= bottom || fy < 0 || fy >= sh) continue;
                 int dRow = ty * dst.Width, sRow = fy * sw;
                 for (int x = 0; x < w; x++)
                 {
                     int tx = dx + x, fx = sx + x;
-                    if (tx < 0 || tx >= dst.Width || fx < 0 || fx >= sw) continue;
+                    if (tx < left || tx >= right || fx < 0 || fx >= sw) continue;
                     Color32 c = src[sRow + fx];
                     if (c.a != 0) dst.Pixels[dRow + tx] = c;
                 }

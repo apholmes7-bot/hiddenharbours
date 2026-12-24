@@ -225,10 +225,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             yield return null;
             var hers = new HashSet<Texture2D>();
-            for (int i = 0; i < _host.BandController.PieceCount; i++)
+            for (int i = -1; i < _host.BandController.PieceCount; i++)
             {
-                if (!_host.BandController.ArtShown(i)) continue;
-                HelmPieceDef piece = _host.BandController.Piece(i).Art;
+                HelmPieceDef piece = i < 0 ? _host.BandController.LeverShown
+                    : _host.BandController.ArtShown(i) ? _host.BandController.Piece(i).Art : null;
+                if (piece == null) continue;
                 hers.Add(piece.Body);
                 hers.Add(piece.Overlay);
                 foreach (HelmPiecePart part in piece.Parts) hers.Add(part.Sheet);

@@ -16,6 +16,11 @@ MonoBehaviour:
   Size: {x: 179, y: 216}
   Body: {fileID: 0}
   Overlay: {fileID: 0}
+  Screen:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
   Parts:
   - Name: arm
     Sheet: {fileID: 2800000, guid: 8f65620bfde542ef8708fdb0145843c3, type: 3}
@@ -38,6 +43,7 @@ MonoBehaviour:
     - {x: 29, y: 150}
     FrameNames: []
     Sockets: []
+    Tones: []
   - Name: throttle_seg
     Sheet: {fileID: 2800000, guid: ddcab7823b2b4f5088faeebbb8814e7d, type: 3}
     At: {x: 0, y: 0}
@@ -122,6 +128,7 @@ MonoBehaviour:
     PivotEach: []
     FrameNames: []
     Sockets: []
+    Tones: []
   - Name: run_lamps
     Sheet: {fileID: 2800000, guid: 411e341286aa46d18ab22a423ac35ac3, type: 3}
     At: {x: 0, y: 0}
@@ -143,3 +150,4 @@ MonoBehaviour:
     PivotEach: []
     FrameNames: []
     Sockets: []
+    Tones: []

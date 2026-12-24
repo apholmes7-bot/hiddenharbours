@@ -100,7 +100,8 @@ namespace HiddenHarbours.UI
             for (int i = 0; i < from.Length; i++)
             {
                 HelmDashSlot s = from[i];
-                slots[i] = new HelmBandSlot(s.Kind, s.Width, s.Kind == HelmBandPieceKind.Drive ? s.Gear : s.Piece);
+                bool drive = s.Kind == HelmBandPieceKind.Drive;
+                slots[i] = new HelmBandSlot(s.Kind, s.Width, drive ? s.Gear : s.Piece) { Lever = drive ? s.Piece : null };
                 if (s.Kind == HelmBandPieceKind.Switches && s.Switches != null) layout.SwitchBank = s.Switches;
             }
             return slots;

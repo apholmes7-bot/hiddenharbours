@@ -86,18 +86,18 @@ namespace HiddenHarbours.Core
                  "drive slot this is the gear lamps' column, right of the lever window.")]
         public HelmPieceDef Art;
 
-        public HelmBandSlot(HelmBandPieceKind kind, int width)
-        {
-            Kind = kind;
-            Width = width;
-            Art = null;
-        }
+        /// <summary>The drive place's own lever (null = the lever the rig draws). A hull's own strip sets it
+        /// in memory; the shared layouts have none.</summary>
+        [NonSerialized] public HelmPieceDef Lever;
+
+        public HelmBandSlot(HelmBandPieceKind kind, int width) : this(kind, width, null) { }
 
         public HelmBandSlot(HelmBandPieceKind kind, int width, HelmPieceDef art)
         {
             Kind = kind;
             Width = width;
             Art = art;
+            Lever = null;
         }
     }
 

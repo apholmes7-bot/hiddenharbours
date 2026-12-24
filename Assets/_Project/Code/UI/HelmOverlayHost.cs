@@ -362,13 +362,14 @@ namespace HiddenHarbours.UI
                 int sw = HudScreen.Width, sh = HudScreen.Height;
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
                 if (!ReferenceEquals(_bandCtl.Band, _appliedBand)) _bandCtl.KeepOnlyItsArt();
-                HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
+                HelmBandGlance glance = own || HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
                 glance = WithFuel(in glance, seat);
                 // One kinematics sample feeds the compass and the speed log.
                 float heading = SampleHeadingDegrees(out BoatKinematics motion);
                 // The wind and the speed are read only for a band that carries a piece to show them.
                 if (_bandCtl.ReadsWind) glance = WithWind(in glance, seat);
                 if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
+                if (own) _bandCtl.ReadScreens(seat, in fit, heading, Time.time, in cfg);
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
                 ApplyBand(sw, sh, own);
                 if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown);

@@ -29,7 +29,7 @@ namespace HiddenHarbours.Tools.Editor
         const string Ledger = "Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/";
         public const string BoatFolder = "Assets/_Project/Data/Boats";
         const string PiecePrefix = "helm_piece.", GearPiece = "helm_piece.gear", TankPiece = "helm_piece.portable_tank";
-        const string TankKind = "new:PortableTank", TillerCard = "stern", Strip = "band";
+        const string TankKind = "new:PortableTank", TillerCard = "stern";
         const int DrawnStates = 4;      // day, night, off, broken: the wet rows are not read
 
         static readonly string[] CardParts = { HelmDashDef.ArmPart, HelmDashDef.ThrottlePart, HelmDashDef.RunLampsPart };
@@ -49,30 +49,35 @@ namespace HiddenHarbours.Tools.Editor
             var inGame = Load<BoatHullDef>(BoatFolder).ToDictionary(h => h.Id);
 
             // One hull, one dash: a record of her own beats one she shares with others.
-            var wears = new SortedDictionary<string, JObject>(StringComparer.Ordinal);
+            // Sisters whose panels differ have a dash each, so a boat loads her own version's pictures alone.
+            var wears = new SortedDictionary<string, (string id, JObject record, JToken version)>(StringComparer.Ordinal);
             foreach (string file in Directory.GetFiles(Source + "data/dashes", "*.json").OrderBy(p => p, StringComparer.Ordinal))
             {
                 JObject r = JObject.Parse(File.ReadAllText(file));
-                if (!Makes(r)) continue;
-                foreach (string hull in Strings(r["hulls"]))
-                    if (inGame.ContainsKey(hull) && (!wears.TryGetValue(hull, out JObject other) || r["hulls"].Count() < other["hulls"].Count()))
-                        wears[hull] = r;
+                if (!Makes(r, file)) continue;
+                foreach (JToken v in r["variants"] is JArray listed ? listed : new JArray(r))
+                {
+                    string id = (string)r["id"] + (r["variants"] is JArray ? "_" + (string)v["id"] : "");
+                    foreach (string hull in Strings(v["hulls"]))
+                        if (inGame.ContainsKey(hull) && (!wears.TryGetValue(hull, out var other) || r["hulls"].Count() < other.record["hulls"].Count()))
+                            wears[hull] = (id, r, v);
+                }
             }
 
             var index = new List<string>();
-            foreach (var group in wears.GroupBy(w => w.Value))
+            foreach (var group in wears.GroupBy(w => w.Value.id))
             {
-                JObject r = group.Key;
-                string id = (string)r["id"], name = AssetName("HelmDash", id);
+                JObject r = group.First().Value.record;
+                string id = group.Key, name = AssetName("HelmDash", id);
                 string path = DashFolder + "/" + name + ".asset";
                 var dash = AssetDatabase.LoadAssetAtPath<HelmDashDef>(path);
                 bool made = dash == null;
                 if (made) dash = ScriptableObject.CreateInstance<HelmDashDef>();
                 dash.Id = id;
                 dash.HullIds = group.Select(w => w.Key).ToArray();
-                string art = ArtFolder + name.Substring("HelmDash".Length) + "/";
+                string art = ArtFolder + AssetName("", (string)r["id"]) + "/";
                 if ((string)r["kind"] == TillerCard) FillCard(dash, r, art, shared);
-                else FillStrip(dash, r, art, inGame);
+                else FillStrip(dash, r, group.First().Value.version, art, inGame);
                 if (made) AssetDatabase.CreateAsset(dash, path);
                 EditorUtility.SetDirty(dash);
                 WriteIdentity(dash, id);
@@ -83,11 +88,14 @@ namespace HiddenHarbours.Tools.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.ImportAsset(DashFolder + "/index.txt");
             HelmDashLibrary.ResetIndex();
-            Debug.Log("[helm dashes] " + index.Count + " hulls, " + wears.Values.Distinct().Count() + " dashes");
+            Debug.Log("[helm dashes] " + index.Count + " hulls, " + wears.Values.Select(w => w.id).Distinct().Count() + " dashes");
         }
 
-        // The records made into dashes: every tiller boat's.
-        static bool Makes(JObject r) => (string)r["kind"] == TillerCard;
+        // The strips made into dashes; the other records wait for their boats' turn.
+        static readonly string[] Strips = { "mussel_boat", "cape", "lobster" };
+
+        static bool Makes(JObject r, string file)
+            => (string)r["kind"] == TillerCard || Strips.Contains(Path.GetFileNameWithoutExtension(file));
 
         // ---- the tiller card ------------------------------------------------------------------------------
 
@@ -123,7 +131,7 @@ namespace HiddenHarbours.Tools.Editor
 
         // ---- the strip ------------------------------------------------------------------------------------
 
-        static void FillStrip(HelmDashDef dash, JObject r, string art, IReadOnlyDictionary<string, BoatHullDef> inGame)
+        static void FillStrip(HelmDashDef dash, JObject r, JToken v, string art, IReadOnlyDictionary<string, BoatHullDef> inGame)
         {
             bool open = (bool)r["open"];
             dash.Wheel = OwnPiece((string)r["wheel"]);
@@ -138,28 +146,21 @@ namespace HiddenHarbours.Tools.Editor
                     Width = int.Parse(w), BlankX = (int)plates["cells"]["blank_" + w][0], SeatX = (int)plates["cells"]["seat_" + w][0],
                 }).ToArray();
 
-            JToken[] versions = r["variants"] is JArray listed ? listed.ToArray() : new JToken[] { r };
-            var strips = new List<HelmDashStrip>();
-            foreach (JToken v in versions)
+            JToken panel = v["panel"] ?? r["panel"], list = (v["lists"] ?? r["lists"])["now"];
+            var left = list["left"].Select(s => Slot(s, dash)).ToList();
+            var right = list["right"].Select(s => Slot(s, dash)).ToList();
+            AddMissing(dash, left, right, dash.HullIds.Select(h => inGame[h]).ToArray(), open);
+            dash.Strips = new[]
             {
-                string[] hulls = Strings(v["hulls"]).Where(h => dash.HullIds.Contains(h)).ToArray();
-                if (hulls.Length == 0) continue;
-                JToken panel = v["panel"] ?? r["panel"], list = (v["lists"] ?? r["lists"])["now"];
-                var strip = new HelmDashStrip
+                new HelmDashStrip
                 {
-                    HullIds = hulls,
+                    HullIds = dash.HullIds,
                     Panel = Picture(panel, art, default),
                     Trim = Picture(panel["trim"], art, default),
-                    Sill = Picture(v["sill"], art, default),
-                };
-                var left = list["left"].Select(s => Slot(s, dash)).ToList();
-                var right = list["right"].Select(s => Slot(s, dash)).ToList();
-                AddMissing(dash, left, right, hulls.Select(h => inGame[h]).ToArray(), open);
-                strip.LeftOfWheel = left.ToArray();
-                strip.RightOfWheel = right.ToArray();
-                strips.Add(strip);
-            }
-            dash.Strips = strips.ToArray();
+                    Sill = Picture(v["sill"] ?? r["sill"], art, default),
+                    LeftOfWheel = left.ToArray(), RightOfWheel = right.ToArray(),
+                },
+            };
             foreach (string hull in dash.HullIds)
             {
                 HelmDashStrip strip = dash.StripFor(hull);
@@ -249,6 +250,8 @@ namespace HiddenHarbours.Tools.Editor
                 piece.Size = Point(r["size"]);
                 piece.Body = Sheet((string)r["body"]["sheet"], art, true);
                 piece.Overlay = Sheet((string)r["overlay"]["sheet"], art, true);
+                JToken glass = (string)r["class"] == "housing" ? r["hits"]?["card"] : null;
+                piece.Screen = glass == null ? default : new RectInt((int)glass["x"], (int)glass["y"], (int)glass["w"], (int)glass["h"]);
                 piece.Parts = r["parts"].Where(p => !NotDrawn.Contains((string)p["name"])).Select(p => Part(p, r, art)).ToArray();
             });
         }
@@ -261,7 +264,7 @@ namespace HiddenHarbours.Tools.Editor
                 Name = name, Sheet = Sheet((string)p["sheet"], art, true), At = Point(p["at"]), Cell = Point(p["cell"]),
                 Frames = (int)p["frames"], Columns = (int)p["columns"], LinesPerState = (int)p["lines_per_state"],
                 StateRows = p["rows"].Count(),
-                AtEach = Array.Empty<Vector2Int>(), PivotEach = Array.Empty<Vector2Int>(),
+                Tones = Array.Empty<Color32>(), AtEach = Array.Empty<Vector2Int>(), PivotEach = Array.Empty<Vector2Int>(),
                 FrameNames = Array.Empty<string>(), Sockets = Array.Empty<Vector2Int>(),
             };
             if (p["at_each"] != null) part.AtEach = p["at_each"].Select(Point).ToArray();
@@ -277,6 +280,13 @@ namespace HiddenHarbours.Tools.Editor
                 part.FrameNames = new string[part.Frames];
                 foreach (JProperty frame in index.Properties()) part.FrameNames[(int)frame.Value] = frame.Name;
             }
+            if (name == "echo") part.Tones = Tones(p["land_tones"], p["land_tones_night"]);
+            // The chart itself is never drawn from its stand-in; its four tones ride with the boat's mark.
+            if (name == "own_boat")
+            {
+                JToken chart = piece["parts"].Single(c => (string)c["name"] == "sample_chart");
+                part.Tones = Tones(((JObject)chart["tones"]).PropertyValues(), ((JObject)chart["tones_night"]).PropertyValues());
+            }
             // A rocker lies one px inside its socket's rim (the record's drive).
             if (p["sockets"] != null) part.Sockets = p["sockets"].Select(s => Point(s) + Vector2Int.one).ToArray();
             // A lever's frames each carry where its grip is: the record's list, else read off the picture.
@@ -284,6 +294,10 @@ namespace HiddenHarbours.Tools.Editor
                 part.PivotEach = piece["grip_at_frame"] != null ? piece["grip_at_frame"].Select(Point).ToArray() : Grips(part);
             return part;
         }
+
+        static Color32[] Tones(IEnumerable<JToken> day, IEnumerable<JToken> night)
+            => day.Concat(night).Select(t => ColorUtility.TryParseHtmlString((string)t, out Color c)
+                ? (Color32)c : throw new InvalidDataException("not a colour: " + t)).ToArray();
 
         // The grip is the lever's widest run of rows, at its top: its middle, at each frame.
         static Vector2Int[] Grips(HelmPiecePart part)
