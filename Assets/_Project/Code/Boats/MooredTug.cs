@@ -91,8 +91,8 @@ namespace HiddenHarbours.Boats
         private bool Lies(Vector2 wind, out Vector2 way)
         {
             way = Vector2.zero;
-            if (_neighbour == null) _neighbour = GetComponent<MooredBoat>();
-            if (_neighbour != null && _neighbour.isActiveAndEnabled)
+            // TryGetComponent: asking plainly for a part she has not got makes garbage at every step.
+            if ((_neighbour != null || TryGetComponent(out _neighbour)) && _neighbour.isActiveAndEnabled)
             {
                 if (_neighbour.Way != VesselWay.Moored) return false;
                 Vector2 keel = transform.up;
@@ -100,8 +100,8 @@ namespace HiddenHarbours.Boats
                 return true;
             }
 
-            if (_mooring == null) _mooring = GetComponent<BoatMooring>();
-            if (_boat == null) _boat = GetComponent<BoatController>();
+            if (_mooring == null) TryGetComponent(out _mooring);
+            if (_boat == null) TryGetComponent(out _boat);
             if (_mooring == null || _playerAboard || (_boat != null && _boat.enabled)) return false;
             if (!_mooring.HasLineOut || _mooring.IsHeld)
             {
@@ -137,8 +137,7 @@ namespace HiddenHarbours.Boats
             _written = p + _offset;
             _visual.position = _written;
             YawDegrees = yaw;
-            if (_mesh == null) _mesh = GetComponentInChildren<MeshHullDriver>();
-            if (_mesh != null) _mesh.DrawnYawDegrees = yaw;
+            if (_mesh != null || TryGetComponent(out _mesh)) _mesh.DrawnYawDegrees = yaw;
         }
 
         private void Clear()
