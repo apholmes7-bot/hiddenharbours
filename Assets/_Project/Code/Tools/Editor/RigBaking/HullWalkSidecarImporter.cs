@@ -90,10 +90,18 @@ namespace HiddenHarbours.Tools.RigBaking
                 target = UnityEngine.Object.Instantiate(source);
                 AssetDatabase.CreateAsset(target, path);
             }
-            else EditorUtility.CopySerialized(source, target);
+            else
+            {
+                string kept = string.IsNullOrEmpty(target.name) ? Path.GetFileNameWithoutExtension(path) : target.name;
+                EditorUtility.CopySerialized(source, target);
+                target.name = kept;   // CopySerialized takes the nameless source's name too
+            }
             EditorUtility.SetDirty(target);
             return target;
         }
+
+        static bool IsWashboardPiece(string id) =>
+            id.StartsWith("washboard_port_", StringComparison.Ordinal) || id.StartsWith("washboard_starboard_", StringComparison.Ordinal);
 
         public static HullWalkImportResult Populate(HullWalkRead walk, RigMeshData rig, string hullStem,
                                     BoatDeckDef deck, BoatInteriorDef interior)
@@ -116,7 +124,9 @@ namespace HiddenHarbours.Tools.RigBaking
             deck.HelmStationSource = deck.HasHelmStation ? "anchors.helm" : "";
             var deckAreas = new List<DeckArea>();
             foreach (HullWalkArea area in walk.Areas)
-                if (!area.IsClimb && cuts[area.Cut].Level == 0) deckAreas.AddRange(DeckAreas(area));
+                // The washboards come from their own block below; the pieces that carry them up the sheer are for the
+                // rig's walk check and would let her step off the deck onto the rail without climbing.
+                if (!area.IsClimb && cuts[area.Cut].Level == 0 && !IsWashboardPiece(area.Id)) deckAreas.AddRange(DeckAreas(area));
             foreach (object raw in walk.Fields.ContainsKey("washboards")
                 ? HullLayoutJson.Array(walk.Fields, "washboards") : new List<object>())
             {
@@ -204,6 +214,20 @@ namespace HiddenHarbours.Tools.RigBaking
                 var i = HullLayoutJson.Object(raw, "interact");
                 var anchor = new BoatInteriorAnchor { Id = HullLayoutJson.Text(i, "id"), Action = HullLayoutJson.Text(i, "action"),
                     ReachPoint = HullLayoutJson.Point(i["reach"], "interact.reach") };
+                // A food store names the kitchen store it opens; a seat names the piece she sits on.
+                if (i.TryGetValue("kitchen_storage", out _)) anchor.KitchenStorageId = HullLayoutJson.Text(i, "kitchen_storage");
+                if (i.TryGetValue("furniture", out object piece))
+                {
+                    var floor = interior.Level(levelForArea[HullLayoutJson.Text(i, "area")]);
+                    anchor.FurnitureLevel = floor.Id;
+                    anchor.FurnitureObstruction = anchor.Id + "_furniture";
+                    anchor.FurniturePoint = HullLayoutJson.Point(i["at"], "interact.at");
+                    floor.Obstructions = floor.Obstructions.Append(new BoatInteriorObstruction
+                    {
+                        Id = anchor.FurnitureObstruction, Footprint = HullLayoutJson.Polygon(piece, "interact.furniture", false),
+                        Treatment = "step_over", HeightAboveSoleMeters = anchor.FurniturePoint.z - floor.SoleZMeters
+                    }).ToArray();
+                }
                 // Only a walk that supplies a mattress for this interaction opts into a sleeping pose.
                 if (i.TryGetValue("mattress", out object enabled) && enabled is true)
                 {

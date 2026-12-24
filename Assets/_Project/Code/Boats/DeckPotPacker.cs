@@ -66,7 +66,8 @@ namespace HiddenHarbours.Boats
                 var holes = new List<Vector2[]>();
                 if (area.Holes != null) foreach (DeckAreaHole h in area.Holes) if (h?.Outline != null && h.Outline.Length >= 3) holes.Add(h.Outline);
                 int index = a;
-                all.AddRange(PackArea(area.Outline, holes, p => deck.HeightAt(index, p), reserves, pot.FootprintMeters,
+                bool measured = stowage.SoleOutlineMeters != null && stowage.SoleOutlineMeters.Length >= 3;
+                all.AddRange(PackArea(measured ? stowage.SoleOutlineMeters : area.Outline, measured ? null : holes, p => deck.HeightAt(index, p), reserves, pot.FootprintMeters,
                                       stowage.ClearanceMeters, stowage.Orientation, pot.MaxTiersOn(DeckStackSurface.Deck),
                                       stowage.EdgeInsetMeters));
             }
