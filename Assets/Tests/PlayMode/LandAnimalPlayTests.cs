@@ -42,8 +42,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public void RealPoolIsVisualOnlyAndHasTwoSouthFacingHoles()
         {
             Tick(600);
-            Assert.AreEqual(2, _host.PoolSize);
-            Assert.AreEqual(2, _host.Count);
+            Assert.AreEqual(8, _host.PoolSize);
+            Assert.AreEqual(8, _host.Count);
             Assert.AreEqual("wildlife.red_fox", _seen[0].SubjectId);
             Assert.AreEqual(new Vector2(53, 50.5f), _seen[0].WorldPosition);
             Assert.AreNotEqual(_seen[0].Key, _seen[1].Key);
@@ -74,6 +74,28 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(WildlifePose.Sliding, _seen[0].Pose);
             Tick(600.3);
             Assert.Greater(Vector2.Distance(fox, _seen[0].WorldPosition), .5f);
+        }
+
+        [Test]
+        public void SixWoodHaresChangeSheetsAndTravelOnlyByCreepingAndHopping()
+        {
+            foreach (int season in new[] { 1, 3 })
+            {
+                Tick(600, season);
+                Assert.AreEqual(8, _host.Count);
+                for (int i = 2; i < 8; i++)
+                {
+                    Assert.AreEqual("wildlife.snowshoe_hare", _seen[i].SubjectId);
+                    var cell = _host.transform.GetChild(i + 2).GetComponent<SpriteRenderer>().sprite;
+                    Assert.AreEqual(season == 3, cell.name.Contains("_winter_"));
+                }
+            }
+            foreach (var place in Resources.Load<LandAnimalLibrary>("LandAnimals").Places)
+            {
+                if (!place.Species.Habits.winterCoat) continue;
+                Assert.AreEqual("creep", place.Species.Habits.travel.near);
+                Assert.AreEqual("hop", place.Species.Habits.travel.far);
+            }
         }
 
         [Test]

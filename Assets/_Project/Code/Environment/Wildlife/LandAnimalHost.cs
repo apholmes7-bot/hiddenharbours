@@ -65,7 +65,6 @@ namespace HiddenHarbours.Environment
             int capacity = 0, dens = 0;
             foreach (var place in _library.Places)
             {
-                if (place.Mouths.Length == 0) continue;
                 capacity += place.Range.slots.Length;
                 dens += place.Mouths.Length;
             }
@@ -75,7 +74,6 @@ namespace HiddenHarbours.Environment
             int i = 0, hole = 0;
             foreach (var place in _library.Places)
             {
-                if (place.Mouths.Length == 0) continue;
                 var routes = new LandRoutes(place.Range);
                 foreach (string slot in place.Range.slots)
                 {
@@ -354,7 +352,7 @@ namespace HiddenHarbours.Environment
             if (sr.enabled != pose.Present) sr.enabled = pose.Present;
             if (!pose.Present) return;
             int index = pose.Heading * a.Species.Habits.columns + pose.Motion.firstColumn + pose.Frame;
-            var cells = a.Species.Cells;
+            var cells = pose.Coat == "winter" ? a.Species.WinterCells : a.Species.Cells;
             if (sr.sprite != cells[index]) sr.sprite = cells[index];
             Vector2 at = World(pose.At);
             Put(sr, at);
