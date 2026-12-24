@@ -39,8 +39,8 @@ MonoBehaviour:
     - ''
     - 'rolling'
     - 'diving'
-    CropWidthMetres: 0
-    CropHeightMetres: 0
+    CropWidthMetres: 4.5
+    CropHeightMetres: 3.1875
   Places:
   - RegionId: region.st_peters
     Name: 'St Peters'
