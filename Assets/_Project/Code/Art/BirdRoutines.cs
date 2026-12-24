@@ -186,7 +186,7 @@ namespace HiddenHarbours.Art
 
     public struct BirdFright
     {
-        public enum Phase { Calm, Alert, Crouch, Away, Back }
+        public enum Phase { Calm, Alert, Crouch, Away, Back, Rejoin }
         public Phase Mode;
         public double Age, Calm, Still;
         bool _must;
@@ -209,6 +209,7 @@ namespace HiddenHarbours.Art
             Calm = distance < (k.flee_hasty_m+k.alert_margin_m)*scale ? 0 : Calm+dt;
             switch (Mode)
             {
+                case Phase.Rejoin:
                 case Phase.Calm:
                     if (distance < go || (distance < warn && Still < k.settle_after_s))
                     { Enter(Phase.Alert); _must = distance < go; }

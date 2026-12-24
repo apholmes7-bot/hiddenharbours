@@ -14,7 +14,8 @@ namespace HiddenHarbours.Art
         {
             public BirdPlaceDef Place;
             public BirdHabits Schedule;
-            public BirdPose Start, End, Origin;
+            public BirdPose Start, End, Origin, Destination;
+            public double JoinDuration;
             public BirdFright Fright;
             public BirdPoint Away;
             public SpriteRenderer Sprite, Shell;

@@ -225,11 +225,13 @@ namespace HiddenHarbours.Art
         double Rise(string name) => Max(0,_sp.Clip(name).baked_z[^1] - _sp.Clip("fly").baked_z[0]);
         double Reach(string name) => Max(0,_sp.Clip(name).baked_z[0] - _sp.Clip("fly").baked_z[0]);
 
-        BirdPose Flight(BirdPoint a, BirdPoint b, double s, string from, string to, double alt, out double total)
+        BirdPose Flight(BirdPoint a, BirdPoint b, double s, string from, string to, double alt, out double total, double duration = 0, double? joinHeight = null)
         {
             double dx = b.x-a.x, dy = b.y-a.y, d = Hyp(dx,dy), k = d > 0 ? 1/d : 0;
             int dir = Heading(dx,dy);
             double up = Length(from)*(from == "patter" ? 3 : 1), down = Length(to), air = Max(1.2,d/_sp.cruise);
+            if (joinHeight.HasValue) down = 0;
+            if (duration > 0) air = duration-up-down;
             total = up+air+down;
             if (s < 0 || s >= total) return default;
             double r0 = Min(d*.25,_sp.lift*up*.5), travel = _sp.Clip(to).travel;
@@ -240,14 +242,26 @@ namespace HiddenHarbours.Art
                 return new(from,s,new(a.x+dx*k*r0*u*u,a.y+dy*k*r0*u*u),dir,
                     surface:from == "patter" ? "water" : _sp.Clip(from).surface,wing:true);
             }
-            if (s >= total-down)
+            if (down > 0 && s >= total-down)
             {
                 double u = s-(total-down), e = (1-u/down)*(1-u/down);
                 return new(to,u,new(b.x-dx*k*r1*e,b.y-dy*k*r1*e),dir,surface:_sp.Clip(to).surface,wing:u < down*.6);
             }
+            if (joinHeight.HasValue) r1 = 0;
             double q = (s-up)/air, g = r0+(d-r0-r1)*q;
             double z = Min(alt,Min(Rise(from)+(s-up)*_sp.climb,Reach(to)+(total-down-s)*_sp.sink));
+            if (joinHeight.HasValue) z = Lerp(Rise(from),joinHeight.Value,q);
             return new(q > .72 && air > 3 ? "glide" : "fly",s-up,new(a.x+dx*k*g,a.y+dy*k*g),dir,z,"air",true);
+        }
+
+        internal BirdPose Cross(BirdPose a, BirdPose b, double age, double duration)
+        {
+            if (age >= duration) return b;
+            bool wet = _sp.habit == "raft";
+            var f = Flight(a.Point,b.Point,age,wet ? _sp.lift_water : "takeoff",
+                wet ? _sp.land_water : "land",_sp.alt[0],out _,duration,b.Wing ? b.Z : null);
+            if (f.Surface != "air") f.Surface = f.State is "land" or "splash" ? b.Surface : a.Surface;
+            return Dress(f);
         }
 
         public BirdPose Dress(BirdPose pose)

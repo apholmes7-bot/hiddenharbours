@@ -93,14 +93,35 @@ namespace HiddenHarbours.Art
             }
             var p = Scheduled(bird,_at);
             var q = Scheduled(bird,_at+Tick);
-            if (!p.Here)
+            ref var fright = ref bird.Fright;
+            if (fright.Mode == Phase.Rejoin && bird.JoinDuration > 0)
+            {
+                fright.Age += Tick;
+                if (fright.Age < bird.JoinDuration)
+                {
+                    JoinFlight(bird);
+                    return;
+                }
+                fright.Mode = Phase.Calm;
+            }
+            if (fright.Mode == Phase.Rejoin && bird.End.Here)
+            {
+                // End is the position the last interpolation actually reached.
+                if (p.Here && bird.End.X == p.X && bird.End.Y == p.Y) fright.Mode = Phase.Calm;
+                else bird.Origin = bird.End;
+            }
+            if (!p.Here && fright.Mode == Phase.Calm)
             {
                 bird.Start = default;
                 bird.End = q;
-                bird.Fright = default;
                 return;
             }
-            ref var fright = ref bird.Fright;
+            if (!p.Here && fright.Mode is Phase.Alert or Phase.Crouch or Phase.Rejoin)
+            {
+                fright.Mode = Phase.Away;
+                fright.Age = -Tick;
+                fright.Calm = 0;
+            }
             if (fright.Mode == Phase.Calm && (p.Wing || p.Surface == "air"))
             {
                 bird.Start = p;
@@ -109,7 +130,8 @@ namespace HiddenHarbours.Art
             }
 
             var k = bird.Place.Species.Profile.react;
-            Vector2 target = new((float)p.X,(float)p.Y);
+            var drawn = fright.Mode == Phase.Calm ? p : bird.Origin;
+            Vector2 target = new((float)drawn.X,(float)drawn.Y);
             double distance = double.PositiveInfinity, closing = 0, wind = 0;
             var away = bird.Place.Site.away;
             foreach (var w in _walkers)
@@ -117,14 +139,14 @@ namespace HiddenHarbours.Art
                 if (!w.Person) continue;
                 double d = Vector2.Distance(target,w.Now);
                 double speed = ClosingSpeed(w.Before,w.Now,target,w.Quiet,k.slow_ms);
-                double along = BirdFright.WindAlong(p.X-w.Now.x,p.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
+                double along = BirdFright.WindAlong(drawn.X-w.Now.x,drawn.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
                 if (d >= distance) continue;
                 distance = d; closing = speed; wind = along;
-                if (d > 0) away = new((p.X-w.Now.x)/d,(p.Y-w.Now.y)/d);
+                if (d > 0) away = new((drawn.X-w.Now.x)/d,(drawn.Y-w.Now.y)/d);
             }
             for (int i = 0; i < _boats.Length; i++)
             {
-                if (_boats[i] == null || !GullFlush.Threatens(_hulls[i],p.X,p.Y,_flush,k.flee_radius_m,
+                if (_boats[i] == null || !GullFlush.Threatens(_hulls[i],drawn.X,drawn.Y,_flush,k.flee_radius_m,
                     p.Hidden || p.State is "surface" or "surface_hen" ? 1.5 : 1,(index&1)==0 ? 1 : -1,out double h)) continue;
                 distance = 0;
                 away = new(Sin(h),Cos(h));
@@ -133,7 +155,7 @@ namespace HiddenHarbours.Art
 
             if (_overhead.Here)
             {
-                double dx = p.X-_overhead.X, dy = p.Y-_overhead.Y;
+                double dx = drawn.X-_overhead.X, dy = drawn.Y-_overhead.Y;
                 double d = BirdHabits.Hyp(dx,dy);
                 if (d < _library.Pass.Reach)
                 {
@@ -149,13 +171,66 @@ namespace HiddenHarbours.Art
             }
             var old = fright.Mode;
             fright.Step(k,distance,closing,wind,Tick);
-            if (old == Phase.Calm && fright.Mode == Phase.Alert)
+            if (old == Phase.Alert && fright.Mode == Phase.Calm)
             {
-                bird.Origin = p;
+                fright.Mode = Phase.Rejoin;
+                bird.JoinDuration = 0;
+            }
+            if (fright.Mode == Phase.Rejoin)
+            {
+                Rejoin(bird,p,q);
+                return;
+            }
+            if (old != Phase.Alert && fright.Mode == Phase.Alert)
+            {
+                bird.Origin = drawn;
                 bird.Away = away;
             }
             bird.Start = ReactionPose(bird,p,fright.Age);
             bird.End = ReactionPose(bird,q,fright.Age+Tick);
+        }
+
+        // A warning paused the body, never the timetable. Walk a short distance at
+        // clip speed. For a longer crossing intercept a future pose, including its height.
+        void Rejoin(Bird bird, BirdPose p, BirdPose q)
+        {
+            var sp = bird.Place.Species.Profile;
+            bool wet = sp.habit == "raft";
+            string walk = wet ? "float" : sp.habit == "forager" ? "walk" :
+                bird.Origin.Surface == "wading" ? "stalk" : "walk_dry";
+            double pace = sp.Clip(walk).v;
+            var a = bird.Origin;
+            double dx = q.X-a.X, dy = q.Y-a.Y, d = BirdHabits.Hyp(dx,dy);
+            if (q.Here && !p.Wing && !q.Wing && !q.Hidden && q.Surface == a.Surface &&
+                d <= pace*sp.react.settle_after_s)
+            {
+                int dir = BirdHabits.Heading(dx,dy);
+                bird.Start = bird.Schedule.Dress(new(walk,bird.Fright.Age,a.Point,dir,surface:a.Surface));
+                bird.End = d <= pace*Tick ? q : bird.Schedule.Dress(new(walk,bird.Fright.Age+Tick,
+                    a.Point.Along(new(dx/d,dy/d),pace*Tick),dir,surface:a.Surface));
+                return;
+            }
+            double duration = sp.react.back_s;
+            var goal = Scheduled(bird,_at+duration);
+            if (!goal.Here || goal.Hidden || BirdHabits.Hyp(goal.X-a.X,goal.Y-a.Y) > sp.cruise*duration)
+            {
+                bird.Fright.Mode = Phase.Away;
+                bird.Fright.Age = 0;
+                bird.Fright.Calm = 0;
+                bird.Start = ReactionPose(bird,p,0);
+                bird.End = ReactionPose(bird,q,Tick);
+                return;
+            }
+            bird.Destination = goal;
+            bird.JoinDuration = duration;
+            bird.Fright.Age = 0;
+            JoinFlight(bird);
+        }
+
+        static void JoinFlight(Bird bird)
+        {
+            bird.Start = bird.Schedule.Cross(bird.Origin,bird.Destination,bird.Fright.Age,bird.JoinDuration);
+            bird.End = bird.Schedule.Cross(bird.Origin,bird.Destination,bird.Fright.Age+Tick,bird.JoinDuration);
         }
 
         BirdPose Scheduled(Bird bird, double t)
