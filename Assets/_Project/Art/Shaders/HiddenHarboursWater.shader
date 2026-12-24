@@ -8489,7 +8489,11 @@ Shader "HiddenHarbours/Water"
                     && boreEdgeBlend > 0.0 && leftFoamReach2M > 0.0)
                     leftFoamQ2 = depth + lerp(cosmeticEdgeSwash, clamp(leftFoamReach2M, -saturate(_SwashMaxEdgeShift),
                                                                        saturate(_SwashMaxEdgeShift)), boreEdgeBlend);
-                bool leftFoamOnly = (depth + edgeSwash < 0.0) && (leftFoamQ >= 0.0 || leftFoamQ2 >= 0.0);
+                // The left foam also covers the first row inside the edge, where the wet film is still under its own cut:
+                // bare there, that row ran as a dark ruled line between the foam and the water.
+                bool filmBare = _ShoreFoamTones >= 0.5 && _ShoreThinEdge.y > 0.0
+                             && smoothstep(0.0, _ShoreThinEdge.y, depth + edgeSwash) < _ShoreWetFilmCut;
+                bool leftFoamOnly = (depth + edgeSwash < 0.0 || filmBare) && (leftFoamQ >= 0.0 || leftFoamQ2 >= 0.0);
                 // Inside the new run-up, on the sand, the carried foam keeps draining under the new sheet.
                 bool leftCarryUnder = !leftFoamOnly && (leftFoamQ2 >= 0.0) && (depth < 0.0);
                 // washEdgeQ: how far inside the DRAWN edge this pixel stands, in metres of level (>= 0 = wet).

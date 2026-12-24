@@ -2708,15 +2708,24 @@ namespace HiddenHarbours.Art
         /// the drawn-edge law at that crest's peak) but the live edge (<paramref name="liveRunUpMeters"/>) has drained
         /// from. It keeps that crest's foam, fading in place, instead of the edge's foam riding back to the sea.
         /// Off when either dial is 0 or the bore does not own the edge. Pure function of time: no history.
+        /// With a wet film (<paramref name="filmMeters"/>) it also covers the row where the film is under its cut.
         /// </summary>
         public static bool LeftFoamDrawn(float depth, float cosmeticShift, float liveRunUpMeters,
                                          float leftReachMeters, float blend01, float maxShift,
-                                         float leftFoamSeconds, float leftFoamOpacity)
+                                         float leftFoamSeconds, float leftFoamOpacity,
+                                         float filmMeters = 0f, float filmCut = 0f)
         {
             if (leftFoamOpacity <= 0.001f || leftFoamSeconds <= 0.001f || blend01 <= 0f || leftReachMeters <= 0f)
                 return false;
-            bool drained = depth + DrawnEdgeShift(cosmeticShift, liveRunUpMeters, blend01, maxShift) < 0f;
+            float inside = depth + DrawnEdgeShift(cosmeticShift, liveRunUpMeters, blend01, maxShift);
+            bool drained = inside < 0f || (filmMeters > 0f && FilmShare01(inside, filmMeters) < filmCut);
             return drained && depth + DrawnEdgeShift(cosmeticShift, leftReachMeters, blend01, maxShift) >= 0f;
+        }
+
+        static float FilmShare01(float inside, float filmMeters)
+        {
+            float x = Mathf.Clamp01(inside / filmMeters);
+            return x * x * (3f - 2f * x);
         }
 
         /// <summary>
