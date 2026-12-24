@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe49289200580f85e5bcf37e68c6556, type: 3}
+  m_Name: TidePage
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookTidePageDef
+  Id: notebook_page.tide
+  FlatsBareBelowMetres: 0
+  ReachMargin: 1.05
