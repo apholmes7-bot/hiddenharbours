@@ -66,15 +66,15 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // The plants and the snow change with the calendar's own events, and a seek raises none.
-        IEnumerator Settle(int seed, double t)
+        IEnumerator Settle(int seed, double t, Vector2 at)
         {
             typeof(EnvironmentService).GetField("_worldSeed", BindingFlags.NonPublic | BindingFlags.Instance)
                 .SetValue(GameServices.Environment, seed);
             _clock.SeekTo(t);
             TreeSeasonBridge.ApplyAll();
             FoliageSnowBridge.PublishFromClock();
-            // The passenger's seat of the morning crossing is still on him, and he only stands up in moving time.
-            if (_player.TryGetComponent<IsoCharacterSprite>(out var skin)) skin.Stance = CharacterStance.Free;
+            // He comes from the sea of Elsewhere and only learns in moving time that he stands on land again.
+            _player.transform.position = at;
             Time.timeScale = 1;
             for (int i = 0; i < 60; i++) yield return null;
             Time.timeScale = 0;
@@ -90,7 +90,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _host.enabled = false;
             _lens.enabled = false;
             _player.transform.position = new Vector3(200, 190);
-            yield return Settle(6, 600);
+            yield return Settle(6, 600, Elsewhere);
             var library = Resources.Load<LandAnimalLibrary>("LandAnimals");
             var hare = library.Places[1].Species;
             Sprite fox = _fox.Cells[2 * _fox.Habits.columns], feed = hare.Cells[2 * hare.Habits.columns + hare.Habits.Clip("feed").firstColumn],
@@ -206,7 +206,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 var shot = Find(0, 2, hour, 0, states, barren, 8.5f, 8, 4.6f);
                 if (shot.t < 0) { missing.Add(name); continue; }
-                yield return Settle(_oldSeed, shot.t);
+                yield return Settle(_oldSeed, shot.t, shot.stand);
                 foreach (bool wide in new[] { false, true })
                     yield return Pair(name + (wide ? "-wide" : ""), shot.t, shot.stand, shot.stand, wide);
             }
@@ -214,7 +214,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 var pounce = Find(0, 2, hour, 0, new[] { "pounce" }, barren, 8.5f, 8, 4.6f);
                 if (pounce.t < 0) { missing.Add(name); continue; }
-                yield return Settle(_oldSeed, pounce.t);
+                yield return Settle(_oldSeed, pounce.t, pounce.stand);
                 for (int i = 0; i < 12; i++)
                     yield return Pair(name + "-" + i.ToString("D2"), pounce.t - .4 + i * .1, pounce.stand, pounce.stand, false);
             }
@@ -226,7 +226,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var ginny = Find(2, 4, hour, 0, new[] { "upright", "feed" }, walk, far, 14, 7);
                 // Without the wheel out, the woodshed walk may never show one: shots.txt says so.
                 if (ginny.t < 0) { if (far > 8) missing.Add(name); continue; }
-                yield return Settle(_oldSeed, ginny.t);
+                yield return Settle(_oldSeed, ginny.t, ginny.stand);
                 yield return Pair(name, ginny.t, ginny.stand, ginny.stand, far > 8);
             }
             double winter = Snow();
@@ -235,13 +235,13 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 var hare = Find(first, first + 2, 7.7, snow ? (int)winter : 0, sitting, null, 0, 0, 0);
                 if (hare.t < 0) { missing.Add(name); continue; }
-                yield return Settle(_oldSeed, hare.t);
+                yield return Settle(_oldSeed, hare.t, hare.stand);
                 yield return Pair(name + (snow ? "-winter" : ""), hare.t, hare.stand, hare.stand + Vector2.up * 3, false);
             }
             foreach (bool snow in new[] { false, true })
             {
                 double t = ((snow ? winter : 0) + 8 / 24.0) * GameServices.SecondsPerDay;
-                yield return Settle(_oldSeed, t);
+                yield return Settle(_oldSeed, t, Elsewhere);
                 var mouths = Resources.Load<LandAnimalLibrary>("LandAnimals").Places[0].Mouths;
                 for (int i = 0; i < mouths.Length; i++)
                     yield return Pair((i == 0 ? "West" : "East") + "-den-" + (snow ? "winter" : "summer"), t, Elsewhere, mouths[i], false);
@@ -255,7 +255,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!pass.found) missing.Add("the two rules apart");
             else
             {
-                yield return Settle(_oldSeed, pass.t);
+                yield return Settle(_oldSeed, pass.t, Route("path", route, pass.from, pass.fox, 0));
                 yield return Film("kit", pass, route, true);
                 yield return Film("path", pass, route, true);
             }
@@ -263,7 +263,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!stay.found) missing.Add("the hunt");
             else
             {
-                yield return Settle(_oldSeed, stay.t);
+                yield return Settle(_oldSeed, stay.t, Route("stop", barren, stay.from, stay.fox, 0));
                 yield return Film("stop", stay, barren, false);
                 yield return Film("approach", stay, barren, true);
             }
@@ -434,7 +434,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 6; i++) yield return null;
             Assert.AreEqual("region.st_peters", GameServices.CurrentRegionId);
             Assert.Greater(_host.Count, 0, name);
-            Assert.AreEqual(SwimPose.None, _player.GetComponent<PlayerSwimAnimator>().Pose, name);
+            if (walker != Elsewhere) Assert.AreEqual(SwimPose.None, _player.GetComponent<PlayerSwimAnimator>().Pose, name);
             Save("stills/" + name, wide);
             Note(name);
         }
@@ -478,7 +478,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             var shot = Find(0, 2, 7.7, 0, new[] { "stand", "listen", "trot" }, path, 9, 9, 4.6f);
             Assert.GreaterOrEqual(shot.t, 0);
-            yield return Settle(_oldSeed, shot.t);
+            yield return Settle(_oldSeed, shot.t, shot.stand);
             Lens(false, shot.stand);
             foreach (bool on in new[] { false, true, true, false, false, true })
             {
