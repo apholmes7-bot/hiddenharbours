@@ -800,6 +800,7 @@ namespace HiddenHarbours.Tests.EditMode
             // id so the camera depends on the seals only through data ids.
             var species = new HashSet<string>(
                 AssetDatabase.FindAssets("t:" + SpeciesDefTypeName, new[] { "Assets/_Project/Data" })
+                    .Concat(AssetDatabase.FindAssets("t:SeaMammalDef", new[] { "Assets/_Project/Data" }))
                     .Select(g => AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(g)))
                     .Where(a => a != null)
                     .Select(a => new SerializedObject(a).FindProperty("Id"))

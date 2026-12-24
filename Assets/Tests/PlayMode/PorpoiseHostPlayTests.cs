@@ -1,6 +1,7 @@
 using System.IO;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
+using HiddenHarbours.Player;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -113,6 +114,25 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int i = 0; i < n; i++) Assert.AreEqual(snapshot[i], _rows[i]);
             }
             finally { if (File.Exists(path)) File.Delete(path); }
+        }
+
+        [Test]
+        public void ASubmergedAnimalInTheFrameDoesNotSpendFilm()
+        {
+            var camera = new PhotoCameraModel(PhotoCameraDef.Load());
+            var save = SaveMigration.NewGame();
+            camera.Raise();
+            int n = Read();
+            for (int i = 0; i < n; i++)
+            {
+                if (_rows[i].Visible) continue;
+                var submerged = new[] { _rows[i] };
+                Assert.AreEqual(PhotoShotOutcome.NothingInFrame, camera.Shoot(save, SavePlayerKeys.Local,
+                    submerged[0].WorldPosition - camera.Aim, _clock.TotalSeconds, Region, 1, submerged, 1));
+                Assert.IsNull(camera.LastKept);
+                return;
+            }
+            Assert.Fail("Expected a submerged porpoise");
         }
 
         [Test]
