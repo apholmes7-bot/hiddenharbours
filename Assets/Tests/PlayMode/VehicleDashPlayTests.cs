@@ -80,13 +80,12 @@ namespace HiddenHarbours.Tests.PlayMode
             InputSystem.settings = _temporary;
             _keyboard = InputSystem.AddDevice<Keyboard>();
             InputSystem.EnableDevice(_keyboard);
+            var hosts = Object.FindObjectsByType<VehicleDashHost>(FindObjectsSortMode.None);
+            Assert.AreEqual(1, hosts.Length, "Exactly one vehicle dash must bootstrap itself");
+            Assert.IsTrue(hosts[0].isActiveAndEnabled);
             // Earlier tests can clear the vehicle signal. Always subscribe afresh.
-            foreach (var previous in Object.FindObjectsByType<VehicleDashHost>(FindObjectsSortMode.None))
-            {
-                if (!previous.enabled) continue;
-                previous.enabled = false;
-                _previous.Add(previous);
-            }
+            _previous.Add(hosts[0]);
+            hosts[0].enabled = false;
             _host = new GameObject("Store instruments").AddComponent<VehicleDashHost>();
             var driver = Object.FindFirstObjectByType<ControlSwitcher>();
             Assert.IsNotNull(driver);
