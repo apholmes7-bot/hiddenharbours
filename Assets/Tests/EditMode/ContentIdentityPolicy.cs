@@ -26,6 +26,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.App.Editor.LandScenePlanDef", new[] { "scene_plan" } },
             { "HiddenHarbours.Art.BiomeRecipeDef", new[] { "biome_recipe" } },
             { "HiddenHarbours.Art.BirdHauntDef", new[] { "birdhaunt", "birdroost" } },
+            { "HiddenHarbours.Art.BirdPlaceDef", new[] { "birdplace" } },
+            { "HiddenHarbours.Art.BirdSpeciesDef", new[] { "bird" } },
             { "HiddenHarbours.Art.CliffFaceMixDef", new[] { "cliffmix" } },
             { "HiddenHarbours.Art.CliffFaceSkinDef", new[] { "cliffskin" } },
             { "HiddenHarbours.Art.CliffFaceStyleDef", new[] { "cliffstyle" } },

@@ -292,6 +292,79 @@ namespace HiddenHarbours.Tests.PlayMode
 
         }
 
+        [UnityTest, Timeout(600000)]
+        public IEnumerator EveryLook_OnAFoxAndAHare()
+        {
+            yield return Island();
+            var host = Object.FindAnyObjectByType<LandAnimalHost>();
+            foreach ((string name, string id) in new[] { ("fox", "wildlife.red_fox"), ("hare", "wildlife.snowshoe_hare") })
+            {
+                bool found = false;
+                for (int day = 1; day < 28 && !found; day++)
+                {
+                    At(day * 24 + 8);
+                    yield return null;
+                    yield return null;
+                    int n = host.CopySightings(_seen);
+                    foreach (WildlifeSighting s in _seen.Take(n).Where(s => s.SubjectId == id).Take(1).ToArray())
+                    {
+                        found = true;
+                        Look(s.WorldPosition + new Vector2(-2f, 1f));
+                        yield return new WaitForSecondsRealtime(1.5f);
+                        yield return Scene(name, FrameOn(s.WorldPosition + new Vector2(0.6f, 0.4f)));
+                    }
+                }
+                Assert.IsTrue(found, id);
+            }
+        }
+
+        /// <summary>One behind a wall stands in the frame, and is not in the picture.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator APictureHoldsOnlyWhatCanBeSeen()
+        {
+            yield return Island();
+            // The widest building of the island, for a wall no gull shows past.
+            SpriteRenderer wall = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+                .Where(r => r.enabled && r.sprite != null && r.color.a >= 1f && r.sprite.name.IndexOf("cannery", StringComparison.OrdinalIgnoreCase) >= 0
+                            && r.bounds.size.x > 5f && r.bounds.size.y > 3f)
+                .OrderByDescending(r => r.bounds.size.x * r.bounds.size.y).First();
+            Debug.Log($"[seen] wall {wall.name} {wall.sprite.name} {wall.bounds} order {wall.sortingOrder}");
+            Vector2 at = wall.bounds.center;
+            var go = new GameObject("StandInBird");
+            _made.Add(go);
+            go.transform.position = at;
+            var bird = go.AddComponent<SpriteRenderer>();
+            bird.sprite = Resources.Load<SeagullVisualDef>(SeagullVisualDef.ResourcesPath).Cell(2, SeagullStates.Stand, 0);
+            bird.sortingLayerID = wall.sortingLayerID;
+            var stand = new StandIn { Pictures = new Renderer[] { bird } };
+            WildlifePresences.Register(stand);
+            Look(at);
+            yield return new WaitForSecondsRealtime(1f);
+
+            var model = new PhotoCameraModel(_photo);
+            model.Raise();
+            Vector2 him = at - model.Aim;
+            PhotoSoftBackgroundDef soft = Def(PhotoSoftLook.SoftAndCalm);
+            foreach (bool before in new[] { false, true })
+            {
+                bird.sortingOrder = wall.sortingOrder + (before ? 1 : -1);
+                PhotoFocus.Clear();
+                for (int i = 0; i < 40; i++)
+                {
+                    model.Focus(soft, him, Time.unscaledTime, 0.05f);
+                    yield return null;
+                }
+                Assert.AreEqual(before, PhotoFocus.Holds(Seal, 777), before ? "in focus before the wall" : "no hold on one behind the wall");
+                int n = WildlifePresences.CopyInFrame(model.FrameFor(him), _scratch, _seen);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                int left = PhotoSeen.AtThePress(_photo, model.FrameFor(him), _seen, n);
+                Debug.Log($"[seen] before the wall {before}: {left} of {n}, {clock.Elapsed.TotalMilliseconds:0.0} ms at the press");
+                Assert.AreEqual(before, _seen.Take(left).Any(s => s.Key == 777), "counted only when it is seen");
+                Assert.IsFalse(bird.forceRenderingOff, "and it is drawn again");
+            }
+            WildlifePresences.Unregister(stand);
+        }
+
         /// <summary>A porpoise at the top of a roll, off the island, in a day with enough of them to find one.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator EveryLook_OnAPorpoiseAtSea()
@@ -503,6 +576,30 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return null;
             }
             foreach (ProfilingSampler timer in PhotoSoftBackgroundFeature.Timers) timer.enableRecording = false;
+
+            // Which animals can be seen: every frame of three seconds of aiming, and ten presses.
+            var aiming = new List<double>();
+            var press = new List<double>();
+            var clock = new System.Diagnostics.Stopwatch();
+            Rect about = FrameOn(seal);
+            PhotoFocus.Clear();
+            for (int f = 0; f < 200; f++)
+            {
+                int m = WildlifePresences.CopyInFrame(about, _scratch, _seen, true);
+                clock.Restart();
+                PhotoSeen.WhileAiming(_photo, about, _seen, m, f * .015f);
+                aiming.Add(clock.Elapsed.TotalMilliseconds);
+                if (f % 20 == 10)
+                {
+                    clock.Restart();
+                    PhotoSeen.AtThePress(_photo, about, _seen, m);
+                    press.Add(clock.Elapsed.TotalMilliseconds);
+                }
+                yield return null;
+            }
+            aiming.Sort();
+            press.Sort();
+            Debug.Log($"[seen cost] aiming: middle {aiming[100]:0.000} ms, the ten longest {string.Join(" ", aiming.Skip(190).Select(v => v.ToString("0.0")))} ms; press: middle {press[5]:0.0}, longest {press[9]:0.0} ms");
         }
     }
 }

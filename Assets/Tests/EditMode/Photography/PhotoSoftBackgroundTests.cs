@@ -217,6 +217,44 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void DarkRockDoesNotTurnGreenInTheAlbum()
+        {
+            var soft = new Color32[W * H];
+            _def.Look = PhotoSoftLook.SoftAndCalm;
+            for (byte v = 24; v < 90; v += 3)
+            {
+                Color32[] source = Enumerable.Repeat(new Color32((byte)(v + 6), (byte)(v + 1), v, 0), W * H).ToArray();
+                PhotoSoftBackground.Average(_def, 1f, _def.Calm, 10f, source, W, H, soft, W, H);
+                Color32 kept = PhotoThumbnail.Decode(PhotoThumbnail.Encode(soft, W, H), out _, out _)[0];
+                Assert.LessOrEqual(kept.g - Mathf.Max(kept.r, kept.b), 4, $"rock of {v} came out {kept}");
+            }
+        }
+
+        [Test]
+        public void APictureCloserThanTheArtIsSoftToo()
+        {
+            var source = new Color32[12 * 6];
+            for (int i = 0; i < source.Length; i++) source[i] = new Color32(90, 100, 110, (byte)(i == 30 ? 255 : 0));
+            var into = new Color32[W * H];
+            _def.Look = PhotoSoftLook.SoftAndCalm;
+            Assert.IsTrue(PhotoSoftBackground.Average(_def, 1f, _def.Calm, 40f, source, 12, 6, into, W, H));
+            Assert.IsTrue(into.All(c => c.a == 255 && c.g > 0));
+        }
+
+        [Test]
+        public void EveryProducerOfAnimalsGivesTheirPictures()
+        {
+            // An animal without them goes soft with the ground, and counts even behind a wall.
+            var producers = System.AppDomain.CurrentDomain.GetAssemblies()
+                .Where(a => a.GetName().Name.StartsWith("HiddenHarbours.") && !a.GetName().Name.Contains("Tests"))
+                .SelectMany(a => a.GetTypes())
+                .Where(t => t.IsClass && !t.IsAbstract && typeof(IWildlifePresence).IsAssignableFrom(t)).ToArray();
+            Assert.GreaterOrEqual(producers.Length, 5, "seals, swimmers, land animals, gulls and the other birds");
+            foreach (System.Type t in producers)
+                Assert.IsTrue(typeof(IWildlifePictures).IsAssignableFrom(t), $"{t.Name} must also be an IWildlifePictures");
+        }
+
+        [Test]
         public void ADarkAnimalIsNotHiddenByADarkerSea()
         {
             _def.Look = PhotoSoftLook.SoftAndCalm;

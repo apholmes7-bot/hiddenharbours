@@ -43,7 +43,7 @@ namespace HiddenHarbours.Art
             if (!PhotoFocus.IsLive || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
             Camera camera = renderingData.cameraData.camera;
             bool print = PhotoFocus.Print != null && camera == PhotoFocus.Print;
-            if (!print && camera != Camera.main) return;
+            if (!print && (camera != Camera.main || QualitySettings.GetQualityLevel() < PhotoFocus.Def.ViewFromQualityLevel)) return;
             if (_material == null)
             {
                 if (_shader == null) return;

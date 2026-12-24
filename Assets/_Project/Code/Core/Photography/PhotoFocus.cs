@@ -149,6 +149,9 @@ namespace HiddenHarbours.Core
             return at >= 0 && Animals[at].Counts;
         }
 
+        /// <summary>Is this animal known here, in focus or going out of it?</summary>
+        public static bool Knows(string subjectId, int key) => IndexOf(subjectId, key) >= 0;
+
         static float Share(float dt, float seconds) => seconds > 0f ? Mathf.Max(0f, dt) / seconds : 1f;
 
         static int IndexOf(string subjectId, int key)

@@ -23,7 +23,7 @@ namespace HiddenHarbours.Core
         {
             if (def == null || !def.IsOn || amount <= 0f)
                 return PhotoThumbnail.Average(source, sourceWidth, sourceHeight, into, width, height);
-            if (source == null || into == null || width < 1 || height < 1 || sourceWidth < width || sourceHeight < height
+            if (source == null || into == null || width < 1 || height < 1 || sourceWidth < 1 || sourceHeight < 1
                 || source.Length < sourceWidth * sourceHeight || into.Length < width * height) return false;
 
             // What each pixel holds of the background and of the subject, by the area it covers.

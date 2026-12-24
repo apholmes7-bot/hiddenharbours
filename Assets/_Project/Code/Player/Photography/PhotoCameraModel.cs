@@ -97,6 +97,7 @@ namespace HiddenHarbours.Player
             if (!IsUp || soft == null || !soft.IsOn) { PhotoFocus.Clear(); return; }
             Rect frame = FrameFor(standingAt);
             int n = WildlifePresences.CopyInFrame(PhotoFocus.ReadFrame(soft, frame), _scratch, _inFrame, true);
+            n = PhotoSeen.WhileAiming(_def, frame, _inFrame, n, now);
             PhotoFocus.Step(_def, soft, standingAt, frame, _inFrame, n, now, dt);
         }
 
@@ -111,6 +112,7 @@ namespace HiddenHarbours.Player
         {
             Rect frame = FrameFor(standingAt);
             int n = WildlifePresences.CopyInFrame(frame, _scratch, _inFrame);
+            if (IsUp && _def != null && now >= _readyAt) n = PhotoSeen.AtThePress(_def, frame, _inFrame, n);
             return Shoot(save, playerKey, standingAt, gameSeconds, regionId, now, _inFrame, n);
         }
 

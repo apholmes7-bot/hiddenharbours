@@ -142,6 +142,26 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.That(SpriteShadow.HasExcludedArtVerdict(cell), Is.True, cell.name + ": not cached by the prewarm");
         }
 
+        /// <summary>However much other art asks afterwards, a prewarmed cell never reads its name again.</summary>
+        [Test]
+        public void Prewarm_OutlivesEveryOtherSpriteOfALongSession()
+        {
+            Sprite splash = Cell("gull_splash_4_d1"), fly = Cell("gull_fly_4_d1");
+            SpriteShadow.PrewarmExcludedArt(new[] { splash, fly });
+            var texture = new Texture2D(2, 2);
+            _owned.Add(texture);
+            for (int i = 0; i <= SpriteShadow.ExcludedSpriteCacheBound; i++)
+            {
+                var other = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.zero);
+                _owned.Add(other);
+                SpriteShadow.IsExcludedSprite(other);
+            }
+            Assert.That(SpriteShadow.HasExcludedArtVerdict(splash), Is.True, "the splash cell was evicted");
+            Assert.That(SpriteShadow.HasExcludedArtVerdict(fly), Is.True, "the fly cell was evicted");
+            Assert.That(SpriteShadow.IsExcludedSprite(splash), Is.True);
+            Assert.That(SpriteShadow.IsExcludedSprite(fly), Is.False);
+        }
+
         [Test]
         public void ShippedGullSheet_EverySplashCellStandsDown_EveryFlyCellCasts()
         {

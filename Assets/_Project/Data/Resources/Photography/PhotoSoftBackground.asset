@@ -32,4 +32,4 @@ MonoBehaviour:
   ComeSeconds: 0.35
   GoSeconds: 0.35
   WholeView: 0
-  ViewFromQualityLevel: 2
+  ViewFromQualityLevel: 0

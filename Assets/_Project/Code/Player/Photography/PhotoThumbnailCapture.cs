@@ -30,7 +30,7 @@ namespace HiddenHarbours.Player
             float w = subject.CropWidthMetres, h = subject.CropHeightMetres;
             if (!(w > 0f && h > 0f && w <= frame.width && h <= frame.height)) return frame;
             return new Rect(Mathf.Clamp(best.WorldPosition.x - w * 0.5f, frame.xMin, frame.xMax - w),
-                            Mathf.Clamp(best.WorldPosition.y - h * 0.5f, frame.yMin, frame.yMax - h), w, h);
+                            Mathf.Clamp(best.WorldPosition.y + subject.CropRaiseMetres - h * 0.5f, frame.yMin, frame.yMax - h), w, h);
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>The frame drawn at the art grid, in a temporary target the caller releases; null with nothing
         /// to draw it with.</summary>
-        private static RenderTexture Draw(PhotoCameraDef def, Rect frame)
+        internal static RenderTexture Draw(PhotoCameraDef def, Rect frame, bool focus = true)
         {
             if (def == null || frame.width <= 0f || frame.height <= 0f) return null;
             Camera main = Camera.main;
@@ -113,7 +113,7 @@ namespace HiddenHarbours.Player
             try
             {
                 cam.targetTexture = target;
-                PhotoFocus.Print = cam;   // what is in focus comes out in the alpha
+                if (focus) PhotoFocus.Print = cam;   // what is in focus comes out in the alpha
                 cam.Render();
                 return target;
             }
