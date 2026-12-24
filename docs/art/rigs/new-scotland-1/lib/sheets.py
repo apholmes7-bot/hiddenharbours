@@ -47,7 +47,10 @@ def do_tenth(pics, sc, out, hour):
         if c[:2] == 'y_' and 'birch' not in c: d.polygon([(X, Y - 15), (X + 4, Y), (X - 4, Y)], fill=(38, 62, 54) if (int(X) & 1) else (46, 72, 60))
         elif c[:3] == 'gr_': d.rectangle([X - 2, Y - 2, X + 1, Y], fill=(136, 144, 144))
     a = np.asarray(im).copy()
-    if hour == 'dusk': a = (a * np.array([.4417, .4431, .4368]) + np.array([27.9, 27.8, 40.9])).astype(np.uint8)
+    if hour == 'dusk':  # the sea keeps more of its colour at dusk than the land does
+        sea = (a[..., 2].astype(int) - a[..., 0]) > 35
+        a = (a * np.array([.4417, .4431, .4368]) + np.array([27.9, 27.8, 40.9])).astype(np.uint8)
+        a[sea] += np.array([0, 4, 5], np.uint8)
     S0 = np.zeros((1792, 3072, 3)); N0 = np.zeros((1792, 3072, 1))
     for f in sorted(os.listdir(pics)):
         n = f.split('-')[0]

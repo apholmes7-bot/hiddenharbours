@@ -60,6 +60,7 @@ Changed in the copies: paths; `town.cjs` reads this shore's recipes; `harbourHul
 - The setts north of the waiting room are still a large, plain field, with a few trees and benches on it.
 - Dusk is dark, because the pools of lamp light are laid by the game and are not painted in.
 - Some goods and vehicles repeat within one look.
+- In the winter pictures people wear summer clothes, and vehicles, boats and small goods carry no snow.
 - A faint line shows in the shallows where the painted sea bed stops.
 - The hidden ledges, their buoy and the south part of the ships' turning circle lie in the water where bad weather turns people back. See the plan.
 
