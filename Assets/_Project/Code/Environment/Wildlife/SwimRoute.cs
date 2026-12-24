@@ -8,6 +8,8 @@ namespace HiddenHarbours.Environment
     {
         public SwimPoint Position;
         public double Heading, Depth, Speed, Left, Run;
+        /// <summary>0 is seen as drawn, 1 is lost in the deep.</summary>
+        public double Faint;
         public bool Present, Changing, Moment;
         public SwimStroke Stroke;
         public int Frame, Mark;
@@ -79,7 +81,7 @@ namespace HiddenHarbours.Environment
         }
 
         public static double Mod(double a, double n) => a - n * Floor(a / n);
-        static double Smooth(double x)
+        public static double Smooth(double x)
         {
             double u = Clamp(x, 0, 1);
             return u * u * (3 - 2 * u);
@@ -157,8 +159,22 @@ namespace HiddenHarbours.Environment
             return _animal.MinGroup + (int)(SealHash.Unit(seed, _placeHash, group, day, 0xA1) * count);
         }
 
+        // Settled once for a whole pass, at its start.
+        bool Here(int seed, uint group, int animal, long lap, double phase, double calendarOffset)
+        {
+            double day = _config.SecondsPerDay, born = lap * _place.Seconds - phase + calendarOffset;
+            long date = (long)Floor(born / day);
+            double hour = (born / day - date) * 24;
+            Season season = GameCalendar.AtDay(date, _config.DaysPerSeason, _config.StartDayOfYear).Season;
+            return animal < Size(seed, group, date) && season >= _animal.FirstSeason && season <= _animal.LastSeason
+                && hour >= _animal.FromHour && hour < _animal.UntilHour
+                && SealHash.Unit(seed, _placeHash, group, lap, 0xA2) < _place.LapShare;
+        }
+
+        /// <summary>The tide and the sea are asked for at the moment a rise begins, so that a change of
+        /// weather half way through a roll neither cuts it short nor starts one in the middle.</summary>
         public int Sample(int seed, SwimGroup group, double flow, double game, double level,
-            double sea, Func<double, double> waterLevelAt, SwimPose[] output)
+            Func<double, double> seaStateAt, Func<double, double> waterLevelAt, SwimPose[] output)
         {
             double lap = _place.Seconds, day = _config.SecondsPerDay, phase = group.Phase * lap;
             uint gh = SealHash.Id(group.Id);
@@ -173,10 +189,7 @@ namespace HiddenHarbours.Environment
                     * SealHash.Unit(seed, _placeHash, gh, i, 0xA7) + (i - 1) * _animal.MinLag * .8;
                 double tt = flow + phase - lag;
                 long k = (long)Floor(tt / lap);
-                double tau = tt - k * lap, born = k * lap - phase + calendarOffset;
-                long date = (long)Floor(born / day);
-                double hour = (born / day - date) * 24;
-                Season season = GameCalendar.AtDay(date, _config.DaysPerSeason, _config.StartDayOfYear).Season;
+                double tau = tt - k * lap;
                 int j = 0;
                 while (j + 1 < _pieces.Length && tau >= _pieces[j].End) j++;
                 Piece p = _pieces[j];
@@ -184,24 +197,25 @@ namespace HiddenHarbours.Environment
                 double along = p.From + speed * elapsed, shift = _animal.Slots[i].X * _animal.Length;
                 var pose = new SwimPose
                 {
-                    Speed = speed, Mark = p.Mark,
-                    Present = i < Size(seed, gh, date) && season >= _animal.FirstSeason && season <= _animal.LastSeason
-                        && hour >= _animal.FromHour && hour < _animal.UntilHour
-                        && SealHash.Unit(seed, _placeHash, gh, k, 0xA2) < _place.LapShare
+                    Speed = speed, Mark = p.Mark, Left = p.End - tau,
+                    Present = Here(seed, gh, i, k, phase, calendarOffset)
                 };
+                double edge = Min(tau, lap - tau);
+                if (pose.Present && edge < _animal.FadeSeconds &&
+                    !Here(seed, gh, i, tau < lap / 2 ? k - 1 : k + 1, phase, calendarOffset))
+                    pose.Faint = 1 - edge / _animal.FadeSeconds;
                 double bottom = Locate(along + shift, _animal.Slots[i].Y * _animal.Length * group.Side, level, ref pose);
                 if (p.Mark >= 0 && pose.Present &&
                     SealHash.Unit(seed, _placeHash, gh, k * 64 + p.Mark, 0xA3) < _place.Marks[p.Mark].Chance &&
                     (Abs(Offset(p.From + shift)) >= _place.Reach || waterLevelAt(game - elapsed) >= _place.Open) &&
                     SealHash.Unit(seed, _placeHash, gh, k * 1024 + p.Mark * 8 + i, 0xA8) <
-                        1 - Clamp((sea - _animal.Calm) / (_animal.Rough - _animal.Calm), 0, 1))
+                        1 - Clamp((seaStateAt(game - elapsed) - _animal.Calm) / (_animal.Rough - _animal.Calm), 0, 1))
                 {
                     pose.Stroke = _place.Marks[p.Mark].Stroke;
                     SwimClip clip = _animal.Clip(pose.Stroke);
                     pose.Frame = clip.Frame(elapsed);
                     pose.Depth = clip.Depth[pose.Frame];
                     pose.Moment = pose.Frame >= clip.FirstPhoto && pose.Frame <= clip.LastPhoto;
-                    pose.Left = p.End - tau;
                     pose.Run = p.To - along;
                 }
                 else

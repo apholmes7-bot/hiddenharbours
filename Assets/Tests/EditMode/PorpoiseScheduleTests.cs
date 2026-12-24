@@ -14,6 +14,7 @@ namespace HiddenHarbours.Tests.EditMode
         const string Fixtures = "Assets/Tests/EditMode/Fixtures/";
         public static SwimPlaceDef Place => Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
         public static GameConfig Config => AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+        public static readonly Func<double, double> Still = _ => 0;
         public static double Tide(double t) => 2.2 * Math.Cos(2 * Math.PI * (t / 1800 * 24 - 1) / 12.42);
         public static Vectors Recorded => JsonUtility.FromJson<Vectors>(File.ReadAllText(Fixtures + "harbour_porpoise.json"));
         [Serializable] public class Vectors { public Sample[] schedule; public Run[] reactions; }
@@ -81,7 +82,7 @@ namespace HiddenHarbours.Tests.EditMode
                     bool other = sample.group.Contains("the_south");
                     var place = other ? south : Place;
                     var group = Array.Find(place.Groups, g => g.Id == sample.group);
-                    int n = (other ? offshore : island).Sample(1887, group, t, t, Tide(t), sample.weather.sea01, Tide, poses);
+                    int n = (other ? offshore : island).Sample(1887, group, t, t, Tide(t), _ => sample.weather.sea01, Tide, poses);
                     Assert.AreEqual(sample.rows.Length, n);
                     foreach (var row in sample.rows)
                     {
@@ -106,7 +107,7 @@ namespace HiddenHarbours.Tests.EditMode
             Func<double, double> tide = Tide;
             SwimPose At(double t)
             {
-                route.Sample(12345, place.Groups[0], t, t, tide(t), 0, tide, poses);
+                route.Sample(12345, place.Groups[0], t, t, tide(t), Still, tide, poses);
                 return poses[0];
             }
             var first = At(650);
@@ -136,9 +137,9 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         double t = lap * place.Seconds + offset;
                         place.LapShare = 1;
-                        int count = route.Sample(12345, group, t, t, Tide(t), 0, Tide, full);
+                        int count = route.Sample(12345, group, t, t, Tide(t), Still, Tide, full);
                         place.LapShare = .5f;
-                        route.Sample(12345, group, t, t, Tide(t), 0, Tide, sparse);
+                        route.Sample(12345, group, t, t, Tide(t), Still, Tide, sparse);
                         present ??= sparse[0].Present;
                         for (int i = 0; i < count; i++)
                         {
@@ -171,7 +172,7 @@ namespace HiddenHarbours.Tests.EditMode
                 for (double t = 0; t < 7 * config.SecondsPerDay; t += .25)
                 {
                     double level = Level(t);
-                    int n = route.Sample(12345, g, t, t, level, 0, Level, poses);
+                    int n = route.Sample(12345, g, t, t, level, Still, Level, poses);
                     for (int i = 0; i < n; i++)
                         if (poses[i].Present)
                             minimum = Math.Min(minimum, level - bed.ElevationAt(poses[i].Position.World));

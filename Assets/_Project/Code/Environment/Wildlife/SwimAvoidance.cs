@@ -59,6 +59,8 @@ namespace HiddenHarbours.Environment
         public SwimMode Mode { get; private set; }
         public bool Hold { get; private set; }
         public double Shy { get; private set; }
+        /// <summary>Seconds in this mode, at the last step.</summary>
+        public double Elapsed => _time;
         bool _started, _wasSurface;
         double _time, _flee, _sink;
         SwimStroke _turn;
@@ -95,7 +97,8 @@ namespace HiddenHarbours.Environment
             }
         }
 
-        bool Blocked(SeaMammalDef animal, SwimHull[] boats, int count, SwimPose want)
+        /// <summary>Would a rise from here come up beside a hull, or in front of one?</summary>
+        public bool Blocked(SeaMammalDef animal, SwimHull[] boats, int count, SwimPose want)
         {
             double half = animal.Length / 2;
             SwimPoint run = SwimPoint.Forward(want.Heading) * want.Run;

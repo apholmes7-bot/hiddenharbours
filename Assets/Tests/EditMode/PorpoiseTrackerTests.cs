@@ -1,0 +1,196 @@
+using System;
+using HiddenHarbours.Core;
+using HiddenHarbours.Environment;
+using NUnit.Framework;
+using static HiddenHarbours.Tests.EditMode.PorpoiseScheduleTests;
+
+namespace HiddenHarbours.Tests.EditMode
+{
+    /// <summary>What reaches the screen, frame by frame: nobody jumps, starts again or is cut short,
+    /// whatever the frame rate, the wind and the dory do.</summary>
+    public class PorpoiseTrackerTests
+    {
+        const int Seed = 12345;
+        const double Frame = 1d / 60;
+
+        // The island's own wind, as its scene carries it.
+        static readonly WindProfile Wind = new WindProfile
+        {
+            PrevailingDirectionDeg = 45, DirectionWanderDeg = 35, MeanStrength = 3, StrengthVariability = 1.3f,
+            GustStrength = 1.2f, GustVeerDeg = 10, ChangeHours = 6, GustChangeHours = .4f, CalmMaxStrength = 5.7f
+        };
+
+        static SwimTracker Tracker(SwimPlaceDef place, Func<double, double> sea)
+            => new SwimTracker(place, Config, Tide, sea, _ => -6, _ => false);
+
+        static SwimHull Dory(SwimPoint at, SwimPoint bow)
+            => new SwimHull { Centre = at, Bow = bow, HalfLength = 2.25, HalfBeam = .8 };
+
+        [Test]
+        public void AChangeOfWindNeverCutsARollShortNorStartsOneInTheMiddle()
+        {
+            var place = Place;
+            var config = Config;
+            double hour = config.SecondsPerDay / 24.0;
+            Func<double, double> sea = t => WeatherModel.SeaState01(WeatherModel.SampleWind(t, Seed, hour, Wind).magnitude);
+            Func<double, double> tide = Tide;
+            var route = new SwimRoute(place, config);
+            var poses = new SwimPose[3];
+            int rolls = 0, calledOff = 0;
+            foreach (var group in place.Groups)
+            {
+                var before = new SwimPose[3];
+                for (double t = 3 * hour; t < 7 * config.SecondsPerDay; t += .1)
+                {
+                    int n = route.Sample(Seed, group, t, t, tide(t), sea, tide, poses);
+                    for (int i = 0; i < n; i++)
+                    {
+                        SwimPose p = poses[i], b = before[i];
+                        before[i] = p;
+                        if (!p.Present || p.Mark < 0) continue;
+                        if (b.Present && b.Mark == p.Mark)
+                            Assert.AreEqual(b.Surface, p.Surface, $"{group.Id} animal {i} changed its mind at {t:F2}");
+                        else if (p.Surface) rolls++;
+                        else calledOff++;
+                    }
+                }
+            }
+            Assert.Greater(rolls, 300);
+            Assert.Greater(calledOff, 50, "the week must hold wind enough to matter");
+        }
+
+        [TestCase(60, 0)]
+        [TestCase(20, 0)]
+        [TestCase(60, .7)]
+        [TestCase(60, 3)]
+        public void NobodyJumpsWhenADoryRowsThroughThem(int rate, double stall)
+        {
+            var place = Place;
+            var animal = place.Species;
+            // The outer animal of a group does 3.7 m/s round the tightest bend of its timetable.
+            const double top = 3.8;
+            int frights = 0, stalls = 0, returns = 0;
+            for (int start = 300; start < 1500; start += 35)
+            {
+                var tracker = Tracker(place, Still);
+                var row = SwimPoint.Forward(start);
+                var boats = new[] { Dory(new SwimPoint(245, -66) - row * 40, row) };
+                var last = new SwimPose[tracker.Count];
+                var seen = new bool[tracker.Count];
+                var mode = new SwimMode[tracker.Count];
+                bool stalled = false;
+                for (double t = start; t < start + 90;)
+                {
+                    double dt = 1d / rate;
+                    for (int i = 0; i < tracker.Count && stall > 0 && !stalled; i++)
+                        if (tracker.Mode(i) == SwimMode.Under) { dt = stall; stalled = true; stalls++; }
+                    t += dt;
+                    bool rowing = t < start + 40;
+                    if (rowing) boats[0].Centre += row * (2 * dt);
+                    boats[0].Velocity = rowing ? row * 2 : default;
+                    if (t > start + dt) Assert.IsTrue(tracker.Continues(t, t));
+                    tracker.Advance(Seed, t, t, boats, 1);
+                    for (int i = 0; i < tracker.Count; i++)
+                    {
+                        bool here = tracker.TryGet(i, out SwimPose p);
+                        if (mode[i] == SwimMode.Calm && tracker.Mode(i) != SwimMode.Calm) frights++;
+                        if (mode[i] == SwimMode.Return && tracker.Mode(i) == SwimMode.Calm) returns++;
+                        mode[i] = tracker.Mode(i);
+                        if (here && seen[i])
+                        {
+                            Assert.LessOrEqual((p.Position - last[i].Position).Length, top * dt + .001,
+                                $"animal {i} at {t:F2}, {mode[i]}");
+                            if (!p.Surface && !last[i].Surface)
+                                Assert.LessOrEqual(Math.Abs(p.Depth - last[i].Depth), 1.5 * animal.SinkSpeed * dt + .05,
+                                    $"depth of animal {i} at {t:F2}, {mode[i]}");
+                        }
+                        seen[i] = here;
+                        last[i] = p;
+                    }
+                }
+            }
+            Assert.Greater(frights, 10);
+            Assert.Greater(returns, 10);
+            if (stall > 0) Assert.Greater(stalls, 5);
+        }
+
+        [Test]
+        public void ALongGapForgetsAndAShortOneDoesNot()
+        {
+            var tracker = Tracker(Place, Still);
+            Assert.IsFalse(tracker.Continues(750, 750));
+            tracker.Advance(Seed, 750, 750, null, 0);
+            Assert.IsTrue(tracker.Continues(753, 753));
+            Assert.IsTrue(tracker.Continues(753, 750), "a held hour");
+            Assert.IsFalse(tracker.Continues(749, 749));
+            Assert.IsFalse(tracker.Continues(750, 750 + Config.SecondsPerDay));
+        }
+
+        [Test]
+        public void NoRiseBeginsBesideAParkedDory()
+        {
+            var place = Place;
+            var animal = place.Species;
+            var route = new SwimRoute(place, Config);
+            var poses = new SwimPose[3];
+            double t = 750;
+            do route.Sample(Seed, place.Groups[0], t += Frame, t, Tide(t), Still, Tide, poses);
+            while (!poses[0].Moment);
+            var tracker = Tracker(place, Still);
+            var boats = new[] { Dory(poses[0].Position, poses[0].Position.Unit) };
+            int under = 0;
+            for (t -= 5; t < 760 + place.Seconds; t += Frame)
+            {
+                tracker.Advance(Seed, t, t, boats, 1);
+                for (int i = 0; i < tracker.Count; i++)
+                {
+                    if (!tracker.TryGet(i, out SwimPose p) || boats[0].Outline(p.Position) > animal.Clearance) continue;
+                    Assert.IsFalse(p.Surface, $"animal {i} at {t:F2}");
+                    under++;
+                }
+            }
+            Assert.Positive(under, "they do swim by beneath her");
+        }
+
+        [Test]
+        public void ASinglePassComesOutOfTheDeepAndGoesBackIntoIt()
+        {
+            var place = UnityEngine.Object.Instantiate(Place);
+            try
+            {
+                place.LapShare = 1f / 3;
+                var tracker = Tracker(place, Still);
+                var last = new double[tracker.Count];
+                int ends = 0;
+                for (double t = 300; t < 1500; t += Frame)
+                {
+                    tracker.Advance(Seed, t, t, null, 0);
+                    for (int i = 0; i < last.Length; i++)
+                    {
+                        double seen = tracker.TryGet(i, out SwimPose p) ? 1 - p.Faint : 0;
+                        if (t > 300) Assert.AreEqual(last[i], seen, .01, $"animal {i} at {t:F2}");
+                        if (seen > 0 != last[i] > 0) ends++;
+                        last[i] = seen;
+                    }
+                }
+                Assert.Greater(ends, 3);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(place); }
+        }
+
+        [Test]
+        public void TenThousandFramesMakeNoGarbage()
+        {
+            var tracker = Tracker(Place, Still);
+            var boats = new[] { Dory(new SwimPoint(245, -66), new SwimPoint(0, 1)) };
+            void Run(double from)
+            {
+                for (int i = 0; i < 10000; i++) tracker.Advance(Seed, from + i * Frame, from + i * Frame, boats, 1);
+            }
+            Run(300);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            Run(300 + 10000 * Frame);
+            Assert.Zero(GC.GetAllocatedBytesForCurrentThread() - before);
+        }
+    }
+}

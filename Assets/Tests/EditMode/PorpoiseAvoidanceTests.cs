@@ -27,7 +27,7 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (var step in run.steps)
                 {
                     double t = step.t;
-                    route.Sample(1887, p.Groups[0], t, t, Tide(t), .1, Tide, rows);
+                    route.Sample(1887, p.Groups[0], t, t, Tide(t), _ => .1, Tide, rows);
                     boats[0].Centre = Point(step.hull);
                     memory.Step(p, 0, rows[0], boats, 1, run.dt, Tide(t), Flat);
                     Check(step, memory.Pose, t);
@@ -79,7 +79,7 @@ namespace HiddenHarbours.Tests.EditMode
             const double start = 780;
             for (double t = start; t < start + 120; t += .5)
             {
-                route.Sample(1887, p.Groups[0], t, t, Tide(t), 0, Tide, poses);
+                route.Sample(1887, p.Groups[0], t, t, Tide(t), Still, Tide, poses);
                 for (int i = 0; i < count; i++)
                 {
                     ref SwimHull h = ref boats[i];

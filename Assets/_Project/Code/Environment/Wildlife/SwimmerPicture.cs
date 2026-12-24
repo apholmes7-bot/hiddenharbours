@@ -25,6 +25,8 @@ namespace HiddenHarbours.Environment
         readonly SpriteRenderer _wake, _ring;
         double _lastFin = double.NegativeInfinity;
         Vector2 _lastPivot;
+        double _faint;
+        bool _shown;
 
         public SwimmerPicture(Transform parent, Material material, int key)
         {
@@ -34,8 +36,10 @@ namespace HiddenHarbours.Environment
             _ring = Make("Swimmer ring " + key, parent, null);
             _wake.sortingOrder = _ring.sortingOrder = SortingBands.Sea + 4;
             Under.sortingOrder = SortingBands.Sea + 2;
-            Under.color = new Color32(255, 255, 255, 160);
+            Under.color = Tint(0);
         }
+
+        static Color32 Tint(double faint) => new Color32(255, 255, 255, (byte)(160 * (1 - faint)));
 
         static SpriteRenderer Make(string name, Transform parent, Material material)
         {
@@ -49,6 +53,8 @@ namespace HiddenHarbours.Environment
 
         public void Hide()
         {
+            if (!_shown) return;
+            _shown = false;
             Under.enabled = Back.enabled = _wake.enabled = _ring.enabled = false;
             _lastFin = double.NegativeInfinity;
         }
@@ -68,6 +74,7 @@ namespace HiddenHarbours.Environment
                 cell.Under = cell.Deep;
             Draw(cell, pose.Position.World, pivot, (float)pose.Depth);
             if (cell.Under == null) return;
+            if (_faint != pose.Faint) Under.color = Tint(_faint = pose.Faint);
 
             // The wake follows the fin. Leave the last ring at the point of submergence.
             bool fin = pose.Surface && clip.FinHeight[pose.Frame] > pose.Depth - cell.AxisDepth;
@@ -89,6 +96,7 @@ namespace HiddenHarbours.Environment
             if (frame.Under == null) { Hide(); return; }
             bool split = frame.Above != null && frame.Height != null && frame.Range > 0;
             ridingPivot.y += Shift(depth, frame.AxisDepth);
+            _shown = true;
             Under.transform.position = ridingPivot;
             Under.sprite = frame.Under;
             Under.enabled = true;

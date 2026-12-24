@@ -44,6 +44,8 @@ MonoBehaviour:
   Clearance: 3
   PathClearance: 25
   JumpSpeed: 24
+  CatchUpSeconds: 10
+  FadeSeconds: 6
   Travel:
     Pictures:
     - Under: {fileID: 21300000, guid: 7113aea75cf6185cff746db70de3f968, type: 3}

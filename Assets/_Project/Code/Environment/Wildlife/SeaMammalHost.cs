@@ -4,29 +4,25 @@ using UnityEngine;
 
 namespace HiddenHarbours.Environment
 {
-    /// <summary>One persistent producer. Only the avoidance tick remembers the previous half second.
-    /// The clock supplies every animation frame, including frames between avoidance samples.</summary>
+    /// <summary>One persistent producer. It hands the tracker the clock, the sea and the hulls, and
+    /// draws and reports what comes back.</summary>
     public sealed class SeaMammalHost : MonoBehaviour, IWildlifePresence
     {
-        public const double Tick = .5;
         static bool _installed;
         public int Count { get; private set; }
-        public int Capacity => _slots?.Length ?? 0;
+        public int Capacity => _seen?.Length ?? 0;
         public int WaveReads { get; private set; }
 
-        struct Slot
+        struct Water
         {
-            public SwimAvoidance Memory;
-            public SwimPose Previous, LastShown;
-            public bool Active, HasFetch;
+            public bool Known;
             public WaveFetchSample Fetch;
         }
 
         SwimPlaceDef _place;
-        SwimRoute _route;
+        SwimTracker _track;
         GameConfig _config;
-        Slot[] _slots;
-        SwimPose[] _wanted;
+        Water[] _water;
         WildlifeSighting[] _seen;
         SwimmerPicture[] _pictures;
         Material _material;
@@ -36,9 +32,7 @@ namespace HiddenHarbours.Environment
         IEnvironmentService _sea;
         IGameClock _clock;
         int _seed;
-        Func<double, double> _level;
-        Func<SwimPoint, double> _bed;
-        double _tick, _lastObservation, _lastFlow, _lastHour;
+        double _lastObservation, _lastFlow, _lastHour;
         bool _running;
         readonly WaveFieldAnimator _fallback = new WaveFieldAnimator();
 
@@ -57,9 +51,8 @@ namespace HiddenHarbours.Environment
         void Build(SwimPlaceDef place)
         {
             _place = place;
-            _wanted = new SwimPose[place.Species.Slots.Length];
-            _slots = new Slot[_wanted.Length * place.Groups.Length];
-            _seen = new WildlifeSighting[_slots.Length];
+            _seen = new WildlifeSighting[place.Species.Slots.Length * place.Groups.Length];
+            _water = new Water[Capacity];
             var shader = Resources.Load<Shader>("SwimmerWaterline");
             if (shader != null)
             {
@@ -67,11 +60,10 @@ namespace HiddenHarbours.Environment
                 _pictures = new SwimmerPicture[Capacity];
                 for (int i = 0; i < Capacity; i++) _pictures[i] = new SwimmerPicture(transform, _material, i);
             }
-            _level = Level;
-            _bed = Bed;
         }
 
         double Level(double t) => _sea.WaterLevelAt(t);
+        double SeaState(double t) => _sea.SeaState01At(t);
         static double Bed(SwimPoint p) => GameServices.TidalTerrain?.ElevationAt(p.World) ?? double.NegativeInfinity;
 
         void OnDisable()
@@ -95,7 +87,7 @@ namespace HiddenHarbours.Environment
             Count = _boatCount = 0;
             if (!_running) return;
             if (_pictures != null) foreach (var picture in _pictures) picture.Hide();
-            Array.Clear(_slots, 0, Capacity);
+            _track.Reset();
             Array.Clear(_owners, 0, _owners.Length);
             _running = false;
         }
@@ -156,70 +148,38 @@ namespace HiddenHarbours.Environment
             {
                 Clear();
                 _config = config;
-                _route = new SwimRoute(_place, config);
+                _track = new SwimTracker(_place, config, Level, SeaState, Bed, Closed);
             }
-            if (_clock != clock || _sea != sea || _seed != sea.WorldSeed ||
-                flow < _lastFlow || hour < _lastHour || flow - _lastFlow > Tick || hour - _lastHour > Tick)
+            if (_clock != clock || _sea != sea || _seed != sea.WorldSeed || !_track.Continues(flow, hour))
                 Clear();
             _clock = clock;
             _sea = sea;
             _seed = sea.WorldSeed;
             _lastFlow = flow;
             _lastHour = hour;
-            bool step = !_running || flow - _tick >= Tick;
-            if (step)
+            if (_track.Due(flow))
             {
                 ObserveBoats(_running ? flow - _lastObservation : 0);
                 _lastObservation = flow;
-                _tick = _running ? _tick + Tick : flow;
-                _running = true;
+                for (int key = 0; key < Capacity; key++) _water[key].Known = false;
             }
+            _track.Advance(_seed, flow, hour, _boats, _boatCount);
+            _running = true;
 
             float level = sea.WaterLevelAt(hour);
             var sample = sea.Sample();
-            for (int g = 0; g < _place.Groups.Length; g++)
+            for (int key = 0; key < _track.Count; key++)
             {
-                int n = _route.Sample(_seed, _place.Groups[g], flow, hour, level, sample.SeaState01, _level, _wanted);
-                for (int i = 0; i < _wanted.Length; i++)
-                {
-                    int key = g * _wanted.Length + i;
-                    ref Slot slot = ref _slots[key];
-                    SwimPose pose = _wanted[i];
-                    if (i >= n || !pose.Present || Closed(pose.Mark))
-                    {
-                        if (slot.Active) _pictures?[key].Hide();
-                        slot = default;
-                        continue;
-                    }
-                    if (step || !slot.Active)
-                    {
-                        slot.Previous = slot.Active ? slot.LastShown : pose;
-                        slot.Memory.Step(_place, i, pose, _boats, _boatCount, Tick, level, _bed);
-                        slot.HasFetch = false;
-                        slot.Active = true;
-                    }
-                    if (slot.Memory.Mode != SwimMode.Calm || slot.Memory.Hold)
-                    {
-                        pose = slot.Memory.Pose;
-                        double u = Math.Clamp((flow - _tick) / Tick, 0, 1);
-                        pose.Position = SwimPoint.Blend(slot.Previous.Position, pose.Position, u);
-                        pose.Depth = slot.Previous.Depth + (pose.Depth - slot.Previous.Depth) * u;
-                        double turn = SwimRoute.Mod(pose.Heading - slot.Previous.Heading + Math.PI, 2 * Math.PI) - Math.PI;
-                        pose.Heading = SwimRoute.Mod(slot.Previous.Heading + turn * u, 2 * Math.PI);
-                    }
-                    slot.LastShown = pose;
-                    if (pose.Surface && HullPresences.WithinReachNow(pose.Position.World,
-                        (float)(_place.Species.Clearance + _place.Species.Length / 2)))
-                    {
-                        _pictures?[key].Hide();
-                        continue;
-                    }
-                    Present(key, ref slot, pose, camera, level, sample);
-                }
+                if (!_track.TryGet(key, out SwimPose pose) || (pose.Surface &&
+                    HullPresences.WithinReachNow(pose.Position.World,
+                        (float)(_place.Species.Clearance + _place.Species.Length / 2))))
+                    _pictures?[key].Hide();
+                else
+                    Present(key, pose, camera, level, sample);
             }
         }
 
-        void Present(int key, ref Slot slot, SwimPose pose, Camera camera, float level, EnvironmentSample sample)
+        void Present(int key, SwimPose pose, Camera camera, float level, EnvironmentSample sample)
         {
             Vector2 pivot = pose.Position.World;
             pivot.y += TidalRide.ScreenRise(level, 0);
@@ -232,15 +192,16 @@ namespace HiddenHarbours.Environment
                 _pictures?[key].Hide();
                 return;
             }
-            if (!slot.HasFetch)
+            ref Water water = ref _water[key];
+            if (!water.Known)
             {
-                slot.Fetch = GameServices.FetchAt(pose.Position.World);
-                slot.HasFetch = true;
+                water.Fetch = GameServices.FetchAt(pose.Position.World);
+                water.Known = true;
             }
             if (!SharedWaveField.TryGet(out WaveTrains field))
                 field = _fallback.Tick(0, _lastHour, _lastFlow, sample.WindVector, sample.SeaState01,
                     GameServices.WaveField, WaveFieldAnimatorSettings.Default);
-            float wave = WaveMath.Sample(pose.Position.World, 0, field, slot.Fetch).Height;
+            float wave = WaveMath.Sample(pose.Position.World, 0, field, water.Fetch).Height;
             WaveReads++;
             pivot.y += TidalRide.ScreenRise(wave, 0);
             _pictures?[key].DrawAnimal(_place.Species, pose, pivot, _lastFlow);

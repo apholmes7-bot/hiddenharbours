@@ -55,6 +55,12 @@ namespace HiddenHarbours.Environment
         public SwimClip Travel, Roll, Dive, VeerLeft, VeerRight;
         public double FleeSpeed, ReturnSpeed, SinkSpeed, UnderSeconds, GiveUpSeconds, ShySeconds, TurnRate;
         public double Clearance, PathClearance, JumpSpeed;
+        [Tooltip("A frame up to this long is made up half second by half second. A longer gap is a sleep or a load, and forgets every fright.")]
+        public double CatchUpSeconds;
+        [Tooltip("Coming from the deep and going back into it, at the ends of a pass no other pass joins.")]
+        public double FadeSeconds;
+
+        public double Room(double level, double bed) => Math.Max(.4, level - bed - Belly - .3);
 
         public SwimClip Clip(SwimStroke stroke) => stroke switch
         {

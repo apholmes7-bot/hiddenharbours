@@ -44,6 +44,12 @@ namespace HiddenHarbours.Tests.PlayMode
             public void Save() { }
         }
 
+        sealed class MovingHull : IHullPresence
+        {
+            public Vector2 Centre;
+            public HullFootprint Footprint => HullFootprint.FromBowDirection(Centre, Vector2.right, 4.5f, .8f);
+        }
+
         Clock _clock;
         Camera _camera;
         SeaMammalHost _host;
@@ -156,6 +162,44 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Environment = new Calm();
             GameServices.Clock = null;
             Assert.Zero(Read());
+        }
+
+        [TestCase(.7)]
+        [TestCase(3)]
+        public void ASlowFrameDoesNotPutAFrightenedAnimalBackOnItsWay(double stall)
+        {
+            var hull = new MovingHull();
+            Vector2 Watch(bool rowing, double skip)
+            {
+                HullPresences.Unregister(hull);
+                _clock.SeekTo(700);
+                Read();
+                _clock.SeekTo(750);
+                Assert.Positive(Read());
+                int animal = _rows[0].Key;
+                Vector2 from = _rows[0].WorldPosition - new Vector2(14, 0);
+                if (rowing) HullPresences.Register(hull);
+                for (double t = 750; t < 757; t += 1d / 60)
+                {
+                    if (skip > 0 && t > 753) { t += skip; skip = 0; }
+                    hull.Centre = from + Vector2.right * (float)(2 * (t - 750));
+                    _clock.SeekTo(t);
+                    Read();
+                }
+                hull.Centre = from + Vector2.right * 14;
+                _clock.SeekTo(757);
+                int n = Read();
+                for (int i = 0; i < n; i++) if (_rows[i].Key == animal) return _rows[i].WorldPosition;
+                Assert.Fail("The animal is out of sight");
+                return default;
+            }
+            try
+            {
+                Vector2 undisturbed = Watch(false, 0), fled = Watch(true, 0);
+                Assert.Greater(Vector2.Distance(undisturbed, fled), 2, "the dory must frighten it first");
+                Assert.Less(Vector2.Distance(fled, Watch(true, stall)), .1f);
+            }
+            finally { HullPresences.Unregister(hull); }
         }
 
         [Test]
