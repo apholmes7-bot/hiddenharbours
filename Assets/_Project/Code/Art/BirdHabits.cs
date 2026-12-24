@@ -240,6 +240,10 @@ namespace HiddenHarbours.Art
         double Rise(string name) => Max(0,_sp.Clip(name).baked_z[^1] - _sp.Clip("fly").baked_z[0]);
         internal double Reach(string name) => Max(0,_sp.Clip(name).baked_z[0] - _sp.Clip("fly").baked_z[0]);
 
+        // Where a flying bird joins a finished pose. A ground clip holds the body up in its picture.
+        internal double Meet(in BirdPose p) => p.Surface == "air" ? p.Z :
+            Max(0,_sp.Clip(p.State).baked_z[p.Frame] - _sp.Clip("fly").baked_z[0]);
+
         BirdPose Flight(BirdPoint a, BirdPoint b, double s, string from, string to, double alt, out double total, double duration = 0, double? joinHeight = null)
         {
             double dx = b.x-a.x, dy = b.y-a.y, d = Hyp(dx,dy), k = d > 0 ? 1/d : 0;
@@ -274,7 +278,7 @@ namespace HiddenHarbours.Art
             if (age >= duration) return b;
             bool wet = _sp.habit == "raft";
             var f = Flight(a.Point,b.Point,age,wet ? _sp.lift_water : "takeoff",
-                wet ? _sp.land_water : "land",_sp.alt[0],out _,duration,b.Wing ? b.Z : null);
+                wet ? _sp.land_water : "land",_sp.alt[0],out _,duration,b.Wing ? Meet(b) : null);
             if (f.Surface != "air") f.Surface = f.State is "land" or "splash" ? b.Surface : a.Surface;
             return Dress(f);
         }

@@ -290,7 +290,7 @@ namespace HiddenHarbours.Art
             string land = wet ? sp.land_water : "land";
             double remaining = sp.react.back_s-age;
             double descent = remaining-(calm.Wing ? 0 : sp.Clip(land).Length);
-            double reach = calm.Wing ? calm.Z : bird.Schedule.Reach(land);
+            double reach = calm.Wing ? bird.Schedule.Meet(calm) : bird.Schedule.Reach(land);
             dir = (dir+4)%8;
             return bird.Schedule.Dress(descent > 0
                 ? new("glide",age,calm.Point.Along(bird.Away,descent*sp.cruise),dir,Min(sp.alt[1],reach+descent*sp.sink),"air",true)

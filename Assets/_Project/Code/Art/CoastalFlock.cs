@@ -187,6 +187,7 @@ namespace HiddenHarbours.Art
 
         internal BirdFright.Phase Reaction(int index) => _birds[index].Fright.Mode;
         internal BirdPose Decision(int index) => _birds[index].Start;
+        internal BirdPose Drawn(int index, double now) => Interpolate(_birds[index],now-_at);
 
         internal void LateUpdate()
         {
@@ -292,6 +293,17 @@ namespace HiddenHarbours.Art
             p.X = GullSchedule.Lerp(a.X,b.X,u);
             p.Y = GullSchedule.Lerp(a.Y,b.Y,u);
             p.Z = GullSchedule.Lerp(a.Z,b.Z,u);
+            if (a.State != b.State && (a.Surface == "air") != (b.Surface == "air"))
+            {
+                // Ground clips carry their height in the picture, flying ones in the pose.
+                // Hand it over at the moment of the change, so the body neither hops nor sinks.
+                var sp = bird.Place.Species.Profile;
+                double turn = b.Age < Tick ? Tick-b.Age : Tick;
+                BirdClip from = sp.Clip(a.State), to = sp.Clip(b.State);
+                double hand = from.baked_z[from.Frame(a.Age+turn)]-to.baked_z[to.Frame(b.Age-Tick+turn)];
+                if (b.Surface == "air") p.Z = dt < turn ? a.Z : GullSchedule.Lerp(Max(0,hand),b.Z,(dt-turn)/b.Age);
+                else p.Z = dt < turn ? GullSchedule.Lerp(a.Z,Max(0,-hand),dt/turn) : b.Z;
+            }
             return p;
         }
 
