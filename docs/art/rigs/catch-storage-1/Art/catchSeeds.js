@@ -1,0 +1,26 @@
+/* CATCH SEEDS: which seed lays each look best in each container, facing by facing.  Written by tools/search.cjs.  Exposes globalThis.CatchSeeds. */
+(function (root) { root.CatchSeeds = {
+  pail: {crust: [47,31,105,33,37,53,200,15],
+    silver: [52,70,104,142,161,39,184,95],
+    shell: [13,154,37,5,106,106,85,179],
+    fish: [19,91,10,33,172,153,8,93],
+    lobster: [189,12,71,104,91,74,47,101],
+    crab: [83,97,72,6,17,132,167,55],
+    flat: [65,129,84,86,48,36,131,124],
+    ground: [134,186,1,143,24,152,152,119],
+    greencrab: [16,196,105,152,42,31,24,45],
+    mussel: [147,106,24,24,140,91,114,85],
+    oyster: [75,107,96,23,42,146,71,75],
+    clam: [72,168,194,86,198,39,70,89],
+    scallop: [43,149,22,107,149,191,110,46]},
+  tray: {silver: [56,56,3,17,28,8,29,19],
+    flat: [52,43,44,58,3,1,48,51],
+    fish: [30,4,26,6,7,39,22,37],
+    ground: [23,21,56,47,56,30,42,25],
+    crust: [5,7,38,13,11,16,35,9],
+    shell: [20,3,6,16,1,14,23,38]},
+  tote: {clam: [14,13,3,8,12,13,3,5],
+    shell: [6,3,14,13,10,1,15,12],
+    mussel: [9,13,7,4,7,3,4,6],
+    oyster: [9,6,4,4,14,4,9,13]}
+}; })(typeof globalThis !== 'undefined' ? globalThis : this);
