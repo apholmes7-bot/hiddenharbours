@@ -706,10 +706,11 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Each wall boat's keel clearance at spring low, measured over the G3 bed under her hull where she
         /// lies now: at the centre of the slot the wharf's register gives her (NMC H5). The scope's five numbers were
-        /// measured on the packed line the boats left; these are the same measurement at the registered slots.</summary>
+        /// measured on the packed line the boats left; these are the same measurement at the registered slots, the third since
+        /// taken again where she lies at the wall's drawn foot, her keel 1.3 m nearer the face.</summary>
         static readonly Dictionary<long, float> WallBerthClearance = new Dictionary<long, float>
         {
-            { 439298300, 0.761416f }, { 658256920, 0.824559f }, { 1807033261, 0.715770f },
+            { 439298300, 0.761416f }, { 658256920, 0.824559f }, { 1807033261, 0.688029f },
             { 1930628943, 0.925303f }, { 1964796412, 0.962562f },
         };
 
