@@ -44,6 +44,7 @@ namespace HiddenHarbours.App
             // The region scenes' dev boats are not: only this core's hold is listed.
             if (_hold != null) PlayerStorage.Register(_hold);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Subscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
         }
 
@@ -59,6 +60,7 @@ namespace HiddenHarbours.App
         private void OnDisable()
         {
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Unsubscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
             // A rig switched off mid-fade must never leave the screen black: drop the fade and clear the cover.
@@ -952,6 +954,25 @@ namespace HiddenHarbours.App
         Whereabouts IWorldWhereabouts.Boat => _boat != null
             ? new Whereabouts(_boatRegionId, _boat.position, _boat.eulerAngles.z)
             : default;
+
+        public void OnBoatPurchased(BoatPurchased purchase)
+        {
+            if (string.IsNullOrEmpty(purchase.DeliveryBerthId) || _boat == null ||
+                (_switcher != null && _switcher.Mode != ControlMode.OnFoot)) return;
+            if (!_boat.TryGetComponent<BoatController>(out var controller) ||
+                !_boat.TryGetComponent<OwnedFleet>(out var fleet)) return;
+            var berth = controller.Berths.ById(purchase.DeliveryBerthId);
+            if (berth == null) return;
+
+            // An island boat can be inactive and off the event bus. Grant her here
+            // before RestoreBoat sizes the new hull against the delivery berth.
+            var hull = fleet.ApplyDelivery(purchase.BoatId);
+            if (hull == null) return;
+            if (_boat.TryGetComponent<BoatMooring>(out var line) && !line.CastOff()) line.Stow();
+            if (_boat.TryGetComponent<BoatAnchor>(out var anchor) && anchor.IsDown) anchor.Weigh();
+            RestoreBoat(new Whereabouts(berth.RegionId, berth.Centre(hull), -berth.Heading));
+            controller.Stop();
+        }
 
         public void RestoreBoat(Whereabouts boat)
         {

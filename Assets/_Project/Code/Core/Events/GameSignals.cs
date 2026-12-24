@@ -132,8 +132,14 @@ namespace HiddenHarbours.Core
             : this(boatId, pricePaid, default) { }
 
         public BoatPurchased(string boatId, int pricePaid, TradeCounterparty counterparty)
+            : this(boatId, pricePaid, counterparty, "") { }
+
+        public readonly string DeliveryBerthId;
+
+        public BoatPurchased(string boatId, int pricePaid, TradeCounterparty counterparty, string deliveryBerthId)
         {
             BoatId = boatId; PricePaid = pricePaid;
+            DeliveryBerthId = deliveryBerthId ?? "";
             Counterparty = counterparty;
         }
     }

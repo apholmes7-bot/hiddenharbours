@@ -15,6 +15,7 @@ MonoBehaviour:
   BoatId: boat.mussel_boat
   DisplayName: The Mussel Boat
   Price: 15800
+  DeliveryBerthId: player_berth.nine_mile_creek_apron
   StartsDamaged: 0
   RepairCost: 0
   Catalog:

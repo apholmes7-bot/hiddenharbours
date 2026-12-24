@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using HiddenHarbours.Economy;
+using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Boats;
@@ -118,6 +119,67 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         // ---- tests --------------------------------------------------------------------------
+
+        [TestCase("wharf", false)]
+        [TestCase("wharf", true)]
+        [TestCase("island", false)]
+        [TestCase("island", true)]
+        [TestCase("aground", false)]
+        [TestCase("aground", true)]
+        public void DeliveryUsesTheNewHullAtTheCreek(string start, bool travelFirst)
+        {
+            var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/MusselBoatOffer");
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var punt = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            var (fleet, boat, hold, _) = MakeFleet(new[] { dory, punt }, dory);
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            var root = new GameObject("Travel");
+            _spawned.Add(root);
+            var travel = root.AddComponent<RegionTravelCoordinator>();
+            travel.Configure(null, boat.transform, null, null);
+            var creek = root.AddComponent<HiddenHarbours.World.PaintedTidalTerrain>();
+            creek.Map = NineMileCreekBuilder.LoadGround();
+            var originalRegion = GameServices.CurrentRegionId;
+            int count = Object.FindObjectsByType<OwnedFleet>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+            var notices = new List<string>();
+            void Notice(DevNotice n) => notices.Add(n.Text);
+            EventBus.Subscribe<DevNotice>(Notice);
+            try
+            {
+                GameServices.CurrentRegionId = slot.RegionId;
+                Vector2 mark = slot.Centre(dory);
+                if (start == "island") mark = StPetersBuilder.DoryMooredPos;
+                if (start == "aground")
+                {
+                    mark = new Vector2(198, 124);
+                    Assert.Greater(creek.ElevationAt(mark), NineMileCreekMainland.SpringLowWater);
+                }
+                travel.RestoreBoat(new Whereabouts(start == "island" ? "region.st_peters" : slot.RegionId, mark, -90));
+                Assert.AreEqual(start != "island", boat.gameObject.activeSelf);
+                EventBus.Clear<BoatPurchased>();
+                if (!travelFirst && boat.gameObject.activeSelf) EventBus.Subscribe<BoatPurchased>(fleet.OnBoatPurchased);
+                EventBus.Subscribe<BoatPurchased>(travel.OnBoatPurchased);
+                if (travelFirst && boat.gameObject.activeSelf) EventBus.Subscribe<BoatPurchased>(fleet.OnBoatPurchased);
+                var wallet = root.AddComponent<HiddenHarbours.Player.PlayerWallet>();
+                wallet.Add(offer.Price);
+                Assert.IsTrue(root.AddComponent<Shipwright>().TryBuy(offer, wallet));
+                Assert.IsTrue(boat.gameObject.activeSelf);
+                Assert.AreEqual(slot.RegionId, travel.BoatRegionId);
+                Assert.AreEqual("boat.mussel_boat", boat.Hull.Id);
+                Assert.AreSame(boat.Hull, hold.Hull);
+                Assert.AreEqual(slot.Centre(boat.Hull), (Vector2)boat.transform.position);
+                Assert.AreEqual(0, Mathf.DeltaAngle(-slot.Heading, boat.transform.eulerAngles.z), .001f);
+                Assert.Greater(NineMileCreekMainland.SpringLowWater - creek.ElevationAt(boat.transform.position),
+                    boat.Hull.DraughtMeters);
+                Assert.AreEqual(count, Object.FindObjectsByType<OwnedFleet>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length);
+                Assert.IsFalse(notices.Exists(n => n.Contains("Too big")));
+            }
+            finally
+            {
+                GameServices.CurrentRegionId = originalRegion;
+                EventBus.Unsubscribe<DevNotice>(Notice);
+            }
+        }
 
         [TestCase(false, TestName = "Restore_PreservesClearMooringInsideApproach")]
         [TestCase(true, TestName = "Restore_MovesHullCuttingDeckToBerth")]

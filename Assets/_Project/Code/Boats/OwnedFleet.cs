@@ -43,11 +43,15 @@ namespace HiddenHarbours.Boats
         // taken WHILE aboard still reframes to the new hull. Cross-module talk stays one-way via Core.
         private bool _aboard;
 
-        private void Awake()
+        private void OnEnable()
         {
             EventBus.Subscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+        }
+
+        private void Awake()
+        {
             // Deckhand slice S2: every hull the player can own is known to the crew roster.
             foreach (var hull in RegisteredHulls()) BoatVoyageRegistration.RegisterHull(hull);
         }
@@ -132,7 +136,19 @@ namespace HiddenHarbours.Boats
         /// dead boat or throw. Public so EditMode tests can drive it through the bus without the
         /// play-mode lifecycle.
         /// </summary>
-        public void OnBoatPurchased(BoatPurchased e) => ApplyHull(e.BoatId);
+        public void OnBoatPurchased(BoatPurchased e)
+        {
+            // The travel coordinator handles a delivery as one operation, even if this
+            // boat is inactive in another region. Never try to fit her at the old berth.
+            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyHull(e.BoatId);
+        }
+
+        public BoatHullDef ApplyDelivery(string boatId)
+        {
+            var hull = FindHull(boatId);
+            if (hull != null) WearHull(hull);
+            return hull;
+        }
 
         /// <summary>
         /// Restore the owned fleet from the loaded save (VS-08 load-restore), fired off the Core
@@ -168,6 +184,11 @@ namespace HiddenHarbours.Boats
             if (hull == null) return;   // unknown id → no-op: no exception, no null-swap
 
             if (_boat != null) _boat.Berths.FitAtMark(transform, hull, false, _boat.BerthRegionId);
+            WearHull(hull);
+        }
+
+        private void WearHull(BoatHullDef hull)
+        {
             if (_boat != null) _boat.SetHull(hull);                                  // feel + mass
             if (_hold != null) _hold.SetHull(hull);                                  // capacity 6→14
 

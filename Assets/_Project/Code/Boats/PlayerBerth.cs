@@ -71,6 +71,14 @@ namespace HiddenHarbours.Boats
         private PlayerBerth[] _slots;
         private PlayerBerth[] Slots => _slots ??= Resources.LoadAll<PlayerBerth>("PlayerBerths");
 
+        public PlayerBerth ById(string id)
+        {
+            if (!string.IsNullOrEmpty(id))
+                foreach (var slot in Slots)
+                    if (slot.Id == id) return slot;
+            return null;
+        }
+
         public PlayerBerth At(string region, Vector2 position)
         {
             if (string.IsNullOrEmpty(region)) return null;

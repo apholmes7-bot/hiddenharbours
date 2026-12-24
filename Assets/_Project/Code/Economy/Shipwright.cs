@@ -105,7 +105,7 @@ namespace HiddenHarbours.Economy
                 return false;
             }
 
-            EventBus.Publish(new BoatPurchased(offer.BoatId, offer.Price, SellerDirectory.Resolve(_sellerId)));
+            EventBus.Publish(new BoatPurchased(offer.BoatId, offer.Price, SellerDirectory.Resolve(_sellerId), offer.DeliveryBerthId));
 
             // A boat bought in usable condition is repaired the moment it's owned; a damaged boat stays
             // unusable until TryRepair pays for it. Mark on the live save (no-op headless / no save).
