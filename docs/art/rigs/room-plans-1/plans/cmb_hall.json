@@ -1,0 +1,210 @@
+{
+ "form":1,
+ "id":"cmb.hall",
+ "place":"cumberland",
+ "building":"hall",
+ "name":"the hall",
+ "use":"public",
+ "record":"structure.cmb_community_hall",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/hall.plan.json","dialect":"house plus"},
+ "people":"everybody; twelve chairs out, the rest stacked",
+ "special":["the stage and its red curtain across the east end"],
+ "notes":[
+  "The stage stands at the east end, by its own door, which opens beside it onto the hall’s floor. It faces the room, west; its curtain and flats are seen as the camera sees them, from the front edge."
+ ],
+ "assumed":null,
+ "outside":"CmbVillage_Hall.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[20,11.8],
+ "ground":[0,-0.9],
+ "floor":0.5,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_hall.png",
+     "size":[644,332],
+     "pivot":[322,189],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_hall_parts.png"
+    }
+   ],
+   "strips":[
+    {"id":"part1","cell":[0,0,6,107],"pivot":[182,11],"near":3.9},
+    {"id":"part9","cell":[7,0,4,98],"pivot":[248,2],"near":3.9},
+    {"id":"part3","cell":[12,0,6,42],"pivot":[182,97],"near":-3.6},
+    {"id":"part2","cell":[19,0,6,41],"pivot":[182,52],"near":-1.4},
+    {"id":"part6","cell":[26,0,20,28],"pivot":[314,8],"near":0.06},
+    {"id":"part7","cell":[47,0,39,28],"pivot":[266,8],"near":0.06},
+    {"id":"part8","cell":[87,0,17,28],"pivot":[198,8],"near":0.06},
+    {"id":"part5","cell":[105,0,133,25],"pivot":[314,42],"near":-1.74},
+    {"id":"part4","cell":[239,0,6,24],"pivot":[182,121],"near":-5.55}
+   ],
+   "outline":[[[-10,-5.9],[10,-5.9],[10,4.1],[2,4.1],[2,5.9],[-2,5.9],[-2,4.1],[-10,4.1]]],
+   "rooms":[
+    {
+     "id":"halls_floor",
+     "name":"the hall’s floor",
+     "kind":null,
+     "floor":"mapleE",
+     "wall":"shellBoard over seaBoard",
+     "areas":[[-9.8,-5.7,5.6,3.9],[-1.8,3.9,1.8,5.7]]
+    },
+    {"id":"hall_kitchen","name":"the hall kitchen","kind":null,"floor":"linoBlue","wall":"tiled","areas":[[5.6,-5.7,9.8,-1.8]]},
+    {"id":"washroom_lobby","name":"the washroom lobby","kind":null,"floor":"tileSea","wall":"whiteBoard","areas":[[5.6,-1.8,9.8,0]]},
+    {"id":"ladies","name":"the ladies","kind":null,"floor":"tileMint","wall":"whiteBoard","areas":[[7.7,0,9.8,3.9]]},
+    {"id":"gentlemen","name":"the gentlemen","kind":null,"floor":"tileSea","wall":"whiteBoard","areas":[[5.6,0,7.7,3.9]]}
+   ],
+   "partitions":[
+    {"rect":[5.54,-0.2,5.66,3.9],"high":0.9,"near":3.9,"strip":"part1"},
+    {"rect":[5.54,-2.2,5.66,-1.4],"high":0.9,"near":-1.4,"strip":"part2"},
+    {"rect":[5.54,-4.35,5.66,-3.6],"high":0.9,"near":-3.6,"strip":"part3"},
+    {"rect":[5.54,-5.7,5.66,-5.55],"high":0.9,"near":-5.55,"strip":"part4"},
+    {"rect":[5.6,-1.86,9.8,-1.74],"high":0.9,"near":-1.74,"strip":"part5"},
+    {"rect":[9.25,-0.06,9.8,0.06],"high":0.9,"near":0.06,"strip":"part6"},
+    {"rect":[7.15,-0.06,8.25,0.06],"high":0.9,"near":0.06,"strip":"part7"},
+    {"rect":[5.6,-0.06,6.15,0.06],"high":0.9,"near":0.06,"strip":"part8"},
+    {"rect":[7.64,0,7.76,3.9],"high":0.9,"near":3.9,"strip":"part9"}
+   ],
+   "doorways":[
+    {"at":[5.6,-0.8],"clear":1.2,"along":"y","kind":"doorway"},
+    {"at":[5.6,-2.9],"clear":1.4,"along":"y","kind":"hatch"},
+    {"at":[5.6,-4.95],"clear":1.2,"along":"y","kind":"doorway"},
+    {"at":[8.75,0],"clear":1,"along":"x","kind":"doorway"},
+    {"at":[6.65,0],"clear":1,"along":"x","kind":"doorway"}
+   ],
+   "doors":[
+    {"wall":"north","at":[0,-5.9],"line":[[-0.5,-5.9],[0.5,-5.9]],"clear":1,"drawn":0.95,"shut":false,"main":false,"room":"halls_floor"},
+    {"wall":"south","at":[0,5.9],"line":[[-0.8,5.9],[0.8,5.9]],"clear":1.6,"drawn":1.6,"shut":false,"main":true,"room":"halls_floor"},
+    {"wall":"south","at":[-8.4,4.1],"line":[[-8.9,4.1],[-7.9,4.1]],"clear":1,"drawn":0.95,"shut":false,"main":false,"room":"halls_floor"}
+   ],
+   "windows":[
+    {"wall":"east","at":1.6,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"east","at":-0.9,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"east","at":-3.4,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"east","at":5,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"north","at":8,"width":0.9,"sill":0.3,"head":2.3,"drawn":true,"chosen":false},
+    {"wall":"north","at":5,"width":0.9,"sill":0.3,"head":2.3,"drawn":true,"chosen":false},
+    {"wall":"north","at":-5,"width":0.9,"sill":0.3,"head":2.3,"drawn":true,"chosen":false},
+    {"wall":"north","at":-8,"width":0.9,"sill":0.3,"head":2.3,"drawn":true,"chosen":false},
+    {"wall":"south","at":8.2,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"south","at":5.8,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"south","at":3.4,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"south","at":-3.4,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"south","at":-5.6,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"west","at":1.6,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"west","at":-0.9,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"west","at":-3.4,"width":0.9,"sill":0.3,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"west","at":5,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false}
+   ],
+   "stairs":[],
+   "holes":[],
+   "fixed":[{"what":"the stage, 0.75 m","rect":[-9.8,-5.7,-5.2,0.7],"high":0.75,"blocks":true}],
+   "rows":[
+    {"id":"stageCurtain.0","kit":"resort-and-harbour-fittings-1","key":"stageCurtain","options":{"w":4.6,"gap":0.62},"picture":"rf_stageCurtain_9a74b_S","at":[-7.5,-4],"z":0.75,"faces":"south","high":3.1,"rect":[-9.8,-4.15,-5.2,-3.85],"blocks":false,"mount":"ground","layer":"stand","near":-3.85},
+    {"id":"paintedFlat.1","kit":"resort-and-harbour-fittings-1","key":"paintedFlat","options":{"scene":"hills"},"picture":"rf_paintedFlat_3d207_S","at":[-6.6,-5.2],"z":0.75,"faces":"south","high":2.2,"rect":[-7.7,-5.45,-5.5,-4.95],"blocks":true,"mount":"ground","layer":"stand","near":-4.95},
+    {"id":"paintedFlat.2","kit":"resort-and-harbour-fittings-1","key":"paintedFlat","options":{"scene":"sea"},"picture":"rf_paintedFlat_05df6_S","at":[-8.6,-5.2],"z":0.75,"faces":"south","high":2.2,"rect":[-9.7,-5.45,-7.5,-4.95],"blocks":true,"mount":"ground","layer":"stand","near":-4.95},
+    {"id":"stageSteps.3","kit":"resort-and-harbour-fittings-1","key":"stageSteps","options":{"h":0.75},"picture":"rf_stageSteps_8b520_S","at":[-7.5,1.15],"z":0,"faces":"south","high":0.75,"rect":[-8.1,0.7,-6.9,1.6],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"uprightPiano.4","kit":"resort-and-harbour-fittings-1","key":"uprightPiano","picture":"rf_uprightPiano_S","at":[-3.55,-5.1],"z":0,"faces":"south","high":1.28,"rect":[-4.3,-5.675,-2.8,-4.525],"blocks":true,"mount":"ground","layer":"stand","near":-4.525},
+    {"id":"lectern.5","kit":"home-furniture-1","key":"lectern","way":"oak","picture":"Home_lectern_oak","frame":4,"at":[-6,0],"z":0.75,"faces":"south","high":1.2,"rect":[-6.28,-0.22,-5.72,0.22],"blocks":true,"mount":"ground","layer":"stand","near":0.22},
+    {"id":"hallChair.6","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[0.6,-2.5],"z":0,"faces":"east","high":0.86,"rect":[0.38,-2.72,0.82,-2.28],"blocks":true,"mount":"ground","layer":"stand","near":-2.28},
+    {"id":"hallChair.7","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[0.6,-0.9],"z":0,"faces":"east","high":0.86,"rect":[0.38,-1.12,0.82,-0.68],"blocks":true,"mount":"ground","layer":"stand","near":-0.68},
+    {"id":"hallChair.8","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[0.6,0.7],"z":0,"faces":"east","high":0.86,"rect":[0.38,0.48,0.82,0.92],"blocks":true,"mount":"ground","layer":"stand","near":0.92},
+    {"id":"hallChair.9","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[-0.6,-2.5],"z":0,"faces":"east","high":0.86,"rect":[-0.82,-2.72,-0.38,-2.28],"blocks":true,"mount":"ground","layer":"stand","near":-2.28},
+    {"id":"hallChair.10","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[-0.6,-0.9],"z":0,"faces":"east","high":0.86,"rect":[-0.82,-1.12,-0.38,-0.68],"blocks":true,"mount":"ground","layer":"stand","near":-0.68},
+    {"id":"hallChair.11","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[-0.6,0.7],"z":0,"faces":"east","high":0.86,"rect":[-0.82,0.48,-0.38,0.92],"blocks":true,"mount":"ground","layer":"stand","near":0.92},
+    {"id":"hallChair.12","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[-1.8,-2.5],"z":0,"faces":"east","high":0.86,"rect":[-2.02,-2.72,-1.58,-2.28],"blocks":true,"mount":"ground","layer":"stand","near":-2.28},
+    {"id":"hallChair.13","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[-1.8,-0.9],"z":0,"faces":"east","high":0.86,"rect":[-2.02,-1.12,-1.58,-0.68],"blocks":true,"mount":"ground","layer":"stand","near":-0.68},
+    {"id":"hallChair.14","kit":"home-furniture-1","key":"hallChair","name":"out","way":"green","picture":"Home_hallChair_green","frame":2,"at":[-1.8,0.7],"z":0,"faces":"east","high":0.86,"rect":[-2.02,0.48,-1.58,0.92],"blocks":true,"mount":"ground","layer":"stand","near":0.92},
+    {"id":"chairStack.15","kit":"home-furniture-1","key":"chairStack","way":"green","picture":"Home_chairStack_green","frame":4,"at":[4.95,3.3],"z":0,"faces":"south","high":1,"rect":[4.71,2.88,5.19,3.72],"blocks":true,"mount":"ground","layer":"stand","near":3.72},
+    {"id":"chairStack.16","kit":"home-furniture-1","key":"chairStack","way":"green","picture":"Home_chairStack_green","frame":4,"at":[4.95,2.3],"z":0,"faces":"south","high":1,"rect":[4.71,1.88,5.19,2.72],"blocks":true,"mount":"ground","layer":"stand","near":2.72},
+    {"id":"trestle.17","kit":"home-furniture-1","key":"trestle","way":"bare","picture":"Home_trestle_bare","frame":4,"at":[1.75,-5.2],"z":0,"faces":"south","high":0.76,"rect":[0.65,-5.58,2.85,-4.82],"blocks":true,"mount":"ground","layer":"stand","near":-4.82},
+    {"id":"urn.18","kit":"home-furniture-1","key":"urn","way":"steel","picture":"Home_urn_steel","frame":4,"at":[2.45,-5.2],"z":0.76,"faces":"south","high":0.56,"rect":[2.28,-5.37,2.62,-5.03],"blocks":false,"mount":"table","layer":"on","near":-4.82,"on":"trestle.17"},
+    {"id":"cupTray.19","kit":"home-furniture-1","key":"cupTray","way":"white","picture":"Home_cupTray_white","frame":4,"at":[1.25,-5.2],"z":0.76,"faces":"south","high":0.14,"rect":[0.99,-5.37,1.51,-5.03],"blocks":false,"mount":"table","layer":"on","near":-4.82,"on":"trestle.17"},
+    {"id":"noticeBoard.20","kit":"home-furniture-1","key":"noticeBoard","way":"cork","picture":"Home_noticeBoard_cork","frame":4,"at":[-1.6,-5.7],"z":0.3,"faces":"south","high":1.75,"rect":[-2.1,-5.7,-1.1,-5.58],"blocks":false,"mount":"wall","layer":"wall","near":0.3},
+    {"id":"readingBench.21","kit":"shop-fittings-1","key":"readingBench","options":{"w":1.7,"pad":"sfNavy"},"picture":"sf_readingBench_e4c9d_N","at":[-4.4,3.6],"z":0,"faces":"north","high":0.95,"rect":[-5.25,3.35,-3.55,3.85],"blocks":true,"mount":"ground","layer":"stand","near":3.85},
+    {"id":"readingBench.22","kit":"shop-fittings-1","key":"readingBench","options":{"w":1.7,"pad":"sfNavy"},"picture":"sf_readingBench_e4c9d_N","at":[3.6,3.6],"z":0,"faces":"north","high":0.95,"rect":[2.75,3.35,4.45,3.85],"blocks":true,"mount":"ground","layer":"stand","near":3.85},
+    {"id":"potPlant.23","kit":"home-furniture-1","key":"potPlant","way":"green","picture":"Home_potPlant_green","frame":4,"at":[-2.6,3.6],"z":0,"faces":"south","high":0.75,"rect":[-2.78,3.42,-2.42,3.78],"blocks":true,"mount":"ground","layer":"stand","near":3.78},
+    {"id":"doormat.24","kit":"shop-fittings-1","key":"doormat","options":{"w":1.9,"d":0.8,"mat":"sfTaupe"},"picture":"sf_doormat_1e693_S","at":[0,5.2],"z":0,"faces":"south","high":0.02,"rect":[-0.95,4.8,0.95,5.6],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"coatHooks.25","kit":"home-furniture-1","key":"coatHooks","way":"family","picture":"Home_coatHooks_family","frame":4,"at":[3.7,-5.7],"z":0.2,"faces":"south","high":1.7,"rect":[3.225,-5.7,4.175,-5.58],"blocks":false,"mount":"wall","layer":"wall","near":0.2},
+    {"id":"coatStand.26","kit":"tavern-flat-and-bar-kit","key":"coatStand","picture":"SetPiece_tavern_coatStand","frame":4,"at":[1.4,4.4],"z":0,"faces":"south","high":1.96,"rect":[1.15,4.15,1.65,4.65],"blocks":true,"mount":"ground","layer":"stand","near":4.65},
+    {"id":"lampBulb.27","kit":"resort-and-harbour-fittings-1","key":"lampBulb","name":"hall bulb west","picture":"rf_lampBulb_S","at":[-0.2,-5.7],"z":0.4,"faces":"south","high":2.4,"rect":[-0.42,-5.7,0.02,-5.2],"blocks":false,"mount":"wall","layer":"wall","near":0.4},
+    {"id":"lampBulb.28","kit":"resort-and-harbour-fittings-1","key":"lampBulb","name":"hall bulb east","picture":"rf_lampBulb_S","at":[-3.1,-5.7],"z":0.4,"faces":"south","high":2.4,"rect":[-3.32,-5.7,-2.88,-5.2],"blocks":false,"mount":"wall","layer":"wall","near":0.4},
+    {"id":"sinkRun.29","kit":"resort-and-harbour-fittings-1","key":"sinkRun","options":{"w":1.1,"look":"steel","mat":"rfWhite","top":"rfSteel","bare":1},"picture":"rf_sinkRun_015c8_S","at":[9.06,-5.38],"z":0,"faces":"south","high":1.12,"rect":[8.51,-5.69,9.61,-5.07],"blocks":true,"mount":"ground","layer":"stand","near":-5.07},
+    {"id":"rangeElectric.30","kit":"resort-and-harbour-fittings-1","key":"rangeElectric","options":{"mat":"rfWhite"},"picture":"rf_rangeElectric_24ae1_S","at":[7.1,-5.36],"z":0,"faces":"south","high":1.16,"rect":[6.72,-5.68,7.48,-5.04],"blocks":true,"mount":"ground","layer":"stand","near":-5.04,"flue":"none needed: electric"},
+    {"id":"fridge.31","kit":"appliance-kit","key":"fridge","picture":"Appliance_fridge","frame":2,"at":[9.45,-3.3],"z":0,"faces":"east","high":1.65,"rect":[9.11,-3.65,9.79,-2.95],"blocks":true,"mount":"ground","layer":"stand","near":-2.95},
+    {"id":"kitchenDresserLow.32","kit":"home-furniture-1","key":"kitchenDresserLow","way":"blue","picture":"Home_kitchenDresserLow_blue","frame":0,"at":[7,-2.15],"z":0,"faces":"north","high":0.92,"rect":[6.4,-2.42,7.6,-1.88],"blocks":true,"mount":"ground","layer":"stand","near":-1.88},
+    {"id":"counter.33","kit":"shop-fittings-1","key":"counter","options":{"w":1.4,"mat":"tvPine"},"picture":"sf_counter_130c6_E","at":[5.95,-2.9],"z":0,"faces":"east","high":0.95,"rect":[5.65,-3.6,6.25,-2.2],"blocks":true,"mount":"ground","layer":"stand","near":-2.2},
+    {"id":"toilet.34","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":2,"at":[9.4,3.1],"z":0,"faces":"east","high":0.96,"rect":[9.05,2.87,9.75,3.33],"blocks":true,"mount":"ground","layer":"stand","near":3.33},
+    {"id":"toilet.35","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":2,"at":[9.4,1.8],"z":0,"faces":"east","high":0.96,"rect":[9.05,1.57,9.75,2.03],"blocks":true,"mount":"ground","layer":"stand","near":2.03},
+    {"id":"basin.36","kit":"appliance-kit","key":"basin","picture":"Appliance_basin","frame":6,"at":[8,1.4],"z":0,"faces":"west","high":1.02,"rect":[7.78,1.11,8.22,1.69],"blocks":true,"mount":"ground","layer":"stand","near":1.69},
+    {"id":"basin.37","kit":"appliance-kit","key":"basin","picture":"Appliance_basin","frame":6,"at":[8,2.2],"z":0,"faces":"west","high":1.02,"rect":[7.78,1.91,8.22,2.49],"blocks":true,"mount":"ground","layer":"stand","near":2.49},
+    {"id":"hallChair.38","kit":"home-furniture-1","key":"hallChair","way":"green","picture":"Home_hallChair_green","frame":6,"at":[8.05,3.4],"z":0,"faces":"west","high":0.86,"rect":[7.83,3.18,8.27,3.62],"blocks":true,"mount":"ground","layer":"stand","near":3.62},
+    {"id":"toilet.39","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":6,"at":[6,3.1],"z":0,"faces":"west","high":0.96,"rect":[5.65,2.87,6.35,3.33],"blocks":true,"mount":"ground","layer":"stand","near":3.33},
+    {"id":"toilet.40","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":6,"at":[6,1.8],"z":0,"faces":"west","high":0.96,"rect":[5.65,1.57,6.35,2.03],"blocks":true,"mount":"ground","layer":"stand","near":2.03},
+    {"id":"basin.41","kit":"appliance-kit","key":"basin","picture":"Appliance_basin","frame":2,"at":[7.4,1.4],"z":0,"faces":"east","high":1.02,"rect":[7.18,1.11,7.62,1.69],"blocks":true,"mount":"ground","layer":"stand","near":1.69},
+    {"id":"basin.42","kit":"appliance-kit","key":"basin","picture":"Appliance_basin","frame":2,"at":[7.4,2.2],"z":0,"faces":"east","high":1.02,"rect":[7.18,1.91,7.62,2.49],"blocks":true,"mount":"ground","layer":"stand","near":2.49},
+    {"id":"hallChair.43","kit":"home-furniture-1","key":"hallChair","way":"green","picture":"Home_hallChair_green","frame":2,"at":[7.35,3.4],"z":0,"faces":"east","high":0.86,"rect":[7.13,3.18,7.57,3.62],"blocks":true,"mount":"ground","layer":"stand","near":3.62}
+   ],
+   "places":[
+    {"use":"sit","on":"uprightPiano.4","at":[-3.55,-4.74],"z":0.5,"faces":"south"},
+    {"use":"sit","on":"hallChair.6","at":[0.6,-2.5],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.7","at":[0.6,-0.9],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.8","at":[0.6,0.7],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.9","at":[-0.6,-2.5],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.10","at":[-0.6,-0.9],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.11","at":[-0.6,0.7],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.12","at":[-1.8,-2.5],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.13","at":[-1.8,-0.9],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"hallChair.14","at":[-1.8,0.7],"z":0.45,"faces":"east"},
+    {"use":"sit","on":"readingBench.21","at":[-4.825,3.6],"faces":"north"},
+    {"use":"sit","on":"readingBench.21","at":[-3.975,3.6],"faces":"north"},
+    {"use":"sit","on":"readingBench.22","at":[3.175,3.6],"faces":"north"},
+    {"use":"sit","on":"readingBench.22","at":[4.025,3.6],"faces":"north"},
+    {"use":"sit","on":"hallChair.38","at":[8.05,3.4],"z":0.45,"faces":"west"},
+    {"use":"sit","on":"hallChair.43","at":[7.35,3.4],"z":0.45,"faces":"east"},
+    {"use":"cook","on":"rangeElectric.30","at":[7.1,-4.64],"faces":"north"},
+    {"use":"wash","on":"sinkRun.29","at":[9.06,-4.66],"faces":"north"},
+    {"use":"wash","on":"basin.36","at":[8.54,1.4],"faces":"east"},
+    {"use":"wash","on":"basin.37","at":[8.54,2.2],"faces":"east"},
+    {"use":"wash","on":"basin.41","at":[6.86,1.4],"faces":"west"},
+    {"use":"wash","on":"basin.42","at":[6.86,2.2],"faces":"west"},
+    {"use":"toilet","on":"toilet.34","at":[9.4,3.1],"z":0.43,"faces":"east"},
+    {"use":"toilet","on":"toilet.35","at":[9.4,1.8],"z":0.43,"faces":"east"},
+    {"use":"toilet","on":"toilet.39","at":[6,3.1],"z":0.43,"faces":"west"},
+    {"use":"toilet","on":"toilet.40","at":[6,1.8],"z":0.43,"faces":"west"},
+    {"use":"serve","on":"counter.33","at":[6.7,-2.9],"faces":"east"},
+    {"use":"stand","on":"lectern.5","at":[-6,-0.5],"z":0.75,"faces":"south"},
+    {"use":"stand","on":"kitchenDresserLow.32","at":[7,-2.77],"faces":"south"},
+    {"use":"stand","on":"counter.33","at":[5.15,-2.9],"faces":"west"}
+   ],
+   "lamps":[
+    {"id":"lampBulb.27","name":"hall bulb west","at":[-0.2,-5.38],"z":2.34,"drawn":true},
+    {"id":"lampBulb.28","name":"hall bulb east","at":[-3.1,-5.38],"z":2.34,"drawn":true}
+   ],
+   "lit":{"evening":["lampBulb.27","lampBulb.28"],"night":["lampBulb.27"]},
+   "sets":{
+    "closed":{
+     "note":"swept: the chairs that were out are stacked",
+     "takeAway":["hallChair.6","hallChair.7","hallChair.8","hallChair.9","hallChair.10","hallChair.11","hallChair.12","hallChair.13","hallChair.14"],
+     "rows":[
+      {"id":"closed:chairStack.0","kit":"home-furniture-1","key":"chairStack","way":"green","picture":"Home_chairStack_green","frame":4,"at":[5,1.3],"z":0,"faces":"south","high":1,"rect":[4.76,0.88,5.24,1.72],"blocks":true,"mount":"ground","layer":"stand","near":1.72}
+     ],
+     "places":[],
+     "lamps":[]
+    }
+   },
+   "festive":{
+    "rows":[
+     {"id":"festive:festiveTree.0","kit":"home-furniture-1","key":"festiveTree","way":"dressed","picture":"Home_festiveTree_dressed","frame":4,"at":[-2.4,-4.8],"z":0,"faces":"south","high":1.85,"rect":[-2.82,-5.22,-1.98,-4.38],"blocks":true,"mount":"ground","layer":"stand","near":-4.38},
+     {"id":"festive:bunting.1","kit":"home-furniture-1","key":"bunting","way":"flags","picture":"Home_bunting_flags","frame":4,"at":[3.2,-5.7],"z":0.4,"faces":"south","high":2.35,"rect":[2.1,-5.7,4.3,-5.58],"blocks":false,"mount":"wall","layer":"wall","near":0.4},
+     {"id":"festive:garlandWall.2","kit":"home-furniture-1","key":"garlandWall","way":"fir","picture":"Home_garlandWall_fir","frame":4,"at":[-1.6,-5.7],"z":0.6,"faces":"south","high":2.3,"rect":[-2.3,-5.7,-0.9,-5.58],"blocks":false,"mount":"wall","layer":"wall","near":0.6}
+    ],
+    "places":[],
+    "lamps":[]
+   }
+  }
+ ]
+}

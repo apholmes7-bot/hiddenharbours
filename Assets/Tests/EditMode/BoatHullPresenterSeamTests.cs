@@ -180,6 +180,7 @@ namespace HiddenHarbours.Tests.EditMode
             "visual.coast_guard_lifeboat_iso",
             "visual.scallop_dragger_iso",
             "visual.mussel_boat_iso",
+            "visual.lobster_carrier_iso",
             "visual.deck_barge_iso",
             "visual.harbour_tug_iso",
 

@@ -32,7 +32,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         private const string Threshold = "float TPB_Threshold(float2 texel, float2 wpx, float ragged, float clumpMetres)";
         private const string Fringe = "float TPB_Fringe(float threshold, float fringe)";
         private const string Gate = "[branch]if(_BlendPixelTrue>0.5&&TPB_Blended(w))";
-        private const int Materials = 21;
+        private const int Materials = 24;
 
         private static readonly string[] Tunables = { "_BlendPixelTrue", "_BlendFringe", "_BlendRagged", "_BlendClumpMetres" };
 

@@ -167,6 +167,7 @@ namespace HiddenHarbours.Art
         // trail's: what a stamp is owed while it waits is carried (seconds for a contact stamp, amount for
         // the trail), so the foam laid per second does not depend on whose turn it is.
         private bool _trailFromBow;
+        private bool _requiresGroundMotion;
         private bool _hasPose;
 
         // ---- the waves she makes (HullWaves) -------------------------------------------------------
@@ -243,8 +244,9 @@ namespace HiddenHarbours.Art
         /// the same way the radius is — Art must not reach into Boats for a hull's geometry (rule 4), so
         /// the number arrives as data.
         /// </summary>
-        public void ConfigureStern(float sternOffsetMeters, float bakeElevationDegrees)
+        public void ConfigureStern(float sternOffsetMeters, float bakeElevationDegrees, bool requiresGroundMotion = false)
         {
+            _requiresGroundMotion = requiresGroundMotion;
             _sternOffsetMeters = Mathf.Max(0f, sternOffsetMeters);
             _bakeElevationDegrees = Mathf.Clamp(bakeElevationDegrees, 1f, 90f);
             _wakePoseSource = null;
@@ -429,6 +431,11 @@ namespace HiddenHarbours.Art
             Vector2 heading = _wakeHeading.sqrMagnitude > 1e-8f ? _wakeHeading.normalized : Vector2.up;
             var plan = _hullBody == null ? PlannedWake() : null;
             float way = plan == null ? 1f : WayShare(plan.WakeVelocity, _wakeSpeedKnee);
+            // A following stream can overtake a slow hull. For boats that
+            // require ground motion, fade the trail as she stops and require
+            // actual sternway as well as reverse flow to swap its ends.
+            bool checkMotion = _requiresGroundMotion && _hullBody != null && _way != VesselWay.Moored;
+            bool canTrailFromBow = !checkMotion;
             Vector2 through = Vector2.zero;
             float yawRate = 0f;
             if (_primed && dt > 0f && _way != VesselWay.Moored)
@@ -436,6 +443,11 @@ namespace HiddenHarbours.Art
                 Vector2 overGround = _hullBody != null
                     ? _hullBody.linearVelocity : plan != null ? plan.WakeVelocity : (stern - _previousStern) / dt;
                 through = overGround - sample.CurrentVector;
+                if (checkMotion)
+                {
+                    way = WayShare(overGround, sample.CurrentVector.magnitude);
+                    canTrailFromBow = Vector2.Dot(overGround, heading) < 0f;
+                }
                 if (plan != null) through = Vector2.ClampMagnitude(through, overGround.magnitude);
                 yawRate = Vector2.SignedAngle(_previousHeading, heading) * Mathf.Deg2Rad / dt;
             }
@@ -462,7 +474,7 @@ namespace HiddenHarbours.Art
             // The trail is shed from the end that TRAILS: the bow, when she makes way astern (the owner,
             // 2026-11-02: it "looks off when going in reverse"). A swap of ends is a jump of the anchor,
             // so it starts the trail again exactly as a teleport does.
-            bool fromBow = halfLength > 0f && HullContactFoam.TrailFromBow(surge, _trailFromBow, in hullFoam);
+            bool fromBow = canTrailFromBow && halfLength > 0f && HullContactFoam.TrailFromBow(surge, _trailFromBow, in hullFoam);
             bool swappedEnds = _primed && fromBow != _trailFromBow;
             _trailFromBow = fromBow;
             Vector2 position = fromBow ? HullPointLaid(new Vector2(0f, halfLength)) : stern;

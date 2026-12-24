@@ -1,0 +1,7 @@
+[
+  { "key": "clam", "head": "DIGGING A CLAM", "steps": ["Look for two small holes.", "Dig beside them, not on top.", "Lift it out. Fill the hole."] },
+  { "key": "pot", "head": "BAITING A POT", "steps": ["Hang the bait inside.", "Drop it clear of the rope.", "Your buoy marks the spot."] },
+  { "key": "row", "head": "ROWING", "steps": ["Lean in. Blades up and back.", "Dip them. Pull to your chest.", "Lift them out. Let her run."] },
+  { "key": "wind", "head": "WIND ON THE WATER", "steps": ["Like glass: no wind.", "Dark patch: a puff is coming.", "White tops: stay ashore."] },
+  { "key": "cook", "head": "PICK AND COOK", "steps": ["Pick mussels at low water.", "Boil them until they open.", "One stays shut? Leave it."] }
+]

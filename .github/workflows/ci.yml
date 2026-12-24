@@ -277,7 +277,9 @@ jobs:
 
       - name: EditMode tests
         id: editmode
-        timeout-minutes: 90
+        # A slow runner takes the full 90 minutes for this half (12-24: two runs at 90, one cut off with no
+        # failing test). 120 still leaves room for the PlayMode half inside the job's own limit.
+        timeout-minutes: 120
         uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
         with:
           log-name: editmode-tests

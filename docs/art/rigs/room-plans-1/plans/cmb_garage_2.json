@@ -1,0 +1,57 @@
+{
+ "form":1,
+ "id":"cmb.garage_2",
+ "place":"cumberland",
+ "building":"garage_2",
+ "name":"the garage of house 2",
+ "use":"work",
+ "record":"structure.cmb_village_house_2_garage",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/garage_2.plan.json","dialect":"house plus"},
+ "people":"the children of house 2",
+ "special":["bicycles, and a red canoe hoped for all winter"],
+ "notes":["One shell with six others; the middle is left clear for the car."],
+ "assumed":null,
+ "outside":"CmbHouses_Garage_2.png",
+ "screen":{"facing":0,"right":[1,0],"down":[0,-1]},
+ "size":[5,7],
+ "ground":[0,0],
+ "floor":0.12,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[{"file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_garage_2.png","size":[164,211],"pivot":[82,136],"pivotZ":0,"strips":null}],
+   "strips":[],
+   "outline":[[[-2.5,-3.5],[2.5,-3.5],[2.5,3.5],[-2.5,3.5]]],
+   "rooms":[{"id":"garage","name":"the garage","kind":null,"floor":"conc","wall":"pineBoard","areas":[[-2.3,-3.3,2.3,3.3]]}],
+   "partitions":[],
+   "doorways":[],
+   "doors":[
+    {"wall":"south","at":[0,3.5],"line":[[-1.3,3.5],[1.3,3.5]],"clear":2.6,"drawn":2.6,"shut":false,"main":true,"room":"garage"},
+    {"wall":"west","at":[2.5,-1.5],"line":[[2.5,-2.075],[2.5,-0.925]],"clear":1.15,"drawn":0.95,"shut":false,"main":false,"room":"garage"}
+   ],
+   "windows":[
+    {"wall":"east","at":0,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false},
+    {"wall":"north","at":0,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false},
+    {"wall":"west","at":1.1,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false}
+   ],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"bikeStand.0","kit":"shop-fittings-1","key":"bikeStand","options":{"mat":"sfRed"},"picture":"sf_bikeStand_804c7_E","at":[-1.95,1.4],"z":0,"faces":"east","high":1,"rect":[-2.175,0.7,-1.725,2.1],"blocks":true,"mount":"ground","layer":"stand","near":-0.7},
+    {"id":"bikeStand.1","kit":"shop-fittings-1","key":"bikeStand","options":{"mat":"sfBlue"},"picture":"sf_bikeStand_98d47_E","at":[-1.95,-0.2],"z":0,"faces":"east","high":1,"rect":[-2.175,-0.9,-1.725,0.5],"blocks":true,"mount":"ground","layer":"stand","near":0.9},
+    {"id":"toyBox.2","kit":"home-furniture-1","key":"toyBox","way":"red","picture":"Home_toyBox_red","frame":2,"at":[-1.9,-1.8],"z":0,"faces":"east","high":0.66,"rect":[-2.14,-2.18,-1.6,-1.42],"blocks":true,"mount":"ground","layer":"stand","near":2.18},
+    {"id":"mower.3","kit":"resort-and-harbour-fittings-1","key":"mower","picture":"rf_mower_S","at":[1.85,1.6],"z":0,"faces":"south","high":0.98,"rect":[1.5,0.95,2.2,2.25],"blocks":true,"mount":"ground","layer":"stand","near":-0.95},
+    {"id":"junkShelf.4","kit":"resort-and-harbour-fittings-1","key":"junkShelf","options":{"seed":5},"picture":"rf_junkShelf_6cba3_W","at":[2.05,0.1],"z":0,"faces":"west","high":1.75,"rect":[1.84,-0.65,2.26,0.85],"blocks":true,"mount":"ground","layer":"stand","near":0.65},
+    {"id":"ballRack.5","kit":"shop-fittings-1","key":"ballRack","picture":"sf_ballRack_N","at":[-0.6,-3],"z":0,"faces":"north","high":1.35,"rect":[-1.4,-3.25,0.2,-2.75],"blocks":true,"mount":"ground","layer":"stand","near":3.25},
+    {"id":"junkBoxes.6","kit":"resort-and-harbour-fittings-1","key":"junkBoxes","picture":"rf_junkBoxes_N","at":[1.6,-2.9],"z":0,"faces":"north","high":0.95,"rect":[1,-3.25,2.2,-2.55],"blocks":true,"mount":"ground","layer":"stand","near":3.25}
+   ],
+   "places":[{"use":"stand","on":"junkShelf.4","at":[1.25,0.1],"faces":"east"},{"use":"browse","on":"ballRack.5","at":[-0.6,-2.25],"faces":"south"}],
+   "lamps":[],
+   "lit":{"evening":[],"night":[]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}
