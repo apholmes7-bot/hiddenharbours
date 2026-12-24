@@ -675,8 +675,8 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>
-        /// P11: every hull that draws a strip of her own, under way at 1080p: nothing bought by day, then
-        /// everything her helm can carry by day and by night.
+        /// P11: every hull that draws a strip of her own, under way at 1080p: nothing bought, then
+        /// everything her helm can carry, each by day and by night. The dev switch that fits every instrument is off.
         /// </summary>
         [UnityTest]
         public IEnumerator P11_EveryBoatsOwnStrip_BareAndBought_ByDayAndByNight()
@@ -703,7 +703,13 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.IsTrue(_host.BandController.ArtShown(i) || _host.BandController.Piece(i).Kind == HelmBandPieceKind.Cap
                                   || (_host.BandController.Piece(i).Kind == HelmBandPieceKind.Drive && _host.BandController.LeverShown != null),
                                   $"{tag}: {_host.BandController.Piece(i).Kind} is drawn from art after the last boat's was let go");
+                Assert.IsFalse(_relay.DevAllInstrumentsEnabled, "the dev switch would hide an empty place");
                 yield return Shoot("P11", tag + "_bare_day", BandRect(), tag + ": nothing bought, by day");
+                SetNight(true);
+                yield return null;
+                yield return null;
+                yield return Shoot("P11", tag + "_bare_night", BandRect(), tag + ": nothing bought, by night");
+                SetNight(false);
                 foreach (string id in FullKit(hull)) InstrumentLocker.Add(_save.Current, hull.Id, id);
                 yield return Settle(SettleSeconds);
                 yield return Shoot("P11", tag + "_full_day", BandRect(), tag + ": everything her helm can carry, by day");
