@@ -13,7 +13,7 @@ namespace HiddenHarbours.World
     public readonly struct TalkMoment
     {
         const float HoursPerDay = RoutineSchedule.HoursPerDay;
-        const double SlopeHours = 0.01;   // the water is compared with itself this far on, to see which way it goes
+        const double SlopeHours = 0.1;   // the water is compared with itself this far on, to see which way it goes
 
         public readonly int Seed, Day;
         public readonly Weekday Weekday;
@@ -163,7 +163,7 @@ namespace HiddenHarbours.World
         {
             if (!(_env is IWaveWindSource wind)) return false;
             float now = WindRound(wind, _now);
-            if ((w & TalkWind.Easy) != 0 && now >= _set.EasyBelow) return false;
+            if ((w & TalkWind.Easy) != 0 && (now >= _set.EasyBelow || wind.WaveWindAt(_now).Wind.magnitude >= _set.EasyBelow)) return false;
             if ((w & TalkWind.Blowing) != 0 && now < _set.TooMuchFrom) return false;
             if ((w & TalkWind.BlowComing) != 0 &&
                 (now >= _set.TooMuchFrom || !Reaches(wind, 0.0, _set.BlowComingHours, _set.TooMuchFrom))) return false;

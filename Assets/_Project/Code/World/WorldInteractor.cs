@@ -592,8 +592,19 @@ namespace HiddenHarbours.World
             var all = new string[own.Length + gate.Lines.Length];
             System.Array.Copy(own, all, own.Length);
             System.Array.Copy(gate.Lines, 0, all, own.Length, gate.Lines.Length);
+
+            // What they have to say about the day comes after the gate's line, as after any task's words. The
+            // night before the weather turns belongs to the story alone.
+            System.Action neighbourHeard = null;
+            if (!gate.IsPendingMorning)
+                all = NeighbourTalk.WithLine(it, metBefore, own, all, CurrentActor().PlayerKey,
+                                             GameServices.Save, _flagStore, out neighbourHeard);
             Speak(it, all, DialogueOptionPicker.RowsFor(npc.Dialogue.Options), npc.Dialogue.Id,
-                  () => { if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true); });
+                  () =>
+                  {
+                      if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true);
+                      if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
+                  });
             return true;
         }
 
