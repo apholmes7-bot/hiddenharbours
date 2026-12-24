@@ -435,17 +435,18 @@ namespace HiddenHarbours.Art
             float cut = Mathf.Clamp01(brk.z);
             if (flash < cut) return 0f;
             float span = GlintSpan(groups);
-            float x = local.x - Mathf.Floor((0.5f + (jitter.x - 0.5f) * 0.5f) * span);
-            float y = local.y - Mathf.Floor((0.5f + (jitter.y - 0.5f) * 0.5f) * span);
+            float x = local.x - Mathf.Floor(jitter.x * span);
+            float y = local.y - Mathf.Floor(jitter.y * span);
             float energy = Mathf.Clamp01((flash - cut) / Mathf.Max(1f - cut, 1e-5f));
             float rise = -slope.x * slope.y / Mathf.Max(Vector2.Dot(slope, slope), 1e-5f);
             float row = y - Mathf.Floor(x * rise + jitter.y);
             float reach = Mathf.Max(Mathf.Floor(tame.y), 1f);
             float side = jitter.y < 0.5f ? 1f : -1f;
-            float stagger = Mathf.Floor((0.5f - jitter.x) * span * 0.5f);
+            float stagger = Mathf.Floor((Mathf.Repeat(jitter.x * 8f + 0.5f, 1f) - 0.5f) * span * 0.5f);
             float gap = 2f + Mathf.Floor(Mathf.Abs(jitter.y - 0.5f) * reach * 2f);
             bool core = row == 0f && Mathf.Abs(x) <= 1f + Mathf.Floor(energy * reach + jitter.x);
-            bool echo = row == side * gap && Mathf.Abs(x - stagger) <= Mathf.Floor(energy * reach + jitter.y);
+            bool echo = row == side * gap && Mathf.Abs(x - stagger) <= Mathf.Floor(energy * reach + jitter.y)
+                && Mathf.Repeat(jitter.y * 8f + 0.5f, 1f) >= 0.35f;
             if (core && x == 0f && energy >= cut) return 1f;
             float warmth = lowSun + warmLight * (1f - lowSun);
             return core || echo ? Mathf.Lerp(Mathf.Clamp01(tame.z), 0.5f, warmth) : 0f;

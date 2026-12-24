@@ -6114,21 +6114,23 @@ Shader "HiddenHarbours/Water"
                 float2 cell = floor((pp + drift * max(_SunStreakBreak.y, 1e-3)) * max(_PixelsPerUnit, 1.0));
                 float2 id = floor(cell / span);
                 float2 jitter = float2(FoamHash21(id + RIPPLE_BREAK_SEED_A), FoamHash21(id + RIPPLE_BREAK_SEED_B));
-                float2 d = cell - id * span - floor((0.5 + (jitter - 0.5) * 0.5) * span);
+                float2 d = cell - id * span - floor(jitter * span);
                 float flash = FoamValueNoise(id + jitter + drift + RIPPLE_BREAK_SEED_C);
                 float cut = saturate(_SunStreakBreak.z);
                 if (flash < cut) return 0.0;
                 float energy = saturate((flash - cut) / max(1.0 - cut, 1e-5));
                 float rise = -slope.x * slope.y / max(dot(slope, slope), 1e-5);
                 float row = d.y - floor(d.x * rise + jitter.y);
-                // Stagger back towards the patch centre. Leave one clear row between the two strokes.
+                // Scatter the companion on a second draw of the same hash. Leave one clear row between the strokes.
                 float reach = max(floor(_SunGlintTame.y), 1.0);
                 float side = jitter.y < 0.5 ? 1.0 : -1.0;
-                float stagger = floor((0.5 - jitter.x) * span * 0.5);
+                float stagger = floor((frac(jitter.x * 8.0 + 0.5) - 0.5) * span * 0.5);
                 float gap = 2.0 + floor(abs(jitter.y - 0.5) * reach * 2.0);
                 float wings = floor(energy * reach + jitter.x);
                 float core = step(abs(d.x), 1.0 + wings) * step(abs(row), 0.0);
-                float echo = step(abs(d.x - stagger), floor(energy * reach + jitter.y)) * step(abs(row - side * gap), 0.0);
+                // About a third of the groups are a single dash, so no one shape repeats down the columns.
+                float echo = step(abs(d.x - stagger), floor(energy * reach + jitter.y)) * step(abs(row - side * gap), 0.0)
+                           * step(0.35, frac(jitter.y * 8.0 + 0.5));
                 // Only the centre of a strong flash reaches full light. Keep its wings and the
                 // companion at a second flat tone, lifted when the low sun tints the water.
                 float hot = core * step(abs(d.x), 0.0) * step(cut, energy);
