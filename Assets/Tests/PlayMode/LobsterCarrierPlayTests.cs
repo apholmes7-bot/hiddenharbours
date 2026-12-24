@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections;
+using HiddenHarbours.App;
 using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
@@ -14,6 +15,110 @@ namespace HiddenHarbours.Tests.PlayMode
         protected override string Subject => "LobsterCarrier";
         protected override string Neighbour => "MusselBoat";
         protected override string PhotoVariable => "HH_CARRIER_PHOTOS";
+
+        [UnityEngine.TestTools.UnityTest]
+        public IEnumerator CompanionwayFromTheWheelhouse()
+        {
+            yield return BoardAtWheel("HH_STAIR_PHOTOS");
+            var boat = Object.FindAnyObjectByType<DevBoatPicker>().transform;
+            var sw = Object.FindAnyObjectByType<ControlSwitcher>();
+            var deck = Object.FindAnyObjectByType<PlayerWalkController>().GetComponent<DeckWalkController>();
+            var cabin = boat.GetComponent<BoatInteriorInstaller>().Interior;
+            var camera = _stage.Camera;
+            var follow = camera.GetComponent<CameraFollow>();
+            follow.FramingHeld = true;
+            follow.SetFraming(5f, false);
+            follow.enabled = false;
+            Time.timeScale = 1;
+            Assert.IsTrue(sw.BeginInteract());
+            yield return null;
+            Assert.IsTrue(cabin.IsInside);
+            var def = cabin.Def;
+            var route = def.Routes[0];
+            var input = new HeldDeckIntents();
+            deck.ConfigureDeckInput(input);
+            deck.SnapToDeckLocal(new Vector2(.25f, 1.15f));
+
+            IEnumerator Plate(string file, bool overlay)
+            {
+                for (int f = 0; f < 15; f++) yield return null;
+                var presenter = deck.GetComponent<DeckRiderMeshPresenter>();
+                Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
+                Vector3 focus = presenter.PresentationRoot.position;
+                camera.transform.position = new Vector3(boat.position.x, focus.y + .5f, camera.transform.position.z);
+                for (int f = 0; f < 3; f++) yield return null;
+                var pixels = _stage.Capture();
+                if (overlay)
+                {
+                    var (centre, radius) = route.CatchAt(true, def);
+                    // Project the floor through the same lens as the rider. Tint only walkable pixels.
+                    Vector2 Screen(Vector2 local) => camera.WorldToScreenPoint(presenter.PresentationRoot.position +
+                        (Vector3)DeckAreaMath.DeckToWorld(local - deck.DeckLocalPosition, 0f,
+                            DeckWalkController.DrawnHeadingDegreesOf(boat), DeckWalkController.BakeElevationDegreesOf(boat)));
+                    Vector2 origin = Screen(Vector2.zero);
+                    Vector2 x = Screen(Vector2.right) - origin, y = Screen(Vector2.up) - origin;
+                    for (int row = 0; row < _stage.Height; row++)
+                    for (int col = 0; col < _stage.Width; col++)
+                    {
+                        Vector2 v = new Vector2(col, row) - origin;
+                        Vector2 local = new Vector2(Vector2.Dot(x, v) / x.sqrMagnitude, Vector2.Dot(y, v) / y.sqrMagnitude);
+                        if (!BoatCabinWalkMath.IsStandable(def.Levels[cabin.Level], local)) continue;
+                        float distance = Vector2.Distance(local, centre);
+                        bool caught = distance <= radius;
+                        float alpha = caught ? (distance > radius - .025f ? 1f : .65f) : .23f;
+                        int i = 4 * (row * _stage.Width + col);
+                        pixels[i] = (byte)Mathf.Lerp(pixels[i], caught ? 255 : 20, alpha);
+                        pixels[i + 1] = (byte)Mathf.Lerp(pixels[i + 1], caught ? 185 : 240, alpha);
+                        pixels[i + 2] = (byte)Mathf.Lerp(pixels[i + 2], caught ? 22 : 255, alpha);
+                    }
+                }
+                _stage.SavePlate(file + ".png", pixels);
+            }
+            // With no per-end tuning the original 85 mm catch is still in force.
+            // Restore it immediately after the matched exposure, even if the camera fails.
+            var authored = route.FromReach;
+            try
+            {
+                route.FromReach = default;
+                yield return Plate("wheelhouse-before", true);
+            }
+            finally { route.FromReach = authored; }
+            yield return Plate("wheelhouse-after", true);
+            float previous = Time.captureDeltaTime;
+            try
+            {
+                Time.captureDeltaTime = 1f / 60;
+                int bridge = cabin.Level;
+                deck.SnapToDeckLocal(new Vector2(.75f, .8f));
+                yield return null;
+                for (int f = 0; f < 60 && cabin.Level == bridge; f++)
+                {
+                    input.Walk(Vector2.up);
+                    yield return null;
+                }
+                input.Release();
+                Assert.AreNotEqual(bridge, cabin.Level);
+                yield return Plate("below", false);
+                for (int f = 0; f < 8; f++)
+                {
+                    input.Walk(Vector2.down);
+                    yield return null;
+                }
+                for (int f = 0; f < 30 && cabin.Level != bridge; f++)
+                {
+                    input.Walk(Vector2.up);
+                    yield return null;
+                }
+                input.Release();
+                Assert.AreEqual(bridge, cabin.Level);
+                yield return Plate("back-up", false);
+            }
+            finally
+            {
+                deck.ConfigureDeckInput(null);
+                Time.captureDeltaTime = previous;
+            }
+        }
 
         protected override IEnumerator BelowDeck(GameObject player, BoatController boat)
         {

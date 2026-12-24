@@ -216,7 +216,16 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
                 return anchor;
             }).ToArray();
+            var previousRoutes = interior.Routes;
             interior.Routes = walk.Areas.Where(a => a.IsClimb).Select(a => Route(a, walk, cuts, levelForArea, deck, interior)).ToArray();
+            // The rig places the steps. Walk tuning belongs to the interior and survives a bake.
+            foreach (var route in interior.Routes)
+            {
+                var prior = previousRoutes?.FirstOrDefault(r => r?.Id == route.Id);
+                if (prior == null) continue;
+                route.FromReach = prior.FromReach;
+                route.ToReach = prior.ToReach;
+            }
             EmitEntryLandings(walk, interior);
             return result;
         }

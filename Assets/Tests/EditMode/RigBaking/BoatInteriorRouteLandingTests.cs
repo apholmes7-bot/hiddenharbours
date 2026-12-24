@@ -21,6 +21,27 @@ namespace HiddenHarbours.Tests.RigBaking
     {
         const float Tolerance = 0.1f;
 
+        [Test]
+        public void OnlyTheCarrierCompanionOverridesTheHullReach()
+        {
+            int overrides = 0;
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:BoatInteriorDef"))
+            {
+                var def = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(
+                    UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                foreach (var route in def.Routes ?? System.Array.Empty<BoatInteriorRoute>())
+                {
+                    Assert.AreEqual(default(BoatInteriorRoute.EndReach), route.ToReach, def.name);
+                    if (route.FromReach.Equals(default(BoatInteriorRoute.EndReach))) continue;
+                    Assert.AreEqual("interior.lobster_carrier_iso", def.Id);
+                    Assert.AreEqual("companion", route.Id);
+                    Assert.Greater(route.FromReach.RadiusMetres, def.RouteEndReach);
+                    overrides++;
+                }
+            }
+            Assert.AreEqual(1, overrides);
+        }
+
         static BoatInteriorLevel Level(string id, float x0, float x1, float y0, float y1, float z) =>
             new BoatInteriorLevel
             {

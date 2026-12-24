@@ -39,10 +39,10 @@ namespace HiddenHarbours.Tests.PlayMode
 
         static BoatHullDef Hull(string name) => AssetDatabase.LoadAssetAtPath<BoatHullDef>(Boats + name + ".asset");
 
-        IEnumerator Load(string scene)
+        IEnumerator Load(string scene, string variable = null)
         {
-            _output = System.Environment.GetEnvironmentVariable(PhotoVariable);
-            if (string.IsNullOrEmpty(_output)) Assert.Ignore($"Set {PhotoVariable} to capture {Subject}.");
+            _output = System.Environment.GetEnvironmentVariable(variable ?? PhotoVariable);
+            if (string.IsNullOrEmpty(_output)) Assert.Ignore($"Set {variable ?? PhotoVariable} to capture {Subject}.");
             WharfNightStage.RequireAGraphicsDevice();
             Directory.CreateDirectory(_output);
             _intro = GameServices.OpeningCinematicRunning;
@@ -144,10 +144,9 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        [UnityTest]
-        public IEnumerator AtTheWheelAndUnderWay()
+        protected IEnumerator BoardAtWheel(string variable = null)
         {
-            yield return Load("StPeters");
+            yield return Load("StPeters", variable);
             var picker = Object.FindAnyObjectByType<DevBoatPicker>();
             var sw = Object.FindAnyObjectByType<ControlSwitcher>();
             var player = Object.FindAnyObjectByType<PlayerWalkController>();
@@ -178,6 +177,17 @@ namespace HiddenHarbours.Tests.PlayMode
             boat.enabled = false;
             boat.transform.rotation = Quaternion.identity;
             yield return _stage.FrameOn(boat.transform.position);
+        }
+
+        [UnityTest]
+        public IEnumerator AtTheWheelAndUnderWay()
+        {
+            yield return BoardAtWheel();
+            var sw = Object.FindAnyObjectByType<ControlSwitcher>();
+            var boat = Object.FindAnyObjectByType<DevBoatPicker>().GetComponent<BoatController>();
+            var player = Object.FindAnyObjectByType<PlayerWalkController>();
+            var hull = Hull(Subject);
+            Vector2 sea = boat.transform.position;
             var follow = _stage.Camera.GetComponent<CameraFollow>();
             follow.FramingHeld = true;
             follow.SetFraming(8f, false);

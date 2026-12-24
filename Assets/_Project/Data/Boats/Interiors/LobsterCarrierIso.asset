@@ -278,6 +278,12 @@ MonoBehaviour:
     Placed: 1
     FromPoint: {x: 1.14, y: 1.65, z: 1.27}
     ToPoint: {x: 1.14, y: 3.45, z: 0.75}
+    FromReach:
+      RadiusMetres: 0.46
+      OffsetMetres: {x: -0.185, y: 0.26}
+    ToReach:
+      RadiusMetres: 0
+      OffsetMetres: {x: 0, y: 0}
     NotPlacedBecause: 
   FloorToleranceMetres: 0.1
   RouteEndReachMetres: 0.085

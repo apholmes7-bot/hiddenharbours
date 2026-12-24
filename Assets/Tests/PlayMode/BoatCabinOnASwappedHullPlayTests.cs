@@ -815,11 +815,12 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator LobsterCarrier_WalkFromTheCratesToBothBunksAndBack()
+        public IEnumerator LobsterCarrier_WalkFromTheCratesToBothBunksAndBack([Values(30, 60)] int fps)
         {
             Rig rig = NewDoryRig();
             var hull = LoadHull("LobsterCarrier");
             PinTime();
+            Time.captureDeltaTime = 1f / fps;
             yield return null;
             yield return Board(rig);
             rig.Picker.Show(hull);
@@ -828,19 +829,28 @@ namespace HiddenHarbours.Tests.PlayMode
             var held = new HeldDeckIntents();
             deck.ConfigureDeckInput(held);
             Vector2 Reach(string id) => System.Array.Find(hull.Visual.Interior.Anchors, a => a.Id == id).ReachPoint;
-            IEnumerator Walk(Vector2 target)
+            var cabin = rig.Installer.Interior;
+            void Hold(Vector2 direction, float magnitude = 1f)
             {
                 var boat = rig.Boat.transform;
-                for (int i = 0; i < 240; i++)
+                held.Walk(DeckAreaMath.DeckToWorld(direction, 0f, DeckWalkController.DrawnHeadingDegreesOf(boat),
+                    DeckWalkController.BakeElevationDegreesOf(boat)).normalized * magnitude);
+            }
+            IEnumerator Walk(Vector2 target)
+            {
+                int level = cabin.Level;
+                bool inside = cabin.IsInside;
+                for (int i = 0; i < 4 * fps; i++)
                 {
                     Vector2 delta = target - deck.DeckLocalPosition;
-                    if (delta.magnitude < 0.03f) break;
-                    held.Walk(DeckAreaMath.DeckToWorld(delta, 0f, DeckWalkController.DrawnHeadingDegreesOf(boat),
-                        DeckWalkController.BakeElevationDegreesOf(boat)).normalized);
+                    if (delta.magnitude < .008f) break;
+                    Hold(delta, Mathf.Min(1f, delta.magnitude * fps / 4f));
                     yield return null;
+                    if (inside && cabin.IsInside)
+                        Assert.AreEqual(level, cabin.Level, $"unexpected stair on the walk to {target:F3}");
                 }
                 held.Release();
-                Assert.Less(Vector2.Distance(deck.DeckLocalPosition, target), 0.04f,
+                Assert.Less(Vector2.Distance(deck.DeckLocalPosition, target), .01f,
                     $"stopped at {deck.DeckLocalPosition:F3} heading for {target:F3}");
             }
             deck.SnapToDeckLocal(Reach("crates"));
@@ -875,6 +885,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             Assert.AreEqual(ControlMode.OnDeck, rig.Switcher.Mode);
             yield return Walk(new Vector2(.25f, .87f));
+            // Approach the pedestal from astern, then return to the door before going to port.
+            yield return Walk(new Vector2(-.35f, 1.06f));
+            yield return Walk(new Vector2(.25f, .87f));
             yield return Walk(Reach("slip_table"));
             yield return Walk(new Vector2(-.905f, 1.36f));
             yield return Walk(new Vector2(-1.32f, 1.86f));
@@ -888,20 +901,18 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Walk(Reach("slip_table"));
             yield return Walk(new Vector2(.25f, .87f));
 
-            IEnumerator Cross(Vector2 near, Vector2 far)
+            int bridge = cabin.Level;
+            int below = cabin.LevelIndexAtHeight(.75f);
+            IEnumerator Cross(Vector2 direction, int destination)
             {
-                for (int i = 0; i < 120 && Vector2.Distance(deck.DeckLocalPosition, far) > .1f; i++)
+                for (int i = 0; i < fps && cabin.Level != destination; i++)
                 {
-                    var delta = near - deck.DeckLocalPosition;
-                    held.Walk(DeckAreaMath.DeckToWorld(delta, 0f, DeckWalkController.DrawnHeadingDegreesOf(rig.Boat.transform),
-                        DeckWalkController.BakeElevationDegreesOf(rig.Boat.transform)).normalized);
+                    Hold(direction);
                     yield return null;
                 }
                 held.Release();
-                Assert.Less(Vector2.Distance(deck.DeckLocalPosition, far), .1f, $"stairs at {deck.DeckLocalPosition:F3}");
+                Assert.AreEqual(destination, cabin.Level, $"stairs at {deck.DeckLocalPosition:F3}, {fps} fps");
             }
-            var route = hull.Visual.Interior.Routes[0];
-            Assert.IsTrue(route.Placed, route.NotPlacedBecause);
             var oldClock = GameServices.Clock;
             var clockGo = Spawn("CarrierClock");
             clockGo.SetActive(false);
@@ -916,11 +927,20 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Config.BunkRequiresMooredOrAnchored = false;
             try
             {
-                foreach (string id in new[] { "berth_aft", "berth_v" })
+                // Walk straight ahead from the full width of the well, including both edges.
+                // Return along the aisle towards the opposite bunk, never steering at the stair.
+                float[] starts = { .52f, .63f, .74f, .85f, .96f, 1.07f, 1.18f, 1.29f, 1.39f };
+                for (int i = 0; i < starts.Length; i++)
                 {
-                    yield return Walk(new Vector2(1.14f, 1.2f));
-                    yield return Cross(route.FromPoint, route.ToPoint);
+                    yield return Walk(new Vector2(starts[i], .78f));
+                    yield return Cross(Vector2.up, below);
                     Assert.AreEqual(.75f, deck.DeckHeightMeters, .01f);
+                    for (int frame = 0; frame < fps; frame++)
+                    {
+                        yield return null;
+                        Assert.AreEqual(below, cabin.Level, "standing at the foot");
+                    }
+                    string id = i % 2 == 0 ? "berth_aft" : "berth_v";
                     yield return Walk(Reach(id));
                     yield return null;
                     Assert.IsTrue(rig.Switcher.BeginInteract(), id);
@@ -928,7 +948,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     StringAssert.EndsWith("." + id, SleepFlow.Request.BedId);
                     SleepFlow.Decline();
                     yield return null;
-                    yield return Cross(route.ToPoint, route.FromPoint);
+                    Vector2 opposite = Reach(i % 2 == 0 ? "berth_v" : "berth_aft");
+                    yield return Cross(opposite - deck.DeckLocalPosition, bridge);
                     Assert.AreEqual(1.27f, deck.DeckHeightMeters, .01f);
                 }
             }
@@ -938,7 +959,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!installed) RestSaveResponder.Uninstall();
                 GameServices.Clock = oldClock;
             }
-            yield return Walk(new Vector2(1.14f, 1.2f));
+            yield return Walk(new Vector2(.95f, .78f));
             yield return Walk(new Vector2(.25f, .87f));
             yield return Walk(new Vector2(.25f, -.08f));
             Assert.IsFalse(rig.Installer.Interior.IsInside);
@@ -1645,11 +1666,11 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             CabinWalkGraph g = w.Graph;
             BoatInteriorRoute route = g.Def.Routes[hop.Index];
-            Vector3 near = hop.NearEnd == 0 ? route.FromPoint : route.ToPoint;
+            var (near, reach) = route.CatchAt(hop.NearEnd == 0, g.Def);
             string end = $"{route.Id}'s end ({near.x:0.00}, {near.y:0.00}) at {near.z:0.00} m";
-            if (!TryTarget(w, live, near, g.Reach, out Vector2 target))
+            if (!TryTarget(w, live, near, reach, out Vector2 target))
             {
-                w.Fail($"no point of {g.Name(live)} she can stand on lies within {g.Reach:0.00} m of {end}");
+                w.Fail($"no point of {g.Name(live)} she can stand on lies within {reach:0.00} m of {end}");
                 yield break;
             }
             Func<bool> taken = () => !LiveNode(w).SamePlace(live);
@@ -1659,7 +1680,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int f = 0; f < CrossingFrames && !taken(); f++) yield return null;
             if (taken()) yield break;
 
-            float beyond = RouteRearmMultiple * g.Reach + CabinLegs.TargetMargin;
+            float beyond = RouteRearmMultiple * reach + CabinLegs.TargetMargin;
             if (CabinLegs.TryBackOff(g, live, w.At, near, beyond, out Vector2 back))
             {
                 w.Report.AppendLine($"    stepped clear of {route.Id} to ({back.x:0.00}, {back.y:0.00}) and back, " +

@@ -1413,7 +1413,7 @@ namespace HiddenHarbours.Player
         /// ⭐ <b>Has she just stepped onto the end of one of her cabin's routes — and if so, take it.</b>
         /// A companionway, a stair or a ladder leg is a <see cref="BoatInteriorRoute"/> with a point at
         /// each end, placed by the importer on the floor each end names; stepping within
-        /// <see cref="BoatInteriorDef.RouteEndReach"/> of an end, at that end's height to within
+        /// the reach given by <see cref="BoatInteriorRoute.CatchAt"/>, at that end's height to within
         /// <see cref="BoatInteriorDef.FloorTolerance"/>, carries her to the other. Deck to room goes in
         /// (<see cref="ICabinFloors.TryEnter"/>), room to room changes level
         /// (<see cref="ICabinFloors.TryGoToLevel"/>), room to deck comes out
@@ -1475,9 +1475,10 @@ namespace HiddenHarbours.Player
                 }
                 else
                 {
+                    var foot = route.CatchAt(!fromHigh, def);
                     if (landing.EntryLandingDoor != null || sign > 0f || floors.Level != room
                         || !IsOnRouteEnd(new Vector3(_deckLocal.x, _deckLocal.y, _deckHeight),
-                                         lower, def.RouteEndReach, def.FloorTolerance)) continue;
+                                         foot.centre, foot.radius, def.FloorTolerance)) continue;
                     if (!landing.TryGoToLanding(door)) continue;
                     Vector3 arrival = landing.EntryLandingArrivalPoint;
                     _deckLocal = arrival;
@@ -1502,7 +1503,6 @@ namespace HiddenHarbours.Player
             if (inside && !walkingALevel) return false;
 
             Vector3 here = new Vector3(_deckLocal.x, _deckLocal.y, _deckHeight);
-            float reach = def.RouteEndReach;
             float tolerance = def.FloorTolerance;
 
             if (!ReferenceEquals(_routesOf, def) || _routeArmed.Length != routes.Length)
@@ -1511,29 +1511,31 @@ namespace HiddenHarbours.Player
                 _routeArmed = new bool[routes.Length];   // on a new def only, never per tick (rule 7)
                 _routesSeeded = false;
             }
-            if (!_routesSeeded)
-            {
-                for (int i = 0; i < routes.Length; i++)
-                    _routeArmed[i] = routes[i] != null
-                                     && !IsOnRouteEnd(here, routes[i].FromPoint, reach, tolerance)
-                                     && !IsOnRouteEnd(here, routes[i].ToPoint, reach, tolerance);
-                _routesSeeded = true;
-            }
+            bool seed = !_routesSeeded;
+            _routesSeeded = true;
 
             for (int i = 0; i < routes.Length; i++)
             {
                 BoatInteriorRoute r = routes[i];
                 if (r == null || !r.Placed) continue;
                 if (EntryDoorForRoute(def, r.Id) != null) continue; // Never a deck bypass of its door.
+                var from = r.CatchAt(true, def);
+                var to = r.CatchAt(false, def);
+                if (seed)
+                {
+                    _routeArmed[i] = !IsOnRouteEnd(here, from.centre, from.radius, tolerance)
+                                     && !IsOnRouteEnd(here, to.centre, to.radius, tolerance);
+                    continue;
+                }
                 if (!_routeArmed[i])
                 {
-                    _routeArmed[i] = IsClearOfRouteEnd(here, r.FromPoint, reach, tolerance)
-                                     && IsClearOfRouteEnd(here, r.ToPoint, reach, tolerance);
+                    _routeArmed[i] = IsClearOfRouteEnd(here, from.centre, from.radius, tolerance)
+                                     && IsClearOfRouteEnd(here, to.centre, to.radius, tolerance);
                     continue;
                 }
 
-                bool fromHere = IsOnRouteEnd(here, r.FromPoint, reach, tolerance);
-                if (!fromHere && !IsOnRouteEnd(here, r.ToPoint, reach, tolerance)) continue;
+                bool fromHere = IsOnRouteEnd(here, from.centre, from.radius, tolerance);
+                if (!fromHere && !IsOnRouteEnd(here, to.centre, to.radius, tolerance)) continue;
 
                 RouteEnd near = ClassifyRouteEnd(floors, deck, fromHere ? r.FromLevel : r.ToLevel,
                                                  fromHere ? r.FromPoint : r.ToPoint, out int nearLevel);
