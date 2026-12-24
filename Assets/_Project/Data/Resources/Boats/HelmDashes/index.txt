@@ -1,4 +1,5 @@
 boat.cape_islander HelmDashCape
+boat.console_skiff HelmDashConsoleSkiff
 boat.dory_outboard HelmDashOutboardDory
 boat.lease_scow HelmDashLeaseScow
 boat.lobster_boat HelmDashLobsterFirstBoat
@@ -24,3 +25,8 @@ boat.mussel_boat HelmDashMusselBoat
 boat.oyster_skiff HelmDashOysterSkiff
 boat.punt HelmDashPunt
 boat.punt_upgraded HelmDashPuntUpgraded
+boat.sport_skiff HelmDashSportSkiffSingle
+boat.sport_skiff_mk2 HelmDashSportSkiff2
+boat.sport_skiff_twin HelmDashSportSkiffTwin
+boat.zodiac_frc HelmDashInflatableSingle
+boat.zodiac_hurricane HelmDashInflatableTwin
