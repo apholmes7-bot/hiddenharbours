@@ -1,0 +1,289 @@
+{
+ "schema": "hidden-harbours/nmc-work-vehicles@1/sources",
+ "scripts": [
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/parts.js",
+   "sha256Lf": "9cec44bb74d6cadd103c5fe80d7bdb2cd24de9e8d42c4fd788a0f00d999ddba4"
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/vehicles.js",
+   "sha256Lf": "e1f113a5767d3b3943c4cbac3ded14238aec8fe74c6decfb4d1143d0076646be"
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/work.js",
+   "sha256Lf": "e721a0a40a698417682255c23b2add3b9bfc1ad52e2fe6d3dae7c6c0825c2d10"
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/bake.cjs",
+   "sha256Lf": "0fbe2825edb26008703e3f5abfca35579ed22f0b5ebd9c33d2bb6116a69761db"
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/lib/host.cjs",
+   "sha256Lf": "f86f878ad01d270d9f79a6d9ccbfd54f04ab6cda49dccdb56b31aa75d45dd7f8"
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/lib/look.cjs",
+   "sha256Lf": "9463aa6bb1016c3827b581fa3eb7f06bee8d766dd765e71b9262cba39ba05376"
+  }
+ ],
+ "delivered": [
+  {
+   "path": "docs/art/rigs/nmc-set-pieces-kit/lib/weatherSky.js",
+   "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+  },
+  {
+   "path": "docs/art/rigs/nmc-set-pieces-kit/lib/coastalPass.js",
+   "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+  },
+  {
+   "path": "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js",
+   "sha256Lf": "30e659b1a54a654d18a9006c2c311212b8c93a4b17c3501654770bc6d1af1c34"
+  },
+  {
+   "path": "docs/art/rigs/plaza-stores/nmcStores.js",
+   "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_maroon_n.png",
+   "rgbaSha256": "fd1e61b19ea5b8ef36ee7d3ef5177506e6676a4670b2091eda8b5e5a8b50e4af",
+   "fileSha256": "42af213584fb9e7399e0ca0ecd573da61f6e77f2b14154c05710a318a2212552",
+   "lookPixels": 641
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_maroon_e.png",
+   "rgbaSha256": "56cbb9fa92756810faf9d9ea7241f12ad8e7e8ee7fc7c875c80e80b1d41031db",
+   "fileSha256": "1962bf33f3bba9b8fb856f60694e3a5ebe1d2cde777c08340bea08ef83930594",
+   "lookPixels": 1056
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_maroon_s.png",
+   "rgbaSha256": "64bf14f2da7eb8860dca2be1f2937ae56a06f77acc00c5793e77b810e5fb20ef",
+   "fileSha256": "38ecb631d497676b007a860b6014a5939b2e990cdee2d09ee53aaba3d12ccc39",
+   "lookPixels": 530
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_maroon_w.png",
+   "rgbaSha256": "6628eb65437cd74984775cb6df60ae776887388c4499b9c7e95e7e5238800363",
+   "fileSha256": "b148ab031e1d7d74664cb79c83f865dc4be8dcb593ec64d66dd1e7ce5db5ba54",
+   "lookPixels": 1232
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_teal_n.png",
+   "rgbaSha256": "f1c3fe8be88649f0aebb1f9471a563621403afa3107ee4a59ecc04b3531e578f",
+   "fileSha256": "2d25778b6b390640b3a5f0fc23d59a3be03fbbf369c0b13fc091f473ea964fd7",
+   "lookPixels": 641
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_teal_e.png",
+   "rgbaSha256": "aac4c7f6052fc33e26f26f35db7f918c3b497aea91ba5ae0d948c13ae7b42d46",
+   "fileSha256": "e9a1b3688578f103a45df59a5395ca428f7db803a6c7d3750adff83db85caa94",
+   "lookPixels": 1056
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_teal_s.png",
+   "rgbaSha256": "3a8d163f138c759227761cfebcdf57a25c33f406eb4ca060c0b28b3e852157e3",
+   "fileSha256": "2a22d8029f5f30a16fe055d5c7ad70e8d89a56b0b59358187e5518b78f79e378",
+   "lookPixels": 530
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_minivan_teal_w.png",
+   "rgbaSha256": "d9f477fba951203692b15bf42750d30f134c7e5c785c9ce9b92571f93159c857",
+   "fileSha256": "ff7b66fddedf523b416274bbe8c503f0e603c15f25732591b77e4b70745547eb",
+   "lookPixels": 1232
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_green_n.png",
+   "rgbaSha256": "4b2cd600cb4bb85c1b17f602e0bcb9f58a0a6f66ffa55a13515966242dd2c103",
+   "fileSha256": "74ca4e5e821c20dd134a269b7d0d6e337cefa070dbcc2f6b57acf58297282d16",
+   "lookPixels": 774
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_green_e.png",
+   "rgbaSha256": "c53dd1ab949266299a61378c58b1d991df4c7b2c44dd30ceb0005a3e3eb24b8e",
+   "fileSha256": "949506a0485db9c64b52b623f83f59327baa1b5a9920cbdedff91baa4a4fa67b",
+   "lookPixels": 1234
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_green_s.png",
+   "rgbaSha256": "01c189c56576af29311b5dd4418a592abd9888b21816f3bcf9d5ce1f83c1ba97",
+   "fileSha256": "5a933e1a4ce624b7594332a02e0f4331c650602374bb577b33d2f9f6b99e353b",
+   "lookPixels": 871
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_green_w.png",
+   "rgbaSha256": "183896752004cca0b64f2290a3c5639d4d6297804f3babf94a04ca8a6f1c901a",
+   "fileSha256": "f3e9ac892241598ebaf53f8ba8304ea2d5af6d1c6134dbb10de3778cfb22e141",
+   "lookPixels": 1560
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_white_n.png",
+   "rgbaSha256": "9b6eee160859cd3937c79d885a30c61229d62d40909a14e31984973cb6972489",
+   "fileSha256": "00ae3b38a52961382987d6cf2694b80b23a4b233461b6288629601ef4dc2ff82",
+   "lookPixels": 774
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_white_e.png",
+   "rgbaSha256": "ae58572d63bc05ebc0ce9ff7f967d2ebddbf0c7f46d8c85d18402ba443b3c924",
+   "fileSha256": "f70472ff3fcbcf106756a4f032283fc053fadbb001ccc1f63c20a05152b0a53e",
+   "lookPixels": 1234
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_white_s.png",
+   "rgbaSha256": "86220387995c9d66026cf24c5f4405151c1610030169e7a1b0895ce59121e4d2",
+   "fileSha256": "a2fe3f3e5b8e7680b307b6b0c4a5b3f335c47f5e4c443e6ab19d915a94772828",
+   "lookPixels": 871
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_sport_utility_white_w.png",
+   "rgbaSha256": "0b7a828078300be9ce8b80cf420e15d55f1b9e43178869c943d02e1f8483a598",
+   "fileSha256": "92e6aa3c1e5125d25e0c41eca2480ba4125988ef7ad1a3ad689dce45d7bb7edb",
+   "lookPixels": 1560
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_orange_n.png",
+   "rgbaSha256": "a9ef7303aff20024347b672c4df804d386a4577ad285201b830cb442079e4b47",
+   "fileSha256": "191e0055e9fafd62a91ee8723a983864a40df3230e8addd5904bc9548fab3487",
+   "lookPixels": 1239
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_orange_e.png",
+   "rgbaSha256": "f50ab097f9de550f4a571816826ba5d4fa2190a056756cb9ffba96b21f6a97c7",
+   "fileSha256": "849322c13ef89c3d5472b98095970eb616038fe15ee0b41b9ba5eddae8b0e2a7",
+   "lookPixels": 1451
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_orange_s.png",
+   "rgbaSha256": "c519bba565c98f7f404516cbb937ed9dd7f84dc49af4d9f830ee04e52f627b9c",
+   "fileSha256": "4b3af252b3737a89a4ea0274d05b231d947f31be763040e2215060f839724fea",
+   "lookPixels": 1212
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_orange_w.png",
+   "rgbaSha256": "1ebaae9fddfd807680c511c09c28c7c22ea4e091a8a14de2ec57678b4d27b992",
+   "fileSha256": "45f1e77841f548c536ac606fd7e7c4cd703e9adebbf01f8a8b12721431f1b2fb",
+   "lookPixels": 1308
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_red_n.png",
+   "rgbaSha256": "33834dce15049ccfc65bfa4aeea6078ffd81378f669af69832a1dd00525c4986",
+   "fileSha256": "7a912e6be337c066a2ea6f6964cce3b59af4c4c2eaec07fb426722e47adbc686",
+   "lookPixels": 1239
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_red_e.png",
+   "rgbaSha256": "d8b96447f82e3ae4779f705b8c60078023ba1d5a1021a6835fe683bd349509e1",
+   "fileSha256": "e37ee8277f65e908b36f94f34b90b5b2af74d04dee5f0813cc7a47eb0feadd30",
+   "lookPixels": 1451
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_red_s.png",
+   "rgbaSha256": "c1dd95da389c3ca5e7ae7e9e38a33f16836a61c3f4e5b4d72c35885f3bd236ab",
+   "fileSha256": "b44fb219985fa8cf742b7d838ab3adc4dd625a74bb11a93029bce8357c91bf46",
+   "lookPixels": 1212
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_tractor_red_w.png",
+   "rgbaSha256": "f954360fcc9a15c283583222e4737f0543564e883df025a454f4781edab004fb",
+   "fileSha256": "0b1ed5225700c05c68a5f7259243cd01941e24f8b079e5b4d32f3e5256e35295",
+   "lookPixels": 1308
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_yellow_n.png",
+   "rgbaSha256": "85e30ac2e919228764fdabde4bd4c48a0caf273d9970d1e077115aef3c2c9454",
+   "fileSha256": "6441d5268627c93e3e501d083545901d27dc1d4180469ca05f291fd8be0bc4f2",
+   "lookPixels": 1070
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_yellow_e.png",
+   "rgbaSha256": "a0c30fe82628b703c958e73b414c51a8e1fd29aff63343f2f0b40444d9e03efe",
+   "fileSha256": "2c16221050a100b9d004f72e66ccfa5f5b39ab45134f043f84462e76de49af91",
+   "lookPixels": 1887
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_yellow_s.png",
+   "rgbaSha256": "0f9ab0ad69775cf4010bb3bb14283ceda65479eb9c6bf8791bcb636345cc0a02",
+   "fileSha256": "e2d224774b0e8cdd96734a96a81caad2e36d03ce1d4ae837e3f9494f87fad83b",
+   "lookPixels": 1369
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_yellow_w.png",
+   "rgbaSha256": "2ff5fab0d5f7a096078e28f26c220592783ed24fcd1bc6a51e517a50a6b8d348",
+   "fileSha256": "d283c7abcf84728ba0ff35b90db2dd4aa34e0e07f835561f2873883b91a25f75",
+   "lookPixels": 2235
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_red_n.png",
+   "rgbaSha256": "9e686387e3291d9c0d9faabd2901b16304c6992c9aad816c9090320c815f0c51",
+   "fileSha256": "28776eab6475c001fe67645a99ba59be45dcf73919f09bf24fb5ff1ffbeae3ae",
+   "lookPixels": 1070
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_red_e.png",
+   "rgbaSha256": "59d5ee780b92d530d1a59823d167924fdb282b8d4d19539e8feba01d821295b8",
+   "fileSha256": "eea254f04a89bf2ae6ebdde9612b44b911f6eeec46fe06006beddc88ed4ab900",
+   "lookPixels": 1887
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_red_s.png",
+   "rgbaSha256": "093f7240515da558e5fe09a238ac48bfc2397e1a74ea66045c860a23954be2cf",
+   "fileSha256": "1bacadf159ace8f24c1047c7ee32f58bec90fd2804048c730f17b8151e16d793",
+   "lookPixels": 1369
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles/nmc_parked_forklift_red_w.png",
+   "rgbaSha256": "a2432faf2197047c456edbc0b1a5b9ef33107f8fa4adcb6f351a4d8a2f7937ce",
+   "fileSha256": "2d049eab2f9d0ed9c88bc8851d17c270b54f9b47ed578141f80e817d2663ee72",
+   "lookPixels": 2235
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_pine_n.png",
+   "rgbaSha256": "043db00bea2a63f2c414b01cd25599e4399c490cd5d84b386becea8cad8ac1cc",
+   "fileSha256": "f624deccce8d602889767736c177c6532e78a947cf47933cf5f7eeb014c9422f",
+   "lookPixels": 293
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_pine_e.png",
+   "rgbaSha256": "2a772ff6ac988349c9de60cb89d93c5a041f5ce676c03733edbe085511a0a382",
+   "fileSha256": "6fe9ed70e2e721e1f1ebdf1bab5c5923392b117f977e89bd424cd633f26b3ace",
+   "lookPixels": 110
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_pine_s.png",
+   "rgbaSha256": "043db00bea2a63f2c414b01cd25599e4399c490cd5d84b386becea8cad8ac1cc",
+   "fileSha256": "f624deccce8d602889767736c177c6532e78a947cf47933cf5f7eeb014c9422f",
+   "lookPixels": 302
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_pine_w.png",
+   "rgbaSha256": "2a772ff6ac988349c9de60cb89d93c5a041f5ce676c03733edbe085511a0a382",
+   "fileSha256": "6fe9ed70e2e721e1f1ebdf1bab5c5923392b117f977e89bd424cd633f26b3ace",
+   "lookPixels": 112
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_weathered_n.png",
+   "rgbaSha256": "08891342736caaeefb768967ccf073087f745f3e713650850a934a46b767a3a2",
+   "fileSha256": "15016d5a8f2d3c04e8ac46b956456f4b589bb9b3bd2dab4057099ece271187f3",
+   "lookPixels": 293
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_weathered_e.png",
+   "rgbaSha256": "e44281c288a07f5cf25cc292785fcdd5f6a6686d58bcb59093a61fbfaf76e953",
+   "fileSha256": "20bd427256b158cee0eaab281f2635408f9c228ec8dcbce032b3a74530e65a04",
+   "lookPixels": 110
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_weathered_s.png",
+   "rgbaSha256": "08891342736caaeefb768967ccf073087f745f3e713650850a934a46b767a3a2",
+   "fileSha256": "15016d5a8f2d3c04e8ac46b956456f4b589bb9b3bd2dab4057099ece271187f3",
+   "lookPixels": 302
+  },
+  {
+   "path": "docs/art/rigs/nmc-work-vehicles-kit/reference/pallet/nmc_pallet_48x40_weathered_w.png",
+   "rgbaSha256": "e44281c288a07f5cf25cc292785fcdd5f6a6686d58bcb59093a61fbfaf76e953",
+   "fileSha256": "20bd427256b158cee0eaab281f2635408f9c228ec8dcbce032b3a74530e65a04",
+   "lookPixels": 112
+  }
+ ]
+}
