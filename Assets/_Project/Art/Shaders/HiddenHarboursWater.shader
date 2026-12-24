@@ -9225,35 +9225,30 @@ Shader "HiddenHarbours/Water"
                 // never depth/clip()/the deep tint/_WaterLevel/the height read/the sim (P1 integrity,
                 // CLAUDE.md rule 5). _EnvelopeBandStrength = 0 is an EXACT passthrough (today's look).
                 float bay = BayerWorld(worldXY);   // ONE world-locked dither read; the caps below reuse it
-                // Broad rafts of churn break apart across the front. Give them finite
-                // extent in BOTH axes so turning a corner cannot expose a continuous stripe.
-                // Warp the seams with the same evolving water as the smaller openings.
+                // Broad rafts of churn open in uneven patches, in flat steps on the art grid. Two noises of
+                // different size and turn give the shape and the draining water moves it: no seam lattice,
+                // which read as a net lying still over the moving foam. The openings close over a shallow bank.
                 // Only the drawn foam is affected. Keep the swash and bore clocks separate.
                 float raftKeep = 1.0;
-                [branch] if (_SurfRafts.x > 0.0 && surfShoreX > _SurfJoin.x && surfBank <= 0.0
+                [branch] if (_SurfRafts.x > 0.0 && surfShoreX > _SurfJoin.x && surfBank < 0.5
                     && (surfBreaking > 0.002 || drainRim) && surfLook > 0.0 && _WashDrainPatches.y > 0.0)
                 {
                     float2 q = worldXY / _SurfRafts.x;
                     float2 axis = normalize(float2(1.0, sqrt(2.0)));
                     float2 uv = float2(dot(q, axis), dot(q, float2(-axis.y, axis.x)));
-                    // Vary seam spacing over several patches, independently of
-                    // the smaller bites that shorten individual white tops.
-                    float2 bend = float2(FoamValueNoise(q), FoamValueNoise(float2(-q.y, q.x)));
-                    float broad = FoamValueNoise(uv * 0.5);
-                    uv += _SurfRafts.y * (bend * 2.0 - 1.0 + (drainField - 0.5)
-                                          + (broad - 0.5) * float2(4.0, -4.0));
-                    float2 edge = 0.5 - abs(frac(uv) - 0.5);
-                    float margin = max(_SurfRafts.z * (0.5 + bend.y), 1e-4);
-                    float gaps = 1.0 - smoothstep(0.0, margin, min(edge.x, edge.y));
-                    float rim = 1.0 - smoothstep(0.0, margin, surfLipBehind);
-                    float bite = smoothstep(0.5 - margin, 0.5 + margin, drainField);
+                    float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3))
+                                 * surfLook * (1.0 - saturate(2.0 * surfBank));
+                    float patches = 0.4 * FoamValueNoise(q) + 0.25 * FoamValueNoise(uv * 0.5) + 0.35 * drainField;
+                    patches = saturate(0.5 + 3.0 * (patches - 0.5));
+                    float opened = _SurfRafts.z * afloat;
+                    float gaps = patches < opened ? 1.0 : patches < opened * (1.0 + 3.0 * _SurfUndertone.z / max(_SurfRafts.z, 1e-4)) ? 0.5 : 0.0;
                     // The leading-edge coordinate is also zero outside the lip.
                     // Cutting there would erase the whole incoming sheet and the
                     // separate reef breakers, well before the crest reaches them.
-                    if (surfLip > 0.0 && surfShore > 0.0)
-                        gaps = max(gaps, rim * bite);
-                    float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3));
-                    raftKeep -= gaps * afloat * surfLook * saturate(_SurfRafts.w);
+                    // These bites shorten the individual white tops.
+                    if (surfLip > 0.0 && surfShore > 0.0 && surfLipBehind < 0.5 * _SurfRafts.z && drainField >= 1.0 - 0.5 * afloat)
+                        gaps = 1.0;
+                    raftKeep -= gaps * saturate(_SurfRafts.w);
                 }
 
                 float sheetBay = FoamSheetBandDither(worldXY, bay);   // the one foam sheet's band edges
