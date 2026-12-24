@@ -4,7 +4,7 @@ Baseline 20ef4c77. The yard already sells the 5.2 m Punt. The next unlisted insh
 
 ## Reading the fleet
 
-Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visual and baked HullMeshes/<mesh>IsoHullMesh.asset. The source column abbreviates docs/art/rigs/<name>IsoRig.js unless the extension is shown. Shared geometry accounts for the three extra definitions. Kit copies and alternate paints do not add hulls.
+Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 57 have a Visual and baked HullMeshes/<mesh>IsoHullMesh.asset. The table has 56 of them. The lobster carrier and the mussel boat joined after the baseline. The harbour deck barge (boat.deck_barge), an unpowered scow with no helm, has no row yet. The source column abbreviates docs/art/rigs/<name>IsoRig.js unless the extension is shown. Shared geometry accounts for the three extra definitions. Kit copies and alternate paints do not add hulls.
 
 * Play means the player can buy, own, board and helm the active version, by price. The 400 dory needs repair. The outboard is a variant. A dash denies all four in normal progression, including when a developer swap works. The active boat swaps in place. Neither a paid fleet selector nor commandeering residents is implied.
 * Place names identify a separate berthed resident and skipper unless marked empty. Stars have pot or trawl days. Arrival is scripted. Other rows have no resident crew or placed hull found. The starter is the player object. NMC means Nine Mile Creek.
@@ -27,6 +27,7 @@ Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visu
 | boat.jet_ski | jetSki | JetSki | - | - | 2 | Y | - | 1 | 0 | - |
 | boat.lease_scow | leaseScow | LeaseScow | - | - | 4 | Y | - | 30 | 4 | - |
 | boat.lobster_boat | lobsterBoat | LobsterBoat | - | - | 3 | Y | - | 70 | 7 | Y |
+| boat.lobster_carrier | lobsterCarrier | LobsterCarrier | - | - | 5 | Y | - | 126 | 7 | Y |
 | boat.lobster_inshore_hardtop_fundy | lobsterBoatVariants | LobsterInshoreHardtopFundy | - | - | 3 | Y | Y | 26 | 7 | Y |
 | boat.lobster_inshore_hardtop_newfoundland | lobsterBoatVariants | LobsterInshoreHardtopNewfoundland | NMC Ross | - | 3 | Y | Y | 26 | 7 | Y |
 | boat.lobster_inshore_hardtop_northumberland | lobsterBoatVariants | LobsterInshoreHardtopNorthumberland | St Peters Monique* | - | 3 | Y | Y | 26 | 7 | Y |
@@ -46,6 +47,7 @@ Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visu
 | boat.lobster_standard_open_newfoundland | lobsterBoatVariants | LobsterStandardOpenNewfoundland | - | - | 3 | Y | Y | 70 | 7 | Y |
 | boat.lobster_standard_open_northumberland | lobsterBoatVariants | LobsterStandardOpenNorthumberland | - | - | 3 | Y | Y | 70 | 7 | Y |
 | boat.motor_yacht_84 | motorYacht84 | MotorYacht84 | - | - | 6 | Y | - | 300 | 4 | Y |
+| boat.mussel_boat | musselBoat | MusselBoat | - | - | 5 | Y | - | 50 | 6 | Y |
 | boat.oyster_skiff | oysterSkiff | OysterSkiff | - | - | 3 | Y | - | 8 | 4 | - |
 | boat.punt | punt | Punt | NMC Dan | 1800 | 2 | Y | - | 14 | 4 | - |
 | boat.punt_upgraded | punt | Punt | - | - | 2 | Y | - | 14 | 4 | - |
@@ -69,7 +71,7 @@ Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visu
 
 ## Other art
 
-* bankSchoonerIsoRig, dinghyIsoRig, landingCraftIsoRig, lobsterCarrierIsoRig and musselBoatIsoRig have source but no matching playable mesh/Def chain. No berth, player access, hold, deck service, crew, runtime lamps or interior grant for these. FishingSkiff is retired. fleetCargoIsoRig is load art.
+* bankSchoonerIsoRig, dinghyIsoRig and landingCraftIsoRig have source but no matching playable mesh/Def chain. No berth, player access, hold, deck service, crew, runtime lamps or interior grant for these. FishingSkiff is retired. fleetCargoIsoRig is load art.
 * Nine Mile Creek's nmc-street-and-shore-pieces-kit/boats.js supplies ssAluSkiff and ssWorkSkiff. Each has moored and hauled SetPiece assets with four compass PNGs per state. Neither the four Def GUIDs nor the sixteen sprite GUIDs appear in NineMileCreek.unity. The same source defines ssPunt and ssBuffDory without matching set-piece bakes. All four lack playable hulls, berthing, control, ownership, gear, hold, lamp, room and crew bindings of their own. The separate full Punt and Dory above are the working rigs.
 * Nine Mile Creek has baked shore and yard sprites including canoe, kayak rack and skiff trailer. The upturned St Peters dory and planter are props too. No control, berth, hold, deck items, pot stacks, lights, rooms or crew for the props. The marina JS previews reuse sloops, sport fishers, Bowrider and GoFast. They are not additional Unity residents. The St Peters ambient fleet data uses a shared hull sprite and abstract schedules.
 

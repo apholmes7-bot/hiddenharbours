@@ -220,9 +220,18 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (w.Panes.Count > 0) hulls++;
             }
 
-            Assert.AreEqual(31, hulls,
+            var carrier = Measured.Find(h => h.Key == "lobsterCarrier");
+            Assert.AreEqual(9, carrier.Panes.Count);
+            var aft = carrier.Panes.FindAll(p => p.Wall == HullWall.Aft);
+            Assert.AreEqual(2, aft.Count);
+            // Fixed glass on either side of the hinged leaf, never a strip across the door.
+            Assert.AreEqual(-.95f, aft[0].CentreMetres.x, .0001f);
+            Assert.AreEqual(.55f, aft[0].HalfAcrossMetres.magnitude, .0001f);
+            Assert.AreEqual(1.2f, aft[1].CentreMetres.x, .0001f);
+            Assert.AreEqual(.30f, aft[1].HalfAcrossMetres.magnitude, .0001f);
+            Assert.AreEqual(32, hulls,
                 "lit hulls measured from the delivered rigs; the sport fishers' records now place their glass");
-            Assert.AreEqual(268, panes,
+            Assert.AreEqual(277, panes,
                 "lit panes across the fleet. If an art drop legitimately moved some glazing, re-run " +
                 "the probe's writer and update this number in the same commit.");
             Assert.AreEqual(124, bridge,

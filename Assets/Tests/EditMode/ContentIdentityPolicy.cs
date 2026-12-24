@@ -175,6 +175,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Environment.LandSpeciesDef", new[] { "wildlife" } },
             { "HiddenHarbours.Environment.SealHauloutDef", new[] { "haulout" } },
             { "HiddenHarbours.Environment.WildlifeSpeciesDef", new[] { "wildlife" } },
+            { "HiddenHarbours.Environment.SeaMammalDef", new[] { "wildlife" } },
+            { "HiddenHarbours.Environment.SwimPlaceDef", new[] { "wildplace" } },
             { "HiddenHarbours.Fishing.BiteDef", new[] { "bite" } },
             { "HiddenHarbours.Fishing.DeckWorkDef", new[] { "deckwork" } },
             { "HiddenHarbours.Fishing.FishEcologyDef", new[] { "ecology" } },

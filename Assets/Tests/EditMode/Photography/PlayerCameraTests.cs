@@ -798,7 +798,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(cam.ValidationError(), Is.Null);
             // Keep the shipped subject list tied to real species assets.
             var species = new HashSet<string>(
-                new[] { SpeciesDefTypeName, nameof(LandSpeciesDef) }
+                new[] { SpeciesDefTypeName, nameof(LandSpeciesDef), "SeaMammalDef" }
                     .SelectMany(type => AssetDatabase.FindAssets("t:" + type, new[] { "Assets/_Project/Data" }))
                     .Select(g => AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(g)))
                     .Where(a => a != null)

@@ -903,7 +903,11 @@ namespace HiddenHarbours.App.Editor
         /// </summary>
         static void ApplyPuntStats(BoatHullDef h)
         {
-            h.PurchaseVariants = new[] { AssetDatabase.LoadAssetAtPath<BoatHullDef>(DataBoats + "/PuntUpgraded.asset") };
+            h.PurchaseVariants = new[]
+            {
+                AssetDatabase.LoadAssetAtPath<BoatHullDef>(DataBoats + "/PuntUpgraded.asset"),
+                AssetDatabase.LoadAssetAtPath<BoatHullDef>(DataBoats + "/MusselBoat.asset")
+            };
             h.Id = "boat.punt"; h.DisplayName = "The Punt";
             h.Propulsion = PropulsionType.Engine;   // buying the Punt swaps hand-rowing for an engine helm (P4)
             h.LengthMeters = 5.2f;                  // ART FACT: the drawn hull. Was 6 — see the note above.

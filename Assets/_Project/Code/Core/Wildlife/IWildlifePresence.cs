@@ -96,6 +96,13 @@ namespace HiddenHarbours.Core
     /// </summary>
     public static class WildlifePresences
     {
+        // Wildlife belongs to enabled region roots, independent of who is visiting.
+        // Distinct roots can overlap during additive travel. Each withdraws only its own entry.
+        static readonly System.Collections.Generic.Dictionary<Object, string> Regions = new();
+        public static void OpenRegion(Object owner, string regionId) => Regions[owner] = regionId;
+        public static void CloseRegion(Object owner) => Regions.Remove(owner);
+        public static bool IsOpen(string regionId) => !string.IsNullOrEmpty(regionId) && Regions.ContainsValue(regionId);
+
         /// <summary>The most producers followed at once; any more are refused (and that is a content
         /// bug the haul-out content test catches long before it gets here).</summary>
         public const int MaxProducers = 16;
@@ -131,6 +138,7 @@ namespace HiddenHarbours.Core
         /// <summary>Forgets every producer (the play-session reset).</summary>
         public static void Reset()
         {
+            Regions.Clear();
             for (int i = 0; i < _count; i++) Producers[i] = null;
             _count = 0;
         }

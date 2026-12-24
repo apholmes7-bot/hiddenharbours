@@ -44,7 +44,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 var priorDeck = AssetDatabase.LoadAssetAtPath<BoatDeckDef>(deckPath);
                 if (priorDeck != null) deck.CopyAuthoredBoardingRuleFrom(priorDeck);
                 var savedDeck = Save(deck, deckPath);
-                var savedRoom = rig.Walk.House != null ? Save(room, roomPath) : null;
+                // Avoid rewriting unchanged YAML (including older assets that omit default fields).
+                BoatInteriorDef savedRoom = null;
+                if (rig.Walk.House != null)
+                    savedRoom = priorRoom != null && JsonUtility.ToJson(priorRoom) == JsonUtility.ToJson(room)
+                        ? priorRoom : Save(room, roomPath);
                 mesh.LayoutSchema = rig.Walk.Schema;
                 mesh.LiftSets = rig.LiftSets;
                 EditorUtility.SetDirty(mesh);
@@ -177,19 +181,67 @@ namespace HiddenHarbours.Tools.RigBaking
                     cuts.TryGetValue(a.CutHi ?? a.Cut ?? "", out var hi) ? hi.Level : -1,
                     cuts.TryGetValue(a.CutLo ?? "", out var lo) ? lo.Level : -1, a.Polygon)),
                 indoor.Select(a => (a.Id, a.Polygon)));
+            var priorDoors = new[] { interior.Door }.Concat(interior.AdditionalDoors ?? Array.Empty<BoatInteriorDoor>()).ToArray();
             interior.Door = walk.House == null ? new BoatInteriorDoor() : Door(HullLayoutJson.Child(walk.House, "door"), walk, result);
             interior.AdditionalDoors = walk.House != null && walk.House.TryGetValue("doors", out object doors)
                 ? HullLayoutJson.List(doors, "house.doors").Select(d => HullLayoutJson.Object(d, "house.doors"))
                     .Where(d => HullLayoutJson.Text(d, "id") != interior.Door?.Id).Select(d => Door(d, walk, result)).Where(d => d != null).ToArray()
                 : Array.Empty<BoatInteriorDoor>();
+            // A doorway can change order or become the main entrance. Only the id identifies it.
+            foreach (var door in new[] { interior.Door }.Concat(interior.AdditionalDoors))
+            {
+                if (string.IsNullOrEmpty(door?.Id)) continue;
+                var prior = priorDoors.FirstOrDefault(d => d?.Id == door.Id);
+                if (prior == null) continue;
+                door.PullConeDegrees = prior.PullConeDegrees;
+                door.PullReachClearWidths = prior.PullReachClearWidths;
+                door.CrossingConeDegrees = prior.CrossingConeDegrees;
+                door.CrossingSettleSeconds = prior.CrossingSettleSeconds;
+            }
             interior.InternalPassages = Passages(walk, rig, interior);
             interior.Anchors = HullLayoutJson.Array(walk.Fields, "interact").Select(raw =>
             {
                 var i = HullLayoutJson.Object(raw, "interact");
-                return new BoatInteriorAnchor { Id = HullLayoutJson.Text(i, "id"), Action = HullLayoutJson.Text(i, "action"),
+                var anchor = new BoatInteriorAnchor { Id = HullLayoutJson.Text(i, "id"), Action = HullLayoutJson.Text(i, "action"),
                     ReachPoint = HullLayoutJson.Point(i["reach"], "interact.reach") };
+                // Only a walk that supplies a mattress for this interaction opts into a sleeping pose.
+                if (i.TryGetValue("mattress", out object enabled) && enabled is true)
+                {
+                    var berth = HullLayoutJson.Array(walk.Anchors, "berths")
+                        .Select(b => HullLayoutJson.Object(b, "berth"))
+                        .Single(b => HullLayoutJson.Text(b, "interact") == anchor.Id);
+                    var floor = interior.Level(levelForArea[HullLayoutJson.Text(i, "area")]);
+                    Vector2[] corners = HullLayoutJson.Polygon(berth["poly"], "berth.poly", false);
+                    float top = HullLayoutJson.Number(berth, "topZ");
+                    var pillow = HullLayoutJson.Text(berth, "head") switch
+                    {
+                        "port" => corners.OrderBy(p => p.x),
+                        "aft" => corners.OrderBy(p => p.y),
+                        _ => throw new FormatException(anchor.Id + ": unknown pillow edge")
+                    };
+                    Vector2 mid = (pillow.First() + pillow.ElementAt(1)) * 0.5f;
+                    anchor.BunkLevel = floor.Id;
+                    anchor.BunkObstruction = HullLayoutJson.Text(berth, "id");
+                    anchor.MattressCentre = HullLayoutJson.Point(i["at"], "interact.at");
+                    anchor.PillowEnd = new Vector3(mid.x, mid.y, top);
+                    floor.Obstructions = floor.Obstructions.Append(new BoatInteriorObstruction
+                    {
+                        Id = anchor.BunkObstruction, Footprint = corners, Treatment = "waist_block",
+                        HeightAboveSoleMeters = top - floor.SoleZMeters
+                    }).ToArray();
+                }
+                return anchor;
             }).ToArray();
+            var previousRoutes = interior.Routes;
             interior.Routes = walk.Areas.Where(a => a.IsClimb).Select(a => Route(a, walk, cuts, levelForArea, deck, interior)).ToArray();
+            // The rig places the steps. Walk tuning belongs to the interior and survives a bake.
+            foreach (var route in interior.Routes)
+            {
+                var prior = previousRoutes?.FirstOrDefault(r => r?.Id == route.Id);
+                if (prior == null) continue;
+                route.FromReach = prior.FromReach;
+                route.ToReach = prior.ToReach;
+            }
             EmitEntryLandings(walk, interior);
             return result;
         }

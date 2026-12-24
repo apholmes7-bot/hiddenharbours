@@ -18,6 +18,19 @@ namespace HiddenHarbours.Tests.EditMode
                 yield return AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(guid));
         }
 
+        [Test]
+        public void MusselBoatFitsTheCreekAndClearsTheWorkingWater()
+        {
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/MusselBoat.asset");
+            Assert.IsTrue(slot.Fits(hull), "The purchased hull must be included in both tide sweeps");
+            var outline = HullFootprint.FromHeading(slot.Centre(hull), slot.Heading,
+                hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+            var working = HullFootprint.FromHeading(slot.Working.center, 90, slot.Working.width, slot.Working.height / 2);
+            Assert.GreaterOrEqual(outline.SignedGapTo(working), slot.Gap);
+            TestContext.WriteLine($"Centre {slot.Centre(hull):F3}, working gap {outline.SignedGapTo(working):F3}");
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void EveryHullAtEveryPlayerBerth(bool high)
@@ -65,6 +78,8 @@ namespace HiddenHarbours.Tests.EditMode
                                     + outline.StarboardDirection * (beam * (j / 4f - 1));
                             depth = Mathf.Min(depth, water - (home ? Mathf.Max(st.ElevationAt(p), painted.ElevationAt(p)) : creek.ElevationAt(p)));
                         }
+                        if (slot.Working.width > 0)
+                            TestContext.WriteLine($"{slot.Id} {hull.Id} centre {centre:F3} depth {depth:F4} spare {depth-hull.DraughtMeters:F4}");
                         if (depth < hull.DraughtMeters - .001f)
                             faults.Add($"{slot.Id} {hull.Id} depth {depth:F2} needs {hull.DraughtMeters}");
                     }

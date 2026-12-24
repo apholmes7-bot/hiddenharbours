@@ -1,0 +1,790 @@
+fileFormatVersion: 2
+guid: e44cea4b069470a10a7ffeb7b150c840
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 256
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 217
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c574591c9a4f792684f1604b9db0659
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 217
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc311e1fcb1431cad543d3858d4e1448
+      internalID: 21300001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d0
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 217
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 988d66c25ab8971a8fe9b7bfd40e8bb2
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d0
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 217
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77f908230f70a3f174d2e9b86a39bbd4
+      internalID: 21300003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6248ed477f384078697bb084ac4e441b
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d1
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 186
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a7942087edfb25a5771be43a67136c
+      internalID: 21300005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d1
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 186
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26f29362d950fe0b70b70cac791284d4
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d1
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 186
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11506f6a6cd508c7c5a69827bc3d7a93
+      internalID: 21300007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 155
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7952199c91bff3abb16768ebb063a097
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d2
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 155
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685808c918ed89025ac0fb0ebb0b00b6
+      internalID: 21300009
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d2
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 155
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f270132236b101eb50db01fd8fc043f
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 155
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66e8d2eb053cf5787c04eca216c52ede
+      internalID: 21300011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26a1b465693b3d30e77489287c4dac37
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d3
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 124
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcf504e14e4bcd730c9a74dfb9f40ff1
+      internalID: 21300013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d3
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 124
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b4377c1b463aa1dcb2894098244c879
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d3
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 124
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeb2535d8d6f4c41b0c190bfad3051f4
+      internalID: 21300015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 93
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1420e8ca6130c3fff00ee57e42a1456
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d4
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 93
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccaf80ea35ddbf739f8e496ab216b9c9
+      internalID: 21300017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d4
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 93
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4eecff0c9eae1b28987204614e4e00b
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d4
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 93
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b4a58a333875e5d64d3bf0dd6601cbf
+      internalID: 21300019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08601bdcfefa3f439c597368c747ffdc
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d5
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 62
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9ded2194e341d46ed65a81a39d6ad0
+      internalID: 21300021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d5
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 62
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12fb611fa8ab7ddae537b6ba79717460
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d5
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 62
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24b504a4027a0f9f507e544bb9ac158c
+      internalID: 21300023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5166c34768653dbfa1592ddcf0267d9d
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d6
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 31
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bce41ffba4f3bedd2dc7783d09923ad5
+      internalID: 21300025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d6
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 31
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07f56400a6019e01eb96850772aed90a
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d6
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 31
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d67d370b371466985590384e237a6be
+      internalID: 21300027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_0_d7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30cdeab39caf64a3176c4665ccf35caa
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_1_d7
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 0
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c81382a7170e4870adae3add1a2ae205
+      internalID: 21300029
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_2_d7
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 0
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0665c99dbb36fcd11d145feff75463a0
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeaMark_wake_small_mark_3_d7
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 0
+        width: 47
+        height: 31
+      alignment: 9
+      pivot: {x: 0.48936170212765956, y: 0.5161290322580645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8255c962646e6a6625847fc65b20544
+      internalID: 21300031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    nameFileIdTable:
+      SeaMark_wake_small_mark_0_d0: 21300000
+      SeaMark_wake_small_mark_1_d0: 21300001
+      SeaMark_wake_small_mark_2_d0: 21300002
+      SeaMark_wake_small_mark_3_d0: 21300003
+      SeaMark_wake_small_mark_0_d1: 21300004
+      SeaMark_wake_small_mark_1_d1: 21300005
+      SeaMark_wake_small_mark_2_d1: 21300006
+      SeaMark_wake_small_mark_3_d1: 21300007
+      SeaMark_wake_small_mark_0_d2: 21300008
+      SeaMark_wake_small_mark_1_d2: 21300009
+      SeaMark_wake_small_mark_2_d2: 21300010
+      SeaMark_wake_small_mark_3_d2: 21300011
+      SeaMark_wake_small_mark_0_d3: 21300012
+      SeaMark_wake_small_mark_1_d3: 21300013
+      SeaMark_wake_small_mark_2_d3: 21300014
+      SeaMark_wake_small_mark_3_d3: 21300015
+      SeaMark_wake_small_mark_0_d4: 21300016
+      SeaMark_wake_small_mark_1_d4: 21300017
+      SeaMark_wake_small_mark_2_d4: 21300018
+      SeaMark_wake_small_mark_3_d4: 21300019
+      SeaMark_wake_small_mark_0_d5: 21300020
+      SeaMark_wake_small_mark_1_d5: 21300021
+      SeaMark_wake_small_mark_2_d5: 21300022
+      SeaMark_wake_small_mark_3_d5: 21300023
+      SeaMark_wake_small_mark_0_d6: 21300024
+      SeaMark_wake_small_mark_1_d6: 21300025
+      SeaMark_wake_small_mark_2_d6: 21300026
+      SeaMark_wake_small_mark_3_d6: 21300027
+      SeaMark_wake_small_mark_0_d7: 21300028
+      SeaMark_wake_small_mark_1_d7: 21300029
+      SeaMark_wake_small_mark_2_d7: 21300030
+      SeaMark_wake_small_mark_3_d7: 21300031

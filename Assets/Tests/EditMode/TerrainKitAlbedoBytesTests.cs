@@ -40,6 +40,7 @@ namespace HiddenHarbours.Tests.EditMode
             "Bank",   // a face material: in no array and drawn by nothing yet, but the bake makes it
             "Shingle", "Ripple", "Silt", "Foreshore", "Talus", "Musselbed", "Oysterreef",
             "Mud",    // new with the px kit (owner ruling M1): splat index 19, E.a
+            "Lawn", "Woodsfloor", "Heath", "Tilled", "Grass_v2", "Grass_v3",
             "Path",   // new with terrain pass 9 (2026-09-25): splat index 20, F.r
         };
 

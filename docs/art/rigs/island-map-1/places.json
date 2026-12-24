@@ -1,0 +1,310 @@
+{
+ "schema": "island-map-1/places@1",
+ "units": "at = the position in the region, in world units (one metre each way; x east, y north). A dot is one pixel of the sheet at scale 1, from its top left.",
+ "sum": "X = ax + k * x; Y = ay - k * y, each to the nearest whole dot. Back again: x = (X - ax) / k; y = (ay - Y) / k. No 0.643 anywhere: the game places its buildings already drawn up that way, so scene positions and painted ground share one frame.",
+ "sheets": {
+  "island": {
+   "ax": 316,
+   "ay": 178,
+   "k": 0.8,
+   "size": [632, 356],
+   "inside": [12, 12, 619, 343]
+  },
+  "village": {
+   "ax": 258,
+   "ay": 208,
+   "k": 3.2,
+   "size": [632, 356],
+   "inside": [12, 12, 619, 343]
+  },
+  "wharfInset": {
+   "ax": -148,
+   "ay": 292,
+   "k": 3.2,
+   "sheet": "village",
+   "inside": [380, 228, 619, 343]
+  },
+  "coast": {
+   "ax": 309,
+   "ay": 224,
+   "k": 0.25,
+   "size": [632, 356],
+   "inside": [12, 12, 619, 343],
+   "takes": "the shared frame: region position plus the region's WorldOrigin",
+   "origins": {
+    "region.st_peters": [760, -200],
+    "region.nine_mile_creek": [0, 0],
+    "region.cumberland": [0, 560],
+    "region.rice_point": [-760, -100]
+   }
+  }
+ },
+ "off": "A position outside a sheet's inside area is held at its edge.",
+ "headings": "cell = nearest whole number to degrees clockwise from north / 45, mod 8",
+ "places": [
+  {
+   "id": "ginny_cottage",
+   "name": "Aunt Ginny's",
+   "mark": "home",
+   "region": "region.st_peters",
+   "at": [84, 28],
+   "island": [383, 156],
+   "village": [527, 118],
+   "inWharfInset": false,
+   "coast": [520, 267]
+  },
+  {
+   "id": "general_store",
+   "name": "LeBlanc's Store",
+   "mark": "shop",
+   "region": "region.st_peters",
+   "at": [2.5, 35.42],
+   "island": [318, 150],
+   "village": [266, 95],
+   "inWharfInset": false,
+   "coast": [500, 265]
+  },
+  {
+   "id": "school",
+   "name": "The school",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [-11.4, 35.42],
+   "island": [307, 150],
+   "village": [222, 95],
+   "inWharfInset": false,
+   "coast": [496, 265]
+  },
+  {
+   "id": "post_office",
+   "name": "Post office",
+   "mark": "letter",
+   "region": "region.st_peters",
+   "at": [16.5, 35.77],
+   "island": [329, 149],
+   "village": [311, 94],
+   "inWharfInset": false,
+   "coast": [503, 265]
+  },
+  {
+   "id": "tavern",
+   "name": "Tavern",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [-7.25, 8.69],
+   "island": [310, 171],
+   "village": [235, 180],
+   "inWharfInset": false,
+   "coast": [497, 272]
+  },
+  {
+   "id": "island_hall",
+   "name": "Island hall",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [9.3, 20.7],
+   "island": [323, 161],
+   "village": [288, 142],
+   "inWharfInset": false,
+   "coast": [501, 269]
+  },
+  {
+   "id": "red_saltbox",
+   "name": "Rose's",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [23.4, 18],
+   "island": [335, 164],
+   "village": [333, 150],
+   "inWharfInset": false,
+   "coast": [505, 270]
+  },
+  {
+   "id": "white_farmhouse",
+   "name": "White farmhouse",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [39.2, 16.9],
+   "island": [347, 164],
+   "village": [383, 154],
+   "inWharfInset": false,
+   "coast": [509, 270]
+  },
+  {
+   "id": "basil_house",
+   "name": "Basil's",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [-24, 8.6],
+   "island": [297, 171],
+   "village": [181, 180],
+   "inWharfInset": false,
+   "coast": [493, 272]
+  },
+  {
+   "id": "cannery",
+   "name": "Old cannery",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [170, 16],
+   "island": [452, 165],
+   "village": [396, 241],
+   "inWharfInset": true,
+   "coast": [542, 270]
+  },
+  {
+   "id": "bait_store",
+   "name": "Bait store",
+   "mark": "shop",
+   "region": "region.st_peters",
+   "at": [182.3, -8.8],
+   "island": [462, 185],
+   "village": [435, 320],
+   "inWharfInset": true,
+   "coast": [545, 276]
+  },
+  {
+   "id": "light_tower",
+   "name": "North-East Light",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [206.5, 58.8],
+   "island": [481, 131],
+   "village": null,
+   "inWharfInset": false,
+   "coast": [551, 259]
+  },
+  {
+   "id": "whelps_cottage",
+   "name": "Odile's cottage",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [163.5, -30],
+   "island": [447, 202],
+   "village": null,
+   "inWharfInset": false,
+   "coast": [540, 282]
+  },
+  {
+   "id": "sage_cottage",
+   "name": "Sage cottage",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [-21.5, 41.64],
+   "island": [299, 145],
+   "village": [189, 75],
+   "inWharfInset": false,
+   "coast": [494, 264]
+  },
+  {
+   "id": "harbour_gable",
+   "name": "Harbour gable",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [-6.25, 46.13],
+   "island": [311, 141],
+   "village": [238, 60],
+   "inWharfInset": false,
+   "coast": [497, 262]
+  },
+  {
+   "id": "cream_saltbox",
+   "name": "Cream saltbox",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [28.5, 35.7],
+   "island": [339, 149],
+   "village": [349, 94],
+   "inWharfInset": false,
+   "coast": [506, 265]
+  },
+  {
+   "id": "white_gable",
+   "name": "White gable",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [53, 35.2],
+   "island": [358, 150],
+   "village": [428, 95],
+   "inWharfInset": false,
+   "coast": [512, 265]
+  },
+  {
+   "id": "net_shed",
+   "name": "Net shed",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [187.7, 9.3],
+   "island": [466, 171],
+   "village": [453, 262],
+   "inWharfInset": true,
+   "coast": [546, 272]
+  },
+  {
+   "id": "neds_letter",
+   "name": "Ned's letter",
+   "mark": "letter",
+   "region": "region.st_peters",
+   "at": [2.5, 5.1],
+   "island": [318, 174],
+   "village": [266, 192],
+   "inWharfInset": false,
+   "coast": [500, 273]
+  },
+  {
+   "id": "slip",
+   "name": "The slip",
+   "mark": "boat",
+   "region": "region.st_peters",
+   "at": [184, 0],
+   "island": [463, 178],
+   "village": [441, 292],
+   "inWharfInset": true,
+   "coast": [545, 274]
+  },
+  {
+   "id": "wharf_end",
+   "name": "The wharf",
+   "mark": "fish",
+   "region": "region.st_peters",
+   "at": [232.35, 3.63],
+   "island": [502, 175],
+   "village": [596, 280],
+   "inWharfInset": true,
+   "coast": [557, 273]
+  },
+  {
+   "id": "clam_flats",
+   "name": "Clam flats",
+   "mark": "dig",
+   "region": "region.st_peters",
+   "at": [-68.57, 10.04],
+   "island": [261, 170],
+   "village": [39, 176],
+   "inWharfInset": false,
+   "coast": [482, 271]
+  },
+  {
+   "id": "start",
+   "name": "The green, where he first stands",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [5, 0],
+   "island": [320, 178],
+   "village": [274, 208],
+   "inWharfInset": false,
+   "coast": [500, 274]
+  },
+  {
+   "id": "bar_west",
+   "name": "To Nine Mile Creek",
+   "mark": null,
+   "region": "region.st_peters",
+   "at": [-356, 0],
+   "island": [31, 178],
+   "village": null,
+   "inWharfInset": false,
+   "coast": [410, 274]
+  }
+ ]
+}

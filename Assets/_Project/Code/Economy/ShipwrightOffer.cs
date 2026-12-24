@@ -21,6 +21,9 @@ namespace HiddenHarbours.Economy
         [Tooltip("Purchase price in ₲. The economy-owned tunable for this offer.")]
         public int Price = 1800;
 
+        [Tooltip("Optional player berth id. Leave empty to swap the hull where the old boat lies.")]
+        public string DeliveryBerthId = "";
+
         [Header("Damaged → repair (St Peters opening)")]
         [Tooltip("If true, this boat is sold in a DAMAGED state: it is bought/owned but UNUSABLE until " +
                  "the player pays RepairCost at the shipwright to repair it. The St Peters dory is the " +

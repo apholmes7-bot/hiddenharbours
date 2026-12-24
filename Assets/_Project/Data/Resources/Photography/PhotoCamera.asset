@@ -46,6 +46,17 @@ MonoBehaviour:
     CropHeightMetres: 0
     PoseWords: ['', '', 'bounding', '', '']
     Moments: []
+  - SubjectId: wildlife.harbour_porpoise
+    DisplayName: 'harbour porpoise'
+    PluralName: 'harbour porpoises'
+    PoseWords:
+    - ''
+    - ''
+    - ''
+    - 'rolling'
+    - 'diving'
+    CropWidthMetres: 4.5
+    CropHeightMetres: 3.1875
   Places:
   - RegionId: region.st_peters
     Name: 'St Peters'
