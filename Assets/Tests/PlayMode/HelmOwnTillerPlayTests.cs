@@ -165,6 +165,24 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator SheIsLeft_WithNoWordOnTheBus_AndHerDashIsStillLetGo()
+        {
+            // The way back to the title says nothing of the control mode, and a cleared bus says nothing at all.
+            foreach (string file in new[] { "DoryOutboard", "CapeIslander" })
+            {
+                yield return Aboard(file);
+                Assert.IsNotNull(_host.Dash, file + ": premise");
+                EventBus.Clear<ControlModeChanged>();
+                GameServices.Reset();
+                yield return null;
+                yield return null;
+                Assert.IsNull(_host.Dash, file + ": no boat, no dash");
+                Assert.AreEqual(0, Resources.FindObjectsOfTypeAll<HelmDashDef>().Length, file + ": none is held");
+                GameServices.Clock = new NoonOrNight();
+            }
+        }
+
+        [UnityTest]
         public IEnumerator AStripBoat_AfterATillerBoat_StillDrawsHerArt()
         {
             yield return Aboard("ConsoleSkiff");
@@ -223,9 +241,9 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Helm.SetPilotedHull(null);
             GameServices.Helm.SetPlayersBoat(null);
             EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            yield return null;
             Assert.IsNull(_host.OwnStrip.Strip, "ashore her strip is let go");
             Assert.Less(HelmPieceBlit.Held, held, "and the copies of her pictures with it");
-            yield return null;
             GameServices.Helm.SetPlayersBoat(_boat);
             GameServices.Helm.SetPilotedHull(_boat);
             yield return null;
@@ -233,6 +251,52 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(_host.OwnStrip.Strip, "back at her wheel her own strip is up");
             Assert.AreEqual(art, ArtPieces(), "every piece is drawn from art again");
             Assert.AreEqual(held, HelmPieceBlit.Held, "and no more is held than before");
+        }
+
+        /// <summary>The frame she takes the wheel in, from the quay and from her deck, and what is held after.</summary>
+        [UnityTest]
+        public IEnumerator TakingTheWheel_FromTheDeck_WaitsForNothing_AndNoBoatMeansNoDash()
+        {
+            MethodInfo update = typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+            yield return Aboard("ConsoleSkiff");          // what every strip shares is loaded and compiled
+            var fromDeck = new List<double>();
+            foreach (string file in new[] { "CapeIslander", "LobsterBoat", "MusselBoat" })
+            {
+                double[] ms = new double[2];
+                for (int deck = 0; deck < 2; deck++)
+                {
+                    GameServices.Helm.SetPilotedHull(null);
+                    GameServices.Helm.SetPlayersBoat(null);
+                    for (int i = 0; i < 3; i++) yield return null;
+                    Assert.IsNull(_host.Dash, "no boat, no dash: ashore, or back at the title");
+                    _boat.SetHull(Hull(file));
+                    int waited = 0;
+                    if (deck == 1)
+                    {
+                        GameServices.Helm.SetPlayersBoat(_boat);          // on her deck
+                        while (_host.Dash == null && waited < 600) { waited++; yield return null; }
+                        Assert.IsNotNull(_host.Dash, file + ": her dash comes while she is only aboard");
+                        for (int i = 0; i < 30; i++) yield return null;
+                    }
+                    GameServices.Helm.SetPlayersBoat(_boat);
+                    GameServices.Helm.SetPilotedHull(_boat);
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    update.Invoke(_host, null);
+                    ms[deck] = clock.Elapsed.TotalMilliseconds;
+                    if (deck == 1) fromDeck.Add(ms[deck]);
+                    Assert.IsNotNull(_host.OwnStrip.Strip, file);
+                    Debug.Log($"[to the wheel] {file} {(deck == 1 ? $"from the deck, dash there after {waited} frames" : "at once, nothing loaded")}: {ms[deck]:0.0} ms");
+                    yield return null;
+                }
+            }
+            GameServices.Helm.SetPilotedHull(null);
+            GameServices.Helm.SetPlayersBoat(null);
+            yield return null;
+            yield return null;
+            Assert.IsNull(_host.Dash);
+            fromDeck.Sort();                 // one hiccup of the machine is no fault of hers
+            Assert.Less(fromDeck[1], 8.0, "taking the wheel from her deck is half a frame, ms");
+            Assert.AreEqual(0, HelmPieceBlit.Copies);
         }
 
         [UnityTest]

@@ -98,6 +98,7 @@ namespace HiddenHarbours.UI
         private bool _dragIsTiller;
 
         // The band (H2): painter + per-piece interaction.
+        private string _coming;                      // the hull whose dash is being loaded ahead (null = none)
         private float _helmSeconds;                 // how long she has been steered: the drawn screens' own clock
         private readonly HelmBandController _bandCtl = new HelmBandController();
         private bool _bandShown;
@@ -266,6 +267,32 @@ namespace HiddenHarbours.UI
             PublishFootprint(HelmFootprintArea.None);
         }
 
+        // She is aboard and not at the wheel yet: load the boat's dash behind the scenes, so that taking the wheel
+        // does not wait for it. No boat at all (ashore, or back at the title): nothing is held.
+        private void GetReady(string hullId)
+        {
+            if (string.IsNullOrEmpty(hullId)) { LeaveDash(); return; }
+            if (string.Equals(hullId, _dashHull, System.StringComparison.Ordinal))
+            {
+                _bandCtl.MakeRoom(_ownStrip.Layout);
+                return;
+            }
+            if (string.Equals(hullId, _coming, System.StringComparison.Ordinal)) return;
+            LeaveDash();
+            _coming = hullId;
+            ResourceRequest request = HelmDashLibrary.LoadAhead(hullId);
+            if (request != null) request.completed += _ => Arrived(hullId, request.asset as HelmDashDef);
+        }
+
+        private void Arrived(string hullId, HelmDashDef dash)
+        {
+            if (this != null && string.Equals(_coming, hullId, System.StringComparison.Ordinal)) { FindDash(hullId); return; }
+            // She was left, or the wheel taken, before it came. Held or awaited by a sister, it stays.
+            if (dash == null || ReferenceEquals(dash, _dash)) return;
+            if (this != null && _coming != null && HelmDashLibrary.NameFor(_coming) == dash.name) return;
+            HelmDashLibrary.Unload(dash, this != null ? _dash : null);
+        }
+
         // Find this hull's own dash, once per hull. The last one is let go first, so two are never held.
         private void FindDash(string hullId)
         {
@@ -277,7 +304,8 @@ namespace HiddenHarbours.UI
             _ownStrip.Bind(_dash, hullId);
         }
 
-        // Stepping back onto her deck keeps her dash; going ashore, or behind a road wheel, lets it go.
+        // Stepping back onto her deck keeps her dash; going ashore, or behind a road wheel, lets it go. This word may
+        // never come (the way back to the title sends none), so GetReady asks each frame whether there is a boat.
         private void OnControlMode(ControlModeChanged e)
         {
             if (e.Mode == ControlMode.OnFoot || e.Mode == ControlMode.Driving) LeaveDash();
@@ -287,6 +315,7 @@ namespace HiddenHarbours.UI
         // draw from stays, so the next helm is up at once.
         private void LeaveDash()
         {
+            _coming = null;
             if (_dashHull == null) return;
             _dashHull = null;
             _tillerCard.Unbind();
@@ -306,7 +335,9 @@ namespace HiddenHarbours.UI
             // ⚠ IsPlayerHelm, not HasHelm — the helm is drawn for the hand ON the wheel. HasHelm only
             // says an engine hull is under way, which is equally true of a boat somebody else is
             // steering (the owner's 2026-08-21 playtest: wheel and gauges drawn to a passenger).
-            IHelmControl helm = GameServices.HelmControl;
+            HelmSlot slot = GameServices.Helm;      // the wheel, her instruments and the boat underfoot, from one place
+            IHelmControl helm = slot.Control;
+            IHelmInstruments seat = slot.Instruments;
             HelmControlStyle style = helm != null && helm.IsPlayerHelm ? helm.Style : HelmControlStyle.None;
             _bandUp = false;       // republished below only if the band actually draws this frame
 
@@ -324,11 +355,11 @@ namespace HiddenHarbours.UI
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 if (_bandGo.activeSelf) _bandGo.SetActive(false);
                 _tillerCard.Hide();
+                GetReady(seat != null ? seat.HullId : slot.PlayersBoatId);
                 return;
             }
 
             HelmOverlaySettings cfg = GameServices.HelmOverlay;
-            IHelmInstruments seat = GameServices.HelmInstruments;
             FindDash(seat != null ? seat.HullId : "");
 
             // A lever hull with a console draws the BAND (every rig the fleet has); a hull only falls

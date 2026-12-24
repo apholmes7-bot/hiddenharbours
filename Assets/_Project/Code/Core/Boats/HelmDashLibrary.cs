@@ -56,15 +56,31 @@ namespace HiddenHarbours.Core
             return dash != null && dash.Serves(hullId) ? dash : null;
         }
 
+        /// <summary>Begin to load <paramref name="hullId"/>'s own dash without waiting for it, or null when there
+        /// is nothing to load. Its asset is the caller's, as <see cref="Load"/>'s is.</summary>
+        public static ResourceRequest LoadAhead(string hullId)
+        {
+            if (s_lent != null && hullId != null && s_lent.ContainsKey(hullId)) return null;
+            string name = NameFor(hullId);
+            return name != null ? Resources.LoadAsync<HelmDashDef>(ResourcesFolder + "/" + name) : null;
+        }
+
         /// <summary>
         /// Free a dash <see cref="Load"/> returned, and everything only she draws from
         /// (<see cref="OwnArt"/>). Reads nothing after: the next <see cref="Load"/> comes fresh from disk.
         /// </summary>
-        public static void Unload(HelmDashDef dash)
+        /// <param name="keep">A dash still in use: what it draws from stays.</param>
+        public static void Unload(HelmDashDef dash, HelmDashDef keep = null)
         {
             if (dash == null || (s_lent != null && s_lent.ContainsValue(dash))) return;
             var own = new HashSet<UnityEngine.Object>();
             OwnArt(dash, own);
+            if (keep != null)
+            {
+                var hers = new HashSet<UnityEngine.Object>();
+                OwnArt(keep, hers);
+                own.ExceptWith(hers);
+            }
             foreach (UnityEngine.Object art in own) Resources.UnloadAsset(art);
             Resources.UnloadAsset(dash);
         }
