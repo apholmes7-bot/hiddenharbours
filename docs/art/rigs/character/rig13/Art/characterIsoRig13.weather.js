@@ -86,6 +86,12 @@
         const scale=mitt ? 1.72 : 1.5;
         const pad=mitt ? Math.sign(x0)*0.016 : 0;
         f.v=f.v.map(([x,y,z])=>[x0+(x-x0)*scale+pad,y*scale,mitt ? z0+(z-z0)*1.12 : z]);
+        // 13.0: a padded sleeve is half as wide again but ended where the thin one did, so a bent arm showed the ground through
+        // the back of the elbow. The upper sleeve reaches past the joint behind and outside, inside the lower one when straight.
+        if (f.part.startsWith('upper_')) {
+          const [,,elbow]=B.sk.bones[f.bone[0][0][0]+1].p;
+          f.v=f.v.map(([x,y,z])=>[x,y,z>elbow+0.03 ? z : z-(y<-0.02 ? 0.05 : y>0.02 ? 0 : (x-x0)*x0>0 ? 0.05 : 0.02)]);
+        }
         if (mitt || f.mat==='apronD') { f.mat='apron'; f.b=mitt ? 1 : 0; }
       } else if (f.part==='skirt') {
         // The greatcoat already flares below the waist. Leave room for

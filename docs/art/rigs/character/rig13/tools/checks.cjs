@@ -75,6 +75,16 @@ add('under hats', 'No hair or skin shows through a hat\'s crown: every named per
   for (const h of C.OPTIONS.hat) if (!/^(none|hood)$/.test(h)) for (const k of C.CAST10) see(h + '/' + k, big(L, k, { hat: h, head: 'square', hairStyle: 'crop' }), 'idle', 0);
   if (brk) C.clearCache(); const w = Object.keys(bad); return { pass: !w.length, read: n + ' pictures, ' + who + ' people in hats: ' + (w.length ? 'shows through on ' + w.slice(0, 6).map((k) => k + ' ' + bad[k]).join(', ') : 'nothing shows through') }; });
 
+/* (a row that still holds four of the arm's own pixels is a bent arm with the ground in its crook, not a torn one) */
+add('elbows', 'In the winter coats no ground shows between the upper and the lower sleeve: every grown-up, every frame of standing and walking, all round', (L, brk) => { const C = L.C, bad = {}; let n = 0;
+  for (const p of L.PEOPLE) { if (p.years) continue; const had = C.BUILDS[p.key]; C.BUILDS[p.key] = L.dress(p.key); C.dressForWeather(p.key, 'winter'); const B = C.buildOf(p.key);
+    if (brk) for (const f of B.mesh.faces) if (/^upper_/.test(f.part)) { const z = B.sk.bones[f.bone[0][0][0] + 1].p[2]; f.v = f.v.map((v) => v[2] < z - 0.006 ? [v[0], v[1], z - 0.006] : v); }
+    for (const c of ['idle', 'walk']) for (let f = 0; f < C.ANIMS[c].frames; f++) for (let dir = 0; dir < 8; dir++) { const r = C.render({ build: p.key, clip: c, frame: f, dir }), at = (x, y) => { const q = y * r.W + x; return r.rgba[q * 4 + 3] ? r.faces[r.face[q]].part : ''; }; n++;
+      for (let y = 1; y < r.H - 2; y++) { const arm = { L: 0, R: 0 }; for (let x = 0; x < r.W; x++) { const m = /^(?:upper|fore)_(.)/.exec(at(x, y)); if (m) arm[m[1]]++; }
+        for (let x = 0, run = 0; x < r.W; x++) { const s = at(x, y) ? '' : at(x, y - 1), gap = /^upper_/.test(s) && arm[s.slice(-1)] < 4 && [at(x, y + 1), at(x, y + 2)].indexOf(s.replace('upper', 'fore')) >= 0; run = gap ? run + 1 : 0; if (run === 2) bad[p.key] = (bad[p.key] || 0) + 1; } } }
+    if (had) C.BUILDS[p.key] = had; else delete C.BUILDS[p.key]; C.clearCache(); }
+  const w = Object.keys(bad).sort((a, b) => bad[b] - bad[a]); return { pass: !w.length, read: n + ' pictures: ' + (w.length ? 'open on ' + w.length + ' people: ' + w.slice(0, 6).map((k) => k + ' ' + bad[k]).join(', ') : 'none open') }; });
+
 /* 9. what a body costs */
 add('budget', 'Every body under 900 faces and 32 tone slots, 28 bones', (L, brk) => { const C = L.C, K = L.K, r = []; for (const k of Object.keys(C.BUILDS)) { const B = C.buildOf(big(L, k)); r.push([k, B.mesh.faces.length, K.materialsOf(C, k, 32).slots, B.sk.bones.length]); } for (const p of L.PEOPLE) { const b = L.dress(p.key), B = C.buildOf(b); r.push([p.key, B.mesh.faces.length, 0, B.sk.bones.length]); }
   if (brk) { const b = big(L, 'fisher'), B = C.buildOf(b); r[0][1] = B.mesh.faces.concat(B.mesh.faces).length; } const f = r.map((x) => x[1]), s = r.map((x) => x[2]); return { pass: Math.max(...f) < 900 && Math.max(...s) <= 32 && r.every((x) => x[3] === 28), read: r.length + ' bodies: ' + Math.min(...f) + ' to ' + Math.max(...f) + ' faces (most: ' + r.find((x) => x[1] === Math.max(...f))[0] + '), at most ' + Math.max(...s) + ' tone slots, 28 bones' }; });
