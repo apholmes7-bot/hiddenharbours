@@ -34,6 +34,14 @@ namespace HiddenHarbours.Tests.RigBaking
                 LampedHulls().Where(h => set.LiftsWithRoof(h.Id)).Select(h => h.Id));
         }
 
+        [Test]
+        public void FreshMountChoicesLiftOnlyTheTwoRoofKits()
+        {
+            var choices = BoatLampFittingBaker.FirstMountChoices();
+            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+                choices.Where(c => c.LiftWithRoof).Select(c => c.HullId));
+        }
+
         const string BoatsFolder = "Assets/_Project/Data/Boats";
 
         [Test]
