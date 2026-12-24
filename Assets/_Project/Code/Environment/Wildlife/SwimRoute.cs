@@ -149,7 +149,8 @@ namespace HiddenHarbours.Environment
             }
             if (index + 1 < _pieces.Length)
                 end = Min(_animal.Travel.Depth[0], _animal.Clip(_place.Marks[_pieces[index+1].Mark].Stroke).Depth[0]);
-            double d = _animal.Sink * (t - p.Start);
+            // On the first instant of a lap the clock can round to a hair before it.
+            double d = _animal.Sink * Max(0, t - p.Start);
             return Max(0, Min(Min(Clamp(want, start - d, start + d), bottom), end + _animal.Sink * (p.End - t)));
         }
 

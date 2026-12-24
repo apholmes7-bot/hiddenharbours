@@ -179,6 +179,25 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void EveryMomentRoundTheStartOfALapHasAnAnswer()
+        {
+            var place = Place;
+            var route = new SwimRoute(place, Config);
+            var poses = new SwimPose[3];
+            foreach (var group in place.Groups)
+                for (int lap = 3; lap < 1000; lap++)
+                {
+                    long at = BitConverter.DoubleToInt64Bits((lap - group.Phase) * place.Seconds);
+                    // The clock can stand on any of the few numbers either side of it.
+                    for (int step = -8; step <= 8; step++)
+                    {
+                        double t = BitConverter.Int64BitsToDouble(at + step);
+                        Assert.DoesNotThrow(() => route.Sample(Seed, group, t, t, 1, Still, Tide, poses), $"lap {lap}, step {step}");
+                        Assert.AreEqual(place.Species.Deep, poses[0].Depth, 1e-6, $"lap {lap}, step {step}");
+                    }
+                }
+        }
+        [Test]
         public void TenThousandFramesMakeNoGarbage()
         {
             var tracker = Tracker(Place, Still);
