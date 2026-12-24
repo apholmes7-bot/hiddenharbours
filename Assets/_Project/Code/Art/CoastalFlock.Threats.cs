@@ -131,6 +131,12 @@ namespace HiddenHarbours.Art
 
             var k = bird.Place.Species.Profile.react;
             var drawn = fright.Mode == Phase.Calm ? p : bird.Origin;
+            if (fright.Mode == Phase.Away && !bird.End.Here)
+            {
+                // Once he is out of sight, what matters is who stands where he would come down.
+                var home = Scheduled(bird,_at+k.back_s);
+                if (home.Here) drawn = home;
+            }
             Vector2 target = new((float)drawn.X,(float)drawn.Y);
             double distance = double.PositiveInfinity, closing = 0, wind = 0, nearest = double.PositiveInfinity;
             var away = bird.Place.Site.away;
@@ -139,9 +145,7 @@ namespace HiddenHarbours.Art
                 if (!w.Person) continue;
                 double d = Vector2.Distance(target,w.Now);
                 double speed = ClosingSpeed(w.Before,w.Now,target,w.Quiet,k.slow_ms);
-                double along = BirdFright.WindAlong(drawn.X-w.Now.x,drawn.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
-                // Wind towards the bird widens his circle past the nearest path. A walk on one stays quiet.
-                if (w.Quiet) along = Min(0,along);
+                double along = WindFrom(w,drawn);
                 double relative = d/BirdFright.FleeRadius(k,speed,along);
                 if (relative >= nearest) continue;
                 nearest = relative;
@@ -179,7 +183,7 @@ namespace HiddenHarbours.Art
             {
                 // Aim for the pose at rendezvous, never chase a moving shadow.
                 bird.Destination = Scheduled(bird,_at+k.back_s);
-                if (!bird.Destination.Here || bird.Destination.Hidden)
+                if (!bird.Destination.Here || bird.Destination.Hidden || Occupied(bird.Destination,k,true))
                 {
                     fright.Mode = Phase.Away;
                     fright.Age = k.return_after_s;
@@ -206,6 +210,28 @@ namespace HiddenHarbours.Art
                 bird.Away = away;
             bird.Start = ReactionPose(bird,p,fright.Age);
             bird.End = ReactionPose(bird,q,fright.Age+Tick);
+        }
+
+        double WindFrom(Walker w, in BirdPose at)
+        {
+            double along = BirdFright.WindAlong(at.X-w.Now.x,at.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
+            // Wind towards the bird widens his circle past the nearest path. A walk on one stays quiet.
+            return w.Quiet ? Min(0,along) : along;
+        }
+
+        // Would he have to flee from there at once? A bird that was scared keeps the wider, calm circle.
+        bool Occupied(in BirdPose down, in BirdReaction k, bool scared)
+        {
+            Vector2 target = new((float)down.X,(float)down.Y);
+            foreach (var w in _walkers)
+            {
+                if (!w.Person) continue;
+                double along = WindFrom(w,down);
+                double radius = scared ? BirdFright.CalmRadius(k,along) :
+                    BirdFright.FleeRadius(k,ClosingSpeed(w.Before,w.Now,target,w.Quiet,k.slow_ms),along);
+                if (Vector2.Distance(target,w.Now) < radius) return true;
+            }
+            return false;
         }
 
         // A warning paused the body, never the timetable. Walk a short distance at

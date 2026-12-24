@@ -211,6 +211,9 @@ namespace HiddenHarbours.Art
         public static double FleeRadius(in BirdReaction k, double closing, double wind) =>
             (closing > k.fast_ms ? k.flee_hasty_m : k.flee_radius_m)*WindScale(wind);
 
+        public static double CalmRadius(in BirdReaction k, double wind) =>
+            (k.flee_hasty_m+k.alert_margin_m)*WindScale(wind);
+
         public void Step(in BirdReaction k, double distance, double closing, double wind, double dt)
         {
             if (dt <= 0) return;
@@ -219,7 +222,7 @@ namespace HiddenHarbours.Art
             double warn = (closing <= k.slow_ms ? k.flee_radius_m : k.flee_hasty_m)*scale+k.alert_margin_m*scale;
             double go = FleeRadius(k,closing,wind);
             Still = closing <= k.still_ms ? Still+dt : 0;
-            Calm = distance < (k.flee_hasty_m+k.alert_margin_m)*scale ? 0 : Calm+dt;
+            Calm = distance < CalmRadius(k,wind) ? 0 : Calm+dt;
             switch (Mode)
             {
                 case Phase.Rejoin:
