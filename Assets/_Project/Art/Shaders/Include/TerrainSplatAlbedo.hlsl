@@ -35,12 +35,15 @@
 //
 // Visual only: drives no sim, saves nothing (rule 5).
 
+// The packed cover belongs to both readers. Integer loads need no sampler.
+TEXTURE2D(_GroundPaint);
+
 #ifndef TSA_TABLES_DEFINED
 #define TSA_TABLES_DEFINED
-static const float MAT_SLICE[21]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60 };
-static const float MAT_METRES[21] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
-static const float MAT_OFFSET[21] = { 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1 };
-#define HH_MAT_COUNT 21
+static const float MAT_SLICE[24]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60, 63, 66, 69 };
+static const float MAT_METRES[24] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
+static const float MAT_OFFSET[24] = { 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1 };
+#define HH_MAT_COUNT 24
 #endif
 
 // The ground's hash: the meander's lattice, the kit's per-cell offsets. Not the water's Hash21, whose
@@ -103,10 +106,22 @@ float TSA_Hem(float e)
 // applies per _DetailOffsetCellMetres cell, all steps together — offsetting steps apart
 // would cross-fade misaligned tiles (README §4). The albedo and the relight share it, so a
 // relit texel is the texel the albedo would have shown.
+// Albedo, normal, light and detail must agree across the aligned eight-metre cells.
+float TSA_BaseSlice(int i, float2 wp)
+{
+    if (i != 0) return MAT_SLICE[i];
+    float variant = floor(3.0 * TSA_Hash21(floor(wp / MAT_METRES[0])));
+    return variant == 0.0 ? 0.0 : 69.0 + variant * 3.0;
+}
+
 float2 TSA_MatUV(int i, float2 wp)
 {
     float2 uv = wp / MAT_METRES[i];
-    if (MAT_OFFSET[i] > 0.5)
+    // Move the grain by whole art texels per eight-metre turf tile, even when
+    // neighbouring cells draw the same variant. All four maps use this address.
+    if (i == 0 || i == 18)
+        uv += floor(256.0 * float2(TSA_Hash21(floor(uv) + 7.0), TSA_Hash21(floor(uv) + 19.0))) / 256.0;
+    else if (MAT_OFFSET[i] > 0.5)
     {
         float2 cell = floor(wp / max(_DetailOffsetCellMetres, 1.0));
         uv += float2(TSA_Hash21(cell), TSA_Hash21(cell + 17.0));
@@ -114,12 +129,18 @@ float2 TSA_MatUV(int i, float2 wp)
     return uv;
 }
 
-// One material from the kit at a given intensity: bracket the ladder (README §2's HLSL,
-// verbatim in spirit) and lerp two adjacent steps of the SAME material.
-//
-// Takes the world-position screen derivatives EXPLICITLY (SampleGrad): this is called
-// inside a divergent [branch], where implicit-gradient sampling is illegal — the
-// derivatives are computed once, outside all flow control, and scaled per material.
+// One address per art texel. Perturb only the narrow transitions around 64 and 192.
+float TSA_Slice(int i, float2 wp, float intensity)
+{
+    float value = intensity * 255.0;
+    float2 texel = floor(wp * 32.0);
+    float rag = 0.0;
+    if (min(abs(value - 63.5), abs(value - 191.5)) < 12.0)
+        rag = 24.0 * (TSA_VNoise(texel / 6.0, 53.0) - 0.5);
+    return TSA_BaseSlice(i, wp) + step(63.5 + rag, value) + step(191.5 + rag, value);
+}
+
+// Pass explicit gradients from outside the divergent material branch.
 float3 TSA_SampleMat(int i, float2 wp, float intensity, float2 dwx, float2 dwy)
 {
     float metres = MAT_METRES[i];
@@ -127,16 +148,8 @@ float3 TSA_SampleMat(int i, float2 wp, float intensity, float2 dwx, float2 dwy)
     float2 duvx = dwx / metres;
     float2 duvy = dwy / metres;
 
-    float f = saturate(intensity) * 2.0;
-    float a = floor(min(f, 1.999));
-    float k = f - a;
-    float s0 = MAT_SLICE[i] + a;
-    float s1 = min(s0 + 1.0, MAT_SLICE[i] + 2.0);
-
-    // One array since the px flip: the 512 branch retired with its array.
-    float3 cA = TSA_SAMPLE_KIT(uv, s0, duvx, duvy).rgb;
-    float3 cB = TSA_SAMPLE_KIT(uv, s1, duvx, duvy).rgb;
-    return lerp(cA, cB, k);
+    float slice = TSA_Slice(i, wp, intensity);
+    return TSA_SAMPLE_KIT(uv, slice, duvx, duvy).rgb;
 }
 
 // THE SPLAT WARP (terrain-fidelity 3b, seat ruling t16): the splats' half-metre texels stair-step every
@@ -239,27 +252,50 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     w[19] = 0.0;
     // Path (20, terrain pass 9) is paint-only too: a track is where feet went, and no
     // elevation knows that either.
-    w[20] = 0.0;
+    w[20] = 0.0; w[21] = 0.0; w[22] = 0.0; w[23] = 0.0;
     {
         float keep = 1.0 - spineW;
         for (int bi = 0; bi < HH_MAT_COUNT; bi++) w[bi] *= keep;
         w[3] += spineW;
     }
 
-    // --- PAINTED OVERRIDES: twenty-one channels, value = weight AND ladder intensity ---
+    // --- PAINTED OVERRIDES: twenty-four channels, value = weight AND ladder intensity ---
     float4 pA = TSA_SAMPLE_SPLAT(_SplatA, sampler_SplatA, uv);
     float4 pB = TSA_SAMPLE_SPLAT(_SplatB, sampler_SplatB, uv);
     float4 pC = TSA_SAMPLE_SPLAT(_SplatC, sampler_SplatC, uv);
     float4 pD = TSA_SAMPLE_SPLAT(_SplatD, sampler_SplatD, uv);
     float4 pE = TSA_SAMPLE_SPLAT(_SplatE, sampler_SplatE, uv);
     float4 pF = TSA_SAMPLE_SPLAT(_SplatF, sampler_SplatF, uv);
+    // The packed layer uses the same warped address. Rag the cell boundaries in art
+    // texel space, never interpolate the packed material number or touch the water.
+    uint width, height;
+    _GroundPaint.GetDimensions(width, height);
+    if (width > 1u)
+    {
+        float2 jitter = float2(TSA_VNoise(wpx * 4, 53), TSA_VNoise(wpx * 4, 59)) - 0.5;
+        int2 cell = int2(uv * float2(width, height) + jitter * 0.72);
+        uint mark = (uint)round(LOAD_TEXTURE2D(_GroundPaint, cell).r * 255);
+        if (mark > 0u)
+        {
+            uint slot = mark >> 2;
+            uint rung = mark & 3u;
+            float strength = (rung == 1u ? 48.0 : rung == 2u ? 128.0 : 255.0) / 255.0;
+            pA.r = slot == 0u ? strength : 0.0;
+            pE.b = slot == 18u ? strength : 0.0;
+            pF.g = slot == 21u ? strength : 0.0;
+            pF.b = slot == 22u ? strength : 0.0;
+            pF.a = slot == 23u ? strength : 0.0;
+            if (slot == 23u) pB.a = 0;
+        }
+    }
+
     float p[HH_MAT_COUNT];
     p[0]  = pA.r; p[1]  = pA.g; p[2]  = pA.b; p[3]  = pA.a;
     p[4]  = pB.r; p[5]  = pB.g; p[6]  = pB.b; p[7]  = pB.a;
     p[8]  = pC.r; p[9]  = pC.g; p[10] = pC.b; p[11] = pC.a;
     p[12] = pD.r; p[13] = pD.g; p[14] = pD.b; p[15] = pD.a;
     p[16] = pE.r; p[17] = pE.g; p[18] = pE.b; p[19] = pE.a;
-    p[20] = pF.r;
+    p[20] = pF.r; p[21] = pF.g; p[22] = pF.b; p[23] = pF.a;
 
     // ⚠ D.a IS NOW READ. It was a free slot until v3, which means the Properties default
     // of "black" — opaque, ALPHA 1 — used to be harmless here and no longer is: a
@@ -273,14 +309,19 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     // E.a joined it with Mud (2026-09-17): both committed SplatE PNGs (St Peters and Nine
     // Mile Creek) were verified zero in .a before that slot was adopted too.
     // F.r joined them with Path (terrain pass 9): the sixth map arrived blank in every
-    // region, so no committed byte changed meaning. F.g, F.b and F.a are not read.
+    // region, so no committed byte changed meaning. F.gba now hold Woodsfloor, Heath and Tilled.
     // The sea's floor binds the same six through TerrainSplatSurface.WriteGroundFloor, the
     // same writer, so it never samples a default either.
 
+    // Fairways carry the inverse lawn weight in grass. Let the lawn own the interior.
+    p[0] *= 1.0 - saturate(p[18] * (255.0 / 32.0));
     float paintSum = p[0]  + p[1]  + p[2]  + p[3]  + p[4]  + p[5]  + p[6]
                    + p[7]  + p[8]  + p[9]  + p[10] + p[11] + p[12] + p[13]
-                   + p[14] + p[15] + p[16] + p[17] + p[18] + p[19] + p[20];
-    float paintTotal = saturate(paintSum);
+                   + p[14] + p[15] + p[16] + p[17] + p[18] + p[19] + p[20] + p[21] + p[22] + p[23];
+    // A ladder byte controls the step independently of how much base remains.
+    // Only these five land covers close up early. Beds and shore keep their old shares.
+    float cover = p[0] + p[18] + p[21] + p[22] + p[23];
+    float paintTotal = saturate(paintSum - cover + cover * (255.0 / 32.0));
     // The painted share (paintTotal) is distributed by each channel's fraction of the
     // whole (p / paintSum) — in BOTH regimes, so the weights below always sum to 1.
     // Normalising only above 1 would leave partial paint summing to
@@ -295,9 +336,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
             float basePart  = w[mi] * baseKeep;          // band ground, ladder base (0.5)
             float paintPart = p[mi] * norm * paintTotal; // painted, ladder = channel value
             w[mi] = basePart + paintPart;
-            intensity[mi] = w[mi] > 1e-4
-                ? (0.5 * basePart + saturate(p[mi]) * paintPart) / w[mi]
-                : 0.5;
+            intensity[mi] = p[mi] > 0.0 ? p[mi] : 0.5;
         }
     }
 }

@@ -1,0 +1,156 @@
+{
+ "form":1,
+ "id":"cmb.marina_office",
+ "place":"cumberland",
+ "building":"marina_office",
+ "name":"the marina office and chandlery",
+ "use":"public",
+ "record":"structure.cmb_marina_office",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/marina_office.plan.json","dialect":"house plus"},
+ "people":"the harbourmaster, the chandler",
+ "special":["the mooring board: the whole basin on the wall, a peg for every berth"],
+ "notes":[],
+ "assumed":null,
+ "outside":"CmbMarina_Office.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[14.1,7.5],
+ "ground":[0,0.8],
+ "floor":0.3,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_marina_office.png",
+     "size":[456,236],
+     "pivot":[228,172],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_marina_office_parts.png"
+    }
+   ],
+   "strips":[
+    {"id":"part2","cell":[0,0,6,119],"pivot":[48,111],"near":1.15},
+    {"id":"part6","cell":[7,0,4,57],"pivot":[-84,111],"near":-0.7},
+    {"id":"part1","cell":[12,0,6,46],"pivot":[48,-8],"near":3.55},
+    {"id":"part3","cell":[19,0,9,28],"pivot":[43,57],"near":-0.64},
+    {"id":"part4","cell":[29,0,103,28],"pivot":[5,57],"near":-0.64},
+    {"id":"part5","cell":[133,0,93,28],"pivot":[-126,57],"near":-0.64}
+   ],
+   "outline":[[[-7.05,-3.75],[7.05,-3.75],[7.05,3.75],[-7.05,3.75]]],
+   "rooms":[
+    {"id":"harbourmasters_office","name":"the harbourmaster’s office","kind":null,"floor":"seaWeave","wall":"seaPale","areas":[[1.4,-3.55,6.85,3.55]]},
+    {"id":"chandlery","name":"the chandlery","kind":null,"floor":"mapleE","wall":"shellBoard","areas":[[-6.85,-0.7,1.4,3.55]]},
+    {"id":"washroom_one","name":"the washroom one","kind":null,"floor":"tileSea","wall":"tileSea","areas":[[-2.7,-3.55,1.4,-0.7]]},
+    {"id":"washroom_two","name":"the washroom two","kind":null,"floor":"tileSea","wall":"tileMoss","areas":[[-6.85,-3.55,-2.7,-0.7]]}
+   ],
+   "partitions":[
+    {"rect":[1.34,2.45,1.46,3.55],"high":0.9,"near":3.55,"strip":"part1"},
+    {"rect":[1.34,-3.55,1.46,1.15],"high":0.9,"near":1.15,"strip":"part2"},
+    {"rect":[1.1,-0.76,1.4,-0.64],"high":0.9,"near":-0.64,"strip":"part3"},
+    {"rect":[-3,-0.76,0.1,-0.64],"high":0.9,"near":-0.64,"strip":"part4"},
+    {"rect":[-6.85,-0.76,-4,-0.64],"high":0.9,"near":-0.64,"strip":"part5"},
+    {"rect":[-2.76,-3.55,-2.64,-0.7],"high":0.9,"near":-0.7,"strip":"part6"}
+   ],
+   "doorways":[
+    {"at":[1.4,1.8],"clear":1.3,"along":"y","kind":"doorway"},
+    {"at":[0.6,-0.7],"clear":1,"along":"x","kind":"doorway"},
+    {"at":[-3.5,-0.7],"clear":1,"along":"x","kind":"doorway"}
+   ],
+   "doors":[
+    {"wall":"south","at":[2.9,3.75],"line":[[2.4,3.75],[3.4,3.75]],"clear":1,"drawn":1,"shut":false,"main":true,"room":"harbourmasters_office"},
+    {"wall":"south","at":[0,3.75],"line":[[-1.1,3.75],[1.1,3.75]],"clear":2.2,"drawn":2.2,"shut":false,"main":false,"room":"chandlery"}
+   ],
+   "windows":[
+    {"wall":"south","at":-2.8,"width":1.6,"sill":0.7,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"south","at":-5.1,"width":2,"sill":0.7,"head":2.3,"drawn":false,"chosen":false},
+    {"wall":"south","at":5.1,"width":2,"sill":0.8,"head":2.3,"drawn":false,"chosen":false}
+   ],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"mooringBoard.0","kit":"resort-and-harbour-fittings-1","key":"mooringBoard","options":{"w":2.8},"picture":"rf_mooringBoard_70d7a_S","at":[3.8,-3.55],"z":0,"faces":"south","high":2.4,"rect":[2.4,-3.55,5.2,-3.47],"blocks":false,"mount":"wall","layer":"wall","near":0},
+    {"id":"lampWallM.1","kit":"resort-and-harbour-fittings-1","key":"lampWallM","name":"board lamp","picture":"rf_lampWallM_S","at":[5.6,-3.55],"z":0.2,"faces":"south","high":2.15,"rect":[5.35,-3.55,5.85,-3.39],"blocks":false,"mount":"wall","layer":"wall","near":0.2},
+    {"id":"radioDesk.2","kit":"resort-and-harbour-fittings-1","key":"radioDesk","picture":"rf_radioDesk_S","at":[5.98,-3.15],"z":0,"faces":"south","high":1.4,"rect":[5.13,-3.525,6.83,-2.775],"blocks":true,"mount":"ground","layer":"stand","near":-2.775},
+    {"id":"chartTable.3","kit":"resort-and-harbour-fittings-1","key":"chartTable","options":{"w":1.9},"picture":"rf_chartTable_41e4c_S","at":[3.9,-1.1],"z":0,"faces":"south","high":0.95,"rect":[2.95,-1.575,4.85,-0.625],"blocks":true,"mount":"ground","layer":"stand","near":-0.625},
+    {"id":"hallChair.4","kit":"home-furniture-1","key":"hallChair","way":"green","picture":"Home_hallChair_green","frame":0,"at":[5.98,-2.25],"z":0,"faces":"north","high":0.86,"rect":[5.76,-2.47,6.2,-2.03],"blocks":true,"mount":"ground","layer":"stand","near":-2.03},
+    {"id":"counter.5","kit":"shop-fittings-1","key":"counter","options":{"w":2.4,"mat":"tvWalnut"},"picture":"sf_counter_983ac_S","at":[5.5,1.5],"z":0,"faces":"south","high":0.95,"rect":[4.3,1.2,6.7,1.8],"blocks":true,"mount":"ground","layer":"stand","near":1.8},
+    {"id":"filing.6","kit":"shop-fittings-1","key":"filing","options":{"k":2,"mat":"sfSteel"},"picture":"sf_filing_e4b2e_S","at":[1.98,-3.15],"z":0,"faces":"south","high":1.35,"rect":[1.48,-3.45,2.48,-2.85],"blocks":true,"mount":"ground","layer":"stand","near":-2.85},
+    {"id":"potPlant.7","kit":"home-furniture-1","key":"potPlant","way":"green","picture":"Home_potPlant_green","frame":4,"at":[6.5,3.2],"z":0,"faces":"south","high":0.75,"rect":[6.32,3.02,6.68,3.38],"blocks":true,"mount":"ground","layer":"stand","near":3.38},
+    {"id":"bookShelfLow.8","kit":"home-furniture-1","key":"bookShelfLow","way":"blue","picture":"Home_bookShelfLow_blue","frame":2,"at":[6.6,-0.8],"z":0,"faces":"east","high":0.84,"rect":[6.45,-1.25,6.75,-0.35],"blocks":true,"mount":"ground","layer":"stand","near":-0.35},
+    {"id":"potStove.9","kit":"resort-and-harbour-fittings-1","key":"potStove","name":"chandlery stove","picture":"rf_potStove_S","at":[-5.6,-0.26],"z":0,"faces":"south","high":2.6,"rect":[-5.975,-0.635,-5.225,0.115],"blocks":true,"mount":"ground","layer":"stand","near":0.115},
+    {"id":"shopShelf.10","kit":"resort-and-harbour-fittings-1","key":"shopShelf","options":{"w":2.2,"tiers":2,"mat":"rfIron"},"picture":"rf_shopShelf_2b933_S","at":[-1.5,-0.4],"z":0,"faces":"south","high":1.2,"rect":[-2.6,-0.61,-0.4,-0.19],"blocks":true,"mount":"ground","layer":"stand","near":-0.19},
+    {"id":"goods.11","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"shackles","w":1},"picture":"rf_goods_f1fa3_S","at":[-0.95,-0.38],"z":1.12,"faces":"south","high":0.35,"rect":[-1.45,-0.53,-0.45,-0.23],"blocks":false,"mount":"table","layer":"on","near":-0.19,"on":"shopShelf.10"},
+    {"id":"goods.12","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"flares","w":1},"picture":"rf_goods_c50ae_S","at":[-2.05,-0.38],"z":1.12,"faces":"south","high":0.35,"rect":[-2.55,-0.53,-1.55,-0.23],"blocks":false,"mount":"table","layer":"on","near":-0.19,"on":"shopShelf.10"},
+    {"id":"goods.13","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"rope","w":1},"picture":"rf_goods_94c93_S","at":[-0.95,-0.38],"z":0.62,"faces":"south","high":0.35,"rect":[-1.45,-0.53,-0.45,-0.23],"blocks":false,"mount":"table","layer":"on","near":-0.19,"on":"shopShelf.10"},
+    {"id":"goods.14","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"lamps","w":1},"picture":"rf_goods_4ade1_S","at":[-2.05,-0.38],"z":0.62,"faces":"south","high":0.35,"rect":[-2.55,-0.53,-1.55,-0.23],"blocks":false,"mount":"table","layer":"on","near":-0.19,"on":"shopShelf.10"},
+    {"id":"goods.15","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"paint","w":1},"picture":"rf_goods_9f70b_S","at":[-0.95,-0.38],"z":0.12,"faces":"south","high":0.35,"rect":[-1.45,-0.53,-0.45,-0.23],"blocks":false,"mount":"table","layer":"on","near":-0.19,"on":"shopShelf.10"},
+    {"id":"goods.16","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"floats","w":1},"picture":"rf_goods_dc12c_S","at":[-2.05,-0.38],"z":0.12,"faces":"south","high":0.35,"rect":[-2.55,-0.53,-1.55,-0.23],"blocks":false,"mount":"table","layer":"on","near":-0.19,"on":"shopShelf.10"},
+    {"id":"stepShelf.17","kit":"shop-fittings-1","key":"stepShelf","options":{"goods":"marine","w":2},"picture":"sf_stepShelf_marine_6ef78_W","at":[-6.45,1.7],"z":0,"faces":"west","high":1.2,"rect":[-6.825,0.7,-6.075,2.7],"blocks":true,"mount":"ground","layer":"stand","near":2.7},
+    {"id":"counter.18","kit":"shop-fittings-1","key":"counter","options":{"w":2,"mat":"tvWalnut"},"picture":"sf_counter_cc4bd_S","at":[-3.1,1.4],"z":0,"faces":"south","high":0.95,"rect":[-4.1,1.1,-2.1,1.7],"blocks":true,"mount":"ground","layer":"stand","near":1.7},
+    {"id":"till.19","kit":"shop-fittings-1","key":"till","name":"till","picture":"sf_till_S","at":[-3.6,1.4],"z":0.95,"faces":"south","high":0.4,"rect":[-3.81,1.2,-3.39,1.6],"blocks":false,"mount":"table","layer":"on","near":1.7,"on":"counter.18"},
+    {"id":"goods.20","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"charts","w":0.8},"picture":"rf_goods_d2894_S","at":[-2.7,1.4],"z":0.95,"faces":"south","high":0.35,"rect":[-3.1,1.25,-2.3,1.55],"blocks":false,"mount":"table","layer":"on","near":1.7,"on":"counter.18"},
+    {"id":"stage.21","kit":"shop-fittings-1","key":"stage","options":{"w":4.6},"picture":"sf_stage_feb28_S","at":[-4.1,3.25],"z":0,"faces":"south","high":0.5,"rect":[-6.4,2.975,-1.8,3.525],"blocks":true,"mount":"ground","layer":"stand","near":3.525},
+    {"id":"goods.22","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"vests","w":1.4},"picture":"rf_goods_bae68_S","at":[-2.9,3.25],"z":0.5,"faces":"south","high":0.35,"rect":[-3.6,3.1,-2.2,3.4],"blocks":false,"mount":"table","layer":"on","near":3.525,"on":"stage.21"},
+    {"id":"goods.23","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"charts","w":1},"picture":"rf_goods_9328a_S","at":[-4.3,3.25],"z":0.5,"faces":"south","high":0.35,"rect":[-4.8,3.1,-3.8,3.4],"blocks":false,"mount":"table","layer":"on","near":3.525,"on":"stage.21"},
+    {"id":"goods.24","kit":"resort-and-harbour-fittings-1","key":"goods","options":{"kind":"lamps","w":1},"picture":"rf_goods_4ade1_S","at":[-5.6,3.25],"z":0.5,"faces":"south","high":0.35,"rect":[-6.1,3.1,-5.1,3.4],"blocks":false,"mount":"table","layer":"on","near":3.525,"on":"stage.21"},
+    {"id":"doormat.25","kit":"shop-fittings-1","key":"doormat","options":{"w":1.8,"d":0.7,"mat":"sfNavy"},"picture":"sf_doormat_600b0_S","at":[0,3.1],"z":0,"faces":"south","high":0.02,"rect":[-0.9,2.75,0.9,3.45],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"doormat.26","kit":"shop-fittings-1","key":"doormat","options":{"w":1.1,"d":0.7,"mat":"sfNavy"},"picture":"sf_doormat_7d697_S","at":[2.9,3.1],"z":0,"faces":"south","high":0.02,"rect":[2.35,2.75,3.45,3.45],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"showerCubicle.27","kit":"resort-and-harbour-fittings-1","key":"showerCubicle","options":{"cur":"rfSea"},"picture":"rf_showerCubicle_347c4_S","at":[0.78,-3.04],"z":0,"faces":"south","high":2.05,"rect":[0.305,-3.515,1.255,-2.565],"blocks":true,"mount":"ground","layer":"stand","near":-2.565},
+    {"id":"washStall.28","kit":"shop-fittings-1","key":"washStall","options":{"w":1,"mat":"sfNavy"},"picture":"sf_washStall_4c73a_S","at":[-0.35,-2.8],"z":0,"faces":"south","high":1.05,"rect":[-0.85,-3.475,0.15,-2.125],"blocks":false,"mount":"ground","layer":"stand","near":-2.125},
+    {"id":"toilet.29","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":4,"at":[-0.35,-3.12],"z":0,"faces":"south","high":0.96,"rect":[-0.58,-3.47,-0.12,-2.77],"blocks":true,"mount":"ground","layer":"stand","near":-2.77},
+    {"id":"basinRow.30","kit":"resort-and-harbour-fittings-1","key":"basinRow","options":{"k":2,"mat":"rfSea","mirror":1},"picture":"rf_basinRow_decd6_S","at":[-1.8,-3.28],"z":0,"faces":"south","high":1.85,"rect":[-2.52,-3.53,-1.08,-3.03],"blocks":true,"mount":"ground","layer":"stand","near":-3.03},
+    {"id":"showerCubicle.31","kit":"resort-and-harbour-fittings-1","key":"showerCubicle","options":{"cur":"rfTeal"},"picture":"rf_showerCubicle_71208_S","at":[-3.32,-3.04],"z":0,"faces":"south","high":2.05,"rect":[-3.795,-3.515,-2.845,-2.565],"blocks":true,"mount":"ground","layer":"stand","near":-2.565},
+    {"id":"washStall.32","kit":"shop-fittings-1","key":"washStall","options":{"w":1,"mat":"sfNavy"},"picture":"sf_washStall_4c73a_S","at":[-4.45,-2.8],"z":0,"faces":"south","high":1.05,"rect":[-4.95,-3.475,-3.95,-2.125],"blocks":false,"mount":"ground","layer":"stand","near":-2.125},
+    {"id":"toilet.33","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":4,"at":[-4.45,-3.12],"z":0,"faces":"south","high":0.96,"rect":[-4.68,-3.47,-4.22,-2.77],"blocks":true,"mount":"ground","layer":"stand","near":-2.77},
+    {"id":"basinRow.34","kit":"resort-and-harbour-fittings-1","key":"basinRow","options":{"k":2,"mat":"rfSea","mirror":1},"picture":"rf_basinRow_decd6_S","at":[-5.9,-3.28],"z":0,"faces":"south","high":1.85,"rect":[-6.62,-3.53,-5.18,-3.03],"blocks":true,"mount":"ground","layer":"stand","near":-3.03}
+   ],
+   "places":[
+    {"use":"sit","on":"hallChair.4","at":[5.98,-2.25],"z":0.45,"faces":"north"},
+    {"use":"wash","on":"showerCubicle.27","at":[0.78,-2.19],"faces":"north"},
+    {"use":"wash","on":"basinRow.30","at":[-1.44,-2.68],"faces":"north"},
+    {"use":"wash","on":"basinRow.30","at":[-2.16,-2.68],"faces":"north"},
+    {"use":"wash","on":"showerCubicle.31","at":[-3.32,-2.19],"faces":"north"},
+    {"use":"wash","on":"basinRow.34","at":[-5.54,-2.68],"faces":"north"},
+    {"use":"wash","on":"basinRow.34","at":[-6.26,-2.68],"faces":"north"},
+    {"use":"toilet","on":"toilet.29","at":[-0.35,-3.12],"z":0.43,"faces":"south"},
+    {"use":"toilet","on":"toilet.33","at":[-4.45,-3.12],"z":0.43,"faces":"south"},
+    {"use":"serve","on":"counter.5","at":[5.5,0.75],"faces":"south"},
+    {"use":"serve","on":"counter.18","at":[-3.1,0.65],"faces":"south"},
+    {"use":"stand","on":"radioDesk.2","at":[5.98,-2.2],"faces":"north"},
+    {"use":"stand","on":"chartTable.3","at":[3.9,-0.1],"faces":"north"},
+    {"use":"stand","on":"counter.5","at":[5.5,2.3],"faces":"north"},
+    {"use":"stand","on":"potStove.9","at":[-5.6,0.59],"faces":"north"},
+    {"use":"stand","on":"counter.18","at":[-3.1,2.2],"faces":"north"},
+    {"use":"browse","on":"shopShelf.10","at":[-1.5,0.38],"faces":"north"},
+    {"use":"browse","on":"stepShelf.17","at":[-5.575,1.7],"faces":"east"},
+    {"use":"browse","on":"stage.21","at":[-4.1,2.475],"faces":"south"}
+   ],
+   "lamps":[
+    {"id":"lampWallM.1","name":"board lamp","at":[5.6,-3.43],"z":2.2,"drawn":true},
+    {"id":"radioDesk.2","name":null,"at":[5.68,-3.15],"z":1.2,"drawn":true},
+    {"id":"potStove.9","name":"chandlery stove","at":[-5.6,0.04],"z":0.5,"drawn":true}
+   ],
+   "lit":{"evening":["lampWallM.1","potStove.9"],"night":["lampWallM.1"]},
+   "sets":{
+    "closed":{
+     "note":"the chandlery shut: a cloth on its counter, the till put away",
+     "takeAway":["till.19"],
+     "rows":[
+      {"id":"closed:dustCloth.0","kit":"shop-fittings-1","key":"dustCloth","options":{"w":2.1,"d":0.7,"mat":"sfNavy"},"picture":"sf_dustCloth_26cce_S","at":[-3.1,1.4],"z":0,"faces":"south","high":0.16,"rect":[-4.15,1.05,-2.05,1.75],"blocks":false,"mount":"ground","layer":"stand","near":1.75}
+     ],
+     "places":[],
+     "lamps":[]
+    }
+   },
+   "festive":{
+    "rows":[
+     {"id":"festive:garlandWall.0","kit":"home-furniture-1","key":"garlandWall","way":"fir","picture":"Home_garlandWall_fir","frame":4,"at":[4.2,-3.55],"z":0.2,"faces":"south","high":2.3,"rect":[3.5,-3.55,4.9,-3.43],"blocks":false,"mount":"wall","layer":"wall","near":0.2}
+    ],
+    "places":[],
+    "lamps":[]
+   }
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "form":1,
+ "id":"rpt.brook_house",
+ "place":"rice_point",
+ "building":"brook_house",
+ "name":"the brook house",
+ "use":"home",
+ "record":"structure.rpt_brook_house",
+ "from":{"kit":"rice-point-rooms-1","plan":"plan/brook_house.plan.json","dialect":"house plus"},
+ "people":"a net-mender; the work comes in from the lean-to",
+ "special":["a net on its frame, filling the front room’s window"],
+ "notes":[
+  "The net lean-to on the east side is open to the weather and is no room.",
+  "The house is 4.5 m wide: upstairs the way runs up its east side, over the stair."
+ ],
+ "assumed":null,
+ "outside":"RptRoad_brookHouse.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[4.5,10],
+ "ground":[0,0],
+ "floor":0.45,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/rice-point-rooms-1/sheets/RptRoom_brook_house.png",
+     "size":[148,304],
+     "pivot":[114,198],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/rice-point-rooms-1/sheets/RptRoom_brook_house_parts.png"
+    }
+   ],
+   "strips":[
+    {"id":"part1","cell":[0,0,66,28],"pivot":[106,8],"near":0.96},
+    {"id":"part3","cell":[67,0,95,28],"pivot":[106,80],"near":-2.54},
+    {"id":"part2","cell":[163,0,4,28],"pivot":[10,8],"near":0.96},
+    {"id":"part4","cell":[168,0,5,4],"pivot":[-18,80],"near":-2.54}
+   ],
+   "outline":[[[-1,-5],[3.5,-5],[3.5,5],[-1,5]]],
+   "rooms":[
+    {"id":"front_room","name":"the front room","kind":null,"floor":"redBoards","wall":"sageBoard","areas":[[-0.8,0.9,3.3,4.8]]},
+    {"id":"kitchen","name":"the kitchen","kind":null,"floor":"linoGrey","wall":"patchPine","areas":[[-0.8,-2.6,3.3,0.9]]},
+    {"id":"bathroom","name":"the bathroom","kind":null,"floor":"tileMint","wall":"patchBoard","areas":[[-0.8,-4.8,3.3,-2.6]]}
+   ],
+   "partitions":[
+    {"rect":[1.305,0.84,3.3,0.96],"high":0.9,"near":0.96,"strip":"part1"},
+    {"rect":[0.2,0.84,0.255,0.96],"high":0.9,"near":0.96,"strip":"part2"},
+    {"rect":[0.4,-2.66,3.3,-2.54],"high":0.9,"near":-2.54,"strip":"part3"},
+    {"rect":[-0.8,-2.66,-0.6,-2.54],"high":0.9,"near":-2.54,"strip":"part4"}
+   ],
+   "doorways":[{"at":[0.78,0.9],"clear":1.05,"along":"x","kind":"doorway"},{"at":[-0.1,-2.6],"clear":1,"along":"x","kind":"doorway"}],
+   "doors":[
+    {"wall":"south","at":[2.25,5],"line":[[1.72,5],[2.78,5]],"clear":1.06,"drawn":1.06,"shut":false,"main":true,"room":"front_room"},
+    {"wall":"west","at":[3.5,-0.4],"line":[[3.5,-0.975],[3.5,0.175]],"clear":1.15,"drawn":0.95,"shut":false,"main":false,"room":"kitchen"}
+   ],
+   "windows":[
+    {"wall":"south","at":0.25,"width":1,"sill":0.5,"head":1.9,"drawn":false,"chosen":false},
+    {"wall":"north","at":2,"width":0.7,"sill":1.3,"head":2,"drawn":true,"chosen":true}
+   ],
+   "stairs":[{"rect":[-0.8,-0.4,0.15,3.3],"foot":[-0.325,3.92],"rise":2.75,"to":"bedrooms"}],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"netFrame.0","kit":"home-furniture-1","key":"netFrame","way":"green","picture":"Home_netFrame_green","frame":4,"at":[2.4,1.35],"z":0,"faces":"south","high":1.6,"rect":[1.6,1.07,3.2,1.63],"blocks":true,"mount":"ground","layer":"stand","near":1.63},
+    {"id":"stool.1","kit":"home-furniture-1","key":"stool","way":"pine","picture":"Home_stool_pine","frame":4,"at":[2.4,2.1],"z":0,"faces":"south","high":0.42,"rect":[2.23,1.93,2.57,2.27],"blocks":true,"mount":"ground","layer":"stand","near":2.27},
+    {"id":"settle.2","kit":"home-furniture-1","key":"settle","way":"oak","picture":"Home_settle_oak","frame":2,"at":[3,3],"z":0,"faces":"east","high":1.3,"rect":[2.72,2.15,3.28,3.85],"blocks":true,"mount":"ground","layer":"stand","near":3.85},
+    {"id":"rugWoven.3","kit":"home-furniture-1","key":"rugWoven","way":"blue","picture":"Home_rugWoven_blue","frame":4,"at":[1.6,3.3],"z":0,"faces":"south","high":0.01,"rect":[0.65,2.65,2.55,3.95],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"floorLamp.4","kit":"home-furniture-1","key":"floorLamp","name":"mending lamp","way":"green","picture":"Home_floorLamp_green","frame":4,"at":[0.42,2.5],"z":0,"faces":"south","high":1.55,"rect":[0.22,2.3,0.62,2.7],"blocks":true,"mount":"ground","layer":"stand","near":2.7},
+    {"id":"castRange.5","kit":"resort-and-harbour-fittings-1","key":"castRange","name":"range","options":{"mat":"rfMoss"},"picture":"rf_castRange_a25da_S","at":[1.25,-2.18],"z":0,"faces":"south","high":2.35,"rect":[0.75,-2.54,1.75,-1.82],"blocks":true,"mount":"ground","layer":"stand","near":-1.82},
+    {"id":"sinkRun.6","kit":"resort-and-harbour-fittings-1","key":"sinkRun","options":{"w":1.3,"look":"apron","mat":"tvPine","top":"tvPine"},"picture":"rf_sinkRun_d1c1c_S","at":[2.6,-2.26],"z":0,"faces":"south","high":1.12,"rect":[1.95,-2.57,3.25,-1.95],"blocks":true,"mount":"ground","layer":"stand","near":-1.95},
+    {"id":"dropLeaf.7","kit":"home-furniture-1","key":"dropLeaf","way":"green","picture":"Home_dropLeaf_green","frame":6,"at":[-0.48,-1.05],"z":0,"faces":"west","high":0.74,"rect":[-0.76,-1.47,-0.2,-0.63],"blocks":true,"mount":"ground","layer":"stand","near":-0.63},
+    {"id":"bath.8","kit":"appliance-kit","key":"bath","picture":"Appliance_bath","frame":4,"at":[2.3,-4.35],"z":0,"faces":"south","high":0.9,"rect":[1.5,-4.74,3.1,-3.96],"blocks":true,"mount":"ground","layer":"stand","near":-3.96},
+    {"id":"toilet.9","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":4,"at":[-0.35,-4.4],"z":0,"faces":"south","high":0.96,"rect":[-0.58,-4.75,-0.12,-4.05],"blocks":true,"mount":"ground","layer":"stand","near":-4.05},
+    {"id":"basin.10","kit":"appliance-kit","key":"basin","picture":"Appliance_basin","frame":4,"at":[0.9,-4.5],"z":0,"faces":"south","high":1.02,"rect":[0.61,-4.72,1.19,-4.28],"blocks":true,"mount":"ground","layer":"stand","near":-4.28},
+    {"id":"washTub.11","kit":"home-furniture-1","key":"washTub","way":"tin","picture":"Home_washTub_tin","frame":4,"at":[2.9,-3],"z":0,"faces":"south","high":0.66,"rect":[2.58,-3.28,3.22,-2.72],"blocks":true,"mount":"ground","layer":"stand","near":-2.72}
+   ],
+   "places":[
+    {"use":"sit","on":"stool.1","at":[2.4,2.1],"z":0.42,"faces":"south"},
+    {"use":"sit","on":"settle.2","at":[2.95,3.4],"z":0.44,"faces":"east"},
+    {"use":"sit","on":"settle.2","at":[2.95,2.6],"z":0.44,"faces":"east"},
+    {"use":"cook","on":"castRange.5","at":[1.15,-1.4],"faces":"north"},
+    {"use":"wash","on":"sinkRun.6","at":[2.6,-1.54],"faces":"north"},
+    {"use":"wash","on":"bath.8","at":[2.3,-3.64],"faces":"north"},
+    {"use":"wash","on":"basin.10","at":[0.9,-3.96],"faces":"north"},
+    {"use":"toilet","on":"toilet.9","at":[-0.35,-4.4],"z":0.43,"faces":"south"},
+    {"use":"stand","on":"netFrame.0","at":[2.4,2],"faces":"north"}
+   ],
+   "lamps":[
+    {"id":"floorLamp.4","name":"mending lamp","at":[0.42,2.5],"z":1.36,"drawn":true},
+    {"id":"castRange.5","name":"range","at":[1.47,-1.78],"z":0.5,"drawn":true}
+   ],
+   "lit":{"evening":["floorLamp.4","castRange.5"],"night":["castRange.5"]},
+   "sets":{},
+   "festive":{
+    "rows":[
+     {"id":"festive:garlandWall.0","kit":"home-furniture-1","key":"garlandWall","way":"fir","picture":"Home_garlandWall_fir","frame":4,"at":[1.25,-4.8],"z":0.18,"faces":"south","high":2.3,"rect":[0.55,-4.8,1.95,-4.68],"blocks":false,"mount":"wall","layer":"wall","near":0.18},
+     {"id":"festive:festiveTree.1","kit":"home-furniture-1","key":"festiveTree","way":"dressed","picture":"Home_festiveTree_dressed","frame":4,"at":[1.25,4.3],"z":0,"faces":"south","high":1.85,"rect":[0.83,3.88,1.67,4.72],"blocks":true,"mount":"ground","layer":"stand","near":4.72}
+    ],
+    "places":[],
+    "lamps":[]
+   }
+  },
+  {
+   "id":"upper",
+   "rise":2.75,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/rice-point-rooms-1/sheets/RptRoom_brook_house_upper.png",
+     "size":[148,296],
+     "pivot":[114,190],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/rice-point-rooms-1/sheets/RptRoom_brook_house_upper_parts.png"
+    }
+   ],
+   "strips":[
+    {"id":"part2","cell":[0,0,5,134],"pivot":[12,38],"near":4.8},
+    {"id":"part3","cell":[6,0,5,30],"pivot":[12,68],"near":-1.775},
+    {"id":"part5","cell":[12,0,5,29],"pivot":[-21,74],"near":-2.24},
+    {"id":"part4","cell":[18,0,99,28],"pivot":[106,74],"near":-2.24},
+    {"id":"rail1","cell":[118,0,31,26],"pivot":[5,-44],"near":3.35}
+   ],
+   "outline":[[[-1,-5],[3.5,-5],[3.5,5],[-1,5]]],
+   "rooms":[
+    {"id":"landing","name":"the landing","kind":null,"floor":"redBoards","wall":"patchPine","areas":[[-0.8,-2.3,0.3,4.8]]},
+    {"id":"south_bedroom","name":"the south bedroom","kind":null,"floor":"paintGreen","wall":"patchPine","areas":[[0.3,-2.3,3.3,4.8]]},
+    {"id":"north_bedroom","name":"the north bedroom","kind":null,"floor":"paintGreen","wall":"patchBlue","areas":[[-0.8,-4.8,3.3,-2.3]]}
+   ],
+   "partitions":[
+    {"rect":[0.24,-0.625,0.36,4.8],"high":0.9,"near":4.8,"strip":"part2"},
+    {"rect":[0.24,-2.3,0.36,-1.775],"high":0.9,"near":-1.775,"strip":"part3"},
+    {"rect":[0.28,-2.36,3.3,-2.24],"high":0.9,"near":-2.24,"strip":"part4"},
+    {"rect":[-0.8,-2.36,-0.72,-2.24],"high":0.9,"near":-2.24,"strip":"part5"}
+   ],
+   "doorways":[{"at":[0.3,-1.2],"clear":1.15,"along":"y","kind":"doorway"},{"at":[-0.22,-2.3],"clear":1,"along":"x","kind":"doorway"}],
+   "doors":[],
+   "windows":[
+    {"wall":"south","at":1.25,"width":0.9,"sill":0.8,"head":2,"drawn":false,"chosen":false},
+    {"wall":"north","at":1.2,"width":0.9,"sill":0.75,"head":1.75,"drawn":true,"chosen":true}
+   ],
+   "stairs":[],
+   "holes":[{"rect":[-0.8,-0.4,0.15,3.3],"arrive":[-0.325,-1]}],
+   "fixed":[],
+   "rows":[
+    {"id":"bedWoodDouble.0","kit":"home-furniture-1","key":"bedWoodDouble","way":"star","picture":"Home_bedWoodDouble_star","frame":2,"at":[2.2,3.9],"z":0,"faces":"east","high":1.06,"rect":[1.15,3.15,3.25,4.65],"blocks":true,"mount":"ground","layer":"stand","near":4.65},
+    {"id":"nightTable.1","kit":"home-furniture-1","key":"nightTable","way":"walnut","picture":"Home_nightTable_walnut","frame":4,"at":[3.05,2.75],"z":0,"faces":"south","high":0.62,"rect":[2.83,2.55,3.27,2.95],"blocks":true,"mount":"ground","layer":"stand","near":2.95},
+    {"id":"tableLamp.2","kit":"home-furniture-1","key":"tableLamp","name":"bedside lamp","way":"cream","picture":"Home_tableLamp_cream","frame":4,"at":[3.05,2.75],"z":0.62,"faces":"south","high":0.48,"rect":[2.92,2.62,3.18,2.88],"blocks":false,"mount":"table","layer":"on","near":2.95,"on":"nightTable.1"},
+    {"id":"wardrobe.3","kit":"home-furniture-1","key":"wardrobe","way":"walnut","picture":"Home_wardrobe_walnut","frame":4,"at":[2.7,-1.9],"z":0,"faces":"south","high":1.95,"rect":[2.18,-2.18,3.22,-1.62],"blocks":true,"mount":"ground","layer":"stand","near":-1.62},
+    {"id":"chestDrawers.4","kit":"home-furniture-1","key":"chestDrawers","way":"pine","picture":"Home_chestDrawers_pine","frame":2,"at":[3,0],"z":0,"faces":"east","high":0.94,"rect":[2.76,-0.48,3.24,0.48],"blocks":true,"mount":"ground","layer":"stand","near":0.48},
+    {"id":"rugHooked.5","kit":"home-furniture-1","key":"rugHooked","way":"boat","picture":"Home_rugHooked_boat","frame":4,"at":[1.6,1.6],"z":0,"faces":"south","high":0.01,"rect":[0.9,1.1,2.3,2.1],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"blanketBox.6","kit":"home-furniture-1","key":"blanketBox","way":"pine","picture":"Home_blanketBox_pine","frame":6,"at":[0.6,1.9],"z":0,"faces":"west","high":0.5,"rect":[0.36,1.4,0.84,2.4],"blocks":true,"mount":"ground","layer":"stand","near":2.4},
+    {"id":"bedIronSingle.7","kit":"home-furniture-1","key":"bedIronSingle","way":"rose","picture":"Home_bedIronSingle_rose","frame":2,"at":[2.2,-4.2],"z":0,"faces":"east","high":1.05,"rect":[1.2,-4.68,3.2,-3.72],"blocks":true,"mount":"ground","layer":"stand","near":-3.72},
+    {"id":"chestDrawers.8","kit":"home-furniture-1","key":"chestDrawers","way":"cream","picture":"Home_chestDrawers_cream","frame":4,"at":[0.4,-4.5],"z":0,"faces":"south","high":0.94,"rect":[-0.08,-4.74,0.88,-4.26],"blocks":true,"mount":"ground","layer":"stand","near":-4.26}
+   ],
+   "places":[
+    {"use":"sit","on":"blanketBox.6","at":[0.6,1.9],"z":0.5,"faces":"west"},
+    {"use":"sleep","on":"bedWoodDouble.0","at":[2.2,3.9],"z":0.55,"faces":"east","pillow":"west"},
+    {"use":"sleep","on":"bedIronSingle.7","at":[2.2,-4.2],"z":0.55,"faces":"east","pillow":"west"},
+    {"use":"stand","on":"bedWoodDouble.0","at":[2.2,2.75],"faces":"south"},
+    {"use":"stand","on":"wardrobe.3","at":[2.7,-1.2],"faces":"north"},
+    {"use":"stand","on":"chestDrawers.4","at":[2.4,0],"faces":"west"},
+    {"use":"stand","on":"bedIronSingle.7","at":[2.2,-5.08],"faces":"south"},
+    {"use":"stand","on":"chestDrawers.8","at":[0.4,-3.9],"faces":"north"}
+   ],
+   "lamps":[{"id":"tableLamp.2","name":"bedside lamp","at":[3.05,2.75],"z":0.98,"drawn":true}],
+   "lit":{"evening":["tableLamp.2"],"night":[]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}

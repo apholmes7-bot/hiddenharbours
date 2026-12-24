@@ -263,6 +263,7 @@ namespace HiddenHarbours.App
         {
             if (!_live.Contains(this)) _live.Add(this);
             WalkedPaths.Enter(this);
+            WildlifePresences.OpenRegion(this, _regionId);
             if (!string.IsNullOrEmpty(_regionId)) GameServices.CurrentRegionId = _regionId;
 
             // The region's EXTENT rides the same report, for the same reason: consumers that outlive
@@ -276,6 +277,7 @@ namespace HiddenHarbours.App
         {
             _live.Remove(this);
             WalkedPaths.Leave(this);
+            WildlifePresences.CloseRegion(this);
             // Only clear what this anchor still OWNS — the next region's report must never be stomped
             // (region roots toggle, and the incoming anchor enables before this one disables in some
             // orders). Same discipline for both values.

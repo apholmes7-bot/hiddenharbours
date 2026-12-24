@@ -1,0 +1,29 @@
+{
+ "note": "The places a mark can stand on. scene = where the position is read from in the scene; x and y are used only where the place is not a thing in the scene.",
+ "places": [
+  {"id": "ginny_cottage", "name": "Aunt Ginny's", "mark": "home", "building": "ginny_cottage"},
+  {"id": "general_store", "name": "LeBlanc's Store", "mark": "shop", "building": "general_store"},
+  {"id": "school", "name": "The school", "mark": null, "building": "school"},
+  {"id": "post_office", "name": "Post office", "mark": "letter", "building": "post_office"},
+  {"id": "tavern", "name": "Tavern", "mark": null, "building": "tavern"},
+  {"id": "island_hall", "name": "Island hall", "mark": null, "building": "island_hall"},
+  {"id": "red_saltbox", "name": "Rose's", "mark": null, "building": "red_saltbox"},
+  {"id": "white_farmhouse", "name": "White farmhouse", "mark": null, "building": "white_farmhouse"},
+  {"id": "basil_house", "name": "Basil's", "mark": null, "building": "basil_house"},
+  {"id": "cannery", "name": "Old cannery", "mark": null, "building": "cannery"},
+  {"id": "bait_store", "name": "Bait store", "mark": "shop", "building": "bait_store"},
+  {"id": "light_tower", "name": "North-East Light", "mark": null, "building": "light_tower"},
+  {"id": "whelps_cottage", "name": "Odile's cottage", "mark": null, "building": "whelps_cottage"},
+  {"id": "sage_cottage", "name": "Sage cottage", "mark": null, "building": "sage_cottage"},
+  {"id": "harbour_gable", "name": "Harbour gable", "mark": null, "building": "harbour_gable"},
+  {"id": "cream_saltbox", "name": "Cream saltbox", "mark": null, "building": "cream_saltbox"},
+  {"id": "white_gable", "name": "White gable", "mark": null, "building": "white_gable"},
+  {"id": "net_shed", "name": "Net shed", "mark": null, "building": "net_shed"},
+  {"id": "neds_letter", "name": "Ned's letter", "mark": "letter", "scene": "NedsLetter"},
+  {"id": "slip", "name": "The slip", "mark": "boat", "scene": "SlipDory"},
+  {"id": "wharf_end", "name": "The wharf", "mark": "fish", "scene": "StPetersDisembark"},
+  {"id": "clam_flats", "name": "Clam flats", "mark": "dig", "x": -68.57, "y": 10.04, "why": "the clam hole nearest the end of the bar-head road"},
+  {"id": "start", "name": "The green, where he first stands", "mark": null, "scene": "Player"},
+  {"id": "bar_west", "name": "To Nine Mile Creek", "mark": null, "scene": "PassageToNineMileCreek"}
+ ]
+}

@@ -798,7 +798,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var NewSinceTheCensus = new HashSet<string>(System.StringComparer.Ordinal)
                 { "ExpeditionYacht120Iso", "MotorYacht84Iso",
-                  "CoastGuardLifeboatIso", "HarbourTugIso", "PurseSeinerIso", "ScallopDraggerIso", "MusselBoatIso" };
+                  "CoastGuardLifeboatIso", "HarbourTugIso", "PurseSeinerIso", "ScallopDraggerIso", "MusselBoatIso", "LobsterCarrierIso" };
             int newRoomEdges = 0;
             // ⭐⭐ THE OTHER HALF, and the one that would TRAP the player rather than merely shut her out.
             // The doorway crosses her on its wall line, and only while she stands in its band (owner ruling

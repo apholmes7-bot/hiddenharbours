@@ -36,21 +36,31 @@ namespace HiddenHarbours.World
                     if (sub == null) continue;
                     lines.Add(string.Format(CultureInfo.InvariantCulture, def.AlbumSubjectFormat,
                                             Capitalised(def.CountedName(sub.SubjectId, sub.Count)),
-                                            def.PoseWord((WildlifePose)sub.Pose)));
+                                            def.PoseWord(sub.SubjectId, (WildlifePose)sub.Pose)));
                 }
                 lines.Add(Capitalised(def.QualityWord(p.Score)));
                 lines.Add(WhenLine(def, p.GameTimeSeconds, p.RegionId, secondsPerDay));
 
                 // The little Polaroid (owner 2026-11-26): the frame's size is the def's now; the picture inside
                 // is drawn at its own stored size, so a retune never stretches an old picture.
+                var style = Style(def);
+                string caption = Caption(def, p, out var best);
+                string stripPose = null;
+                if (best != null && style.WritesOnTheCard &&
+                    def.Subject(best.SubjectId)?.DisplayName?.Length > style.OnCardCols)
+                {
+                    string pose = def.PoseWord(best.SubjectId, (WildlifePose)best.Pose);
+                    if (!string.IsNullOrEmpty(pose) && pose.Length <= style.OnCardCols)
+                        stripPose = Capitalised(pose);
+                }
                 entries.Add(new NotebookPhotoEntry(
                     p.Number,
                     string.Format(CultureInfo.InvariantCulture, def.AlbumHeadFormat, p.Number),
                     lines,
-                    Caption(def, p),
+                    caption,
                     CaptionWhen(def, p.GameTimeSeconds, p.RegionId, secondsPerDay),
                     PhotoThumbnail.IsValid(p.Thumbnail) ? p.Thumbnail : "",
-                    Style(def)));
+                    style, stripPose));
             }
             return entries;
         }
@@ -66,9 +76,12 @@ namespace HiddenHarbours.World
         /// <summary>The first line under a Polaroid: the kind it holds most of, counted ("4 grey seals",
         /// "Grey seal"); the first listed wins a tie. A picture naming nothing is captioned by its quality.</summary>
         public static string Caption(PhotoCameraDef def, PhotoRecordDto p)
+            => Caption(def, p, out _);
+
+        static string Caption(PhotoCameraDef def, PhotoRecordDto p, out PhotoSubjectDto best)
         {
+            best = null;
             if (def == null || p == null) return "";
-            PhotoSubjectDto best = null;
             if (p.Subjects != null)
                 for (int s = 0; s < p.Subjects.Count; s++)
                 {
