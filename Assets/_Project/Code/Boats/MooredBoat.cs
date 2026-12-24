@@ -58,8 +58,8 @@ namespace HiddenHarbours.Boats
             {
                 // A declared berth or a holding anchor wins. BoatAnchor delegates to this answer,
                 // so two IVesselWay components never disagree, even on the arrival's moving hull.
-                var anchor = GetComponent<BoatAnchor>();
-                return _way == VesselWay.Moored || (anchor != null && anchor.IsHolding)
+                // (TryGetComponent: a plain miss makes garbage, and this is read every frame.)
+                return _way == VesselWay.Moored || (TryGetComponent(out BoatAnchor anchor) && anchor.IsHolding)
                     ? VesselWay.Moored : VesselWay.UnderWay;
             }
         }
