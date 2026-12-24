@@ -306,7 +306,8 @@ namespace HiddenHarbours.Boats
                 Vector2 away = sqr > 1e-12f ? cabinLocal - face : cabinLocal - CentroidOf(footprint);
                 if (away.sqrMagnitude > 1e-12f)
                 {
-                    Vector2 along = new Vector2(-away.y, away.x).normalized;
+                    // By hand: Vector2.normalized is zero under 1e-5 m, and a step can stop her that near a face.
+                    Vector2 along = new Vector2(-away.y, away.x) / away.magnitude;
                     float lean = Vector2.Dot(along, direction);
                     if (Mathf.Abs(lean) <= 1e-4f) lean = Vector2.Dot(along, Vector2.right);   // starboard
                     wanted = cabinLocal + (lean >= 0f ? along : -along) * step;
