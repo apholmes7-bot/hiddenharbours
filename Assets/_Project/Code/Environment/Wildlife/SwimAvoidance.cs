@@ -178,8 +178,18 @@ namespace HiddenHarbours.Environment
                     }
                     return;
                 }
-                if (Pose.Surface) Enter(SwimMode.Dive);
-                else Veer();
+                // What it does now decides, not what it did at the last step. Out of a roll it sinks on
+                // from where it is and from the frame now in view.
+                if (want.Surface && !Hold)
+                {
+                    Pose = want;
+                    Enter(SwimMode.Dive);
+                }
+                else
+                {
+                    if (!want.Surface) Pose.Depth = want.Depth;
+                    Veer();
+                }
             }
             if (threat) Shy = animal.ShySeconds;
             Pose.Moment = false;
@@ -189,7 +199,7 @@ namespace HiddenHarbours.Environment
             {
                 SwimClip clip = animal.Clip(Pose.Stroke);
                 _sink += step;
-                Swim(place, bed, level, Pose.Heading, clip.Speed, dt);
+                if (_time > 0) Swim(place, bed, level, Pose.Heading, clip.Speed, dt);
                 if (dt * 1000 >= clip.Milliseconds) Pose.Frame = Min(clip.Depth.Length - 1, Pose.Frame + 1);
                 Pose.Depth = Min(water, clip.Depth[Pose.Frame] + _sink);
                 if (_sink >= animal.Sunk)

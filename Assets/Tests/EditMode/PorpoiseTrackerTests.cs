@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
 using NUnit.Framework;
@@ -214,14 +215,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(passes, 8, "they must swim past the shut marks");
         }
 
-        // She lies still when the rise is judged, and sets off while the back is out.
-        [Test]
-        public void ADorySettingOffDuringARollDoesNotCutItShort()
+        // Every roll of a morning and an afternoon with no boat about.
+        static List<(int animal, double at, SwimPoint from, double heading)> Rolls(SwimPlaceDef place)
         {
-            var place = Place;
-            var animal = place.Species;
             var watch = Tracker(place, Still);
-            var starts = new System.Collections.Generic.List<(int animal, double at, SwimPoint from, double heading)>();
+            var starts = new List<(int animal, double at, SwimPoint from, double heading)>();
             var up = new bool[watch.Count];
             for (double t = 300; t < 1500; t += Frame)
             {
@@ -234,7 +232,16 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.Greater(starts.Count, 50);
-            foreach (var roll in starts)
+            return starts;
+        }
+
+        // She lies still when the rise is judged, and sets off while the back is out.
+        [Test]
+        public void ADorySettingOffDuringARollDoesNotCutItShort()
+        {
+            var place = Place;
+            var animal = place.Species;
+            foreach (var roll in Rolls(place))
             {
                 // Near enough for a second look to call the rise off, too far to frighten anybody at once.
                 var bow = SwimPoint.Forward(roll.heading) * -1;
@@ -256,6 +263,53 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 Assert.Greater(frames, 60, $"animal {roll.animal} rolled at {roll.at:F2}");
             }
+        }
+
+        // She lies seven metres off a rise, then rows at it. The fright comes on the half second, and the
+        // roll is several frames further on than it was the half second before.
+        [Test]
+        public void AFrightenedAnimalSinksOnFromThePictureInView()
+        {
+            var place = Place;
+            int frights = 0, sinks = 0, turn = 0;
+            foreach (var roll in Rolls(place))
+                for (double wait = 0; wait < 1.5; wait += .3)
+                {
+                    var row = SwimPoint.Forward(2.4 * turn++);
+                    var boats = new[] { Dory(roll.from - row * 9.25, row) };
+                    var tracker = Tracker(place, Still);
+                    var last = new SwimPose[tracker.Count];
+                    var mode = new SwimMode[tracker.Count];
+                    var seen = new bool[tracker.Count];
+                    double speed = 0;
+                    for (double t = roll.at - 1; t < roll.at + 5; t += Frame)
+                    {
+                        if (t > roll.at + wait) speed = Math.Min(1.5, speed + .8 * Frame);
+                        boats[0].Velocity = row * speed;
+                        boats[0].Centre += boats[0].Velocity * Frame;
+                        tracker.Advance(Seed, t, t, boats, 1);
+                        for (int i = 0; i < tracker.Count; i++)
+                        {
+                            bool here = tracker.TryGet(i, out SwimPose p);
+                            if (here && seen[i])
+                            {
+                                string who = $"animal {i} at {t:F2}, {last[i].Stroke} {last[i].Frame} to {p.Stroke} {p.Frame}";
+                                if (p.Surface && last[i].Surface) Assert.GreaterOrEqual(p.Frame, last[i].Frame, who);
+                                else if (p.Surface) Assert.Zero(p.Frame, "no roll begins in the middle: " + who);
+                                if (mode[i] == SwimMode.Calm && tracker.Mode(i) != SwimMode.Calm)
+                                {
+                                    frights++;
+                                    if (p.Surface) sinks++;
+                                }
+                            }
+                            mode[i] = tracker.Mode(i);
+                            seen[i] = here;
+                            last[i] = p;
+                        }
+                    }
+                }
+            Assert.Greater(frights, 100);
+            Assert.Greater(sinks, 50, "caught in the roll");
         }
 
         [Test]
