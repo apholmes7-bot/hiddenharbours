@@ -137,6 +137,13 @@ namespace HiddenHarbours.Fishing
 
             for (int i = 0; i < n; i++)
             {
+                if (!today.WorkedToday(i))
+                {
+                    // The wind kept her from this one: nothing came up, and it soaks on.
+                    result._pots[i] = Array.Empty<NpcPotAnimal>();
+                    result._deckStart[i] = double.MaxValue;
+                    continue;
+                }
                 double setAt = yesterday.SetEnd[i];
                 double hauledAt = today.HaulStart[i];
                 string id = NpcPotDay.PotInstanceId(def, i);

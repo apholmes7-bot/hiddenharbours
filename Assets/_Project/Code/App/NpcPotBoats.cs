@@ -275,8 +275,10 @@ namespace HiddenHarbours.App
                     GameConfig config = GameServices.Config;
                     int daysPerSeason = config != null ? config.DaysPerSeason : GameConfig.DefaultDaysPerSeason;
                     int startDayOfYear = config != null ? config.StartDayOfYear : GameConfig.DefaultDaysPerSeason;
-                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear);
-                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear);
+                    // A boat with a limit of her own stays in when her region blows past it.
+                    System.Func<double, float> wind = NpcPotDay.WindOver(boat.Def, env);
+                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear, wind);
+                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear, wind);
                     boat.Catch = NpcPotDayCatch.Build(boat.Def, seed, boat.Today, boat.Yesterday, clock.Season,
                                                       env.WaterLevelAt, secondsPerDay);
                     boat.Landing = NpcPotLanding.Build(boat.Def, boat.Today, boat.Catch);
@@ -305,7 +307,7 @@ namespace HiddenHarbours.App
                 boat.Pose = pose;
                 boat.Placed = true;
                 boat.Deck.Tick(in pose, boat.Today, boat.Catch, now, boat.Landing);
-                boat.Walk.Tick(boat.Landing, now);
+                boat.Walk.Tick(boat.Landing, now, boat.Today.HeldByWind(now));
 
                 boat.PotAboard = false;   // DrawPot raises it for a pot at her hauler this frame
                 for (int i = 0; i < boat.Pots.Length; i++)

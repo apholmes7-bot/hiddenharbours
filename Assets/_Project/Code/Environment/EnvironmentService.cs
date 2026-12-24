@@ -8,7 +8,7 @@ namespace HiddenHarbours.Environment
     /// active region. Deterministic from (WorldSeed, clock time), so nothing here is saved.
     /// Implements <see cref="IEnvironmentService"/>; registered into <see cref="GameServices"/>.
     /// </summary>
-    public class EnvironmentService : MonoBehaviour, IEnvironmentService, IWaveWindSource, IVisibilitySource
+    public class EnvironmentService : MonoBehaviour, IEnvironmentService, IWaveWindSource, IRegionWindSource, IVisibilitySource
     {
         [SerializeField] private GameConfig _config;
         [SerializeField] private int _worldSeed = 12345;
@@ -98,7 +98,9 @@ namespace HiddenHarbours.Environment
         public EnvironmentSample Sample()
         {
             double t = Clock?.TotalSeconds ?? 0.0;
-            WeatherModel.Sample(t, _worldSeed, _config, ActiveWindProfile, out Vector2 wind, out SeaState sea, out float vis);
+            // The law itself, not ActiveWindProfile: that one names this component in case the asset is empty, and a
+            // name is a new string at every read.
+            WeatherModel.Sample(t, _worldSeed, _config, WindLaw, out Vector2 wind, out SeaState sea, out float vis);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             // ---- DEV SEA-STATE OVERRIDE (ADR 0027 P0) — editor/dev builds only, default OFF ----------
@@ -131,6 +133,17 @@ namespace HiddenHarbours.Environment
                 t, _worldSeed, _config.SecondsPerHour, _channelAxis, _currentFactor, rate, _activeCurrentProfile);
 
             return new EnvironmentSample(wind, current, tide, sea, vis, sea01);
+        }
+
+        /// <summary>A named region's own wind, whichever region the player stands in: the joined asset where it
+        /// blows, this service's own law everywhere else. A plan is made on it, so no dev weather.</summary>
+        public Vector2 WindIn(string regionId, double gameTimeSeconds)
+        {
+            double secondsPerHour = _config != null
+                ? _config.SecondsPerDay / 24.0 : GameConfig.DefaultSecondsPerDay / 24.0;
+            WindProfile law = _windProfileAsset != null && _windProfileAsset.BlowsIn(regionId)
+                ? _windProfileAsset.Profile : _activeWindProfile;
+            return WeatherModel.SampleWind(gameTimeSeconds, _worldSeed, secondsPerHour, law);
         }
 
         /// <summary>Past wind for the shared sea. The active region law extends before time zero;

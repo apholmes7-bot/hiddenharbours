@@ -317,8 +317,11 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Builds the day. Call <see cref="Problem"/> first; a Def with a problem gives a day at the berth.
         /// Reads no season: every day is a working day (see the calendar overload).</summary>
-        public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay)
-            => Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: false);
+        public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                      Func<double, float> windAt = null)
+            => ReadsTheWind(def, windAt)
+                ? BuildInWind(def, worldSeed, dayIndex, secondsPerDay, windAt, null)
+                : Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: false);
 
         /// <summary>Day <paramref name="dayIndex"/> built as her setting day whatever her season says: what setting her
         /// whole string would take (a def with no season never has one on the calendar).</summary>
@@ -331,15 +334,160 @@ namespace HiddenHarbours.Fishing
         /// builds exactly the day the plain overload does.
         /// </summary>
         public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
-                                      int daysPerSeason, int startDayOfYear)
+                                      int daysPerSeason, int startDayOfYear, Func<double, float> windAt = null)
         {
+            if (ReadsTheWind(def, windAt))
+                return BuildInWind(def, worldSeed, dayIndex, secondsPerDay, windAt,
+                                   d => FishesOn(def, d, daysPerSeason, startDayOfYear));
             bool open = FishesOn(def, dayIndex, daysPerSeason, startDayOfYear);
             bool openYesterday = FishesOn(def, dayIndex - 1, daysPerSeason, startDayOfYear);
             return Build(def, worldSeed, dayIndex, secondsPerDay, open, open && !openYesterday);
         }
 
+        // ---- the wind: does she sail? ------------------------------------------------------------------
+
+        /// <summary>True on a day her season is open and the wind keeps her in from morning to night.</summary>
+        public bool StaysIn { get; private set; }
+
+        /// <summary>Clock seconds she waits past her usual cast-off for the wind to settle. 0 on most days.</summary>
+        public double WaitedSeconds { get; private set; }
+
+        /// <summary>True on a split day whose afternoon trip the wind took: those pots soak another night.</summary>
+        public bool LeavesTheAfternoon { get; private set; }
+
+        /// <summary>False for a pot nobody lifted today because the wind kept her in: it soaks on where it was
+        /// last set, and <see cref="SetEnd"/> still says when that was.</summary>
+        public bool WorkedToday(int potIndex)
+            => _left == null || potIndex < 0 || potIndex >= _left.Length || !_left[potIndex];
+
+        /// <summary>True while she lies in for the wind: her skipper is ashore, not standing aboard.</summary>
+        public bool HeldByWind(double totalSeconds)
+            => StaysIn || (WaitedSeconds > 0.0 && totalSeconds < ActiveFromSeconds);
+
+        private bool[] _left;
+
+        /// <summary>How many days back a string is looked for that the wind has kept from being lifted.</summary>
+        private const int WindLookBackDays = 7;
+        /// <summary>How finely a trip's hours are read for a puff, and how finely she puts off her cast-off.</summary>
+        private const double WindReadHours = 0.1, WindWaitStepHours = 1.0 / 6.0;
+
+        /// <summary>What the wind makes of one day: does she sail, how much later, and does she go out again.</summary>
+        private readonly struct WindPlan
+        {
+            public readonly bool Sails, Afternoon;
+            public readonly double Wait;
+            public WindPlan(bool sails, double wait, bool afternoon) { Sails = sails; Wait = wait; Afternoon = afternoon; }
+            public static WindPlan AsUsual => new WindPlan(true, 0.0, true);
+        }
+
+        private static bool ReadsTheWind(NpcPotDayDef def, Func<double, float> windAt)
+            => def != null && windAt != null && def.StaysInFromWind > 0f && Problem(def) == null;
+
+        /// <summary>The wind speed over a boat's own region at any clock time, or null when nothing in the scene
+        /// knows a region's wind (she then sails as she always has).</summary>
+        public static Func<double, float> WindOver(NpcPotDayDef def, object environment)
+        {
+            if (def == null || !(def.StaysInFromWind > 0f) || !(environment is IRegionWindSource source)) return null;
+            string region = def.CatchRegionId;
+            return t => source.WindIn(region, t).magnitude;
+        }
+
+        /// <summary>The day under the wind. Every answer comes from the season, the seed and the wind of the hours
+        /// concerned, so any day can be asked for by itself and nothing is saved.</summary>
+        private static NpcPotDay BuildInWind(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                             Func<double, float> windAt, Func<int, bool> openOn)
+        {
+            bool Open(int d) => openOn == null || openOn(d);
+
+            // A setting day is the first open day she can get out on: a blown-out one is put off to the next.
+            bool SettingOn(int d, int back)
+                => Open(d) && (!Open(d - 1)
+                               || (back > 0 && SettingOn(d - 1, back - 1) && !PlanOn(d - 1, true).Sails));
+
+            WindPlan PlanOn(int d, bool setting)
+            {
+                if (d < 0) return WindPlan.AsUsual;   // before the first day there is no weather anybody met
+                NpcPotDay usual = Build(def, worldSeed, d, secondsPerDay, true, setting);
+                double perHour = secondsPerDay / 24.0;
+                double[] outAt = usual.TripDepartSeconds, home = usual.TripReturnSeconds;
+                bool split = !setting && outAt.Length == 2;
+                double firstHome = split ? home[0] : usual.ReturnSeconds;
+                for (double wait = 0.0; wait <= def.WaitsForWindHours * perHour + 1e-6; wait += WindWaitStepHours * perHour)
+                {
+                    if (Blows(usual.ActiveFromSeconds + wait, firstHome + wait)) continue;
+                    if (usual.ActiveUntilSeconds + (split ? 0.0 : wait) > usual.DayStartSeconds + secondsPerDay) break;
+                    double landed = firstHome + wait + NpcPotLanding.LongestSeconds(def) + def.AlongsideAfterLandingSeconds;
+                    double late = split ? Math.Max(0.0, landed - outAt[1]) : 0.0;
+                    bool again = split && !Blows(outAt[1] + late, home[1] + late)
+                                 && usual.ActiveUntilSeconds + late <= usual.DayStartSeconds + secondsPerDay;
+                    return new WindPlan(true, wait, again);
+                }
+                return new WindPlan(false, 0.0, false);
+
+                bool Blows(double from, double to)
+                {
+                    for (double t = from; t < to; t += WindReadHours * perHour)
+                        if (windAt(t) >= def.StaysInFromWind) return true;
+                    return windAt(to) >= def.StaysInFromWind;
+                }
+            }
+
+            // The last day a pot of the morning's (or the afternoon's) share was lifted and set again.
+            int LastLiftedBefore(int d, bool afternoonPot)
+            {
+                for (int j = d - 1; j >= d - WindLookBackDays; j--)
+                {
+                    if (!Open(j)) return d - 1;
+                    bool setting = SettingOn(j, WindLookBackDays);
+                    WindPlan p = PlanOn(j, setting);
+                    if (p.Sails && (setting || !afternoonPot || p.Afternoon)) return j;
+                }
+                return d - WindLookBackDays - 1;
+            }
+
+            if (!Open(dayIndex)) return Build(def, worldSeed, dayIndex, secondsPerDay, false, false);
+            bool settingToday = SettingOn(dayIndex, WindLookBackDays);
+            WindPlan plan = PlanOn(dayIndex, settingToday);
+            if (settingToday && !plan.Sails)
+            {
+                NpcPotDay putOff = Build(def, worldSeed, dayIndex, secondsPerDay, false, false);
+                putOff.StaysIn = true;
+                return putOff;
+            }
+
+            int n = def.PotCount;
+            int morning = !settingToday && SplitsTheDay(def) ? n - def.SecondTripPots : n;
+            int morningLaid = settingToday ? dayIndex - 1 : LastLiftedBefore(dayIndex, false);
+            int afternoonLaid = morning < n ? LastLiftedBefore(dayIndex, true) : morningLaid;
+            NpcPotDay day = Build(def, worldSeed, dayIndex, secondsPerDay, true, settingToday, plan, morningLaid, afternoonLaid);
+            CarryOver(morning, n, !plan.Afternoon, afternoonLaid);
+            CarryOver(0, morning, !plan.Sails, morningLaid);
+            return day;
+
+            // Pots nobody lifted lie where, and since, they were last set.
+            void CarryOver(int from, int to, bool left, int laidOn)
+            {
+                if (!left || from >= to) return;
+                NpcPotDay laid = laidOn < dayIndex - WindLookBackDays
+                    ? Build(def, worldSeed, laidOn, secondsPerDay, true, false)
+                    : BuildInWind(def, worldSeed, laidOn, secondsPerDay, windAt, openOn);
+                day._left ??= new bool[n];
+                for (int i = from; i < to; i++)
+                {
+                    day._left[i] = true;
+                    day.SetPositions[i] = laid.SetPositions[i];
+                    day.SetEnd[i] = laid.SetEnd[i];
+                    day.GaffStart[i] = day.HaulStart[i] = day.HaulEnd[i] = day.SetStart[i] = double.MaxValue;
+                }
+            }
+        }
+
         private static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
                                        bool fishing, bool settingDay)
+            => Build(def, worldSeed, dayIndex, secondsPerDay, fishing, settingDay, WindPlan.AsUsual, dayIndex - 1, dayIndex - 1);
+
+        private static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                       bool fishing, bool settingDay, WindPlan plan, int morningLaid, int afternoonLaid)
         {
             var day = new NpcPotDay
             {
@@ -385,10 +533,19 @@ namespace HiddenHarbours.Fishing
                 return day;
             }
 
+            if (!plan.Sails)
+            {
+                // In for the wind: she lies where she rests all day, and her pots soak on.
+                day.StaysIn = true;
+                day.DepartSeconds = day.ReturnSeconds = day.ActiveFromSeconds = day.ActiveUntilSeconds = day.DayStartSeconds;
+                return day;
+            }
+
             double gameMinute = secondsPerDay / 1440.0;
             double jitter = (Hash01(worldSeed, def.Id, dayIndex, -1, StreamDepart) * 2.0 - 1.0)
                             * def.DepartJitterMinutes * gameMinute;
-            day.DepartSeconds = day.DayStartSeconds + def.DepartHour / 24.0 * secondsPerDay + jitter;
+            day.DepartSeconds = day.DayStartSeconds + def.DepartHour / 24.0 * secondsPerDay + jitter + plan.Wait;
+            day.WaitedSeconds = plan.Wait;
 
             var segments = new List<Segment>(def.PassageOut.Length + def.PassageHome.Length + n * 6 + 8);
             day.ActiveFromSeconds = day.DepartSeconds;
@@ -411,7 +568,8 @@ namespace HiddenHarbours.Fishing
             }
             else
             {
-                SailAndWork(def, worldSeed, dayIndex, day, segments, ref cursor, settingDay, secondsPerDay);
+                SailAndWork(def, worldSeed, dayIndex, day, segments, ref cursor, settingDay, secondsPerDay,
+                            plan.Afternoon, morningLaid, afternoonLaid);
                 if (day.TripDepartSeconds.Length == 0)
                 {
                     day.TripDepartSeconds = new[] { day.DepartSeconds };
@@ -441,7 +599,8 @@ namespace HiddenHarbours.Fishing
         /// <see cref="SplitsTheDay"/> comes home after the morning's pots, lands, lies alongside, and goes out
         /// again for the rest (<see cref="NpcPotDayDef.SecondTripPots"/>).</summary>
         private static void SailAndWork(NpcPotDayDef def, int worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
-                                        ref Cursor cursor, bool settingDay, double secondsPerDay)
+                                        ref Cursor cursor, bool settingDay, double secondsPerDay,
+                                        bool goesOutAgain, int morningLaid, int afternoonLaid)
         {
             int n = def.PotCount;
             int afternoonFrom = !settingDay && SplitsTheDay(def) ? n - def.SecondTripPots : n;
@@ -452,6 +611,12 @@ namespace HiddenHarbours.Fishing
             {
                 if (i == afternoonFrom)
                 {
+                    if (!goesOutAgain)
+                    {
+                        // Too much wind for the afternoon: home with the morning's pots, and that is her day.
+                        day.LeavesTheAfternoon = true;
+                        break;
+                    }
                     // Home with the morning's pots, landed, alongside until the afternoon's cast-off, and out again.
                     SailHome(def, segments, ref cursor);
                     double firstHome = cursor.T;
@@ -469,7 +634,7 @@ namespace HiddenHarbours.Fishing
                     RunOut(def, segments, ref cursor);
                 }
 
-                Vector2 lying = PotPosition(def, worldSeed, dayIndex - 1, i);   // where yesterday's set left it
+                Vector2 lying = PotPosition(def, worldSeed, i < afternoonFrom ? morningLaid : afternoonLaid, i);   // where yesterday's set left it
                 Vector2 today = PotPosition(def, worldSeed, dayIndex, i);
                 day.SetPositions[i] = today;
 
@@ -504,7 +669,7 @@ namespace HiddenHarbours.Fishing
             }
 
             SailHome(def, segments, ref cursor);
-            if (afternoonFrom < n) day.TripReturnSeconds[1] = cursor.T;
+            if (afternoonFrom < n && goesOutAgain) day.TripReturnSeconds[1] = cursor.T;
         }
 
         /// <summary>
