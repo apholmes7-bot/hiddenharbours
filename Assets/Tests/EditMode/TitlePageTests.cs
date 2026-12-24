@@ -199,9 +199,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Rect(title, "build").x, at.StampX("v0.1.0   build 4f9c2a1"), "stamp");
 
             JToken window = title["window"];
-            // At 1920x1080 the kit's own window shows only the roof of the moored boat, so ours stands lower.
-            int top = h == 1080 ? 101 : (int)window["y"];
-            Assert.AreEqual(new RectInt((int)window["x"], top, (int)window["w"], (int)window["h"]), Window(at).Shown);
+            Assert.AreEqual(new RectInt((int)window["x"], (int)window["y"], (int)window["w"], (int)window["h"]), Window(at).Shown);
 
             TitleLayout.CardRects card = at.Card(ShellStrings.ConfirmNewGameBody);
             RectInt page = Rect(again, "page");
@@ -240,9 +238,9 @@ namespace HiddenHarbours.Tests.EditMode
                     AssertApart(things, page, size + " " + words);
                 }
 
-                RectInt first = at.Key(at.MarginX, KeyNames.UpDown);
+                RectInt first = at.Key(at.MarginX, KeyNames.ArrowsEither);
                 int x = first.xMax + 13 * t + TitleLayout.WordsWidth(ShellStrings.HintChoose, t);
-                int hintsEnd = at.Key(x, KeyNames.Confirm).xMax + 4 * t + TitleLayout.WordsWidth(ShellStrings.HintPick, t);
+                int hintsEnd = at.Key(x, KeyNames.ConfirmEither).xMax + 4 * t + TitleLayout.WordsWidth(ShellStrings.HintPick, t);
                 Assert.Less(hintsEnd, at.StampX(stamp), size + ": the keys and the version share the foot");
 
                 TitleLayout.CardRects card = at.Card(ShellStrings.ConfirmNewGameBody);
@@ -268,7 +266,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Counted on the painting itself, with the front layer slid to its worst place.</summary>
         [Test]
-        public void TheMooredBoat_IsWellSeen_OrNotThereAtAll()
+        public void TheMooredBoat_StandsNearlyWhole_OrIsNotThereAtAll()
         {
             TitlePictureDef def = Shipped();
             int slide = Mathf.Abs(def.Layers[def.Layers.Length - 1].SlidePixels);
@@ -283,12 +281,14 @@ namespace HiddenHarbours.Tests.EditMode
                     if (Hers(x, y)) { all++; Assert.GreaterOrEqual(y, def.BoatTop, "she starts there"); }
                 Assert.Greater(all, 20000, "the boat is found");
 
-                foreach (Vector2Int size in Windows)
+                // And two odd windows: one tall enough for her but not wide enough, one only just enough.
+                foreach (Vector2Int size in Windows.Concat(new[] { new Vector2Int(800, 700), new Vector2Int(1074, 700) }))
                 {
                     var at = new TitleLayout(size.x, size.y);
                     TitleLayout.PictureWindow window = Window(at);
                     RectInt shown = window.Shown;
-                    Assert.LessOrEqual(shown.yMin, 136, size + ": the whole lighthouse, to its cross");
+                    if (size == new Vector2Int(1280, 720) || size == new Vector2Int(2560, 1440))
+                        Assert.IsTrue(window.Boat, size + ": there is room for her");
                     int drawnTo = window.Boat ? near.height : def.BoatTop, line = shown.yMin + at.BarTop / window.Scale;
                     foreach (int slid in new[] { -slide, slide })
                     {
@@ -297,9 +297,9 @@ namespace HiddenHarbours.Tests.EditMode
                             for (int x = Mathf.Max(0, shown.xMin - slid); x < Mathf.Min(near.width, shown.xMax - slid); x++)
                                 if (Hers(x, y)) { if (y < line) over++; else under++; }
                         float share = over / (float)all;
-                        TestContext.WriteLine($"[boat] {size.x}x{size.y} slid {slid}: {share:P0} over the line, window top {shown.yMin}, drawn {window.Boat}");
+                        TestContext.WriteLine($"[boat] {size.x}x{size.y} slid {slid}: {share:P0} over the line, drawn {window.Boat}");
                         if (over == 0) Assert.AreEqual(0, under, size + ": nor behind the foot bar");
-                        else Assert.GreaterOrEqual(share, 0.33f, size.ToString());
+                        else Assert.GreaterOrEqual(share, 0.75f, size.ToString());
                     }
                 }
             }

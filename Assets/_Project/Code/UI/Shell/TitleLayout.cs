@@ -155,15 +155,13 @@ namespace HiddenHarbours.UI
         {
             public readonly int Scale;
             public readonly RectInt Shown;
-            /// <summary>False where the moored boat would only peep over the foot bar: she is left out then.</summary>
+            /// <summary>False where less than about three quarters of the moored boat would show: she is left out then.</summary>
             public readonly bool Boat;
             public PictureWindow(int scale, RectInt shown, bool boat) { Scale = scale; Shown = shown; Boat = boat; }
         }
 
         /// <summary>The smallest whole scale at which the painting covers the window with its spare edge to
-        /// slide in, the safe middle held in the middle. If that would show only a scrap of the moored boat,
-        /// the window slides down until a good part of her stands over the foot bar; if the lighthouse has no
-        /// room for that, she is left out.</summary>
+        /// slide in, the safe middle held in the middle.</summary>
         public PictureWindow Window(int pictureW, int pictureH, TitlePictureDef def)
         {
             int spare = def.SpareEdge;
@@ -173,10 +171,8 @@ namespace HiddenHarbours.UI
             int w = CeilDiv(W, scale), h = CeilDiv(H, scale);
             int x = Mathf.Clamp(Round(safe.x + safe.width / 2f - w / 2f), spare, pictureW - spare - w);
             int y = Mathf.Clamp(Round(safe.y + safe.height / 2f - h / 2f), spare, pictureH - spare - h);
-
-            int lowest = Mathf.Min(def.LightTop, pictureH - spare - h), enough = def.BoatLine - BarTop / scale;
-            if (y + h > def.BoatTop && y < enough && enough <= lowest) y = enough;
-            return new PictureWindow(scale, new RectInt(x, y, w, h), y >= enough);
+            bool boat = x + w >= def.BoatSeenTo.x && y + BarTop / scale >= def.BoatSeenTo.y;
+            return new PictureWindow(scale, new RectInt(x, y, w, h), boat);
         }
 
         private static int CeilDiv(int a, int b) => (a + b - 1) / b;

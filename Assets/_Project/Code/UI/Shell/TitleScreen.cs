@@ -167,8 +167,8 @@ namespace HiddenHarbours.UI
             TitlePaper.MakeFill(_host, "Foot", 0, at.BarTop, at.W, at.BarHeight, TitlePaper.Bar);
             TitlePaper.MakeFill(_host, "FootEdge", 0, at.BarTop, at.W, Mathf.Max(1, at.Paper / 2), TitlePaper.BarEdge);
 
-            int x = MakeHint(at.MarginX, KeyNames.UpDown, ShellStrings.HintChoose);
-            MakeHint(x, KeyNames.Confirm, ShellStrings.HintPick);
+            int x = MakeHint(at.MarginX, KeyNames.ArrowsEither, ShellStrings.HintChoose);
+            MakeHint(x, KeyNames.ConfirmEither, ShellStrings.HintPick);
 
             // Which build this is, in the corner where a version belongs — §7.8's exit criterion. Quiet
             // enough to ignore while playing, and right there in the first screenshot of any bug report.
