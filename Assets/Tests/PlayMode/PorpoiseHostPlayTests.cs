@@ -155,7 +155,9 @@ namespace HiddenHarbours.Tests.PlayMode
         [Test]
         public void FlowMovesDuringHoldAndOffscreenAnimalsReadNoWaves()
         {
+            Publish(.5f, 1);
             Assert.Positive(Read());
+            Assert.Positive(_host.WaveReads, "in view they ride the drawn swell");
             Vector2 old = _rows[0].WorldPosition;
             _clock.FlowSeconds += 1;
             Assert.Positive(Read());
