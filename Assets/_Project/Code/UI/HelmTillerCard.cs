@@ -38,7 +38,7 @@ namespace HiddenHarbours.UI
         private const int GearAhead = 0, GearNeutral = 1, GearAstern = 2;
 
         private readonly RectTransform _root;
-        private readonly Cut _stern, _gearBody, _gearLamp, _gearOverlay, _arm, _runLamps, _tankBody, _tankNeedle, _tankOverlay;
+        private readonly Cut _stern, _sternTrim, _gearBody, _gearLamp, _gearOverlay, _arm, _runLamps, _tankBody, _tankNeedle, _tankOverlay;
         private Cut[] _steps = System.Array.Empty<Cut>();
 
         private HelmDashDef _dash;
@@ -54,6 +54,7 @@ namespace HiddenHarbours.UI
             _root.anchorMin = _root.anchorMax = _root.pivot = Vector2.zero;
             // Back to front.
             _stern = new Cut(_root, "Stern");
+            _sternTrim = new Cut(_root, "SternTrim");
             _tankBody = new Cut(_root, "FuelTank");
             _tankNeedle = new Cut(_root, "FuelNeedle");
             _tankOverlay = new Cut(_root, "FuelGlass");
@@ -93,7 +94,7 @@ namespace HiddenHarbours.UI
         public int? GearLit => _gearLamp.On ? GearNeutral - _gearLamp.Frame : (int?)null;
 
         /// <summary>Image changes since construction (a steady frame makes none).</summary>
-        public int Changes => _stern.Changes + _gearBody.Changes + _gearLamp.Changes + _gearOverlay.Changes
+        public int Changes => _stern.Changes + _sternTrim.Changes + _gearBody.Changes + _gearLamp.Changes + _gearOverlay.Changes
                               + _arm.Changes + _runLamps.Changes
                               + _tankBody.Changes + _tankNeedle.Changes + _tankOverlay.Changes + StepChanges();
 
@@ -165,7 +166,7 @@ namespace HiddenHarbours.UI
         public void Unbind()
         {
             Hide();
-            _stern.Clear(); _gearBody.Clear(); _gearLamp.Clear(); _gearOverlay.Clear();
+            _stern.Clear(); _sternTrim.Clear(); _gearBody.Clear(); _gearLamp.Clear(); _gearOverlay.Clear();
             _arm.Clear(); _runLamps.Clear();
             _tankBody.Clear(); _tankNeedle.Clear(); _tankOverlay.Clear();
             for (int i = 0; i < _steps.Length; i++) _steps[i].Clear();
@@ -197,8 +198,8 @@ namespace HiddenHarbours.UI
             if (!_root.gameObject.activeSelf) _root.gameObject.SetActive(true);
 
             int row = r.Night ? 1 : 0;
-            if (_dash.Stern.IsSet)
-                _stern.Show(_dash.Stern.Sheet, _dash.Stern.At, _dash.Stern.Cell, 0, row * _dash.Stern.Cell.y, row);
+            Picture(_stern, in _dash.Stern, row);
+            Picture(_sternTrim, in _dash.SternTrim, row);
 
             HelmPieceState state = HelmPieceBlit.StateFor(r.Night);
             bool tank = r.Fuel01 >= 0f && _needlePart >= 0;
@@ -245,6 +246,11 @@ namespace HiddenHarbours.UI
 
         // Each lean's frame is cut to its own extent: its pivot goes on the clamp.
         private Vector2Int ArmCorner(int lean) => _dash.Clamp - _dash.Tiller.Parts[_armPart].PivotEach[lean];
+
+        private static void Picture(Cut cut, in HelmDashPicture p, int row)
+        {
+            if (p.IsSet) cut.Show(p.Sheet, p.At, p.Cell, 0, row * p.Cell.y, row);
+        }
 
         private static void Housing(Cut body, Cut overlay, HelmPieceDef piece, Vector2Int at, HelmPieceState state)
         {

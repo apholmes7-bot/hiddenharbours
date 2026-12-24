@@ -177,6 +177,9 @@ namespace HiddenHarbours.UI
         // The switch art's names (its record's index): a socket's off frame is "<name>:off", its on frame
         // the next one, and an unwired or unfitted socket draws the blank cap.
         public const string AnchorSwitch = "anchor", CapFrame = "cap", OffSuffix = ":off";
+        /// <summary>A lever's arms are the parts named so (lever_chrome, lever_a, lever_port).</summary>
+        public const string LeverPrefix = "lever_";
+        public static bool IsLever(string part) => part != null && part.StartsWith(LeverPrefix, System.StringComparison.Ordinal);
         private readonly HelmPieceDef[] _art = new HelmPieceDef[Max];
         // The switch bank drawn from art (resolved on a layout change): each socket's off frame (or the
         // cap's), which socket is the anchor's (−1 for none), the cap frame, and the anchor's hit box in

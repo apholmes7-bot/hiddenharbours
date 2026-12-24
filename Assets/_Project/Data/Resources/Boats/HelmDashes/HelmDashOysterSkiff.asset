@@ -19,9 +19,13 @@ MonoBehaviour:
   Clamp: {x: 192, y: 216}
   Tiller: {fileID: 11400000, guid: f03de4b4672af1e4b8ad18e650ae861b, type: 2}
   Stern:
-    Sheet: {fileID: 0}
-    At: {x: 0, y: 0}
-    Cell: {x: 0, y: 0}
+    Sheet: {fileID: 2800000, guid: 48f4b8f18b3f6ac44921fb15468a8078, type: 3}
+    At: {x: 0, y: 160}
+    Cell: {x: 384, y: 96}
+  SternTrim:
+    Sheet: {fileID: 2800000, guid: a7dc1201cfaa1204882e7b1b02425286, type: 3}
+    At: {x: 104, y: 188}
+    Cell: {x: 180, y: 9}
   Gear: {fileID: 11400000, guid: 864bd8ab1989453ca7f0539fe0897e81, type: 2}
   GearAt: {x: 4, y: 112}
   FuelTank: {fileID: 11400000, guid: 64fb373dbda84fe0895b43074f03077e, type: 2}

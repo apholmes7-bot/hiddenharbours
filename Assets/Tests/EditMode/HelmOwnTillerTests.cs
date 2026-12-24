@@ -60,6 +60,28 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void EachOutboardBoat_HasHerOwnSternBehindTheTiller_WithHerTrimOverIt()
+        {
+            var sterns = new HashSet<Texture2D>();
+            foreach ((string hull, _) in Boats)
+            {
+                HelmDashDef dash = HelmDashLibrary.Load(hull);
+                foreach (HelmDashPicture p in new[] { dash.Stern, dash.SternTrim })
+                {
+                    Assert.IsTrue(p.IsSet, hull);
+                    Assert.IsTrue(sterns.Add(p.Sheet), hull + ": a picture no other boat wears");
+                    Assert.IsTrue(p.At.x >= 0 && p.At.x + p.Cell.x <= dash.CardSize.x && p.At.y + p.Cell.y <= dash.CardSize.y, hull + ": on the card");
+                    Assert.AreEqual(p.Cell.x, p.Sheet.width, hull);
+                    Assert.GreaterOrEqual(p.Sheet.height, 2 * p.Cell.y, hull + ": a day row and a night row");
+                    Assert.IsFalse(p.Sheet.isReadable, hull + ": held once, not twice");
+                }
+                var stern = new RectInt(dash.Stern.At, dash.Stern.Cell);
+                Assert.IsTrue(stern.Contains(dash.SternTrim.At), hull + ": the trim lies on the stern");
+                Assert.AreEqual(dash.CardSize.y, stern.yMax, hull + ": the stern stands on the card's foot");
+            }
+        }
+
+        [Test]
         public void EveryDashInTheFolder_IsInTheIndex_ForExactlyTheHullsItNames()
         {
             var seen = new HashSet<string>();

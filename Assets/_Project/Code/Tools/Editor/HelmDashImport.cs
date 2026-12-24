@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.UI;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -11,66 +13,69 @@ namespace HiddenHarbours.Tools.Editor
 {
     /// <summary>
     /// Makes the game's helm dash assets from the art's own records
-    /// (<c>docs/art/rigs/ui/helm-dashes-1/data/dashes</c>), so no place or size is typed by hand. Run it
+    /// (<c>docs/art/rigs/ui/helm-dashes-1/data</c>), so no place or size is typed by hand. Run it
     /// again after a record changes: assets are updated in place and keep their guids.
     /// </summary>
     public static class HelmDashImport
     {
-        public const string Records = "docs/art/rigs/ui/helm-dashes-1/data/dashes";
+        public const string Source = "docs/art/rigs/ui/helm-dashes-1/";
         public const string DashFolder = "Assets/_Project/Data/Resources/Boats/HelmDashes";
         public const string PieceFolder = "Assets/_Project/Data/Boats/HelmPieces";
-        /// <summary>The pieces a dash draws in her own cut: a tiller with the parts her card shows and no others.</summary>
-        public const string CardPieceFolder = "Assets/_Project/Data/Boats/HelmDashPieces";
+        /// <summary>The pieces a dash draws in her own cut: only the parts the strip or the card shows.</summary>
+        public const string OwnPieceFolder = "Assets/_Project/Data/Boats/HelmDashPieces";
+        /// <summary>The dashes' own pictures, a folder each, and their pieces' beside them.</summary>
+        public const string ArtFolder = "Assets/_Project/Art/UI/Helm/Dashes/";
+        const string SharedArt = "Assets/_Project/Art/UI/Helm/Instruments";
         const string Ledger = "Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/";
-        static readonly string[] CardParts = { HelmDashDef.ArmPart, HelmDashDef.ThrottlePart, HelmDashDef.RunLampsPart };
         public const string BoatFolder = "Assets/_Project/Data/Boats";
-        const string GearPiece = "helm_piece.gear";
-        const string TankKind = "new:PortableTank";
-        const string TillerCardKind = "stern";
+        const string PiecePrefix = "helm_piece.", GearPiece = "helm_piece.gear", TankPiece = "helm_piece.portable_tank";
+        const string TankKind = "new:PortableTank", TillerCard = "stern", Strip = "band";
+        const int DrawnStates = 4;      // day, night, off, broken: the wet rows are not read
 
-        [Serializable] sealed class Record
-        {
-            public string id, kind, tiller;
-            public string[] hulls;
-            public SternRecord stern;
-            public Lists lists;
-        }
-        [Serializable] sealed class SternRecord { public int[] pivot, canvas; }
-        [Serializable] sealed class Lists { public List full; }
-        [Serializable] sealed class List { public Slot[] pieces; }
-        [Serializable] sealed class Slot { public string kind, piece; public int[] at; }
+        static readonly string[] CardParts = { HelmDashDef.ArmPart, HelmDashDef.ThrottlePart, HelmDashDef.RunLampsPart };
+
+        // What the strip never draws, so none of it is loaded: the lever finish no helm with this lever has,
+        // the compass card with no power, and the contact sheets' stand-ins for the two live screens.
+        static readonly HashSet<string> NotDrawn = new HashSet<string> { "lever_graphite", "card_unlit", "sample_chart", "screen" };
 
         [MenuItem("Hidden Harbours/Art/Import Helm Dashes")]
         public static void Run()
         {
             Directory.CreateDirectory(DashFolder);
-            Directory.CreateDirectory(CardPieceFolder);
+            Directory.CreateDirectory(OwnPieceFolder);
+            Directory.CreateDirectory(ArtFolder);
             AssetDatabase.Refresh();
-            var pieces = Load<HelmPieceDef>(PieceFolder).ToDictionary(p => p.Id);
-            var inGame = new HashSet<string>(Load<BoatHullDef>(BoatFolder).Select(h => h.Id));
+            var shared = Load<HelmPieceDef>(PieceFolder).ToDictionary(p => p.Id);
+            var inGame = Load<BoatHullDef>(BoatFolder).ToDictionary(h => h.Id);
 
             // One hull, one dash: a record of her own beats one she shares with others.
-            var records = Directory.GetFiles(Records, "*.json").OrderBy(p => p, StringComparer.Ordinal)
-                .Select(p => JsonUtility.FromJson<Record>(File.ReadAllText(p)))
-                .Where(r => r.kind == TillerCardKind && r.hulls != null).ToArray();
-            var wears = new SortedDictionary<string, Record>(StringComparer.Ordinal);
-            foreach (Record r in records)
-                foreach (string hull in r.hulls)
-                    if (inGame.Contains(hull) && (!wears.TryGetValue(hull, out Record other) || r.hulls.Length < other.hulls.Length))
+            var wears = new SortedDictionary<string, JObject>(StringComparer.Ordinal);
+            foreach (string file in Directory.GetFiles(Source + "data/dashes", "*.json").OrderBy(p => p, StringComparer.Ordinal))
+            {
+                JObject r = JObject.Parse(File.ReadAllText(file));
+                if (!Makes(r)) continue;
+                foreach (string hull in Strings(r["hulls"]))
+                    if (inGame.ContainsKey(hull) && (!wears.TryGetValue(hull, out JObject other) || r["hulls"].Count() < other["hulls"].Count()))
                         wears[hull] = r;
+            }
 
             var index = new List<string>();
             foreach (var group in wears.GroupBy(w => w.Value))
             {
-                string name = AssetName(group.Key.id);
+                JObject r = group.Key;
+                string id = (string)r["id"], name = AssetName("HelmDash", id);
                 string path = DashFolder + "/" + name + ".asset";
                 var dash = AssetDatabase.LoadAssetAtPath<HelmDashDef>(path);
                 bool made = dash == null;
                 if (made) dash = ScriptableObject.CreateInstance<HelmDashDef>();
-                Fill(dash, group.Key, group.Select(w => w.Key).ToArray(), pieces);
-                if (!dash.HasTillerCard) throw new InvalidDataException(group.Key.id + ": her record makes no tiller card");
+                dash.Id = id;
+                dash.HullIds = group.Select(w => w.Key).ToArray();
+                string art = ArtFolder + name.Substring("HelmDash".Length) + "/";
+                if ((string)r["kind"] == TillerCard) FillCard(dash, r, art, shared);
+                else FillStrip(dash, r, art, inGame);
                 if (made) AssetDatabase.CreateAsset(dash, path);
                 EditorUtility.SetDirty(dash);
+                WriteIdentity(dash, id);
                 index.AddRange(group.Select(w => w.Key + " " + name));
             }
             index.Sort(StringComparer.Ordinal);
@@ -81,50 +86,314 @@ namespace HiddenHarbours.Tools.Editor
             Debug.Log("[helm dashes] " + index.Count + " hulls, " + wears.Values.Distinct().Count() + " dashes");
         }
 
-        static void Fill(HelmDashDef dash, Record r, string[] hulls, IReadOnlyDictionary<string, HelmPieceDef> pieces)
+        // The records made into dashes: every tiller boat's.
+        static bool Makes(JObject r) => (string)r["kind"] == TillerCard;
+
+        // ---- the tiller card ------------------------------------------------------------------------------
+
+        static void FillCard(HelmDashDef dash, JObject r, string art, IReadOnlyDictionary<string, HelmPieceDef> shared)
         {
-            dash.Id = r.id;
-            dash.HullIds = hulls;
-            dash.CardSize = At(r.stern.canvas);
-            dash.Clamp = At(r.stern.pivot);
-            dash.Tiller = CardPiece(pieces["helm_piece." + r.tiller]);
-            dash.Gear = pieces[GearPiece];
+            JToken stern = r["stern"];
+            dash.CardSize = Point(stern["canvas"]);
+            dash.Clamp = Point(stern["pivot"]);
+            dash.Tiller = CardPiece(shared[PiecePrefix + (string)r["tiller"]]);
+            dash.Stern = Picture(stern, art, default);
+            dash.SternTrim = Picture(stern["trim"], art, dash.Stern.At);
+            dash.Gear = shared[GearPiece];
             // The gear lamps stand in the corner across from the fuel tank, as far in from the edge as it is.
-            Slot tank = r.lists.full.pieces.First(p => p.kind == TankKind);
-            Vector2Int tankAt = At(tank.at), tankSize = pieces[TankPiece].Size;
+            JToken tank = r["lists"]["full"]["pieces"].First(p => (string)p["kind"] == TankKind);
+            Vector2Int tankAt = Point(tank["at"]), tankSize = shared[TankPiece].Size;
             int left = tankAt.x, right = dash.CardSize.x - tankAt.x - tankSize.x;
-            dash.FuelTank = pieces[TankPiece];
+            dash.FuelTank = shared[TankPiece];
             dash.FuelTankAt = tankAt;
             dash.GearAt = new Vector2Int(left < right ? dash.CardSize.x - left - dash.Gear.Size.x : right,
                                          dash.CardSize.y - dash.Gear.Size.y);
+            if (!dash.HasTillerCard) throw new InvalidDataException(dash.Id + ": her record makes no tiller card");
         }
-
-        const string TankPiece = "helm_piece.portable_tank";
 
         // The tiller without what the card never draws (its body, its overlay, the broken arm), so none of
         // them is loaded with it. It carries the art's own sheets and frame tables.
         static HelmPieceDef CardPiece(HelmPieceDef art)
+            => Piece(OwnPieceFolder + "/" + art.name + "Card.asset", art.Id + "_card", piece =>
+            {
+                piece.Size = art.Size;
+                piece.Body = piece.Overlay = null;
+                piece.Parts = art.Parts.Where(p => CardParts.Contains(p.Name)).ToArray();
+            });
+
+        // ---- the strip ------------------------------------------------------------------------------------
+
+        static void FillStrip(HelmDashDef dash, JObject r, string art, IReadOnlyDictionary<string, BoatHullDef> inGame)
         {
-            string path = CardPieceFolder + "/" + art.name + "Card.asset";
+            bool open = (bool)r["open"];
+            dash.Wheel = OwnPiece((string)r["wheel"]);
+            dash.Tile = Picture(r["tile"], art, default);
+            dash.Caps = Picture(r["caps"], art, default);
+            JToken plates = r["plates"];
+            dash.PlateSheet = Sheet((string)plates["sheet"], art, false);
+            dash.Plates = ((JObject)plates["cells"]).Properties().Where(c => c.Name.StartsWith("blank_", StringComparison.Ordinal))
+                .Select(c => c.Name.Substring("blank_".Length))
+                .Select(w => new HelmDashPlate
+                {
+                    Width = int.Parse(w), BlankX = (int)plates["cells"]["blank_" + w][0], SeatX = (int)plates["cells"]["seat_" + w][0],
+                }).ToArray();
+
+            JToken[] versions = r["variants"] is JArray listed ? listed.ToArray() : new JToken[] { r };
+            var strips = new List<HelmDashStrip>();
+            foreach (JToken v in versions)
+            {
+                string[] hulls = Strings(v["hulls"]).Where(h => dash.HullIds.Contains(h)).ToArray();
+                if (hulls.Length == 0) continue;
+                JToken panel = v["panel"] ?? r["panel"], list = (v["lists"] ?? r["lists"])["now"];
+                var strip = new HelmDashStrip
+                {
+                    HullIds = hulls,
+                    Panel = Picture(panel, art, default),
+                    Trim = Picture(panel["trim"], art, default),
+                    Sill = Picture(v["sill"], art, default),
+                };
+                var left = list["left"].Select(s => Slot(s, dash)).ToList();
+                var right = list["right"].Select(s => Slot(s, dash)).ToList();
+                AddMissing(dash, left, right, hulls.Select(h => inGame[h]).ToArray(), open);
+                strip.LeftOfWheel = left.ToArray();
+                strip.RightOfWheel = right.ToArray();
+                strips.Add(strip);
+            }
+            dash.Strips = strips.ToArray();
+            foreach (string hull in dash.HullIds)
+            {
+                HelmDashStrip strip = dash.StripFor(hull);
+                if (strip == null) throw new InvalidDataException(dash.Id + ": no strip for " + hull);
+                HelmBandLayoutDef layout = HelmOwnStrip.LayoutOf(dash, strip);
+                bool drawn = HelmBandGeometry.CanDraw(inGame[hull].Helm.Rig, layout);
+                UnityEngine.Object.DestroyImmediate(layout);
+                if (!drawn) throw new InvalidDataException(dash.Id + ": her strip does not fit for " + hull);
+            }
+        }
+
+        static readonly HelmBandPieceKind[] Bought =
+        {
+            HelmBandPieceKind.GpsPlate, HelmBandPieceKind.RadarPlate, HelmBandPieceKind.SounderPlate,
+            HelmBandPieceKind.Compass, HelmBandPieceKind.Fuel,
+        };
+        static readonly string[] Everything =
+        {
+            BoatEquipment.DepthSounderId, BoatEquipment.FishFinderId, BoatEquipment.RadarId, BoatEquipment.GpsId,
+            BoatEquipment.CompassDomeId, BoatEquipment.CompassFlushId,
+        };
+
+        static bool Carries(BoatHullDef hull, HelmBandPieceKind kind)
+        {
+            if (kind == HelmBandPieceKind.Fuel) return hull.HasFuelEngine;
+            HelmFit fit = BoatEquipment.EffectiveFit(hull, Everything);
+            return !HelmBandController.IsEmptyMount(kind, in fit);
+        }
+
+        // A bought instrument is always there to see and to press: every place her helm can carry and her
+        // record leaves out goes at the outer end, beside the end cap, to port while there is room.
+        static void AddMissing(HelmDashDef dash, List<HelmDashSlot> left, List<HelmDashSlot> right, BoatHullDef[] hulls, bool open)
+        {
+            foreach (HelmBandPieceKind kind in Bought)
+            {
+                if (left.Concat(right).Any(s => s.Kind == kind) || !hulls.Any(h => Carries(h, kind))) continue;
+                HelmPieceDef piece = Usual(kind, open);
+                var slot = new HelmDashSlot { Kind = kind, Width = piece.Size.x, Piece = piece, Plate = piece.Size.x };
+                if (left.Sum(s => s.Width) + slot.Width <= HelmBandGeometry.SideMaxW) left.Insert(1, slot);
+                else right.Insert(right.Count - 1, slot);
+            }
+        }
+
+        static HelmPieceDef Usual(HelmBandPieceKind kind, bool open)
+        {
+            switch (kind)
+            {
+                case HelmBandPieceKind.SounderPlate: return OwnPiece("sounder_bare");
+                case HelmBandPieceKind.RadarPlate: return OwnPiece("radar_bare");
+                case HelmBandPieceKind.GpsPlate: return OwnPiece("plotter_bare");
+                case HelmBandPieceKind.Fuel: return OwnPiece("fuel_bare");
+                case HelmBandPieceKind.Compass: return OwnPiece(open ? "compass_white_bare" : "compass_bare");
+                default: throw new InvalidDataException("no usual piece for " + kind);
+            }
+        }
+
+        static HelmDashSlot Slot(JToken s, HelmDashDef dash)
+        {
+            var kind = (HelmBandPieceKind)Enum.Parse(typeof(HelmBandPieceKind), (string)s["kind"]);
+            var slot = new HelmDashSlot
+            {
+                Kind = kind, Width = (int)s["w"], Plate = (int?)s["plate"] ?? 0, Seat = ((int?)s["seat"] ?? 0) != 0,
+            };
+            string piece = (string)s["piece"], gear = (string)s["gear"];
+            if (piece != null) slot.Piece = OwnPiece(piece);
+            else if (kind != HelmBandPieceKind.Cap) slot.Piece = Usual(kind, false);     // her mount stands empty until she buys
+            if (gear != null) slot.Gear = OwnPiece(gear);
+            if (s["switches"] != null)
+            {
+                int sockets = slot.Piece.Parts[slot.Piece.PartIndex(HelmBandController.RockerPart)].Sockets.Length;
+                List<string> bank = Strings(s["switches"]).ToList();
+                while (bank.Count < sockets) bank.Add(HelmBandController.CapFrame);
+                slot.Switches = bank.ToArray();
+            }
+            return slot;
+        }
+
+        // ---- pieces ---------------------------------------------------------------------------------------
+
+        static HelmPieceDef OwnPiece(string name)
+        {
+            string asset = AssetName("HelmPiece", "." + name), path = OwnPieceFolder + "/" + asset + ".asset";
+            JObject r = JObject.Parse(File.ReadAllText(Source + "data/pieces/" + name + ".json"));
+            string art = ArtFolder + "Pieces/" + asset.Substring("HelmPiece".Length) + "/";
+            return Piece(path, (string)r["id"], piece =>
+            {
+                piece.Size = Point(r["size"]);
+                piece.Body = Sheet((string)r["body"]["sheet"], art, true);
+                piece.Overlay = Sheet((string)r["overlay"]["sheet"], art, true);
+                piece.Parts = r["parts"].Where(p => !NotDrawn.Contains((string)p["name"])).Select(p => Part(p, r, art)).ToArray();
+            });
+        }
+
+        static HelmPiecePart Part(JToken p, JObject piece, string art)
+        {
+            string name = (string)p["name"];
+            var part = new HelmPiecePart
+            {
+                Name = name, Sheet = Sheet((string)p["sheet"], art, true), At = Point(p["at"]), Cell = Point(p["cell"]),
+                Frames = (int)p["frames"], Columns = (int)p["columns"], LinesPerState = (int)p["lines_per_state"],
+                StateRows = p["rows"].Count(),
+                AtEach = Array.Empty<Vector2Int>(), PivotEach = Array.Empty<Vector2Int>(),
+                FrameNames = Array.Empty<string>(), Sockets = Array.Empty<Vector2Int>(),
+            };
+            if (p["at_each"] != null) part.AtEach = p["at_each"].Select(Point).ToArray();
+            else if (p["frame_y"] != null)
+            {
+                // A lamp column: a row per frame, once at each x the record names.
+                int x = p["frame_x"] != null ? 0 : part.At.x;
+                part.AtEach = p["frame_y"].Select(y => new Vector2Int(x, (int)y)).ToArray();
+                if (p["frame_x"] != null) part.Sockets = p["frame_x"].Select(fx => new Vector2Int((int)fx, 0)).ToArray();
+            }
+            if (p["index"] is JObject index)
+            {
+                part.FrameNames = new string[part.Frames];
+                foreach (JProperty frame in index.Properties()) part.FrameNames[(int)frame.Value] = frame.Name;
+            }
+            // A rocker lies one px inside its socket's rim (the record's drive).
+            if (p["sockets"] != null) part.Sockets = p["sockets"].Select(s => Point(s) + Vector2Int.one).ToArray();
+            // A lever's frames each carry where its grip is: the record's list, else read off the picture.
+            if (HelmBandController.IsLever(name))
+                part.PivotEach = piece["grip_at_frame"] != null ? piece["grip_at_frame"].Select(Point).ToArray() : Grips(part);
+            return part;
+        }
+
+        // The grip is the lever's widest run of rows, at its top: its middle, at each frame.
+        static Vector2Int[] Grips(HelmPiecePart part)
+        {
+            var grips = new Vector2Int[part.Frames];
+            Color32[] px = part.Sheet.GetPixels32();
+            int w = part.Sheet.width, h = part.Sheet.height;
+            for (int f = 0; f < part.Frames; f++)
+            {
+                part.CellOrigin(f, 0, out int sx, out int sy);
+                var width = new int[part.Cell.y];
+                for (int y = 0; y < part.Cell.y; y++)
+                    for (int x = 0; x < part.Cell.x; x++)
+                        if (px[(h - 1 - sy - y) * w + sx + x].a != 0) width[y]++;
+                int top = Array.FindIndex(width, n => n > 0), most = width.Max(), last = top;
+                while (last + 1 < width.Length && width[last + 1] * 2 > most) last++;
+                grips[f] = new Vector2Int(part.Cell.x / 2, (top + last) / 2);
+            }
+            return grips;
+        }
+
+        static HelmPieceDef Piece(string path, string id, Action<HelmPieceDef> fill)
+        {
             var piece = AssetDatabase.LoadAssetAtPath<HelmPieceDef>(path);
             bool made = piece == null;
             if (made) piece = ScriptableObject.CreateInstance<HelmPieceDef>();
-            piece.Id = art.Id + "_card";
-            piece.Size = art.Size;
-            piece.Body = piece.Overlay = null;
-            piece.Parts = art.Parts.Where(p => CardParts.Contains(p.Name)).ToArray();
+            piece.Id = id;
+            fill(piece);
             if (made) AssetDatabase.CreateAsset(piece, path);
             EditorUtility.SetDirty(piece);
-            string guid = AssetDatabase.AssetPathToGUID(path);
-            File.WriteAllText(Ledger + guid + ".json",
-                "{\n  \"Type\": \"" + typeof(HelmPieceDef).FullName + "\",\n  \"Guid\": \"" + guid + "\",\n  \"Id\": \"" + piece.Id + "\"\n}\n");
+            WriteIdentity(piece, id);
             return piece;
         }
 
-        static Vector2Int At(int[] xy) => new Vector2Int(xy[0], xy[1]);
+        static void WriteIdentity(UnityEngine.Object asset, string id)
+        {
+            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
+            string file = Ledger + guid + ".json", text = "{\n  \"Type\": \"" + asset.GetType().FullName + "\",\n  \"Guid\": \"" + guid +
+                                                          "\",\n  \"Id\": \"" + id + "\"\n}\n";
+            if (!File.Exists(file)) File.WriteAllText(file, text);
+        }
 
-        static string AssetName(string id)
-            => "HelmDash" + string.Concat(id.Substring(id.IndexOf('.') + 1).Split('_')
+        // ---- pictures -------------------------------------------------------------------------------------
+
+        static HelmDashPicture Picture(JToken r, string art, Vector2Int within)
+        {
+            if (r == null || r.Type == JTokenType.Null) return default;
+            return new HelmDashPicture
+            {
+                Sheet = Sheet((string)r["sheet"], art, false),
+                At = within + (r["at"] != null ? Point(r["at"]) : Vector2Int.zero),
+                Cell = Point(r["cell"]),
+            };
+        }
+
+        // A sheet the shared pieces hold already is used where it lies; any other is copied in and locked
+        // to the shared sheets' import settings. Read/Write is on only where the strip copies cells.
+        static Texture2D Sheet(string named, string folder, bool copied)
+        {
+            string file = Path.GetFileName(named), path = folder + file;
+            if (named.IndexOf("helm-instruments/", StringComparison.Ordinal) >= 0)
+            {
+                path = AssetDatabase.FindAssets(Path.GetFileNameWithoutExtension(file) + " t:Texture2D", new[] { SharedArt })
+                    .Select(AssetDatabase.GUIDToAssetPath).Single(p => Path.GetFileName(p) == file);
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }
+            // One picture, one import: two pieces that name the same sheet share it.
+            string already = AssetDatabase.FindAssets(Path.GetFileNameWithoutExtension(file) + " t:Texture2D", new[] { ArtFolder.TrimEnd('/') })
+                .Select(AssetDatabase.GUIDToAssetPath).SingleOrDefault(p => Path.GetFileName(p) == file);
+            path = already ?? path;
+            byte[] from = File.ReadAllBytes(Source + named);
+            if (File.Exists(path) && from.SequenceEqual(File.ReadAllBytes(path))) return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            File.WriteAllBytes(path, from);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.textureType = TextureImporterType.Sprite;
+            settings.spriteMode = (int)SpriteImportMode.Single;
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            settings.spriteGenerateFallbackPhysicsShape = false;
+            settings.spritePixelsPerUnit = 32;
+            settings.npotScale = TextureImporterNPOTScale.None;
+            settings.alphaIsTransparency = true;
+            settings.readable = copied;
+            settings.mipmapEnabled = false;
+            settings.filterMode = FilterMode.Point;
+            settings.wrapMode = TextureWrapMode.Clamp;
+            importer.SetTextureSettings(settings);
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            // The first import can cut the strip into sprites by itself; those cuts are not wanted.
+            using (var cuts = new SerializedObject(importer))
+            {
+                cuts.FindProperty("m_SpriteSheet.m_Sprites").ClearArray();
+                cuts.FindProperty("m_SpriteSheet.m_NameFileIdTable").ClearArray();
+                cuts.FindProperty("m_InternalIDToNameTable").ClearArray();
+                cuts.ApplyModifiedPropertiesWithoutUndo();
+            }
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        static Vector2Int Point(JToken xy) => new Vector2Int((int)xy[0], (int)xy[1]);
+
+        static string[] Strings(JToken list) => list == null ? Array.Empty<string>() : list.Select(s => (string)s).ToArray();
+
+        static string AssetName(string prefix, string id)
+            => prefix + string.Concat(id.Substring(id.IndexOf('.') + 1).Split('_')
                 .Select(w => char.ToUpperInvariant(w[0]) + w.Substring(1)));
 
         static T[] Load<T>(string folder) where T : UnityEngine.Object

@@ -77,6 +77,7 @@ namespace HiddenHarbours.Core
         {
             if (dash == null) return;
             Add(into, dash.Stern.Sheet);
+            Add(into, dash.SternTrim.Sheet);
             Add(into, dash.Tile.Sheet);
             Add(into, dash.Caps.Sheet);
             Add(into, dash.PlateSheet);

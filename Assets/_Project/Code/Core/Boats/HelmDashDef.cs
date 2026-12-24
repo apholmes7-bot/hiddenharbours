@@ -67,6 +67,9 @@ namespace HiddenHarbours.Core
         [Tooltip("Her stern, behind the tiller (empty = the tiller alone).")]
         public HelmDashPicture Stern;
 
+        [Tooltip("Her stern's trim, in her paint, over the stern (day and night rows alone).")]
+        public HelmDashPicture SternTrim;
+
         [Tooltip("The gear lamps beside the tiller: the arm itself has no lit ahead or astern sign.")]
         public HelmPieceDef Gear;
 
