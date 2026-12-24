@@ -1,0 +1,465 @@
+{
+ "schema": "hidden-harbours/creature-gameplay@1",
+ "rig": "pilotWhaleRig.js",
+ "exportSymbol": "PilotWhaleIso",
+ "derivedFromRigSha256": "86888f74903111f0a13c5625f1948b05bb52a85e6c6fdaf99743c6b4f16bfb11",
+ "units": "metres",
+ "frame": {
+  "origin": "the pivot: the still water line under the middle of the animal",
+  "axes": "+x right side, +y nose, +z up",
+  "scale_px_per_m": 32,
+  "dirs": 8,
+  "dir0": "nose toward +y (N), 45deg steps CW"
+ },
+ "authoring": "Written by tools/species.cjs from the rig and the hand-set numbers in that file. Do not hand-edit.",
+ "creature": {
+  "label": "LONG-FINNED PILOT WHALE",
+  "species_id_proposed": "wildlife.long_finned_pilot_whale",
+  "length_m": 5,
+  "body": {
+   "length_m": 5,
+   "girth_r_m": 0.5,
+   "fin_h_m": 0.42,
+   "flipper_m": 1,
+   "fluke_w_m": 1.25
+  },
+  "min_water_m": 8,
+  "cruise_m_s": 1.8,
+  "deepest_travel_m": 6,
+  "group": [
+   3,
+   5
+  ],
+  "hours_present": [
+   [
+    2.5,
+    21.5
+   ]
+  ],
+  "hours_for_pictures": [
+   6,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn"
+  ]
+ },
+ "STATES": {
+  "travel": {
+   "frames": 8,
+   "ms": 220,
+   "seconds": 1.76,
+   "v": 1.8,
+   "loop": true,
+   "next": [
+    "roll",
+    "log",
+    "dive",
+    "veer_left",
+    "veer_right"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "sea_marks": []
+  },
+  "roll": {
+   "frames": 12,
+   "ms": 208,
+   "seconds": 2.496,
+   "v": 1.8,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     1.578,
+     1.078,
+     0.891,
+     0.766,
+     0.547,
+     0.297,
+     0.109,
+     -0.016,
+     -0.141,
+     -0.297,
+     -0.891,
+     -0.297
+    ],
+    "metres_above_still_water": [
+     0.202,
+     0.264,
+     0.297,
+     0.384,
+     0.576,
+     0.76,
+     0.828,
+     0.785,
+     0.289,
+     0.136,
+     0.008,
+     0
+    ]
+   },
+   "body_axis_depth_m": [
+    0.778,
+    0.56,
+    0.367,
+    0.217,
+    0.125,
+    0.101,
+    0.147,
+    0.258,
+    0.424,
+    0.628,
+    0.848,
+    1.064
+   ],
+   "sea_marks": [
+    "blow_pilot",
+    "wake_large",
+    "ring_large"
+   ],
+   "fin_foot": {
+    "use": "where the wake is placed, while it is above the water",
+    "metres_ahead_of_pivot": [
+     0.18,
+     0.201,
+     0.241,
+     0.301,
+     0.376,
+     0.453,
+     0.52,
+     0.57,
+     0.599,
+     0.612,
+     0.607,
+     0.587
+    ],
+    "metres_above_still_water": [
+     -0.348,
+     -0.122,
+     0.083,
+     0.244,
+     0.337,
+     0.35,
+     0.283,
+     0.149,
+     -0.034,
+     -0.246,
+     -0.464,
+     -0.666
+    ]
+   }
+  },
+  "log": {
+   "frames": 4,
+   "ms": 600,
+   "seconds": 2.4,
+   "v": 0.15,
+   "loop": true,
+   "next": [
+    "spyhop",
+    "travel"
+   ],
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "fin_foot",
+    "metres_ahead_of_pivot": [
+     0.407,
+     0.393,
+     0.393,
+     0.407
+    ],
+    "metres_above_still_water": [
+     0.299,
+     0.336,
+     0.301,
+     0.264
+    ]
+   },
+   "body_axis_depth_m": [
+    0.16,
+    0.125,
+    0.16,
+    0.195
+   ],
+   "sea_marks": [
+    "blow_pilot"
+   ]
+  },
+  "spyhop": {
+   "frames": 10,
+   "ms": 500,
+   "seconds": 5,
+   "v": 0.15,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "eye",
+    "metres_ahead_of_pivot": [
+     1.559,
+     1.041,
+     0.564,
+     0.413,
+     0.413,
+     0.463,
+     0.413,
+     0.463,
+     0.614,
+     0.857
+    ],
+    "metres_above_still_water": [
+     -0.549,
+     -0.276,
+     0.084,
+     0.328,
+     0.368,
+     0.325,
+     0.348,
+     -0.005,
+     -0.624,
+     -1.392
+    ]
+   },
+   "body_axis_depth_m": [
+    1.35,
+    1.55,
+    1.35,
+    1.12,
+    1.08,
+    1.12,
+    1.1,
+    1.45,
+    2.05,
+    2.75
+   ],
+   "sea_marks": [
+    "ring_small"
+   ]
+  },
+  "dive": {
+   "frames": 10,
+   "ms": 208,
+   "seconds": 2.08,
+   "v": 1.8,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     0.984,
+     0.922,
+     0.797,
+     0.641,
+     0.422,
+     0.203,
+     0.016,
+     -0.172,
+     -0.328,
+     -0.516
+    ],
+    "metres_above_still_water": [
+     0.354,
+     0.422,
+     0.485,
+     0.637,
+     0.794,
+     0.882,
+     0.879,
+     0.419,
+     0.352,
+     0.234
+    ]
+   },
+   "body_axis_depth_m": [
+    0.449,
+    0.249,
+    0.1,
+    0.015,
+    0.003,
+    0.039,
+    0.111,
+    0.214,
+    0.345,
+    0.499
+   ],
+   "sea_marks": [
+    "blow_pilot",
+    "ring_large"
+   ]
+  },
+  "veer_left": {
+   "frames": 4,
+   "ms": 280,
+   "seconds": 1.12,
+   "v": 2,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.5,
+    1.7,
+    1.9,
+    2.1
+   ],
+   "sea_marks": []
+  },
+  "veer_right": {
+   "frames": 4,
+   "ms": 280,
+   "seconds": 1.12,
+   "v": 2,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.5,
+    1.7,
+    1.9,
+    2.1
+   ],
+   "sea_marks": []
+  }
+ },
+ "TRANSITIONS": [
+  [
+   "travel",
+   "roll"
+  ],
+  [
+   "travel",
+   "log"
+  ],
+  [
+   "travel",
+   "dive"
+  ],
+  [
+   "travel",
+   "veer_left"
+  ],
+  [
+   "travel",
+   "veer_right"
+  ],
+  [
+   "roll",
+   "travel"
+  ],
+  [
+   "log",
+   "spyhop"
+  ],
+  [
+   "log",
+   "travel"
+  ],
+  [
+   "spyhop",
+   "travel"
+  ],
+  [
+   "dive",
+   "travel"
+  ],
+  [
+   "veer_left",
+   "travel"
+  ],
+  [
+   "veer_right",
+   "travel"
+  ]
+ ],
+ "BOATS": {
+  "rule": "GullFlush LeadMetres and Threatens with their default numbers, half the animal's length added all round",
+  "lead_scale": 1.5,
+  "still_below_m_s": 0.15,
+  "never_surfaces_within_m_of_a_hull": 5.5,
+  "fleeSpeed": 2.9,
+  "returnSpeed": 3.6,
+  "sinkSpeed": 0.7,
+  "underSeconds": 10,
+  "giveUpSeconds": 90,
+  "shySeconds": 60,
+  "turnRate": 0.7
+ }
+}
