@@ -1,0 +1,290 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: HubertGaudetTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.hubert_gaudet
+  Npc: {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: hubert.monday
+    Text: 'You''ve had a look at the island and the island''s had a look at you. The first one''s quicker.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 13.5
+      ToHour: 18.1667
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: hubert.wednesday
+    Text: 'Junior bought for the bar tonight. That''s fuel money, so drink it slow.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 20.5
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: hubert.thursday
+    Text: 'New barrel came this morning. I''ve not tapped it, I''m only being civil to it.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.5
+      ToHour: 18.1667
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: hubert.friday
+    Text: 'I''m only out for the air. Don''t tell them, they think I live in a cupboard.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 9.4833
+      ToHour: 9.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.post_office_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: hubert.sunday
+    Text: 'Quiet today. The stools like it, it gives them time to get their shape back.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.5
+      ToHour: 18.1667
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: hubert.shellfish_sold
+    Text: 'I heard about your bucket before you''d put it down. That''s this place for you.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: hubert.dory_bought
+    Text: 'Basil''s been a different man since you took that dory. He paid for one.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: hubert.dory_mended
+    Text: 'They say she''s tight. You can stand your chowder on that.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: hubert.fish_from_dory
+    Text: 'First fish from your own boat? You''ll hear about that at this bar till Christmas.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    - station.st_peters.tavern_stove
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: hubert.met_basil
+    Text: 'Basil will tell you he''s no talker. Let him have that.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 4be3984de59b0868c0dc8cb96901a8db, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: hubert.seals_done
+    Text: 'You''ve been out with Odile. She came in here once, in the spring, to get out of the hail.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    - station.st_peters.tavern_stove
+    Needs:
+    - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: hubert.muddy
+    Text: 'I''ve swept that floor twice today. Stand on the mat and tell me your news.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13
+      ToHour: 23.5
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    - station.st_peters.tavern_stove
+    Needs:
+    - {fileID: 11400000, guid: 4d30077d59b9534aae6549f80ff26629, type: 2}
+    Unless: []
+    AgainAfterDays: 7
+  - Id: hubert.rod_owned
+    Text: 'You''ve a rod, I hear. Every man at this bar will tell you how to hold it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_keeper
+    - station.st_peters.tavern_stove
+    Needs:
+    - {fileID: 11400000, guid: ff5ba7f82890837f659261b23191a820, type: 2}
+    Unless: []
+    AgainAfterDays: 0

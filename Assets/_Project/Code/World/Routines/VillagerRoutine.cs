@@ -187,6 +187,18 @@ namespace HiddenHarbours.World
         /// </summary>
         public ConversationHoldPhase HoldPhase => _hold.Phase;
 
+        /// <summary>The station she stands at by the clock, or null while she is walking, away or without a day.</summary>
+        public string StationNow
+        {
+            get
+            {
+                RoutinePlan plan = Today;
+                int block = Pose.BlockIndex;
+                return plan != null && !_away && !_onCrossing && !Pose.Walking && block >= 0 && block < plan.StationIds.Length
+                    ? plan.StationIds[block] : null;
+            }
+        }
+
         /// <summary>True while she is stopped, facing whoever is talking to her.</summary>
         public bool IsTalking => _hold.IsHolding;
 

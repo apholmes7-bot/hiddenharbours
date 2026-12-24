@@ -118,6 +118,18 @@ namespace HiddenHarbours.World
         // knock is a moment, and a reload finds them back where the clock says.
         private double _answerUntil = double.NegativeInfinity;
         private int _answerStop = -1;
+        private bool _walking;
+
+        /// <summary>The place the keeper stands at, or null on the way between two.</summary>
+        public string StationNow
+        {
+            get
+            {
+                if (IsAnswering) return Stops[_answerStop].Id;
+                if (_walking || GameServices.Clock == null || _routine == null || _routine.Entries.Length == 0) return null;
+                return _routine.Entries[KeeperDay.BlockAt(_routine.Entries, GameServices.Clock.HourOfDay)].StationId;
+            }
+        }
 
         /// <summary>
         /// A knock while they are indoors: they come to <paramref name="stationId"/> (a place on their post) and
@@ -165,6 +177,7 @@ namespace HiddenHarbours.World
             Vector3 at = transform.position;
             if (at.x != pose.At.x || at.y != pose.At.y) transform.position = new Vector3(pose.At.x, pose.At.y, at.z);
             Show(!pose.Hidden);
+            _walking = pose.Walking;
             if (_iso == null) return;
             if (pose.Walking)
             {
