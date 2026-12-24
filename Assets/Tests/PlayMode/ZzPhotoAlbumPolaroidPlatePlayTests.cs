@@ -295,10 +295,36 @@ namespace HiddenHarbours.Tests.PlayMode
                           "his picture of the seals is the one Odile asks for");
             if (!string.IsNullOrEmpty(evidence))
                 WriteThumbnail(kept.Thumbnail, Path.Combine(evidence, "framing-the-seals-kept.png"));
+
+            // Seven more, each slid to its own aim and taken by the shutter; then the book is opened on them.
+            for (int i = 1; i < 8; i++)
+            {
+                Vector2 aim = lying[i % lying.Count] + Nudges[i] * 0.5f;
+                double slideUntil = Time.realtimeSinceStartupAsDouble + 5d;
+                while (Time.realtimeSinceStartupAsDouble < slideUntil)
+                {
+                    Vector2 off = aim - camera.Model.FrameFor(player.position).center;
+                    if (off.magnitude < 0.5f) break;
+                    held.HoldAim(off.normalized);
+                    yield return null;
+                }
+                held.Release();
+                yield return new WaitForSecondsRealtime(def.ShutterCooldownSeconds + 0.25f);
+                Rect at = camera.Model.FrameFor(player.position);
+                held.PressShutter();
+                yield return null;
+                held.Release();
+                yield return null;
+                Assert.AreEqual(i + 1, data.Photos.Count, "each press keeps a picture");
+                Debug.Log($"[album plate] shutter {i + 1}: \"{NotebookPhotoPage.Caption(def, data.Photos[i])}\" at ({at.center.x:0.0}, {at.center.y:0.0})");
+            }
             held.PressRaise();
             yield return null;
             held.Release();
             yield return null;
+            yield return new WaitForSecondsRealtime(def.ResultShowSeconds + 0.5f);   // his line about the last one goes
+            yield return ShootTheAlbum(main, NotebookPhotoPage.Entries(data, SavePlayerKeys.Local, def, GameServices.SecondsPerDay),
+                                       def, string.IsNullOrEmpty(evidence) ? null : Path.Combine(evidence, "by-the-shutter"));
         }
 
         /// <summary>A dry, clear spot near enough the seals that the whole frame shows on his screen.</summary>
