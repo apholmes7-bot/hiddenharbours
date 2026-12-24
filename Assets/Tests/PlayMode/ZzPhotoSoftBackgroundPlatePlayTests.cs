@@ -311,7 +311,17 @@ namespace HiddenHarbours.Tests.PlayMode
                         found = true;
                         Look(s.WorldPosition + new Vector2(-2f, 1f));
                         yield return new WaitForSecondsRealtime(1.5f);
-                        yield return Scene(name, FrameOn(s.WorldPosition + new Vector2(0.6f, 0.4f)));
+                        Rect frame = FrameOn(s.WorldPosition + new Vector2(0.6f, 0.4f));
+                        yield return Scene(name, frame);
+                        if (string.IsNullOrEmpty(_out)) continue;
+                        // Shipped, the print holds the whole frame; and as near as a bird's.
+                        PhotoSoftBackgroundDef def = Def(PhotoSoftLook.SoftAndCalm);
+                        PhotoFocus.Step(_photo, def, frame.center, frame, new[] { s }, 1, Time.unscaledTime, 1f);
+                        yield return null;
+                        Color32[] near = PhotoThumbnail.Decode(PhotoThumbnailCapture.Take(_photo,
+                            new Rect(s.WorldPosition.x - 1.5f, s.WorldPosition.y - 0.76f, 3f, 2.125f)), out int w, out int h);
+                        Write(near, w, h, name + "-near-print-C.png");
+                        PhotoFocus.Clear();
                     }
                 }
                 Assert.IsTrue(found, id);

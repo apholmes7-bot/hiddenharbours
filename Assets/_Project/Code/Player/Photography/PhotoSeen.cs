@@ -17,6 +17,8 @@ namespace HiddenHarbours.Player
     public static class PhotoSeen
     {
         private const int Most = 64;
+        /// <summary>At least so long between two looks while he aims, however many come into the frame.</summary>
+        private const float Apart = 0.25f;
 
         private struct Animal
         {
@@ -32,7 +34,7 @@ namespace HiddenHarbours.Player
         private static readonly Animal[] Asked = new Animal[Most], Known = new Animal[Most];
         private static int _asked, _known;
         private static bool _waiting;
-        private static float _again;
+        private static float _again, _soonest;
         private static int _least;
         private static AsyncGPUReadbackRequest _request;
 
@@ -57,9 +59,10 @@ namespace HiddenHarbours.Player
             bool strange = false;
             for (int i = 0; i < count && !strange; i++) strange = Judged(def, frame, sightings[i]) && Index(sightings[i]) < 0;
             // Nothing can tell: all of it counts.
-            if (!_waiting && (strange || now >= _again || now < _again - def.LookAgainSeconds))
+            if (!_waiting && ((strange && now >= _soonest) || now >= _again || now < _again - def.LookAgainSeconds))
             {
                 _again = now + def.LookAgainSeconds;
+                _soonest = now + Mathf.Min(Apart, def.LookAgainSeconds);
                 if (!Ask(def, frame, sightings, count)) { _known = 0; return count; }
             }
             int kept = 0;
@@ -177,7 +180,7 @@ namespace HiddenHarbours.Player
         {
             _asked = _known = 0;
             _waiting = false;
-            _again = 0f;
+            _again = _soonest = 0f;
         }
     }
 }

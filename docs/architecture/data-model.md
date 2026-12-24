@@ -431,7 +431,9 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 > - **The soft background** (`PhotoSoftBackgroundDef`, Resources `Photography/PhotoSoftBackground`, one asset): `Look` is
 >   Off, Soft, or SoftAndCalm (shipped); it works on the view while the camera is up and on the picture as it is
 >   kept. Nothing about it is saved. An animal is held sharp by its own outline when its producer also
->   implements `IWildlifePictures`; one that does not goes soft with the rest. Animals darker than what they
+>   implements `IWildlifePictures`; one that does not goes soft with the rest,
+>   so every producer of the game does (a test says so). The same pictures tell what of it can be seen: one
+>   behind a building is neither counted, scored nor in focus (`PhotoSeen`, `LeastSeenPixels`). Animals darker than what they
 >   are seen against are listed in `DarkAnimals`: with only those in focus the ground goes greyer, no darker.
 > - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and
 >   "does the album hold one that will do" is read from `Photos` (the `QuestDef` doctrine).
