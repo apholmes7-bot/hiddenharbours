@@ -30,6 +30,10 @@ namespace HiddenHarbours.World
             Kind = kind; Lines = lines; Gate = gate;
         }
 
+        /// <summary>The added lines are the ones between the word and the morning passage opens.</summary>
+        public bool IsPendingMorning => Kind == StoryGateTalkKind.Hint && Gate != null && Gate.PendingDialogue != null
+                                        && ReferenceEquals(Lines, Gate.PendingDialogue.FirstLines);
+
         public static StoryGateTalk Normal => default;
     }
 

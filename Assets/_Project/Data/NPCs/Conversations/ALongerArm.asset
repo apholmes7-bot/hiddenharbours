@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe34eef480b74a4891fdec95103fd6f3, type: 3}
+  m_Name: ALongerArm
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ConversationDef
+  Id: conversation.a_longer_arm
+  Participants:
+  - {fileID: 11400000, guid: 1812e1b614eb4f5da2ad5be5808f804f, type: 2}
+  - {fileID: 11400000, guid: 5db3b957dab246c690b124962e23bc1c, type: 2}
+  Lines:
+  - SpeakerIndex: 0
+    Text: 'You ever want an engine on that sack, Angus?'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: 'I want a longer arm.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 0
+    Text: 'I can get you an engine.'
+    Voice: {fileID: 0}
+  RegionId: region.st_peters
+  StationId: station.st_peters.flats_lookout
+  RadiusMetres: 3.5
+  EarliestHour: 8.45
+  LatestHour: 11.8333
+  When:
+    Days: 123
+    Seasons: 0
+    FirstDay: 0
+    LastDay: 0
+    FromHour: 0
+    ToHour: 0
+    Tide: 0
+    Sky: 0
+    Wind: 0
+    FogEarlierFrom: 0
+    FogEarlierTo: 0
+    FogGoneBy: 0
+  Repeatable: 0
+  GapSeconds: 3600
