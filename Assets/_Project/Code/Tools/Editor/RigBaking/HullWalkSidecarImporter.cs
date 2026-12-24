@@ -44,7 +44,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 var priorDeck = AssetDatabase.LoadAssetAtPath<BoatDeckDef>(deckPath);
                 if (priorDeck != null) deck.CopyAuthoredBoardingRuleFrom(priorDeck);
                 var savedDeck = Save(deck, deckPath);
-                var savedRoom = rig.Walk.House != null ? Save(room, roomPath) : null;
+                // Avoid rewriting unchanged YAML (including older assets that omit default fields).
+                BoatInteriorDef savedRoom = null;
+                if (rig.Walk.House != null)
+                    savedRoom = priorRoom != null && JsonUtility.ToJson(priorRoom) == JsonUtility.ToJson(room)
+                        ? priorRoom : Save(room, roomPath);
                 mesh.LayoutSchema = rig.Walk.Schema;
                 mesh.LiftSets = rig.LiftSets;
                 EditorUtility.SetDirty(mesh);
@@ -177,11 +181,23 @@ namespace HiddenHarbours.Tools.RigBaking
                     cuts.TryGetValue(a.CutHi ?? a.Cut ?? "", out var hi) ? hi.Level : -1,
                     cuts.TryGetValue(a.CutLo ?? "", out var lo) ? lo.Level : -1, a.Polygon)),
                 indoor.Select(a => (a.Id, a.Polygon)));
+            var priorDoors = new[] { interior.Door }.Concat(interior.AdditionalDoors ?? Array.Empty<BoatInteriorDoor>()).ToArray();
             interior.Door = walk.House == null ? new BoatInteriorDoor() : Door(HullLayoutJson.Child(walk.House, "door"), walk, result);
             interior.AdditionalDoors = walk.House != null && walk.House.TryGetValue("doors", out object doors)
                 ? HullLayoutJson.List(doors, "house.doors").Select(d => HullLayoutJson.Object(d, "house.doors"))
                     .Where(d => HullLayoutJson.Text(d, "id") != interior.Door?.Id).Select(d => Door(d, walk, result)).Where(d => d != null).ToArray()
                 : Array.Empty<BoatInteriorDoor>();
+            // A doorway can change order or become the main entrance. Only the id identifies it.
+            foreach (var door in new[] { interior.Door }.Concat(interior.AdditionalDoors))
+            {
+                if (string.IsNullOrEmpty(door?.Id)) continue;
+                var prior = priorDoors.FirstOrDefault(d => d?.Id == door.Id);
+                if (prior == null) continue;
+                door.PullConeDegrees = prior.PullConeDegrees;
+                door.PullReachClearWidths = prior.PullReachClearWidths;
+                door.CrossingConeDegrees = prior.CrossingConeDegrees;
+                door.CrossingSettleSeconds = prior.CrossingSettleSeconds;
+            }
             interior.InternalPassages = Passages(walk, rig, interior);
             interior.Anchors = HullLayoutJson.Array(walk.Fields, "interact").Select(raw =>
             {

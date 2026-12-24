@@ -12,6 +12,53 @@ namespace HiddenHarbours.Tests.RigBaking
     public sealed class HullWalkImportParityTests
     {
         [Test]
+        public void ReimportPreservesEveryWalkInterior()
+        {
+            const string folder = "Assets/_Project/Data/Boats/Interiors";
+            using var host = RigScriptHostFactory.Create();
+            int checkedRooms = 0;
+            foreach (string path in Directory.GetFiles(folder, "*.asset"))
+            {
+                string stem = Path.GetFileNameWithoutExtension(path);
+                var prior = AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(path.Replace('\\', '/'));
+                if (prior == null || prior.SourceSidecar?.EndsWith(".walk.json") != true) continue;
+                var hull = HullMeshFleet.Hulls.Single(h => Path.GetFileName(h.MeshAssetPath) == stem + "HullMesh.asset");
+                var rig = RigMeshExtractor.ExtractFrom(host, hull.ScriptPath, hull.GlobalName, hull: hull.Extraction);
+                var deck = ScriptableObject.CreateInstance<BoatDeckDef>();
+                var room = ScriptableObject.CreateInstance<BoatInteriorDef>();
+                try
+                {
+                    // Repeat Import's copy and populate on transient objects. The save path leaves
+                    // byte-identical serialized rooms untouched, including omitted default fields.
+                    EditorUtility.CopySerialized(prior, room);
+                    var result = HullWalkSidecarImporter.Populate(rig.Walk, rig, stem, deck, room);
+                    Assert.IsTrue(result.Ok, string.Join("; ", result.Refusals));
+                    Assert.AreEqual(JsonUtility.ToJson(prior), JsonUtility.ToJson(room), stem);
+                    checkedRooms++;
+
+                    // Distinct values ensure even an all-default multi-door hull catches an index copy.
+                    var doors = new[] { room.Door }.Concat(room.AdditionalDoors)
+                        .Where(d => !string.IsNullOrEmpty(d?.Id)).ToArray();
+                    for (int i = 0; i < doors.Length; i++)
+                    {
+                        doors[i].PullConeDegrees = 31 + i;
+                        doors[i].PullReachClearWidths = 2 + i;
+                        doors[i].CrossingConeDegrees = 51 + i;
+                        doors[i].CrossingSettleSeconds = .1f * (i + 1);
+                    }
+                    if (doors.Length < 2) continue;
+                    string expected = JsonUtility.ToJson(room);
+                    room.Door = doors.Last();
+                    room.AdditionalDoors = doors.Take(doors.Length - 1).Reverse().ToArray();
+                    Assert.IsTrue(HullWalkSidecarImporter.Populate(rig.Walk, rig, stem, deck, room).Ok, stem);
+                    Assert.AreEqual(expected, JsonUtility.ToJson(room), stem);
+                }
+                finally { Object.DestroyImmediate(deck); Object.DestroyImmediate(room); }
+            }
+            Assert.GreaterOrEqual(checkedRooms, 15);
+        }
+
+        [Test]
         public void DeckBarge_IsAWalkableTowWithoutDriveOrPropWash()
         {
             var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/DeckBarge.asset");
