@@ -54,7 +54,7 @@ namespace HiddenHarbours.UI
         private IReadOnlyList<string> _paletteValues = Array.Empty<string>();
         private string _paletteField;
         private const string RowKeys = "wWsS";
-        private bool _steering, _walkedToName, _stickHeld, _stickUpright;
+        private bool _steering, _rowKeysMoveOn, _stickHeld, _stickUpright;
         private CharacterRampsDef _ramps;
         private string[] _colourFields;
         private int[] _focusOrder;
@@ -215,8 +215,9 @@ namespace HiddenHarbours.UI
         {
             SetInputMode(false);
             if (_model == null) return;
-            // A key that brought the player here is still a step between rows, not the start of a name.
-            if (!_model.NameEditing && (_steering || _walkedToName && RowKeys.IndexOf(character) >= 0)) return;
+            // A key still held from the walk here is a step between rows, not the start of a name. So are W and S on a
+            // name that is already there.
+            if (!_model.NameEditing && (_steering || _rowKeysMoveOn && RowKeys.IndexOf(character) >= 0)) return;
             _model.Type(character);
         }
 
@@ -277,7 +278,7 @@ namespace HiddenHarbours.UI
             _stickHeld = pushed;
             if (_model.NameEditing)
             {
-                _walkedToName = true; // once a name is done, W and S move on from it
+                _rowKeysMoveOn = false; // the last letter of a name may still be down when it is finished
                 if (kb != null && kb.backspaceKey.wasPressedThisFrame) _model.Backspace();
                 if ((kb != null && kb.enterKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame))
                 { _model.Back(); return; }
@@ -296,22 +297,21 @@ namespace HiddenHarbours.UI
                 if (held && !_turnHeld) Rotate(turn > 0f ? 1 : -1);
                 _turnHeld = held;
                 if ((kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonNorth.wasPressedThisFrame)) CycleAnimation();
-                // On the name row a letter is the start of a name, never a command. Only W and S go on moving between the
-                // rows there, for a player who came that way or has just finished a name.
+                // On the name row a letter is the start of a name, never a command. Only when a name is already there do
+                // W and S move on from it, once they have been let go.
                 bool onName = _model.FocusRow == _model.NameRow, letters = kb != null && !onName;
-                if (!onName) _walkedToName = false;
                 bool rowKey = kb != null && (kb.wKey.isPressed || kb.sKey.isPressed);
+                if (!onName) _rowKeysMoveOn = false; else if (!rowKey) _rowKeysMoveOn = _model.Name.Length > 0;
                 _steering = (!onName || _steering) && (rowKey || kb != null && (kb.aKey.isPressed || kb.dKey.isPressed));
                 if ((letters && kb.rKey.wasPressedThisFrame) || (pad != null && pad.buttonWest.wasPressedThisFrame)) Randomize();
                 if ((letters && kb.zKey.wasPressedThisFrame) || (pad != null && pad.leftTrigger.wasPressedThisFrame)) _model.Undo();
                 Vector2 axis = pad != null ? pad.dpad.ReadValue() : Vector2.zero;
                 if (_stickUpright && axis == Vector2.zero) axis.y = stick.y;
                 if (letters) axis.x += (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0);
-                if (letters || kb != null && _walkedToName) axis.y += (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
+                if (letters || kb != null && _rowKeysMoveOn) axis.y += (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
                 if (kb != null) axis.y += (kb.upArrowKey.isPressed ? 1 : 0) - (kb.downArrowKey.isPressed ? 1 : 0);
                 InputChoices(axis.x, axis.y, (kb != null && kb.enterKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame),
                     (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame));
-                if (!onName && rowKey && _model.FocusRow == _model.NameRow) _walkedToName = true;
             }
             ReadMouse();
         }
