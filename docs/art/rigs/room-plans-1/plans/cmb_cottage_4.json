@@ -1,0 +1,145 @@
+{
+ "form":1,
+ "id":"cmb.cottage_4",
+ "place":"cumberland",
+ "building":"cottage_4",
+ "name":"resort cottage 4",
+ "use":"home",
+ "record":"structure.cmb_resort_cottage_4",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/cottage_4.plan.json","dialect":"house plus"},
+ "people":"guests for a week",
+ "special":["two deck-striped chairs drawn up to the stove"],
+ "notes":[
+  "Cottages 1 and 4 are one plan and its mirror.",
+  "The loft is the bedroom; the stair stands along the back wall.",
+  "The second pipe outside, at e 1.4, has nothing under it."
+ ],
+ "assumed":null,
+ "outside":"CmbResort_Cottage_aTurned.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[7.7,4.9],
+ "ground":[0,0.8],
+ "floor":0.35,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_cottage_4.png",
+     "size":[252,196],
+     "pivot":[126,159],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_cottage_4_parts.png"
+    }
+   ],
+   "strips":[
+    {"id":"stairRail","cell":[0,0,87,86],"pivot":[87,128],"near":-1.27},
+    {"id":"part4","cell":[88,0,4,71],"pivot":[-62,84],"near":0.15},
+    {"id":"part2","cell":[93,0,5,28],"pivot":[-64,40],"near":0.21},
+    {"id":"part3","cell":[99,0,19,28],"pivot":[-98,40],"near":0.21}
+   ],
+   "outline":[[[-3.85,-2.45],[3.85,-2.45],[3.85,2.45],[-3.85,2.45]]],
+   "rooms":[
+    {"id":"living_room","name":"the living room","kind":null,"floor":"limedBoards","wall":"seaPale","areas":[[-3.65,-2.25,3.65,2.25]]},
+    {"id":"bathroom","name":"the bathroom","kind":null,"floor":"tileBlue","wall":"whiteBoard","areas":[[-3.65,-2.25,-2,0.15]]}
+   ],
+   "partitions":[
+    {"rect":[-2.12,0.09,-2,0.21],"high":0.9,"near":0.21,"strip":"part2"},
+    {"rect":[-3.65,0.09,-3.12,0.21],"high":0.9,"near":0.21,"strip":"part3"},
+    {"rect":[-2.06,-2.25,-1.94,0.15],"high":0.9,"near":0.15,"strip":"part4"}
+   ],
+   "doorways":[{"at":[-2.62,0.15],"clear":1,"along":"x","kind":"doorway"}],
+   "doors":[{"wall":"south","at":[0,2.45],"line":[[-0.5,2.45],[0.5,2.45]],"clear":1,"drawn":1,"shut":false,"main":true,"room":"living_room"}],
+   "windows":[
+    {"wall":"south","at":-2.2,"width":1.2,"sill":0.75,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"south","at":2.2,"width":1,"sill":1.05,"head":2.15,"drawn":false,"chosen":false}
+   ],
+   "stairs":[{"rect":[0,-2.25,2.65,-1.3],"foot":[3.15,-1.775],"rise":2.6,"to":"the loft"}],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"parlourStove.0","kit":"home-furniture-1","key":"parlourStove","name":"stove","way":"iron","picture":"Home_parlourStove_iron","frame":4,"at":[2.95,0.14],"z":0,"faces":"south","high":0.95,"rect":[2.65,-0.14,3.25,0.42],"blocks":true,"mount":"ground","layer":"stand","near":0.42},
+    {"id":"clubChair.1","kit":"resort-and-harbour-fittings-1","key":"clubChair","options":{"mat":"rfSea","pip":"rfSun"},"picture":"rf_clubChair_6feb3_E","at":[3.1,1.7],"z":0,"faces":"east","high":0.86,"rect":[2.67,1.25,3.53,2.15],"blocks":true,"mount":"ground","layer":"stand","near":2.15},
+    {"id":"clubChair.2","kit":"resort-and-harbour-fittings-1","key":"clubChair","options":{"mat":"rfSea","pip":"rfSun"},"picture":"rf_clubChair_6feb3_W","at":[1.5,1.7],"z":0,"faces":"west","high":0.86,"rect":[1.07,1.25,1.93,2.15],"blocks":true,"mount":"ground","layer":"stand","near":2.15},
+    {"id":"floorLamp.3","kit":"home-furniture-1","key":"floorLamp","name":"chair lamp","way":"green","picture":"Home_floorLamp_green","frame":4,"at":[1.7,0.7],"z":0,"faces":"south","high":1.55,"rect":[1.5,0.5,1.9,0.9],"blocks":true,"mount":"ground","layer":"stand","near":0.9},
+    {"id":"pic_islet.4","kit":"home-furniture-1","key":"pic_islet","way":"plain","picture":"Home_pic_islet_plain","frame":4,"at":[-0.95,-2.25],"z":0.1,"faces":"south","high":1.908,"rect":[-1.231,-2.25,-0.669,-2.13],"blocks":false,"mount":"wall","layer":"wall","near":0.1},
+    {"id":"sinkRun.5","kit":"resort-and-harbour-fittings-1","key":"sinkRun","options":{"w":0.95,"look":"steel","mat":"rfLinen","top":"rfSea","bare":1},"picture":"rf_sinkRun_9f6e7_S","at":[-1.42,-1.92],"z":0,"faces":"south","high":1.12,"rect":[-1.895,-2.23,-0.945,-1.61],"blocks":true,"mount":"ground","layer":"stand","near":-1.61},
+    {"id":"rangeElectric.6","kit":"resort-and-harbour-fittings-1","key":"rangeElectric","options":{"mat":"rfLinen"},"picture":"rf_rangeElectric_12faf_S","at":[-0.5,-1.91],"z":0,"faces":"south","high":1.16,"rect":[-0.88,-2.23,-0.12,-1.59],"blocks":true,"mount":"ground","layer":"stand","near":-1.59,"flue":"none needed: electric"},
+    {"id":"dropLeaf.7","kit":"home-furniture-1","key":"dropLeaf","way":"green","picture":"Home_dropLeaf_green","frame":6,"at":[-3.3,1.82],"z":0,"faces":"west","high":0.74,"rect":[-3.58,1.4,-3.02,2.24],"blocks":true,"mount":"ground","layer":"stand","near":2.24},
+    {"id":"kitchenChair.8","kit":"home-furniture-1","key":"kitchenChair","way":"green","picture":"Home_kitchenChair_green","frame":2,"at":[-2.55,1.9],"z":0,"faces":"east","high":0.9,"rect":[-2.77,1.68,-2.33,2.12],"blocks":true,"mount":"ground","layer":"stand","near":2.12},
+    {"id":"rugBraided.9","kit":"home-furniture-1","key":"rugBraided","way":"cool","picture":"Home_rugBraided_cool","frame":4,"at":[0.9,-0.1],"z":0,"faces":"south","high":0.01,"rect":[0.05,-0.65,1.75,0.45],"blocks":false,"mount":"ground","layer":"floor"},
+    {"id":"potPlant.10","kit":"home-furniture-1","key":"potPlant","way":"green","picture":"Home_potPlant_green","frame":4,"at":[-0.95,2],"z":0,"faces":"south","high":0.75,"rect":[-1.13,1.82,-0.77,2.18],"blocks":true,"mount":"ground","layer":"stand","near":2.18},
+    {"id":"showerCubicle.11","kit":"resort-and-harbour-fittings-1","key":"showerCubicle","options":{"cur":"rfTeal"},"picture":"rf_showerCubicle_71208_S","at":[-3.1,-1.7],"z":0,"faces":"south","high":2.05,"rect":[-3.575,-2.175,-2.625,-1.225],"blocks":true,"mount":"ground","layer":"stand","near":-1.225},
+    {"id":"toilet.12","kit":"appliance-kit","key":"toilet","picture":"Appliance_toilet","frame":4,"at":[-2.37,-1.88],"z":0,"faces":"south","high":0.96,"rect":[-2.6,-2.23,-2.14,-1.53],"blocks":true,"mount":"ground","layer":"stand","near":-1.53},
+    {"id":"basin.13","kit":"appliance-kit","key":"basin","picture":"Appliance_basin","frame":6,"at":[-3.36,-0.34],"z":0,"faces":"west","high":1.02,"rect":[-3.58,-0.63,-3.14,-0.05],"blocks":true,"mount":"ground","layer":"stand","near":-0.05}
+   ],
+   "places":[
+    {"use":"sit","on":"clubChair.1","at":[3.02,1.7],"z":0.42,"faces":"east"},
+    {"use":"sit","on":"clubChair.2","at":[1.58,1.7],"z":0.42,"faces":"west"},
+    {"use":"sit","on":"kitchenChair.8","at":[-2.55,1.9],"z":0.45,"faces":"east"},
+    {"use":"cook","on":"rangeElectric.6","at":[-0.5,-1.19],"faces":"north"},
+    {"use":"wash","on":"sinkRun.5","at":[-1.42,-1.2],"faces":"north"},
+    {"use":"wash","on":"showerCubicle.11","at":[-3.1,-0.85],"faces":"north"},
+    {"use":"wash","on":"basin.13","at":[-2.82,-0.34],"faces":"east"},
+    {"use":"toilet","on":"toilet.12","at":[-2.37,-1.88],"z":0.43,"faces":"south"}
+   ],
+   "lamps":[{"id":"floorLamp.3","name":"chair lamp","at":[1.7,0.7],"z":1.36,"drawn":true}],
+   "lit":{"evening":["floorLamp.3","parlourStove.0"],"night":[]},
+   "sets":{},
+   "festive":{
+    "rows":[
+     {"id":"festive:garlandWall.0","kit":"home-furniture-1","key":"garlandWall","way":"fir","picture":"Home_garlandWall_fir","frame":4,"at":[0,-2.25],"z":0.03,"faces":"south","high":2.3,"rect":[-0.7,-2.25,0.7,-2.13],"blocks":false,"mount":"wall","layer":"wall","near":0.03}
+    ],
+    "places":[],
+    "lamps":[]
+   }
+  },
+  {
+   "id":"upper",
+   "rise":2.6,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_cottage_4_upper.png",
+     "size":[252,150],
+     "pivot":[126,113],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_cottage_4_upper_parts.png"
+    }
+   ],
+   "strips":[{"id":"rail1","cell":[0,0,85,25],"pivot":[85,67],"near":-1.25}],
+   "outline":[[[-3.85,-2.45],[3.85,-2.45],[3.85,2.45],[-3.85,2.45]]],
+   "rooms":[{"id":"loft_bedroom","name":"the loft bedroom","kind":null,"floor":"pale","wall":"seaPale","areas":[[-3.65,-2.25,3.65,2.25]]}],
+   "partitions":[],
+   "doorways":[],
+   "doors":[],
+   "windows":[
+    {"wall":"south","at":-1.2,"width":1,"sill":1.25,"head":1.95,"drawn":false,"chosen":false},
+    {"wall":"south","at":1.25,"width":0.6,"sill":1.45,"head":1.93,"drawn":false,"chosen":false}
+   ],
+   "stairs":[],
+   "holes":[{"rect":[0,-2.25,2.65,-1.3],"arrive":[-0.5,-1.775]}],
+   "fixed":[],
+   "rows":[
+    {"id":"guestBed.0","kit":"resort-and-harbour-fittings-1","key":"guestBed","options":{"w":1,"mat":"rfWhite","q":"rfTeal","run":"rfLinen"},"picture":"rf_guestBed_49d3c_W","at":[-2.45,1.65],"z":0,"faces":"west","high":1.15,"rect":[-3.5,1.15,-1.4,2.15],"blocks":true,"mount":"ground","layer":"stand","near":2.15},
+    {"id":"guestBed.1","kit":"resort-and-harbour-fittings-1","key":"guestBed","options":{"w":1,"mat":"rfWhite","q":"rfTeal","run":"rfLinen"},"picture":"rf_guestBed_49d3c_W","at":[-2.45,-0.05],"z":0,"faces":"west","high":1.15,"rect":[-3.5,-0.55,-1.4,0.45],"blocks":true,"mount":"ground","layer":"stand","near":0.45},
+    {"id":"nightTable.2","kit":"home-furniture-1","key":"nightTable","way":"crate","picture":"Home_nightTable_crate","frame":4,"at":[-3.35,0.75],"z":0,"faces":"south","high":0.62,"rect":[-3.57,0.55,-3.13,0.95],"blocks":true,"mount":"ground","layer":"stand","near":0.95},
+    {"id":"oilLamp.3","kit":"home-furniture-1","key":"oilLamp","name":"bedside lamp","way":"blue","picture":"Home_oilLamp_blue","frame":4,"at":[-3.35,0.75],"z":0.62,"faces":"south","high":0.42,"rect":[-3.44,0.66,-3.26,0.84],"blocks":false,"mount":"table","layer":"on","near":0.95,"on":"nightTable.2"},
+    {"id":"bedIronSingle.4","kit":"home-furniture-1","key":"bedIronSingle","way":"white","picture":"Home_bedIronSingle_white","frame":2,"at":[2.5,1.65],"z":0,"faces":"east","high":1.05,"rect":[1.5,1.17,3.5,2.13],"blocks":true,"mount":"ground","layer":"stand","near":2.13},
+    {"id":"chestDrawers.5","kit":"home-furniture-1","key":"chestDrawers","way":"cream","picture":"Home_chestDrawers_cream","frame":4,"at":[-1.9,-1.98],"z":0,"faces":"south","high":0.94,"rect":[-2.38,-2.22,-1.42,-1.74],"blocks":true,"mount":"ground","layer":"stand","near":-1.74},
+    {"id":"rugHooked.6","kit":"home-furniture-1","key":"rugHooked","way":"boat","picture":"Home_rugHooked_boat","frame":4,"at":[0.6,0.6],"z":0,"faces":"south","high":0.01,"rect":[-0.1,0.1,1.3,1.1],"blocks":false,"mount":"ground","layer":"floor"}
+   ],
+   "places":[
+    {"use":"sleep","on":"guestBed.0","at":[-2.55,1.65],"z":0.55,"faces":"west","pillow":"east"},
+    {"use":"sleep","on":"guestBed.1","at":[-2.55,-0.05],"z":0.55,"faces":"west","pillow":"east"},
+    {"use":"sleep","on":"bedIronSingle.4","at":[2.5,1.65],"z":0.55,"faces":"east","pillow":"west"},
+    {"use":"stand","on":"bedIronSingle.4","at":[2.5,0.77],"faces":"south"},
+    {"use":"stand","on":"chestDrawers.5","at":[-1.9,-1.38],"faces":"north"}
+   ],
+   "lamps":[{"id":"oilLamp.3","name":"bedside lamp","at":[-3.35,0.75],"z":0.88,"drawn":true}],
+   "lit":{"evening":["oilLamp.3"],"night":[]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}

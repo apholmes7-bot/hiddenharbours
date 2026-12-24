@@ -1,0 +1,50 @@
+{
+ "form":1,
+ "id":"stp.boathouse",
+ "place":"st_peters",
+ "building":"boathouse",
+ "name":"the boathouse",
+ "use":"work",
+ "record":null,
+ "from":{"kit":"st-peters-rooms-1","plan":"plan/boathouse.plan.json","dialect":"house"},
+ "people":"whoever has a boat to keep",
+ "special":[],
+ "notes":[],
+ "assumed":"the wall height",
+ "outside":null,
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[4.8,6.6],
+ "ground":[0,0],
+ "floor":0,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[{"file":"docs/art/rigs/st-peters-rooms-1/sheets/Room_boathouse.png","size":[158,198],"pivot":[79,127],"pivotZ":0,"strips":null}],
+   "strips":[],
+   "outline":[[[-2.4,-3.3],[2.4,-3.3],[2.4,3.3],[-2.4,3.3]]],
+   "rooms":[{"id":"inside","name":"inside","kind":null,"floor":"greyE","wall":"barn","areas":[[-2.2,-3.1,2.2,3.1]]}],
+   "partitions":[],
+   "doorways":[],
+   "doors":[{"wall":"south","at":[0,3.3],"line":[[-1.5,3.3],[1.5,3.3]],"clear":3,"drawn":3,"shut":false,"main":true,"room":"inside"}],
+   "windows":[],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"oars.0","kit":"home-furniture-1","key":"oars","way":"blue","picture":"Home_oars_blue","frame":4,"at":[0.9,-3.1],"z":0,"faces":"south","high":1.85,"rect":[0.05,-3.1,1.75,-2.98],"blocks":false,"mount":"wall","layer":"wall","near":0},
+    {"id":"oars.1","kit":"home-furniture-1","key":"oars","way":"red","picture":"Home_oars_red","frame":4,"at":[-0.95,-3.1],"z":0.1,"faces":"south","high":1.85,"rect":[-1.8,-3.1,-0.1,-2.98],"blocks":false,"mount":"wall","layer":"wall","near":0},
+    {"id":"workBench.2","kit":"home-furniture-1","key":"workBench","way":"plain","picture":"Home_workBench_plain","frame":4,"at":[1.2,-2.72],"z":0,"faces":"south","high":0.92,"rect":[0.4,-3.04,2,-2.4],"blocks":true,"mount":"ground","layer":"stand","near":-2.4},
+    {"id":"barrelRope.3","kit":"home-furniture-1","key":"barrelRope","way":"oak","picture":"Home_barrelRope_oak","frame":4,"at":[-0.4,-2.75],"z":0,"faces":"south","high":0.82,"rect":[-0.66,-3.01,-0.14,-2.49],"blocks":true,"mount":"ground","layer":"stand","near":-2.49},
+    {"id":"fishCrates.4","kit":"home-furniture-1","key":"fishCrates","way":"grey","picture":"Home_fishCrates_grey","frame":4,"at":[-1.3,-2.75],"z":0,"faces":"south","high":0.72,"rect":[-1.7,-3.02,-0.9,-2.48],"blocks":true,"mount":"ground","layer":"stand","near":-2.48},
+    {"id":"netFrame.5","kit":"home-furniture-1","key":"netFrame","way":"twine","picture":"Home_netFrame_twine","frame":6,"at":[-1.8,-0.6],"z":0,"faces":"west","high":1.6,"rect":[-2.08,-1.4,-1.52,0.2],"blocks":true,"mount":"ground","layer":"stand","near":0.2},
+    {"id":"trapHalf.6","kit":"home-furniture-1","key":"trapHalf","way":"lath","picture":"Home_trapHalf_lath","frame":6,"at":[1.9,-0.6],"z":0,"faces":"west","high":0.5,"rect":[1.63,-1.05,2.17,-0.15],"blocks":true,"mount":"ground","layer":"stand","near":-0.15}
+   ],
+   "places":[],
+   "lamps":[],
+   "lit":{"evening":[],"night":[]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}
