@@ -3587,6 +3587,28 @@ Shader "HiddenHarbours/Water"
                     pondLayer = w[marram] * tile;
                     w[marram] = 0.0;
                 }
+                // The dry tiles' own marks, under still water: the sand's dark pebble strokes read as cracks in a dry floor,
+                // and the mud's painted puddles as teal ovals every eight metres. Each keeps its light flecks and takes its own
+                // plain tone where a mark lies. The cuts are halfway between tone and mark in linear space.
+                const int sandTile = 2, mudTile = 19;
+                [branch]
+                if (hhPondTufts > 0.0 && w[sandTile] > 0.004)
+                {
+                    float3 tile = TSA_SampleMat(sandTile, wp, intensity[sandTile], dwx, dwy);
+                    const float3 plain = pow((float3(201, 171, 128) / 255.0 + 0.055) / 1.055, 2.4);
+                    if (tile.r < 0.19) tile = plain;
+                    pondLayer += w[sandTile] * tile;
+                    w[sandTile] = 0.0;
+                }
+                [branch]
+                if (hhPondTufts > 0.0 && w[mudTile] > 0.004)
+                {
+                    float3 tile = TSA_SampleMat(mudTile, wp, intensity[mudTile], dwx, dwy);
+                    const float3 plain = pow((float3(90, 68, 51) / 255.0 + 0.055) / 1.055, 2.4);
+                    if (tile.b > tile.r || tile.r < 0.078) tile = plain;
+                    pondLayer += w[mudTile] * tile;
+                    w[mudTile] = 0.0;
+                }
                 float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy) + pondLayer;
                 ground = TSA_Macro(ground, wp);
                 ground = TSA_Wet(ground, e, level);
