@@ -1,0 +1,750 @@
+{
+  "schema": "hidden-harbours/pallet-load@1",
+  "generatedBy": "docs/art/rigs/pallet-loads-kit/bake.cjs",
+  "key": "palletGmaBare",
+  "id": "prop.pallet_gma_bare",
+  "name": "Pallet",
+  "what": "the bare 48 x 40 inch GMA wooden stringer pallet (pallet.gma), 1.219 x 1.016 x 0.14 m, 20 kg",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "view": "the true 40 degree view at all eight facings (the diagonals too), as main’s vehicle rigs and its wharf pallet draw it",
+  "anchor": "the ground under the middle of the pallet (on forks: the same point, raised by the lift)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "facings": "rig dir d heads the pallet (+y) d x 45 degrees counterclockwise from north: a Pallet at HeadingDegrees h shows rig dir round(h / 45) mod 8",
+  "pallet": {
+    "id": "pallet.gma",
+    "carrier": "carrier.pallet_gma",
+    "depthM": 1.219,
+    "widthM": 1.016,
+    "pocketBottomM": 0.016,
+    "pocketTopM": 0.105,
+    "deckHeightM": 0.14,
+    "fourWay": false,
+    "tareKg": 20,
+    "capacityKg": 1000,
+    "capacityLitres": 1486,
+    "depthIs": "along the stringers, the way the forks go in (the pallet’s own +y, its heading)",
+    "widthIs": "across, the entry face (+x)",
+    "pockets": {
+      "perEnd": 2,
+      "widthM": 0.451,
+      "heightM": 0.089,
+      "centresX": [
+        -0.2445,
+        0.2445
+      ],
+      "openFrom": "the two 40 inch ends (two-way)"
+    },
+    "built": {
+      "stringers": "3, 38 mm wide, the full depth",
+      "bottomBoards": "5, 16 mm thick",
+      "deckBoards": "7, 35 mm thick: two 140 mm lead boards, five of 89 mm",
+      "deckGapM": 0.0823,
+      "sideNotches": "not drawn: main records the pallet as two-way and has no notch data"
+    }
+  },
+  "pocketsClear": "every load stands on the deck inside the footprint; nothing hangs below the deck, so each end’s two pockets show as two dark openings wherever that end faces the camera",
+  "states": [
+    "bare"
+  ],
+  "loads": {
+    "bare": {
+      "state": "bare",
+      "what": "nothing: the bare pallet",
+      "count": 0,
+      "unit": null,
+      "unitSize": null,
+      "unitKg": null,
+      "sizeM": null,
+      "heightAboveDeckM": 0,
+      "overallHeightM": 0.14,
+      "goods": [],
+      "goodsKg": 0,
+      "goodsLitres": 0,
+      "extraKg": 0,
+      "extraNote": null,
+      "tareKg": 20,
+      "grossKg": 20,
+      "forkCodeGrossKg": 20,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods: the same 20 kg",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        0,
+        0.07
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 2.2,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    }
+  },
+  "anchors": {
+    "bare": {
+      "centreOfMass": [
+        0,
+        0,
+        0.07
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        0.14
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    }
+  },
+  "anchorsAre": "metres from the pivot: pocket<End><Side> = the middle of a pocket’s mouth (front = the +y end, L = -x); deckTop, loadTop, centreOfMass",
+  "sortLine": "y-sort at the pivot (its ground point); on forks, the machine sorts the load",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk while it stands on the ground)",
+  "footprints": [
+    {
+      "dir": 0,
+      "heads": "N",
+      "points": [
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "heads": "NW",
+      "points": [
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "heads": "W",
+      "points": [
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "heads": "SW",
+      "points": [
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "heads": "S",
+      "points": [
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "heads": "SE",
+      "points": [
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "heads": "E",
+      "points": [
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "heads": "NE",
+      "points": [
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ]
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "name": "PalletGmaBare_N",
+      "file": "Wharf/Pallets/PalletGmaBare_N.png",
+      "state": "bare",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 29,
+      "pivotPx": [
+        16,
+        16
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4483
+      ],
+      "metres": [
+        1,
+        0.9063
+      ],
+      "guid": "b2b7272d5a06306608d0ef7e3ffa9b5e",
+      "fileID": "-613374480533730362",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 1.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 1.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 27.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 27.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        12.5681
+      ],
+      "loadTopPx": [
+        16,
+        12.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_NW",
+      "file": "Wharf/Pallets/PalletGmaBare_NW.png",
+      "state": "bare",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 36,
+      "pivotPx": [
+        25,
+        20
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4444
+      ],
+      "metres": [
+        1.5625,
+        1.125
+      ],
+      "guid": "9be61952205c85a731a07b85469a6842",
+      "fileID": "-5110860009790608365",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 13.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 6.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 30.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 23.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        16.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_W",
+      "file": "Wharf/Pallets/PalletGmaBare_W.png",
+      "state": "bare",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 24,
+      "pivotPx": [
+        20,
+        14
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4167
+      ],
+      "metres": [
+        1.25,
+        0.75
+      ],
+      "guid": "e57f2d5864af22bad569cca30dd460fd",
+      "fileID": "1507295640814937937",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 17.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 7.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 17.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 7.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        10.5681
+      ],
+      "loadTopPx": [
+        20,
+        10.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_SW",
+      "file": "Wharf/Pallets/PalletGmaBare_SW.png",
+      "state": "bare",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 36,
+      "pivotPx": [
+        25,
+        20
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4444
+      ],
+      "metres": [
+        1.5625,
+        1.125
+      ],
+      "guid": "ececbce8c17d900e62d559a657158584",
+      "fileID": "-365448155469610700",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 30.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 23.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 13.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 6.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        16.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_S",
+      "file": "Wharf/Pallets/PalletGmaBare_S.png",
+      "state": "bare",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 29,
+      "pivotPx": [
+        16,
+        16
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4483
+      ],
+      "metres": [
+        1,
+        0.9063
+      ],
+      "guid": "0c70edb0059505abbf63ed6dfccef7b3",
+      "fileID": "6523783086063206181",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 27.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 27.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 1.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 1.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        12.5681
+      ],
+      "loadTopPx": [
+        16,
+        12.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_SE",
+      "file": "Wharf/Pallets/PalletGmaBare_SE.png",
+      "state": "bare",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 36,
+      "pivotPx": [
+        25,
+        20
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4444
+      ],
+      "metres": [
+        1.5625,
+        1.125
+      ],
+      "guid": "dc7299b17af751e1f62208f48be3ab80",
+      "fileID": "-7880513733857994405",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 23.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 30.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 6.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 13.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        16.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_E",
+      "file": "Wharf/Pallets/PalletGmaBare_E.png",
+      "state": "bare",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 24,
+      "pivotPx": [
+        20,
+        14
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4167
+      ],
+      "metres": [
+        1.25,
+        0.75
+      ],
+      "guid": "f6715271560b6de7d5567dcb33fc2efa",
+      "fileID": "5741635797851109361",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 7.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 17.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 7.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 17.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        10.5681
+      ],
+      "loadTopPx": [
+        20,
+        10.5681
+      ]
+    },
+    {
+      "name": "PalletGmaBare_NE",
+      "file": "Wharf/Pallets/PalletGmaBare_NE.png",
+      "state": "bare",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 36,
+      "pivotPx": [
+        25,
+        20
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4444
+      ],
+      "metres": [
+        1.5625,
+        1.125
+      ],
+      "guid": "ecbfa616dcd754151cdf240509e543a0",
+      "fileID": "6360744283691807372",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 6.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 13.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 23.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 30.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        16.5681
+      ],
+      "loadTopPx": [
+        25,
+        16.5681
+      ]
+    }
+  ]
+}

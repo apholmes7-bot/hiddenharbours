@@ -1,0 +1,1294 @@
+{
+  "schema": "hidden-harbours/pallet-load@1",
+  "generatedBy": "docs/art/rigs/pallet-loads-kit/bake.cjs",
+  "key": "palletGmaFishTotes",
+  "id": "prop.pallet_gma_fish_totes",
+  "name": "Pallet of fish totes",
+  "what": "a pallet.gma of fish totes full of herring on ice (bait), stacked two to a layer: full 12 totes (six high), half 6 (three high)",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "view": "the true 40 degree view at all eight facings (the diagonals too), as main’s vehicle rigs and its wharf pallet draw it",
+  "anchor": "the ground under the middle of the pallet (on forks: the same point, raised by the lift)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "facings": "rig dir d heads the pallet (+y) d x 45 degrees counterclockwise from north: a Pallet at HeadingDegrees h shows rig dir round(h / 45) mod 8",
+  "pallet": {
+    "id": "pallet.gma",
+    "carrier": "carrier.pallet_gma",
+    "depthM": 1.219,
+    "widthM": 1.016,
+    "pocketBottomM": 0.016,
+    "pocketTopM": 0.105,
+    "deckHeightM": 0.14,
+    "fourWay": false,
+    "tareKg": 20,
+    "capacityKg": 1000,
+    "capacityLitres": 1486,
+    "depthIs": "along the stringers, the way the forks go in (the pallet’s own +y, its heading)",
+    "widthIs": "across, the entry face (+x)",
+    "pockets": {
+      "perEnd": 2,
+      "widthM": 0.451,
+      "heightM": 0.089,
+      "centresX": [
+        -0.2445,
+        0.2445
+      ],
+      "openFrom": "the two 40 inch ends (two-way)"
+    },
+    "built": {
+      "stringers": "3, 38 mm wide, the full depth",
+      "bottomBoards": "5, 16 mm thick",
+      "deckBoards": "7, 35 mm thick: two 140 mm lead boards, five of 89 mm",
+      "deckGapM": 0.0823,
+      "sideNotches": "not drawn: main records the pallet as two-way and has no notch data"
+    }
+  },
+  "pocketsClear": "every load stands on the deck inside the footprint; nothing hangs below the deck, so each end’s two pockets show as two dark openings wherever that end faces the camera",
+  "states": [
+    "full",
+    "half"
+  ],
+  "loads": {
+    "full": {
+      "state": "full",
+      "what": "12 fish totes full of herring on ice (bait), stacked 6 high, two to a layer",
+      "count": 12,
+      "unit": "fish tote",
+      "unitSize": [
+        0.8,
+        0.5,
+        0.2
+      ],
+      "unitKg": 25,
+      "sizeM": [
+        0.8,
+        1,
+        1.2
+      ],
+      "heightAboveDeckM": 1.2,
+      "overallHeightM": 1.34,
+      "goods": [
+        {
+          "good": "islandgood.bait",
+          "units": 300,
+          "unit": "kg",
+          "kgPerUnit": 1,
+          "litresPerUnit": 1.2
+        }
+      ],
+      "goodsKg": 300,
+      "goodsLitres": 360,
+      "extraKg": 0,
+      "extraNote": null,
+      "tareKg": 20,
+      "grossKg": 320,
+      "forkCodeGrossKg": 320,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods: the same 320 kg",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        0,
+        0.6981
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 2.2,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    },
+    "half": {
+      "state": "half",
+      "what": "6 fish totes full of herring on ice (bait), stacked 3 high, two to a layer",
+      "count": 6,
+      "unit": "fish tote",
+      "unitSize": [
+        0.8,
+        0.5,
+        0.2
+      ],
+      "unitKg": 25,
+      "sizeM": [
+        0.8,
+        1,
+        0.6
+      ],
+      "heightAboveDeckM": 0.6,
+      "overallHeightM": 0.74,
+      "goods": [
+        {
+          "good": "islandgood.bait",
+          "units": 150,
+          "unit": "kg",
+          "kgPerUnit": 1,
+          "litresPerUnit": 1.2
+        }
+      ],
+      "goodsKg": 150,
+      "goodsLitres": 180,
+      "extraKg": 0,
+      "extraNote": null,
+      "tareKg": 20,
+      "grossKg": 170,
+      "forkCodeGrossKg": 170,
+      "forkCodeNote": "Pallet.GrossMassKg reads tare + goods: the same 170 kg",
+      "fitsPallet": {
+        "kg": true,
+        "litres": true,
+        "capacity": "carrier.pallet_gma 1000 kg and 1486 litres of goods"
+      },
+      "centreOfMassM": [
+        0,
+        0,
+        0.3965
+      ],
+      "centreOfMassIs": "the whole load with its pallet, metres from the pivot (+x across, +y along the stringers, +z up)",
+      "liftable": {
+        "by": "implement.tractor_forks",
+        "rating": "carrier.tractor_forks 600 kg at a 0.5 m load centre, falling to 0.8 of that at full lift (2.2 m)",
+        "loadCentreM": 0.6095,
+        "ratedAtPickupKg": 490.14,
+        "ratedAtTravelKg": 481.17,
+        "ratedAtFullLiftKg": 393.77,
+        "canPickUp": true,
+        "maxLiftM": 2.2,
+        "note": "the fork code reads the load centre from the pallet’s middle (Pallet.Position), the forks fully in: half the pallet’s depth"
+      }
+    }
+  },
+  "anchors": {
+    "full": {
+      "centreOfMass": [
+        0,
+        0,
+        0.6981
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        1.34
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    },
+    "half": {
+      "centreOfMass": [
+        0,
+        0,
+        0.3965
+      ],
+      "deckTop": [
+        0,
+        0,
+        0.14
+      ],
+      "loadTop": [
+        0,
+        0,
+        0.74
+      ],
+      "pocketFrontL": [
+        -0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketFrontR": [
+        0.2445,
+        0.6095,
+        0.0605
+      ],
+      "pocketBackL": [
+        -0.2445,
+        -0.6095,
+        0.0605
+      ],
+      "pocketBackR": [
+        0.2445,
+        -0.6095,
+        0.0605
+      ]
+    }
+  },
+  "anchorsAre": "metres from the pivot: pocket<End><Side> = the middle of a pocket’s mouth (front = the +y end, L = -x); deckTop, loadTop, centreOfMass",
+  "sortLine": "y-sort at the pivot (its ground point); on forks, the machine sorts the load",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk while it stands on the ground)",
+  "footprints": [
+    {
+      "dir": 0,
+      "heads": "N",
+      "points": [
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "heads": "NW",
+      "points": [
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "heads": "W",
+      "points": [
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "heads": "SW",
+      "points": [
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "heads": "S",
+      "points": [
+        [
+          -0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          -0.6095
+        ],
+        [
+          0.508,
+          0.6095
+        ],
+        [
+          -0.508,
+          0.6095
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "heads": "SE",
+      "points": [
+        [
+          0.0718,
+          -0.7902
+        ],
+        [
+          0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          0.0718
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "heads": "E",
+      "points": [
+        [
+          0.6095,
+          -0.508
+        ],
+        [
+          0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          0.508
+        ],
+        [
+          -0.6095,
+          -0.508
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "heads": "NE",
+      "points": [
+        [
+          0.7902,
+          0.0718
+        ],
+        [
+          0.0718,
+          0.7902
+        ],
+        [
+          -0.7902,
+          -0.0718
+        ],
+        [
+          -0.0718,
+          -0.7902
+        ]
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "name": "PalletGmaFishTotes_Full_N",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_N.png",
+      "state": "full",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 56,
+      "pivotPx": [
+        16,
+        43
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2321
+      ],
+      "metres": [
+        1,
+        1.75
+      ],
+      "guid": "a6257e184509be2aaa458ab0df87f252",
+      "fileID": "1590125739421942565",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 28.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 28.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 54.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 54.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        39.5681
+      ],
+      "loadTopPx": [
+        16,
+        10.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_NW",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_NW.png",
+      "state": "full",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 62,
+      "pivotPx": [
+        25,
+        46
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2581
+      ],
+      "metres": [
+        1.5625,
+        1.9375
+      ],
+      "guid": "7b77659fc3586a5b4953ab25098edf9e",
+      "fileID": "6696658248552779739",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 39.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 32.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 56.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 49.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        42.5681
+      ],
+      "loadTopPx": [
+        25,
+        13.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_W",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_W.png",
+      "state": "full",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 51,
+      "pivotPx": [
+        20,
+        41
+      ],
+      "pivotUnity": [
+        0.5,
+        0.1961
+      ],
+      "metres": [
+        1.25,
+        1.5938
+      ],
+      "guid": "50c118c400c053136ac0d373b457a4d6",
+      "fileID": "-9008473841654414223",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 44.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 34.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 44.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 34.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        37.5681
+      ],
+      "loadTopPx": [
+        20,
+        8.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_SW",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_SW.png",
+      "state": "full",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 62,
+      "pivotPx": [
+        25,
+        46
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2581
+      ],
+      "metres": [
+        1.5625,
+        1.9375
+      ],
+      "guid": "ba68db01b4b72e57faecacd3cf6f7e5d",
+      "fileID": "3573715799445165912",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 56.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 49.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 39.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 32.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        42.5681
+      ],
+      "loadTopPx": [
+        25,
+        13.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_S",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_S.png",
+      "state": "full",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 56,
+      "pivotPx": [
+        16,
+        43
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2321
+      ],
+      "metres": [
+        1,
+        1.75
+      ],
+      "guid": "b259d4486dc960c2006a57962caf2fce",
+      "fileID": "1755087229075321076",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 54.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 54.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 28.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 28.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        39.5681
+      ],
+      "loadTopPx": [
+        16,
+        10.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_SE",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_SE.png",
+      "state": "full",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 62,
+      "pivotPx": [
+        25,
+        46
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2581
+      ],
+      "metres": [
+        1.5625,
+        1.9375
+      ],
+      "guid": "7120c5b66aa7d7e8da6fa788118f3063",
+      "fileID": "356797066620926068",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 49.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 56.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 32.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 39.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        42.5681
+      ],
+      "loadTopPx": [
+        25,
+        13.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_E",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_E.png",
+      "state": "full",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 51,
+      "pivotPx": [
+        20,
+        41
+      ],
+      "pivotUnity": [
+        0.5,
+        0.1961
+      ],
+      "metres": [
+        1.25,
+        1.5938
+      ],
+      "guid": "6b43b32c846425fbd547b35bc58896e7",
+      "fileID": "-7954675661031906069",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 34.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 44.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 34.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 44.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        37.5681
+      ],
+      "loadTopPx": [
+        20,
+        8.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Full_NE",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Full_NE.png",
+      "state": "full",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 62,
+      "pivotPx": [
+        25,
+        46
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2581
+      ],
+      "metres": [
+        1.5625,
+        1.9375
+      ],
+      "guid": "1eef137d89240447254cf3f799653bda",
+      "fileID": "8411773617463664096",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 32.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 39.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 49.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 56.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        42.5681
+      ],
+      "loadTopPx": [
+        25,
+        13.152
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_N",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_N.png",
+      "state": "half",
+      "dir": 0,
+      "heads": "N",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 41,
+      "pivotPx": [
+        16,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3171
+      ],
+      "metres": [
+        1,
+        1.2813
+      ],
+      "guid": "61b0f484feb42b5f281e6b6a8c0e0b0e",
+      "fileID": "-8281768255514930767",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 8.176,
+          "y": 13.98,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 23.824,
+          "y": 13.98,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 8.176,
+          "y": 39.0539,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 23.824,
+          "y": 39.0539,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        16,
+        24.5681
+      ],
+      "loadTopPx": [
+        16,
+        9.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_NW",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_NW.png",
+      "state": "half",
+      "dir": 1,
+      "heads": "NW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 47,
+      "pivotPx": [
+        25,
+        31
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3404
+      ],
+      "metres": [
+        1.5625,
+        1.4688
+      ],
+      "guid": "3558c18c9c6cefe0fc151767d6401000",
+      "fileID": "-1807726101471826498",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 5.6762,
+          "y": 24.2082,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 16.741,
+          "y": 17.0958,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 33.259,
+          "y": 41.938,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 44.3238,
+          "y": 34.8257,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        27.5681
+      ],
+      "loadTopPx": [
+        25,
+        12.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_W",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_W.png",
+      "state": "half",
+      "dir": 2,
+      "heads": "W",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 36,
+      "pivotPx": [
+        20,
+        26
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2778
+      ],
+      "metres": [
+        1.25,
+        1.125
+      ],
+      "guid": "c5ecf7e4ff90001c403a502a130838fc",
+      "fileID": "-792662676767779981",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 0.496,
+          "y": 29.5461,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 0.496,
+          "y": 19.4878,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 39.504,
+          "y": 29.5461,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 39.504,
+          "y": 19.4878,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        22.5681
+      ],
+      "loadTopPx": [
+        20,
+        7.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_SW",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_SW.png",
+      "state": "half",
+      "dir": 3,
+      "heads": "SW",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 47,
+      "pivotPx": [
+        25,
+        31
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3404
+      ],
+      "metres": [
+        1.5625,
+        1.4688
+      ],
+      "guid": "faa8c02b8434355ee32fadc803aab13a",
+      "fileID": "4170431684850921452",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 16.741,
+          "y": 41.938,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 5.6762,
+          "y": 34.8257,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 44.3238,
+          "y": 24.2082,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 33.259,
+          "y": 17.0958,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        27.5681
+      ],
+      "loadTopPx": [
+        25,
+        12.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_S",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_S.png",
+      "state": "half",
+      "dir": 4,
+      "heads": "S",
+      "cameraSees": "an end and its two fork pockets",
+      "w": 32,
+      "h": 41,
+      "pivotPx": [
+        16,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3171
+      ],
+      "metres": [
+        1,
+        1.2813
+      ],
+      "guid": "269c8d01697e98b1633ab99ebeb8467e",
+      "fileID": "-6688194678975987450",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 23.824,
+          "y": 39.0539,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 8.176,
+          "y": 39.0539,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 23.824,
+          "y": 13.98,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 8.176,
+          "y": 13.98,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        16,
+        24.5681
+      ],
+      "loadTopPx": [
+        16,
+        9.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_SE",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_SE.png",
+      "state": "half",
+      "dir": 5,
+      "heads": "SE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 47,
+      "pivotPx": [
+        25,
+        31
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3404
+      ],
+      "metres": [
+        1.5625,
+        1.4688
+      ],
+      "guid": "3876800c58b1f94bec37950c915dd17f",
+      "fileID": "6141484793847428901",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 44.3238,
+          "y": 34.8257,
+          "seen": true
+        },
+        "pocketFrontR": {
+          "x": 33.259,
+          "y": 41.938,
+          "seen": true
+        },
+        "pocketBackL": {
+          "x": 16.741,
+          "y": 17.0958,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 5.6762,
+          "y": 24.2082,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        25,
+        27.5681
+      ],
+      "loadTopPx": [
+        25,
+        12.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_E",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_E.png",
+      "state": "half",
+      "dir": 6,
+      "heads": "E",
+      "cameraSees": "a long side, the solid side stringer (the ends are edge-on)",
+      "w": 40,
+      "h": 36,
+      "pivotPx": [
+        20,
+        26
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2778
+      ],
+      "metres": [
+        1.25,
+        1.125
+      ],
+      "guid": "1841027fbbdf412616207e5e44299710",
+      "fileID": "4015977489287128014",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 39.504,
+          "y": 19.4878,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 39.504,
+          "y": 29.5461,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 0.496,
+          "y": 19.4878,
+          "seen": false
+        },
+        "pocketBackR": {
+          "x": 0.496,
+          "y": 29.5461,
+          "seen": false
+        }
+      },
+      "deckTopPx": [
+        20,
+        22.5681
+      ],
+      "loadTopPx": [
+        20,
+        7.8601
+      ]
+    },
+    {
+      "name": "PalletGmaFishTotes_Half_NE",
+      "file": "Wharf/Pallets/PalletGmaFishTotes_Half_NE.png",
+      "state": "half",
+      "dir": 7,
+      "heads": "NE",
+      "cameraSees": "an end (its two fork pockets) and a long side",
+      "w": 50,
+      "h": 47,
+      "pivotPx": [
+        25,
+        31
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3404
+      ],
+      "metres": [
+        1.5625,
+        1.4688
+      ],
+      "guid": "aad39f7862b1f7f2cdc42b84294a29fa",
+      "fileID": "7078877396580646457",
+      "pockets": {
+        "pocketFrontL": {
+          "x": 33.259,
+          "y": 17.0958,
+          "seen": false
+        },
+        "pocketFrontR": {
+          "x": 44.3238,
+          "y": 24.2082,
+          "seen": false
+        },
+        "pocketBackL": {
+          "x": 5.6762,
+          "y": 34.8257,
+          "seen": true
+        },
+        "pocketBackR": {
+          "x": 16.741,
+          "y": 41.938,
+          "seen": true
+        }
+      },
+      "deckTopPx": [
+        25,
+        27.5681
+      ],
+      "loadTopPx": [
+        25,
+        12.8601
+      ]
+    }
+  ]
+}
