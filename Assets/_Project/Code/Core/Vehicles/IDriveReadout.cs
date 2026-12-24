@@ -17,9 +17,10 @@ namespace HiddenHarbours.Core
         public readonly float SpeedMetersPerSecond, Throttle, Steer;
         public readonly bool Brake, HeadlampsLit, Towing;
         public readonly string PaintId;
+        public readonly VehicleDashDef Dash;
 
         public DriveReading(float speed, float throttle, float steer, bool brake,
-                            bool headlampsLit, bool towing, string paintId)
+                            bool headlampsLit, bool towing, string paintId, VehicleDashDef dash = null)
         {
             SpeedMetersPerSecond = speed;
             Throttle = throttle;
@@ -28,6 +29,7 @@ namespace HiddenHarbours.Core
             HeadlampsLit = headlampsLit;
             Towing = towing;
             PaintId = paintId;
+            Dash = dash;
         }
     }
 }

@@ -202,7 +202,7 @@ namespace HiddenHarbours.Vehicles
                 return new DriveReading(_controller.SpeedMetersPerSecond, _controller.Throttle,
                     _controller.Steer, occupied && _controller.Brake,
                     occupied && _lamps != null && _lamps.HeadlampsLit, _controller.IsTowing,
-                    paint != null ? paint.Id : null);
+                    paint != null ? paint.Id : null, _controller.Vehicle != null ? _controller.Vehicle.Dash : null);
             }
         }
 
