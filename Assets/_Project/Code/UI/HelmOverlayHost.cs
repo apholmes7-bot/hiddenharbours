@@ -518,8 +518,9 @@ namespace HiddenHarbours.UI
 
         /// <summary>
         /// The band's pointer routing (H2). A live wheel or lever drag finishes on its own terms, off
-        /// the band or not. Otherwise a press goes, in order: nowhere while the shell blocks the world
-        /// or the press is on a window's chrome; to the raised card's own host when it lands inside
+        /// the band or not, unless something is opened over the helm (<see cref="HelmPointer"/>), which
+        /// ends it. Otherwise a press goes, in order: nowhere while such a thing is open or the press
+        /// is on a window's chrome; to the raised card's own host when it lands inside
         /// that card; to a fitted housing, which raises its card (or lowers it, pressed again); to
         /// lowering the raised card, anywhere else; and only then to the band's controls. This host
         /// reads no keyboard: Esc is the raised card's, and the keys steer through the controller.
@@ -527,6 +528,11 @@ namespace HiddenHarbours.UI
         private void ReadBandPointer(IHelmControl helm, in HelmFit fit, in HelmOverlaySettings cfg)
         {
             var mouse = Mouse.current;
+            if (HelmPointer.StandsDown)
+            {
+                if (_bandCtl.Interacting) _bandCtl.Track(helm, Vector2.zero, held: false, Time.deltaTime);
+                return;
+            }
             if (mouse == null) return;
             Vector2 pos = mouse.position.ReadValue();
 
@@ -537,7 +543,6 @@ namespace HiddenHarbours.UI
             }
 
             if (!mouse.leftButton.wasPressedThisFrame) return;
-            if (ShellFlow.WorldInputBlocked) return;
 
             // A raised card typing a name holds the keyboard (the plotter's editor): it owns the
             // pointer outright, so its click commits the edit rather than this one lowering it.
@@ -573,6 +578,11 @@ namespace HiddenHarbours.UI
                                  in HelmOverlaySettings cfg)
         {
             var mouse = Mouse.current;
+            if (HelmPointer.StandsDown)
+            {
+                if (_dragging) { helm.EndDrag(); _dragging = false; }
+                return;
+            }
             if (mouse == null) return;
             Vector2 pos = mouse.position.ReadValue();
             bool down = mouse.leftButton.wasPressedThisFrame;
@@ -609,7 +619,6 @@ namespace HiddenHarbours.UI
             }
 
             if (!down || !card.Contains(pos)) return;
-            if (ShellFlow.WorldInputBlocked) return;
 
             // A press on ANY window's chrome belongs to that window, never to this card
             // (2026-08-07 ruling).

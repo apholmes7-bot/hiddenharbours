@@ -49,6 +49,9 @@ namespace HiddenHarbours.Player
             Camera cam = CaptureCamera();
             if (cam == null) return null;
             cam.CopyFrom(main);
+            // The copy brings along the view that pixel snapping fixed on the main camera, which would keep it
+            // looking where the main camera looks; without it the copy looks from where it stands.
+            cam.ResetWorldToCameraMatrix();
             cam.enabled = false;
             cam.orthographic = true;
             cam.orthographicSize = frame.height * 0.5f;

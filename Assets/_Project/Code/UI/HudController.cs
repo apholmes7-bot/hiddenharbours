@@ -335,7 +335,7 @@ namespace HiddenHarbours.UI
                                    _watchBtnCorners[2].y - _watchBtnCorners[0].y);
             BoatUiWindows.PublishChrome(BoatUiWindowId.Watch, btnRect);
 
-            if (mouse.leftButton.wasPressedThisFrame && btnRect.Contains(pos))
+            if (mouse.leftButton.wasPressedThisFrame && !HelmPointer.StandsDown && btnRect.Contains(pos))
                 BoatUiWindows.SetHidden(BoatUiWindowId.Watch, true);
         }
 

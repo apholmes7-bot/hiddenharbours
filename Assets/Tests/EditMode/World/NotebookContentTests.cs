@@ -131,7 +131,7 @@ namespace HiddenHarbours.Tests.World.EditMode
 
             var tabs = NotebookContent.Build(null, knowledge, null, Flags(), Cols);
 
-            // TASKS, DONE, then one per DISTINCT knowledge tab id, then MINE.
+            // TASKS, DONE, then one per DISTINCT knowledge tab id, then NOTES.
             Assert.That(tabs.Select(t => t.Key).ToArray(),
                         Is.EqualTo(new[] { "tab.quests", "tab.done", "tab.sea", "tab.gear", "tab.notes" }));
 
