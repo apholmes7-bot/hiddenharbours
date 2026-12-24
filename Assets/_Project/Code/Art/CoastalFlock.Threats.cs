@@ -140,6 +140,8 @@ namespace HiddenHarbours.Art
                 double d = Vector2.Distance(target,w.Now);
                 double speed = ClosingSpeed(w.Before,w.Now,target,w.Quiet,k.slow_ms);
                 double along = BirdFright.WindAlong(drawn.X-w.Now.x,drawn.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
+                // Wind towards the bird widens his circle past the nearest path. A walk on one stays quiet.
+                if (w.Quiet) along = Min(0,along);
                 double relative = d/BirdFright.FleeRadius(k,speed,along);
                 if (relative >= nearest) continue;
                 nearest = relative;
