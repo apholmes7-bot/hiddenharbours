@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65dec0abeea74b3e91bb9321aa0144af, type: 3}
+  m_Name: LandAnimals
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandAnimalLibrary
+  SceneName: StPeters
+  ThinkSeconds: 0.1
+  Places:
+  - {fileID: 11400000, guid: 7531280843ea480eaf6ff3ac3285e814, type: 2}
+  - {fileID: 11400000, guid: 9b2afbb80ce64cc19acf1bf6ac2dac00, type: 2}
+  - {fileID: 11400000, guid: 1ccbc90e6a8142fdbb730ddc9967fac0, type: 2}
+  - {fileID: 11400000, guid: a2f60cc27cd849ffbd755032a28685f5, type: 2}

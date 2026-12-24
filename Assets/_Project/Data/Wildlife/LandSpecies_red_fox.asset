@@ -1,0 +1,319 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82b4d360771486fa6d5634c5d208479, type: 3}
+  m_Name: LandSpecies_red_fox
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandSpeciesDef
+  Id: wildlife.red_fox
+  DisplayName: Red fox
+  Habits:
+    beatSeconds: 50
+    idle: stand
+    winterCoat: 0
+    travel:
+      farMetres: 9
+      far: trot
+      near: walk
+    outings:
+    - start: 4.5
+      end: 9
+    - start: 17
+      end: 1
+    momentHours:
+    - start: 5
+      end: 8
+    - start: 18
+      end: 22
+    bask:
+      hours:
+        start: 10
+        end: 15
+      beats: 6
+      share: 0.35
+    staysHome:
+      wind: 15
+      sea01: 0.85
+      rain: 0.85
+      snow: 0.85
+      visibility: 0.05
+    react:
+      look: 10
+      leave: 5
+      upwind: 1.5
+      downwind: 0.7
+      fullScentWind: 4
+      stillSpeed: 0.15
+      startleSpeed: 1.4
+      sprintSpeed: 3.4
+      alertSeconds: 3
+      settleSeconds: 6
+      walkSeconds: 16
+      fleeSeconds: 6
+      hideSeconds: 25
+      returnSeconds: 12
+    books:
+    - kind: moment
+      filler: stand
+      phrases:
+      - items:
+        - state: stand
+          min: 0.8
+          max: 1.6
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: listen
+          min: 4.2
+          max: 6
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: pounce
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: stand
+          min: 1
+          max: 2
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: listen
+          min: 4.2
+          max: 6
+          turn: 4
+          free: 0
+          reverse: 0
+        - state: pounce
+          min: 0
+          max: 0
+          turn: 4
+          free: 0
+          reverse: 0
+        - state: stand
+          min: 0.8
+          max: 1.4
+          turn: 4
+          free: 0
+          reverse: 0
+    - kind: roam
+      filler: stand
+      phrases:
+      - items:
+        - state: stand
+          min: 1
+          max: 3
+          turn: 0
+          free: 1
+          reverse: 0
+        - state: feed
+          min: 4
+          max: 8
+          turn: 0
+          free: 1
+          reverse: 0
+      - items:
+        - state: sitdown
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: sit
+          min: 6
+          max: 14
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: sitdown
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 1
+      - items:
+        - state: alert
+          min: 1.5
+          max: 3
+          turn: 0
+          free: 1
+          reverse: 0
+        - state: stand
+          min: 1
+          max: 2
+          turn: 0
+          free: 1
+          reverse: 0
+    - kind: bask
+      filler: sleep
+      phrases:
+      - items:
+        - state: sitdown
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: sit
+          min: 2
+          max: 5
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: liedown
+          min: 0
+          max: 0
+          turn: 0
+          free: 0
+          reverse: 0
+        - state: sleep
+          min: 24
+          max: 28
+          turn: 0
+          free: 0
+          reverse: 0
+    columns: 54
+    motions:
+    - state: stand
+      firstColumn: 0
+      frames: 2
+      ms: 640
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: walk
+      firstColumn: 2
+      frames: 8
+      ms: 90
+      v: 0.7
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: trot
+      firstColumn: 10
+      frames: 8
+      ms: 60
+      v: 1.9
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: run
+      firstColumn: 18
+      frames: 6
+      ms: 50
+      v: 6.5
+      loop: 1
+      camera: Sliding
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: alert
+      firstColumn: 24
+      frames: 2
+      ms: 520
+      v: 0
+      loop: 1
+      camera: Alert
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: sitdown
+      firstColumn: 26
+      frames: 2
+      ms: 130
+      v: 0
+      loop: 0
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: sit
+      firstColumn: 28
+      frames: 2
+      ms: 700
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: liedown
+      firstColumn: 30
+      frames: 2
+      ms: 160
+      v: 0
+      loop: 0
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: sleep
+      firstColumn: 32
+      frames: 2
+      ms: 1100
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: feed
+      firstColumn: 34
+      frames: 4
+      ms: 150
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: 
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: listen
+      firstColumn: 38
+      frames: 2
+      ms: 560
+      v: 0
+      loop: 1
+      camera: Resting
+      moment: the pounce
+      travel: 0
+      startFrame: 0
+      endFrame: 0
+    - state: pounce
+      firstColumn: 40
+      frames: 14
+      ms: 95
+      v: 0
+      loop: 0
+      camera: Resting
+      moment: the pounce
+      travel: 1.2
+      startFrame: 2
+      endFrame: 7
+  LeaveAfterPathAlert: 0

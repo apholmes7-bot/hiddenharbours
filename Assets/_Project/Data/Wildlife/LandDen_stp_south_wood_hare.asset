@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2ab51a486d4c0fb8a48a4f389bbb33, type: 3}
+  m_Name: LandDen_stp_south_wood_hare
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandDenDef
+  Id: den.stp_south_wood_hare
+  RegionId: region.st_peters
+  Species: {fileID: 11400000, guid: bc89bd5e78b14dad92c980067721ac71, type: 2}
+  Range:
+    den: form
+    heading: 6
+    coat: 
+    slots:
+    - a
+    - b
+    nodes:
+    - key: form
+      x: 37
+      y: -32
+    - key: g
+      x: 32.5
+      y: -32.5
+    - key: a1
+      x: 28
+      y: -34.5
+    - key: a2
+      x: 30
+      y: -36.5
+    - key: b1
+      x: 27
+      y: -27
+    - key: b2
+      x: 29.5
+      y: -25.5
+    - key: r1
+      x: 24.5
+      y: -31.5
+    - key: r2
+      x: 33
+      y: -28
+    - key: r3
+      x: 30
+      y: -41.5
+    - key: bush
+      x: 35.3
+      y: -43.2
+    - key: bush2
+      x: 44.1
+      y: -26.8
+    - key: pine
+      x: 28.4
+      y: -19.5
+    - key: sp0
+      x: 18
+      y: -26.9
+    - key: spruce
+      x: 20.1
+      y: -24.1
+    legs:
+    - a: form
+      b: g
+    - a: g
+      b: a1
+    - a: g
+      b: a2
+    - a: a1
+      b: a2
+    - a: g
+      b: r2
+    - a: r2
+      b: b1
+    - a: r2
+      b: b2
+    - a: b1
+      b: b2
+    - a: a1
+      b: r1
+    - a: a2
+      b: r3
+    - a: r3
+      b: bush
+    - a: r2
+      b: bush2
+    - a: b2
+      b: pine
+    - a: b1
+      b: sp0
+    - a: sp0
+      b: spruce
+    - a: b1
+      b: a1
+    - a: r1
+      b: sp0
+    - a: r2
+      b: form
+    roam:
+    - node: r1
+      seasons: 15
+    - node: r2
+      seasons: 15
+    - node: r3
+      seasons: 9
+    - node: b1
+      seasons: 15
+    lookouts:
+    - nodes:
+      - a1
+      - a2
+    - nodes:
+      - b1
+      - b2
+    bask: []
+    cover:
+    - form
+    - bush
+    - bush2
+    - pine
+    - spruce
+  Mouths: []
