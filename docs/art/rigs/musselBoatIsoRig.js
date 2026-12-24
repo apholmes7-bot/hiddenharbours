@@ -1030,15 +1030,18 @@
       note: 'the working deck, transom to the house, and the two side decks beside the house as far as the steps: one floor, flat. The engine hatch is flush and walked over. ' +
         'Holes: the declumper with its conveyor and bag, the boom’s pedestal, the totes, buoys and coil to port, a bulk bag in each quarter (each grown by the walker’s radius).' };
     // ---- the steps and the foredeck
-    const stepArea = (side) => { const h = Math.floor((Math.min(skinZ(1, uOf(STEP.y0), DECK, TH)[0], skinZ(1, uOf(STEP.y1), DECK, TH)[0]) - R) * 1000) / 1000;
-      const p = side > 0 ? rect(xin, STEP.y0, h, STEP.y1) : rect(-h, STEP.y0, -xin, STEP.y1);
+    const stepHalf = Math.floor((Math.min(skinZ(1, uOf(STEP.y0), DECK, TH)[0], skinZ(1, uOf(STEP.y1), DECK, TH)[0]) - R) * 1000) / 1000;
+    const stepArea = (side) => {
+      const p = side > 0 ? rect(xin, STEP.y0, stepHalf, STEP.y1) : rect(-stepHalf, STEP.y0, -xin, STEP.y1);
       return { id: side > 0 ? 'step_star' : 'step_port', cut: 'deck', z: STEPZ, poly: p, holes: [],
         note: 'the step between the house and the bulwark: ' + q3(STEPZ - DECK) + ' m up from the side deck, ' + q3(FDZ - STEPZ) + ' m under the foredeck' }; };
     const fdRows = []; const yF0 = HY1, yF1 = q3(HY1 + R);
     const hf = (y) => Math.floor((halfFit(FD_EDGE, y) - 0.002) * 1000) / 1000;
     let yEnd = yF1; while (yEnd < HALF && hf(q3(yEnd + 0.05)) >= 0.05) yEnd = q3(yEnd + 0.05);
     for (let y = yF1; y < yEnd - 1e-6; y += 0.25) fdRows.push(q3(y)); fdRows.push(yEnd);
-    const fStar = [[hf(yF0), yF0]].concat(fdRows.map((y) => [hf(y), y]));
+    // The step supports the back half of the foot disc at the break. Testing the
+    // foredeck alone here returns zero and folds both entry edges across the house.
+    const fStar = [[stepHalf, yF0]].concat(fdRows.map((y) => [hf(y), y]));
     const fdPoly = [[xin, yF0]].concat(fStar, fStar.slice().reverse().map((p) => [-p[0], p[1]]), [[-xin, yF0], [-xin, yF1], [xin, yF1]]);
     const foredeck = { id: 'foredeck', cut: 'deck', z: FDZ, poly: fdPoly,
       holes: [grow(-0.20, POST.y - 0.07, 0.20, POST.y + 0.07), grow(0.22, 4.06, 0.62, 4.78)],
@@ -1070,7 +1073,7 @@
       { id: 'port_stowage', of: 'area', z: DECK, reason: 'along the port bulwark (y ' + q3(TOTES[2].y - TOTE.hy) + ' .. ' + q3(COIL.y + COIL.ro) + '): the tote stacks, the lease buoys and the coil of rope.' },
       { id: 'quarters', of: 'area', z: DECK, reason: 'the two quarters abaft y ' + q3(BAGS[1].y + BAG) + ': a full one-tonne bulk bag stands in each.' },
       { id: 'cuddy', of: 'room', reason: 'under the foredeck: ' + q3(FDZ - DECK) + ' m between the hull’s floor and the foredeck, a rope and gear locker reached through the foredeck hatch. Too low for a room, so none is drawn.' },
-      { id: 'helm_chair', of: 'seat', at: xyz([HELM_SEAT.x, HELM_SEAT.y, HELM_SEAT.z]), reason: 'the helm chair (anchors.helm): the seated helmsman’s place, ' + q3(HELM_SEAT.z - DECK) + ' m over the sole.' },
+      { id: 'helm_chair', of: 'seat', at: xyz([HELM_SEAT.x, HELM_SEAT.y, HELM_SEAT.z]), reason: 'the helm chair (interact.helm.seat): the seated helmsman’s place, ' + q3(HELM_SEAT.z - DECK) + ' m over the sole.' },
       { id: 'bench', of: 'seat', at: xyz(benchSeat), reason: 'the bench along the port side of the wheelhouse, ' + q3(BENCH.y1 - BENCH.y0) + ' x ' + q3(BENCH.x1 - BENCH.x0) + ' m, its cushion ' + q3(BENCH.z + BENCH.cush - DECK) +
         ' m over the sole: the crew’s seat on passage. Sitting waits on sit.', waitsOn: ['sit'] },
     ];
@@ -1106,7 +1109,8 @@
       tags: { lv: Object.assign({}, LV), ro: Object.assign({}, RO), ghostRoles: GHOST_ROLES.slice() },
       walk: { radius: R, stepTol: WALK.stepTol, rule: RULE, spawn, areas },
       house: { door, levels: g.levels.filter((l) => l.kind === 'hard').map((l) => l.id), decks },
-      anchors: { helm: xyz([HELM_SEAT.x, HELM_SEAT.y, HELM_SEAT.z]), wheel: xyz([WHEEL_HUB.x, WHEEL_HUB.y, WHEEL_HUB.z]), pilot: xyz(PILOT),
+      // The player stands beside the chair at the wheel. The seat itself is a solid obstruction.
+      anchors: { helm: interact.find(i => i.id === 'helm').reach, helmSeat: xyz([HELM_SEAT.x, HELM_SEAT.y, HELM_SEAT.z]), wheel: xyz([WHEEL_HUB.x, WHEEL_HUB.y, WHEEL_HUB.z]), pilot: xyz(PILOT),
         seats: [Object.assign({ id: 'bench' }, xyz(benchSeat))],
         nav: { port: xyz([NAV.port.x, NAV.port.y, NAV.port.z]), star: xyz([NAV.star.x, NAV.star.y, NAV.star.z]), stern: xyz([NAV.stern.x, NAV.stern.y, NAV.stern.z]), mast: xyz([NAV.mast.x, NAV.mast.y, NAV.mast.z]) },
         floods: [-1, 1].map((sx) => Object.assign({ id: sx < 0 ? 'port' : 'star' }, xyz([sx * 0.70, ROOF.y0 + 0.08, ROOF_Z + 0.20]))),

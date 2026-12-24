@@ -37,6 +37,9 @@ MonoBehaviour:
     BackMetres: 0.04
     BackHalfSizeMetres: {x: 0.065, y: 0.042}
   MountChoices:
+  - HullId: hullmesh.mussel_boat_iso
+    Mount: 3
+    Reason: Both light housings are drawn on the wheelhouse sides.
   - HullId: hullmesh.cape_islander_iso
     Mount: 0
     Reason: Her nav points sit at the bow sheer, well forward of her house, so they
@@ -546,6 +549,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 2.700876, y: 8, z: 3.967196}
     NormalMetres: {x: 0.93877196, y: 0.22586423, z: -0.26017794}
     LensMetres: {x: 2.738427, y: 8.009034, z: 3.9567888}
+  - HullId: hullmesh.mussel_boat_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -1.16, y: 2.2, z: 2.72}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -1.16, y: 2.2, z: 2.72}
+  - HullId: hullmesh.mussel_boat_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 1.16, y: 2.2, z: 2.72}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 1.16, y: 2.2, z: 2.72}
   - HullId: hullmesh.oyster_skiff_iso
     Row: 0
     Mount: 0
@@ -751,6 +766,11 @@ MonoBehaviour:
     NormalMetres: {x: 0, y: 0, z: 0}
     LensMetres: {x: 0.3441818, y: 0.925, z: 1.12}
   WorkLightChoices:
+  - HullId: hullmesh.mussel_boat_iso
+    Kind: 3
+    Reason: Two flood heads stand on the aft roof edge over the grader.
+    ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.dory_iso
     Kind: 1
     Reason: 'A dory carries no wiring: a lantern on a short post on her forward thwart.'
@@ -980,6 +1000,14 @@ MonoBehaviour:
     Kind: 2
     MountMetres: {x: 1.2399993, y: 0.08000006, z: 0.50600004}
     LensMetres: {x: 1.2399993, y: 0.08000006, z: 2.806}
+  - HullId: hullmesh.mussel_boat_iso
+    Kind: 3
+    MountMetres: {x: -0.7, y: 0.77, z: 3.18}
+    LensMetres: {x: -0.7, y: 0.77, z: 3.18}
+  - HullId: hullmesh.mussel_boat_iso
+    Kind: 3
+    MountMetres: {x: 0.7, y: 0.77, z: 3.18}
+    LensMetres: {x: 0.7, y: 0.77, z: 3.18}
   - HullId: hullmesh.purse_seiner_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.56500286, z: 4.9}

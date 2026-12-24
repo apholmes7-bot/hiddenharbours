@@ -14,7 +14,7 @@ namespace HiddenHarbours.Tests.RigBaking
     public class SeatedHelmContractTests
     {
         [Serializable] class WalkPins { public AnchorPins anchors; }
-        [Serializable] class AnchorPins { public Vector3 helm, pilot, wheel; public SidePin[] feet, grips; }
+        [Serializable] class AnchorPins { public Vector3 helm, helmSeat, pilot, wheel; public SidePin[] feet, grips; }
         [Serializable] class SidePin { public string id; public float x, y, z; public Vector3 V => new Vector3(x, y, z); }
         static Vector3 Side(SidePin[] pins, string id) => pins.Single(p => p.id == id).V;
         [TestCase(false)]
@@ -112,7 +112,7 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void OnlyTheContractsHullVisualsOptIn_AndStandingAnchorIsUnchanged()
+        public void FourCalibrationsFitFiveHelms_StandingAnchorsStayIndependent()
         {
             int enrolled = 0;
             foreach (string file in Directory.GetFiles("Assets/_Project/Data/Boats/Visuals", "*.asset"))
@@ -120,8 +120,20 @@ namespace HiddenHarbours.Tests.RigBaking
                 var v = AssetDatabase.LoadAssetAtPath<BoatVisualDef>(file.Replace('\\', '/'));
                 if (v != null && !string.IsNullOrEmpty(v.SeatedHelmState)) enrolled++;
             }
-            Assert.AreEqual(CharacterSkinAssetBaker.ReadSeatedHelmContract().rows.Length, enrolled);
-            Assert.AreEqual(4, enrolled);
+            // One additional wheelhouse uses the same chair and wheel offsets. Prove
+            // those contacts against the source pins before counting it as covered.
+            var rows = CharacterSkinAssetBaker.ReadSeatedHelmContract().rows;
+            var row = rows.Single(r => r.state == "drive_helm_express_cruiser");
+            var boat = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset");
+            var pins = JsonUtility.FromJson<WalkPins>(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot,
+                "docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json"))).anchors;
+            Assert.AreEqual(row.state, boat.SeatedHelmState);
+            Assert.AreEqual(pins.pilot, boat.SeatedHelmFloorOrigin);
+            Assert.Less(Vector3.Distance(pins.helmSeat - pins.pilot, row.seat - row.floorOrigin), .00001f);
+            Assert.Less(Vector3.Distance(pins.wheel - pins.pilot, row.wheel - row.floorOrigin), .00001f);
+            Assert.AreEqual(pins.helm, boat.Interior.Anchors.Single(a => a.Id == "helm").ReachPoint);
+            Assert.IsTrue(boat.HelmUsesRoomDepth);
+            Assert.AreEqual(rows.Length + 1, enrolled);
             var ski = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/JetSkiIso.asset");
             Assert.AreEqual("astride_helm_jet_ski", ski.SeatedHelmState);
             var gf = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/GoFastIso.asset");
