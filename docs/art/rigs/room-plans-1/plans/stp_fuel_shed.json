@@ -1,0 +1,46 @@
+{
+ "form":1,
+ "id":"stp.fuel_shed",
+ "place":"st_peters",
+ "building":"fuel_shed",
+ "name":"the fuel shed",
+ "use":"work",
+ "record":null,
+ "from":{"kit":"st-peters-rooms-1","plan":"plan/fuel_shed.plan.json","dialect":"house"},
+ "people":"the wharf",
+ "special":[],
+ "notes":[],
+ "assumed":"the wall height",
+ "outside":null,
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[3.2,2.2],
+ "ground":[0,0],
+ "floor":0,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[{"file":"docs/art/rigs/st-peters-rooms-1/sheets/Room_fuel_shed.png","size":[108,108],"pivot":[54,82],"pivotZ":0,"strips":null}],
+   "strips":[],
+   "outline":[[[-1.6,-1.1],[1.6,-1.1],[1.6,1.1],[-1.6,1.1]]],
+   "rooms":[{"id":"inside","name":"inside","kind":null,"floor":"slab","wall":"redBoard","areas":[[-1.4,-0.9,1.4,0.9]]}],
+   "partitions":[],
+   "doorways":[],
+   "doors":[{"wall":"south","at":[0.85,1.1],"line":[[0.35,1.1],[1.35,1.1]],"clear":1,"drawn":1,"shut":false,"main":true,"room":"inside"}],
+   "windows":[],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"oilDrum.0","kit":"home-furniture-1","key":"oilDrum","way":"red","picture":"Home_oilDrum_red","frame":6,"at":[-0.95,-0.42],"z":0,"faces":"west","high":0.92,"rect":[-1.27,-0.87,-0.63,0.03],"blocks":true,"mount":"ground","layer":"stand","near":0.03},
+    {"id":"oilDrum.1","kit":"home-furniture-1","key":"oilDrum","way":"blue","picture":"Home_oilDrum_blue","frame":6,"at":[-0.25,-0.42],"z":0,"faces":"west","high":0.92,"rect":[-0.57,-0.87,0.07,0.03],"blocks":true,"mount":"ground","layer":"stand","near":0.03},
+    {"id":"wallShelf.2","kit":"home-furniture-1","key":"wallShelf","way":"tins","picture":"Home_wallShelf_tins","frame":4,"at":[0.85,-0.9],"z":0,"faces":"south","high":1.75,"rect":[0.45,-0.9,1.25,-0.78],"blocks":false,"mount":"wall","layer":"wall","near":0}
+   ],
+   "places":[],
+   "lamps":[],
+   "lit":{"evening":[],"night":[]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}
