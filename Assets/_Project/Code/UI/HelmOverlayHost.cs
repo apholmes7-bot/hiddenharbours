@@ -246,8 +246,11 @@ namespace HiddenHarbours.UI
         }
 
         // A disabled host draws nothing, so it covers nothing.
+        private void OnEnable() => EventBus.Subscribe<ControlModeChanged>(OnControlMode);
+
         private void OnDisable()
         {
+            EventBus.Unsubscribe<ControlModeChanged>(OnControlMode);
             if (_instance == this) _bandUp = false;
             PublishFootprint(HelmFootprintArea.None);
         }
@@ -260,6 +263,12 @@ namespace HiddenHarbours.UI
             _dashHull = hullId;
             _dash = HelmDashLibrary.Load(hullId);
             _tillerCard.Bind(_dash);
+        }
+
+        // Stepping back onto her deck keeps her dash; going ashore, or behind a road wheel, lets it go.
+        private void OnControlMode(ControlModeChanged e)
+        {
+            if (e.Mode == ControlMode.OnFoot || e.Mode == ControlMode.Driving) LeaveDash();
         }
 
         // She is left: free her dash, and the pixel copies the strip's pieces were read into. The strip
@@ -298,10 +307,6 @@ namespace HiddenHarbours.UI
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 if (_bandGo.activeSelf) _bandGo.SetActive(false);
                 _tillerCard.Hide();
-                // Stepping back onto her deck keeps her dash; leaving her lets it go.
-                if (_dashHull != null && style == HelmControlStyle.None
-                    && !string.Equals(GameServices.Helm.PlayersBoatId, _dashHull, System.StringComparison.Ordinal))
-                    LeaveDash();
                 return;
             }
 
@@ -338,12 +343,11 @@ namespace HiddenHarbours.UI
                 int sw = HudScreen.Width, sh = HudScreen.Height;
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
                 HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
-                IHelmInstruments instruments = GameServices.HelmInstruments;
-                glance = WithFuel(in glance, instruments);
+                glance = WithFuel(in glance, seat);
                 // One kinematics sample feeds the compass and the speed log.
                 float heading = SampleHeadingDegrees(out BoatKinematics motion);
                 // The wind and the speed are read only for a band that carries a piece to show them.
-                if (_bandCtl.ReadsWind) glance = WithWind(in glance, instruments);
+                if (_bandCtl.ReadsWind) glance = WithWind(in glance, seat);
                 if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
                 ApplyBand(sw, sh);

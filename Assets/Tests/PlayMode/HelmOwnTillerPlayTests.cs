@@ -112,20 +112,28 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNull(_host.TillerCard.GearLit, "nor a gear lamp");
         }
 
+        // Asked of what is loaded: an unloaded texture still reads as there, since its file is on disk.
+        private static int LoadedTextures(string name)
+        {
+            int n = 0;
+            foreach (Texture2D t in Resources.FindObjectsOfTypeAll<Texture2D>()) if (t.name == name) n++;
+            return n;
+        }
+
         [UnityTest]
         public IEnumerator BoardingASecondBoat_FreesTheFirstOnesDash_AndLeavingHerFreesHers()
         {
             yield return Aboard("DoryOutboard");
             HelmDashDef first = _host.Dash;
-            Texture2D firstArm = first.Tiller.Parts[0].Sheet;
-            Assert.IsTrue(firstArm != null, "premise: her tiller is loaded");
+            string firstArm = first.Tiller.Parts[0].Sheet.name;
+            Assert.AreEqual(1, LoadedTextures(firstArm), "premise: her tiller is loaded");
 
             _boat.SetHull(Hull("Punt"));
             yield return null;
             yield return null;
             Assert.AreEqual("helm_dash.punt", _host.Dash.Id);
             Assert.IsTrue(first == null, "the first boat's dash is gone from memory");
-            Assert.IsTrue(firstArm == null, "and her tiller's pictures");
+            Assert.AreEqual(0, LoadedTextures(firstArm), "and her tiller's pictures");
             Assert.AreEqual(1, Resources.FindObjectsOfTypeAll<HelmDashDef>().Length, "one dash is held");
 
             // And the same tiller art comes back whole for the next boat that has it.
@@ -142,6 +150,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsFalse(_host.TillerCard.Up, "but nothing is drawn");
 
             GameServices.Helm.SetPlayersBoat(null);          // ashore
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
             yield return null;
             Assert.IsNull(_host.Dash, "she is left: her dash is let go");
             Assert.AreEqual(0, Resources.FindObjectsOfTypeAll<HelmDashDef>().Length, "none is held ashore");
