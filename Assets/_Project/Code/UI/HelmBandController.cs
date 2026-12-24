@@ -147,7 +147,7 @@ namespace HiddenHarbours.UI
         // ---- shown keys ----------------------------------------------------------------------------
         private ConsoleRigKind _shownRig = ConsoleRigKind.None;
         private bool _shownRunning;
-        private int _shownTachKey = int.MinValue;          // the drive step the tach shows
+        private int _shownTachKey = int.MinValue;          // the step of the throttle the tach shows
         private int _shownFuelKey = int.MinValue;          // the tank step the fuel needle shows
         private int _shownBrowKey = int.MinValue;          // the fit the chrome was rastered for
         private bool _shownNight;                          // the chrome's panel lights
@@ -323,6 +323,10 @@ namespace HiddenHarbours.UI
             _screenH = screenH;
             _k = HelmBandLayout.K(screenH);
             for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_band, i, screenW, screenH);
+            // Her own strip moves over where the screen would cut her lever off; the caps stay at its edges.
+            int slide = _band.Layout != null && _band.Layout.ClearEmptyMounts ? HelmBandLayout.SlideX(_band, screenW, screenH) : 0;
+            if (slide == 0) return;
+            for (int i = 0; i < _count; i++) if (_band[i].Kind != HelmBandPieceKind.Cap) _rects[i].x += slide;
         }
 
         /// <summary>Is this screen point on the band (its full width, 144·k up from the bottom)?</summary>
@@ -625,6 +629,29 @@ namespace HiddenHarbours.UI
             _wheelGrabbed = false;
         }
 
+        /// <summary>
+        /// Make one of the pictures <paramref name="layout"/>'s pieces will be shown on, so that the frame the wheel
+        /// is taken in makes none. Call it each frame she is only aboard; false when there is nothing left to make.
+        /// </summary>
+        public bool MakeRoom(HelmBandLayoutDef layout)
+        {
+            if (layout == null) return false;
+            HelmBandSlot[] left = layout.LeftOfWheel, right = layout.RightOfWheel;
+            int count = Mathf.Min(Max, left.Length + 1 + right.Length);
+            for (int i = 0; i < count; i++)
+            {
+                int w = i < left.Length ? left[i].Width : i == left.Length ? HelmBandGeometry.WheelW : right[i - left.Length - 1].Width;
+                Texture2D t = _textures[i];
+                if (t != null && t.width == w && t.height == HelmBandGeometry.H) continue;
+                if (t != null) DestroyTexture(t);
+                _textures[i] = null;
+                new DrawSurface(w, HelmBandGeometry.H).ToTexture(ref _textures[i]);
+                Invalidate();                     // whatever was drawn last is drawn whole again
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>Destroy the piece textures (the host's teardown, or a test's).</summary>
         public void ReleaseTextures()
         {
@@ -675,8 +702,10 @@ namespace HiddenHarbours.UI
             // The needle is the hull's own tank, on its repaint step (unread = the gauge's full face).
             float fuel01 = HelmDashGeometry.FuelNeedle01(glance.HasFuel, glance.Fuel01);
             int fuelKey = HelmDashGeometry.FuelKey(fuel01);
-            float rpm01 = running ? Mathf.Clamp01(0.11f + 0.89f * Mathf.Abs(drive)) : 0f;
-            int driveKey = LeverRigGeometry.QuantizeKey(drive);
+            // A dry engine only ticks over, whatever the lever orders.
+            float revs = glance.HasFuel && glance.Fuel01 <= 0f ? drive * GameServices.HelmOverlay.DryTankRevShare : drive;
+            float rpm01 = running ? Mathf.Clamp01(0.11f + 0.89f * Mathf.Abs(revs)) : 0f;
+            int driveKey = LeverRigGeometry.QuantizeKey(drive), revsKey = LeverRigGeometry.QuantizeKey(revs);
             int leverKey = LeverShown != null ? LeverStep(drive, _leverY.Length) : driveKey;
             int wheelKey = WheelRigGeometry.QuantizeKey(_spin.Deg);
             int headingKey = DrawSurface.JsRound(CompassRigRender.Norm(headingDeg));
@@ -697,7 +726,7 @@ namespace HiddenHarbours.UI
             // A piece drawn from imported art is not cut from the chrome, so its own state moving costs
             // no raster.
             bool chromeFrame = all || running != _shownRunning || night != _shownNight || browKey != _shownBrowKey;
-            bool tachDirty = _cropTach && (chromeFrame || driveKey != _shownTachKey);
+            bool tachDirty = _cropTach && (chromeFrame || revsKey != _shownTachKey);
             bool switchDirty = _cropSwitches && (chromeFrame || anchorFitted != _shownAnchorFitted || anchorDown != _shownAnchorDown);
             bool fuelDirty = _cropFuel && (chromeFrame || fuelKey != _shownFuelKey);
             if (!_cropTach && !_cropSwitches && !_cropFuel)
@@ -726,7 +755,7 @@ namespace HiddenHarbours.UI
                 _shownRunning = running;
                 _shownNight = night;
                 _shownBrowKey = browKey;
-                _shownTachKey = driveKey;
+                _shownTachKey = revsKey;
                 _shownFuelKey = fuelKey;
                 _shownAnchorFitted = anchorFitted;
                 _shownAnchorDown = anchorDown;
@@ -740,6 +769,8 @@ namespace HiddenHarbours.UI
                 {
                     int key = ArtKey(p.Kind, i, art, in fit, rpm01, fuel01, headingDeg, night, in glance, anchorFitted, anchorDown);
                     if (!all && key == _shownArtKey[i]) continue;
+                    if (p.Kind == HelmBandPieceKind.SounderPlate)
+                        _shownDigits[i] = fit.Sounder != SounderKind.None && glance.HasDepth ? DepthDigits(glance.DepthMetres, glance.Feet) : null;
                     PaintArt(i, p.Kind, art, in fit, key, night);
                     Upload(i);
                     _shownArtKey[i] = key;
@@ -984,7 +1015,7 @@ namespace HiddenHarbours.UI
                     if (_partB[i] >= 0) HelmPieceBlit.Part(s, x, art, _partB[i], frames, row);
                     break;
                 case HelmBandPieceKind.SounderPlate:
-                    HelmDashScreenPaint.Sounder(s, x, art, Screens, (frames & 1) == 1, row);
+                    HelmDashScreenPaint.Sounder(s, x, art, Screens, (frames & 1) == 1, _shownDigits[i], row);
                     break;
                 case HelmBandPieceKind.RadarPlate:
                     HelmDashScreenPaint.Radar(s, x, art, Screens, row);

@@ -250,13 +250,220 @@ namespace HiddenHarbours.Tests.EditMode
             Frame(ctl, helm, seat, in fit, 1.002f, in cfg, in quiet);
             Assert.IsTrue(before.SequenceEqual(ctl.SurfaceOf(s).Pixels), "and goes out again");
             Assert.IsNull(ctl.PlateLabelShown(s), "no word");
-            Assert.IsNull(ctl.PlateDigitsShown(s), "no digits");
+            Assert.IsNull(ctl.PlateDigitsShown(s), "and no depth where none is read");
+        }
+
+        /// <summary>Deeper than any range it has, the bottom stays on the glass and the depth can be read.</summary>
+        [Test]
+        public void ABoughtSounder_ShowsTheBottomAndTheDepth_InEveryWaterOfTheGame(
+            [Values(BoatEquipment.DepthSounderId, BoatEquipment.FishFinderId)] string ware)
+        {
+            HelmBandController ctl = Band("boat.console_skiff", out HelmFit fit, ware);
+            var seat = new Seat { Fit = fit, HullId = "boat.console_skiff" };
+            HelmOverlaySettings cfg = HelmOverlaySettings.Default;
+            int s = ctl.Band.IndexOf(HelmBandPieceKind.SounderPlate), w = ctl.Piece(s).W;
+            RectInt glass = ctl.Piece(s).Art.Screen;
+            HelmBandGlance none = HelmBandGlance.None;
+            Color32[] blank = Shot(ctl, new Helm(), seat, in fit, float.NaN, 0f, in cfg, in none, s);
+            Color32 ink = HelmBandPlateRender.Ink(false);
+            var shots = new List<Color32[]>();
+            foreach (float depth in new[] { 5f, 25f, 40f, 70f })
+            {
+                var glance = new HelmBandGlance(true, depth, false, false);
+                Color32[] now = Shot(ctl, new Helm(), seat, in fit, depth, depth, in cfg, in glance, s);
+                shots.Add(now);
+                int trace = 0, digits = 0;
+                for (int y = glass.yMin; y < glass.yMax; y++)
+                    for (int x = glass.xMin; x < glass.xMax; x++)
+                        if (now[y * w + x].Equals(ink)) digits++;
+                        else if (!now[y * w + x].Equals(blank[y * w + x])) trace++;
+                var plain = new DrawSurface(w, HelmBandGeometry.H);
+                RigDrawUtil.TextC(plain, DepthRigGeometry.FmtDepth(depth, false), glass.center.x, glass.y, HelmBandPlateRender.DigitScale, ink);
+                Assert.AreEqual(plain.Pixels.Count(p => p.Equals(ink)), digits, $"{depth} m: every stroke of the depth can be seen");
+                Assert.Greater(trace, 2 * glass.width, $"{depth} m: the bottom is on the glass");
+                Debug.Log($"[sounder] {ware} {depth} m: range {ctl.Screens.SounderRangeMetres}, bottom {trace} px, digits {digits} px");
+                if (ware == BoatEquipment.DepthSounderId && depth <= FishRigGeometry.RangeSteps[FishRigGeometry.RangeSteps.Length - 1])
+                    Assert.Less(depth, ctl.Screens.SounderRangeMetres, $"{depth} m: on a range that holds it");
+            }
+            for (int i = 1; i < shots.Count; i++) Assert.IsFalse(shots[i].SequenceEqual(shots[i - 1]), "each depth looks different");
+        }
+
+        [Test]
+        public void APlainSounder_PicksItsRange_AndDoesNotHunt()
+        {
+            Assert.AreEqual(10f, HelmDashScreens.OwnRange(5f, 1f));
+            Assert.AreEqual(20f, HelmDashScreens.OwnRange(9.8f, 10f), "out before the bottom leaves the glass");
+            Assert.AreEqual(20f, HelmDashScreens.OwnRange(9.2f, 20f), "and not straight back");
+            Assert.AreEqual(10f, HelmDashScreens.OwnRange(7.5f, 20f));
+            Assert.AreEqual(60f, HelmDashScreens.OwnRange(300f, 10f), "its last step over any depth");
+        }
+
+        // ---- the right frame, by its pixels ---------------------------------------------------------
+
+        // The frame of a part that stands on the piece: of all of them, the one most of whose pixels are there.
+        private static int FrameOn(DrawSurface s, int x0, HelmPieceDef def, int part, int row, int column = -1)
+        {
+            HelmPiecePart p = def.Parts[part];
+            int best = -1;
+            float most = -1f;
+            for (int f = 0; f < p.Frames; f++)
+            {
+                var one = new DrawSurface(s.Width, s.Height);
+                if (column < 0) HelmPieceBlit.Part(one, x0, def, part, f, row);
+                else HelmPieceBlit.PartAt(one, x0 + p.Sockets[column].x, p.AtFor(f).y, def, part, f, row);
+                int drawn = 0, there = 0;
+                for (int i = 0; i < one.Pixels.Length; i++)
+                {
+                    if (one.Pixels[i].a == 0) continue;
+                    drawn++;
+                    if (one.Pixels[i].Equals(s.Pixels[i])) there++;
+                }
+                float share = drawn > 0 ? (float)there / drawn : 0f;
+                if (share <= most) continue;
+                most = share;
+                best = f;
+            }
+            return best;
+        }
+
+        [Test]
+        public void LampsNeedlesAndArms_StandWhereTheHelmSays_ByDayAndByNight()
+        {
+            var levers = new HashSet<string>();
+            int twins = 0;
+            foreach (BoatHullDef hull in Hulls())
+            {
+                HelmBandController ctl = Band(hull, out HelmFit fit, new string[0], new Vector2Int(1920, 1080));
+                HelmPieceDef lever = ctl.LeverShown;
+                if (!levers.Add(lever.Id + ctl.Piece(ctl.Band.IndexOf(HelmBandPieceKind.Tach)).Art.Id)) continue;
+                int di = ctl.Band.IndexOf(HelmBandPieceKind.Drive), ti = ctl.Band.IndexOf(HelmBandPieceKind.Tach), fi = ctl.Band.IndexOf(HelmBandPieceKind.Fuel);
+                HelmPieceDef tach = ctl.Piece(ti).Art, fuel = ctl.Piece(fi).Art, column = ctl.ArtShown(di) ? ctl.Piece(di).Art : null;
+                int lx = (ctl.Piece(di).W - lever.Size.x - (column != null ? HelmBandGeometry.GearW : 0)) / 2;
+                int lampPart = lever.PartIndex(HelmBandController.GearPart) >= 0 ? lever.PartIndex(HelmBandController.GearPart)
+                                                                                  : lever.PartIndex(HelmBandController.GearLampPart);
+                foreach ((float drive, float tank) in new[] { (1f, 1f), (0.4f, 0.5f), (0f, 0.25f), (-0.5f, 0.75f), (-1f, 0.05f), (1f, 0f) })
+                {
+                    string at = $"{hull.Id} at {drive}, tank {tank}";
+                    var helm = new Helm { Drive = drive };
+                    HelmBandGlance glance = HelmBandGlance.None.WithFuel(true, tank);
+                    ctl.UpdateAndPaint(helm, in fit, 0f, 0.016f, in glance);
+                    int lamp = drive > 0f ? 0 : drive < 0f ? 2 : 1;
+                    int columns = lampPart >= 0 && lever.Parts[lampPart].Sockets != null ? lever.Parts[lampPart].Sockets.Length : 0;
+                    for (int c = 0; c < columns; c++)
+                        Assert.AreEqual(lamp, FrameOn(ctl.SurfaceOf(di), lx, lever, lampPart, 0, c), $"{at}: the gear lamp of engine {c + 1}");
+                    if (columns == 0)
+                        Assert.AreEqual(lamp, lampPart >= 0 ? FrameOn(ctl.SurfaceOf(di), lx, lever, lampPart, 0)
+                                                        : FrameOn(ctl.SurfaceOf(di), lx + lever.Size.x + (HelmBandGeometry.GearW - column.Size.x) / 2, column,
+                                                                  column.PartIndex(HelmBandController.LitPart), 0), at + ": the gear lamp");
+                    int arms = 0;
+                    for (int p = 0; p < lever.Parts.Length; p++)
+                    {
+                        if (!HelmBandController.IsLever(lever.Parts[p].Name)) continue;
+                        arms++;
+                        Assert.AreEqual(HelmBandController.LeverStep(drive, lever.Parts[p].Frames), FrameOn(ctl.SurfaceOf(di), lx, lever, p, 0), $"{at}: {lever.Parts[p].Name}");
+                    }
+                    int needles = 0;
+                    float order = tank > 0f ? drive : drive * GameServices.HelmOverlay.DryTankRevShare;
+                    for (int p = 0; p < tach.Parts.Length; p++)
+                    {
+                        if (!tach.Parts[p].Name.StartsWith(HelmBandController.NeedlePart, System.StringComparison.Ordinal)) continue;
+                        needles++;
+                        Assert.AreEqual(HelmPieceBlit.NeedleFrame(0.11f + 0.89f * Mathf.Abs(order), tach.Parts[p].Frames),
+                                        FrameOn(ctl.SurfaceOf(ti), (ctl.Piece(ti).W - tach.Size.x) / 2, tach, p, 0), $"{at}: the rev counter's {tach.Parts[p].Name}");
+                    }
+                    int needle = fuel.PartIndex(HelmBandController.NeedlePart);
+                    Assert.AreEqual(HelmPieceBlit.NeedleFrame(tank, fuel.Parts[needle].Frames),
+                                    FrameOn(ctl.SurfaceOf(fi), (ctl.Piece(fi).W - fuel.Size.x) / 2, fuel, needle, 0), at + ": the fuel needle");
+                    Assert.AreEqual(arms, needles, hull.Id + ": as many levers as rev needles");
+                    if (arms == 2) twins++;
+                }
+            }
+            Assert.AreEqual(12, twins, "both twin-engined boats, at six orders each");
+        }
+
+        [Test]
+        public void AnInstrumentBought_FillsItsPlace_AndAnEmptyPlaceIsLeftClear()
+        {
+            Sea();
+            foreach (BoatHullDef hull in Hulls())
+            {
+                HelmBandController full = Band(hull, out HelmFit fit, Everything, new Vector2Int(1920, 1080));
+                HelmBandController bare = Band(hull, out HelmFit none, new string[0], new Vector2Int(1920, 1080));
+                HelmBandGlance glance = HelmBandGlance.None;
+                full.UpdateAndPaint(new Helm(), in fit, 0f, 0.016f, in glance);
+                bare.UpdateAndPaint(new Helm(), in none, 0f, 0.016f, in glance);
+                for (int i = 0; i < full.PieceCount; i++)
+                {
+                    HelmBandPieceKind kind = full.Piece(i).Kind;
+                    if (!full.Piece(i).IsPlate && kind != HelmBandPieceKind.Compass) continue;
+                    HelmPieceDef art = full.Piece(i).Art;
+                    int solid = full.SurfaceOf(i).Pixels.Count(p => p.a != 0), left = bare.SurfaceOf(i).Pixels.Count(p => p.a != 0);
+                    if (HelmBandController.IsEmptyMount(kind, in fit)) Assert.AreEqual(0, solid, $"{hull.Id}: {kind} cannot be bought for her");
+                    else Assert.Greater(solid, art.Size.x * art.Size.y / 3, $"{hull.Id}: {kind} stands there once bought");
+                    if (HelmBandController.IsEmptyMount(kind, in none)) Assert.AreEqual(0, left, $"{hull.Id}: {kind} not bought, her plate shows");
+                }
+                ReleaseAll();
+            }
+            Assert.AreEqual(0, HelmPieceBlit.Copies, "every sheet is read where it lies, none is held twice");
+        }
+
+        [Test]
+        public void WheelLeverAndAnchor_TakeAPress_OnEveryScreen()
+        {
+            int off = 0;
+            foreach (Vector2Int screen in new[] { new Vector2Int(1280, 720), new Vector2Int(3440, 1440), new Vector2Int(844, 390) })
+                foreach (BoatHullDef hull in Hulls())
+                {
+                    string at = $"{hull.Id} at {screen.x} x {screen.y}";
+                    HelmBandController ctl = Band(hull, out HelmFit fit, Everything, screen);
+                    var helm = new Helm { Drive = 0.4f };
+                    HelmBandGlance glance = HelmBandGlance.None;
+                    HelmOverlaySettings cfg = HelmOverlaySettings.Default;
+                    ctl.UpdateAndPaint(helm, in fit, 0f, 0.016f, in glance);
+                    var whole = new Rect(0f, 0f, screen.x, screen.y);
+                    Rect wheel = ctl.PieceRect(ctl.Band.WheelIndex), drive = ctl.PieceRect(ctl.Band.IndexOf(HelmBandPieceKind.Drive));
+                    Assert.IsTrue(whole.Contains(wheel.min) && whole.Contains(wheel.max - Vector2.one), at + ": the wheel is on the screen");
+                    Assert.IsTrue(whole.Contains(drive.min) && whole.Contains(drive.max - Vector2.one), at + ": the lever is on the screen");
+
+                    var rim = new Vector2(wheel.center.x, wheel.yMin + 80f * ctl.K);
+                    Assert.IsTrue(ctl.PressControls(helm, rim, in cfg), at + ": the wheel takes the press");
+                    Assert.IsTrue(ctl.SteerSession, at + ": and steers");
+                    ctl.Track(helm, rim, false, 0.016f);
+                    ctl.Deactivate(helm);
+
+                    HelmPieceDef lever = ctl.LeverShown;
+                    int di = ctl.Band.IndexOf(HelmBandPieceKind.Drive);
+                    HelmPiecePart arm = lever.Parts.First(p => HelmBandController.IsLever(p.Name));
+                    int f = HelmBandController.LeverStep(helm.Drive, arm.Frames);
+                    Vector2Int grip = arm.AtFor(f) + arm.PivotEach[f];
+                    int x0 = (ctl.Piece(di).W - lever.Size.x - (ctl.ArtShown(di) ? HelmBandGeometry.GearW : 0)) / 2;
+                    var hold = new Vector2(drive.x + (x0 + grip.x) * ctl.K, drive.yMax - grip.y * ctl.K);
+                    helm.Asked = float.NaN;
+                    Assert.IsTrue(ctl.PressControls(helm, hold, in cfg), at + ": the lever takes the press");
+                    ctl.Track(helm, hold + new Vector2(0f, 1000f), true, 0.016f);
+                    Assert.AreEqual(1f, helm.Asked, at + ": and gives full ahead");
+                    ctl.Track(helm, hold, false, 0.016f);
+
+                    Assert.IsTrue(ctl.TryAnchorHitBox(out RectInt box), at);
+                    Rect bank = ctl.PieceRect(ctl.Band.IndexOf(HelmBandPieceKind.Switches));
+                    var key = new Vector2(bank.x + box.center.x * ctl.K, bank.yMax - box.center.y * ctl.K);
+                    if (!whole.Contains(key)) { off++; Assert.AreEqual(844, screen.x, at + ": the anchor switch is on the screen"); continue; }
+                    ctl.PressControls(helm, key, in cfg);
+                    Assert.AreEqual(1, helm.AnchorPresses, at + ": the anchor switch takes the press");
+                }
+            Debug.Log($"[own strip] the anchor switch is off a screen of 844 x 390 on {off} of {OwnStrips} boats (its key still works)");
+        }
+
+        private void ReleaseAll()
+        {
+            foreach (HelmBandController c in _controllers) c.ReleaseTextures();
+            _controllers.Clear();
         }
 
         [Test]
         public void TheSoundersEcho_StandsLowerOverDeeperWater()
         {
-            HelmBandController ctl = Band("boat.lobster_boat", out HelmFit fit, BoatEquipment.DepthSounderId);
+            HelmBandController ctl = Band("boat.lobster_boat", out HelmFit fit, BoatEquipment.FishFinderId);
             var helm = new Helm();
             var seat = new Seat { Fit = fit, HullId = "boat.lobster_boat" };
             HelmOverlaySettings cfg = HelmOverlaySettings.Default;
@@ -291,6 +498,7 @@ namespace HiddenHarbours.Tests.EditMode
             HelmOverlaySettings cfg = HelmOverlaySettings.Default;
             HelmBandGlance glance = HelmBandGlance.None;
             for (int i = 0; i < 40; i++) Frame(ctl, new Helm(), seat, in fit, 0.0001f * i, in cfg, in glance);
+            Frame(ctl, new Helm(), seat, in fit, 1f, in cfg, in glance);        // the radar shows its coast on the next step
             Assert.IsTrue(ctl.Screens.HasChart);
             RectInt glass = ctl.Piece(ctl.Band.IndexOf(HelmBandPieceKind.GpsPlate)).Art.Screen;
             Assert.AreEqual(HelmDashScreens.Water, ctl.Screens.ChartAt(glass.width / 2, glass.height / 2), "she floats");
@@ -322,7 +530,8 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     long bytes = (long)t.width * t.height * 4;
                     gpu += bytes;
-                    if (t.isReadable) cpu += 2 * bytes;      // Unity's copy and the painter's
+                    if (t.isReadable) cpu += bytes;          // Unity's own copy, which the painter reads in place
+                    Assert.IsTrue(!t.isReadable || t.format == TextureFormat.RGBA32, t.name + ": can be read in place");
                 }
                 foreach (HelmDashStrip strip in dash.Strips)
                     foreach (Texture2D t in new[] { strip.Panel.Sheet, strip.Sill.Sheet, strip.Trim.Sheet, dash.Tile.Sheet, dash.Caps.Sheet, dash.PlateSheet })
@@ -347,8 +556,46 @@ namespace HiddenHarbours.Tests.EditMode
                 shared.Layout(was.Rig, was.BandLayout, 1920, 1080);
                 (float mean, float worst) a = Cost(own, in fit, id), b = Cost(shared, in was, id);
                 Debug.Log($"[strip cost] {id}: own {a.mean:0.000} ms a frame, worst {a.worst:0.00}; shared {b.mean:0.000} ms, worst {b.worst:0.00}");
-                Assert.Less(a.mean, 4f, id);
+                Assert.Less(a.mean, 1f, id);
+                // The best of three, so that another program's stop is not hers; her own stops come every time.
+                float worst = a.worst;
+                for (int again = 0; again < 2; again++) worst = Mathf.Min(worst, Cost(own, in fit, id).Item2);
+                Debug.Log($"[strip cost] {id}: worst frame, best of three runs, {worst:0.00} ms");
+                Assert.Less(worst, 8f, id + ": no frame under way costs half a frame's time");
             }
+        }
+
+        [Test]
+        public void NoFrame_AsksTheSeabedForMoreThanItsShare()
+        {
+            Sea();
+            var sea = new Counted();
+            GameServices.TidalTerrain = sea;
+            GameServices.Save = new Saved(SaveMigration.NewGame());
+            InstrumentLocker.SetRadarPrefs(GameServices.Save.Current, "boat.lobster_boat", new RadarPrefs(false, RadarMode.NorthUp, 0));
+            HelmBandController ctl = Band("boat.lobster_boat", out HelmFit fit, Everything);
+            var seat = new Seat { Fit = fit, HullId = "boat.lobster_boat", Position = new Vector2(200f, 200f), Depth = 8f };
+            HelmOverlaySettings cfg = HelmOverlaySettings.Default;
+            HelmBandGlance glance = HelmBandGlance.None;
+            int most = 0, all = 0;
+            for (int i = 0; i < 300; i++)
+            {
+                seat.Position += new Vector2(0.2f, 0f);        // some 23 knots
+                sea.Asked = 0;
+                Frame(ctl, new Helm(), seat, in fit, i / 60f, in cfg, in glance);
+                most = Mathf.Max(most, sea.Asked);
+                all += sea.Asked;
+            }
+            Assert.LessOrEqual(most, cfg.DashChartSamplesPerFrame, "chart and radar share it");
+            Assert.Greater(all, 4608 + 7680, "premise: both were drawn up");
+            Assert.IsTrue(ctl.Screens.HasChart);
+            Assert.IsTrue(ctl.Screens.Echoes.Any(e => e.Land), "the radar has the shore");
+        }
+
+        private sealed class Counted : ITidalTerrain
+        {
+            public int Asked;
+            public float ElevationAt(Vector2 at) { Asked++; return at.y > 260f ? 2f : -8f; }
         }
 
         // Ten seconds at 60 frames: three metres a second, three degrees a second, the throttle worked.
@@ -436,7 +683,8 @@ namespace HiddenHarbours.Tests.EditMode
             public HelmControlStyle Style => HelmControlStyle.Lever;
             public bool HasAnchor => true;
             public AnchorState AnchorState => AnchorState.Stowed;
-            public void ToggleAnchor() { }
+            public int AnchorPresses;
+            public void ToggleAnchor() => AnchorPresses++;
             public HelmLeverFinish LeverFinish => HelmLeverFinish.Chrome;
             public HelmWheelRim WheelRim => default;
             public HelmFit Fit => HelmFit.None;
@@ -447,9 +695,9 @@ namespace HiddenHarbours.Tests.EditMode
             public void SetNeutral() { }
             public void DragDrive(float sig) => Asked = sig;
             public void EndDrag() { }
-            public bool SteerDragActive => false;
-            public void DragSteer(float steer) { }
-            public void EndSteerDrag() { }
+            public bool SteerDragActive { get; private set; }
+            public void DragSteer(float steer) => SteerDragActive = true;
+            public void EndSteerDrag() => SteerDragActive = false;
         }
     }
 }

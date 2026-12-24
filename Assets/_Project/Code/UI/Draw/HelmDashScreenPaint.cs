@@ -1,11 +1,11 @@
-﻿using HiddenHarbours.Core;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.UI
 {
     /// <summary>
-    /// Paints the three drawn screens from their art and <see cref="HelmDashScreens"/>: no words and no
-    /// digits, every frame picked as the art's own record says. Between the body and the overlay, which the
+    /// Paints the three drawn screens from their art and <see cref="HelmDashScreens"/>: no words, and no
+    /// digits but the sounder's depth, every frame picked as the art's own record says. Between the body and the overlay, which the
     /// strip's painter draws.
     /// </summary>
     public static class HelmDashScreenPaint
@@ -39,7 +39,7 @@ namespace HiddenHarbours.UI
             return tones != null && tones.Length == count ? tones : null;
         }
 
-        public static void Sounder(DrawSurface s, int x, HelmPieceDef art, HelmDashScreens on, bool alarm, int row)
+        public static void Sounder(DrawSurface s, int x, HelmPieceDef art, HelmDashScreens on, bool alarm, string depth, int row)
         {
             float range = on.SounderRangeMetres;
             int step = range <= FishRigGeometry.RangeSteps[0] ? 0 : range <= FishRigGeometry.RangeSteps[1] ? 1 : 2;
@@ -47,7 +47,9 @@ namespace HiddenHarbours.UI
             Frame(s, x, art, "range_lamp", step, row);
             if (on.HasDepth)
             {
-                int down = DrawSurface.JsRound(on.DepthMetres / range * EchoSpan);
+                // The finder's own rule: the bottom never leaves the glass, however deep.
+                double part = FishRigGeometry.DepthFrac(on.DepthMetres, range);
+                int down = DrawSurface.JsRound(part * EchoSpan);
                 switch (on.Bottom)
                 {
                     case BottomType.Rock:
@@ -62,8 +64,21 @@ namespace HiddenHarbours.UI
                         if (on.Bottom == BottomType.Sand) Echo(s, x, art, "echo2_sand", 2 * down, on.Scroll);
                         break;
                 }
+                Depth(s, x, art, depth, part, alarm, row);
             }
             if (alarm) Frame(s, x, art, "alarm_lamp", 0, row);
+        }
+
+        private const int DepthInset = 8, DepthPx = 5 * HelmBandPlateRender.DigitScale;
+        private const double DepthLowUnder = 0.4;       // a bottom higher than this on the glass has the digits under it
+
+        /// <summary>The depth in digits on the sounder's glass, on the side of it the bottom leaves clear.</summary>
+        private static void Depth(DrawSurface s, int x, HelmPieceDef art, string depth, double part, bool alarm, int row)
+        {
+            if (string.IsNullOrEmpty(depth)) return;
+            int y = part < DepthLowUnder ? art.Screen.yMax - DepthInset - DepthPx : art.Screen.y + DepthInset;
+            RigDrawUtil.TextC(s, depth, x + art.Screen.x + art.Screen.width / 2.0, y, HelmBandPlateRender.DigitScale,
+                              alarm ? HelmBandPlateRender.Alarm : HelmBandPlateRender.Ink(row == 1));
         }
 
         // The strip runs round and round behind the glass.

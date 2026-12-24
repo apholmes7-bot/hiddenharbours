@@ -27,7 +27,8 @@ namespace HiddenHarbours.UI
     ///
     /// <para>The chart is not the raised card's: that one surveys the whole region at once, which is a
     /// noticeable stop. This one asks the seabed for its own few thousand pixels, a slice a frame
-    /// (<see cref="HelmOverlaySettings.DashChartSamplesPerFrame"/>), and shows them when all are in.</para>
+    /// (<see cref="HelmOverlaySettings.DashChartSamplesPerFrame"/>), and shows them when all are in. The
+    /// radar's coast is asked for out of the same share, and goes first.</para>
     /// </summary>
     public sealed class HelmDashScreens
     {
@@ -65,6 +66,8 @@ namespace HiddenHarbours.UI
         private readonly List<HelmDashEcho> _echoes = new List<HelmDashEcho>();
         private readonly List<RadarContact> _contacts = new List<RadarContact>();
         private readonly RadarLandEcho _land = new RadarLandEcho();
+        private ITidalTerrain _scanned;
+        private bool _chartDue;                     // the chart's step has come and waits for the radar's coast
         private readonly List<NavWaypoint> _waypoints = new List<NavWaypoint>();
         private readonly List<Vector2Int> _marks = new List<Vector2Int>();
         private float _next;
@@ -90,6 +93,8 @@ namespace HiddenHarbours.UI
             _row = -1;
             _drawnRange = -1f;
             _drawnTerrain = null;
+            _scanned = null;
+            SounderRangeMetres = 1f;
             SounderStamp++; RadarStamp++; ChartStamp++;
         }
 
@@ -108,18 +113,44 @@ namespace HiddenHarbours.UI
             {
                 _fresh = false;
                 _next = time + (cfg.DashScreenHz > 0f ? 1f / cfg.DashScreenHz : 0f);
-                if (fit.Sounder != SounderKind.None) ReadSounder(seat);
+                if (fit.Sounder != SounderKind.None) ReadSounder(seat, fit.Sounder);
                 if (fit.Radar) ReadRadar(seat, headingDeg, time);
             }
-            if (fit.Gps && glass.x > 0) ReadChart(seat, headingDeg, glass, step, cfg.DashChartSamplesPerFrame);
+            _chartDue |= step;
+            if (fit.Radar && _land.Scanning)
+            {
+                RadarSettings radar = GameServices.Radar;
+                if (ReferenceEquals(GameServices.TidalTerrain, _scanned)) _land.Continue(cfg.DashChartSamplesPerFrame, in radar);
+                else _land.Forget();                 // she crossed into other waters
+                return;                              // this frame's share of the seabed is spent
+            }
+            if (fit.Gps && glass.x > 0) ReadChart(seat, headingDeg, glass, _chartDue, cfg.DashChartSamplesPerFrame);
+            _chartDue = false;
         }
 
-        private void ReadSounder(IHelmInstruments seat)
+        // A plain sounder has no range pushers, so it picks its own step: the first the bottom stands well inside,
+        // and back to a finer one only when the bottom stands well inside that, so it does not hunt.
+        private const float StepOutAt = 0.95f, StepInAt = 0.8f;
+
+        /// <summary>The range step a plain sounder shows at <paramref name="depth"/>, from the one it shows now.</summary>
+        public static float OwnRange(float depth, float now)
+        {
+            float[] steps = FishRigGeometry.RangeSteps;
+            int at = System.Array.IndexOf(steps, now);
+            if (at < 0) at = 0;
+            while (at > 0 && depth < steps[at - 1] * StepInAt) at--;
+            while (at < steps.Length - 1 && depth > steps[at] * StepOutAt) at++;
+            return steps[at];
+        }
+
+        private void ReadSounder(IHelmInstruments seat, SounderKind kind)
         {
             bool had = HasDepth;
             HasDepth = seat.TryReadDepth(out float depth);
             DepthMetres = depth;
-            SounderRangeMetres = FishRigGeometry.SafeRange(seat.SounderPrefs.RangeMetres, GameServices.FishFinder.DefaultRangeMetres);
+            if (kind == SounderKind.Fish)
+                SounderRangeMetres = FishRigGeometry.SafeRange(seat.SounderPrefs.RangeMetres, GameServices.FishFinder.DefaultRangeMetres);
+            else if (HasDepth) SounderRangeMetres = OwnRange(depth, SounderRangeMetres);
             if (HasDepth) Scroll++;
             if (HasDepth || had) SounderStamp++;
         }
@@ -142,7 +173,8 @@ namespace HiddenHarbours.UI
                     double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0;
                     float water = GameServices.Environment != null ? GameServices.Environment.WaterLevelAt(now) : 0f;
                     float up = prefs.HeadUp ? headingDeg : 0f;
-                    _land.EnsureScanned(boat, range, water, GameServices.TidalTerrain, in cfg);
+                    _scanned = GameServices.TidalTerrain;
+                    _land.Begin(boat, range, water, _scanned, in cfg);
                     for (int i = 0; i < _land.Echoes.Count; i++) Add(boat, _land.Echoes[i], range, up, true);
                     GameServices.RadarContacts.ContactsAt(boat, range, now, _contacts);
                     for (int i = 0; i < _contacts.Count; i++) Add(boat, _contacts[i], range, up, false);

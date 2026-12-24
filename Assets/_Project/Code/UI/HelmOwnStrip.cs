@@ -125,7 +125,7 @@ namespace HiddenHarbours.UI
             Builds++;
 
             int k = band.K;
-            int x0 = HelmBandLayout.WheelX(screenW, k) - HelmBandGeometry.SideMaxW * k;
+            int x0 = Mathf.RoundToInt(band.PieceRect(band.Band.WheelIndex).x) - HelmBandGeometry.SideMaxW * k;
             Picture(_panel, in _strip.Panel, x0, k, n);
             Picture(_sill, in _strip.Sill, x0, k, n);
             Picture(_trim, in _strip.Trim, x0, k, n);
