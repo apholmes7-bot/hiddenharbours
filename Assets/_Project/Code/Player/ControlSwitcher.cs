@@ -1403,6 +1403,8 @@ namespace HiddenHarbours.Player
             // or nothing with that switch off) and nobody is counted inside.
             var deck = DeckWalk;
             if (deck != null && Player != null && Boat != null) deck.EnterTheRoomSheStandsIn();
+            // The key that was steering is still under her hand: it walks her, and no stair takes her on it.
+            if (deck != null) deck.StepBackFromTheWheel();
             Mode = ControlMode.OnDeck;
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
         }

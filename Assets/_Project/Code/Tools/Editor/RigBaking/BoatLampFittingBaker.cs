@@ -48,6 +48,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// </summary>
         public static readonly (string HullId, BoatLampFittingSet.WorkLightKind Kind, string Reason)[] FirstWorkTable =
         {
+            ("hullmesh.lobster_carrier_iso", BoatLampFittingSet.WorkLightKind.RigFlood, "Two aft roof floods illuminate the tank aisle."),
             ("hullmesh.mussel_boat_iso", BoatLampFittingSet.WorkLightKind.RigFlood, "Two flood heads stand on the aft roof edge over the grader."),
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "A working lobster boat: traps come over the rail aft of the house."),
             ("hullmesh.cape_islander_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "She hauls and bands over her open after deck: a flood under her roof's after edge."),
@@ -80,49 +81,54 @@ namespace HiddenHarbours.Tools.RigBaking
         /// asset's table is the owner's to change after that; a re-bake keeps it). Chosen by what each model
         /// draws and what that type of boat carries, for believable variety across the fleet.
         /// </summary>
-        public static readonly (string HullId, BoatLampFittingSet.SidelightMount Mount, string Reason)[] FirstMountTable =
+        public static readonly (string HullId, BoatLampFittingSet.SidelightMount Mount, bool LiftWithRoof, string Reason)[] FirstMountTable =
         {
-            ("hullmesh.cape_islander_iso", BoatLampFittingSet.SidelightMount.Hull, "Her nav points sit at the bow sheer, well forward of her house, so they bolt flush to the bow topsides."),
-            ("hullmesh.coast_guard_lifeboat_iso", BoatLampFittingSet.SidelightMount.House, "A lifeboat's lights are on her wheelhouse sides, high and clear of the sea."),
-            ("hullmesh.coastal_packet_iso", BoatLampFittingSet.SidelightMount.House, "A small ship: sidelights on the bridge sides."),
-            ("hullmesh.console_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, forward of the console, so they bolt flush there."),
-            ("hullmesh.deck_barge_iso", BoatLampFittingSet.SidelightMount.Rig, "The barge has screened lenses on her coamings."),
-            ("hullmesh.harbour_tug_iso", BoatLampFittingSet.SidelightMount.House, "A tug carries them on her wheelhouse sides, above her fendering."),
-            ("hullmesh.lobster_boat_iso", BoatLampFittingSet.SidelightMount.Hull, "An open working lobster boat: flush on the bow topsides."),
-            ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
-            ("hullmesh.lobster_inshore_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
-            ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, "The island boat: low on her bow topsides, forward where they belong. Pictured both ways; on her rail they sat 4 m aft at the arch top and read as lights on a pole at the game lens."),
-            ("hullmesh.lobster_inshore_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
-            ("hullmesh.lobster_inshore_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
-            ("hullmesh.lobster_inshore_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
-            ("hullmesh.lobster_offshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
-            ("hullmesh.lobster_offshore_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
-            ("hullmesh.lobster_offshore_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
-            ("hullmesh.lobster_offshore_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
-            ("hullmesh.lobster_offshore_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
-            ("hullmesh.lobster_offshore_open_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
-            ("hullmesh.lobster_standard_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
-            ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
-            ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
-            ("hullmesh.lobster_standard_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
-            ("hullmesh.lobster_standard_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
-            ("hullmesh.lobster_standard_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
-            ("hullmesh.mussel_boat_iso", BoatLampFittingSet.SidelightMount.Rig, "Both light housings are drawn on the wheelhouse sides."),
-            ("hullmesh.punt_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, so they bolt flush there."),
-            ("hullmesh.purse_seiner_iso", BoatLampFittingSet.SidelightMount.House, "A seiner carries them on her wheelhouse sides."),
-            ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A dragger carries them on her wheelhouse sides."),
-            ("hullmesh.side_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A side dragger carries them on her wheelhouse sides."),
-            ("hullmesh.sport_fisher_convertible_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport fisher: flush on her bow topsides."),
-            ("hullmesh.sport_fisher_skybridge_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport fisher: flush on her bow topsides."),
-            ("hullmesh.sport_skiff_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport skiff: flush on her bow topsides, forward of the pulpit's stanchions."),
-            ("hullmesh.sport_skiff_mk2_iso", BoatLampFittingSet.SidelightMount.Hull, "A sport skiff: flush on her bow topsides under the sheer."),
-            ("hullmesh.stern_trawler_iso", BoatLampFittingSet.SidelightMount.House, "A trawler carries them on her bridge sides."),
-            ("hullmesh.stern_trawler_mk2_iso", BoatLampFittingSet.SidelightMount.House, "A trawler carries them on her bridge sides."),
-            ("hullmesh.tanker_iso", BoatLampFittingSet.SidelightMount.Rig, "Her rig already draws the sidelight boxes on her bridge-wing ends: only that one set remains."),
-            ("hullmesh.yacht_tender_iso", BoatLampFittingSet.SidelightMount.House, "A tender's lights are on her console's sides, forward: her tubes take no fitting."),
-            ("hullmesh.zodiac_frc_iso", BoatLampFittingSet.SidelightMount.Rig, "Her rig draws a small light board on each console side with its lens: a tube takes no fitting."),
-            ("hullmesh.zodiac_hurricane_iso", BoatLampFittingSet.SidelightMount.Rig, "Her rig draws a small light board on each console side with its lens: a tube takes no fitting."),
+            ("hullmesh.cape_islander_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Her nav points sit at the bow sheer, well forward of her house, so they bolt flush to the bow topsides."),
+            ("hullmesh.coast_guard_lifeboat_iso", BoatLampFittingSet.SidelightMount.House, false, "A lifeboat's lights are on her wheelhouse sides, high and clear of the sea."),
+            ("hullmesh.coastal_packet_iso", BoatLampFittingSet.SidelightMount.House, false, "A small ship: sidelights on the bridge sides."),
+            ("hullmesh.console_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Her red and green sit on the bow topsides just under the sheer, forward of the console, so they bolt flush there."),
+            ("hullmesh.deck_barge_iso", BoatLampFittingSet.SidelightMount.Rig, false, "The barge has screened lenses on her coamings."),
+            ("hullmesh.harbour_tug_iso", BoatLampFittingSet.SidelightMount.House, false, "A tug carries them on her wheelhouse sides, above her fendering."),
+            ("hullmesh.lobster_boat_iso", BoatLampFittingSet.SidelightMount.Hull, false, "An open working lobster boat: flush on the bow topsides."),
+            ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
+            ("hullmesh.lobster_inshore_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.House, false, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "The island boat: low on her bow topsides, forward where they belong. Pictured both ways; on her rail they sat 4 m aft at the arch top and read as lights on a pole at the game lens."),
+            ("hullmesh.lobster_inshore_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
+            ("hullmesh.lobster_inshore_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "An open boat with no arch: on the bow topsides."),
+            ("hullmesh.lobster_inshore_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, false, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.lobster_offshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
+            ("hullmesh.lobster_offshore_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
+            ("hullmesh.lobster_offshore_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
+            ("hullmesh.lobster_offshore_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
+            ("hullmesh.lobster_offshore_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "An open boat with no arch: on the bow topsides."),
+            ("hullmesh.lobster_offshore_open_northumberland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
+            ("hullmesh.lobster_standard_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
+            ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "On the bow topsides: on the rack they read as lights on a pole at the game lens, and her house has no side wide enough for the fitting."),
+            ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.SidelightMount.House, false, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.lobster_standard_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
+            ("hullmesh.lobster_standard_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, false, "An open boat with no arch: on the bow topsides."),
+            ("hullmesh.lobster_standard_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, false, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.lobster_carrier_iso", BoatLampFittingSet.SidelightMount.Rig, true, "Screened sidelights stand at the wheelhouse roof edges."),
+            ("hullmesh.mussel_boat_iso", BoatLampFittingSet.SidelightMount.Rig, true, "Both light housings are drawn on the wheelhouse sides."),
+            ("hullmesh.punt_iso", BoatLampFittingSet.SidelightMount.Hull, false, "Her red and green sit on the bow topsides just under the sheer, so they bolt flush there."),
+            ("hullmesh.purse_seiner_iso", BoatLampFittingSet.SidelightMount.House, false, "A seiner carries them on her wheelhouse sides."),
+            ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.SidelightMount.House, false, "A dragger carries them on her wheelhouse sides."),
+            ("hullmesh.side_dragger_iso", BoatLampFittingSet.SidelightMount.House, false, "A side dragger carries them on her wheelhouse sides."),
+            ("hullmesh.sport_fisher_convertible_iso", BoatLampFittingSet.SidelightMount.Hull, false, "A sport fisher: flush on her bow topsides."),
+            ("hullmesh.sport_fisher_skybridge_iso", BoatLampFittingSet.SidelightMount.Hull, false, "A sport fisher: flush on her bow topsides."),
+            ("hullmesh.sport_skiff_iso", BoatLampFittingSet.SidelightMount.Hull, false, "A sport skiff: flush on her bow topsides, forward of the pulpit's stanchions."),
+            ("hullmesh.sport_skiff_mk2_iso", BoatLampFittingSet.SidelightMount.Hull, false, "A sport skiff: flush on her bow topsides under the sheer."),
+            ("hullmesh.stern_trawler_iso", BoatLampFittingSet.SidelightMount.House, false, "A trawler carries them on her bridge sides."),
+            ("hullmesh.stern_trawler_mk2_iso", BoatLampFittingSet.SidelightMount.House, false, "A trawler carries them on her bridge sides."),
+            ("hullmesh.tanker_iso", BoatLampFittingSet.SidelightMount.Rig, false, "Her rig already draws the sidelight boxes on her bridge-wing ends: only that one set remains."),
+            ("hullmesh.yacht_tender_iso", BoatLampFittingSet.SidelightMount.House, false, "A tender's lights are on her console's sides, forward: her tubes take no fitting."),
+            ("hullmesh.zodiac_frc_iso", BoatLampFittingSet.SidelightMount.Rig, false, "Her rig draws a small light board on each console side with its lens: a tube takes no fitting."),
+            ("hullmesh.zodiac_hurricane_iso", BoatLampFittingSet.SidelightMount.Rig, false, "Her rig draws a small light board on each console side with its lens: a tube takes no fitting."),
         };
+
+        public static BoatLampFittingSet.MountChoice[] FirstMountChoices() =>
+            Array.ConvertAll(FirstMountTable, c => new BoatLampFittingSet.MountChoice
+                { HullId = c.HullId, Mount = c.Mount, LiftWithRoof = c.LiftWithRoof, Reason = c.Reason });
 
         /// <summary>Where the hulls whose lamps are fitted live.</summary>
         public const string BoatsFolder = "Assets/_Project/Data/Boats";
@@ -197,8 +203,7 @@ namespace HiddenHarbours.Tools.RigBaking
             set.FlushPort = Flush(baked["flushPort"].Mesh, "flushPort");
             set.FlushStarboard = Flush(baked["flushStar"].Mesh, "flushStar");
             if (set.MountChoices == null || set.MountChoices.Length == 0)
-                set.MountChoices = Array.ConvertAll(FirstMountTable, c => new BoatLampFittingSet.MountChoice
-                    { HullId = c.HullId, Mount = c.Mount, Reason = c.Reason });
+                set.MountChoices = FirstMountChoices();
             set.DeckLight = Flush(baked["deckLight"].Mesh, "deckLight");
             set.PoleFlood = baked["poleFlood"];
             if (set.WorkLightChoices == null || set.WorkLightChoices.Length == 0)
@@ -235,15 +240,17 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 var hull = AssetDatabase.LoadAssetAtPath<HullMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
                 if (hull == null || hull.Mesh == null || hull.Lamps == null || hull.Lamps.Length == 0) continue;
+                bool rigLamp = System.Linq.Enumerable.Any(HullMeshFleet.Hulls, h => h.MeshId == hull.Id && h.HasRigLamps);
                 BoatLampFittingSet.SidelightMount choice = set.MountFor(hull.Id);
                 SidelightMountProbe.HullShape shape = null;
                 for (int i = 0; i < hull.Lamps.Length; i++)
                 {
                     HullLamp lamp = hull.Lamps[i];
-                    if (!BoatLampFittingSet.IsSidelight(lamp.Kind)) continue;
-                    if (choice == BoatLampFittingSet.SidelightMount.Rig)
+                    bool drawnBeam = rigLamp && lamp.Kind == HullLampKind.Spotlight;
+                    if (!drawnBeam && !BoatLampFittingSet.IsSidelight(lamp.Kind)) continue;
+                    if (drawnBeam || choice == BoatLampFittingSet.SidelightMount.Rig)
                     {
-                        mounts.Add(new BoatLampFittingSet.FlushMount { HullId = hull.Id, Row = i, Mount = choice,
+                        mounts.Add(new BoatLampFittingSet.FlushMount { HullId = hull.Id, Row = i, Mount = BoatLampFittingSet.SidelightMount.Rig,
                             SurfaceMetres = lamp.RigLocalMetres, LensMetres = lamp.RigLocalMetres, NormalMetres = Vector3.zero });
                         Debug.Log($"[boat-lamp-fittings] {hull.Id} row {i} {lamp.Kind}: Rig (her own box), lens at {lamp.RigLocalMetres:F3}");
                         continue;
@@ -294,7 +301,9 @@ namespace HiddenHarbours.Tools.RigBaking
                     FleetHull fleet = System.Linq.Enumerable.Single(HullMeshFleet.Hulls, h => h.MeshId == hull.Id);
                     using var host = RigScriptHostFactory.Create();
                     var rig = RigMeshExtractor.ExtractFrom(host, fleet.ScriptPath, fleet.GlobalName, hull: fleet.Extraction);
-                    var floods = HullLayoutJson.Array(rig.Walk.Anchors, "floods");
+                    var floods = fleet.HasRigLamps
+                        ? HullLayoutJson.Array(HullLayoutJson.Child(rig.Walk.Anchors, "lamps"), "deckFloods")
+                        : HullLayoutJson.Array(rig.Walk.Anchors, "floods");
                     if (floods.Count == 0) throw new FormatException(hull.Id + ": no flood heads in the walk");
                     foreach (object head in floods)
                     {
