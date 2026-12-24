@@ -7,6 +7,7 @@ using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
+using HiddenHarbours.Player;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -227,11 +228,13 @@ namespace HiddenHarbours.Tests.PlayMode
             _flock.LateUpdate();
         }
 
-        [UnityTest, Timeout(1800000)]
-        public IEnumerator StPetersEncounters()
+        Vector2[] _track;
+        RegionAnchor _anchor;
+        float _walk, _sprint, _trait;
+
+        // The shipped scene with its own weather. The three speeds come from the data the game reads.
+        IEnumerator Enter()
         {
-            _out=System.Environment.GetEnvironmentVariable("HH_BIRD_MENDS");
-            bool film=!string.IsNullOrEmpty(_out);
             _previous=GameServices.Save;
             GameServices.Save=new PlateSave();
             _stage=new WharfNightStage("StPeters",_out??"CoastalTest",360);
@@ -245,11 +248,162 @@ namespace HiddenHarbours.Tests.PlayMode
             _clock.IsHeld=false;
             _flock=Resources.FindObjectsOfTypeAll<CoastalFlock>().Single(f=>f.gameObject.scene.IsValid());
             _library=Resources.Load<CoastalBirdLibrary>("CoastalBirdLibrary");
-            var path=AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.PathDef>(
+            _track=AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.PathDef>(
                 "Assets/_Project/Data/Terrain/StPetersPlan/Path_GinnysTrack.asset").Points;
-            var anchor=Object.FindObjectsByType<RegionAnchor>().Single(a=>a.RegionId==_library.Places[0].RegionId);
-            Assert.True(WalkedPaths.IsLive(anchor.RegionId),"St Peters paths never entered");
-            Assert.True(path.All(WalkedPaths.IsOnPath));
+            _anchor=Object.FindObjectsByType<RegionAnchor>().Single(a=>a.RegionId==_library.Places[0].RegionId);
+            Assert.True(WalkedPaths.IsLive(_anchor.RegionId),"St Peters paths never entered");
+            Assert.True(_track.All(WalkedPaths.IsOnPath));
+            // The title screen parks her legs. She has them back the frame after it lets go.
+            for(int i=0;i<60&&OnFootPresences.Active.Count==0;i++) yield return null;
+            _walker=OnFootPresences.Active.Single();
+            var player=new SerializedObject(_walker.GetComponent<PlayerWalkController>());
+            _walk=player.FindProperty("_moveSpeed").floatValue;
+            _sprint=player.FindProperty("_sprintSpeed").floatValue;
+            _trait=TraitMath.FactorOf(Resources.LoadAll<TraitDef>("Traits").Single(x=>x.Id==Speedwalker),TraitStat.WalkSpeed);
+        }
+
+        const string Speedwalker="trait.speedwalker";
+
+        /// <summary>The player's own body: held input, physics steps, trait and frames on the running
+        /// game clock. Rate zero is this machine's own uneven frame time.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator PlayersOwnWalkLeavesTheHeronFishingAndHerSprintSendsHimOff()
+        {
+            yield return Enter();
+            double morning=Find(0,9);
+            var body=_walker.GetComponent<Rigidbody2D>();
+            var held=new HeldWalkIntents();
+            _walker.GetComponent<PlayerWalkController>().ConfigureWalkInput(held);
+            int savedRate=Time.captureFramerate, wrong=0;
+            try
+            {
+                foreach(var (trait,run,rate) in new[]{
+                    (false,false,30),(true,false,25),(true,false,30),(true,false,60),(false,false,0),(true,false,0),
+                    (false,true,30),(true,true,30),(false,true,0)})
+                {
+                    Assert.True(GameServices.Traits.SetPlayerTraits(trait?new[]{Speedwalker}:new string[0],out string refusal),refusal);
+                    Time.captureFramerate=rate;
+                    Time.timeScale=1;
+                    _clock.TimeScale=1;
+                    _clock.IsPaused=true;
+                    held.Set(WalkIntents.None);
+                    _walker.position=body.position=_track[0];
+                    body.linearVelocity=Vector2.zero;
+                    _flock.enabled=false;
+                    yield return null;
+                    _clock.SeekTo(morning);
+                    _flock.enabled=true;
+                    yield return null;
+                    _clock.IsPaused=false;
+                    double start=_clock.TotalSeconds, before=start, longest=0;
+                    float covered=0;
+                    int frames=0;
+                    bool fled=false;
+                    Vector2 last=_walker.position;
+                    for(int leg=1;leg<_track.Length;)
+                    {
+                        Vector2 at=_walker.position;
+                        if(Vector2.Dot(_track[leg]-at,_track[leg]-_track[leg-1])<=0 || Vector2.Distance(at,_track[leg])<.1f)
+                        {
+                            leg++;
+                            continue;
+                        }
+                        held.Set(new WalkIntents((_track[leg]-at).normalized,run,false,false));
+                        yield return null;
+                        fled|=_flock.Reaction(0)==BirdFright.Phase.Away;
+                        covered+=Vector2.Distance(last,_walker.position);
+                        last=_walker.position;
+                        longest=System.Math.Max(longest,_clock.TotalSeconds-before);
+                        before=_clock.TotalSeconds;
+                        frames++;
+                        Assert.Less(before-start,40,$"held up at {last}");
+                    }
+                    double seconds=before-start, speed=covered/seconds;
+                    float meant=(run?_sprint:_walk)*(trait?_trait:1);
+                    Debug.Log($"BIRD CHECK own walk trait={trait} sprint={run} rate={rate} frames={frames} longest={longest*1000:F0} ms speed={speed:F2} of {meant:F2} heron={(fled?"left":"stayed")}");
+                    // A stalled machine drops physics steps, so only the held rates promise a pace.
+                    if(rate>0)Assert.That(speed,Is.EqualTo(meant).Within(5).Percent);
+                    Assert.Greater(held.Reads,0);
+                    if(fled!=run)wrong++;
+                }
+            }
+            finally
+            {
+                Time.captureFramerate=savedRate;
+                _clock.IsPaused=true;
+            }
+            Assert.Zero(wrong);
+        }
+
+        // Every hour of the first month, then the hours of the year whose wind would carry a stranger's
+        // approach past the track. Both ways, with the faster trait, at thirty uneven frames a second.
+        void CheckTrackThroughTheYear()
+        {
+            var place=_library.Places[0];
+            var k=place.Species.Profile.react;
+            var plan=new BirdHabits(GameServices.Environment.WorldSeed,place.Species.Profile,
+                _library.Places.Where(p=>p.Species==place.Species).Select(p=>p.Site).ToArray(),place.Site,0,_flock,
+                secondsPerDay:GameServices.SecondsPerDay);
+            var back=_track.Reverse().ToArray();
+            int walks=0, windy=0, scared=0, sprints=0, stayed=0;
+            for(double t=0;t<12*28*GameServices.SecondsPerDay;t+=GameServices.SecondsPerDay/24d)
+            {
+                double hour=t%GameServices.SecondsPerDay/GameServices.SecondsPerDay*24;
+                if(hour<6||hour>20)continue;
+                bool fishing=true;
+                for(double s=0;s<=12&&fishing;s+=.5)
+                {
+                    var p=plan.Schedule(t+s);
+                    fishing=p.Here&&!p.Wing&&p.X<104;
+                }
+                if(!fishing)continue;
+                var bird=plan.Schedule(t);
+                var near=_track.OrderBy(q=>BirdHabits.Hyp(q.x-bird.X,q.y-bird.Y)).First();
+                _clock.SeekTo(t+5);
+                var wind=GameServices.Environment.Sample().WindVector;
+                bool carries=BirdHabits.Hyp(near.x-bird.X,near.y-bird.Y)<BirdFright.FleeRadius(k,k.slow_ms,
+                    BirdFright.WindAlong(bird.X-near.x,bird.Y-near.y,wind.x,wind.y,_library.FullWindSpeed));
+                if(carries)windy++;
+                else if(t>=28*GameServices.SecondsPerDay)continue;
+                foreach(var line in new[]{_track,back})
+                {
+                    walks++;
+                    if(Pass(line,_walk*_trait,t,30,.1))scared++;
+                    sprints++;
+                    if(!Pass(line,_sprint,t,30,.1))stayed++;
+                }
+            }
+            Debug.Log($"BIRD CHECK year walks={walks} scared={scared} hours with a carrying wind={windy} sprints={sprints} stayed={stayed}");
+            Assert.Greater(walks,100);
+            Assert.Positive(windy);
+            Assert.Zero(scared,"walk along the track");
+            Assert.Zero(stayed,"sprint along the track");
+        }
+
+        // One passage in 0.02 s body steps sampled by uneven frames. True when the Fen heron left.
+        bool Pass(Vector2[] line, float speed, double from, int fps, double jitter)
+        {
+            _flock.enabled=false;
+            _flock.enabled=true;
+            var random=new System.Random(fps+(int)from);
+            bool fled=false;
+            for(double elapsed=0;;elapsed+=(1+jitter*(random.NextDouble()*2-1))/fps)
+            {
+                var pos=OnTrack(line,(float)(System.Math.Floor(elapsed/Time.fixedDeltaTime)*Time.fixedDeltaTime*speed));
+                Step(from+elapsed,pos);
+                fled|=_flock.Reaction(0)==BirdFright.Phase.Away;
+                if(pos==line[^1])return fled;
+            }
+        }
+
+        [UnityTest, Timeout(1800000)]
+        public IEnumerator StPetersEncounters()
+        {
+            _out=System.Environment.GetEnvironmentVariable("HH_BIRD_MENDS");
+            bool film=!string.IsNullOrEmpty(_out);
+            yield return Enter();
+            var path=_track;
+            var anchor=_anchor;
             var cam=Camera.main;
             cam.aspect=16f/9;
             if(film)
@@ -260,13 +414,9 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             cam.GetComponent<CameraFollow>().enabled=false;
             if(cam.GetComponent("PixelPerfectCamera") is Behaviour lens) lens.enabled=false;
-            _walker=OnFootPresences.Active.Single();
             _walker.GetComponent<Rigidbody2D>().simulated=false;
-            var player=new SerializedObject(_walker.GetComponent<HiddenHarbours.Player.PlayerWalkController>());
-            float walk=player.FindProperty("_moveSpeed").floatValue;
-            float sprint=player.FindProperty("_sprintSpeed").floatValue;
             var traits=Resources.LoadAll<TraitDef>("Traits");
-            float fast=walk*TraitMath.FactorOf(traits.Single(x=>x.Id=="trait.speedwalker"),TraitStat.WalkSpeed);
+            float walk=_walk, fast=_walk*_trait, sprint=_sprint;
             Assert.Greater(_library.MaxWalkingSpeed,walk*TraitMath.Combine(TraitStat.WalkSpeed,traits));
             Assert.Less(_library.MaxWalkingSpeed,sprint);
             Assert.AreEqual(.02f,Time.fixedDeltaTime,1e-6f);
@@ -295,25 +445,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 foreach(int fps in new[]{25,30,45,60,144})
                 foreach(double jitter in new[]{0,.1})
                 {
-                    _flock.enabled=false;
-                    _flock.enabled=true;
-                    bool fled=false;
-                    double elapsed=0;
-                    var random=new System.Random(fps);
-                    for(;;)
-                    {
-                        float m=(float)(System.Math.Floor(elapsed/.02)*.02*speed);
-                        var pos=OnTrack(path,m);
-                        Step(morning+elapsed,pos);
-                        fled|=_flock.Reaction(0)==BirdFright.Phase.Away;
-                        if(pos==path[^1])break;
-                        elapsed+=(1+jitter*(random.NextDouble()*2-1))/fps;
-                    }
+                    bool fled=Pass(path,speed,morning,fps,jitter);
                     if(fled)flushed++;
                     if(fled!=(speed>=sprint))errors++;
                 }
                 Debug.Log($"BIRD CHECK speed={speed} flushed {flushed}/10 morning={morning}");
             }
+            CheckTrackThroughTheYear();
             Assert.IsTrue(_flock.QuietPaths);
             Step(morning,far);
             var fen=_flock.Decision(0);
@@ -408,6 +546,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Debug.Log($"BIRD CHECK month jumps={jumps} max={max} feet={feet} dry={dry} splash={splash} patter={patter} blink={blink}");
             CheckWarnings(far);
+            CheckHomecomings(far);
             cam.transform.position=new Vector3(103,50,-10);
             CheckAllocations(morning,far);
             anchor.enabled=false;
@@ -446,7 +585,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var seed=env.FindProperty("_worldSeed");
             int original=seed.intValue;
             int returns=0, flights=0;
-            double worst=0;
+            double worst=0, settling=0;
+            int snapped=0;
             try
             {
                 for(int n=0;n<32;n++)
@@ -467,6 +607,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         Step(t,person);
                         if(_flock.Reaction(slot)!=BirdFright.Phase.Alert)continue;
                         bool airborne=false;
+                        var warned=BirdFright.Phase.Alert;
                         for(int j=1;j<=64;j++)
                         {
                             Step(t+j*.25,person);
@@ -476,6 +617,12 @@ namespace HiddenHarbours.Tests.PlayMode
                             Assert.True(b.Here,"vanished during warning");
                             double d=BirdHabits.Hyp(b.X-a.X,b.Y-a.Y);
                             airborne|=b.Wing;
+                            if(warned==BirdFright.Phase.Alert&&mode!=warned)
+                            {
+                                settling=System.Math.Max(settling,d);
+                                if(d>1)snapped++;
+                            }
+                            warned=mode;
                             if(!a.Wing&&!b.Wing)worst=System.Math.Max(worst,d);
                             if(mode==BirdFright.Phase.Calm)
                             {
@@ -493,10 +640,93 @@ namespace HiddenHarbours.Tests.PlayMode
                 seed.intValue=original;
                 env.ApplyModifiedPropertiesWithoutUndo();
             }
-            Debug.Log($"BIRD CHECK 32 seeds returns={returns} flights={flights} largest ground step={worst}");
+            Debug.Log($"BIRD CHECK 32 seeds returns={returns} flights={flights} largest ground step={worst} at the moment he settles={settling:F2} over a metre={snapped}");
             Assert.Greater(returns,20);
             Assert.Positive(flights);
             Assert.LessOrEqual(worst,.3);
+        }
+
+        double Body(int slot, BirdPose p)
+        {
+            foreach(var place in _library.Places)
+            {
+                if(slot<place.Site.cap)return p.Z+place.Species.Profile.Clip(p.State).baked_z[p.Frame];
+                slot-=place.Site.cap;
+            }
+            throw new System.ArgumentOutOfRangeException(nameof(slot));
+        }
+
+        // Scare a bird, leave him alone, and follow the drawn body at sixty frames a second
+        // through take-off, the way home, touch-down and the first second of his day.
+        void CheckHomecomings(Vector2 far)
+        {
+            var env=new SerializedObject((EnvironmentService)GameServices.Environment);
+            var seed=env.FindProperty("_worldSeed");
+            int original=seed.intValue, launches=0, returns=0, aloft=0, snaps=0;
+            double rise=0, touch=0, slide=0;
+            string where="";
+            try
+            {
+                for(int n=0;n<12;n++)
+                {
+                    seed.intValue=original+n;
+                    env.ApplyModifiedPropertiesWithoutUndo();
+                    foreach(int slot in new[]{0,1,2,3,4,7,8,9})
+                    {
+                        double t=600+n*3;
+                        Step(t,far);
+                        var a=_flock.Decision(slot);
+                        if(!a.Here||a.Wing||a.Hidden)continue;
+                        var person=new Vector2((float)a.X,(float)a.Y+2);
+                        _flock.enabled=false;
+                        _flock.enabled=true;
+                        Step(t,person);
+                        bool home=false, was=true;
+                        double calm=0;
+                        for(int i=0;i<2500;i++)
+                        {
+                            var mode=_flock.Reaction(slot);
+                            bool close=mode!=BirdFright.Phase.Away||_flock.Decision(slot).Here;
+                            t+=close?1/60d:.25;
+                            Step(t,mode==BirdFright.Phase.Away?far:i<240?person:far);
+                            var next=_flock.Reaction(slot);
+                            var b=_flock.Drawn(slot,t);
+                            if(mode==BirdFright.Phase.Away&&next==BirdFright.Phase.Back){home=true;returns++;was=false;}
+                            if(was&&a.Here&&b.Here&&close)
+                            {
+                                double step=System.Math.Abs(Body(slot,b)-Body(slot,a)), side=BirdHabits.Hyp(b.X-a.X,b.Y-a.Y);
+                                if(home)
+                                {
+                                    if(step>touch)
+                                    {
+                                        touch=step;
+                                        where=$"{slot} {a.State}->{b.State}";
+                                    }
+                                    slide=System.Math.Max(slide,side);
+                                    if(side>.3)snaps++;
+                                }
+                                else rise=System.Math.Max(rise,step);
+                            }
+                            was=true;
+                            if(!home&&mode==BirdFright.Phase.Crouch&&next==BirdFright.Phase.Away)launches++;
+                            if(home&&mode==BirdFright.Phase.Back&&next==BirdFright.Phase.Calm){calm=t;if(b.Wing)aloft++;}
+                            a=b;
+                            if(calm>0&&t>calm+1)break;
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                seed.intValue=original;
+                env.ApplyModifiedPropertiesWithoutUndo();
+            }
+            Debug.Log($"BIRD CHECK homecomings={returns} of {launches} met aloft={aloft} body step at take-off={rise:F3} coming home={touch:F3} ({where}) sideways={slide:F3} snaps={snaps}");
+            Assert.Greater(returns,20);
+            // The clips themselves move the body up to 0.18 m between two pictures.
+            Assert.LessOrEqual(rise,.25);
+            Assert.LessOrEqual(touch,.25);
+            Assert.Zero(snaps);
         }
 
         IEnumerator DiveComparison()
