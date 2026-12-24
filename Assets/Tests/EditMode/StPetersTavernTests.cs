@@ -619,8 +619,11 @@ namespace HiddenHarbours.Tests.EditMode
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
             // The evening light's hearth and window pools are lights with no lamp fitting, and its post lantern stands
             // outside on its post, not on a wall (StPetersTavernLight).
-            var glows = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true)
-                              .Where(g => g.name != StPetersTavernLight.HearthName
+            var lights = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true);
+            var oven = lights.Single(g => g.name == "oven glow");
+            Assert.AreEqual("kitchen range", oven.transform.parent.name);
+            Assert.AreEqual(HiddenHarbours.Art.LightPresets.Kind.Lantern, oven.Preset);
+            var glows = lights.Where(g => g != oven && g.name != StPetersTavernLight.HearthName
                                           && g.name != StPetersTavernLight.PostLanternName
                                           && g.name != StPetersTavernDoor.SpillLightName   // the light through the open door
 

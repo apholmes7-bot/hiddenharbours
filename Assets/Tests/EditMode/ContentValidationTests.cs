@@ -745,6 +745,7 @@ namespace HiddenHarbours.Tests.EditMode
             "heldprop.tavern_cards_hand", "heldprop.tavern_card", "heldprop.tavern_accordion_w05",
             "heldprop.tavern_accordion_w09", "heldprop.tavern_accordion_w13", "heldprop.tavern_accordion_w17",
             "heldprop.tavern_accordion_w21",
+            "heldprop.tavern_spoon",
         };
 
         /// <summary>

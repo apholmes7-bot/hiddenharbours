@@ -95,7 +95,7 @@ namespace HiddenHarbours.Art
             if (!figure.TryGetPosedGeometry(out Vector3[] verts, out int[] tris)) return false;
 
             Matrix4x4 m = caster.worldToLocalMatrix * figure.FacetTransform.localToWorldMatrix;
-            if (figure.OnFloor)
+            if (figure.OnFloor || figure.RaisedAshore)
             {
                 Vector3 feet = caster.InverseTransformPoint(figure.FacetTransform.position);
                 m.m03 -= feet.x;

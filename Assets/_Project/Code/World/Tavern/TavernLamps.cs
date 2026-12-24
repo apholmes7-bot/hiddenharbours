@@ -39,6 +39,9 @@ namespace HiddenHarbours.World
         private int _flatShown = -1;
 
         /// <summary>The tavern these lamps belong to.</summary>
+        [SerializeField] private TavernBandDef _band;
+        [SerializeField] private GameObject _musicBoard;
+
         public TavernDef Def => _def;
 
         /// <summary>True while the lamps are lit.</summary>
@@ -91,6 +94,8 @@ namespace HiddenHarbours.World
         /// calls it night. Returns whether they are lit. Public so a test drives it without a clock.</summary>
         public bool ApplyHour(float hourOfDay, bool skyNight)
         {
+            if (_band && _musicBoard && _musicBoard.activeSelf != _band.PlaysAt(hourOfDay))
+                _musicBoard.SetActive(!_musicBoard.activeSelf);
             int want = _def != null && _def.LampsLitAt(hourOfDay, skyNight) ? 1 : 0;
             if (want != _shown)
             {
