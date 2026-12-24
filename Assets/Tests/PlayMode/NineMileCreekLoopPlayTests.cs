@@ -565,6 +565,11 @@ namespace HiddenHarbours.Tests.PlayMode
             ShipwrightOffer dory = yard.Offer;
             Afford(dory.Price, "the dory");
             before = wallet.Money;
+            // A new game has its first dory on the island slip, and no yard sells a hull before she is launched.
+            // That launch is SlipDoryMendAndLaunchPlayTests' journey; this loop is the yard's trade after it.
+            Assert.That(yard.TryBuy(), Is.False, "the yard sold a hull with the first dory still on the slip.");
+            Assert.That(wallet.Money, Is.EqualTo(before), "a refused sale took money.");
+            GameServices.Save.SetFlag(SlipDoryStory.OnTheSlipFlag, false);
             Assert.That(yard.TryBuy(), Is.True, "the yard would not sell the dory.");
             Assert.That(before - wallet.Money, Is.EqualTo(dory.Price), "the dory cost something other than its price.");
             Assert.That(save.OwnedBoats, Does.Contain(dory.BoatId), "bought, and the dory is not owned.");
@@ -1069,7 +1074,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>A grid A* in body positions: a node is open where the depth at the body is wadeable and her
         /// foot circle (offset below the body) touches no solid collider but her own.</summary>
-        sealed class Planner
+        internal sealed class Planner
         {
             readonly Rigidbody2D _self;
             readonly Vector2 _footOffset;

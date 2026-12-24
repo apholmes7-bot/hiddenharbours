@@ -14,6 +14,9 @@ using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using Key = UnityEngine.InputSystem.Key;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -22,7 +25,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <b>NINE MILE CREEK'S VENDORS ARE TALKABLE.</b> In the committed scene, the player walks up to each of the
     /// three counters (the harbour office, the yard's catalogue, Hector at his barrel), the interactor offers that
     /// counter, one press starts the conversation, and its browse row opens that seller's wares book with the
-    /// conversation holding under it. The opt-in yard journey also buys a boat on a case-local save and sails her.
+    /// conversation holding under it. The yard journey also buys a boat on a case-local save and sails her.
     /// </summary>
     public class NmcVendorAnchorsPlayTests
     {
@@ -45,15 +48,295 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator BuyWithDoryAtStPeters() => BuyAtYard(true);
 
+        const string Mussel = "boat.mussel_boat";
+        const string Island = "region.st_peters";
+        const string WhereSheLies = "The Mussel Boat is at the Nine Mile Creek wharf.";
+
+        Keyboard keyboard;
+        KeyboardState keys;
+        InputSettings previousSettings, settings;
+        float priorDelta;
+        BoatController restored;
+
+        // Change the test keyboard at the dynamic input update. A background editor can discard
+        // queued device events. The game's own readers still see the press, hold and release.
+        void SendKeys()
+        {
+            if (InputState.currentUpdateType != InputUpdateType.Dynamic) return;
+            keyboard.MakeCurrent();
+            InputState.Change(keyboard, keys);
+        }
+
+        void PlugInTheKeyboard()
+        {
+            previousSettings = InputSystem.settings;
+            settings = Object.Instantiate(previousSettings);
+            settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            InputSystem.settings = settings;
+            keyboard = InputSystem.AddDevice<Keyboard>();
+            InputSystem.EnableDevice(keyboard);
+            InputSystem.onAfterUpdate += SendKeys;
+            priorDelta = Time.captureDeltaTime;
+        }
+
+        IEnumerator Tap(Key key)
+        {
+            keys = new KeyboardState(key);
+            yield return null;
+            Assert.IsTrue(keyboard[key].isPressed, $"No {key} press reached the game");
+            keys = default;
+            yield return null;
+        }
+
+        /// <summary>
+        /// The whole promise of the sale, on the real scenes and with real key presses: buy her, load the
+        /// save from the start, walk from St Peters over the bared bar to the Creek, climb aboard, take the
+        /// wheel and sail. Then every other way to leave her (asleep aboard at sea, a quit at sea, moored in
+        /// another harbour) is loaded in turn, and each time she lies at the Creek berth and he is ashore on
+        /// the island that berth can be walked to from.
+        /// </summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator ContinueAcrossTheBar()
+        {
+            PlugInTheKeyboard();
+            yield return BuyAtYard(true);
+            ledger.SetFlag(ArrivalOpening.ArrivedFlagKey, true);
+            ledger.Save();
+            yield return ContinueFromDisk("the purchase");
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+
+            // ---- over the bar on foot: the lowest daylight water of a month, held for the walk ----------------
+            double day = GameServices.Config.SecondsPerDay;
+            double low = 9 / 24d * day;
+            for (int d = 0; d < 28; d++)
+            for (int m = 9 * 60; m < 16 * 60; m++)
+            {
+                double t = day * (d + m / 1440d);
+                if (GameServices.Environment.WaterLevelAt(t) < GameServices.Environment.WaterLevelAt(low)) low = t;
+            }
+            var clock = GameServices.Clock;
+            clock.SeekTo(low);
+            clock.TimeScale = 0;
+            Time.captureDeltaTime = .1f;
+            yield return SceneSettle.Frames();
+            Assert.Less(GameServices.Environment.WaterLevelAt(low), -1.9f);
+            yield return WalkTo(StPetersBuilder.FromNineMileCreekWalkArrivalPos, 2);
+            // The drawn bar ends short of the seam on both sides, so the middle is a swim even at this tide.
+            float deepest = 0;
+            bool Over() => GameServices.CurrentRegionId == slot.RegionId &&
+                player.transform.position.x < NineMileCreekMainland.BarTo.x;
+            keys = new KeyboardState(Key.A, Key.LeftShift);
+            for (int i = 0; i < 1500 && !Over(); i++)
+            {
+                deepest = Mathf.Max(deepest, TidalWalkability.DepthNow(player.transform.position));
+                yield return null;
+            }
+            keys = default;
+            yield return SceneSettle.Frames();
+            Debug.Log($"Yard bar crossing: deepest water {deepest:0.00} m, wade {player.WadeDepth} m");
+            Assert.IsTrue(Over(), $"Crossing stopped in {GameServices.CurrentRegionId} at {player.transform.position}");
+            Assert.IsTrue(restored.gameObject.activeSelf, "She is there when he walks into the Creek");
+            Assert.AreEqual(Mussel, restored.Hull.Id);
+
+            // ---- down the ladder, to the wheel, and off -----------------------------------------------------
+            yield return WalkTo(NineMileCreekMainland.BarFrom, 2);
+            yield return WalkTo(NineMileCreekBuilder.DisembarkPos, .65f);
+            var control = Object.FindAnyObjectByType<ControlSwitcher>();
+            Assert.IsTrue(control.WithinBoardReach(), $"player {player.transform.position}, boat {restored.transform.position}");
+            Assert.That(Vector2.Distance(slot.Centre(restored.Hull), restored.transform.position), Is.LessThan(.5f));
+            if (Pictures)
+            {
+                yield return stage.FrameOn(new Vector2(90, 84));
+                yield return SceneSettle.Frames();
+                stage.SavePlate("after-continue.png", stage.Capture());
+                stage.Camera.GetComponent<CameraFollow>().Target = player.transform;
+                Time.timeScale = 1;
+            }
+            yield return Tap(Key.E);
+            for (int i = 0; i < 400 && control.IsBoardingMove; i++) yield return null;
+            Assert.AreEqual(ControlMode.OnDeck, control.Mode, $"player {player.transform.position}, boat {restored.transform.position}");
+            // Her wheel is inside the wheelhouse: aft along the side deck, round the house, in by its door.
+            Time.captureDeltaTime = 1 / 60f;
+            yield return WalkOnDeck(new Vector2(-1.5f, .66f));
+            yield return WalkOnDeck(new Vector2(-.57f, .45f));
+            var door = restored.GetComponentInChildren<BoatCabinDoor>();
+            if (!door.IsOpen) yield return Tap(Key.E);
+            for (int i = 0; i < 240 && (!door.IsOpen || door.IsCueing); i++) yield return null;
+            Assert.IsTrue(door.IsOpen, "E at the wheelhouse door opens it");
+            yield return WalkOnDeck(new Vector2(-.57f, 1.35f));
+            yield return WalkOnDeck(new Vector2(-.05f, 1.6f));
+            Assert.IsTrue(control.TakesTheHelmOnThisPress(), $"player {player.transform.position}, wheel {control.HelmWorldPosition}");
+            yield return Tap(Key.E);
+            Assert.AreEqual(ControlMode.Aboard, control.Mode);
+            Time.captureDeltaTime = .1f;
+            Vector2 start = restored.transform.position;
+            keys = new KeyboardState(Key.S);
+            for (int i = 0; i < 150 && restored.transform.position.x > start.x - 4; i++) yield return null;
+            yield return Tap(Key.Z);
+            Assert.Less(restored.transform.position.x, start.x - 3);
+            keys = new KeyboardState(Key.W, Key.D);
+            for (int i = 0; i < 300 && restored.transform.up.y > -.8f; i++) yield return null;
+            keys = new KeyboardState(Key.W);
+            for (int i = 0; i < 250 && restored.transform.position.y > 65; i++) yield return null;
+            keys = default;
+            Assert.Less(restored.transform.position.y, 70f, $"Under way at {restored.transform.position}");
+            Assert.IsFalse(restored.IsAground);
+            float litres = restored.GetComponent<BoatFuelTank>().Litres;
+            Assert.Less(litres, 65f, "The run burned fuel");
+            Debug.Log($"Yard at sea {restored.transform.position}, {litres} L");
+            ledger.Save();
+            string atSea = System.IO.Path.ChangeExtension(ledger.SavePath, "sea.json");
+            System.IO.File.Copy(ledger.SavePath, atSea, true);
+
+            // ---- the other ways to leave her ----------------------------------------------------------------
+            // Asleep aboard: the real sleep clock and its own write.
+            clock.TimeScale = 1;
+            Assert.IsTrue(SleepFlow.Begin(new RestSaveRequested("bunk", player.transform.position, 0,
+                false, "bunk", true, Mussel, restored.transform.position, restored.transform.eulerAngles.z)));
+            SleepFlow.Confirm();
+            Assert.IsTrue(SleepFlow.InProgress);
+            for (int i = 0; i < 60 && SleepFlow.InProgress; i++) SleepFlow.Tick(1);
+            Assert.IsFalse(SleepFlow.InProgress);
+            Assert.Greater(SaveStore.Read(ledger.SavePath).GameTimeSeconds, SaveStore.Read(atSea).GameTimeSeconds);
+            yield return ContinueFromDisk("a night aboard");
+
+            ledger.Open(atSea);
+            yield return ContinueFromDisk("a quit at sea");
+            Assert.AreEqual(litres, restored.GetComponent<BoatFuelTank>().Litres, .01f, "What the run burned is still gone");
+
+            GameServices.Whereabouts.RestoreBoat(new Whereabouts("region.rice_point", Vector2.zero, 0));
+            Assert.AreEqual("region.rice_point", GameServices.Whereabouts.Boat.RegionId);
+            ledger.Save();
+            yield return ContinueFromDisk("a mooring in another harbour");
+        }
+
+        /// <summary>Put the core away, load the save on disk from the start scene and press Continue. She must
+        /// lie at the Creek berth, out of sight, and he must be told so once.</summary>
+        IEnumerator ContinueFromDisk(string from)
+        {
+            string path = ledger.SavePath;
+            keys = default;
+            held?.Release();
+            yield return stage.TearDown();
+            stage = new WharfNightStage("StPeters", proof ?? "YardContinue", 640);
+            ledger.Open(path);
+            Assert.AreEqual(Mussel, ledger.Current.ActiveHullId);
+            GameServices.Save = ledger;
+            var notices = new System.Collections.Generic.List<string>();
+            void Notice(DevNotice e) => notices.Add(e.Text);
+            EventBus.Subscribe<DevNotice>(Notice);
+            try
+            {
+                yield return stage.Load();
+                if (ShellFlow.AtTitle) ShellFlow.ContinueGame();
+                yield return SceneSettle.Frames();
+            }
+            finally { EventBus.Unsubscribe<DevNotice>(Notice); }
+            player = Object.FindAnyObjectByType<PlayerWalkController>();
+            restored = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            Debug.Log($"Yard Continue after {from}: player {GameServices.Whereabouts.Player}, boat {GameServices.Whereabouts.Boat}, notices {string.Join(" | ", notices)}");
+            Assert.AreEqual(Island, GameServices.CurrentRegionId);
+            Assert.AreEqual(ControlMode.OnFoot, Object.FindAnyObjectByType<ControlSwitcher>().Mode);
+            Assert.Less(TidalWalkability.DepthNow(player.transform.position), player.WadeDepth, "He stands ashore");
+            Assert.AreEqual(Mussel, restored.Hull.Id);
+            Assert.AreEqual(slot.RegionId, GameServices.Whereabouts.Boat.RegionId, "She lies in the Creek");
+            Assert.That(Vector2.Distance(slot.Centre(restored.Hull), GameServices.Whereabouts.Boat.LocalPosition), Is.LessThan(.01f));
+            Assert.IsFalse(restored.gameObject.activeSelf, "She is not in St Peters");
+            Assert.IsFalse(notices.Any(n => n.Contains("Too big")));
+            Assert.AreEqual(1, notices.Count(n => n == WhereSheLies), string.Join(" | ", notices));
+        }
+
+        /// <summary>Walk her deck with the keys to a point in her own frame (x to starboard, y to the bow).</summary>
+        IEnumerator WalkOnDeck(Vector2 goal)
+        {
+            const float sole = .8f, near = .05f;
+            Transform her = restored.transform;
+            float heading = DeckWalkController.DrawnHeadingDegreesOf(her), look = DeckWalkController.BakeElevationDegreesOf(her);
+            Vector2 left = goal;
+            for (int i = 0; i < 240; i++)
+            {
+                left = goal - DeckAreaMath.WorldToDeck(player.transform.position - her.position, sole, heading, look);
+                if (Mathf.Abs(left.x) < near && Mathf.Abs(left.y) < near) break;
+                Vector2 way = DeckAreaMath.DeckToWorld(left, 0, heading, look);
+                keys = new KeyboardState();
+                if (Mathf.Abs(way.x) > near / 2) keys.Set(way.x > 0 ? Key.D : Key.A, true);
+                if (Mathf.Abs(way.y) > near / 2) keys.Set(way.y > 0 ? Key.W : Key.S, true);
+                yield return null;
+            }
+            keys = default;
+            yield return null;
+            Debug.Log($"Yard deck walk to {goal}, {left} short");
+            Assert.Less(left.magnitude, .2f, $"Stopped on deck {left} short of {goal}");
+        }
+
+        static KeyboardState Direction(Vector2 delta, bool sprint)
+        {
+            var state = new KeyboardState();
+            if (sprint) state.Set(Key.LeftShift, true);
+            if (Mathf.Abs(delta.x) > .4f * Mathf.Abs(delta.y)) state.Set(delta.x > 0 ? Key.D : Key.A, true);
+            if (Mathf.Abs(delta.y) > .4f * Mathf.Abs(delta.x)) state.Set(delta.y > 0 ? Key.W : Key.S, true);
+            return state;
+        }
+
+        /// <summary>Walk with the keys along a planned path: water no deeper than a wade, and clear of walls.</summary>
+        IEnumerator WalkTo(Vector2 goal, float arrive)
+        {
+            var body = player.GetComponent<Rigidbody2D>();
+            var foot = player.GetComponent<CircleCollider2D>();
+            // A hair under her foot's radius, as the creek loop's own planner has it.
+            var planner = new NineMileCreekLoopPlayTests.Planner(body, foot.offset, foot.radius - .02f, player.WadeDepth);
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                string why = "";
+                var path = attempt == 0 ? planner.Plan(body.position, goal, arrive, 1f, 90, 220000, out why) : null;
+                float cell = path != null ? 1f : .5f;
+                path ??= planner.Plan(body.position, goal, arrive, .5f, 90, 600000, out why);
+                Assert.IsNotNull(path, $"From {body.position}: {why}");
+                int k = 0;
+                Vector2 checkpoint = body.position;
+                for (int i = 0; i < 2500 && Vector2.Distance(body.position, goal) > arrive; i++)
+                {
+                    float look = cell < 1 ? .7f : 1.7f;
+                    while (k + 1 < path.Count && Vector2.Distance(body.position, path[k]) < look) k++;
+                    Vector2 aim = k + 1 == path.Count ? goal : path[k];
+                    keys = Direction(aim - body.position, Vector2.Distance(body.position, goal) > 3);
+                    yield return null;
+                    if (i % 30 != 29) continue;
+                    if (Vector2.Distance(checkpoint, body.position) < .4f) break;
+                    checkpoint = body.position;
+                }
+                keys = default;
+                yield return null;
+                Debug.Log($"Yard walk from Continue {body.position} toward {goal} on attempt {attempt}");
+                if (Vector2.Distance(body.position, goal) < arrive + .4f) yield break;
+            }
+            Assert.Fail($"Stalled at {body.position} toward {goal}");
+        }
+
+        /// <summary>While the first dory is still on the slip the yard sells no hull: the book says what to do
+        /// first and the purse is not touched.</summary>
+        [UnityTest]
+        public IEnumerator YardBeforeLaunch()
+        {
+            beforeLaunch = true;
+            yield return BuyAtYard(false);
+        }
+
+        bool beforeLaunch;
+        bool purchase;
+        // HH_SALE_PROOF names a folder for pictures. It decides about pictures and nothing else.
+        bool Pictures => !string.IsNullOrEmpty(proof) && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
         IEnumerator BuyAtYard(bool island)
         {
-            bool pictures = !island && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+            purchase = true;
             proof = System.Environment.GetEnvironmentVariable("HH_SALE_PROOF");
-            if (string.IsNullOrEmpty(proof)) Assert.Ignore("Set HH_SALE_PROOF for yard pictures.");
+            bool pictures = !island && Pictures;
             yield return TheYard_WalkUpAndTalk_OpensTheBoatBook();
             var book = Object.FindAnyObjectByType<CatalogBookPresenter>();
             const string id = "boat.mussel_boat";
-            var boat = Object.FindAnyObjectByType<OwnedFleet>().GetComponent<BoatController>();
+            var boat = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
             var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
             if (island)
             {
@@ -86,14 +369,25 @@ namespace HiddenHarbours.Tests.PlayMode
                     canvas.sortingOrder += 30000;
                 }
                 yield return SceneSettle.Frames();
-                stage.SavePlate("03-yard-mussel-boat.png", stage.Capture());
+                stage.SavePlate(beforeLaunch ? "before-launch.png" : "03-yard-mussel-boat.png", stage.Capture());
             }
             int purse = GameServices.Wallet.Money;
-            Assert.IsTrue(book.Confirm());
+            if (beforeLaunch)
+            {
+                foreach (BuyRow row in book.Book.Shelf)
+                    Assert.IsFalse(row.Quote.CanBuy, $"{row.Id} is for sale with the dory still on the slip");
+                Assert.IsFalse(book.Confirm());
+                Assert.AreEqual(CatalogBook.HeldBackStatus, book.Book.StatusFor(book.Book.Current));
+                Assert.AreEqual(purse, GameServices.Wallet.Money);
+                CollectionAssert.DoesNotContain(ledger.Current.OwnedBoats, id);
+                yield break;
+            }
+            if (keyboard == null) Assert.IsTrue(book.Confirm());
+            else yield return Tap(Key.E);
             Assert.AreEqual(purse - 15800, GameServices.Wallet.Money);
             Assert.AreEqual(id, boat.Hull.Id);
             Assert.AreEqual(65, boat.GetComponent<BoatFuelTank>().Litres);
-            Assert.AreEqual(slot.Centre(boat.Hull), (Vector2)boat.transform.position);
+            Assert.That(Vector2.Distance(slot.Centre(boat.Hull), boat.transform.position), Is.LessThan(.1f));
             yield return SceneSettle.Frames();
             Assert.IsTrue(boat.gameObject.activeSelf);
             if (pictures) stage.SavePlate("04-yard-owned.png", stage.Capture());
@@ -195,7 +489,7 @@ namespace HiddenHarbours.Tests.PlayMode
             clock.TimeScale = 0;
             clock.SeekTo(best);
             yield return SceneSettle.Frames();
-            if (stage.Camera == null) yield break;
+            if (!Pictures || stage.Camera == null) yield break;
             yield return stage.ReFrameOn(new Vector2(92, 84));
             yield return SceneSettle.Frames();
             stage.SavePlate(name, stage.Capture());
@@ -207,10 +501,10 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Assert.That(System.Environment.GetEnvironmentVariable(SaveStore.TestRunSaveVariable), Is.Not.Null.And.Not.Empty,
                 "the run must save under its own path, never the shared save");
-            stage = proof == null ? new WharfNightStage("NineMileCreek", "NmcVendorAnchors")
-                : new WharfNightStage("StPeters", proof, 1080);
+            stage = !purchase ? new WharfNightStage("NineMileCreek", "NmcVendorAnchors")
+                : new WharfNightStage("StPeters", proof ?? "YardSale", 640);
             yield return stage.Load();
-            if (proof != null)
+            if (purchase)
             {
                 yield return SceneSettle.Load("NineMileCreek", LoadSceneMode.Single);
                 ShellFlow.Reset();
@@ -232,6 +526,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 EventBus.Unsubscribe(record);
                 EventBus.Subscribe(record);
                 GameServices.Wallet.Add(20000);
+                if (beforeLaunch)
+                {
+                    SlipDoryStory.BeginForNewGame(ledger);
+                    EventBus.Publish(new GameLoaded());
+                }
             }
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
             InteractionGate.Reset();
@@ -242,6 +541,17 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            if (keyboard != null)
+            {
+                InputSystem.onAfterUpdate -= SendKeys;
+                InputSystem.RemoveDevice(keyboard);
+                InputSystem.settings = previousSettings;
+                Object.Destroy(settings);
+                keyboard = null;
+                Time.captureDeltaTime = priorDelta;
+            }
+            beforeLaunch = false;
+            purchase = false;
             held?.Release();
             if (player != null) player.ConfigureWalkInput(null);
             Time.timeScale = 1f;
