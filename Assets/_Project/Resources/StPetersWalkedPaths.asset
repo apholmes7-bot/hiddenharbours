@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7556e28ccdb1cc9c722e0d661e1525e7, type: 3}
+  m_Name: StPetersWalkedPaths
+  m_EditorClassIdentifier: 
+  RegionId: region.st_peters
+  Margin: 0.6
+  Paths:
+  - PathId: path.stp_alder_fall_walk
+    Width: 0.9
+    Points:
+    - {x: 100.25, y: 63.35}
+    - {x: 101.6, y: 63.2}
+    - {x: 102.8, y: 63.35}
+    - {x: 103.45, y: 63.48}
+  - PathId: path.stp_bait_store_walk
+    Width: 1.2
+    Points:
+    - {x: 185.8, y: 0.3}
+    - {x: 186.6, y: -3.4}
+    - {x: 186.7, y: -7.4}
+    - {x: 186.1, y: -11.2}
+  - PathId: path.stp_bar_head_road
+    Width: 1.5
+    Points:
+    - {x: -40, y: 1.6}
+    - {x: -44, y: 0.7}
+    - {x: -47.5, y: 0.4}
+    - {x: -51, y: 0.3}
+    - {x: -54.5, y: 0.1}
+    - {x: -58, y: -0.1}
+    - {x: -61.5, y: 0}
+  - PathId: path.stp_barren_path
+    Width: 0.9
+    Points:
+    - {x: 17, y: 47}
+    - {x: 25, y: 46.5}
+    - {x: 33, y: 44.5}
+    - {x: 41, y: 43.5}
+    - {x: 50, y: 43.5}
+    - {x: 58, y: 46}
+    - {x: 64, y: 51.5}
+    - {x: 68, y: 58}
+    - {x: 70, y: 64}
+  - PathId: path.stp_cliff_walk
+    Width: 1
+    Points:
+    - {x: 178, y: -2.5}
+    - {x: 177, y: -7}
+    - {x: 177.6, y: -11.5}
+    - {x: 178.8, y: -18.9}
+    - {x: 174.8, y: -24.8}
+    - {x: 171.8, y: -32}
+    - {x: 169.1, y: -34.5}
+    - {x: 166.4, y: -37.1}
+    - {x: 163.4, y: -38.3}
+    - {x: 160.4, y: -38.7}
+    - {x: 158.686, y: -39.832}
+    - {x: 154.214, y: -42.068}
+    - {x: 152.8, y: -43.8}
+    - {x: 146.1, y: -47.4}
+    - {x: 139.2, y: -50.7}
+    - {x: 132.1, y: -53.5}
+    - {x: 124.8, y: -56}
+    - {x: 117.4, y: -58.1}
+    - {x: 109.9, y: -59.9}
+    - {x: 102.3, y: -61.3}
+    - {x: 94.6, y: -62.5}
+    - {x: 86.9, y: -63.3}
+    - {x: 79.1, y: -63.8}
+    - {x: 71.4, y: -64}
+    - {x: 65.4, y: -62.6}
+    - {x: 59.6, y: -58.6}
+    - {x: 52, y: -54.6}
+    - {x: 43, y: -53.4}
+    - {x: 35, y: -54.2}
+    - {x: 28, y: -55.6}
+    - {x: 22.5, y: -57.1}
+    - {x: 17.8, y: -56.9}
+    - {x: 12.5, y: -55.3}
+    - {x: 7.7, y: -53.5}
+    - {x: 0.6, y: -50.6}
+    - {x: -6.3, y: -47.3}
+    - {x: -12.9, y: -43.7}
+    - {x: -19.2, y: -39.6}
+    - {x: -25.1, y: -35}
+    - {x: -30.5, y: -29.9}
+    - {x: -35.2, y: -24.4}
+    - {x: -39.1, y: -18.4}
+    - {x: -41.5, y: -11}
+    - {x: -43.5, y: -4}
+  - PathId: path.stp_east_gap_path
+    Width: 0.9
+    Points:
+    - {x: 159.7, y: -39.162}
+    - {x: 160.6, y: -43.2}
+    - {x: 162.4, y: -46.6}
+    - {x: 165.5, y: -49.5}
+  - PathId: path.stp_ginnys_camper_walk
+    Width: 0.7
+    Points:
+    - {x: 79.5, y: 38.3}
+    - {x: 82.3, y: 39.6}
+    - {x: 84.8, y: 40.1}
+  - PathId: path.stp_ginnys_garden_row
+    Width: 0.7
+    Points:
+    - {x: 80.2, y: 20.8}
+    - {x: 80.2, y: 13.3}
+  - PathId: path.stp_ginnys_garden_walk
+    Width: 0.7
+    Points:
+    - {x: 76.8, y: 25.5}
+    - {x: 76.9, y: 23.2}
+    - {x: 78.6, y: 21.6}
+    - {x: 80.2, y: 20.9}
+  - PathId: path.stp_ginnys_hens_walk
+    Width: 0.7
+    Points:
+    - {x: 76.4, y: 25.6}
+    - {x: 74.7, y: 23.6}
+    - {x: 73.4, y: 22.3}
+  - PathId: path.stp_ginnys_north_walk
+    Width: 0.75
+    Points:
+    - {x: 77.1, y: 27}
+    - {x: 77.4, y: 30.6}
+    - {x: 78.2, y: 33.2}
+    - {x: 79.5, y: 38.3}
+    - {x: 80.1, y: 43.9}
+    - {x: 83.6, y: 45.3}
+    - {x: 86, y: 45}
+  - PathId: path.stp_ginnys_path
+    Width: 1.3
+    Points:
+    - {x: 52, y: 28.9}
+    - {x: 57, y: 28.3}
+    - {x: 62, y: 27}
+    - {x: 69.5, y: 26.5}
+    - {x: 76.74, y: 26.13}
+  - PathId: path.stp_ginnys_track
+    Width: 1.6
+    Points:
+    - {x: 86, y: 45}
+    - {x: 91.5, y: 50}
+    - {x: 96, y: 55.5}
+    - {x: 99, y: 61}
+    - {x: 100.5, y: 65}
+    - {x: 101, y: 69.5}
+  - PathId: path.stp_ginnys_woodshed_walk
+    Width: 0.7
+    Points:
+    - {x: 78.2, y: 33.2}
+    - {x: 83, y: 33}
+    - {x: 87.6, y: 33}
+    - {x: 91, y: 33.1}
+  - PathId: path.stp_heath_path
+    Width: 1.2
+    Points:
+    - {x: 2.5, y: 7}
+    - {x: 3.5, y: -4}
+    - {x: 5.5, y: -18}
+    - {x: 8, y: -32}
+    - {x: 10.5, y: -45}
+    - {x: 12.5, y: -55.3}
+  - PathId: path.stp_lookout_spur
+    Width: 0.8
+    Points:
+    - {x: 166.4, y: -37}
+    - {x: 166.3, y: -37.8}
+    - {x: 166.2, y: -38.4}
+  - PathId: path.stp_reef_walk
+    Width: 0.9
+    Points:
+    - {x: 70, y: 64}
+    - {x: 70.5, y: 70}
+    - {x: 70, y: 76}
+    - {x: 70.5, y: 82}
+    - {x: 70, y: 88}
+  - PathId: path.stp_shore_path
+    Width: 1
+    Points:
+    - {x: -36, y: 3}
+    - {x: -40, y: 14}
+    - {x: -40.5, y: 26}
+    - {x: -36.5, y: 37}
+    - {x: -30, y: 45.5}
+    - {x: -23, y: 51.5}
+    - {x: -14, y: 56}
+    - {x: -4, y: 59}
+    - {x: 5, y: 61}
+    - {x: 12, y: 61.5}
+    - {x: 19, y: 61.5}
+    - {x: 27, y: 60.5}
+    - {x: 36, y: 58.5}
+    - {x: 45, y: 57.5}
+    - {x: 54, y: 57}
+    - {x: 62, y: 60}
+    - {x: 70, y: 64}
+    - {x: 79, y: 63}
+    - {x: 88, y: 60.5}
+    - {x: 97, y: 59}
+    - {x: 100.25, y: 63.35}
+    - {x: 101.6, y: 63.2}
+    - {x: 102.8, y: 63.35}
+    - {x: 103.45, y: 63.48}
+    - {x: 103.85, y: 63.5}
+    - {x: 104.55, y: 63.95}
+    - {x: 105.15, y: 64.26}
+    - {x: 105.8, y: 64.5}
+    - {x: 106.45, y: 64.36}
+    - {x: 107.05, y: 64.06}
+    - {x: 116, y: 60.5}
+    - {x: 126, y: 62.5}
+    - {x: 135, y: 64.5}
+    - {x: 143, y: 62}
+    - {x: 151, y: 56}
+    - {x: 158, y: 47}
+    - {x: 161, y: 36}
+    - {x: 160.5, y: 24}
+    - {x: 158.5, y: 12}
+    - {x: 157, y: 5}
+  - PathId: path.stp_loft_spur
+    Width: 0.9
+    Points:
+    - {x: 186.3, y: 15.9}
+    - {x: 184.8, y: 19.2}
+    - {x: 183.9, y: 20.9}
+  - PathId: path.stp_strand_path
+    Width: 1.1
+    Points:
+    - {x: 178.4, y: 0.9}
+    - {x: 181.6, y: 6}
+    - {x: 184.1, y: 12.1}
+    - {x: 186.3, y: 15.9}
+    - {x: 189.4, y: 19.9}
+    - {x: 192.3, y: 23.6}
+    - {x: 194.9, y: 27.4}
+  - PathId: path.stp_west_gap_path
+    Width: 0.9
+    Points:
+    - {x: 12.5, y: -55.3}
+    - {x: 11.6, y: -57.6}
+    - {x: 11, y: -59}
+    - {x: 10.4, y: -63.8}
+    - {x: 10, y: -66.5}
+  - PathId: path.stp_whelps_cottage_door
+    Width: 0.9
+    Points:
+    - {x: 167.7, y: -32.9}
+    - {x: 168.4, y: -33.7}
+    - {x: 169.1, y: -34.5}
+  - PathId: path.stp_whelps_cottage_yard
+    Width: 2.6
+    Points:
+    - {x: 162.1, y: -23.9}
+    - {x: 157.3, y: -28.7}
+    - {x: 157, y: -29.5}
+    - {x: 157.4, y: -30.3}
+    - {x: 163.1, y: -36.1}
+  - PathId: path.stp_woods_track
+    Width: 1.35
+    Points:
+    - {x: 164.6, y: 1.5}
+    - {x: 163.3, y: 5.2}
+    - {x: 161, y: 11.2}
+    - {x: 158.9, y: 18.4}
+    - {x: 157.8, y: 25.8}
+    - {x: 158.6, y: 33.2}
+    - {x: 161.1, y: 40.3}
+    - {x: 163.6, y: 48.5}
