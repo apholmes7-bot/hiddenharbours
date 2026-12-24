@@ -106,6 +106,7 @@ namespace HiddenHarbours.Art
         readonly BirdSite[] _territories;
         readonly BirdProfile _sp;
         readonly IBirdWorld _world;
+        readonly Func<BirdPoint,double,BirdPoint> _footing;
         readonly uint _place, _species;
         readonly bool _hen;
         const double Hour = 75, DaySeconds = 24 * Hour;
@@ -115,9 +116,10 @@ namespace HiddenHarbours.Art
             new(0,-1), new(-Diagonal,-Diagonal), new(-1,0), new(-Diagonal,Diagonal)
         };
 
-        public BirdHabits(int seed, BirdProfile species, BirdSite[] sites, BirdSite site, int slot, IBirdWorld world)
+        public BirdHabits(int seed, BirdProfile species, BirdSite[] sites, BirdSite site, int slot, IBirdWorld world,
+            Func<BirdPoint,double,BirdPoint> footing = null)
         {
-            _seed = seed; _slot = slot; _world = world; _site = site; _territories = sites;
+            _seed = seed; _slot = slot; _world = world; _footing = footing; _site = site; _territories = sites;
             _sp = species; _place = GullHash.Id(site.id); _species = GullHash.Id(species.species);
             _hen = Draw(slot, 0, 21) < species.share;
         }

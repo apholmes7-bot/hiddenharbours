@@ -14,6 +14,14 @@ namespace HiddenHarbours.Art
         public Vector2 DryRefuge;
         public float MaxStandingDepth;
 
+        public BirdPoint Footing(BirdPoint point, float tide, ITidalTerrain ground, IStillWater still)
+        {
+            var pose = new BirdPose { X = point.x, Y = point.y };
+            return ResolveFooting(ref pose,tide,ground,still) ? pose.Point : DryRefugePoint;
+        }
+
+        BirdPoint DryRefugePoint => new(DryRefuge.x,DryRefuge.y);
+
         // The lower end of a shell bed floods first. Keep the kit's chosen step if possible,
         // otherwise find dry footing along the segment toward the upper end of this bed.
         public bool ResolveFooting(ref BirdPose pose, float tide, ITidalTerrain ground, IStillWater still)

@@ -140,8 +140,10 @@ namespace HiddenHarbours.Art
                 var sites = new BirdSite[n];
                 n = 0;
                 foreach (var other in _library.Places) if (other.Species == place.Species) sites[n++] = other.Site;
+                BirdPoint Footing(BirdPoint point, double tide) =>
+                    place.Footing(point,(float)tide,GameServices.TidalTerrain,GameServices.StillWater);
                 for (int slot = 0; slot < place.Site.cap; slot++)
-                    _birds[i++].Schedule = new BirdHabits(seed,place.Species.Profile,sites,place.Site,slot,this);
+                    _birds[i++].Schedule = new BirdHabits(seed,place.Species.Profile,sites,place.Site,slot,this,Footing);
             }
         }
 

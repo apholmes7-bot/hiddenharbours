@@ -134,7 +134,14 @@ namespace HiddenHarbours.Art
         {
             int r = (int)Floor((double)k/count), index = _slot*32+(k-r*count);
             var p = Ellipse(_site.bed,Draw(_slot,r,3),Draw(_slot,r,4));
-            return new(p.x+(Draw(index,r,8)-.5)*_sp.wander_m,p.y+(Draw(index,r,9)-.5)*_sp.wander_m);
+            var point = new BirdPoint(p.x+(Draw(index,r,8)-.5)*_sp.wander_m,p.y+(Draw(index,r,9)-.5)*_sp.wander_m);
+            if (_footing == null) return point;
+            // Both adjacent legs ask for the same endpoint, including the lift
+            // and glide across rounds. Allow for the tide through the next turn.
+            int step = k-r*count;
+            double at = (r+Draw(_slot,0,5))*_sp.round_s+step*_sp.turn_s;
+            double before = step == 0 ? _sp.round_s-_sp.walk_s : _sp.turn_s;
+            return _footing(point,Max(_world.Tide(at-before),_world.Tide(at+_sp.turn_s)));
         }
 
         BirdPose Forager(double t)
