@@ -246,7 +246,7 @@ namespace HiddenHarbours.Boats
         {
             EnsureRefs();
             return IsHeld && _rb != null
-                ? ConstrainToRope(destination, _rb.position, RopeLength, 0f) : destination;
+                ? ConstrainToRope(destination, _rb.position + PlanSide, RopeLength, 0f) : destination;
         }
 
         /// <summary>Use the existing depth law. An ebb may ground her in place, but she cannot
@@ -280,6 +280,9 @@ namespace HiddenHarbours.Boats
             }
         }
 
+        // Where the lines hold her from: her place against the wall by plan, not the picture's standoff.
+        private Vector2 PlanSide => _boat != null ? _boat.BerthPlanSide : Vector2.zero;
+
         private void GuardWater()
         {
             EnsureRefs();
@@ -296,10 +299,11 @@ namespace HiddenHarbours.Boats
                     _rb.linearVelocity = Vector2.zero;
                 }
             }
-            if ((IsRooted || IsMadeFast) && _boat != null && _boat.Hull != null)
+            if ((IsRooted || IsMadeFast || IsHeld) && _boat != null && _boat.Hull != null)
             {
                 var slot = _boat.Berths.At(_boat.BerthRegionId, _rb.position);
-                if (slot != null && slot.Fits(_boat.Hull))
+                // In the hand she is held off a drawn wall only; at a timber pier the painter alone holds her.
+                if (slot != null && slot.Fits(_boat.Hull) && (!IsHeld || slot.HasDrawnWall))
                 {
                     var outline = HullFootprint.FromBowDirection(_rb.position, transform.up,
                         _boat.Hull.LengthMeters, HullPresence.HalfBeamOf(_boat.Hull));
@@ -520,7 +524,7 @@ namespace HiddenHarbours.Boats
         private float ComputeLoad01()
         {
             if (_boatCleat == null || _shoreCleat == null) return 0f;
-            float span = MooringLineMath.Span(_boatCleat.WorldPosition, _boatCleat.ElevationMeters,
+            float span = MooringLineMath.Span(_boatCleat.WorldPosition + PlanSide, _boatCleat.ElevationMeters,
                                               _shoreCleat.WorldPosition, _shoreCleat.ElevationMeters);
             return MooringLineMath.Load01(span, _scopeMetres);
         }
@@ -655,7 +659,7 @@ namespace HiddenHarbours.Boats
                 ? GameServices.Environment.Sample()
                 : default;
 
-            Vector2 tie = _anchor.Position;
+            Vector2 tie = _anchor.Position - PlanSide;
 
             // --- The sea works on the idle hull: wind + tide drift (deterministic), in every moored state. ---
             // Reads the hull's own drag/windage stats (data, not code) — the same model the helm uses.
@@ -843,6 +847,16 @@ namespace HiddenHarbours.Boats
             }
         }
 
+        private IHullPresence _presence;
+        private float PictureRise
+        {
+            get
+            {
+                if (_presence as Object == null) _presence = GetComponent<IHullPresence>();
+                return _presence as Object != null ? _presence.PictureRise : 0f;
+            }
+        }
+
         private Vector2[] _curveBuffer;
 
         private void UpdateRopeVisual()
@@ -873,7 +887,9 @@ namespace HiddenHarbours.Boats
             }
             else
             {
-                slack = Slack01((boat - tie).magnitude, RopeLength);
+                slack = Slack01((boat + PlanSide - tie).magnitude, RopeLength);
+                // As above: the drawn end is on the drawn hull, wherever the tide has her.
+                boat.y += PictureRise;
             }
 
             int n = Mathf.Max(2, _ropeSegments);

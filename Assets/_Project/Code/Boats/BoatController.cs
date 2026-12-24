@@ -214,6 +214,9 @@ namespace HiddenHarbours.Boats
         /// <summary>The region carrying this hull. It can stay behind when its owner walks away.</summary>
         public string BerthRegionId { get; set; }
         public BerthChart Berths { get; } = new BerthChart();
+
+        /// <summary>Add to her position to measure a reach to the wharf she lies at (<see cref="PlayerBerth.PlanSide"/>).</summary>
+        public Vector2 BerthPlanSide => Berths.PlanSide(BerthRegionId, transform, _hull);
         public bool IsAground { get; private set; }
 
         // True once a physics tick has measured the water under her (IsAground is then a reading, not a

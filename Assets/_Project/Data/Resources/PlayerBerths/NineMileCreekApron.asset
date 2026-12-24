@@ -40,3 +40,5 @@ MonoBehaviour:
     y: 80.5
     width: 72
     height: 5.5
+  LipElevation: 3.44
+  WallBearing: 90
