@@ -59,7 +59,10 @@ namespace HiddenHarbours.Tests.PlayMode
             stage.SavePlate("01-before-yard-book.png", stage.Capture());
             book.Close();
             Time.timeScale = 1;
-            yield return LowWater("02-before-dory-low.png");
+            var boat = Object.FindAnyObjectByType<OwnedFleet>();
+            boat.RestoreFromSave(new SaveData { ActiveHullId = "boat.mussel_boat" });
+            Assert.AreEqual("boat.mussel_boat", boat.GetComponent<BoatController>().Hull.Id);
+            yield return LowWater("03-mussel-low-beside-Leo.png");
         }
 
         IEnumerator LowWater(string name)
