@@ -678,7 +678,8 @@ namespace HiddenHarbours.Boats
             var c = buoy.Renderer.color;
             c.a = shown01;
             buoy.Renderer.color = c;
-            buoy.Visual.localPosition = new Vector3(0f, -def.BuoyDipMeters * (1f - shown01), 0f);
+            buoy.Visual.localPosition = new Vector3(0f, buoy.WaveVisual.TideRiseNow()
+                                                        - def.BuoyDipMeters * (1f - shown01), 0f);
 
             if (t < 1f) return;
             // Beat done: restore the base sprite state and hand back to (or fully drop) the wave rider.

@@ -418,7 +418,7 @@ namespace HiddenHarbours.Fishing
             // the landing path can remove the trap object.
             if (trap.Trap != null)
                 TrapSplashFx.Play(trap.Trap.SplashBurstFrames, trap.Trap.SplashBurstFps,
-                                  trap.transform.position);
+                                  trap.transform.position, TidalRide.SurfaceRiseNow((Vector2)trap.transform.position));
 
             EnsureHold();
             CatchContext ctx = BuildContext();
@@ -648,7 +648,8 @@ namespace HiddenHarbours.Fishing
             Vector2 rail = _ropeAnchor != null
                 ? RopeStartPoint(_ropeAnchor.position, pot, _ropeHandOffset)
                 : (Vector2)Rail.position;
-            // His hands and her rail are drawn up or down the screen with her picture; the buoy is not.
+            // Both ends are drawn where the tide draws them: the buoy on the sea, his hands with her picture.
+            pot.y += TidalRide.SurfaceRiseNow(pot);
             if (_ride as Object == null) _ride = Rail.GetComponentInParent<IHullTideRide>();
             if (_ride as Object != null) rail.y += _ride.ScreenRiseNow();
 

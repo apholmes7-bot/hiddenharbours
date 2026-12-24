@@ -78,5 +78,22 @@ namespace HiddenHarbours.Core
         /// </summary>
         public static float ScreenRise(float elevationNow, float bakedElevation)
             => (elevationNow - bakedElevation) * IsoGround.HeightScale;
+
+        /// <summary>How far up-screen the surface at a plan point is drawn now: the sea, or the bed where it has
+        /// bared. The hulls' rule for a thing with no draught. Zero with no sea wired. For drawing only.</summary>
+        public static float SurfaceRiseNow(Vector2 plan)
+        {
+            var terrain = GameServices.TidalTerrain;
+            return SurfaceRiseNow(terrain != null ? terrain.ElevationAt(plan) : float.NegativeInfinity);
+        }
+
+        /// <summary>The same over a bed the caller already knows.</summary>
+        public static float SurfaceRiseNow(float bedElevation)
+        {
+            var sea = GameServices.Environment;
+            if (sea == null) return 0f;
+            float level = sea.WaterLevelAt(GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d);
+            return ScreenRise(Waterline(level, bedElevation, 0f), 0f);
+        }
     }
 }
