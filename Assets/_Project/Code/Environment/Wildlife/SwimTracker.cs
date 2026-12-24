@@ -20,7 +20,7 @@ namespace HiddenHarbours.Environment
             // What is left between the picture and the timetable after a fright, and how long it takes.
             public SwimPoint Shift;
             public double Sunk, Turned, Since, Settle;
-            public bool Active, Judged, Held, Closed;
+            public bool Active, Judged, Held;
         }
 
         readonly SwimPlaceDef _place;
@@ -68,7 +68,7 @@ namespace HiddenHarbours.Environment
         {
             ref Slot slot = ref _slots[key];
             pose = slot.Shown;
-            return slot.Active && !slot.Closed;
+            return slot.Active;
         }
 
         public void Advance(int seed, double flow, double hour, SwimHull[] boats, int count)
@@ -100,7 +100,7 @@ namespace HiddenHarbours.Environment
                     if (!Keeps(ref slot, i, n)) continue;
                     // It came onto its way since the last decision.
                     if (!slot.Active) Start(ref slot, i, flow, level, boats, count);
-                    slot.Shown = Show(ref slot, Want(ref slot, i, flow), flow, level, boats, count);
+                    slot.Shown = Show(ref slot, Want(i, flow), flow, level, boats, count);
                 }
             }
         }
@@ -118,19 +118,17 @@ namespace HiddenHarbours.Environment
             return false;
         }
 
-        // While its water is shut an animal makes no rise there, and one that nothing frightened is not seen.
-        SwimPose Want(ref Slot slot, int i, double at)
+        // While its water is shut an animal makes no rise there. It swims on beneath.
+        SwimPose Want(int i, double at)
         {
             SwimPose want = _wanted[i];
-            bool shut = _closed(want.Mark);
-            if (shut) Dip(ref want, _animal.Travel.Depth[0], at);
-            slot.Closed = shut && slot.Memory.Mode == SwimMode.Calm;
+            if (_closed(want.Mark)) Dip(ref want, _animal.Travel.Depth[0], at);
             return want;
         }
 
         void Start(ref Slot slot, int i, double at, double level, SwimHull[] boats, int count)
         {
-            slot.From = Want(ref slot, i, at);
+            slot.From = Want(i, at);
             slot.Memory.Step(_place, i, slot.From, boats, count, Tick, level, _bed);
             slot.Active = true;
         }
@@ -146,7 +144,7 @@ namespace HiddenHarbours.Environment
                     ref Slot slot = ref _slots[g * _wanted.Length + i];
                     if (!Keeps(ref slot, i, n)) continue;
                     if (!slot.Active) { Start(ref slot, i, at, level, boats, count); continue; }
-                    SwimPose want = Want(ref slot, i, at);
+                    SwimPose want = Want(i, at);
                     SwimPose shown = Show(ref slot, want, at, level, boats, count);
                     SwimPoint was = slot.Memory.Pose.Position;
                     bool fled = slot.Memory.Mode != SwimMode.Calm;

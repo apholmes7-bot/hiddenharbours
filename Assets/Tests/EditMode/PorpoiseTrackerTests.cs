@@ -178,6 +178,42 @@ namespace HiddenHarbours.Tests.EditMode
             finally { UnityEngine.Object.DestroyImmediate(place); }
         }
 
+        // The two marks inside the storm wall are shut all the first week, and always in the demo.
+        [Test]
+        public void AShutMarkIsSwumPastUnderWaterAndNobodyBlinks()
+        {
+            var place = Place;
+            var animal = place.Species;
+            bool Shut(int mark) => mark >= 0 && !string.IsNullOrEmpty(place.Marks[mark].StandsWhileFlag);
+            var tracker = new SwimTracker(place, Config, _ => 1, Still, _ => -6, Shut);
+            var last = new SwimPose[tracker.Count];
+            var seen = new bool[tracker.Count];
+            int passes = 0;
+            for (double t = 750; t < 750 + 2 * place.Seconds; t += Frame)
+            {
+                tracker.Advance(Seed, t, t, null, 0);
+                for (int i = 0; i < tracker.Count; i++)
+                {
+                    bool here = tracker.TryGet(i, out SwimPose p);
+                    if (seen[i] && last[i].Faint < .01)
+                        Assert.IsTrue(here, $"animal {i} blinked out at {t:F2}, {last[i].Depth:F2} m down");
+                    if (here && !seen[i] && t > 750)
+                        Assert.Greater(p.Faint, .9, $"animal {i} popped up at {t:F2}");
+                    if (here && Shut(p.Mark))
+                    {
+                        Assert.IsFalse(p.Surface || p.Moment, $"animal {i} rose at a shut mark at {t:F2}");
+                        if (seen[i] && last[i].Mark != p.Mark) passes++;
+                    }
+                    if (here && seen[i] && !p.Surface && !last[i].Surface)
+                        Assert.LessOrEqual(Math.Abs(p.Depth - last[i].Depth), 1.5 * animal.SinkSpeed * Frame + .05,
+                            $"depth of animal {i} at {t:F2}");
+                    seen[i] = here;
+                    last[i] = p;
+                }
+            }
+            Assert.GreaterOrEqual(passes, 8, "they must swim past the shut marks");
+        }
+
         [Test]
         public void EveryMomentRoundTheStartOfALapHasAnAnswer()
         {
