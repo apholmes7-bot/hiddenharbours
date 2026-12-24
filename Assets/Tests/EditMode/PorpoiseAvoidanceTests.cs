@@ -75,19 +75,21 @@ namespace HiddenHarbours.Tests.EditMode
             var boats = new SwimHull[count];
             double least = double.PositiveInfinity;
             bool fled = false;
-            for (double t = 750; t < 870; t += .5)
+            // Start far enough back to see at least one exposed frame before the dive.
+            const double start = 780;
+            for (double t = start; t < start + 120; t += .5)
             {
                 route.Sample(1887, p.Groups[0], t, t, Tide(t), 0, Tide, poses);
                 for (int i = 0; i < count; i++)
                 {
                     ref SwimHull h = ref boats[i];
-                    if (t == 750)
+                    if (t == start)
                     {
-                        h.Centre = poses[0].Position + new SwimPoint(i == 0 ? 24 : -24, 0);
+                        h.Centre = poses[0].Position + new SwimPoint(i == 0 ? 45 : -45, 0);
                         h.HalfLength = 2.25;
                         h.HalfBeam = .8;
                     }
-                    h.Bow = ((t == 750 ? poses[0] : memory.Pose).Position - h.Centre).Unit;
+                    h.Bow = ((t == start ? poses[0] : memory.Pose).Position - h.Centre).Unit;
                     h.Velocity = h.Bow * speed;
                     h.Centre += h.Velocity * .5;
                 }
@@ -97,6 +99,7 @@ namespace HiddenHarbours.Tests.EditMode
                     foreach (var h in boats) least = Math.Min(least, h.Outline(memory.Pose.Position));
             }
             Assert.IsTrue(fled);
+            Assert.IsFalse(double.IsInfinity(least), "Pursuit must include a visible back");
             Assert.Greater(least, 4.5);
             TestContext.WriteLine($"Minimum visible clearance {least:F2} m");
         }

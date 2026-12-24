@@ -94,7 +94,7 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.CurrentRegionId = Region;
             Assert.AreEqual(n, Read());
             CollectionAssert.AreEqual(snapshot, _rows);
-            string path = Path.Combine(Application.temporaryCachePath, "PorpoiseHost-" + System.Guid.NewGuid() + ".json");
+            string path = Path.Combine("Temp", "PorpoiseHost-" + System.Guid.NewGuid() + ".json");
             try
             {
                 var save = new SaveData { WorldSeed = 12345, GameTimeSeconds = _clock.TotalSeconds,

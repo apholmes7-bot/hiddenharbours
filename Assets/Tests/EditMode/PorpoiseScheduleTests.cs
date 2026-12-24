@@ -119,6 +119,44 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void LapShareSkipsEntirePassesWithoutMovingThem()
+        {
+            var place = UnityEngine.Object.Instantiate(Place);
+            try
+            {
+                var group = place.Groups[0];
+                var route = new SwimRoute(place, Config);
+                var full = new SwimPose[3];
+                var sparse = new SwimPose[3];
+                int here = 0, absent = 0;
+                for (int lap = 3; lap <= 10; lap++)
+                {
+                    bool? present = null;
+                    for (int offset = 5; offset < place.Seconds; offset += 5)
+                    {
+                        double t = lap * place.Seconds + offset;
+                        place.LapShare = 1;
+                        int count = route.Sample(12345, group, t, t, Tide(t), 0, Tide, full);
+                        place.LapShare = .5f;
+                        route.Sample(12345, group, t, t, Tide(t), 0, Tide, sparse);
+                        present ??= sparse[0].Present;
+                        for (int i = 0; i < count; i++)
+                        {
+                            Assert.IsTrue(full[i].Present);
+                            Assert.AreEqual(present.Value, sparse[i].Present);
+                            Assert.AreEqual(full[i].Position, sparse[i].Position);
+                        }
+                    }
+                    if (present == true) here++;
+                    else absent++;
+                }
+                Assert.Positive(here);
+                Assert.Positive(absent);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(place); }
+        }
+
+        [Test]
         public void WholeWeekOverPaintedBedWithSpringAndNeapTides()
         {
             var bed = AssetDatabase.LoadAssetAtPath<PaintedHeightMap>("Assets/_Project/Data/Terrain/StPetersSeabed.asset").Field;

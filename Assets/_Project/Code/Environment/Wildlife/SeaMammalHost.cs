@@ -17,7 +17,7 @@ namespace HiddenHarbours.Environment
         struct Slot
         {
             public SwimAvoidance Memory;
-            public SwimPose Previous;
+            public SwimPose Previous, LastShown;
             public bool Active, HasFetch;
             public WaveFetchSample Fetch;
         }
@@ -38,7 +38,7 @@ namespace HiddenHarbours.Environment
         int _seed;
         Func<double, double> _level;
         Func<SwimPoint, double> _bed;
-        double _tick, _lastFlow, _lastHour;
+        double _tick, _lastObservation, _lastFlow, _lastHour;
         bool _running;
         readonly WaveFieldAnimator _fallback = new WaveFieldAnimator();
 
@@ -165,7 +165,8 @@ namespace HiddenHarbours.Environment
             bool step = !_running || flow - _tick >= Tick;
             if (step)
             {
-                ObserveBoats(_running ? flow - _tick : 0);
+                ObserveBoats(_running ? flow - _lastObservation : 0);
+                _lastObservation = flow;
                 _tick = _running ? _tick + Tick : flow;
                 _running = true;
             }
@@ -178,17 +179,17 @@ namespace HiddenHarbours.Environment
                 for (int i = 0; i < _wanted.Length; i++)
                 {
                     int key = g * _wanted.Length + i;
-                    _pictures?[key].Hide();
                     ref Slot slot = ref _slots[key];
                     SwimPose pose = _wanted[i];
                     if (i >= n || !pose.Present || Closed(pose.Mark))
                     {
+                        if (slot.Active) _pictures?[key].Hide();
                         slot = default;
                         continue;
                     }
                     if (step || !slot.Active)
                     {
-                        slot.Previous = slot.Active ? slot.Memory.Pose : pose;
+                        slot.Previous = slot.Active ? slot.LastShown : pose;
                         slot.Memory.Step(_place, i, pose, _boats, _boatCount, Tick, level, _bed);
                         slot.HasFetch = false;
                         slot.Active = true;
@@ -199,9 +200,16 @@ namespace HiddenHarbours.Environment
                         double u = Math.Clamp((flow - _tick) / Tick, 0, 1);
                         pose.Position = SwimPoint.Blend(slot.Previous.Position, pose.Position, u);
                         pose.Depth = slot.Previous.Depth + (pose.Depth - slot.Previous.Depth) * u;
+                        double turn = SwimRoute.Mod(pose.Heading - slot.Previous.Heading + Math.PI, 2 * Math.PI) - Math.PI;
+                        pose.Heading = SwimRoute.Mod(slot.Previous.Heading + turn * u, 2 * Math.PI);
                     }
+                    slot.LastShown = pose;
                     if (pose.Surface && HullPresences.WithinReachNow(pose.Position.World,
-                        (float)(_place.Species.Clearance + _place.Species.Length / 2))) continue;
+                        (float)(_place.Species.Clearance + _place.Species.Length / 2)))
+                    {
+                        _pictures?[key].Hide();
+                        continue;
+                    }
                     Present(key, ref slot, pose, camera, level, sample);
                 }
             }
@@ -211,11 +219,15 @@ namespace HiddenHarbours.Environment
         {
             Vector2 pivot = pose.Position.World;
             pivot.y += TidalRide.ScreenRise(level, 0);
-            if (camera == null) return;
+            if (camera == null) { _pictures?[key].Hide(); return; }
             Vector2 offset = pivot - (Vector2)camera.transform.position;
             float margin = (float)_place.Species.Length;
             if (Mathf.Abs(offset.x) > camera.orthographicSize * camera.aspect + margin ||
-                Mathf.Abs(offset.y) > camera.orthographicSize + margin) return;
+                Mathf.Abs(offset.y) > camera.orthographicSize + margin)
+            {
+                _pictures?[key].Hide();
+                return;
+            }
             if (!slot.HasFetch)
             {
                 slot.Fetch = GameServices.FetchAt(pose.Position.World);

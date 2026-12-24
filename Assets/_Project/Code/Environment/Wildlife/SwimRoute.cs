@@ -162,14 +162,18 @@ namespace HiddenHarbours.Environment
         {
             double lap = _place.Seconds, day = _config.SecondsPerDay, phase = group.Phase * lap;
             uint gh = SealHash.Id(group.Id);
-            int size = Size(seed, gh, (long)Floor((game - Mod(flow + phase, lap)) / day));
+            // Translate the absolute lap start back to calendar time. Avoid subtracting
+            // a large nearly equal remainder at the midnight and opening-hour boundaries.
+            double calendarOffset = game - flow;
+            double start = Floor((flow + phase) / lap) * lap - phase + calendarOffset;
+            int size = Size(seed, gh, (long)Floor(start / day));
             for (int i = 0; i < size; i++)
             {
                 double lag = i == 0 ? 0 : _animal.MinLag + (_animal.MaxLag - _animal.MinLag)
                     * SealHash.Unit(seed, _placeHash, gh, i, 0xA7) + (i - 1) * _animal.MinLag * .8;
                 double tt = flow + phase - lag;
                 long k = (long)Floor(tt / lap);
-                double tau = tt - k * lap, born = game - tau - lag;
+                double tau = tt - k * lap, born = k * lap - phase + calendarOffset;
                 long date = (long)Floor(born / day);
                 double hour = (born / day - date) * 24;
                 Season season = GameCalendar.AtDay(date, _config.DaysPerSeason, _config.StartDayOfYear).Season;
