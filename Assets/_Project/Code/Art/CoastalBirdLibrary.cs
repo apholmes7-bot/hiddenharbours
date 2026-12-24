@@ -6,5 +6,14 @@ namespace HiddenHarbours.Art
     {
         public BirdSpeciesDef[] Species;
         public BirdPlaceDef[] Places;
+        [Min(1)] public int CombinedLimit;
+        public bool QuietPaths;
+        public float MaxWalkingSpeed;
+        public float FullWindSpeed;
+        public float ShellGravity;
+        public float BillReach;
+        public float BillHeight;
+        public BirdSpeciesDef Eagle;
+        public EaglePass Pass;
     }
 }

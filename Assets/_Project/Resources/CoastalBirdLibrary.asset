@@ -22,3 +22,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d432c827d84a618b27ed87bf3baf693d, type: 2}
   - {fileID: 11400000, guid: 99e3c5acd6880ff44a4830887bb8a35e, type: 2}
   - {fileID: 11400000, guid: e5c4ad8cbc9547fbfe940baa4543848c, type: 2}
+  CombinedLimit: 48
+  QuietPaths: 1
+  MaxWalkingSpeed: 3.25
+  FullWindSpeed: 4
+  ShellGravity: 9.81
+  BillReach: 0.2
+  BillHeight: 0.07
+  Eagle: {fileID: 11400000, guid: a63a51b0061e3da515730c25dbab868e, type: 2}
+  Pass:
+    Route:
+    - {x: 112, y: 76}
+    - {x: 64, y: 51}
+    - {x: 18, y: 44}
+    - {x: -10, y: 62}
+    - {x: -75, y: 78}
+    Chance: 0.5
+    EarliestHour: 7
+    LatestHour: 18
+    Height: 6
+    Reach: 18
+    Drift: 3
+    BeatSeconds: 2.64
+    GlideSeconds: 5.04

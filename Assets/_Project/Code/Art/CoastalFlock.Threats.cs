@@ -1,0 +1,200 @@
+using System;
+using HiddenHarbours.Core;
+using UnityEngine;
+using static System.Math;
+using Phase = HiddenHarbours.Art.BirdFright.Phase;
+
+namespace HiddenHarbours.Art
+{
+    public sealed partial class CoastalFlock
+    {
+        const int Samples = 8; // two seconds at the kit's quarter-second decision interval
+        readonly IHullPresence[] _boats = new IHullPresence[GullFlock.MaxTrackedHulls];
+        readonly GullHullThreat[] _hulls = new GullHullThreat[GullFlock.MaxTrackedHulls];
+        GullFlushTuning _flush;
+        int _history;
+
+        sealed class Walker
+        {
+            public Transform Person;
+            public readonly Vector2[] Positions = new Vector2[Samples];
+            public Vector2 Now, Before;
+            public bool Quiet;
+        }
+        readonly Walker[] _walkers = new Walker[GullFlock.MaxTrackedHulls];
+
+        public static double ClosingSpeed(Vector2 before, Vector2 now, Vector2 target, bool quiet, double carefulSpeed)
+        {
+            double speed = (Vector2.Distance(target,before)-Vector2.Distance(target,now))/2;
+            return quiet ? Min(speed,carefulSpeed) : speed;
+        }
+
+        void ReadThreats(bool reset)
+        {
+            var people = OnFootPresences.Active;
+            for (int i = 0; i < _walkers.Length; i++)
+            {
+                var p = i < people.Count ? people[i] : null;
+                if (!p)
+                {
+                    _walkers[i].Person = null;
+                    continue;
+                }
+                var w = _walkers[i];
+                Vector2 now = p.position;
+                if (reset || w.Person != p)
+                {
+                    w.Person = p;
+                    w.Now = now;
+                    for (int j = 0; j < Samples; j++) w.Positions[j] = now;
+                }
+                w.Before = w.Positions[_history];
+                w.Positions[_history] = now;
+                w.Quiet = QuietPaths && Vector2.Distance(w.Now,now) <= _library.MaxWalkingSpeed*Tick &&
+                    WalkedPaths.IsOnPath(now) && WalkedPaths.IsOnPath(w.Now);
+                w.Now = now;
+            }
+            _history = (_history+1)%Samples;
+
+            var live = HullPresences.Active;
+            double weight = GullFlush.SmoothingWeight(_flush,Tick);
+            for (int i = 0; i < _boats.Length; i++)
+            {
+                var hull = live != null && i < live.Count ? live[i] : null;
+                bool fresh = reset || !ReferenceEquals(hull,_boats[i]);
+                _boats[i] = hull;
+                if (hull == null || (hull is UnityEngine.Object o && !o)) { _boats[i] = null; continue; }
+                var f = hull.Footprint;
+                ref var h = ref _hulls[i];
+                double dx = f.Center.x-h.CentreX, dy = f.Center.y-h.CentreY;
+                if (fresh || dx*dx+dy*dy > (double)f.HalfLength*f.HalfLength) h.VelocityX = h.VelocityY = 0;
+                else
+                {
+                    h.VelocityX += (dx/Tick-h.VelocityX)*weight;
+                    h.VelocityY += (dy/Tick-h.VelocityY)*weight;
+                }
+                h.CentreX = f.Center.x; h.CentreY = f.Center.y;
+                h.BowX = f.BowDirection.x; h.BowY = f.BowDirection.y;
+                h.HalfLength = f.HalfLength; h.HalfBeam = f.HalfBeam;
+            }
+        }
+
+        void Decide(Bird bird, int index, bool reset)
+        {
+            if (reset)
+            {
+                bird.Fright = default;
+                bird.Release = double.NegativeInfinity;
+            }
+            var p = Scheduled(bird,_at);
+            var q = Scheduled(bird,_at+Tick);
+            if (!p.Here)
+            {
+                bird.Start = default;
+                bird.End = q;
+                bird.Fright = default;
+                return;
+            }
+            ref var fright = ref bird.Fright;
+            if (fright.Mode == Phase.Calm && (p.Wing || p.Surface == "air"))
+            {
+                bird.Start = p;
+                bird.End = q;
+                return;
+            }
+
+            var k = bird.Place.Species.Profile.react;
+            Vector2 target = new((float)p.X,(float)p.Y);
+            double distance = double.PositiveInfinity, closing = 0, wind = 0;
+            var away = bird.Place.Site.away;
+            foreach (var w in _walkers)
+            {
+                if (!w.Person) continue;
+                double d = Vector2.Distance(target,w.Now);
+                double speed = ClosingSpeed(w.Before,w.Now,target,w.Quiet,k.slow_ms);
+                double along = BirdFright.WindAlong(p.X-w.Now.x,p.Y-w.Now.y,_wind.x,_wind.y,_library.FullWindSpeed);
+                if (d >= distance) continue;
+                distance = d; closing = speed; wind = along;
+                if (d > 0) away = new((p.X-w.Now.x)/d,(p.Y-w.Now.y)/d);
+            }
+            for (int i = 0; i < _boats.Length; i++)
+            {
+                if (_boats[i] == null || !GullFlush.Threatens(_hulls[i],p.X,p.Y,_flush,k.flee_radius_m,
+                    p.Hidden || p.State is "surface" or "surface_hen" ? 1.5 : 1,(index&1)==0 ? 1 : -1,out double h)) continue;
+                distance = 0;
+                away = new(Sin(h),Cos(h));
+                break;
+            }
+
+            if (_overhead.Here)
+            {
+                double dx = p.X-_overhead.X, dy = p.Y-_overhead.Y;
+                double d = BirdHabits.Hyp(dx,dy);
+                if (d < _library.Pass.Reach)
+                {
+                    distance = 0;
+                    if (d > 0) away = new(dx/d,dy/d);
+                }
+            }
+            if (p.Hidden && fright.Mode == Phase.Calm)
+            {
+                bird.Start = p;
+                bird.End = distance == 0 ? p : q;
+                return;
+            }
+            var old = fright.Mode;
+            fright.Step(k,distance,closing,wind,Tick);
+            if (old == Phase.Calm && fright.Mode == Phase.Alert)
+            {
+                bird.Origin = p;
+                bird.Away = away;
+            }
+            bird.Start = ReactionPose(bird,p,fright.Age);
+            bird.End = ReactionPose(bird,q,fright.Age+Tick);
+        }
+
+        BirdPose Scheduled(Bird bird, double t)
+        {
+            var p = bird.Schedule.Schedule(t);
+            if (p.Here && !bird.Place.ResolveFooting(ref p,(float)Tide(t),GameServices.TidalTerrain,GameServices.StillWater))
+                return default;
+            return p;
+        }
+
+        static BirdPose ReactionPose(Bird bird, BirdPose calm, double age)
+        {
+            var phase = bird.Fright.Mode;
+            if (phase == Phase.Calm) return calm;
+            var origin = bird.Origin;
+            var sp = bird.Place.Species.Profile;
+            bool wet = sp.habit == "raft";
+            string alert = wet ? "alert_float" : sp.habit == "wader" && origin.Surface != "wading" ? "alert_dry" : "alert";
+            int dir = BirdHabits.Heading(bird.Away.x,bird.Away.y);
+            if (phase == Phase.Alert || phase == Phase.Crouch)
+                return bird.Schedule.Dress(new(phase == Phase.Crouch && !wet ? "crouch" : alert,
+                    age,origin.Point,origin.Dir,surface:origin.Surface));
+
+            if (phase == Phase.Away)
+            {
+                string launch = wet ? sp.lift_water : "takeoff";
+                double duration = sp.Clip(launch).Length*(wet ? 3 : 1);
+                if (age < duration)
+                    return bird.Schedule.Dress(new(launch,age,origin.Point.Along(bird.Away,sp.lift*age*age/(2*duration)),
+                        dir,surface:origin.Surface,wing:true));
+                double air = age-duration, distance = sp.lift*duration*.5+sp.cruise*air;
+                if (distance > sp.out_m) return default;
+                double rose = Max(0,sp.Clip(launch).baked_z[^1]-sp.Clip("fly").baked_z[0]);
+                return bird.Schedule.Dress(new("fly",air,origin.Point.Along(bird.Away,distance),dir,
+                    Min(sp.alt[1],rose+air*sp.climb),"air",true));
+            }
+            if (!calm.Here || calm.Hidden) return calm;
+            string land = wet ? sp.land_water : "land";
+            double remaining = sp.react.back_s-age;
+            double descent = remaining-sp.Clip(land).Length;
+            dir = (dir+4)%8;
+            return bird.Schedule.Dress(descent > 0
+                ? new("glide",age,calm.Point.Along(bird.Away,descent*sp.cruise),dir,Min(sp.alt[1],descent*sp.sink),"air",true)
+                : new(land,-descent,calm.Point,dir,surface:calm.Surface));
+        }
+    }
+}
