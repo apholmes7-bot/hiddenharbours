@@ -1,0 +1,89 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.banks_pickup_paint",
+ "dash": "vehicle_dash.banks_pickup",
+ "kind": "paint",
+ "size": [172, 58],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 2,
+   "columns": 2,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [172, 58],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.banks_pickup_chandler",
+      "vehiclepaint.banks_pickup_blue",
+      "vehiclepaint.banks_pickup_crew_short_chandler",
+      "vehiclepaint.banks_pickup_crew_short_blue",
+      "vehiclepaint.banks_pickup_deck_chandler",
+      "vehiclepaint.banks_pickup_deck_blue",
+      "vehiclepaint.banks_pickup_extended_long_chandler",
+      "vehiclepaint.banks_pickup_extended_long_blue",
+      "vehiclepaint.banks_pickup_extended_short_chandler",
+      "vehiclepaint.banks_pickup_extended_short_blue",
+      "vehiclepaint.banks_pickup_plate_chandler",
+      "vehiclepaint.banks_pickup_plate_blue",
+      "vehiclepaint.banks_pickup_regular_long_chandler",
+      "vehiclepaint.banks_pickup_regular_long_blue",
+      "vehiclepaint.banks_pickup_regular_short_chandler",
+      "vehiclepaint.banks_pickup_regular_short_blue",
+      "vehiclepaint.banks_pickup_topper_chandler",
+      "vehiclepaint.banks_pickup_topper_blue"
+     ],
+     "ramp": [
+      "#33454a",
+      "#43585d",
+      "#556d72",
+      "#6a848a",
+      "#849ea3",
+      "#a3b9bd"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.banks_pickup_red",
+      "vehiclepaint.banks_pickup_crew_short_red",
+      "vehiclepaint.banks_pickup_deck_red",
+      "vehiclepaint.banks_pickup_extended_long_red",
+      "vehiclepaint.banks_pickup_extended_short_red",
+      "vehiclepaint.banks_pickup_plate_red",
+      "vehiclepaint.banks_pickup_regular_long_red",
+      "vehiclepaint.banks_pickup_regular_short_red",
+      "vehiclepaint.banks_pickup_topper_red"
+     ],
+     "ramp": [
+      "#4a130f",
+      "#671b14",
+      "#88271c",
+      "#a33124",
+      "#bd4230",
+      "#d25a42"
+     ]
+    }
+   ],
+   "sheet": "sheets/banks_pickup_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 159616
+}
