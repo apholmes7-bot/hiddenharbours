@@ -138,9 +138,9 @@ namespace HiddenHarbours.Boats
         /// </summary>
         public void OnBoatPurchased(BoatPurchased e)
         {
-            // The travel coordinator handles a delivery as one operation, even if this
+            // The travel code handles a delivery as one operation, even if this
             // boat is inactive in another region. Never try to fit her at the old berth.
-            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyHull(e.BoatId);
+            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyHull(FindHull(e.BoatId));
         }
 
         public BoatHullDef ApplyDelivery(string boatId)
@@ -168,19 +168,30 @@ namespace HiddenHarbours.Boats
         /// save or empty active id.</summary>
         public void RestoreFromSave(SaveData data)
         {
-            if (data == null) return;
-            ApplyHull(data.ActiveHullId);
+            var hull = SavedHull(data);
+            // Too big for the berth she is loaded at: she only changes hull here, and the travel code lays
+            // her at the berth she was delivered to. No refusal, and no trip to the roads.
+            if (DeliveryOnLoad(hull, "") != null) WearHull(hull);
+            else ApplyHull(hull);
         }
 
+        /// <summary>The registered hull this save has in use, or null.</summary>
+        public BoatHullDef SavedHull(SaveData data) => data != null ? FindHull(data.ActiveHullId) : null;
+
+        /// <summary>The named berth a loaded hull goes to instead of the one this boat stands at, or null when
+        /// she stays. <paramref name="region"/> is where she is if she has not been told herself yet.</summary>
+        public PlayerBerth DeliveryOnLoad(BoatHullDef hull, string region) => _boat == null ? null
+            : _boat.Berths.DeliveryInstead(string.IsNullOrEmpty(_boat.BerthRegionId) ? region : _boat.BerthRegionId,
+                                           transform.position, hull);
+
         /// <summary>
-        /// Swap the active boat to the hull with this stable id: feel + hold + sprite, and (only when
+        /// Swap the active boat to this hull: feel + hold + sprite, and (only when
         /// piloting) the camera framing. The one place the swap happens, shared by a live purchase and a
         /// save-restore. An unknown id (or a registry miss) is a graceful no-op so we never null-swap the
         /// player into a dead boat or throw.
         /// </summary>
-        private void ApplyHull(string boatId)
+        private void ApplyHull(BoatHullDef hull)
         {
-            var hull = FindHull(boatId);
             if (hull == null) return;   // unknown id → no-op: no exception, no null-swap
 
             if (_boat != null) _boat.Berths.FitAtMark(transform, hull, false, _boat.BerthRegionId);

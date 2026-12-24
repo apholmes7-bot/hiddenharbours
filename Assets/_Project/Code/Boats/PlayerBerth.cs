@@ -87,6 +87,19 @@ namespace HiddenHarbours.Boats
             return null;
         }
 
+        /// <summary>
+        /// The berth a hull is laid at when the one at her mark is too small for her: the berth her offer
+        /// names (<see cref="BoatDeliveries"/>). Null leaves her at her mark. Loads the offers, so ask only
+        /// on a load.
+        /// </summary>
+        public PlayerBerth DeliveryInstead(string region, Vector2 position, BoatHullDef hull)
+        {
+            var here = At(region, position);
+            if (hull == null || here == null || here.Fits(hull)) return null;
+            var named = ById(BoatDeliveries.BerthIdFor(hull.Id));
+            return named != null && named.Fits(hull) ? named : null;
+        }
+
         public bool IntersectsDeck(string region, Transform boat, BoatHullDef hull)
         {
             if (string.IsNullOrEmpty(region) || hull == null) return false;
