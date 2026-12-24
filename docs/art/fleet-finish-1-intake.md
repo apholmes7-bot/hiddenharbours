@@ -40,6 +40,9 @@ On the rigs of the first twenty boats, none: helm, chair, hauler, tubs, lamps, d
 | Boat | Point | Today | New |
 |---|---|---|---|
 | Console skiff | lantern on the awning (`navMounts.mast`) | z 2.435 | z 2.815 |
+| Console skiff | `helmSeat`, the chair | y -0.86 | y -0.76; the seat's front edge stays, its back comes forward |
+| Second sport skiff | wheel (`wheelHub`) | y -0.36, z 1.10 | y -0.48, z 1.25, on a longer column; the chair stays |
+| Second sport skiff | `pilotStand` | y -0.62 | y -0.74 |
 | Second sport skiff | lantern on the hard top (`navMounts.mast`) | z 2.606 | z 2.916 |
 | Second sport skiff | deck lamp under the after edge | z 2.087 | z 2.422 |
 | Inflatable, 7.3 m | wheel | x 0, z 1.02 | x 0.36, z 1.10, in a housing on the console's starboard shoulder |
@@ -48,23 +51,20 @@ On the rigs of the first twenty boats, none: helm, chair, hauler, tubs, lamps, d
 | Inflatable, 6.5 m | `helmSeat` | 0.34, 0.116, 1.093 | 0, -0.064, 0.953: the middle of the bench, where the game already has the helm |
 | Inflatable, 6.5 m | `pilotStand` | x 0.34 | x 0 |
 
-The lantern points are held by the lamp rows of `ConsoleIsoHullMesh.asset` and `SportSkiffMk2IsoHullMesh.asset`: bake them again. The wheel of both inflatables is a little larger (0.17 m) and tipped 12 degrees, so that the hands of all thirty figures land on the rim.
+The lantern points are held by the lamp rows of `ConsoleIsoHullMesh.asset` and `SportSkiffMk2IsoHullMesh.asset`: bake them again. The wheel of both inflatables is a little larger (0.17 m) and tipped 12 degrees, so that the hands of all thirty figures land on the rim. On the console skiff and the sport skiff the wheel keeps its size and is tipped 12 degrees the same way (14 and 12 the other way today); the console skiff's hub has not moved. The sport skiff's cushions and post are 0.12 m shorter in front, so that there is as much room to stand as before. The wheels are part of what must be baked again.
 
 ### The helm point the game stores
 
-`HullWalkSidecarImporter` fills `BoatDeckDef.HelmStationLocalMeters` from the walk file's `anchors.helm`, and that is the **chair**. Today most of these boats store the place where the helmsman **stands**. So reading the new walk files moves the stored point, though nothing on the boat has moved:
+**Decided: these boats keep storing the point they store today**; on the Cape boat, the eighteen lobster boats and the console skiff that is the place where the helmsman **stands**, not his chair. The walk files carry it, and the game's importer needs no change:
 
-| Boat | Stored today | From the walk file | Moves |
-|---|---|---|---|
-| Cape boat | 0, 1.35, 0.74 | 0, 1.18, 1.23 | 0.17 m aft, 0.49 up |
-| Monique's boat, and the open one like her | 0, 0.633, 0.46 | 0, 1.30, 0.95 | 0.67 m forward, 0.49 up |
-| Other lobster boats | | | 0.09 to 1.17 m forward, 0.49 up |
-| Console skiff | 0, -0.55, 0.28 | 0, -0.86, 0.68 | 0.31 m aft, 0.40 up |
-| Punt, second sport skiff | | | none |
-| Inflatable, 7.3 m | 0.36, 0.185, 1.035 | 0.36, 0.185, 1.11 | 0.075 up only |
-| Inflatable, 6.5 m | 0, -0.064, 0.918 | 0, -0.064, 0.953 | 0.035 up only |
+- `anchors.helm`, which `HullWalkSidecarImporter` stores as `BoatDeckDef.HelmStationLocalMeters`, is today's stored point to the millimetre on all twenty-four boats, so reading the new files moves nothing. The check holds it against the deck assets (`stored`);
+- `anchors.helmSeat` is the chair (all but the punt, whose `helm` is her thwart), `anchors.pilot` the standing place on the floor.
 
-**To settle at intake, before the first cabin boat goes in**: accept the chair as the helm (the newer hulls do), or take `anchors.helmStand` (`anchors.pilot` on the console skiff) for these boats. What reads the stored point:
+The punt, the sport skiff and the inflatables store a seat today and go on doing so. On the inflatables the stored height is today's, 0.075 and 0.035 m under the new cushion.
+
+**One line to carry over at intake**: `checks/hull-walk.mjs` here takes the chair from `helmSeat` when it is there. `tools/rig-recipes/hull-walk.mjs` takes it from `helm`; when these boats are added there it needs the same (`an.helmSeat || an.helm`, twice in `fit`), or it will seat the figures at the standing place. `docs/art/hull-layout-spec.md` calls `anchors.helm` the helm seat; these boats are the exception.
+
+What reads the stored point:
 
 - `ControlSwitcher`: where the player stands to take the wheel, and where he is put;
 - `DeckRiderVisual` and `DeckWalkController`: how the helmsman is drawn, and which floor and room the helm is on;
@@ -75,7 +75,7 @@ The lantern points are held by the lamp rows of `ConsoleIsoHullMesh.asset` and `
 
 Tests that read it: `HelmStationTests`, `HelmStationImportTests`, `HullWalkImportParityTests`, `MooredSkipperStandTests`, `EveryHelmStandKnowsTheRoomItIsInTests`, `EveryHullOpensTheRoomHerWheelStandsInTests`, `SkipperOcclusionSlotTests`, `SeatedHelmContractTests`, `IntroCabinDoorwayPlayTests`, `HelmAtTheBankedBerthPlayTests`. All this is read from the code, not tried in the game.
 
-Pull requests 1820 and 1821 were not opened for this kit; whether they need a point moved hangs on the choice above. Three things a dash or a mounting should know:
+Pull requests 1820 and 1821 were not opened for this kit; no stored helm point moves for them. Three things a dash or a mounting should know:
 
 - the Cape boat's console is shallower, so that a man can pass in front of it to the cuddy: y 1.70 to 2.06;
 - a pot table (**proposal**) stands inboard of the hauler on the lobster boats and the Cape boat, so the man hauling stands about 0.4 m inboard of the hauler;
@@ -98,7 +98,7 @@ This list was made by searching for the rigs' names, not by running the tests. `
 - Twelve lobster boats (inshore and standard) lose the cuddy room they have today: with the console amidships there is no way past it to a door forward. The space is a store under the fore hatch.
 - The washboards beside the lobster boats' houses pinch to about 0.15 m (0.33 to 0.49 m on the Fundy boats). The walk lets a man shuffle past; the figures' shoulders are wider than that.
 - The Cape boat's door is today's, 1.62 m high: most figures must stoop, and there is no stooping clip.
-- Console skiff: 0.43 m between the post and the console, so the wheel is taken from behind the post. Her wheel and the sport skiff's are 0.55 m before the seat, as today, which is further than the seated figure's arms go (0.45 m).
+- Console and sport skiff: the place between seat and wheel is narrow, as today, so the wheel is taken from behind the seat. Standing upright there, 24 of the thirty figures touch nothing on the console skiff (24 today) and 23 on the sport skiff (21 today); the widest is 0.06 and 0.09 m too deep and leans on the cushion.
 - Inflatables: only the after deck can be walked. On the larger one the wheel is partly hidden behind the seat backs from most sides.
 - Sport skiff: the sole ahead of the console is left out of the walk; it is too narrow beside the hard top's legs.
 
