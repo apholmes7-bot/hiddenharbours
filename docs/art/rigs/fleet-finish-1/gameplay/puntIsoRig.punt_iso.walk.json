@@ -1,0 +1,486 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "puntIsoRig.js",
+ "exportSymbol": "PuntIso",
+ "hull": "punt_iso",
+ "label": "Punt",
+ "kind": "open",
+ "derivedFromRigSha256": "f3f8f52496582ca1fd5ecc688e0c1b14ec11585ca0c9c14cfa60f2403377f90d",
+ "authoring": "Written by the rig: PuntIso.byId('punt_iso').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 5.2,
+ "beam_m": 1.58,
+ "draught_m": 0.19,
+ "DWL": 0.19,
+ "cockpitZ": 0.088,
+ "cell": {
+  "W": 184,
+  "H": 168,
+  "pivot": {
+   "x": 92,
+   "y": 94
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0,
+   "y": -1.25,
+   "z": 0.088,
+   "area": "floor"
+  },
+  "areas": [
+   {
+    "id": "floor",
+    "cut": "deck",
+    "z": 0.088,
+    "poly": [
+     [
+      0.33,
+      -2.05
+     ],
+     [
+      0.36,
+      -1.65
+     ],
+     [
+      0.377,
+      -1.25
+     ],
+     [
+      0.387,
+      -0.85
+     ],
+     [
+      0.388,
+      -0.35
+     ],
+     [
+      0.375,
+      0.1
+     ],
+     [
+      0.347,
+      0.55
+     ],
+     [
+      0.302,
+      0.95
+     ],
+     [
+      0.233,
+      1.35
+     ],
+     [
+      -0.233,
+      1.35
+     ],
+     [
+      -0.302,
+      0.95
+     ],
+     [
+      -0.347,
+      0.55
+     ],
+     [
+      -0.375,
+      0.1
+     ],
+     [
+      -0.388,
+      -0.35
+     ],
+     [
+      -0.387,
+      -0.85
+     ],
+     [
+      -0.377,
+      -1.25
+     ],
+     [
+      -0.36,
+      -1.65
+     ],
+     [
+      -0.33,
+      -2.05
+     ]
+    ],
+    "holes": [],
+    "note": "the floorboards, stern bench to bow thwart. Whole: the three thwarts cross it 0.212 m up and are stepped over. The boots’ centre point is held 0.15 m inside the planking; the shoulders pass over the rail. z is the boards amidships; they rise with her rocker, 0.029 m aft and 0.056 m forward."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0,
+   "y": -1.82,
+   "z": 0.316
+  },
+  "pilot": {
+   "x": 0,
+   "y": -1.25,
+   "z": 0.088
+  },
+  "rowSeat": {
+   "x": 0,
+   "y": -0.104,
+   "z": 0.3
+  },
+  "seats": [
+   {
+    "id": "stern_bench",
+    "x": 0,
+    "y": -1.82,
+    "z": 0.316
+   },
+   {
+    "id": "rowing_thwart",
+    "x": 0,
+    "y": -0.104,
+    "z": 0.3
+   },
+   {
+    "id": "forward_thwart",
+    "x": 0,
+    "y": 1.248,
+    "z": 0.3468
+   }
+  ],
+  "oarlocks": [
+   {
+    "x": -0.7794,
+    "y": -0.416,
+    "z": 0.518
+   },
+   {
+    "x": 0.7794,
+    "y": -0.416,
+    "z": 0.518
+   }
+  ],
+  "tubs": [
+   {
+    "x": 0,
+    "y": -1,
+    "z": 0.06
+   },
+   {
+    "x": 0,
+    "y": 0.6,
+    "z": 0.0692
+   }
+  ],
+  "painter": {
+   "x": 0,
+   "y": 2.4024,
+   "z": 0.7983
+  },
+  "sternEye": {
+   "x": -0.42,
+   "y": -2.4,
+   "z": 0.588
+  },
+  "driveMounts": [
+   {
+    "x": 0,
+    "y": -2.6,
+    "z": 0.56
+   }
+  ],
+  "nav": {
+   "port": {
+    "x": -0.484,
+    "y": 1.56,
+    "z": 0.614
+   },
+   "star": {
+    "x": 0.484,
+    "y": 1.56,
+    "z": 0.614
+   },
+   "mast": {
+    "x": 0.5,
+    "y": -2.48,
+    "z": 1.4
+   }
+  },
+  "bailer": {
+   "x": 0.3,
+   "y": -0.36,
+   "z": 0.088
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Outboard",
+   "prompt": "Take the tiller",
+   "at": {
+    "x": 0,
+    "y": -1.82,
+    "z": 0.316
+   },
+   "reach": {
+    "x": 0,
+    "y": -1.25,
+    "z": 0.088
+   },
+   "area": "floor",
+   "seat": {
+    "x": 0,
+    "y": -1.82,
+    "z": 0.316
+   }
+  },
+  {
+   "id": "row_seat",
+   "action": "row",
+   "label": "Oars",
+   "prompt": "Take the oars",
+   "at": {
+    "x": 0,
+    "y": -0.104,
+    "z": 0.3
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.32,
+    "z": 0.088
+   },
+   "area": "floor"
+  },
+  {
+   "id": "seat_forward_thwart",
+   "action": "enter_ride",
+   "label": "Forward thwart",
+   "prompt": "Ride",
+   "at": {
+    "x": 0,
+    "y": 1.248,
+    "z": 0.3468
+   },
+   "reach": {
+    "x": 0,
+    "y": 0.9,
+    "z": 0.088
+   },
+   "area": "floor",
+   "waitsOn": [
+    "sit"
+   ]
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "ring_bolt",
+   "pos": [
+    0,
+    2.402,
+    0.798
+   ],
+   "note": "the ring through the breasthook: the painter lives on it"
+  },
+  {
+   "id": "stern_port",
+   "type": "ring_bolt",
+   "pos": [
+    -0.42,
+    -2.4,
+    0.588
+   ],
+   "note": "the ring on the port quarter knee"
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "gunwales",
+   "of": "area",
+   "z": 0.44,
+   "reason": "the rail, 0.352 m over the boards and 0.25 m over the water: stepped over to board, not walked. She has no ladder (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "bow",
+   "of": "area",
+   "z": 0.088,
+   "reason": "forward of the bow thwart the planking draws in: no centre point fits. The painter is worked from the thwart."
+  },
+  {
+   "id": "stern_bench",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": -1.82,
+    "z": 0.316
+   },
+   "reason": "the bench at the tiller; stepped over, not stood on."
+  },
+  {
+   "id": "rowing_thwart",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": -0.104,
+    "z": 0.3
+   },
+   "reason": "the rowing place."
+  },
+  {
+   "id": "forward_thwart",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": 1.248,
+    "z": 0.3468
+   },
+   "reason": "a passenger’s place.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "an open boat: no side deck."
+  },
+  {
+   "id": "oarlocks",
+   "of": "cleat",
+   "reason": "they hold the oars, not a mooring line."
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 4.2,
+  "pitchA": 2.4,
+  "heaveA": 1.5,
+  "period": 2.6
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto gunwales, 0.25 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded gunwales)",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "seats",
+     "what": "sit as a passenger (forward_thwart)",
+     "clip": null,
+     "waitsOn": [
+      "sit"
+     ],
+     "note": "10.3 has no sit clip: drive is its only seated clip, and its hands hold a wheel",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "ladderOn",
+    "sit"
+   ]
+  }
+ }
+}
