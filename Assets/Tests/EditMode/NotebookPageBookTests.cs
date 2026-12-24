@@ -77,7 +77,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                 seen.Add(Showing);
             }
             Assert.AreEqual(_book.Tabs.Count, seen.Count);
-            Assert.AreEqual(NotebookContent.TabQuests, Showing, "and round to the first");
+            Assert.AreEqual(NotebookContent.TabDone, Showing, "and round to the first group, at the page it was left at");
         }
 
         [Test]

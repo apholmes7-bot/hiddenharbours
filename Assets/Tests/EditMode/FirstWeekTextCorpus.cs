@@ -44,7 +44,8 @@ namespace HiddenHarbours.Tests.EditMode
         static readonly HashSet<string> SpeechKinds = new HashSet<string>(StringComparer.Ordinal)
         {
             "NpcDef", "DialogueDef", "ConversationDef", "InnerVoiceLineDef", "StoryGateDef",
-            "QuestDef", "KnowledgePageDef", "NotebookGearPageDef", "GiftConfig"
+            "QuestDef", "KnowledgePageDef", "NotebookGearPageDef",
+            "NotebookAnimalDef", "NotebookHowToDef", "GiftConfig"
         };
         static readonly Regex Reference = new Regex(@"guid: ([a-f0-9]{32})", RegexOptions.CultureInvariant);
         static readonly Regex Property = new Regex(@"^( +)([A-Za-z_][A-Za-z0-9_]*):(?: (.*))?$", RegexOptions.CultureInvariant);
