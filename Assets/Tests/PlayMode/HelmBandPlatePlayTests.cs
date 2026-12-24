@@ -64,6 +64,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private const int GridHalfMeters = 80;      // wide enough for the skybridge's view at UW, pulled back
         private const float ShaderWaitSeconds = 120f; // the editor's background compiler, before a shot
 
+        private static readonly Vector2Int Phone = new Vector2Int(844, 390);
         private static readonly Vector2Int P720 = new Vector2Int(1280, 720);
         private static readonly Vector2Int P800 = new Vector2Int(1280, 800);
         private static readonly Vector2Int P1080 = new Vector2Int(1920, 1080);
@@ -372,6 +373,8 @@ namespace HiddenHarbours.Tests.PlayMode
                      {
                          ("ConsoleSkiff", "console"), ("SportSkiff", "sport"), ("LobsterBoat", "novi"),
                          ("CapeIslander", "cape"), ("DoryOutboard", "dory_outboard"), ("Punt", "punt"),
+                         ("PuntUpgraded", "punt_upgraded"), ("OysterSkiff", "oyster_skiff"),
+                         ("LeaseScow", "lease_scow"), ("Tanker", "tanker"),
                      })
             {
                 BoatHullDef hull = LoadHull(file);
@@ -505,12 +508,203 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return SetScreen(s);
                 yield return Settle(SettleSeconds);
                 Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.Tiller), "the tiller's card");
-                Rect card = HelmOverlayLayout.CardRect(TillerRigRender.W, TillerRigRender.H,
-                                                       GameServices.HelmOverlay, s.x, s.y);
-                yield return Shoot("P4", $"dory_{s.x}x{s.y}_tiller", card,
-                                   "the tiller's card where it always was, the camera still, the nav cluster clear of it",
+                Assert.IsTrue(_host.TillerCard.Up, "her own card");
+                yield return Shoot("P4", $"dory_{s.x}x{s.y}_tiller", _host.TillerCard.ArmRect,
+                                   "her own tiller card, the camera still, the nav cluster clear of it",
                                    atLeast: TillerCardCover);
             }
+        }
+
+        /// <summary>
+        /// P9: the own tiller cards. Each of the two tillers at its nine leans, then ahead, stopped and
+        /// astern by day and by night, at 1080p; then the outboard dory at 720p and 4K with her real hull
+        /// lying under the card, which steps aside.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P9_TheOwnTillers_NineLeans_AheadStopAstern_AndClearOfTheBoat()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            yield return Stage();
+            foreach ((string file, string tag) in new[] { ("DoryOutboard", "dory"), ("Punt", "punt") })
+            {
+                yield return Board(LoadHull(file));
+                Steam(0f, 0f);
+                yield return SetScreen(P1080);
+                yield return Settle(SettleSeconds);
+                _relay.DragDrive(0.5f);
+                _relay.EndDrag();
+                for (int i = 0; i < 9; i++)
+                {
+                    _relay.DragSteer(1f - i * 0.25f);
+                    for (int f = 0; f < 3; f++) yield return null;
+                    Assert.AreEqual(i, _host.TillerCard.LeanShown, $"{tag}: lean {i}");
+                    yield return Shoot("P9", $"{tag}_lean{i}", _host.TillerCard.ArmRect,
+                                       $"lean {i} of 9: steer {1f - i * 0.25f:+0.00;-0.00;0}", atLeast: 0.1f);
+                }
+                _relay.DragSteer(0f);
+                _relay.EndSteerDrag();
+                foreach (bool night in new[] { false, true })
+                    foreach ((float drive, string way) in new[] { (1f, "ahead"), (0f, "stop"), (-1f, "astern") })
+                    {
+                        SetNight(night);
+                        _relay.DragDrive(drive);
+                        _relay.EndDrag();
+                        for (int f = 0; f < 3; f++) yield return null;
+                        yield return Shoot("P9", $"{tag}_{way}_{(night ? "night" : "day")}", _host.TillerCard.ArmRect,
+                                           $"{way}, " + (night ? "by night" : "by day"), atLeast: 0.1f);
+                    }
+                SetNight(false);
+            }
+
+            // The same card without its fuel tank. In memory only: letting the dash go forgets it.
+            BoatHullDef dory = LoadHull("DoryOutboard");
+            HelmDashLibrary.Load(dory.Id).FuelTank = null;
+            yield return Board(dory);
+            Steam(40f, 3f);
+            foreach (bool night in new[] { false, true })
+            {
+                SetNight(night);
+                for (int f = 0; f < 3; f++) yield return null;
+                Assert.IsNull(_host.TillerCard.FuelFrame, "no tank is drawn");
+                yield return Shoot("P9", "dory_without_tank_" + (night ? "night" : "day"), _host.TillerCard.ArmRect,
+                                   "her own tiller card, no fuel tank", atLeast: 0.1f);
+            }
+            SetNight(false);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+
+            yield return Board(dory);
+            Steam(0f, 0f);
+            Vector3 home = _boat.transform.position;
+            _boat.transform.position = Station + 3f * Vector3.down;   // low in the view, over the card's place
+            _hullMarker.enabled = _bowMark.enabled = false;
+            foreach (Vector2Int s in new[] { P720, P4K })
+            {
+                yield return SetScreen(s);
+                yield return Settle(SettleSeconds);
+                Assert.IsTrue(HelmHullView.TryScreenRect(_relay, Camera.main, s.x, s.y, out Rect hull), "her hull is in view");
+                SpriteRenderer mark = Quad(_boat.transform, "RealHull", 12);
+                mark.color = HullDay;
+                Rect world = HelmHullView.Outline(_boat.GetComponent<IHullPresence>());
+                mark.transform.position = new Vector3(world.center.x, world.center.y, 0f);
+                mark.transform.localScale = new Vector3(world.width, world.height, 1f);
+                yield return null;
+                HelmFootprintArea said = HelmFootprint.Current;
+                yield return Shoot("P9", $"dory_{s.x}x{s.y}_clear_of_her", _host.TillerCard.ArmRect,
+                                   $"her hull's outline at {hull}, the card said at {said.Rect}", atLeast: 0.1f);
+                Assert.AreEqual(0f, TillerCardShape.Of(_host.Dash).Covers(said.Rect, HelmBandLayout.K(s.y), hull),
+                                $"the card stands clear of her: {said.Rect} and {hull}");
+                Object.Destroy(mark.gameObject);
+            }
+            _boat.transform.position = home;
+
+            // A phone's screen, and the wheel turned two stops closer: she can be too big to stand clear of.
+            _hullMarker.enabled = _bowMark.enabled = true;
+            EventBus.Publish(new ControlModeChanged(ControlMode.Aboard));     // the camera frames the boat, not a walker
+            foreach ((Vector2Int s, int closer) in new[] { (Phone, 0), (Phone, 1), (P720, 2) })
+            {
+                yield return SetScreen(s);
+                yield return Settle(SettleSeconds);
+                for (int i = 0; i < closer; i++) Assert.IsTrue(_follow.NudgePlayerZoom(1), $"{s}: the wheel turns one stop closer");
+                yield return Settle(SettleSeconds);
+                foreach (float heading in new[] { 0f, 45f, 90f })
+                {
+                    Steam(heading, 0f);
+                    yield return Settle(SettleSeconds);
+                    _boat.transform.SetPositionAndRotation(_cruise.transform.position, _cruise.transform.rotation);
+                    yield return null;
+                    yield return null;
+                    Assert.IsTrue(HelmHullView.TryScreenRect(_relay, Camera.main, s.x, s.y, out Rect hull), "her hull is in view");
+                    Rect card = HelmFootprint.Current.Rect;
+                    float under = TillerCardShape.Of(_host.Dash).Covers(card, 1, hull);
+                    if (closer == 0) Assert.AreEqual(0f, under, $"{s}, heading {heading}: clear of her");
+                    yield return Shoot("P9", $"dory_{s.x}x{s.y}_closer{closer}_{heading:000}", _host.TillerCard.ArmRect,
+                                       $"her outline at {hull}, the card at {card}, {under:0} px of it over her outline, the view {2f * _worldCam.orthographicSize:0.00} m tall", atLeast: 0.1f);
+                }
+                for (int i = 0; i < closer; i++) _follow.NudgePlayerZoom(-1);
+            }
+            _boat.transform.SetPositionAndRotation(home, Quaternion.identity);
+        }
+
+        // ---- P10: a hull's own strip ----------------------------------------------------------------
+
+        /// <summary>
+        /// P10: the own strip's drawing, on a dash made in code from the art's sheets (the console skiff's
+        /// panel, tiles, caps and plates, with the shared gauges on them): at four screen widths by day, and
+        /// by night at 1080p, with nothing bought and then with a sounder and a compass. The dash is a
+        /// stand-in for the plate; the game does not carry it.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P10_AHullsOwnStrip_AtEveryWidth_TheSeaOverHerRail()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            yield return Stage();
+            BoatHullDef hull = LoadHull("ConsoleSkiff");
+            HelmDashDef dash = SheetDash("05_console_skiff", hull.Id);
+            HelmDashLibrary.Lend(hull.Id, dash);
+            try
+            {
+                yield return Board(hull);
+                Steam(40f, 3f);
+                foreach (Vector2Int s in new[] { P720, P1080, P1440, P4K })
+                {
+                    yield return SetScreen(s);
+                    yield return Settle(SettleSeconds);
+                    Assert.IsNotNull(_host.OwnStrip.Strip, "her own strip is drawn");
+                    yield return Shoot("P10", $"own_{s.x}x{s.y}_day", BandRect(), "her own strip, nothing bought");
+                }
+                yield return SetScreen(P1080);
+                foreach (string id in FullKit(hull)) InstrumentLocker.Add(_save.Current, hull.Id, id);
+                yield return DayAndNight("P10", "own_full", P1080, "her own strip, everything her helm can carry");
+            }
+            finally
+            {
+                HelmDashLibrary.ResetIndex();
+            }
+        }
+
+        /// <summary>A strip dash from one record's sheets, read off the art folder: nothing is imported.</summary>
+        private HelmDashDef SheetDash(string file, string hullId)
+        {
+            var dash = ScriptableObject.CreateInstance<HelmDashDef>();
+            _spawned.Add(dash);
+            dash.Id = "helm_dash.plate";
+            dash.HullIds = new[] { hullId };
+            dash.Tile = Sheet(file + "_tile", 64);
+            dash.Caps = Sheet(file + "_caps", 16);
+            dash.PlateSheet = Sheet(file + "_plates", 112).Sheet;
+            dash.Plates = new[]
+            {
+                new HelmDashPlate { Width = 88, BlankX = 64, SeatX = 448 }, new HelmDashPlate { Width = 112, BlankX = 152, SeatX = 536 },
+                new HelmDashPlate { Width = 120, BlankX = 264, SeatX = 648 },
+            };
+            HelmBandLayoutDef shared = HelmBandLayoutDef.ShippedFor(ConsoleRigKind.Console);
+            dash.Wheel = shared.WheelArt;
+            dash.Strips = new[]
+            {
+                new HelmDashStrip
+                {
+                    Panel = Sheet(file + "_panel", 1280),
+                    LeftOfWheel = shared.LeftOfWheel.Select(s => Slot(s, shared.SwitchBank)).ToArray(),
+                    RightOfWheel = shared.RightOfWheel.Select(s => Slot(s, null)).ToArray(),
+                },
+            };
+            return dash;
+        }
+
+        private static HelmDashSlot Slot(HelmBandSlot s, string[] bank) => new HelmDashSlot
+        {
+            Kind = s.Kind, Width = s.Width, Plate = s.Kind == HelmBandPieceKind.Cap ? 0 : s.Width,
+            Piece = s.Kind == HelmBandPieceKind.Drive ? null : s.Art,
+            Gear = s.Kind == HelmBandPieceKind.Drive ? s.Art : null,
+            Switches = s.Kind == HelmBandPieceKind.Switches ? bank : null,
+        };
+
+        private HelmDashPicture Sheet(string file, int cellW)
+        {
+            var t = new Texture2D(2, 2, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            _spawned.Add(t);
+            Assert.IsTrue(t.LoadImage(File.ReadAllBytes("docs/art/rigs/ui/helm-dashes-1/sheets/dashes/" + file + ".png")), file);
+            return new HelmDashPicture { Sheet = t, Cell = new Vector2Int(cellW, HelmBandGeometry.H) };
         }
 
         // ---- P5: the raised cards (Q1, answer B) ----------------------------------------------------

@@ -1,0 +1,5 @@
+boat.dory_outboard HelmDashOutboardDory
+boat.lease_scow HelmDashLeaseScow
+boat.oyster_skiff HelmDashOysterSkiff
+boat.punt HelmDashPunt
+boat.punt_upgraded HelmDashPuntUpgraded

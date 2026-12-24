@@ -464,6 +464,17 @@ namespace HiddenHarbours.UI
             }
         }
 
+        /// <summary>Forget the band itself, so the next <see cref="Layout(ConsoleRigKind,int,int)"/> reads
+        /// its art again. For when a boat with a strip of her own is left, and her art freed.</summary>
+        public void ForgetArt()
+        {
+            _rig = ConsoleRigKind.None;
+            _layoutAsked = null;
+        }
+
+        /// <summary>Let go of the pixel copies this strip does not draw from (the last strip's).</summary>
+        public void KeepOnlyItsArt() => HelmPieceBlit.KeepOnly(_art, _count);
+
         /// <summary>Forget everything shown (hull swap, style change) so the next paint is full.</summary>
         public void Invalidate()
         {
@@ -797,7 +808,7 @@ namespace HiddenHarbours.UI
             DrawSurface s = _surfaces[i];
             if (kind == HelmBandPieceKind.Compass && fit.Compass == CompassMount.None)
             {
-                HelmBandPlateRender.Blank(s, night);
+                PaintEmpty(s, night);
                 return;
             }
             HelmPieceState state = HelmPieceBlit.StateFor(night);
@@ -851,7 +862,30 @@ namespace HiddenHarbours.UI
             }
         }
 
-        private static void PaintCompass(DrawSurface piece, CompassMount mount, int headingKey, bool night)
+        // An empty mount: the shared blank housing, or nothing where the hull's own blank plate shows.
+        private void PaintEmpty(DrawSurface piece, bool night)
+        {
+            if (_band.Layout != null && _band.Layout.ClearEmptyMounts) piece.Clear();
+            else HelmBandPlateRender.Blank(piece, night);
+        }
+
+        /// <summary>Does a place of <paramref name="kind"/> hold nothing at this fit? The gauges and controls
+        /// every helm has are never empty.</summary>
+        public static bool IsEmptyMount(HelmBandPieceKind kind, in HelmFit fit)
+        {
+            switch (kind)
+            {
+                case HelmBandPieceKind.Compass: return fit.Compass == CompassMount.None;
+                case HelmBandPieceKind.SounderPlate: return fit.Sounder == SounderKind.None;
+                case HelmBandPieceKind.RadarPlate: return !fit.Radar;
+                case HelmBandPieceKind.GpsPlate: return !fit.Gps;
+                case HelmBandPieceKind.WindDial:
+                case HelmBandPieceKind.WindSpeed: return fit.Wind == WindInstrumentGrade.None;
+                default: return false;
+            }
+        }
+
+        private void PaintCompass(DrawSurface piece, CompassMount mount, int headingKey, bool night)
         {
             if (mount == CompassMount.Dome)
             {
@@ -859,7 +893,7 @@ namespace HiddenHarbours.UI
                 CompassRigRender.PaintInto(piece, 0, 0, piece.Width, piece.Height, mount, headingKey, night);
                 return;
             }
-            HelmBandPlateRender.Blank(piece, night);
+            PaintEmpty(piece, night);
             if (mount == CompassMount.Flush)
                 CompassRigRender.PaintInto(piece, HelmBandGeometry.FlushX, HelmBandGeometry.FlushY,
                                            HelmBandGeometry.FlushW, HelmBandGeometry.FlushH, mount, headingKey, night);
@@ -884,7 +918,7 @@ namespace HiddenHarbours.UI
                 && night == _shownPlateNight[i] && _textures[i] != null)
                 return;
             DrawSurface s = _surfaces[i];
-            if (label == null) HelmBandPlateRender.Blank(s, night);
+            if (label == null) PaintEmpty(s, night);
             else if (digits == null) HelmBandPlateRender.Named(s, label, night);
             else HelmBandPlateRender.NamedWithDepth(s, label, digits, unit, lit, night);
             Upload(i);
@@ -899,7 +933,7 @@ namespace HiddenHarbours.UI
         private void PaintDialIfChanged(int i, int frame, ref int shownFrame, bool night, bool all)
         {
             if (!all && frame == shownFrame && night == _shownPlateNight[i] && _textures[i] != null) return;
-            HelmBandPlateRender.Blank(_surfaces[i], night);
+            PaintEmpty(_surfaces[i], night);
             Upload(i);
             shownFrame = frame;
             _shownPlateNight[i] = night;

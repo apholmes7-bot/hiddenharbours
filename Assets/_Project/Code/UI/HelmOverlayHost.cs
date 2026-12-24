@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -13,9 +14,15 @@ namespace HiddenHarbours.UI
     /// by <see cref="HelmBandController"/>. A hull without one draws a single card at the bottom
     /// centre: the outboard TILLER, or the lone binnacle LEVER.
     ///
+    /// <para><b>Her own dash.</b> A hull the index names (<see cref="HelmDashLibrary"/>) draws her own
+    /// tiller card (<see cref="HelmTillerCard"/>) or her own strip (<see cref="HelmOwnStrip"/>). One dash
+    /// is loaded, when her helm is taken, and let go when she is left, with every picture only she uses. The
+    /// shared strips' pixel copies stay for the next helm, until a strip that draws from other art is up.</para>
+    ///
     /// <para><b>No focus.</b> The click-to-focus state (owner addition 2026-08-03) retired with the
     /// dash card: the band's wheel, lever and anchor switch are live at the band's own scale, and a
-    /// press anywhere on the tiller's card starts its throttle drag. A fitted instrument's housing in
+    /// press on the tiller starts its throttle drag: on her own card the arm's cell alone, on the shared
+    /// card anywhere. A fitted instrument's housing in
     /// the band raises that instrument's own card (<see cref="HelmInstrumentExpansion"/>); while one
     /// is raised a press on the band away from every housing lowers it, and the card's own host
     /// takes Esc and every press inside the card.</para>
@@ -94,6 +101,14 @@ namespace HiddenHarbours.UI
         private readonly HelmBandController _bandCtl = new HelmBandController();
         private bool _bandShown;
 
+        // Her own dash: the hull it was looked up for (null = no boat), what was found, and its card.
+        private HelmTillerCard _tillerCard;
+        private HelmOwnStrip _ownStrip;
+        private bool _appliedOwn;
+        private string _dashHull;
+        private HelmDashDef _dash;
+        private readonly HashSet<Object> _ownArt = new HashSet<Object>();
+
         // True while what the Core footprint seam says is this host's statement (ADR 0050). Only an
         // owner clears it, so a host with no card up never stomps on anybody else's.
         private bool _footprintOwned;
@@ -103,6 +118,15 @@ namespace HiddenHarbours.UI
 
         /// <summary>The card currently shown. Exposed for tests.</summary>
         public HelmCardKind CardKind { get; private set; }
+
+        /// <summary>The dash of the hull at whose helm the player is, or was last (null when she has none).</summary>
+        public HelmDashDef Dash => _dash;
+
+        /// <summary>The hull's own tiller card (test seam: the lean, the lit steps and the lamps).</summary>
+        public HelmTillerCard TillerCard => _tillerCard;
+
+        /// <summary>What stands behind the pieces of the hull's own strip (test seam).</summary>
+        public HelmOwnStrip OwnStrip => _ownStrip;
 
         /// <summary>The band's painter and controls (test seam: pieces, wheel angle, steer session).</summary>
         public HelmBandController BandController => _bandCtl;
@@ -183,6 +207,7 @@ namespace HiddenHarbours.UI
             _image.raycastTarget = false;   // we hit-test ourselves; never block other UI
 
             _cardGo.SetActive(false);
+            _tillerCard = new HelmTillerCard(canvasGo.transform);
 
             _bandGo = new GameObject("HelmBand");
             _bandGo.transform.SetParent(canvasGo.transform, false);
@@ -192,6 +217,7 @@ namespace HiddenHarbours.UI
             bandRect.anchoredPosition = Vector2.zero;
             bandRect.sizeDelta = Vector2.zero;
             _panel = NewBandImage("Panel", out _panelRect);
+            _ownStrip = new HelmOwnStrip(_bandGo.transform);
             for (int i = 0; i < _pieceImages.Length; i++)
             {
                 _pieceImages[i] = NewBandImage("Piece" + i, out _pieceRects[i]);
@@ -226,13 +252,52 @@ namespace HiddenHarbours.UI
             PublishFootprint(HelmFootprintArea.None);   // and for the footprint (a no-op unless ours)
             if (_texture != null) Destroy(_texture);
             _bandCtl.ReleaseTextures();
+            LeaveDash();
         }
 
         // A disabled host draws nothing, so it covers nothing.
+        private void OnEnable() => EventBus.Subscribe<ControlModeChanged>(OnControlMode);
+
         private void OnDisable()
         {
+            EventBus.Unsubscribe<ControlModeChanged>(OnControlMode);
             if (_instance == this) _bandUp = false;
             PublishFootprint(HelmFootprintArea.None);
+        }
+
+        // Find this hull's own dash, once per hull. The last one is let go first, so two are never held.
+        private void FindDash(string hullId)
+        {
+            if (string.Equals(hullId, _dashHull, System.StringComparison.Ordinal)) return;
+            LeaveDash();
+            _dashHull = hullId;
+            _dash = HelmDashLibrary.Load(hullId);
+            _tillerCard.Bind(_dash);
+            _ownStrip.Bind(_dash, hullId);
+        }
+
+        // Stepping back onto her deck keeps her dash; going ashore, or behind a road wheel, lets it go.
+        private void OnControlMode(ControlModeChanged e)
+        {
+            if (e.Mode == ControlMode.OnFoot || e.Mode == ControlMode.Driving) LeaveDash();
+        }
+
+        // She is left: free her dash, and the pixel copies of what only she uses. What the shared strips
+        // draw from stays, so the next helm is up at once.
+        private void LeaveDash()
+        {
+            if (_dashHull == null) return;
+            _dashHull = null;
+            _tillerCard.Unbind();
+            if (_ownStrip.Layout != null) _bandCtl.ForgetArt();
+            _ownStrip.Unbind();
+            _ownArt.Clear();
+            HelmDashLibrary.OwnArt(_dash, _ownArt);
+            foreach (Object art in _ownArt)
+                if (art is Texture2D sheet) HelmPieceBlit.Forget(sheet);
+            _ownArt.Clear();
+            HelmDashLibrary.Unload(_dash);
+            _dash = null;
         }
 
         private void Update()
@@ -257,14 +322,20 @@ namespace HiddenHarbours.UI
                 PublishFootprint(HelmFootprintArea.None);
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 if (_bandGo.activeSelf) _bandGo.SetActive(false);
+                _tillerCard.Hide();
                 return;
             }
 
             HelmOverlaySettings cfg = GameServices.HelmOverlay;
+            IHelmInstruments seat = GameServices.HelmInstruments;
+            FindDash(seat != null ? seat.HullId : "");
 
             // A lever hull with a console draws the BAND (every rig the fleet has); a hull only falls
             // back to the lone lever card if it has no console at all.
             HelmFit fit = helm.Fit;
+            // Her own places, where her dash lists them and the strip can draw them; else her helm's.
+            bool own = HelmBandGeometry.CanDraw(fit.Rig, _ownStrip.Layout);
+            if (own) fit = fit.WithBandLayout(_ownStrip.Layout);
             bool band = style == HelmControlStyle.Lever
                         && (HelmBandGeometry.CanDraw(fit.Rig, fit.BandLayout) || HelmBandGeometry.HasBand(fit.Rig));
             if (band != _bandShown)
@@ -285,20 +356,23 @@ namespace HiddenHarbours.UI
             {
                 CardKind = HelmCardKind.Band;
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
+                _tillerCard.Hide();
                 if (!_bandGo.activeSelf) _bandGo.SetActive(true);
 
                 int sw = HudScreen.Width, sh = HudScreen.Height;
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
+                if (!ReferenceEquals(_bandCtl.Band, _appliedBand)) _bandCtl.KeepOnlyItsArt();
                 HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
-                IHelmInstruments instruments = GameServices.HelmInstruments;
-                glance = WithFuel(in glance, instruments);
+                glance = WithFuel(in glance, seat);
                 // One kinematics sample feeds the compass and the speed log.
                 float heading = SampleHeadingDegrees(out BoatKinematics motion);
                 // The wind and the speed are read only for a band that carries a piece to show them.
-                if (_bandCtl.ReadsWind) glance = WithWind(in glance, instruments);
+                if (_bandCtl.ReadsWind) glance = WithWind(in glance, seat);
                 if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
-                ApplyBand(sw, sh);
+                ApplyBand(sw, sh, own);
+                if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown);
+                else _ownStrip.Show(false);
 
                 _bandUp = true;
                 PublishFootprint(FootprintOf(HelmCardKind.Band, default, sh));
@@ -307,9 +381,17 @@ namespace HiddenHarbours.UI
             }
 
             if (_bandGo.activeSelf) _bandGo.SetActive(false);
+            CardKind = style == HelmControlStyle.Lever ? HelmCardKind.Lever : HelmCardKind.Tiller;
+
+            if (style == HelmControlStyle.Tiller && _tillerCard.Dash != null)
+            {
+                if (_cardGo.activeSelf) _cardGo.SetActive(false);
+                DrawOwnTiller(helm, seat, in cfg);
+                return;
+            }
+            _tillerCard.Hide();
             if (!_cardGo.activeSelf) _cardGo.SetActive(true);
 
-            CardKind = style == HelmControlStyle.Lever ? HelmCardKind.Lever : HelmCardKind.Tiller;
             int rigW = style == HelmControlStyle.Lever ? LeverRigRender.W : TillerRigRender.W;
             int rigH = style == HelmControlStyle.Lever ? LeverRigRender.H : TillerRigRender.H;
 
@@ -320,7 +402,21 @@ namespace HiddenHarbours.UI
 
             LayoutCard(style, card, helm.Steer);
             Repaint(style, helm);
-            ReadPointer(style, helm, card, in cfg);
+            ReadPointer(style, helm, card, card.height / rigH, in cfg);
+        }
+
+        // Her own tiller: at the strip's whole-number scale, moved aside or a whole step smaller when she lies under it.
+        private void DrawOwnTiller(IHelmControl helm, IHelmInstruments instruments, in HelmOverlaySettings cfg)
+        {
+            int sw = HudScreen.Width, sh = HudScreen.Height;
+            HelmHullView.TryScreenRect(helm as Component, Camera.main, sw, sh, out Rect hull);
+            TillerCardShape shape = _tillerCard.Shape;
+            Rect card = HelmOverlayLayout.PlaceOwnCard(in shape, HelmBandLayout.K(sh), in cfg, sw, hull, _tillerCard.Rect, out int k);
+            PublishFootprint(FootprintOf(HelmCardKind.Tiller, card, sh));
+            if (instruments == null || !instruments.TryReadFuel(out float fuel01)) fuel01 = -1f;
+            var reading = new TillerReading(helm.Steer, helm.Drive, HelmPanelLight.IsNight(), fuel01);
+            _tillerCard.Draw(card, k, in reading);
+            ReadPointer(HelmControlStyle.Tiller, helm, _tillerCard.ArmRect, k, in cfg);
         }
 
         /// <summary>The compass's heading source: the PHYSICS ROOT's bow through the Core kinematics
@@ -381,16 +477,19 @@ namespace HiddenHarbours.UI
 
         // Hand the band's pieces to their images: rects only when the screen or the rig moved,
         // textures only when something was uploaded, tints only when the panel lights switched.
-        private void ApplyBand(int sw, int sh)
+        private void ApplyBand(int sw, int sh, bool own)
         {
             int count = _bandCtl.PieceCount;
-            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig || _bandCtl.Band != _appliedBand;
+            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig || _bandCtl.Band != _appliedBand
+                         || own != _appliedOwn;
             if (moved)
             {
                 Place(_panelRect, HelmBandLayout.BandRect(sw, sh));
+                _panel.enabled = !own;         // her own panel, and the sea over an open boat's rail
                 for (int i = 0; i < _pieceImages.Length; i++)
                 {
-                    bool on = i < count;
+                    // Her end caps are cut from her own sheet, behind the pieces.
+                    bool on = i < count && !(own && _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap);
                     GameObject go = _pieceImages[i].gameObject;
                     if (go.activeSelf != on) go.SetActive(on);
                     if (!on) continue;
@@ -403,6 +502,7 @@ namespace HiddenHarbours.UI
                 _appliedH = sh;
                 _appliedRig = _bandCtl.Rig;
                 _appliedBand = _bandCtl.Band;
+                _appliedOwn = own;
                 _appliedUploads = -1;
                 _appliedNight = -1;
             }
@@ -565,11 +665,12 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>
-        /// The card's pointer (a tiller hull, or a lever hull with no console). No focus: a press
-        /// anywhere on the tiller's card starts its throttle drag, and a press on the lone lever is a
-        /// grip drag or a travel-guide jump, live at the card's own scale.
+        /// The card's pointer (a tiller hull, or a lever hull with no console). No focus: a press inside
+        /// <paramref name="card"/> starts the tiller's throttle drag (her own card hands in the arm's cell
+        /// alone, the shared one its whole card), and a press on the lone lever is a grip drag or a
+        /// travel-guide jump, live at the card's own scale (<paramref name="scale"/>, screen px per rig px).
         /// </summary>
-        private void ReadPointer(HelmControlStyle style, IHelmControl helm, Rect card,
+        private void ReadPointer(HelmControlStyle style, IHelmControl helm, Rect card, float scale,
                                  in HelmOverlaySettings cfg)
         {
             var mouse = Mouse.current;
@@ -586,7 +687,7 @@ namespace HiddenHarbours.UI
                     {
                         // The drag is measured in the card's own px, so it divides by the scale the
                         // card is DRAWN at, HUD factor included.
-                        float scale = card.height / TillerRigRender.H;
+
                         helm.DragDrive(HelmOverlayLayout.TillerDragDrive(
                             _dragStartDrive, pos.y - _dragStartScreenY, scale, cfg.TillerDragFullDrivePx));
                     }

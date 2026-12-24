@@ -20,6 +20,12 @@ namespace HiddenHarbours.UI
         // Top-down copies of each sheet's pixels, keyed by texture (read once, on a layout change).
         private static Dictionary<Texture2D, Color32[]> s_pixels;
 
+        /// <summary>How many sheets have been read since the game started (test seam).</summary>
+        public static int Reads { get; private set; }
+
+        /// <summary>How many sheets' pixels are held.</summary>
+        public static int Held => s_pixels != null ? s_pixels.Count : 0;
+
         /// <summary>Forget the cached pixels (domain reload off, or a test that made its own sheets).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void ResetCache() => s_pixels = null;
@@ -67,6 +73,30 @@ namespace HiddenHarbours.UI
             for (int y = 0; y < h; y++)
                 System.Array.Copy(bottomUp, (h - 1 - y) * w, topDown, y * w, w);
             s_pixels[t] = topDown;
+            Reads++;
+        }
+
+        /// <summary>Let go of one sheet's pixels, when the sheet itself is about to be freed.</summary>
+        public static void Forget(Texture2D sheet)
+        {
+            if (s_pixels != null && !ReferenceEquals(sheet, null)) s_pixels.Remove(sheet);
+        }
+
+        /// <summary>Let go of every sheet the first <paramref name="count"/> pieces of <paramref name="art"/>
+        /// do not draw from. For a new strip: it allocates.</summary>
+        public static void KeepOnly(HelmPieceDef[] art, int count)
+        {
+            if (s_pixels == null) return;
+            var drop = new HashSet<Texture2D>(s_pixels.Keys);
+            for (int i = 0; i < count; i++)
+            {
+                HelmPieceDef def = art[i];
+                if (def == null) continue;
+                drop.Remove(def.Body);
+                drop.Remove(def.Overlay);
+                for (int p = 0; def.Parts != null && p < def.Parts.Length; p++) drop.Remove(def.Parts[p].Sheet);
+            }
+            foreach (Texture2D sheet in drop) s_pixels.Remove(sheet);
         }
 
         /// <summary>The body cell for <paramref name="state"/>, at <paramref name="dx"/> in the surface.</summary>
