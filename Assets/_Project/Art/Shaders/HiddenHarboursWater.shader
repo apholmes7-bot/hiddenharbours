@@ -10514,7 +10514,9 @@ Shader "HiddenHarbours/Water"
                 // bar with water behind it (share 0) keep the point read, bit for bit.
                 float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));
                 // The one surf look reads the residue the same way: one shore language, no point-read slab on a bar.
-                washZone = max(washZone, surfLook * saturate(_SurfShoreLook));
+                // Only where a wave is breaking (or its wash still drains): surfLook is floored on ALL water, so without
+                // this weight every boat's trail offshore was drawn as thin beach residue, untorn and nearly invisible.
+                washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (drainRim ? 1.0 : surfBreaking));
                 // v4: across the hand-off the open-water read is taken WITHOUT its Bayer, so the blend of the
                 // two reads never shows a checker (the owner's "screen door" band in the wash).
                 float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);

@@ -56,7 +56,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "the shore surf's cover is drawn wherever the look is worn");
             StringAssert.Contains("shoreSurf = max(shoreSurf, surfLook * saturate(_SurfShoreLook));", src);
             int zone = IndexOf(src, "float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));");
-            int zoneLook = IndexOf(src, "washZone = max(washZone, surfLook * saturate(_SurfShoreLook));");
+            int zoneLook = IndexOf(src, "washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (drainRim ? 1.0 : surfBreaking));");
             int call = IndexOf(src, "float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);");
             Assert.That(zone < zoneLook && zoneLook < call, "the bore's residue reads the same one look");
         }
