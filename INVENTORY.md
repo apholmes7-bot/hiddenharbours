@@ -69,7 +69,7 @@ Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visu
 
 ## Other art
 
-* bankSchoonerIsoRig, dinghyIsoRig, landingCraftIsoRig, lobsterCarrierIsoRig and musselBoatIsoRig have source but no matching playable mesh/Def chain. No berth, player access, hold, deck service, crew, runtime lamps or interior grant for these. FishingSkiff is retired. fleetCargoIsoRig is load art.
+* bankSchoonerIsoRig, dinghyIsoRig and landingCraftIsoRig have source but no matching playable mesh/Def chain. No berth, player access, hold, deck service, crew, runtime lamps or interior grant for these. FishingSkiff is retired. fleetCargoIsoRig is load art.
 * Nine Mile Creek's nmc-street-and-shore-pieces-kit/boats.js supplies ssAluSkiff and ssWorkSkiff. Each has moored and hauled SetPiece assets with four compass PNGs per state. Neither the four Def GUIDs nor the sixteen sprite GUIDs appear in NineMileCreek.unity. The same source defines ssPunt and ssBuffDory without matching set-piece bakes. All four lack playable hulls, berthing, control, ownership, gear, hold, lamp, room and crew bindings of their own. The separate full Punt and Dory above are the working rigs.
 * Nine Mile Creek has baked shore and yard sprites including canoe, kayak rack and skiff trailer. The upturned St Peters dory and planter are props too. No control, berth, hold, deck items, pot stacks, lights, rooms or crew for the props. The marina JS previews reuse sloops, sport fishers, Bowrider and GoFast. They are not additional Unity residents. The St Peters ambient fleet data uses a shared hull sprite and abstract schedules.
 
