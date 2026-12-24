@@ -580,11 +580,11 @@
 
   const pen=penOf(), F=pen.F, WF=[], LAMPS=[], LIT={ port:'#ff6a52', star:'#57f0a0', white:'#fff2c8' };
   // three lapped strakes a side, then the cove line and the painted sheer strake: [f0, f1, material, tone, lap]
-  const LAPS=[[0,1/3,'paint',0],[1/3,0.60,'paint',0],[0.60,0.79,'paint',0]], LAP=0.016;
+  const LAPS=[[0,1/3,'paint',1.1],[1/3,0.60,'paint',1.1],[0.60,0.79,'paint',1.1]], LAP=0.016;
   (function build(){
     for(const side of [-1,1]) for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG, out=[side,0.1,-0.1], q=(f0,f1,o0,o1,mat,b,db)=>pen.face([skin(side,u0,f0,o0),skin(side,u1,f0,o0),skin(side,u1,f1,o1),skin(side,u0,f1,o1)],mat,b,db||0,out);
       pen.at('hull','shell');
-      LAPS.forEach(([f0,f1,m,b],k)=>{ q(f0,f1,k?LAP:0,0,m,b,0); if(k) q(f0-0.075,f0+0.005,0.004,0.004,m,-0.98,0.006); });   // the shadow under each lap
+      LAPS.forEach(([f0,f1,m,b],k)=>{ q(f0,f1,k?LAP:0,0,m,b,0); if(k) q(f0-0.075,f0+0.005,0.004,0.004,m,b-0.98,0.006); });   // the shadow under each lap
       q(0.79,0.86,LAP*0.6,LAP*0.5,'gold',0.3,0); pen.at('hull','trim'); q(0.86,1,LAP*1.4,LAP*1.4,'trim',0.2,0);
       pen.at('hull','shell'); pen.face([skin(-1,u0,0),skin(-1,u1,0),skin(1,u1,0),skin(1,u0,0)],'bottom',-1.0,0,[0,0,-1]);
       const h0=skin(side,u0,DWL*0.62/fair(u0).dep), h1=skin(side,u1,DWL*0.62/fair(u1).dep);                                   // her bottom paint, carried up to a level line
@@ -601,9 +601,9 @@
       for(let k=0;k<3;k++) pen.face([P(fs[k],-w,0.022),P(fs[k],w,0.022),P(fs[k+1],w,0.022),P(fs[k+1],-w,0.022)],'wood',0.5,0.014,[-side,0,0.2]); }
     // the transom: the planks' bands carried across it, square, painted; the motor board on it, a doubler inside
     pen.at('hull','shell'); const tp=(s,f)=>skin(s,0,f), y0=-L/2;
-    for(const [f0,f1,m,b] of [[0,0.79,'paint',-0.4],[0.79,0.86,'gold',0],[0.86,1,'trim',-0.1]]) pen.face([tp(-1,f0),tp(1,f0),tp(1,f1),tp(-1,f1)],m,b,0.005,[0,-1,0]);
+    for(const [f0,f1,m,b] of [[0,0.79,'paint',0.5],[0.79,0.86,'gold',0],[0.86,1,'trim',-0.1]]) pen.face([tp(-1,f0),tp(1,f0),tp(1,f1),tp(-1,f1)],m,b,0.005,[0,-1,0]);
     pen.face([tp(-1,0),tp(1,0),tp(1,0.075),tp(-1,0.075)],'bottom',-0.3,0.008,[0,-1,0]);
-    { const z=(f)=>fair(0).kz+fair(0).dep*f, h=(f)=>tp(1,f)[0]; pen.face([[-h(0.42),y0-0.004,z(0.40)],[h(0.42),y0-0.004,z(0.40)],[h(0.42),y0-0.004,z(0.47)],[-h(0.42),y0-0.004,z(0.47)]],'paint',-0.98,0.008,[0,-1,0]); }
+    { const z=(f)=>fair(0).kz+fair(0).dep*f, h=(f)=>tp(1,f)[0]; pen.face([[-h(0.42),y0-0.004,z(0.40)],[h(0.42),y0-0.004,z(0.40)],[h(0.42),y0-0.004,z(0.47)],[-h(0.42),y0-0.004,z(0.47)]],'paint',-0.5,0.008,[0,-1,0]); }
     pen.at('hull','lining'); { const y=y0+0.012, a=inAt(0,0.05), b=inHalf(0,1), zb=fair(0).kz+0.05, zt=sheer(0)-0.01; pen.face([[-a,y,zb],[a,y,zb],[b,y,zt],[-b,y,zt]],'wood',-0.5,0,[0,1,0]); }
     pen.at('hull','trim'); pen.span(-0.60,0.60,y0-0.012,y0+0.045,sheer(0),sheer(0)+0.022,'trim',0.7,0.022);
     pen.at('hull','fit'); { const zt=sheer(0); pen.span(-0.16,0.16,y0-0.045,y0,zt-0.30,zt+0.024,'wood',0.4,0.02); pen.span(-0.16,0.16,y0+0.012,y0+0.05,zt-0.26,zt+0.024,'wood',0.2,0.02); for(const x of [-0.11,0.11]) pen.block([x,y0-0.048,zt-0.22],[0.018,0.01,0.018],'iron',2,0.03); }
@@ -652,7 +652,7 @@
     boards('dmuck',-0.34,0.10,-0.95,-0.55); boards('dmuck',0.10,0.36,0.20,0.62); boards('dweed',-0.44,-0.14,-1.62,-1.15); boards('dweed',0.14,0.42,-0.92,-0.62); boards('dweed',-0.34,0.0,0.62,1.02);
     const side=(s,mat,ua,ub,k,t0,t1)=>{ const [f0,f1]=LAPS[k], out=[s,0.1,-0.1]; for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG, a=Math.max(ua,u0), b=Math.min(ub,u1); if(b-a<1e-6) continue;
         const raw=[skin(s,u0,f0,k?LAP:0),skin(s,u1,f0,k?LAP:0),skin(s,u1,f1),skin(s,u0,f1)], v=facing(raw,out), rev=v!==raw, sa=(a-u0)*NSEG, sb=(b-u0)*NSEG;
-        put(wMark({ v, b:0, db:0 },[[sa,t0],[sb,t0],[sb,t1],[sa,t1]].map(([p,t])=>[p,rev?1-t:t]),mat,out),'hull','shell'); } };
+        put(wMark({ v, b:0.6, db:0 },[[sa,t0],[sb,t0],[sb,t1],[sa,t1]].map(([p,t])=>[p,rev?1-t:t]),mat,out),'hull','shell'); } };
     for(const s of [-1,1]){ side(s,'hscum',s<0?0.10:0.20,s<0?0.46:0.60,0,0.36,0.98); side(s,'scuff',0.33,0.45,2,0.06,0.70); side(s,'scuff',s<0?0.60:0.70,s<0?0.68:0.80,1,0.06,0.70); }
     side(-1,'hscum',0.62,0.76,0,0.36,0.98);
   })();
