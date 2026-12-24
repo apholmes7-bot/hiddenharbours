@@ -106,6 +106,12 @@ namespace HiddenHarbours.Player
         private BoatInteriorDef _routesOf;
         private bool _routesSeeded;
 
+        // The key she was steering with, from the moment she steps back from the wheel until she has let go
+        // of it and pressed again (StepBackFromTheWheel). While it lasts no stair takes her, and no door out
+        // of a room her walk is held to: a hand still on the key is steering, not walking to the stairs.
+        private enum WheelKey : byte { None, StillHeld, LetGo }
+        private WheelKey _wheelKey;
+
         /// <summary>How far past <see cref="BoatInteriorDef.RouteEndReach"/> she must walk from BOTH ends
         /// of a route before it will carry her again, as a multiple of that reach. Hysteresis, not a feel
         /// knob: at 1 a walker standing on the reach circle would re-arm and re-take a stair on float
@@ -630,6 +636,34 @@ namespace HiddenHarbours.Player
             return room < 0 && measured && deckArea >= 0 && _deckArea == deckArea;
         }
 
+        /// <summary>
+        /// ⭐ <b>She has just let go of the wheel, and perhaps not of the key</b> (2026-12-24). The switcher
+        /// calls this as it stands her back from the helm. The key that steered the boat walks her from the
+        /// next tick on, and on the lobster carrier the stairs begin 0.4 m to starboard of the wheel: steering
+        /// that way as she stepped back, she was below in a sixth of a second. So the held key still walks her,
+        /// but no stair takes her until she has let go of it and pressed one again.
+        ///
+        /// <para><b>Doors wait too, where the door is what lets her out</b>: a room walked on its own level,
+        /// whose outline stops her at the sill. The cape's wheelhouse and the lobster boats' are walked on the
+        /// deck areas, which run straight out under the doorway with the wheel right in front of it. There the
+        /// door only records what her feet have already done, and a door that waited would leave her standing
+        /// in the cockpit while her cabin still counted her inside.</para>
+        ///
+        /// <para>Nothing held as she steps back is a key let go already, so the next press is an ordinary one.
+        /// Taking the wheel again, or anything else that ends the deck walk, forgets it.</para>
+        /// </summary>
+        public void StepBackFromTheWheel() => _wheelKey = WheelKey.StillHeld;
+
+        /// <summary>Is this tick's key still the one she steered with, or none since? Moves the latch on:
+        /// held, let go, pressed again and done.</summary>
+        private bool IsTheKeyFromTheWheel(Vector2 input)
+        {
+            if (_wheelKey == WheelKey.None) return false;
+            if (input.sqrMagnitude <= 1e-8f) _wheelKey = WheelKey.LetGo;
+            else if (_wheelKey == WheelKey.LetGo) _wheelKey = WheelKey.None;
+            return _wheelKey != WheelKey.None;
+        }
+
         /// <summary>Have her cabin put her on <paramref name="level"/>: she stays if she is on it, changes
         /// level if she is inside, goes in (its picture brought in first) if she is out. False when the
         /// cabin refuses.</summary>
@@ -1108,6 +1142,7 @@ namespace HiddenHarbours.Player
             BoatDeckDef deck = LiveDeck();
             // THE ONE READ PER FRAME (ADR 0043 §2); the gates are applied inside the source.
             Vector2 input = DeckInputSource.Read().Move;
+            bool wheelKey = IsTheKeyFromTheWheel(input);
             // Traits slice 1 missed the deck: the same trait x needs factor the shore walk reads
             // (CharacterFactors), once per frame, exactly 1 when fed, rested and trait-less.
             float moveSpeed = CharacterFactors.ApplyPlayer(_moveSpeed, TraitStat.WalkSpeed);
@@ -1237,11 +1272,16 @@ namespace HiddenHarbours.Player
             // ladder or a stair the def places, taken by stepping onto its end (TakeACabinRoute). Only
             // where the floor is known, because a route end is a height as much as a place — the
             // flybridge's end of the Convertible's stair stands 3.08 m over the saloon's.
+            //
+            // ⭐ Neither, on the key she steered with (StepBackFromTheWheel): the doors and the entry stair ask
+            // for a key, so they are handed none, and a cabin route is told in its own loop. Her door only
+            // waits where she is held to a room's own floor, which is where it is the way out.
             if (!_onWashboard)
             {
-                if (WalkThroughAnOpenCabinDoor(floorKnown, held))
+                Vector2 doorKey = wheelKey && (level != null || entrySurface != null) ? Vector2.zero : held;
+                if (WalkThroughAnOpenCabinDoor(floorKnown, doorKey))
                     _routesSeeded = false;   // a doorway is a transition: the stairs re-read where she is
-                else if (floorKnown && (TakeEntryLandingRoute(floors, deck, held)
+                else if (floorKnown && (TakeEntryLandingRoute(floors, deck, wheelKey ? Vector2.zero : held)
                                        || TakeACabinRoute(floors, deck, level != null)))
                     transform.position = boatPos + DeckAreaMath.DeckToWorld(_deckLocal, _deckHeight,
                                                                             drawnHeading, BakeElevationDegrees());
@@ -1539,6 +1579,7 @@ namespace HiddenHarbours.Player
 
                 bool fromHere = IsOnRouteEnd(here, from.centre, from.radius, tolerance);
                 if (!fromHere && !IsOnRouteEnd(here, to.centre, to.radius, tolerance)) continue;
+                if (_wheelKey != WheelKey.None) continue;   // still armed: her next key takes it
 
                 RouteEnd near = ClassifyRouteEnd(floors, deck, fromHere ? r.FromLevel : r.ToLevel,
                                                  fromHere ? r.FromPoint : r.ToPoint, out int nearLevel);
@@ -1632,6 +1673,7 @@ namespace HiddenHarbours.Player
         {
             DeckStance.Clear(this);
             _heldDeck = Vector2.zero;   // a key held on the last deck tick is not held ashore
+            _wheelKey = WheelKey.None;
         }
 
         private void LateUpdate()
