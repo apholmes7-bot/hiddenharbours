@@ -2051,6 +2051,12 @@ MonoBehaviour:
     Position: {x: 50.4, y: 11}
     Via: []
     Reason: "Hall Square plan, yard_root_cellar via lane_farmhouse"
+  - Node: "yard_farmhouse_wash"
+    Parent: "lane_farmhouse"
+    Position: {x: 46.75, y: 12.85}
+    Via:
+    - {x: 39.2, y: 12.85}
+    Reason: "Hall Square plan, yard_farmhouse_wash via lane_farmhouse: in at the front gate and east inside the fence"
   CycleLinks:
   - Link: "east_walk"
     Between:

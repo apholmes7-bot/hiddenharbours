@@ -57,8 +57,8 @@ namespace HiddenHarbours.App.Editor
         /// the lawn in front of it does not get.</summary>
         public const float BackSetMarginMetres = 0.6f;
 
-        /// <summary>The gap in Aunt Ginny's rail where the plot path comes through (m): a cart's width, no
-        /// leaf. Her rail runs up the screen, so at the kit's own 1.8 m the near post and its shadow lay
+        /// <summary>The gaps in Aunt Ginny's rail where the plot path comes in and where she goes out to her
+        /// garden (m): a cart's width, no leaf. Her rail runs up the screen, so at the kit's own 1.8 m the near post and its shadow lay
         /// over the path it had been opened for and the fence read as shut.</summary>
         public const float GinnyGapMetres = 3.0f;
 
@@ -176,10 +176,18 @@ namespace HiddenHarbours.App.Editor
             return new Vector2((s - t) * invRoot2, (s + t) * invRoot2 * IsoGround.GroundDepthScale);
         }
 
-        // Her entrance follows the actual walk, including its last bend before the step.
+        // Her entrance follows the actual walk, including its last bend before the step. The second opening is
+        // on the line she walks from her step to her garden, outside the south rail.
         static Yard OnPlotPath(Yard yard)
         {
             var path = StPetersVillageYards.Read<RouteDef>("route.stpeters.plot_path").Points;
+            var gates = new[] { CrossingOf(yard, path), CrossingOf(yard, StPetersGinnyPlot.Dooryard, StPetersGinnyPlot.GardenPos) };
+            return new Yard(yard.Name, yard.Owner, yard.OwnerRadiusMetres, yard.Polygon, yard.Fence,
+                gates, yard.Reason, yard.Mown, GinnyGapMetres);
+        }
+
+        static Vector2 CrossingOf(in Yard yard, params Vector2[] path)
+        {
             for (int i = 1; i < path.Length; i++)
             for (int k = 0; k < yard.Polygon.Count; k++)
             {
@@ -187,11 +195,9 @@ namespace HiddenHarbours.App.Editor
                 if (!VillageGeometry.Intersects(a, b, path[i-1], path[i])) continue;
                 var normal = Vector2.Perpendicular(path[i] - path[i-1]);
                 float fraction = Vector2.Dot(normal, path[i-1] - a) / Vector2.Dot(normal, b - a);
-                var gate = Vector2.Lerp(a, b, fraction);
-                return new Yard(yard.Name, yard.Owner, yard.OwnerRadiusMetres, yard.Polygon, yard.Fence,
-                    new[] { gate }, yard.Reason, yard.Mown, GinnyGapMetres);
+                return Vector2.Lerp(a, b, fraction);
             }
-            throw new System.InvalidOperationException("The plot path must cross Ginny's front rail.");
+            throw new System.InvalidOperationException("The plot path and the garden walk must each cross Ginny's rail.");
         }
     }
 }
