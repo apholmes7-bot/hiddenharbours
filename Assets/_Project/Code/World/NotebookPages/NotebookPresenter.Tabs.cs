@@ -152,7 +152,7 @@ namespace HiddenHarbours.World
         /// The open group's stubs in pale card, the one showing pulled out and lit with a red end; each closed
         /// group is one stub with more card showing behind it.
         /// </summary>
-        private void DrawTabs(int x, int y)
+        private void DrawTabs()
         {
             foreach (NotebookChip chip in Chips())
             {
@@ -173,11 +173,6 @@ namespace HiddenHarbours.World
                     ? chip.Label.Substring(0, NotebookKit.ChipChars) : chip.Label;
                 AddText(card, label, ChipTextX, (h - 6) / 2, w - ChipTextX,
                         on ? NotebookPageInk.Ink : chip.IsClosedGroup ? NotebookPageInk.TabInk : NotebookPageInk.Pencil);
-            }
-
-            if (_ribbon != null && _tabs.Count > 0)
-            {
-                AddPiece(_bookRect, "Ribbon", _ribbon, x - NotebookKit.RibbonWidth - 1, y, 5, 26, GoldInk);
             }
         }
     }

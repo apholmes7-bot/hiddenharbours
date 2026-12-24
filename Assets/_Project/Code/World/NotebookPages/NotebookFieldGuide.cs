@@ -203,12 +203,13 @@ namespace HiddenHarbours.World
             int letters = NotebookKit.TitleColsFor(cols);
             bool namesOnly = lines < NamesOnlyLines || cols < NamesOnlyCols;
             bool seen = met[0].IsSeen, under = seen && cols < 26;
-            int across = 1, wide = letters, tall = 1, pictureLetter = 0, pictureCols = 0, wordsLetter = 0;
+            int across = 1, wide = letters, tall = 1, pictureLetter = 0, pictureCols = 0, wordsLetter = 0, room = 0;
             if (!namesOnly && !seen)
             {
                 across = Math.Max(1, letters / 20);
                 wide = letters / across;
                 tall = 3;
+                room = across > 1 ? 1 : 0;                         // clear of the next column's picture
                 pictureLetter = -1;
                 pictureCols = 10;
                 wordsLetter = 9;
@@ -235,7 +236,7 @@ namespace HiddenHarbours.World
                     Leaf = leaf,
                     Letter = used % across * wide,
                     Line = used / across * tall,
-                    Cols = wide,
+                    Cols = wide - room,
                     Lines = tall,
                     PictureLetter = pictureLetter,
                     PictureCols = pictureCols,
@@ -385,11 +386,13 @@ namespace HiddenHarbours.World
         private static void DrawPicture(NotebookPen pen, NotebookMet met, float metres, int line, int lines)
         {
             const int Under = 2;                                   // the stick and the length
+            const int OverTheFirstLine = 3;                        // clear paper under the heading's line
             int cell = NotebookKit.CellWidth, cols = pen.Letters, wide = cols + 3;
-            if (!Pick(met.Def, wide * cell - 2, (lines - Under) * NotebookKit.Pitch, out NotebookPlate plate)) return;
+            int high = (lines - Under) * NotebookKit.Pitch + OverTheFirstLine;
+            if (!Pick(met.Def, wide * cell - 2, high, out NotebookPlate plate)) return;
 
             int w = plate.Drawn.width, h = plate.Drawn.height;
-            int need = (h + NotebookKit.Pitch) / NotebookKit.Pitch;
+            int need = Math.Min(lines - Under, (h + NotebookKit.Pitch) / NotebookKit.Pitch);
             int top = line + (lines - need - Under) / 2;
             bool insideMargin = w <= cols * cell - 1;
             int x = insideMargin ? NotebookPen.XOf(0) + (cols * cell - 1 - w) / 2
@@ -421,8 +424,9 @@ namespace HiddenHarbours.World
                     step = s;
                     break;
                 }
-            pen.Fill(x0 - 2, y + 2, px + 7, 5, NotebookPageInk.Sand);
-            pen.Fill(x0 - 2, y + 7, px + 7, 1, NotebookPageInk.Cloth);
+            int from = Math.Max(2, x0 - 2), to = Math.Min(pen.Width - 2, x0 + px + 5);
+            pen.Fill(from, y + 2, to - from, 5, NotebookPageInk.Sand);
+            pen.Fill(from, y + 7, to - from, 1, NotebookPageInk.Cloth);
             for (int k = 0; k * step <= cm * (px + 3) / px; k++)
                 pen.Fill(x0 + (int)Math.Round(k * step * px / cm), y + 2, 1, k % 5 == 0 ? 4 : 2, NotebookPageInk.Ink);
             pen.Fill(x1 - 1, y - 1, 2, 10, NotebookPageInk.RedDeep);

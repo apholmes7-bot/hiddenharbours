@@ -87,6 +87,46 @@ namespace HiddenHarbours.World
             Rebuild();
         }
 
+        // ---- the paper ---------------------------------------------------------------------------------
+
+        private const int MarginLineX = 5, RuleLeft = 1, RibbonTail = 8;
+
+        /// <summary>
+        /// One leaf of paper, drawn to the book's own size. The baked sheet is one size only, and stretched to
+        /// another its lines doubled and thickened under the writing. Every ruled line is printed, whether or not
+        /// anything sits on it; the album's paper has none.
+        /// </summary>
+        private RectTransform DrawPaper(int x, int y, int pageW, int pageH, int lines)
+        {
+            RectTransform page = AddPiece(_bookRect, "Leaf", null, x, y, pageW, pageH, NotebookPageInk.Shadow);
+            AddPiece(page, "Paper", null, 1, 1, pageW - 2, pageH - 2, NotebookPageInk.Page);
+            if (_plain) return page;
+            for (int r = 0; r < lines; r++)
+                AddPiece(page, "Rule", null, RuleLeft, NotebookKit.HeadHeight + r * NotebookKit.Pitch + NotebookKit.RuleRow,
+                         pageW - 2 * RuleLeft, 1, NotebookPageInk.Rule);
+            AddPiece(page, "MarginRule", null, MarginLineX, 3, 1, pageH - 5, NotebookPageInk.Red);
+            return page;
+        }
+
+        /// <summary>The ribbon lies down the gutter and hangs out under the book, clear of both leaves.</summary>
+        private void DrawRibbon(int x)
+        {
+            int length = NotebookKit.SpreadHeightFor(Fit.Lines) + RibbonTail;
+            RectTransform ribbon = AddPiece(_bookRect, "Ribbon", null, x, 0, NotebookKit.RibbonWidth, length, NotebookPageInk.RedDeep);
+            AddPiece(ribbon, "RibbonLight", null, 1, 0, 1, length, NotebookPageInk.Red);
+        }
+
+        /// <summary>The arrow in a leaf's bottom corner: there is another page that way.</summary>
+        private void DrawArrow(string name, int x, int y, int way)
+        {
+            RectTransform arrow = AddPiece(_bookRect, name, null, x, y, 4, 7, Color.clear);
+            for (int row = 0; row < 7; row++)
+            {
+                int along = row < 4 ? row : 6 - row;
+                AddPiece(arrow, "Mark", null, way > 0 ? along : 3 - along, row, 1, 1, NotebookPageInk.Pencil);
+            }
+        }
+
         // ---- the marks ---------------------------------------------------------------------------------
 
         private void DrawMarks(NotebookPageDrawing drawing, RectTransform left, RectTransform right)

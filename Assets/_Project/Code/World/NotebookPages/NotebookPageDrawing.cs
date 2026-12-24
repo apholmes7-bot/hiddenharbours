@@ -132,6 +132,9 @@ namespace HiddenHarbours.World
         /// <summary>Letters across a title line.</summary>
         public int Letters => NotebookKit.TitleColsFor(_page.Cols);
 
+        /// <summary>The leaf's own width, pixels.</summary>
+        public int Width => NotebookKit.PageWidthFor(_page.Cols);
+
         public static int XOf(int letter) => TitleX + letter * NotebookKit.CellWidth;
         public static int YOf(int line) => line < 0 ? HeadTextY : NotebookKit.HeadHeight + line * NotebookKit.Pitch;
 
@@ -163,8 +166,7 @@ namespace HiddenHarbours.World
         /// <summary>Whole words in a column. Returns the lines used, never more than <paramref name="lines"/>.</summary>
         public int Words(int letter, int line, int cols, int lines, string text, Color32 ink)
         {
-            var rows = new List<string>();
-            NotebookPhotoGrid.WrapWords(text, cols, rows);
+            List<string> rows = NotebookLayout.Wrap(text, cols);
             int n = Math.Min(rows.Count, lines);
             for (int i = 0; i < n; i++) Text(letter, line + i, rows[i], ink, cols);
             return n;

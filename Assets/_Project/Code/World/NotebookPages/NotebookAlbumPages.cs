@@ -61,7 +61,7 @@ namespace HiddenHarbours.World
             int w = pictureW * scale + 2, h = pictureH * scale + 2;
             int tall = Up(h + 3, pitch), top = Math.Max(0, (lines - tall - under) / 2);
             int x = NotebookPen.TitleX + (letters * cell - 1 - w) / 2, y = NotebookPen.YOf(top) + 2;
-            x = Math.Max(NotebookKit.PadL, x);
+            x = Math.Max(NotebookKit.PadL, Math.Min(x, NotebookKit.PageWidthFor(cols) - NotebookKit.PadR - w - 1));
 
             for (int i = 0; i < photos.Count; i++)
             {

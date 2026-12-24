@@ -78,17 +78,11 @@ namespace HiddenHarbours.World
         public const float RoomFraction = 0.859f;
 
         // ---- the baked pieces, all optional -------------------------------------------------------
-
-        [SerializeField] private Sprite _stock;
         [SerializeField] private Sprite _box;
         [SerializeField] private Sprite _boxTicked;
         [SerializeField] private Sprite _currentMark;
-        [SerializeField] private Sprite _tab;
-        [SerializeField] private Sprite _ribbon;
         [SerializeField] private Sprite _select;
         [SerializeField] private Sprite _cursor;
-        [SerializeField] private Sprite _markNext;
-        [SerializeField] private Sprite _markPrev;
         [SerializeField] private Sprite _stampDone;
 
         [Tooltip("The kit's face, baked to a custom Font asset. Null falls back to the built-in " +
@@ -253,21 +247,14 @@ namespace HiddenHarbours.World
         /// from Resources the first time it opens (<see cref="EnsureArt"/>). Anything wired here WINS —
         /// only the nulls are filled in.</para>
         /// </summary>
-        public void WireKitArt(Sprite stock = null, Sprite box = null, Sprite boxTicked = null,
-                               Sprite currentMark = null, Sprite tab = null, Sprite ribbon = null,
-                               Sprite select = null, Sprite cursor = null, Sprite markNext = null,
-                               Sprite markPrev = null, Sprite stampDone = null, Font face = null)
+        public void WireKitArt(Sprite box = null, Sprite boxTicked = null, Sprite currentMark = null,
+                               Sprite select = null, Sprite cursor = null, Sprite stampDone = null, Font face = null)
         {
-            if (stock != null) _stock = stock;
             if (box != null) _box = box;
             if (boxTicked != null) _boxTicked = boxTicked;
             if (currentMark != null) _currentMark = currentMark;
-            if (tab != null) _tab = tab;
-            if (ribbon != null) _ribbon = ribbon;
             if (select != null) _select = select;
             if (cursor != null) _cursor = cursor;
-            if (markNext != null) _markNext = markNext;
-            if (markPrev != null) _markPrev = markPrev;
             if (stampDone != null) _stampDone = stampDone;
             if (face != null) _face = face;
         }
@@ -353,17 +340,11 @@ namespace HiddenHarbours.World
         {
             if (_artResolved) return;
             _artResolved = true;
-
-            if (_stock == null) _stock = LoadPiece(NotebookKit.ShippedStock);
             if (_box == null) _box = LoadPiece(NotebookKit.ShippedBox);
             if (_boxTicked == null) _boxTicked = LoadPiece(NotebookKit.PieceBoxTicked);
             if (_currentMark == null) _currentMark = LoadPiece(NotebookKit.ShippedCurrentMark);
-            if (_tab == null) _tab = LoadPiece(NotebookKit.ShippedTab);
-            if (_ribbon == null) _ribbon = LoadPiece(NotebookKit.PieceRibbon);
             if (_select == null) _select = LoadPiece(NotebookKit.ShippedSelect);
             if (_cursor == null) _cursor = LoadPiece(NotebookKit.PieceCursorHand);
-            if (_markNext == null) _markNext = LoadPiece(NotebookKit.PieceMarkNext);
-            if (_markPrev == null) _markPrev = LoadPiece(NotebookKit.PieceMarkPrev);
             if (_stampDone == null) _stampDone = LoadPiece(NotebookKit.PieceStampDone);
             if (_face == null) _face = LoadFace();
         }
@@ -783,7 +764,8 @@ namespace HiddenHarbours.World
             RectTransform right = DrawLeaf(spread.Right, inset + pageW + NotebookKit.Gutter, inset, pageW, pageH, cols, lines);
             if (drawing != null) DrawMarks(drawing, left, right);
 
-            DrawTabs(inset + 2 * pageW + NotebookKit.Gutter, inset);
+            DrawRibbon(inset + pageW + 1);
+            DrawTabs();
             DrawPageMarks(inset, inset, pageW, pageH);
             DrawPurse(inset + pageW + NotebookKit.Gutter, inset, pageW);
             DrawRegister(inset, inset, pageW);
@@ -821,28 +803,13 @@ namespace HiddenHarbours.World
 
         private RectTransform DrawLeaf(NotebookLeaf leaf, int x, int y, int pageW, int pageH, int cols, int lines)
         {
-            RectTransform page = AddPiece(_bookRect, "Leaf", _stock, x, y, pageW, pageH, PaperInk);
-
+            RectTransform page = DrawPaper(x, y, pageW, pageH, lines);
             if (_plain) return page;
-
-            // The printed margin rule — the lane the pointing hand rests over.
-            AddPiece(page, "MarginRule", null, NotebookKit.PadL + NotebookKit.CursorLane - 1,
-                     NotebookKit.HeadHeight, 1, lines * NotebookKit.Pitch, RuleInk);
 
             int titleX = NotebookKit.PadL + NotebookKit.CursorLane;
             int textX = titleX + NotebookKit.BoxLane;
             int titleW = NotebookKit.CellWidth * NotebookKit.TitleColsFor(cols) - 1;
             int textW = NotebookKit.CellWidth * cols - 1;
-
-            for (int r = 0; r < lines; r++)
-            {
-                int rowY = NotebookKit.HeadHeight + r * NotebookKit.Pitch;
-
-                // Every ruled line is printed, whether or not anything sits on it — it is stock, not
-                // decoration that follows the text.
-                AddPiece(page, "Rule", null, NotebookKit.RuleInset, rowY + NotebookKit.RuleRow,
-                         pageW - 2 * NotebookKit.RuleInset, 1, RuleInk);
-            }
 
             if (leaf == null) return page;
 
@@ -1094,12 +1061,8 @@ namespace HiddenHarbours.World
 
         private void DrawPageMarks(int x, int y, int pageW, int pageH)
         {
-            if (HasPrevSpread)
-                AddPiece(_bookRect, "Prev", _markPrev, x + NotebookKit.PadL, y + pageH - 8, 5, 7, InkFaint);
-
-            if (HasNextSpread)
-                AddPiece(_bookRect, "Next", _markNext,
-                         x + 2 * pageW + NotebookKit.Gutter - NotebookKit.PadR - 5, y + pageH - 8, 5, 7, InkFaint);
+            if (HasPrevSpread) DrawArrow("Prev", x + 3, y + pageH - 9, -1);
+            if (HasNextSpread) DrawArrow("Next", x + 2 * pageW + NotebookKit.Gutter - 7, y + pageH - 9, 1);
         }
 
         // ---- the purse ----------------------------------------------------------------------------------
@@ -1523,6 +1486,5 @@ namespace HiddenHarbours.World
         private static readonly Color InkStrong = NotebookInk.InkStrong;
         private static readonly Color InkFaint = NotebookInk.InkFaint;
         private static readonly Color GoldInk = NotebookInk.Gold;
-        private static readonly Color TabInk = NotebookInk.Tab;
     }
 }

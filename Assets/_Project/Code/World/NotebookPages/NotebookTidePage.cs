@@ -116,6 +116,7 @@ namespace HiddenHarbours.World
     {
         public const int DaysAhead = 3;
         private const int SmallBookLines = 9;
+        private const int BareRows = 3;
 
         /// <summary>Pixels of the curve to an hour, on a book this wide.</summary>
         public static int PixelsAnHour(int cols) =>
@@ -203,7 +204,11 @@ namespace HiddenHarbours.World
                 daysLine = 1;
                 bareLine = 0;
             }
-            else right.Text(0, bareLine - 1, NotebookPageStrings.FlatsBare, NotebookPageInk.Ink);
+            else
+            {
+                bareLine = Math.Min(bareLine, lines - BareRows);
+                right.Text(0, bareLine - 1, NotebookPageStrings.FlatsBare, NotebookPageInk.Ink);
+            }
 
             int dayLetters = letters / DaysAhead;
             int dayPixels = Math.Max(1, (dayLetters * cell - 4) / 24);
@@ -217,7 +222,6 @@ namespace HiddenHarbours.World
                                  NotebookPageInk.Pencil);
             }
 
-            const int BareRows = 3;
             for (int i = 0; i < today.Bare.Count && i < BareRows; i++)
             {
                 (double from, double to) = today.Bare[i];
