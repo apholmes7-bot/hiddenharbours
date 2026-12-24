@@ -261,7 +261,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: marguerite.pots_set
-    Text: 'Pots in the water already? Bring me what they bring you.'
+    Text: 'Pots in the water already? You''ll be up before me, and I''ll hear about it.'
     When:
       Days: 0
       Seasons: 0

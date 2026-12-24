@@ -84,7 +84,7 @@ MonoBehaviour:
       FirstDay: 0
       LastDay: 0
       FromHour: 8
-      ToHour: 16.5
+      ToHour: 12
       Tide: 0
       Sky: 0
       Wind: 0
@@ -137,7 +137,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: ginny.after_the_blow
-    Text: 'I heard that wind lie down about five. I was awake to hear it, and so was half the island.'
+    Text: 'I heard that wind lie down before light. I was awake to hear it, and so was half the island.'
     When:
       Days: 64
       Seasons: 0
@@ -261,7 +261,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     AgainAfterDays: 0
   - Id: ginny.fish_from_dory
-    Text: 'A fish out of your own boat. Sit down and tell it slow.'
+    Text: 'A fish out of your own boat. I want to hear it slow, with nothing left out.'
     When:
       Days: 0
       Seasons: 0

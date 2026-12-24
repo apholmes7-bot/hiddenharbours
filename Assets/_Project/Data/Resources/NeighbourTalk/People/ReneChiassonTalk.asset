@@ -79,7 +79,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: rene.friday
-    Text: 'So still you can hear them shut. Dougie calls that the wood drying.'
+    Text: 'Hardly a wind. There''s not an excuse in it anywhere, and I''ve looked.'
     When:
       Days: 16
       Seasons: 0
@@ -104,7 +104,7 @@ MonoBehaviour:
       Days: 64
       Seasons: 0
       FirstDay: 0
-      LastDay: 7
+      LastDay: 0
       FromHour: 13.25
       ToHour: 14
       Tide: 68
@@ -117,7 +117,7 @@ MonoBehaviour:
     - station.st_peters.slip_head
     Needs: []
     Unless: []
-    AgainAfterDays: 0
+    AgainAfterDays: 7
   - Id: rene.dory_bought
     Text: 'So it was you who bought her. Good, I''d only have looked at her.'
     When:
@@ -140,7 +140,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
     AgainAfterDays: 0
   - Id: rene.plank_hung
-    Text: 'I watched you hang that plank. You said a word I''ll have to ask Armand about.'
+    Text: 'I had a look at that plank of yours. Armand would have found something wrong with it, and I couldn''t.'
     When:
       Days: 0
       Seasons: 0
@@ -224,7 +224,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
     AgainAfterDays: 0
   - Id: rene.shellfish_sold
-    Text: 'Clams, was it? They''re honest enough, for a thing with a neck.'
+    Text: 'You''re in shellfish now. It''s honest company, and it keeps its mouth shut.'
     When:
       Days: 0
       Seasons: 0

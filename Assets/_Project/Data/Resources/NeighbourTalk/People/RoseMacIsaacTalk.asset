@@ -178,7 +178,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: rose.dory_needs_named
-    Text: 'You''re short of something. I can tell by a knock, so come in and say.'
+    Text: 'Basil''s told you what that dory wants, I hear. If you''re ever short, you knock. That''s all a door''s for.'
     When:
       Days: 0
       Seasons: 0
@@ -221,14 +221,14 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
     AgainAfterDays: 0
   - Id: rose.dory_mended
-    Text: 'She''s mended! I told it at the counter four times today, and it got better every time.'
+    Text: 'She''s mended! I told it at the counter four times, and it got better every time.'
     When:
       Days: 0
       Seasons: 0
       FirstDay: 0
       LastDay: 0
-      FromHour: 14
-      ToHour: 23.9833
+      FromHour: 0
+      ToHour: 0
       Tide: 0
       Sky: 0
       Wind: 0
@@ -283,7 +283,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: rose.muddy
-    Text: 'There''s half the flats on you. Don''t you dare apologise.'
+    Text: 'There''s half the flats on you. Don''t you dare apologize.'
     When:
       Days: 0
       Seasons: 0

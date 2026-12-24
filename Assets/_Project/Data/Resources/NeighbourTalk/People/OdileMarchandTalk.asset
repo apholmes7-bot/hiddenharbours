@@ -80,7 +80,7 @@ MonoBehaviour:
     Text: 'The terns came over the roof at five. I was up, it would have been rude not to be.'
     When:
       Days: 8
-      Seasons: 0
+      Seasons: 7
       FirstDay: 0
       LastDay: 0
       FromHour: 7.25
@@ -157,7 +157,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: odile.seals_done
-    Text: 'I have your picture on the wall over the kettle. The third one from the left is looking at you.'
+    Text: 'Your picture is still by the window. One of them is looking at you.'
     When:
       Days: 0
       Seasons: 0
@@ -198,7 +198,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
     AgainAfterDays: 0
   - Id: odile.photo_taken
-    Text: 'Show me what you took. ...Yes, you waited, I can tell.'
+    Text: 'You have been using the camera, then. Most people only carry one.'
     When:
       Days: 0
       Seasons: 0
@@ -281,7 +281,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     AgainAfterDays: 0
   - Id: odile.fish_from_dory
-    Text: 'You took one fish and came home. The gannets do not have your manners.'
+    Text: 'You took your fish and came home. The gannets do not have your manners.'
     When:
       Days: 0
       Seasons: 0
@@ -322,7 +322,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: odile.shellfish_sold
-    Text: 'You are out on the flats, then. If a plover shouts at you, walk where it is not.'
+    Text: 'You are selling shellfish, then. If a plover shouts at you on the flats, walk where it is not.'
     When:
       Days: 0
       Seasons: 0

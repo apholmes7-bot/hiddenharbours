@@ -137,7 +137,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: lionel.blowing
-    Text: 'I have looked at the water, and we are staying. Pauline will know, she has a window.'
+    Text: 'I have looked at the water. We will dance, and look again.'
     When:
       Days: 32
       Seasons: 0
@@ -300,7 +300,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: lionel.gave_them_today
-    Text: 'You have been kind once this evening. I will write it down with the other numbers.'
+    Text: 'That is one kindness today. I will write it down with the other numbers.'
     When:
       Days: 0
       Seasons: 0
@@ -320,7 +320,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: lionel.shellfish_sold
-    Text: 'I hear that you dig. A useful trade, it cannot be unplugged.'
+    Text: 'I hear that you are in shellfish. A useful trade, it cannot be unplugged.'
     When:
       Days: 0
       Seasons: 0

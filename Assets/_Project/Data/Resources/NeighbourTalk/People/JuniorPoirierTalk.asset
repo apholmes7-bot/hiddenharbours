@@ -85,7 +85,7 @@ MonoBehaviour:
       LastDay: 0
       FromHour: 10.25
       ToHour: 11.5
-      Tide: 16
+      Tide: 20
       Sky: 1
       Wind: 0
       FogEarlierFrom: 0
@@ -302,7 +302,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: junior.muddy
-    Text: 'You''re muddier than me, and I do it for money. Respect.'
+    Text: 'You''re muddier than me, and I do it for money.'
     When:
       Days: 0
       Seasons: 0

@@ -199,7 +199,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
     AgainAfterDays: 0
   - Id: paul.plank_hung
-    Text: 'That patch is tight. If you ever tire of water, I''ve a roof.'
+    Text: 'That patch sits well. If you ever tire of water, I''ve a roof.'
     When:
       Days: 0
       Seasons: 0
@@ -242,7 +242,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     AgainAfterDays: 0
   - Id: paul.shellfish_sold
-    Text: 'You''re selling clams. Good, then you''ll be able to pay me when your roof goes.'
+    Text: 'You''re selling shellfish. Good, then you''ll be able to pay me when your roof goes.'
     When:
       Days: 0
       Seasons: 0

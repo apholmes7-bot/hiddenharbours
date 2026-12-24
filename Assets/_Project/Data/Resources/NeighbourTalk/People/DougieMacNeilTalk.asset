@@ -137,7 +137,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: dougie.shellfish_sold
-    Text: 'You dug it, you carried it, you sold it. That''s a whole cannery, and one man in it.'
+    Text: 'You filled a bucket, you carried it, you sold it. That''s a whole cannery, and one man in it.'
     When:
       Days: 0
       Seasons: 0

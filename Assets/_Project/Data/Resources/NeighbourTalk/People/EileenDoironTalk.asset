@@ -200,7 +200,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
     AgainAfterDays: 0
   - Id: eileen.photo_taken
-    Text: 'You''ve taken a photograph. Would you let the school have a look?'
+    Text: 'You''ve taken a photograph. All I''ve ever had to go by is the children''s word.'
     When:
       Days: 0
       Seasons: 0

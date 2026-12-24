@@ -20,7 +20,7 @@ MonoBehaviour:
     Text: 'The beans are standing up straight. I''m not saying a word to them.'
     When:
       Days: 16
-      Seasons: 0
+      Seasons: 7
       FirstDay: 0
       LastDay: 0
       FromHour: 8.1667

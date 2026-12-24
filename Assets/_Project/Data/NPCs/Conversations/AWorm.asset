@@ -41,7 +41,7 @@ MonoBehaviour:
     LastDay: 0
     FromHour: 0
     ToHour: 0
-    Tide: 0
+    Tide: 16
     Sky: 0
     Wind: 0
     FogEarlierFrom: 0

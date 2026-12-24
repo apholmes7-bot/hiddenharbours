@@ -17,12 +17,12 @@ MonoBehaviour:
   GreetingLeadsUntil: {fileID: 0}
   Lines:
   - Id: bernadette.monday
-    Text: 'So you are the nephew. Sit, I have come a long way to look at you.'
+    Text: 'Sit. I have come a long way to do nothing, and I would like company at it.'
     When:
       Days: 1
       Seasons: 0
       FirstDay: 0
-      LastDay: 7
+      LastDay: 0
       FromHour: 21.05
       ToHour: 21.3333
       Tide: 0
@@ -35,7 +35,7 @@ MonoBehaviour:
     - station.st_peters.tavern_table_c
     Needs: []
     Unless: []
-    AgainAfterDays: 0
+    AgainAfterDays: 7
   - Id: bernadette.tuesday
     Text: 'My shoes are dry for once. I am going to dance on them before that changes.'
     When:
@@ -117,7 +117,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: bernadette.blowing
-    Text: 'We are not going home in that. Hubert, find two blankets and say nothing.'
+    Text: 'I do not like the look of that. Hubert, keep two blankets by.'
     When:
       Days: 32
       Seasons: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
     AgainAfterDays: 0
   - Id: bernadette.shellfish_sold
-    Text: 'You are in the clam trade. Somebody has to be.'
+    Text: 'You are in the shellfish trade. Somebody has to be.'
     When:
       Days: 0
       Seasons: 0
@@ -281,7 +281,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: bernadette.gave_them_today
-    Text: 'One present an evening. After that I have to be nice to you.'
+    Text: 'One present a day. After that I have to be nice to you.'
     When:
       Days: 0
       Seasons: 0

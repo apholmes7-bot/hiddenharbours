@@ -40,7 +40,7 @@ MonoBehaviour:
     Text: 'Fog''s good for beans and bad for sheets. I''ve both out.'
     When:
       Days: 2
-      Seasons: 0
+      Seasons: 7
       FirstDay: 0
       LastDay: 0
       FromHour: 11.1667
@@ -97,13 +97,13 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: gisele.friday
-    Text: 'Listen to that. You can hear Monique''s hoe thinking.'
+    Text: 'Not a leaf moving. If I lean on this hoe any longer, I''ll be taken for a scarecrow.'
     When:
       Days: 16
-      Seasons: 0
+      Seasons: 7
       FirstDay: 0
       LastDay: 0
-      FromHour: 12.6667
+      FromHour: 11.1667
       ToHour: 14.75
       Tide: 0
       Sky: 0
@@ -282,7 +282,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: gisele.gave_them_today
-    Text: 'You''ve been good to us once today. Come back with an empty hand and I''ll fill it.'
+    Text: 'You''ve been good to us once today. That''ll do, or I''ll never get ahead of you.'
     When:
       Days: 0
       Seasons: 0

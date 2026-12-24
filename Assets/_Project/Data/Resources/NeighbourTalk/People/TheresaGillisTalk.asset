@@ -160,7 +160,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0f0c71bd6fce3751d53481e240c39622, type: 2}
     AgainAfterDays: 0
   - Id: theresa.dory_bought
-    Text: 'She''ll want scrubbing before she wants paint. I''ll lend you the brush, and I''ll want it back.'
+    Text: 'She''ll want scrubbing before she wants paint. That goes for most of us.'
     When:
       Days: 0
       Seasons: 0
@@ -224,7 +224,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     AgainAfterDays: 0
   - Id: theresa.fish_from_dory
-    Text: 'Bring me a haddock from that dory some day. I''ll show you what smoke''s for.'
+    Text: 'Fish from your own dory. If it''s haddock you''re after, that''s the one that knows what smoke''s for.'
     When:
       Days: 0
       Seasons: 0
@@ -305,7 +305,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: theresa.clam_licence
-    Text: 'You did your paper before you did your digging. Somebody raised you.'
+    Text: 'You''ve your paper signed. Somebody raised you.'
     When:
       Days: 0
       Seasons: 0

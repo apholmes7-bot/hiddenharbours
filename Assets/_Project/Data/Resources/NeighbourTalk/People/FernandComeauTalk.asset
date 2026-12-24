@@ -157,7 +157,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: fernand.shellfish_sold
-    Text: 'Your clams went on my ice, first bucket and all. I put them at the front.'
+    Text: 'Your first bucket went on my ice. I put it at the front.'
     When:
       Days: 0
       Seasons: 0

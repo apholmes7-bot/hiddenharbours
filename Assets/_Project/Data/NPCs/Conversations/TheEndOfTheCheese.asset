@@ -32,7 +32,7 @@ MonoBehaviour:
   EarliestHour: 13.2667
   LatestHour: 13.4833
   When:
-    Days: 0
+    Days: 2
     Seasons: 0
     FirstDay: 0
     LastDay: 0

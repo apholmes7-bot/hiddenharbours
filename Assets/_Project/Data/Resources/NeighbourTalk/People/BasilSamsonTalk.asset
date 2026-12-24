@@ -17,7 +17,7 @@ MonoBehaviour:
   GreetingLeadsUntil: {fileID: 0}
   Lines:
   - Id: basil.monday
-    Text: 'I was behind you on this wharf before eight. I had you down as Ned''s before you turned your head.'
+    Text: 'I was behind you on this wharf. I had you down as Ned''s before you turned your head.'
     When:
       Days: 1
       Seasons: 0
@@ -144,7 +144,7 @@ MonoBehaviour:
       Days: 64
       Seasons: 0
       FirstDay: 0
-      LastDay: 0
+      LastDay: 7
       FromHour: 8.4167
       ToHour: 11.25
       Tide: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
     - station.st_peters.wharf_head
     Needs: []
     Unless: []
-    AgainAfterDays: 7
+    AgainAfterDays: 0
   - Id: basil.dory_bought
     Text: 'She''s yours, then. I''ll stop looking at her as if she was mine, give me a week.'
     When:
@@ -180,7 +180,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
     AgainAfterDays: 0
   - Id: basil.dory_needs_named
-    Text: 'Ask for the plank first. A man who has his plank has started.'
+    Text: 'Hang the plank first. A man who has his plank up has started.'
     When:
       Days: 0
       Seasons: 0
@@ -201,7 +201,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
     AgainAfterDays: 0
   - Id: basil.plank_hung
-    Text: 'That''s her old plank gone and yours in. I''d not have cut it finer.'
+    Text: 'You can strike the plank off my list. I''d not have hung it finer.'
     When:
       Days: 0
       Seasons: 0
@@ -264,7 +264,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
     AgainAfterDays: 0
   - Id: basil.shellfish_sold
-    Text: 'Clams first, then fish. That''s the right way about, and most won''t wait for it.'
+    Text: 'Shellfish first, then fish. That''s the right way about, and most won''t wait for it.'
     When:
       Days: 0
       Seasons: 0

@@ -117,7 +117,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: alban.blow_coming
-    Text: 'Go home by the inside path. I will be up with her all night, and I do not want your company.'
+    Text: 'Go home by the inside path. I will be up with the light all night. You need not be.'
     When:
       Days: 32
       Seasons: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     AgainAfterDays: 0
   - Id: alban.fish_from_dory
-    Text: 'I had you in the glass when you hauled it. I did not wave, you were busy.'
+    Text: 'They tell me you hauled one from your own boat. That is worth a line in the log.'
     When:
       Days: 0
       Seasons: 0
@@ -301,7 +301,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: alban.shellfish_sold
-    Text: 'They tell me you dig. I see a lantern on the flats some nights.'
+    Text: 'They tell me you sold a bucket. I see a lantern on the flats some nights.'
     When:
       Days: 0
       Seasons: 0

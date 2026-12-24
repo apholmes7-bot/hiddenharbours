@@ -194,7 +194,9 @@ MonoBehaviour:
       FogEarlierFrom: 0
       FogEarlierTo: 0
       FogGoneBy: 0
-    Stations: []
+    Stations:
+    - station.st_peters.tavern_keeper
+    - station.st_peters.tavern_stove
     Needs:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     Unless:
@@ -235,7 +237,9 @@ MonoBehaviour:
       FogEarlierFrom: 0
       FogEarlierTo: 0
       FogGoneBy: 0
-    Stations: []
+    Stations:
+    - station.st_peters.tavern_keeper
+    - station.st_peters.tavern_stove
     Needs:
     - {fileID: 11400000, guid: 6a6821bb168a0fae06ccba9308e4b060, type: 2}
     Unless: []

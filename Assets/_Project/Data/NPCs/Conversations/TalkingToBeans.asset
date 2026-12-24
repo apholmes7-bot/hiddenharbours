@@ -33,7 +33,7 @@ MonoBehaviour:
   LatestHour: 14.8333
   When:
     Days: 0
-    Seasons: 0
+    Seasons: 7
     FirstDay: 0
     LastDay: 0
     FromHour: 0
