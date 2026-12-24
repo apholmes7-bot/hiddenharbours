@@ -387,7 +387,7 @@
   // Keep the existing relief: a root darkens its own texels without casting a second shadow.
   function grain(c, key) {
     const t = c.t, meadow = key === 'grass', lawn = key === 'lawn';
-    const density = lawn ? .105 : meadow ? .098 : .12;
+    const density = lawn ? .105 : meadow ? .125 : .12;
     const flowers = meadow && c.step > 0 ? [c.pal('buttercup'), c.pal('vetch')] : null;
     const stone = lawn ? null : c.pal('flint');
     // Group the full-strength strokes into broader patches, leaving gaps between them.
@@ -417,10 +417,10 @@
         t.band[t.i(x, y + 1)] = 1;
       }
     }
-    // Join singletons left where two strokes crossed to a neighbour of the
-    // same material. Keep a few broken tips so the blades don't read as stripes.
     if (lawn && c.step === 1) scatterFlowers(c, [c.pal('buttercup'), c.pal('vetch')], .0008);
     if (!meadow) return;
+    // Join singletons left where two strokes crossed to a neighbour of the
+    // same material. Keep a few broken tips so the blades don't read as stripes.
     const pal = t.pal.slice(), band = t.band.slice();
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const i = t.i(x, y), near = [t.i(x, y - 1), t.i(x, y + 1), t.i(x + 1, y), t.i(x - 1, y)];
