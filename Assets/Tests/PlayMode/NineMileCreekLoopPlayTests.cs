@@ -943,6 +943,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 (Stalled ? ", stalled" : "") + (TimedOut ? ", timed out" : "") + (Why != null ? $", {Why}" : "");
         }
 
+        // Reuse the same depth and collision planner on the persistent player's walk from the yard.
+        internal static IEnumerator WalkFromYard(PlayerWalkController player, HeldWalkIntents input, Vector2 to)
+        {
+            var route = new NineMileCreekLoopPlayTests
+            {
+                _walk = player, _held = input, _rb = player.GetComponent<Rigidbody2D>(),
+                _foot = player.GetComponent<CircleCollider2D>()
+            };
+            return route.WalkLeg(to, StepOffArriveMetres, "from the yard to the ladder");
+        }
+
         IEnumerator WalkLeg(Vector2 body, float arrive, string leg)
         {
             var walk = new Walk();

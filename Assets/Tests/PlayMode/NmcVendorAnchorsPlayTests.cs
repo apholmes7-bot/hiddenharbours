@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Tests.Support;
@@ -21,7 +22,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <b>NINE MILE CREEK'S VENDORS ARE TALKABLE.</b> In the committed scene, the player walks up to each of the
     /// three counters (the harbour office, the yard's catalogue, Hector at his barrel), the interactor offers that
     /// counter, one press starts the conversation, and its browse row opens that seller's wares book with the
-    /// conversation holding under it. Nothing is bought: the wallet and the save are not touched.
+    /// conversation holding under it. The opt-in yard journey also buys a boat on a case-local save and sails her.
     /// </summary>
     public class NmcVendorAnchorsPlayTests
     {
@@ -34,61 +35,172 @@ namespace HiddenHarbours.Tests.PlayMode
         HeldWalkIntents held;
 
         string proof;
+        SaveService ledger;
+        string priorPath;
+        ISaveService priorSave;
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator YardBookAndBerth() => BuyAtYard(false);
 
         [UnityTest]
-        public IEnumerator YardBookAndBerth()
+        public IEnumerator BuyWithDoryAtStPeters() => BuyAtYard(true);
+
+        IEnumerator BuyAtYard(bool island)
         {
-            WharfNightStage.RequireAGraphicsDevice();
+            bool pictures = !island && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
             proof = System.Environment.GetEnvironmentVariable("HH_SALE_PROOF");
             if (string.IsNullOrEmpty(proof)) Assert.Ignore("Set HH_SALE_PROOF for yard pictures.");
             yield return TheYard_WalkUpAndTalk_OpensTheBoatBook();
             var book = Object.FindAnyObjectByType<CatalogBookPresenter>();
-            Time.timeScale = 1;
-            yield return stage.FrameOn(player.transform.position + Vector3.down);
-            foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+            const string id = "boat.mussel_boat";
+            var boat = Object.FindAnyObjectByType<OwnedFleet>().GetComponent<BoatController>();
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+            if (island)
             {
-                if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
-                if (canvas.name != "Catalog_Canvas") continue;
-                canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                canvas.worldCamera = stage.Camera;
-                canvas.planeDistance = 1;
-                canvas.sortingLayerID = SortingLayer.layers.Last().id;
-                canvas.sortingOrder += 30000;
+                GameServices.Whereabouts.RestoreBoat(new Whereabouts("region.st_peters",
+                    StPetersBuilder.DoryMooredPos, -StPetersBuilder.DoryMooredHeadingDegrees));
+                Assert.IsFalse(boat.gameObject.activeSelf);
             }
+            Assert.AreEqual(4, book.Book.Shelf.Count);
+            for (int i = 0; i < 4 && book.Book.Current.Id != id; i++)
+            {
+                book.Book.Move(-1);
+                book.Book.Move(0);
+            }
+            Assert.AreEqual(id, book.Book.Current.Id);
+            if (pictures)
+            {
+                typeof(CatalogBookPresenter).GetMethod("Draw", System.Reflection.BindingFlags.NonPublic |
+                    System.Reflection.BindingFlags.Instance).Invoke(book, null);
+                Time.timeScale = 1;
+                yield return stage.FrameOn(player.transform.position + Vector3.down);
+                foreach (Canvas canvas in Object.FindObjectsByType<Canvas>())
+                {
+                    if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                    if (canvas.name != "Catalog_Canvas") continue;
+                    canvas.GetComponent<UnityEngine.UI.CanvasScaler>().scaleFactor = 2;
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                    canvas.worldCamera = stage.Camera;
+                    canvas.planeDistance = 1;
+                    canvas.sortingLayerID = SortingLayer.layers.Last().id;
+                    canvas.sortingOrder += 30000;
+                }
+                yield return SceneSettle.Frames();
+                stage.SavePlate("03-yard-mussel-boat.png", stage.Capture());
+            }
+            int purse = GameServices.Wallet.Money;
+            Assert.IsTrue(book.Confirm());
+            Assert.AreEqual(purse - 15800, GameServices.Wallet.Money);
+            Assert.AreEqual(id, boat.Hull.Id);
+            Assert.AreEqual(65, boat.GetComponent<BoatFuelTank>().Litres);
+            Assert.AreEqual(slot.Centre(boat.Hull), (Vector2)boat.transform.position);
             yield return SceneSettle.Frames();
-            stage.SavePlate("01-before-yard-book.png", stage.Capture());
+            Assert.IsTrue(boat.gameObject.activeSelf);
+            if (pictures) stage.SavePlate("04-yard-owned.png", stage.Capture());
+            Assert.IsTrue(book.Book.Shelf.Single(b => b.Id == id).Quote.Owned);
             book.Close();
+            Object.FindAnyObjectByType<DialoguePresenter>().Close();
             Time.timeScale = 1;
-            var boat = Object.FindAnyObjectByType<OwnedFleet>();
-            boat.RestoreFromSave(new SaveData { ActiveHullId = "boat.mussel_boat" });
-            Assert.AreEqual("boat.mussel_boat", boat.GetComponent<BoatController>().Hull.Id);
-            yield return LowWater("03-mussel-low-beside-Leo.png");
+            if (island) yield break;
+            if (pictures)
+            {
+                var follow = stage.Camera.GetComponent<CameraFollow>();
+                follow.FramingHeld = true;
+                follow.SetFraming(boat.Hull.CameraWorldHeightMeters, false);
+                yield return BerthPicture(boat, true, true);
+                yield return BerthPicture(boat, true, false);
+                yield return BerthPicture(boat, false, true);
+            }
+            yield return BerthPicture(boat, false, false);
+            Time.timeScale = 1;
+            if (pictures) stage.Camera.GetComponent<CameraFollow>().Target = player.transform;
+            yield return NineMileCreekLoopPlayTests.WalkFromYard(player, held, NineMileCreekBuilder.DisembarkPos);
+            var control = Object.FindAnyObjectByType<ControlSwitcher>();
+            Debug.Log($"Yard walk {player.transform.position} boat {boat.transform.position} reach {control.WithinBoardReach()}");
+            Assert.IsTrue(control.BeginInteract());
+            Assert.IsTrue(control.IsLadderBoarding);
+            Time.timeScale = 3;
+            for (float t = 0; t < 35 && control.IsBoardingMove; t += Time.deltaTime) yield return null;
+            Assert.AreEqual(ControlMode.OnDeck, control.Mode);
+            // As in MusselBoatPlayTests, put the rider on the authored wheel for the helm press.
+            player.transform.position = control.HelmWorldPosition;
+            control.ConfigureDeckFacing(() => DeckRiderFacingMath.DeckBearingFor(180,
+                DeckWalkController.DrawnHeadingDegreesOf(boat.transform)));
+            Assert.IsTrue(control.TakesTheHelmOnThisPress(), $"wheel {control.HelmWorldPosition} player {player.transform.position} ladder {control.LooksAtALadderAshore()}");
+            Assert.IsTrue(control.BeginInteract());
+            Assert.AreEqual(ControlMode.Aboard, control.Mode);
+            boat.GetComponent<DevBoatInput>().enabled = false;
+            var line = boat.GetComponent<BoatMooring>();
+            Assert.IsTrue(MooringCleats.TryFindNearestNow(slot.Face, CleatSide.Shore, boat.Hull.LengthMeters, out var ring));
+            void Tie()
+            {
+                var cleat = boat.GetComponent<BoatCleats>().Published.OrderBy(c =>
+                    Vector2.Distance(c.WorldPosition, ring.WorldPosition)).First();
+                Assert.IsTrue(line.MakeFast(cleat, ring, boat.Hull.PainterLengthMeters));
+                Assert.IsTrue(line.IsMadeFast);
+            }
+            Tie();
+            Assert.IsTrue(line.CastOff());
+            // Back up before swinging the bow out of the pocket. Clear the working row
+            // under power, then back down to the ladder on the return.
+            yield return Sail(boat, new Vector2(82, slot.Centre(boat.Hull).y), -1);
+            boat.Stop();
+            yield return Sail(boat, new Vector2(110, 71), 1);
+            boat.Stop();
+            yield return Sail(boat, new Vector2(slot.Face.x, 82), -1);
+            boat.Stop();
+            Assert.IsTrue(slot.Approach.Contains(boat.transform.position));
+            Tie();
+            Debug.Log($"Yard return made fast {boat.transform.position}");
+            line.CastOff();
         }
 
-        IEnumerator LowWater(string name)
+        IEnumerator Sail(BoatController boat, Vector2 target, int thrust)
         {
+            var body = boat.GetComponent<Rigidbody2D>();
+            Time.timeScale = 3;
+            for (int i = 0; i < 2400; i++)
+            {
+                Vector2 offset = target - body.position;
+                if (thrust > 0 ? body.position.x >= target.x : offset.magnitude < 1.25f) yield break;
+                float angle = Vector2.SignedAngle(boat.transform.up, offset * thrust);
+                float desired = thrust > 0 && body.position.y > 78 ? -150 : body.rotation + angle;
+                angle = Mathf.DeltaAngle(body.rotation, desired);
+                boat.SetControl(thrust * Mathf.Clamp(offset.magnitude / 6, .35f, .8f),
+                    Mathf.Clamp((-angle + body.angularVelocity * .35f) / 18, -1, 1));
+                Assert.IsFalse(boat.IsAground, $"Grounded at {body.position} on the way to {target}");
+                yield return new WaitForFixedUpdate();
+            }
+            Assert.Fail($"Did not reach {target} from {body.position}");
+        }
+
+        IEnumerator BerthPicture(BoatController boat, bool night, bool high)
+        {
+            string name = (night ? (high ? "08-night-high" : "07-night-low") : (high ? "06-day-high" : "05-day-low")) + "-berth.png";
             var clock = GameServices.Clock;
             double day = GameServices.Config.SecondsPerDay;
             double best = 0;
-            float low = float.MaxValue;
+            float extreme = float.NegativeInfinity;
             for (int i = 0; i < 56; ++i)
-            for (int j = 8 * 60; j <= 17 * 60; ++j)
+            for (int j = night ? 0 : 8 * 60; j <= (night ? 4 : 17) * 60; ++j)
             {
                 double t = day * (i + j / 1440.0);
-                float water = GameServices.Environment.WaterLevelAt(t);
-                if (water < low) { best = t; low = water; }
+                float value = (high ? 1 : -1) * GameServices.Environment.WaterLevelAt(t);
+                if (value > extreme) { best = t; extreme = value; }
             }
-            Debug.Log($"Yard proof {name} water {low} time {best} boat {GameServices.Whereabouts.Boat.X}");
             Time.timeScale = 1;
+            clock.TimeScale = 1;
+            clock.SeekTo(best);
+            yield return new WaitForSeconds(.45f);
+            clock.TimeScale = 0;
             clock.SeekTo(best);
             yield return SceneSettle.Frames();
-            var follow = stage.Camera.GetComponent<HiddenHarbours.App.CameraFollow>();
-            follow.FramingHeld = true;
-            follow.SetFraming(UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>(
-                "Assets/_Project/Data/Boats/MusselBoat.asset").CameraWorldHeightMeters, false);
+            if (stage.Camera == null) yield break;
             yield return stage.ReFrameOn(new Vector2(92, 84));
             yield return SceneSettle.Frames();
             stage.SavePlate(name, stage.Capture());
+            Debug.Log($"Yard proof {name} water {GameServices.Environment.WaterLevelAt(best)} time {best} boat {boat.transform.position}");
+            Assert.IsFalse(boat.GetComponentInChildren<HullTideRide>().IsAgroundNow());
         }
 
         IEnumerator Load()
@@ -96,7 +208,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(System.Environment.GetEnvironmentVariable(SaveStore.TestRunSaveVariable), Is.Not.Null.And.Not.Empty,
                 "the run must save under its own path, never the shared save");
             stage = proof == null ? new WharfNightStage("NineMileCreek", "NmcVendorAnchors")
-                : new WharfNightStage("StPeters", proof, 720);
+                : new WharfNightStage("StPeters", proof, 1080);
             yield return stage.Load();
             if (proof != null)
             {
@@ -107,6 +219,18 @@ namespace HiddenHarbours.Tests.PlayMode
                 var boat = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
                 var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
                 GameServices.Whereabouts.RestoreBoat(new Whereabouts(slot.RegionId, slot.Centre(boat.Hull), -slot.Heading));
+                ledger = Object.FindAnyObjectByType<SaveService>();
+                Assert.IsNotNull(ledger);
+                priorPath = ledger.SavePath;
+                Assert.AreEqual(SaveStore.ActivePath, priorPath);
+                Assert.AreNotEqual(SaveStore.DefaultPath, priorPath);
+                priorSave = GameServices.Save;
+                GameServices.Save = ledger;
+                ledger.Open(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(priorPath),
+                    "yard-" + TestContext.CurrentContext.Test.MethodName + ".json"));
+                var record = (Action<BoatPurchased>)Delegate.CreateDelegate(typeof(Action<BoatPurchased>), ledger, "OnBoatPurchased");
+                EventBus.Unsubscribe(record);
+                EventBus.Subscribe(record);
                 GameServices.Wallet.Add(20000);
             }
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
@@ -122,6 +246,13 @@ namespace HiddenHarbours.Tests.PlayMode
             if (player != null) player.ConfigureWalkInput(null);
             Time.timeScale = 1f;
             if (stage != null) yield return stage.TearDown();
+            if (ledger != null && priorPath != null)
+            {
+                ledger.Open(priorPath);
+                GameServices.Save = priorSave;
+                ledger = null;
+                priorPath = null;
+            }
             proof = null; stage = null; player = null; held = null;
         }
 
