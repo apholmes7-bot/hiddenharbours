@@ -1,0 +1,26 @@
+{
+ "pictures": {
+  "clips": [
+   "travel",
+   "roll",
+   "tail_up"
+  ],
+  "sheets": 14,
+  "unpackedMiB": 420.3,
+  "filesMB": 2.18
+ },
+ "allPictures": {
+  "sheets": 25,
+  "unpackedMiB": 684.3,
+  "filesMB": 3.73
+ },
+ "mesh": {
+  "points": 2924,
+  "triangles": 5796,
+  "bones": 9,
+  "bodyKB": 159.6,
+  "threeClipsKB": 7.4,
+  "allClipsKB": 13.8,
+  "asFileKB": 42
+ }
+}

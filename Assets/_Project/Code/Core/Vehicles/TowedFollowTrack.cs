@@ -48,6 +48,7 @@ namespace HiddenHarbours.Core
         /// <summary>Her heading at station <c>i</c>, degrees — station <c>i</c> sitting
         /// <c>i × <see cref="StepMetres"/></c> along the road (the last one clamped to its end).</summary>
         private readonly float[] _headings;
+        private readonly float[] _travel;
 
         /// <summary>How far apart the stations are, metres.</summary>
         public float StepMetres { get; }
@@ -78,6 +79,26 @@ namespace HiddenHarbours.Core
             _headings = headings;
             StepMetres = stepMetres;
             LengthMetres = lengthMetres;
+            // The trailer cuts corners. Project pin displacement along its own nose at the
+            // midpoint of each station interval, once, independent of the rendering frame rate.
+            _travel = new float[headings.Length];
+            Vector2 previous = PlateAt(0f);
+            for (int i = 1; i < headings.Length; i++)
+            {
+                Vector2 plate = PlateAt(StationDistance(i));
+                float bearing = Mathf.LerpAngle(headings[i - 1], headings[i], 0.5f);
+                _travel[i] = _travel[i - 1] + Vector2.Dot(plate - previous, NavMath.DirectionFromBearing(bearing));
+                previous = plate;
+            }
+        }
+
+        public float TravelAt(float distance)
+        {
+            if (distance <= 0f) return 0f;
+            if (distance >= LengthMetres) return _travel[_travel.Length - 1];
+            int i = Mathf.Min(Mathf.FloorToInt(distance / StepMetres), _travel.Length - 2);
+            float t = Mathf.InverseLerp(StationDistance(i), StationDistance(i + 1), distance);
+            return Mathf.Lerp(_travel[i], _travel[i + 1], t);
         }
 
         /// <summary>
