@@ -130,7 +130,9 @@ namespace HiddenHarbours.Environment
         public EnvironmentSample Sample()
         {
             double t = Clock?.TotalSeconds ?? 0.0;
-            WeatherModel.Sample(t, WeatherSeeds, _config, ActiveWindProfile, out Vector2 wind, out SeaState sea, out float vis);
+            // The law itself, not ActiveWindProfile: that one names this component in case the asset is empty, and a
+            // name is a new string at every read.
+            WeatherModel.Sample(t, WeatherSeeds, _config, WindLaw, out Vector2 wind, out SeaState sea, out float vis);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             // ---- DEV SEA-STATE OVERRIDE (ADR 0027 P0) — editor/dev builds only, default OFF ----------
