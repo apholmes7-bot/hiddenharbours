@@ -1,0 +1,26 @@
+'use strict';
+/* What the ground is made of at a point: [kind, strength]. The splats and the pictures both ask here. The kinds and their numbers are the game's own list, 0 to 20, and ground-10's three, 21 to 23. */
+const P = require('./places.cjs'), F = require('./field.cjs'), { vn, sdf, inside, lined, near } = F;
+const NAMES = 'Grass Marram Sand Shingle Ripple Shelf Silt Dirt Marsh Sedge Foreshore Talus Ledge Rockweed Musselbed Oysterreef Eelgrass Irishmoss Lawn Mud Path Woodsfloor Heath Tilled'.split(' ');
+const BW = [P.breakwater.south, P.breakwater.north];
+const inn = (l, x, y) => l.find(q => near(x, y, q.poly, 0) && inside(x, y, q.poly));
+/* made ground a boot or a wheel walks on: concrete, planks, tar. The game lays its own surfaces there; the splat says Dirt */
+const made = (x, y) => (near(x, y, F.APRON, 0) && inside(x, y, F.APRON)) ? ((y > -44 && y < -28 && x < 146) ? 'plank' : 'concrete') : (x > 150 && x < 224 && y > -104 && y < -76) ? 'yard' : null;
+function kindAt(x, y, z, slope) {
+  const n = vn(x / 5, y / 4, 71) - .5, n2 = vn(x / 13, y / 10, 73), n3 = vn(x / 7, y / 5, 79);
+  for (const p of P.ponds) if (Math.hypot((x - p.c[0]) / p.r[0], (y - p.c[1]) / p.r[1]) < 1.02) return ['Silt', 255];
+  if (z < 4.8) for (const pts of BW) if (near(x, y, pts, 20) && lined(x, y, pts) < 17 && F.sdf(x, y, P.coast) > -2) return ['Talus', 255];
+  if (z < 2.2 && Math.abs(y - P.slip.y) < P.slip.half + 1 && x > 90 && x < 176) return ['Silt', 255];
+  const pools = near(x, y, P.pools.poly, 12) ? sdf(x, y, P.pools.poly) : 99, beach = near(x, y, P.beach.poly, 12) ? sdf(x, y, P.beach.poly) : 99, small = x > 122 && x < 180 && y > -28 && y < 30;
+  if (z < -6.6) return ['Silt', 255]; if (z < -3.2 + n * 1.6) return n2 > .62 ? ['Shelf', 230] : n2 < .3 ? ['Eelgrass', 200] : ['Silt', 255];
+  if (pools < 6 && z < 1.6) return n3 > .62 ? ['Rockweed', 230] : n3 < .2 ? ['Irishmoss', 200] : ['Ledge', 255];
+  if ((beach < 6 || small) && z < 2.7) return z < -1 ? ['Ripple', 255] : z < 1.1 + n ? ['Sand', 255] : n2 > .5 ? ['Shingle', 255] : ['Sand', 230];
+  if (z < -1.2 + n * .8) return n3 > .6 ? ['Irishmoss', 200] : ['Ripple', 220]; if (z < .9 + n * .9) return n2 > .4 ? ['Rockweed', 230] : ['Foreshore', 255]; if (z < 2.2 + n * .7) return n2 > .6 ? ['Shingle', 255] : ['Ledge', 255];
+  const m = made(x, y); if (m) return ['Dirt', 255];
+  if (slope > 1.5) return ['Ledge', 255]; if (z < 3.4 + n && F.sdf(x, y, P.coast) > -9) return n3 > .5 ? ['Marram', 220] : ['Shingle', 220];
+  if (inn(P.kept, x, y)) return ['Lawn', 200]; const f = inn(P.fields, x, y);
+  if (f) return f.kind === 'tilled' ? ['Tilled', 255] : f.kind === 'the drying field' ? (n3 > .74 ? ['Dirt', 200] : ['Grass', 70]) : f.kind === 'hay' ? ['Grass', 230] : n3 > .86 ? ['Heath', 180] : ['Grass', 120];
+  if (inn(P.woods, x, y)) return ['Woodsfloor', 255]; if (inn(P.heaths, x, y)) return n2 > .3 ? ['Heath', 230] : ['Grass', 90];
+  if (y > 86 && y < 128 && x > -104 && x < 200) return n3 > .7 ? ['Dirt', 200] : ['Grass', 110]; if (x > 206 && x < 372 && y > 18 && y < 46) return n3 > .5 ? ['Dirt', 230] : ['Grass', 80];
+  return n3 > .8 ? ['Heath', 200] : ['Grass', 128]; }
+module.exports = { NAMES, K: Object.fromEntries(NAMES.map((n, i) => [n, i])), kindAt, made };
