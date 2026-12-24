@@ -10771,7 +10771,8 @@ Shader "HiddenHarbours/Water"
                     float body = FoamValueNoise(p);
                     float flick = FoamValueNoise(p * _ShelteredGrain.z + body);
                     float quiet = 1.0 - smoothstep(0.0, max(_ShelteredGrain.w, 1e-4), _Chop);
-                    col.rgb *= 1.0 + _ShelteredGrain.x * quiet * seaReach * (body + flick - 1.0);
+                    col.rgb *= 1.0 + _ShelteredGrain.x * quiet * seaReach
+                              * (step(1.25, body + flick) - step(body + flick, 0.75));   // three flat tones on the art grid
                 }
 
                 // Her waves' low-light share (see REAL WAVES FROM HULLS): after the grade, so the dusk
