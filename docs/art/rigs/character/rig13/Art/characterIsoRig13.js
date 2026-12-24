@@ -289,11 +289,13 @@
 
   /* ============================ palettes (KTC master ramps, dark -> light) ============================ */
   const SKINS = { porcelain:['#7a4a3e','#9a6353','#b8806c','#d29e88','#e6bda9','#f4dccb'], fair:['#6b4028','#8a5636','#a8724a','#c98d63','#e0a981','#f0c9a2'],
-    rose:['#75402f','#96573f','#b47254','#d18f6d','#e7ae8d','#f6cfb4'], olive:['#4d3c22','#68522f','#85703f','#a28c55','#bda872','#d6c497'],
+    rose:['#75402f','#96573f','#b47254','#d18f6d','#e7ae8d','#f6cfb4'], olive:['#523820','#6f4f2e','#8d6a41','#ab8757','#c6a375','#dec09a'],
     tan:['#59331f','#754628','#936036','#b07d4a','#cc9a63','#e2b57e'], bronze:['#4a2a17','#63391f','#80502c','#9d6a3d','#b98653','#d1a271'],
     umber:['#3a2116','#4f2f1e','#68422a','#835838','#9e7049','#b98c60'], deep:['#301c12','#45291a','#5e3a24','#7a4f31','#966843','#b08055'],
-    ebony:['#221a1a','#332727','#473838','#5d4b48','#75625c','#8e7a70'],
-    /* 12.4: `deep` and `ebony` are 10.3's ramps again, colour for colour: a person saved with either looks as on 10.3. The two ramps 12.3
+    ebony:['#231713','#35231c','#4a3128','#604236','#78574a','#917062'],
+    /* 13.0, agreed 2026-12-24: `olive` read green and `ebony` grey-purple on the villagers' sheet; both are warmer. Olive is as light as it was, step for step; ebony is a little darker (1 to 3 in 100). 10.3 had olive
+       '#4d3c22' '#68522f' '#85703f' '#a28c55' '#bda872' '#d6c497' and ebony '#221a1a' '#332727' '#473838' '#5d4b48' '#75625c' '#8e7a70'.
+       12.4: `deep` is 10.3's ramp again, colour for colour: a person saved with it looks as on 10.3. The two ramps 12.3
        drew under those names (each one step up its own ladder) are kept as new, appended keys for the creator. */
     deep_light:['#45291a','#5e3a24','#7a4f31','#966843','#b08055','#c89a69'],
     ebony_light:['#3d251a','#573424','#724530','#93583e','#b66d4c','#d0825a'] };   /* 12.3: deep and ebony are each one step up their own ladder, in the ramp itself. 12.1 and 12.2 drew these two skins a tone up by a rule the game cannot make (it swaps whole ramps at fixed steps); these are the tones the 12.2 sheets showed. ebony is the warm ramp of 12.2 (10.3: a grey-brown, '#221a1a' to '#8e7a70'). */

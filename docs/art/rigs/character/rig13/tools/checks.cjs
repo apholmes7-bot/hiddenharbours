@@ -43,8 +43,9 @@ add('eyes', 'From ahead and at both diagonals the two eyes are one size on one r
     const rows = (e) => [...new Set(e.map((p) => p[1]))].sort().join(), xs = (e) => e.map((p) => p[0]); if (!E[-1].length || !E[1].length) { bad.push(at + ' one eye'); continue; } if (E[-1].length !== E[1].length || rows(E[-1]) !== rows(E[1])) bad.push(at + ' not alike'); const lo = xs(E[-1]), hi = xs(E[1]), gap = Math.max(Math.min(...hi) - Math.max(...lo), Math.min(...lo) - Math.max(...hi)) - 1; if (gap < 1 || gap > 3) bad.push(at + ' ' + gap + ' between'); }
   return { pass: !bad.length, read: who.length + ' people, ' + n + ' pictures' + (bad.length ? '; ' + bad.length + ' off: ' + bad.slice(0, 60).join(', ') : ', every pair a pair') }; });
 
-/* 6. the skins are rig 10.3's */
-add('skins', 'All nine skins are rig 10.3\'s, colour for colour', (L, brk) => { const A = L.rig10().palettes.SKINS, B = L.C.palettes.SKINS, bad = Object.keys(A).filter((k) => JSON.stringify(A[k]) !== (brk && k === 'deep' ? JSON.stringify(B.deep_light) : JSON.stringify(B[k]))); return { pass: !bad.length && Object.keys(A).length === 9, read: Object.keys(A).length + ' skins; different: ' + (bad.join(', ') || 'none') }; });
+/* 6. the skins are rig 10.3's, but for the two the director agreed warmer on 2026-12-24 */
+const WARMER = { olive: ['#523820', '#6f4f2e', '#8d6a41', '#ab8757', '#c6a375', '#dec09a'], ebony: ['#231713', '#35231c', '#4a3128', '#604236', '#78574a', '#917062'] };
+add('skins', 'Seven skins are rig 10.3\'s, colour for colour, and olive and ebony are the two agreed warmer', (L, brk) => { const A = Object.assign({}, L.rig10().palettes.SKINS, WARMER), B = L.C.palettes.SKINS, bad = Object.keys(A).filter((k) => JSON.stringify(A[k]) !== (brk && k === 'deep' ? JSON.stringify(B.deep_light) : JSON.stringify(B[k]))); return { pass: !bad.length && Object.keys(A).length === 9, read: Object.keys(A).length + ' skins; different: ' + (bad.join(', ') || 'none') }; });
 
 /* 7. nothing of rig 12's is lost */
 add('nothing lost', 'Every rig 12 clip, preset, option, palette key and socket is here, clips with the same frames, frame time and loop flag, bones at rest where they were', (L, brk) => { const A = L.rig12(), C = L.C, bad = []; let n = 0; const had = C.ANIMS.haul; if (brk) C.ANIMS.haul = Object.assign({}, had, { frames: had.frames + 1 });

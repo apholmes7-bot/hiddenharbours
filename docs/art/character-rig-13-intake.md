@@ -5,21 +5,32 @@ Rig 13 stands beside rig 12.4 and rig 10.3. This page lists everything the game 
 
 What the kit is and what still reads wrong: `docs/art/rigs/character/rig13/README.md`. Every new clip with its frames, holds and contacts: `CLIPS.md` there, and the same as data in `data/clips.v13.json`.
 
-## 0. Decided on 2026-12-23, and what it asks of pull request 1938
+## 0. Decided on 2026-12-23 and 24, and what has to be made again
 
 | Question | Decision |
 |---|---|
 | Hats and kerchief | rounder and softer, and lower where there was room (the captain's cap and the bucket hat from every side, the flat cap from behind): done in the kit (the rig script changed) |
 | Hands on hips | four people instead of eleven: done in `data/people.v13.json`. Raymond Poirier no longer folds his arms: with the new hats he and René Chiasson read alike (0.63 against the 0.62 gate) |
 | Two pairs that looked alike | Dougie MacNeil a white apron, Lionel Cormier a white cap: done in the kit, **not yet in the game's own table of clothes** (section 3) |
-| Skins, and who wears a hat | unchanged. Judge them in the game's light first |
+| Skins | **`olive` and `ebony` are warmer** (2026-12-24): done in the kit (the rig script changed). Worn by Rose MacIsaac, Monique Landry, Bernadette Pitre, Yvette Doiron, Elsi Brindle and the Cutter body (olive), Lucie Landry and the Girl body (ebony). The keys are the same. No build in the game names either, so nothing else needs to change |
+| Yvette Doiron's boots | yellow rubber, not green: with the warmer skin she and Alma Boudreau read alike (0.634). Done in `data/people.v13.json` |
+| Who wears a hat | unchanged. Judge it in the game's light first |
 | 742 new frames | all of them, switched on in step 4 below. The older closed hold (`tavernHold.js`, `danceHold*`, 192 frames) **stays out of the bake**: the waltz does its work |
 | Face and footwear of the player | kept when the creator offers them, not before (section 3) |
 | Danielle's braids, Marc | left open until they can be judged in the game. Neither is in it yet: pull request 1938 skips both, and they have no NPC, build or place |
 
-**The rig script has a new hash, so every rig 13 skin baked before this is out of date.** The bake guard compares the hash of `characterIsoRig13.js` and `characterIsoRig13.poses.js` with the one in each skin. Once this kit and pull request 1938 meet,
-whichever goes first, these are red until they are made again: the 51 rig 13 skins, the creator's tables (`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. Pull request 1938 went first, so
-on main these three tests stay red until it is done: `EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday`, `TheCommittedTables_AreTheRigsOwn_AsLiftedToday` and `CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig`.
+**The rig script has a new hash, so every rig 13 skin baked before this is out of date.** The bake guard compares the hash of `characterIsoRig13.js` and `characterIsoRig13.poses.js` with the one in each skin. These have to be made again: the 51 rig 13 skins, the creator's tables
+(`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. Pull request 1938 went in first, so this kit turns seven tests red until it is done (seen on 2026-12-23, hats only):
+
+- `CharacterSkinBakeGuardTests.EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday` (all 51 skins)
+- `CharacterBuilderOracleTests.TheCommittedTables_AreTheRigsOwn_AsLiftedToday`
+- `SeatedHelmContractTests.CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig(True)`
+- four of `RowStrokeContractTests`: `EveryCommittedSkin_CarriesTheContractsClip_OnceBaked(True)`, `Rig13_OneStrokeMatchesTheArtistsCalibratedLoopOnEveryFrame`, `TheContractReads_ItsRigPinsAreCurrent_AndItAsksForAtLeastEightFramesAStroke(True)`, `TheFinerReader_ReproducesTheRigsOwnFrames_EveryFourthFrame(True)`
+
+**Two tests say the skins are rig 10's, and that is no longer meant to be true.** They have to be changed in the same pull request as the bake, for `olive` and `ebony` only:
+
+- `CharacterOutfitsTests.Rig13UsesIndividualFacesButKeepsClothesAndSkinRamps` compares each villager's skin with rig 10's. It is red as soon as this kit is in.
+- `CharacterBuilderContentTests.TheBuildersRamps_KeepEveryWardrobeRamp_ButHairWhite_AndAddTwentyFourKeys` expects `hair.white` to be the only ramp that differs. It turns red when the tables are baked: `skin.olive` and `skin.ebony` join the list.
 
 The order that works:
 
@@ -27,9 +38,9 @@ The order that works:
 2. Put the new hashes into `contracts13/row-stroke.contract.json` and `contracts13/seated-helm.contract.json`. No number in them moves: the hands, the seats and the feet are where they were (`helms`, 37 numbers).
 3. Change the two colours of clothes by hand (section 3 says where). Lionel's cap is part of his skin, so with this done first he is baked once.
 4. Switch the new clips on in `CharacterClipAddOn.Rig13`: `life` takes `CharacterIso13.LIFE.names()`, and `tavernHold` stays at `[]`. That list holds for every skin, so where a set belongs to some people only (the kit's README, "The cost") filter it by person in the
-   bake, as the tavern clips are. `CharacterRig13KitTests.AddOns_LoadBeforePoses_AndUnusedSetsStayOut` says today that `crewSet` is **not** taken: turn that line round in the same change and keep the one for `danceHoldLead`.
+   bake, as the tavern clips are. Main already picks a few that way (`SelectPersonalIdles`, `StampActivity` in `CharacterSkinAssetBaker`: the idles, the waltz, `lookSea`, `turnSign`, `warmHands`): build on those rather than beside them. `CharacterRig13KitTests.AddOns_LoadBeforePoses_AndUnusedSetsStayOut` says today that `crewSet` is **not** taken: turn that line round in the same change and keep the one for `danceHoldLead`.
 5. `BakePlayer13Cli`, then `BakeCast13Cli` for **all 41 villagers, with their winter and rain clothes in the same run**. The weather clothes are patches laid on the wearer's own mesh by number. Baked apart from it they come out broken, and no test notices.
-6. Commit the skins, tables and weather clothes together. Look at the hats, then merge.
+6. Commit the skins, tables and weather clothes together. Look at the hats and the two warmer skins, then merge.
 
 A stance and a face come from `data/people.v13.json` when a villager is baked, and nothing turns red if that is forgotten: a villager who was not baked again keeps the old stance.
 
@@ -121,10 +132,10 @@ Also:
 - **Where those two still have their old colours in the game.** A test compares every villager's clothes on rig 13 with the shared table, so change the table and not rig 13 alone:
   - Dougie's apron, orange to white: his row in `docs/art/rigs/villager-outfits-kit/outfits.json`, the comment over his row in `CharacterOutfits.cs`, and `ApronCol` in `VillagerBuilds/DougieMacNeilBuild.asset`. It is paint laid on at run time and needs no bake.
   - Lionel's cap, rust to white: his row in `CharacterOutfits.cs`, his row in `outfits.json`, `HatCol` in `VillagerBuilds/LionelCormierBuild.asset`, **and a bake of his skin**, all in one change. The asset alone turns `VillagerOutfitsRefreshTests` red. His winter toque is a garment of its own (`weather.js`) and stays rust.
-  - `outfits.json` is read by the villager outfits kit too, and that kit's `bake.cjs` **does not run on the branch of #1938**: `lib/rig.cjs` takes rig 10's hash from `CharacterContract10`, which holds rig 13's there, and `lib/cast.cjs` does not know the new builds of Sam and Lucie Landry. No C# test reads the audit or the sheets it makes, so they can wait until the kit is mended.
+  - `outfits.json` is read by the villager outfits kit too, and that kit's `bake.cjs` **has not run since #1938**: `lib/rig.cjs` takes rig 10's hash from `CharacterContract10`, which holds rig 13's there, and `lib/cast.cjs` does not know the new builds of Sam and Lucie Landry. No C# test reads the audit or the sheets it makes, so they can wait until the kit is mended.
 - `fidgets` names the idles each person falls into. `weather` holds the four pupils' winter and rain outfits; grown-ups go by the weather add-on, which now dresses everyone.
 - **Creator:** six haircuts appended (`pigtails`, `braids`, `perm`, `chignon`, `mullet`, `curly`), three face steppers, footwear. Do **not** offer the skins `deep_light` and `ebony_light`: they are kept only because ids are append-only.
-- All nine skins are rig 10.3's ramps exactly. Run-time recolouring (`CastFigureColours`) needs no new skin row.
+- Seven of the nine skins are rig 10.3's ramps exactly; `olive` and `ebony` are the two warmer ones (section 0). Run-time recolouring (`CastFigureColours`) needs no new skin row.
 
 ### The player's haircut, face and footwear (agreed, not made yet)
 

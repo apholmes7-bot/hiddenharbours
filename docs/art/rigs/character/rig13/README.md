@@ -1,10 +1,11 @@
 # Character rig 13
 
 Rig 13 extends rig 12 (12.4). It is the same skeleton, the same camera, the same twenty saved build fields and the same clips, with new hair, faces,
-bodies, clothes and footwear, a new walk, and new things for people to do. This folder stands beside rig 12 and rig 10.3: on the main branch the game reads neither
-it nor anything in it yet. Pull request 1938 brings it in, and **has to bake again after any change to the rig script** (`character-rig-13-intake.md`, section 0).
+bodies, clothes and footwear, a new walk, and new things for people to do. This folder stands beside rig 12 and rig 10.3. The game has worn it since 2026-12-23
+(pull request 1938), and **has to bake everyone again after any change to the rig script** (`character-rig-13-intake.md`, section 0).
 
-> Status: finished, and revised on 2026-12-23: rounder hats, a softer kerchief, fewer hands on hips, and a change of clothes for two people.
+> Status: finished, and revised on 2026-12-23 and 24: rounder hats, a softer kerchief, fewer hands on hips, a change of clothes for two people, and two warmer skins.
+> The revision is not in the game until everyone is baked again.
 > Every item of the brief has art and a check. What still reads wrong is said plainly below. This kit was drawn and measured with its own tools only.
 
 | Look at | For |
@@ -57,12 +58,12 @@ Rendered with rig 12's own files, the ten core bodies, eight headings, idle and 
 
 `tools/load.cjs` has it: rig, castPalette, keyed, stow, tavern, tavernHold, closing, life, helm, dance, work, then **poses last**, then weather and people.
 
-The three open character drafts are folded in under their own names: the black hair and dark skin ramps (rig 10.3's own again; the lighter ones stay as
+The three open character drafts are folded in under their own names: the black hair and dark skin ramps (ebony has since been made warmer, below; the lighter ones stay as
 `deep_light` and `ebony_light`, which no one wears), the closed waltz hold (twelve `danceHold*` clips) and the stall-keeper's display carry (five `display*` clips).
 
 ## Who wears what
 
-`data/people.v13.json` has 43 rows: the whole named cast and the four pupils. Skin, hair colour and clothes are what the game dresses them in today; `was` says what
+`data/people.v13.json` has 43 rows: the whole named cast and the four pupils. Skin, hair colour and clothes are the choices the game dresses them in today; `was` says what
 the row changes from rig 12's, which is only ever the head, the cut of the hair, the beard or the eye shape (35 people). Basil keeps the cream jumper and the navy peaked cap.
 Two pairs could not be told apart by head and hair alone, so two people change clothes, agreed on 2026-12-23 (`agreed` in the table, with the old colour beside the new):
 
@@ -73,6 +74,11 @@ The game's own table of clothes still has the old colours: `character-rig-13-int
 
 Four people stand with hands on hips, where eleven did: Theresa Gillis, Gisèle Poirier, Wendell Arsenault and Mara Fenwick. Raymond Poirier no longer folds his arms: with the new hats
 he and René Chiasson read alike (0.63).
+
+**Two skins are warmer, agreed on 2026-12-24.** `olive` read green on the ground and `ebony` read purple. Olive is as light as it was, step for step; ebony is 1 to 3 parts in 100 darker. Olive is Rose MacIsaac,
+Monique Landry, Bernadette Pitre, Yvette Doiron, Elsi Brindle and the Cutter body; ebony is Lucie Landry and the Girl body. The other seven skins are rig 10.3's, colour for colour.
+
+The warmer olive brought Yvette Doiron over the gate with Alma Boudreau (0.634), so **Yvette wears yellow rubber boots** in place of green ones (0.530). That was chosen here and not asked first; another boot or a looser haircut would do too.
 
 New haircuts: `pigtails`, `braids`, `perm`, `chignon`, `mullet`, `curly`. New footwear (`person.footwear`): `rubber`, `work`, `shoes`, `sneakers`, `redboots`, `yellowboots`, and `auto`, which goes by the clothes.
 
@@ -134,9 +140,9 @@ every one must notice. Last run: 21 of 21, and 17 of 17 broken rigs caught.
 | skirts | 5,616 pictures of every walk, no leg pixel in front |
 | feet, dance feet | 19 clips that travel: a standing foot moves at most 0.49 mm at the stated speed; 0.61 mm in the dances |
 | eyes | 73 people, 365 pictures, both eyes one size on one row |
-| skins | all nine are rig 10.3's, colour for colour |
+| skins | seven are rig 10.3's, colour for colour; olive and ebony are the two agreed warmer ones |
 | nothing lost | 746 clips, presets, options, sockets and bones of rig 12 still there |
-| likeness | nobody of one place at 0.62 or above; the nearest are Yvette Doiron and Alma Boudreau (0.619), Basil and Hubert (0.611) |
+| likeness | nobody of one place at 0.62 or above; the nearest are Basil and Hubert (0.611), Lucie Landry and Marc Poirier (0.608) |
 | budget | 503 to 874 faces, at most 26 tone slots, 28 bones |
 | hands, partners | 6,240 poses: a palm is at most 27 mm from what it is on (a pixel is 31); two people never more than 27 mm into one another, which is cloth on cloth |
 | joins, cell, helms | 622 joins of clip to clip within 5.8 mm; 9,360 pictures inside the cell; 37 helm numbers as in rig 10's contracts |
@@ -156,7 +162,7 @@ every one must notice. Last run: 21 of 21, and 17 of 17 broken rigs caught.
 
 ## What still reads wrong
 
-- **The darkest skin is still the weakest face.** On `ebony` the eyes are ink on near-ink. A light eye glowed and was turned down before, and the skin may not be lifted, so the face reads by the lit cheek and nose.
+- **The darkest skin is still the weakest face.** On `ebony` the eyes are ink on near-ink. A light eye glowed and was turned down before, and the skin was made warmer, not lighter, so the face reads by the lit cheek and nose.
 - **A mouth is two pixels.** A smile and a flat mouth can be told apart at 4x, not at 1x.
 - **Some eyes sit tight under a low hat.** On Monique, Angus, René, Wendell, Ross, Dan and Sam Landry no row of skin shows between the hat and the eyes, as before. On Orrin, Fernand and Raymond the cap touches the heavy lid; for Raymond that is new. No eye lost a pixel.
 - **From straight ahead a hat is still flat-topped** by a pixel or two: the crown is six to eight pixels wide there. The round shows best on the diagonals.

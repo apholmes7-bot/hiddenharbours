@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig13.js",
  "exportSymbol": "CharacterIso13",
- "derivedFromRigSha256": "323c5c6557b59c1e298c06275e7122ed93ab183beaef14df700292e0c042f472",
+ "derivedFromRigSha256": "e46c89f4b7a76799653750a10da3b85417cf00d90dff9a9fb7ff599f839d2417",
  "posesDerivedFromRigSha256": "bca4449dbc9ab6ca93b001602759ca8f275a367d993c900b67dab12bf4f9ba21",
  "revision": "13.0",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
@@ -1771,12 +1771,12 @@
     "#f6cfb4"
    ],
    "olive": [
-    "#4d3c22",
-    "#68522f",
-    "#85703f",
-    "#a28c55",
-    "#bda872",
-    "#d6c497"
+    "#523820",
+    "#6f4f2e",
+    "#8d6a41",
+    "#ab8757",
+    "#c6a375",
+    "#dec09a"
    ],
    "tan": [
     "#59331f",
@@ -1811,12 +1811,12 @@
     "#b08055"
    ],
    "ebony": [
-    "#221a1a",
-    "#332727",
-    "#473838",
-    "#5d4b48",
-    "#75625c",
-    "#8e7a70"
+    "#231713",
+    "#35231c",
+    "#4a3128",
+    "#604236",
+    "#78574a",
+    "#917062"
    ],
    "deep_light": [
     "#45291a",
