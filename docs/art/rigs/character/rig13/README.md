@@ -4,7 +4,7 @@ Rig 13 extends rig 12 (12.4). It is the same skeleton, the same camera, the same
 bodies, clothes and footwear, a new walk, and new things for people to do. This folder stands beside rig 12 and rig 10.3. The game has worn it since 2026-12-23
 (pull request 1938), and **has to bake everyone again after any change to the rig script** (`character-rig-13-intake.md`, section 0).
 
-> Status: finished, and revised on 2026-12-23 and 24: rounder hats, a softer kerchief, fewer hands on hips, a change of clothes for two people, and two warmer skins.
+> Status: finished, and revised on 2026-12-23 and 24: rounder hats, a softer kerchief, fewer hands on hips, a change of clothes for two people, two warmer skins, and winter sleeves that close at the elbow.
 > The revision is not in the game until everyone is baked again.
 > Every item of the brief has art and a check. What still reads wrong is said plainly below. This kit was drawn and measured with its own tools only.
 
@@ -47,6 +47,7 @@ Rendered with rig 12's own files, the ten core bodies, eight headings, idle and 
   by one pixel and no more; `close` differs from `mid` by the shade of the bridge between the eyes, and spacing does not show at the diagonals.
 - **Bodies**: thighs, knees, calves and ankles have their own widths; a woman, a man, an elder and a child differ in shoulder, waist and hip in the
   mesh only. The bones, the sockets, the seat heights and the feet on the ground are rig 12's.
+- **Winter coats** close at the elbow. The padded sleeves used to end where the thin ones did, so ground showed through both elbows of the widest men from behind; standing and walking, nobody's coat does that now.
 - **Footwear**: rubber boots, work boots, shoes, sneakers and two coloured rubber boots for children, chosen by the clothes unless a person says otherwise.
 - **Skirts** hang from the hips and go with the legs: no leg pixel in front of a skirt in any walk frame.
 - **Backs**: hoods have a point, a seam and a rim; oilskins a yoke and a split; overalls, aprons, coats, vests and jumpers a marker each.
@@ -57,13 +58,16 @@ Rendered with rig 12's own files, the ten core bodies, eight headings, idle and 
 ## Load order
 
 `tools/load.cjs` has it: rig, castPalette, keyed, stow, tavern, tavernHold, closing, life, helm, dance, work, then **poses last**, then weather and people.
+The game loads one file more, `characterIsoRig13.kitchen.js` (Hubert's `stirPot` and `tasteSpoon`, added with pull request 1970), after the tavern file. This kit's loader and checks do not, so nothing here speaks for those two clips.
 
 The three open character drafts are folded in under their own names: the black hair and dark skin ramps (ebony has since been made warmer, below; the lighter ones stay as
 `deep_light` and `ebony_light`, which no one wears), the closed waltz hold (twelve `danceHold*` clips) and the stall-keeper's display carry (five `display*` clips).
 
 ## Who wears what
 
-`data/people.v13.json` has 43 rows: the whole named cast and the four pupils. Skin, hair colour and clothes are the choices the game dresses them in today; `was` says what
+`data/people.v13.json` has 43 rows: the whole named cast and the four pupils. For the St Peters and Nine Mile Creek people, skin, hair colour and clothes are the ones the game dresses them in; for Odile Marchand, Claudette Boudreau and Marie Gallant
+it keeps the core body's age, height, weight and build. **The eight at Heron View are proposals:** the game draws them on a core body in that body's clothes and takes only the head, haircut, beard, eye shape and person fields from here, so there they
+will not look like `renders/people/heron-view`, and the likeness check says nothing about them. `was` says what
 the row changes from rig 12's, which is only ever the head, the cut of the hair, the beard or the eye shape (35 people). Basil keeps the cream jumper and the navy peaked cap.
 Two pairs could not be told apart by head and hair alone, so two people change clothes, agreed on 2026-12-23 (`agreed` in the table, with the old colour beside the new):
 
@@ -129,14 +133,15 @@ clips (64) are needed on the player alone.
 
 ## Checks
 
-`node tools/check.cjs` runs everything in about two and a half minutes on four cores; `--quick` leaves out the long suites (about 20 seconds); `--prove` runs this rig's own seventeen checks on a rig broken on purpose, and
-every one must notice. Last run: 21 of 21, and 17 of 17 broken rigs caught.
+`node tools/check.cjs` runs everything in about two and a half minutes on four cores; `--quick` leaves out the long suites (about 20 seconds); `--prove` runs this rig's own eighteen checks on a rig broken on purpose, and
+every one must notice. Last run: 22 of 22, and 18 of 18 broken rigs caught.
 
 | Check | Reading |
 |---|---|
 | hair, hat hair | 18 cuts differ by 24 pixels or more at S, SE and N; 156 pairs of cut and hat show hair (a hood hides nine, as a hood does) |
 | crowns | 240 views of 12 hats on ten bodies: the top row is at most 0.82 of the widest |
 | under hats | 5,680 pictures: 30 people in hats, every frame of standing, walking and running, and square heads on ten bodies: nothing shows through a crown |
+| elbows | 4,368 pictures of 39 people in winter coats, standing and walking: no ground between the upper and the lower sleeve |
 | skirts | 5,616 pictures of every walk, no leg pixel in front |
 | feet, dance feet | 19 clips that travel: a standing foot moves at most 0.49 mm at the stated speed; 0.61 mm in the dances |
 | eyes | 73 people, 365 pictures, both eyes one size on one row |
@@ -166,6 +171,7 @@ every one must notice. Last run: 21 of 21, and 17 of 17 broken rigs caught.
 - **A mouth is two pixels.** A smile and a flat mouth can be told apart at 4x, not at 1x.
 - **Some eyes sit tight under a low hat.** On Monique, Angus, René, Wendell, Ross, Dan and Sam Landry no row of skin shows between the hat and the eyes, as before. On Orrin, Fernand and Raymond the cap touches the heavy lid; for Raymond that is new. No eye lost a pixel.
 - **From straight ahead a hat is still flat-topped** by a pixel or two: the crown is six to eight pixels wide there. The round shows best on the diagonals.
+- **Running in a winter coat**, seen from behind, the ground still shows through one elbow for two frames of the six on about 30 people. The same happens in everyday clothes and is older than this kit.
 - **The kerchief and the beret are close to a cap** from straight ahead; the point at the nape and the stalk tell them apart from the other sides.
 - **In the big movements** (lying down, laughing, a heavy load) a pixel of hair can still show inside a hat: about one picture in two thousand over all the clips.
 - **A crown's top is sometimes one pixel**, where its edge catches a row: Paul's flat cap from the north-east, Leo's cap from the east, Lionel's from the north-west. Raymond's and Leo's caps have a notch of one pixel in the top from the north-west.

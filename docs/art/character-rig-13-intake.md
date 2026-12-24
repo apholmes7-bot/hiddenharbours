@@ -11,6 +11,7 @@ What the kit is and what still reads wrong: `docs/art/rigs/character/rig13/READM
 |---|---|
 | Hats and kerchief | rounder and softer, and lower where there was room (the captain's cap and the bucket hat from every side, the flat cap from behind): done in the kit (the rig script changed) |
 | Hands on hips | four people instead of eleven: done in `data/people.v13.json`. Raymond Poirier no longer folds his arms: with the new hats he and René Chiasson read alike (0.63 against the 0.62 gate) |
+| Winter sleeves | the upper sleeve reaches past the elbow, so no ground shows through it: done in `weather.js`. No face was added. The committed winter clothes keep the gap until they are baked again, and **no test says so** |
 | Two pairs that looked alike | Dougie MacNeil a white apron, Lionel Cormier a white cap: done in the kit, **not yet in the game's own table of clothes** (section 3) |
 | Skins | **`olive` and `ebony` are warmer** (2026-12-24): done in the kit (the rig script changed). Worn by Rose MacIsaac, Monique Landry, Bernadette Pitre, Yvette Doiron, Elsi Brindle and the Cutter body (olive), Lucie Landry and the Girl body (ebony). The keys are the same. No build in the game names either, so nothing else needs to change |
 | Yvette Doiron's boots | yellow rubber, not green: with the warmer skin she and Alma Boudreau read alike (0.634). Done in `data/people.v13.json` |
@@ -19,13 +20,16 @@ What the kit is and what still reads wrong: `docs/art/rigs/character/rig13/READM
 | Face and footwear of the player | kept when the creator offers them, not before (section 3) |
 | Danielle's braids, Marc | left open until they can be judged in the game. Neither is in it yet: pull request 1938 skips both, and they have no NPC, build or place |
 
+This is pull request 1990. `docs/art/nmc-people-1-intake.md` was written when it was still part of 1953 and calls it "pull request 1953 (rounder hats)". Its sixteen new people come after it, so that nobody is baked twice.
+
 **The rig script has a new hash, so every rig 13 skin baked before this is out of date.** The bake guard compares the hash of `characterIsoRig13.js` and `characterIsoRig13.poses.js` with the one in each skin. These have to be made again: the 51 rig 13 skins, the creator's tables
-(`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. Pull request 1938 went in first, so this kit turns seven tests red until it is done (seen on 2026-12-23, hats only):
+(`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. Pull request 1938 went in first, so this kit turns nine tests red until it is done (the first seven seen on 2026-12-23 with the hats only; the last two follow from the warmer skins and were read in the code, not run):
 
 - `CharacterSkinBakeGuardTests.EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday` (all 51 skins)
 - `CharacterBuilderOracleTests.TheCommittedTables_AreTheRigsOwn_AsLiftedToday`
 - `SeatedHelmContractTests.CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig(True)`
 - four of `RowStrokeContractTests`: `EveryCommittedSkin_CarriesTheContractsClip_OnceBaked(True)`, `Rig13_OneStrokeMatchesTheArtistsCalibratedLoopOnEveryFrame`, `TheContractReads_ItsRigPinsAreCurrent_AndItAsksForAtLeastEightFramesAStroke(True)`, `TheFinerReader_ReproducesTheRigsOwnFrames_EveryFourthFrame(True)`
+- two more of `CharacterBuilderOracleTests`: `EveryPresetAndEveryColourOption_IsTheRigsOwnPaint_ByteForByte` and `TheTenDefs_AreTheRigsPaint_AndRebuildThroughTheBuilder`. Both are green again with the bake
 
 **Two tests say the skins are rig 10's, and that is no longer meant to be true.** They have to be changed in the same pull request as the bake, for `olive` and `ebony` only:
 
@@ -38,11 +42,13 @@ The order that works:
 2. Put the new hashes into `contracts13/row-stroke.contract.json` and `contracts13/seated-helm.contract.json`. No number in them moves: the hands, the seats and the feet are where they were (`helms`, 37 numbers).
 3. Change the two colours of clothes by hand (section 3 says where). Lionel's cap is part of his skin, so with this done first he is baked once.
 4. Switch the new clips on in `CharacterClipAddOn.Rig13`: `life` takes `CharacterIso13.LIFE.names()`, and `tavernHold` stays at `[]`. That list holds for every skin, so where a set belongs to some people only (the kit's README, "The cost") filter it by person in the
-   bake, as the tavern clips are. Main already picks a few that way (`SelectPersonalIdles`, `StampActivity` in `CharacterSkinAssetBaker`: the idles, the waltz, `lookSea`, `turnSign`, `warmHands`): build on those rather than beside them. `CharacterRig13KitTests.AddOns_LoadBeforePoses_AndUnusedSetsStayOut` says today that `crewSet` is **not** taken: turn that line round in the same change and keep the one for `danceHoldLead`.
+   bake, as the tavern clips are. Main already picks a few that way (`SelectPersonalIdles`, `StampActivity` in `CharacterSkinAssetBaker`: the idles, the waltz, `lookSea`, `turnSign`, `warmHands`, and Hubert's two kitchen clips): build on those rather than beside them. `CharacterRig13KitTests.AddOns_LoadBeforePoses_AndUnusedSetsStayOut` says today that `crewSet` is **not** taken: turn that line round in the same change and keep the one for `danceHoldLead`.
 5. `BakePlayer13Cli`, then `BakeCast13Cli` for **all 41 villagers, with their winter and rain clothes in the same run**. The weather clothes are patches laid on the wearer's own mesh by number. Baked apart from it they come out broken, and no test notices.
-6. Commit the skins, tables and weather clothes together. Look at the hats and the two warmer skins, then merge.
+6. Commit the skins, tables and weather clothes together. Look at the hats, the two warmer skins and the winter coats from behind, then merge.
 
 A stance and a face come from `data/people.v13.json` when a villager is baked, and nothing turns red if that is forgotten: a villager who was not baked again keeps the old stance.
+
+**Done by pull request 1938 and kept here as a record:** sections 1 and 2, the person rows of section 3, the helm and row of section 4, the first couple's waltz in section 5, and steps 1 to 5 of section 7. **Still open:** section 0, the rest of sections 3 and 4, the second couple, the job sets, and section 8.
 
 ## In short
 
@@ -70,6 +76,7 @@ The 28 bones and their rest lengths, the sockets, the seat heights, the twenty s
 | 3 | `characterIsoRig13.keyed.js` | loads, line, ladder, deck roll | `KEYED.clips` (20) | `rig12/Art/` |
 | 4 | `characterIsoRig13.stow.js` | landing and stowing a fish | `STOW`, `VERSION` 1.3.0 | `rig12/stow/Art/` |
 | 5 | `characterIsoRig13.tavern.js` | tavern life | `TAVERN.clips` (38), `VERSION` 1.2.0 | `rig12-tavern-clips/Art/` |
+| 5b | `characterIsoRig13.kitchen.js` | Hubert at the range: `stirPot`, `tasteSpoon` | `KITCHEN.clips` (2), `VERSION` 1.0.0 | added with pull request 1970. The game loads it; `tools/load.cjs` and the kit's checks do not |
 | 6 | `characterIsoRig13.tavernHold.js` | the draft's closed hold | `TAVERN_HOLD.clips` (12) | a draft |
 | 7 | `characterIsoRig13.closing.js` | the stall display carry | `CLOSING.clips` (5) | a draft |
 | 8 | `characterIsoRig13.life.js` | turning, waiting, talking, hungry and tired, children | `LIFE.names()` (61, with 9 to 11) | new |
@@ -127,7 +134,8 @@ Also:
 | `eyeSpacing` | `close`, `mid`, `wide` | no |
 | `mouthHeight` | `low`, `mid`, `high` | no |
 
-- An outfit takes its base preset's person row today. These rows give every villager their own, so `CharacterOutfits` needs to lay a person row per villager and not per base.
+- An outfit took its base preset's person row before 1938. These rows give every villager their own, and `CharacterOutfits` now lays a person row for each villager.
+- **The eight at Heron View are proposals.** The game draws them on a core body in that body's clothes and takes only the head, haircut, beard, eye shape and person fields from these rows (`CharacterOutfits.InstallPeople`). For Odile Marchand, Claudette Boudreau and Marie Gallant it also keeps the core body's age, height, weight and build. So these eleven will not look quite like the kit's pictures, and the likeness check was not made on them as the game draws them.
 - `was` says what a row changes from rig 12's: head, cut, beard or eye shape only. `agreed` (two people) is a change of clothes the director allowed on 2026-12-23, as `[old, new]`.
 - **Where those two still have their old colours in the game.** A test compares every villager's clothes on rig 13 with the shared table, so change the table and not rig 13 alone:
   - Dougie's apron, orange to white: his row in `docs/art/rigs/villager-outfits-kit/outfits.json`, the comment over his row in `CharacterOutfits.cs`, and `ApronCol` in `VillagerBuilds/DougieMacNeilBuild.asset`. It is paint laid on at run time and needs no bake.
@@ -180,7 +188,7 @@ Frame numbers, holds, and places in metres are in `CLIPS.md`. On every frame `pi
 
 ## 5. The dance
 
-Today (`TavernDanceCircuit`, `DanceCircuitMath`, `NpcDanceActivityDef`, `tavern_band.st_peters.asset`) a couple stands side by side 0.62 m apart and goes round an oval of 0.65 by 1.25 m, six loops of two bars to a lap. The waltz replaces that arrangement:
+Before 1938, and still for the second couple (`TavernDanceCircuit`, `DanceCircuitMath`, `NpcDanceActivityDef`, `tavern_band.st_peters.asset`) a couple stands side by side 0.62 m apart and goes round an oval of 0.65 by 1.25 m, six loops of two bars to a lap. The waltz replaces that arrangement:
 
 | | Waltz | Two-hand turn |
 |---|---|---|
