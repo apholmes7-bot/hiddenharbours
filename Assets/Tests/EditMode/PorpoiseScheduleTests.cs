@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
+using HiddenHarbours.Tests.Support;
 using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEditor;
@@ -12,6 +13,8 @@ namespace HiddenHarbours.Tests.EditMode
     public class PorpoiseScheduleTests
     {
         const string Fixtures = "Assets/Tests/EditMode/Fixtures/";
+        // The game's own place, and the same one with two groups on every lap.
+        public static SwimPlaceDef Crowded => CrowdedSwim.Place;
         public static SwimPlaceDef Place => Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
         public static GameConfig Config => AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
         public static readonly Func<double, double> Still = _ => 0;
@@ -72,7 +75,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 JsonUtility.FromJsonOverwrite(File.ReadAllText(Fixtures + "PorpoiseSouth.json"), south);
                 south.Species = Place.Species;
-                var island = new SwimRoute(Place, Config);
+                var island = new SwimRoute(Crowded, Config);
                 var offshore = new SwimRoute(south, Config);
                 var poses = new SwimPose[3];
                 int total = 0;
@@ -80,7 +83,7 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     double t = sample.time.totalSeconds;
                     bool other = sample.group.Contains("the_south");
-                    var place = other ? south : Place;
+                    var place = other ? south : Crowded;
                     var group = Array.Find(place.Groups, g => g.Id == sample.group);
                     int n = (other ? offshore : island).Sample(1887, group, t, t, Tide(t), _ => sample.weather.sea01, Tide, poses);
                     Assert.AreEqual(sample.rows.Length, n);
@@ -101,7 +104,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void JumpAndTenThousandSamplesHaveNoHistoryOrGarbage()
         {
-            var place = Place;
+            var place = Crowded;
             var route = new SwimRoute(place, Config);
             var poses = new SwimPose[3];
             Func<double, double> tide = Tide;
@@ -161,7 +164,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void WholeWeekOverPaintedBedWithSpringAndNeapTides()
         {
             var bed = AssetDatabase.LoadAssetAtPath<PaintedHeightMap>("Assets/_Project/Data/Terrain/StPetersSeabed.asset").Field;
-            var place = Place;
+            var place = Crowded;
             var config = Config;
             var route = new SwimRoute(place, config);
             var profile = new TideProfile { Amplitude = 2.2f, PhaseHours = 1 };

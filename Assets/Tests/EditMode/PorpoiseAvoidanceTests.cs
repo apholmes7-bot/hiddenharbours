@@ -14,7 +14,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void AllThreeRecordedApproaches()
         {
-            var p = Place;
+            var p = Crowded;
             var route = new SwimRoute(p, Config);
             var rows = new SwimPose[3];
             int total = 0;
@@ -68,7 +68,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase(2, 2)]
         public void TwoMinutePursuit(double speed, int count)
         {
-            var p = Place;
+            var p = Crowded;
             var route = new SwimRoute(p, Config);
             var poses = new SwimPose[3];
             var memory = new SwimAvoidance();

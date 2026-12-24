@@ -37,7 +37,7 @@ namespace HiddenHarbours.Tests.PlayMode
         readonly Album _save = new Album();
         Camera _camera;
         RenderTexture _target;
-        SeaMammalHost _host;
+        SeaMammalHost _host, _live;
         Rigidbody2D _boat;
         ControlSwitcher _controls;
         IGameClock _clock;
@@ -59,6 +59,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 book.Close();
                 book.WirePhotos(null);
                 book.ScreenPixelsOverride = null;
+            }
+            if (_live != null)
+            {
+                Object.DestroyImmediate(_host.gameObject);
+                _live.enabled = true;
+                _host = _live = null;
             }
             if (_camera != null) _camera.targetTexture = null;
             if (_target != null) Object.DestroyImmediate(_target);
@@ -129,6 +135,14 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(TimedBoarding.Interact(_controls), "boards the launched dory");
             Assert.AreEqual(ControlMode.OnDeck, _controls.Mode);
             yield return Settle();
+        }
+
+        // Two groups on every lap, for a test that needs a roll at a set time.
+        void Crowd()
+        {
+            _live = _host;
+            _live.enabled = false;
+            _host = CrowdedSwim.Host(CrowdedSwim.Place);
         }
 
         static void Move(Rigidbody2D body, Vector2 at)
@@ -203,7 +217,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator InASwellThePorpoiseRidesTheWaterItIsDrawnOn()
         {
             yield return Island();
-            var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            Crowd();
+            var place = CrowdedSwim.Place;
             var route = new SwimRoute(place, GameServices.Config);
             var sea = GameServices.Environment;
             Assert.IsTrue(RoughestRoll(place, route, out double at, out int group, out int animal, out SwimPose roll));
@@ -279,10 +294,11 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator RowedAtDuringARollItSinksInView()
         {
             yield return Island();
+            Crowd();
             const double at = 854.17;
             const int key = 3;
             const float step = 1f / 30;
-            var animal = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim").Species;
+            var animal = CrowdedSwim.Place.Species;
             float reach = (float)(animal.Clearance + animal.Length / 2), speed = 0;
             Vector2 bow = new Vector2(-1, 1).normalized, dory = new Vector2(235.6f, -60) - bow * 9.25f;
             _boat.transform.rotation = Quaternion.Euler(0, 0, 45);
@@ -331,12 +347,12 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Island();
             var backs = _host.GetComponentsInChildren<SpriteRenderer>(true)
                 .Where(r => r.name.StartsWith("Swimmer back")).ToArray();
-            Assert.AreEqual(6, backs.Length);
+            Assert.AreEqual(3, backs.Length, "one group");
             _camera.orthographicSize = 7.03125f;
             float half = _camera.orthographicSize;
             int frames = 0, reported = 0;
-            // Two groups half a lap apart pass her once each within a lap.
-            for (double t = 750; t < 750 + 145.43; t += .25)
+            // The group comes one lap in three. A player who waits from ten till eight sees it.
+            for (double t = 750; t < 1500 && (frames < 8 || reported < 4); t += .25)
             {
                 _clock.SeekTo(t);
                 float y = Watch.y + TidalRide.ScreenRise(GameServices.Environment.WaterLevelAt(t), 0);
@@ -407,30 +423,30 @@ namespace HiddenHarbours.Tests.PlayMode
             if (System.Environment.GetEnvironmentVariable("HH_PORPOISE_WEEK") != "1")
                 Assert.Ignore("Long first-week benchmark");
             yield return Island();
-            var original = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var decided = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var original = CrowdedSwim.Place;
             var place = Object.Instantiate(original);
             place.Species = Object.Instantiate(original.Species);
             // Build the same host in isolation, with its own route and six slots.
             _host.enabled = false;
             var live = _host;
-            var root = new GameObject("Swimmer measurement");
-            _host = root.AddComponent<SeaMammalHost>();
+            _host = CrowdedSwim.Host(place);
             _host.enabled = false;
-            typeof(SeaMammalHost).GetMethod("Build",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                .Invoke(_host, new object[] { place });
+            var root = _host.gameObject;
             try
             {
                 for (int option = 0; option < 3; option++)
                 {
-                    place.Groups = option == 0 ? original.Groups : new[] { original.Groups[0] };
-                    place.LapShare = 1f / (option + 1);
+                    // The last is what the game does.
+                    place.Groups = option == 0 ? original.Groups : decided.Groups;
+                    place.LapShare = option == 2 ? decided.LapShare : 1f / (option + 1);
                     for (int day = 0; day < 7; day++)
                     {
                         int still = CountDay(day, false, false, out int deck, out _);
                         int cliff = CountDay(day, true, false, out _, out _);
                         int drift = CountDay(day, false, true, out _, out float distance);
                         Debug.Log($"[week] {(char)('a' + option)} {day+1} {still} {deck} {cliff} {drift} {distance:F1}");
+                        if (option == 2) Assert.Positive(still, $"a visit on day {day+1}");
                     }
                     yield return null;
                 }

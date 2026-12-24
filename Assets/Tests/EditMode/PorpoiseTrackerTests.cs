@@ -30,7 +30,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void AChangeOfWindNeverCutsARollShortNorStartsOneInTheMiddle()
         {
-            var place = Place;
+            var place = Crowded;
             var config = Config;
             double hour = config.SecondsPerDay / 24.0;
             Func<double, double> sea = t => WeatherModel.SeaState01(WeatherModel.SampleWind(t, Seed, hour, Wind).magnitude);
@@ -60,13 +60,56 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(calledOff, 50, "the week must hold wind enough to matter");
         }
 
+        // How often they come is decided: one group, one lap in three. That is about three visits a day
+        // to a boat lying off the Whelps, and every day of the first week has one.
+        [Test]
+        public void EveryDayOfTheFirstWeekBringsAFewVisits()
+        {
+            var place = Place;
+            var config = Config;
+            Assert.AreEqual(1, place.Groups.Length);
+            Assert.AreEqual(1f / 3, place.LapShare, 1e-6f);
+            double hour = config.SecondsPerDay / 24.0;
+            Func<double, double> sea = t => WeatherModel.SeaState01(WeatherModel.SampleWind(t, Seed, hour, Wind).magnitude);
+            Func<double, double> tide = Tide;
+            var route = new SwimRoute(place, config);
+            var poses = new SwimPose[3];
+            var visits = new int[7];
+            for (int day = 0; day < 7; day++)
+            {
+                double last = double.NegativeInfinity;
+                for (double t = (24 * day + 5) * hour; t < (24 * day + 20) * hour; t += .125)
+                {
+                    int n = route.Sample(Seed, place.Groups[0], t, t, tide(t), sea, tide, poses);
+                    for (int i = 0; i < n; i++)
+                    {
+                        SwimPose p = poses[i];
+                        // The two marks inside the storm wall are shut all this week.
+                        if (!p.Present || !p.Moment || !string.IsNullOrEmpty(place.Marks[p.Mark].StandsWhileFlag)) continue;
+                        if (Math.Abs(p.Position.X - 245) > 12.5 || Math.Abs(p.Position.Y + 66) > 7.03) continue;
+                        if (t - last > 12) visits[day]++;
+                        last = t;
+                    }
+                }
+            }
+            string week = string.Join(" ", visits);
+            TestContext.WriteLine($"Visits by day: {week}");
+            int all = 0;
+            foreach (int count in visits)
+            {
+                Assert.Positive(count, week);
+                all += count;
+            }
+            Assert.That(all, Is.InRange(18, 30), week);
+        }
+
         [TestCase(60, 0)]
         [TestCase(20, 0)]
         [TestCase(60, .7)]
         [TestCase(60, 3)]
         public void NobodyJumpsWhenADoryRowsThroughThem(int rate, double stall)
         {
-            var place = Place;
+            var place = Crowded;
             var animal = place.Species;
             // The outer animal of a group does 3.7 m/s round the tightest bend of its timetable.
             const double top = 3.8;
@@ -118,7 +161,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void ALongGapForgetsAndAShortOneDoesNot()
         {
-            var tracker = Tracker(Place, Still);
+            var tracker = Tracker(Crowded, Still);
             Assert.IsFalse(tracker.Continues(750, 750));
             tracker.Advance(Seed, 750, 750, null, 0);
             Assert.IsTrue(tracker.Continues(753, 753));
@@ -130,7 +173,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void NoRiseBeginsBesideAParkedDory()
         {
-            var place = Place;
+            var place = Crowded;
             var animal = place.Species;
             var route = new SwimRoute(place, Config);
             var poses = new SwimPose[3];
@@ -156,7 +199,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void ASinglePassComesOutOfTheDeepAndGoesBackIntoIt()
         {
-            var place = UnityEngine.Object.Instantiate(Place);
+            var place = UnityEngine.Object.Instantiate(Crowded);
             try
             {
                 place.LapShare = 1f / 3;
@@ -183,7 +226,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void AShutMarkIsSwumPastUnderWaterAndNobodyBlinks()
         {
-            var place = Place;
+            var place = Crowded;
             var animal = place.Species;
             bool Shut(int mark) => mark >= 0 && !string.IsNullOrEmpty(place.Marks[mark].StandsWhileFlag);
             var tracker = new SwimTracker(place, Config, _ => 1, Still, _ => -6, Shut);
@@ -239,7 +282,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void ADorySettingOffDuringARollDoesNotCutItShort()
         {
-            var place = Place;
+            var place = Crowded;
             var animal = place.Species;
             foreach (var roll in Rolls(place))
             {
@@ -270,7 +313,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void AFrightenedAnimalSinksOnFromThePictureInView()
         {
-            var place = Place;
+            var place = Crowded;
             int frights = 0, sinks = 0, turn = 0;
             foreach (var roll in Rolls(place))
                 for (double wait = 0; wait < 1.5; wait += .3)
@@ -315,7 +358,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EveryMomentRoundTheStartOfALapHasAnAnswer()
         {
-            var place = Place;
+            var place = Crowded;
             var route = new SwimRoute(place, Config);
             var poses = new SwimPose[3];
             foreach (var group in place.Groups)
@@ -334,7 +377,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TenThousandFramesMakeNoGarbage()
         {
-            var tracker = Tracker(Place, Still);
+            var tracker = Tracker(Crowded, Still);
             var boats = new[] { Dory(new SwimPoint(245, -66), new SwimPoint(0, 1)) };
             void Run(double from)
             {

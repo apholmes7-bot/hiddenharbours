@@ -2,6 +2,7 @@ using System.IO;
 using HiddenHarbours.Core;
 using HiddenHarbours.Environment;
 using HiddenHarbours.Player;
+using HiddenHarbours.Tests.Support;
 using HiddenHarbours.Vehicles;
 using SwimPose = HiddenHarbours.Environment.SwimPose;
 using NUnit.Framework;
@@ -60,7 +61,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         Clock _clock;
         Camera _camera;
-        SeaMammalHost _host;
+        SeaMammalHost _host, _live;
         GameConfig _config;
         const string Region = "region.st_peters";
         readonly WildlifeSighting[] _rows = new WildlifeSighting[6];
@@ -71,8 +72,12 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Reset();
             var hosts = Resources.FindObjectsOfTypeAll<SeaMammalHost>();
             Assert.AreEqual(1, hosts.Length);
-            _host = hosts[0];
-            Assert.IsNotNull(_host);
+            _live = hosts[0];
+            Assert.IsNotNull(_live);
+            Assert.AreEqual(3, _live.Capacity, "the game brings one group");
+            // These tests need animals in view at set times, so two groups come on every lap.
+            _live.enabled = false;
+            _host = CrowdedSwim.Host(CrowdedSwim.Place);
             _camera = new GameObject("Swimmer test view").AddComponent<Camera>();
             _camera.orthographic = true;
             _camera.orthographicSize = 150;
@@ -91,7 +96,12 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Reset();
             SharedWaveField.Clear(this);
             DisplacedSea.Clear(this);
-            if (_host != null) _host.Refresh(null);
+            if (_host != null)
+            {
+                _host.Refresh(null);
+                Object.DestroyImmediate(_host.gameObject);
+            }
+            if (_live != null) _live.enabled = true;
             if (_camera != null) Object.DestroyImmediate(_camera.gameObject);
             Object.DestroyImmediate(_config);
         }
@@ -221,7 +231,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             const float reach = 3 + 1.6f / 2;
             const double frame = 1d / 60;
-            var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var place = CrowdedSwim.Place;
             var route = new SwimRoute(place, _config);
             var poses = new SwimPose[place.Species.Slots.Length];
             GameServices.TidalTerrain = new FlatBed();
@@ -304,7 +314,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var bed = new FlatBed { Bed = tide - depth };
             GameServices.Environment = sea;
             GameServices.TidalTerrain = bed;
-            var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var place = CrowdedSwim.Place;
             // The same animals, worked out beside the host. Only where they are drawn is under test.
             var track = new SwimTracker(place, _config, _ => tide, _ => 0, _ => bed.Bed, _ => false);
             SpriteRenderer[] under = Pictures("under"), back = Pictures("back");
@@ -392,7 +402,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Publish(.5f, 1);
             DisplacedSea.Clear(this);
             Assert.IsFalse(DisplacedSea.IsActive, "no sea is drawn in this fixture");
-            var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var place = CrowdedSwim.Place;
             var poses = new SwimPose[3];
             new SwimRoute(place, _config).Sample(12345, place.Groups[0], 750, 750, 0, _ => 0, _ => 0, poses);
             Assert.Positive(Read());

@@ -17,7 +17,7 @@ MonoBehaviour:
   RouteId: lane.past_the_island
   Seconds: 145.43
   Start: 216.5
-  LapShare: 1
+  LapShare: 0.33333334
   Reach: 56
   Shut: -1
   Open: -0.1
@@ -337,7 +337,6 @@ MonoBehaviour:
   - -4
   Groups:
   - {Id: group.past_the_island.a, Phase: 0, Side: 1}
-  - {Id: group.past_the_island.b, Phase: 0.5, Side: -1}
   KeepOff:
   - {Centre: {X: 192, Y: -63}, Half: {X: 14, Y: 27}, Margin: 0}
   - {Centre: {X: 304.5, Y: -40}, Half: {X: 36.5, Y: 0.5}, Margin: 6}
