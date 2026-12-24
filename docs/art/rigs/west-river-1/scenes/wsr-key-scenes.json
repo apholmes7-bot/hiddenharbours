@@ -1,0 +1,4875 @@
+{
+ "schema": "hidden-harbours/wsr-key-scene-plan@1",
+ "about": "The West River's key scenes and every row in them. Every row is unplaced: it says what stands where and how big it is; placing it in the scene is a later step. Heights are read off the height picture; a row on the water has none, for the tide gives it.",
+ "legend": {
+  "art": "new: drawn in west-river-1/pieces.cjs. reuse: the kit named draws it",
+  "dir": "the kits' facing: 0 N, then counterclockwise (2 W, 4 S, 6 E)",
+  "size": "metres [width, depth, height]",
+  "sortY": "the line it is sorted by"
+ },
+ "scenes": [
+  {
+   "id": "keyscene.wsr_bridge",
+   "name": "the road bridge",
+   "box": [
+    -238,
+    -188,
+    -102,
+    -22
+   ],
+   "signature": "Route 91 over the river: the first sight of it, and the place to fish the moving tide",
+   "clock": "18:40",
+   "tide": "a falling tide",
+   "rows": [
+    {
+     "id": "bridge.wsr_route_91",
+     "kind": "structure",
+     "piece": "bridge",
+     "kit": "west-river-1/pieces.cjs bridge",
+     "at": [
+      -213,
+      -31
+     ],
+     "standsOn": "deck",
+     "z": 6,
+     "ground": 5.89,
+     "dir": 4,
+     "size": [
+      9.4,
+      61,
+      6
+     ],
+     "sortY": -30,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "sign.wsr_clearance",
+     "kind": "sign",
+     "piece": "clearance_board",
+     "kit": "west-river-1/pieces.cjs clearance_board",
+     "at": [
+      -200.4,
+      -76.6
+     ],
+     "standsOn": "ground",
+     "z": -3.1,
+     "ground": -3.1,
+     "dir": 4,
+     "size": [
+      0.84,
+      0.34,
+      9.7
+     ],
+     "sortY": -76.6,
+     "art": "new",
+     "placed": 0,
+     "note": "metres of air under the span, read off at the water"
+    },
+    {
+     "id": "lamp.wsr_span_n",
+     "kind": "lamp",
+     "piece": "span_light_red",
+     "kit": "west-river-1/pieces.cjs span_light_red",
+     "at": [
+      -207.9,
+      -46
+     ],
+     "standsOn": "deck",
+     "z": 4.9,
+     "ground": -0.42,
+     "dir": 4,
+     "size": [
+      0.47,
+      null,
+      0.86
+     ],
+     "sortY": -47.5,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "lamp.wsr_span_s",
+     "kind": "lamp",
+     "piece": "span_light_red",
+     "kit": "west-river-1/pieces.cjs span_light_red",
+     "at": [
+      -207.9,
+      -80
+     ],
+     "standsOn": "deck",
+     "z": 4.9,
+     "ground": -0.98,
+     "dir": 4,
+     "size": [
+      0.47,
+      null,
+      0.86
+     ],
+     "sortY": -81.5,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "lamp.wsr_span_mid",
+     "kind": "lamp",
+     "piece": "span_light_green",
+     "kit": "west-river-1/pieces.cjs span_light_green",
+     "at": [
+      -208.2,
+      -63
+     ],
+     "standsOn": "deck",
+     "z": 4.9,
+     "ground": -3.4,
+     "dir": 4,
+     "size": [
+      0.47,
+      null,
+      0.86
+     ],
+     "sortY": -63.1,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_angler_a",
+     "kind": "person",
+     "piece": "q_dan_rod",
+     "kit": "character/rig13 (q_dan_rod)",
+     "at": [
+      -209.3,
+      -58.6
+     ],
+     "standsOn": "deck",
+     "z": 6.16,
+     "ground": -3.4,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.86
+     ],
+     "sortY": -58.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_angler_b",
+     "kind": "person",
+     "piece": "q_sam_rod",
+     "kit": "character/rig13 (q_sam_rod)",
+     "at": [
+      -216.8,
+      -68
+     ],
+     "standsOn": "deck",
+     "z": 6.16,
+     "ground": -3.25,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.31
+     ],
+     "sortY": -68,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_bridge_walker",
+     "kind": "person",
+     "piece": "q_by_pair_a",
+     "kit": "character/rig13 (q_by_pair_a)",
+     "at": [
+      -209.4,
+      -84
+     ],
+     "standsOn": "deck",
+     "z": 6.16,
+     "ground": 0.66,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.86
+     ],
+     "sortY": -84,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_bait_pail",
+     "kind": "prop",
+     "piece": "c_baskets",
+     "kit": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (c_baskets)",
+     "at": [
+      -209.2,
+      -60
+     ],
+     "standsOn": "deck",
+     "z": 6.16,
+     "ground": -3.4,
+     "dir": 4,
+     "size": [
+      1.15,
+      0.8,
+      0.67
+     ],
+     "sortY": -60,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_bridge_pickup",
+     "kind": "vehicle",
+     "piece": "v_pickup_work_s",
+     "kit": "road-fleet-kit-2/pickup (v_pickup_work_s)",
+     "at": [
+      -214.5,
+      -44
+     ],
+     "standsOn": "deck",
+     "z": 6,
+     "ground": -0.56,
+     "dir": 4,
+     "size": [
+      2.67,
+      5.43,
+      2
+     ],
+     "sortY": -44,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_bridge_sedan",
+     "kind": "vehicle",
+     "piece": "v_sedan_silver_n",
+     "kit": "sedan-kit/sedanIsoRig.js (v_sedan_silver_n)",
+     "at": [
+      -211.5,
+      -77
+     ],
+     "standsOn": "deck",
+     "z": 6,
+     "ground": -1.72,
+     "dir": 0,
+     "size": [
+      1.96,
+      4.56,
+      1.4
+     ],
+     "sortY": -77,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_bridge_skiff",
+     "kind": "boat",
+     "piece": "oysterskiff_w",
+     "kit": "oysterSkiffIsoRig.js (oysterskiff_w)",
+     "at": [
+      -222.5,
+      -58.4
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.36,
+     "dir": 2,
+     "size": [
+      5.5,
+      2,
+      1.4
+     ],
+     "sortY": -60,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_bridge_dory",
+     "kind": "boat",
+     "piece": "dory_n",
+     "kit": "doryIsoRig.js (dory_n)",
+     "at": [
+      -198,
+      -56.5
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.72,
+     "dir": 0,
+     "size": [
+      1.5,
+      1.5,
+      1.03
+     ],
+     "sortY": -56.5,
+     "art": "reuse",
+     "placed": 0,
+     "when": "high water"
+    },
+    {
+     "id": "boat.wsr_bridge_dory_low",
+     "kind": "boat",
+     "piece": "lean_dory_nw",
+     "kit": "doryIsoRig.js (lean_dory_nw)",
+     "at": [
+      -198.6,
+      -52.4
+     ],
+     "standsOn": "ground",
+     "z": -0.76,
+     "ground": -0.76,
+     "dir": 1,
+     "size": null,
+     "sortY": -52.4,
+     "art": "reuse",
+     "placed": 0,
+     "when": "low water",
+     "note": "the same dory, left by the tide"
+    },
+    {
+     "id": "prop.wsr_pull_off_table",
+     "kind": "prop",
+     "piece": "s_picnic_table",
+     "kit": "nmc-set-pieces-kit (s_picnic_table)",
+     "at": [
+      -224.6,
+      -106.4
+     ],
+     "standsOn": "ground",
+     "z": 6,
+     "ground": 6,
+     "dir": 4,
+     "size": [
+      1.8,
+      1.5,
+      0.77
+     ],
+     "sortY": -106.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_pull_off_bikes",
+     "kind": "prop",
+     "piece": "s_bikes",
+     "kit": "plaza-stores/nmcStores.js (s_bikes)",
+     "at": [
+      -219.6,
+      -103.4
+     ],
+     "standsOn": "ground",
+     "z": 6,
+     "ground": 6,
+     "dir": 4,
+     "size": [
+      1.8,
+      2,
+      1.04
+     ],
+     "sortY": -103.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_cyclist",
+     "kind": "person",
+     "piece": "q_by_hoodie",
+     "kit": "character/rig13 (q_by_hoodie)",
+     "at": [
+      -222,
+      -103.6
+     ],
+     "standsOn": "ground",
+     "z": 6,
+     "ground": 6,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.75
+     ],
+     "sortY": -103.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_pull_off_car",
+     "kind": "vehicle",
+     "piece": "v_suv_green_w",
+     "kit": "suv-kit/suvIsoRig.js (v_suv_green_w)",
+     "at": [
+      -222.4,
+      -117
+     ],
+     "standsOn": "ground",
+     "z": 6,
+     "ground": 6,
+     "dir": 2,
+     "size": [
+      2.08,
+      4.61,
+      1.75
+     ],
+     "sortY": -117,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "rock.wsr_abutment_c",
+     "kind": "rock",
+     "piece": "r_cobbles_dry_a",
+     "kit": "coast-11/rocks11.js (r_cobbles_dry_a)",
+     "at": [
+      -204.6,
+      -85.8
+     ],
+     "standsOn": "ground",
+     "z": 0.42,
+     "ground": 0.42,
+     "dir": 4,
+     "size": [
+      0.84,
+      0.45,
+      0.19
+     ],
+     "sortY": -85.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "rock.wsr_abutment_d",
+     "kind": "rock",
+     "piece": "r_erratic_dry_a",
+     "kit": "coast-11/rocks11.js (r_erratic_dry_a)",
+     "at": [
+      -221.2,
+      -84.6
+     ],
+     "standsOn": "ground",
+     "z": 3.09,
+     "ground": 3.09,
+     "dir": 4,
+     "size": [
+      0.94,
+      0.59,
+      0.32
+     ],
+     "sortY": -84.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "rock.wsr_abutment_f",
+     "kind": "rock",
+     "piece": "r_cobbles_dry_b",
+     "kit": "coast-11/rocks11.js (r_cobbles_dry_b)",
+     "at": [
+      -220,
+      -37
+     ],
+     "standsOn": "ground",
+     "z": 0.87,
+     "ground": 0.87,
+     "dir": 4,
+     "size": [
+      0.78,
+      0.55,
+      0.15
+     ],
+     "sortY": -37,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_bridge_alder_a",
+     "kind": "plant",
+     "piece": "l_alder_a",
+     "kit": "plants-land-6/landPlantRig6.js (l_alder_a)",
+     "at": [
+      -201.4,
+      -93.6
+     ],
+     "standsOn": "ground",
+     "z": 2.5,
+     "ground": 2.5,
+     "dir": 4,
+     "size": [
+      4.19,
+      4.19,
+      4.09
+     ],
+     "sortY": -93.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_bridge_alder_b",
+     "kind": "plant",
+     "piece": "l_alder_b",
+     "kit": "plants-land-6/landPlantRig6.js (l_alder_b)",
+     "at": [
+      -203.2,
+      -98.6
+     ],
+     "standsOn": "ground",
+     "z": 3.4,
+     "ground": 3.4,
+     "dir": 4,
+     "size": [
+      5.47,
+      5.47,
+      3.85
+     ],
+     "sortY": -98.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_bridge_rose_a",
+     "kind": "plant",
+     "piece": "l_rose_a",
+     "kit": "plants-land-6/landPlantRig6.js (l_rose_a)",
+     "at": [
+      -201,
+      -30.6
+     ],
+     "standsOn": "ground",
+     "z": 3.23,
+     "ground": 3.23,
+     "dir": 4,
+     "size": [
+      3.25,
+      3.25,
+      1.27
+     ],
+     "sortY": -30.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_bridge_rose_b",
+     "kind": "plant",
+     "piece": "l_rose_c",
+     "kit": "plants-land-6/landPlantRig6.js (l_rose_c)",
+     "at": [
+      -224,
+      -30.8
+     ],
+     "standsOn": "ground",
+     "z": 2.63,
+     "ground": 2.63,
+     "dir": 4,
+     "size": [
+      3.69,
+      3.69,
+      1.26
+     ],
+     "sortY": -30.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tree.wsr_bridge_birch",
+     "kind": "plant",
+     "piece": "t_birch_a",
+     "kit": "treeIsoRig6.js (t_birch_a)",
+     "at": [
+      -231.4,
+      -101
+     ],
+     "standsOn": "ground",
+     "z": 4.65,
+     "ground": 4.65,
+     "dir": 4,
+     "size": [
+      4.7,
+      4.7,
+      7.1
+     ],
+     "sortY": -101,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tree.wsr_bridge_maple",
+     "kind": "plant",
+     "piece": "t_maple_a",
+     "kit": "treeIsoRig6.js (t_maple_a)",
+     "at": [
+      -198.6,
+      -100.6
+     ],
+     "standsOn": "ground",
+     "z": 3.14,
+     "ground": 3.14,
+     "dir": 4,
+     "size": [
+      5.3,
+      5.3,
+      8.4
+     ],
+     "sortY": -100.6,
+     "art": "reuse",
+     "placed": 0
+    }
+   ]
+  },
+  {
+   "id": "keyscene.wsr_landing",
+   "name": "the landing",
+   "box": [
+    95,
+    145,
+    -72,
+    -37
+   ],
+   "signature": "the pier, the float, the shed and the yard: the river's work comes ashore here",
+   "clock": "07:30",
+   "tide": "high",
+   "rows": [
+    {
+     "id": "structure.wsr_grading_shed",
+     "kind": "building",
+     "piece": "grading_shed",
+     "kit": "west-river-1/pieces.cjs grading_shed",
+     "at": [
+      104.5,
+      -34
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      10,
+      7,
+      5.1
+     ],
+     "sortY": -34,
+     "art": "new",
+     "placed": 0,
+     "door": "the sliding door, 1.9 m clear"
+    },
+    {
+     "id": "pier.wsr_landing",
+     "kind": "structure",
+     "piece": "pier",
+     "kit": "west-river-1/pieces.cjs pier",
+     "at": [
+      120,
+      -44
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      7.2,
+      18,
+      3.2
+     ],
+     "sortY": -43,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "float.wsr_landing",
+     "kind": "structure",
+     "piece": "landing_float",
+     "kit": "west-river-1/pieces.cjs landing_float",
+     "at": [
+      120,
+      -44
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      9,
+      3,
+      0.5
+     ],
+     "sortY": -57,
+     "art": "new",
+     "placed": 0,
+     "note": "rides the tide; the gangway steepens"
+    },
+    {
+     "id": "slip.wsr_landing",
+     "kind": "structure",
+     "piece": "landing_slip",
+     "kit": "west-river-1/pieces.cjs landing_slip",
+     "at": [
+      139,
+      -43
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": 3.17,
+     "dir": 4,
+     "size": [
+      5.2,
+      23,
+      0
+     ],
+     "sortY": -42.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_hand_crane",
+     "kind": "prop",
+     "piece": "hand_crane",
+     "kit": "west-river-1/pieces.cjs hand_crane",
+     "at": [
+      118.6,
+      -57.4
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": -1.68,
+     "dir": 4,
+     "size": [
+      0.8,
+      0.8,
+      3.6
+     ],
+     "sortY": -58,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_pier_totes",
+     "kind": "prop",
+     "piece": "c_totes_loose",
+     "kit": "fleet-cargo-kit/fleetCargoIsoRig.js (c_totes_loose)",
+     "at": [
+      121.9,
+      -59.2
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": -2.97,
+     "dir": 4,
+     "size": [
+      1.9,
+      1.02,
+      0.62
+     ],
+     "sortY": -60,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_pier_ropes",
+     "kind": "prop",
+     "piece": "c_rope_coil",
+     "kit": "iso-rig-pack/wharf-decor-iso (c_rope_coil)",
+     "at": [
+      118.7,
+      -51.6
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": 0.94,
+     "dir": 4,
+     "size": [
+      0.7,
+      0.7,
+      0.21
+     ],
+     "sortY": -52,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_steel_table",
+     "kind": "prop",
+     "piece": "steel_table",
+     "kit": "west-river-1/pieces.cjs steel_table",
+     "at": [
+      111.6,
+      -40.2
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      2.78,
+      null,
+      2.16
+     ],
+     "sortY": -40.2,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_totes_mussels",
+     "kind": "prop",
+     "piece": "totes_mussels",
+     "kit": "west-river-1/pieces.cjs totes_mussels",
+     "at": [
+      115.2,
+      -39.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      2.47,
+      null,
+      3.14
+     ],
+     "sortY": -39.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_totes_oysters",
+     "kind": "prop",
+     "piece": "totes_oysters",
+     "kit": "west-river-1/pieces.cjs totes_oysters",
+     "at": [
+      128.4,
+      -40.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      2.34,
+      null,
+      3.06
+     ],
+     "sortY": -40.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_float_pile",
+     "kind": "prop",
+     "piece": "float_pile",
+     "kit": "west-river-1/pieces.cjs float_pile",
+     "at": [
+      131.4,
+      -30.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      2.66,
+      null,
+      2.41
+     ],
+     "sortY": -30.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_float_string",
+     "kind": "prop",
+     "piece": "float_string",
+     "kit": "west-river-1/pieces.cjs float_string",
+     "at": [
+      131.8,
+      -36.2
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      4.97,
+      null,
+      0.94
+     ],
+     "sortY": -36.2,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_oyster_cages",
+     "kind": "prop",
+     "piece": "oyster_cages",
+     "kit": "west-river-1/pieces.cjs oyster_cages",
+     "at": [
+      143.6,
+      -31
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      3.03,
+      null,
+      2.16
+     ],
+     "sortY": -31,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_oyster_cages_b",
+     "kind": "prop",
+     "piece": "oyster_cages",
+     "kit": "west-river-1/pieces.cjs oyster_cages",
+     "at": [
+      143.8,
+      -35.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      3.03,
+      null,
+      2.16
+     ],
+     "sortY": -35.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_sock_rack",
+     "kind": "prop",
+     "piece": "sock_rack",
+     "kit": "west-river-1/pieces.cjs sock_rack",
+     "at": [
+      97.4,
+      -40.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      3.59,
+      null,
+      2.29
+     ],
+     "sortY": -40.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_yard_ropes",
+     "kind": "prop",
+     "piece": "c_rope_coils",
+     "kit": "iso-rig-pack/wharf-decor-iso (c_rope_coils)",
+     "at": [
+      134.6,
+      -40
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      1.46,
+      1.26,
+      0.28
+     ],
+     "sortY": -40,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_yard_pallets",
+     "kind": "prop",
+     "piece": "c_pallets_empty",
+     "kit": "fleet-cargo-kit/fleetCargoIsoRig.js (c_pallets_empty)",
+     "at": [
+      97.8,
+      -31.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      1.02,
+      1.22,
+      0.7
+     ],
+     "sortY": -31.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_yard_traps",
+     "kind": "prop",
+     "piece": "c_barrels",
+     "kit": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (c_barrels)",
+     "at": [
+      100.6,
+      -40.2
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      1.26,
+      0.76,
+      0.86
+     ],
+     "sortY": -40.2,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "sign.wsr_west_river",
+     "kind": "sign",
+     "piece": "board_west_river",
+     "kit": "west-river-1/pieces.cjs board_west_river",
+     "at": [
+      110.9,
+      -36.2
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      3.16,
+      null,
+      1.02
+     ],
+     "sortY": -36.2,
+     "art": "new",
+     "placed": 0,
+     "note": "loose, leaning at the shed's corner"
+    },
+    {
+     "id": "sign.wsr_landing",
+     "kind": "sign",
+     "piece": "sign_landing",
+     "kit": "west-river-1/pieces.cjs sign_landing",
+     "at": [
+      115,
+      -24.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      3.59,
+      null,
+      2.16
+     ],
+     "sortY": -24.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "sign.wsr_no_wake",
+     "kind": "sign",
+     "piece": "sign_no_wake",
+     "kit": "west-river-1/pieces.cjs sign_no_wake",
+     "at": [
+      108.8,
+      -62.6
+     ],
+     "standsOn": "ground",
+     "z": -3.49,
+     "ground": -3.49,
+     "dir": 4,
+     "size": [
+      1.59,
+      null,
+      10.08
+     ],
+     "sortY": -62.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_cold_truck",
+     "kind": "vehicle",
+     "piece": "v_fish_reefer_w",
+     "kit": "road-fleet-kit-2/fish (v_fish_reefer_w)",
+     "at": [
+      121.4,
+      -30.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 2,
+     "size": [
+      2.68,
+      8.45,
+      3.72
+     ],
+     "sortY": -30.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_landing_pickup",
+     "kind": "vehicle",
+     "piece": "v_pickup_work_s",
+     "kit": "road-fleet-kit-2/pickup (v_pickup_work_s)",
+     "at": [
+      139.4,
+      -26.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      2.67,
+      5.43,
+      2
+     ],
+     "sortY": -26.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_grader_a",
+     "kind": "person",
+     "piece": "q_marie_mop",
+     "kit": "character/rig13 (q_marie_mop)",
+     "at": [
+      113.4,
+      -42.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.8
+     ],
+     "sortY": -42.4,
+     "art": "reuse",
+     "placed": 0,
+     "note": "hosing down by the table"
+    },
+    {
+     "id": "person.wsr_grader_b",
+     "kind": "person",
+     "piece": "q_alban_fish",
+     "kit": "character/rig13 (q_alban_fish)",
+     "at": [
+      111,
+      -41.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.88
+     ],
+     "sortY": -41.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_landing_hand",
+     "kind": "person",
+     "piece": "q_dougie_tote",
+     "kit": "character/rig13 (q_dougie_tote)",
+     "at": [
+      119.6,
+      -47.6
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": 2.82,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.77
+     ],
+     "sortY": -48,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_landing_tally",
+     "kind": "person",
+     "piece": "q_wendell_tally",
+     "kit": "character/rig13 (q_wendell_tally)",
+     "at": [
+      121.6,
+      -55
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": 0.14,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.96
+     ],
+     "sortY": -55.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_landing_crane",
+     "kind": "person",
+     "piece": "q_rene_haul",
+     "kit": "character/rig13 (q_rene_haul)",
+     "at": [
+      120,
+      -58.6
+     ],
+     "standsOn": "deck",
+     "z": 3.2,
+     "ground": -2.59,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.96
+     ],
+     "sortY": -59,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_mussel_boat",
+     "kind": "boat",
+     "piece": "musselboat_e",
+     "kit": "musselBoatIsoRig.js (musselboat_e)",
+     "at": [
+      120.4,
+      -65.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.9,
+     "dir": 6,
+     "size": [
+      10.5,
+      4.5,
+      4.1
+     ],
+     "sortY": -65.6,
+     "art": "reuse",
+     "placed": 0,
+     "note": "at the berth: afloat at every tide"
+    },
+    {
+     "id": "boat.wsr_landing_skiff",
+     "kind": "boat",
+     "piece": "oysterskiff_e",
+     "kit": "oysterSkiffIsoRig.js (oysterskiff_e)",
+     "at": [
+      130.4,
+      -64
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.1,
+     "dir": 6,
+     "size": [
+      2,
+      2,
+      1.67
+     ],
+     "sortY": -64,
+     "art": "reuse",
+     "placed": 0,
+     "when": "high water"
+    },
+    {
+     "id": "boat.wsr_landing_skiff_low",
+     "kind": "boat",
+     "piece": "lean_oysterskiff_e",
+     "kit": "oysterSkiffIsoRig.js (lean_oysterskiff_e)",
+     "at": [
+      108.4,
+      -57.4
+     ],
+     "standsOn": "ground",
+     "z": -2.26,
+     "ground": -2.26,
+     "dir": 6,
+     "size": null,
+     "sortY": -57.4,
+     "art": "reuse",
+     "placed": 0,
+     "when": "low water"
+    },
+    {
+     "id": "boat.wsr_landing_scow",
+     "kind": "boat",
+     "piece": "leasescow_w",
+     "kit": "leaseScowIsoRig.js (leasescow_w)",
+     "at": [
+      104.4,
+      -68.8
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.87,
+     "dir": 2,
+     "size": [
+      8,
+      3,
+      2.3
+     ],
+     "sortY": -68.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_landing_dory",
+     "kind": "boat",
+     "piece": "dory_w",
+     "kit": "doryIsoRig.js (dory_w)",
+     "at": [
+      101.4,
+      -56
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.38,
+     "dir": 2,
+     "size": [
+      1.5,
+      1.5,
+      1.03
+     ],
+     "sortY": -56,
+     "art": "reuse",
+     "placed": 0,
+     "when": "high water"
+    },
+    {
+     "id": "boat.wsr_landing_dory_low",
+     "kind": "boat",
+     "piece": "lean_dory_sw",
+     "kit": "doryIsoRig.js (lean_dory_sw)",
+     "at": [
+      101.4,
+      -56
+     ],
+     "standsOn": "ground",
+     "z": -1.38,
+     "ground": -1.38,
+     "dir": 3,
+     "size": null,
+     "sortY": -56,
+     "art": "reuse",
+     "placed": 0,
+     "when": "low water"
+    },
+    {
+     "id": "boat.wsr_slip_dory",
+     "kind": "boat",
+     "piece": "haul_dory",
+     "kit": "nmc-street-and-shore-pieces-kit/boats.js (haul_dory)",
+     "at": [
+      143.6,
+      -47.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      1.54,
+      1.54,
+      1.02
+     ],
+     "sortY": -47.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "mooring.wsr_landing_a",
+     "kind": "prop",
+     "piece": "pile_mooring",
+     "kit": "west-river-1/pieces.cjs pile_mooring",
+     "at": [
+      97.6,
+      -61.4
+     ],
+     "standsOn": "ground",
+     "z": -2.04,
+     "ground": -2.04,
+     "dir": 4,
+     "size": [
+      0.59,
+      null,
+      10.04
+     ],
+     "sortY": -61.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_landing_rose",
+     "kind": "plant",
+     "piece": "l_rose_a",
+     "kit": "plants-land-6/landPlantRig6.js (l_rose_a)",
+     "at": [
+      96.6,
+      -44.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      3.25,
+      3.25,
+      1.27
+     ],
+     "sortY": -44.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_landing_grass",
+     "kind": "plant",
+     "piece": "l_grass_a",
+     "kit": "plants-land-6/landPlantRig6.js (l_grass_a)",
+     "at": [
+      134.6,
+      -45.4
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      2.34,
+      2.34,
+      0.44
+     ],
+     "sortY": -45.4,
+     "art": "reuse",
+     "placed": 0
+    }
+   ]
+  },
+  {
+   "id": "keyscene.wsr_leases",
+   "name": "the leases",
+   "box": [
+    84,
+    332,
+    -200,
+    -96
+   ],
+   "signature": "five mussel lines in the Broad and the oyster rows on the south shelf",
+   "clock": "10:00",
+   "tide": "low",
+   "rows": [
+    {
+     "id": "gear.wsr_mussel_line_1_1",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      262,
+      -149
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -149,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_1_2",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      271.67,
+      -152.67
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -152.67,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_1_3",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      281.33,
+      -156.33
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -156.33,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_1_4",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      291,
+      -160
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -160,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_1_5",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      300.67,
+      -163.67
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -163.67,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_1_6",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      310.33,
+      -167.33
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -167.33,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_2_1",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      262,
+      -153.2
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -153.2,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_2_2",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      271.67,
+      -156.87
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -156.87,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_2_3",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      281.33,
+      -160.53
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -160.53,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_2_4",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      291,
+      -164.2
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -164.2,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_2_5",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      300.67,
+      -167.87
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -167.87,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_2_6",
+     "kind": "gear",
+     "piece": "mussel_line_high",
+     "kit": "west-river-1/pieces.cjs mussel_line_high",
+     "at": [
+      310.33,
+      -171.53
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -171.53,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_3_1",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      262,
+      -157.4
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -157.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_3_2",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      271.67,
+      -161.07
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -161.07,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_3_3",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      281.33,
+      -164.73
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -164.73,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_3_4",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      291,
+      -168.4
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -168.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_3_5",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      300.67,
+      -172.07
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -172.07,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_3_6",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      310.33,
+      -175.73
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -175.73,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_4_1",
+     "kind": "gear",
+     "piece": "mussel_line_dip",
+     "kit": "west-river-1/pieces.cjs mussel_line_dip",
+     "at": [
+      262,
+      -161.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -161.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_4_2",
+     "kind": "gear",
+     "piece": "mussel_line_dip",
+     "kit": "west-river-1/pieces.cjs mussel_line_dip",
+     "at": [
+      271.67,
+      -165.27
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -165.27,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_4_3",
+     "kind": "gear",
+     "piece": "mussel_line_dip",
+     "kit": "west-river-1/pieces.cjs mussel_line_dip",
+     "at": [
+      281.33,
+      -168.93
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -168.93,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_4_4",
+     "kind": "gear",
+     "piece": "mussel_line_dip",
+     "kit": "west-river-1/pieces.cjs mussel_line_dip",
+     "at": [
+      291,
+      -172.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -172.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_4_5",
+     "kind": "gear",
+     "piece": "mussel_line_dip",
+     "kit": "west-river-1/pieces.cjs mussel_line_dip",
+     "at": [
+      300.67,
+      -176.27
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -176.27,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_4_6",
+     "kind": "gear",
+     "piece": "mussel_line_dip",
+     "kit": "west-river-1/pieces.cjs mussel_line_dip",
+     "at": [
+      310.33,
+      -179.93
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -179.93,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_5_1",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      262,
+      -165.8
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -165.8,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_5_2",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      271.67,
+      -169.47
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -169.47,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_5_3",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      281.33,
+      -173.13
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -173.13,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_5_4",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      291,
+      -176.8
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -176.8,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_5_5",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      300.67,
+      -180.47
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -180.47,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_mussel_line_5_6",
+     "kind": "gear",
+     "piece": "mussel_line_low",
+     "kit": "west-river-1/pieces.cjs mussel_line_low",
+     "at": [
+      310.33,
+      -184.13
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      9.7,
+      3.7,
+      0.3
+     ],
+     "sortY": -184.13,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_lease_buoy_a",
+     "kind": "gear",
+     "piece": "lease_spar",
+     "kit": "pot-float-kit/potFloatRig.js (lease_spar)",
+     "at": [
+      262,
+      -146
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 4,
+     "size": [
+      0.21,
+      0.21,
+      1.6
+     ],
+     "sortY": -146,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_lease_buoy_b",
+     "kind": "gear",
+     "piece": "lease_spar",
+     "kit": "pot-float-kit/potFloatRig.js (lease_spar)",
+     "at": [
+      320,
+      -168
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 4,
+     "size": [
+      0.21,
+      0.21,
+      1.6
+     ],
+     "sortY": -168,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "lamp.wsr_lease_sw",
+     "kind": "lamp",
+     "piece": "lease_light",
+     "kit": "west-river-1/pieces.cjs lease_light",
+     "at": [
+      262,
+      -168
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 4,
+     "size": [
+      0.97,
+      null,
+      2.45
+     ],
+     "sortY": -168,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "lamp.wsr_lease_se",
+     "kind": "lamp",
+     "piece": "lease_light",
+     "kit": "west-river-1/pieces.cjs lease_light",
+     "at": [
+      320,
+      -190
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 4,
+     "size": [
+      0.97,
+      null,
+      2.45
+     ],
+     "sortY": -190,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_1_1",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      100,
+      -108.2
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.04,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -108.2,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_1_2",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      110,
+      -110.1
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.93,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -110.1,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_1_3",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      120,
+      -112
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.53,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -112,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_1_4",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      130,
+      -113.9
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.37,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -113.9,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_1_5",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      140,
+      -115.8
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.56,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -115.8,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_2_1",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      100.4,
+      -111.8
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.92,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -111.8,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_2_2",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      110.4,
+      -113.7
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.89,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -113.7,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_2_3",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      120.4,
+      -115.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -115.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_2_4",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      130.4,
+      -117.5
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.93,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -117.5,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_2_5",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      140.4,
+      -119.4
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.58,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -119.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_3_1",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      100.8,
+      -115.4
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.9,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -115.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_3_2",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      110.8,
+      -117.3
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.88,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -117.3,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_3_3",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      120.8,
+      -119.2
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.87,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -119.2,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_3_4",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      130.8,
+      -121.1
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.87,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -121.1,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_3_5",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      140.8,
+      -123
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.54,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -123,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_4_1",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      101.2,
+      -119
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.93,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -119,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_4_2",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      111.2,
+      -120.9
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.87,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -120.9,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_4_3",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      121.2,
+      -122.8
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.94,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -122.8,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_4_4",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      131.2,
+      -124.7
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.9,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -124.7,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_row_4_5",
+     "kind": "gear",
+     "piece": "oyster_row",
+     "kit": "west-river-1/pieces.cjs oyster_row",
+     "at": [
+      141.2,
+      -126.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -1.22,
+     "dir": 6,
+     "size": [
+      8,
+      0.8,
+      0.3
+     ],
+     "sortY": -126.6,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_pole_a",
+     "kind": "gear",
+     "piece": "lease_pole",
+     "kit": "west-river-1/pieces.cjs lease_pole",
+     "at": [
+      95,
+      -104
+     ],
+     "standsOn": "ground",
+     "z": -1.04,
+     "ground": -1.04,
+     "dir": 4,
+     "size": [
+      0.41,
+      null,
+      10.08
+     ],
+     "sortY": -104,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_pole_b",
+     "kind": "gear",
+     "piece": "lease_pole",
+     "kit": "west-river-1/pieces.cjs lease_pole",
+     "at": [
+      150,
+      -114
+     ],
+     "standsOn": "ground",
+     "z": -1.49,
+     "ground": -1.49,
+     "dir": 4,
+     "size": [
+      0.41,
+      null,
+      10.08
+     ],
+     "sortY": -114,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_pole_c",
+     "kind": "gear",
+     "piece": "lease_pole",
+     "kit": "west-river-1/pieces.cjs lease_pole",
+     "at": [
+      150,
+      -134
+     ],
+     "standsOn": "ground",
+     "z": -0.9,
+     "ground": -0.9,
+     "dir": 4,
+     "size": [
+      0.41,
+      null,
+      10.08
+     ],
+     "sortY": -134,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "gear.wsr_oyster_pole_d",
+     "kind": "gear",
+     "piece": "lease_pole",
+     "kit": "west-river-1/pieces.cjs lease_pole",
+     "at": [
+      95,
+      -121
+     ],
+     "standsOn": "ground",
+     "z": -0.93,
+     "ground": -0.93,
+     "dir": 4,
+     "size": [
+      0.41,
+      null,
+      10.08
+     ],
+     "sortY": -121,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_lease_scow",
+     "kind": "boat",
+     "piece": "leasescow_e",
+     "kit": "leaseScowIsoRig.js (leasescow_e)",
+     "at": [
+      287,
+      -181.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 6,
+     "size": [
+      8,
+      3,
+      2.3
+     ],
+     "sortY": -181.6,
+     "art": "reuse",
+     "placed": 0,
+     "note": "at work on the outer line"
+    },
+    {
+     "id": "person.wsr_lease_hand_a",
+     "kind": "person",
+     "piece": "q_rene_haul",
+     "kit": "character/rig13 (q_rene_haul)",
+     "at": [
+      285.6,
+      -181.9
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.96
+     ],
+     "sortY": -182.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_lease_hand_b",
+     "kind": "person",
+     "piece": "q_by_deckhand",
+     "kit": "character/rig13 (q_by_deckhand)",
+     "at": [
+      288.4,
+      -181.6
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -3.98,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.75
+     ],
+     "sortY": -182.5,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_tong_skiff",
+     "kind": "boat",
+     "piece": "oysterskiff_red_se",
+     "kit": "oysterSkiffIsoRig.js (oysterskiff_red_se)",
+     "at": [
+      156,
+      -111
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -2.73,
+     "dir": 5,
+     "size": [
+      2,
+      2,
+      1.67
+     ],
+     "sortY": -111,
+     "art": "reuse",
+     "placed": 0,
+     "when": "high water"
+    },
+    {
+     "id": "person.wsr_tonger",
+     "kind": "person",
+     "piece": "q_paul_boathook",
+     "kit": "character/rig13 (q_paul_boathook)",
+     "at": [
+      156,
+      -111.2
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -2.67,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.98
+     ],
+     "sortY": -112,
+     "art": "reuse",
+     "placed": 0,
+     "when": "high water",
+     "note": "one person with long tongs"
+    },
+    {
+     "id": "boat.wsr_tong_skiff_low",
+     "kind": "boat",
+     "piece": "lean_oysterskiff_w",
+     "kit": "oysterSkiffIsoRig.js (lean_oysterskiff_w)",
+     "at": [
+      157.4,
+      -125
+     ],
+     "standsOn": "ground",
+     "z": -1.46,
+     "ground": -1.46,
+     "dir": 2,
+     "size": null,
+     "sortY": -125,
+     "art": "reuse",
+     "placed": 0,
+     "when": "low water"
+    },
+    {
+     "id": "person.wsr_picker_low",
+     "kind": "person",
+     "piece": "q_gisele_look",
+     "kit": "character/rig13 (q_gisele_look)",
+     "at": [
+      128,
+      -119
+     ],
+     "standsOn": "ground",
+     "z": -0.91,
+     "ground": -0.91,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.72
+     ],
+     "sortY": -119,
+     "art": "reuse",
+     "placed": 0,
+     "when": "low water",
+     "note": "walks the rows at low water"
+    }
+   ]
+  },
+  {
+   "id": "keyscene.wsr_mill_brook",
+   "name": "Mill Brook",
+   "box": [
+    14,
+    78,
+    -92,
+    46
+   ],
+   "signature": "the shut mill, its pond and dam, the small covered bridge",
+   "clock": "21:30",
+   "tide": "a night tide in Early Spring",
+   "rows": [
+    {
+     "id": "structure.wsr_mill",
+     "kind": "building",
+     "piece": "mill",
+     "kit": "west-river-1/pieces.cjs mill",
+     "at": [
+      27,
+      -36
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      9,
+      7,
+      8.2
+     ],
+     "sortY": -36,
+     "art": "new",
+     "placed": 0,
+     "door": "the double door, 1.7 m, barred for now"
+    },
+    {
+     "id": "dam.wsr_mill",
+     "kind": "structure",
+     "piece": "mill_dam",
+     "kit": "west-river-1/pieces.cjs mill_dam",
+     "at": [
+      44,
+      -38
+     ],
+     "standsOn": "ground",
+     "z": 3.45,
+     "ground": 3.45,
+     "dir": 4,
+     "size": [
+      18,
+      2.2,
+      3.4
+     ],
+     "sortY": -37,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "bridge.wsr_covered_deck",
+     "kind": "structure",
+     "piece": "covered_bridge_deck",
+     "kit": "west-river-1/pieces.cjs covered_bridge_deck",
+     "at": [
+      40,
+      -62
+     ],
+     "standsOn": "ground",
+     "z": 0.1,
+     "ground": 0.1,
+     "dir": 4,
+     "size": [
+      11.2,
+      4.4,
+      4.7
+     ],
+     "sortY": -59.7,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "bridge.wsr_covered_top",
+     "kind": "structure",
+     "piece": "covered_bridge_top",
+     "kit": "west-river-1/pieces.cjs covered_bridge_top",
+     "at": [
+      40,
+      -62
+     ],
+     "standsOn": "ground",
+     "z": 0.1,
+     "ground": 0.1,
+     "dir": 4,
+     "size": [
+      11.2,
+      4.4,
+      4.7
+     ],
+     "sortY": -64.4,
+     "art": "new",
+     "placed": 0,
+     "note": "lifts away when the player is inside"
+    },
+    {
+     "id": "person.wsr_smelter_a",
+     "kind": "person",
+     "piece": "q_by_peacoat",
+     "kit": "character/rig13 (q_by_peacoat)",
+     "at": [
+      45.6,
+      -54
+     ],
+     "standsOn": "ground",
+     "z": 1.76,
+     "ground": 1.76,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.77
+     ],
+     "sortY": -54,
+     "art": "reuse",
+     "placed": 0,
+     "when": "Early Spring",
+     "note": "Early Spring nights only: a lantern and a dip net at the smelt run"
+    },
+    {
+     "id": "person.wsr_smelter_b",
+     "kind": "person",
+     "piece": "q_bernadette_pail",
+     "kit": "character/rig13 (q_bernadette_pail)",
+     "at": [
+      47.2,
+      -55.4
+     ],
+     "standsOn": "ground",
+     "z": 2.82,
+     "ground": 2.82,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.57
+     ],
+     "sortY": -55.4,
+     "art": "reuse",
+     "placed": 0,
+     "when": "Early Spring"
+    },
+    {
+     "id": "person.wsr_mill_walker",
+     "kind": "person",
+     "piece": "q_by_elder",
+     "kit": "character/rig13 (q_by_elder)",
+     "at": [
+      20,
+      -50.6
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.61
+     ],
+     "sortY": -50.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_farm_truck",
+     "kind": "vehicle",
+     "piece": "v_pickup_red_w",
+     "kit": "modern2500-kit/modern2500.rig.js (v_pickup_red_w)",
+     "at": [
+      58.6,
+      -60
+     ],
+     "standsOn": "ground",
+     "z": 3.26,
+     "ground": 3.26,
+     "dir": 2,
+     "size": [
+      2.54,
+      6.62,
+      2.11
+     ],
+     "sortY": -60,
+     "art": "reuse",
+     "placed": 0,
+     "note": "waits for the bridge to clear"
+    },
+    {
+     "id": "prop.wsr_mill_stone",
+     "kind": "prop",
+     "piece": "r_slab_dry_a",
+     "kit": "coast-11/rocks11.js (r_slab_dry_a)",
+     "at": [
+      20.6,
+      -44
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      1.5,
+      0.76,
+      0.18
+     ],
+     "sortY": -44,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_mill_sacks",
+     "kind": "prop",
+     "piece": "c_barrels",
+     "kit": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (c_barrels)",
+     "at": [
+      31,
+      -42.2
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      1.26,
+      0.76,
+      0.86
+     ],
+     "sortY": -42.2,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_mill_bench",
+     "kind": "prop",
+     "piece": "s_bench",
+     "kit": "nmc-set-pieces-kit (s_bench)",
+     "at": [
+      22,
+      -41.4
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      1.8,
+      0.54,
+      0.9
+     ],
+     "sortY": -41.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "sign.wsr_mill_closed",
+     "kind": "sign",
+     "piece": "sign_closed",
+     "kit": "west-river-1/pieces.cjs sign_closed",
+     "at": [
+      25.4,
+      -41.8
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      2.22,
+      null,
+      1.71
+     ],
+     "sortY": -41.8,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_mill_alder_a",
+     "kind": "plant",
+     "piece": "l_alder_a",
+     "kit": "plants-land-6/landPlantRig6.js (l_alder_a)",
+     "at": [
+      35,
+      -46
+     ],
+     "standsOn": "ground",
+     "z": 3.23,
+     "ground": 3.23,
+     "dir": 4,
+     "size": [
+      4.19,
+      4.19,
+      4.09
+     ],
+     "sortY": -46,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_mill_alder_b",
+     "kind": "plant",
+     "piece": "l_alder_b",
+     "kit": "plants-land-6/landPlantRig6.js (l_alder_b)",
+     "at": [
+      47.6,
+      -49
+     ],
+     "standsOn": "ground",
+     "z": 2.37,
+     "ground": 2.37,
+     "dir": 4,
+     "size": [
+      5.47,
+      5.47,
+      3.85
+     ],
+     "sortY": -49,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_mill_rush",
+     "kind": "plant",
+     "piece": "w_rush_a",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_rush_a)",
+     "at": [
+      47.4,
+      -44.4
+     ],
+     "standsOn": "ground",
+     "z": 1.5,
+     "ground": 1.5,
+     "dir": 4,
+     "size": [
+      2.69,
+      1.61,
+      0.62
+     ],
+     "sortY": -44.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_mill_fern",
+     "kind": "plant",
+     "piece": "l_fern_a",
+     "kit": "plants-land-6/landPlantRig6.js (l_fern_a)",
+     "at": [
+      34.6,
+      -52
+     ],
+     "standsOn": "ground",
+     "z": 2.72,
+     "ground": 2.72,
+     "dir": 4,
+     "size": [
+      2.56,
+      2.56,
+      0.95
+     ],
+     "sortY": -52,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tree.wsr_mill_maple",
+     "kind": "plant",
+     "piece": "t_maple_b",
+     "kit": "treeIsoRig6.js (t_maple_b)",
+     "at": [
+      16.4,
+      -34
+     ],
+     "standsOn": "ground",
+     "z": 3.06,
+     "ground": 3.06,
+     "dir": 4,
+     "size": [
+      5.3,
+      5.3,
+      8.4
+     ],
+     "sortY": -34,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tree.wsr_mill_birch",
+     "kind": "plant",
+     "piece": "t_birch_a",
+     "kit": "treeIsoRig6.js (t_birch_a)",
+     "at": [
+      57,
+      -44
+     ],
+     "standsOn": "ground",
+     "z": 3.35,
+     "ground": 3.35,
+     "dir": 4,
+     "size": [
+      4.7,
+      4.7,
+      7.1
+     ],
+     "sortY": -44,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "rock.wsr_race_a",
+     "kind": "rock",
+     "piece": "r_cobbles_dry_a",
+     "kit": "coast-11/rocks11.js (r_cobbles_dry_a)",
+     "at": [
+      38.4,
+      -46
+     ],
+     "standsOn": "ground",
+     "z": 1.36,
+     "ground": 1.36,
+     "dir": 4,
+     "size": [
+      0.84,
+      0.45,
+      0.19
+     ],
+     "sortY": -46,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "rock.wsr_race_b",
+     "kind": "rock",
+     "piece": "r_erratic_dry_a",
+     "kit": "coast-11/rocks11.js (r_erratic_dry_a)",
+     "at": [
+      45.6,
+      -47.6
+     ],
+     "standsOn": "ground",
+     "z": 0.85,
+     "ground": 0.85,
+     "dir": 4,
+     "size": [
+      0.94,
+      0.59,
+      0.32
+     ],
+     "sortY": -47.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_rush_a",
+     "kind": "plant",
+     "piece": "w_cattail_a",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_a)",
+     "at": [
+      35.4,
+      -24
+     ],
+     "standsOn": "ground",
+     "z": 2.65,
+     "ground": 2.65,
+     "dir": 4,
+     "size": [
+      2.53,
+      1.52,
+      1.73
+     ],
+     "sortY": -24,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_rush_b",
+     "kind": "plant",
+     "piece": "w_cattail_b",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_b)",
+     "at": [
+      63.6,
+      -18
+     ],
+     "standsOn": "ground",
+     "z": 3.18,
+     "ground": 3.18,
+     "dir": 4,
+     "size": [
+      2.28,
+      1.37,
+      1.77
+     ],
+     "sortY": -18,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_rush_c",
+     "kind": "plant",
+     "piece": "w_cattail_a",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_a)",
+     "at": [
+      65,
+      4
+     ],
+     "standsOn": "ground",
+     "z": 2.96,
+     "ground": 2.96,
+     "dir": 4,
+     "size": [
+      2.53,
+      1.52,
+      1.73
+     ],
+     "sortY": 4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_rush_d",
+     "kind": "plant",
+     "piece": "w_rush_b",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_rush_b)",
+     "at": [
+      34,
+      0
+     ],
+     "standsOn": "ground",
+     "z": 2.9,
+     "ground": 2.9,
+     "dir": 4,
+     "size": [
+      2.25,
+      1.35,
+      0.6
+     ],
+     "sortY": 0,
+     "art": "reuse",
+     "placed": 0
+    }
+   ]
+  },
+  {
+   "id": "keyscene.wsr_point",
+   "name": "the point",
+   "box": [
+    -84,
+    -12,
+    -150,
+    -60
+   ],
+   "signature": "the sand point and its camp",
+   "clock": "15:00",
+   "tide": "high",
+   "rows": [
+    {
+     "id": "pad.wsr_camp_1",
+     "kind": "prop",
+     "piece": "camp_pad",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)",
+     "at": [
+      -62,
+      -92
+     ],
+     "standsOn": "ground",
+     "z": 3.17,
+     "ground": 3.17,
+     "dir": 4,
+     "size": null,
+     "sortY": -90,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tent.wsr_camp_1",
+     "kind": "prop",
+     "piece": "camp_tent_blue",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_dome_d4_00ebd14c.png (camp_tent_blue)",
+     "at": [
+      -62,
+      -91.8
+     ],
+     "standsOn": "ground",
+     "z": 3.17,
+     "ground": 3.17,
+     "dir": 4,
+     "size": [
+      2,
+      2,
+      1.1
+     ],
+     "sortY": -91.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "fire.wsr_camp_1",
+     "kind": "prop",
+     "piece": "camp_fire",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)",
+     "at": [
+      -57.6,
+      -93
+     ],
+     "standsOn": "ground",
+     "z": 3.18,
+     "ground": 3.18,
+     "dir": 4,
+     "size": null,
+     "sortY": -93,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "table.wsr_camp_1",
+     "kind": "prop",
+     "piece": "camp_table",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)",
+     "at": [
+      -57.6,
+      -89.8
+     ],
+     "standsOn": "ground",
+     "z": 3.14,
+     "ground": 3.14,
+     "dir": 4,
+     "size": null,
+     "sortY": -89.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "pad.wsr_camp_2",
+     "kind": "prop",
+     "piece": "camp_pad",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)",
+     "at": [
+      -38.5,
+      -92.6
+     ],
+     "standsOn": "ground",
+     "z": 3.12,
+     "ground": 3.12,
+     "dir": 4,
+     "size": null,
+     "sortY": -90.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tent.wsr_camp_2",
+     "kind": "prop",
+     "piece": "camp_tent_ridge",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_ridgeTent_d4_9da0f024.png (camp_tent_ridge)",
+     "at": [
+      -38.5,
+      -92.4
+     ],
+     "standsOn": "ground",
+     "z": 3.12,
+     "ground": 3.12,
+     "dir": 4,
+     "size": [
+      3,
+      4,
+      1.6
+     ],
+     "sortY": -92.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "fire.wsr_camp_2",
+     "kind": "prop",
+     "piece": "camp_fire",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)",
+     "at": [
+      -42.9,
+      -93.6
+     ],
+     "standsOn": "ground",
+     "z": 3.17,
+     "ground": 3.17,
+     "dir": 4,
+     "size": null,
+     "sortY": -93.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "table.wsr_camp_2",
+     "kind": "prop",
+     "piece": "camp_table",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)",
+     "at": [
+      -42.9,
+      -90.4
+     ],
+     "standsOn": "ground",
+     "z": 3.14,
+     "ground": 3.14,
+     "dir": 4,
+     "size": null,
+     "sortY": -90.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "pad.wsr_camp_3",
+     "kind": "prop",
+     "piece": "camp_pad",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)",
+     "at": [
+      -64,
+      -103
+     ],
+     "standsOn": "ground",
+     "z": 3.33,
+     "ground": 3.33,
+     "dir": 4,
+     "size": null,
+     "sortY": -101,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tent.wsr_camp_3",
+     "kind": "prop",
+     "piece": "camp_tent_orange",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_dome_d4_c6e84215.png (camp_tent_orange)",
+     "at": [
+      -64,
+      -102.8
+     ],
+     "standsOn": "ground",
+     "z": 3.33,
+     "ground": 3.33,
+     "dir": 4,
+     "size": [
+      2.6,
+      2.6,
+      1.4
+     ],
+     "sortY": -102.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "fire.wsr_camp_3",
+     "kind": "prop",
+     "piece": "camp_fire",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)",
+     "at": [
+      -59.6,
+      -104
+     ],
+     "standsOn": "ground",
+     "z": 3.28,
+     "ground": 3.28,
+     "dir": 4,
+     "size": null,
+     "sortY": -104,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "table.wsr_camp_3",
+     "kind": "prop",
+     "piece": "camp_table",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)",
+     "at": [
+      -59.6,
+      -100.8
+     ],
+     "standsOn": "ground",
+     "z": 3.26,
+     "ground": 3.26,
+     "dir": 4,
+     "size": null,
+     "sortY": -100.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "pad.wsr_camp_4",
+     "kind": "prop",
+     "piece": "camp_pad",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)",
+     "at": [
+      -37,
+      -104
+     ],
+     "standsOn": "ground",
+     "z": 3.23,
+     "ground": 3.23,
+     "dir": 4,
+     "size": null,
+     "sortY": -102,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tent.wsr_camp_4",
+     "kind": "prop",
+     "piece": "camp_tent_cabin",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_cabinTent_d4_272247a2.png (camp_tent_cabin)",
+     "at": [
+      -37,
+      -103.8
+     ],
+     "standsOn": "ground",
+     "z": 3.22,
+     "ground": 3.22,
+     "dir": 4,
+     "size": [
+      3.6,
+      3,
+      2
+     ],
+     "sortY": -103.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "fire.wsr_camp_4",
+     "kind": "prop",
+     "piece": "camp_fire",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)",
+     "at": [
+      -41.4,
+      -105
+     ],
+     "standsOn": "ground",
+     "z": 3.22,
+     "ground": 3.22,
+     "dir": 4,
+     "size": null,
+     "sortY": -105,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "table.wsr_camp_4",
+     "kind": "prop",
+     "piece": "camp_table",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)",
+     "at": [
+      -41.4,
+      -101.8
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": null,
+     "sortY": -101.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "fire.wsr_camp_common",
+     "kind": "prop",
+     "piece": "camp_fire",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)",
+     "at": [
+      -50,
+      -100.4
+     ],
+     "standsOn": "ground",
+     "z": 3.19,
+     "ground": 3.19,
+     "dir": 4,
+     "size": null,
+     "sortY": -100.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "chairs.wsr_camp_a",
+     "kind": "prop",
+     "piece": "camp_chairs_a",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_campChairs_d4_54d4e9f3.png (camp_chairs_a)",
+     "at": [
+      -52.6,
+      -99.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": null,
+     "sortY": -99.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "chairs.wsr_camp_b",
+     "kind": "prop",
+     "piece": "camp_chairs_b",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_campChairs_d4_55644fde.png (camp_chairs_b)",
+     "at": [
+      -47.2,
+      -99.8
+     ],
+     "standsOn": "ground",
+     "z": 3.18,
+     "ground": 3.18,
+     "dir": 4,
+     "size": null,
+     "sortY": -99.8,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_camp_family_a",
+     "kind": "person",
+     "piece": "q_by_pair_b",
+     "kit": "character/rig13 (q_by_pair_b)",
+     "at": [
+      -48.6,
+      -112
+     ],
+     "standsOn": "ground",
+     "z": 3.11,
+     "ground": 3.11,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.8
+     ],
+     "sortY": -112,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_camp_family_b",
+     "kind": "person",
+     "piece": "q_by_girl",
+     "kit": "character/rig13 (q_by_girl)",
+     "at": [
+      -45,
+      -136
+     ],
+     "standsOn": "ground",
+     "z": 3.15,
+     "ground": 3.15,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.32
+     ],
+     "sortY": -136,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_camp_family_c",
+     "kind": "person",
+     "piece": "q_by_boy",
+     "kit": "character/rig13 (q_by_boy)",
+     "at": [
+      -43.4,
+      -136.6
+     ],
+     "standsOn": "ground",
+     "z": 3.02,
+     "ground": 3.02,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.31
+     ],
+     "sortY": -136.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_camp_family_d",
+     "kind": "person",
+     "piece": "q_by_sundress",
+     "kit": "character/rig13 (q_by_sundress)",
+     "at": [
+      -55.4,
+      -134.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.72
+     ],
+     "sortY": -134.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "structure.wsr_camp_privy",
+     "kind": "building",
+     "piece": "privy",
+     "kit": "west-river-1/pieces.cjs privy",
+     "at": [
+      -68,
+      -86
+     ],
+     "standsOn": "ground",
+     "z": 3.07,
+     "ground": 3.07,
+     "dir": 4,
+     "size": [
+      1.6,
+      1.6,
+      2.8
+     ],
+     "sortY": -86,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_canoe_rack",
+     "kind": "prop",
+     "piece": "canoe_rack",
+     "kit": "west-river-1/pieces.cjs canoe_rack",
+     "at": [
+      -60,
+      -127
+     ],
+     "standsOn": "ground",
+     "z": 3.19,
+     "ground": 3.19,
+     "dir": 4,
+     "size": [
+      4.91,
+      null,
+      3.71
+     ],
+     "sortY": -127,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "boat.wsr_camp_canoe",
+     "kind": "boat",
+     "piece": "canoe_e",
+     "kit": "paddleCraftIsoRig.js (canoe_e)",
+     "at": [
+      -34,
+      -147
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.66,
+     "dir": 6,
+     "size": [
+      0.9,
+      0.9,
+      0.48
+     ],
+     "sortY": -147,
+     "art": "reuse",
+     "placed": 0,
+     "when": "high water"
+    },
+    {
+     "id": "sign.wsr_camping",
+     "kind": "sign",
+     "piece": "sign_camping",
+     "kit": "west-river-1/pieces.cjs sign_camping",
+     "at": [
+      -45.6,
+      -79
+     ],
+     "standsOn": "ground",
+     "z": 3.04,
+     "ground": 3.04,
+     "dir": 4,
+     "size": [
+      2.53,
+      null,
+      1.71
+     ],
+     "sortY": -79,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "sign.wsr_picnic",
+     "kind": "sign",
+     "piece": "sign_picnic",
+     "kit": "west-river-1/pieces.cjs sign_picnic",
+     "at": [
+      -44.4,
+      -118
+     ],
+     "standsOn": "ground",
+     "z": 3.12,
+     "ground": 3.12,
+     "dir": 4,
+     "size": [
+      2.22,
+      null,
+      1.71
+     ],
+     "sortY": -118,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_picnic_a",
+     "kind": "prop",
+     "piece": "camp_table",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)",
+     "at": [
+      -42.4,
+      -121
+     ],
+     "standsOn": "ground",
+     "z": 3.15,
+     "ground": 3.15,
+     "dir": 4,
+     "size": null,
+     "sortY": -121,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_picnic_b",
+     "kind": "prop",
+     "piece": "camp_table",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)",
+     "at": [
+      -58,
+      -119.6
+     ],
+     "standsOn": "ground",
+     "z": 3.16,
+     "ground": 3.16,
+     "dir": 4,
+     "size": null,
+     "sortY": -119.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_cooler",
+     "kind": "prop",
+     "piece": "camp_cooler",
+     "kit": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_cooler_d4_6bd194f0.png (camp_cooler)",
+     "at": [
+      -40.4,
+      -121.6
+     ],
+     "standsOn": "ground",
+     "z": 3.16,
+     "ground": 3.16,
+     "dir": 4,
+     "size": null,
+     "sortY": -121.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_swim_line",
+     "kind": "prop",
+     "piece": "swim_line",
+     "kit": "west-river-1/pieces.cjs swim_line",
+     "at": [
+      -46,
+      -151
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.56,
+     "dir": 4,
+     "size": [
+      10.16,
+      null,
+      0.61
+     ],
+     "sortY": -151,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_swim_line_b",
+     "kind": "prop",
+     "piece": "swim_line",
+     "kit": "west-river-1/pieces.cjs swim_line",
+     "at": [
+      -56.6,
+      -151.4
+     ],
+     "standsOn": "water",
+     "z": null,
+     "ground": -0.42,
+     "dir": 4,
+     "size": [
+      10.16,
+      null,
+      0.61
+     ],
+     "sortY": -151.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_camp_wagon",
+     "kind": "vehicle",
+     "piece": "pic_wagon_blue",
+     "kit": "Assets/_Project/Art/Sprites/Cumberland/Houses/CmbHouses_Car_Wagon_Blue_d2.png (pic_wagon_blue)",
+     "at": [
+      -56,
+      -85.4
+     ],
+     "standsOn": "ground",
+     "z": 3.14,
+     "ground": 3.14,
+     "dir": 4,
+     "size": [
+      4.6,
+      1.8,
+      1.4
+     ],
+     "sortY": -85.4,
+     "art": "reuse",
+     "placed": 0
+    }
+   ]
+  },
+  {
+   "id": "keyscene.wsr_beaver_pond",
+   "name": "the beaver pond",
+   "box": [
+    -186,
+    -112,
+    156,
+    214
+   ],
+   "signature": "a pond, a dam of sticks, drowned trees, a hide",
+   "clock": "05:40",
+   "tide": "none: it is above the tide",
+   "rows": [
+    {
+     "id": "dam.wsr_beaver",
+     "kind": "structure",
+     "piece": "beaver_dam",
+     "kit": "west-river-1/pieces.cjs beaver_dam",
+     "at": [
+      -171,
+      184
+     ],
+     "standsOn": "ground",
+     "z": 4.35,
+     "ground": 4.35,
+     "dir": 4,
+     "size": [
+      6,
+      12,
+      0.8
+     ],
+     "sortY": 184,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "spot.wsr_beaver_lodge",
+     "kind": "stand-in",
+     "piece": "lodge_stand_in",
+     "kit": "west-river-1/pieces.cjs lodge_stand_in",
+     "at": [
+      -158,
+      194.6
+     ],
+     "standsOn": "deck",
+     "z": 4.02,
+     "ground": 3.01,
+     "dir": 4,
+     "size": [
+      4,
+      4,
+      1.25
+     ],
+     "sortY": 194.6,
+     "art": "new",
+     "placed": 0,
+     "note": "a stand-in: the lodge and the gnawed stumps belong to the land animals"
+    },
+    {
+     "id": "structure.wsr_plank_hide",
+     "kind": "building",
+     "piece": "plank_hide",
+     "kit": "west-river-1/pieces.cjs plank_hide",
+     "at": [
+      -134,
+      174
+     ],
+     "standsOn": "ground",
+     "z": 4.45,
+     "ground": 4.45,
+     "dir": 0,
+     "size": [
+      3.2,
+      2.2,
+      2.3
+     ],
+     "sortY": 174,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "tree.wsr_drowned_1",
+     "kind": "plant",
+     "piece": "dead_spruce_0",
+     "kit": "treeIsoRig7.js (dead_spruce_0)",
+     "at": [
+      -162,
+      190
+     ],
+     "standsOn": "deck",
+     "z": 4,
+     "ground": 3,
+     "dir": 4,
+     "size": null,
+     "sortY": 190,
+     "art": "reuse",
+     "placed": 0,
+     "note": "drowned, from the dead wood in treeIsoRig7"
+    },
+    {
+     "id": "tree.wsr_drowned_2",
+     "kind": "plant",
+     "piece": "dead_spruce_1",
+     "kit": "treeIsoRig7.js (dead_spruce_1)",
+     "at": [
+      -156,
+      183
+     ],
+     "standsOn": "deck",
+     "z": 4,
+     "ground": 3.12,
+     "dir": 4,
+     "size": null,
+     "sortY": 183,
+     "art": "reuse",
+     "placed": 0,
+     "note": "drowned, from the dead wood in treeIsoRig7"
+    },
+    {
+     "id": "tree.wsr_drowned_3",
+     "kind": "plant",
+     "piece": "dead_spruce_2",
+     "kit": "treeIsoRig7.js (dead_spruce_2)",
+     "at": [
+      -147,
+      198
+     ],
+     "standsOn": "deck",
+     "z": 4,
+     "ground": 3.34,
+     "dir": 4,
+     "size": null,
+     "sortY": 198,
+     "art": "reuse",
+     "placed": 0,
+     "note": "drowned, from the dead wood in treeIsoRig7"
+    },
+    {
+     "id": "tree.wsr_drowned_4",
+     "kind": "plant",
+     "piece": "dead_spruce_0",
+     "kit": "treeIsoRig7.js (dead_spruce_0)",
+     "at": [
+      -141,
+      186
+     ],
+     "standsOn": "deck",
+     "z": 4,
+     "ground": 3,
+     "dir": 4,
+     "size": null,
+     "sortY": 186,
+     "art": "reuse",
+     "placed": 0,
+     "note": "drowned, from the dead wood in treeIsoRig7"
+    },
+    {
+     "id": "tree.wsr_drowned_5",
+     "kind": "plant",
+     "piece": "dead_spruce_1",
+     "kit": "treeIsoRig7.js (dead_spruce_1)",
+     "at": [
+      -133,
+      194
+     ],
+     "standsOn": "deck",
+     "z": 4,
+     "ground": 3.82,
+     "dir": 4,
+     "size": null,
+     "sortY": 194,
+     "art": "reuse",
+     "placed": 0,
+     "note": "drowned, from the dead wood in treeIsoRig7"
+    },
+    {
+     "id": "tree.wsr_drowned_6",
+     "kind": "plant",
+     "piece": "broken_trunk_1",
+     "kit": "treeIsoRig7.js (broken_trunk_1)",
+     "at": [
+      -151,
+      191.6
+     ],
+     "standsOn": "deck",
+     "z": 4,
+     "ground": 3,
+     "dir": 4,
+     "size": null,
+     "sortY": 191.6,
+     "art": "reuse",
+     "placed": 0,
+     "note": "drowned, from the dead wood in treeIsoRig7"
+    },
+    {
+     "id": "tree.wsr_beaver_fallen",
+     "kind": "plant",
+     "piece": "fallen_trunk_0",
+     "kit": "treeIsoRig7.js (fallen_trunk_0)",
+     "at": [
+      -176,
+      172.6
+     ],
+     "standsOn": "ground",
+     "z": 4.28,
+     "ground": 4.28,
+     "dir": 4,
+     "size": null,
+     "sortY": 172.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_cattail_1",
+     "kind": "plant",
+     "piece": "w_cattail_a",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_a)",
+     "at": [
+      -166,
+      180
+     ],
+     "standsOn": "ground",
+     "z": 3.98,
+     "ground": 3.98,
+     "dir": 4,
+     "size": [
+      2.53,
+      1.52,
+      1.73
+     ],
+     "sortY": 180,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_cattail_2",
+     "kind": "plant",
+     "piece": "w_cattail_b",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_b)",
+     "at": [
+      -150,
+      178.4
+     ],
+     "standsOn": "ground",
+     "z": 4.03,
+     "ground": 4.03,
+     "dir": 4,
+     "size": [
+      2.28,
+      1.37,
+      1.77
+     ],
+     "sortY": 178.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_cattail_3",
+     "kind": "plant",
+     "piece": "w_cattail_a",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_a)",
+     "at": [
+      -131,
+      183
+     ],
+     "standsOn": "ground",
+     "z": 4.6,
+     "ground": 4.6,
+     "dir": 4,
+     "size": [
+      2.53,
+      1.52,
+      1.73
+     ],
+     "sortY": 183,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_cattail_4",
+     "kind": "plant",
+     "piece": "w_cattail_b",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_b)",
+     "at": [
+      -138,
+      202
+     ],
+     "standsOn": "ground",
+     "z": 4.62,
+     "ground": 4.62,
+     "dir": 4,
+     "size": [
+      2.28,
+      1.37,
+      1.77
+     ],
+     "sortY": 202,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "plant.wsr_pond_cattail_5",
+     "kind": "plant",
+     "piece": "w_cattail_a",
+     "kit": "plants-shore-6/shorePlantRig6.js (w_cattail_a)",
+     "at": [
+      -160,
+      201.6
+     ],
+     "standsOn": "ground",
+     "z": 4.56,
+     "ground": 4.56,
+     "dir": 4,
+     "size": [
+      2.53,
+      1.52,
+      1.73
+     ],
+     "sortY": 201.6,
+     "art": "reuse",
+     "placed": 0
+    }
+   ]
+  },
+  {
+   "id": "keyscene.wsr_river_farm",
+   "name": "the river farm",
+   "box": [
+    226,
+    304,
+    30,
+    142
+   ],
+   "signature": "the farm and its stand by the road",
+   "clock": "17:00",
+   "tide": "none",
+   "rows": [
+    {
+     "id": "structure.wsr_river_farmhouse",
+     "kind": "building",
+     "piece": "pic_farmhouse_b",
+     "kit": "Assets/_Project/Art/Sprites/Cumberland/Village/CmbVillage_Farmhouse_North.png (pic_farmhouse_b)",
+     "at": [
+      248,
+      108
+     ],
+     "standsOn": "ground",
+     "z": 4.15,
+     "ground": 4.15,
+     "dir": 4,
+     "size": [
+      8.4,
+      9,
+      9
+     ],
+     "sortY": 108,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "structure.wsr_river_barn",
+     "kind": "building",
+     "piece": "pic_barn_a",
+     "kit": "Assets/_Project/Art/Sprites/Cumberland/Village/CmbVillage_Barn_South.png (pic_barn_a)",
+     "at": [
+      288,
+      128
+     ],
+     "standsOn": "ground",
+     "z": 4.32,
+     "ground": 4.32,
+     "dir": 4,
+     "size": [
+      25,
+      10,
+      9
+     ],
+     "sortY": 128,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "structure.wsr_stand",
+     "kind": "building",
+     "piece": "farmStand",
+     "kit": "village-return/yard-landscaping-kit/yardIsoRig.js (farmStand)",
+     "at": [
+      248,
+      43.6
+     ],
+     "standsOn": "ground",
+     "z": 3.25,
+     "ground": 3.25,
+     "dir": 4,
+     "size": [
+      3.2,
+      2,
+      2.4
+     ],
+     "sortY": 43.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "sign.wsr_eggs",
+     "kind": "sign",
+     "piece": "sign_eggs",
+     "kit": "west-river-1/pieces.cjs sign_eggs",
+     "at": [
+      244.4,
+      42.4
+     ],
+     "standsOn": "ground",
+     "z": 3.23,
+     "ground": 3.23,
+     "dir": 4,
+     "size": [
+      1.59,
+      null,
+      1.71
+     ],
+     "sortY": 42.4,
+     "art": "new",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_tractor",
+     "kind": "vehicle",
+     "piece": "tractor_w",
+     "kit": "tractor-kit/tractorIsoRig.js (tractor_w)",
+     "at": [
+      272,
+      108
+     ],
+     "standsOn": "ground",
+     "z": 4.17,
+     "ground": 4.17,
+     "dir": 2,
+     "size": [
+      1.61,
+      1.61,
+      2.02
+     ],
+     "sortY": 108,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_hay_wagon",
+     "kind": "vehicle",
+     "piece": "haywagon",
+     "kit": "cmb-yard-kit/cmbYardPieces.js (haywagon)",
+     "at": [
+      278.6,
+      108
+     ],
+     "standsOn": "ground",
+     "z": 4.17,
+     "ground": 4.17,
+     "dir": 4,
+     "size": [
+      5.67,
+      2,
+      2.26
+     ],
+     "sortY": 108,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "structure.wsr_henhouse",
+     "kind": "building",
+     "piece": "henhouse",
+     "kit": "island-yard-kit/islandYardPieces.js (henhouse)",
+     "at": [
+      238,
+      98
+     ],
+     "standsOn": "ground",
+     "z": 3.89,
+     "ground": 3.89,
+     "dir": 4,
+     "size": [
+      1.78,
+      1.8,
+      1.46
+     ],
+     "sortY": 98,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_farmer",
+     "kind": "person",
+     "piece": "q_by_coveralls",
+     "kit": "character/rig13 (q_by_coveralls)",
+     "at": [
+      266.6,
+      105
+     ],
+     "standsOn": "ground",
+     "z": 4.17,
+     "ground": 4.17,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.96
+     ],
+     "sortY": 105,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "person.wsr_stand_keeper",
+     "kind": "person",
+     "piece": "q_marguerite_basket",
+     "kit": "character/rig13 (q_marguerite_basket)",
+     "at": [
+      250.6,
+      42
+     ],
+     "standsOn": "ground",
+     "z": 3.25,
+     "ground": 3.25,
+     "dir": 4,
+     "size": [
+      0.6,
+      0.4,
+      1.72
+     ],
+     "sortY": 42,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_farm_bales",
+     "kind": "prop",
+     "piece": "hayBales",
+     "kit": "cmb-yard-kit/cmbYardPieces.js (hayBales)",
+     "at": [
+      281,
+      118
+     ],
+     "standsOn": "ground",
+     "z": 4.25,
+     "ground": 4.25,
+     "dir": 4,
+     "size": [
+      2.16,
+      0.84,
+      0.86
+     ],
+     "sortY": 118,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_farm_mailbox",
+     "kind": "prop",
+     "piece": "farmMailbox",
+     "kit": "nmc-shore-kit/nmcShorePieces.js (farmMailbox)",
+     "at": [
+      258.4,
+      35.6
+     ],
+     "standsOn": "ground",
+     "z": 3.2,
+     "ground": 3.2,
+     "dir": 4,
+     "size": [
+      0.24,
+      0.5,
+      1.38
+     ],
+     "sortY": 35.6,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_stand_bins",
+     "kind": "prop",
+     "piece": "m_produce_bins",
+     "kit": "plaza-stores/nmcStores.js (m_produce_bins)",
+     "at": [
+      252.4,
+      43.4
+     ],
+     "standsOn": "ground",
+     "z": 3.19,
+     "ground": 3.19,
+     "dir": 4,
+     "size": [
+      1.82,
+      0.84,
+      0.95
+     ],
+     "sortY": 43.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_stand_crates",
+     "kind": "prop",
+     "piece": "c_crates_few",
+     "kit": "fleet-cargo-kit/fleetCargoIsoRig.js (c_crates_few)",
+     "at": [
+      245.6,
+      44.4
+     ],
+     "standsOn": "ground",
+     "z": 3.24,
+     "ground": 3.24,
+     "dir": 4,
+     "size": [
+      1.85,
+      0.65,
+      0.7
+     ],
+     "sortY": 44.4,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "prop.wsr_farm_line",
+     "kind": "prop",
+     "piece": "s_oilskin_line",
+     "kit": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (s_oilskin_line)",
+     "at": [
+      256,
+      116
+     ],
+     "standsOn": "ground",
+     "z": 4.17,
+     "ground": 4.17,
+     "dir": 4,
+     "size": [
+      2.56,
+      0.47,
+      1.86
+     ],
+     "sortY": 116,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "vehicle.wsr_stand_car",
+     "kind": "vehicle",
+     "piece": "v_sedan_cream_w",
+     "kit": "sedan-kit/sedanIsoRig.js (v_sedan_cream_w)",
+     "at": [
+      242.6,
+      38
+     ],
+     "standsOn": "ground",
+     "z": 3.25,
+     "ground": 3.25,
+     "dir": 2,
+     "size": [
+      1.96,
+      4.56,
+      1.4
+     ],
+     "sortY": 38,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "tree.wsr_farm_maple",
+     "kind": "plant",
+     "piece": "y_sugarmaple_a",
+     "kit": "treeIsoRig7.js (y_sugarmaple_a)",
+     "at": [
+      238.6,
+      112
+     ],
+     "standsOn": "ground",
+     "z": 4.12,
+     "ground": 4.12,
+     "dir": 4,
+     "size": [
+      8.9,
+      8.9,
+      12.6
+     ],
+     "sortY": 112,
+     "art": "reuse",
+     "placed": 0
+    },
+    {
+     "id": "gate.wsr_farm_gate",
+     "kind": "prop",
+     "piece": "farmGate_open",
+     "kit": "cmb-houses-kit/cmbHousesPieces.js (farmGate_open)",
+     "at": [
+      268,
+      122
+     ],
+     "standsOn": "ground",
+     "z": 4.15,
+     "ground": 4.15,
+     "dir": 4,
+     "size": [
+      6.25,
+      2.22,
+      1.5
+     ],
+     "sortY": 122,
+     "art": "reuse",
+     "placed": 0
+    }
+   ]
+  }
+ ]
+}
