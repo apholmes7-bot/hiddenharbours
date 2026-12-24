@@ -321,14 +321,14 @@ namespace HiddenHarbours.Art
                     return k > _sp.out_m ? default : Dress(new("fly",s,m.Point.Along(w,k),Heading(w.x,w.y),
                         m.Z+Min(s*_sp.climb,_sp.alt[1]),"air",true));
                 }
-                bool wet = m.Surface == "water";
+                bool wet = (m.Surface ?? _sp.Clip(m.State).surface) == "water";
                 var f = Flight(m.Point,m.Point.Along(w,_sp.out_m),s,wet ? _sp.lift_water : "takeoff",
                     wet ? _sp.land_water : "land",_sp.alt[1],out _);
                 return f.State is "land" or "splash" or "glide" ? default : Dress(f);
             }
             var target = Habit(change+travel+1.5);
             if (target.Hidden) return s < travel+1.5 ? default : Dress(Habit(t));
-            string to = target.Surface == "water" ? _sp.land_water : "land";
+            string to = (target.Surface ?? _sp.Clip(target.State).surface) == "water" ? _sp.land_water : "land";
             var start = target.Point.Along(w,_sp.out_m);
             double at = travel+1.5-(target.Wing ? 0 : Length(to));
             int dir = Heading(-w.x,-w.y);
