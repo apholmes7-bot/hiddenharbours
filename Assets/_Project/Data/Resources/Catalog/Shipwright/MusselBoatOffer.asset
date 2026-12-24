@@ -19,7 +19,7 @@ MonoBehaviour:
   StartsDamaged: 0
   RepairCost: 0
   Catalog:
-    Listed: 0
+    Listed: 1
     Section: 4
     Sellers:
     - seller.nmc_yard
