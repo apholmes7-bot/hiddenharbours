@@ -38,7 +38,7 @@
   const key = (a) => (a.stand ? a.near + a.step * 0.001 : a.layer);
   function compose(c, laid, step, dir) {
     const n = c.steps.indexOf(step), W = c.W, own = new Int16Array(W * c.H).fill(-1), v = c.view(dir), rgba = new Uint8ClampedArray(v.rgba), ok = allowed(c, dir);
-    if (c.bed && n >= 0) c.bed(rgba, v, dir, n);
+    if (c.bed && n >= 0) c.bed(rgba, v, dir, n, laid);
     laid.map((a, i) => [a, i]).filter(([a]) => a.step <= n).sort((p, q) => p[0].order - q[0].order || p[1] - q[1]).forEach(([a, i]) => stamp(a, i, own, rgba, W, c.H, ok));
     return { w: W, h: c.H, rgba, own, view: v };
   }

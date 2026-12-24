@@ -44,6 +44,8 @@
   const c = P.container = { id: 'pail', W: P.W, H: P.H, cx: P.cx, cy: P.cy, steps: ['few', 'half', 'full', 'brim'], half: [0.115, 0.115], round: true, gap: 0.068, view: P.view, floor: 0,
     // the surface, in metres above the ground: a pixel or more a step.  These are pixels first (24.5 to the metre upright), not litres
     surface: (step) => [0.185, 0.225, 0.262, 0.325][step], mound: () => 29,
+    // for the faces: the inside is a cone 0.095 m in radius at the floor and 0.12 at the lip
+    wall: (p, stand) => { const r = Math.hypot(p[0], p[1]), z = p[2], R = 0.095 + 0.025 * Math.max(0, Math.min(1, z / P.dims.high)); if (r <= R || z >= P.dims.high + 0.004) return p; return !stand && r > 0.125 ? [p[0], p[1], P.dims.high + 0.006 + (z > 0.2 ? (z - 0.2) * 0.3 : 0)] : [p[0] * R / r, p[1] * R / r, z]; },
     /* what a body may fill at each step: row 33 is the mouth's highest row inside, 37 its lowest.  Tails and claws go where they like */
     zone: (step, dir, small) => { const top = (small ? [36, 35, 33] : [34, 34, 33])[step]; return step < 3 ? (x, y) => y >= top : (x, y) => ((x + 0.5 - 24) / 4.6) ** 2 + ((y + 0.5 - 35.2) / 6) ** 2 <= 1; } };
   root.CatchContainers = root.CatchContainers || {}; root.CatchContainers.pail = c;

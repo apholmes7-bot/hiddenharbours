@@ -11,6 +11,7 @@ function score(g, c, look, seed, d) {
       total -= Math.abs(inn / mouth - (c.target || [0.4, 0.66, 0.92, 0.97])[k]) * 4;
       let over = 0, claws = 0; for (let i = 0; i < r.own.length; i++) if (r.own[i] >= 0 && ok[i] === 2) { over++; const a = laid[r.own[i]], q = (Math.floor(i / c.W) - a.Y) * a.pic.im.w + i % c.W - a.X; if (g.CatchFill.CRUST[a.k] && r.view.part[i] !== 'x' && a.pic.claw && a.pic.claw(q)) claws++; }
       total += Math.min(claws, 8) * 0.25; if (k === (c.brim == null ? c.steps.length - 1 : c.brim)) total += Math.min(over, 24) * 0.25;
+      if (look === 'shell' && k) { let m = 0; for (const [id, n] of seen) if (laid[id].k === 'mussel') m += n; total -= Math.abs(m / all - 0.36) * 14; }
       if (!small) { let clear = 0; for (const [id, n] of seen) if (laid[id].step === k) clear = Math.max(clear, n / laid[id].pic.im.n); total += clear * 1.5; } }); }
   for (const a of C.settle(c, look, d, seed)) if (a.pic.stand) total -= [3, 1, 0, 1, 3, 1, 0, 1][a.k === 'flounder' ? 2 : a.head] * 0.7;
   return { total: total - miss * 6, worst, miss };

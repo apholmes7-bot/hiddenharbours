@@ -21,12 +21,12 @@
   /* a loose fill: each step covers the surface once, back to front, a shell every `gap` metres; the second kind keeps to patches of its own */
   function loose(c, look, rnd) {
     const mix = LOOSE[look], out = [], hx = c.half[0], hy = c.half[1];
-    c.steps.forEach((s, step) => { const share = c.share ? c.share[step] : [0.5, 0.75, 1, 0.8][step], gap = c.gap || 0.075, side = step % 2 ? 1 : -1;
+    c.steps.forEach((s, step) => { const share = c.share ? c.share[step] : [0.5, 0.75, 1, 0.8][step], gap = c.gap || 0.075, side = c.patchSide || (step % 2 ? 1 : -1);
       for (let y = hy; y >= -hy; y -= gap) for (let x = -hx; x <= hx; x += gap) { const u = (x + (rnd() - 0.5) * gap * 0.5 + (step % 2) * gap * 0.4) / hx, v = (y + (rnd() - 0.5) * gap * 0.5) / hy, r = c.round ? Math.hypot(u, v) : Math.max(Math.abs(u), Math.abs(v)); if (r > 1 || (c.round && step === c.steps.length - 1 && r > 0.85) || rnd() > share + 0.25) continue;
         const second = mix.length > 1 && patch(u * side, v, step); out.push({ k: mix[second ? 1 : 0][0], s: Math.floor(rnd() * 4), h: Math.floor(rnd() * 8), x: u * hx, y: v * hy, up: 0, step }); } });
     return out;
   }
-  const patch = (u, v, step) => (step % 2 ? Math.hypot(u - 0.45, v + 0.35) < 0.5 : Math.hypot(u - 0.5, v - 0.2) < 0.55);
+  const patch = (u, v, step) => (step % 2 ? Math.hypot(u - 0.45, v + 0.35) < 0.58 : Math.hypot(u - 0.5, v - 0.2) < 0.62);
   const memo = new Map();
   function plan(c, look, seed) {
     const key = c.id + '|' + look + '|' + (seed || 0); if (memo.has(key)) return memo.get(key);
