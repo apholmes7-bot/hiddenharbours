@@ -73,6 +73,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _clock.SeekTo(t);
             TreeSeasonBridge.ApplyAll();
             FoliageSnowBridge.PublishFromClock();
+            // The passenger's seat of the morning crossing is still on him, and he only stands up in moving time.
+            if (_player.TryGetComponent<IsoCharacterSprite>(out var skin)) skin.Stance = CharacterStance.Free;
             Time.timeScale = 1;
             for (int i = 0; i < 60; i++) yield return null;
             Time.timeScale = 0;
@@ -368,7 +370,11 @@ namespace HiddenHarbours.Tests.PlayMode
                             alert |= mood == LandPhase.Alert;
                             gone |= mood is LandPhase.Walk or LandPhase.Flee;
                             moves |= _host.Drawn(who).Motion.v > 0;
-                            hunts |= i > 100 && mood == LandPhase.Calm && _host.Drawn(who).Motion.state == "pounce";
+                            // The hunt has to happen inside the ordinary view of whoever stopped.
+                            var gap = new Vector2((float)_host.Drawn(who).At.x, (float)_host.Drawn(who).At.y) -
+                                Route(name, path, from, fox, i / 10f);
+                            hunts |= i > 100 && mood == LandPhase.Calm && _host.Drawn(who).Motion.state == "pounce" &&
+                                Mathf.Abs(gap.x) < 9 && Mathf.Abs(gap.y) < 4.6f;
                         }
                         _fox.LeaveAfterPathAlert = _original;
                         return (alert, gone, moves, hunts);
@@ -415,8 +421,6 @@ namespace HiddenHarbours.Tests.PlayMode
         // The same frame without and with them. Settle has put the plants into their season.
         IEnumerator Pair(string name, double t, Vector2 walker, Vector2 centre, bool wide)
         {
-            // The passenger's seat of the morning crossing is still on him.
-            if (_player.TryGetComponent<IsoCharacterSprite>(out var skin)) skin.Stance = CharacterStance.Free;
             Lens(wide, centre);
             _player.Face(Facing.Up);
             _host.enabled = false;
