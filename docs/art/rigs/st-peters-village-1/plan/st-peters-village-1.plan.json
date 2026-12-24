@@ -1730,6 +1730,74 @@
    ]
   },
   {
+   "id": "fence_white_gable",
+   "of": "white_gable",
+   "kind": "picket",
+   "runs": [
+    [
+     [
+      47.4,
+      29.985
+     ],
+     [
+      52.1,
+      29.985
+     ]
+    ],
+    [
+     [
+      53.9,
+      29.985
+     ],
+     [
+      58.5,
+      29.985
+     ]
+    ],
+    [
+     [
+      58.5,
+      29.985
+     ],
+     [
+      58.5,
+      40.1
+     ]
+    ],
+    [
+     [
+      58.5,
+      40.1
+     ],
+     [
+      47.4,
+      40.1
+     ]
+    ],
+    [
+     [
+      47.4,
+      40.1
+     ],
+     [
+      47.4,
+      29.985
+     ]
+    ]
+   ],
+   "gates": [
+    {
+     "at": [
+      53,
+      29.985
+     ],
+     "widthMetres": 1.8,
+     "leaf": "picket",
+     "open": true
+    }
+   ]
+  },
+  {
    "id": "fence_green",
    "of": "green",
    "kind": "postRail",
@@ -1772,9 +1840,7 @@
  "fencesUnchanged": [
   "School",
   "SageCottage",
-  "HarbourGable",
-  "WhiteGable",
-  "GinnyPlot"
+  "HarbourGable"
  ],
  "ropes": [
   {
@@ -2107,8 +2173,8 @@
     "piece": "washPulley"
    },
    "at": [
-    45.1,
-    19.6
+    43.8,
+    20.9
    ]
   },
   {
@@ -2143,8 +2209,8 @@
     }
    },
    "at": [
-    46.5,
-    18.4
+    45.9,
+    19.6
    ]
   },
   {
@@ -2474,7 +2540,7 @@
     "cell": null
    },
    "at": [
-    44.65,
+    44.15,
     39.08
    ]
   },
@@ -2486,7 +2552,7 @@
     "cell": null
    },
    "at": [
-    45.6,
+    45.1,
     38.6
    ],
    "sortY": 39.35
@@ -2499,7 +2565,7 @@
     "cell": null
    },
    "at": [
-    45.6,
+    45.1,
     38.6
    ],
    "sortY": 37.83
@@ -2511,7 +2577,7 @@
     "piece": "basket"
    },
    "at": [
-    46.6,
+    46.1,
     37.4
    ]
   },
@@ -3666,8 +3732,8 @@
      {
       "piece": "washPulley"
      },
-     -0.3,
-     1
+     -1.6,
+     2.3
     ],
     [
      {
@@ -3690,8 +3756,8 @@
        "crop": "linen"
       }
      },
-     1.1,
-     -0.2
+     0.5,
+     1
     ]
    ],
    "why": "the farmhouse washes for four, in sight of the lane"
@@ -3999,7 +4065,7 @@
    "id": "hens_flakes",
    "name": "a hen corner",
    "at": [
-    45.6,
+    45.1,
     38.6
    ],
    "parts": [
@@ -4620,6 +4686,20 @@
     "at": [
      50.4,
      11
+    ]
+   },
+   {
+    "node": "yard_farmhouse_wash",
+    "parent": "lane_farmhouse",
+    "at": [
+     46.75,
+     12.85
+    ],
+    "via": [
+     [
+      39.2,
+      12.85
+     ]
     ]
    }
   ],

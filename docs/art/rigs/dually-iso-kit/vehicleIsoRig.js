@@ -490,7 +490,7 @@
     for(let k=0;k<8;k++){ const th=ph+k*Math.PI/4, py=yc+Math.cos(th)*0.155, pz=r+Math.sin(th)*0.155;
       tube(out,[xf-sxOut*0.005,py,pz],[xf+sxOut*0.028,py,pz],0.028,6,'galv',0.35); }
     for(let k=0;k<4;k++){ const th=ph+Math.PI/8+k*Math.PI/2, py=yc+Math.cos(th)*0.225, pz=r+Math.sin(th)*0.225;
-      tube(out,[xf,py,pz],[xf+sxOut*0.012,py,pz],0.055,6,'shade',-0.6); }
+      tube(out,[xf,py,pz],[xf+sxOut*0.012,py,pz],0.068,8,'shade',-0.6); }
     { const th=ph+Math.PI/3, py=yc+Math.cos(th)*0.275, pz=r+Math.sin(th)*0.275;
       tube(out,[xf,py,pz],[xf+sxOut*0.02,py,pz],0.022,5,'iron',-0.4); }
     tube(out,[xf,yc,r],[xf+sxOut*0.045,yc,r],0.07,8,'chrome',0.4);           // centre cap

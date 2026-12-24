@@ -190,10 +190,10 @@
   },
   {
     "id": "washing",
-    "node": "lane_farmhouse",
+    "node": "yard_farmhouse_wash",
     "at": [
-      45.5,
-      17.3
+      46.75,
+      20.2
     ],
     "heading": 0
   },
