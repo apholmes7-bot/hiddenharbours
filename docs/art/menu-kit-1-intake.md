@@ -1,6 +1,6 @@
 # Menu kit 1: intake note
 
-Source: `docs/art/rigs/ui/menu-kit-1/`. Nothing in `Assets/` is changed by this kit.
+Source: `docs/art/rigs/ui/menu-kit-1/`. The title page and its "Start again?" card are in the game (`Assets/_Project/Art/UI/Resources/Title`, dawn only); the hour, the slide and its speed are in `Data/Resources/Title/TitlePicture.asset`. The other pages, dusk and rain are still only here.
 
 ## What replaces what
 
