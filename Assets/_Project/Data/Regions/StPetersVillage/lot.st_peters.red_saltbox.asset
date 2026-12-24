@@ -15,23 +15,23 @@ MonoBehaviour:
   Id: "lot.st_peters.red_saltbox"
   BuildingId: "building.stp_red_saltbox"
   BakeKey: "redSaltbox"
-  StreetId: "route.stpeters.east_walk"
-  Position: {x: 21.696, y: 18.03}
-  DoorOffset: {x: -3.48, y: 0.0}
+  StreetId: "route.stpeters.cross_walk_east"
+  Position: {x: 23.4, y: 18}
+  DoorOffset: {x: 0, y: -2.79}
   FootprintId: "footprint.st_peters.red_saltbox"
   FacingCell: 4
-  Entry: "left"
-  DoorFaces: "W"
+  Entry: "front"
+  DoorFaces: "S"
   RoofTop: 26.97
   ArtBottom: 13.75
-  Gate: {x: 14.4, y: 20.3}
-  Approach: {x: 13.25, y: 20.3}
+  Gate: {x: 23.4, y: 12.3}
+  Approach: {x: 23.4, y: 11}
   Outline:
-  - {x: 14.4, y: 8.93}
-  - {x: 32.0, y: 8.93}
-  - {x: 32.0, y: 26.615}
-  - {x: 14.4, y: 26.615}
+  - {x: 19.2, y: 12.3}
+  - {x: 30.1, y: 12.3}
+  - {x: 30.1, y: 22.4}
+  - {x: 19.2, y: 22.4}
   SetbackMetres: 1.0
-  FrontageMetres: 27.513
-  DepthMetres: 17.6
+  FrontageMetres: 10.90
+  DepthMetres: 15.713
   WalkId: "route.stpeters.red_saltbox_walk"

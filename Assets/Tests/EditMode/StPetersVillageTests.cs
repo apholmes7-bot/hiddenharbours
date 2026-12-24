@@ -968,18 +968,16 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void EveryDoorFacesItsActiveWalkOrHeldGreen_AndTheDerivationSurvivesAReBakeWithFewerFacings()
+        public void EveryDoorFacesItsActiveWalk_AndTheDerivationSurvivesAReBakeWithFewerFacings()
         {
-            // ⭐ The facing is DERIVED from the green, never a hard-coded cell index, because the kit ships
-            // 8 facings today and the owner may halve that — a re-bake, not a code change. So the real
-            // assert is not "which cell" but "whichever cell points the door closest to the green", at any
-            // facing count.
+            // The two turned homes now face the same southern walk as the street houses.
+            // Keep checking every alternate facing against the actual approach.
             Vector2 green = StPetersBuilder.VillageGreen;
             var used = new List<int>();
 
             foreach (var site in Sites)
             {
-                Vector2 target = site.Key == "redSaltbox" || site.Key == "whiteFarmhouse" ? green : site.Position + Vector2.down;
+                Vector2 target = site.Position + Vector2.down;
                 var p = VillageBuildingCatalog.Find(site.Key);
                 int facing = StPetersVillage.FacingFor(p, site);
                 Assert.That(facing, Is.InRange(0, p.Entry.facings - 1),
@@ -998,11 +996,15 @@ namespace HiddenHarbours.Tests.EditMode
                     $"{180f / p.Entry.facings:0.0}° a nearest-of-{p.Entry.facings} rounding allows");
             }
 
-            // A village where every door happened to land on the same cell would satisfy everything above
-            // and would mean the derivation is not actually reading the geometry.
-            Assert.Greater(used.Distinct().Count(), 2,
-                "every door landed on one of two facings — the buildings stand in an arc, so their doors " +
-                "must point in genuinely different directions: " + string.Join(",", used));
+            // The street is straight. Exercise the whole compass separately so a constant
+            // facing can never pass even if every front door happens to face south.
+            var probe = VillageBuildingCatalog.Find("redSaltbox").Entry;
+            var compass = Enumerable.Range(0,probe.facings).Select(i => {
+                float a = i * 2 * Mathf.PI / probe.facings;
+                return StPetersVillage.FacingToward(probe,Vector2.zero,new Vector2(Mathf.Sin(a),Mathf.Cos(a)*HiddenHarbours.Core.IsoGround.GroundDepthScale));
+            });
+            Assert.AreEqual(probe.facings,compass.Distinct().Count());
+            Assert.That(used.Distinct().Count(),Is.GreaterThanOrEqualTo(2), "side-entry gable and front doors");
 
             // And the derivation must degrade rather than break at a coarser bake. Re-derive at 4 facings
             // with a stub and check each still lands within half a cell.

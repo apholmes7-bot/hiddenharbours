@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e5a818bb472482581e65f68e1229fd7, type: 3}
   m_Name: LampPalette
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LampPalette
+  VillageGlass: {r: 1, g: 0.88, b: 0.64, a: 1}
+  VillageHearth: {r: 1, g: 0.795, b: 0.48, a: 1}
   _kinds:
   - Type: 1
     Colour: {r: 1, g: 0.52, b: 0.16, a: 1}

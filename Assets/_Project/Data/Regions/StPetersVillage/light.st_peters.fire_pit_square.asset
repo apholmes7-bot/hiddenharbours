@@ -17,8 +17,9 @@ MonoBehaviour:
   CommonsId: "commons.st_peters.square"
   RouteId: ""
   KitPiece: "firePit"
-  Position: {x: 0.0, y: 14.0}
-  Preset: "WindowGlow"
-  LitBy: "a hall night or a warm evening only"
-  Reach: 3.4
+  Position: {x: 5.6, y: 13.6}
+  Preset: "Lantern"
+  LitBy: "a hall night or a warm evening"
+  Reach: 8
+  IntensityScale: 1.3
   CastsShadow: 1

@@ -14,11 +14,12 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class StPetersVillagePlanTests
     {
         [Test]
-        public void G01_RoutineTreeHas23NodesAndLeavesFivePlayerLinksOutsideIt()
+        public void G01_RoutineTreeHas29NodesAndLeavesFivePlayerLinksOutsideIt()
         {
             var d = Load();
-            Check(d.Plan.Tree.Length == 23, 1, d.Plan.Id, "23 routine nodes");
-            Check(d.Plan.Tree.Select(n => n.Node).Distinct().Count() == 23, 1, d.Plan.Id, "unique routine nodes");
+            // Six new junctions serve the hall and the two ends of the residential street.
+            Check(d.Plan.Tree.Length == 29, 1, d.Plan.Id, "29 routine nodes");
+            Check(d.Plan.Tree.Select(n => n.Node).Distinct().Count() == 29, 1, d.Plan.Id, "unique routine nodes");
             var nodes = d.Plan.Tree.ToDictionary(n => n.Node);
             Check(d.Plan.Tree.Count(n => string.IsNullOrEmpty(n.Parent)) == 1, 1, d.Plan.Id, "one root");
             foreach (var node in d.Plan.Tree)
@@ -32,10 +33,10 @@ namespace HiddenHarbours.Tests.EditMode
                     current = nodes[current.Parent];
                 }
             }
-            CollectionAssert.AreEquivalent(new[] { "east_walk", "garden_walk", "ring", "barren_gap", "shore_walk" },
+            CollectionAssert.AreEquivalent(new[] { "east_walk", "farm_walk", "green_crossing", "barren_gap", "shore_walk" },
                 d.Plan.CycleLinks.Select(l => l.Link), "V1 guard 1: T8: five player links");
-            // The ring already has ONE parent edge. T8's other way round it is never added as another edge.
-            Check(nodes["yard_saltbox"].Parent == "east_walk_head" && nodes["garden_gate"].Parent == "cross_walk" &&
+            // The garden is reached from the bluff. Both new southern doors approach via the square.
+            Check(nodes["yard_saltbox"].Parent == "cross_walk" && nodes["garden_gate"].Parent == "bluff_walk_foot" &&
                   nodes["green_walk_foot"].Parent == "cross_walk" && nodes["yard_sage_cottage"].Parent == "bluff_walk_foot",
                 1, "T8", "routine tree keeps its ruled approaches, without the five alternate player connections");
         }
@@ -99,9 +100,11 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void G06_HearthKeepsEightGroundMetres()
+        public void G06_HearthKeepsSixGroundMetres()
         {
             var d = Load();
+            // The hall bounds the new square, with six metres reserved around the hearth.
+            Assert.AreEqual(6f,d.T("HEARTH_CLEARANCE"));
             foreach (var building in d.Derive().Buildings)
                 Check(VillageGeometry.DistanceToBounds(StPetersBuilder.VillageHearthPos, building.Footprint) >= d.T("HEARTH_CLEARANCE"),
                     6, building.Id, "hearth clearance");
@@ -123,6 +126,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void G08_FiveFixedPointsMatchTheExistingBuilders()
         {
             var d = Load();
+            Assert.AreEqual(new Vector2(5.6f,13.6f), (Vector2)StPetersBuilder.VillageHearthPos);
             var expected = new Dictionary<string, Vector2>
             {
                 ["hearth"] = StPetersBuilder.VillageHearthPos, ["spawn"] = StPetersBuilder.StartSpawnPos,
@@ -143,10 +147,12 @@ namespace HiddenHarbours.Tests.EditMode
                 var route = d.Routes.Single(r => r.Id == lot.WalkId);
                 var street = d.Routes.Single(r => r.Id == lot.StreetId);
                 var building = derived.Buildings.Single(b => b.LotId == lot.Id);
-                Check(route.LotId == lot.Id && route.Points.Length == 3 && route.Class == "footpath", 9, lot.Id, "three-point dirt house walk");
+                // The two turned houses have straight flag walks through their gates.
+                int points = lot.Id == "lot.st_peters.red_saltbox" || lot.Id == "lot.st_peters.white_farmhouse" ? 2 : 3;
+                Check(route.LotId == lot.Id && route.Points.Length == points && route.Class == "footpath", 9, lot.Id, "planned house walk");
                 Check(VillageGeometry.Distance(route.Points[0], lot.Approach) <= d.T("EPSILON") &&
                     Enumerable.Range(1, route.Points.Length - 1).Any(i => VillageGeometry.PointSegment(lot.Gate, route.Points[i - 1], route.Points[i]) <= d.T("EPSILON")) &&
-                    VillageGeometry.Distance(route.Points[2], building.Door) <= d.T("EPSILON"), 9, lot.Id, "approach, gate, door");
+                    VillageGeometry.Distance(route.Points[points - 1], building.Door) <= d.T("EPSILON"), 9, lot.Id, "approach, gate, door");
                 Check(Enumerable.Range(1, street.Points.Length - 1).Any(i => VillageGeometry.PointSegment(lot.Approach,
                     street.Points[i - 1], street.Points[i]) <= d.T("EPSILON")), 9, lot.Id, "approach meets its street");
                 foreach (var other in d.Routes.Where(r => r.Id != route.Id && r.Id != street.Id))
@@ -163,12 +169,13 @@ namespace HiddenHarbours.Tests.EditMode
             var d = Load();
             var ids = new[] { d.Plan.Id }.Concat(d.Lots.Select(x => x.Id)).Concat(d.Yards.Select(x => x.Id))
                 .Concat(d.Routes.Select(x => x.Id)).Concat(d.Commons.Select(x => x.Id)).Concat(d.Lights.Select(x => x.Id)).ToArray();
-            Check(ids.Length == 61 && ids.Distinct().Count() == 61, 10, d.Plan.Id, "61 distinct Def ids");
+            // The east post, eight door lights and eighteen walk lanterns belong to both lists.
+            Check(ids.Length == 88 && ids.Distinct().Count() == 88, 10, d.Plan.Id, "88 distinct Def ids");
             // 120: the general store's yard chalk sign left the approach when the store got its own sign on the
             // building (prop.stp_vl_general_store_chalk_sign, retired; its id is not reused). 121: Basil's house on the
             // tavern street (2026-12-15), the seventh home, listed so the house list is whole.
-            Check(d.Plan.Pieces.Length == 121 && d.Plan.Pieces.Select(p => p.Id).Distinct().Count() == 121,
-                10, d.Plan.Id, "121 distinct package pieces");
+            Check(d.Plan.Pieces.Length == 148 && d.Plan.Pieces.Select(p => p.Id).Distinct().Count() == 148,
+                10, d.Plan.Id, "148 distinct package pieces");
             foreach (var id in ids.Concat(d.Plan.Pieces.Select(p => p.Id)))
                 Check(id != null && Regex.IsMatch(id, "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"), 10, id, "type.snake_case, no coordinate suffix");
         }
