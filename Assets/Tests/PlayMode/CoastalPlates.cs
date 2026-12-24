@@ -598,6 +598,12 @@ namespace HiddenHarbours.Tests.PlayMode
             cam.transform.position=new Vector3(103,50,-10);
             double t=Find(0,9);
             var far=new Vector2(200,190);
+            // A long session, or the tests before this one, shows thousands of other sprites first.
+            var texture=_stage.Track(new Texture2D(2,2));
+            for(int i=0;i<=SpriteShadow.ExcludedSpriteCacheBound;i++)
+                SpriteShadow.IsExcludedSprite(_stage.Track(Sprite.Create(texture,new Rect(0,0,1,1),Vector2.zero)));
+            foreach(var species in _library.Species)
+                Assert.True(species.Cells.All(SpriteShadow.HasExcludedArtVerdict),species.Id);
             Step(t,far);
             Assert.Greater(_flock.VisibleCount,0);
             var heron=_flock.Decision(0);

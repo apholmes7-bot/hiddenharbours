@@ -54,6 +54,7 @@ namespace HiddenHarbours.Art
             QuietPaths = _library.QuietPaths;
             for (int w = 0; w < _walkers.Length; w++) _walkers[w] = new Walker();
             _flush = Resources.Load<BirdHauntLibrary>("BirdHauntLibrary")?.Flush ?? GullFlushTuning.Default;
+            SpriteShadow.PrewarmExcludedArt(_library.Eagle.Cells);
             var eagle = MakeSprite(_library.Eagle.Id);
             eagle.sprite = _library.Eagle.Cells[0];
             _eagle = new Bird { Sprite = eagle, Shadow = eagle.gameObject.AddComponent<SpriteShadow>() };
