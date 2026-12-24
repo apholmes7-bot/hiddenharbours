@@ -270,7 +270,7 @@ namespace HiddenHarbours.Tests.EditMode
 
                 float perimeter = yard.Polygon.Perimeter;
                 float missing = perimeter - built;
-                Assert.AreEqual(YardPlan.GateWidthMetres * yard.Gates.Length, missing, 0.35f,
+                Assert.AreEqual(yard.GateWidthMetres * yard.Gates.Length, missing, 0.35f,
                     $"'{yard.Name}': the fence is {missing:0.00} m short of its boundary, which should " +
                     $"be exactly its {yard.Gates.Length} gate(s). A gate you can see and cannot walk " +
                     "through is the failure this measures.");

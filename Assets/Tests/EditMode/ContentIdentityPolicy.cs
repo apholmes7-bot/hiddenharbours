@@ -200,6 +200,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Player.ToolDef", new[] { "tool" } },
             { "HiddenHarbours.Tools.GoodsModel.GoodsContainerDef", new[] { "container" } },
             { "HiddenHarbours.Tools.GoodsModel.GoodsHandlingDef", new[] { "handling" } },
+            { "HiddenHarbours.UI.TitlePictureDef", new[] { "title_picture" } },
             { "HiddenHarbours.Vehicles.ForkImplementDef", new[] { "implement" } },
             { "HiddenHarbours.Vehicles.PalletDef", new[] { "pallet" } },
             { "HiddenHarbours.Vehicles.PalletLoadLookDef", new[] { "palletload" } },

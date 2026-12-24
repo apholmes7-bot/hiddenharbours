@@ -2,7 +2,7 @@
   "rig": "aeroSemiIsoRig.js",
   "exportSymbol": "AeroSemiIso",
   "variant": "aeroSemi",
-  "derivedFromRigSha256": "0ef2a0db0892f9efe12e750b51ce1e16867e01c79088442b77cfb7e8d1ac5226",
+  "derivedFromRigSha256": "1c36378ec86e32f43de67a426f53333ff1076a14b86264ab85f771a2ebdd0ccc",
   "kind": "road_vehicle",
   "label": "Aero Sleeper Semi",
   "generated": "measured off the rig source by hand-transcription with per-value provenance; no generator in the rig",
@@ -959,7 +959,7 @@
   "CAB_FIT": {
     "schema": 1,
     "space": "rig-local metres, unsuspended and untilted",
-    "derivedFromRigSha256": "0ef2a0db0892f9efe12e750b51ce1e16867e01c79088442b77cfb7e8d1ac5226",
+    "derivedFromRigSha256": "1c36378ec86e32f43de67a426f53333ff1076a14b86264ab85f771a2ebdd0ccc",
     "profile": {
       "belt": 1.62,
       "rake": 0.23,

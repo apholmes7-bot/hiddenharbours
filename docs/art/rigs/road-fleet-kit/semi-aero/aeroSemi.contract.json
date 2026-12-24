@@ -2209,7 +2209,7 @@
     }
   ],
   "sidecar": "aeroSemiIsoRig.aeroSemi.gameplay.json",
-  "rigSha256": "0ef2a0db0892f9efe12e750b51ce1e16867e01c79088442b77cfb7e8d1ac5226",
+  "rigSha256": "1c36378ec86e32f43de67a426f53333ff1076a14b86264ab85f771a2ebdd0ccc",
   "artRevision": {
     "date": "2026-09-13",
     "pass": 3,

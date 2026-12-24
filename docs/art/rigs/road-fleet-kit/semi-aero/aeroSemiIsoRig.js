@@ -377,12 +377,6 @@
     tube(out,[xc-w/2,yc,r],[xc+w/2,yc,r], r, 14, 'rubber', -0.05, true, treadTex(roll*2*Math.PI*r));
     const xf=xc+sxOut*(w/2+0.012);
     tube(out,[xc+sxOut*(w/2-0.02),yc,r],[xf,yc,r], r*0.56, 12, 'alloy', 0.25);
-    for(let k=0;k<10;k++){ const th=ph+k*Math.PI/5, py=yc+Math.cos(th)*0.175, pz=r+Math.sin(th)*0.175;
-      tube(out,[xf-sxOut*0.005,py,pz],[xf+sxOut*0.028,py,pz],0.026,6,'galv',0.35); }
-    for(let k=0;k<4;k++){ const th=ph+Math.PI/8+k*Math.PI/2, py=yc+Math.cos(th)*0.30, pz=r+Math.sin(th)*0.30;
-      tube(out,[xf,py,pz],[xf+sxOut*0.012,py,pz],0.050,6,'rubber',-0.6); }
-    { const th=ph+Math.PI/3, py=yc+Math.cos(th)*0.345, pz=r+Math.sin(th)*0.345;
-      tube(out,[xf,py,pz],[xf+sxOut*0.02,py,pz],0.022,5,'iron',-0.4); }
     tube(out,[xf,yc,r],[xf+sxOut*0.05,yc,r],0.070,8,'chrome',0.4);
   }
   function dualAt(out, sxOut, yc, roll){
@@ -598,9 +592,19 @@
     artRing(T,x,yc,r,r*.70,r*.58,'chrome',.45);
     artRing(T,x+sx*.003,yc,r,r*.58,r*.48,'iron',-.15);
     artRing(T,x+sx*.006,yc,r,r*.48,r*.40,'alloy',.32);
-    for(let i=0;i<5;i++){
-      const a=((roll%1)+i/5)*2*Math.PI,py=yc+Math.cos(a)*r*.46,pz=r+Math.sin(a)*r*.46;
-      tube(T,[x,py,pz],[x+sx*.01,py,pz],r*.080,8,'rubber',-.2);
+    // Pressed steel centre inside the fixed chrome lip. The disc and its four
+    // hand holes turn together, including the shared short-trailer wheel.
+    const ph=roll*2*Math.PI, faceX=x+sx*.012;
+    const rim=[];
+    for(let i=0;i<16;i++){
+      const a=ph+sx*i*Math.PI/8;
+      rim.push([faceX,yc+Math.cos(a)*r*.615,r+Math.sin(a)*r*.615]);
+    }
+    T.push(F(rim,'alloy',.95));
+    for(let i=0;i<4;i++){
+      const a=ph+Math.PI/8+i*Math.PI/2;
+      const py=yc+Math.cos(a)*r*.415, pz=r+Math.sin(a)*r*.415;
+      tube(T,[faceX,py,pz],[faceX+sx*.006,py,pz],r*.158,8,'rubber',-.7);
     }
     if(yaw){const a=yaw*DEG;for(const f of T)f.v=f.v.map(p=>hingeZ(p,xc,yc,Math.cos(a),Math.sin(a)));}
     out.push(...T);
