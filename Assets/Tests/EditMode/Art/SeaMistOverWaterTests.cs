@@ -13,6 +13,34 @@ namespace HiddenHarbours.Tests.Art.EditMode
         const float Eps = 1e-5f;
         static readonly float Band = SeaMistConfig.Default.ShoreFadeMetres;
 
+        // ---- the open-sea audit's pale round blobs ------------------------------------------------------
+        // With every water layer on and the mist hidden, a moderate open sea had no blobs; with the mist
+        // shown it had five or six soft pale discs about 1.5 m across. They were these wisps: round
+        // 3.2 m puffs thickened by the sea state. They are drawn out along the wind and thinner in wind.
+
+        [Test]
+        public void AWisp_IsDrawnOutAlongTheWind_NotARoundPuff()
+        {
+            Assert.GreaterOrEqual(SeaMistConfig.Default.Stretch, 2f, "a round puff reads as a pale disc on the glass");
+            Assert.AreEqual(0f, AmbientParticleMath.MistAlongWindDegrees(new UnityEngine.Vector2(3f, 0f), UnityEngine.Vector2.up), Eps);
+            Assert.AreEqual(90f, AmbientParticleMath.MistAlongWindDegrees(new UnityEngine.Vector2(0f, 0.4f), UnityEngine.Vector2.right), Eps);
+            Assert.AreEqual(90f, AmbientParticleMath.MistAlongWindDegrees(UnityEngine.Vector2.zero, new UnityEngine.Vector2(0f, 0.05f)), Eps,
+                "dead air: the wisp lies along its own creep");
+            Assert.AreEqual(0f, AmbientParticleMath.MistAlongWindDegrees(UnityEngine.Vector2.zero, UnityEngine.Vector2.zero), Eps);
+        }
+
+        [Test]
+        public void AClearModerateBlow_IsFaintHaze_WhileFogStillThickensIt()
+        {
+            SeaMistConfig c = SeaMistConfig.Default;
+            // St Peters' Moderate sea on a clear day: visibility 1, sea state 0.55.
+            float moderate = AmbientParticleMath.MistIntensity(1f, 0.55f, c.BaselineIntensity, c.FogWeight, c.SeaStateWeight);
+            float older = AmbientParticleMath.MistIntensity(1f, 0.55f, c.BaselineIntensity, c.FogWeight, 0.6f);
+            Assert.Less(moderate, older * 0.75f, "the blow no longer lays thick mist over a clear sea");
+            float fog = AmbientParticleMath.MistIntensity(0.38f, 0.15f, c.BaselineIntensity, c.FogWeight, c.SeaStateWeight);
+            Assert.Greater(fog, moderate, "fog is still what thickens the mist");
+        }
+
         [Test]
         public void TheDefaultShoreBandIsPositive()
         {

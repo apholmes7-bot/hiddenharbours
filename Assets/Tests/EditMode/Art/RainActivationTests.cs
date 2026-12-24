@@ -55,7 +55,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
         /// preset carrying a different value can only surprise: it silently re-shapes the rings when applied.</summary>
         private static readonly string[] SharedShapeFloats =
         {
-            "_RainRingScale", "_RainRingDensity", "_RainRingSpeed",
+            "_RainRingScale", "_RainRingDensity", "_RainRingSeaBoost", "_RainRingSpeed",
+            "_RainRingSpan", "_RainRingAspect", "_RainRingGlint", "_RainRingTones", "_RainRingArcSpread",
         };
 
         /// <summary>A representative squall the deterministic weather actually produces: real murk, real chop.
@@ -159,8 +160,40 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "passthrough and a squall dimples nothing. This is the single knob that turns the rings on, and " +
                 "every scene builder assigns Water.mat to the Sea renderer, so 0 here means 0 everywhere.");
             Assert.LessOrEqual(strength, 1.5f,
-                $"_RainRingStrength {strength} is very high. The ring add is already multiplied by the derived " +
-                "_RainIntensity; past ~1 a heavy squall reads as white confetti rather than dimpled water.");
+                $"_RainRingStrength {strength} is very high. Heavy rain already brings more strikes.");
+        }
+
+        [Test]
+        public void SingleDrops_ShipAtArtScale_WithLegacyShaderDefault()
+        {
+            Material water = LoadMaterial(LiveWaterMatPath);
+            Shader shader = water.shader;
+            int spanIndex = shader.FindPropertyIndex("_RainRingSpan");
+            Assert.GreaterOrEqual(spanIndex, 0);
+            Assert.AreEqual(0f, shader.GetPropertyDefaultFloatValue(spanIndex),
+                "A material without the single-drop settings must keep the old rings.");
+
+            // The old five-pixel cell left flecks. Three cells give a 16-pixel span at 32 px/m,
+            // with room for a 15-pixel oval and its centre snap.
+            Assert.AreEqual(3f, water.GetFloat("_RainRingSpan"));
+            Assert.AreEqual(0.53f, water.GetFloat("_RainRingAspect"), 1e-5f);
+            Assert.AreEqual(0.22f, water.GetFloat("_RainRingGlint"), 1e-5f);
+            Assert.AreEqual(4f, water.GetFloat("_RainRingTones"));
+            // Zero keeps the near arc. A full turn lets the last tone survive on any side per drop.
+            int spreadIndex = shader.FindPropertyIndex("_RainRingArcSpread");
+            Assert.GreaterOrEqual(spreadIndex, 0);
+            Assert.AreEqual(0f, shader.GetPropertyDefaultFloatValue(spreadIndex));
+            Assert.AreEqual(1f, water.GetFloat("_RainRingArcSpread"));
+            Assert.AreEqual(16f, water.GetFloat("_PixelsPerUnit") * water.GetFloat("_RainRingSpan")
+                / water.GetFloat("_RainRingScale"), 1e-5f);
+            // Keep the cut-off pond density. At full sea reach, including the tidal creek,
+            // sustained rain gets a quarter more strikes without changing the rims.
+            Assert.AreEqual(0.35f, water.GetFloat("_RainRingDensity"), 1e-5f);
+            int boostIndex = shader.FindPropertyIndex("_RainRingSeaBoost");
+            Assert.GreaterOrEqual(boostIndex, 0);
+            Assert.AreEqual(0f, shader.GetPropertyDefaultFloatValue(boostIndex));
+            Assert.AreEqual(0.25f, water.GetFloat("_RainRingSeaBoost"));
+            Assert.Greater(water.GetFloat("_RainRingSpeed"), 0f);
         }
 
         // ==== the preset trap: "Apply water preset" must not be able to switch the rain off ================
@@ -202,8 +235,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     $"'{name}' carries _RainRingStrength 0. Applying this mood would turn the rain rings off for " +
                     "the whole game. Per-mood strength is fine — zero is not, because nothing tells the owner.");
                 Assert.LessOrEqual(strength, 1.5f,
-                    $"'{name}' carries _RainRingStrength {strength} — high enough to read as white confetti once " +
-                    "the derived _RainIntensity multiplies in.");
+                    $"'{name}' carries _RainRingStrength {strength}. Heavy rain already brings more strikes.");
             }
         }
 

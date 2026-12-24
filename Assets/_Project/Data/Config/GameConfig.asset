@@ -939,6 +939,9 @@ MonoBehaviour:
     ContactStemHalfBeams: 0.12
     LaneClearMeters: 0.08
     LaneClearSoftMeters: 0.06
+    LaneClearSea: {x: 0.4, y: 0.55}
+    RoughClearShare: 0.1
+    BowRippleSpeed: {x: 0.12, y: 0.55, z: 1.25, w: 2}
   HullWaves:
     Enabled: 1
     RetirePaintedCrests: 1
@@ -1012,6 +1015,10 @@ MonoBehaviour:
     MotorVBowSourceShare: 0.5
     MotorVTrailFoamScale: 0.5
     MotorVLowLightGain: 0.5
+    MotorVSlowCrestMetres: 0.12
+    MotorVSlowFullSpeed: 3
+    MotorVSlowTrail: 0.5
+    MotorVSlowTrailFullSpeed: 1.5
   FoamSheet:
     Shore: 1
     ShoreLineSharpness: 2.5

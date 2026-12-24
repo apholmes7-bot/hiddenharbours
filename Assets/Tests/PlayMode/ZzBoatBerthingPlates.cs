@@ -651,6 +651,70 @@ namespace HiddenHarbours.Tests.PlayMode
             Note($"his boat placed at {StPetersBuilder.DockZonePos} heading 90 ({owner.Boat?.Id}); drawn {Drawn(moored)}");
         }
 
+        // A short water review at the game lens. The planned hull owns her approach and stop.
+        [UnityTest, Timeout(Timeout), Explicit("Set HH_BERTH_DIR and select by name")]
+        public IEnumerator Zz_WaterAtBerth()
+        {
+            yield return Begin();
+            yield return Bind();
+            Assert.IsNotNull(_def);
+            Assert.IsNotEmpty(_today.TripReturnSeconds);
+            Time.captureFramerate = Fps;
+            var at = _def.BerthPosition;
+            PutThePlayerAt(at + Vector2.up * 40f);
+            yield return Camera(at);
+            // The return timestamp includes the time spent making fast at zero speed.
+            double home = _today.ReturnSeconds - _def.MakeFastSeconds;
+            _clock.TimeScale = 0f;
+            // Advance in real clock steps across the last metres so the foam has a history.
+            for (int i = -6 * Fps; i <= 8 * Fps; ++i)
+            {
+                double t = home + i / (double)Fps;
+                _clock.SeekTo(t);
+                yield return null;
+                ForceHidden();
+                if (i != -3 * Fps && i != 8 * Fps) continue;
+                float speed = _today.VelocityAt(t).magnitude;
+                Note($"return {i / Fps}s at {Hm(t)} stage {_today.PoseAt(t).Stage} speed {speed:0.000} m/s, hull {_hull.transform.position}");
+                if (i > 0) Assert.Zero(speed);
+                else Assert.Greater(speed, 0f, "the approach must still be underway");
+                yield return WaterStill($"return{i / Fps}");
+            }
+            yield return PlaceHisBoat();
+            yield return Camera(StPetersBuilder.DockZonePos);
+            foreach (int hour in new[] { 12, 22 })
+            {
+                _clock.SeekTo(At(hour));
+                for (int i = 0; i < 90; ++i) yield return null;
+                yield return WaterStill($"alongside{hour}");
+            }
+            // Same midwinter flurry preview as WinterPlates, looking across the beach.
+            var beach = new Vector2(31f, -75f);
+            PutThePlayerAt(beach + Vector2.up * 40f);
+            yield return Camera(beach);
+            var previous = HiddenHarbours.Art.RainEmitter.PreviewKind;
+            try
+            {
+                HiddenHarbours.Art.RainEmitter.PreviewKind = HiddenHarbours.Art.SnowKind.Flurries;
+                double day = 3 * GameServices.DaysPerSeason + 13 - GameServices.Config.StartDayOfYear;
+                _clock.SeekTo((day + 0.5) * _spd);
+                HiddenHarbours.Art.FoliageSnowBridge.PublishFromClock();
+                HiddenHarbours.Art.TreeSeasonBridge.ApplyAll();
+                for (int i = 0; i < 90; ++i) yield return null;
+                Assert.Greater(GameServices.SnowToday.Cover, 0f);
+                Note($"winter day {day}, cover {GameServices.SnowToday.Cover}");
+                yield return WaterStill("winter");
+            }
+            finally { HiddenHarbours.Art.RainEmitter.PreviewKind = previous; }
+            Flush();
+        }
+
+        private IEnumerator WaterStill(string name)
+        {
+            for (int i = 0; i < 3; ++i) { yield return null; ForceHidden(); }
+            SaveFrame(System.IO.Path.Combine(_root, name + ".png"));
+        }
+
         /// <summary>The still pictures: the harbour wide (day and dusk, in game-zoom tiles), her alongside at the day's
         /// lowest and highest water, the deck joint by the dory, and the new stretch at night under its lamp.</summary>
         private IEnumerator Stills()

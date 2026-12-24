@@ -305,6 +305,67 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0f, gate * seaStorm, 1e-6f, "a storm does not mirror — the sun glitter dies in chop");
         }
 
+        // ===== the cloud ANCHOR (the open-sea audit: the clouds rode the glass, not the water) =============
+
+        [Test]
+        public void CloudAnchor_ShareOne_IsTheCamera_TheOlderLookBitExact()
+        {
+            var cam = new Vector2(120.95f, -149.75f);
+            Assert.AreEqual(cam, WaterReflection.CloudAnchor(cam, 1f));
+            Assert.AreEqual(Vector2.zero, WaterReflection.CloudAnchor(cam, 0f), "share 0: fixed to the water");
+        }
+
+        [Test]
+        public void CloudAnchor_BetweenTheEnds_TheCloudsSlideWithTheSeaButSlower()
+        {
+            // Rowing at 1.5 m/s: the sea slides past at 1.5, the clouds at the screen's share of it.
+            Assert.AreEqual(1.5f, WaterReflection.CloudScreenSlide(1.5f, 0f), 1e-6f);
+            Assert.AreEqual(0f, WaterReflection.CloudScreenSlide(1.5f, 1f), 1e-6f, "share 1: stuck on the glass");
+            float mid = WaterReflection.CloudScreenSlide(1.5f, 0.4f);
+            Assert.Greater(mid, 0f);
+            Assert.Less(mid, 1.5f);
+        }
+
+        [Test]
+        public void TheShaderAnchorsTheCloudsByTheTwin()
+        {
+            string src = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains(
+                "float2 cloudAnchor = _CloudCameraShare >= 1.0 ? _WorldSpaceCameraPos.xy", src);
+            StringAssert.Contains(": _WorldSpaceCameraPos.xy * saturate(_CloudCameraShare);", src);
+            StringAssert.Contains("float2 cp = ((worldXY - cloudAnchor) + drift) * max(_CloudScale, 1e-4);", src);
+        }
+
+        // ===== the mirror's soft knee (the open-sea audit: thin bright scratches over a calm sea) ==========
+
+        [Test]
+        public void MirrorShare_SoftZero_IsTheOlderCusp()
+        {
+            foreach (float s in new[] { 0f, 0.02f, 0.1f, 0.4f })
+                Assert.AreEqual((float)(1f / (1f + s * 6f)), WaterReflection.MirrorShare(s, 6f, 0f), 0f);   // float, as the twin rounds
+        }
+
+        [Test]
+        public void MirrorShare_Soft_RoundsThePeak_SoZeroSlopeLinesNoLongerDrawThinLines()
+        {
+            // Near zero slope the cusp falls at once (a thin line); the round knee barely moves (a broad swell).
+            const float near = 0.02f;   // a facet just off a crest of the fine trains
+            float cuspDrop = 1f - WaterReflection.MirrorShare(near, 6f, 0f);
+            float roundDrop = 1f - WaterReflection.MirrorShare(near, 6f, 1f);
+            Assert.Greater(cuspDrop, roundDrop * 5f);
+            Assert.AreEqual(1f, WaterReflection.MirrorShare(0f, 6f, 1f), 0f, "dead-flat water still returns the whole sky");
+            Assert.Less(WaterReflection.MirrorShare(0.5f, 6f, 1f), 0.2f, "a steep facet still stops returning it");
+        }
+
+        [Test]
+        public void TheShaderRoundsTheKneeByTheTwin()
+        {
+            string src = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains("[branch] if (_MirrorTiltSoft > 0.0)", src);
+            StringAssert.Contains("tilt = lerp(tilt, tilt * tilt, saturate(_MirrorTiltSoft));", src);
+            StringAssert.Contains("float mirrorShare = 1.0 / (1.0 + tilt);", src);
+        }
+
         // ===== the MOONLIT night-cloud gate (owner playtest 2026-07-23 — the white-veil fix) =============
 
         [Test]

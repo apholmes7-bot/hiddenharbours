@@ -144,7 +144,7 @@ Material:
     - _OceanSwellScale: 0.025
     - _OceanSwellSharpness: 3
     - _OceanSwellSpeed: 0.014
-    - _OceanSwellStrength: 0.05
+    - _OceanSwellStrength: 0.1
     - _Octave2Weight: 0.288
     - _Octave3Weight: 0.108
     - _PaintScale: 0.25
@@ -157,7 +157,13 @@ Material:
     - _PixelsPerUnit: 32
     - _RainIntensity: 0
     - _RainRingDensity: 0.35
+    - _RainRingSeaBoost: 0.25
     - _RainRingScale: 6
+    - _RainRingSpan: 3
+    - _RainRingAspect: 0.53
+    - _RainRingGlint: 0.22
+    - _RainRingTones: 4
+    - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.45
     - _ReflectionChopScatter: 2.2
@@ -235,7 +241,7 @@ Material:
     - _SwashEdgeShift: 0.45
     - _SwashMaxEdgeShift: 0.35
     - _SwashSpeed: 0.16
-    - _SwellFaceShade: 0
+    - _SwellFaceShade: 0.2
     - _SwellReadRelative: 1
     - _SwellReadSeaStateLo: 0.1
     - _SwellShoalDepth: 1.5

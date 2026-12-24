@@ -84,6 +84,25 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void TheNightStars_ReadTheFoamLattice_NotTheSharedOne()
+        {
+            // The open-sea audit's grid of night glints: at _StarDensity 7 cells a metre the shared hash's
+            // 20-cell period put the same stars back every 2.9 m up the screen. The stars' cell and their
+            // twinkle phase read the foam lattice; Hash21 itself stays as it is.
+            string src = File.ReadAllText(WaterShaderPath);
+            int at = src.IndexOf("(3) faint STAR sparkle (night)", System.StringComparison.Ordinal);
+            Assert.That(at, Is.GreaterThan(0), "the star block's header moved");
+            int end = src.IndexOf("(4) the SUN GLITTER PATH", at, System.StringComparison.Ordinal);
+            Assert.That(end, Is.GreaterThan(at), "the glitter block's header moved");
+            string stars = Regex.Replace(src.Substring(at, end - at), @"//[^\n]*", "");
+            // 2 = the star's cell and its twinkle phase; the open-sea second pass's glints (_StarGlint) add four
+            // more reads of the same lattice: the lit spot's two axes, the pair and the facet phase.
+            Assert.That(Regex.Matches(stars, @"FoamHash21\(").Count, Is.EqualTo(6));
+            Assert.That(Regex.Matches(stars, @"(?<!Foam)Hash21\(").Count, Is.EqualTo(0),
+                "a star read left on the shared lattice brings the grid back");
+        }
+
+        [Test]
         public void TheFoamLattice_HasNoShortPeriod_NearAndFarFromTheOrigin()
         {
             // Two independent uniform values differ by 1/3 on average. A lattice that repeats at a

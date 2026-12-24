@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 using UnityEditor;
 #endif
 using HiddenHarbours.App;
+using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
@@ -181,6 +182,34 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Greater(wave.PaintSwapCount, 0, "the float carries her paint");
             Color worn = wave.PaintBody;
             Assert.That(worn.r, Is.GreaterThan(worn.g + 0.2f), "the float wears her red, not the player's yellow");
+        }
+
+        [UnityTest]
+        public IEnumerator SameFoamInjector_FollowsCastOffAndReturnToBerth()
+        {
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+            yield return At(_today.DayStartSeconds + 5.0);
+            var injector = _hull.GetComponentInChildren<FoamInjector>();
+            Assert.IsNotNull(injector);
+            // Inspect the cached gate directly. Clock jumps re-prime the trail, so a blank
+            // wake just after a seek would tell us nothing about the notification.
+            var way = typeof(FoamInjector).GetField("_way",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(way);
+
+            void Check(VesselWay expected)
+            {
+                Assert.AreEqual(expected, _hull.Way);
+                Assert.AreSame(injector, _hull.GetComponentInChildren<FoamInjector>());
+                Assert.IsTrue(injector.isActiveAndEnabled);
+                Assert.AreEqual(expected, way.GetValue(injector), "The foam gate must follow the hull.");
+            }
+
+            Check(VesselWay.Moored);
+            yield return At(_today.DepartSeconds + 30.0);
+            Check(VesselWay.UnderWay);
+            yield return At(_today.ReturnSeconds + 5.0);
+            Check(VesselWay.Moored);
         }
 
         [UnityTest]

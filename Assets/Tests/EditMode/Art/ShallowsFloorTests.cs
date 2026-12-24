@@ -280,10 +280,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
                                           PropsCall + "#endif" + BedLerp, Squash(water));
                     Assert.AreEqual(1, Count(Squash(water), @"_ShallowsFloor(?![A-Za-z0-9_])"),
                         "the switch is read once, at its gate");
-                    // The wave field's sample moved ahead of the composite (TheFloor_BendsByWholeGroundPixels)
-                    // is the same call on inputs the frag sets once, before it, and its outputs are written by
-                    // the call alone, so the move moves no pixel.
-                    foreach (string input in new[] { "worldXY", "waveFetchFactors", "waveFreqScale" })
+                    // The sixth and seventh open-sea passes added two Y snaps before the fetch.
+                    // Pin all three writes in order. The sample and floor must use the same final
+                    // ground point, with no further edits anywhere in the fragment.
+                    var groundWrites = Regex.Matches(water,
+                        @"(?<![A-Za-z0-9_.])worldXY(?:\.[xyzw]+)?\s*[-+*/]?=(?!=)[^;]*;");
+                    CollectionAssert.AreEqual(new[]
+                    {
+                        "worldXY=(_ArtGridSnap>0.5)?(floor(IN.worldXY*artPpu)+0.5)/artPpu:IN.worldXY;",
+                        "worldXY.y=cellY-(IN.cellLift+hhLiftD.x*pxX+hhLiftD.y*pxY);",
+                        "worldXY.y=(floor(worldXY.y*artPpu)+0.5)/artPpu;"
+                    }, groundWrites.Cast<Match>().Select(write => Squash(write.Value)).ToArray());
+                    int fetchAt = water.IndexOf("FetchMarch01(worldXY)", System.StringComparison.Ordinal);
+                    Assert.Less(groundWrites[2].Index, fetchAt, "both snaps must precede the fetch");
+                    foreach (string input in new[] { "waveFetchFactors", "waveFreqScale" })
                         Assert.AreEqual(1, Count(water, @"(?<![A-Za-z0-9_.])" + input + @"(?:\.[xyzw]+)?\s*[-+*/]?=(?!=)"),
                             input + " is set once");
                     // One later write each is allowed, and only the shore yield (owner clip review 2026-11-15:

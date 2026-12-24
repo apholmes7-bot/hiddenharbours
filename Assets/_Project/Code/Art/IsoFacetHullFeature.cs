@@ -622,11 +622,38 @@ namespace HiddenHarbours.Art
                 public RendererListHandle DeckRenderers;
             }
 
+            private static readonly int WaterStride = Shader.PropertyToID("_HHWaterStride");
+            private static readonly int WaterCells = Shader.PropertyToID("_HHWaterCells");
+
             private class WaterPassData
             {
+                public int Stride;
+                public TextureHandle Cells, Fallback;
                 public RendererListHandle Renderers;
                 public TextureHandle ClearReflection;
                 public bool ClipTerrain;
+            }
+
+            // The globals belong to this draw only, including on an early exit.
+            // Scope disposal runs after coverage and the terrain clip have been published.
+            private readonly struct WaterCellScope : System.IDisposable
+            {
+                readonly RasterCommandBuffer _cmd;
+                readonly WaterPassData _data;
+
+                public WaterCellScope(RasterCommandBuffer cmd, WaterPassData data)
+                {
+                    _cmd = cmd;
+                    _data = data;
+                    if (data.Stride != 0) cmd.SetGlobalFloat(WaterStride, data.Stride);
+                    if (data.Cells.IsValid()) cmd.SetGlobalTexture(WaterCells, data.Cells);
+                }
+
+                public void Dispose()
+                {
+                    if (_data.Cells.IsValid()) _cmd.SetGlobalTexture(WaterCells, _data.Fallback);
+                    if (_data.Stride != 0) _cmd.SetGlobalFloat(WaterStride, 0f);
+                }
             }
 
             private class GuardPassData
@@ -1258,9 +1285,42 @@ namespace HiddenHarbours.Art
                     // recorded (an invalid handle) with the master at 0 or no live curl.
                     TextureHandle curlMask = CurlingBreakerPasses.RecordMask(renderGraph, w, h, profilingSampler);
 
-                    using (var builder = renderGraph.AddRasterRenderPass<WaterPassData>(
-                               "HH Displaced Water", out WaterPassData passData, profilingSampler))
+                    // Only the colour calculation is shared. Re-rasterize the displaced mesh at
+                    // full size for the guard and the private depth shared by hulls and curls.
+                    var cam = cameraData.camera;
+                    int stride = cam.orthographic && cam.transform.rotation == Quaternion.identity
+                        ? WaterArtCell.RenderStride(w, h, cam.orthographicSize, DisplacedWaterRegistry.SingleSurfacePpu)
+                        : 1;
+                    TextureHandle cells = default, cellDepth = default;
+                    if (stride > 1)
                     {
+                        cells = renderGraph.CreateTexture(new TextureDesc(w / stride, h / stride)
+                        {
+                            name = "_HHWaterCells", format = GraphicsFormat.R16G16B16A16_SFloat,
+                            clearBuffer = true, clearColor = new Color(0, 0, 0, -1),
+                            filterMode = FilterMode.Point, msaaSamples = MSAASamples.None,
+                        });
+                        cellDepth = renderGraph.CreateTexture(new TextureDesc(w / stride, h / stride)
+                        {
+                            name = "_HHWaterCellZ", format = GraphicsFormat.None,
+                            depthBufferBits = DepthBits.Depth32, clearBuffer = true, msaaSamples = MSAASamples.None,
+                        });
+                    }
+
+                    for (int stage = stride > 1 ? 0 : 1; stage <= 1; stage++)
+                    using (var builder = renderGraph.AddRasterRenderPass<WaterPassData>(
+                               stage == 0 ? "HH Water Art Cells" : "HH Displaced Water", out WaterPassData passData, profilingSampler))
+                    {
+                        bool shadeCells = stage == 0;
+                        passData.Stride = stride == 1 ? 0 : shadeCells ? stride : -stride;
+                        passData.Cells = shadeCells ? default : cells;
+                        if (stride > 1) builder.AllowGlobalStateModification(true);
+                        if (passData.Cells.IsValid())
+                        {
+                            passData.Fallback = renderGraph.defaultResources.blackTexture;
+                            builder.UseTexture(passData.Fallback, AccessFlags.Read);
+                            builder.UseTexture(cells, AccessFlags.Read);
+                        }
                         var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
                         var drawing = new DrawingSettings(s_WaterTag, sorting) { perObjectData = PerObjectData.None };
                         // Membership is the EXPLICIT rendering-layer bit, not the shader tag alone:
@@ -1280,8 +1340,13 @@ namespace HiddenHarbours.Art
                         }
                         // W4-4a: the pass raises the ground's clip flag, a global, once its coverage
                         // is drawn (AddRenderPasses lowered it for this camera).
-                        passData.ClipTerrain = ClipTerrain;
-                        if (ClipTerrain) builder.AllowGlobalStateModification(true);
+                        if (shadeCells)
+                            passData.ClipTerrain = false;
+                        else
+                        {
+                            passData.ClipTerrain = ClipTerrain;
+                            if (ClipTerrain) builder.AllowGlobalStateModification(true);
+                        }
                         if (reflectTex.IsValid()) builder.UseTexture(reflectTex, AccessFlags.Read);
                         if (foamTex.IsValid()) builder.UseTexture(foamTex, AccessFlags.Read);
                         // W4-4c: the sea reads the props under it; declaring the read puts their pass first.
@@ -1294,16 +1359,17 @@ namespace HiddenHarbours.Art
                         // accident of the order these using-blocks happen to be written in.
                         if (drawGuard)
                             builder.UseTexture(guardTex, AccessFlags.Read);
-                        builder.SetRenderAttachment(waterTex, 0);
-                        builder.SetRenderAttachmentDepth(depthBuf);
+                        builder.SetRenderAttachment(shadeCells ? cells : waterTex, 0);
+                        builder.SetRenderAttachmentDepth(shadeCells ? cellDepth : depthBuf);
                         // The consumer is the in-scene WaterOverlay quad, whose read the graph
                         // cannot see — never cull, and publish the result.
                         builder.AllowPassCulling(false);
-                        builder.SetGlobalTextureAfterPass(waterTex, IsoFacetShaderIds.WaterScreenTex);
+                        if (!shadeCells) builder.SetGlobalTextureAfterPass(waterTex, IsoFacetShaderIds.WaterScreenTex);
                         builder.SetRenderFunc((WaterPassData data, RasterGraphContext ctx) =>
                         {
                             if (data.ClearReflection.IsValid())
                                 ctx.cmd.SetGlobalTexture(ReflectionShaderIds.ReflectTex, data.ClearReflection);
+                            using var cellsScope = new WaterCellScope(ctx.cmd, data);
                             ctx.cmd.DrawRendererList(data.Renderers);
                             // The ground draws after this pass (BeforeRenderingSprites on the lowest
                             // layer), so from here to the end of this camera it reads this coverage.
