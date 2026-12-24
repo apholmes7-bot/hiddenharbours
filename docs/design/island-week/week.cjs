@@ -12,7 +12,7 @@ const f = Math.fround;
 // ---- the scene, the clock ------------------------------------------------------------------------
 const scene = read(path.join(ROOT, 'Assets', '_Project', 'Scenes', 'StPeters.unity'));
 const num = (text, re) => { const m = re.exec(text); if (!m) throw new Error('not found: ' + re); return +m[1]; };
-const envAt = scene.indexOf('HiddenHarbours.Environment.EnvironmentService\n');
+const envAt = scene.indexOf('.Environment.EnvironmentService\n');
 if (envAt < 0) throw new Error('no environment service in the scene');
 const env = scene.slice(envAt, envAt + 4000).split('\n--- ')[0];
 const SEED = num(env, /_worldSeed: (-?\d+)/);
@@ -106,7 +106,7 @@ function tideWord(hour) {
 
 // ---- places and paths ------------------------------------------------------------------------------
 function slab(name) {
-  const at = scene.indexOf('m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.' + name + '\n');
+  const at = scene.indexOf('.World.' + name + '\n');
   if (at < 0) throw new Error('no ' + name + ' in the scene');
   const end = scene.indexOf('\n--- ', at);
   return scene.slice(at, end);
