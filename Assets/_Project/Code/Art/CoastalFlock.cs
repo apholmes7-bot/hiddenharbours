@@ -158,7 +158,8 @@ namespace HiddenHarbours.Art
         // Cache only within this decision. No forecast survives a region or time jump.
         readonly (double seconds, double value)[] _tides = new (double,double)[32];
         readonly (double seconds, double value)[] _storms = new (double,double)[32];
-        int _tideCount, _stormCount;
+        readonly (double seconds, double value)[] _fogs = new (double,double)[32];
+        int _tideCount, _stormCount, _fogCount;
 
         public double Tide(double t)
         {
@@ -175,7 +176,14 @@ namespace HiddenHarbours.Art
             if (_stormCount < _storms.Length) _storms[_stormCount++] = (t,h);
             return h;
         }
-        public double Fog(double t) => _fog;
+        public double Fog(double t)
+        {
+            if (GameServices.Environment is not IVisibilitySource source) return _fog;
+            for (int i = 0; i < _fogCount; i++) if (_fogs[i].seconds == t) return _fogs[i].value;
+            double h = 1-source.VisibilityAt(t);
+            if (_fogCount < _fogs.Length) _fogs[_fogCount++] = (t,h);
+            return h;
+        }
 
         internal BirdFright.Phase Reaction(int index) => _birds[index].Fright.Mode;
         internal BirdPose Decision(int index) => _birds[index].Start;
@@ -208,7 +216,7 @@ namespace HiddenHarbours.Art
                 ReadThreats(reset,now);
                 for (;; _at += Tick)
                 {
-                    _tideCount = _stormCount = 0;
+                    _tideCount = _stormCount = _fogCount = 0;
                     for (int i = 0; i < _birds.Length; i++) Decide(_birds[i],i,reset);
                     if (_at == at) break;
                 }
