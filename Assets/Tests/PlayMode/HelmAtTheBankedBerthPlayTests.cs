@@ -293,16 +293,17 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator MusselBoat_ClimbAboardAndReturnToTheWharf([Values(-1, 0, 1)] int tide)
+        public IEnumerator WorkingBoat_ClimbAboardAndReturnToTheWharf(
+            [Values("MusselBoat", "LobsterCarrier")] string boatName, [Values(-1, 0, 1)] int tide)
         {
             ((FixedTide)GameServices.Environment).Level = StPetersBuilder.TideMean + tide * StPetersBuilder.TideAmplitude;
-            var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/MusselBoat.asset");
+            var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>($"Assets/_Project/Data/Boats/{boatName}.asset");
             var root = _boat.gameObject;
             _boat.SetHull(hull);
             BoatHullSkinner.ApplyHull(root, root.AddComponent<SpriteRenderer>(), hull, _boat);
             _deck = hull.Visual.Deck;
             yield return null;
-            // The ladder meets the open waist, clear of the boom and the stacks of totes.
+            // The ladder meets the open waist, beside the wheelhouse.
             root.transform.position = _ladder.transform.position + Vector3.down *
                 (hull.Visual.HullMesh.WatertightHalfBeamMeters + StPetersBuilder.AlongsideFenderGapMetres);
             _playerGo.transform.position = _ladder.transform.position;

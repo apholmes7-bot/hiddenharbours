@@ -1,0 +1,2550 @@
+fileFormatVersion: 2
+guid: 7113aea75cf6185cff746db70de3f968
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 1024
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06278ea84ff5230e9c83b80ad5596166
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d0
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3221f2b3e3c0f566cabb35f6c5fc7fe4
+      internalID: 21300001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d0
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 798707ffb75c2af38d1d197bd3c184a9
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d0
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cc77ec8c14f47c72ebc97768ffb3f7a
+      internalID: 21300003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d0
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 650acac554443521be8218529393c10e
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d0
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9abbda9cc53d1fa70c4c430a92c88faf
+      internalID: 21300005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d0
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a840fdbd00bce9e509bc11fbab8fb1f
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d0
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a56dcc8895cdb4fdc80ee0928471113
+      internalID: 21300007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d0
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d245dbc1e8cf5a0069d8938479dc0073
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d0
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4a3d4c4866ce89dedcaaeb41a49e3c0
+      internalID: 21300009
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d0
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22f335d4c90784b72b7473407e16a326
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d0
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0078f3001df80e5fada7c682629b2b21
+      internalID: 21300011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d0
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b6c8aa6bfb4028048771114f0ec18c
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d0
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 392
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4afc5c54059d9f9483c63b1717d37b31
+      internalID: 21300013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff297a73f7cd973da194799fff3e1c62
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d1
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 799c14238695ec305e7deb482af701f9
+      internalID: 21300015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d1
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8949ab1077ffe9fe0afc388e54fcb52d
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d1
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f853b0eb05b03f0b59d8efba63b502a
+      internalID: 21300017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d1
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dee8912f020bd75b079fcd91229742d
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff31c73e6f1cf47956b253e976c67db1
+      internalID: 21300019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d1
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d78d218ba2eedce5864b6a52fda4dd07
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d1
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ef0f167d3a825e565371a041a6d08b
+      internalID: 21300021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d1
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20076be7d046a94d664abf23f26448fe
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d1
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db76d0504c3d44c4afce8cc55167eb5
+      internalID: 21300023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d1
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce9e31fcfc637d2c75c747060f29ab66
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d1
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ee5364676193aec0f203ce75f64c279
+      internalID: 21300025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d1
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc3e3d63e011d20468f466b2da90e134
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d1
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 336
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 992ece14e78b917b649ed00fd385d409
+      internalID: 21300027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24ce335ff76cee674d955a375e5cba14
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e495264189943586a31f3486acf5a144
+      internalID: 21300029
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ff6b3533976225dcee07297150e446
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d2
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca76f9cdbbc530f2ef4e8721326d05bb
+      internalID: 21300031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d2
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4a527ffe0e30b6c7c1f0e00821aa067
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d2
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed22432fe37dcc9db3ee8d3258a44972
+      internalID: 21300033
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d2
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d5cd444da667302f9f2baebeb826f4a
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d2
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c449b91835bea779f8abb1983099fa6c
+      internalID: 21300035
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d2
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2905f532c11f33573d554b886c5e96a5
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d2
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4310103c6796ca7d571f2c3d9680eb39
+      internalID: 21300037
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d2
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 869e043b098640968f43c68912baad88
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d2
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7d0d000b441dd3ed6be24e1aafaabf2
+      internalID: 21300039
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d2
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff4e8f172e278cfb051cd5309e986f7e
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d2
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 280
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 994b66e9220a3ac1c661e55b2ef8039f
+      internalID: 21300041
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef3ec7fd7cc18762f1c99d3b5c2401fc
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a415590064fb4a3e9ab11ac419023ca
+      internalID: 21300043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d3
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8349a142bc924a0346d1d5202b39da16
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d3
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75f0535944cb98935b3e37ec0654886a
+      internalID: 21300045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ee58b8be73d776e163996f39805feb
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d3
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42d13ad4647fe44620e74c12bfb24fbf
+      internalID: 21300047
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d3
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c4dd24616ea305ed91000a8676d0eb9
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d3
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0dfebec3166ddae8f6817f765638e2f
+      internalID: 21300049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d3
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b753c6077f5a013f21d880127d3ef415
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d3
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9022da983c00530448772ba6cbbba50b
+      internalID: 21300051
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d3
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e729db99896556a0edbaa62fd64de89c
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d3
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ebc2194a9dea141efe447eee07efc5e
+      internalID: 21300053
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d3
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f88ad48aca1cb85c6771bff829e8c874
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d3
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 224
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4b4db144b997d37cf788b39091d4e71
+      internalID: 21300055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66f74e849414114718e6a374ebe64965
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d4
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f50bbc6aff3c6a237e620f356eeaf16
+      internalID: 21300057
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3425d730060c888ea37541fc8a15a4f
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d4
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5ce20930dbee4cfaac0f8e8352e0cf8
+      internalID: 21300059
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79d6133107ce088042312b7810d48b1c
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f655bd059ffee78b781fb2e8ffa60d69
+      internalID: 21300061
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d4
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c41c44bd5a5f25cbdd5bf0f46cae30c
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d4
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5647a9cc78c615b23a652bc38bcc8d
+      internalID: 21300063
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d4
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d8853a84dd2c6d4da7e9c3601b9d1a8
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d4
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 722c8986b04d1274817a884fb630d91f
+      internalID: 21300065
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d4
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f48df93a1d040f7515b3eb7cb063e452
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d4
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b5a2f4931405aa02137296d2cb555df
+      internalID: 21300067
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d4
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d71a5597b4d706a51d0b039109da97fc
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d4
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 168
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a9b3b0113d9a1391f23460a9740724
+      internalID: 21300069
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b274e036d201b6ef0df1c9bd07d0c19
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d5
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 013de3b697a0f02b47129f1c7fc507f6
+      internalID: 21300071
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d5
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1674349ca06a5fb714f66d249a916144
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d5
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 080927d737dc945e4a8f5f9dbfcb7e40
+      internalID: 21300073
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d5
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 563be3d3b617abba05a5f4133dc464c7
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d5
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a0ab61742b3a92ba2264b2e945255f9
+      internalID: 21300075
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d5
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a7a22a4d19eb0a2d14eed1028f74144
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d5
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fe0c414a68e71357ef9901d9b9d0943
+      internalID: 21300077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d5
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e17f9129fca1cba5f037cc4fbd5d7c9
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d5
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52e9e082c2b9fef5bb948cebe61859c1
+      internalID: 21300079
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d5
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9510340366df06ca2aba17b424fc42
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d5
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7741f2151e0a814761c0a7e34e56ab8b
+      internalID: 21300081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d5
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a3059f93134b3264a7e669a5fb8dd5e
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d5
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 112
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723b96f7f40d52395b83f8118d446713
+      internalID: 21300083
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa8a5cdfa838a19d842dd785e58d86a
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7532992dfe717591c68f64f026fc62ba
+      internalID: 21300085
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d6
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1984b0711cc9cfade47543914fb0c701
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d6
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f8cf1b3f03d0d11817179f53c61dec2
+      internalID: 21300087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3984d996dbfc93e7aa02a88697de891
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d6
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a79d203ce2fc3f1257191c724ffb041
+      internalID: 21300089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93523916c7e25de1a1f523b3f345135a
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d6
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68a34c52bc5bd2056307def88d7eebb0
+      internalID: 21300091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d6
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f83c3f9d59279e90c3fb3891c07068
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d6
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b1da81d85282af98b17122e38f80266
+      internalID: 21300093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d6
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96005ea80e73a36d08e2ca8e6837c50d
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d6
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77bf2d4b880c4ffc0aa1d0e24dfccb12
+      internalID: 21300095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d6
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1930ee6cdcb4652d0a9beb18b09e4fa3
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d6
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 56
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e7cc1c8655d3a9f2675ed4adc37b89
+      internalID: 21300097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_0_d7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6998b6d1113d29c42456ed0ca8f2bc3e
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_1_d7
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dbec4e91688c5db62b0df90a300fabf
+      internalID: 21300099
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_2_d7
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c61ffabf9eaa6846015c6f2b9513047
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_3_d7
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b3b66deca87f2e3af6d1686e1262a2
+      internalID: 21300101
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_4_d7
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 716fec6631f1679aafefc0e5baae14e5
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_travel_5_d7
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed1941f290ba39985608fd3f3d362a03
+      internalID: 21300103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_0_d7
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c69966ec764f239a3ff74c97b54b4e4
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_1_d7
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31d168e745e0b3c36d1aa334b0b68125
+      internalID: 21300105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_2_d7
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fc1b9b26e8318cd39aa3293f9dc3362
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_left_3_d7
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5696542557c895bafb0276abd2e36c38
+      internalID: 21300107
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_0_d7
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f484d63760a77db5c36ebf0031158e1a
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_1_d7
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7329d4fb460605181550e2b0483ca02c
+      internalID: 21300109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_2_d7
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ce46e4f1ec7741715e41b6ffffc0894
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_swim_under_veer_right_3_d7
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 0
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8214285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a76e7e312c06aa8758a27af5006b26cb
+      internalID: 21300111
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    nameFileIdTable:
+      HarbourPorpoise_swim_under_travel_0_d0: 21300000
+      HarbourPorpoise_swim_under_travel_1_d0: 21300001
+      HarbourPorpoise_swim_under_travel_2_d0: 21300002
+      HarbourPorpoise_swim_under_travel_3_d0: 21300003
+      HarbourPorpoise_swim_under_travel_4_d0: 21300004
+      HarbourPorpoise_swim_under_travel_5_d0: 21300005
+      HarbourPorpoise_swim_under_veer_left_0_d0: 21300006
+      HarbourPorpoise_swim_under_veer_left_1_d0: 21300007
+      HarbourPorpoise_swim_under_veer_left_2_d0: 21300008
+      HarbourPorpoise_swim_under_veer_left_3_d0: 21300009
+      HarbourPorpoise_swim_under_veer_right_0_d0: 21300010
+      HarbourPorpoise_swim_under_veer_right_1_d0: 21300011
+      HarbourPorpoise_swim_under_veer_right_2_d0: 21300012
+      HarbourPorpoise_swim_under_veer_right_3_d0: 21300013
+      HarbourPorpoise_swim_under_travel_0_d1: 21300014
+      HarbourPorpoise_swim_under_travel_1_d1: 21300015
+      HarbourPorpoise_swim_under_travel_2_d1: 21300016
+      HarbourPorpoise_swim_under_travel_3_d1: 21300017
+      HarbourPorpoise_swim_under_travel_4_d1: 21300018
+      HarbourPorpoise_swim_under_travel_5_d1: 21300019
+      HarbourPorpoise_swim_under_veer_left_0_d1: 21300020
+      HarbourPorpoise_swim_under_veer_left_1_d1: 21300021
+      HarbourPorpoise_swim_under_veer_left_2_d1: 21300022
+      HarbourPorpoise_swim_under_veer_left_3_d1: 21300023
+      HarbourPorpoise_swim_under_veer_right_0_d1: 21300024
+      HarbourPorpoise_swim_under_veer_right_1_d1: 21300025
+      HarbourPorpoise_swim_under_veer_right_2_d1: 21300026
+      HarbourPorpoise_swim_under_veer_right_3_d1: 21300027
+      HarbourPorpoise_swim_under_travel_0_d2: 21300028
+      HarbourPorpoise_swim_under_travel_1_d2: 21300029
+      HarbourPorpoise_swim_under_travel_2_d2: 21300030
+      HarbourPorpoise_swim_under_travel_3_d2: 21300031
+      HarbourPorpoise_swim_under_travel_4_d2: 21300032
+      HarbourPorpoise_swim_under_travel_5_d2: 21300033
+      HarbourPorpoise_swim_under_veer_left_0_d2: 21300034
+      HarbourPorpoise_swim_under_veer_left_1_d2: 21300035
+      HarbourPorpoise_swim_under_veer_left_2_d2: 21300036
+      HarbourPorpoise_swim_under_veer_left_3_d2: 21300037
+      HarbourPorpoise_swim_under_veer_right_0_d2: 21300038
+      HarbourPorpoise_swim_under_veer_right_1_d2: 21300039
+      HarbourPorpoise_swim_under_veer_right_2_d2: 21300040
+      HarbourPorpoise_swim_under_veer_right_3_d2: 21300041
+      HarbourPorpoise_swim_under_travel_0_d3: 21300042
+      HarbourPorpoise_swim_under_travel_1_d3: 21300043
+      HarbourPorpoise_swim_under_travel_2_d3: 21300044
+      HarbourPorpoise_swim_under_travel_3_d3: 21300045
+      HarbourPorpoise_swim_under_travel_4_d3: 21300046
+      HarbourPorpoise_swim_under_travel_5_d3: 21300047
+      HarbourPorpoise_swim_under_veer_left_0_d3: 21300048
+      HarbourPorpoise_swim_under_veer_left_1_d3: 21300049
+      HarbourPorpoise_swim_under_veer_left_2_d3: 21300050
+      HarbourPorpoise_swim_under_veer_left_3_d3: 21300051
+      HarbourPorpoise_swim_under_veer_right_0_d3: 21300052
+      HarbourPorpoise_swim_under_veer_right_1_d3: 21300053
+      HarbourPorpoise_swim_under_veer_right_2_d3: 21300054
+      HarbourPorpoise_swim_under_veer_right_3_d3: 21300055
+      HarbourPorpoise_swim_under_travel_0_d4: 21300056
+      HarbourPorpoise_swim_under_travel_1_d4: 21300057
+      HarbourPorpoise_swim_under_travel_2_d4: 21300058
+      HarbourPorpoise_swim_under_travel_3_d4: 21300059
+      HarbourPorpoise_swim_under_travel_4_d4: 21300060
+      HarbourPorpoise_swim_under_travel_5_d4: 21300061
+      HarbourPorpoise_swim_under_veer_left_0_d4: 21300062
+      HarbourPorpoise_swim_under_veer_left_1_d4: 21300063
+      HarbourPorpoise_swim_under_veer_left_2_d4: 21300064
+      HarbourPorpoise_swim_under_veer_left_3_d4: 21300065
+      HarbourPorpoise_swim_under_veer_right_0_d4: 21300066
+      HarbourPorpoise_swim_under_veer_right_1_d4: 21300067
+      HarbourPorpoise_swim_under_veer_right_2_d4: 21300068
+      HarbourPorpoise_swim_under_veer_right_3_d4: 21300069
+      HarbourPorpoise_swim_under_travel_0_d5: 21300070
+      HarbourPorpoise_swim_under_travel_1_d5: 21300071
+      HarbourPorpoise_swim_under_travel_2_d5: 21300072
+      HarbourPorpoise_swim_under_travel_3_d5: 21300073
+      HarbourPorpoise_swim_under_travel_4_d5: 21300074
+      HarbourPorpoise_swim_under_travel_5_d5: 21300075
+      HarbourPorpoise_swim_under_veer_left_0_d5: 21300076
+      HarbourPorpoise_swim_under_veer_left_1_d5: 21300077
+      HarbourPorpoise_swim_under_veer_left_2_d5: 21300078
+      HarbourPorpoise_swim_under_veer_left_3_d5: 21300079
+      HarbourPorpoise_swim_under_veer_right_0_d5: 21300080
+      HarbourPorpoise_swim_under_veer_right_1_d5: 21300081
+      HarbourPorpoise_swim_under_veer_right_2_d5: 21300082
+      HarbourPorpoise_swim_under_veer_right_3_d5: 21300083
+      HarbourPorpoise_swim_under_travel_0_d6: 21300084
+      HarbourPorpoise_swim_under_travel_1_d6: 21300085
+      HarbourPorpoise_swim_under_travel_2_d6: 21300086
+      HarbourPorpoise_swim_under_travel_3_d6: 21300087
+      HarbourPorpoise_swim_under_travel_4_d6: 21300088
+      HarbourPorpoise_swim_under_travel_5_d6: 21300089
+      HarbourPorpoise_swim_under_veer_left_0_d6: 21300090
+      HarbourPorpoise_swim_under_veer_left_1_d6: 21300091
+      HarbourPorpoise_swim_under_veer_left_2_d6: 21300092
+      HarbourPorpoise_swim_under_veer_left_3_d6: 21300093
+      HarbourPorpoise_swim_under_veer_right_0_d6: 21300094
+      HarbourPorpoise_swim_under_veer_right_1_d6: 21300095
+      HarbourPorpoise_swim_under_veer_right_2_d6: 21300096
+      HarbourPorpoise_swim_under_veer_right_3_d6: 21300097
+      HarbourPorpoise_swim_under_travel_0_d7: 21300098
+      HarbourPorpoise_swim_under_travel_1_d7: 21300099
+      HarbourPorpoise_swim_under_travel_2_d7: 21300100
+      HarbourPorpoise_swim_under_travel_3_d7: 21300101
+      HarbourPorpoise_swim_under_travel_4_d7: 21300102
+      HarbourPorpoise_swim_under_travel_5_d7: 21300103
+      HarbourPorpoise_swim_under_veer_left_0_d7: 21300104
+      HarbourPorpoise_swim_under_veer_left_1_d7: 21300105
+      HarbourPorpoise_swim_under_veer_left_2_d7: 21300106
+      HarbourPorpoise_swim_under_veer_left_3_d7: 21300107
+      HarbourPorpoise_swim_under_veer_right_0_d7: 21300108
+      HarbourPorpoise_swim_under_veer_right_1_d7: 21300109
+      HarbourPorpoise_swim_under_veer_right_2_d7: 21300110
+      HarbourPorpoise_swim_under_veer_right_3_d7: 21300111

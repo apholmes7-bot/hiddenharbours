@@ -789,16 +789,43 @@ namespace HiddenHarbours.Player
 
         public string SeatedHelmStateKey => TrySeatedHelm(out string state, out _) ? state : null;
 
+        // The rest request names a particular bunk. Leave the walker's feet at the wake
+        // point and move only the posed mesh, in the same frame as the rocking mattress.
+        internal bool TryBunkPose(out Vector3 local, out float yaw)
+        {
+            local = default;
+            yaw = 0f;
+            if (!SleepFlow.HoldsTheWorld || _carried || _mode != ControlMode.OnDeck ||
+                _boat == null || _boat.Hull == null) return false;
+            var request = SleepFlow.Request;
+            var visual = _boat.Hull.Visual;
+            if (!request.Aboard || request.BoatHullId != _boat.Hull.Id || visual == null ||
+                visual.BunkMounts == null || visual.Interior == null || visual.Interior.Anchors == null ||
+                _deckWalk == null || !_deckWalk.InsideCabin) return false;
+            foreach (var a in visual.Interior.Anchors)
+            {
+                if (a == null || !a.HasBunkGeometry || string.IsNullOrEmpty(a.Id) ||
+                    !request.BedId.EndsWith(a.Id, System.StringComparison.Ordinal)) continue;
+                local = a.MattressCentre - Vector3.forward * visual.BunkMounts.SleepBedZ;
+                yaw = Vector2.SignedAngle(Vector2.up, a.PillowEnd - a.MattressCentre);
+                return true;
+            }
+            return false;
+        }
+
         // HullWalkRigExtractor moves the room's faces forward in depth by the diagonal
         // of the shell bounds. On a hull enclosing the whole room, the mesh has those
         // same bounds. Keep this independent of the stand point used for interaction.
-        internal float HelmRoomDepth
+        internal float RoomDepth
         {
             get
             {
-                if (_carried || _mode != ControlMode.Aboard || _boat == null || _boat.Hull == null) return 0f;
+                if (_carried || _boat == null || _boat.Hull == null) return 0f;
                 var visual = _boat.Hull.Visual;
-                if (visual == null || !visual.HelmUsesRoomDepth || visual.HullMesh == null) return 0f;
+                if (visual == null || visual.HullMesh == null) return 0f;
+                bool inside = _mode == ControlMode.OnDeck && visual.WalkUsesRoomDepth &&
+                              _deckWalk != null && _deckWalk.InsideCabin;
+                if (!inside && !(_mode == ControlMode.Aboard && visual.HelmUsesRoomDepth)) return 0f;
                 var mesh = visual.HullMesh.Mesh;
                 return mesh != null ? mesh.bounds.size.magnitude : 0f;
             }

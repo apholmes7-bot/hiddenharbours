@@ -38,7 +38,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(256, resolved.width);
             Assert.AreEqual(256, resolved.height);
             Assert.AreEqual(TerrainTexArrayBuilder.Depth, resolved.depth);
-            Assert.AreEqual(63, resolved.depth);
+            Assert.AreEqual(78, resolved.depth);
         }
     }
 }

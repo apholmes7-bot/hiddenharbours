@@ -37,8 +37,13 @@ MonoBehaviour:
     BackMetres: 0.04
     BackHalfSizeMetres: {x: 0.065, y: 0.042}
   MountChoices:
+  - HullId: hullmesh.lobster_carrier_iso
+    Mount: 3
+    LiftWithRoof: 1
+    Reason: Screened sidelights stand at the wheelhouse roof edges.
   - HullId: hullmesh.mussel_boat_iso
     Mount: 3
+    LiftWithRoof: 1
     Reason: Both light housings are drawn on the wheelhouse sides.
   - HullId: hullmesh.cape_islander_iso
     Mount: 0
@@ -321,6 +326,24 @@ MonoBehaviour:
     SurfaceMetres: {x: 0.6608403, y: 5.6785154, z: 2.550001}
     NormalMetres: {x: 0.8049724, y: 0.56455183, z: -0.18248491}
     LensMetres: {x: 0.6930392, y: 5.7010975, z: 2.5427015}
+  - HullId: hullmesh.lobster_carrier_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -1.72, y: 1.6, z: 3.73}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -1.72, y: 1.6, z: 3.73}
+  - HullId: hullmesh.lobster_carrier_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 1.72, y: 1.6, z: 3.73}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 1.72, y: 1.6, z: 3.73}
+  - HullId: hullmesh.lobster_carrier_iso
+    Row: 6
+    Mount: 3
+    SurfaceMetres: {x: 0.95, y: 2.45, z: 4.01}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 0.95, y: 2.45, z: 4.01}
   - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
     Row: 0
     Mount: 0
@@ -766,6 +789,11 @@ MonoBehaviour:
     NormalMetres: {x: 0, y: 0, z: 0}
     LensMetres: {x: 0.3441818, y: 0.925, z: 1.12}
   WorkLightChoices:
+  - HullId: hullmesh.lobster_carrier_iso
+    Kind: 3
+    Reason: Two aft roof floods illuminate the tank aisle.
+    ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.mussel_boat_iso
     Kind: 3
     Reason: Two flood heads stand on the aft roof edge over the grader.
@@ -928,6 +956,14 @@ MonoBehaviour:
     Kind: 0
     MountMetres: {x: 0, y: -1.4999977, z: 2.865}
     LensMetres: {x: 0, y: -1.4999977, z: 2.809}
+  - HullId: hullmesh.lobster_carrier_iso
+    Kind: 3
+    MountMetres: {x: -1.05, y: -0.06, z: 3.7}
+    LensMetres: {x: -1.05, y: -0.06, z: 3.7}
+  - HullId: hullmesh.lobster_carrier_iso
+    Kind: 3
+    MountMetres: {x: 1.05, y: -0.06, z: 3.7}
+    LensMetres: {x: 1.05, y: -0.06, z: 3.7}
   - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.34000117, z: 2.859144}
