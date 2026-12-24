@@ -1,0 +1,15 @@
+{
+ "id": "wildlife.coyote", "idIsProposal": true, "displayName": "Coyote", "idle": "stand", "everyNights": 3, "extraNights": 0.15,
+ "beatSeconds": 55,
+ "travel": { "farMetres": 8, "far": "trot", "near": "walk" },
+ "out": [[19.6, 6.3]],
+ "momentHours": [[20, 6]],
+ "share": 1,
+ "bask": null,
+ "acts": {
+  "moment": { "filler": "stand", "phrases": [[{ "s": "sitdown" }, { "s": "sit", "t": [0.8, 1.6] }, { "s": "headback" }, { "s": "howl" }, { "s": "lull", "t": [1.4, 2.6] }, { "s": "howl" }, { "s": "lull", "t": [1.4, 2.6] }, { "s": "howl" }, { "s": "headback", "rev": true }, { "s": "sit", "t": [1, 2.5] }, { "s": "sitdown", "rev": true }], [{ "s": "stand", "t": [1, 2] }, { "s": "feed", "t": [3, 6] }]] },
+  "roam": { "filler": "stand", "phrases": [[{ "s": "feed", "t": [4, 9], "free": 1 }, { "s": "alert", "t": [1.5, 3], "free": 1 }], [{ "s": "sitdown" }, { "s": "sit", "t": [4, 9] }, { "s": "sitdown", "rev": true }]] }
+ },
+ "staysHome": { "wind": 15, "sea01": 0.85, "rain": 0.85, "snow": 0.85, "visibility": 0.05 },
+ "react": { "look": 14, "leave": 8, "upwind": 1.5, "downwind": 0.7, "fullScentWind": 4, "stillSpeed": 0.15, "startleSpeed": 1.4, "sprintSpeed": 3.4, "alertSeconds": 3, "settleSeconds": 6, "walkSeconds": 26, "fleeSeconds": 8, "hideSeconds": 25, "returnSeconds": 12 }
+}

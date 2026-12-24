@@ -20,7 +20,6 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public sealed class CarryPickClipsTests
     {
-        private const string FisherSkin = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         private const string BedPath = "Assets/_Project/Data/PickingBeds/StPetersWestTrailMussels.asset";
 
         // ---- the pick cue ---------------------------------------------------------------------------
@@ -169,8 +168,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("timing.pick", timing.Id);
             Assert.AreEqual(0f, timing.ImpactDelaySeconds, "nothing waits on a contact frame");
 
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkin);
-            Assert.IsNotNull(skin, FisherSkin);
+            var skin = ShippedCharacterSkin.Fisher;
+            Assert.IsNotNull(skin);
             Assert.IsTrue(skin.TryGetClip(PlayerFishingAnimMath.PickStateKey, out var clip), "the player carries pickShell");
             Assert.IsTrue(skin.DrawsAsMesh(PlayerFishingAnimMath.PickStateKey), "pickShell is switched on");
             Assert.IsFalse(clip.Loop, "the pick is a one-shot");
@@ -266,7 +265,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNull(TwoHandCarryClips.StateFor(table, TwoHandBeat.None, CharacterGait.Walk));
             Assert.IsNull(TwoHandCarryClips.StateFor(null, TwoHandBeat.Hold, CharacterGait.Idle));
 
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkin);
+            var skin = ShippedCharacterSkin.Fisher;
             Assert.IsNotNull(skin);
             foreach (string key in new[] { table.TwoHandIdleState, table.TwoHandWalkState, table.TwoHandLiftState, table.TwoHandSetState })
             {
@@ -354,7 +353,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(row.RestGripMetres.z, row.GripAbovePivotMeters, 1e-4f,
                 "resting, the load's pivot is on the ground: it is gripped as high as the rig's ground grip");
 
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkin);
+            var skin = ShippedCharacterSkin.Fisher;
             Assert.AreNotEqual(CharacterSkinDef.NoBone, skin.IndexOfBone(row.SocketLeft), row.SocketLeft);
             Assert.AreNotEqual(CharacterSkinDef.NoBone, skin.IndexOfBone(row.SocketRight), row.SocketRight);
             Assert.AreNotEqual(CharacterSkinDef.NoBone, skin.IndexOfBone(row.BodyBone), row.BodyBone);
@@ -365,7 +364,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var table = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath);
             CharacterCarryPoseDef.Row row = table.TwoHandItem;
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkin);
+            var skin = ShippedCharacterSkin.Fisher;
             var go = new GameObject("TwoHandLoadFigure");
             _made.Add(go);
             var figure = go.AddComponent<IsoCharacterFigureRenderer>();

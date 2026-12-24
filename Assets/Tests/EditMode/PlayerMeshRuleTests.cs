@@ -25,8 +25,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         private static CharacterSkinDef Skin(string preset)
         {
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
-                $"Assets/_Project/Data/Characters/Skin/{preset}.asset");
+            var skin = ShippedCharacterSkin.For(preset);
             Assert.IsNotNull(skin, preset);
             Assert.IsTrue(skin.IsUsable(), preset + " is not usable");
             return skin;

@@ -1,0 +1,183 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.water_scooter",
+ "no": 24,
+ "name": "Water scooter",
+ "kind": "card",
+ "hulls": [
+  "boat.jet_ski"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 0,
+  "lever": "bars"
+ },
+ "tells": "handlebars over a bright cowl, one round dial in the pad",
+ "trim": {
+  "default": "signal-yellow",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "signal-yellow": {
+    "day": [
+     "#797617",
+     "#95871d",
+     "#c8a84d",
+     "#deba65"
+    ],
+    "night": [
+     "#252811",
+     "#2c2e13",
+     "#3a3725",
+     "#403d2d"
+    ],
+    "lamp1": [
+     "#77530b",
+     "#8d5e0d",
+     "#b6721f",
+     "#c87d28"
+    ],
+    "lamp2": [
+     "#4f3d0d",
+     "#5e450f",
+     "#7a5521",
+     "#865d2a"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#797617",
+     "#95871d",
+     "#c8a84d",
+     "#deba65"
+    ],
+    "night": [
+     "#252811",
+     "#2c2e13",
+     "#3a3725",
+     "#403d2d"
+    ],
+    "lamp1": [
+     "#77530b",
+     "#8d5e0d",
+     "#b6721f",
+     "#c87d28"
+    ],
+    "lamp2": [
+     "#4f3d0d",
+     "#5e450f",
+     "#7a5521",
+     "#865d2a"
+    ]
+   },
+   "seafoam": {
+    "day": [
+     "#797617",
+     "#95871d",
+     "#c8a84d",
+     "#deba65"
+    ],
+    "night": [
+     "#252811",
+     "#2c2e13",
+     "#3a3725",
+     "#403d2d"
+    ],
+    "lamp1": [
+     "#77530b",
+     "#8d5e0d",
+     "#b6721f",
+     "#c87d28"
+    ],
+    "lamp2": [
+     "#4f3d0d",
+     "#5e450f",
+     "#7a5521",
+     "#865d2a"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#797617",
+     "#95871d",
+     "#c8a84d",
+     "#deba65"
+    ],
+    "night": [
+     "#252811",
+     "#2c2e13",
+     "#3a3725",
+     "#403d2d"
+    ],
+    "lamp1": [
+     "#77530b",
+     "#8d5e0d",
+     "#b6721f",
+     "#c87d28"
+    ],
+    "lamp2": [
+     "#4f3d0d",
+     "#5e450f",
+     "#7a5521",
+     "#865d2a"
+    ]
+   }
+  }
+ },
+ "card": {
+  "sheet": "sheets/dashes/24_water_scooter_card.png",
+  "cell": [384, 192],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/24_water_scooter_trim.png",
+   "cell": [164, 30],
+   "at": [110, 134],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "proposal": true,
+ "lists": {
+  "now": {
+   "pieces": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "at": [148, 61]
+    }
+   ]
+  },
+  "full": {
+   "pieces": [
+    {
+     "kind": "SpeedLog",
+     "piece": "speed_bare",
+     "at": [148, 51]
+    }
+   ]
+  },
+  "phone": {
+   "pieces": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "at": [148, 61]
+    }
+   ]
+  }
+ },
+ "phone_drops": [],
+ "damage": "the cowl split, a grip torn",
+ "note": "a card, not a strip: the game would place it bottom centre as it does a tiller",
+ "memory_mb": 1.7
+}

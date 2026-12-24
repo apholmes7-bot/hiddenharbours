@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle dashes</title>
+<style>
+:root{color-scheme:light dark;--bg:#e7e9e0;--fg:#1b2228;--line:#a6aaa2;--card:#f3f4ec;--hot:#a33124}
+@media(prefers-color-scheme:dark){:root{--bg:#1b2228;--fg:#e7e9e0;--line:#4f5e68;--card:#28323a;--hot:#ff6f5c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+header{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;border-bottom:1px solid var(--line)}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px}label.t{flex-direction:row;align-items:center;gap:5px;font-size:13px}
+select,button,input[type=range]{font:inherit;min-height:32px}select{max-width:270px}
+#stage{overflow:auto;padding:16px}canvas{display:block;image-rendering:pixelated;touch-action:none;outline:1px solid var(--line)}canvas:focus-visible{outline:3px solid var(--hot)}
+#under{padding:0 16px 24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}h2{font-size:15px;margin:0 0 8px}
+#vals{display:flex;flex-wrap:wrap;gap:6px 14px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:3px 8px 3px 0;vertical-align:top;font-weight:400}th{font-weight:600}
+.p{color:var(--hot);font-weight:600}
+</style>
+<header>
+<label>Vehicle<select id="car"></select></label><label>Paint<select id="paint"></select></label>
+<label>Light and state<select id="state"><option value="day">day<option value="night">night<option value="off">off<option value="broken">broken</select></label>
+<label>Window<select id="win"><option value="1280x720">1280 x 720<option value="1920x1080">1920 x 1080<option value="844x390">phone, 844 x 390</select></label>
+<label class="t"><input type="checkbox" id="areas">touch areas</label><label class="t"><input type="checkbox" id="marks" checked>mark proposals</label>
+<label class="t"><input type="checkbox" id="all">every lamp lit</label><label class="t"><input type="checkbox" id="wet">rain</label><label class="t"><input type="checkbox" id="nums">numbers on the dial</label><label class="t"><input type="checkbox" id="prop">proposal gauges</label>
+</header>
+<div id="stage"><canvas id="c" tabindex="0" aria-label="The view from the seat. Drive with W A S D or the arrow keys, brake with Space."></canvas></div>
+<div id="under"><section><h2>What the game would tell her</h2><div id="vals"></div></section>
+<section><h2>Controls</h2><table id="keys"></table></section><section><h2>Now</h2><div id="now" aria-live="off"></div></section></div>
+<script src="data.js"></script><script src="page.js"></script></html>

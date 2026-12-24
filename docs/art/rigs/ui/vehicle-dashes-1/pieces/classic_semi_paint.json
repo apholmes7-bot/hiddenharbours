@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.classic_semi_paint",
+ "dash": "vehicle_dash.classic_semi",
+ "kind": "paint",
+ "size": [142, 56],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [142, 56],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.classic_semi_fleet_white"
+     ],
+     "ramp": [
+      "#8c928c",
+      "#a6aaa2",
+      "#bfc2b9",
+      "#d5d8cf",
+      "#e7e9e0",
+      "#f3f4ec"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.classic_semi_faded_red"
+     ],
+     "ramp": [
+      "#4f2725",
+      "#63322f",
+      "#7a3f3b",
+      "#914e49",
+      "#a8625b",
+      "#bf786f"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.classic_semi_harbour_teal"
+     ],
+     "ramp": [
+      "#123a3a",
+      "#1b4d4b",
+      "#26635e",
+      "#357b73",
+      "#4d968b",
+      "#6cb1a4"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.classic_semi_sage_green"
+     ],
+     "ramp": [
+      "#3a4636",
+      "#4a5843",
+      "#5c6b52",
+      "#718063",
+      "#889777",
+      "#a1ae90"
+     ]
+    }
+   ],
+   "sheet": "sheets/classic_semi_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 254464
+}

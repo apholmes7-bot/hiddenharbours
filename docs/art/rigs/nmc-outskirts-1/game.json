@@ -1,0 +1,124 @@
+{
+  "station": {
+    "creekStore": "store",
+    "creekPylon": "pylon",
+    "creekCanopy": "canopy",
+    "iceAndJugs": "ice",
+    "firewood": "firewood",
+    "propaneCage": "propane",
+    "airCorner": "air"
+  },
+  "sites": {
+    "station": [
+      0,
+      0
+    ],
+    "plant": [
+      0,
+      0
+    ],
+    "hall": [
+      0,
+      0
+    ],
+    "boatYard": [
+      -148.4,
+      235.9
+    ],
+    "fishingYard": [
+      -301,
+      125
+    ],
+    "camp": [
+      0,
+      0
+    ]
+  },
+  "led": {
+    "width": 0.15,
+    "reach": 4,
+    "strength": 0.43,
+    "limit": 0.6,
+    "colour": "#fff2dc"
+  },
+  "incandescent": {
+    "width": 0.14,
+    "reach": 3.5,
+    "strength": 0.46,
+    "limit": 0.6,
+    "colour": "#ffcf89"
+  },
+  "metalHalide": {
+    "width": 0.24,
+    "reach": 5,
+    "strength": 0.5,
+    "limit": 0.7,
+    "colour": "#edf7ff"
+  },
+  "boardRange": 0.45,
+  "fit": {
+    "boatYard": {
+      "ground": [
+        [
+          "gravelApron",
+          10.2,
+          4.95
+        ],
+        [
+          "earthTrack",
+          7.9,
+          0
+        ],
+        [
+          "earthTrack",
+          7.9,
+          -1.25
+        ]
+      ],
+      "things": [
+        [
+          "skiffOnTrailer",
+          9,
+          4.5
+        ],
+        [
+          "outboardStand",
+          7.7,
+          -1.7
+        ],
+        [
+          "mooringGear",
+          7.75,
+          0.45
+        ]
+      ],
+      "winter": [
+        [
+          "snowPatchB",
+          7.9,
+          2.8
+        ]
+      ]
+    },
+    "station": {
+      "heaps": [
+        [
+          "ploughHeapS",
+          -169,
+          127.4
+        ],
+        [
+          "ploughHeapS",
+          -138,
+          113.6
+        ],
+        [
+          "ploughHeapS",
+          -138,
+          97.6
+        ]
+      ]
+    }
+  },
+  "waterStep": 1.75
+}

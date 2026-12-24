@@ -1,0 +1,65 @@
+{
+ "id": "den.nmc_clam_flats_raccoon",
+ "idIsProposal": true,
+ "region": "nine_mile_creek",
+ "species": "wildlife.raccoon",
+ "home": "The clam flats at low tide",
+ "den": {
+  "node": "den",
+  "heading": 2,
+  "prop": null
+ },
+ "slots": [
+  "a"
+ ],
+ "nodes": {
+  "den": [64, -146],
+  "n1": [70, -147],
+  "n2": [76, -148.5],
+  "f1": [80, -150],
+  "f2": [82, -153],
+  "s1": [74, -156],
+  "n3": [72, -139],
+  "d": [86, -157],
+  "kelp": [90, -151.5]
+ },
+ "legs": [
+  ["den", "n1"],
+  ["n1", "n2"],
+  ["n2", "f1"],
+  ["f1", "f2"],
+  ["n2", "s1"],
+  ["n1", "n3"],
+  ["f2", "s1"],
+  ["f1", "n3"],
+  ["f2", "d"],
+  ["d", "s1"],
+  ["f1", "kelp"],
+  ["f2", "kelp"],
+  ["d", "kelp"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "f1",
+   "kind": "clams"
+  },
+  {
+   "node": "f2",
+   "kind": "clams"
+  }
+ ],
+ "bask": [],
+ "cover": [
+  "den",
+  "s1",
+  "n3",
+  "kelp"
+ ],
+ "lookouts": [],
+ "tide": {
+  "belowLevel": 0.3
+ },
+ "waterEntries": [],
+ "note": "Out only while the tide stands under 0.3 m. When the flood turns it off the flats the host walks it to its den."
+}

@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.Collections;
 using System.IO;
 using HiddenHarbours.App;
@@ -20,7 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
     public class NmcWinterTownTests
     {
-        const int Width = 960, Height = 540;
+        static readonly int Width = System.Environment.GetEnvironmentVariable("HH_OUTSKIRTS") == "1" ? 704 : 960, Height = Width * 9 / 16;
         WharfNightStage stage;
         RenderTexture target;
         System.Func<string, byte[]> original;
@@ -93,6 +93,48 @@ namespace HiddenHarbours.Tests.PlayMode
             stage = null;
         }
 
+        [UnityTest]
+        public IEnumerator PoolAndLaundryFollowTheSeasonWithoutReloading()
+        {
+            Assert.AreNotEqual(Path.GetFullPath(SaveStore.DefaultPath), Path.GetFullPath(SaveStore.ActivePath));
+            original = RoadFloorStreamer.ReadBytes;
+            stage = new WharfNightStage("NineMileCreek", "pool", Height);
+            yield return stage.Load();
+            var view = GameObject.Find("NmcOutskirts").GetComponent<NmcOutskirtsView>();
+            var pool = System.Array.Find(view.Faces, f => f.Closed);
+            Assert.NotNull(pool);
+            Assert.AreEqual(8, System.Array.FindAll(view.Faces, f => f.Roof && f.Roof.name.StartsWith("roof_")).Length);
+            var water = pool.Surface.transform.Find("Decal " + pool.Water[0].name).GetComponent<SpriteRenderer>();
+            var clock = GameServices.Clock;
+            clock.TimeScale = 0;
+            double noon = PlateCalendar.SecondsAt(GameServices.Config, Season.HighSummer, 16, 12);
+            IEnumerator Seek(double at)
+            {
+                clock.SeekTo(at);
+                FoliageSnowBridge.PublishFromClock();
+                for (int i = 0; i < 5; i++) yield return null;
+            }
+            var ripples = new System.Collections.Generic.HashSet<Sprite>();
+            for (int i = 0; i < 4; i++)
+            {
+                yield return Seek(noon + (i + .25) * pool.RippleSeconds);
+                Assert.IsTrue(water.enabled);
+                ripples.Add(water.sprite);
+            }
+            Assert.AreEqual(4, ripples.Count);
+            yield return Seek(PlateCalendar.SecondsAt(GameServices.Config, Season.HardWinter, 16, 12));
+            Assert.AreSame(pool.Closed, pool.Surface.sprite);
+            Assert.IsFalse(pool.Surface.transform.Find("lamp_0").gameObject.activeSelf);
+            Assert.IsFalse(water.enabled);
+            Assert.IsFalse(view.Bare[0].activeSelf);
+            Assert.IsTrue(view.Winter[0].activeSelf);
+            yield return Seek(noon);
+            Assert.AreNotSame(pool.Closed, pool.Surface.sprite);
+            Assert.IsTrue(pool.Surface.transform.Find("lamp_0").gameObject.activeSelf);
+            Assert.IsTrue(view.Bare[0].activeSelf);
+            Assert.IsFalse(view.Winter[0].activeSelf);
+        }
+
         [UnityTest, Timeout(900000)]
         public IEnumerator Survey()
         {
@@ -127,6 +169,24 @@ namespace HiddenHarbours.Tests.PlayMode
             var photo = stage.Track(new Texture2D(Width, Height, TextureFormat.RGB24, false));
             var raw = stage.Track(new Texture2D(Width, Height, TextureFormat.RGBAHalf, false, true));
             // Identical fixed print exposure on both sides. No extra lights or weather.
+            bool outskirts = System.Environment.GetEnvironmentVariable("HH_OUTSKIRTS") == "1";
+            var places = outskirts ? new (string name, float x, float y, float height)[] {
+                ("station", -154, 122, 51), ("store", -155, 138, 17), ("pumps", -155, 111, 26),
+                ("plant", -262, -41, 41), ("hall", -157, 64, 22), ("boat", -144, 239, 19),
+                ("fishing", -301, 126, 24), ("pool", -37, -78, 16), ("camp", -6, -58, 24),
+                ("anglers", 12, -94, 17), ("market-board", 91, 130, 12.375f),
+                ("market", 91, 130, 16), ("teal", -206, 118, 16),
+                ("water", 132, 87, 27), ("square", -208, 250, 24)
+            } : Views;
+            if (outskirts)
+            {
+                var textures = new System.Collections.Generic.HashSet<Texture>();
+                long bytes = 0;
+                foreach (var r in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include))
+                    if (r.sprite && textures.Add(r.sprite.texture))
+                        bytes += (long)r.sprite.texture.width * r.sprite.texture.height * 4;
+                Debug.Log($"Survey sheets {textures.Count} RGBA {bytes}");
+            }
             var ramp = new byte[65536];
             var clock = GameServices.Clock;
             Time.timeScale = 1;
@@ -143,10 +203,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsFalse(ShaderUtil.ShaderHasError(reference));
             }
             foreach (var period in new[] { ("summer", Season.HighSummer, 12f), ("dusk", Season.TheTurn, 18f),
-                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, 20f),
+                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, outskirts ? 12f : 20f),
                 ("festive", Season.HardWinter, 22f) })
             {
-                float gain = period.Item2 == Season.HardWinter ? 10 : period.Item1 == "dusk" ? 3 : 1;
+                float gain = outskirts && period.Item1 == "parade" ? 1 : period.Item2 == Season.HardWinter ? 10 : period.Item1 == "dusk" ? 3 : 1;
                 for (int i = 0; i < 32768; i++)
                 {
                     float v = Mathf.HalfToFloat((ushort)i);
@@ -162,19 +222,41 @@ namespace HiddenHarbours.Tests.PlayMode
                     foreach (var mount in Object.FindObjectsByType<UnityEngine.Rendering.SortingGroup>())
                         if (mount.name.StartsWith("Midwinter "))
                             Debug.Log("Survey mount " + mount.transform.parent.name);
-                foreach (var view in Views)
+                foreach (var view in places)
                 {
+                    if (outskirts)
+                    {
+                        bool paradeView = view.name == "square" || view.name == "water";
+                        if (paradeView && period.Item1 != "night" && period.Item1 != "festive") continue;
+                        if (!paradeView && period.Item1 == "night" && view.name != "store" && view.name != "pool") continue;
+                        if (period.Item1 == "dusk" && view.name != "plant" && view.name != "hall") continue;
+                        if (period.Item1 == "festive" && !paradeView && view.name != "hall" && view.name != "pumps" && view.name != "boat" && view.name != "plant" && view.name != "fishing" && view.name != "store") continue;
+                        if (period.Item1 == "parade" && view.name != "plant" && view.name != "pool" && view.name != "fishing" && view.name != "hall" && view.name != "station") continue;
+                        if (period.Item1 == "summer" && view.name == "store") continue;
+                    }
                     if (view.name == "road" && period.Item1 != "night") continue;
                     cam.orthographicSize = view.height / 2;
                     cam.transform.position = new Vector3(view.x, view.y, cam.transform.position.z);
                     for (int i = 0; i < 36; i++) yield return null;
-                    if (period.Item1 == "night" && (view.name == "street" || view.name == "wharf"))
+                    if (outskirts ? period.Item1 == "summer" && (view.name == "station" || view.name == "plant") : period.Item1 == "night" && (view.name == "street" || view.name == "wharf"))
                     {
                         var watch = System.Diagnostics.Stopwatch.StartNew();
                         for (int i = 0; i < 120; i++) yield return null;
                         Debug.Log($"Survey ms {view.name} {watch.Elapsed.TotalMilliseconds / 120:F3}");
                     }
                     Save(view.name + "-" + period.Item1);
+                    if (outskirts && view.name == "plant" && period.Item1 == "summer")
+                    {
+                        // Isolate the projected shadow fix from the new court surfaces.
+                        var layer = GameObject.Find("NmcOutskirts");
+                        if (layer)
+                        {
+                            layer.SetActive(false);
+                            for (int i = 0; i < 5; i++) yield return null;
+                            Save("plant-bare");
+                            layer.SetActive(true);
+                        }
+                    }
                     if (period.Item2 == Season.HighSummer && reference && view.name != "bluff" && view.name != "sandstone")
                     {
                         // Compare actual terrain pixels with the base revision at the same
@@ -242,3 +324,4 @@ namespace HiddenHarbours.Tests.PlayMode
     }
 }
 #endif
+

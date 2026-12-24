@@ -16,6 +16,19 @@ MonoBehaviour:
   RegionId: region.rice_point
   DisplayName: Wrecked stern trawler
   Hull: {fileID: 11400000, guid: ed28b14a8679ad344be81d19cf0cfbd0, type: 2}
+  BeachedVisual: {fileID: 11400000, guid: bf3e84ca8834f734c9fa99a2e36ef5e5, type: 2}
+  SolidOutline:
+  - {x: -19.37, y: 3.35}
+  - {x: -18.89, y: -2.13}
+  - {x: -7.85, y: -1.59}
+  - {x: 11.32, y: 0.09}
+  - {x: 19.28, y: 2.16}
+  - {x: 19.55, y: 6.68}
+  - {x: 17.53, y: 8.93}
+  - {x: 8.53, y: 10.02}
+  - {x: 2.44, y: 9.49}
+  - {x: -15.26, y: 7.22}
+  - {x: -19.13, y: 6.36}
   Paint: {fileID: 0}
   Position: {x: -120, y: -124}
   HeadingDegrees: 85
@@ -24,4 +37,6 @@ MonoBehaviour:
   LookStandOffMeters: 0.8
   LookNpcId: npc.rpt_wreck
   RepairableLater: 1
-  Promise: She can be repaired later and worked by the player as part of the campaign. Nothing is built for that yet. There is no repair loop, no campaign step and no owner. Only this flag and the line of text when the player looks at her.
+  Promise: She can be repaired later and worked by the player as part of the campaign.
+    Nothing is built for that yet. There is no repair loop, no campaign step and
+    no owner. Only this flag and the line of text when the player looks at her.

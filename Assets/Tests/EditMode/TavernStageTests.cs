@@ -327,12 +327,21 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheCouples_StandSideBySide_OnOnePhase_Deterministically()
         {
             TavernBandDef band = Band();
-            CharacterSkinDef skin = SkinOf("npc.eileen_doiron");   // a rig 12 skin: draws both halves
+            var cast = CharacterSkinAssetBaker.RoutineActivities().ToLookup(pair => pair.activity, pair => pair.npc);
+            CharacterSkinDef Dancer(NpcDanceActivityDef spot)
+            {
+                var person = cast[spot].Distinct().SingleOrDefault();
+                if (person) return person.Build.Visual.Skin;
+                Assert.IsFalse(spot.TravelsInHold, spot.Id + " needs an assigned partner");
+                return SkinOf("npc.eileen_doiron"); // Unoccupied second pair, both standing clips.
+            }
             foreach (IGrouping<string, NpcDanceActivityDef> couple in band.Dancers.GroupBy(d => d.CoupleId))
             {
                 NpcDanceActivityDef lead = couple.Single(d => d.Role == DanceRole.Lead);
                 NpcDanceActivityDef follow = couple.Single(d => d.Role == DanceRole.Follow);
-                Assert.That(lead.DrawsOn(skin) && follow.DrawsOn(skin), Is.True, couple.Key + ": a rig 12 skin draws both halves");
+                var left = Dancer(lead);
+                var rightSkin = Dancer(follow);
+                Assert.That(lead.DrawsOn(left) && follow.DrawsOn(rightSkin), Is.True, couple.Key);
                 Assert.That(follow.FacingDegrees, Is.EqualTo(lead.FacingDegrees));
                 float f = lead.FacingDegrees * Mathf.Deg2Rad;
                 var right = new Vector2(Mathf.Cos(f), -Mathf.Sin(f));
@@ -344,8 +353,14 @@ namespace HiddenHarbours.Tests.EditMode
                     double a = lead.LoopPhase(null, flow), b = follow.LoopPhase(null, flow);
                     Assert.That(a, Is.EqualTo(b), couple.Key + ": one phase");
                     Assert.That(lead.LoopPhase(null, flow), Is.EqualTo(a), "the same clock, the same phase");
-                    lead.TryPoseAt(skin, a, out _, out float sa);
-                    follow.TryPoseAt(skin, b, out _, out float sb);
+                    Assert.IsTrue(lead.TryPoseAt(left, a, out _, out float sa));
+                    Assert.IsTrue(follow.TryPoseAt(rightSkin, b, out _, out float sb));
+                    if (lead.TravelsInHold)
+                    {
+                        lead.WaltzAt(flow, out _, out _, out _, out float la);
+                        follow.WaltzAt(flow, out _, out _, out _, out float lb);
+                        Assert.AreEqual(la, lb);
+                    }
                     Assert.That(sa, Is.EqualTo(sb), couple.Key + ": both on one frame");
                 }
             }

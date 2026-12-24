@@ -35,6 +35,23 @@ namespace HiddenHarbours.App.Editor
         public static Vector2[] LookPoints(WreckDef wreck)
         {
             Vector2 along = wreck.Along, across = new Vector2(along.y, -along.x);
+            if (wreck.SolidOutline.Length > 0)
+            {
+                // Intersect the athwartship line with both sides at midships.
+                var edges = wreck.SolidOutline;
+                float port = 0, starboard = 0;
+                for (int i = 0; i < edges.Length; i++)
+                {
+                    Vector2 a = edges[i], b = edges[(i + 1) % edges.Length];
+                    float u = Vector2.Dot(a, along), v = Vector2.Dot(b, along);
+                    if ((u < 0) == (v < 0)) continue;
+                    float x = Vector2.Dot(Vector2.Lerp(a, b, u / (u - v)), across);
+                    port = Mathf.Min(port, x);
+                    starboard = Mathf.Max(starboard, x);
+                }
+                return new[] { wreck.Position + across * (port - wreck.LookStandOffMeters),
+                    wreck.Position + across * (starboard + wreck.LookStandOffMeters) };
+            }
             float off = BeachedWreck.SolidSize(wreck).x * 0.5f + wreck.LookStandOffMeters;
             return new[] { wreck.Position - across * off, wreck.Position + across * off };
         }
@@ -72,9 +89,19 @@ namespace HiddenHarbours.App.Editor
                 if (drawn.Wreck != wreck) { drawn.Configure(wreck); EditorUtility.SetDirty(drawn); }
 
                 var solid = placed.GetComponent<BoxCollider2D>();
-                if (solid == null) solid = placed.gameObject.AddComponent<BoxCollider2D>();
-                Vector2 size = BeachedWreck.SolidSize(wreck);
-                if (solid.size != size || solid.offset != Vector2.zero) { solid.size = size; solid.offset = Vector2.zero; EditorUtility.SetDirty(solid); }
+                if (wreck.SolidOutline.Length > 0)
+                {
+                    if (solid != null) UnityEngine.Object.DestroyImmediate(solid);
+                    var shape = placed.GetComponent<PolygonCollider2D>();
+                    if (!shape) shape = placed.gameObject.AddComponent<PolygonCollider2D>();
+                    shape.points = wreck.SolidOutline.Select(p => (Vector2)placed.InverseTransformVector(p)).ToArray();
+                }
+                else
+                {
+                    if (!solid) solid = placed.gameObject.AddComponent<BoxCollider2D>();
+                    solid.size = BeachedWreck.SolidSize(wreck);
+                    solid.offset = Vector2.zero;
+                }
 
                 var points = LookPoints(wreck);
                 Look(placed, LookPortName, points[0], npc);

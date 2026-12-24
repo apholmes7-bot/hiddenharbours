@@ -53,15 +53,9 @@ namespace HiddenHarbours.Core
     /// flipbook's <b>44.1 MB</b> for the same player recipe — <b>74× smaller</b>, and ~6 MB for a
     /// ten-preset cast instead of ~318 MB.</para>
     ///
-    /// <para>⚠️ <b><see cref="MaxBoneInfluences"/> is TWO, and that is a measurement, not a
-    /// default.</b> Most of the skin is rigid — 2,920 of the fisher's 2,992 corners ride one bone
-    /// — but 72 corners on the BLENDED rings (the apron and skirt hems lerping to the torso, the
-    /// short-sleeve hem lerping to the shoulder tip) carry two weights, and collapsing each onto
-    /// its heavier bone costs <b>4.52e-2 m on the fisher: 452× tolerance, every one of the 56
-    /// golden rows failing</b> (2.53e-1 m on nan). A renderer that quietly resolves
-    /// <c>SkinQuality.Auto</c> down to one bone reproduces that catastrophe exactly, silently, and
-    /// only in the hems. A presenter MUST set the blend-weight quality explicitly to at least two
-    /// bones; <see cref="IsUsable"/> refuses a def that claims fewer.</para>
+    /// <para>Rig 13's skirt blends pelvis, thigh and calf. Preserve all three
+    /// weights. The CPU path reads them directly. A SkinnedMeshRenderer would
+    /// need Bone4 for these meshes, even when the project defaults to Bone1.</para>
     ///
     /// <para>⚠️ <b>The bind mesh is the UNION of two topologies.</b> The rig draws 711 faces for the
     /// 308 on-deck poses and 705 for <c>swim</c>, <c>tread</c>, <c>sleep</c> and <c>drive</c>: the
@@ -131,7 +125,7 @@ namespace HiddenHarbours.Core
         /// <summary>The rig's measured maximum influences per vertex, across all ten builds. See the
         /// class remarks: this is the number a renderer's blend-weight quality must MEET, and
         /// dropping to one costs 452× the rig's own tolerance in the hems.</summary>
-        public const int MaxBoneInfluences = 2;
+        public const int MaxBoneInfluences = 3;
 
         /// <summary>A bone index that owns nothing / has no parent.</summary>
         public const int NoBone = -1;
@@ -391,6 +385,9 @@ namespace HiddenHarbours.Core
 
             [Tooltip("Playback rate, from the rig's own ANIMS.ms (fps = 1000/ms).")]
             public float FramesPerSecond;
+
+            [Tooltip("Ground metres per half cycle at the authored speed, zero for stationary or legacy clips.")]
+            public float StepMetres;
 
             [Tooltip("True when the rig marks this clip 'settle' — it spans its frames INCLUSIVELY " +
                      "(u = f/(frames−1)) rather than cyclically. A player that loops a settle clip " +

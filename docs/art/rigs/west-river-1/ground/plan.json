@@ -1,0 +1,5722 @@
+{
+  "schema": "hidden-harbours/wsr-ground-plan@1",
+  "id": "terrain_plan.wsr",
+  "name": "The West River, the ground: part 1",
+  "status": "proposed: nothing in this plan is ruled but what docs/design/west-river.md lists as ruled",
+  "date": "2026-12-23",
+  "brief": "the West River, first drawing",
+  "charter": "docs/design/west-river.md",
+  "units": {
+    "position": "the West River's region metres: centre (0, 0), 760 x 560 m (x -380..380, y -280..280); x metres east, y metres north, both ground metres",
+    "offset": {
+      "dx": 0,
+      "dy": 560,
+      "rule": "Cumberland's metres: x_cmb = x, y_cmb = y + 560. The West River's south edge (y -280) is Cumberland's north edge (y 280). The city's region metres: x_city = x - 1020, y_city = y + 262"
+    },
+    "height": "metres about mean sea level; spring low -2.20, neap low -0.99, mean 0, neap high +0.99, spring high +2.20",
+    "profile": "the river's cross-section is measured from its deepest line",
+    "slope": "a slope 1:n is n metres across for every metre of rise",
+    "texture": "ground/WestRiverSeabed_HeightTex_plan.png: 16-bit grey, 1520 x 1120, 2 texels a metre, texel (col, row) from the top-left centred at x = -380 + (col + 0.5) / 2, y = 280 - (row + 0.5) / 2; height = -6 + 12 x code / 65535. ground/WestRiverSeabed_StillTex_plan.png: the still water on the same scale, code 0 = none (filter the codes, then decode: ADR 0046 s5). ground/WestRiverSplatA.png to F.png: the paint, same size and row order"
+  },
+  "tide": {
+    "mean": 0,
+    "amplitude": 2.2,
+    "levels": {
+      "spring_low": -2.2,
+      "neap_low": -0.99,
+      "mean": 0,
+      "neap_high": 0.99,
+      "spring_high": 2.2
+    },
+    "rule": "the tide of Cumberland and Nine Mile Creek: regions that share ground share a tide"
+  },
+  "region": {
+    "id": "region.west_river",
+    "name": "West River",
+    "centre": [
+      0,
+      0
+    ],
+    "size": [
+      760,
+      560
+    ],
+    "texels": [
+      1520,
+      1120
+    ],
+    "perMetre": 2,
+    "range": [
+      -6,
+      6
+    ],
+    "world_origin": [
+      0,
+      1120
+    ],
+    "state": "proposed: it is in no list of the world yet"
+  },
+  "seam": {
+    "rule": "row 1119 carries Cumberland's row 0 code for code, in the height texture and the still texture; column 1519 is ground/seam-east.json",
+    "south": {
+      "rows": 1,
+      "columns": 1520,
+      "height_code": 65535,
+      "still_code": 0,
+      "route_91_x": -213
+    },
+    "east": {
+      "file": "ground/seam-east.json",
+      "rows": 1120,
+      "blend_m": 40
+    }
+  },
+  "coast": {
+    "line": [
+      [
+        391.48,
+        -206
+      ],
+      [
+        370.29,
+        -206.24
+      ],
+      [
+        349.8,
+        -207.38
+      ],
+      [
+        328.05,
+        -208.21
+      ],
+      [
+        307.84,
+        -207.33
+      ],
+      [
+        288.58,
+        -202.41
+      ],
+      [
+        271.21,
+        -192.77
+      ],
+      [
+        255.61,
+        -180.56
+      ],
+      [
+        241.19,
+        -167.85
+      ],
+      [
+        229.07,
+        -153.89
+      ],
+      [
+        215.03,
+        -138.69
+      ],
+      [
+        198.83,
+        -125.16
+      ],
+      [
+        182.59,
+        -112.61
+      ],
+      [
+        164.36,
+        -99.19
+      ],
+      [
+        145.96,
+        -86.85
+      ],
+      [
+        129.18,
+        -77.52
+      ],
+      [
+        111.43,
+        -72.71
+      ],
+      [
+        92.64,
+        -79.57
+      ],
+      [
+        76.71,
+        -92.78
+      ],
+      [
+        63.52,
+        -105.03
+      ],
+      [
+        51.26,
+        -119.51
+      ],
+      [
+        32.99,
+        -133.18
+      ],
+      [
+        17.39,
+        -143
+      ],
+      [
+        -1.02,
+        -154.34
+      ],
+      [
+        -20.93,
+        -164.66
+      ],
+      [
+        -41.03,
+        -171.39
+      ],
+      [
+        -60,
+        -172
+      ],
+      [
+        -76.01,
+        -165.59
+      ],
+      [
+        -92.18,
+        -153.68
+      ],
+      [
+        -108.19,
+        -138.55
+      ],
+      [
+        -123.71,
+        -122.49
+      ],
+      [
+        -138.4,
+        -107.76
+      ],
+      [
+        -153.1,
+        -95.8
+      ],
+      [
+        -171.71,
+        -83.71
+      ],
+      [
+        -188.17,
+        -74.62
+      ],
+      [
+        -204.38,
+        -66.42
+      ],
+      [
+        -222.21,
+        -57.62
+      ],
+      [
+        -242.07,
+        -49.62
+      ],
+      [
+        -261.46,
+        -41.57
+      ],
+      [
+        -277.46,
+        -32.16
+      ],
+      [
+        -292.15,
+        -18.03
+      ],
+      [
+        -302.23,
+        -1.08
+      ],
+      [
+        -301.82,
+        20.65
+      ],
+      [
+        -294.49,
+        35.59
+      ],
+      [
+        -282.16,
+        53.13
+      ],
+      [
+        -267.76,
+        71.72
+      ],
+      [
+        -254.2,
+        89.82
+      ],
+      [
+        -244.4,
+        105.86
+      ],
+      [
+        -239.24,
+        125.36
+      ],
+      [
+        -243,
+        144.05
+      ],
+      [
+        -260.69,
+        159.25
+      ],
+      [
+        -275.53,
+        165.88
+      ],
+      [
+        -294.49,
+        171.62
+      ],
+      [
+        -316.25,
+        176.88
+      ],
+      [
+        -338.75,
+        181.63
+      ],
+      [
+        -359.94,
+        185.85
+      ],
+      [
+        -377.75,
+        189.5
+      ]
+    ],
+    "what": "no coast: the river's deepest line, going up",
+    "banks": {
+      "red": "where the shore looks west, south or east",
+      "graded": "all of the south side and wherever a way, a beach or a marsh meets the water",
+      "red_height_m": 1.9
+    }
+  },
+  "water": {
+    "rule": "one winding channel that never closes, a shelf beside it that dries",
+    "river": {
+      "id": "river.wsr",
+      "name": "the West River",
+      "deepest": [
+        [
+          380,
+          -206,
+          -4.9
+        ],
+        [
+          300,
+          -206,
+          -4.5
+        ],
+        [
+          250,
+          -176,
+          -4.4
+        ],
+        [
+          205,
+          -130,
+          -4.2
+        ],
+        [
+          120,
+          -74,
+          -3.9
+        ],
+        [
+          75,
+          -94,
+          -3.8
+        ],
+        [
+          35,
+          -132,
+          -3.7
+        ],
+        [
+          -60,
+          -172,
+          -3.5
+        ],
+        [
+          -150,
+          -98,
+          -3.4
+        ],
+        [
+          -213,
+          -62,
+          -3.4
+        ],
+        [
+          -280,
+          -30,
+          -3.1
+        ],
+        [
+          -302,
+          20,
+          -3
+        ],
+        [
+          -242,
+          112,
+          -2.8
+        ],
+        [
+          -262,
+          160,
+          -2.7
+        ],
+        [
+          -380,
+          190,
+          -2.605
+        ]
+      ],
+      "length_m": 1132.27,
+      "sections": [
+        {
+          "at": [
+            380,
+            -206
+          ],
+          "s": 0,
+          "bed": -4.86,
+          "water_at_spring_low": 2.66,
+          "bank_to_bank": 95.75,
+          "low_water_width": 19.75
+        },
+        {
+          "at": [
+            300,
+            -206
+          ],
+          "s": 80.2,
+          "bed": -4.5,
+          "water_at_spring_low": 2.3,
+          "bank_to_bank": 110.25,
+          "low_water_width": 68.75
+        },
+        {
+          "at": [
+            250,
+            -176
+          ],
+          "s": 139.14,
+          "bed": -4.4,
+          "water_at_spring_low": 2.2,
+          "bank_to_bank": 109.5,
+          "low_water_width": 62
+        },
+        {
+          "at": [
+            205,
+            -130
+          ],
+          "s": 203.62,
+          "bed": -4.2,
+          "water_at_spring_low": 2,
+          "bank_to_bank": 134.75,
+          "low_water_width": 31
+        },
+        {
+          "at": [
+            120,
+            -74
+          ],
+          "s": 305.83,
+          "bed": -3.9,
+          "water_at_spring_low": 1.7,
+          "bank_to_bank": 81.25,
+          "low_water_width": 29.75
+        },
+        {
+          "at": [
+            75,
+            -94
+          ],
+          "s": 357.72,
+          "bed": -3.8,
+          "water_at_spring_low": 1.6,
+          "bank_to_bank": 69,
+          "low_water_width": 25.25
+        },
+        {
+          "at": [
+            35,
+            -132
+          ],
+          "s": 413.24,
+          "bed": -3.7,
+          "water_at_spring_low": 1.5,
+          "bank_to_bank": 122,
+          "low_water_width": 21.75
+        },
+        {
+          "at": [
+            -60,
+            -172
+          ],
+          "s": 518.4,
+          "bed": -3.5,
+          "water_at_spring_low": 1.3,
+          "bank_to_bank": 56.5,
+          "low_water_width": 22.5
+        },
+        {
+          "at": [
+            -150,
+            -98
+          ],
+          "s": 636.19,
+          "bed": -3.4,
+          "water_at_spring_low": 1.2,
+          "bank_to_bank": 53.25,
+          "low_water_width": 21.25
+        },
+        {
+          "at": [
+            -213,
+            -62
+          ],
+          "s": 708.84,
+          "bed": -3.4,
+          "water_at_spring_low": 1.2,
+          "bank_to_bank": 46,
+          "low_water_width": 22
+        },
+        {
+          "at": [
+            -280,
+            -30
+          ],
+          "s": 783.39,
+          "bed": -3.1,
+          "water_at_spring_low": 0.9,
+          "bank_to_bank": 42.5,
+          "low_water_width": 16.75
+        },
+        {
+          "at": [
+            -302,
+            20
+          ],
+          "s": 841.69,
+          "bed": -3,
+          "water_at_spring_low": 0.8,
+          "bank_to_bank": 75.75,
+          "low_water_width": 20.75
+        },
+        {
+          "at": [
+            -242,
+            112
+          ],
+          "s": 952.05,
+          "bed": -2.8,
+          "water_at_spring_low": 0.6,
+          "bank_to_bank": 32.25,
+          "low_water_width": 11.75
+        },
+        {
+          "at": [
+            -262,
+            160
+          ],
+          "s": 1010.21,
+          "bed": -2.7,
+          "water_at_spring_low": 0.5,
+          "bank_to_bank": 19.5,
+          "low_water_width": 10
+        },
+        {
+          "at": [
+            -380,
+            190
+          ],
+          "s": 1132.27,
+          "bed": -2.61,
+          "water_at_spring_low": 0.41,
+          "bank_to_bank": 14,
+          "low_water_width": 8.75
+        }
+      ],
+      "reaches": [
+        {
+          "name": "mouth",
+          "from_s": 0,
+          "to_s": 305.83,
+          "shelf": -1.65
+        },
+        {
+          "name": "mid",
+          "from_s": 305.83,
+          "to_s": 708.84,
+          "shelf": -0.77
+        },
+        {
+          "name": "head",
+          "from_s": 708.84,
+          "to_s": 1132.27,
+          "shelf": -0.33
+        }
+      ],
+      "bars": [
+        {
+          "at": [
+            -118,
+            -140
+          ],
+          "radii": [
+            13,
+            5
+          ],
+          "rotation": -40,
+          "top": 0.28
+        },
+        {
+          "at": [
+            6,
+            -166
+          ],
+          "radii": [
+            12,
+            5
+          ],
+          "rotation": 20,
+          "top": 0.22
+        },
+        {
+          "at": [
+            -176,
+            -100
+          ],
+          "radii": [
+            10,
+            4
+          ],
+          "rotation": -30,
+          "top": 0.18
+        },
+        {
+          "at": [
+            160,
+            -134
+          ],
+          "radii": [
+            14,
+            5
+          ],
+          "rotation": -32,
+          "top": -0.55
+        },
+        {
+          "at": [
+            196,
+            -158
+          ],
+          "radii": [
+            12,
+            5
+          ],
+          "rotation": -40,
+          "top": -0.7
+        },
+        {
+          "at": [
+            -250,
+            -58
+          ],
+          "radii": [
+            9,
+            3.4
+          ],
+          "rotation": -25,
+          "top": 0.3
+        },
+        {
+          "at": [
+            -287,
+            44
+          ],
+          "radii": [
+            8,
+            3
+          ],
+          "rotation": 60,
+          "top": 0.34
+        },
+        {
+          "at": [
+            -255,
+            84
+          ],
+          "radii": [
+            7,
+            2.6
+          ],
+          "rotation": 55,
+          "top": 0.3
+        },
+        {
+          "at": [
+            340,
+            -238
+          ],
+          "radii": [
+            16,
+            5
+          ],
+          "rotation": 0,
+          "top": 0.1
+        },
+        {
+          "at": [
+            62,
+            -70
+          ],
+          "radii": [
+            10,
+            4
+          ],
+          "rotation": 40,
+          "top": -0.35
+        },
+        {
+          "at": [
+            -96,
+            -122
+          ],
+          "radii": [
+            9,
+            4
+          ],
+          "rotation": -40,
+          "top": 0.12
+        }
+      ],
+      "reefs": [
+        {
+          "at": [
+            52,
+            -152
+          ],
+          "r": 11
+        },
+        {
+          "at": [
+            22,
+            -170
+          ],
+          "r": 9
+        },
+        {
+          "at": [
+            -86,
+            -186
+          ],
+          "r": 10
+        },
+        {
+          "at": [
+            -128,
+            -146
+          ],
+          "r": 8
+        },
+        {
+          "at": [
+            128,
+            -122
+          ],
+          "r": 10
+        }
+      ],
+      "pools": [
+        {
+          "id": "pool.wsr_fishing_pool",
+          "at": [
+            -290,
+            20
+          ],
+          "radii": [
+            8,
+            5
+          ],
+          "bed": -3.5
+        }
+      ]
+    },
+    "streams": [
+      {
+        "id": "stream.wsr_marsh_creek",
+        "name": "the marsh creek",
+        "pts": [
+          [
+            57,
+            -113.5
+          ],
+          [
+            64,
+            -122
+          ],
+          [
+            74,
+            -136
+          ],
+          [
+            98,
+            -152
+          ],
+          [
+            126,
+            -156
+          ],
+          [
+            150,
+            -166
+          ]
+        ],
+        "w": [
+          8,
+          8,
+          7.6,
+          7.2,
+          6.6,
+          6
+        ],
+        "z": [
+          -0.77,
+          -0.77,
+          -0.77,
+          -0.77,
+          -0.77,
+          -0.77
+        ],
+        "tidal": true,
+        "why": "it closes: who stays too long sits in the mud",
+        "gullies": [
+          [
+            [
+              74,
+              -136
+            ],
+            [
+              66,
+              -152
+            ],
+            [
+              58,
+              -170
+            ]
+          ],
+          [
+            [
+              98,
+              -152
+            ],
+            [
+              104,
+              -172
+            ],
+            [
+              98,
+              -194
+            ]
+          ],
+          [
+            [
+              126,
+              -156
+            ],
+            [
+              136,
+              -176
+            ],
+            [
+              130,
+              -200
+            ]
+          ],
+          [
+            [
+              112,
+              -154
+            ],
+            [
+              120,
+              -140
+            ],
+            [
+              134,
+              -139
+            ]
+          ],
+          [
+            [
+              86,
+              -146
+            ],
+            [
+              98,
+              -136
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "stream.wsr_mill_brook",
+        "name": "Mill Brook",
+        "pts": [
+          [
+            62,
+            284
+          ],
+          [
+            66,
+            236
+          ],
+          [
+            56,
+            196
+          ],
+          [
+            63,
+            158
+          ],
+          [
+            58,
+            120
+          ],
+          [
+            52,
+            82
+          ],
+          [
+            55,
+            40
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            44,
+            -34
+          ]
+        ],
+        "z": [
+          4.7,
+          4.4,
+          4.05,
+          3.75,
+          3.5,
+          3.15,
+          2.75,
+          2,
+          1.9
+        ],
+        "w": [
+          2.4,
+          2.6,
+          2.8,
+          3,
+          3.2,
+          3.4,
+          3.4,
+          4,
+          4
+        ],
+        "depth": 0.3,
+        "tidal": false,
+        "source": "the farms north of the region",
+        "mouth": "pond.wsr_mill_pond",
+        "length_m": 322.31
+      },
+      {
+        "id": "stream.wsr_mill_race",
+        "name": "Mill Brook below the dam",
+        "pts": [
+          [
+            44,
+            -41
+          ],
+          [
+            41,
+            -52
+          ],
+          [
+            40,
+            -62
+          ],
+          [
+            37,
+            -76
+          ],
+          [
+            34,
+            -96
+          ],
+          [
+            30,
+            -118
+          ]
+        ],
+        "z": [
+          0.7,
+          0.4,
+          0.1,
+          -0.3,
+          -0.8,
+          -1.6
+        ],
+        "w": [
+          6,
+          5.4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "depth": 0,
+        "tidal": true,
+        "source": "dam.wsr_mill",
+        "mouth": "the river",
+        "length_m": 78.37
+      },
+      {
+        "id": "stream.wsr_beaver_brook",
+        "name": "the beaver brook",
+        "pts": [
+          [
+            -168,
+            183
+          ],
+          [
+            -184,
+            170
+          ],
+          [
+            -196,
+            150
+          ],
+          [
+            -212,
+            134
+          ],
+          [
+            -228,
+            116
+          ],
+          [
+            -238,
+            113
+          ]
+        ],
+        "z": [
+          3.35,
+          3,
+          2.6,
+          1.7,
+          0.2,
+          -1
+        ],
+        "w": [
+          2,
+          2.2,
+          2.4,
+          2.8,
+          3.6,
+          4
+        ],
+        "depth": 0.25,
+        "tidal": false,
+        "source": "pond.wsr_beaver_pond",
+        "mouth": "the river",
+        "length_m": 101.43
+      },
+      {
+        "id": "stream.wsr_marsh_brook",
+        "name": "the marsh brook",
+        "pts": [
+          [
+            204,
+            -262
+          ],
+          [
+            196,
+            -246
+          ],
+          [
+            184,
+            -226
+          ],
+          [
+            172,
+            -206
+          ],
+          [
+            160,
+            -186
+          ],
+          [
+            150,
+            -166
+          ]
+        ],
+        "z": [
+          4.4,
+          3.4,
+          2.3,
+          1,
+          0.1,
+          -0.6
+        ],
+        "w": [
+          1.6,
+          1.8,
+          2,
+          2.4,
+          3,
+          4
+        ],
+        "depth": 0.22,
+        "tidal": false,
+        "source": "a spring under the wood",
+        "mouth": "stream.wsr_marsh_creek",
+        "length_m": 110.23
+      }
+    ],
+    "ponds": [
+      {
+        "id": "pond.wsr_mill_pond",
+        "name": "the mill pond",
+        "kind": "mill pond",
+        "outline": [
+          [
+            35.6,
+            -38.4
+          ],
+          [
+            52.4,
+            -38.4
+          ],
+          [
+            60,
+            -26
+          ],
+          [
+            66,
+            -10
+          ],
+          [
+            66,
+            8
+          ],
+          [
+            61,
+            22
+          ],
+          [
+            57.4,
+            34.6
+          ],
+          [
+            52.6,
+            34.6
+          ],
+          [
+            42,
+            20
+          ],
+          [
+            34,
+            6
+          ],
+          [
+            32,
+            -12
+          ],
+          [
+            33,
+            -26
+          ]
+        ],
+        "surface": 3,
+        "bed": 1.7,
+        "above_tide": 0.8
+      },
+      {
+        "id": "pond.wsr_beaver_pond",
+        "name": "the beaver pond",
+        "kind": "beaver pond",
+        "outline": [
+          [
+            -172,
+            184
+          ],
+          [
+            -166,
+            199
+          ],
+          [
+            -150,
+            203
+          ],
+          [
+            -134,
+            200
+          ],
+          [
+            -128,
+            190
+          ],
+          [
+            -136,
+            179
+          ],
+          [
+            -152,
+            177
+          ],
+          [
+            -166,
+            178
+          ]
+        ],
+        "surface": 4.1,
+        "bed": 3,
+        "above_tide": 1.9
+      }
+    ],
+    "dams": [
+      {
+        "id": "dam.wsr_mill",
+        "from": [
+          35,
+          -38
+        ],
+        "to": [
+          53,
+          -38
+        ],
+        "top": 3.45
+      },
+      {
+        "id": "dam.wsr_beaver",
+        "from": [
+          -174,
+          178
+        ],
+        "to": [
+          -168,
+          190
+        ],
+        "top": 4.35
+      }
+    ]
+  },
+  "marina": {
+    "state": "none",
+    "why": "the landing is a working pier, see landing"
+  },
+  "landing": {
+    "id": "pier.wsr_landing",
+    "deck": 3.2,
+    "from": [
+      120,
+      -44
+    ],
+    "to": [
+      120,
+      -62
+    ],
+    "width": 3.4,
+    "float": {
+      "at": [
+        131.4,
+        -59
+      ],
+      "size": [
+        9,
+        3
+      ]
+    },
+    "berth": {
+      "id": "berth.wsr_landing",
+      "box": [
+        113,
+        -69,
+        127,
+        -62.4
+      ],
+      "size": [
+        14,
+        6
+      ],
+      "bed": -3.9
+    },
+    "slip": {
+      "id": "slip.wsr_landing",
+      "x0": 136.4,
+      "x1": 141.6,
+      "y0": -43,
+      "y1": -61,
+      "z0": 3.2,
+      "z1": -1.1
+    },
+    "moorings": [
+      [
+        -58,
+        -152
+      ],
+      [
+        -50,
+        -156
+      ],
+      [
+        -41,
+        -154
+      ],
+      [
+        -32,
+        -149
+      ],
+      [
+        -24,
+        -144
+      ],
+      [
+        -15,
+        -140
+      ],
+      [
+        -38,
+        -145.6
+      ],
+      [
+        -21,
+        -136.6
+      ]
+    ]
+  },
+  "bridge": {
+    "id": "bridge.wsr_route_91",
+    "x": -213,
+    "y0": -92,
+    "y1": -31,
+    "deck": 6,
+    "under": 5.3,
+    "half": 4.7,
+    "piers": [
+      -80,
+      -46
+    ],
+    "kind": "a low plain road bridge, a walk each side",
+    "length_m": 61
+  },
+  "covered_bridge": {
+    "id": "bridge.wsr_covered",
+    "x0": 34.6,
+    "x1": 45.4,
+    "y": -62,
+    "deck": 3.3,
+    "half": 2.2,
+    "kind": "a small covered bridge on the mill lane"
+  },
+  "leases": {
+    "rule": "places and gear only: no price, no licence, no rule of play",
+    "mussels": {
+      "box": [
+        [
+          262,
+          -168
+        ],
+        [
+          320,
+          -190
+        ],
+        [
+          320,
+          -168
+        ],
+        [
+          262,
+          -146
+        ]
+      ],
+      "lines": 5,
+      "bed": -3.98
+    },
+    "oysters": {
+      "box": [
+        [
+          95,
+          -104
+        ],
+        [
+          150,
+          -114
+        ],
+        [
+          150,
+          -134
+        ],
+        [
+          95,
+          -121
+        ]
+      ]
+    }
+  },
+  "roads": [
+    {
+      "id": "road.wsr.route_91",
+      "name": "Route 91",
+      "cls": "route",
+      "surface": "asphalt",
+      "width": 5.8,
+      "pts": [
+        [
+          -213,
+          -292
+        ],
+        [
+          -213,
+          -285.07
+        ],
+        [
+          -213,
+          -276.41
+        ],
+        [
+          -213,
+          -266.26
+        ],
+        [
+          -213,
+          -254.82
+        ],
+        [
+          -213,
+          -242.32
+        ],
+        [
+          -213,
+          -228.98
+        ],
+        [
+          -213,
+          -215.02
+        ],
+        [
+          -213,
+          -200.65
+        ],
+        [
+          -213,
+          -186.1
+        ],
+        [
+          -213,
+          -171.59
+        ],
+        [
+          -213,
+          -157.34
+        ],
+        [
+          -213,
+          -143.56
+        ],
+        [
+          -213,
+          -130.47
+        ],
+        [
+          -213,
+          -118.3
+        ],
+        [
+          -213,
+          -107.27
+        ],
+        [
+          -213,
+          -97.59
+        ],
+        [
+          -213,
+          -84.09
+        ],
+        [
+          -213,
+          -65.69
+        ],
+        [
+          -213,
+          -53.45
+        ],
+        [
+          -213,
+          -44.93
+        ],
+        [
+          -213,
+          -37.73
+        ],
+        [
+          -213,
+          -28.3
+        ],
+        [
+          -213,
+          -14.52
+        ],
+        [
+          -213,
+          -3.93
+        ],
+        [
+          -212.45,
+          7.09
+        ],
+        [
+          -209,
+          17
+        ],
+        [
+          -201.34,
+          26.39
+        ],
+        [
+          -191.19,
+          32.86
+        ],
+        [
+          -179.34,
+          36.94
+        ],
+        [
+          -168.95,
+          38.89
+        ],
+        [
+          -156.38,
+          40.13
+        ],
+        [
+          -146.05,
+          40.74
+        ],
+        [
+          -134.14,
+          41.17
+        ],
+        [
+          -120,
+          41.5
+        ],
+        [
+          -109.41,
+          41.69
+        ],
+        [
+          -97.58,
+          41.84
+        ],
+        [
+          -85.06,
+          41.96
+        ],
+        [
+          -72.35,
+          42.01
+        ],
+        [
+          -60,
+          42
+        ],
+        [
+          -47.92,
+          41.9
+        ],
+        [
+          -35.76,
+          41.71
+        ],
+        [
+          -23.64,
+          41.47
+        ],
+        [
+          -11.68,
+          41.22
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          12.48,
+          40.82
+        ],
+        [
+          24.97,
+          40.68
+        ],
+        [
+          37.04,
+          40.5
+        ],
+        [
+          48.24,
+          40.25
+        ],
+        [
+          59.77,
+          39.76
+        ],
+        [
+          71.93,
+          38.86
+        ],
+        [
+          82.61,
+          37.77
+        ],
+        [
+          93.78,
+          36.59
+        ],
+        [
+          104.46,
+          35.18
+        ],
+        [
+          115.88,
+          33.77
+        ],
+        [
+          128.28,
+          32.79
+        ],
+        [
+          138.82,
+          32.22
+        ],
+        [
+          150.31,
+          31.74
+        ],
+        [
+          162.61,
+          31.35
+        ],
+        [
+          175.56,
+          31.07
+        ],
+        [
+          187.33,
+          30.93
+        ],
+        [
+          198.91,
+          30.9
+        ],
+        [
+          210.99,
+          30.95
+        ],
+        [
+          223.35,
+          31.05
+        ],
+        [
+          235.76,
+          31.14
+        ],
+        [
+          247.99,
+          31.2
+        ],
+        [
+          259.98,
+          31.21
+        ],
+        [
+          271.93,
+          31.21
+        ],
+        [
+          283.88,
+          31.21
+        ],
+        [
+          295.85,
+          31.21
+        ],
+        [
+          307.88,
+          31.2
+        ],
+        [
+          320,
+          31.2
+        ],
+        [
+          332.72,
+          31.2
+        ],
+        [
+          346.52,
+          31.2
+        ],
+        [
+          360.38,
+          31.2
+        ],
+        [
+          373.26,
+          31.2
+        ],
+        [
+          384.14,
+          31.2
+        ],
+        [
+          392,
+          31.2
+        ]
+      ],
+      "length_m": 918.55,
+      "grade": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5.78,
+        4.68,
+        3.83,
+        3.33,
+        3.25,
+        3.21,
+        3.2,
+        3.21,
+        3.26,
+        3.31,
+        3.37,
+        3.44,
+        3.5,
+        3.52,
+        3.54,
+        3.56,
+        3.58,
+        3.6,
+        3.64,
+        3.68,
+        3.72,
+        3.76,
+        3.8,
+        3.82,
+        3.84,
+        3.86,
+        3.89,
+        3.86,
+        3.72,
+        3.59,
+        3.47,
+        3.39,
+        3.31,
+        3.25,
+        3.24,
+        3.23,
+        3.21,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2,
+        3.2
+      ]
+    }
+  ],
+  "junctions": [
+    {
+      "id": "junction.wsr_landing_lane",
+      "at": [
+        125,
+        30
+      ],
+      "roads": [
+        "road.wsr.route_91",
+        "lane.wsr_landing_lane"
+      ],
+      "form": "a T"
+    },
+    {
+      "id": "junction.wsr_camp_lane",
+      "at": [
+        -56,
+        39
+      ],
+      "roads": [
+        "road.wsr.route_91",
+        "lane.wsr_camp_lane"
+      ],
+      "form": "a T"
+    },
+    {
+      "id": "junction.wsr_upper_farm_lane",
+      "at": [
+        -70,
+        45
+      ],
+      "roads": [
+        "road.wsr.route_91",
+        "lane.wsr_upper_farm_lane"
+      ],
+      "form": "a T"
+    },
+    {
+      "id": "junction.wsr_river_farm_lane",
+      "at": [
+        262,
+        34
+      ],
+      "roads": [
+        "road.wsr.route_91",
+        "lane.wsr_river_farm_lane"
+      ],
+      "form": "a T"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "lane.wsr_landing_lane",
+      "name": "the landing lane",
+      "cls": "lane",
+      "surface": "gravel",
+      "width": 4,
+      "pts": [
+        [
+          125,
+          30
+        ],
+        [
+          125.93,
+          18.81
+        ],
+        [
+          125.39,
+          6.02
+        ],
+        [
+          123.32,
+          -6.15
+        ],
+        [
+          120.91,
+          -18.47
+        ],
+        [
+          119.81,
+          -31
+        ],
+        [
+          120,
+          -36
+        ]
+      ],
+      "leaves": "road.wsr.route_91",
+      "to": "yard.wsr_landing",
+      "length_m": 66.57
+    },
+    {
+      "id": "lane.wsr_mill_lane",
+      "name": "the mill lane",
+      "cls": "lane",
+      "surface": "gravel",
+      "width": 3.4,
+      "pts": [
+        [
+          121,
+          -20
+        ],
+        [
+          110.52,
+          -15.04
+        ],
+        [
+          98.65,
+          -15.25
+        ],
+        [
+          87.43,
+          -21.24
+        ],
+        [
+          79.02,
+          -29.67
+        ],
+        [
+          72.16,
+          -40.02
+        ],
+        [
+          65.06,
+          -49.69
+        ],
+        [
+          57.31,
+          -58.04
+        ],
+        [
+          45.77,
+          -61.79
+        ],
+        [
+          34.32,
+          -61.9
+        ],
+        [
+          22.61,
+          -59.36
+        ],
+        [
+          12.6,
+          -53.79
+        ],
+        [
+          2.44,
+          -46.77
+        ],
+        [
+          -6.46,
+          -38.16
+        ],
+        [
+          -15.94,
+          -30.97
+        ],
+        [
+          -28.23,
+          -27.04
+        ],
+        [
+          -39.77,
+          -25.65
+        ],
+        [
+          -51.63,
+          -25.93
+        ],
+        [
+          -63.12,
+          -25.5
+        ],
+        [
+          -75.91,
+          -24.33
+        ],
+        [
+          -87.36,
+          -21.81
+        ],
+        [
+          -98.85,
+          -18.41
+        ],
+        [
+          -110.16,
+          -15.56
+        ],
+        [
+          -122.9,
+          -13.48
+        ],
+        [
+          -134,
+          -12
+        ],
+        [
+          -146.66,
+          -11.44
+        ],
+        [
+          -155.29,
+          -3.96
+        ],
+        [
+          -160.58,
+          7.93
+        ],
+        [
+          -161.84,
+          20.23
+        ],
+        [
+          -162.1,
+          33.19
+        ],
+        [
+          -162,
+          38
+        ]
+      ],
+      "leaves": "lane.wsr_landing_lane",
+      "to": "road.wsr.route_91",
+      "length_m": 356.38
+    },
+    {
+      "id": "lane.wsr_camp_lane",
+      "name": "the camp lane",
+      "cls": "lane",
+      "surface": "gravel",
+      "width": 3.2,
+      "pts": [
+        [
+          -56,
+          39
+        ],
+        [
+          -55.44,
+          29.82
+        ],
+        [
+          -54.56,
+          16.71
+        ],
+        [
+          -53.43,
+          4.31
+        ],
+        [
+          -52,
+          -8.06
+        ],
+        [
+          -50.57,
+          -20.38
+        ],
+        [
+          -49.37,
+          -32.53
+        ],
+        [
+          -48.34,
+          -44.33
+        ],
+        [
+          -48.02,
+          -56.07
+        ],
+        [
+          -48.87,
+          -69.75
+        ],
+        [
+          -49.91,
+          -80.86
+        ],
+        [
+          -50,
+          -82
+        ]
+      ],
+      "leaves": "road.wsr.route_91",
+      "to": "yard.wsr_camp",
+      "length_m": 121.46
+    },
+    {
+      "id": "lane.wsr_upper_farm_lane",
+      "name": "the upper farm lane",
+      "cls": "lane",
+      "surface": "gravel",
+      "width": 3.4,
+      "pts": [
+        [
+          -70,
+          45
+        ],
+        [
+          -70.94,
+          54.46
+        ],
+        [
+          -71.95,
+          67.67
+        ],
+        [
+          -71.62,
+          80.19
+        ],
+        [
+          -70.03,
+          93.1
+        ],
+        [
+          -68,
+          104
+        ],
+        [
+          -63.12,
+          115.86
+        ],
+        [
+          -62,
+          118
+        ]
+      ],
+      "leaves": "road.wsr.route_91",
+      "to": "lot.wsr_upper_farmhouse",
+      "length_m": 74.68
+    },
+    {
+      "id": "lane.wsr_river_farm_lane",
+      "name": "the river farm's lane",
+      "cls": "lane",
+      "surface": "gravel",
+      "width": 3.4,
+      "pts": [
+        [
+          262,
+          34
+        ],
+        [
+          262.62,
+          44.49
+        ],
+        [
+          262.97,
+          57.89
+        ],
+        [
+          262.24,
+          70.31
+        ],
+        [
+          262,
+          82
+        ],
+        [
+          264.78,
+          95.63
+        ],
+        [
+          266,
+          100
+        ]
+      ],
+      "leaves": "road.wsr.route_91",
+      "to": "lot.wsr_river_farmhouse",
+      "length_m": 66.53
+    }
+  ],
+  "drives": [
+    {
+      "id": "yard.wsr_landing",
+      "name": "the landing yard",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          96,
+          -20
+        ],
+        [
+          146,
+          -20
+        ],
+        [
+          148,
+          -43
+        ],
+        [
+          133,
+          -45
+        ],
+        [
+          110,
+          -45
+        ],
+        [
+          96,
+          -42
+        ]
+      ],
+      "z": 3.2
+    },
+    {
+      "id": "yard.wsr_pull_off",
+      "name": "the pull-off",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          -228,
+          -122
+        ],
+        [
+          -216.5,
+          -128
+        ],
+        [
+          -216.5,
+          -100
+        ],
+        [
+          -228,
+          -104
+        ]
+      ],
+      "z": 6
+    },
+    {
+      "id": "yard.wsr_camp",
+      "name": "the camp",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          -60,
+          -82
+        ],
+        [
+          -40,
+          -82
+        ],
+        [
+          -40,
+          -91
+        ],
+        [
+          -60,
+          -91
+        ]
+      ],
+      "z": 3.14
+    },
+    {
+      "id": "yard.wsr_mill",
+      "name": "the mill yard",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          17,
+          -40.6
+        ],
+        [
+          33,
+          -40.6
+        ],
+        [
+          33,
+          -49
+        ],
+        [
+          30,
+          -57
+        ],
+        [
+          14,
+          -55
+        ]
+      ],
+      "z": 3.3
+    },
+    {
+      "id": "yard.wsr_stand",
+      "name": "the stand's lay-by",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          238,
+          35
+        ],
+        [
+          258,
+          35
+        ],
+        [
+          258,
+          42
+        ],
+        [
+          238,
+          42
+        ]
+      ],
+      "z": 3.25
+    },
+    {
+      "id": "yard.wsr_river_farm",
+      "name": "the farm yard",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          254,
+          98
+        ],
+        [
+          284,
+          98
+        ],
+        [
+          286,
+          116
+        ],
+        [
+          256,
+          116
+        ]
+      ],
+      "z": 4.17
+    },
+    {
+      "id": "yard.wsr_upper_farm",
+      "name": "the upper farm's yard",
+      "cls": "yard",
+      "surface": "gravel",
+      "outline": [
+        [
+          -68,
+          116
+        ],
+        [
+          -46,
+          116
+        ],
+        [
+          -44,
+          128
+        ],
+        [
+          -68,
+          128
+        ]
+      ],
+      "z": 3.96
+    }
+  ],
+  "paths": [
+    {
+      "id": "path.wsr_beaver_path",
+      "name": "the beaver path",
+      "cls": "footpath",
+      "surface": "trodden",
+      "width": 1.4,
+      "pts": [
+        [
+          -72,
+          74
+        ],
+        [
+          -79.97,
+          79.33
+        ],
+        [
+          -90.94,
+          87.34
+        ],
+        [
+          -99.69,
+          96.09
+        ],
+        [
+          -107.14,
+          105.54
+        ],
+        [
+          -114.06,
+          115.61
+        ],
+        [
+          -120.16,
+          125.89
+        ],
+        [
+          -125.51,
+          137.51
+        ],
+        [
+          -129.45,
+          148.34
+        ],
+        [
+          -132.58,
+          161.2
+        ],
+        [
+          -134,
+          171
+        ]
+      ],
+      "length_m": 119.26
+    },
+    {
+      "id": "path.wsr_beach_path",
+      "name": "the beach path",
+      "cls": "footpath",
+      "surface": "trodden",
+      "width": 1.4,
+      "pts": [
+        [
+          -50,
+          -92
+        ],
+        [
+          -49.06,
+          -103.62
+        ],
+        [
+          -49.94,
+          -115.94
+        ],
+        [
+          -51.13,
+          -128.04
+        ],
+        [
+          -51.01,
+          -139.85
+        ],
+        [
+          -51,
+          -141
+        ]
+      ],
+      "length_m": 49.18
+    },
+    {
+      "id": "path.wsr_bank_walk",
+      "name": "the bank walk",
+      "cls": "footpath",
+      "surface": "trodden",
+      "width": 1.3,
+      "pts": [
+        [
+          -207,
+          -96
+        ],
+        [
+          -198,
+          -104
+        ],
+        [
+          -190.56,
+          -111.39
+        ],
+        [
+          -181.67,
+          -120.3
+        ],
+        [
+          -173.72,
+          -128.05
+        ],
+        [
+          -164.72,
+          -137.04
+        ],
+        [
+          -156.4,
+          -145.99
+        ],
+        [
+          -148.79,
+          -154.86
+        ],
+        [
+          -140.82,
+          -164.22
+        ],
+        [
+          -132.7,
+          -173.23
+        ],
+        [
+          -124.12,
+          -181.85
+        ],
+        [
+          -115.25,
+          -190.32
+        ],
+        [
+          -106.08,
+          -198.15
+        ],
+        [
+          -96.32,
+          -205.09
+        ],
+        [
+          -85.85,
+          -211.26
+        ],
+        [
+          -74.89,
+          -216.61
+        ],
+        [
+          -63.72,
+          -220.87
+        ],
+        [
+          -52.13,
+          -223.76
+        ],
+        [
+          -40.12,
+          -225.12
+        ],
+        [
+          -28.03,
+          -225.68
+        ],
+        [
+          -16.05,
+          -226.1
+        ],
+        [
+          -4.48,
+          -225.62
+        ],
+        [
+          7.27,
+          -225.1
+        ],
+        [
+          20,
+          -226
+        ],
+        [
+          30.86,
+          -228.5
+        ],
+        [
+          42.41,
+          -232.16
+        ],
+        [
+          54.29,
+          -236.04
+        ],
+        [
+          66.13,
+          -239.25
+        ],
+        [
+          78.19,
+          -241.19
+        ],
+        [
+          90.86,
+          -242.38
+        ],
+        [
+          103.33,
+          -242.97
+        ],
+        [
+          114.84,
+          -243.08
+        ],
+        [
+          127.57,
+          -242.83
+        ],
+        [
+          141.18,
+          -241.93
+        ],
+        [
+          150.91,
+          -238.85
+        ],
+        [
+          154.27,
+          -228.13
+        ],
+        [
+          152.1,
+          -215.22
+        ],
+        [
+          152,
+          -214
+        ]
+      ],
+      "length_m": 436.12
+    },
+    {
+      "id": "path.wsr_plank_way",
+      "name": "the plank way",
+      "cls": "footpath",
+      "surface": "planks",
+      "width": 1.1,
+      "pts": [
+        [
+          152,
+          -238
+        ],
+        [
+          151.38,
+          -227.37
+        ],
+        [
+          151,
+          -214
+        ],
+        [
+          152.26,
+          -201.82
+        ],
+        [
+          152.9,
+          -189.97
+        ],
+        [
+          151.08,
+          -177.05
+        ],
+        [
+          150,
+          -171
+        ]
+      ],
+      "length_m": 67.37
+    },
+    {
+      "id": "path.wsr_pull_off_path",
+      "name": "down to the bridge's south bank",
+      "cls": "footpath",
+      "surface": "trodden",
+      "width": 1.3,
+      "pts": [
+        [
+          -222,
+          -108
+        ],
+        [
+          -225.7,
+          -95.48
+        ],
+        [
+          -224,
+          -92
+        ]
+      ],
+      "length_m": 17.21
+    },
+    {
+      "id": "path.wsr_landing_walk",
+      "name": "the walk to the landing's bank",
+      "cls": "footpath",
+      "surface": "trodden",
+      "width": 1.3,
+      "pts": [
+        [
+          126,
+          -36
+        ],
+        [
+          136.25,
+          -38.12
+        ],
+        [
+          150,
+          -42
+        ],
+        [
+          160.21,
+          -46.66
+        ],
+        [
+          170.91,
+          -52.31
+        ],
+        [
+          181.49,
+          -57.71
+        ],
+        [
+          191.88,
+          -62.62
+        ],
+        [
+          202.4,
+          -67.96
+        ],
+        [
+          212.61,
+          -74.16
+        ],
+        [
+          222.83,
+          -81.19
+        ],
+        [
+          232.83,
+          -88.01
+        ],
+        [
+          242.91,
+          -93.95
+        ],
+        [
+          252.59,
+          -98.96
+        ],
+        [
+          263.52,
+          -104.86
+        ],
+        [
+          274.51,
+          -111.17
+        ],
+        [
+          286.58,
+          -118.18
+        ],
+        [
+          296.65,
+          -124.05
+        ],
+        [
+          300,
+          -126
+        ]
+      ],
+      "length_m": 196.91
+    }
+  ],
+  "grading": [
+    {
+      "id": "road.wsr.route_91.bed",
+      "kind": "road",
+      "road": "road.wsr.route_91",
+      "bed": 4.6,
+      "side": 2
+    }
+  ],
+  "lots": {
+    "rule": "a lot is its building's footprint (w x d, metres), its facing, its stand point `at` and its pad height `z`",
+    "all": [
+      {
+        "id": "lot.wsr_grading_shed",
+        "name": "the grading shed",
+        "z": 3.2,
+        "at": [
+          104.5,
+          -34
+        ],
+        "size": [
+          10,
+          7
+        ],
+        "faces": "S",
+        "use": "landing",
+        "building": {
+          "id": "structure.wsr_grading_shed",
+          "kind": "the shellfish grading shed: its wide door to the yard"
+        }
+      },
+      {
+        "id": "lot.wsr_mill",
+        "name": "the old mill",
+        "z": 3.3,
+        "at": [
+          27,
+          -36
+        ],
+        "size": [
+          9,
+          7
+        ],
+        "faces": "S",
+        "use": "mill",
+        "building": {
+          "id": "structure.wsr_mill",
+          "kind": "a shut grist mill of two storeys, its wheel race dry"
+        }
+      },
+      {
+        "id": "lot.wsr_river_farmhouse",
+        "name": "the river farmhouse",
+        "z": 4.15,
+        "at": [
+          248,
+          108
+        ],
+        "size": [
+          8.4,
+          9
+        ],
+        "faces": "S",
+        "use": "farm",
+        "building": {
+          "id": "structure.wsr_river_farmhouse",
+          "kind": "a farmhouse"
+        }
+      },
+      {
+        "id": "lot.wsr_river_barn",
+        "name": "the river barn",
+        "z": 4.32,
+        "at": [
+          288,
+          128
+        ],
+        "size": [
+          25,
+          10
+        ],
+        "faces": "S",
+        "use": "farm",
+        "building": {
+          "id": "structure.wsr_river_barn",
+          "kind": "a hay and cattle barn"
+        }
+      },
+      {
+        "id": "lot.wsr_stand",
+        "name": "the farm stand",
+        "z": 3.25,
+        "at": [
+          248,
+          43.6
+        ],
+        "size": [
+          3.2,
+          2
+        ],
+        "faces": "S",
+        "use": "farm",
+        "building": {
+          "id": "structure.wsr_stand",
+          "kind": "a roadside stand: eggs and vegetables"
+        }
+      },
+      {
+        "id": "lot.wsr_upper_farmhouse",
+        "name": "the upper farmhouse",
+        "z": 4.14,
+        "at": [
+          -62,
+          136
+        ],
+        "size": [
+          8.4,
+          9
+        ],
+        "faces": "S",
+        "use": "farm",
+        "building": {
+          "id": "structure.wsr_upper_farmhouse",
+          "kind": "a farmhouse"
+        }
+      },
+      {
+        "id": "lot.wsr_upper_barn",
+        "name": "the upper barn",
+        "z": 4,
+        "at": [
+          -34,
+          140
+        ],
+        "size": [
+          23,
+          10
+        ],
+        "faces": "S",
+        "use": "farm",
+        "building": {
+          "id": "structure.wsr_upper_barn",
+          "kind": "a barn"
+        }
+      },
+      {
+        "id": "lot.wsr_house_a",
+        "name": "the first house",
+        "z": 3.2,
+        "at": [
+          -150,
+          2
+        ],
+        "size": [
+          11,
+          8
+        ],
+        "faces": "S",
+        "use": "house",
+        "building": {
+          "id": "structure.wsr_house_a",
+          "kind": "a small house"
+        }
+      },
+      {
+        "id": "lot.wsr_house_b",
+        "name": "the second house",
+        "z": 3.01,
+        "at": [
+          -126,
+          6
+        ],
+        "size": [
+          11,
+          8
+        ],
+        "faces": "S",
+        "use": "house",
+        "building": {
+          "id": "structure.wsr_house_b",
+          "kind": "a small house"
+        }
+      },
+      {
+        "id": "lot.wsr_keeper_house",
+        "name": "the lease keeper's house",
+        "z": 3,
+        "at": [
+          158,
+          -2
+        ],
+        "size": [
+          11,
+          8
+        ],
+        "faces": "S",
+        "use": "house",
+        "building": {
+          "id": "structure.wsr_keeper_house",
+          "kind": "the lease keeper's house, over the landing"
+        }
+      },
+      {
+        "id": "lot.wsr_camp_privy",
+        "name": "the privy",
+        "z": 3.07,
+        "at": [
+          -68,
+          -86
+        ],
+        "size": [
+          1.8,
+          1.8
+        ],
+        "faces": "S",
+        "use": "camp",
+        "building": {
+          "id": "structure.wsr_camp_privy",
+          "kind": "a privy"
+        }
+      },
+      {
+        "id": "lot.wsr_hide",
+        "name": "the plank hide",
+        "z": 4.42,
+        "at": [
+          -134,
+          174
+        ],
+        "size": [
+          3.2,
+          2.2
+        ],
+        "faces": "N",
+        "use": "hide",
+        "building": {
+          "id": "structure.wsr_hide",
+          "kind": "a plank hide on the pond's south side"
+        }
+      }
+    ]
+  },
+  "resort": {
+    "state": "none",
+    "why": "no resort here"
+  },
+  "course": {
+    "state": "none",
+    "why": "the back of Cumberland's course shows as rough grass and trees along the south edge"
+  },
+  "areas": [
+    {
+      "id": "area.wsr_camp",
+      "name": "the camp",
+      "poly": [
+        [
+          -76,
+          -80
+        ],
+        [
+          -26,
+          -80
+        ],
+        [
+          -24,
+          -134
+        ],
+        [
+          -78,
+          -134
+        ]
+      ],
+      "what": "four tent pads, fire rings, tables, a privy, a canoe rack and the beach"
+    }
+  ],
+  "fields": [
+    {
+      "id": "field.wsr_potatoes",
+      "name": "the potato field",
+      "crop": "drill",
+      "poly": [
+        [
+          -376,
+          -276
+        ],
+        [
+          -224,
+          -276
+        ],
+        [
+          -224,
+          -188
+        ],
+        [
+          -376,
+          -176
+        ]
+      ],
+      "area_m2": 14288
+    },
+    {
+      "id": "field.wsr_south_pasture",
+      "name": "the south pasture",
+      "crop": "pasture",
+      "poly": [
+        [
+          -376,
+          -170
+        ],
+        [
+          -232,
+          -182
+        ],
+        [
+          -232,
+          -132
+        ],
+        [
+          -262,
+          -96
+        ],
+        [
+          -330,
+          -64
+        ],
+        [
+          -376,
+          -60
+        ]
+      ],
+      "area_m2": 13632
+    },
+    {
+      "id": "field.wsr_west_hay",
+      "name": "the west hay",
+      "crop": "hay",
+      "poly": [
+        [
+          -376,
+          76
+        ],
+        [
+          -352,
+          76
+        ],
+        [
+          -322,
+          84
+        ],
+        [
+          -286,
+          122
+        ],
+        [
+          -296,
+          150
+        ],
+        [
+          -376,
+          164
+        ]
+      ],
+      "area_m2": 5988
+    },
+    {
+      "id": "field.wsr_north_west_field",
+      "name": "the north-west field",
+      "crop": "hay",
+      "poly": [
+        [
+          -376,
+          216
+        ],
+        [
+          -300,
+          222
+        ],
+        [
+          -252,
+          206
+        ],
+        [
+          -246,
+          274
+        ],
+        [
+          -376,
+          274
+        ]
+      ],
+      "area_m2": 7264
+    },
+    {
+      "id": "field.wsr_road_hay",
+      "name": "the road hay",
+      "crop": "hay",
+      "poly": [
+        [
+          -196,
+          48
+        ],
+        [
+          -82,
+          50
+        ],
+        [
+          -84,
+          84
+        ],
+        [
+          -124,
+          112
+        ],
+        [
+          -140,
+          134
+        ],
+        [
+          -190,
+          130
+        ],
+        [
+          -210,
+          96
+        ]
+      ],
+      "area_m2": 8288
+    },
+    {
+      "id": "field.wsr_house_field",
+      "name": "the field by the houses",
+      "crop": "pasture",
+      "poly": [
+        [
+          -196,
+          -14
+        ],
+        [
+          -172,
+          -28
+        ],
+        [
+          -166,
+          22
+        ],
+        [
+          -190,
+          26
+        ]
+      ],
+      "area_m2": 1134
+    },
+    {
+      "id": "field.wsr_camp_hay",
+      "name": "the camp hay",
+      "crop": "hay",
+      "poly": [
+        [
+          -142,
+          34
+        ],
+        [
+          -62,
+          35
+        ],
+        [
+          -60,
+          -18
+        ],
+        [
+          -106,
+          -8
+        ],
+        [
+          -142,
+          -2
+        ]
+      ],
+      "area_m2": 3555
+    },
+    {
+      "id": "field.wsr_low_drills",
+      "name": "the low drills",
+      "crop": "drill",
+      "poly": [
+        [
+          -140,
+          -20
+        ],
+        [
+          -106,
+          -24
+        ],
+        [
+          -62,
+          -32
+        ],
+        [
+          -66,
+          -62
+        ],
+        [
+          -110,
+          -58
+        ],
+        [
+          -140,
+          -42
+        ]
+      ],
+      "area_m2": 2348
+    },
+    {
+      "id": "field.wsr_mill_field",
+      "name": "the mill field",
+      "crop": "pasture",
+      "poly": [
+        [
+          -44,
+          34
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          24,
+          8
+        ],
+        [
+          20,
+          -30
+        ],
+        [
+          4,
+          -40
+        ],
+        [
+          -14,
+          -24
+        ],
+        [
+          -42,
+          -18
+        ]
+      ],
+      "area_m2": 4056
+    },
+    {
+      "id": "field.wsr_upper_hay",
+      "name": "the upper hay",
+      "crop": "hay",
+      "poly": [
+        [
+          -56,
+          154
+        ],
+        [
+          42,
+          150
+        ],
+        [
+          40,
+          214
+        ],
+        [
+          -40,
+          216
+        ],
+        [
+          -60,
+          196
+        ]
+      ],
+      "area_m2": 6088
+    },
+    {
+      "id": "field.wsr_upper_drills",
+      "name": "the upper drills",
+      "crop": "drill",
+      "poly": [
+        [
+          -40,
+          56
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          42,
+          110
+        ],
+        [
+          -36,
+          112
+        ]
+      ],
+      "area_m2": 4430
+    },
+    {
+      "id": "field.wsr_top_pasture",
+      "name": "the top pasture",
+      "crop": "pasture",
+      "poly": [
+        [
+          -84,
+          224
+        ],
+        [
+          42,
+          222
+        ],
+        [
+          44,
+          274
+        ],
+        [
+          -88,
+          274
+        ]
+      ],
+      "area_m2": 6578
+    },
+    {
+      "id": "field.wsr_brook_hay",
+      "name": "the brook hay",
+      "crop": "hay",
+      "poly": [
+        [
+          78,
+          52
+        ],
+        [
+          176,
+          48
+        ],
+        [
+          178,
+          118
+        ],
+        [
+          80,
+          122
+        ]
+      ],
+      "area_m2": 6868
+    },
+    {
+      "id": "field.wsr_brook_drills",
+      "name": "the brook drills",
+      "crop": "drill",
+      "poly": [
+        [
+          84,
+          134
+        ],
+        [
+          178,
+          130
+        ],
+        [
+          176,
+          196
+        ],
+        [
+          86,
+          200
+        ]
+      ],
+      "area_m2": 6072
+    },
+    {
+      "id": "field.wsr_top_hay",
+      "name": "the top hay",
+      "crop": "hay",
+      "poly": [
+        [
+          86,
+          212
+        ],
+        [
+          240,
+          208
+        ],
+        [
+          240,
+          274
+        ],
+        [
+          84,
+          274
+        ]
+      ],
+      "area_m2": 9918
+    },
+    {
+      "id": "field.wsr_farm_pasture",
+      "name": "the farm pasture",
+      "crop": "pasture",
+      "poly": [
+        [
+          296,
+          106
+        ],
+        [
+          374,
+          106
+        ],
+        [
+          374,
+          192
+        ],
+        [
+          262,
+          194
+        ],
+        [
+          262,
+          128
+        ],
+        [
+          296,
+          124
+        ]
+      ],
+      "area_m2": 9064
+    },
+    {
+      "id": "field.wsr_farm_hay",
+      "name": "the farm hay",
+      "crop": "hay",
+      "poly": [
+        [
+          280,
+          42
+        ],
+        [
+          380,
+          42
+        ],
+        [
+          380,
+          98
+        ],
+        [
+          280,
+          96
+        ]
+      ],
+      "area_m2": 5500
+    },
+    {
+      "id": "field.wsr_farm_top",
+      "name": "the farm's top hay",
+      "crop": "hay",
+      "poly": [
+        [
+          252,
+          206
+        ],
+        [
+          374,
+          204
+        ],
+        [
+          374,
+          274
+        ],
+        [
+          252,
+          274
+        ]
+      ],
+      "area_m2": 8418
+    },
+    {
+      "id": "field.wsr_stand_garden",
+      "name": "the stand's garden",
+      "crop": "garden",
+      "poly": [
+        [
+          194,
+          48
+        ],
+        [
+          232,
+          48
+        ],
+        [
+          232,
+          74
+        ],
+        [
+          194,
+          76
+        ]
+      ],
+      "area_m2": 1026
+    },
+    {
+      "id": "field.wsr_farm_orchard",
+      "name": "the farm orchard",
+      "crop": "orchard",
+      "poly": [
+        [
+          194,
+          86
+        ],
+        [
+          238,
+          86
+        ],
+        [
+          238,
+          124
+        ],
+        [
+          194,
+          124
+        ]
+      ],
+      "area_m2": 1672
+    },
+    {
+      "id": "field.wsr_seam_drills",
+      "name": "the seam drills",
+      "crop": "drill",
+      "poly": [
+        [
+          262,
+          16
+        ],
+        [
+          380,
+          16
+        ],
+        [
+          380,
+          -32
+        ],
+        [
+          262,
+          -32
+        ]
+      ],
+      "area_m2": 5664
+    },
+    {
+      "id": "field.wsr_seam_pasture",
+      "name": "the seam pasture",
+      "crop": "pasture",
+      "poly": [
+        [
+          222,
+          -40
+        ],
+        [
+          380,
+          -40
+        ],
+        [
+          380,
+          -88
+        ],
+        [
+          238,
+          -88
+        ],
+        [
+          222,
+          -72
+        ]
+      ],
+      "area_m2": 7456
+    },
+    {
+      "id": "field.wsr_seam_hay",
+      "name": "the seam hay",
+      "crop": "hay",
+      "poly": [
+        [
+          300,
+          -96
+        ],
+        [
+          380,
+          -96
+        ],
+        [
+          380,
+          -142
+        ],
+        [
+          330,
+          -140
+        ],
+        [
+          300,
+          -122
+        ]
+      ],
+      "area_m2": 3300
+    },
+    {
+      "id": "field.wsr_landing_hay",
+      "name": "the landing hay",
+      "crop": "hay",
+      "poly": [
+        [
+          186,
+          22
+        ],
+        [
+          250,
+          22
+        ],
+        [
+          250,
+          -30
+        ],
+        [
+          212,
+          -34
+        ],
+        [
+          186,
+          -20
+        ]
+      ],
+      "area_m2": 3326
+    }
+  ],
+  "hedges": {
+    "rule": "hawthorn and wild rose; the closed edges north and west are fence and thicket",
+    "lines": [
+      {
+        "id": "hedge.wsr_north",
+        "pts": [
+          [
+            -380,
+            277
+          ],
+          [
+            380,
+            277
+          ]
+        ],
+        "what": "the fence and hedge that close the north edge"
+      },
+      {
+        "id": "hedge.wsr_west_n",
+        "pts": [
+          [
+            -377,
+            277
+          ],
+          [
+            -377,
+            204
+          ]
+        ],
+        "what": "the west edge above the river"
+      },
+      {
+        "id": "hedge.wsr_west_s",
+        "pts": [
+          [
+            -377,
+            178
+          ],
+          [
+            -377,
+            -276
+          ]
+        ],
+        "what": "the west edge below the river, a thicket by the marsh"
+      }
+    ]
+  },
+  "woods": [
+    {
+      "id": "wood.wsr_road_wood",
+      "name": "the wood by Route 91",
+      "kind": "mixed: maple, birch, fir",
+      "poly": [
+        [
+          -204,
+          -276
+        ],
+        [
+          -150,
+          -276
+        ],
+        [
+          -120,
+          -246
+        ],
+        [
+          -96,
+          -226
+        ],
+        [
+          -128,
+          -196
+        ],
+        [
+          -160,
+          -158
+        ],
+        [
+          -188,
+          -128
+        ],
+        [
+          -204,
+          -122
+        ]
+      ],
+      "area_m2": 9978
+    },
+    {
+      "id": "wood.wsr_south_wood",
+      "name": "the back of the course",
+      "kind": "spruce and birch in rough grass",
+      "poly": [
+        [
+          -86,
+          -276
+        ],
+        [
+          20,
+          -276
+        ],
+        [
+          60,
+          -262
+        ],
+        [
+          40,
+          -244
+        ],
+        [
+          -20,
+          -238
+        ],
+        [
+          -70,
+          -236
+        ]
+      ],
+      "area_m2": 4550
+    },
+    {
+      "id": "wood.wsr_spring_wood",
+      "name": "the spring wood",
+      "kind": "spruce and alder",
+      "poly": [
+        [
+          164,
+          -276
+        ],
+        [
+          262,
+          -276
+        ],
+        [
+          250,
+          -262
+        ],
+        [
+          224,
+          -240
+        ],
+        [
+          200,
+          -238
+        ],
+        [
+          172,
+          -252
+        ]
+      ],
+      "area_m2": 2586
+    },
+    {
+      "id": "wood.wsr_beaver_wood",
+      "name": "the beaver wood",
+      "kind": "alder, birch, drowned spruce",
+      "poly": [
+        [
+          -212,
+          158
+        ],
+        [
+          -184,
+          142
+        ],
+        [
+          -150,
+          150
+        ],
+        [
+          -104,
+          160
+        ],
+        [
+          -100,
+          216
+        ],
+        [
+          -104,
+          274
+        ],
+        [
+          -236,
+          274
+        ],
+        [
+          -240,
+          206
+        ],
+        [
+          -222,
+          184
+        ]
+      ],
+      "area_m2": 15842
+    },
+    {
+      "id": "wood.wsr_camp_wood",
+      "name": "the camp wood",
+      "kind": "birch and pine",
+      "poly": [
+        [
+          -96,
+          -76
+        ],
+        [
+          -66,
+          -72
+        ],
+        [
+          -62,
+          -96
+        ],
+        [
+          -74,
+          -122
+        ],
+        [
+          -100,
+          -112
+        ]
+      ],
+      "area_m2": 1418
+    },
+    {
+      "id": "wood.wsr_camp_wood_e",
+      "name": "the camp wood, east",
+      "kind": "birch and pine",
+      "poly": [
+        [
+          -34,
+          -66
+        ],
+        [
+          -6,
+          -62
+        ],
+        [
+          2,
+          -84
+        ],
+        [
+          -12,
+          -106
+        ],
+        [
+          -32,
+          -104
+        ]
+      ],
+      "area_m2": 1224
+    },
+    {
+      "id": "wood.wsr_west_thicket",
+      "name": "the west thicket",
+      "kind": "alder and thorn",
+      "poly": [
+        [
+          -380,
+          -58
+        ],
+        [
+          -364,
+          -54
+        ],
+        [
+          -362,
+          70
+        ],
+        [
+          -380,
+          74
+        ]
+      ],
+      "area_m2": 2176
+    },
+    {
+      "id": "wood.wsr_keeper_trees",
+      "name": "the keeper's shelter",
+      "kind": "spruce",
+      "poly": [
+        [
+          168,
+          24
+        ],
+        [
+          182,
+          22
+        ],
+        [
+          182,
+          -22
+        ],
+        [
+          172,
+          -18
+        ]
+      ],
+      "area_m2": 510
+    },
+    {
+      "id": "wood.wsr_bank_wood",
+      "name": "the bank wood",
+      "kind": "maple and birch",
+      "poly": [
+        [
+          190,
+          -50
+        ],
+        [
+          214,
+          -48
+        ],
+        [
+          232,
+          -78
+        ],
+        [
+          214,
+          -76
+        ],
+        [
+          196,
+          -64
+        ]
+      ],
+      "area_m2": 678
+    }
+  ],
+  "depths": {
+    "rule": "each sounding is the texture's bed at its point (bilinear, the game's read)",
+    "soundings": [
+      {
+        "id": "depth.wsr_seam",
+        "at": [
+          372,
+          -206
+        ],
+        "what": "the channel at the city's edge",
+        "bed": -4.87,
+        "water": {
+          "spring_low": 2.67,
+          "mean": 4.87,
+          "spring_high": 7.07
+        }
+      },
+      {
+        "id": "depth.wsr_lease",
+        "at": [
+          291,
+          -168
+        ],
+        "what": "under the mussel lines",
+        "bed": -3.98,
+        "water": {
+          "spring_low": 1.78,
+          "mean": 3.98,
+          "spring_high": 6.18
+        }
+      },
+      {
+        "id": "depth.wsr_landing",
+        "at": [
+          120,
+          -74
+        ],
+        "what": "the channel off the landing",
+        "bed": -3.9,
+        "water": {
+          "spring_low": 1.7,
+          "mean": 3.9,
+          "spring_high": 6.1
+        }
+      },
+      {
+        "id": "depth.wsr_berth",
+        "at": [
+          120,
+          -66
+        ],
+        "what": "the landing's berth",
+        "bed": -3.9,
+        "water": {
+          "spring_low": 1.7,
+          "mean": 3.9,
+          "spring_high": 6.1
+        }
+      },
+      {
+        "id": "depth.wsr_bridge",
+        "at": [
+          -213,
+          -62
+        ],
+        "what": "the channel under the bridge",
+        "bed": -3.4,
+        "water": {
+          "spring_low": 1.2,
+          "mean": 3.4,
+          "spring_high": 5.6
+        }
+      },
+      {
+        "id": "depth.wsr_pool",
+        "at": [
+          -290,
+          20
+        ],
+        "what": "the pool",
+        "bed": -3.5,
+        "water": {
+          "spring_low": 1.3,
+          "mean": 3.5,
+          "spring_high": 5.7
+        }
+      },
+      {
+        "id": "depth.wsr_west",
+        "at": [
+          -376,
+          189.4
+        ],
+        "what": "the west edge",
+        "bed": -2.61,
+        "water": {
+          "spring_low": 0.41,
+          "mean": 2.61,
+          "spring_high": 4.81
+        }
+      },
+      {
+        "id": "depth.wsr_creek",
+        "at": [
+          112,
+          -154
+        ],
+        "what": "the marsh creek",
+        "bed": -0.78,
+        "water": {
+          "spring_low": -1.42,
+          "mean": 0.78,
+          "spring_high": 2.98
+        }
+      }
+    ]
+  },
+  "marsh": {
+    "rule": "salt marsh between neap high and spring high: a spring tide wets its feet",
+    "marshes": [
+      {
+        "id": "marsh.wsr_great_marsh",
+        "name": "the great marsh",
+        "z": 1.62,
+        "poly": [
+          [
+            44,
+            -164
+          ],
+          [
+            58,
+            -150
+          ],
+          [
+            88,
+            -142
+          ],
+          [
+            118,
+            -140
+          ],
+          [
+            152,
+            -150
+          ],
+          [
+            178,
+            -166
+          ],
+          [
+            204,
+            -186
+          ],
+          [
+            216,
+            -208
+          ],
+          [
+            196,
+            -228
+          ],
+          [
+            120,
+            -238
+          ],
+          [
+            52,
+            -224
+          ],
+          [
+            18,
+            -204
+          ],
+          [
+            22,
+            -180
+          ]
+        ],
+        "area_m2": 13714
+      },
+      {
+        "id": "marsh.wsr_head_marsh",
+        "name": "the head marsh",
+        "z": 1.55,
+        "poly": [
+          [
+            -332,
+            -28
+          ],
+          [
+            -312,
+            -2
+          ],
+          [
+            -326,
+            26
+          ],
+          [
+            -316,
+            56
+          ],
+          [
+            -340,
+            66
+          ],
+          [
+            -356,
+            30
+          ],
+          [
+            -350,
+            -16
+          ]
+        ],
+        "area_m2": 2644
+      },
+      {
+        "id": "marsh.wsr_north_marsh",
+        "name": "the marsh in the river's elbow",
+        "z": 1.6,
+        "poly": [
+          [
+            -300,
+            176
+          ],
+          [
+            -268,
+            178
+          ],
+          [
+            -258,
+            196
+          ],
+          [
+            -290,
+            212
+          ],
+          [
+            -336,
+            206
+          ],
+          [
+            -340,
+            194
+          ]
+        ],
+        "area_m2": 2008
+      },
+      {
+        "id": "marsh.wsr_seam_marsh",
+        "name": "the thin marsh at the seam",
+        "z": 1.5,
+        "poly": [
+          [
+            384,
+            -254
+          ],
+          [
+            384,
+            -262
+          ],
+          [
+            330,
+            -272
+          ],
+          [
+            300,
+            -268
+          ],
+          [
+            320,
+            -264
+          ]
+        ],
+        "area_m2": 622
+      }
+    ]
+  },
+  "edges": {
+    "south": {
+      "y": -280,
+      "what": "the seam: Cumberland's north edge; a walker crosses anywhere",
+      "ground": [
+        6,
+        6
+      ]
+    },
+    "east": {
+      "x": 380,
+      "what": "the seam: the city's fields and its West River",
+      "ground": [
+        -4.9,
+        6
+      ]
+    },
+    "north": {
+      "y": 280,
+      "what": "closed: a fence and a hedge; farms run on",
+      "ground": [
+        4,
+        5
+      ]
+    },
+    "west": {
+      "x": -380,
+      "what": "closed: a fence, a thicket, and a fallen tree across the narrow river at (-368, 187)",
+      "ground": [
+        -2.6,
+        6
+      ]
+    }
+  },
+  "past_edges": {
+    "north": "farmland",
+    "west": "the river narrows into its valley",
+    "south": "Cumberland",
+    "east": "the city's fields"
+  },
+  "boats": [
+    {
+      "id": "boat.dory_canoe_kayak_oyster_skiff",
+      "draught": 0.4
+    },
+    {
+      "id": "boat.punt",
+      "draught": 0.5
+    },
+    {
+      "id": "boat.lease_scow",
+      "draught": 0.8
+    },
+    {
+      "id": "boat.mussel_boat",
+      "draught": 1.2
+    },
+    {
+      "id": "boat.lobster_boat",
+      "draught": 1.3
+    }
+  ],
+  "doors": {
+    "rule": "proposals; keyed doors stand down for regions on the world map, so this table is a fallback",
+    "list": [
+      {
+        "id": "door.wsr_route_91_south",
+        "kind": "on foot",
+        "band": {
+          "centre": [
+            -213,
+            -277
+          ],
+          "size": [
+            5.8,
+            6
+          ]
+        },
+        "arrival": {
+          "key": "cmb_route_91",
+          "at": [
+            -213,
+            -266
+          ],
+          "ground": 6
+        },
+        "neighbour": {
+          "region": "region.cumberland",
+          "key": "wsr_route_91",
+          "band": [
+            -213,
+            277
+          ],
+          "at": [
+            -212.7,
+            266
+          ]
+        }
+      },
+      {
+        "id": "door.wsr_route_91_east",
+        "kind": "on foot",
+        "band": {
+          "centre": [
+            377,
+            31.3
+          ],
+          "size": [
+            6,
+            5.8
+          ]
+        },
+        "arrival": {
+          "key": "finnigans_route_91",
+          "at": [
+            366,
+            31.9
+          ],
+          "ground": 3.2
+        },
+        "neighbour": {
+          "region": "the city",
+          "key": "wsr_route_91",
+          "band": [
+            -637,
+            293.1
+          ],
+          "at": [
+            -626,
+            292.5
+          ]
+        }
+      },
+      {
+        "id": "door.wsr_river",
+        "kind": "boats",
+        "band": {
+          "centre": [
+            377,
+            -210.5
+          ],
+          "size": [
+            6,
+            74
+          ]
+        },
+        "arrival": {
+          "key": "finnigans_river",
+          "at": [
+            356,
+            -206
+          ],
+          "ground": -4.81,
+          "dry": [
+            356,
+            -150
+          ],
+          "dry_ground": 3.22
+        },
+        "neighbour": {
+          "region": "the city",
+          "key": "wsr_river",
+          "band": [
+            -637,
+            51.5
+          ],
+          "at": [
+            -617,
+            47.5
+          ]
+        }
+      }
+    ]
+  },
+  "lamps": [
+    {
+      "id": "lamp.wsr_road_1",
+      "kind": "pole",
+      "at": [
+        -208.4,
+        -262
+      ],
+      "stands_on": 5.95,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_2",
+      "kind": "pole",
+      "at": [
+        -208.4,
+        -205
+      ],
+      "stands_on": 6,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_3",
+      "kind": "pole",
+      "at": [
+        -208.4,
+        -148
+      ],
+      "stands_on": 6,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_bridge_sw",
+      "kind": "pole",
+      "at": [
+        -217.6,
+        -90.8
+      ],
+      "stands_on": 5.08,
+      "height": 4.6,
+      "colour": "#f6d68b",
+      "reach_m": 10,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_bridge_se",
+      "kind": "pole",
+      "at": [
+        -208.4,
+        -90.8
+      ],
+      "stands_on": 5.08,
+      "height": 4.6,
+      "colour": "#f6d68b",
+      "reach_m": 10,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_bridge_nw",
+      "kind": "pole",
+      "at": [
+        -217.6,
+        -32.2
+      ],
+      "stands_on": 5.08,
+      "height": 4.6,
+      "colour": "#f6d68b",
+      "reach_m": 10,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_bridge_ne",
+      "kind": "pole",
+      "at": [
+        -208.4,
+        -32.2
+      ],
+      "stands_on": 5.08,
+      "height": 4.6,
+      "colour": "#f6d68b",
+      "reach_m": 10,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_span_s",
+      "kind": "mark",
+      "at": [
+        -213,
+        -76
+      ],
+      "stands_on": 5,
+      "height": 0,
+      "colour": "#d8483c",
+      "reach_m": 4,
+      "by": "the river",
+      "what": "the span's south side, on both faces of the bridge"
+    },
+    {
+      "id": "lamp.wsr_span_n",
+      "kind": "mark",
+      "at": [
+        -213,
+        -50
+      ],
+      "stands_on": 5,
+      "height": 0,
+      "colour": "#d8483c",
+      "reach_m": 4,
+      "by": "the river",
+      "what": "the span's north side"
+    },
+    {
+      "id": "lamp.wsr_span_mid",
+      "kind": "mark",
+      "at": [
+        -213,
+        -63
+      ],
+      "stands_on": 5.3,
+      "height": 0,
+      "colour": "#5fb878",
+      "reach_m": 4,
+      "by": "the river",
+      "what": "the middle of the span"
+    },
+    {
+      "id": "lamp.wsr_road_4",
+      "kind": "pole",
+      "at": [
+        -205.4,
+        14
+      ],
+      "stands_on": 3.21,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_5",
+      "kind": "pole",
+      "at": [
+        -166.6,
+        44.4
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_6",
+      "kind": "pole",
+      "at": [
+        -108,
+        47
+      ],
+      "stands_on": 3.24,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_7",
+      "kind": "pole",
+      "at": [
+        -55,
+        47.4
+      ],
+      "stands_on": 3.29,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_8",
+      "kind": "pole",
+      "at": [
+        0,
+        46.4
+      ],
+      "stands_on": 3.4,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_9",
+      "kind": "pole",
+      "at": [
+        49,
+        45.8
+      ],
+      "stands_on": 3.42,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_10",
+      "kind": "pole",
+      "at": [
+        98,
+        41.6
+      ],
+      "stands_on": 3.22,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_11",
+      "kind": "pole",
+      "at": [
+        130.6,
+        37.6
+      ],
+      "stands_on": 3.22,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_12",
+      "kind": "pole",
+      "at": [
+        180,
+        36.2
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_13",
+      "kind": "pole",
+      "at": [
+        226,
+        36.4
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_stand",
+      "kind": "bulb",
+      "at": [
+        248,
+        42.8
+      ],
+      "stands_on": 3.25,
+      "height": 2.1,
+      "colour": "#f6d68b",
+      "reach_m": 5,
+      "by": "road.wsr.route_91",
+      "what": "the stand's bulb, under its roof"
+    },
+    {
+      "id": "lamp.wsr_road_14",
+      "kind": "pole",
+      "at": [
+        292,
+        36.6
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_15",
+      "kind": "pole",
+      "at": [
+        338,
+        36.6
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_road_16",
+      "kind": "pole",
+      "at": [
+        375,
+        36.6
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "road.wsr.route_91"
+    },
+    {
+      "id": "lamp.wsr_landing_pole",
+      "kind": "pole",
+      "at": [
+        125.4,
+        -21.4
+      ],
+      "stands_on": 3.2,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "lane.wsr_landing_lane"
+    },
+    {
+      "id": "lamp.wsr_shed_door",
+      "kind": "wall",
+      "at": [
+        106.4,
+        -38.2
+      ],
+      "stands_on": 3.2,
+      "height": 2.9,
+      "colour": "#f6d68b",
+      "reach_m": 6,
+      "by": "yard.wsr_landing"
+    },
+    {
+      "id": "lamp.wsr_pier_head",
+      "kind": "post",
+      "at": [
+        116.9,
+        -60.6
+      ],
+      "stands_on": 3.2,
+      "height": 3,
+      "colour": "#f6d68b",
+      "reach_m": 9,
+      "by": "pier.wsr_landing"
+    },
+    {
+      "id": "lamp.wsr_mill_door",
+      "kind": "wall",
+      "at": [
+        28.6,
+        -40.2
+      ],
+      "stands_on": 3.35,
+      "height": 2.8,
+      "colour": "#f6d68b",
+      "reach_m": 6,
+      "by": "yard.wsr_mill"
+    },
+    {
+      "id": "lamp.wsr_covered_bulb",
+      "kind": "bulb",
+      "at": [
+        40,
+        -62
+      ],
+      "stands_on": 3.3,
+      "height": 2.9,
+      "colour": "#f6d68b",
+      "reach_m": 5,
+      "by": "lane.wsr_mill_lane"
+    },
+    {
+      "id": "lamp.wsr_camp_1",
+      "kind": "post",
+      "at": [
+        -53.4,
+        -9
+      ],
+      "stands_on": 3.35,
+      "height": 3,
+      "colour": "#e8c078",
+      "reach_m": 7,
+      "by": "lane.wsr_camp_lane"
+    },
+    {
+      "id": "lamp.wsr_camp_2",
+      "kind": "post",
+      "at": [
+        -45.6,
+        -62
+      ],
+      "stands_on": 3.12,
+      "height": 3,
+      "colour": "#e8c078",
+      "reach_m": 7,
+      "by": "lane.wsr_camp_lane"
+    },
+    {
+      "id": "lamp.wsr_camp_fire",
+      "kind": "fire",
+      "at": [
+        -50,
+        -100
+      ],
+      "stands_on": 3.19,
+      "height": 0.4,
+      "colour": "#f0a050",
+      "reach_m": 7,
+      "by": "path.wsr_beach_path"
+    },
+    {
+      "id": "lamp.wsr_farm_yard",
+      "kind": "pole",
+      "at": [
+        268,
+        96.6
+      ],
+      "stands_on": 4.12,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "lane.wsr_river_farm_lane"
+    },
+    {
+      "id": "lamp.wsr_upper_yard",
+      "kind": "pole",
+      "at": [
+        -65,
+        114
+      ],
+      "stands_on": 3.85,
+      "height": 5.2,
+      "colour": "#f6d68b",
+      "reach_m": 11,
+      "by": "lane.wsr_upper_farm_lane"
+    },
+    {
+      "id": "lamp.wsr_lease_sw",
+      "kind": "mark",
+      "at": [
+        262,
+        -168
+      ],
+      "stands_on": null,
+      "floats": true,
+      "height": 1.2,
+      "colour": "#e6e2c8",
+      "reach_m": 3,
+      "by": "the river"
+    },
+    {
+      "id": "lamp.wsr_lease_se",
+      "kind": "mark",
+      "at": [
+        320,
+        -190
+      ],
+      "stands_on": null,
+      "floats": true,
+      "height": 1.2,
+      "colour": "#e6e2c8",
+      "reach_m": 3,
+      "by": "the river"
+    }
+  ],
+  "ids": {
+    "prefix": "wsr",
+    "rule": "type.wsr_snake_case, roads road.wsr.<name>; append-only once taken in"
+  },
+  "calls": [
+    {
+      "id": "call.wsr_covered_bridge",
+      "n": 1,
+      "state": "RULED",
+      "ask": "which bridge is the covered one",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "the small one on the mill lane; Route 91's stays plain"
+      }
+    },
+    {
+      "id": "call.wsr_marsh_creek",
+      "n": 2,
+      "state": "RULED",
+      "ask": "whether the marsh creek may strand a dory",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "yes: the stakes warn and the plank way leads out"
+      }
+    },
+    {
+      "id": "call.wsr_first_new_fish",
+      "n": 3,
+      "state": "RULED",
+      "ask": "which new river fish comes first",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "gaspereau"
+      }
+    },
+    {
+      "id": "call.wsr_eel",
+      "n": 4,
+      "state": "RULED",
+      "ask": "whether the American eel can be caught",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "no: seen at night, never caught"
+      }
+    }
+  ],
+  "later_calls": {
+    "state": "OPEN",
+    "list": [
+      "lease play, prices and licences: not released",
+      "brook trout above the tide"
+    ]
+  },
+  "keyscenes": {
+    "state": "PROPOSED",
+    "rule": "box [x0, x1, y0, y1] in region metres",
+    "list": [
+      {
+        "id": "keyscene.wsr_bridge",
+        "name": "the road bridge",
+        "box": [
+          -238,
+          -188,
+          -102,
+          -22
+        ],
+        "signature": "Route 91 over the river: the first sight of it, and the place to fish the moving tide",
+        "clock": "18:40",
+        "tide": "a falling tide"
+      },
+      {
+        "id": "keyscene.wsr_landing",
+        "name": "the landing",
+        "box": [
+          95,
+          145,
+          -72,
+          -37
+        ],
+        "signature": "the pier, the float, the shed and the yard: the river's work comes ashore here",
+        "clock": "07:30",
+        "tide": "high"
+      },
+      {
+        "id": "keyscene.wsr_leases",
+        "name": "the leases",
+        "box": [
+          84,
+          332,
+          -200,
+          -96
+        ],
+        "signature": "five mussel lines in the Broad and the oyster rows on the south shelf",
+        "clock": "10:00",
+        "tide": "low"
+      },
+      {
+        "id": "keyscene.wsr_mill_brook",
+        "name": "Mill Brook",
+        "box": [
+          14,
+          78,
+          -92,
+          46
+        ],
+        "signature": "the shut mill, its pond and dam, the small covered bridge",
+        "clock": "21:30",
+        "tide": "a night tide in Early Spring"
+      },
+      {
+        "id": "keyscene.wsr_point",
+        "name": "the point",
+        "box": [
+          -84,
+          -12,
+          -150,
+          -60
+        ],
+        "signature": "the sand point and its camp",
+        "clock": "15:00",
+        "tide": "high"
+      },
+      {
+        "id": "keyscene.wsr_beaver_pond",
+        "name": "the beaver pond",
+        "box": [
+          -186,
+          -112,
+          156,
+          214
+        ],
+        "signature": "a pond, a dam of sticks, drowned trees, a hide",
+        "clock": "05:40",
+        "tide": "none: it is above the tide"
+      },
+      {
+        "id": "keyscene.wsr_river_farm",
+        "name": "the river farm",
+        "box": [
+          226,
+          300,
+          30,
+          142
+        ],
+        "signature": "the farm and its stand by the road",
+        "clock": "17:00",
+        "tide": "none"
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "river.wsr.deepest_00",
+      "at": [
+        379.75,
+        -206
+      ],
+      "plan": -4.9,
+      "texture": -4.859,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_01",
+      "at": [
+        300,
+        -206
+      ],
+      "plan": -4.5,
+      "texture": -4.504,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_02",
+      "at": [
+        250,
+        -176
+      ],
+      "plan": -4.4,
+      "texture": -4.404,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_03",
+      "at": [
+        205,
+        -130
+      ],
+      "plan": -4.2,
+      "texture": -4.204,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_04",
+      "at": [
+        120,
+        -74
+      ],
+      "plan": -3.9,
+      "texture": -3.904,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_05",
+      "at": [
+        75,
+        -94
+      ],
+      "plan": -3.8,
+      "texture": -3.804,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_06",
+      "at": [
+        35,
+        -132
+      ],
+      "plan": -3.7,
+      "texture": -3.704,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_07",
+      "at": [
+        -60,
+        -172
+      ],
+      "plan": -3.5,
+      "texture": -3.504,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_08",
+      "at": [
+        -150,
+        -98
+      ],
+      "plan": -3.4,
+      "texture": -3.404,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_09",
+      "at": [
+        -213,
+        -62
+      ],
+      "plan": -3.4,
+      "texture": -3.404,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_10",
+      "at": [
+        -280,
+        -30
+      ],
+      "plan": -3.1,
+      "texture": -3.104,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_11",
+      "at": [
+        -302,
+        20
+      ],
+      "plan": -3,
+      "texture": -3.004,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_12",
+      "at": [
+        -242,
+        112
+      ],
+      "plan": -2.8,
+      "texture": -2.804,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_13",
+      "at": [
+        -262,
+        160
+      ],
+      "plan": -2.7,
+      "texture": -2.704,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "river.wsr.deepest_14",
+      "at": [
+        -379.75,
+        190
+      ],
+      "plan": -2.605,
+      "texture": -2.609,
+      "tol": 0.12,
+      "what": "the bed on the river's deepest line"
+    },
+    {
+      "id": "lot.wsr_grading_shed.pad",
+      "at": [
+        104.5,
+        -34
+      ],
+      "plan": 3.2,
+      "texture": 3.2,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_mill.pad",
+      "at": [
+        27,
+        -36
+      ],
+      "plan": 3.3,
+      "texture": 3.35,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_river_farmhouse.pad",
+      "at": [
+        248,
+        108
+      ],
+      "plan": 4.15,
+      "texture": 4.15,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_river_barn.pad",
+      "at": [
+        288,
+        128
+      ],
+      "plan": 4.32,
+      "texture": 4.32,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_stand.pad",
+      "at": [
+        248,
+        43.6
+      ],
+      "plan": 3.25,
+      "texture": 3.25,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_upper_farmhouse.pad",
+      "at": [
+        -62,
+        136
+      ],
+      "plan": 4.14,
+      "texture": 4.14,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_upper_barn.pad",
+      "at": [
+        -34,
+        140
+      ],
+      "plan": 4,
+      "texture": 4,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_house_a.pad",
+      "at": [
+        -150,
+        2
+      ],
+      "plan": 3.2,
+      "texture": 3.2,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_house_b.pad",
+      "at": [
+        -126,
+        6
+      ],
+      "plan": 3.01,
+      "texture": 3.01,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_keeper_house.pad",
+      "at": [
+        158,
+        -2
+      ],
+      "plan": 3,
+      "texture": 3,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_camp_privy.pad",
+      "at": [
+        -68,
+        -86
+      ],
+      "plan": 3.07,
+      "texture": 3.07,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "lot.wsr_hide.pad",
+      "at": [
+        -134,
+        174
+      ],
+      "plan": 4.42,
+      "texture": 4.45,
+      "tol": 0.12,
+      "what": "the pad under the building"
+    },
+    {
+      "id": "yard.wsr_landing.middle",
+      "at": [
+        121.5,
+        -35.83
+      ],
+      "plan": 3.2,
+      "texture": 3.2,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "yard.wsr_pull_off.middle",
+      "at": [
+        -222.25,
+        -113.5
+      ],
+      "plan": 6,
+      "texture": 6,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "yard.wsr_camp.middle",
+      "at": [
+        -50,
+        -86.5
+      ],
+      "plan": 3.14,
+      "texture": 3.14,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "yard.wsr_mill.middle",
+      "at": [
+        25.4,
+        -48.44
+      ],
+      "plan": 3.3,
+      "texture": 3.35,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "yard.wsr_stand.middle",
+      "at": [
+        248,
+        38.5
+      ],
+      "plan": 3.25,
+      "texture": 3.25,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "yard.wsr_river_farm.middle",
+      "at": [
+        270,
+        107
+      ],
+      "plan": 4.17,
+      "texture": 4.17,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "yard.wsr_upper_farm.middle",
+      "at": [
+        -56.5,
+        122
+      ],
+      "plan": 3.96,
+      "texture": 3.96,
+      "tol": 0.12,
+      "what": "the yard at its middle"
+    },
+    {
+      "id": "berth.wsr_landing.keel_mid",
+      "at": [
+        120,
+        -66
+      ],
+      "plan": -3.9,
+      "texture": -3.9,
+      "tol": 0.12,
+      "what": "the berth's bed"
+    },
+    {
+      "id": "stream.wsr_marsh_creek.bed_2",
+      "at": [
+        74,
+        -136
+      ],
+      "plan": -0.77,
+      "texture": -0.816,
+      "tol": 0.12,
+      "what": "the creek's bed"
+    },
+    {
+      "id": "stream.wsr_marsh_creek.bed_3",
+      "at": [
+        98,
+        -152
+      ],
+      "plan": -0.77,
+      "texture": -0.78,
+      "tol": 0.12,
+      "what": "the creek's bed"
+    },
+    {
+      "id": "stream.wsr_marsh_creek.bed_4",
+      "at": [
+        126,
+        -156
+      ],
+      "plan": -0.77,
+      "texture": -0.78,
+      "tol": 0.12,
+      "what": "the creek's bed"
+    },
+    {
+      "id": "stream.wsr_marsh_creek.bed_5",
+      "at": [
+        150,
+        -166
+      ],
+      "plan": -0.77,
+      "texture": -0.78,
+      "tol": 0.12,
+      "what": "the creek's bed"
+    },
+    {
+      "id": "road.wsr.route_91.south_seam",
+      "at": [
+        -213,
+        -279.75
+      ],
+      "plan": 6,
+      "texture": 6,
+      "tol": 0.12,
+      "what": "the road at Cumberland's edge"
+    },
+    {
+      "id": "road.wsr.route_91.east_seam",
+      "at": [
+        379.75,
+        31.25
+      ],
+      "plan": 3.2,
+      "texture": 3.2,
+      "tol": 0.12,
+      "what": "the road at the city's edge"
+    }
+  ],
+  "stillpoints": [
+    {
+      "id": "pond.wsr_mill_pond.middle",
+      "at": [
+        49.33,
+        -2.13
+      ],
+      "plan": 3,
+      "texture": 3,
+      "tol": 0.15,
+      "what": "the mill pond"
+    },
+    {
+      "id": "pond.wsr_beaver_pond.middle",
+      "at": [
+        -150.5,
+        188.75
+      ],
+      "plan": 4.1,
+      "texture": 4.1,
+      "tol": 0.15,
+      "what": "the beaver pond"
+    },
+    {
+      "id": "stream.wsr_mill_brook.head",
+      "at": [
+        62.2,
+        279
+      ],
+      "plan": 4.99,
+      "texture": 4.951,
+      "tol": 0.15,
+      "what": "Mill Brook at the north edge"
+    },
+    {
+      "id": "stream.wsr_beaver_brook.head",
+      "at": [
+        -184,
+        170
+      ],
+      "plan": 3.25,
+      "texture": 3.249,
+      "tol": 0.15,
+      "what": "the beaver brook below its dam"
+    }
+  ],
+  "stats": {
+    "texels": 1702400,
+    "heightRange": [
+      -4.899,
+      6
+    ],
+    "stillTexels": 15337,
+    "dryM2": {
+      "spring_low": 395363,
+      "neap_low": 379580.5,
+      "mean": 367834.75,
+      "neap_high": 360108,
+      "spring_high": 335022.5
+    },
+    "paintM2": {
+      "grass": 257454,
+      "marram": 97,
+      "sand": 269,
+      "shingle": 46,
+      "ripple": 23080,
+      "silt": 12540,
+      "dirt": 297,
+      "marsh": 23725,
+      "sedge": 1605,
+      "foreshore": 732,
+      "rockweed": 296,
+      "musselbed": 142,
+      "oysterreef": 600,
+      "eelgrass": 4752,
+      "lawn": 4292,
+      "mud": 24889,
+      "path": 2386,
+      "woodsfloor": 34449,
+      "heath": 1069,
+      "tilled": 32882
+    },
+    "rule": "dry: above the tide's level and under no still water"
+  },
+  "textures": {
+    "height": {
+      "file": "ground/WestRiverSeabed_HeightTex_plan.png",
+      "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1520 x 1120, codes big-endian, filter 0, deflate 9",
+      "decode": "height = -6 + 12 x code / 65535",
+      "fileBytes": 2626345,
+      "fileSha256": "157addd8ed0e2bed39c48e63bb0fcd3132e256f9e98254f38bf6977152f30204",
+      "pixelsSha256": "7877d2a914f474ce136bb09d13e9eeec0f01a82681343a26adb1c6da8e3a5259"
+    },
+    "still": {
+      "file": "ground/WestRiverSeabed_StillTex_plan.png",
+      "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1520 x 1120, codes big-endian, filter 0, deflate 9",
+      "decode": "code 0 = no still water; else level = -6 + 12 x code / 65535 (filter the codes, then decode: ADR 0046 s5)",
+      "fileBytes": 15889,
+      "fileSha256": "4588015e4c858b63cb5f10c084c7e4cf9f278acf1f3f1ad73c0c84fc34622e04",
+      "pixelsSha256": "84169cb26a520b0fbd87c8e110d678646dbc98cf4fa540e9fb59b8bf9496033e"
+    },
+    "splatA": {
+      "file": "ground/WestRiverSplatA.png",
+      "format": "8-bit RGBA PNG, 1520 x 1120, straight weights; the 24 bytes of a texel over A to F add up to 255",
+      "channels": [
+        "grass",
+        "marram",
+        "sand",
+        "shingle"
+      ],
+      "fileBytes": 41499,
+      "fileSha256": "c7d5e01dc41035f51313d882e1088ab1e9feeb1456c430ec2f51f26ffd25bf8f",
+      "pixelsSha256": "416fe10c922da7c52a686b5c648bbf39020248c5d87dcb4b6d70c434f0a3418b"
+    },
+    "splatB": {
+      "file": "ground/WestRiverSplatB.png",
+      "format": "8-bit RGBA PNG, 1520 x 1120, straight weights; the 24 bytes of a texel over A to F add up to 255",
+      "channels": [
+        "ripple",
+        "shelf",
+        "silt",
+        "dirt"
+      ],
+      "fileBytes": 60887,
+      "fileSha256": "5f2ea6ad0d1e2e2caf98751dbdaad17a4074f1024d6088708b678f256f045caf",
+      "pixelsSha256": "7528376572838d808b227ffb34cc00028f9a1f7df36cf620be13043efaa60405"
+    },
+    "splatC": {
+      "file": "ground/WestRiverSplatC.png",
+      "format": "8-bit RGBA PNG, 1520 x 1120, straight weights; the 24 bytes of a texel over A to F add up to 255",
+      "channels": [
+        "marsh",
+        "sedge",
+        "foreshore",
+        "talus"
+      ],
+      "fileBytes": 26344,
+      "fileSha256": "4c403cc993c2090e1c7c3fd1b72cac8b5b28c286cf3ab064db3ce8abd36ca748",
+      "pixelsSha256": "89365b17eb54bc1db72ba49ba6f8c468bb517dba0cdbf4665e09da8a0ab1a48d"
+    },
+    "splatD": {
+      "file": "ground/WestRiverSplatD.png",
+      "format": "8-bit RGBA PNG, 1520 x 1120, straight weights; the 24 bytes of a texel over A to F add up to 255",
+      "channels": [
+        "ledge",
+        "rockweed",
+        "musselbed",
+        "oysterreef"
+      ],
+      "fileBytes": 14991,
+      "fileSha256": "a1686d527683a078a5fece373b3541fb9e05b7bf3b9821e3d16589413d8cad7f",
+      "pixelsSha256": "e8474bf85499a0f9aac87e1d4ff26c07088c8d98c37a78ed0984a9806e8bc32f"
+    },
+    "splatE": {
+      "file": "ground/WestRiverSplatE.png",
+      "format": "8-bit RGBA PNG, 1520 x 1120, straight weights; the 24 bytes of a texel over A to F add up to 255",
+      "channels": [
+        "eelgrass",
+        "irishmoss",
+        "lawn",
+        "mud"
+      ],
+      "fileBytes": 68138,
+      "fileSha256": "2af6d2b9a199db6b34b5984f52e7ebd57fc43f5cd2fc336c1b5b9377be906019",
+      "pixelsSha256": "f10d52775a6122887200f480878e959ded5e76a10c8d0c92a598f58f54586f43"
+    },
+    "splatF": {
+      "file": "ground/WestRiverSplatF.png",
+      "format": "8-bit RGBA PNG, 1520 x 1120, straight weights; the 24 bytes of a texel over A to F add up to 255",
+      "channels": [
+        "path",
+        "woodsfloor",
+        "heath",
+        "tilled"
+      ],
+      "fileBytes": 31844,
+      "fileSha256": "60847dbf7e9e9e0e472f5ada4ecf503622d4356bdaec0d4616758f743eb2dbba",
+      "pixelsSha256": "2063089a6e3f27b9f85dadb80f3edcd14113654956c1f7c2a9434496cd2a95f7"
+    }
+  }
+}

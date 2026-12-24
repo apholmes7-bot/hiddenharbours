@@ -1,0 +1,35 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.wharf_service_cabinet_switches",
+ "dash": "vehicle_dash.wharf_service",
+ "kind": "proposal",
+ "size": [330, 28],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "cabinet_switches",
+   "at": [0, 0],
+   "frames": 2,
+   "columns": 2,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [330, 28],
+   "drive": "cabinet_switches",
+   "value": {
+    "value": "cabinet_switches",
+    "source": "not known to the game",
+    "status": "proposal"
+   },
+   "sheet": "sheets/wharf_service_cabinet_switches_cabinet_switches.png"
+  }
+ ],
+ "loose": "the switches thrown; the game has no cabinets to open from the seat",
+ "at": [560, 26],
+ "bytes": 147840
+}

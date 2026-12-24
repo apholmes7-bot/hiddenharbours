@@ -17,10 +17,9 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public class NmcFuelStopLitSignsTests
     {
-        // The kit's nine lit signs (its contract's glow sheets), all on pieces the forecourt stands.
+        // The semi lane alone retains the original sheets. The outskirts layer owns the other signs.
         static readonly string[] Signs =
         {
-            "canopy.fascia", "canopy.pumps", "iceBox.ice", "pylon.name", "pylon.open", "store.open", "store.sign",
             "truck.fascia", "truck.pumps",
         };
 
@@ -38,7 +37,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Step.SignPlan plan = Step.PlanSigns(SceneYaml.Parse(SceneText));
             Assert.That(plan.Signs.Select(s => s.Id), Is.EqualTo(Signs));
-            Assert.That(plan.NotAtTheStation, Is.Empty, "every lit piece stands on the forecourt");
+            Assert.That(plan.NotAtTheStation, Is.EquivalentTo(new[] { "canopy.fascia", "canopy.pumps", "iceBox.ice",
+                "pylon.name", "pylon.open", "store.open", "store.sign" }));
             // the wharf's own ice box (a wharf row on the same kit) is not the station's and stays dark here
             Assert.That(plan.DrawnElsewhere, Is.EquivalentTo(new[] { "iceBox (1)" }));
             foreach (Step.Sign s in plan.Signs)

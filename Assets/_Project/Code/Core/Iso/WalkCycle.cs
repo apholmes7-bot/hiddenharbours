@@ -9,6 +9,9 @@ namespace HiddenHarbours.Core
     /// </summary>
     public sealed class WalkCycle
     {
+        readonly CharacterSkinDef _skin;
+        readonly bool _roll;
+        bool _clipFeet;
         readonly Pose _restLeft, _restRight;
         readonly float _lift, _settleRate;
         public float StepMetres { get; }
@@ -29,12 +32,14 @@ namespace HiddenHarbours.Core
 
             // Flat soles from standing, fore-aft separation at double support and
             // clearance at mid-swing from this build's walk. No shared adult stride.
+            _skin = skin;
+            _roll = skin.SourceRigRevision == "13.0";
             int l = solver.FootLeft, r = solver.FootRight;
             CharacterSkinPose.ComposeWorld(idle, 0, skin.Bones, scratch);
             _restLeft = new Pose(scratch[l].GetColumn(3), scratch[l].rotation);
             _restRight = new Pose(scratch[r].GetColumn(3), scratch[r].rotation);
             CharacterSkinPose.ComposeWorld(walk, 0, skin.Bones, scratch);
-            StepMetres = Mathf.Abs(scratch[l].m13 - scratch[r].m13);
+            StepMetres = walk.StepMetres > 0f ? walk.StepMetres : Mathf.Abs(scratch[l].m13 - scratch[r].m13);
             CharacterSkinPose.ComposeWorld(walk, walk.FrameCount / 4, skin.Bones, scratch);
             _lift = Mathf.Max(0f, scratch[r].m23 - _restRight.position.z);
             // Give each boot one authored key interval to settle.
@@ -48,10 +53,9 @@ namespace HiddenHarbours.Core
         public bool Advance(string state, int frames, Vector2 ground, Quaternion yaw, double now, ref int frame)
         {
             if (string.IsNullOrEmpty(state)) { Reset(); return false; }
-            bool walk = state == "twoHandWalk" || state == "carryCrateWalk" ||
-                        state == "carryBucketWalk" || state == "carryParcelWalk" ||
-                        (FootPlants.IsStepClip(state) && !FootPlants.IsRun(state)
-                         && state != "walk_helm" && state != "walk_oars");
+            bool walk = FootPlants.IsStepClip(state) && (!FootPlants.IsRun(state) ||
+                        state is "chaseRun" or "chaseFlee") && state != "walk_helm" && state != "walk_oars";
+            _clipFeet = _roll && walk;
             bool idle = state == "idle" || state == "twoHandIdle" || state == "carryCrateIdle" ||
                         state == "carryBucketIdle" || state == "carryParcelIdle" ||
                         (state.StartsWith("idle_", System.StringComparison.Ordinal)
@@ -62,9 +66,12 @@ namespace HiddenHarbours.Core
                 return false;
             }
 
+            float step = StepMetres;
+            if (_clipFeet && _skin.TryGetClip(state, out var clip) && clip.StepMetres > 0f)
+                step = clip.StepMetres;
             Vector3 root = ground;
             float distance = Vector3.Distance(root, _previous);
-            if (!_ready || distance >= StepMetres)
+            if (!_ready || distance >= step)
             {
                 // A spawn or discontinuity has no reachable old footprint.
                 _left = At(root, yaw, _restLeft);
@@ -89,13 +96,13 @@ namespace HiddenHarbours.Core
                     _takeoff = _leftDown ? _right : _left;
                     _phase = 0.5f; // first support starts under the hips
                 }
-                _phase += distance / StepMetres;
-                Vector3 ahead = yaw * Vector3.up * StepMetres;
+                _phase += distance / step;
+                Vector3 ahead = yaw * Vector3.up * (state == "crewCarryBack" ? -step : step);
                 // On a hairpin the old footprint can end up a whole step
                 // behind us. Hand off early rather than stretching the hip.
                 Pose support = _leftDown ? _left : _right;
                 if (_phase < 1f && Vector3.Dot(root - support.position, ahead) >
-                    StepMetres * StepMetres * 0.5f)
+                    step * step * 0.5f)
                     _phase = 1f;
                 if (_phase >= 1f)
                 {
@@ -177,8 +184,31 @@ namespace HiddenHarbours.Core
         public void Solve(RowingPoseSolver solver, Matrix4x4[] world, Vector2 drawn)
         {
             Quaternion inverse = Quaternion.Inverse(_yaw);
-            solver.PlaceBoot(world, true, inverse * (_left.position - (Vector3)drawn), inverse * _left.rotation);
-            solver.PlaceBoot(world, false, inverse * (_right.position - (Vector3)drawn), inverse * _right.rotation);
+            Pose l = _left, r = _right;
+            if (_clipFeet)
+            {
+                l = Roll(l, _restLeft, world[solver.FootLeft], _leftDown);
+                r = Roll(r, _restRight, world[solver.FootRight], !_leftDown);
+            }
+            solver.PlaceBoot(world, true, inverse * (l.position - (Vector3)drawn), inverse * l.rotation);
+            solver.PlaceBoot(world, false, inverse * (r.position - (Vector3)drawn), inverse * r.rotation);
+        }
+
+        // Keep the footprint in world space, even while turning over the planted leg.
+        // The ankle rolls about the heel or toe. Eliminating the pivot length from
+        // the rotated ankle gives travel = (old height + new height) * tan(pitch/2).
+        static Pose Roll(Pose print, Pose rest, Matrix4x4 clip, bool support)
+        {
+            print.rotation = print.rotation * Quaternion.Inverse(rest.rotation) * clip.rotation;
+            print.position.z = clip.m23;
+            if (support)
+            {
+                Vector3 sole = print.rotation * Vector3.up;
+                float travel = -(rest.position.z + clip.m23) * sole.z / (1f + clip.m22);
+                sole.z = 0f;
+                print.position += sole.normalized * travel;
+            }
+            return print;
         }
     }
 }
