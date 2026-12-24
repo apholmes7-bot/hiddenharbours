@@ -80,6 +80,43 @@ namespace HiddenHarbours.Tests.World.EditMode
             Assert.AreEqual(NotebookContent.TabDone, Showing, "and round to the first group, at the page it was left at");
         }
 
+        [TestCase(1280, 720), TestCase(1920, 1080), TestCase(3440, 1440), TestCase(844, 390), TestCase(304, 120)]
+        public void AStepsBoxIsWhole_AndADoneOneIsTicked(int width, int height)
+        {
+            var flags = new InMemoryFlagStore();
+            flags.Set("read_logbook", true);
+            QuestDef letter = NotebookContentSource.Quests().First(q => q.Steps.Any(st => st.Flag == "read_logbook"));
+            _book.Close();
+            _book.ScreenPixelsOverride = new Vector2Int(width, height);
+            _book.WireContent(() => new List<QuestDef> { letter }, () => new KnowledgePageDef[0], () => new List<NotebookNote>(),
+                              flags, () => new List<CaughtSpeciesEntry>());
+            _book.WirePages(NotebookPageFixture.Source(new SaveData(), () => _seconds));
+            _book.Open();
+            _book.SelectTab(_book.TabIndexOf(NotebookContent.TabQuests));
+
+            List<RectTransform> boxes = _book.GetComponentsInChildren<RectTransform>()
+                                             .Where(r => r.name == "Box" || r.name == "BoxTicked").ToList();
+            Assert.AreEqual(1, boxes.Count(b => b.name == "BoxTicked"));
+            Assert.Greater(boxes.Count, 1, "and open ones beside it");
+            foreach (RectTransform box in boxes)
+            {
+                int w = (int)box.sizeDelta.x, h = (int)box.sizeDelta.y;
+                var inked = new HashSet<(int, int)>();
+                int ticks = 0;
+                foreach (Transform child in box)
+                {
+                    var part = (RectTransform)child;
+                    if (part.name == "Tick") { ticks++; continue; }
+                    Assert.AreEqual(1f, part.GetComponent<Image>().color.a);
+                    for (int x = 0; x < (int)part.sizeDelta.x; x++)
+                        for (int y = 0; y < (int)part.sizeDelta.y; y++)
+                            inked.Add(((int)part.anchoredPosition.x + x, (int)-part.anchoredPosition.y + y));
+                }
+                Assert.AreEqual(2 * (w + h) - 4, inked.Count, "every pixel of the four sides, and none inside");
+                Assert.AreEqual(box.name == "BoxTicked", ticks > 0);
+            }
+        }
+
         [Test]
         public void AGroupOpensWhereItWasLeft_WhileTheBookIsOpen()
         {

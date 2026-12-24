@@ -105,6 +105,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var save = new MemorySave();
             save.SetFlag(ArrivalOpening.ArrivedFlagKey, true);
             if (full) Fill(save.Current);
+            if (full) save.SetFlag("read_logbook", true);   // one step ticked, the rest open
             GameServices.Save = save;
             yield return HiddenHarbours.Tests.Support.SceneSettle.Load("StPeters", LoadSceneMode.Single);
             yield return null;
@@ -172,6 +173,7 @@ namespace HiddenHarbours.Tests.PlayMode
             save.PotStock = new List<PotStock> { new PotStock { TrapDefId = "trap.lobster", Count = 4 } };
             save.PlayerNotes = new List<PlayerNoteDto> { new PlayerNoteDto { Text = "Ask about the mooring." } };
             save.Money = 1240;
+
         }
 
         /// <summary>Ten real pictures of the seals on the Whelps at low water, scored by the camera itself, as the
@@ -239,11 +241,15 @@ namespace HiddenHarbours.Tests.PlayMode
             canvas.planeDistance = 1f;
             camera.targetTexture = target;
 
+            // The first picture into a target of another shape changes the camera's view, and the cloud shade over the
+            // world is still the last view's size in that one frame: let the view stand before taking it.
+            const int ViewSettles = 3;
+            int settled = 0;
             bool captured = false;
             Color32[] world = null;
             void Rendered(ScriptableRenderContext context, Camera rendered)
             {
-                if (rendered != camera || captured) return;
+                if (rendered != camera || captured || ++settled < ViewSettles) return;
                 captured = true;
                 world = Read(target);
             }

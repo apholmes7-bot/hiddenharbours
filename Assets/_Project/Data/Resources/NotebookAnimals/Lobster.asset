@@ -18,8 +18,10 @@ MonoBehaviour:
   Chapter: 2
   Order: 1
   GrownCm: 0
-  SpanFrom: 0.265
-  SpanTo: 1
+  CmAtOneKg: 11.3
+  Measure: 2
+  SpanFrom: 0.31
+  SpanTo: 0.64
   ShortText:
   - 'Takes a pot.'
   - 'Keep it alive.'

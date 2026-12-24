@@ -34,6 +34,8 @@ namespace HiddenHarbours.World
         public const string OnePhotoLine = "{0} photo";
         public const string FirstOne = "First one";
         public const string Grown = "grown {0}";
+        public const string AcrossShell = "shell {0}";
+        public const string OverCarapace = "carapace {0}";
         public const string Day = "Day {0}";
 
         public const string TideHead = "TIDE, DAY {0}";

@@ -213,6 +213,11 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Transform player = GameServices.PlayerTransform;
             Assert.IsNotNull(player, "the player is in St Peters");
+            // One o'clock: the picture is judged by what it holds, not by a dim morning.
+            var clock = Object.FindFirstObjectByType<GameClock>();
+            Assert.IsNotNull(clock);
+            clock.SeekTo(GameServices.SecondsPerDay * (13d / 24d));
+            yield return new WaitForSecondsRealtime(1f);
             SealHaulout host = null;
             yield return HoldLowWater(h => host = h);
 
@@ -270,6 +275,11 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!string.IsNullOrEmpty(evidence))
                 yield return Plate(main, null, Path.Combine(evidence, "framing-the-seals"), false);
 
+            if (!string.IsNullOrEmpty(evidence))
+            {
+                Directory.CreateDirectory(evidence);
+                WriteFrame(main, framed, Path.Combine(evidence, "framing-the-seals-live.png"));
+            }
             held.PressShutter();
             yield return null;
             held.Release();
@@ -574,6 +584,36 @@ namespace HiddenHarbours.Tests.PlayMode
             byte[] png = big.EncodeToPNG();
             Object.Destroy(big);
             return png;
+        }
+
+        /// <summary>What the frame holds at the world's own 32 pixels a metre: the live view the kept picture is
+        /// taken from.</summary>
+        static void WriteFrame(Camera main, Rect frame, string file)
+        {
+            int w = Mathf.RoundToInt(frame.width * 32f), h = Mathf.RoundToInt(frame.height * 32f);
+            var go = new GameObject("LiveFrame");
+            var cam = go.AddComponent<Camera>();
+            cam.CopyFrom(main);
+            // Once drawn, the main camera carries a view fixed by its pixel snapping; copied as it is, that view
+            // would look where the main camera looks and not at the frame.
+            cam.ResetWorldToCameraMatrix();
+            cam.enabled = false;
+            cam.orthographicSize = frame.height * 0.5f;
+            cam.aspect = frame.width / frame.height;
+            cam.transform.SetPositionAndRotation(new Vector3(frame.center.x, frame.center.y, main.transform.position.z), main.transform.rotation);
+            RenderTexture target = RenderTexture.GetTemporary(w, h, 24, RenderTextureFormat.ARGB32), previous = RenderTexture.active;
+            cam.targetTexture = target;
+            cam.Render();
+            RenderTexture.active = target;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(file, tex.EncodeToPNG());
+            RenderTexture.active = previous;
+            cam.targetTexture = null;
+            RenderTexture.ReleaseTemporary(target);
+            Object.Destroy(tex);
+            Object.Destroy(go);
         }
 
         static void WriteThumbnail(string stored, string file)

@@ -13,6 +13,17 @@ namespace HiddenHarbours.World
         Seen = 3,
     }
 
+    /// <summary>What a length of this animal is measured over, and so what the page calls it.</summary>
+    public enum NotebookMeasure
+    {
+        /// <summary>Nose to tail: the page gives the length alone.</summary>
+        NoseToTail = 0,
+        /// <summary>Across the shell at its widest.</summary>
+        Shell = 1,
+        /// <summary>The back shell only: eye socket to the back edge of a lobster, side to side of a crab.</summary>
+        Carapace = 2,
+    }
+
     /// <summary>One drawing of an animal: the picture's Resources key and the part of it that is drawn on,
     /// from its top left corner. The picture itself is loaded only while a page shows it.</summary>
     [Serializable]
@@ -52,7 +63,14 @@ namespace HiddenHarbours.World
         [Tooltip("Seen animals only: the length of a grown one, centimetres. A caught one is measured from its weight.")]
         [Min(0f)] public float GrownCm;
 
-        [Tooltip("The part of the drawn width the length runs over (a clam without its neck).")]
+        [Tooltip("Caught animals: how long one of 1 kg is, centimetres, over the measure below. Length goes as the cube " +
+                 "root of the weight. For the page only: the hands, the art and the legal gauge have their own numbers.")]
+        [Min(0f)] public float CmAtOneKg;
+
+        [Tooltip("What that length is measured over. Anything but nose to tail is named beside the measuring stick.")]
+        public NotebookMeasure Measure;
+
+        [Tooltip("The part of the drawn width the length runs over (a clam without its neck, a lobster's carapace).")]
         [Range(0f, 1f)] public float SpanFrom;
         [Range(0f, 1f)] public float SpanTo = 1f;
 

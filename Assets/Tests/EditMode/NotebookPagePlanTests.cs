@@ -276,18 +276,66 @@ namespace HiddenHarbours.Tests.World.EditMode
 
         // ---- one length ----------------------------------------------------------------------------------------
 
-        [TestCase(0.04f), TestCase(0.09f), TestCase(3f), TestCase(12.3f), TestCase(120f)]
-        public void TheLengthIsTheOneTheFishInHisHandsHas(float kg)
+        /// <summary>
+        /// Each kind against the drawings' true size (32 px = 1 m; the rigs' own length and mass) and against the
+        /// animal itself, all as centimetres at 1 kg over the measure the page names. Real ones are round figures
+        /// from common length and weight tables.
+        /// </summary>
+        [TestCase("fish.atlantic_cod", 48.4f, 47.2f), TestCase("fish.haddock", 45.8f, 45.9f)]
+        [TestCase("fish.pollock", 47.8f, 46.4f), TestCase("fish.mackerel", 48.1f, 48.5f)]
+        [TestCase("fish.striped_bass", 45.1f, 44.3f), TestCase("fish.atlantic_herring", 46.9f, 48.9f)]
+        [TestCase("fish.rainbow_smelt", 55.6f, 54f), TestCase("fish.atlantic_tomcod", 48.3f, 48f)]
+        [TestCase("fish.cunner", 36.7f, 39f), TestCase("fish.winter_flounder", 46.1f, 42.5f)]
+        [TestCase("fish.soft_shell_clam", 22.5f, 21.5f), TestCase("fish.northern_quahog", 17f, 16f)]
+        [TestCase("fish.atlantic_surf_clam", 22.7f, 22.4f), TestCase("fish.blue_mussel", 26.2f, 25f)]
+        [TestCase("fish.american_oyster", 22.3f, 21.5f), TestCase("fish.sea_scallop", 23.2f, 22.2f)]
+        [TestCase("fish.lobster", 12.4f, 10.8f), TestCase("fish.rock_crab", 17.6f, 17.5f)]
+        [TestCase("fish.green_crab", 19f, 17f)]
+        public void EachKindHasItsOwnLength_NearTheDrawingAndTheAnimal(string id, float drawn, float real)
         {
-            var met = new NotebookMet { BestKg = kg };
-            float inHand = CatchSize.LengthMeters(kg, 0.52f);
-            Assert.AreEqual(inHand, NotebookFieldGuide.LengthOf(met, 0.52f), 1e-6f);
+            NotebookAnimalDef def = Shipped().Animals.Single(a => a.SubjectId == id);
+            Assert.That(def.CmAtOneKg, Is.EqualTo(drawn).Within(drawn * 0.12f), "the drawing's true size");
+            Assert.That(def.CmAtOneKg, Is.EqualTo(real).Within(real * 0.12f), "the animal's");
+            FishSpeciesDef species = AssetsOf<FishSpeciesDef>().Single(f => f.Id == id);
+            foreach (float kg in new[] { species.MinWeightKg, (species.MinWeightKg + species.MaxWeightKg) / 2f, species.MaxWeightKg })
+            {
+                float metres = NotebookFieldGuide.LengthOf(new NotebookMet { Def = def, BestKg = kg }, 0.52f);
+                Assert.That(metres, Is.EqualTo(def.CmAtOneKg / 100f * Mathf.Pow(kg, 1f / 3f)).Within(1e-4f));
+                TestContext.WriteLine($"{id} {def.Measure} {kg:0.###} kg {NotebookNumbers.Length(metres)}, " +
+                                      $"{metres * 32f:0.0} px in the world, real {real * Mathf.Pow(kg, 1f / 3f):0.0} cm");
+            }
+        }
 
-            NotebookAnimalDef cod = Shipped().Animals.First(a => a.SubjectId == "fish.atlantic_cod");
-            met = new NotebookMet { SubjectId = cod.SubjectId, Name = cod.Name, Def = cod, Count = 1, BestKg = kg };
-            List<NotebookPageDrawing> spreads = NotebookFieldGuide.Draw(new[] { met }, 0.52f, 26, 13);
-            Assert.That(NotebookPageFixture.Lettered(spreads).Count(t => t == NotebookNumbers.Length(inHand)), Is.EqualTo(2),
-                        "under the stick and beside Best");
+        [Test]
+        public void EveryCatchHasALengthOfItsOwn()
+        {
+            foreach (NotebookAnimalDef a in Shipped().Animals.Where(a => a.Chapter != NotebookChapter.Seen))
+            {
+                Assert.Greater(a.CmAtOneKg, 0f, a.Name);
+                NotebookMeasure measure = a.Chapter == NotebookChapter.Shells ? NotebookMeasure.Shell
+                                        : a.Chapter == NotebookChapter.Claws ? NotebookMeasure.Carapace : NotebookMeasure.NoseToTail;
+                Assert.AreEqual(measure, a.Measure, a.Name);
+            }
+        }
+
+        [Test]
+        public void ACatchWithNoPageHasTheLengthOfTheFishInHisHands()
+        {
+            Assert.AreEqual(CatchSize.LengthMeters(3f, 0.52f), NotebookFieldGuide.LengthOf(new NotebookMet { BestKg = 3f }, 0.52f), 1e-6f);
+        }
+
+        [TestCase("fish.soft_shell_clam", 0.09f, "shell 10 cm"), TestCase("fish.lobster", 1.1f, "carapace 12 cm")]
+        [TestCase("fish.rock_crab", 0.32f, "carapace 12 cm"), TestCase("fish.atlantic_cod", 9.4f, "102 cm")]
+        public void ThePageSaysWhatWasMeasured_AtEverySize(string id, float kg, string label)
+        {
+            NotebookAnimalDef def = Shipped().Animals.Single(a => a.SubjectId == id);
+            var met = new NotebookMet { SubjectId = id, Name = def.Name, Def = def, Count = 1, BestKg = kg };
+            foreach ((int cols, int lines) in NotebookPageFixture.Sizes())
+            {
+                List<string> words = NotebookPageFixture.Lettered(NotebookFieldGuide.Draw(new[] { met }, 0.52f, cols, lines)).ToList();
+                // The smallest page has no room for the stick under a tall animal, and then gives the weight alone.
+                if (lines > 6 || words.Any(w => w.EndsWith(" cm"))) CollectionAssert.Contains(words, label, $"{cols} x {lines}");
+            }
         }
 
         // ---- it fits ---------------------------------------------------------------------------------------------

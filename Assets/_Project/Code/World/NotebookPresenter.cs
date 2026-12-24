@@ -78,8 +78,6 @@ namespace HiddenHarbours.World
         public const float RoomFraction = 0.859f;
 
         // ---- the baked pieces, all optional -------------------------------------------------------
-        [SerializeField] private Sprite _box;
-        [SerializeField] private Sprite _boxTicked;
         [SerializeField] private Sprite _currentMark;
         [SerializeField] private Sprite _select;
         [SerializeField] private Sprite _cursor;
@@ -247,11 +245,9 @@ namespace HiddenHarbours.World
         /// from Resources the first time it opens (<see cref="EnsureArt"/>). Anything wired here WINS —
         /// only the nulls are filled in.</para>
         /// </summary>
-        public void WireKitArt(Sprite box = null, Sprite boxTicked = null, Sprite currentMark = null,
+        public void WireKitArt(Sprite currentMark = null,
                                Sprite select = null, Sprite cursor = null, Sprite stampDone = null, Font face = null)
         {
-            if (box != null) _box = box;
-            if (boxTicked != null) _boxTicked = boxTicked;
             if (currentMark != null) _currentMark = currentMark;
             if (select != null) _select = select;
             if (cursor != null) _cursor = cursor;
@@ -340,8 +336,6 @@ namespace HiddenHarbours.World
         {
             if (_artResolved) return;
             _artResolved = true;
-            if (_box == null) _box = LoadPiece(NotebookKit.ShippedBox);
-            if (_boxTicked == null) _boxTicked = LoadPiece(NotebookKit.PieceBoxTicked);
             if (_currentMark == null) _currentMark = LoadPiece(NotebookKit.ShippedCurrentMark);
             if (_select == null) _select = LoadPiece(NotebookKit.ShippedSelect);
             if (_cursor == null) _cursor = LoadPiece(NotebookKit.PieceCursorHand);
@@ -826,12 +820,7 @@ namespace HiddenHarbours.World
                     if (row.HasBox)
                     {
                         bool ticked = row.State == NotebookStepState.Done;
-                        Sprite boxSprite = ticked && _boxTicked != null ? _boxTicked : _box;
-                        AddPiece(page, "Box", boxSprite,
-                                 titleX + (NotebookKit.BoxLane - NotebookKit.BoxSize) / 2,
-                                 rowY + NotebookKit.BaselineRow - NotebookKit.BoxSize + 1,
-                                 NotebookKit.BoxSize, NotebookKit.BoxSize,
-                                 ticked ? InkStrong : Ink);
+                        DrawBox(page, titleX + 1, rowY + NotebookKit.BaselineRow - BoxPx + 1, ticked);
 
                         if (row.State == NotebookStepState.Current)
                         {

@@ -359,12 +359,14 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>
-        /// How long it is, metres. The game has one answer for how long a catch of a weight is
-        /// (<see cref="CatchSize.LengthMeters(float,float)"/>), and the book gives that one, so the book and the
-        /// fish in his hands agree. One that is only looked at is the length of a grown animal.
+        /// How long it is, metres: the cube law (<see cref="CatchSize.LengthMeters(float,float)"/>) with the
+        /// animal's own number, since a clam and a cod of one weight are not one length. A catch with no page has
+        /// only <paramref name="coefficient"/>, the game's one number for how a fish is held. One that is only
+        /// looked at is the length of a grown animal.
         /// </summary>
         public static float LengthOf(NotebookMet met, float coefficient) =>
-            met.IsSeen ? met.Def.GrownCm / 100f : CatchSize.LengthMeters(met.BestKg, coefficient);
+            met.IsSeen ? met.Def.GrownCm / 100f
+            : CatchSize.LengthMeters(met.BestKg, met.Def != null && met.Def.CmAtOneKg > 0f ? met.Def.CmAtOneKg / 100f : coefficient);
 
         // ---- the picture and the stick -----------------------------------------------------------------
 
@@ -404,7 +406,10 @@ namespace HiddenHarbours.World
             int x0 = x + (int)Math.Round(w * (double)met.Def.SpanFrom), x1 = x + (int)Math.Round(w * (double)met.Def.SpanTo);
             Stick(pen, x0, x1, stickY, metres * 100f);
             string label = NotebookNumbers.Length(metres);
-            if (met.IsSeen) label = NotebookNumbers.Format(NotebookPageStrings.Grown, label);
+            string over = met.IsSeen ? NotebookPageStrings.Grown
+                        : met.Def.Measure == NotebookMeasure.Shell ? NotebookPageStrings.AcrossShell
+                        : met.Def.Measure == NotebookMeasure.Carapace ? NotebookPageStrings.OverCarapace : null;
+            if (over != null) label = NotebookNumbers.Format(over, label);
             int at = (int)Math.Round((x1 - NotebookPen.TitleX) / (double)cell) - (label.Length + 1) / 2;
             pen.Text(Math.Max(0, Math.Min(cols - label.Length, at)), top + need + 1, label, NotebookPageInk.Ink);
         }
@@ -412,8 +417,8 @@ namespace HiddenHarbours.World
         private static readonly double[] StickSteps = { 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500 };
         private const int LeastPixelsAStep = 5;
 
-        /// <summary>The measuring stick laid along the animal: it starts at the nose, the red mark stands at the
-        /// tail, and the divisions are what change with the size of the best one. The picture never does.</summary>
+        /// <summary>The measuring stick laid along the animal: it starts at the nose (or the shell's edge), the red mark stands at
+        /// the far end, and the divisions are what change with the size of the best one. The picture never does.</summary>
         private static void Stick(NotebookPen pen, int x0, int x1, int y, double cm)
         {
             int px = Math.Max(1, x1 - x0);

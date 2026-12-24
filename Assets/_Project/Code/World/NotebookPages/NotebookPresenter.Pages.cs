@@ -127,6 +127,26 @@ namespace HiddenHarbours.World
             }
         }
 
+        // ---- the tick boxes ----------------------------------------------------------------------------
+
+        private const int BoxPx = 7;
+
+        // The tick, two pixels thick, from its short stroke up and out of the box's top right corner.
+        private static readonly (int X, int Y)[] TickStrokes = { (1, 3), (2, 4), (3, 4), (4, 3), (5, 1), (6, -1) };
+
+        /// <summary>A step's box, whole on all four sides; done, it is paler and carries a tick.</summary>
+        private void DrawBox(RectTransform page, int x, int y, bool ticked)
+        {
+            RectTransform box = AddPiece(page, ticked ? "BoxTicked" : "Box", null, x, y, BoxPx, BoxPx, Color.clear);
+            Color line = ticked ? NotebookPageInk.PencilFaint : NotebookPageInk.Ink;
+            AddPiece(box, "Side", null, 0, 0, BoxPx, 1, line);
+            AddPiece(box, "Side", null, 0, BoxPx - 1, BoxPx, 1, line);
+            AddPiece(box, "Side", null, 0, 1, 1, BoxPx - 2, line);
+            AddPiece(box, "Side", null, BoxPx - 1, 1, 1, BoxPx - 2, line);
+            if (!ticked) return;
+            foreach ((int tx, int ty) in TickStrokes) AddPiece(box, "Tick", null, tx, ty, 1, 2, NotebookPageInk.RedDeep);
+        }
+
         // ---- the marks ---------------------------------------------------------------------------------
 
         private void DrawMarks(NotebookPageDrawing drawing, RectTransform left, RectTransform right)

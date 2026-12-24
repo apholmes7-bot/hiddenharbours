@@ -18,6 +18,8 @@ MonoBehaviour:
   Chapter: 0
   Order: 5
   GrownCm: 0
+  CmAtOneKg: 47.8
+  Measure: 0
   SpanFrom: 0
   SpanTo: 1
   ShortText:
