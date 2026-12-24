@@ -220,10 +220,10 @@ function animalLeaves(B, id, rec, side) {
   if (!one) right.head(seen ? 'Seen, never caught' : 'Caught ' + rec.count);
   const first = seen ? ['Pictures', rec.pictures] : ['Caught', rec.count];
   if (f.rows === 'open') { if (seen) { row(0, first[0], first[1]); row(2, 'First one', 'Day ' + rec.day); right.right(l + 3, rec.clock); right.right(l + 4, rec.place); }
-    else { if (rec.kg) { row(0, 'Best', lengthText(cm)); right.right(l + 1, weightText(rec.kg)); } row(3, 'Day ' + rec.day, rec.clock); right.right(l + 4, rec.place); } }
+    else { if (rec.kg) { row(0, 'Best', lengthText(cm)); right.right(l + 1, weightText(rec.kg)); } if (rec.day) { row(3, 'Day ' + rec.day, rec.clock); right.right(l + 4, rec.place); } } }
   else if (one) { row(0, first[0], first[1]); if (seen) row(1, 'Never', 'caught'); else if (rec.kg) row(1, 'Best', lengthText(cm) + ', ' + weightText(rec.kg));
-    row(2, 'Day ' + rec.day, rec.clock); right.right(l + 3, rec.place); }
-  else { if (seen) row(0, first[0], first[1]); else if (rec.kg) row(0, 'Best', weightText(rec.kg)); row(1, 'Day ' + rec.day, rec.clock); right.right(l + 2, rec.place); }
+    if (rec.day) { row(2, 'Day ' + rec.day, rec.clock); right.right(l + 3, rec.place); } }
+  else { if (seen) row(0, first[0], first[1]); else if (rec.kg) row(0, 'Best', weightText(rec.kg)); if (rec.day) { row(1, 'Day ' + rec.day, rec.clock); right.right(l + 2, rec.place); } }
   const n = at('notes', right.i); let y = n.at[1]; const end = y + n.size[1];
   for (const s of a[n.words]) y += right.para(0, y, T, end - y, s, P.pencil);
   return B;

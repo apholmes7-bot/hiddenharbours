@@ -48,6 +48,7 @@ function review() {
   both('4-tide', set('tide', [[16, 6], [17, 12], [26, 13], [40, 22]]), 1100, 3400);
   both('5-album', set('albumLarge', ends).concat(set('albumSmall', ends)), 1200, 3400);
   both('6-how-to', set('howto', [[17, 12]]).concat(set('howto', [[40, 22]]).slice(0, 1), set('howto', [[16, 6]]).slice(0, 2)), 1000, 3400);
+  both('9-with-what-is-saved-today', set('today', [[17, 12], [40, 22], [16, 6]]), 1100, 3400);
   const t = (C, L) => tabs(C, L).map((B, i) => [['A fold', 'B top', 'C both sides'][Math.floor(i / 3)], B]);
   both('7-tabs', t(17, 12).concat(t(26, 13).filter((_, i) => i % 3 === 1)), 1130, 4400);
   both('8-not-met', [['left out: the guide ends', K.indexPages([{ id: 'fish.atlantic_cod', count: 1 }], 17, 12)[0]], ['a taped corner kept', P.unmet(17, 12)[0]]].concat(set('nothing', [[17, 12]])), 1200, 2400);

@@ -14,6 +14,7 @@ const photos = (n) => Array.from({ length: n }, (_, i) => D.photos[i % D.photos.
 const o = (C, L, more) => Object.assign({ touch: isPhone(C, L) }, more);
 const P = {
   gate: (C, L) => K.single(C, L) ? [K.animalPage(GATE.slice(0, 2), GATE.slice(0, 2).map((i) => D.caught[i]), C, L, o(C, L)), K.animalPage([GATE[2], 'wildlife.harbour_porpoise'], [D.caught[GATE[2]], { pictures: 1, day: 9, clock: '05:50', place: 'St Peters' }], C, L, o(C, L))] : GATE.map((id) => K.animalPage(id, D.caught[id], C, L, o(C, L))),
+  today: (C, L) => K.single(C, L) ? [K.animalPage(GATE.slice(0, 2), GATE.slice(0, 2).map((i) => ({ count: D.caught[i].count, kg: D.caught[i].kg })), C, L, o(C, L))] : GATE.slice(0, 2).map((i) => K.animalPage(i, { count: D.caught[i].count, kg: D.caught[i].kg }, C, L, o(C, L))),   /* what is saved today: no day, no place */
   animals: (C, L) => { const out = []; for (const g of [taken, seen]) for (let i = 0; i < g.length; i += K.single(C, L) ? 2 : 1) { const two = K.single(C, L) ? g.slice(i, i + 2) : [g[i]]; out.push(K.animalPage(two.map((a) => a.id), two.map(worst), C, L, o(C, L, { pageNo: 98 }))); } return out; },
   index: (C, L) => K.indexPages(entries(taken), C, L, o(C, L)),
   seen: (C, L) => K.indexPages(entries(seen), C, L, o(C, L)),

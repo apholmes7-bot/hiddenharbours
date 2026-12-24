@@ -7,7 +7,7 @@ and checked in Node. Places are in `layouts.json`, words in `data/`. Words, note
 
 | Page | Saved or known already | Not there yet |
 |---|---|---|
-| Animal, caught | `CaughtSpeciesDto`: id, name, count, weight of the best one. Length comes out of the weight (`CatchSize.LengthMeters`) | **Day, hour and place of the best one.** Until the save has them, leave out those two lines; the page closes up well |
+| Animal, caught | `CaughtSpeciesDto`: id, name, count, weight of the best one. Length comes out of the weight (`CatchSize.LengthMeters`) | **Day, hour and place of the best one.** Until the save has them, leave out those two lines (`review/9-with-what-is-saved-today-1x.png`) |
 | Animal, seen | `PhotoRecordDto`: subjects, game time, place. Count the pictures, take the earliest | A subject for each animal. `PhotoCamera.asset` names only the grey seal, and only at St Peters |
 | Index | The same two lists | The order first caught is not saved; use the order of `data/animals.json` |
 | Tide | All of it, worked out from the time: `TideModel.Height`, `TideAlmanac.FindTurns`. The flats are bare under the soft-shell clam's highest tide (0 m) | Nothing |
