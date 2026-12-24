@@ -3,7 +3,7 @@
   "exportSymbol": "ModernTruck350",
   "variant": "modern350",
   "schema": "hidden-harbours-gameplay/modern350/v2",
-  "derivedFromRigSha256": "9457a399d041e2b2590fb702305fdccf658ee7f1291bfe48664ee48ca361a8fb",
+  "derivedFromRigSha256": "330490c082ce1a0b9b0c5756cd3fbafabea5e60d4c4c49f98d99cf270f397359",
   "kind": "road_vehicle",
   "label": "Modern 350",
   "generated": "bake-kit.js, from the rig's own G, anchorPoints() and the builder literals listed under each provenance",

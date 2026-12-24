@@ -3,7 +3,7 @@
   "exportSymbol": "ModernTruck2500",
   "variant": "modern2500",
   "schema": "hidden-harbours-gameplay/modern2500/v2",
-  "derivedFromRigSha256": "7b483a56d32329f4841f7f5678cadb18ff2dcdbbbf8c4ed68727c912f025df3b",
+  "derivedFromRigSha256": "f8c99a43df682b50ba7e33318b5d093a728725b936cc37da8a2659eaf2e98d28",
   "kind": "road_vehicle",
   "label": "Modern 2500",
   "generated": "bake-kit.js, from the rig's own G, anchorPoints() and the builder literals listed under each provenance",

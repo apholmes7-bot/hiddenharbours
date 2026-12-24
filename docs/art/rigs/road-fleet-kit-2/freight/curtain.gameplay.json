@@ -8,7 +8,7 @@
   "variant": "curtain",
   "kind": "road_vehicle",
   "label": "Island freight box",
-  "derivedFromRigSha256": "a05042d92ed2eead7f334afcaca95277611e0bd19acf924307b7fc75ee31ed66",
+  "derivedFromRigSha256": "45cadf41b537008f1f65fe6084a101095dd2da618f7f524fce5426c8498e47bf",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -448,7 +448,7 @@
       "parent": "body",
       "faces": [
         1761,
-        1894
+        1870
       ],
       "axis": "x",
       "pivot": [
@@ -468,8 +468,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1895,
-        2050
+        1871,
+        2002
       ],
       "axis": "x",
       "pivot": [
@@ -489,8 +489,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        2051,
-        2184
+        2003,
+        2112
       ],
       "axis": "x",
       "pivot": [
@@ -510,8 +510,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        2185,
-        2340
+        2113,
+        2244
       ],
       "axis": "x",
       "pivot": [

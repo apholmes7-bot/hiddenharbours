@@ -8,7 +8,7 @@
   "variant": "blind",
   "kind": "road_vehicle",
   "label": "Low roof panel van",
-  "derivedFromRigSha256": "314649945be51852bf3c6ad649772c20941207fc46e2f6cad43f857908724863",
+  "derivedFromRigSha256": "6063923659481db50625b262cae840dc68528e8069a8d6b07ab56d355a1c7273",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -235,7 +235,7 @@
       "parent": "body",
       "faces": [
         1472,
-        1605
+        1581
       ],
       "axis": "x",
       "pivot": [
@@ -255,8 +255,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1606,
-        1739
+        1582,
+        1691
       ],
       "axis": "x",
       "pivot": [
@@ -276,8 +276,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1740,
-        1873
+        1692,
+        1801
       ],
       "axis": "x",
       "pivot": [
@@ -297,8 +297,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1874,
-        2007
+        1802,
+        1911
       ],
       "axis": "x",
       "pivot": [
