@@ -9,6 +9,7 @@ using HiddenHarbours.Environment;
 using HiddenHarbours.Player;
 using SwimPose = HiddenHarbours.Environment.SwimPose;
 using HiddenHarbours.Tests.Support;
+using HiddenHarbours.Vehicles;
 using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEngine;
@@ -163,6 +164,113 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             back = default;
             return false;
+        }
+
+        // The strongest wind of the first week in which one of them still rolls, by daylight.
+        static bool RoughestRoll(SwimPlaceDef place, SwimRoute route, out double at, out int group, out int animal, out SwimPose roll)
+        {
+            double hour = GameServices.Config.SecondsPerDay / 24d;
+            var sea = GameServices.Environment;
+            var poses = new SwimPose[place.Species.Slots.Length];
+            float most = 0;
+            at = group = animal = 0;
+            roll = default;
+            for (int day = 0; day < 7; day++)
+                for (double t = (24 * day + 8) * hour; t < (24 * day + 18) * hour; t += .35)
+                    for (int g = 0; g < place.Groups.Length; g++)
+                    {
+                        int n = route.Sample(sea.WorldSeed, place.Groups[g], t, t, sea.WaterLevelAt(t), s => sea.SeaState01At(s),
+                            s => sea.WaterLevelAt(s), poses);
+                        for (int i = 0; i < n; i++)
+                        {
+                            if (!poses[i].Moment || !string.IsNullOrEmpty(place.Marks[poses[i].Mark].StandsWhileFlag)) continue;
+                            float state = sea.SeaState01At(t);
+                            if (state <= most) continue;
+                            most = state;
+                            at = t;
+                            group = g;
+                            animal = i;
+                            roll = poses[i];
+                        }
+                    }
+            Debug.Log($"[swell] sea state {most:F2} at {at:F2}, animal {animal} of group {group} at {roll.Position.World}");
+            return most > 0;
+        }
+
+        // The clock runs, the island's own wind blows, and the dory lies beside the roll. With HH_PORPOISE
+        // set it also writes the pictures of a moving clip.
+        [UnityTest, Timeout(240000)]
+        public IEnumerator InASwellThePorpoiseRidesTheWaterItIsDrawnOn()
+        {
+            yield return Island();
+            var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var route = new SwimRoute(place, GameServices.Config);
+            var sea = GameServices.Environment;
+            Assert.IsTrue(RoughestRoll(place, route, out double at, out int group, out int animal, out SwimPose roll));
+            // Alongside, bow the way it swims, a little outside the distance they keep.
+            SwimPoint way = SwimPoint.Forward(roll.Heading);
+            Vector2 middle = roll.Position.World + way.World * .5f, side = way.Right.World * 5.8f;
+            var bed = GameServices.TidalTerrain;
+            Vector2 berth = bed.ElevationAt(middle - side) < bed.ElevationAt(middle + side) ? middle - side : middle + side;
+            Move(_boat, berth);
+            _boat.transform.rotation = Quaternion.Euler(0, 0, -(float)roll.Heading * Mathf.Rad2Deg);
+            _clock.SeekTo(at - 2.2);
+            Vector2 centre = (berth + middle) * .5f;
+            _camera.transform.position = new Vector3(centre.x, centre.y + TidalRide.ScreenRise(sea.WaterLevelAt(at), 0), -10);
+            yield return Settle();
+
+            var mesh = _boat.GetComponentInChildren<MeshHullDriver>();
+            var sprite = _boat.GetComponentInChildren<DirectionalBoatSprite>();
+            float DoryRide() => mesh != null ? mesh.DrawnRideMeters : sprite != null ? sprite.DrawnRideMeters : 0;
+            var under = _host.transform.Find($"Swimmer under {group * place.Species.Slots.Length + animal}").GetComponent<SpriteRenderer>();
+            var poses = new SwimPose[place.Species.Slots.Length];
+            float worst = 0, high = float.MinValue, low = float.MaxValue;
+            int rolling = 0;
+            float before = Time.captureDeltaTime;
+            Texture2D pixels = _target != null ? new Texture2D(_target.width, _target.height, TextureFormat.RGB24, false) : null;
+            try
+            {
+                Time.captureDeltaTime = 1f / 30;
+                _clock.IsPaused = false;
+                for (int frame = 0; frame < 150; frame++)
+                {
+                    yield return null;
+                    if (pixels != null && frame % 3 == 0)
+                    {
+                        var previous = RenderTexture.active;
+                        RenderTexture.active = _target;
+                        pixels.ReadPixels(new Rect(0, 0, _target.width, _target.height), 0, 0);
+                        RenderTexture.active = previous;
+                        File.WriteAllBytes(Path.Combine(_output, $"swell-{frame / 3:00}.png"), pixels.EncodeToPNG());
+                    }
+                    _host.Refresh(_camera);
+                    double t = _clock.TotalSeconds;
+                    float level = sea.WaterLevelAt(t);
+                    route.Sample(sea.WorldSeed, place.Groups[group], _clock.FlowSeconds, t, level, s => sea.SeaState01At(s),
+                        s => sea.WaterLevelAt(s), poses);
+                    SwimPose p = poses[animal];
+                    Assert.IsTrue(under.enabled, $"in view at {t:F2}");
+                    float water = VehicleGrounding.SharedSeaRideMetersNow(p.Position.World);
+                    float animalLift = under.transform.position.y - p.Position.World.y - TidalRide.ScreenRise(level, 0)
+                        - SwimmerPicture.Shift((float)p.Depth, place.Species.Clip(p.Stroke).Picture(p.Heading, p.Frame).AxisDepth);
+                    if (p.Moment) rolling++;
+                    worst = Mathf.Max(worst, Mathf.Abs(animalLift - water));
+                    high = Mathf.Max(high, water);
+                    low = Mathf.Min(low, water);
+                    if (frame % 3 == 0)
+                        Debug.Log($"[swell] {frame / 3:00} t {t:F2} {p.Stroke} {p.Frame} water {water:F3} animal {animalLift:F3} dory {DoryRide():F3}");
+                }
+            }
+            finally
+            {
+                Time.captureDeltaTime = before;
+                _clock.IsPaused = true;
+                if (pixels != null) Object.DestroyImmediate(pixels);
+            }
+            Debug.Log($"[swell] water {low:F3} to {high:F3} m, animal off it by {worst:F3} m at worst, back out on {rolling} frames");
+            Assert.Greater(rolling, 10, "the roll must be in the clip");
+            Assert.Greater(high - low, .25f, "a swell worth the name");
+            Assert.Less(worst, .03f, "the animal on the water it is drawn on");
         }
 
         // The other tests ask the host for a roll. This one only waits, as a player lying off the
@@ -382,16 +490,23 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(expected, _host.Count);
             var watch = System.Diagnostics.Stopwatch.StartNew();
             long ticks = 0, worst = 0, bytes = 0;
-            int frames = 0;
+            int frames = 0, collected = System.GC.CollectionCount(0);
             double last = 0, slow = 0;
+            double ms = 1000d / System.Diagnostics.Stopwatch.Frequency, cyclesPerMs = ThreadCycles.PerMillisecond();
             while (last < 60)
             {
                 // Replay the same two-second pass, including all three slow ticks.
                 _clock.SeekTo(at + last % 2);
                 long alloc = System.GC.GetAllocatedBytesForCurrentThread();
+                int swept = System.GC.CollectionCount(0);
+                ulong ran = ThreadCycles.Now();
                 long before = watch.ElapsedTicks;
                 _host.Refresh(_camera);
                 long took = watch.ElapsedTicks - before;
+                // Say what a slow one was: a long wait with little work done is the machine, not this code.
+                if (took * ms > 2)
+                    Debug.Log($"[week] slow {took*ms:F2} ms, of which running {(ThreadCycles.Now() - ran) / cyclesPerMs:F2} ms, " +
+                        $"frame {frames}, {last%2:F2} s into the pass, collections {System.GC.CollectionCount(0) - swept}");
                 bytes += System.GC.GetAllocatedBytesForCurrentThread() - alloc;
                 if (_host.Count != expected) Assert.Fail($"Expected {expected} in view, saw {_host.Count}");
                 ticks += took;
@@ -402,9 +517,32 @@ namespace HiddenHarbours.Tests.PlayMode
                 slow = System.Math.Max(slow, now - last);
                 last = now;
             }
-            double ms = 1000d / System.Diagnostics.Stopwatch.Frequency;
             Debug.Log($"[week] {expected} visible {frames} frames mean {last*1000/frames:F4} worst {slow*1000:F4} ms " +
-                $"host mean {ticks*ms/frames:F5} worst {worst*ms:F5} ms allocated {bytes} bytes");
+                $"host mean {ticks*ms/frames:F5} worst {worst*ms:F5} ms allocated {bytes} bytes, collections {System.GC.CollectionCount(0) - collected}");
+        }
+
+        // Processor cycles this thread has really used. Zero where the machine does not tell.
+        static class ThreadCycles
+        {
+#if UNITY_EDITOR_WIN
+            [System.Runtime.InteropServices.DllImport("kernel32")] static extern System.IntPtr GetCurrentThread();
+            [System.Runtime.InteropServices.DllImport("kernel32")] static extern bool QueryThreadCycleTime(System.IntPtr thread, out ulong cycles);
+            public static ulong Now() => QueryThreadCycleTime(GetCurrentThread(), out ulong cycles) ? cycles : 0;
+#else
+            public static ulong Now() => 0;
+#endif
+            public static double PerMillisecond()
+            {
+                double best = 1;
+                for (int i = 0; i < 20; i++)
+                {
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    ulong from = Now();
+                    while (watch.Elapsed.TotalMilliseconds < 2) { }
+                    best = System.Math.Max(best, (Now() - from) / watch.Elapsed.TotalMilliseconds);
+                }
+                return best;
+            }
         }
 
         [UnityTest, Timeout(240000)]
@@ -425,6 +563,9 @@ namespace HiddenHarbours.Tests.PlayMode
             keys.Release();
             yield return null;
             Assert.IsTrue(camera.Model.IsUp);
+            var print = def.Subject(Subject);
+            Assert.Positive(print.CropWidthMetres, "the print is cut to the animal");
+            Assert.Less(print.CropWidthMetres, camera.Model.FrameFor(InteractActorProbe.Current.Position).width, "the viewfinder is not");
             var offset = back - camera.Model.FrameFor(InteractActorProbe.Current.Position).center;
             camera.Model.Steer(offset.normalized, offset.magnitude / def.AimSpeedMetresPerSecond);
             yield return Settle();
