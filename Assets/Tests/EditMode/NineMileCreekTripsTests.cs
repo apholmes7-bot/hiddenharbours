@@ -5,6 +5,11 @@ using HiddenHarbours.World;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Art;
 using System.Linq;
+using System.IO;
+using System.Text.RegularExpressions;
+using Trips = HiddenHarbours.App.Editor.NineMileCreekTrips;
+using Ground = HiddenHarbours.App.Editor.NineMileCreekGroundPlan;
+using Roads = HiddenHarbours.App.Editor.NineMileCreekRoads;
 using UnityEditor;
 
 namespace HiddenHarbours.Tests.EditMode
@@ -368,15 +373,121 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheRoadHomeIsTheRoadOutInReverse()
+        public void EveryScheduledTripKeepsRightWithTheWholeTruckOnVehicleGround()
         {
-            Vector2[] outbound = NineMileCreekTrips.OutboundRoute();
-            Vector2[] home = NineMileCreekTrips.ReturnRoute();
+            // Census the saved scenes, including trips added outside this region. A new run
+            // must publish its road and yard geometry here before it can pass the sweep.
+            int runs = 0;
+            foreach (string file in Directory.EnumerateFiles("Assets/_Project/Scenes", "*.unity", SearchOption.AllDirectories))
+            {
+                string yaml = File.ReadAllText(file);
+                const string component = "HiddenHarbours.Vehicles.ScheduledTrip";
+                foreach (Match hit in Regex.Matches(yaml, Regex.Escape(component)))
+                {
+                    Assert.AreEqual("NineMileCreek.unity", Path.GetFileName(file), "Register the new trip's ground and bays");
+                    int end = yaml.IndexOf("\n---", hit.Index, System.StringComparison.Ordinal);
+                    string block = yaml.Substring(hit.Index, end < 0 ? yaml.Length - hit.Index : end - hit.Index);
+                    Check("_outbound", Trips.OutboundRoute(), 1);
+                    Check("_return", Trips.ReturnRoute(), -1);
+                    runs++;
 
-            Assert.That(home.Length, Is.EqualTo(outbound.Length));
-            for (int i = 0; i < outbound.Length; i++)
-                Assert.That(home[i], Is.EqualTo(outbound[outbound.Length - 1 - i]).Using(Near),
-                    $"point {i} of the road home is not point {outbound.Length - 1 - i} of the road out.");
+                    void Check(string field, Vector2[] expected, int direction)
+                    {
+                        var rows = Regex.Match(block, field + @":((?:\r?\n  - \{[^}]+\})+)").Groups[1].Value;
+                        var line = Regex.Matches(rows, @"\{x: ([-.\d]+), y: ([-.\d]+)\}").Cast<Match>()
+                            .Select(m => new Vector2(Read(m.Groups[1]), Read(m.Groups[2]))).ToArray();
+                        float Read(Group g) => float.Parse(g.Value, System.Globalization.CultureInfo.InvariantCulture);
+                        Assert.AreEqual(expected.Length, line.Length, field);
+                        for (int i = 0; i < line.Length; i++)
+                            Assert.That(line[i], Is.EqualTo(expected[i]).Using(Near), field + " " + i);
+                        Sweep(line, direction);
+                    }
+                }
+            }
+            Assert.AreEqual(1, runs);
+        }
+
+        void Sweep(Vector2[] line, int direction)
+        {
+            var routes = NineMileCreekRoadNetwork.Load().Routes;
+            var wharf = routes.Single(r => r.Id == "road.nmc_wharf_road");
+            var spur = routes.Single(r => r.Id == "drive.nmc_truck_park_spur");
+            var stub = new[] { Ground.WharfStubStart, Ground.WharfRoad.Last() };
+            var yard = new[] { Ground.YardRoadStart, Ground.YardRoadEnd };
+            float halfWidth = Roads.ParkedVehicleWidthMetres / 2, halfLength = Roads.ParkedVehicleLengthMetres / 2;
+            var poles = NineMileCreekDressing.Poles();
+            float Distance(Vector2 p, Vector2[] road) => RouteFollowMath.OffCentreLineMetres(road, 0, road.Length, p);
+            bool OnGround(Vector2 p) =>
+                Distance(p, wharf.TravelLine) <= wharf.HalfWidth ||
+                Distance(p, spur.Points) <= spur.HalfWidth || Roads.TruckParkArea().Contains(p) ||
+                Distance(p, stub) <= Roads.CarriagewayHalfWidthMetres ||
+                Vector2.Distance(p, Ground.TurningPadCentre) <= Ground.TurningPadRadius ||
+                Distance(p, yard) <= Ground.YardRoadHalfWidth || Roads.ParkingArea().Contains(p) ||
+                // The short gravel apron between the yard road and the parking row.
+                (p.y >= Ground.YardRoadY && p.y <= Roads.ParkingArea().yMin &&
+                 p.x >= Roads.ParkingArea().xMin && p.x <= Roads.ParkingArea().xMax &&
+                 _paving.Paved.Contains(Roads.CellOf(p)));
+
+            int checkedMetres = 0;
+            for (int i = 1; i < line.Length; i++)
+            {
+                Vector2 a = line[i - 1], b = line[i], forward = (b - a).normalized;
+                Vector2 right = new Vector2(forward.y, -forward.x);
+                int steps = Mathf.CeilToInt(Vector2.Distance(a, b));
+                for (int k = 0; k <= steps; k++)
+                {
+                    var p = Vector2.Lerp(a, b, (float)k / steps);
+                    if (p.x > Trips.HomeBay().x + spur.HalfWidth && p.x < Ground.WharfStubStart.x)
+                    {
+                        var middle = Roads.NearestPointOnRoute(wharf.TravelLine, p);
+                        var along = Trips.DirectionOn(wharf.TravelLine, middle) * direction;
+                        Assert.Greater(Vector2.Dot(p - middle, new Vector2(along.y, -along.x)), 0, p.ToString());
+                        checkedMetres++;
+                    }
+                    else if (p.x >= Ground.WharfStubStart.x && p.x <= stub[1].x)
+                        Assert.Greater(direction * (stub[1].y - p.y), 0, p.ToString());
+                    else if (p.x >= Ground.YardRoadStart.x && p.x < Trips.YardRoadTurn().x)
+                        Assert.Greater(direction * (Ground.YardRoadY - p.y), 0, p.ToString());
+
+                    foreach (var pole in poles)
+                    {
+                        Vector2 d = pole.Position - p;
+                        if (Mathf.Abs(Vector2.Dot(d, forward)) <= halfLength)
+                            Assert.Greater(Mathf.Abs(Vector2.Dot(d, right)), halfWidth, p.ToString());
+                    }
+                    foreach (int side in new[] { -1, 1 })
+                    for (int j = 0; j <= 14; j++)
+                    {
+                        float t = j / 7f - 1;
+                        Body(p + right * (side * halfWidth) + forward * (t * halfLength));
+                        Body(p + forward * (side * halfLength) + right * (t * halfWidth));
+                    }
+                    void Body(Vector2 q)
+                    {
+                        if (!OnGround(q)) Assert.Fail($"Body off road at {q:F3}, centre {p:F3}, heading {forward:F3}");
+                        if (_terrain.ElevationAt(q) <= NineMileCreekMainland.SpringHighWater)
+                            Assert.Fail($"Wet corner {q:F3} at {p:F3}");
+                    }
+                }
+            }
+            Assert.Greater(checkedMetres, 150);
+        }
+
+        [Test]
+        public void RightIsRelativeToTravelAndNarrowRoadsRemainSingleTrack()
+        {
+            foreach (var heading in new[] { Vector2.up, Vector2.right, Vector2.down, Vector2.left })
+            {
+                var line = new[] { Vector2.zero, 5 * heading, 20 * heading, 40 * heading };
+                var result = RoadTravel.KeepRight(line, 5.4f, 6, 2);
+                var straight = RoadTravel.KeepRight(new[] { line[0], line[3] }, 5.4f, 6, 2);
+                Assert.That(straight[1], Is.EqualTo(12 * heading + 1.35f * new Vector2(heading.y, -heading.x)).Using(Near));
+                Assert.AreEqual(line[0], result[0]);
+                Assert.AreEqual(line[3], result[3]);
+                Assert.That(Vector2.Distance(line[1], result[1]), Is.InRange(.01f, 1.34f));
+                Assert.That(result[2], Is.EqualTo(line[2] + 1.35f * new Vector2(heading.y, -heading.x)).Using(Near));
+                CollectionAssert.AreEqual(line, RoadTravel.KeepRight(line, 4.2f, 6, 2));
+            }
         }
 
         [Test]
