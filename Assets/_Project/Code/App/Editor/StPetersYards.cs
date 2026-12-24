@@ -57,6 +57,11 @@ namespace HiddenHarbours.App.Editor
         /// the lawn in front of it does not get.</summary>
         public const float BackSetMarginMetres = 0.6f;
 
+        /// <summary>The gaps in Aunt Ginny's rail where the plot path comes in and where she goes out to her
+        /// garden (m): a cart's width, no leaf. Her rail runs up the screen, so at the kit's own 1.8 m the near post and its shadow lay
+        /// over the path it had been opened for and the fence read as shut.</summary>
+        public const float GinnyGapMetres = 3.0f;
+
         /// <summary>
         /// The table.
         ///
@@ -101,11 +106,11 @@ namespace HiddenHarbours.App.Editor
                     // because that is both what a dooryard is and the one shape that leaves her three
                     // sheds outside it. They sit on rough grass on their own clearance discs, which is
                     // what a let-go rural property looks like and what stops the plot reading as tended.
-                    Yard.Facing(GinnyPlotYard, StPetersGinnyPlot.CottagePos, r,
+                    OnPlotPath(Yard.Facing(GinnyPlotYard, StPetersGinnyPlot.CottagePos, r,
                                 new Vector2(13.0f, 18.0f), StPetersGinnyPlot.Approach, YardFence.SplitRail,
                                 "split rail, half of it leaning: the fence is still there because nobody " +
                                 "took it away, not because anybody keeps it",
-                                back, mown: MownStyle.Rough),
+                                back, mown: MownStyle.Rough)),
 
                     // ---- the camper on the back lot ------------------------------------------------
                     Yard.Facing(CamperLotYard, StPetersCamperLot.LotPos, CamperFootprintRadiusMetres,
@@ -171,24 +176,28 @@ namespace HiddenHarbours.App.Editor
             return new Vector2((s - t) * invRoot2, (s + t) * invRoot2 * IsoGround.GroundDepthScale);
         }
 
-        static bool CrossingOnEdge(Vector2 a, Vector2 b, float x, out float y)
+        // Her entrance follows the actual walk, including its last bend before the step. The second opening is
+        // on the line she walks from her step to her garden, outside the south rail.
+        static Yard OnPlotPath(Yard yard)
         {
-            y = 0f;
-            if ((a.x - x) * (b.x - x) > 0f || Mathf.Approximately(a.x, b.x)) return false;
-            y = Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
-            return true;
+            var path = StPetersVillageYards.Read<RouteDef>("route.stpeters.plot_path").Points;
+            var gates = new[] { CrossingOf(yard, path), CrossingOf(yard, StPetersGinnyPlot.Dooryard, StPetersGinnyPlot.GardenPos) };
+            return new Yard(yard.Name, yard.Owner, yard.OwnerRadiusMetres, yard.Polygon, yard.Fence,
+                gates, yard.Reason, yard.Mown, GinnyGapMetres);
         }
 
-        /// <summary>The y of a polyline at <paramref name="x"/> (its first segment spanning it).</summary>
-        static float PathYAt(Vector2[] path, float x)
+        static Vector2 CrossingOf(in Yard yard, params Vector2[] path)
         {
-            for (int i = 0; i + 1 < path.Length; i++)
+            for (int i = 1; i < path.Length; i++)
+            for (int k = 0; k < yard.Polygon.Count; k++)
             {
-                Vector2 a = path[i], b = path[i + 1];
-                if ((a.x - x) * (b.x - x) <= 0f && !Mathf.Approximately(a.x, b.x))
-                    return Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
+                yard.Polygon.Edge(k, out var a, out var b);
+                if (!VillageGeometry.Intersects(a, b, path[i-1], path[i])) continue;
+                var normal = Vector2.Perpendicular(path[i] - path[i-1]);
+                float fraction = Vector2.Dot(normal, path[i-1] - a) / Vector2.Dot(normal, b - a);
+                return Vector2.Lerp(a, b, fraction);
             }
-            throw new System.InvalidOperationException("the slip path does not cross x = " + x);
+            throw new System.InvalidOperationException("The plot path and the garden walk must each cross Ginny's rail.");
         }
     }
 }
