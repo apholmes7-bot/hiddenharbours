@@ -94,6 +94,7 @@ namespace HiddenHarbours.Art
             var p = Scheduled(bird,_at);
             var q = Scheduled(bird,_at+Tick);
             ref var fright = ref bird.Fright;
+            if (PassesOver(bird,p)) return;
             if (fright.Mode == Phase.Rejoin && bird.JoinDuration > 0)
             {
                 fright.Age += Tick;
@@ -234,6 +235,28 @@ namespace HiddenHarbours.Art
             return false;
         }
 
+        // Every way down ends here, by the timetable, after a warning or after a fright. A bird on
+        // the wing that finds somebody standing at his landing keeps his heading and flies on past.
+        bool PassesOver(Bird bird, BirdPose p)
+        {
+            ref var fright = ref bird.Fright;
+            var k = bird.Place.Species.Profile.react;
+            bool calm = fright.Mode == Phase.Calm;
+            if (!calm && fright.Mode != Phase.Back && fright.Mode != Phase.Rejoin) return false;
+            var at = calm ? p : bird.End;
+            if (at.Surface != "air") return false;
+            var down = calm ? Scheduled(bird,_at+k.back_s) : bird.Destination;
+            if (!down.Here || down.Wing || down.Surface == "air" || !Occupied(down,k,false)) return false;
+            double dx = down.X-at.X, dy = down.Y-at.Y, d = BirdHabits.Hyp(dx,dy);
+            if (d > 0) bird.Away = new(dx/d,dy/d);
+            bird.Origin = at;
+            fright.Mode = Phase.Away;
+            fright.Age = fright.Calm = 0;
+            bird.Start = ReactionPose(bird,p,0);
+            bird.End = ReactionPose(bird,p,Tick);
+            return true;
+        }
+
         // A warning paused the body, never the timetable. Walk a short distance at
         // clip speed. For a longer crossing intercept a future pose, including its height.
         void Rejoin(Bird bird, BirdPose p, BirdPose q)
@@ -273,6 +296,14 @@ namespace HiddenHarbours.Art
                 bird.End = ReactionPose(bird,q,Tick);
                 return;
             }
+            if (!goal.Wing && Occupied(goal,sp.react,false))
+            {
+                // Somebody stands where his day has gone. He stays alert here until that spot is free.
+                bird.Fright.Mode = Phase.Alert;
+                bird.Start = ReactionPose(bird,p,0);
+                bird.End = ReactionPose(bird,q,Tick);
+                return;
+            }
             bird.Destination = goal;
             bird.JoinDuration = duration;
             bird.Fright.Age = 0;
@@ -308,6 +339,9 @@ namespace HiddenHarbours.Art
 
             if (phase == Phase.Away)
             {
+                if (origin.Surface == "air")
+                    return age*sp.cruise > sp.out_m ? default : bird.Schedule.Dress(new("fly",age,
+                        origin.Point.Along(bird.Away,age*sp.cruise),dir,origin.Z+Min(age*sp.climb,sp.alt[1]),"air",true));
                 string launch = wet ? sp.lift_water : "takeoff";
                 double duration = sp.Clip(launch).Length*(wet ? 3 : 1);
                 if (age < duration)
