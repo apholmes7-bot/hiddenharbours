@@ -32,7 +32,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return _stage.Load();
             Time.timeScale = 1f;
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
+            HiddenHarbours.UI.TitleScreen.CloseIfOpen();
             InteractionGate.Reset();
+            yield return null;
             var driver = Object.FindFirstObjectByType<ControlSwitcher>();
             Assert.IsNotNull(driver);
             foreach (var machine in StPetersMachines.Row)
