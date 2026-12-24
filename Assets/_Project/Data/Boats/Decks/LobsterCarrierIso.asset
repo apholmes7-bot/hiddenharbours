@@ -143,7 +143,11 @@ MonoBehaviour:
   HelmStationSource: anchors.helm
   WalkCenter: {x: 0, y: -2.9850001}
   WalkHalfExtents: {x: 1.961, y: 3.5149999}
-  BoardingFreeboardMetres: 0
+  BoardingFreeboardMetres: 1.25
   RailsBlockTheSide: 0
-  ClimbAboardOnlyAtBoardingPoints: 0
-  BoardingPoints: []
+  ClimbAboardOnlyAtBoardingPoints: 1
+  BoardingPoints:
+  - Id: stern_ladder
+    Kind: 0
+    DeckLocalMeters: {x: 0.425, y: -7}
+    ReachMetres: 0

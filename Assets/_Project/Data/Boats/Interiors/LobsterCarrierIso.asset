@@ -101,8 +101,8 @@ MonoBehaviour:
     Side: aft
     ClearWidthMeters: 0.7
     ClearHeightMeters: 1.95
-    PullConeDegrees: 30
-    PullReachClearWidths: 1
+    PullConeDegrees: 44
+    PullReachClearWidths: 1.6
     CrossingConeDegrees: 60
     CrossingSettleSeconds: 0.16
     ThresholdPoint: {x: 0.25, y: 0.2, z: 1.25}
