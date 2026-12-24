@@ -57,40 +57,81 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Free a dash <see cref="Load"/> returned, and the pictures only a dash uses: her stern, her
-        /// panel and her tiller. The pieces she shares with the strips (the gear lamps, the gauges) stay.
-        /// Reads nothing after: the next <see cref="Load"/> comes fresh from disk.
+        /// Free a dash <see cref="Load"/> returned, and everything only she draws from
+        /// (<see cref="OwnArt"/>). Reads nothing after: the next <see cref="Load"/> comes fresh from disk.
         /// </summary>
         public static void Unload(HelmDashDef dash)
         {
             if (dash == null || (s_lent != null && s_lent.ContainsValue(dash))) return;
-            Free(dash.Stern.Sheet);
-            Free(dash.Tile.Sheet);
-            Free(dash.Caps.Sheet);
-            Free(dash.PlateSheet);
+            var own = new HashSet<UnityEngine.Object>();
+            OwnArt(dash, own);
+            foreach (UnityEngine.Object art in own) Resources.UnloadAsset(art);
+            Resources.UnloadAsset(dash);
+        }
+
+        /// <summary>
+        /// Every piece and every sheet <paramref name="dash"/> draws from, less what a loaded shared strip
+        /// holds too (the wheel, the gear lamps, the gauges, a sheet a piece of hers borrows from one).
+        /// </summary>
+        public static void OwnArt(HelmDashDef dash, HashSet<UnityEngine.Object> into)
+        {
+            if (dash == null) return;
+            Add(into, dash.Stern.Sheet);
+            Add(into, dash.Tile.Sheet);
+            Add(into, dash.Caps.Sheet);
+            Add(into, dash.PlateSheet);
+            AddPiece(into, dash.Tiller);
+            AddPiece(into, dash.Gear);
+            AddPiece(into, dash.FuelTank);
+            AddPiece(into, dash.Wheel);
             for (int i = 0; dash.Strips != null && i < dash.Strips.Length; i++)
             {
-                Free(dash.Strips[i].Panel.Sheet);
-                Free(dash.Strips[i].Sill.Sheet);
-                Free(dash.Strips[i].Trim.Sheet);
+                HelmDashStrip strip = dash.Strips[i];
+                if (strip == null) continue;
+                Add(into, strip.Panel.Sheet);
+                Add(into, strip.Sill.Sheet);
+                Add(into, strip.Trim.Sheet);
+                AddSlots(into, strip.LeftOfWheel);
+                AddSlots(into, strip.RightOfWheel);
             }
-            FreePiece(dash.Tiller);
-            FreePiece(dash.FuelTank);
-            Free(dash);
+
+            var shared = new HashSet<UnityEngine.Object>();
+            foreach (HelmBandLayoutDef layout in HelmBandLayoutDef.Loaded)
+            {
+                if (layout == null || layout.ClearEmptyMounts) continue;       // made in memory from a dash
+                AddPiece(shared, layout.WheelArt);
+                AddSlots(shared, layout.LeftOfWheel);
+                AddSlots(shared, layout.RightOfWheel);
+            }
+            into.ExceptWith(shared);
         }
 
-        private static void FreePiece(HelmPieceDef piece)
+        private static void AddSlots(HashSet<UnityEngine.Object> into, HelmDashSlot[] slots)
+        {
+            for (int i = 0; slots != null && i < slots.Length; i++)
+            {
+                AddPiece(into, slots[i].Piece);
+                AddPiece(into, slots[i].Gear);
+            }
+        }
+
+        private static void AddSlots(HashSet<UnityEngine.Object> into, HelmBandSlot[] slots)
+        {
+            for (int i = 0; slots != null && i < slots.Length; i++) AddPiece(into, slots[i].Art);
+        }
+
+        private static void AddPiece(HashSet<UnityEngine.Object> into, HelmPieceDef piece)
         {
             if (piece == null) return;
-            Free(piece.Body);
-            Free(piece.Overlay);
-            for (int i = 0; piece.Parts != null && i < piece.Parts.Length; i++) Free(piece.Parts[i].Sheet);
-            Free(piece);
+            Add(into, piece);
+            Add(into, piece.Body);
+            Add(into, piece.Overlay);
+            for (int i = 0; piece.Parts != null && i < piece.Parts.Length; i++) Add(into, piece.Parts[i].Sheet);
         }
 
-        private static void Free(UnityEngine.Object asset)
+        private static void Add(HashSet<UnityEngine.Object> into, UnityEngine.Object art)
         {
-            if (asset != null) Resources.UnloadAsset(asset);
+            if (art != null) into.Add(art);
         }
 
         /// <summary>Read an index: one <c>hull.id AssetName</c> per line, blank lines and # notes skipped.

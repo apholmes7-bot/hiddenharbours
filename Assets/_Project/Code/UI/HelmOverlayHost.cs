@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -15,11 +16,13 @@ namespace HiddenHarbours.UI
     ///
     /// <para><b>Her own dash.</b> A hull the index names (<see cref="HelmDashLibrary"/>) draws her own
     /// tiller card (<see cref="HelmTillerCard"/>) or her own strip (<see cref="HelmOwnStrip"/>). One dash
-    /// is loaded, when her helm is taken, and let go when she is left; the strip's pixel copies go with it.</para>
+    /// is loaded, when her helm is taken, and let go when she is left, with every picture only she uses. The
+    /// shared strips' pixel copies stay for the next helm, until a strip that draws from other art is up.</para>
     ///
     /// <para><b>No focus.</b> The click-to-focus state (owner addition 2026-08-03) retired with the
     /// dash card: the band's wheel, lever and anchor switch are live at the band's own scale, and a
-    /// press anywhere on the tiller's card starts its throttle drag. A fitted instrument's housing in
+    /// press on the tiller starts its throttle drag: on her own card the arm's cell alone, on the shared
+    /// card anywhere. A fitted instrument's housing in
     /// the band raises that instrument's own card (<see cref="HelmInstrumentExpansion"/>); while one
     /// is raised a press on the band away from every housing lowers it, and the card's own host
     /// takes Esc and every press inside the card.</para>
@@ -104,6 +107,7 @@ namespace HiddenHarbours.UI
         private bool _appliedOwn;
         private string _dashHull;
         private HelmDashDef _dash;
+        private readonly HashSet<Object> _ownArt = new HashSet<Object>();
 
         // True while what the Core footprint seam says is this host's statement (ADR 0050). Only an
         // owner clears it, so a host with no card up never stomps on anybody else's.
@@ -278,18 +282,22 @@ namespace HiddenHarbours.UI
             if (e.Mode == ControlMode.OnFoot || e.Mode == ControlMode.Driving) LeaveDash();
         }
 
-        // She is left: free her dash, and the pixel copies the strip's pieces were read into. The strip
-        // reads its art again at the next helm.
+        // She is left: free her dash, and the pixel copies of what only she uses. What the shared strips
+        // draw from stays, so the next helm is up at once.
         private void LeaveDash()
         {
             if (_dashHull == null) return;
             _dashHull = null;
             _tillerCard.Unbind();
+            if (_ownStrip.Layout != null) _bandCtl.ForgetArt();
             _ownStrip.Unbind();
+            _ownArt.Clear();
+            HelmDashLibrary.OwnArt(_dash, _ownArt);
+            foreach (Object art in _ownArt)
+                if (art is Texture2D sheet) HelmPieceBlit.Forget(sheet);
+            _ownArt.Clear();
             HelmDashLibrary.Unload(_dash);
             _dash = null;
-            HelmPieceBlit.ResetCache();
-            _bandCtl.ForgetArt();
         }
 
         private void Update()
@@ -353,6 +361,7 @@ namespace HiddenHarbours.UI
 
                 int sw = HudScreen.Width, sh = HudScreen.Height;
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
+                if (!ReferenceEquals(_bandCtl.Band, _appliedBand)) _bandCtl.KeepOnlyItsArt();
                 HelmBandGlance glance = HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance() : HelmBandGlance.None;
                 glance = WithFuel(in glance, seat);
                 // One kinematics sample feeds the compass and the speed log.
@@ -396,17 +405,16 @@ namespace HiddenHarbours.UI
             ReadPointer(style, helm, card, card.height / rigH, in cfg);
         }
 
-        // Her own tiller: at the strip's whole-number scale, moved aside whole when she lies under it.
+        // Her own tiller: at the strip's whole-number scale, moved aside or a whole step smaller when she lies under it.
         private void DrawOwnTiller(IHelmControl helm, IHelmInstruments instruments, in HelmOverlaySettings cfg)
         {
-            int sw = HudScreen.Width, sh = HudScreen.Height, k = HelmBandLayout.K(sh);
-            Rect card = HelmOverlayLayout.OwnCardRect(_dash.CardSize, k, in cfg, sw);
-            if (HelmHullView.TryScreenRect(helm as Component, Camera.main, sw, sh, out Rect hull))
-                card = HelmOverlayLayout.ClearHullWhole(card, hull, sw);
+            int sw = HudScreen.Width, sh = HudScreen.Height;
+            HelmHullView.TryScreenRect(helm as Component, Camera.main, sw, sh, out Rect hull);
+            TillerCardShape shape = _tillerCard.Shape;
+            Rect card = HelmOverlayLayout.PlaceOwnCard(in shape, HelmBandLayout.K(sh), in cfg, sw, hull, _tillerCard.Rect, out int k);
             PublishFootprint(FootprintOf(HelmCardKind.Tiller, card, sh));
             if (instruments == null || !instruments.TryReadFuel(out float fuel01)) fuel01 = -1f;
-            var reading = new TillerReading(helm.Steer, helm.Drive, HelmTillerCard.MotorRuns(instruments),
-                                            HelmPanelLight.IsNight(), fuel01);
+            var reading = new TillerReading(helm.Steer, helm.Drive, HelmPanelLight.IsNight(), fuel01);
             _tillerCard.Draw(card, k, in reading);
             ReadPointer(HelmControlStyle.Tiller, helm, _tillerCard.ArmRect, k, in cfg);
         }
@@ -657,10 +665,10 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>
-        /// The card's pointer (a tiller hull, or a lever hull with no console). No focus: a press
-        /// anywhere on the tiller's card starts its throttle drag, and a press on the lone lever is a
-        /// grip drag or a travel-guide jump, live at the card's own scale (<paramref name="scale"/>, screen
-        /// px per rig px).
+        /// The card's pointer (a tiller hull, or a lever hull with no console). No focus: a press inside
+        /// <paramref name="card"/> starts the tiller's throttle drag (her own card hands in the arm's cell
+        /// alone, the shared one its whole card), and a press on the lone lever is a grip drag or a
+        /// travel-guide jump, live at the card's own scale (<paramref name="scale"/>, screen px per rig px).
         /// </summary>
         private void ReadPointer(HelmControlStyle style, IHelmControl helm, Rect card, float scale,
                                  in HelmOverlaySettings cfg)

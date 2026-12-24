@@ -465,12 +465,15 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>Forget the band itself, so the next <see cref="Layout(ConsoleRigKind,int,int)"/> reads
-        /// its art again. For when the pixel copies are emptied (<see cref="HelmPieceBlit.ResetCache"/>).</summary>
+        /// its art again. For when a boat with a strip of her own is left, and her art freed.</summary>
         public void ForgetArt()
         {
             _rig = ConsoleRigKind.None;
             _layoutAsked = null;
         }
+
+        /// <summary>Let go of the pixel copies this strip does not draw from (the last strip's).</summary>
+        public void KeepOnlyItsArt() => HelmPieceBlit.KeepOnly(_art, _count);
 
         /// <summary>Forget everything shown (hull swap, style change) so the next paint is full.</summary>
         public void Invalidate()

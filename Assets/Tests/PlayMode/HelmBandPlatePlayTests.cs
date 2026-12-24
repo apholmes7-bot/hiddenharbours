@@ -64,6 +64,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private const int GridHalfMeters = 80;      // wide enough for the skybridge's view at UW, pulled back
         private const float ShaderWaitSeconds = 120f; // the editor's background compiler, before a shot
 
+        private static readonly Vector2Int Phone = new Vector2Int(844, 390);
         private static readonly Vector2Int P720 = new Vector2Int(1280, 720);
         private static readonly Vector2Int P800 = new Vector2Int(1280, 800);
         private static readonly Vector2Int P1080 = new Vector2Int(1920, 1080);
@@ -590,10 +591,38 @@ namespace HiddenHarbours.Tests.PlayMode
                 HelmFootprintArea said = HelmFootprint.Current;
                 yield return Shoot("P9", $"dory_{s.x}x{s.y}_clear_of_her", _host.TillerCard.ArmRect,
                                    $"her hull's outline at {hull}, the card said at {said.Rect}", atLeast: 0.1f);
-                Assert.IsFalse(said.Rect.Overlaps(hull), $"the card stands clear of her: {said.Rect} and {hull}");
+                Assert.AreEqual(0f, TillerCardShape.Of(_host.Dash).Covers(said.Rect, HelmBandLayout.K(s.y), hull),
+                                $"the card stands clear of her: {said.Rect} and {hull}");
                 Object.Destroy(mark.gameObject);
             }
             _boat.transform.position = home;
+
+            // A phone's screen, and the wheel turned two stops closer: she can be too big to stand clear of.
+            _hullMarker.enabled = _bowMark.enabled = true;
+            EventBus.Publish(new ControlModeChanged(ControlMode.Aboard));     // the camera frames the boat, not a walker
+            foreach ((Vector2Int s, int closer) in new[] { (Phone, 0), (Phone, 1), (P720, 2) })
+            {
+                yield return SetScreen(s);
+                yield return Settle(SettleSeconds);
+                for (int i = 0; i < closer; i++) Assert.IsTrue(_follow.NudgePlayerZoom(1), $"{s}: the wheel turns one stop closer");
+                yield return Settle(SettleSeconds);
+                foreach (float heading in new[] { 0f, 45f, 90f })
+                {
+                    Steam(heading, 0f);
+                    yield return Settle(SettleSeconds);
+                    _boat.transform.SetPositionAndRotation(_cruise.transform.position, _cruise.transform.rotation);
+                    yield return null;
+                    yield return null;
+                    Assert.IsTrue(HelmHullView.TryScreenRect(_relay, Camera.main, s.x, s.y, out Rect hull), "her hull is in view");
+                    Rect card = HelmFootprint.Current.Rect;
+                    float under = TillerCardShape.Of(_host.Dash).Covers(card, 1, hull);
+                    if (closer == 0) Assert.AreEqual(0f, under, $"{s}, heading {heading}: clear of her");
+                    yield return Shoot("P9", $"dory_{s.x}x{s.y}_closer{closer}_{heading:000}", _host.TillerCard.ArmRect,
+                                       $"her outline at {hull}, the card at {card}, {under:0} px of it over her outline, the view {2f * _worldCam.orthographicSize:0.00} m tall", atLeast: 0.1f);
+                }
+                for (int i = 0; i < closer; i++) _follow.NudgePlayerZoom(-1);
+            }
+            _boat.transform.SetPositionAndRotation(home, Quaternion.identity);
         }
 
         // ---- P10: a hull's own strip ----------------------------------------------------------------

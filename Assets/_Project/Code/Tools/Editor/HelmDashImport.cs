@@ -19,6 +19,10 @@ namespace HiddenHarbours.Tools.Editor
         public const string Records = "docs/art/rigs/ui/helm-dashes-1/data/dashes";
         public const string DashFolder = "Assets/_Project/Data/Resources/Boats/HelmDashes";
         public const string PieceFolder = "Assets/_Project/Data/Boats/HelmPieces";
+        /// <summary>The pieces a dash draws in her own cut: a tiller with the parts her card shows and no others.</summary>
+        public const string CardPieceFolder = "Assets/_Project/Data/Boats/HelmDashPieces";
+        const string Ledger = "Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/";
+        static readonly string[] CardParts = { HelmDashDef.ArmPart, HelmDashDef.ThrottlePart, HelmDashDef.RunLampsPart };
         public const string BoatFolder = "Assets/_Project/Data/Boats";
         const string GearPiece = "helm_piece.gear";
         const string TankKind = "new:PortableTank";
@@ -40,6 +44,8 @@ namespace HiddenHarbours.Tools.Editor
         public static void Run()
         {
             Directory.CreateDirectory(DashFolder);
+            Directory.CreateDirectory(CardPieceFolder);
+            AssetDatabase.Refresh();
             var pieces = Load<HelmPieceDef>(PieceFolder).ToDictionary(p => p.Id);
             var inGame = new HashSet<string>(Load<BoatHullDef>(BoatFolder).Select(h => h.Id));
 
@@ -81,7 +87,7 @@ namespace HiddenHarbours.Tools.Editor
             dash.HullIds = hulls;
             dash.CardSize = At(r.stern.canvas);
             dash.Clamp = At(r.stern.pivot);
-            dash.Tiller = pieces["helm_piece." + r.tiller];
+            dash.Tiller = CardPiece(pieces["helm_piece." + r.tiller]);
             dash.Gear = pieces[GearPiece];
             // The gear lamps stand in the corner across from the fuel tank, as far in from the edge as it is.
             Slot tank = r.lists.full.pieces.First(p => p.kind == TankKind);
@@ -94,6 +100,26 @@ namespace HiddenHarbours.Tools.Editor
         }
 
         const string TankPiece = "helm_piece.portable_tank";
+
+        // The tiller without what the card never draws (its body, its overlay, the broken arm), so none of
+        // them is loaded with it. It carries the art's own sheets and frame tables.
+        static HelmPieceDef CardPiece(HelmPieceDef art)
+        {
+            string path = CardPieceFolder + "/" + art.name + "Card.asset";
+            var piece = AssetDatabase.LoadAssetAtPath<HelmPieceDef>(path);
+            bool made = piece == null;
+            if (made) piece = ScriptableObject.CreateInstance<HelmPieceDef>();
+            piece.Id = art.Id + "_card";
+            piece.Size = art.Size;
+            piece.Body = piece.Overlay = null;
+            piece.Parts = art.Parts.Where(p => CardParts.Contains(p.Name)).ToArray();
+            if (made) AssetDatabase.CreateAsset(piece, path);
+            EditorUtility.SetDirty(piece);
+            string guid = AssetDatabase.AssetPathToGUID(path);
+            File.WriteAllText(Ledger + guid + ".json",
+                "{\n  \"Type\": \"" + typeof(HelmPieceDef).FullName + "\",\n  \"Guid\": \"" + guid + "\",\n  \"Id\": \"" + piece.Id + "\"\n}\n");
+            return piece;
+        }
 
         static Vector2Int At(int[] xy) => new Vector2Int(xy[0], xy[1]);
 

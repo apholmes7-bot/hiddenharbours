@@ -11,23 +11,22 @@ namespace HiddenHarbours.UI
         public readonly float Steer;
         /// <summary>The signed drive, −1..+1.</summary>
         public readonly float Drive;
-        /// <summary>Is the motor alive? A dry tank stops it, and with it every lamp on the tiller.</summary>
-        public readonly bool Running;
         public readonly bool Night;
         /// <summary>How full her tank is, 0..1 (negative = it cannot be read, and no tank is drawn).</summary>
         public readonly float Fuel01;
 
-        public TillerReading(float steer, float drive, bool running, bool night, float fuel01 = -1f)
+        public TillerReading(float steer, float drive, bool night, float fuel01 = -1f)
         {
             Fuel01 = fuel01;
-            Steer = steer; Drive = drive; Running = running; Night = night;
+            Steer = steer; Drive = drive; Night = night;
         }
     }
 
     /// <summary>
     /// A hull's own tiller card, drawn from her <see cref="HelmDashDef"/>: her stern, the gear lamps, then
     /// the tiller at the lean she is steered to, its lit throttle steps and its run lamps. Owned by
-    /// <see cref="HelmOverlayHost"/>, which decides when it stands and where.
+    /// <see cref="HelmOverlayHost"/>, which decides when it stands and where. At a manned helm the motor
+    /// always runs, on a dry tank too, so the lamps burn and the needle alone says empty.
     ///
     /// <para>Every picture is an image showing a cut of its sheet at a whole-number scale. Nothing is
     /// rotated, copied or uploaded: the art is drawn at each lean, and a change of lean moves the arm by
@@ -68,6 +67,12 @@ namespace HiddenHarbours.UI
 
         /// <summary>The dash shown (null = none bound).</summary>
         public HelmDashDef Dash => _dash;
+
+        /// <summary>Where the bound dash's card draws.</summary>
+        public TillerCardShape Shape { get; private set; }
+
+        /// <summary>Where the card last stood, screen px.</summary>
+        public Rect Rect => _rect;
 
         /// <summary>Is the card on screen?</summary>
         public bool Up => _root != null && _root.gameObject.activeSelf;
@@ -120,12 +125,6 @@ namespace HiddenHarbours.UI
         public static int FuelFrameFor(float fuel01, int frames)
             => frames < 2 ? 0 : DrawSurface.JsRound(Mathf.Clamp01(fuel01) * (frames - 1));
 
-        /// <summary>
-        /// The motor runs unless its tank reads dry. A hull whose tank cannot be read has a running motor,
-        /// as the shared card has always drawn it.
-        /// </summary>
-        public static bool MotorRuns(IHelmInstruments instruments)
-            => instruments == null || !instruments.TryReadFuel(out float fuel01) || fuel01 > 0f;
 
         // ---- binding ----------------------------------------------------------------------------------
 
@@ -136,6 +135,8 @@ namespace HiddenHarbours.UI
             Unbind();
             if (dash == null || !dash.HasTillerCard) return;
             _dash = dash;
+            Shape = TillerCardShape.Of(dash);
+            _rect = default;
             HelmPieceDef tiller = dash.Tiller;
             _armPart = tiller.PartIndex(HelmDashDef.ArmPart);
             _leans = tiller.Parts[_armPart].Frames;
@@ -211,7 +212,7 @@ namespace HiddenHarbours.UI
             else _tankNeedle.Hide();
 
             Housing(_gearBody, _gearOverlay, _dash.Gear, _dash.GearAt, state);
-            if (_gearPart >= 0 && r.Running) Part(_gearLamp, in _dash.Gear.Parts[_gearPart], _dash.GearAt, GearFrame(r.Drive), row);
+            if (_gearPart >= 0) Part(_gearLamp, in _dash.Gear.Parts[_gearPart], _dash.GearAt, GearFrame(r.Drive), row);
             else _gearLamp.Hide();
 
             HelmPiecePart[] parts = _dash.Tiller.Parts;
@@ -220,13 +221,13 @@ namespace HiddenHarbours.UI
             Part(_arm, in parts[_armPart], corner, lean, row);
             LeanShown = lean;
 
-            StepsLit = r.Running ? LitSteps(r.Drive, _stepsPerLean) : 0;
+            StepsLit = LitSteps(r.Drive, _stepsPerLean);
             for (int i = 0; i < _steps.Length; i++)
             {
                 if (i < StepsLit) Part(_steps[i], in parts[_stepPart], corner, lean * _stepsPerLean + i, row);
                 else _steps[i].Hide();
             }
-            if (_lampPart >= 0 && r.Running) Part(_runLamps, in parts[_lampPart], corner, lean, row);
+            if (_lampPart >= 0) Part(_runLamps, in parts[_lampPart], corner, lean, row);
             else _runLamps.Hide();
         }
 

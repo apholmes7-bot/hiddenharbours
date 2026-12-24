@@ -4,6 +4,57 @@ using HiddenHarbours.Core;
 namespace HiddenHarbours.UI
 {
     /// <summary>
+    /// Where a hull's own tiller card draws, in the card's px, y down: a low strip along the bottom (the
+    /// tank, the gear lamps and her stern) and the arm's sweep above the clamp. The card's upper corners
+    /// are clear, so a boat may lie under them.
+    /// </summary>
+    public readonly struct TillerCardShape
+    {
+        public readonly Vector2Int Size;
+        public readonly RectInt Low, Sweep;
+
+        public TillerCardShape(Vector2Int size, RectInt low, RectInt sweep)
+        {
+            Size = size; Low = low; Sweep = sweep;
+        }
+
+        /// <summary>The shape of <paramref name="dash"/>'s card (it must have one,
+        /// <see cref="HelmDashDef.HasTillerCard"/>).</summary>
+        public static TillerCardShape Of(HelmDashDef dash)
+        {
+            int top = dash.CardSize.y;
+            if (dash.Stern.IsSet) top = Mathf.Min(top, dash.Stern.At.y);
+            if (dash.FuelTank != null) top = Mathf.Min(top, dash.FuelTankAt.y);
+            if (dash.Gear != null) top = Mathf.Min(top, dash.GearAt.y);
+            var low = new RectInt(0, top, dash.CardSize.x, dash.CardSize.y - top);
+
+            HelmPiecePart arm = dash.Tiller.Parts[dash.Tiller.PartIndex(HelmDashDef.ArmPart)];
+            Vector2Int min = dash.CardSize, max = Vector2Int.zero;
+            for (int i = 0; i < arm.Frames; i++)
+            {
+                Vector2Int at = dash.Clamp - arm.PivotEach[i];
+                min = Vector2Int.Min(min, at);
+                max = Vector2Int.Max(max, at + arm.Cell);
+            }
+            min = Vector2Int.Max(min, Vector2Int.zero);
+            max = Vector2Int.Min(max, dash.CardSize);
+            return new TillerCardShape(dash.CardSize, low, new RectInt(min, max - min));
+        }
+
+        /// <summary>How much of <paramref name="hull"/> (screen px) lies under what is drawn, with the card
+        /// at <paramref name="card"/> and scale <paramref name="k"/>. 0 = clear of her.</summary>
+        public float Covers(Rect card, int k, Rect hull)
+            => Shared(On(card, k, Low), hull) + Shared(On(card, k, Sweep), hull);
+
+        private static Rect On(Rect card, int k, RectInt r)
+            => new Rect(card.x + r.x * k, card.yMax - r.yMax * k, r.width * k, r.height * k);
+
+        private static float Shared(Rect a, Rect b)
+            => Mathf.Max(0f, Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin))
+               * Mathf.Max(0f, Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin));
+    }
+
+    /// <summary>
     /// The helm overlay's PURE layout + pointer-mapping maths (ADR 0025 S1), split out of the host so
     /// the card geometry and the screen→rig mapping are EditMode-testable without a canvas. Since H2
     /// the card is only the tiller's and the lone lever's: a hull with a console draws the band
@@ -58,18 +109,42 @@ namespace HiddenHarbours.UI
             return new Rect(Mathf.Round(screenW * s.SmallCenterX01 - w * 0.5f), 0f, w, h);
         }
 
+        // Where no whole place is clear of her, the card keeps its place until another covers a quarter less
+        // of her: two places that cover the same must not take turns as she rocks.
+        private const float StayPut = 1.25f;
+
         /// <summary>
-        /// Move a card whose picture never shrinks off the hull: to the starboard edge where it fits (the
-        /// compass can move to the left), else to the side with more room. Its art leans inside the card,
-        /// so nothing sweeps past its edges.
+        /// Stand a hull's own card clear of her, its pixels always whole: at the bottom centre
+        /// (<see cref="OwnCardRect"/>) where she is not under what it draws, else at the starboard edge (the
+        /// compass can move to the left), else the port edge, and else the same places one whole step
+        /// smaller, down to 1. Where she is too big for all of them the card covers as little of her as it
+        /// can, at scale 1. <paramref name="hull"/> is her outline in screen px (empty = not in view),
+        /// <paramref name="last"/> where the card stood.
         /// </summary>
-        public static Rect ClearHullWhole(Rect card, Rect hull, float width)
+        public static Rect PlaceOwnCard(in TillerCardShape shape, int maxK, in HelmOverlaySettings s, float screenW,
+                                        Rect hull, Rect last, out int k)
         {
-            if (!card.Overlaps(hull)) return card;
-            float right = width - hull.xMax;
-            bool starboard = right >= card.width || right >= hull.xMin;
-            return new Rect(starboard ? width - card.width : 0f, card.y, card.width, card.height);
+            for (k = Mathf.Max(1, maxK); ; k--)
+            {
+                Rect centre = OwnCardRect(shape.Size, k, in s, screenW);
+                float atCentre = shape.Covers(centre, k, hull);
+                if (atCentre <= 0f) return centre;
+
+                var starboard = new Rect(screenW - centre.width, centre.y, centre.width, centre.height);
+                float atStarboard = shape.Covers(starboard, k, hull);
+                if (atStarboard <= 0f) return starboard;
+                var port = new Rect(0f, centre.y, centre.width, centre.height);
+                float atPort = shape.Covers(port, k, hull);
+                if (atPort <= 0f) return port;
+                if (k > 1) continue;
+
+                float least = Mathf.Min(atCentre, Mathf.Min(atStarboard, atPort));
+                bool stood = last.size == centre.size && last.xMin >= 0f && last.xMax <= screenW;
+                if (stood && shape.Covers(last, k, hull) <= least * StayPut) return last;
+                return least == atStarboard ? starboard : least == atPort ? port : centre;
+            }
         }
+
 
         /// <summary>
         /// The tiller handle's Z rotation (deg, Unity CCW-positive) for a helm steer — the

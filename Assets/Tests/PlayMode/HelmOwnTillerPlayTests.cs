@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -93,7 +94,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ADryTank_PutsTheTillersLampsOut()
+        public IEnumerator ADryTank_LeavesTheTillersLampsLit_AsTheMotorRunsOn_AndOnlyTheNeedleSaysEmpty()
         {
             yield return Aboard("DoryOutboard");
             BoatFuelTank tank = _boat.GetComponent<BoatFuelTank>();
@@ -110,10 +111,12 @@ namespace HiddenHarbours.Tests.PlayMode
             tank.SetLitres(0f);
             yield return null;
             yield return null;
-            Assert.IsFalse(_host.TillerCard.RunLampsLit, "dry: the motor is dead");
-            Assert.AreEqual(0, _host.TillerCard.StepsLit, "and no step is lit");
-            Assert.IsNull(_host.TillerCard.GearLit, "nor a gear lamp");
-            Assert.AreEqual(0, _host.TillerCard.FuelFrame, "the needle on empty");
+            Assert.AreEqual(0f, tank.Litres, "premise: not a drop left");
+            Assert.AreEqual(1f, _relay.Drive, "premise: nothing stops a dry engine, she drives on");
+            Assert.IsTrue(_host.TillerCard.RunLampsLit, "so her run lamps burn");
+            Assert.AreEqual(8, _host.TillerCard.StepsLit, "every step is lit");
+            Assert.AreEqual(1, _host.TillerCard.GearLit, "and the ahead lamp");
+            Assert.AreEqual(0, _host.TillerCard.FuelFrame, "the needle alone says empty");
         }
 
         // Asked of what is loaded: an unloaded texture still reads as there, since its file is on disk.
@@ -144,7 +147,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _boat.SetHull(Hull("OysterSkiff"));
             yield return null;
             yield return null;
-            Assert.AreEqual("helm_piece.dory_tiller", _host.Dash.Tiller.Id);
+            Assert.AreEqual("helm_piece.dory_tiller_card", _host.Dash.Tiller.Id);
             Assert.IsTrue(_host.Dash.Tiller.Parts[0].Sheet != null, "read again from disk");
             Assert.IsTrue(_host.TillerCard.Up);
 
@@ -179,6 +182,106 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (Color32 c in _host.BandController.SurfaceOf(wheel).Pixels) if (c.a != 0) drawn++;
             Assert.Greater(drawn, 1000, "her wheel is on the strip, not a hole");
         }
+
+        [UnityTest]
+        public IEnumerator BackAtTheSameWheel_NoPictureIsReadAgain()
+        {
+            yield return Aboard("ConsoleSkiff");
+            int reads = HelmPieceBlit.Reads, art = ArtPieces();
+            Assert.Greater(HelmPieceBlit.Held, 0, "premise: her strip draws from the art");
+
+            var frames = new List<string>();
+            for (int trip = 0; trip < 3; trip++)
+            {
+                GameServices.Helm.SetPilotedHull(null);
+                GameServices.Helm.SetPlayersBoat(null);
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+                yield return null;
+                GameServices.Helm.SetPlayersBoat(_boat);
+                GameServices.Helm.SetPilotedHull(_boat);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_host, null);
+                frames.Add(clock.Elapsed.TotalMilliseconds.ToString("0.0"));
+                Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.Band), "back at the wheel");
+                yield return null;
+            }
+            Debug.Log("[helm return] first frame back at the helm, ms: " + string.Join(", ", frames)
+                      + "; sheets read again: " + (HelmPieceBlit.Reads - reads));
+            Assert.AreEqual(reads, HelmPieceBlit.Reads, "the same strip: nothing read again");
+            Assert.AreEqual(art, ArtPieces(), "and it draws from the art");
+        }
+
+        [UnityTest]
+        public IEnumerator AStripWithOtherArt_LetsTheLastOnesPicturesGo()
+        {
+            yield return Aboard("ConsoleSkiff");
+            int skiff = HelmPieceBlit.Held;
+            GameServices.Helm.SetPlayersBoat(null);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            Assert.AreEqual(skiff, HelmPieceBlit.Held, "ashore they wait for the next helm");
+            GameServices.Helm.SetPlayersBoat(_boat);
+            int reads = HelmPieceBlit.Reads;
+            _boat.SetHull(Hull("CapeIslander"));
+            yield return null;
+            yield return null;
+            var hers = new HashSet<Texture2D>();
+            for (int i = 0; i < _host.BandController.PieceCount; i++)
+            {
+                if (!_host.BandController.ArtShown(i)) continue;
+                HelmPieceDef piece = _host.BandController.Piece(i).Art;
+                hers.Add(piece.Body);
+                hers.Add(piece.Overlay);
+                foreach (HelmPiecePart part in piece.Parts) hers.Add(part.Sheet);
+            }
+            Assert.AreEqual(hers.Count, HelmPieceBlit.Held, "the store holds her strip's sheets and no others");
+            Assert.Greater(HelmPieceBlit.Reads, reads, "the ones she adds are read");
+            Assert.Less(HelmPieceBlit.Reads - reads, hers.Count, "the ones both draw are not read again");
+        }
+
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator LettingADashGo_FreesHerOwnWheelAndPieces_ButNotTheSharedOnes()
+        {
+            const string pieces = BoatsFolder + "HelmPieces/HelmPiece";
+            yield return Aboard("ConsoleSkiff");           // the shared strips are loaded, and hold the wheel
+            var shared = AssetDatabase.LoadAssetAtPath<HelmPieceDef>(pieces + "Wheel.asset");
+            // Two pieces no shared strip names stand in for a wheel and an instrument of her own.
+            var wheel = AssetDatabase.LoadAssetAtPath<HelmPieceDef>(pieces + "Winch.asset");
+            var gauge = AssetDatabase.LoadAssetAtPath<HelmPieceDef>(pieces + "Telegraph.asset");
+            string wheelSheet = wheel.Body.name, gaugeSheet = gauge.Body.name, sharedSheet = shared.Body.name;
+            Assert.Greater(LoadedTextures(wheelSheet) * LoadedTextures(gaugeSheet) * LoadedTextures(sharedSheet), 0, "premise: loaded");
+
+            var dash = ScriptableObject.CreateInstance<HelmDashDef>();
+            dash.Wheel = wheel;
+            // A piece of hers with a sheet borrowed from a shared one.
+            var bare = ScriptableObject.CreateInstance<HelmPieceDef>();
+            bare.Overlay = shared.Overlay;
+            string borrowed = shared.Overlay.name;
+            dash.Strips = new[]
+            {
+                new HelmDashStrip
+                {
+                    LeftOfWheel = new[] { new HelmDashSlot { Kind = HelmBandPieceKind.Tach, Width = 144, Piece = gauge } },
+                    RightOfWheel = new[]
+                    {
+                        new HelmDashSlot { Kind = HelmBandPieceKind.Tach, Width = 144, Piece = shared },
+                        new HelmDashSlot { Kind = HelmBandPieceKind.Tach, Width = 144, Piece = bare },
+                    },
+                },
+            };
+            // The two made here are no assets, and the engine says so as it is asked to free them.
+            LogAssert.Expect(LogType.Error, "UnloadAsset can only be used on assets;");
+            LogAssert.Expect(LogType.Error, "UnloadAsset can only be used on assets;");
+            HelmDashLibrary.Unload(dash);
+            Assert.AreEqual(0, LoadedTextures(wheelSheet), "her own wheel is freed");
+            Assert.AreEqual(0, LoadedTextures(gaugeSheet), "and her own gauge");
+            Assert.AreEqual(1, LoadedTextures(sharedSheet), "the wheel the shared strips hold stays");
+            Assert.AreEqual(1, LoadedTextures(borrowed), "and so does the sheet a piece of hers borrows");
+            Assert.Greater(ArtPieces(), 0, "and the strip on screen still draws");
+            if (bare != null) Object.Destroy(bare);
+            if (dash != null) Object.Destroy(dash);
+        }
+#endif
 
         [UnityTest]
         public IEnumerator AHullWithNoDash_KeepsTheSharedTillerCard()

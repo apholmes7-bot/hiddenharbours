@@ -17,7 +17,7 @@ MonoBehaviour:
   - boat.punt
   CardSize: {x: 384, y: 256}
   Clamp: {x: 192, y: 218}
-  Tiller: {fileID: 11400000, guid: f4d639219c464d56808fd07455734e08, type: 2}
+  Tiller: {fileID: 11400000, guid: 98a9cd58212d38e4faafc6da64bc84ca, type: 2}
   Stern:
     Sheet: {fileID: 0}
     At: {x: 0, y: 0}
@@ -26,3 +26,15 @@ MonoBehaviour:
   GearAt: {x: 356, y: 112}
   FuelTank: {fileID: 11400000, guid: 64fb373dbda84fe0895b43074f03077e, type: 2}
   FuelTankAt: {x: 4, y: 112}
+  Strips: []
+  Wheel: {fileID: 0}
+  Tile:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  Caps:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  PlateSheet: {fileID: 0}
+  Plates: []

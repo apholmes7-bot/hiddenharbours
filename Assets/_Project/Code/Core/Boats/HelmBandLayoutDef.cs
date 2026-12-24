@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HiddenHarbours.Core
@@ -181,6 +182,21 @@ namespace HiddenHarbours.Core
             for (int i = 0; i < side.Length; i++) w += side[i].Width;
             return w;
         }
+
+        // ---- the loaded layouts ----------------------------------------------------------------------
+
+        private static readonly List<HelmBandLayoutDef> s_loaded = new List<HelmBandLayoutDef>();
+
+        /// <summary>Every layout in memory now, made ones included. Loads nothing: for telling which art a
+        /// shared strip holds.</summary>
+        public static IReadOnlyList<HelmBandLayoutDef> Loaded => s_loaded;
+
+        private void OnEnable()
+        {
+            if (!s_loaded.Contains(this)) s_loaded.Add(this);
+        }
+
+        private void OnDisable() => s_loaded.Remove(this);
 
         // ---- the shipped layouts ---------------------------------------------------------------------
 
