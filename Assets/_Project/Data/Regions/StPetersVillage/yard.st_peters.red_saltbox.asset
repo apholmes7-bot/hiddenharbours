@@ -96,9 +96,9 @@ MonoBehaviour:
     Road: ""
     MetadataJson: "{\"rig\":\"YardIso\",\"cell\":4,\"why\":\"the compost bin in the far corner\"}"
   FenceSummary:
-    Panels: 27
+    Panels: 18
     Posts: 0
     Gates: 0
     Offcuts: 0
-    OffcutMetres: 0.0
-    Metres: 68.77
+    OffcutMetres: 0.00
+    Metres: 40.20

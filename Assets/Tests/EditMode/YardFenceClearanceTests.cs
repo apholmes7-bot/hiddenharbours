@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using HiddenHarbours.App.Editor;
@@ -98,6 +98,33 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(gap, Is.EqualTo(-2f).Within(_epsilon));
         }
 
+        // The before plates show continuous grass at these four paint-only lines.
+        // Recheck the saved path channel at the actual crossing. A later ground bake
+        // which paints one of them must also cut a gate there.
+        TerrainPlanPng.Image _paint;
+        bool UnpaintedCrossing(PathDef path, GroundPolygon yard, GroundFileDef grid)
+        {
+            if (!path.PaintOnly || !(path.Id is "path.stp_ginnys_north_walk" or "path.stp_ginnys_hens_walk"
+                or "path.stp_ginnys_woodshed_walk" or "path.stp_ginnys_garden_row")) return false;
+            _paint ??= TerrainPlanPng.ReadFile(TerrainSplatAssets.PathOf(TerrainPlanZones.Path / 4));
+            bool crosses = false;
+            foreach (var (a,b) in Edges(new[] { yard.ClosedRun() }))
+            foreach (var (c,d) in Edges(new[] { path.Points }))
+            {
+                if (!VillageGeometry.Intersects(a,b,c,d)) continue;
+                var normal = Vector2.Perpendicular(d-c);
+                var p = a + (b-a) * (Vector2.Dot(c-a,normal) / Vector2.Dot(b-a,normal));
+                int col = (int)(_paint.Width * Mathf.InverseLerp(grid.RectMin.x, grid.RectMax.x, p.x));
+                int row = (int)(_paint.Height * Mathf.InverseLerp(grid.RectMax.y, grid.RectMin.y, p.y));
+                for (int y = row-2; y <= row+2; y++)
+                for (int x = col-2; x <= col+2; x++)
+                    if (_paint.Samples[(y * _paint.Width + x) * _paint.Channels + TerrainPlanZones.Path % 4] != 0)
+                        return false;
+                crosses = true;
+            }
+            return crosses;
+        }
+
         [TestCaseSource(nameof(Island))]
         [TestCaseSource(nameof(Creek))]
         public void YardKeepsClear(string name)
@@ -173,9 +200,10 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     foreach (var r in _village.Routes)
                         Road(r.Id, r.Points, r.WidthMetres, key != null ? r.LotId == "lot.st_peters." + key : r.Id == "route.stpeters.plot_path");
-                    var terrain = AssetDatabase.LoadAssetAtPath<RegionTerrainPlanDef>("Assets/_Project/Data/Terrain/StPetersPlan/TerrainPlan_StPeters.asset");
+                    var terrain = StPetersTerrainPlan.LoadPlan();
                     foreach (var path in terrain.Paths)
                     {
+                        if (name == Ginny && UnpaintedCrossing(path, yard.Polygon, terrain.Ground)) continue;
                         var points = path.Points.Length > 0 ? path.Points : path.LineSource.EndsWith("VillageToBarHeadPath")
                             ? StPetersRoutines.BarHeadRoadCentre(path) : StPetersStarterSplat.VillageToSlipPath();
                         bool own = name == Ginny && path.Id.StartsWith("path.stp_ginnys_") &&

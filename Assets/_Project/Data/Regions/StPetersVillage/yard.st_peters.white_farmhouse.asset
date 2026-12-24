@@ -19,7 +19,9 @@ MonoBehaviour:
   Outline:
   - {x: 32.7, y: 12.2}
   - {x: 47.4, y: 12.2}
-  - {x: 47.4, y: 21.8}
+  - {x: 47.4, y: 16.4}
+  - {x: 48.7, y: 16.4}
+  - {x: 48.7, y: 21.8}
   - {x: 32.7, y: 21.8}
   Gate: {x: 39.2, y: 12.2}
   Dressing:
@@ -60,9 +62,9 @@ MonoBehaviour:
     Road: ""
     MetadataJson: "{\"rig\":\"YardIso\",\"cell\":4,\"why\":\"the woodpile, tarped\"}"
   FenceSummary:
-    Panels: 27
-    Posts: 6
+    Panels: 24
+    Posts: 8
     Gates: 1
-    Offcuts: 0
-    OffcutMetres: 0.0
-    Metres: 57.13
+    Offcuts: 1
+    OffcutMetres: 1.30
+    Metres: 49.40

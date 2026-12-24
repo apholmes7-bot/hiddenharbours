@@ -66,10 +66,20 @@ P.paths = L;
 P.roadsUnchanged = ['bar_road', 'slip_road', 'landing'];
 
 // ---- fences: a run between two points, walked in panels; gates are the only holes ---------------------------------------------------------------
-P.fences = []; const yard = (id, of, kind, x0, y0, x1, y1, gx, gw) => { const g = (gw || 1.8) / 2; P.fences.push({ id, of, kind, runs: [[[x0, y0], [gx - g, y0]], [[gx + g, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]], gates: [{ at: [gx, y0], widthMetres: gw || 1.8, leaf: kind, open: true }] }); };
-yard('fence_red_saltbox', 'red_saltbox', 'postRail', 19.2, 12.3, 30.1, 22.4, 23.4); yard('fence_white_farmhouse', 'white_farmhouse', 'picket', 32.7, 12.2, 47.4, 21.8, 39.2);
+P.fences = [];
+// Walk the lot counterclockwise from the front opening, retaining the turns beside the cellar.
+const yard = (id, of, kind, outline, gx, widthMetres = 1.8) => {
+  const y = outline[0][1], half = widthMetres / 2;
+  const points = [[gx + half, y], ...outline.slice(1), outline[0], [gx - half, y]];
+  const runs = points.slice(1).map((p, i) => [points[i], p]);
+  runs.unshift(runs.pop());
+  P.fences.push({ id, of, kind, runs, gates: [{ at: [gx, y], widthMetres, leaf: kind, open: true }] });
+};
+yard('fence_red_saltbox', 'red_saltbox', 'postRail', [[19.2, 12.3], [30.1, 12.3], [30.1, 22.4], [19.2, 22.4]], 23.4);
+yard('fence_white_farmhouse', 'white_farmhouse', 'picket', [[32.7, 12.2], [47.4, 12.2], [47.4, 16.4], [48.7, 16.4], [48.7, 21.8], [32.7, 21.8]], 39.2);
+yard('fence_white_gable', 'white_gable', 'picket', [[47.4, 29.985], [58.5, 29.985], [58.5, 40.1], [47.4, 40.1]], 53);
 P.fences.push({ id: 'fence_green', of: 'green', kind: 'postRail', runs: [[[-16.3, 26.45], [-12.7, 26.45]], [[-10.1, 26.45], [-0.7, 26.45]]], gates: [{ at: [-11.4, 26.45], widthMetres: 2.6, leaf: null, open: true, note: 'open, across from the school gate' }] });
-P.fencesUnchanged = ['School', 'SageCottage', 'HarbourGable', 'WhiteGable', 'GinnyPlot'];
+P.fencesUnchanged = ['School', 'SageCottage', 'HarbourGable'];
 P.ropes = [{ id: 'square_rope', pts: [[3.0, 12.1], [3.0, 15.9]], posts: 'old mooring posts' }];
 P.walls = [{ id: 'square_wall', pts: [[6.6, 8.0], [16.4, 8.0], [16.4, 9.5]], note: 'low enough to sit on and to see over' }];
 

@@ -101,11 +101,11 @@ namespace HiddenHarbours.App.Editor
                     // because that is both what a dooryard is and the one shape that leaves her three
                     // sheds outside it. They sit on rough grass on their own clearance discs, which is
                     // what a let-go rural property looks like and what stops the plot reading as tended.
-                    Yard.Facing(GinnyPlotYard, StPetersGinnyPlot.CottagePos, r,
+                    OnPlotPath(Yard.Facing(GinnyPlotYard, StPetersGinnyPlot.CottagePos, r,
                                 new Vector2(13.0f, 18.0f), StPetersGinnyPlot.Approach, YardFence.SplitRail,
                                 "split rail, half of it leaning: the fence is still there because nobody " +
                                 "took it away, not because anybody keeps it",
-                                back, mown: MownStyle.Rough),
+                                back, mown: MownStyle.Rough)),
 
                     // ---- the camper on the back lot ------------------------------------------------
                     Yard.Facing(CamperLotYard, StPetersCamperLot.LotPos, CamperFootprintRadiusMetres,
@@ -171,24 +171,22 @@ namespace HiddenHarbours.App.Editor
             return new Vector2((s - t) * invRoot2, (s + t) * invRoot2 * IsoGround.GroundDepthScale);
         }
 
-        static bool CrossingOnEdge(Vector2 a, Vector2 b, float x, out float y)
+        // Her entrance follows the actual walk, including its last bend before the step.
+        static Yard OnPlotPath(Yard yard)
         {
-            y = 0f;
-            if ((a.x - x) * (b.x - x) > 0f || Mathf.Approximately(a.x, b.x)) return false;
-            y = Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
-            return true;
-        }
-
-        /// <summary>The y of a polyline at <paramref name="x"/> (its first segment spanning it).</summary>
-        static float PathYAt(Vector2[] path, float x)
-        {
-            for (int i = 0; i + 1 < path.Length; i++)
+            var path = StPetersVillageYards.Read<RouteDef>("route.stpeters.plot_path").Points;
+            for (int i = 1; i < path.Length; i++)
+            for (int k = 0; k < yard.Polygon.Count; k++)
             {
-                Vector2 a = path[i], b = path[i + 1];
-                if ((a.x - x) * (b.x - x) <= 0f && !Mathf.Approximately(a.x, b.x))
-                    return Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
+                yard.Polygon.Edge(k, out var a, out var b);
+                if (!VillageGeometry.Intersects(a, b, path[i-1], path[i])) continue;
+                var normal = Vector2.Perpendicular(path[i] - path[i-1]);
+                float fraction = Vector2.Dot(normal, path[i-1] - a) / Vector2.Dot(normal, b - a);
+                var gate = Vector2.Lerp(a, b, fraction);
+                return new Yard(yard.Name, yard.Owner, yard.OwnerRadiusMetres, yard.Polygon, yard.Fence,
+                    new[] { gate }, yard.Reason, yard.Mown);
             }
-            throw new System.InvalidOperationException("the slip path does not cross x = " + x);
+            throw new System.InvalidOperationException("The plot path must cross Ginny's front rail.");
         }
     }
 }

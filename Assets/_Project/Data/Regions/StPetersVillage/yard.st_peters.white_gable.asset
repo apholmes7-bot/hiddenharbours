@@ -17,10 +17,10 @@ MonoBehaviour:
   Fence: 1
   Mown: 1
   Outline:
-  - {x: 48.0, y: 29.985}
+  - {x: 47.4, y: 29.985}
   - {x: 58.5, y: 29.985}
-  - {x: 58.5, y: 40.5}
-  - {x: 48.0, y: 40.5}
+  - {x: 58.5, y: 40.1}
+  - {x: 47.4, y: 40.1}
   Gate: {x: 53.0, y: 29.985}
   Dressing:
   - PieceId: "prop.stp_vl_white_gable_sandbox"
@@ -48,9 +48,9 @@ MonoBehaviour:
     Road: ""
     MetadataJson: "{\"rig\":\"YardIso\",\"cell\":2,\"why\":\"a vegetable plot\"}"
   FenceSummary:
-    Panels: 19
+    Panels: 20
     Posts: 6
     Gates: 1
     Offcuts: 0
-    OffcutMetres: 0.0
-    Metres: 40.23
+    OffcutMetres: 0.00
+    Metres: 40.63
