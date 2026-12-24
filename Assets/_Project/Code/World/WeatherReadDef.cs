@@ -113,6 +113,26 @@ namespace HiddenHarbours.World
         [Tooltip("A gale in the night.")]
         [TextArea] public string[] NightGaleLines = Array.Empty<string>();
 
+        [Header("What is here, gone by, or due before dusk ({from} = where that wind comes from)")]
+        [Tooltip("Fresh at the hour he is asked, and no worse to come tonight.")]
+        [TextArea] public string[] BlowingFreshLines = Array.Empty<string>();
+        [Tooltip("Too much for a dory at the hour he is asked.")]
+        [TextArea] public string[] BlowingHardLines = Array.Empty<string>();
+        [Tooltip("A gale at the hour he is asked.")]
+        [TextArea] public string[] BlowingGaleLines = Array.Empty<string>();
+        [Tooltip("The hard wind is over, and no more of it is coming.")]
+        [TextArea] public string[] BlownByLines = Array.Empty<string>();
+        [Tooltip("Quiet at the hour he is asked, but a hard wind comes before dusk.")]
+        [TextArea] public string[] LaterTodayLines = Array.Empty<string>();
+
+        /// <summary>The pool for a wind that is here at the hour he is asked. Never null; empty below fresh.</summary>
+        public string[] BlowingLines(WindBand now)
+        {
+            string[] pool = now == WindBand.Gale ? BlowingGaleLines : now == WindBand.TooMuch ? BlowingHardLines
+                          : now == WindBand.Fresh ? BlowingFreshLines : null;
+            return pool ?? Array.Empty<string>();
+        }
+
         /// <summary>The pool of night lines for the night's hardest wind. Never null.</summary>
         public string[] NightLines(WindBand worst)
         {

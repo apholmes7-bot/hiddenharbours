@@ -52,6 +52,22 @@ MonoBehaviour:
   - 'There''s a gale in it tonight, out of the {from}. Keep the dory in, and don''t go looking at it.'
   - 'Gale of wind tonight, out of the {from}. Keep the dory in. I''ve seen better boats than her not come back.'
   - 'It blows a gale tonight from the {from}. Keep your dory in. She''ll be there in the morning, and so will you.'
+  BlowingFreshLines:
+  - 'Fresh out there now, from the {from}. The dory will tug some, and that''s all.'
+  - 'That''s a fresh wind out of the {from}, but no more than her line will stand.'
+  BlowingHardLines:
+  - 'Blowing hard out there now, out of the {from}. Keep the dory in till it''s done.'
+  - 'Hear that? Hard wind from the {from}. Leave the dory on her line.'
+  - 'It''s here now, out of the {from}, and too much for a dory. Keep your dory tied.'
+  BlowingGaleLines:
+  - 'That''s the gale you hear, out of the {from}. Keep the dory in, and yourself too.'
+  - 'Blowing a gale now, from the {from}. Keep the dory in. There''s nothing out there worth a boat.'
+  BlownByLines:
+  - 'The worst of it''s gone by. It came hard out of the {from}. See to your line before you go anywhere.'
+  - 'That was a hard blow out of the {from}, and it''s past. Give the sea time to go down before you row.'
+  LaterTodayLines:
+  - 'Not so bad this minute, but it comes hard out of the {from} before dark. Keep the dory in.'
+  - 'Don''t trust it. There''s a hard wind from the {from} coming yet today. Leave the dory on her line.'
   LightLines:
   - 'Barely a breath this morning, and what there is comes off the {from}.'
   - 'Light air out of the {from}. Hardly a cat''s paw on her.'

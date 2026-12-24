@@ -62,29 +62,78 @@ namespace HiddenHarbours.World
             return LineAt(def, wind, env.WorldSeed, clock.TotalSeconds, GameServices.SecondsPerDay);
         }
 
-        /// <summary>What he says at an hour of the clock: the day in the morning, the coming night in the evening,
-        /// and from noon the coming night already if it will be too much for a dory. Null when he has no words.</summary>
+        /// <summary>
+        /// What he says at an hour of the clock, true for that hour. The day in the morning, the coming night in the
+        /// evening; and wherever a hard wind is about he says whether it is coming, here now, or gone by. Null when
+        /// he has no words.
+        /// </summary>
         public static string LineAt(WeatherReadDef def, IWaveWindSource wind, int worldSeed, double totalSeconds,
                                     float secondsPerDay)
         {
             if (def == null || wind == null || !(secondsPerDay > 0f)) return null;
             int day = (int)System.Math.Floor(totalSeconds / secondsPerDay);
-            double hour = (totalSeconds / secondsPerDay - day) * 24.0;
+            double perHour = secondsPerDay / 24.0, today = day * (double)secondsPerDay;
+            double hour = (totalSeconds - today) / perHour, step = def.NightLookStepHours * perHour;
             bool afterMidnight = hour < def.MorningFromHour;
             bool evening = afterMidnight || hour >= def.NightLookFromHour;
-            if (evening || hour >= def.NightWarnFromHour)
+            bool nightTalk = evening || hour >= def.NightWarnFromHour;
+            int about = afterMidnight ? day - 1 : day;   // the day, or the night after it, that he speaks of
+
+            double dusk = today + def.NightLookFromHour * perHour;
+            double end = !nightTalk ? dusk : today + ((afterMidnight ? 0.0 : 24.0) + def.NightEndHour) * perHour;
+            double start = afterMidnight ? today - (24.0 - def.NightWarnFromHour) * perHour
+                         : evening ? today + def.NightWarnFromHour * perHour : today;
+            double half = NowHalfHours * perHour;
+            WindBand now = Hardest(def, wind, totalSeconds - half, totalSeconds + half, half * 0.5, out Vector2 nowWind);
+            WindBand ahead = Hardest(def, wind, totalSeconds, end, step, out Vector2 aheadWind);
+
+            // A morning whose own words say it blows hard needs no others while it does, and must not say so once
+            // it has stopped, or before it has begun.
+            bool morningSaysSo = !nightTalk && Read(def, wind, day, secondsPerDay).NowBand >= WindBand.TooMuch;
+
+            if (now >= WindBand.TooMuch)
             {
-                int night = afterMidnight ? day - 1 : day;
-                WindBand worst = NightWorst(def, wind, night, secondsPerDay, out Vector2 hardest);
-                if (evening || worst >= WindBand.TooMuch)
-                {
-                    string[] pool = def.NightLines(worst);
-                    if (pool.Length > 0)
-                        return pool[Pick(worldSeed, night, NightSalt, pool.Length)]
-                            .Replace("{from}", CompassWord(def, FromPointOf(hardest)));
-                }
+                if (nightTalk && ahead > now) return Say(def.NightLines(ahead), aheadWind);
+                return morningSaysSo ? DayLine() : Say(def.BlowingLines(now), nowWind);
             }
-            return LineFor(def, wind, worldSeed, day, secondsPerDay);
+            if (ahead >= WindBand.TooMuch && (nightTalk || morningSaysSo))
+            {
+                bool beforeDusk = !evening && (!nightTalk
+                    || Hardest(def, wind, totalSeconds, dusk, step, out _) >= WindBand.TooMuch);
+                return Say(beforeDusk ? def.LaterTodayLines : def.NightLines(ahead), aheadWind);
+            }
+            if (nightTalk || morningSaysSo)
+            {
+                WindBand gone = Hardest(def, wind, start, totalSeconds, step, out Vector2 goneWind);
+                if (gone >= WindBand.TooMuch) return Say(def.BlownByLines, goneWind);
+            }
+            if (!evening) return DayLine();
+            return now == WindBand.Fresh ? Say(def.BlowingLines(now), nowWind) : Say(def.NightLines(ahead), aheadWind);
+
+            string DayLine() => LineFor(def, wind, worldSeed, day, secondsPerDay);
+
+            string Say(string[] pool, Vector2 from) => pool.Length == 0
+                ? DayLine()
+                : pool[Pick(worldSeed, about, NightSalt, pool.Length)].Replace("{from}", CompassWord(def, FromPointOf(from)));
+        }
+
+        /// <summary>How near the hour he is asked at a puff counts as here, game hours either way.</summary>
+        private const double NowHalfHours = 0.25;
+
+        /// <summary>The hardest wind between two moments, single puffs counted: a boat at her mooring feels the
+        /// puff, not the average.</summary>
+        private static WindBand Hardest(WeatherReadDef def, IWaveWindSource wind, double from, double to, double step,
+                                        out Vector2 hardest)
+        {
+            hardest = Vector2.zero;
+            step = System.Math.Max(step, 0.01);
+            for (double t = System.Math.Max(0.0, from); ; t += step)
+            {
+                bool last = t >= to;
+                Vector2 w = wind.WaveWindAt(last ? System.Math.Max(0.0, to) : t).Wind;
+                if (w.sqrMagnitude > hardest.sqrMagnitude) hardest = w;
+                if (last) return def.BandOf(hardest.magnitude);
+            }
         }
 
         /// <summary>The hardest wind between one evening and the next morning, single puffs counted: a boat at her
@@ -93,16 +142,9 @@ namespace HiddenHarbours.World
                                           out Vector2 hardest)
         {
             double perHour = secondsPerDay / 24.0;
-            double from = day * (double)secondsPerDay + def.NightLookFromHour * perHour;
-            double to = (day + 1) * (double)secondsPerDay + def.NightEndHour * perHour;
-            double step = System.Math.Max(0.05, def.NightLookStepHours) * perHour;
-            hardest = Vector2.zero;
-            for (double t = from; t <= to; t += step)
-            {
-                Vector2 w = wind.WaveWindAt(t).Wind;
-                if (w.sqrMagnitude > hardest.sqrMagnitude) hardest = w;
-            }
-            return def.BandOf(hardest.magnitude);
+            return Hardest(def, wind, day * (double)secondsPerDay + def.NightLookFromHour * perHour,
+                           (day + 1) * (double)secondsPerDay + def.NightEndHour * perHour,
+                           def.NightLookStepHours * perHour, out hardest);
         }
 
         /// <summary>The line for a given day, from any wind source. Null when the asset has no words for
