@@ -273,6 +273,56 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Less(worst, .03f, "the animal on the water it is drawn on");
         }
 
+        // A roll off the Whelps at half past eleven of the first morning. She lies seven metres off, then
+        // rows at it. The animal goes down and away, and stays in view under the water all the while.
+        [UnityTest, Timeout(240000)]
+        public IEnumerator RowedAtDuringARollItSinksInView()
+        {
+            yield return Island();
+            const double at = 854.17;
+            const int key = 3;
+            const float step = 1f / 30;
+            var animal = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim").Species;
+            float reach = (float)(animal.Clearance + animal.Length / 2), speed = 0;
+            Vector2 bow = new Vector2(-1, 1).normalized, dory = new Vector2(235.6f, -60) - bow * 9.25f;
+            _boat.transform.rotation = Quaternion.Euler(0, 0, 45);
+            SpriteRenderer Part(string part) => _host.transform.Find($"Swimmer {part} {key}").GetComponent<SpriteRenderer>();
+            SpriteRenderer under = Part("under"), back = Part("back");
+            int backs = 0, beside = 0, lost = 0;
+            for (int frame = 0; frame < 120; frame++)
+            {
+                double t = at - 1 + frame * step;
+                if (t > at + .2) speed = Mathf.Min(1.5f, speed + .8f * step);
+                dory += bow * (speed * step);
+                Move(_boat, dory);
+                _clock.SeekTo(t);
+                float rise = TidalRide.ScreenRise(GameServices.Environment.WaterLevelAt(t), 0);
+                _camera.transform.position = new Vector3(238.5f, -62.8f + rise, -10);
+                yield return null;
+                if (!under.enabled) lost++;
+                if (back.enabled) backs++;
+                float off = float.NaN;
+                int n = _host.CopySightings(_seen);
+                for (int i = 0; i < n; i++)
+                    if (_seen[i].Key == key && !_seen[i].Visible)
+                        off = HullPresences.DistanceToNearestOutlineNow(_seen[i].WorldPosition - Vector2.up * rise);
+                // It is reported on the swell, which moves it up to half a metre on the plan.
+                if (off < reach - .5f)
+                {
+                    beside++;
+                    Assert.IsFalse(back.enabled, $"a back {off:F1} m from her at {t:F2}");
+                }
+                if (frame % 3 != 0) continue;
+                Debug.Log($"[fright] {frame / 3:00} t {t:F2} drawn {under.enabled} {(under.enabled ? under.sprite.name : "-")} back {back.enabled} hull {off:F1}");
+                if (_target != null)
+                    yield return PorpoiseWaterlinePlayTests.Grab(_target, Path.Combine(_output, $"fright-{frame / 3:00}.png"));
+            }
+            Debug.Log($"[fright] back out on {backs} frames, beside her on {beside}, lost from view on {lost}");
+            Assert.Greater(backs, 20, "it must roll in view first");
+            Assert.Zero(lost, "frames with the animal gone from view");
+            Assert.Greater(beside, 20, "she must come close to it");
+        }
+
         // The other tests ask the host for a roll. This one only waits, as a player lying off the
         // Whelps does, and looks at what is drawn. It fails when no porpoise ever appears.
         [UnityTest, Timeout(240000)]

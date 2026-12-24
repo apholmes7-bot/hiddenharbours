@@ -54,8 +54,8 @@ namespace HiddenHarbours.Tests.PlayMode
 
         sealed class MovingHull : IHullPresence
         {
-            public Vector2 Centre;
-            public HullFootprint Footprint => HullFootprint.FromBowDirection(Centre, Vector2.right, 4.5f, .8f);
+            public Vector2 Centre, Bow = Vector2.right;
+            public HullFootprint Footprint => HullFootprint.FromBowDirection(Centre, Bow, 4.5f, .8f);
         }
 
         Clock _clock;
@@ -210,6 +210,71 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.Less(Vector2.Distance(fled, Watch(true, stall)), .1f);
             }
             finally { HullPresences.Unregister(hull); }
+        }
+
+        // She lies seven metres off a rise, then rows at it, up to 1.5 m/s. Nobody in view loses its
+        // picture, and nobody shows a back beside her.
+        [Test]
+        public void ADorySettingOffAtARollLosesNobodyFromView()
+        {
+            const float reach = 3 + 1.6f / 2;
+            const double frame = 1d / 60;
+            var place = Resources.Load<SwimPlaceDef>("SeaMammals/StPetersSwim");
+            var route = new SwimRoute(place, _config);
+            var poses = new SwimPose[place.Species.Slots.Length];
+            GameServices.TidalTerrain = new FlatBed();
+            SpriteRenderer[] under = Pictures("under"), back = Pictures("back");
+            var drawn = new bool[under.Length];
+            var hull = new MovingHull();
+            int tries = 0, beside = 0;
+            HullPresences.Register(hull);
+            try
+            {
+                foreach (var group in place.Groups)
+                {
+                    int last = -1;
+                    for (double at = 510; at < 1500; at += frame)
+                    {
+                        route.Sample(12345, group, at, at, 1, _ => 0, _ => 1, poses);
+                        int mark = poses[0].Surface ? poses[0].Mark : -1;
+                        bool rises = mark >= 0 && mark != last;
+                        last = mark;
+                        if (!rises) continue;
+                        for (int wait = 0; wait < 4; wait++)
+                        {
+                            float turn = 2.4f * tries++, speed = 0;
+                            hull.Bow = new Vector2(Mathf.Sin(turn), Mathf.Cos(turn));
+                            hull.Centre = poses[0].Position.World - hull.Bow * 9.25f;
+                            _clock.SeekTo(at - 100);
+                            Read();
+                            System.Array.Clear(drawn, 0, drawn.Length);
+                            for (double t = at - 1; t < at + 5; t += frame)
+                            {
+                                if (t > at + .3 * wait) speed = Mathf.Min(1.5f, speed + .8f * (float)frame);
+                                hull.Centre += hull.Bow * (speed * (float)frame);
+                                _clock.SeekTo(t);
+                                int n = Read();
+                                for (int key = 0; key < under.Length; key++)
+                                {
+                                    Assert.IsTrue(under[key].enabled || !drawn[key], $"animal {key} gone from view at {t:F2}, dory at {speed:F1} m/s");
+                                    drawn[key] = under[key].enabled;
+                                }
+                                for (int i = 0; i < n; i++)
+                                {
+                                    // Below water it is reported where it swims.
+                                    Vector2 plan = _rows[i].WorldPosition - Vector2.up * TidalRide.ScreenRise(1, 0);
+                                    if (_rows[i].Visible || HullPresences.DistanceToNearestOutlineNow(plan) >= reach) continue;
+                                    Assert.IsFalse(back[_rows[i].Key].enabled, $"animal {_rows[i].Key} shows a back beside her at {t:F2}");
+                                    beside++;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            finally { HullPresences.Unregister(hull); }
+            Assert.Greater(tries, 100);
+            Assert.Greater(beside, 500, "she must come close to some");
         }
 
         static readonly string[] Parts = { "0", "1", "2", "3", "4", "5" };

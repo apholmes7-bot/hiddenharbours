@@ -167,12 +167,16 @@ namespace HiddenHarbours.Environment
             float level = sea.WaterLevelAt(hour);
             for (int key = 0; key < _track.Count; key++)
             {
-                if (!_track.TryGet(key, out SwimPose pose) || (pose.Surface &&
-                    HullPresences.WithinReachNow(pose.Position.World,
-                        (float)(_place.Species.Clearance + _place.Species.Length / 2))))
+                if (!_track.TryGet(key, out SwimPose pose))
+                {
                     _pictures?[key].Hide();
-                else
-                    Present(key, pose, camera, level);
+                    continue;
+                }
+                // Beside a hull nobody shows a back. The animal stays in view, swimming under the water.
+                if (pose.Surface && HullPresences.WithinReachNow(pose.Position.World,
+                        (float)(_place.Species.Clearance + _place.Species.Length / 2)))
+                    _track.Dip(ref pose, pose.Depth, flow);
+                Present(key, pose, camera, level);
             }
         }
 

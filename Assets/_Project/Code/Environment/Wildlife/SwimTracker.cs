@@ -167,7 +167,8 @@ namespace HiddenHarbours.Environment
                 Abs(slot.Sunk) / _animal.SinkSpeed), Abs(slot.Turned) / _animal.TurnRate);
         }
 
-        void Dip(ref SwimPose pose, double depth, double at)
+        /// <summary>Makes it the picture of an animal swimming under the water, where it is.</summary>
+        public void Dip(ref SwimPose pose, double depth, double at)
         {
             pose.Stroke = SwimStroke.Travel;
             pose.Moment = false;
