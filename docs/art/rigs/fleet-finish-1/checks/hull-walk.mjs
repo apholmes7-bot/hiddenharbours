@@ -30,7 +30,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const SCHEMA = 'hidden-harbours/hull-walk@1';
 export const WRITER = 'docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs';
 const LOB = ['inshore', 'standard', 'offshore'].flatMap((s) => ['hardtop', 'open'].flatMap((t) => ['northumberland', 'fundy', 'newfoundland'].map((r) => ['lobsterBoatVariantsIsoRig', 'LobsterBoatVariantsIso', 'lobster_' + s + '_' + t + '_' + r])));
-export const SHIPS = [['capeIslanderIsoRig', 'CapeIslanderIso', 'cape_islander'], ...LOB, ['puntIsoRig', 'PuntIso', 'punt_iso']];
+export const SHIPS = [['capeIslanderIsoRig', 'CapeIslanderIso', 'cape_islander'], ...LOB, ['puntIsoRig', 'PuntIso', 'punt_iso'], ['consoleIsoRig', 'ConsoleIso', 'console_iso'], ['sportSkiffMk2IsoRig', 'SportSkiffMk2Iso', 'sport_skiff_mk2'],
+  ['zodiacIsoRig', 'ZodiacIso', 'zodiac_hurricane'], ['zodiacIsoRig', 'ZodiacIso', 'zodiac_frc']];
 export const BOATS = SHIPS.map(([stem, sym, hull]) => ({ rig: stem + '.js', sym, hull })).filter((b) => fs.existsSync(rigPath(b)));
 export const CHARACTER = {
   rig: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.js',
@@ -42,8 +43,10 @@ const r3 = (v) => Math.round(v * 1000) / 1000, r4 = (v) => Math.round(v * 10000)
 
 export const lfText = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 export const lfSha = (file) => crypto.createHash('sha256').update(lfText(file), 'utf8').digest('hex');
-export function rigPath(boat) { return path.join(ROOT, 'docs/art/rigs/fleet-finish-1/src', boat.rig); }
-export const walkPath = (boat) => path.join(ROOT, 'docs/art/rigs/fleet-finish-1/gameplay', boat.rig.replace(/\.js$/, '') + '.' + boat.hull + '.walk.json');
+// check.cjs --prove points HULL_LAYOUT_RIGS at a folder with one spoiled rig and its own walk, to see that a bad layout is caught
+function spoiled(boat) { const d = process.env.HULL_LAYOUT_RIGS; return d && fs.existsSync(path.join(d, boat.rig)) ? d : null; }
+export function rigPath(boat) { const d = spoiled(boat); if (d) return path.join(d, boat.rig); return path.join(ROOT, 'docs/art/rigs/fleet-finish-1/src', boat.rig); }
+export const walkPath = (boat) => path.join(spoiled(boat) || path.join(ROOT, 'docs/art/rigs/fleet-finish-1/gameplay'), boat.rig.replace(/\.js$/, '') + '.' + boat.hull + '.walk.json');
 export const serialize = (w) => JSON.stringify(w, null, 1) + '\n';
 
 export function loadRig(boat) {

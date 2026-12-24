@@ -19,6 +19,8 @@ function outputs() {
   out['capeIslanderIsoRig.js'] = fill(part('cape.js'), Object.assign({ PAINT: own(part('paint-cape.js')) }, common));
   out['lobsterBoatVariantsIsoRig.js'] = fill(part('lobster.js'), Object.assign({ AXES: own(part('axes-lobster.js')), TODAY: part('today-lobster.js') }, common));
   if (fs.existsSync(path.join(P, 'punt.js'))) out['puntIsoRig.js'] = fill(part('punt.js'), Object.assign({ PAINT: own(part('paint-punt.js')), LAYERS: part('layers-punt.js') }, common));
+  for (const [n, f] of [['console', 'consoleIsoRig.js'], ['sport', 'sportSkiffMk2IsoRig.js'], ['inflatable', 'zodiacIsoRig.js']]) if (fs.existsSync(path.join(P, n + '.js'))) { const has = (p) => fs.existsSync(path.join(P, p + '-' + n + '.js')) ? own(part(p + '-' + n + '.js')) : '';
+    out[f] = fill(part(n + '.js'), Object.assign({ OPEN: part('open.js'), PAINT: has('paint'), WHEEL: has('wheel'), MOTION: has('motion'), LIVERY: has('livery'), BUILDS: has('builds'), SHAPE: has('shape') }, common)); }
   for (const k in out) out[k] = out[k].replace(/[ \t]+$/gm, '') + '\n';
   return out;
 }
