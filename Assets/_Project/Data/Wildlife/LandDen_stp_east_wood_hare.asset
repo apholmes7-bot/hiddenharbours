@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2ab51a486d4c0fb8a48a4f389bbb33, type: 3}
+  m_Name: LandDen_stp_east_wood_hare
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandDenDef
+  Id: den.stp_east_wood_hare
+  RegionId: region.st_peters
+  Species: {fileID: 11400000, guid: bc89bd5e78b14dad92c980067721ac71, type: 2}
+  Range:
+    den: form
+    heading: 4
+    apart: 1.5
+    coat: 
+    slots:
+    - a
+    - b
+    nodes:
+    - key: form
+      x: 108
+      y: -42.5
+    - key: g
+      x: 107
+      y: -46
+    - key: a1
+      x: 102.5
+      y: -45.2
+    - key: a2
+      x: 106.5
+      y: -50.5
+    - key: b1
+      x: 112
+      y: -49
+    - key: b2
+      x: 114.5
+      y: -50.5
+    - key: r1
+      x: 99.5
+      y: -46.8
+    - key: r2
+      x: 110
+      y: -47.5
+    - key: r3
+      x: 115.5
+      y: -47.4
+    - key: bush
+      x: 94.6
+      y: -40.7
+    - key: bush2
+      x: 122
+      y: -46.2
+    legs:
+    - a: form
+      b: g
+    - a: g
+      b: a1
+    - a: g
+      b: a2
+    - a: a1
+      b: a2
+    - a: g
+      b: r2
+    - a: r2
+      b: b1
+    - a: b1
+      b: b2
+    - a: a1
+      b: r1
+    - a: r1
+      b: bush
+    - a: b1
+      b: r3
+    - a: b2
+      b: r3
+    - a: r3
+      b: bush2
+    roam:
+    - node: r1
+      seasons: 15
+    - node: r2
+      seasons: 15
+    - node: r3
+      seasons: 9
+    - node: a1
+      seasons: 15
+    lookouts:
+    - nodes:
+      - a1
+      - a2
+    - nodes:
+      - b1
+      - b2
+    bask: []
+    cover:
+    - form
+    - bush
+    - bush2
+  Mouths: []

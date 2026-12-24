@@ -67,6 +67,24 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void SealSlideLosesItsShadowOnceAndTheDryReturnGetsItBack()
+        {
+            var cells = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Sprites/Creatures/Seal.png")
+                .OfType<Sprite>().ToDictionary(s => s.name);
+            var shadow = Caster(cells["Seal_r2_f0"]);
+            var renderer = shadow.GetComponent<SpriteRenderer>();
+            foreach (string suffix in new[] { "r2_f0", "r2_f1", "r2_f2", "r2_f3", "r2_f4", "r2_f5",
+                                               "r3_f0", "r4_f0", "r4_f3", "r3_f1", "r3_f4", "r3_f5" })
+            {
+                renderer.sprite = cells["Seal_" + suffix];
+                if (suffix == "r2_f0" || suffix == "r2_f1" || suffix == "r3_f4" || suffix == "r3_f5")
+                    AssertCasts(shadow, suffix);
+                else
+                    AssertStandsDown(shadow, suffix);
+            }
+        }
+
+        [Test]
         public void SwapOntoSplashCell_StandsDown_AndSwapOff_Returns()
         {
             Sprite fly = Cell("gull_fly_0_d5"), splash = Cell("gull_splash_1_d5"), stand = Cell("gull_stand_0_d5");
