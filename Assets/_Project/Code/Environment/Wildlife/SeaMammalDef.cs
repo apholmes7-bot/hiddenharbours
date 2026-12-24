@@ -11,6 +11,15 @@ namespace HiddenHarbours.Environment
     {
         public double Speed, Milliseconds;
         public double[] Depth, Ahead, Up;
+        [Tooltip("Clockwise from north. All frames of a heading together.")]
+        public SwimFrame[] Pictures;
+        public SwimFrame Picture(double heading, int frame)
+        {
+            if (Pictures == null || Pictures.Length == 0) return default;
+            int directions = Pictures.Length / Depth.Length;
+            int row = (int)SwimRoute.Mod(Math.Floor(heading * directions / (2 * Math.PI) + .5), directions);
+            return Pictures[row * Depth.Length + frame];
+        }
         public int FirstPhoto, LastPhoto;
         public double Seconds => Depth.Length * Milliseconds / 1000;
         public int Frame(double t) => Math.Min(Depth.Length - 1, (int)Math.Floor(t * 1000 / Milliseconds));

@@ -28,6 +28,8 @@ namespace HiddenHarbours.Environment
         Slot[] _slots;
         SwimPose[] _wanted;
         WildlifeSighting[] _seen;
+        SwimmerPicture[] _pictures;
+        Material _material;
         SwimHull[] _boats = new SwimHull[8];
         IHullPresence[] _owners = new IHullPresence[8];
         int _boatCount;
@@ -58,6 +60,13 @@ namespace HiddenHarbours.Environment
             _wanted = new SwimPose[place.Species.Slots.Length];
             _slots = new Slot[_wanted.Length * place.Groups.Length];
             _seen = new WildlifeSighting[_slots.Length];
+            var shader = Resources.Load<Shader>("SwimmerWaterline");
+            if (shader != null)
+            {
+                _material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                _pictures = new SwimmerPicture[Capacity];
+                for (int i = 0; i < Capacity; i++) _pictures[i] = new SwimmerPicture(transform, _material, i);
+            }
             _level = Level;
             _bed = Bed;
         }
@@ -71,10 +80,17 @@ namespace HiddenHarbours.Environment
             Clear();
         }
 
+        void OnDestroy()
+        {
+            if (_material != null) Destroy(_material);
+            if (Instance == this) Instance = null;
+        }
+
         void Clear()
         {
             Count = _boatCount = 0;
             if (!_running) return;
+            if (_pictures != null) foreach (var picture in _pictures) picture.Hide();
             Array.Clear(_slots, 0, Capacity);
             Array.Clear(_owners, 0, _owners.Length);
             _running = false;
@@ -162,6 +178,7 @@ namespace HiddenHarbours.Environment
                 for (int i = 0; i < _wanted.Length; i++)
                 {
                     int key = g * _wanted.Length + i;
+                    _pictures?[key].Hide();
                     ref Slot slot = ref _slots[key];
                     SwimPose pose = _wanted[i];
                     if (i >= n || !pose.Present || Closed(pose.Mark))
@@ -210,6 +227,8 @@ namespace HiddenHarbours.Environment
             float wave = WaveMath.Sample(pose.Position.World, 0, field, slot.Fetch).Height;
             WaveReads++;
             pivot.y += TidalRide.ScreenRise(wave, 0);
+            SwimClip clip = _place.Species.Clip(pose.Stroke);
+            _pictures?[key].Draw(clip.Picture(pose.Heading, pose.Frame), pose.Position.World, pivot, (float)pose.Depth);
             _seen[Count++] = Sighting(_place.Species, key, pose, pivot);
         }
 
