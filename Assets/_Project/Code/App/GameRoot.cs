@@ -80,8 +80,12 @@ namespace HiddenHarbours.App
             // The shell decides when the world is entered. At the title the clock stops and the save is
             // held unapplied until the player chooses; ContinueGame() is the same load-restore this method
             // used to run inline (resumed blob or null for a fresh game, then GameLoaded either way).
+#if HH_DEVICE_TEST && !UNITY_EDITOR
+            ShellFlow.ContinueGame();
+#else
             if (_bootToTitle) ShellFlow.EnterTitle();
             else ShellFlow.ContinueGame();
+#endif
         }
 
         /// <summary>

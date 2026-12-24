@@ -49,7 +49,97 @@ namespace HiddenHarbours.App
 
         // A new game keeps the sailing boat out of the world until the slip dory is launched
         // (SlipDoryStory). Read at the first frame and again whenever a game is loaded over this one.
-        private void Start() => ApplyBoatWithhold();
+        private void Start()
+        {
+            ApplyBoatWithhold();
+#if HH_DEVICE_TEST && !UNITY_EDITOR
+            StartDeviceRun();
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 30;
+            var thumbs = AddThumbs();
+#if UNITY_STANDALONE_WIN
+            if (System.Environment.GetEnvironmentVariable("DEVICE_AUTORUN") != null)
+                StartCoroutine(ProbeDevice(Trial(thumbs)));
+#endif
+#endif
+        }
+
+#if HH_DEVICE_TEST || UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+        public DeviceRoute Trial(DeviceThumbs pad) => new DeviceRoute(pad, _switcher, _player, _boat, _trialLadder, _trialDoor);
+#endif
+#if HH_DEVICE_TEST && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        System.Collections.IEnumerator ProbeDevice(DeviceRoute trial)
+        {
+            Application.runInBackground = true;
+            if (System.Environment.GetEnvironmentVariable("DEVICE_AUTORUN") == "measure")
+                yield return trial.Measure();
+            if (int.TryParse(System.Environment.GetEnvironmentVariable("DEVICE_LEG"), out int leg) && leg >= 0 && leg < 6)
+                yield return trial.Journey(leg);
+            else yield return trial.Run();
+            Application.Quit(trial.Boarded && trial.Steered && trial.Braked && trial.Landed &&
+                trial.Entered && trial.Talked ? 0 : 2);
+        }
+#endif
+        WharfLadder _trialLadder;
+        TavernDoor _trialDoor;
+
+        // Only fixtures owned by this trial's region. The acting rig always comes
+        // from the coordinator's serialized references, never a player lookup.
+        internal static IEnumerable<T> InTrialScene<T>(Scene scene) where T : Component
+        {
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var fixture in root.GetComponentsInChildren<T>())
+                    if (fixture.gameObject.activeInHierarchy) yield return fixture;
+        }
+
+        public DeviceThumbs AddThumbs()
+        {
+            var region = _trialLadder.gameObject.scene;
+            foreach (var door in InTrialScene<TavernDoor>(region)) { _trialDoor = door; break; }
+            DialoguePresenter speaker = null;
+            foreach (var presenter in InTrialScene<DialoguePresenter>(region)) { speaker = presenter; break; }
+            var thumbs = gameObject.AddComponent<DeviceThumbs>();
+            thumbs.Bind(_switcher, _boat.GetComponent<Rigidbody2D>(), Camera.main?.GetComponent<CameraFollow>(), speaker);
+            thumbs.VisitStreet = VisitTavernStreet;
+            return thumbs;
+        }
+
+        // Skip the long cross-island walk for this trial only. Stop on the street,
+        // leaving the player to walk through the real doorway and speak to a villager.
+        void VisitTavernStreet()
+        {
+            var room = _trialDoor.GetComponent<BuildingInterior>();
+            var plan = room.Footprint;
+            Vector2 at = room.DoorWorld;
+            Vector2 street = plan.ModelToWorld(plan.WorldToModel(at) + Vector2.up * (3 * Mathf.Sign(plan.DoorSign)));
+            _boat.GetComponent<BoatMooring>().Root(_player.position);
+            GameServices.Clock.SeekTo(20 * GameServices.Config.SecondsPerHour);
+            _player.position = street;
+            if (_player.TryGetComponent(out Rigidbody2D walker)) walker.position = street;
+        }
+
+        // Use the authored extension ladder. The ordinary berth has no north-face ladder.
+        public void StartDeviceRun()
+        {
+            const float fenderGap = 0.4f, plankInset = 0.5f;
+            float halfBeam = LiveHalfBeam(_boat, 0.85f); // StPetersBuilder.DoryHalfBeamMetres
+            foreach (var ladder in InTrialScene<WharfLadder>(SceneManager.GetActiveScene()))
+            {
+                if (ladder.Id != "wharf.st_peters.ladder_1") continue;
+                _trialLadder = ladder;
+                Vector2 foot = ladder.WorldPosition + Vector2.up * plankInset;
+                Vector2 berth = ladder.WorldPosition + Vector2.down * (halfBeam + fenderGap);
+                _player.position = foot;
+                _boat.position = berth;
+                if (_player.TryGetComponent(out Rigidbody2D walker)) walker.position = foot;
+                if (_boat.TryGetComponent(out Rigidbody2D body)) body.position = berth;
+                _boat.GetComponent<BoatMooring>().Root(foot);
+                return;
+            }
+            Debug.LogError("The test berth needs the St Peters extension ladder.");
+        }
+#endif
 
         private void OnGameLoaded(GameLoaded e) => ApplyBoatWithhold();
 
@@ -471,6 +561,10 @@ namespace HiddenHarbours.App
 
         private void FixedUpdate()
         {
+#if HH_DEVICE_TEST && !UNITY_EDITOR
+            // The test build contains no adjacent scenes to preload or cross into.
+            return;
+#else
             if (_pending != null) return;                       // one crossing at a time
             if (GameServices.OpeningCinematicRunning) { _seamFade.Cancel(); return; }   // it sails its own door
             EnsureWorldFrame();
@@ -535,6 +629,7 @@ namespace HiddenHarbours.App
             Rect r = f.LocalRect;
             Vector2 p = mover.position;
             HoldAtEdge(mover, new Vector2(Mathf.Clamp(p.x, r.xMin, r.xMax), Mathf.Clamp(p.y, r.yMin, r.yMax)), d.Edge);
+#endif
         }
 
         // The region scene whose shared-edge solids have been stood down (its handle), so the scan runs once
