@@ -1,0 +1,2299 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "lobsterBoatVariantsIsoRig.js",
+ "exportSymbol": "LobsterBoatVariantsIso",
+ "hull": "lobster_offshore_open_fundy",
+ "label": "Offshore lobster boat, open boat, Fundy",
+ "kind": "cabin",
+ "derivedFromRigSha256": "f1e804ab911ff4bb334b3315a23b4e2f5a87febbf0b3f2524a0ac605b6ef4a5a",
+ "authoring": "Written by the rig: LobsterBoatVariantsIso.byId('lobster_offshore_open_fundy').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 14.6,
+ "beam_m": 4.925,
+ "draught_m": 0.55,
+ "DWL": 0.55,
+ "cockpitZ": 0.55,
+ "cell": {
+  "W": 480,
+  "H": 420,
+  "pivot": {
+   "x": 240,
+   "y": 232
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": -0.5,
+   "y": -2.22,
+   "z": 0.55,
+   "area": "cockpit"
+  },
+  "areas": [
+   {
+    "id": "cockpit",
+    "cut": "deck",
+    "z": 0.55,
+    "poly": [
+     [
+      1.079,
+      -6.83
+     ],
+     [
+      1.159,
+      -6.43
+     ],
+     [
+      1.239,
+      -6.03
+     ],
+     [
+      1.319,
+      -5.63
+     ],
+     [
+      1.377,
+      -5.23
+     ],
+     [
+      1.422,
+      -4.83
+     ],
+     [
+      1.467,
+      -4.43
+     ],
+     [
+      1.512,
+      -4.03
+     ],
+     [
+      1.556,
+      -3.63
+     ],
+     [
+      1.576,
+      -3.23
+     ],
+     [
+      1.596,
+      -2.83
+     ],
+     [
+      1.616,
+      -2.43
+     ],
+     [
+      1.62,
+      -2.338
+     ],
+     [
+      1.097,
+      -2.336
+     ],
+     [
+      1.097,
+      -2.03
+     ],
+     [
+      1.097,
+      -1.63
+     ],
+     [
+      1.097,
+      -1.23
+     ],
+     [
+      1.097,
+      -0.83
+     ],
+     [
+      1.097,
+      -0.572
+     ],
+     [
+      1.646,
+      -0.57
+     ],
+     [
+      1.646,
+      -0.43
+     ],
+     [
+      1.646,
+      -0.03
+     ],
+     [
+      1.618,
+      0.37
+     ],
+     [
+      1.588,
+      0.77
+     ],
+     [
+      1.558,
+      1.17
+     ],
+     [
+      1.528,
+      1.57
+     ],
+     [
+      1.521,
+      1.668
+     ],
+     [
+      -1.521,
+      1.668
+     ],
+     [
+      -1.528,
+      1.57
+     ],
+     [
+      -1.558,
+      1.17
+     ],
+     [
+      -1.588,
+      0.77
+     ],
+     [
+      -1.618,
+      0.37
+     ],
+     [
+      -1.646,
+      -0.03
+     ],
+     [
+      -1.646,
+      -0.43
+     ],
+     [
+      -1.646,
+      -0.57
+     ],
+     [
+      -1.646,
+      -0.572
+     ],
+     [
+      -1.646,
+      -0.83
+     ],
+     [
+      -1.646,
+      -1.23
+     ],
+     [
+      -1.646,
+      -1.63
+     ],
+     [
+      -1.636,
+      -2.03
+     ],
+     [
+      -1.621,
+      -2.336
+     ],
+     [
+      -1.62,
+      -2.338
+     ],
+     [
+      -1.616,
+      -2.43
+     ],
+     [
+      -1.596,
+      -2.83
+     ],
+     [
+      -1.576,
+      -3.23
+     ],
+     [
+      -1.556,
+      -3.63
+     ],
+     [
+      -1.512,
+      -4.03
+     ],
+     [
+      -1.467,
+      -4.43
+     ],
+     [
+      -1.422,
+      -4.83
+     ],
+     [
+      -1.377,
+      -5.23
+     ],
+     [
+      -1.319,
+      -5.63
+     ],
+     [
+      -1.239,
+      -6.03
+     ],
+     [
+      -1.159,
+      -6.43
+     ],
+     [
+      -1.079,
+      -6.83
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -1.838,
+       1.058
+      ],
+      [
+       -0.988,
+       1.058
+      ],
+      [
+       -0.988,
+       1.898
+      ],
+      [
+       -1.838,
+       1.898
+      ]
+     ]
+    ],
+    "note": "the working deck from the taffrail to the house, one floor. Its edge is the washboards’ coaming; to starboard the hauler’s table stands in over it."
+   },
+   {
+    "id": "washboard_steps",
+    "kind": "stair",
+    "cut": "deck",
+    "cutHi": "deck",
+    "cutLo": "deck",
+    "zMid": 1.27,
+    "ramp": {
+     "axis": "x",
+     "a0": -0.988,
+     "a1": -1.788,
+     "z0": 0.55,
+     "z1": 1.99
+    },
+    "poly": [
+     [
+      -1.868,
+      1.388
+     ],
+     [
+      -0.968,
+      1.388
+     ],
+     [
+      -0.968,
+      1.668
+     ],
+     [
+      -1.868,
+      1.668
+     ]
+    ],
+    "holes": [],
+    "treads": 2,
+    "rise_m": 0.48,
+    "going_m": 0.26,
+    "note": "two wooden treads against the bulwark: 0.48 m a rise, deck to washboard"
+   },
+   {
+    "id": "washboard_starboard_1",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -7.15,
+     "a1": -5.658,
+     "z0": 1.537,
+     "z1": 1.459
+    },
+    "poly": [
+     [
+      1.295,
+      -7.15
+     ],
+     [
+      1.649,
+      -7.15
+     ],
+     [
+      1.964,
+      -5.658
+     ],
+     [
+      1.594,
+      -5.658
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_2",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -5.658,
+     "a1": -4.167,
+     "z0": 1.459,
+     "z1": 1.46
+    },
+    "poly": [
+     [
+      1.594,
+      -5.658
+     ],
+     [
+      1.964,
+      -5.658
+     ],
+     [
+      2.156,
+      -4.167
+     ],
+     [
+      1.777,
+      -4.167
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_3",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -4.167,
+     "a1": -2.675,
+     "z0": 1.46,
+     "z1": 1.527
+    },
+    "poly": [
+     [
+      1.777,
+      -4.167
+     ],
+     [
+      2.156,
+      -4.167
+     ],
+     [
+      2.263,
+      -2.675
+     ],
+     [
+      1.884,
+      -2.675
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_4",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -2.675,
+     "a1": -1.183,
+     "z0": 1.527,
+     "z1": 1.64
+    },
+    "poly": [
+     [
+      1.884,
+      -2.675
+     ],
+     [
+      2.263,
+      -2.675
+     ],
+     [
+      2.292,
+      -1.183
+     ],
+     [
+      1.927,
+      -1.183
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_5",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -1.183,
+     "a1": 0.308,
+     "z0": 1.64,
+     "z1": 1.801
+    },
+    "poly": [
+     [
+      1.927,
+      -1.183
+     ],
+     [
+      2.292,
+      -1.183
+     ],
+     [
+      2.279,
+      0.308
+     ],
+     [
+      1.904,
+      0.308
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_6",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 0.308,
+     "a1": 1.8,
+     "z0": 1.801,
+     "z1": 2.032
+    },
+    "poly": [
+     [
+      1.904,
+      0.308
+     ],
+     [
+      2.279,
+      0.308
+     ],
+     [
+      2.158,
+      1.8
+     ],
+     [
+      1.792,
+      1.8
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_7",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 1.8,
+     "a1": 3.292,
+     "z0": 2.032,
+     "z1": 2.377
+    },
+    "poly": [
+     [
+      1.792,
+      1.8
+     ],
+     [
+      2.158,
+      1.8
+     ],
+     [
+      1.957,
+      3.292
+     ],
+     [
+      1.602,
+      3.292
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_8",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 3.292,
+     "a1": 4.784,
+     "z0": 2.377,
+     "z1": 2.594
+    },
+    "poly": [
+     [
+      1.602,
+      3.292
+     ],
+     [
+      1.957,
+      3.292
+     ],
+     [
+      1.641,
+      4.784
+     ],
+     [
+      1.461,
+      4.784
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_starboard_9",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 4.784,
+     "a1": 5.014,
+     "z0": 2.594,
+     "z1": 2.587
+    },
+    "poly": [
+     [
+      1.461,
+      4.784
+     ],
+     [
+      1.641,
+      4.784
+     ],
+     [
+      1.432,
+      5.014
+     ],
+     [
+      1.132,
+      5.014
+     ]
+    ],
+    "holes": [],
+    "note": "the starboard washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_1",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -7.15,
+     "a1": -5.658,
+     "z0": 1.537,
+     "z1": 1.459
+    },
+    "poly": [
+     [
+      -1.594,
+      -5.658
+     ],
+     [
+      -1.964,
+      -5.658
+     ],
+     [
+      -1.649,
+      -7.15
+     ],
+     [
+      -1.295,
+      -7.15
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_2",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -5.658,
+     "a1": -4.167,
+     "z0": 1.459,
+     "z1": 1.46
+    },
+    "poly": [
+     [
+      -1.777,
+      -4.167
+     ],
+     [
+      -2.156,
+      -4.167
+     ],
+     [
+      -1.964,
+      -5.658
+     ],
+     [
+      -1.594,
+      -5.658
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_3",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -4.167,
+     "a1": -2.675,
+     "z0": 1.46,
+     "z1": 1.527
+    },
+    "poly": [
+     [
+      -1.884,
+      -2.675
+     ],
+     [
+      -2.263,
+      -2.675
+     ],
+     [
+      -2.156,
+      -4.167
+     ],
+     [
+      -1.777,
+      -4.167
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_4",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -2.675,
+     "a1": -1.183,
+     "z0": 1.527,
+     "z1": 1.64
+    },
+    "poly": [
+     [
+      -1.927,
+      -1.183
+     ],
+     [
+      -2.292,
+      -1.183
+     ],
+     [
+      -2.263,
+      -2.675
+     ],
+     [
+      -1.884,
+      -2.675
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_5",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": -1.183,
+     "a1": 0.308,
+     "z0": 1.64,
+     "z1": 1.801
+    },
+    "poly": [
+     [
+      -1.904,
+      0.308
+     ],
+     [
+      -2.279,
+      0.308
+     ],
+     [
+      -2.292,
+      -1.183
+     ],
+     [
+      -1.927,
+      -1.183
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_6",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 0.308,
+     "a1": 1.8,
+     "z0": 1.801,
+     "z1": 2.032
+    },
+    "poly": [
+     [
+      -1.792,
+      1.8
+     ],
+     [
+      -2.158,
+      1.8
+     ],
+     [
+      -2.279,
+      0.308
+     ],
+     [
+      -1.904,
+      0.308
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_7",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 1.8,
+     "a1": 3.292,
+     "z0": 2.032,
+     "z1": 2.377
+    },
+    "poly": [
+     [
+      -1.602,
+      3.292
+     ],
+     [
+      -1.957,
+      3.292
+     ],
+     [
+      -2.158,
+      1.8
+     ],
+     [
+      -1.792,
+      1.8
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_8",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 3.292,
+     "a1": 4.784,
+     "z0": 2.377,
+     "z1": 2.594
+    },
+    "poly": [
+     [
+      -1.461,
+      4.784
+     ],
+     [
+      -1.641,
+      4.784
+     ],
+     [
+      -1.957,
+      3.292
+     ],
+     [
+      -1.602,
+      3.292
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "washboard_port_9",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 4.784,
+     "a1": 5.014,
+     "z0": 2.594,
+     "z1": 2.587
+    },
+    "poly": [
+     [
+      -1.132,
+      5.014
+     ],
+     [
+      -1.432,
+      5.014
+     ],
+     [
+      -1.641,
+      4.784
+     ],
+     [
+      -1.461,
+      4.784
+     ]
+    ],
+    "holes": [],
+    "note": "the port washboard, following the sheer: the way forward past the house"
+   },
+   {
+    "id": "foredeck",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 5.014,
+     "a1": 5.664,
+     "z0": 2.587,
+     "z1": 2.704
+    },
+    "poly": [
+     [
+      -1.431,
+      5.014
+     ],
+     [
+      1.431,
+      5.014
+     ],
+     [
+      1.142,
+      5.664
+     ],
+     [
+      -1.142,
+      5.664
+     ]
+    ],
+    "holes": [],
+    "note": "the foredeck, rising with the sheer; the hatch is walked over, the post is not"
+   },
+   {
+    "id": "foredeck_2",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 5.664,
+     "a1": 6.314,
+     "z0": 2.704,
+     "z1": 2.904
+    },
+    "poly": [
+     [
+      -1.142,
+      5.664
+     ],
+     [
+      1.142,
+      5.664
+     ],
+     [
+      0.627,
+      6.314
+     ],
+     [
+      -0.627,
+      6.314
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -0.4,
+       6.06
+      ],
+      [
+       0.4,
+       6.06
+      ],
+      [
+       0.4,
+       6.314
+      ],
+      [
+       -0.4,
+       6.314
+      ]
+     ]
+    ],
+    "note": "the foredeck, rising with the sheer; the hatch is walked over, the post is not"
+   },
+   {
+    "id": "foredeck_3",
+    "cut": "deck",
+    "ramp": {
+     "axis": "y",
+     "a0": 6.314,
+     "a1": 6.964,
+     "z0": 2.904,
+     "z1": 3.113
+    },
+    "poly": [
+     [
+      -0.627,
+      6.314
+     ],
+     [
+      0.627,
+      6.314
+     ],
+     [
+      0.079,
+      6.964
+     ],
+     [
+      -0.079,
+      6.964
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -0.4,
+       6.314
+      ],
+      [
+       0.4,
+       6.314
+      ],
+      [
+       0.4,
+       6.63
+      ],
+      [
+       -0.4,
+       6.63
+      ]
+     ]
+    ],
+    "note": "the foredeck, rising with the sheer; the hatch is walked over, the post is not"
+   },
+   {
+    "id": "doorway",
+    "cut": "deck",
+    "z": 0.55,
+    "door": "wheelhouse_door",
+    "poly": [
+     [
+      -0.144,
+      1.668
+     ],
+     [
+      0.088,
+      1.668
+     ],
+     [
+      0.088,
+      2.178
+     ],
+     [
+      -0.144,
+      2.178
+     ]
+    ],
+    "holes": [],
+    "note": "through the wheelhouse door, open only when the leaf is clear (house.door.clearAt)"
+   },
+   {
+    "id": "house",
+    "cut": "house",
+    "z": 0.55,
+    "headroom": 3.048,
+    "poly": [
+     [
+      1.121,
+      2.178
+     ],
+     [
+      1.121,
+      2.457
+     ],
+     [
+      1.121,
+      2.736
+     ],
+     [
+      1.121,
+      3.015
+     ],
+     [
+      1.121,
+      3.294
+     ],
+     [
+      1.1,
+      3.572
+     ],
+     [
+      1.008,
+      3.851
+     ],
+     [
+      0.915,
+      4.13
+     ],
+     [
+      0.82,
+      4.409
+     ],
+     [
+      -0.82,
+      4.409
+     ],
+     [
+      -0.915,
+      4.13
+     ],
+     [
+      -1.008,
+      3.851
+     ],
+     [
+      -1.1,
+      3.572
+     ],
+     [
+      -1.121,
+      3.294
+     ],
+     [
+      -1.121,
+      3.015
+     ],
+     [
+      -1.121,
+      2.736
+     ],
+     [
+      -1.121,
+      2.457
+     ],
+     [
+      -1.121,
+      2.178
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -0.75,
+       3.27
+      ],
+      [
+       0.75,
+       3.27
+      ],
+      [
+       0.75,
+       4.21
+      ],
+      [
+       -0.75,
+       4.21
+      ]
+     ],
+     [
+      [
+       -0.28,
+       2.68
+      ],
+      [
+       0.28,
+       2.68
+      ],
+      [
+       0.28,
+       3.24
+      ],
+      [
+       -0.28,
+       3.24
+      ]
+     ],
+     [
+      [
+       -1.513,
+       2.11
+      ],
+      [
+       -0.493,
+       2.11
+      ],
+      [
+       -0.493,
+       3.19
+      ],
+      [
+       -1.513,
+       3.19
+      ]
+     ],
+     [
+      [
+       0.69,
+       1.95
+      ],
+      [
+       1.57,
+       1.95
+      ],
+      [
+       1.57,
+       3.04
+      ],
+      [
+       0.69,
+       3.04
+      ]
+     ],
+     [
+      [
+       0.386,
+       2.95
+      ],
+      [
+       1.086,
+       2.95
+      ],
+      [
+       1.086,
+       3.81
+      ],
+      [
+       0.386,
+       3.81
+      ]
+     ],
+     [
+      [
+       0.406,
+       2.89
+      ],
+      [
+       1.226,
+       2.89
+      ],
+      [
+       1.226,
+       4.17
+      ],
+      [
+       0.406,
+       4.17
+      ]
+     ]
+    ],
+    "note": "the wheelhouse sole, 3.048 m under the roof. Holes: the console, the post of the chair (it swings aside as he squeezes past), the stove counter, the locker, the cooler, the bunk."
+   },
+   {
+    "id": "companionway",
+    "kind": "stair",
+    "cut": "house",
+    "cutHi": "house",
+    "cutLo": "below",
+    "zMid": 0.385,
+    "ramp": {
+     "axis": "y",
+     "a0": 4.389,
+     "a1": 5.032,
+     "z0": 0.55,
+     "z1": 0.22
+    },
+    "poly": [
+     [
+      -0.13,
+      4.389
+     ],
+     [
+      0.13,
+      4.389
+     ],
+     [
+      0.13,
+      5.032
+     ],
+     [
+      -0.13,
+      5.032
+     ]
+    ],
+    "holes": [],
+    "headroom": 1.892,
+    "treads": 1,
+    "note": "one step down through the bulkhead to the cuddy, 0.72 m wide: stoop"
+   },
+   {
+    "id": "cuddy",
+    "cut": "below",
+    "z": 0.22,
+    "headroom": 2.269,
+    "poly": [
+     [
+      -0.403,
+      5.032
+     ],
+     [
+      0.403,
+      5.032
+     ],
+     [
+      0.385,
+      5.082
+     ],
+     [
+      -0.385,
+      5.082
+     ]
+    ],
+    "holes": [],
+    "note": "the cuddy’s sole between the companionway and the berths"
+   }
+  ]
+ },
+ "house": {
+  "door": {
+   "id": "wheelhouse_door",
+   "kind": "hinge",
+   "face": "aft",
+   "y": 1.898,
+   "x0": -0.374,
+   "x1": 0.318,
+   "z0": 0.55,
+   "z1": 2.695,
+   "sillZ": 0.55,
+   "hinge": {
+    "x": -0.374,
+    "y": 1.898,
+    "z0": 0.55,
+    "z1": 2.695,
+    "side": "port"
+   },
+   "maxDeg": 96,
+   "swings": "aft",
+   "opensTo": "aft",
+   "clearAt": 0.733,
+   "keepClear": [
+    [
+     -0.374,
+     1.898
+    ],
+    [
+     0.318,
+     1.898
+    ],
+    [
+     0.303,
+     1.754
+    ],
+    [
+     0.258,
+     1.616
+    ],
+    [
+     0.186,
+     1.491
+    ],
+    [
+     0.089,
+     1.383
+    ],
+    [
+     -0.028,
+     1.298
+    ],
+    [
+     -0.16,
+     1.24
+    ],
+    [
+     -0.302,
+     1.209
+    ],
+    [
+     -0.447,
+     1.209
+    ]
+   ],
+   "leaf": "doorFaces(t)",
+   "lv": "house",
+   "ro": "wall",
+   "clear": {
+    "width": 0.692,
+    "height": 2.145
+   },
+   "note": "the wheelhouse door in its after wall: hinged on the port jamb, swinging aft over the deck to stand fore and aft. Shut until opened. keepClear is the swept arc, the leaf’s collider. Before this rig it slid."
+  },
+  "levels": [
+   "house",
+   "below"
+  ],
+  "decks": {
+   "main_deck": {
+    "deck": "cockpit",
+    "kind": "open",
+    "soleZ": 0.55,
+    "ceilZ": null,
+    "open": true
+   },
+   "house": {
+    "deck": "house_sole",
+    "kind": "hard",
+    "soleZ": 0.55,
+    "ceilZ": 3.598
+   },
+   "foredeck": {
+    "deck": "foredeck",
+    "kind": "open",
+    "soleZ": 2.559,
+    "ceilZ": null,
+    "open": true
+   },
+   "top": {
+    "deck": "wheelhouse_roof",
+    "kind": "open",
+    "soleZ": 3.773,
+    "ceilZ": null,
+    "open": true
+   },
+   "below": {
+    "deck": "cuddy_sole",
+    "kind": "hard",
+    "soleZ": 0.22,
+    "ceilZ": 2.489
+   }
+  }
+ },
+ "anchors": {
+  "helm": {
+   "x": 0,
+   "y": 2.3418,
+   "z": 0.57
+  },
+  "helmSeat": {
+   "x": 0,
+   "y": 2.96,
+   "z": 1.06
+  },
+  "helmStand": {
+   "x": 0,
+   "y": 2.3418,
+   "z": 0.55
+  },
+  "wheel": {
+   "x": 0,
+   "y": 3.38,
+   "z": 1.34
+  },
+  "pilot": {
+   "x": 0,
+   "y": 2.3418,
+   "z": 0.55
+  },
+  "hauler": {
+   "x": 1.4774,
+   "y": -0.981,
+   "z": 1.8274
+  },
+  "haulerStation": {
+   "x": 1.08,
+   "y": -0.98,
+   "z": 0.55
+  },
+  "potTable": {
+   "x": 1.652,
+   "y": -1.624,
+   "z": 1.7174
+  },
+  "bait": {
+   "x": 0.7565,
+   "y": -6.5457,
+   "z": 0.55
+  },
+  "stowedPots": {
+   "x": -0.9965,
+   "y": -3.6208,
+   "z": 0.55
+  },
+  "tubs": [
+   {
+    "x": -0.9278,
+    "y": -2.2411,
+    "z": 0.55
+   },
+   {
+    "x": 0.9278,
+    "y": -2.2411,
+    "z": 0.55
+   },
+   {
+    "x": -0.883,
+    "y": -4.0715,
+    "z": 0.55
+   },
+   {
+    "x": 0.883,
+    "y": -4.0715,
+    "z": 0.55
+   },
+   {
+    "x": 0,
+    "y": -5.8927,
+    "z": 0.55
+   }
+  ],
+  "nav": {
+   "port": {
+    "x": -0.6068,
+    "y": 6.3965,
+    "z": 3.1048
+   },
+   "star": {
+    "x": 0.6068,
+    "y": 6.3965,
+    "z": 3.1048
+   },
+   "stern": {
+    "x": 0,
+    "y": -7.25,
+    "z": 1.662
+   },
+   "mast": {
+    "x": 0,
+    "y": 1.825,
+    "z": 6.2577
+   }
+  },
+  "lamps": {
+   "port": {
+    "x": -0.6068,
+    "y": 6.3965,
+    "z": 3.1048
+   },
+   "star": {
+    "x": 0.6068,
+    "y": 6.3965,
+    "z": 3.1048
+   },
+   "stern": {
+    "x": 0,
+    "y": -7.25,
+    "z": 1.662
+   },
+   "mast": {
+    "x": 0,
+    "y": 1.825,
+    "z": 6.2577
+   },
+   "search": {
+    "x": 0,
+    "y": 4.532,
+    "z": 3.8527
+   },
+   "deck": {
+    "x": 0,
+    "y": 1.748,
+    "z": 3.5977
+   },
+   "cabin": {
+    "x": 0,
+    "y": 3.285,
+    "z": 3.3577
+   }
+  },
+  "cabinGlow": {
+   "x": 0,
+   "y": 3.285,
+   "z": 2.917
+  },
+  "painter": {
+   "x": 0,
+   "y": 6.3451,
+   "z": 2.9953
+  },
+  "sternEyes": [
+   {
+    "x": -1.5504,
+    "y": -6.9593,
+    "z": 1.592
+   },
+   {
+    "x": 1.5504,
+    "y": -6.9593,
+    "z": 1.592
+   }
+  ]
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Helm",
+   "prompt": "Take the wheel",
+   "at": {
+    "x": 0,
+    "y": 3.38,
+    "z": 1.34
+   },
+   "reach": {
+    "x": 0,
+    "y": 2.34,
+    "z": 0.55
+   },
+   "area": "house",
+   "seat": {
+    "x": 0,
+    "y": 2.96,
+    "z": 1.06
+   }
+  },
+  {
+   "id": "wheelhouse_door",
+   "action": "open_close",
+   "label": "Wheelhouse door",
+   "prompt": "Open · shut",
+   "state": "doorOpen",
+   "clearAt": 0.733,
+   "at": {
+    "x": -0.028,
+    "y": 1.898,
+    "z": 1.55
+   },
+   "reach": {
+    "x": 0.32,
+    "y": 1.3,
+    "z": 0.55
+   },
+   "area": "cockpit"
+  },
+  {
+   "id": "hauler",
+   "action": "haul",
+   "label": "Hauler",
+   "prompt": "Haul the pot",
+   "at": {
+    "x": 1.4774,
+    "y": -0.981,
+    "z": 1.8274
+   },
+   "reach": {
+    "x": 1.08,
+    "y": -0.98,
+    "z": 0.55
+   },
+   "area": "cockpit"
+  },
+  {
+   "id": "pot_table",
+   "action": "work_pot",
+   "label": "Pot table",
+   "prompt": "Empty · bait · band",
+   "at": {
+    "x": 1.652,
+    "y": -1.624,
+    "z": 1.7174
+   },
+   "reach": {
+    "x": 1.08,
+    "y": -1.62,
+    "z": 0.55
+   },
+   "area": "cockpit"
+  },
+  {
+   "id": "bait",
+   "action": "bait",
+   "label": "Bait",
+   "prompt": "Take bait",
+   "at": {
+    "x": 0.7565,
+    "y": -6.5457,
+    "z": 0.55
+   },
+   "reach": {
+    "x": 0.76,
+    "y": -5.84,
+    "z": 0.55
+   },
+   "area": "cockpit",
+   "note": "the bait bin and crates stand here when they are aboard; nothing of them is drawn into the hull"
+  },
+  {
+   "id": "stowed_pots",
+   "action": "stow",
+   "label": "Stowed pots",
+   "prompt": "Stow · take a pot",
+   "at": {
+    "x": -0.9965,
+    "y": -3.6208,
+    "z": 0.55
+   },
+   "reach": {
+    "x": -0.3,
+    "y": -3.62,
+    "z": 0.55
+   },
+   "area": "cockpit",
+   "note": "where the pot stack stands on the deck"
+  },
+  {
+   "id": "stove",
+   "action": "cook",
+   "label": "Stove",
+   "prompt": "Cook",
+   "at": {
+    "x": -1.0033,
+    "y": 2.5508,
+    "z": 1.48
+   },
+   "reach": {
+    "x": -0.48,
+    "y": 2.56,
+    "z": 0.55
+   },
+   "area": "house"
+  },
+  {
+   "id": "prep",
+   "action": "prep",
+   "label": "Prep board",
+   "prompt": "Prepare food",
+   "at": {
+    "x": -1.0033,
+    "y": 2.836,
+    "z": 1.47
+   },
+   "reach": {
+    "x": -0.48,
+    "y": 2.84,
+    "z": 0.55
+   },
+   "area": "house"
+  },
+  {
+   "id": "pantry_locker",
+   "action": "food_storage",
+   "label": "Cupboard",
+   "prompt": "Open",
+   "at": {
+    "x": -0.7233,
+    "y": 2.5074,
+    "z": 1
+   },
+   "reach": {
+    "x": -0.48,
+    "y": 2.46,
+    "z": 0.55
+   },
+   "area": "house"
+  },
+  {
+   "id": "locker",
+   "action": "storage",
+   "label": "Locker",
+   "prompt": "Open the locker",
+   "at": {
+    "x": 1.1295,
+    "y": 2.495,
+    "z": 1.55
+   },
+   "reach": {
+    "x": 0.68,
+    "y": 2.5,
+    "z": 0.55
+   },
+   "area": "house"
+  },
+  {
+   "id": "cooler",
+   "action": "food_storage",
+   "label": "Cooler",
+   "prompt": "Open",
+   "at": {
+    "x": 0.7364,
+    "y": 3.38,
+    "z": 0.98
+   },
+   "reach": {
+    "x": 0.38,
+    "y": 3.26,
+    "z": 0.55
+   },
+   "area": "house"
+  },
+  {
+   "id": "chair",
+   "action": "sit",
+   "label": "Chair",
+   "prompt": "Sit",
+   "at": {
+    "x": 0,
+    "y": 2.96,
+    "z": 1.06
+   },
+   "reach": {
+    "x": -0.48,
+    "y": 2.96,
+    "z": 0.55
+   },
+   "area": "house",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "anchor",
+   "action": "anchor",
+   "label": "Anchor",
+   "prompt": "Let go · weigh",
+   "at": {
+    "x": 0,
+    "y": 6.3451,
+    "z": 2.9953
+   },
+   "reach": {
+    "x": 0,
+    "y": 5.66,
+    "z": 2.703
+   },
+   "area": "foredeck"
+  },
+  {
+   "id": "bunk_bench",
+   "action": "sleep",
+   "label": "Bench berth",
+   "prompt": "Sleep",
+   "at": {
+    "x": 0.8164,
+    "y": 3.53,
+    "z": 1.01
+   },
+   "reach": {
+    "x": 0.38,
+    "y": 3.26,
+    "z": 0.55
+   },
+   "area": "house",
+   "length_m": 0.82
+  },
+  {
+   "id": "bunk",
+   "action": "sleep",
+   "label": "Berth",
+   "prompt": "Sleep",
+   "at": {
+    "x": 0,
+    "y": 6.0255,
+    "z": 1.28
+   },
+   "reach": {
+    "x": 0,
+    "y": 5.08,
+    "z": 0.22
+   },
+   "area": "cuddy"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "samson_post",
+   "pos": [
+    0,
+    6.345,
+    2.995
+   ],
+   "note": "the post on the foredeck: the bow line and the anchor rode"
+  },
+  {
+   "id": "stern_port",
+   "type": "cleat",
+   "pos": [
+    -1.55,
+    -6.959,
+    1.592
+   ],
+   "note": "on the covering board"
+  },
+  {
+   "id": "stern_star",
+   "type": "cleat",
+   "pos": [
+    1.55,
+    -6.959,
+    1.592
+   ],
+   "note": "on the covering board"
+  }
+ ],
+ "washboards": [
+  {
+   "side": "port",
+   "width_m": 0.536,
+   "pinch_m": 0.49,
+   "outer_edge": [
+    [
+     -1.801,
+     -7.3,
+     1.562
+    ],
+    [
+     -2.041,
+     -6.092,
+     1.499
+    ],
+    [
+     -2.248,
+     -4.883,
+     1.47
+    ],
+    [
+     -2.369,
+     -3.675,
+     1.495
+    ],
+    [
+     -2.442,
+     -2.467,
+     1.56
+    ],
+    [
+     -2.462,
+     -1.258,
+     1.653
+    ],
+    [
+     -2.462,
+     -0.05,
+     1.776
+    ],
+    [
+     -2.391,
+     1.158,
+     1.942
+    ],
+    [
+     -2.263,
+     2.367,
+     2.175
+    ],
+    [
+     -2.073,
+     3.575,
+     2.457
+    ],
+    [
+     -1.811,
+     4.784,
+     2.614
+    ]
+   ],
+   "note": "transom quarter to foredeck, 0.49 to 0.801 m clear: the way forward, inside the toe rail"
+  },
+  {
+   "side": "starboard",
+   "width_m": 0.536,
+   "pinch_m": 0.49,
+   "outer_edge": [
+    [
+     1.801,
+     -7.3,
+     1.562
+    ],
+    [
+     2.041,
+     -6.092,
+     1.499
+    ],
+    [
+     2.248,
+     -4.883,
+     1.47
+    ],
+    [
+     2.369,
+     -3.675,
+     1.495
+    ],
+    [
+     2.442,
+     -2.467,
+     1.56
+    ],
+    [
+     2.462,
+     -1.258,
+     1.653
+    ],
+    [
+     2.462,
+     -0.05,
+     1.776
+    ],
+    [
+     2.391,
+     1.158,
+     1.942
+    ],
+    [
+     2.263,
+     2.367,
+     2.175
+    ],
+    [
+     2.073,
+     3.575,
+     2.457
+    ],
+    [
+     1.811,
+     4.784,
+     2.614
+    ]
+   ],
+   "note": "transom quarter to foredeck, 0.49 to 0.801 m clear: the way forward, inside the toe rail"
+  }
+ ],
+ "_excluded": [
+  {
+   "id": "wheelhouse_roof",
+   "of": "area",
+   "z": 3.773,
+   "reason": "the wheelhouse roof: the mast, the lamps and the gear stand on it; no way up, not a standing surface."
+  },
+  {
+   "id": "toe_rail",
+   "of": "area",
+   "z": 1.782,
+   "reason": "the toe rail about her: stepped over to board, 1.232 m over the water amidships. She has no ladder: a swimmer comes aboard over it (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "helm_chair",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": 2.96,
+    "z": 1.06
+   },
+   "reason": "the helm chair (interact.helm.seat): the helmsman’s place, sitting."
+  },
+  {
+   "id": "fore_store",
+   "of": "room",
+   "reason": "forward of the berths the bow closes in: rope and spare warp."
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 2.8,
+  "pitchA": 1.6,
+  "heaveA": 1.2,
+  "period": 3.2
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 490,
+   "vertices": 1952,
+   "outside": 0,
+   "worst": 0,
+   "worstAt": null
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "helm_seated",
+     "what": "seated at the wheel",
+     "clip": "drive",
+     "world_opts": {
+      "seatZ": 0.51,
+      "wheelZ": 0.79,
+      "wheelY": 0.4
+     },
+     "range": {
+      "seatZ": [
+       0.25,
+       0.7
+      ],
+      "wheelZ": [
+       0.45,
+       0.95
+      ],
+      "wheelY": [
+       0.2,
+       0.45
+      ]
+     },
+     "clamped": false,
+     "wheel": {
+      "hub": [
+       0,
+       3.38,
+       1.34
+      ],
+      "rim_m": 0.19,
+      "rake_deg": -20,
+      "clip_tilt_deg": 28
+     },
+     "worst_grip_miss_m": 0.026,
+     "worst_hub_offset_m": 0,
+     "worst_ikShort_m": 0.047,
+     "note": "every build’s hands land on the rim (within 0.04 m) on every frame, the clip’s wheel on the hub",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "helm_standing",
+     "what": "standing at the wheel",
+     "clip": "helm_idle",
+     "pivot": [
+      0,
+      2.342,
+      0.55
+     ],
+     "worst_grip_miss_m": 0.691,
+     "worst_hands_to_hub_m": 0.726,
+     "hub_over_floor_m": 0.79,
+     "hub_ahead_of_pilot_m": 1.038,
+     "grip_by_build": {
+      "over_floor_m": [
+       0.784,
+       1.231
+      ],
+      "ahead_m": [
+       0.312,
+       0.482
+      ]
+     },
+     "waitsOn": [
+      "helm_idle.wheelOpts"
+     ],
+     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.79 m), and its seat is 0.42 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (1.038 m behind the hub) the hands’ midpoint misses the hub by up to 0.726 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "walk_areas",
+     "what": "walk every area (27 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "stand_house",
+     "what": "stand up on house",
+     "clip": "idle",
+     "headroom_m": 3.048,
+     "headroomMax_m": 3.048,
+     "stands_somewhere": 30,
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "stand_cuddy",
+     "what": "stand up on cuddy",
+     "clip": "idle",
+     "headroom_m": 2.269,
+     "headroomMax_m": 2.269,
+     "stands_somewhere": 30,
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "through_wheelhouse_door",
+     "what": "through the wheelhouse_door doorway upright (hinge door, 0.692 x 2.145 m)",
+     "clip": "walk",
+     "clear_width_m": 0.692,
+     "clear_height_m": 2.145,
+     "too_wide": 0,
+     "must_duck": 0,
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "washboard_port",
+     "what": "along the port washboard, at its pinch",
+     "clip": "walk",
+     "clear_width_m": 0.49,
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "washboard_starboard",
+     "what": "along the starboard washboard, at its pinch",
+     "clip": "walk",
+     "clear_width_m": 0.49,
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "climb_washboard_steps",
+     "what": "washboard_steps (a stair), walked as its ramp 0.55 → 1.99 m, upright",
+     "clip": "walk",
+     "clear_width_m": 0.74,
+     "headroom_m": null,
+     "ramp": {
+      "axis": "x",
+      "a0": -0.988,
+      "a1": -1.788,
+      "z0": 0.55,
+      "z1": 1.99
+     },
+     "waitsOn": [
+      "stairDown",
+      "stairUp"
+     ],
+     "note": "the ramp carries the root; the feet on the treads wait on stairDown / stairUp",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "climb_companionway",
+     "what": "companionway (a stair), walked as its ramp 0.55 → 0.22 m, upright",
+     "clip": "walk",
+     "clear_width_m": 0.72,
+     "headroom_m": 1.892,
+     "ramp": {
+      "axis": "y",
+      "a0": 4.389,
+      "a1": 5.032,
+      "z0": 0.55,
+      "z1": 0.22
+     },
+     "waitsOn": [
+      "stairDown",
+      "stairUp"
+     ],
+     "note": "the ramp carries the root; the feet on the treads wait on stairDown / stairUp; under the soffit (1.892 m over the top tread) every build taller than 1.872 m waits on duck",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto toe_rail, 1.232 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded toe_rail)",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "helm_idle.wheelOpts",
+    "ladderOn",
+    "sit",
+    "stairDown",
+    "stairUp"
+   ]
+  }
+ }
+}
