@@ -82,7 +82,7 @@ namespace HiddenHarbours.Art
             var env = GameServices.Environment;
             if (env == null) return;   // no sim (EditMode / pre-boot / bare demo) — leave the idle baseline alone
 
-            Vector2 wind = env.Sample().WindVector;
+            Vector2 wind = LocalWeather.Shade(env.Sample()).WindVector;   // an authored local storm bends them too
             Vector2 v = WindToShaderVector(wind, _windForFullSway);
             // z: how much of a gale it is (0 under a fresh breeze). xy stops growing at a stiff breeze, so without
             // it a gale and a breeze bend a plant the same.
