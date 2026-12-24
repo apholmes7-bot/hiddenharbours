@@ -17,5 +17,5 @@ MonoBehaviour:
   WidthMetres: 1.5
   Points:
   - {x: -17.5, y: 29.585}
-  - {x: -17.5, y: 34.98}
+  - {x: -17.5, y: 34.5}
   LotId: ""

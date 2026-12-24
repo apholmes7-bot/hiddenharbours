@@ -8,8 +8,8 @@ using NUnit.Framework;
 
 namespace HiddenHarbours.Tests.RigBaking
 {
-    [TestFixture("350", 2651, 14)]
-    [TestFixture("2500", 2757, 15)]
+    [TestFixture("350", 2631, 14)]
+    [TestFixture("2500", 2749, 15)]
     public class ModernTruckKitProbeTests
     {
         readonly string number;

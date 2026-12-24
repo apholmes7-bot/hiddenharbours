@@ -8,7 +8,7 @@
   "variant": "bolsters",
   "kind": "road_vehicle",
   "label": "Island crane truck",
-  "derivedFromRigSha256": "c590aeda78a0b43d4b04402a147aee0a37b124b1e227f7e9a392d311566e919d",
+  "derivedFromRigSha256": "502a686b2d06cbb165861a6af0643d5c11e2cdbd54d1fdf4d9d5a574662ab347",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -175,7 +175,7 @@
       "parent": "body",
       "faces": [
         1498,
-        1631
+        1607
       ],
       "axis": "x",
       "pivot": [
@@ -195,8 +195,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1632,
-        1787
+        1608,
+        1739
       ],
       "axis": "x",
       "pivot": [
@@ -216,8 +216,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1788,
-        1921
+        1740,
+        1849
       ],
       "axis": "x",
       "pivot": [
@@ -237,8 +237,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1922,
-        2077
+        1850,
+        1981
       ],
       "axis": "x",
       "pivot": [
