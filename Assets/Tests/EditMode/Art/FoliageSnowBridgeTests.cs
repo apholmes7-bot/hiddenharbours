@@ -80,7 +80,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void BakedMasksMatchTheSpriteGridAndImportAsLinearBytes()
         {
             var masks = Resources.LoadAll<Texture2D>("HouseSnow");
-            int cumberland = 0, original = 0, town = 0, townBytes = 0, ricePoint = 0;
+            int cumberland = 0, original = 0, hallSquare = 0, town = 0, townBytes = 0, ricePoint = 0;
             foreach (string name in new[] { "Village_stPetersTavern", "Village_ginnyWoodshed",
                          "Yard_barrelPlanter", "TavernStreet_flowerBedWall", "TavernStreet_hedge100RunEwA" })
                 Assert.IsTrue(System.Array.Exists(masks, m => m.name == name), name);
@@ -107,6 +107,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                         Assert.That(path, Does.Contain("/Cumberland/"));
                         cumberland++;
                     }
+                    else if (path.Contains("/StPeters/HallSquare/")) hallSquare++;
                     else original++;
                     var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
                     Assert.AreEqual(sprite.width, mask.width, mask.name);
@@ -131,6 +132,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(34, cumberland);
             Assert.AreEqual(15, ricePoint, "Fourteen building masks and the sand bank");
             Assert.AreEqual(58, original);
+            Assert.AreEqual(82, hallSquare, "22 village sheets and 60 yard sheets in the Hall Square catalog");
             Assert.AreEqual(279, town);
             Assert.Less(townBytes + 1024 * 1024 * 2, 12000000, "R8 masks plus the RG16 bank map");
         }

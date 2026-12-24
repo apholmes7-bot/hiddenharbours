@@ -696,6 +696,11 @@ Shader "HiddenHarbours/TerrainSplat"
                     // bank favours lee sides, hedges and local depressions.
                     float value = dot(col,float3(.26,.62,.12));
                     col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(w[1] + w[9] + w[12]));
+                    // Only soften the three-pixel gaps in settled, open snow.
+                    // Keep the original crumble for coasts, tracks and drift texture.
+                    if (!RF4Covered && field >= .999 && track <= 0 && !any(coverBank)
+                        && e > _SnowCoast.x + _SnowCoast.y)
+                        chip = lerp(chip, .5, smoothstep(.58, .8, _FoliageSnow));
                     float threshold = .65 * bank + .35 * chip + crumble * .25;
                     [branch] if (melt > 0)
                     {

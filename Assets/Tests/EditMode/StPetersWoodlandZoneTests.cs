@@ -232,13 +232,14 @@ namespace HiddenHarbours.Tests.EditMode
             var lane = WoodlandZones.Require(StPetersWoodlandZones.Zones,
                                              StPetersWoodlandZones.GinnyLaneZone);
 
-            // The stretch of her walk that belongs to NEITHER clearing: past the village's 44 m and short
-            // of her own 18 m. Sampling only here is what keeps this test about the LANE rather than about
-            // two clearings that were already holding the ends open.
+            // Sample by distance so moving either endpoint does not change the resolution
+            // of the unprotected stretch. Both clearings and the lane radius still stay out.
             var open = new List<Vector2>();
-            for (float t = 0f; t <= 1f; t += 0.005f)
+            const float sampleMetres = 0.25f;
+            int steps = Mathf.CeilToInt(Vector2.Distance(lane.From, lane.To) / sampleMetres);
+            for (int i = 0; i <= steps; i++)
             {
-                Vector2 p = Vector2.Lerp(lane.From, lane.To, t);
+                Vector2 p = Vector2.Lerp(lane.From, lane.To, i / (float)steps);
                 if (Vector2.Distance(p, StPetersBuilder.VillageHearthPos)
                         < StPetersWoods.VillageClearingRadius + lane.Radius) continue;
                 if (Vector2.Distance(p, StPetersGinnyPlot.CottagePos)
