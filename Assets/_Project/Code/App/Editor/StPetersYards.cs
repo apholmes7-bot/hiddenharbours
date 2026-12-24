@@ -150,56 +150,18 @@ namespace HiddenHarbours.App.Editor
         /// world metres). The north and south runs are six post-and-rail panels each.</summary>
         public const float SaltboxWest = 16.1f, SaltboxEast = 32.42f, SaltboxSouth = -1.62f, SaltboxNorth = 14.7f;
 
-        /// <summary>
-        /// <b>The farmhouse stands on the diagonal, so its yard does too — on the ART's diagonal.</b> The
-        /// house art is drawn on the ¾ camera, where a ground diagonal slopes at the depth scale (about
-        /// 33°), not 45°. A rectangle turned 45° in world space put every picket panel a step off the one
-        /// before it. This one is a rectangle on the GROUND, along the house's NE and NW axes, squashed by
-        /// <see cref="IsoGround.GroundDepthScale"/> like everything else drawn on that camera.
-        /// </summary>
-        static Yard WhiteFarmhouse(float radius)
-        {
-            Vector2 c = V2(StPetersBuilder.WhiteFarmhousePos);
-            Vector2 At(float s, float t) => c + IsoGroundDiagonal(s, t);
-            var corners = new[]
-            {
-                At(-FarmhouseFrontMetres, -FarmhouseSouthEastMetres), At(FarmhouseBackMetres, -FarmhouseSouthEastMetres),
-                At(FarmhouseBackMetres, FarmhouseNorthWestMetres), At(-FarmhouseFrontMetres, FarmhouseNorthWestMetres),
-            };
-            // The front gate stands where the east walk comes up to the porch side of the yard.
-            Vector2 gate = CrossingOnEdge(corners[3], corners[0], EastWalkX, out float y)
-                ? new Vector2(EastWalkX, y) : At(-FarmhouseFrontMetres, 0f);
-            return new Yard(WhiteFarmhouseYard, c, radius, new GroundPolygon(corners), YardFence.Picket,
-                new[] { gate },
-                "the white farmhouse keeps its paint and its pickets — the kept end of the green, and the " +
-                "yard the others are read against", MownStyle.Kept);
-        }
+        // The two Rose’s Lane gates are centred on the south-facing doors.
+        static Yard WhiteFarmhouse(float radius) => Homestead(WhiteFarmhouseYard, "white_farmhouse");
+        static Yard RedSaltbox(float radius) => Homestead(RedSaltboxYard, "red_saltbox");
 
-        /// <summary>
-        /// <b>Square to the house, open where the slip path runs through.</b> The walked line from the green
-        /// to the slip crosses this lot; the fence takes a gate on each side where it does, rather than a
-        /// rail across the path.
-        /// </summary>
-        static Yard RedSaltbox(float radius)
+        static Yard Homestead(string name, string key)
         {
-            Vector2 owner = V2(StPetersBuilder.RedSaltboxPos);
-            var corners = new[]
-            {
-                new Vector2(SaltboxWest, SaltboxSouth), new Vector2(SaltboxEast, SaltboxSouth),
-                new Vector2(SaltboxEast, SaltboxNorth), new Vector2(SaltboxWest, SaltboxNorth),
-            };
-            var path = StPetersStarterSplat.VillageToSlipPath();
-            var gates = new[]
-            {
-                new Vector2(SaltboxWest, PathYAt(path, SaltboxWest)),
-                new Vector2(SaltboxEast, PathYAt(path, SaltboxEast)),
-            };
-            return new Yard(RedSaltboxYard, owner, radius, new GroundPolygon(corners), YardFence.PostRail, gates,
-                "post and rail: a working household with no time for painting pickets", MownStyle.Kept);
+            var lot = StPetersVillageYards.Read<LotDef>("lot.st_peters." + key);
+            var yard = StPetersVillageYards.Read<YardDef>("yard.st_peters." + key);
+            var plan = StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters");
+            var hull = System.Array.Find(plan.Footprints, f => f.Id == lot.FootprintId).LocalBounds;
+            return StPetersVillageYards.FromData(name, lot.Position, hull, yard.Outline, yard.Gate, yard.Fence, yard.Mown);
         }
-
-        /// <summary>The east walk's centreline x (route.stpeters.east_walk).</summary>
-        const float EastWalkX = 13.25f;
 
         /// <summary>World offset of a point <paramref name="s"/> ground metres along bearing 45° and
         /// <paramref name="t"/> along bearing 315°, drawn on the ¾ camera.</summary>

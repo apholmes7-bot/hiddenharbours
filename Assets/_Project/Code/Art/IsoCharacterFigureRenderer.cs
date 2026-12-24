@@ -1402,6 +1402,7 @@ namespace HiddenHarbours.Art
         /// <summary>The step this figure is drawn ahead by (<see cref="SetAshoreStepMetres"/>), ground metres.</summary>
         public float AshoreStepMetres => _ashoreStepMetres;
 
+        internal bool RaisedAshore => IsAshore && _ashoreLiftMetres > 0f;
         private float _ashoreLiftMetres, _ashoreStepMetres;
 
         private void ApplyAshoreGroundOffset()

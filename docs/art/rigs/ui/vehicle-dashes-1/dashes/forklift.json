@@ -1,0 +1,173 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.forklift",
+ "title": "Forklift",
+ "shape": "pod",
+ "size": [600, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.forklift",
+   "top_speed": 4.5,
+   "reverse": 4.25
+  }
+ ],
+ "speed_full_scale": 5,
+ "stack": [
+  {
+   "piece": "dash_piece.forklift_frame",
+   "at": [60, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.forklift_paint",
+   "at": [80, 30],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.forklift_speed",
+   "at": [276, 14],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.forklift_fork_height",
+   "at": [128, 4],
+   "layer": "instrument",
+   "slot": "fork_height"
+  },
+  {
+   "piece": "dash_piece.forklift_fork_load",
+   "at": [338, 18],
+   "layer": "instrument",
+   "slot": "fork_load"
+  },
+  {
+   "piece": "dash_piece.forklift_lamps",
+   "at": [215, 14],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.forklift_lift_lever",
+   "at": [428, 8],
+   "layer": "part",
+   "rest": 1
+  },
+  {
+   "piece": "dash_piece.forklift_tilt_lever",
+   "at": [478, 8],
+   "layer": "part",
+   "rest": 1
+  },
+  {
+   "piece": "dash_piece.forklift_wheel",
+   "at": [213, 70],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.forklift_wet",
+   "at": [60, 0],
+   "layer": "wet"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [276, 14, 54, 52],
+   "holds": "dash_piece.forklift_speed",
+   "blank": "dash_piece.forklift_blank"
+  },
+  {
+   "name": "fork_height",
+   "rect": [128, 4, 52, 94],
+   "holds": "dash_piece.forklift_fork_height",
+   "blank": "dash_piece.forklift_fork_height_blank"
+  },
+  {
+   "name": "fork_load",
+   "rect": [338, 18, 48, 48],
+   "holds": "dash_piece.forklift_fork_load",
+   "blank": "dash_piece.forklift_fork_load_blank"
+  }
+ ],
+ "tile": null,
+ "phone": {
+  "rows": 104,
+  "x": null,
+  "width": 600,
+  "pedals_from": null,
+  "note": "centred"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [212, 60, 66, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [330, 60, 66, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "lamps",
+   "rect": [282, 60, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "forks up",
+   "rect": [428, 6, 48, 48],
+   "control": "fork_up",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "forks down",
+   "rect": [428, 55, 48, 48],
+   "control": "fork_down",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "mast forward",
+   "rect": [480, 6, 48, 48],
+   "control": "fork_tilt",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "mast back",
+   "rect": [480, 55, 48, 48],
+   "control": "fork_tilt",
+   "status": "proposal",
+   "how": "hold"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [24, 6],
+  "rows": [
+   ".....ll..lllllll........",
+   ".....dd.ldddfdfd........",
+   ".....df.ddddddddl.......",
+   ".....dd.dwwwwwwddllll...",
+   "...llddlwddddddwddddd...",
+   "...dddddddddddddddddd..."
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 7746016
+}

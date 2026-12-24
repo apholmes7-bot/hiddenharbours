@@ -1,0 +1,387 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.motor_yacht",
+ "no": 29,
+ "name": "Motor yacht",
+ "kind": "band",
+ "hulls": [
+  "boat.motor_yacht_84"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 2,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "near-black teak from wall to wall, two screens in a single bezel straight ahead, one stout post in the middle of the glass, bright leather cheeks",
+ "trim": {
+  "default": "white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "white": {
+    "day": [
+     "#0f131a",
+     "#161c25",
+     "#202734",
+     "#2b3341"
+    ],
+    "night": [
+     "#080b12",
+     "#0a0d16",
+     "#0d111c",
+     "#101420"
+    ],
+    "lamp1": [
+     "#22160c",
+     "#281b10",
+     "#302216",
+     "#382a1b"
+    ],
+    "lamp2": [
+     "#140f0e",
+     "#181312",
+     "#1e1818",
+     "#241e1d"
+    ]
+   },
+   "navy": {
+    "day": [
+     "#bab19d",
+     "#cec5b2",
+     "#e2d9c6",
+     "#f7eedb"
+    ],
+    "night": [
+     "#363a42",
+     "#3c4049",
+     "#414650",
+     "#474c58"
+    ],
+    "lamp1": [
+     "#ab783e",
+     "#bb8446",
+     "#cb914d",
+     "#dc9e55"
+    ],
+    "lamp2": [
+     "#725940",
+     "#7d6348",
+     "#886c4f",
+     "#947657"
+    ]
+   },
+   "champagne": {
+    "day": [
+     "#17457a",
+     "#245f9c",
+     "#3878ba",
+     "#5391cf"
+    ],
+    "night": [
+     "#0a1a35",
+     "#0e2241",
+     "#13294c",
+     "#1a3154"
+    ],
+    "lamp1": [
+     "#283530",
+     "#33453d",
+     "#435449",
+     "#586451"
+    ],
+    "lamp2": [
+     "#192632",
+     "#20333f",
+     "#2b3e4b",
+     "#3a4a53"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/29_motor_yacht_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/29_motor_yacht_trim.png",
+   "cell": [1164, 3],
+   "at": [58, 112],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/29_motor_yacht_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/29_motor_yacht_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/29_motor_yacht_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_yacht3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 124,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "new:Autopilot",
+     "piece": "autopilot_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 124,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "cabin",
+      "bilge"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "tach_twin_bare",
+  "tanks_bare",
+  "fuel_bare"
+ ],
+ "damage": "the bezel cracked across",
+ "memory_mb": 9.1
+}

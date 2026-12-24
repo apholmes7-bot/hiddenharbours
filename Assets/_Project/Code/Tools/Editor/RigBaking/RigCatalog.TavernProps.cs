@@ -16,6 +16,9 @@ namespace HiddenHarbours.Tools.RigBaking
         static IEnumerable<KeyValuePair<string, RigEntry>> TavernPropsRigs() =>
             new RigRegistration
             {
+                ["tavernStageProps"] = new RigEntry(
+                    $"{RigFolder}/character/rig12-tavern-stage-clips/Art/tavernStageProps.js", "TavernStageProps",
+                    AzimuthConvention.Clockwise, prerequisites: new[] { "characterRig13" }),
                 [HeldPropFleet.TavernPropsRigKey] = new RigEntry(
                     $"{RigFolder}/character/rig13/Art/tavernProps.js", "TavernProps",
                     AzimuthConvention.Clockwise, prerequisites: new[] { "characterRig13" }),

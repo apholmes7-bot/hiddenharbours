@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2730eaa576ed426a82de9bc8cd677da8, type: 3}
+  m_Name: vehicle_dash.trike_200
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.VehicleDashDef
+  Id: vehicle_dash.trike_200
+  Size: {x: 480, y: 144}
+  FullScaleMetersPerSecond: 8
+  Stack:
+  - Piece: {fileID: 11400000, guid: 037317c828d99ea40a8a62d36508b568, type: 2}
+    At: {x: 100, y: 0}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: a55232e3153648048b627dc1a3781858, type: 2}
+    At: {x: 182, y: 104}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: 0d9ff5a0f0fc10c4a9d196d4d34ac4b7, type: 2}
+    At: {x: 216, y: 16}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: 954355b1cc196984e8baea85530fefb7, type: 2}
+    At: {x: 205, y: 87}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: 7a62db08ab0e31b498f8a345f1b39271, type: 2}
+    At: {x: 8, y: 12}
+    AtSteer: []
+  - Piece: {fileID: 11400000, guid: 40a6d1ab189b57c4180533f6e7d031db, type: 2}
+    At: {x: 240, y: 12}
+    AtSteer: []

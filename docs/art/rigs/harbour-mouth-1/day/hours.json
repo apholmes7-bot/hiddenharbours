@@ -1,0 +1,16 @@
+{
+ "schema": "hidden-harbours/ferry-hours@1",
+ "status": "a proposal, worked out and never sailed; change a number here and the whole day follows",
+ "leaves_home": 7,
+ "leaves_far_shore": 7,
+ "speed_mps": 6,
+ "strait_m": 2458,
+ "far_leg_s": 92,
+ "notes": {
+  "leaves_home": "hour by the clock; the ship that slept at our berth",
+  "leaves_far_shore": "hour by the clock; her sister. 9.8 (09:48) brings her in at 20:02 in place of 17:14",
+  "speed_mps": "metres a real second under way",
+  "strait_m": "open water from this region's east edge to the far region's west edge",
+  "far_leg_s": "real seconds between the far berth and the strait"
+ }
+}

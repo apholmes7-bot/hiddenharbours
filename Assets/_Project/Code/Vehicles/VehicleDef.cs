@@ -27,6 +27,9 @@ namespace HiddenHarbours.Vehicles
         [Tooltip("Stable id, append-only (CLAUDE.md §5): vehicle.snake_case — 'vehicle.dually_3500'.")]
         public string Id = "vehicle.unnamed";
 
+        [Tooltip("Optional driver instruments. Empty keeps the driving view clear.")]
+        public VehicleDashDef Dash;
+
         public string DisplayName = "Unnamed Vehicle";
 
         [Tooltip("WHAT KIND of machine she is, as a token VehicleKinds translates: 'road_vehicle' " +

@@ -1,0 +1,86 @@
+{
+ "schema": "hh.helm-piece/1",
+ "id": "helm_piece.bow_ramp",
+ "name": "the bow ramp: up, hold and down",
+ "size": [88, 144],
+ "scale": "drawn at 1 art px; shown at the strip's whole-number scale on a desktop, three art px to two on a phone; never rotated",
+ "kind": "band piece, no plate of its own",
+ "proposal": true,
+ "class": "lever",
+ "stack": "body, then each part in the order listed, then overlay",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/pieces/bow_ramp_body.png",
+  "cell": [88, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "overlay": {
+  "sheet": "sheets/pieces/bow_ramp_overlay.png",
+  "cell": [88, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lever_a",
+   "at": [10, 8],
+   "cell": [36, 116],
+   "drive": "frame = round((order + 1) * 4)",
+   "value": "the bow ramp",
+   "sheet": "sheets/pieces/bow_ramp_lever_a.png",
+   "frames": 9,
+   "columns": 9,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ]
+  },
+  {
+   "name": "lamp",
+   "at": [53, 101],
+   "cell": [15, 15],
+   "drive": "lit while the pump runs",
+   "value": "the bow ramp",
+   "sheet": "sheets/pieces/bow_ramp_lamp.png",
+   "frames": 1,
+   "columns": 1,
+   "lines_per_state": 1,
+   "rows": [
+    "both"
+   ]
+  },
+  {
+   "name": "needle",
+   "at": [47, 21],
+   "cell": [27, 27],
+   "drive": "frame = round(pressure * 8)",
+   "value": "the bow ramp",
+   "sheet": "sheets/pieces/bow_ramp_needle.png",
+   "frames": 9,
+   "columns": 9,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ]
+  }
+ ],
+ "hits": {
+  "lever": {
+   "x": 6,
+   "y": 10,
+   "w": 76,
+   "h": 126
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.banks_pickup_lamps",
+ "dash": "vehicle_dash.banks_pickup",
+ "kind": "lamps",
+ "size": [110, 27],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/banks_pickup_lamps_body.png",
+  "cell": [110, 27],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day and night"
+   ],
+   "cell": [21, 17],
+   "drive": "draw frame i at lamps[i].at while its value is true; none in off or broken",
+   "lamps": [
+    {
+     "lamp": "brake",
+     "picture": "brake",
+     "colour": "red",
+     "frame": 0,
+     "at": [6, 5],
+     "value": {
+      "value": "brake",
+      "source": "VehicleController.Brake",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "headlamps",
+     "picture": "head",
+     "colour": "green",
+     "frame": 1,
+     "at": [32, 5],
+     "value": {
+      "value": "headlamps",
+      "source": "RoadLamps: someone at the wheel (VehicleDoor.RunningLights) and the dark",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "reverse",
+     "picture": "reverse",
+     "colour": "white",
+     "frame": 2,
+     "at": [58, 5],
+     "value": {
+      "value": "reverse",
+      "source": "VehicleController.SpeedMetersPerSecond below zero",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "load",
+     "picture": "load",
+     "colour": "amber",
+     "frame": 3,
+     "at": [84, 5],
+     "value": {
+      "value": "bed.loaded",
+      "source": "RoadBed.IsEmpty is false",
+      "status": "live"
+     }
+    }
+   ],
+   "sheet": "sheets/banks_pickup_lamps_lit.png"
+  }
+ ],
+ "bytes": 53232
+}

@@ -2,9 +2,9 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Eider.png",
   "rig": "docs/art/rigs/birds-2/eiderIsoRig.js",
   "global": "EiderIso",
-  "derivedFromRigSha256": "cf96e0fa0064a437f3349dc6203a4901afaba62200a76d4203a05cfd7c61fe4b",
+  "derivedFromRigSha256": "6f77fe86c0386b2053c20038a648137aaa722d241b2b2b82182132425cbaa93f",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
-  "sheetRgbaSha256": "289ae4adc74b87678da531612ce9fc5761c962602ea54fe71b71c1f09576bce3",
+  "sheetRgbaSha256": "371c1214da543ce7af29c3aea3cb377086fe19897f29e93825699e01f46e6144",
   "cell": {
     "w": 40,
     "h": 56

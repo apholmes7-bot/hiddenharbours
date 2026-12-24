@@ -1,0 +1,563 @@
+{
+ "rig": "docs/art/rigs/sea-mammals-1/rig/pilotWhaleRig.js",
+ "global": "PilotWhaleIso",
+ "id": "wildlife.long_finned_pilot_whale",
+ "derivedFromRigSha256": "86888f74903111f0a13c5625f1948b05bb52a85e6c6fdaf99743c6b4f16bfb11",
+ "derivedFromCoreSha256": "d0a6006eb96ec21cb7041cc723ec47d4630941cdf7c509bbd17523f98a5b02af",
+ "pixelsPerUnit": 32,
+ "rowOrder": [
+  "N",
+  "NE",
+  "E",
+  "SE",
+  "S",
+  "SW",
+  "W",
+  "NW"
+ ],
+ "rigConvention": "Clockwise",
+ "mirrored": false,
+ "spriteName": "<sheet>_<anim>_<frame>_d<row>",
+ "note": "The pivot is the ground under the belly on land and the still water line at sea. The water line is not painted: cut the above look with the height picture, draw the under look below it, and fade the under look as the game likes (the previews use 160 of 255).",
+ "sheets": [
+  {
+   "sheet": "PilotWhale_roll.png",
+   "look": "above",
+   "coat": "wet",
+   "cell": {
+    "w": 176,
+    "h": 129
+   },
+   "pivotTopLeft": {
+    "x": 88,
+    "y": 51
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.604651
+   },
+   "rows": 8,
+   "columns": 12,
+   "width": 2112,
+   "height": 1032,
+   "requiredMaxTextureSize": 4096,
+   "columnOrder": [
+    {
+     "anim": "roll",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 12,
+     "ms": 208,
+     "loop": false
+    }
+   ],
+   "dropsBelowMetres": -1,
+   "eyePixels": 46,
+   "rgbaSha256": "78f408021d551997f2f74bee6f9997f5eefcd6e3a041e44e66b42a81d9489b00"
+  },
+  {
+   "sheet": "PilotWhale_roll_height.png",
+   "look": "height",
+   "coat": "wet",
+   "cell": {
+    "w": 176,
+    "h": 129
+   },
+   "pivotTopLeft": {
+    "x": 88,
+    "y": 51
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.604651
+   },
+   "rows": 8,
+   "columns": 12,
+   "width": 2112,
+   "height": 1032,
+   "requiredMaxTextureSize": 4096,
+   "columnOrder": [
+    {
+     "anim": "roll",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 12,
+     "ms": 208,
+     "loop": false
+    }
+   ],
+   "heightScale": {
+    "channel": "red",
+    "zeroMetres": -1.2,
+    "rangeMetres": 3,
+    "reads": "metres above the pivot = zero + range x red / 255"
+   },
+   "dropsBelowMetres": -1,
+   "rgbaSha256": "d60e5c4b82e00c53de7bd18578fbba9f9f20283fe660d942132f3e286f1d9ec7"
+  },
+  {
+   "sheet": "PilotWhale_roll_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 180,
+    "h": 144
+   },
+   "pivotTopLeft": {
+    "x": 90,
+    "y": 51
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.645833
+   },
+   "rows": 8,
+   "columns": 12,
+   "width": 2160,
+   "height": 1152,
+   "requiredMaxTextureSize": 4096,
+   "columnOrder": [
+    {
+     "anim": "roll",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 12,
+     "ms": 208,
+     "loop": false
+    }
+   ],
+   "dropsBelowMetres": -3.4,
+   "eyePixels": 70,
+   "rgbaSha256": "5c798632138c2d718775465683ad00b1ac2d8646aaa941f33616628069d71325"
+  },
+  {
+   "sheet": "PilotWhale_dive.png",
+   "look": "above",
+   "coat": "wet",
+   "cell": {
+    "w": 178,
+    "h": 133
+   },
+   "pivotTopLeft": {
+    "x": 89,
+    "y": 54
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.593985
+   },
+   "rows": 8,
+   "columns": 10,
+   "width": 1780,
+   "height": 1064,
+   "requiredMaxTextureSize": 2048,
+   "columnOrder": [
+    {
+     "anim": "dive",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 10,
+     "ms": 208,
+     "loop": false
+    }
+   ],
+   "dropsBelowMetres": -1,
+   "eyePixels": 52,
+   "rgbaSha256": "a1020652bdd1ccf4563f6b7e2f0c8f36529a708b7f79d3f414d68b66b841e4e4"
+  },
+  {
+   "sheet": "PilotWhale_dive_height.png",
+   "look": "height",
+   "coat": "wet",
+   "cell": {
+    "w": 178,
+    "h": 133
+   },
+   "pivotTopLeft": {
+    "x": 89,
+    "y": 54
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.593985
+   },
+   "rows": 8,
+   "columns": 10,
+   "width": 1780,
+   "height": 1064,
+   "requiredMaxTextureSize": 2048,
+   "columnOrder": [
+    {
+     "anim": "dive",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 10,
+     "ms": 208,
+     "loop": false
+    }
+   ],
+   "heightScale": {
+    "channel": "red",
+    "zeroMetres": -1.2,
+    "rangeMetres": 3,
+    "reads": "metres above the pivot = zero + range x red / 255"
+   },
+   "dropsBelowMetres": -1,
+   "rgbaSha256": "856860c3176d50bc3f7136c8fa0e32478b8c4757eb79048a959d7adaabcd4b4d"
+  },
+  {
+   "sheet": "PilotWhale_dive_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 178,
+    "h": 143
+   },
+   "pivotTopLeft": {
+    "x": 89,
+    "y": 54
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.622378
+   },
+   "rows": 8,
+   "columns": 10,
+   "width": 1780,
+   "height": 1144,
+   "requiredMaxTextureSize": 2048,
+   "columnOrder": [
+    {
+     "anim": "dive",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 10,
+     "ms": 208,
+     "loop": false
+    }
+   ],
+   "dropsBelowMetres": -3.4,
+   "eyePixels": 58,
+   "rgbaSha256": "136e1767dc9dc82e5bfae3dba8dd59e6c521b140e52baf0c303d601f6f158045"
+  },
+  {
+   "sheet": "PilotWhale_log.png",
+   "look": "above",
+   "coat": "wet",
+   "cell": {
+    "w": 186,
+    "h": 127
+   },
+   "pivotTopLeft": {
+    "x": 93,
+    "y": 53
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.582677
+   },
+   "rows": 8,
+   "columns": 4,
+   "width": 744,
+   "height": 1016,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "log",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 600,
+     "loop": true
+    }
+   ],
+   "dropsBelowMetres": -1,
+   "eyePixels": 23,
+   "rgbaSha256": "54a0beae75b291fcffd8d4f31f949e17fdecbd46c5f9a1d4c8415609e78fd138"
+  },
+  {
+   "sheet": "PilotWhale_log_height.png",
+   "look": "height",
+   "coat": "wet",
+   "cell": {
+    "w": 186,
+    "h": 127
+   },
+   "pivotTopLeft": {
+    "x": 93,
+    "y": 53
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.582677
+   },
+   "rows": 8,
+   "columns": 4,
+   "width": 744,
+   "height": 1016,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "log",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 600,
+     "loop": true
+    }
+   ],
+   "heightScale": {
+    "channel": "red",
+    "zeroMetres": -1.2,
+    "rangeMetres": 3,
+    "reads": "metres above the pivot = zero + range x red / 255"
+   },
+   "dropsBelowMetres": -1,
+   "rgbaSha256": "a65d0ef9613441864504f2d5016188535bd5107524ab6dbaec6e248b0ef59e17"
+  },
+  {
+   "sheet": "PilotWhale_log_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 186,
+    "h": 127
+   },
+   "pivotTopLeft": {
+    "x": 93,
+    "y": 53
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.582677
+   },
+   "rows": 8,
+   "columns": 4,
+   "width": 744,
+   "height": 1016,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "log",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 600,
+     "loop": true
+    }
+   ],
+   "dropsBelowMetres": -3.4,
+   "eyePixels": 23,
+   "rgbaSha256": "b50fc17c3da84121cb0d7a603238dd32dcd1f72c64fc286552dc43f4eba97a8d"
+  },
+  {
+   "sheet": "PilotWhale_spyhop.png",
+   "look": "above",
+   "coat": "wet",
+   "cell": {
+    "w": 130,
+    "h": 94
+   },
+   "pivotTopLeft": {
+    "x": 65,
+    "y": 36
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.617021
+   },
+   "rows": 8,
+   "columns": 10,
+   "width": 1300,
+   "height": 752,
+   "requiredMaxTextureSize": 2048,
+   "columnOrder": [
+    {
+     "anim": "spyhop",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 10,
+     "ms": 500,
+     "loop": false
+    }
+   ],
+   "dropsBelowMetres": -1,
+   "eyePixels": 56,
+   "rgbaSha256": "e8d6ae285bee8a877c087f8653312a3ef1efb07ccef84a378ffd780a8b1d40cb"
+  },
+  {
+   "sheet": "PilotWhale_spyhop_height.png",
+   "look": "height",
+   "coat": "wet",
+   "cell": {
+    "w": 130,
+    "h": 94
+   },
+   "pivotTopLeft": {
+    "x": 65,
+    "y": 36
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.617021
+   },
+   "rows": 8,
+   "columns": 10,
+   "width": 1300,
+   "height": 752,
+   "requiredMaxTextureSize": 2048,
+   "columnOrder": [
+    {
+     "anim": "spyhop",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 10,
+     "ms": 500,
+     "loop": false
+    }
+   ],
+   "heightScale": {
+    "channel": "red",
+    "zeroMetres": -1.2,
+    "rangeMetres": 3,
+    "reads": "metres above the pivot = zero + range x red / 255"
+   },
+   "dropsBelowMetres": -1,
+   "rgbaSha256": "46c0a23d8348b411f500393bddb1b89495c429711b4376d41ba4cd8ec4dd9b09"
+  },
+  {
+   "sheet": "PilotWhale_spyhop_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 140,
+    "h": 165
+   },
+   "pivotTopLeft": {
+    "x": 70,
+    "y": 36
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.781818
+   },
+   "rows": 8,
+   "columns": 10,
+   "width": 1400,
+   "height": 1320,
+   "requiredMaxTextureSize": 2048,
+   "columnOrder": [
+    {
+     "anim": "spyhop",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 10,
+     "ms": 500,
+     "loop": false
+    }
+   ],
+   "dropsBelowMetres": -3.4,
+   "eyePixels": 62,
+   "rgbaSha256": "9cf5f7eeb16701984478a62ba9386ebfb5c03e59c710d971743a2c4bf8ba4d4d"
+  },
+  {
+   "sheet": "PilotWhale_swim_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 196,
+    "h": 147
+   },
+   "pivotTopLeft": {
+    "x": 98,
+    "y": 34
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.768707
+   },
+   "rows": 8,
+   "columns": 16,
+   "width": 3136,
+   "height": 1176,
+   "requiredMaxTextureSize": 4096,
+   "columnOrder": [
+    {
+     "anim": "travel",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 8,
+     "ms": 220,
+     "loop": true
+    },
+    {
+     "anim": "veer_left",
+     "from": 8,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 280,
+     "loop": false
+    },
+    {
+     "anim": "veer_right",
+     "from": 12,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 280,
+     "loop": false
+    }
+   ],
+   "eyePixels": 90,
+   "rgbaSha256": "ce9c9bdd1c6a479dc48419ed88c627eb332315f20dc548df820f9e244ad35c24"
+  },
+  {
+   "sheet": "PilotWhale_swim_deep.png",
+   "look": "deep",
+   "coat": "wet",
+   "cell": {
+    "w": 196,
+    "h": 147
+   },
+   "pivotTopLeft": {
+    "x": 98,
+    "y": 34
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.768707
+   },
+   "rows": 8,
+   "columns": 16,
+   "width": 3136,
+   "height": 1176,
+   "requiredMaxTextureSize": 4096,
+   "columnOrder": [
+    {
+     "anim": "travel",
+     "from": 0,
+     "firstFrame": 0,
+     "frames": 8,
+     "ms": 220,
+     "loop": true
+    },
+    {
+     "anim": "veer_left",
+     "from": 8,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 280,
+     "loop": false
+    },
+    {
+     "anim": "veer_right",
+     "from": 12,
+     "firstFrame": 0,
+     "frames": 4,
+     "ms": 280,
+     "loop": false
+    }
+   ],
+   "rgbaSha256": "b37d8e43cdb257c4dafd987b0041b17080431e1d69fd23840152fada1f60b617"
+  }
+ ]
+}

@@ -202,8 +202,11 @@ namespace HiddenHarbours.Core
         /// <summary>Her authored framing — <c>VehicleDef.CameraWorldHeightMeters</c>.</summary>
         public readonly float CameraWorldHeightMeters;
 
-        public ActiveVehicleChanged(string vehicleId, float cameraWorldHeightMeters)
+        public readonly IDriveSeat Seat;
+
+        public ActiveVehicleChanged(string vehicleId, float cameraWorldHeightMeters, IDriveSeat seat = null)
         {
+            Seat = seat;
             VehicleId = vehicleId;
             CameraWorldHeightMeters = cameraWorldHeightMeters;
         }

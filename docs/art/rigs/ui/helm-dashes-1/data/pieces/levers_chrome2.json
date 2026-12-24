@@ -1,0 +1,86 @@
+{
+ "schema": "hh.helm-piece/1",
+ "id": "helm_piece.levers_chrome2",
+ "name": "two chrome levers with black palm grips",
+ "size": [88, 144],
+ "scale": "drawn at 1 art px; shown at the strip's whole-number scale on a desktop, three art px to two on a phone; never rotated",
+ "kind": "band piece, no plate of its own",
+ "proposal": false,
+ "class": "lever",
+ "stack": "body, then each part in the order listed, then overlay",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/pieces/levers_chrome2_body.png",
+  "cell": [88, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "overlay": {
+  "sheet": "sheets/pieces/levers_chrome2_overlay.png",
+  "cell": [88, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lever_a",
+   "at": [8, 4],
+   "cell": [36, 116],
+   "drive": "frame = round((drive + 1) * 4): 0 full astern, 4 stopped, 8 full ahead",
+   "value": "the engine order",
+   "sheet": "sheets/pieces/levers_chrome2_lever_a.png",
+   "frames": 9,
+   "columns": 9,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ]
+  },
+  {
+   "name": "lever_b",
+   "at": [44, 4],
+   "cell": [36, 116],
+   "drive": "frame = round((drive + 1) * 4): 0 full astern, 4 stopped, 8 full ahead",
+   "value": "the engine order",
+   "sheet": "sheets/pieces/levers_chrome2_lever_b.png",
+   "frames": 9,
+   "columns": 9,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ]
+  },
+  {
+   "name": "gear",
+   "at": [36, 116],
+   "cell": [16, 16],
+   "drive": "frame 0 ahead, 1 neutral, 2 astern",
+   "value": "the gear",
+   "sheet": "sheets/pieces/levers_chrome2_gear.png",
+   "frames": 3,
+   "columns": 3,
+   "lines_per_state": 1,
+   "rows": [
+    "both"
+   ]
+  }
+ ],
+ "hits": {
+  "levers": {
+   "x": 0,
+   "y": 8,
+   "w": 88,
+   "h": 128
+  }
+ }
+}
