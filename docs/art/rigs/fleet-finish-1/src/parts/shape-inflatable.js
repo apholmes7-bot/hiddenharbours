@@ -114,15 +114,16 @@
     return out;
   }
   const MOUNT=(B)=>({ x:0, y:-B.L/2-0.07, z:station(0,B).zs });
-  const HELM =(B)=>({ x:0.34, y:0.115*B.L-0.62, z:soleZ(B)+0.69 });
-  const PILOT=(B)=>({ x:0.34, y:0.115*B.L-0.30, z:soleZ(B) });
+  // the helmsman sits behind the wheel: the starboard jockey seat, or the middle of the bench
+  const HELM =(B)=>B.seats ? ({ x:0.36, y:0.115*B.L-0.62, z:soleZ(B)+0.69 }) : ({ x:0, y:0.115*B.L-0.80, z:soleZ(B)+0.55 });
+  const PILOT=(B)=>({ x:HELM(B).x, y:0.115*B.L-0.30, z:soleZ(B) });
   const PAINTER=(B)=>({ x:0, y:station(0.985,B).y+0.02, z:station(0.985,B).kz+(station(0.985,B).zs-station(0.985,B).kz)*0.55 });
   const STERN_EYE=(B)=>({ x:0, y:-B.L/2+0.04, z:station(0,B).zs-0.14 });
   const BRIDLE=(B)=>({ x:0, y:station(0.115,B).y, z:soleZ(B)+0.30 });
   function seatsOf(B){
     if(!B.seats) return [{x:0, y:0.115*B.L-0.80, z:soleZ(B)+0.55}];
     const out=[];
-    for(const ry of [0.115*B.L-0.62, 0.115*B.L-1.42]) for(const sx of [0.34,-0.34]) out.push({x:sx,y:ry,z:soleZ(B)+0.69});
+    for(const ry of [0.115*B.L-0.62, 0.115*B.L-1.42]) for(const sx of [0.36,-0.36]) out.push({x:sx,y:ry,z:soleZ(B)+0.69});
     return out;
   }
   const SKIFF_MOTOR = { axisY:-3.57, clampZ:0.72, cell:{W:272,H:216}, pivot:{x:136,y:120},

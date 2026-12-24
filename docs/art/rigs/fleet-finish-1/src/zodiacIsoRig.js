@@ -2,11 +2,12 @@
    'zodiac_hurricane' (7.28 m over the tubes, four jockey seats, twin motors) and 'zodiac_frc' (6.66 m, a bench, one
    motor, the lifting beam). OPEN boats: an orange moulded vee under a round collar in fabric, its fender, three bright
    bands and one lifeline drawn along it; a grey sole with its seams; a narrow console with a small three-spoke wheel; an
-   arch with the dome, an upright aerial, the blue lamp and the bracket of the searchlight. Offsets, collar, seats, motor
+   arch with the dome, an upright aerial, the blue lamp and the bracket of the searchlight. Offsets, collar, motor
    clamps, mooring points, lamps and poses are those of docs/art/rigs/zodiacIsoRig.js; the blue lamp's flash and the
    searchlight are the same layers in the same cell. Written by checks/build.cjs from src/parts; change the parts, then
    build. Cell 272x248, pivot (136,138), 8 headings, 45 degree steps, 40 degree camera, light from the upper left, flat
-   stepped tones, no outline ring, 32 px = 1 m. */
+   stepped tones, no outline ring, 32 px = 1 m. The wheel is in line with the helmsman: before the starboard jockey
+   seat on the larger build, before the middle of the bench on the smaller. */
 (function (root) {
   'use strict';
   const W = 272, H = 248, cx = 136, cy = 138;
@@ -595,15 +596,16 @@
     return out;
   }
   const MOUNT=(B)=>({ x:0, y:-B.L/2-0.07, z:station(0,B).zs });
-  const HELM =(B)=>({ x:0.34, y:0.115*B.L-0.62, z:soleZ(B)+0.69 });
-  const PILOT=(B)=>({ x:0.34, y:0.115*B.L-0.30, z:soleZ(B) });
+  // the helmsman sits behind the wheel: the starboard jockey seat, or the middle of the bench
+  const HELM =(B)=>B.seats ? ({ x:0.36, y:0.115*B.L-0.62, z:soleZ(B)+0.69 }) : ({ x:0, y:0.115*B.L-0.80, z:soleZ(B)+0.55 });
+  const PILOT=(B)=>({ x:HELM(B).x, y:0.115*B.L-0.30, z:soleZ(B) });
   const PAINTER=(B)=>({ x:0, y:station(0.985,B).y+0.02, z:station(0.985,B).kz+(station(0.985,B).zs-station(0.985,B).kz)*0.55 });
   const STERN_EYE=(B)=>({ x:0, y:-B.L/2+0.04, z:station(0,B).zs-0.14 });
   const BRIDLE=(B)=>({ x:0, y:station(0.115,B).y, z:soleZ(B)+0.30 });
   function seatsOf(B){
     if(!B.seats) return [{x:0, y:0.115*B.L-0.80, z:soleZ(B)+0.55}];
     const out=[];
-    for(const ry of [0.115*B.L-0.62, 0.115*B.L-1.42]) for(const sx of [0.34,-0.34]) out.push({x:sx,y:ry,z:soleZ(B)+0.69});
+    for(const ry of [0.115*B.L-0.62, 0.115*B.L-1.42]) for(const sx of [0.36,-0.36]) out.push({x:sx,y:ry,z:soleZ(B)+0.69});
     return out;
   }
   const SKIFF_MOTOR = { axisY:-3.57, clampZ:0.72, cell:{W:272,H:216}, pivot:{x:136,y:120},
@@ -682,8 +684,8 @@
   const TABLES = tablesOf({ ids:['service'], def:'service', hull:hullOf, custom:hullOf, room:()=>({}), own:{ hull:['finish','paint'], tube:['finish','paint'], sole:['finish','paint'] },
     over:{ sole:'sole', hull:'tube' }, wood:false, skip:['dweed'], W, H, pivot:{ x:cx, y:cy }, KEY,
     notes:{ dmuck:'mud and salt trodden into the sole: the open deck aft and the step in at the seats', hscum:'a scum line low on the collar', scuff:'the collar rubbed where boats and wharves lie against it' } });
-  const layerMats = (o) => Object.assign({}, MATS, TABLES.matsFor(o)), ID = (B) => 'zodiac_' + B.id, TW = 0.135, WHEEL_GEO = { rad:0.155, rimIn:0.118, rake:8, spokes:3, seg:16, hubR:0.042 };
-  const WHEEL_HUB = (B) => ({ x:0, y:0.115*B.L-0.385, z:1.02 });
+  const layerMats = (o) => tableOf(Object.assign({}, MATS, TABLES.matsFor(o).MATS)), ID = (B) => 'zodiac_' + B.id, TW = 0.135, WHEEL_GEO = { rad:0.17, rimIn:0.132, rake:-12, spokes:3, seg:16, hubR:0.042 };
+  const WHEEL_HUB = (B) => ({ x:HELM(B).x, y:0.115*B.L-0.385, z:B.seats?1.10:1.14 });
 
   // the same offsets, faired, for the drawing only
   function fair(u,B){ const f=Math.max(0,Math.min(8,u*8)), i=Math.min(7,Math.floor(f)), t=f-i, a=T[Math.max(0,i-1)], b=T[i], c=T[i+1], d=T[Math.min(8,i+2)], q=(k)=>0.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t);
@@ -732,8 +734,9 @@
       const D=(x,z0,z1,t,e)=>pen.face([[-x,A0-0.006,z0],[x,A0-0.006,z0],[x,A0-0.006,z1],[-x,A0-0.006,z1]],c,t,e,[0,-1,0]); D(0.23,SOLE+0.06,SOLE+0.38,-2.2,0.012); D(0.20,SOLE+0.09,SOLE+0.35,-0.2,0.018); pen.block([0.14,A0-0.016,SOLE+0.22],[0.022,0.012,0.026],'alu',0.6,0.03);
       const S=(o,db)=>pen.face([[-0.27,BT-0.01+o,ZF],[0.27,BT-0.01+o,ZF],[0.24,BT+0.01+o,1.58],[-0.24,BT+0.01+o,1.58]],'glas',0.9,0.012,[0,db,0.2]); S(0.01,1); S(-0.01,-1); pen.bar([-0.255,BT+0.015,1.60],[0.255,BT+0.015,1.60],0.022,'alu',0.8,0.02); for(const s of [-1,1]) pen.bar([s*0.275,BT,ZF],[s*0.245,BT+0.012,1.60],0.018,'alu',0.6,0.02);
       pen.span(-0.16,0.16,B0-0.03,B0+0.10,SOLE+0.52,SOLE+0.74,'moto',-0.4,0.01);
-      const h=WHEEL_HUB(B), r=WHEEL_GEO.rake*DEG, e2=[0,Math.sin(r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], c3=[h.x,h.y,h.z]; pen.bar([0,A0,h.z],[0,h.y+0.01,h.z],0.040,'moto',-0.4,0.01); pen.ring(c3,[1,0,0],e2,WHEEL_GEO.rimIn,WHEEL_GEO.rad+0.012,16,'moto',-2.4,0.03,n); for(let k=0;k<3;k++){ const a=Math.PI/2+k*2*Math.PI/3; pen.bar(c3,v_add(c3,v_add([0.12*Math.cos(a),0,0],v_mul(e2,0.12*Math.sin(a)))),0.018,'alu',0.6,0.03); } pen.ring(v_add(c3,v_mul(n,0.02)),[1,0,0],e2,0,WHEEL_GEO.hubR,8,'moto',0.4,0.04,n);
-      pen.span(0.235,0.365,CY-0.17,CY+0.02,1.18,1.275,'moto',-0.8,0.02); pen.bar([0.30,CY-0.10,1.26],[0.30,CY-0.22,1.43],0.020,'alu',0.8,0.03); pen.block([0.30,CY-0.225,1.44],[0.034,0.030,0.030],'moto',-2,0.04);
+      const h=WHEEL_HUB(B), r=WHEEL_GEO.rake*DEG, e2=[0,Math.sin(r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], c3=[h.x,h.y,h.z]; if(h.x>0){ const x0=0.27, x1=h.x+0.20, y1=A0+0.23, za=h.z-0.21, zb=h.z+0.17; pen.face([[x0,A0,za],[x1,A0,za],[x1,A0,zb],[x0,A0,zb]],c,-0.2,0.004,[0,-1,0]); pen.face([[x1,A0,za],[x1,y1,za+0.06],[x1,y1,zb],[x1,A0,zb]],c,0,0.004,[1,0,0]); pen.face([[x0,y1,za+0.06],[x1,y1,za+0.06],[x1,y1,zb],[x0,y1,zb]],c,0.3,0.004,[0,1,0]); pen.face([[x0,A0,zb],[x1,A0,zb],[x1,y1,zb],[x0,y1,zb]],'moto',-1.0,0.004,[0,0,1]); pen.face([[x0,A0,za],[x1,A0,za],[x1,y1,za+0.06],[x0,y1,za+0.06]],c,-2,0,[0,0,-1]); }   // the wheel's own housing on the console's starboard shoulder
+      pen.bar([h.x,A0,h.z],[h.x,h.y+0.01,h.z],0.040,'moto',-0.4,0.01); pen.ring(c3,[1,0,0],e2,WHEEL_GEO.rimIn,WHEEL_GEO.rad+0.012,16,'moto',4.4,0.03,n); for(let k=0;k<3;k++){ const a=Math.PI/2+k*2*Math.PI/3; pen.bar(c3,v_add(c3,v_add([0.135*Math.cos(a),0,0],v_mul(e2,0.135*Math.sin(a)))),0.016,'moto',-1.2,0.03); } pen.ring(v_add(c3,v_mul(n,0.02)),[1,0,0],e2,0,WHEEL_GEO.hubR,8,'moto',-1.2,0.04,n);
+      const lx=h.x>0?0.13:0.30; pen.span(lx-0.065,lx+0.065,CY-0.17,CY+0.02,1.18,h.x>0?1.36:1.275,'moto',-0.8,0.02); pen.bar([lx,CY-0.10,1.26],[lx,CY-0.22,1.43],0.020,'alu',0.8,0.03); pen.block([lx,CY-0.225,1.44],[0.034,0.030,0.030],'moto',-2,0.04);
       for(const s of [-1,1]){ const p=navLens('side',s,B), nm=s<0?'port':'star', w=navGeo(B).wall; LAMPS.push({ id:nm, kind:'sidelight', pos:p, on:'a dark board screwed to the console’s side, the glass before it' }); pen.block([s*(w+0.006),p[1]-0.02,p[2]],[0.012,0.11,0.065],'moto',-1.6,0.02); pen.block([s*(w+0.032),p[1]-0.075,p[2]],[0.026,0.014,0.055],'moto',-1.6,0.03); pen.block([p[0]-s*0.012,p[1],p[2]],[0.026,0.055,0.040],s<0?'red':'grn',1.2,0.04,{ lit:LIT[nm], lamp:nm }); } }
     // ---- seats ----
     if(B.seats){ for(const y of [CY-0.62,CY-1.42]) for(const s of [-1,1]){ const x=s*0.36; pen.span(x-0.165,x+0.165,y-0.235,y+0.235,SOLE,SOLE+0.575,'moto',-1.0,0); pen.span(x-0.19,x+0.19,y-0.26,y+0.26,SOLE+0.575,SOLE+0.655,'moto',0.6,0); seam(x,y-0.22,x,y+0.25,SOLE+0.658,0.03,'moto',-0.8,0.01); pen.span(x-0.18,x+0.18,y-0.317,y-0.233,SOLE+0.64,SOLE+1.02,'hull',-0.1,0); pen.bar([x-0.17,y-0.30,SOLE+1.04],[x+0.17,y-0.30,SOLE+1.04],0.022,'alu',0.8,0.01); pen.span(x-0.11,x+0.11,y+0.235,y+0.30,SOLE+0.05,SOLE+0.13,'alu',-0.2,0.01); } }
