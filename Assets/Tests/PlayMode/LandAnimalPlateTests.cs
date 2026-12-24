@@ -434,6 +434,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 6; i++) yield return null;
             Assert.AreEqual("region.st_peters", GameServices.CurrentRegionId);
             Assert.Greater(_host.Count, 0, name);
+            Assert.AreEqual(SwimPose.None, _player.GetComponent<PlayerSwimAnimator>().Pose, name);
             Save("stills/" + name, wide);
             Note(name);
         }

@@ -99,6 +99,34 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(624, steps);
         }
 
+        // On the island's own data. Without the metres between them the kit puts both on one spot.
+        [Test]
+        public void TwoAtTheSamePlaceNeverStandOnOneSpot()
+        {
+            foreach (var place in Resources.Load<LandAnimalLibrary>("LandAnimals").Places)
+            {
+                var routes = new LandRoutes(place.Range);
+                var pair = place.Range.slots.Select(s =>
+                    new LandSchedule(place.Species.Habits, routes, place.Species.Id, place.Id, s)).ToArray();
+                int both = 0, together = 0;
+                for (int seed = 1; seed <= 6; seed++)
+                for (int second = 0; second < 56 * 1800; second++)
+                {
+                    int day = second / 1800;
+                    LandSample Ask(int i) => pair[i].Schedule(seed, second, second, day, 1 + day / 28, new LandWeather { visibility = 1 });
+                    var a = Ask(0);
+                    if (!a.Present) continue;
+                    var b = Ask(1);
+                    if (!b.Present) continue;
+                    both++;
+                    if (a.Motion.v == 0 && b.Motion.v == 0 && a.At.Distance(b.At) < .4) together++;
+                }
+                Debug.Log($"LAND CHECK {place.Id} both out {both} s, standing on one spot {together} s");
+                Assert.Greater(both, 100000);
+                Assert.Zero(together, place.Id);
+            }
+        }
+
         [TestCase(true, LandPhase.Walk)]
         [TestCase(false, LandPhase.Alert)]
         public void OwnerCanChooseHowLongToToleratePathTraffic(bool leave, LandPhase expected)

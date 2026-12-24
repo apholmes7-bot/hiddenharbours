@@ -12,6 +12,8 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.TestTools.Constraints;
+using Is = NUnit.Framework.Is;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -134,6 +136,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return Appear();
             Walkers(barren);
+            Breezes(barren);
             Stalls(barren);
             Warnings();
             Month();
@@ -227,6 +230,53 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Zero(wrong, "a walk on the path must never count as a hurry, a sprint always");
         }
 
+        // An ordinary walk along the path, on four weeks of mornings and evenings, in every wind he comes out in.
+        void Breezes(Vector2[] path)
+        {
+            const float walk = 3;
+            double step = 1 / 30.0;
+            float length = Length(path);
+            int worst = 0;
+            foreach (double speed in new[] { 0.0, 4, 8, 13 })
+            foreach (var to in new[] { Vector2.up, Vector2.right, Vector2.down, Vector2.left })
+            {
+                if (speed == 0 && to != Vector2.up) continue;
+                var wind = new LandPoint(to.x * speed, to.y * speed);
+                var weather = Calm;
+                weather.wind = speed;
+                void At(double t, Vector2 person)
+                {
+                    _walker.position = person;
+                    _host.Step(6, t, t, (int)(t / GameServices.SecondsPerDay), (int)Season.HighSummer, weather, wind);
+                }
+                int passes = 0, left = 0;
+                for (int day = 0; day < 28; day++)
+                foreach (double hour in new[] { 7, 7.5, 8, 18, 19 })
+                for (int i = 0; i < Foxes; i++)
+                {
+                    double t = (day + hour / 24) * GameServices.SecondsPerDay;
+                    Restart();
+                    At(t, Far);
+                    var a = _host.Drawn(i);
+                    float off = FromPath(path, World(a.At));
+                    if (!a.Present || a.Motion.v != 0 || off < 5.4f || off > 8) continue;
+                    passes++;
+                    bool went = false;
+                    for (double s = 0; s * walk < length && !went; s += step)
+                    {
+                        At(t + s, Along(path, (float)s * walk));
+                        went = _host.Reaction(i) is LandPhase.Walk or LandPhase.Flee;
+                    }
+                    if (went) left++;
+                }
+                Debug.Log($"LAND CHECK wind {speed} m/s towards {to}: {passes} walks past, sent off {left}");
+                Assert.Greater(passes, 80);
+                worst = Math.Max(worst, left);
+            }
+            // His own way to the next spot can still bring him to the walker.
+            Assert.LessOrEqual(worst, 2, "the wind sends him off from a walk on the path");
+        }
+
         void Stalls(Vector2[] path)
         {
             var hunt = HuntBeside(path, 6);
@@ -307,7 +357,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var random = new System.Random(4);
                 var person = Far;
                 var before = new LandSample[_host.PoolSize];
-                int jumps = 0, vanished = 0, risen = 0, runs = 0, walks = 0, out_ = 0;
+                int jumps = 0, vanished = 0, risen = 0, runs = 0, walks = 0, out_ = 0, both = 0, close = 0, onTop = 0;
                 double worst = 0;
                 double end = (company ? 6 : 28) * GameServices.SecondsPerDay;
                 Vector2 heading = default;
@@ -330,6 +380,16 @@ namespace HiddenHarbours.Tests.PlayMode
                     _walker.position = person;
                     _clock.SeekTo(t);
                     _host.Update();
+                    for (int i = 0; i < before.Length; i += 2)
+                    {
+                        var a = _host.Drawn(i);
+                        var b = _host.Drawn(i + 1);
+                        if (!a.Present || !b.Present) continue;
+                        both++;
+                        if (a.At.Distance(b.At) >= .4) continue;
+                        close++;
+                        if (a.Motion.v == 0 && b.Motion.v == 0) onTop++;
+                    }
                     for (int i = 0; i < before.Length; i++)
                     {
                         var a = before[i];
@@ -352,6 +412,9 @@ namespace HiddenHarbours.Tests.PlayMode
                     }
                 }
                 Debug.Log($"LAND CHECK company={company} jumps={jumps} vanished={vanished} appeared={risen} worst={worst:F2} run steps={runs} walk-home steps={walks} drawn steps={out_}");
+                Debug.Log($"LAND CHECK company={company} pairs out {both} steps, within .4 m {close} ({100.0 * close / both:F2} %), both standing {onTop}");
+                Assert.Less(close, both * .005, "two animals keep walking inside each other");
+                if (!company) Assert.Zero(onTop, "two animals stand on one spot");
                 Assert.Zero(jumps, "an animal left its spot without walking");
                 Assert.Zero(vanished, "an animal faded away on open ground");
                 Assert.Zero(risen, "an animal appeared on open ground");
@@ -360,21 +423,36 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        // The byte counter of the current thread always reads nought in this editor, so record the allocations.
         void Allocations()
         {
-            Restart();
-            _walker.position = Far;
+            Assert.That(() => { GC.KeepAlive(new byte[1024]); }, UnityEngine.TestTools.Constraints.Is.AllocatingGCMemory());
+            TestDelegate update = _host.Update;
             double start = GameServices.SecondsPerDay / 3;
-            long total = 0;
-            for (int i = 0; i < 400; i++)
+            foreach (bool warm in new[] { true, false })
             {
-                _clock.SeekTo(start + i * .1);
-                long before = GC.GetAllocatedBytesForCurrentThread();
-                _host.Update();
-                if (i >= 200) total += GC.GetAllocatedBytesForCurrentThread() - before;
+                Restart();
+                _walker.position = Far;
+                int calm = 0, fled = 0, back = 0;
+                for (int i = 0; i < 900; i++)
+                {
+                    double t = start + i * .1;
+                    _clock.SeekTo(t);
+                    // Half a minute alone, a run at the fox, then a minute alone again until he has walked back.
+                    if (i > 300 && i < 330) _walker.position = World(_host.Drawn(0).At) + Vector2.down * (4 - (i - 300) * .1f);
+                    if (i == 330) _walker.position = Far;
+                    if (warm || i == 0) _host.Update();
+                    else Assert.That(update, Is.Not.AllocatingGCMemory(), "frame " + i);
+                    var mood = _host.Reaction(0);
+                    if (mood == LandPhase.Calm) calm++;
+                    if (mood == LandPhase.Flee) fled++;
+                    if (mood == LandPhase.Return && _host.Drawn(0).Present) back++;
+                }
+                Debug.Log($"LAND CHECK {(warm ? "warming" : "recorded, no allocation")}: 900 frames, calm {calm}, running {fled}, walking back {back}");
+                Assert.Positive(calm);
+                Assert.Positive(fled);
+                Assert.Positive(back);
             }
-            Debug.Log($"LAND CHECK 200 warmed decisions {total} bytes");
-            Assert.Zero(total);
             var watch = System.Diagnostics.Stopwatch.StartNew();
             for (int i = 1; i <= 3600; i++)
             {

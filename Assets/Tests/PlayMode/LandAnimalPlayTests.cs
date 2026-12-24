@@ -81,6 +81,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             foreach (int season in new[] { 1, 3 })
             {
+                _host.enabled = false;
+                _host.enabled = true;
                 Tick(600, season);
                 Assert.AreEqual(8, _host.Count);
                 for (int i = 2; i < 8; i++)
@@ -158,6 +160,122 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.True(home, "never reached cover");
             Assert.True(back, "never came back to his timetable");
+        }
+
+        [Test]
+        public void AGameThatOpensBesideHimFindsHimGoneToGround()
+        {
+            OnFootPresences.Register(_first.transform);
+            int beside = 0;
+            for (double t = 570; t < 690; t += 1)
+            for (int i = 0; i < _host.PoolSize; i++)
+            {
+                _first.transform.position = new Vector2(200, 190);
+                Reopen();
+                Tick(t);
+                var a = _host.Drawn(i);
+                if (!a.Present) continue;
+                var person = new Vector2((float)a.At.x + 1, (float)a.At.y - 1);
+                _first.transform.position = person;
+                Reopen();
+                Tick(t);
+                for (int j = 0; j < _host.Count; j++)
+                    if (Vector2.Distance(person, _seen[j].WorldPosition) < 5) { beside++; break; }
+            }
+            Debug.Log($"LAND CHECK opened beside an animal that was still there {beside} times");
+            Assert.Zero(beside);
+            _first.transform.position = new Vector2(54, 50);
+            Reopen();
+            Tick(600);
+            Assert.False(_host.Drawn(0).Present);
+            _first.transform.position = new Vector2(200, 190);
+            bool back = false;
+            for (int i = 1; i < 600 && !back; i++)
+            {
+                Tick(600 + i * .1);
+                back = _host.Drawn(0).Present;
+            }
+            Assert.True(back, "never came out again");
+        }
+
+        void Reopen()
+        {
+            _host.enabled = false;
+            _host.enabled = true;
+        }
+
+        [Test]
+        public void AHareKeepsHisCoatUntilHeHasBeenOutOfSight()
+        {
+            int seen = 0, turned = 0, white = 0;
+            for (int seed = 1; seed <= 12; seed++)
+            {
+                Reopen();
+                var before = new LandSample[_host.PoolSize];
+                for (double t = 28 * 1800 - 200; t < 29 * 1800 - 100; t += .1)
+                {
+                    int day = (int)(t / 1800);
+                    _host.Step(seed, t, t, day, day < 28 ? 2 : 3, Clear, default);
+                    for (int i = 2; i < before.Length; i++)
+                    {
+                        var a = before[i];
+                        var b = before[i] = _host.Drawn(i);
+                        if (!b.Present) continue;
+                        if (a.Present && a.Coat != b.Coat) turned++;
+                        if (day == 28 && t < 28 * 1800 + 1) seen++;
+                        if (t > 28.5 * 1800 && b.Coat == "winter") white++;
+                        if (t > 28.5 * 1800) Assert.AreEqual("winter", b.Coat);
+                    }
+                }
+            }
+            Debug.Log($"LAND CHECK a hare turned colour in view {turned} times");
+            Assert.Positive(seen);
+            Assert.Positive(white);
+            Assert.Zero(turned);
+        }
+
+        [Test]
+        public void TwoChasedToOneHoleComeOutApart()
+        {
+            OnFootPresences.Register(_first.transform);
+            var far = new Vector2(200, 190);
+            int tries = 0, together = 0;
+            double worst = 0;
+            void At(int seed, double t, Vector2 person)
+            {
+                _first.transform.position = person;
+                _host.Step(seed, t, t, 0, 1, Clear, default);
+            }
+            bool Gone(int i) => _host.Reaction(i) is LandPhase.Flee or LandPhase.Hidden;
+            for (int seed = 1; seed <= 60; seed++)
+            for (int i = 0; i < _host.PoolSize; i += 2)
+            {
+                double t = 570 + seed * 3;
+                Reopen();
+                At(seed, t, far);
+                if (!_host.Drawn(i).Present || !_host.Drawn(i + 1).Present) continue;
+                for (int j = i; j < i + 2; j++)
+                    for (int n = 0; n < 60 && !Gone(j); n++)
+                    {
+                        var a = _host.Drawn(j).At;
+                        At(seed, t += .1, new Vector2((float)a.x + 3 - n * .05f, (float)a.y));
+                    }
+                tries++;
+                double on = 0;
+                for (int n = 0; n < 1200; n++)
+                {
+                    At(seed, t += .1, far);
+                    var a = _host.Drawn(i);
+                    var b = _host.Drawn(i + 1);
+                    if (n > 50 && a.Present && b.Present && a.At.Distance(b.At) < .4) on += .1;
+                }
+                worst = System.Math.Max(worst, on);
+                // Two that pass each other on one track are close for a second or so.
+                if (on > 1.5) together++;
+            }
+            Debug.Log($"LAND CHECK {tries} pairs chased home, back on top of each other {together}, longest {worst:F1} s");
+            Assert.Greater(tries, 50);
+            Assert.Zero(together);
         }
 
         static LandDenDef Fox => Resources.Load<LandAnimalLibrary>("LandAnimals").Places[0];
