@@ -37,7 +37,9 @@
    or beside the figure are written for the Fisher's arm and brought in for a shorter one (TUNABLES.reachRef); heights are not.
 
    EXPORTS (append-only): CharacterIso12.TAVERN = { VERSION, of, CLIPS, clips, groups, TUNABLES, props(clip, k, build), fits(clip,
-   build), seatOf(build), mat3, BEAT_MS, BEAT_FRAMES }. No number below is used anywhere but through TUNABLES. */
+   build), seatOf(build), mat3, BEAT_MS, BEAT_FRAMES, lib }. lib is this file's own posing helpers, for an add-on built on this one
+   (Art/characterIsoRig12.tavernHold.js, the closed hold); it adds no clip and changes none. No number below is used anywhere but
+   through TUNABLES. */
 (function (root) {
   'use strict';
   const C = root.CharacterIso12;
@@ -680,5 +682,7 @@
   function props(clip, k, build) { const B = C.buildOf(build), A = C.ANIMS[clip], u = C.uOf(clip, k), S = C.evalClip(clip, u, B), P = C.pinsOf(S);
     return (P.tavern && P.tavern.props) || []; }
 
-  C.TAVERN = { VERSION, of: OF, CLIPS, clips: CLIP_NAMES.slice(), groups, TUNABLES, props, fits, seatOf: (b) => C.pinsOf(C.evalClip('sitIdle', 0, C.buildOf(b))).seat, mat3, BEAT_MS, BEAT_FRAMES };
+  C.TAVERN = { VERSION, of: OF, CLIPS, clips: CLIP_NAMES.slice(), groups, TUNABLES, props, fits, seatOf: (b) => C.pinsOf(C.evalClip('sitIdle', 0, C.buildOf(b))).seat, mat3, BEAT_MS, BEAT_FRAMES,
+    /* the posing helpers, for an add-on built on this one (the closed hold); pose() is the pose library once it has registered */
+    lib: { pose: () => L, base, copyIntent, cp, pin, reach, blendTo, face, beatPin, post, lerp, seg, r4, tOf } };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
