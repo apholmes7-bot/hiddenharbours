@@ -75,12 +75,19 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheVillagesLanterns_KeepTheSharedPreset()
         {
             Doc village = Scene.RootNamed("StPetersVillageLights");
-            var posts = Children(village).Where(g => g.Field("m_Name").StartsWith("light.st_peters.lantern_post_", StringComparison.Ordinal)).ToList();
+            var lights = Children(village).ToDictionary(g => g.Field("m_Name"));
+            var plan = StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters");
+            var posts = plan.LightIds.Select(StPetersVillageYards.Read<LightPostDef>)
+                .Where(d => d.KitPiece == LampPosts.LanternPost).ToList();
             Assert.That(posts, Is.Not.Empty, "the census finds the village's lane lanterns");
-            foreach (Doc go in posts)
+            foreach (LightPostDef post in posts)
             {
-                Assert.AreEqual(LightPresets.ReachMetres(Kind), Float(Component(go, SceneLightScript).Field("_reachMetres")), 1e-5f,
-                    go.Field("m_Name") + " is untouched by the pier's record");
+                Doc go = lights[post.Id];
+                Doc preset = Component(go, PresetScript);
+                Assert.AreEqual((int)Kind, int.Parse(preset.Field("_preset"), CultureInfo.InvariantCulture), post.Id);
+                Assert.AreEqual(post.Reach, Float(Component(go, SceneLightScript).Field("_reachMetres")), 1e-5f, post.Id + " baked reach");
+                Assert.AreEqual(post.Reach, Float(preset.Field("_reachOverrideMetres")), 1e-5f, post.Id + " reach on wake");
+                Assert.AreEqual(post.IntensityScale, Float(preset.Field("_intensityScale")), 1e-5f, post.Id + " strength on wake");
             }
         }
 

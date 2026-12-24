@@ -17,11 +17,11 @@ MonoBehaviour:
   Fence: 2
   Mown: 1
   Outline:
-  - {x: 14.4, y: 8.93}
-  - {x: 32.0, y: 8.93}
-  - {x: 32.0, y: 26.615}
-  - {x: 14.4, y: 26.615}
-  Gate: {x: 14.4, y: 20.3}
+  - {x: 19.2, y: 12.3}
+  - {x: 30.1, y: 12.3}
+  - {x: 30.1, y: 22.4}
+  - {x: 19.2, y: 22.4}
+  Gate: {x: 23.4, y: 12.3}
   Dressing:
   - PieceId: "prop.stp_vl_red_saltbox_border_bed"
     Kind: "borderBed"

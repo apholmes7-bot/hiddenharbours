@@ -440,7 +440,11 @@ namespace HiddenHarbours.App.Editor
             int count = Mathf.FloorToInt(length / spacing) + 1;
             for (int i = 0; i < count; i++)
             {
+                // The old alignment crosses the new yard road at the penultimate pole.
+                // The clear north verge between Alma and Dan starts beyond the market and parking row.
                 float along = i * spacing;
+                const float yardPoleAdvanceMetres = 25f;
+                if (i == count - 2) along += yardPoleAdvanceMetres;
                 Vector2 on = MainlandCoast.PositionAt(road, along);
                 Vector2 north = NorthNormalAt(road, along);
 

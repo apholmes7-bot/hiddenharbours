@@ -736,8 +736,8 @@
     "o": {}
    },
    "at": [
-    -36.4,
-    40.2
+    172,
+    -10.4
    ],
    "cell": 4,
    "footMetres": [
@@ -745,23 +745,22 @@
     6.6
    ],
    "footprint": [
-    -38.8,
-    38.079,
-    -34,
-    42.321
+    169.6,
+    -12.521,
+    174.4,
+    -8.279
    ],
    "door": {
     "at": [
-     -36.4,
-     38.079
+     172,
+     -12.521
     ],
     "wall": "s"
    },
-   "sortY": 38.079,
+   "sortY": -12.521,
    "isNew": true,
    "open": "s",
-   "proposed": true,
-   "why": "At the shore end of the Shore Walk, for a boat a boy could own. The ground there was not checked in the scene."
+   "why": "On level ground across the shore trail from the bait shed. Boats go by cart to the slip."
   },
   {
    "id": "root_cellar",
@@ -1496,12 +1495,20 @@
    "surface": "dirt",
    "pts": [
     [
-     -36.4,
-     34.5
+     177.9,
+     -14.1
     ],
     [
-     -36.4,
-     38.08
+     175,
+     -14.45
+    ],
+    [
+     172,
+     -14
+    ],
+    [
+     172,
+     -12.521
     ]
    ],
    "ends": [
@@ -1994,7 +2001,7 @@
    },
    "at": [
     -0.3,
-    26.55
+    20.5
    ]
   },
   {
@@ -2040,30 +2047,8 @@
     "piece": "woodRow"
    },
    "at": [
-    -27.9,
-    7
-   ]
-  },
-  {
-   "id": "chopping_basil_2",
-   "group": "cluster:chopping_basil",
-   "art": {
-    "piece": "choppingBlock"
-   },
-   "at": [
-    -28.85,
-    6.1
-   ]
-  },
-  {
-   "id": "chopping_basil_3",
-   "group": "cluster:chopping_basil",
-   "art": {
-    "piece": "splitHeap"
-   },
-   "at": [
-    -27.75,
-    5.85
+    -32.2,
+    4.05
    ]
   },
   {
@@ -2260,8 +2245,8 @@
     "cell": "_d4"
    },
    "at": [
-    -32.4,
-    36.9
+    168.9,
+    -13.5
    ]
   },
   {
@@ -2272,8 +2257,8 @@
     "cell": "_4"
    },
    "at": [
-    -33.4,
-    37.7
+    167.9,
+    -12.7
    ]
   },
   {
@@ -2283,8 +2268,8 @@
     "piece": "buckets"
    },
    "at": [
-    -31.7,
-    36.1
+    169.6,
+    -14.3
    ]
   },
   {
@@ -2575,8 +2560,8 @@
     "piece": "drumRack"
    },
    "at": [
-    183.6,
-    4.6
+    184.95,
+    4.5
    ]
   },
   {
@@ -2587,8 +2572,8 @@
     "cell": "_4"
    },
    "at": [
-    185.2,
-    4.4
+    186.5,
+    4.3
    ]
   },
   {
@@ -2599,8 +2584,8 @@
     "cell": "_4"
    },
    "at": [
-    182,
-    4.9
+    183.55,
+    4.4
    ]
   },
   {
@@ -3381,7 +3366,7 @@
    "kind": "lanternPost",
    "at": [
     -0.3,
-    26.55
+    20.5
    ],
    "lit": "dusk",
    "by": "Marguerite, closing up"
@@ -3550,8 +3535,8 @@
    "id": "door_boathouse",
    "kind": "doorLantern",
    "at": [
-    -35.5,
-    38.379
+    172.9,
+    -12.221
    ],
    "lit": "dusk to bedtime",
    "by": "the household"
@@ -3611,30 +3596,16 @@
    "id": "chopping_basil",
    "name": "a chopping corner",
    "at": [
-    -28.3,
-    6.4
+    -32.2,
+    4.05
    ],
    "parts": [
     [
      {
       "piece": "woodRow"
      },
-     0.4,
-     0.6
-    ],
-    [
-     {
-      "piece": "choppingBlock"
-     },
-     -0.55,
-     -0.3
-    ],
-    [
-     {
-      "piece": "splitHeap"
-     },
-     0.55,
-     -0.55
+     0,
+     0
     ]
    ],
    "why": "Basil’s stove burns wood; it is the only fire he has"
@@ -3809,8 +3780,8 @@
    "id": "mending_boathouse",
    "name": "a boat corner",
    "at": [
-    -32.4,
-    36.6
+    168.9,
+    -13.8
    ],
    "parts": [
     [
@@ -4109,8 +4080,8 @@
    "id": "drums",
    "name": "a drum corner",
    "at": [
-    183.6,
-    4.6
+    184.95,
+    4.5
    ],
    "parts": [
     [
@@ -4125,7 +4096,7 @@
       "game": "Assets/_Project/Art/Sprites/Wharf/Decor/jerryCans.png",
       "cell": "_4"
      },
-     1.6,
+     1.55,
      -0.2
     ],
     [
@@ -4133,8 +4104,8 @@
       "game": "Assets/_Project/Art/Sprites/Wharf/Decor/handTruck.png",
       "cell": "_4"
      },
-     -1.6,
-     0.3
+     -1.4,
+     -0.1
     ]
    ],
    "why": "beside the fuel shed, a roll from the wharf"

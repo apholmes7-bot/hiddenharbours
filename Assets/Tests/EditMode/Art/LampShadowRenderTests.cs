@@ -75,6 +75,87 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // =============================================================================================
         //  The acceptance
+
+        [TestCase(1)]
+        [TestCase(3)]
+        public void VillageGlass_GreyStoneRemainsGoldUnderOverlappingPools(int count)
+        {
+            RequireAGraphicsDevice();
+            BuildTheStage();
+            var pools = _system.gameObject.AddComponent<LampPoolSystem>();
+            for (int i = 0; i < count; i++)
+            {
+                var lamp = LitLamp(Vector2.zero, .3f);
+                var fitting = lamp.gameObject.AddComponent<PreconfiguredLight>();
+                fitting.Preset = LightPresets.Kind.HungLantern;
+                fitting.FittingColour = LampPalette.Current.VillageGlass;
+                Invoke(fitting, "Awake");
+                lamp.DrawsBloom = false;
+                lamp.Staggers = false;
+                lamp.LampHeightMeters = 2f;
+                // Bound exposure on the grey card so even three pools stay below white.
+                lamp.PoolMaxGain = .55f;
+            }
+            pools.PublishFrame(_cam);
+            Assert.AreEqual(count, pools.ActivePoolCount);
+            var stone = Shoot("village-glass-" + count, 0, false)[(ShotPx + 1) * (ShotPx / 2)];
+            Color.RGBToHSV(stone, out float hue, out float saturation, out _);
+            Debug.Log($"[village-glass] {count} pools {stone} hue {hue * 360} degrees");
+            Assert.That(stone.r, Is.InRange(135, 254));
+            Assert.That(saturation, Is.GreaterThan(.025f));
+            Assert.That(hue * 360, Is.InRange(32f, 56f), stone.ToString());
+            pools.DisableAll();
+        }
+
+        [Test]
+        public void SunReceiver_LowBehindCannotShadeRoof_TallInFrontCan()
+        {
+            RequireAGraphicsDevice();
+            BuildTheStage();
+            // At (0,1) the wall is four metres above its foot. The two
+            // projections cross that exact pixel from opposite sides in Y.
+            SpriteRenderer Stand(string label, int width, int height, float x, float y, float rake)
+            {
+                var go = new GameObject(label);
+                _spawned.Add(go);
+                go.transform.position = new Vector3(x, y, 0);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sharedMaterial = _unlit;
+                var tex = Solid(width, height, new Color32(190, 190, 190, 255));
+                sr.sprite = Sprite.Create(tex, new Rect(0, 0, width, height), new Vector2(.5f, 0), 32);
+                _spawned.Add(sr.sprite);
+                var caster = go.AddComponent<SpriteShadow>();
+                caster.CastsGroundContact = false;
+                Invoke(caster, "Awake");
+                Invoke(caster, "OnEnable");
+                var shadow = go.transform.Find("SpriteShadow").GetComponent<SpriteRenderer>();
+                var block = new MaterialPropertyBlock();
+                shadow.GetPropertyBlock(block);
+                block.SetVector("_ShadowDir", new Vector4(1, 0, 0, 0));
+                block.SetFloat("_ShadowLen", rake);
+                block.SetColor("_ShadowColor", new Color(0, 0, 0, .5f));
+                shadow.SetPropertyBlock(block);
+                shadow.enabled = true;
+                return shadow;
+            }
+
+            var wall = Stand("wall", 96, 192, 0, -3, 0);
+            var low = Stand("picket", 16, 32, -2, .5f, 4);
+            var tall = Stand("tree", 24, 192, -4, -4, 4.8f);
+            int px = (ShotPx / 2 + (int)PxPerMetre) * ShotPx + ShotPx / 2;
+            int Sample(string id) => Shoot("sun-receiver-" + id, 0, false)[px].r;
+            low.enabled = tall.enabled = false;
+            int clear = Sample("clear");
+            low.enabled = true;
+            Assert.AreEqual(clear, Sample("behind"));
+            wall.enabled = false; // remove just the height writer, leaving the wall itself
+            Assert.Less(Sample("unprotected"), clear - 20, "the picket actually crosses the roof");
+            wall.enabled = true;
+            low.enabled = false;
+            tall.enabled = true;
+            Assert.Less(Sample("front"), clear - 20, "the crown reaches above the roof");
+        }
+
         // =============================================================================================
 
         /// <summary>

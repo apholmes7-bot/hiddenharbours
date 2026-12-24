@@ -487,6 +487,9 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
+                // Hall Square grounds (58th source). Art, seasonal state and colliders only.
+                // Reviewed with no nested prefab, passage, travel anchor or loader.
+                "Assets/_Project/Prefabs/Decor/IslandYard/StPetersHallGrounds.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_anchor.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_house.prefab",

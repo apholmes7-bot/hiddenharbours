@@ -48,11 +48,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.False(plan.Any(p => p.blocks && (p.flat || p.role == "deck")));
             Assert.AreEqual(5, plan.Count(p => p.role == "side" && p.blocks));
             var scene = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
-            var route = Regex.Match(scene, @"HiddenHarbours\.Vehicles\.ScheduledTrip[\s\S]*?_outbound:([\s\S]*?)_return:").Groups[1].Value;
+            var route = Regex.Match(scene, @"HiddenHarbours\.Vehicles\.ScheduledTrip[\s\S]*?_outbound:([\s\S]*?)_return:([\s\S]*?)_originPost:");
             float Read(Group g) => float.Parse(g.Value, CultureInfo.InvariantCulture);
-            var road = Regex.Matches(route, @"\{x: ([-.\d]+), y: ([-.\d]+)\}").Cast<Match>()
+            Vector2[] ReadRoad(int group) => Regex.Matches(route.Groups[group].Value, @"\{x: ([-.\d]+), y: ([-.\d]+)\}").Cast<Match>()
                 .Select(m => new Vector2(Read(m.Groups[1]), Read(m.Groups[2]))).ToArray();
-            Assert.GreaterOrEqual(road.Length, 15);
+            var roads = new[] { ReadRoad(1), ReadRoad(2) };
+            foreach (var road in roads) Assert.GreaterOrEqual(road.Length, 15);
             foreach (var p in plan.Where(p => p.blocks))
             {
                 var rect = new Rect(p.At - p.Size / 2, p.Size);
@@ -69,6 +70,7 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 // Sweep the buyer's lane in both directions, allowing a half-width of 1.1 metres.
                 var bounds = new Bounds(rect.center, new Vector3(rect.width + 2.2f, rect.height + 2.2f, 1));
+                foreach (var road in roads)
                 for (int i = 1; i < road.Length; i++)
                 {
                     var delta = road[i] - road[i-1];

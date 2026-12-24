@@ -135,6 +135,8 @@ namespace HiddenHarbours.Vehicles
                               ParkedTrailer trailer = null)
         {
             _trailer = trailer;
+            _meshDriver = null;
+            _trailerDriver = null;
             _trip = trip;
             _machine = machine;
             _driver = driver;
@@ -163,6 +165,7 @@ namespace HiddenHarbours.Vehicles
 
         private void OnDisable()
         {
+            if (_meshDriver != null) _meshDriver.SetWheelPose(0f, 0f);
             if (_delivery != null) _delivery.enabled = false;
             ReleaseSeat();
             ReleaseTrailer();
@@ -183,7 +186,7 @@ namespace HiddenHarbours.Vehicles
             // is the whole cost of not having to think about it again.
             if (!Mathf.Approximately(SecondsPerGameHour(), _plannedSecondsPerGameHour)) { _planned = false; return; }
 
-            VehicleTripPose pose = _plan.SampleAt(clock.HourOfDay);
+            VehicleTripPose pose = _plan.SampleAt(clock.HourOfDay, _machine.Vehicle.Mesh.WheelbaseMeters);
             Pose = pose;
 
             ApplyMachine(pose);
@@ -200,6 +203,7 @@ namespace HiddenHarbours.Vehicles
         /// <c>up</c> is the whole of "point her that way". Z is left alone: the Y-sort owns draw order.</summary>
         SpriteRenderer _delivery;
         VehicleMeshDriver _meshDriver;
+        VehicleMeshDriver _trailerDriver;
 
         // Sample each step directly, including when sleep or loading jumps over the handoff.
         // This is the buyer's stock, never a second interactable or player inventory.
@@ -211,7 +215,6 @@ namespace HiddenHarbours.Vehicles
                 go.transform.SetParent(transform, false);
                 _delivery = go.AddComponent<SpriteRenderer>();
                 _delivery.sprite = _trip.DeliveryLoad;
-                _meshDriver = _machine.GetComponent<VehicleMeshDriver>();
             }
             bool here = pose.LegIndex == VehicleTripPlan.LegRestAtDestination;
             bool delivered = here && hour >= _trip.SetDownHour;
@@ -252,6 +255,9 @@ namespace HiddenHarbours.Vehicles
             Vector3 p = root.position;
             root.position = new Vector3(pose.MachinePosition.x, pose.MachinePosition.y, p.z);
             if (pose.MachineDirection != Vector2.zero) root.up = pose.MachineDirection;
+            if (_meshDriver == null) root.TryGetComponent(out _meshDriver);
+            if (_meshDriver != null)
+                _meshDriver.SetWheelPose(pose.MachineTravelMeters, pose.CurvaturePerMeter, pose.TurnRadians);
 
             // ⚠️ Her controller is left alone deliberately. It integrates a demand nobody is giving
             // (throttle 0, speed 0) and writes a zero velocity onto her rigidbody every fixed step, which
@@ -329,6 +335,8 @@ namespace HiddenHarbours.Vehicles
             body.transform.position = new Vector3(pose.TrailerPosition.x, pose.TrailerPosition.y, p.z);
             if (pose.TrailerDirection != Vector2.zero)
                 body.HeadingDegrees = BoatKinematics.BearingDegrees(pose.TrailerDirection);
+            if (_trailerDriver == null) body.TryGetComponent(out _trailerDriver);
+            if (_trailerDriver != null) _trailerDriver.SetWheelPose(pose.TrailerTravelMeters, 0f);
 
             // ⚠️ An explicit null check, never `?.` — Unity's fake-null makes the null-conditional
             // operator lie about a destroyed component.

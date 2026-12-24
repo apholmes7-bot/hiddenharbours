@@ -43,7 +43,7 @@ namespace HiddenHarbours.App.Editor
         {
             var kit = YardKit.Load();
             if (!YardCatalog.HasMeasuredBearings(kit)) throw new Refusal("Yard boundary bearings are not baked.");
-            return StPetersYards.Yards.Where(y => StPetersVillageYards.TryKey(y.Name, out _))
+            return StPetersYards.Yards.Where(y => StPetersVillageYards.TryKey(y.Name, out _) && !HomesteadYardNames.Contains(y.Name))
                 .Select(y => new VillageYard { Yard = y, Plan = YardDressing.PlanOne(y, kit) }).ToArray();
         }
 
@@ -108,8 +108,23 @@ namespace HiddenHarbours.App.Editor
                 long go = Next("", "GameObject"), tr = Next("", "Transform");
                 var children = new List<long>();
                 int index = 0;
-                foreach (var piece in row.Plan.Pieces)
+                foreach (var planned in row.Plan.Pieces)
                 {
+                    var piece = planned;
+                    if (planned.Role == YardKit.Role.Gate)
+                    {
+                        // Swing the leaf inward around its jamb. Keep the opening and the
+                        // property boundary at their authored positions in every season.
+                        var rad = planned.OutwardBearing * Mathf.Deg2Rad;
+                        var inward = new Vector2(-Mathf.Sin(rad), -Mathf.Cos(rad));
+                        var hinge = new Vector2(-inward.y, inward.x);
+                        var kit = YardKit.Load();
+                        float bearing = Mathf.Repeat(planned.OutwardBearing + 90f,360f);
+                        var leafCentre = planned.Position + hinge * (YardPlan.GateWidthMetres / 2)
+                            + new Vector2(inward.x,inward.y * IsoGround.GroundDepthScale) * (kit.Find(planned.Key).footprintWidthMetres / 2);
+                        piece = new YardDressing.PlannedPiece(planned.Key,planned.Role,leafCentre,
+                            YardCatalog.FacingFor(kit,bearing),bearing);
+                    }
                     string part = piece.Key + "_" + (index++).ToString("000", System.Globalization.CultureInfo.InvariantCulture);
                     var sprite = assets.SpriteFor(piece);
                     if (sprite.Sprite.FileId == 0 || string.IsNullOrEmpty(sprite.Sprite.Guid)) throw new Refusal("Missing yard sprite: " + part);
