@@ -817,9 +817,12 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void EveryTalkOverheard_FindsBothPeopleStandingThere_OnSomeDayOfTheWeek()
+        public void EveryTalkOverheard_FindsBothPeopleStandingThere_OnSomeDayOfTheWeek(
+            [Values(WorldSeeds.Authored, 1, 42, 2026, 900001, 7654321)] int drawn)
         {
             MeantWind();
+            _env.StandIn(Here);
+            InTheGameOf(drawn == WorldSeeds.Authored ? drawn : _env.FairSeed(drawn));
             var library = Resources.Load<ConversationLibrary>("ConversationLibrary");
             ConversationDef[] talks = library.Conversations.Where(c => c != null && c.RegionId == Here).ToArray();
             Assert.Greater(talks.Length, 22);
