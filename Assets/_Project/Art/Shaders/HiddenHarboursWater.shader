@@ -8526,6 +8526,11 @@ Shader "HiddenHarbours/Water"
                 // floor's gate (_WashFloorPainted) and the depth bands' dither (_DepthDitherWashMute); both 0 = no
                 // change anywhere.
                 float washBand = step(0.5, washPresence) * step(depth, _WashSeawardDepth);
+                // Its seaward end comes in by a varying depth, in flat patches on the art grid (the size and the depth of
+                // _WashSandFade), so the pale sand never stops on one drawn contour of the ground.
+                [branch] if (washBand > 0.0 && _WashSandFade.w > 0.0)
+                    washBand *= step(depth, _WashSeawardDepth
+                                         - _WashSandFade.w * FoamValueNoise(Pixelize(worldXY) / max(_WashSandFade.z, 1e-3)));
                 // THE LINE IS MEASURED ON THE GROUND, PER PIXEL (v7, the editor look of 11-15): a wet pixel is on
                 // the line when the drawn edge lies within _WashLineWidth metres of ground SHOREWARD of it, i.e.
                 // the seabed one line-width up the shore normal is above the same drawn level. The run-up is held
