@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.Core;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Economy;
 using HiddenHarbours.Player;
 using HiddenHarbours.World;
 
@@ -178,6 +179,45 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1, _bought.Count);
             Assert.IsFalse(string.IsNullOrWhiteSpace(SlipBoatSale.LineFor(sale, SlipBoatSaleResult.AlreadyHis)),
                 "pressing on her once she is his says she needs mending");
+        }
+
+        [TestCase("MusselBoatOffer")]
+        [TestCase("PuntOffer")]
+        public void TheYard_SellsNoHull_BeforeTheFirstDoryIsLaunched(string asset)
+        {
+            var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/" + asset);
+            Assert.IsNotNull(offer, asset + " is missing");
+            var save = NewGameOnTheSlip();
+            var purse = new Purse(offer.Price + 1);
+            GameServices.Save = save;
+            var shop = new GameObject("Yard"); _spawned.Add(shop);
+            var seller = shop.AddComponent<Shipwright>();
+            var stock = new BuyCatalog.CatalogStock(new[] { offer }, null, null, null, null, null, null);
+            BuyRow Row()
+            {
+                var rows = new List<BuyRow>();
+                BuyCatalog.BuildFrom(new BuyCatalog.SellerArms(seller, null, null, null, null, null, null), stock,
+                    purse.Money, save.Current, null, rows);
+                return rows[0];
+            }
+
+            Assert.IsFalse(Row().Quote.CanBuy, "the book must not offer the sale");
+            Assert.AreEqual("Launch the dory first.", new CatalogBook(8).StatusFor(Row()));
+            Assert.IsFalse(BuyCatalog.Confirm(Row()));
+            Assert.IsFalse(seller.TryBuy(offer, purse));
+            Assert.AreEqual(offer.Price + 1, purse.Money, "refused before any money moves");
+            Assert.IsEmpty(_bought);
+            CollectionAssert.DoesNotContain(save.Current.OwnedBoats, offer.BoatId);
+
+            // Basil's own sale is not a hull off the yard's book: she is what gets him afloat.
+            Assert.AreEqual(SlipBoatSaleResult.Bought, SlipBoatSale.TryBuy(Sale(), save, new Purse(Sale().Price)));
+            _bought.Clear();
+
+            save.SetFlag(SlipDoryStory.OnTheSlipFlag, false);
+            Assert.IsTrue(Row().Quote.CanBuy, "and the yard sells once she is in the water");
+            Assert.IsTrue(seller.TryBuy(offer, purse));
+            Assert.AreEqual(1, purse.Money);
+            Assert.AreEqual(1, _bought.Count);
         }
 
         [Test]
