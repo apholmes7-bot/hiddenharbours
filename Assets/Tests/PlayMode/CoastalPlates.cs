@@ -514,6 +514,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     _walker.position=far;
                     for(int i=-1;i<=1;i++)yield return Frame($"{shot.Item1}-{i+1}",shot.Item2+i*.25,centre,15);
                 }
+                yield return HenComingDown();
             }
             var prev=new BirdPose[first];
             int jumps=0, feet=0, dry=0, splash=0, patter=0, blink=0;
@@ -562,6 +563,27 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Positive(patter);
         }
 
+        // One brown hen settling on the raft by daylight, for the camera.
+        IEnumerator HenComingDown()
+        {
+            var water=_library.Places[3];
+            for(int slot=0;slot<water.Site.cap;slot++)
+            {
+                var hen=new BirdHabits(GameServices.Environment.WorldSeed,water.Species.Profile,new[]{water.Site},water.Site,slot,_flock,
+                    secondsPerDay:GameServices.SecondsPerDay);
+                for(double t=0;t<7*GameServices.SecondsPerDay;t+=.25)
+                {
+                    double hour=t%GameServices.SecondsPerDay/GameServices.SecondsPerDay*24;
+                    if(hour<8||hour>16)continue;
+                    var p=hen.Schedule(t);
+                    if(p.State!="splash_hen")continue;
+                    var at=new Vector2((float)p.X,(float)p.Y);
+                    Debug.Log($"BIRD CHECK hen {slot} t={t} {at}");
+                    for(int i=0;i<12;i++)yield return Frame($"hen-{i:00}",t-.75+i/8d,at,10);
+                    yield break;
+                }
+            }
+        }
         void CheckAllocations(double morning, Vector2 far)
         {
             Step(morning,far);
@@ -586,7 +608,7 @@ namespace HiddenHarbours.Tests.PlayMode
             int original=seed.intValue;
             int returns=0, flights=0;
             double worst=0, settling=0;
-            int snapped=0;
+            int snapped=0, spins=0;
             try
             {
                 for(int n=0;n<32;n++)
@@ -617,6 +639,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             Assert.True(b.Here,"vanished during warning");
                             double d=BirdHabits.Hyp(b.X-a.X,b.Y-a.Y);
                             airborne|=b.Wing;
+                            if(warned==BirdFright.Phase.Rejoin&&a.State is "walk" or "walk_dry" or "stalk"&&d<.001)spins++;
                             if(warned==BirdFright.Phase.Alert&&mode!=warned)
                             {
                                 settling=System.Math.Max(settling,d);
@@ -640,10 +663,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 seed.intValue=original;
                 env.ApplyModifiedPropertiesWithoutUndo();
             }
-            Debug.Log($"BIRD CHECK 32 seeds returns={returns} flights={flights} largest ground step={worst} at the moment he settles={settling:F2} over a metre={snapped}");
+            Debug.Log($"BIRD CHECK 32 seeds returns={returns} flights={flights} largest ground step={worst} at the moment he settles={settling:F2} over a metre={snapped} steps on the spot={spins}");
             Assert.Greater(returns,20);
             Assert.Positive(flights);
             Assert.LessOrEqual(worst,.3);
+            Assert.Zero(snapped);
+            Assert.Zero(spins);
         }
 
         double Body(int slot, BirdPose p)
