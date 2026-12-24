@@ -2,6 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Text;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Art;
 using HiddenHarbours.Art.Editor;
 using HiddenHarbours.Core;
@@ -12,6 +15,35 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class StPetersLayerRefresh
     {
+        // The narrow refresh leaves all non-yard roots and the Hall Square paint alone.
+        public static void ApplyYardBoundaries()
+        {
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).path == ScenePath) throw new Refusal("Close St Peters first");
+            string before = File.ReadAllText(ScenePath);
+            var source = SceneYaml.Parse(before);
+            // The washing line and basket are in the generated grounds prefab.
+            // StandSquare emits that prefab. No square scene edits belong to this refresh.
+            if (!StandSquare(source, new HallSquarePlan()).IsEmpty)
+                throw new Refusal("Hall Square needs a separate update");
+            string next = RefreshYards(source).Render();
+            if (RefreshYards(SceneYaml.Parse(next)).Render() != next)
+                throw new Refusal("Yard boundaries changed on the second run");
+            if (File.ReadAllText(ScenePath) != before) throw new Refusal("St Peters changed during the patch");
+            if (next != before) File.WriteAllText(ScenePath, next, new UTF8Encoding(false));
+            Debug.Log("Yard boundaries changed=" + (next != before));
+        }
+
+        static SceneYaml RefreshYards(SceneYaml scene)
+        {
+            var assets = new EditorVillageBoundaryAssets();
+            var yard = StPetersYards.Require(StPetersYards.GinnyPlotYard);
+            var ginny = new VillageYard { Yard = yard, Plan = YardDressing.PlanOne(yard, YardKit.Load()) };
+            scene = YardBoundaries(scene, new[] { ginny }, assets, "GinnyPlotYard").Apply(scene);
+            scene = VillageYardBoundaries(scene, ReadVillageYards(), assets).Apply(scene);
+            return HomesteadYardBoundaries(scene, ReadHomesteadYards(), assets).Apply(scene);
+        }
+
         public sealed class VillageYard
         {
             public Yard Yard;
