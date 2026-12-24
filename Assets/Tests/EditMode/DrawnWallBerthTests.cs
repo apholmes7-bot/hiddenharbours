@@ -61,6 +61,69 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsEmpty(faults, string.Join("\n", faults));
         }
 
+        /// <summary>The neighbours' wall berths, their working days and his own berth are one rule.</summary>
+        [Test]
+        public void TheNeighboursAtTheCreeksWall_LieByTheSameRuleAsHisOwnBoat()
+        {
+            var slot = Slot("NineMileCreekApron");
+            int laid = 0;
+            var faults = new List<string>();
+            foreach (var owner in NineMileCreekMooredFleet.LoadOwners())
+            {
+                if (owner.LiesAtTheFloat) continue;
+                laid++;
+                Vector2 berth = NineMileCreekGroundSteps.WallBerth(owner.BerthIndex, NineMileCreekMooredFleet.HalfBeamOf(owner));
+                if (Mathf.Abs(berth.y - slot.Centre(owner.Boat).y) > 1e-3f)
+                    faults.Add($"{owner.Id} lies at {berth.y:0.000}, his own boat of that beam at {slot.Centre(owner.Boat).y:0.000}");
+                foreach (var day in PotDays())
+                    if (day.OwnerId == owner.Id && Vector2.Distance(day.BerthPosition, berth) > 0.005f)
+                        faults.Add($"{day.Id} comes home to {day.BerthPosition}, her berth is {berth}");
+                var her = HullFootprint.FromHeading(berth, slot.Heading, owner.Boat.LengthMeters, HullPresence.HalfBeamOf(owner.Boat));
+                float outside = her.Center.y - her.HalfBeam;
+                if (outside < slot.Working.yMin) faults.Add($"{owner.Id}'s outer side {outside:0.00} is outside the water kept for the fleet");
+            }
+            Assert.AreEqual(5, laid);
+            Assert.IsEmpty(faults, string.Join("\n", faults));
+        }
+
+        static IEnumerable<HiddenHarbours.Fishing.NpcPotDayDef> PotDays()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:NpcPotDayDef", new[] { "Assets/_Project/Data/Traps" }))
+                yield return AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.NpcPotDayDef>(AssetDatabase.GUIDToAssetPath(guid));
+        }
+
+        [Test]
+        public void TheIslandBoatAtStPeters_LiesOffThePierAsHisOwnDoes()
+        {
+            var slot = Slot("StPetersLadder");
+            foreach (var guid in AssetDatabase.FindAssets("t:BoatOwnerDef", new[] { "Assets/_Project/Data/Boats" }))
+            {
+                var owner = AssetDatabase.LoadAssetAtPath<BoatOwnerDef>(AssetDatabase.GUIDToAssetPath(guid));
+                foreach (var day in PotDays())
+                    if (day.OwnerId == owner.Id && day.RegionSceneName == "StPeters")
+                    {
+                        Assert.That(day.BerthPosition.y, Is.EqualTo(slot.Centre(owner.Boat).y).Within(0.02f), owner.Id);
+                        return;
+                    }
+            }
+            Assert.Fail("no island boat");
+        }
+
+        [Test]
+        public void TheTrawlerAtRicePoint_LiesByTheSameRuleAsHisOwnBoat()
+        {
+            var slot = Slot("RicePointFace");
+            var fleet = Resources.Load<NpcTrawlFleet>(NpcTrawlFleet.ResourcesPath);
+            foreach (var trawler in fleet.Trawlers)
+            {
+                var day = trawler.Day;
+                var her = HullFootprint.FromHeading(day.BerthPosition, day.BerthHeadingDegrees, trawler.Hull.LengthMeters,
+                    HullPresence.HalfBeamOf(trawler.Hull));
+                Assert.That(day.BerthHeadingDegrees, Is.EqualTo(slot.Heading).Within(0.05f), "drawn along the drawn wall");
+                Assert.That(slot.DrawnClearance(her), Is.EqualTo(0f).Within(DrawnTolerance), "her side at the wall's drawn foot");
+            }
+        }
+
         /// <summary>A background boat whose art is one picture rides the tide too, as the ones with a full compass do.</summary>
         [Test]
         public void EveryBackgroundBoat_IsBuiltToRideTheTide([Values(true, false)] bool compass)

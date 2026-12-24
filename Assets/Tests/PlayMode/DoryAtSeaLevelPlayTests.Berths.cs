@@ -146,6 +146,85 @@ namespace HiddenHarbours.Tests.PlayMode
         private static void SeekToHour(int day, float hour) =>
             GameServices.Clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
 
+        private static List<MooredBoat> MooredIn(string scene)
+        {
+            var found = new List<MooredBoat>();
+            foreach (MooredBoat m in Object.FindObjectsByType<MooredBoat>(FindObjectsSortMode.None))
+                if (m.gameObject.scene.name == scene && m.IsPresented) found.Add(m);
+            found.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            return found;
+        }
+
+        /// <summary>Before dawn, when the whole fleet is home: every neighbour at the creek's wall lies as the player's
+        /// own boat does beside them. Then St Peters: his boat at the ladder and the neighbour's at the landing.</summary>
+        [UnityTest, Timeout(2_400_000)]
+        public IEnumerator TheNeighboursAtTheWall_LieAsHisOwnBoatDoes()
+        {
+            yield return Begin();
+            var failures = new List<string>();
+            yield return BoardAtThePier();
+            yield return TakeTheOars();
+            DeepWaterBuoy(out Vector2 mark);
+            PutHer(mark - Vector2.up * LineSpacingMetres);
+            yield return Wear("CapeIslander");
+            yield return TravelTo(NineMileCreekId, NineMileCreek);
+            SeekToHour(31, 3f);
+            yield return Hold(0f);
+            float his = OffTheWall(out PlayerBerth slot);
+            int atTheWall = 0;
+            foreach (MooredBoat m in MooredIn(NineMileCreek))
+            {
+                if (m.Owner == null || m.Owner.LiesAtTheFloat) continue;
+                atTheWall++;
+                float off = slot.DrawnClearance(m.GetComponent<IHullPresence>().Footprint);
+                Say($"{m.name} at {Fmt(m.transform.position)}: {off:0.00} m off the wall's drawn foot, his {his:0.00} m");
+                if (Mathf.Abs(off) > SameHeightMetres) failures.Add($"{m.name}: {off:0.00} m off the wall's drawn foot");
+            }
+            Assert.AreEqual(5, atTheWall, "the wall fleet");
+            SeekToHour(31, 18.5f);      // the working boats are home again and it is light
+            foreach (float water in Waters)
+            {
+                yield return Hold(water);
+                yield return Shoot($"creek-neighbours-{Tide(water)}");
+            }
+            yield return TravelTo(StPetersId, StPeters);
+
+            PutHer(mark - Vector2.up * LineSpacingMetres);
+            yield return Wear("LobsterInshoreOpenNorthumberland");
+            var boat = _dory.GetComponent<BoatController>();
+            Vector2 atTheLadder = boat.Berths.At(StPetersId, new Vector2(232.35f, 0.3f)).Centre(boat.Hull);
+            Object.FindFirstObjectByType<RegionTravelCoordinator>().RestoreBoat(new Whereabouts(StPetersId, atTheLadder, 90f));
+            yield return Frames(20);
+            foreach (float water in Waters)
+            {
+                yield return Hold(water);
+                yield return Shoot($"st-peters-his-boat-{Tide(water)}");
+            }
+            MooredBoat landry = null;
+            foreach (MooredBoat m in MooredIn(StPeters)) landry = m;
+            Assert.IsNotNull(landry, "the island boat");
+            Vector2 berth = StPetersWharf.LandingBerth().position;
+            // She comes alongside only to land her catch and otherwise lies to her mooring.
+            for (int day = 31; day < 39 && Vector2.Distance(landry.transform.position, berth) > 0.1f; day++)
+                for (float hour = 7f; hour < 19f && Vector2.Distance(landry.transform.position, berth) > 0.1f; hour += 0.1f)
+                {
+                    SeekToHour(day, hour);
+                    yield return Frames(4);
+                }
+            Say($"{landry.name} alongside at {GameServices.Clock.HourOfDay:0.0}");
+            Assert.Less(Vector2.Distance(landry.transform.position, berth), 0.1f, "she is not home by daylight");
+            PutHer(berth + new Vector2(0f, -8f));
+            foreach (float water in Waters)
+            {
+                yield return Hold(water);
+                float hers = PictureHeight(landry.gameObject);
+                Say($"{landry.name}, water {water:0.0}: drawn {hers:0.00} m above her place, his {PictureHeight(_dory):0.00} m");
+                if (Mathf.Abs(hers - PictureHeight(_dory)) > SameHeightMetres) failures.Add($"{landry.name} at {water:0.0}: drawn {hers:0.00} m up");
+                yield return Shoot($"st-peters-landry-{Tide(water)}");
+            }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
         private static float SpriteHeight(Transform mark) => mark.Find("Visual").position.y - mark.position.y;
 
         /// <summary>The background fishing boats beside their own buoys: lying to them, and under way between them.</summary>

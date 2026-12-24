@@ -86,7 +86,8 @@ namespace HiddenHarbours.Tests.EditMode
             Vector2 rail = NpcPotLanding.ToWorld(_def, _def.StepAshoreLocalMeters);
             Assert.That(top.y, Is.GreaterThan(WallFaceY), "the first point is on the wharf, behind the wall's face");
             Assert.That(rail.y, Is.LessThan(WallFaceY), "she steps off from the boat's side of the wall");
-            Assert.That((top - rail).magnitude, Is.LessThan(5f), "the ladder is at her rail, not a jump away");
+            // By plan: laid at the wall as it is drawn, she stands off the face by some 1.2 m more than her fenders.
+            Assert.That((top - rail).magnitude, Is.LessThan(5f + 1.25f), "the ladder is at her rail, not a jump away");
 
             Vector2 counter = _def.LandingRoute[_def.LandingRoute.Length - 1];
             Vector2 buyer = NineMileCreekMainland.FishBuyerPos;

@@ -726,7 +726,9 @@ namespace HiddenHarbours.Tests.EditMode
                 var (length, draught, halfBeam) = Hull(BoatData(GuidField(owner, "Boat")));
                 Vector2 c = WorldPosition(go);
                 Assert.That(Number(moored, "_headingDegrees"), Is.EqualTo(G.BerthHeadingDegrees), $"{Name(go)} lies along the face");
-                Assert.That(c.y + halfBeam, Is.EqualTo(G.FenderLineY).Within(0.01f), $"{Name(go)} lies against the fender line");
+                Assert.That(c.y + halfBeam * HiddenHarbours.Core.IsoGround.GroundDepthScale,
+                    Is.EqualTo(HiddenHarbours.Art.TidalFaceWaterline.WaterlineWorldY(G.NorthFaceY, G.DeckElevation, 0f)).Within(2f / 32f),
+                    $"{Name(go)} lies with her drawn side at the wall's drawn foot");
                 float bed = Highest(new Rect(c.x - length / 2f, c.y - halfBeam, length, 2f * halfBeam), 0.05f);
                 float clearance = Low - draught - bed;
                 TestContext.WriteLine($"{Name(go)}: {Shown(length)} x {Shown(2f * halfBeam)} m, draught {Shown(draught)}, " +

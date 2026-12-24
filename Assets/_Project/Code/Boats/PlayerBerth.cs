@@ -75,15 +75,18 @@ namespace HiddenHarbours.Boats
         public bool Fits(BoatHullDef hull) => hull != null && hull.LengthMeters <= Length
             && HullPresence.HalfBeamOf(hull) <= HalfBeam && hull.DraughtMeters <= Draught;
 
-        public Vector2 Centre(BoatHullDef hull)
+        public Vector2 Centre(BoatHullDef hull) => Centre(hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+
+        /// <summary>Where a hull of this size lies against this wall. The neighbours' berths along it take
+        /// their distance off the wall from here too, so two boats beside each other meet it alike.</summary>
+        public Vector2 Centre(float lengthMetres, float halfBeamMetres)
         {
             if (HasDrawnWall)
                 return Face + Seaward * (DrawnFootOffLip + DrawnReachToWall(HullFootprint.FromHeading(
-                    Vector2.zero, Heading, hull.LengthMeters, HullPresence.HalfBeamOf(hull)), true));
-            float side = Gap + HullPresence.HalfBeamOf(hull);
+                    Vector2.zero, Heading, lengthMetres, halfBeamMetres), true));
             return NorthHead
-                ? Face + Vector2.right * (Gap + hull.LengthMeters * .5f)
-                : Face + Vector2.down * side;
+                ? Face + Vector2.right * (Gap + lengthMetres * .5f)
+                : Face + Vector2.down * (Gap + halfBeamMetres);
         }
 
         public static void Refuse() => EventBus.Publish(new DevNotice("Too big for this berth. Try open water.", true));
