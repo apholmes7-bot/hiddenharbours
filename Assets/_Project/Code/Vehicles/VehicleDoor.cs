@@ -31,7 +31,7 @@ namespace HiddenHarbours.Vehicles
     /// EditMode fixture) that is a no-op rather than a null reference.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IImplementSeat, IRoadLightSwitch
+    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IDriveReadout, IImplementSeat, IRoadLightSwitch
     {
         [Tooltip("How close (m) the player must stand to work the door. Forgiving enough not to hunt for " +
                  "a spot (P5), tight enough that you cannot open the driver's door from the curb side — " +
@@ -186,6 +186,25 @@ namespace HiddenHarbours.Vehicles
         /// <inheritdoc/>
         public bool RunningLights => _driving || DriveSeats.IsOccupied(this);
         private bool _driving;
+        private IHeadlampStatus _lamps;
+
+        public DriveReading Reading
+        {
+            get
+            {
+                if (!IsAlive) return default;
+                if (_controller == null && !TryGetComponent(out _controller)) return default;
+                if (_parked == null) TryGetComponent(out _parked);
+                var paint = _parked != null ? _parked.Paint : null;
+                // Dressing can happen after boarding, or replace the child while riding.
+                if (_lamps as UnityEngine.Object == null) _lamps = GetComponentInChildren<IHeadlampStatus>(true);
+                bool occupied = RunningLights;
+                return new DriveReading(_controller.SpeedMetersPerSecond, _controller.Throttle,
+                    _controller.Steer, occupied && _controller.Brake,
+                    occupied && _lamps != null && _lamps.HeadlampsLit, _controller.IsTowing,
+                    paint != null ? paint.Id : null);
+            }
+        }
 
         public void TakeControls()
         {
