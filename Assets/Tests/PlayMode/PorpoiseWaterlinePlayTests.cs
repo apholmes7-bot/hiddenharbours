@@ -44,6 +44,16 @@ namespace HiddenHarbours.Tests.PlayMode
         Sprite Coat(Color32 tint) => Keep(Sprite.Create(Cell(tint, false), new Rect(0, 0, 60, 58),
             new Vector2(.5f, 41f / 58), 32, 0, SpriteMeshType.FullRect));
 
+        // How high the game draws a swell over deep water: by the rule of the hulls and of the animals,
+        // not by the tide's. The island's own sea says it where the island is loaded.
+        static float Lift(float swell)
+        {
+            if (!DisplacedSea.TryGet(out DisplacedSeaState sea))
+                sea = new DisplacedSeaState(AssetDatabase.LoadAssetAtPath<GameConfig>(
+                    "Assets/_Project/Data/Config/GameConfig.asset").WaveExaggeration, ShoreFadeMath.MinBandMeters);
+            return ShoreFadeMath.DisplacedHeight(swell, float.MaxValue, sea.ShoreFadeBandMeters, sea.Exaggeration);
+        }
+
         [UnityTest]
         public IEnumerator RollAgainstDory()
         {
@@ -88,12 +98,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 Above = Coat(new Color32(44, 51, 62, 255)), Under = Coat(new Color32(53, 113, 124, 255)),
                 Height = Cell(default, true), Zero = -1, Range = 1.6f
             };
+            Debug.Log($"[waterline] a swell of 30 cm is drawn {100 * Lift(.3f):F0} cm high, the island's sea {DisplacedSea.IsActive}");
             var clip = Resources.Load<SeaMammalDef>("SeaMammals/HarbourPorpoise").Roll;
             foreach (float wave in new[] { 0f, .3f, .6f })
                 for (int f = -1; f < clip.Depth.Length; f++)
                 {
                     float swell = wave * Mathf.Cos((f - 3) * Mathf.PI / 8);
-                    Vector2 rise = Vector2.up * TidalRide.ScreenRise(swell, 0);
+                    Vector2 rise = Vector2.up * Lift(swell);
                     root.transform.position = centre + rise;
                     Vector2 plan = centre + new Vector2(3 + f * .25f, 0);
                     if (f < 0) picture.Hide();
@@ -129,7 +140,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int f = -1; f <= 9; f++)
                 {
                     float swell = wave * Mathf.Cos((f - 3) * Mathf.PI / 8);
-                    Vector2 lift = Vector2.up * TidalRide.ScreenRise(swell, 0);
+                    Vector2 lift = Vector2.up * Lift(swell);
                     root.transform.position = centre + lift;
                     if (f >= 0)
                     {
