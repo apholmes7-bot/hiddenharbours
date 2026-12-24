@@ -1,0 +1,5 @@
+# The contracts stamp a hash over the rig text: keep line ends the same everywhere. PNG stays on LFS.
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf

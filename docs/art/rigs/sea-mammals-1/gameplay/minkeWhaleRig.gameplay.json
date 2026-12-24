@@ -1,0 +1,436 @@
+{
+ "schema": "hidden-harbours/creature-gameplay@1",
+ "rig": "minkeWhaleRig.js",
+ "exportSymbol": "MinkeWhaleIso",
+ "derivedFromRigSha256": "ee1146178f242151c9ef77658c7e01a22f393117e9218512b244f93fdbefb866",
+ "units": "metres",
+ "frame": {
+  "origin": "the pivot: the still water line under the middle of the animal",
+  "axes": "+x right side, +y nose, +z up",
+  "scale_px_per_m": 32,
+  "dirs": 8,
+  "dir0": "nose toward +y (N), 45deg steps CW"
+ },
+ "authoring": "Written by tools/species.cjs from the rig and the hand-set numbers in that file. Do not hand-edit.",
+ "creature": {
+  "label": "MINKE WHALE",
+  "species_id_proposed": "wildlife.minke_whale",
+  "length_m": 8,
+  "body": {
+   "length_m": 8,
+   "girth_r_m": 0.8,
+   "fin_h_m": 0.4,
+   "flipper_m": 1.2,
+   "fluke_w_m": 2.1
+  },
+  "min_water_m": 8,
+  "cruise_m_s": 2,
+  "deepest_travel_m": 7,
+  "group": [
+   1,
+   1
+  ],
+  "hours_present": [
+   [
+    2.5,
+    21.5
+   ]
+  ],
+  "hours_for_pictures": [
+   6,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn",
+   "Early Spring"
+  ]
+ },
+ "STATES": {
+  "travel": {
+   "frames": 8,
+   "ms": 300,
+   "seconds": 2.4,
+   "v": 2,
+   "loop": true,
+   "next": [
+    "rise",
+    "veer_left",
+    "veer_right"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.9,
+    1.9,
+    1.9,
+    1.9,
+    1.9,
+    1.9,
+    1.9,
+    1.9
+   ],
+   "sea_marks": []
+  },
+  "rise": {
+   "frames": 5,
+   "ms": 200,
+   "seconds": 1,
+   "v": 2,
+   "loop": false,
+   "next": [
+    "roll",
+    "arch"
+   ],
+   "picture_frames": [
+    3,
+    4
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     2.172,
+     2.172,
+     2.172,
+     2.172,
+     1.828
+    ],
+    "metres_above_still_water": [
+     0,
+     0,
+     0,
+     0.105,
+     0.23
+    ]
+   },
+   "body_axis_depth_m": [
+    1.616,
+    1.461,
+    1.285,
+    1.098,
+    0.908
+   ],
+   "sea_marks": [
+    "blow_minke"
+   ]
+  },
+  "roll": {
+   "frames": 10,
+   "ms": 250,
+   "seconds": 2.5,
+   "v": 2,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     1.609,
+     1.359,
+     0.984,
+     0.391,
+     -0.016,
+     -0.328,
+     -0.641,
+     -0.922,
+     -1.172,
+     -1.422
+    ],
+    "metres_above_still_water": [
+     0.383,
+     0.453,
+     0.484,
+     0.484,
+     0.539,
+     0.578,
+     0.609,
+     0.516,
+     0.515,
+     0.635
+    ]
+   },
+   "body_axis_depth_m": [
+    0.703,
+    0.502,
+    0.343,
+    0.24,
+    0.2,
+    0.227,
+    0.318,
+    0.466,
+    0.66,
+    0.884
+   ],
+   "sea_marks": [
+    "wake_large"
+   ],
+   "fin_foot": {
+    "use": "where the wake is placed, while it is above the water",
+    "metres_ahead_of_pivot": [
+     -1.516,
+     -1.56,
+     -1.593,
+     -1.609,
+     -1.602,
+     -1.568,
+     -1.511,
+     -1.434,
+     -1.346,
+     -1.258
+    ],
+    "metres_above_still_water": [
+     -0.719,
+     -0.491,
+     -0.255,
+     -0.028,
+     0.168,
+     0.315,
+     0.398,
+     0.409,
+     0.348,
+     0.218
+    ]
+   }
+  },
+  "arch": {
+   "frames": 10,
+   "ms": 250,
+   "seconds": 2.5,
+   "v": 2,
+   "loop": false,
+   "next": [
+    "dive",
+    "travel"
+   ],
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     1.297,
+     0.797,
+     0.422,
+     0.109,
+     -0.172,
+     -0.484,
+     -0.797,
+     -1.109,
+     -1.391,
+     -1.641
+    ],
+    "metres_above_still_water": [
+     0.641,
+     0.664,
+     0.672,
+     0.703,
+     0.733,
+     0.758,
+     0.703,
+     0.699,
+     0.889,
+     0.91
+    ]
+   },
+   "body_axis_depth_m": [
+    0.314,
+    0.15,
+    0.05,
+    0.02,
+    0.052,
+    0.131,
+    0.254,
+    0.414,
+    0.608,
+    0.833
+   ],
+   "sea_marks": [
+    "wake_large",
+    "ring_large"
+   ],
+   "fin_foot": {
+    "use": "where the wake is placed, while it is above the water",
+    "metres_ahead_of_pivot": [
+     -1.571,
+     -1.604,
+     -1.619,
+     -1.611,
+     -1.578,
+     -1.521,
+     -1.443,
+     -1.352,
+     -1.26,
+     -1.176
+    ],
+    "metres_above_still_water": [
+     -0.351,
+     -0.098,
+     0.131,
+     0.316,
+     0.453,
+     0.546,
+     0.588,
+     0.573,
+     0.498,
+     0.367
+    ]
+   }
+  },
+  "dive": {
+   "frames": 6,
+   "ms": 300,
+   "seconds": 1.8,
+   "v": 2,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.9,
+    2.35,
+    2.8,
+    3.25,
+    3.7,
+    4.15
+   ],
+   "sea_marks": []
+  },
+  "veer_left": {
+   "frames": 4,
+   "ms": 340,
+   "seconds": 1.36,
+   "v": 2.2,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.9,
+    2.15,
+    2.4,
+    2.65
+   ],
+   "sea_marks": []
+  },
+  "veer_right": {
+   "frames": 4,
+   "ms": 340,
+   "seconds": 1.36,
+   "v": 2.2,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "picture": "none",
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.9,
+    2.15,
+    2.4,
+    2.65
+   ],
+   "sea_marks": []
+  }
+ },
+ "TRANSITIONS": [
+  [
+   "travel",
+   "rise"
+  ],
+  [
+   "travel",
+   "veer_left"
+  ],
+  [
+   "travel",
+   "veer_right"
+  ],
+  [
+   "rise",
+   "roll"
+  ],
+  [
+   "rise",
+   "arch"
+  ],
+  [
+   "roll",
+   "travel"
+  ],
+  [
+   "arch",
+   "dive"
+  ],
+  [
+   "arch",
+   "travel"
+  ],
+  [
+   "dive",
+   "travel"
+  ],
+  [
+   "veer_left",
+   "travel"
+  ],
+  [
+   "veer_right",
+   "travel"
+  ]
+ ],
+ "BOATS": {
+  "rule": "GullFlush LeadMetres and Threatens with their default numbers, half the animal's length added all round",
+  "lead_scale": 1.5,
+  "still_below_m_s": 0.15,
+  "never_surfaces_within_m_of_a_hull": 7,
+  "fleeSpeed": 3,
+  "returnSpeed": 3.8,
+  "sinkSpeed": 0.8,
+  "underSeconds": 12,
+  "giveUpSeconds": 90,
+  "shySeconds": 60,
+  "turnRate": 0.5
+ }
+}
