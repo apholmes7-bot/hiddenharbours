@@ -477,6 +477,7 @@ namespace HiddenHarbours.World
                 : WorldStrings.Conversation(it.ConversationId, metBefore);
             NpcDef npc = it.Npc;
             List<DialogueOption> rows = it.HasNpcData ? DialogueOptionPicker.RowsFor(npc.Dialogue.Options) : null;
+            string[] greeting = text;
 
             // A supply run under way adds the teller's lines and the givers' and ask-around rows (data in
             // Resources/NpcSupplies). Outside that window both calls hand back exactly what went in.
@@ -501,6 +502,14 @@ namespace HiddenHarbours.World
                 text = PhotoRequestTalk.WithLines(npc.Id, text, GameServices.Save, _flagStore, out photoHeard);
             if (text == null || text.Length == 0) return;
 
+            // What this neighbour has to say about the day (data in Resources/NeighbourTalk), in the greeting's
+            // place. Never at a first meeting, nor in a talk that gives or closes a task; a task's reminder
+            // comes before it.
+            System.Action neighbourHeard = null;
+            if (it.HasNpcData && string.IsNullOrEmpty(runFlag) && photoHeard == null)
+                text = NeighbourTalk.WithLine(it, metBefore, greeting, text, CurrentActor().PlayerKey,
+                                              GameServices.Save, _flagStore, out neighbourHeard);
+
             // A speaker who reads the weather ends on today's read of it (WeatherReadDef): worked out
             // from the sim's wind through Core, so it is always true. A new array, never the asset's own.
             if (it.HasNpcData && npc.Dialogue.WeatherRead != null)
@@ -524,6 +533,7 @@ namespace HiddenHarbours.World
                       if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true);
                       if (!string.IsNullOrEmpty(runFlag)) _flagStore.Set(runFlag, true);
                       if (photoHeard != null && !_presenter.WasCancelled) photoHeard();
+                      if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
                   });
         }
 
@@ -582,8 +592,19 @@ namespace HiddenHarbours.World
             var all = new string[own.Length + gate.Lines.Length];
             System.Array.Copy(own, all, own.Length);
             System.Array.Copy(gate.Lines, 0, all, own.Length, gate.Lines.Length);
+
+            // What they have to say about the day comes after the gate's line, as after any task's words. The
+            // night before the weather turns belongs to the story alone.
+            System.Action neighbourHeard = null;
+            if (!gate.IsPendingMorning)
+                all = NeighbourTalk.WithLine(it, metBefore, own, all, CurrentActor().PlayerKey,
+                                             GameServices.Save, _flagStore, out neighbourHeard);
             Speak(it, all, DialogueOptionPicker.RowsFor(npc.Dialogue.Options), npc.Dialogue.Id,
-                  () => { if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true); });
+                  () =>
+                  {
+                      if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true);
+                      if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
+                  });
             return true;
         }
 
