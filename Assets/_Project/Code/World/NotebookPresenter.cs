@@ -922,6 +922,7 @@ namespace HiddenHarbours.World
         private sealed class PolaroidPicture
         {
             public string Thumbnail;
+            public int Less;
             public Texture2D Texture;
             public Sprite Sprite;
         }
@@ -1002,11 +1003,11 @@ namespace HiddenHarbours.World
             return card;
         }
 
-        private Sprite PolaroidSprite(int number, string thumbnail, out int width, out int height)
+        private Sprite PolaroidSprite(int number, string thumbnail, out int width, out int height, int less = 1)
         {
             width = height = 0;
             if (string.IsNullOrEmpty(thumbnail)) return null;
-            if (_polaroids.TryGetValue(number, out PolaroidPicture held) && held.Thumbnail == thumbnail &&
+            if (_polaroids.TryGetValue(number, out PolaroidPicture held) && held.Thumbnail == thumbnail && held.Less == less &&
                 held.Sprite != null)
             {
                 width = held.Texture.width;
@@ -1015,6 +1016,15 @@ namespace HiddenHarbours.World
             }
             Color32[] pixels = PhotoThumbnail.Decode(thumbnail, out width, out height);
             if (pixels == null) return null;
+            if (less > 1)
+            {
+                int w = Mathf.Max(1, width / less), h = Mathf.Max(1, height / less);
+                var small = new Color32[w * h];
+                PhotoThumbnail.Average(pixels, width, height, small, w, h);
+                pixels = small;
+                width = w;
+                height = h;
+            }
             if (held != null) Release(held);
 
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
@@ -1027,7 +1037,7 @@ namespace HiddenHarbours.World
             texture.Apply(false, true);
             Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0f, 1f), 1f);
             sprite.hideFlags = HideFlags.DontSave;
-            _polaroids[number] = new PolaroidPicture { Thumbnail = thumbnail, Texture = texture, Sprite = sprite };
+            _polaroids[number] = new PolaroidPicture { Thumbnail = thumbnail, Less = less, Texture = texture, Sprite = sprite };
             return sprite;
         }
 

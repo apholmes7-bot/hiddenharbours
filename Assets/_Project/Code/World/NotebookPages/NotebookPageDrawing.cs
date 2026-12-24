@@ -156,11 +156,14 @@ namespace HiddenHarbours.World
             Text(Letters - fitted.Length, line, fitted, ink);
         }
 
-        /// <summary>One line in the middle of the title line.</summary>
+        /// <summary>One line in the middle of the leaf, for unruled paper.</summary>
         public void TextMiddle(int line, string text, Color32 ink)
         {
             string fitted = NotebookLayout.FitLine(text, Letters);
-            Text((Letters - fitted.Length) / 2, line, fitted, ink);
+            if (fitted.Length == 0) return;
+            int w = fitted.Length * NotebookKit.CellWidth - 1;
+            _page.Marks.Add(new NotebookMark(NotebookMarkKind.Text, _leaf, (Width - w) / 2, YOf(line), w,
+                                             NotebookKit.GlyphHeight, fitted, ink));
         }
 
         /// <summary>Whole words in a column. Returns the lines used, never more than <paramref name="lines"/>.</summary>

@@ -5,13 +5,15 @@ using HiddenHarbours.Core;
 namespace HiddenHarbours.World
 {
     /// <summary>
-    /// <b>The album</b>: his pictures newest first, stuck in with paper corners, four to a leaf, and then each
-    /// one large on a leaf of its own with everything written under it. Pressing a small one opens its large one.
-    /// The pictures are the ones he kept, at a whole number of pixels, never blurred.
+    /// <b>The album</b>: his pictures newest first, stuck in with paper corners, one to a leaf with what it
+    /// is, the day and the place written under it. A print has the size the camera keeps now; an older, smaller
+    /// picture stands in the same print at a whole number of pixels, never blurred.
     /// </summary>
     public static class NotebookAlbumPages
     {
         private const int Corner = 6;
+        private const int WidestScale = 3;
+        private const int WideLetters = 28;
 
         public static List<NotebookPageDrawing> Draw(IReadOnlyList<NotebookPhotoEntry> photos, int pictureW, int pictureH,
                                                      int cols, int lines)
@@ -19,50 +21,16 @@ namespace HiddenHarbours.World
             var spreads = new List<NotebookPageDrawing>();
             if (photos == null || photos.Count == 0 || pictureW <= 0 || pictureH <= 0) return spreads;
 
-            int cell = NotebookKit.CellWidth, pitch = NotebookKit.Pitch;
-            int down = lines < 12 ? 1 : 2, scale = 1;
-            bool Fits(int k) => 2 * Up(pictureW * k + 2, cell) <= cols + 4 &&
-                                down * (Up(pictureH * k + 3, pitch) + 2) <= lines;
-            while (Fits(scale + 1)) scale++;
-
-            int w = pictureW * scale + 2, h = pictureH * scale + 2;
-            int wide = Up(w, cell), tall = Up(h + 1, pitch), free = cols + 4 - 2 * wide;
-            int first = free < 1 ? -3 : -2 + free / 3, second = cols + 2 - wide - (free < 1 ? 0 : free / 3);
-            int each = down * 2, block = lines / down;
-            int smallSpreads = Up(photos.Count, 2 * each);
-
-            for (int i = 0; i < photos.Count; i++)
-            {
-                if (i % (2 * each) == 0) spreads.Add(new NotebookPageDrawing(cols, lines) { Plain = true });
-                NotebookPen pen = spreads[spreads.Count - 1].Leaf(i / each % 2);
-                int n = i % each, letter = n % 2 == 1 ? second : first, line = n / 2 * block;
-                int x = NotebookPen.XOf(letter), y = NotebookPen.YOf(line);
-                Print(pen, photos[i].Number, x, y, w, h);
-                pen.Link(x, y, w, (tall + 2) * pitch, smallSpreads + i / 2);
-                int caption = n % 2 == 1 ? second : Math.Max(-2, first);
-                int room = n % 2 == 1 || first > -3 ? wide : wide - 1;
-                pen.Text(caption, line + tall, Shorter(photos[i].Caption, room), NotebookPageInk.Ink, room);
-                pen.Text(caption, line + tall + 1, DayOf(photos[i].CaptionWhen), NotebookPageInk.Pencil, room);
-            }
-
-            DrawLarge(spreads, photos, pictureW, pictureH, cols, lines);
-            return spreads;
-        }
-
-        private static void DrawLarge(List<NotebookPageDrawing> spreads, IReadOnlyList<NotebookPhotoEntry> photos,
-                                      int pictureW, int pictureH, int cols, int lines)
-        {
-            const int WidestScale = 3;
-            int cell = NotebookKit.CellWidth, pitch = NotebookKit.Pitch, letters = NotebookKit.TitleColsFor(cols);
-            int under = lines < 9 ? 2 : 3;
-            int scale = Math.Min((NotebookKit.PageWidthFor(cols) - 12) / pictureW,
-                                 (lines * pitch - under * pitch - 5) / pictureH);
-            scale = Math.Max(1, Math.Min(WidestScale, scale));
-            int w = pictureW * scale + 2, h = pictureH * scale + 2;
+            int pitch = NotebookKit.Pitch, letters = NotebookKit.TitleColsFor(cols);
+            // A wide leaf has the day and the place on one line; a low one has room for no more.
+            int under = lines < 9 || letters >= WideLetters ? 2 : 3;
+            int roomW = NotebookKit.PageWidthFor(cols) - 12, roomH = (lines - under) * pitch - 5;
+            // As large as the leaf takes, in whole steps. A book too small for it has the print at a half, a third.
+            int scale = Math.Max(1, Math.Min(WidestScale, Math.Min(roomW / pictureW, roomH / pictureH)));
+            int less = Math.Max(1, Math.Max(Up(pictureW, roomW), Up(pictureH, roomH)));
+            int w = Up(pictureW, less) * scale + 2, h = Up(pictureH, less) * scale + 2;
             int tall = Up(h + 3, pitch), top = Math.Max(0, (lines - tall - under) / 2);
-            int x = NotebookPen.TitleX + (letters * cell - 1 - w) / 2, y = NotebookPen.YOf(top) + 2;
-            x = Math.Max(NotebookKit.PadL, Math.Min(x, NotebookKit.PageWidthFor(cols) - NotebookKit.PadR - w - 1));
-
+            int x = (NotebookKit.PageWidthFor(cols) - w) / 2, y = NotebookPen.YOf(top) + 2;
             for (int i = 0; i < photos.Count; i++)
             {
                 if (i % 2 == 0) spreads.Add(new NotebookPageDrawing(cols, lines) { Plain = true });
@@ -70,7 +38,7 @@ namespace HiddenHarbours.World
                 Print(pen, photos[i].Number, x, y, w, h);
 
                 int line = top + tall;
-                string caption = photos[i].Caption, pose = photos[i].StripPose ?? "", day = photos[i].CaptionWhen, lead = "";
+                string caption = photos[i].Caption, pose = photos[i].Pose ?? "", day = photos[i].CaptionWhen, lead = "";
                 if (pose.Length > 0)
                 {
                     // What it was doing goes after its name, or where that is too long before the day.
@@ -85,6 +53,7 @@ namespace HiddenHarbours.World
                 if (when.Count > under - 1) when = new List<string> { lead + DayOf(day) };
                 for (int k = 0; k < when.Count; k++) pen.TextMiddle(line + 1 + k, when[k], NotebookPageInk.Pencil);
             }
+            return spreads;
         }
 
         private static void Print(NotebookPen pen, int number, int x, int y, int w, int h)

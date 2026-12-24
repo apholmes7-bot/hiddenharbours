@@ -112,6 +112,9 @@ namespace HiddenHarbours.World
         // and leave the whole counted name beside the date.
         public readonly string StripPose;
 
+        /// <summary>What it was doing, where its kind has a word of its own for that ("Rolling"); else empty.</summary>
+        public readonly string Pose;
+
         /// <summary>The stored thumbnail (<see cref="PhotoThumbnail"/>), or empty: the card is then drawn
         /// with no picture in it.</summary>
         public readonly string Thumbnail;
@@ -122,7 +125,8 @@ namespace HiddenHarbours.World
             : this(number, head, lines, "", "", "", default) { }
 
         public NotebookPhotoEntry(int number, string head, IReadOnlyList<string> lines, string caption,
-                                  string captionWhen, string thumbnail, NotebookPolaroidStyle style, string stripPose = null)
+                                  string captionWhen, string thumbnail, NotebookPolaroidStyle style, string stripPose = null,
+                                  string pose = "")
         {
             Number = number;
             Head = head ?? "";
@@ -130,6 +134,7 @@ namespace HiddenHarbours.World
             Caption = caption ?? "";
             CaptionWhen = captionWhen ?? "";
             StripPose = stripPose;
+            Pose = pose ?? "";
             Thumbnail = thumbnail ?? "";
             Style = style;
         }

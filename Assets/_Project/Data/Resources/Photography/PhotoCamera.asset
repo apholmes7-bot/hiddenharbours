@@ -16,8 +16,8 @@ MonoBehaviour:
   DisplayName: 'box camera'
   OwnedWhileFlag:
   AlbumCapacity: 60
-  ThumbnailWidthPx: 48
-  ThumbnailHeightPx: 34
+  ThumbnailWidthPx: 96
+  ThumbnailHeightPx: 68
   PolaroidBorderPx: 4
   PolaroidBottomBorderPx: 12
   PolaroidFrameColour:

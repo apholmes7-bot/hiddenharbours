@@ -175,6 +175,13 @@ namespace HiddenHarbours.Tests.PlayMode
                                                        WildlifePose.Alert, 30),
                           "at least one of them is the picture Odile asks for");
 
+            // One of them as the camera kept them before: half the size, in the same print, at twice its pixels.
+            PhotoRecordDto older = album.Photos[album.Photos.Count - 2];
+            Color32[] full = PhotoThumbnail.Decode(older.Thumbnail, out int fullW, out int fullH);
+            var half = new Color32[48 * 34];
+            Assert.IsTrue(PhotoThumbnail.Average(full, fullW, fullH, half, 48, 34));
+            Assert.IsTrue(PhotoAlbumRows.SetThumbnail(album, older.Number, PhotoThumbnail.Encode(half, 48, 34)));
+
             List<NotebookPhotoEntry> entries = NotebookPhotoPage.Entries(album, SavePlayerKeys.Local, def, 86400f);
             yield return ShootTheAlbum(main, entries, def, evidence);
         }
@@ -283,6 +290,8 @@ namespace HiddenHarbours.Tests.PlayMode
             held.PressShutter();
             yield return null;
             held.Release();
+            PhotoThumbnailCapture.Finish();   // the game put away in the very frame of the press
+            Assert.IsTrue(PhotoThumbnail.IsValid(save.Current.Photos.Single().Thumbnail), "the picture is not lost");
             yield return null;
             SaveData data = save.Current;
             Assert.IsNotNull(data.Photos);
@@ -297,6 +306,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 WriteThumbnail(kept.Thumbnail, Path.Combine(evidence, "framing-the-seals-kept.png"));
 
             // Seven more, each slid to its own aim and taken by the shutter; then the book is opened on them.
+            float[] ordinary = new float[40], pressed = new float[8];
             for (int i = 1; i < 8; i++)
             {
                 Vector2 aim = lying[i % lying.Count] + Nudges[i] * 0.5f;
@@ -311,10 +321,23 @@ namespace HiddenHarbours.Tests.PlayMode
                 held.Release();
                 yield return new WaitForSecondsRealtime(def.ShutterCooldownSeconds + 0.25f);
                 Rect at = camera.Model.FrameFor(player.position);
+                for (int k = 0; k < ordinary.Length; k++)
+                {
+                    long from = System.Diagnostics.Stopwatch.GetTimestamp();
+                    yield return null;
+                    ordinary[k] = Milliseconds(from);
+                }
                 held.PressShutter();
-                yield return null;
-                held.Release();
-                yield return null;
+                for (int k = 0; k < pressed.Length; k++)
+                {
+                    long from = System.Diagnostics.Stopwatch.GetTimestamp();
+                    yield return null;
+                    if (k == 0) held.Release();
+                    pressed[k] = Milliseconds(from);
+                }
+                System.Array.Sort(ordinary);
+                Debug.Log($"[shutter] ordinary frame {ordinary[ordinary.Length / 2]:0.0} ms, slowest of {ordinary.Length} {ordinary[ordinary.Length - 1]:0.0}; " +
+                          $"the press {pressed[0]:0.0}, then {string.Join(", ", pressed.Skip(1).Select(m => m.ToString("0.0")))}");
                 Assert.AreEqual(i + 1, data.Photos.Count, "each press keeps a picture");
                 Debug.Log($"[album plate] shutter {i + 1}: \"{NotebookPhotoPage.Caption(def, data.Photos[i])}\" at ({at.center.x:0.0}, {at.center.y:0.0})");
             }
@@ -326,6 +349,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return ShootTheAlbum(main, NotebookPhotoPage.Entries(data, SavePlayerKeys.Local, def, GameServices.SecondsPerDay),
                                        def, string.IsNullOrEmpty(evidence) ? null : Path.Combine(evidence, "by-the-shutter"));
         }
+
+        static float Milliseconds(long from) =>
+            (System.Diagnostics.Stopwatch.GetTimestamp() - from) * 1000f / System.Diagnostics.Stopwatch.Frequency;
 
         /// <summary>A dry, clear spot near enough the seals that the whole frame shows on his screen.</summary>
         static Vector2 StandingSpotBy(Vector2 seals, Transform player)
@@ -396,7 +422,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Debug.Log($"[album plate] screen {Screen.width}x{Screen.height} fit cols {book.Fit.Cols} lines {book.Fit.Lines} " +
                       $"scale {book.Fit.Scale} first spread {firstSpreadCards} spreads shot {spread}");
-            Assert.AreEqual(8, firstSpreadCards, "two rows of two to a leaf");
+            Assert.AreEqual(2, firstSpreadCards, "one to a leaf");
             Assert.Greater(spread, 1, "ten pictures turn the page");
             book.Close();
             yield return null;

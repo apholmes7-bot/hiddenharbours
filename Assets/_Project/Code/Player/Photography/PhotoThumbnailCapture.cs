@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Player
@@ -7,16 +10,17 @@ namespace HiddenHarbours.Player
     /// <b>Takes the album's little picture</b> (save v28; owner 2026-11-26: "yes photoalbum should save small
     /// pictures as little poloraids"). On a kept shutter it renders the frame once, at the art grid
     /// (<see cref="FigurePixelGrid.ArtPixelsPerMetre"/> pixels a metre), from a hidden camera copied off the
-    /// main one, then point-samples that down to the def's thumbnail size (<see cref="PhotoThumbnail"/>) and
-    /// hands back the stored string. Never a blend: one source pixel per thumbnail pixel.
+    /// main one, then averages that down to the def's thumbnail size (<see cref="PhotoThumbnail.Average"/>) and
+    /// hands back the stored string: one flat colour a pixel.
     ///
-    /// <para><b>Once per shutter, never per frame.</b> The render target and read-back texture are made for
-    /// the one picture and released straight after. With no main camera or no graphics device (a headless test) it
+    /// <para><b>Once per shutter, never per frame.</b> The render target is made for the one picture
+    /// and released when it has been read. With no main camera or no graphics device (a headless test) it
     /// gives null and the picture keeps an empty thumbnail; the record is kept either way.</para>
     /// </summary>
     public static class PhotoThumbnailCapture
     {
         private static Camera _capture;
+        private static readonly List<AsyncGPUReadbackRequest> Waiting = new List<AsyncGPUReadbackRequest>();
 
         /// <summary>Only the album print is reframed. Scoring and the viewfinder keep the entire frame.</summary>
         public static Rect AlbumFrame(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
@@ -29,22 +33,60 @@ namespace HiddenHarbours.Player
                             Mathf.Clamp(best.WorldPosition.y - h * 0.5f, frame.yMin, frame.yMax - h), w, h);
         }
 
-        public static string Take(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
-            => Take(def, AlbumFrame(def, frame, best));
+        /// <summary>
+        /// The picture of <paramref name="frame"/> as it is now, handed to <paramref name="kept"/> a frame or two
+        /// later: it is drawn at once and read back when the graphics card has finished it, so the press does not
+        /// wait for the card. Where that cannot be done it is read at once.
+        /// </summary>
+        public static void TakeLater(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best, Action<string> kept)
+        {
+            RenderTexture drawn = Draw(def, AlbumFrame(def, frame, best));
+            if (drawn == null) return;
+            int sourceW = drawn.width, sourceH = drawn.height, w = def.ThumbnailWidthPx, h = def.ThumbnailHeightPx;
+            if (!SystemInfo.supportsAsyncGPUReadback)
+            {
+                string now = Read(drawn, w, h);
+                RenderTexture.ReleaseTemporary(drawn);
+                kept(now);
+                return;
+            }
+            Waiting.Add(AsyncGPUReadback.Request(drawn, 0, TextureFormat.RGBA32, read =>
+            {
+                Waiting.RemoveAll(r => r.done);
+                try { if (!read.hasError) kept(Keep(read.GetData<Color32>().ToArray(), sourceW, sourceH, w, h)); }
+                finally { RenderTexture.ReleaseTemporary(drawn); }
+            }));
+        }
+
+        /// <summary>Wait for the pictures still being read: before the game is left or put away.</summary>
+        public static void Finish()
+        {
+            for (int i = Waiting.Count - 1; i >= 0 && i < Waiting.Count; i--) Waiting[i].WaitForCompletion();
+            Waiting.Clear();
+        }
 
         /// <summary>The stored thumbnail of <paramref name="frame"/> (world metres), or null when there is
         /// nothing to render with.</summary>
         public static string Take(PhotoCameraDef def, Rect frame)
         {
+            RenderTexture drawn = Draw(def, frame);
+            if (drawn == null) return null;
+            try { return Read(drawn, def.ThumbnailWidthPx, def.ThumbnailHeightPx); }
+            finally { RenderTexture.ReleaseTemporary(drawn); }
+        }
+
+        /// <summary>The frame drawn at the art grid, in a temporary target the caller releases; null with nothing
+        /// to draw it with.</summary>
+        private static RenderTexture Draw(PhotoCameraDef def, Rect frame)
+        {
             if (def == null || frame.width <= 0f || frame.height <= 0f) return null;
             Camera main = Camera.main;
             if (main == null) return null;
             // Without a graphics device (the build machine) a render of the island takes the editor down.
-            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return null;
 
             int sourceW = Mathf.Max(1, Mathf.RoundToInt(frame.width * FigurePixelGrid.ArtPixelsPerMetre));
             int sourceH = Mathf.Max(1, Mathf.RoundToInt(frame.height * FigurePixelGrid.ArtPixelsPerMetre));
-            int w = def.ThumbnailWidthPx, h = def.ThumbnailHeightPx;
 
             Camera cam = CaptureCamera();
             if (cam == null) return null;
@@ -63,34 +105,46 @@ namespace HiddenHarbours.Player
             RenderTexture target = RenderTexture.GetTemporary(sourceW, sourceH, 24, RenderTextureFormat.ARGB32);
             target.filterMode = FilterMode.Point;
             RenderTexture previous = RenderTexture.active;
-            Texture2D read = null;
             try
             {
                 cam.targetTexture = target;
                 cam.Render();
-                RenderTexture.active = target;
-                read = new Texture2D(sourceW, sourceH, TextureFormat.RGBA32, false);
-                read.ReadPixels(new Rect(0, 0, sourceW, sourceH), 0, 0, false);
-                read.Apply(false);
-                Color32[] source = read.GetPixels32();
-                var small = new Color32[w * h];
-                if (!PhotoThumbnail.PointSample(source, sourceW, sourceH, small, w, h)) return null;
-                return PhotoThumbnail.Encode(small, w, h);
+                return target;
             }
             finally
             {
                 cam.targetTexture = null;
                 RenderTexture.active = previous;
-                RenderTexture.ReleaseTemporary(target);
-                if (read != null) Object.Destroy(read);
             }
         }
 
+        private static string Read(RenderTexture drawn, int w, int h)
+        {
+            RenderTexture previous = RenderTexture.active;
+            var read = new Texture2D(drawn.width, drawn.height, TextureFormat.RGBA32, false);
+            try
+            {
+                RenderTexture.active = drawn;
+                read.ReadPixels(new Rect(0, 0, drawn.width, drawn.height), 0, 0, false);
+                return Keep(read.GetPixels32(), drawn.width, drawn.height, w, h);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                UnityEngine.Object.Destroy(read);
+            }
+        }
+
+        private static string Keep(Color32[] source, int sourceW, int sourceH, int w, int h)
+        {
+            var small = new Color32[w * h];
+            return PhotoThumbnail.Average(source, sourceW, sourceH, small, w, h) ? PhotoThumbnail.Encode(small, w, h) : null;
+        }
         private static Camera CaptureCamera()
         {
             if (_capture != null) return _capture;
             var go = new GameObject("PhotoThumbnailCapture") { hideFlags = HideFlags.HideAndDontSave };
-            Object.DontDestroyOnLoad(go);
+            UnityEngine.Object.DontDestroyOnLoad(go);
             _capture = go.AddComponent<Camera>();
             _capture.enabled = false;
             return _capture;

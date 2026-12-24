@@ -179,11 +179,14 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>A kept picture at a whole number of screen pixels to each of its own, in the middle of its
-        /// room. One that cannot be read leaves the print blank.</summary>
+        /// room; one larger than a small book's print has whole squares of its pixels averaged into one. One that
+        /// cannot be read leaves the print blank.</summary>
         private void DrawPagePhoto(RectTransform leaf, in NotebookMark mark)
         {
             if (!TryPhoto(mark.Photo, out NotebookPhotoEntry photo)) return;
-            Sprite picture = PolaroidSprite(photo.Number, photo.Thumbnail, out int w, out int h);
+            if (!PhotoThumbnail.TryReadSize(photo.Thumbnail, out int fullW, out int fullH)) return;
+            int less = Mathf.Max(1, Mathf.CeilToInt(fullW / (float)mark.W), Mathf.CeilToInt(fullH / (float)mark.H));
+            Sprite picture = PolaroidSprite(photo.Number, photo.Thumbnail, out int w, out int h, less);
             if (picture == null) return;
             int scale = Mathf.Min(mark.W / w, mark.H / h);
             if (scale < 1) return;

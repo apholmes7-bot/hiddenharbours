@@ -380,14 +380,36 @@ namespace HiddenHarbours.Tests.World.EditMode
         public void ThePoseStandsUnderTheLargePrint_AtEverySize()
         {
             var photo = new NotebookPhotoEntry(1, "", new List<string>(), "Harbour porpoise", "Day 104, The Harbour Mouth", "",
-                                               default, "Rolling");
+                                               default, pose: "Rolling");
             foreach ((int cols, int lines) in NotebookPageFixture.Sizes())
             {
-                List<string> words = NotebookPageFixture.Lettered(NotebookAlbumPages.Draw(new[] { photo }, 48, 34, cols, lines)).ToList();
+                List<string> words = NotebookPageFixture.Lettered(NotebookAlbumPages.Draw(new[] { photo }, 96, 68, cols, lines)).ToList();
                 string all = string.Join(" | ", words);
                 StringAssert.Contains("Harbour porpoise", all, $"{cols} x {lines}");
                 StringAssert.Contains("rolling", all.ToLowerInvariant(), $"{cols} x {lines}");
                 StringAssert.Contains("ay 104", all, $"{cols} x {lines}");
+            }
+        }
+
+        /// <summary>One print to a leaf, in the shape of the pictures, whole steps of them or a whole share: so a
+        /// picture of half the size, kept before they grew, stands in it at whole pixels too.</summary>
+        [Test]
+        public void TheAlbumHasOnePrintToALeaf_AtWholePixels_AtEverySize()
+        {
+            var photos = Enumerable.Range(1, 5).Select(i => new NotebookPhotoEntry(i, "", new List<string>(), "3 grey seals",
+                                                                                   "Day 1, St Peters", "", default)).ToList();
+            foreach ((int cols, int lines) in NotebookPageFixture.Sizes())
+            {
+                List<NotebookPageDrawing> spreads = NotebookAlbumPages.Draw(photos, 96, 68, cols, lines);
+                Assert.AreEqual(3, spreads.Count, "five pictures, two leaves to a spread");
+                List<NotebookMark> prints = spreads.SelectMany(s => s.Marks).Where(m => m.Kind == NotebookMarkKind.Photo).ToList();
+                CollectionAssert.AreEqual(new[] { 1, 2, 3, 4, 5 }, prints.Select(p => p.Photo));
+                CollectionAssert.AreEqual(new[] { 0, 1, 0, 1, 0 }, prints.Select(p => p.Leaf));
+                foreach (NotebookMark p in prints)
+                {
+                    Assert.IsTrue(p.W % 48 == 0 && p.H == p.W / 48 * 34, $"{cols} x {lines}: a print of {p.W} x {p.H}");
+                    if (lines >= 11) Assert.GreaterOrEqual(p.W, 96, $"{cols} x {lines}: every pixel he kept is shown");
+                }
             }
         }
 

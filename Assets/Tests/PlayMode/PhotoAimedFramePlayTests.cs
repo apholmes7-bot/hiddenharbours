@@ -197,7 +197,7 @@ namespace HiddenHarbours.Tests.PlayMode
             read.ReadPixels(new Rect(0, 0, w, h), 0, 0);
             read.Apply();
             var small = new Color32[def.ThumbnailWidthPx * def.ThumbnailHeightPx];
-            PhotoThumbnail.PointSample(read.GetPixels32(), w, h, small, def.ThumbnailWidthPx, def.ThumbnailHeightPx);
+            PhotoThumbnail.Average(read.GetPixels32(), w, h, small, def.ThumbnailWidthPx, def.ThumbnailHeightPx);
             RenderTexture.active = previous;
             cam.targetTexture = null;
             RenderTexture.ReleaseTemporary(target);

@@ -659,9 +659,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log("[porpoise] " + words);
             var rows = NotebookPhotoPage.Entries(_save.Current, SavePlayerKeys.Local, def, GameServices.Config.SecondsPerDay);
             var entry = rows.Single();
-            Assert.AreEqual("Rolling", NotebookPhotoGrid.OnCardCaption(entry));
-            var grid = new NotebookPhotoGrid(1, 89, 18);
-            StringAssert.Contains(words, string.Join(" ", grid.CaptionLines(entry)));
+            Assert.AreEqual("Rolling", entry.Pose);
+            Assert.AreEqual(words, entry.Caption);
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
             Assert.IsTrue(PhotoThumbnail.IsValid(kept.Thumbnail));
             var book = NotebookPresenter.Instance;
@@ -671,17 +670,14 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             book.SelectTab(book.TabIndexOf(NotebookContent.TabPhotos));
             yield return Settle();
-            // The album draws its own prints now: the small one, and the large one with everything under it.
+            // The album draws its own print, with everything written under it.
+
             bool Shown(string said) => book.GetComponentsInChildren<UnityEngine.UI.Text>().Any(text => text.text.Contains(said));
             Assert.IsTrue(book.GetComponentsInChildren<UnityEngine.UI.Image>().Any(i =>
                 i.name == NotebookPresenter.PagePhotoPieceName && i.sprite != null), "the print");
             Assert.IsFalse(Shown(book.PurseLine()), "no money floats on the unruled album page");
-            book.TurnPage(1);
-            yield return null;
-            Assert.IsTrue(Shown("Harbour porpoise"), "her name under the large print");
+            Assert.IsTrue(Shown("Harbour porpoise"), "her name under it");
             Assert.IsTrue(Shown("olling"), "and what she was doing");
-            Assert.IsTrue(book.GetComponentsInChildren<UnityEngine.UI.Image>().Any(i =>
-                i.name == NotebookPresenter.PagePhotoPieceName && i.sprite != null), "the large print");
             book.SelectTab(book.TabIndexOf(NotebookContent.TabSeen));
             yield return null;
             Assert.AreEqual(NotebookContent.TabSeen, book.Tabs[book.TabIndex].Key, "the picture opened SEEN");
