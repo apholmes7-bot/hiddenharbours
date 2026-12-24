@@ -173,6 +173,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Economy.VehicleOffer", new[] { "vehicleoffer" } },
             { "HiddenHarbours.Environment.SealHauloutDef", new[] { "haulout" } },
             { "HiddenHarbours.Environment.WildlifeSpeciesDef", new[] { "wildlife" } },
+            { "HiddenHarbours.Environment.SeaMammalDef", new[] { "wildlife" } },
+            { "HiddenHarbours.Environment.SwimPlaceDef", new[] { "wildplace" } },
             { "HiddenHarbours.Fishing.BiteDef", new[] { "bite" } },
             { "HiddenHarbours.Fishing.DeckWorkDef", new[] { "deckwork" } },
             { "HiddenHarbours.Fishing.FishEcologyDef", new[] { "ecology" } },

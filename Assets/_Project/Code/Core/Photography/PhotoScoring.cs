@@ -18,6 +18,11 @@ namespace HiddenHarbours.Core
         /// <summary>What the best-placed one was doing.</summary>
         public WildlifePose Pose;
 
+        // Only for this shutter. Album rows retain the pose and score alone with the id and count.
+        public string MomentId;
+        public Vector2 WorldPosition;
+        internal int Key;
+
         /// <summary>How sharp the best-placed one was (0..1), before the count bonus.</summary>
         public float Quality;
 
@@ -79,7 +84,7 @@ namespace HiddenHarbours.Core
         public static float SightingQuality(PhotoCameraDef def, Vector2 cameraAt, Rect frame, in WildlifeSighting s)
         {
             if (def == null || !s.Visible) return 0f;
-            return def.QualityOf(s.Pose)
+            return def.QualityOf(s)
                    * DistanceQuality(def, Vector2.Distance(cameraAt, s.WorldPosition))
                    * CentreQuality(def, frame, s.WorldPosition);
         }
@@ -117,16 +122,17 @@ namespace HiddenHarbours.Core
                 if (k == kinds)
                 {
                     if (kinds >= cap) continue;
-                    into[k] = new PhotoSubjectResult { SubjectId = s.SubjectId, Count = 0, Pose = s.Pose, Quality = q };
+                    into[k] = new PhotoSubjectResult { SubjectId = s.SubjectId };
                     kinds++;
                 }
                 into[k].Count++;
-                // The best-placed animal sets the pose; a tie keeps the pose that is the better picture
-                // (the lower WildlifePose), so the order the haul-outs list them in never matters.
-                if (q > into[k].Quality || (q == into[k].Quality && s.Pose < into[k].Pose))
+                if (into[k].Count == 1 || BetterSighting(s, q, into[k]))
                 {
                     into[k].Quality = q;
                     into[k].Pose = s.Pose;
+                    into[k].Key = s.Key;
+                    into[k].WorldPosition = s.WorldPosition;
+                    into[k].MomentId = s.MomentId;
                 }
             }
 
@@ -151,6 +157,17 @@ namespace HiddenHarbours.Core
             for (int i = 0; i < Mathf.Min(count, results.Length); i++)
                 if (results[i].Score > best) best = results[i].Score;
             return best;
+        }
+
+        // Several haul-outs can reuse a key. Break ties by position, then by name for coincident reports.
+        private static bool BetterSighting(in WildlifeSighting s, float quality, in PhotoSubjectResult best)
+        {
+            if (quality != best.Quality) return quality > best.Quality;
+            if (s.Pose != best.Pose) return s.Pose < best.Pose;
+            if (s.Key != best.Key) return s.Key < best.Key;
+            if (s.WorldPosition.x != best.WorldPosition.x) return s.WorldPosition.x < best.WorldPosition.x;
+            if (s.WorldPosition.y != best.WorldPosition.y) return s.WorldPosition.y < best.WorldPosition.y;
+            return string.CompareOrdinal(s.MomentId, best.MomentId) < 0;
         }
 
         private static bool Before(in PhotoSubjectResult a, in PhotoSubjectResult b)

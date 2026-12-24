@@ -11,12 +11,26 @@ namespace HiddenHarbours.Player
     /// hands back the stored string. Never a blend: one source pixel per thumbnail pixel.
     ///
     /// <para><b>Once per shutter, never per frame.</b> The render target and read-back texture are made for
-    /// the one picture and released straight after. With no main camera (a headless test) it gives null and
-    /// the picture keeps an empty thumbnail; the record is kept either way.</para>
+    /// the one picture and released straight after. With no main camera or no graphics device (a headless test) it
+    /// gives null and the picture keeps an empty thumbnail; the record is kept either way.</para>
     /// </summary>
     public static class PhotoThumbnailCapture
     {
         private static Camera _capture;
+
+        /// <summary>Only the album print is reframed. Scoring and the viewfinder keep the entire frame.</summary>
+        public static Rect AlbumFrame(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
+        {
+            var subject = def != null ? def.Subject(best.SubjectId) : null;
+            if (subject == null) return frame;
+            float w = subject.CropWidthMetres, h = subject.CropHeightMetres;
+            if (!(w > 0f && h > 0f && w <= frame.width && h <= frame.height)) return frame;
+            return new Rect(Mathf.Clamp(best.WorldPosition.x - w * 0.5f, frame.xMin, frame.xMax - w),
+                            Mathf.Clamp(best.WorldPosition.y - h * 0.5f, frame.yMin, frame.yMax - h), w, h);
+        }
+
+        public static string Take(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
+            => Take(def, AlbumFrame(def, frame, best));
 
         /// <summary>The stored thumbnail of <paramref name="frame"/> (world metres), or null when there is
         /// nothing to render with.</summary>
@@ -25,6 +39,8 @@ namespace HiddenHarbours.Player
             if (def == null || frame.width <= 0f || frame.height <= 0f) return null;
             Camera main = Camera.main;
             if (main == null) return null;
+            // Without a graphics device (the build machine) a render of the island takes the editor down.
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
 
             int sourceW = Mathf.Max(1, Mathf.RoundToInt(frame.width * FigurePixelGrid.ArtPixelsPerMetre));
             int sourceH = Mathf.Max(1, Mathf.RoundToInt(frame.height * FigurePixelGrid.ArtPixelsPerMetre));
