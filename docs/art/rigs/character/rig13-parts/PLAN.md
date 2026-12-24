@@ -1,6 +1,17 @@
 # A plan for the game: people from parts
 
-This is a proposal. No game file, no scene and no saved field is changed by this folder. The names and numbers are in `data/`, written by the tools, so they can be read by whoever builds the game side.
+No game file, no scene and no saved field is changed by this folder. The names and numbers are in `data/`, written by the tools, so they can be read by whoever builds the game side.
+
+## Decided on 2026-12-24
+
+| Question | The director's answer |
+|---|---|
+| What goes into the game first | the twelve starters, as finished bodies. Decision 0051 has the line that allows it (its section 11) |
+| The free creator | a trial on one starter first, on a test body. Nothing more is built before that is judged |
+| Old saves | keep their body. The new creator is offered to them, and nobody's person changes by itself |
+| The olive and the ebony skin | the warmer version of both. It is in rig 13 itself (pull request 1990), so the villagers get it too, and this kit reads it from there |
+
+What is saved for the free creator, below, is still a proposal.
 
 ## Ready for the game side
 
@@ -25,7 +36,7 @@ to a stored shape. A *joint* is where two bones meet. *Middle* means that half a
 ## What stands in the way today
 
 The game's character builder knows ten finished bodies and recolours them. A change of head, cut, beard, hat, garment or build is refused, because each body is one baked figure.
-Decision 0051 weighed three ways and chose that one. It turned down baked pieces, because the same coat has its corners in another place on every body, and a hat moves the hair under it.
+Decision 0051 weighed three ways and chose that one (section 11, on the starters, came later). It turned down baked pieces, because the same coat has its corners in another place on every body, and a hat moves the hair under it.
 It ends by saying that it is looked at again when the shape has to vary, and names the two ways then: a port of the rig's building step into the game, or a bake for each body. The measurement below is what there is to decide with.
 
 ## What was measured
@@ -93,9 +104,9 @@ The village's own people have about 620, and at most 773. Curls alone can go ove
 ## In what order
 
 1. **The twelve starters as finished bodies.** They are one figure each, like every body today, so players get twelve new people without a new way of building them. Rig 13 is in the game since 2026-12-23 (pull request 1938). Three things come first:
-   - This kit is drawn over rig 13 **with the rounder hats** (pull request 1953). The people in the game were baked before those hats, so they have to be baked again with them first.
+   - This kit is drawn over rig 13 **with the rounder hats and the two warmer skins** (pull request 1990). The people in the game were baked before those, so they have to be baked again with them first.
    - The baking tool has to load this folder too and accept the starters' names. Today it refuses a name that is not on the rig's own list. This has not been tried.
-   - The director's yes, and a line in decision 0051, which says: the ten bodies only.
+   - A choice of which colours of a starter can be changed. A starter has a colour for each of its pieces, up to thirteen, and today's saved look has seven. The advice: skin, hair and eyes at first, which it has already, and the clothes as they are drawn. A starter then needs no new saved field, only a row of its own in the creator's tables.
 
    Each is about 4 MB with the movements a player's body has now (the ten in the game are 3.0 to 3.9 MB), and about 8 MB with all 223, an estimate. They could stand in the creator beside the eight bodies there are now.
 2. **A trial of the building step in the game**, for one starter: build it there, and compare it with the baked one, surface by surface and on the screen. It can be tried on a test body. It answers the only question that matters: is the second copy of the building step worth its upkeep?
@@ -126,7 +137,7 @@ The groups: 6 fields for the body, 16 for the face, 8 for the hair, 13 for the c
 
 `data/old-looks.json` holds the look for each of the eight bodies a player can choose. The colours a save holds are then put in the fields named under `recolour`.
 Drawn side by side, the eight can be known for the same people, but they are not the same drawing: from two pixels in a hundred (the hand) to one in two (the skipper, whose coat is now a piece with its own cut) is different.
-Because of that the recommendation is: **leave an old save on its old body, and offer the change** ("Make changes" opens the creator with the look already made over). Nobody's person changes by itself.
+Because of that: **leave an old save on its old body, and offer the change** ("Make changes" opens the creator with the look already made over). Nobody's person changes by itself. The director agreed to this on 2026-12-24.
 
 ## The screen
 

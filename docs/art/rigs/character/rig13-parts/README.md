@@ -4,7 +4,7 @@ A person made of pieces that can be put together freely, on rig 13's own skeleto
 something below, and shoes. It is meant for a creator in which a player can make a person who looks like their own idea.
 
 This folder stands beside rig 13 and changes nothing in it. The rig's script is read as it is, and small openings are put in it in memory (`Art/characterParts.widen.js`);
-with no person from parts asked for, the rig draws exactly what it drew before, and a check says so. **The game reads nothing here yet.**
+with no person from parts asked for, the rig draws exactly what it drew before, and a check says so. The openings only fit the rig **with the rounder hats** (pull request 1990). **The game reads nothing here yet.**
 
 > Status: drawn and measured with this kit's own tools only. Nothing here has been seen in the game.
 
@@ -16,9 +16,8 @@ with no person from parts asked for, the rig draws exactly what it drew before, 
 | `renders/people/random48` | 48 people of the randomise rule, seeds 1 to 48 |
 | `renders/people/doing` | six people at ten kinds of work and rest |
 | `renders/pieces/` | every piece with its name |
-| `renders/skins/` | two skins as they are, and two warmer versions of each |
 | `renders/screen/` | eight pictures of a full-screen creator, and one for a phone |
-| `PLAN.md` | what was measured for the game, in what order to go, and a proposal for what is saved |
+| `PLAN.md` | what was decided, what was measured for the game, in what order to go, and a proposal for what is saved |
 
 ## What there is
 
@@ -70,7 +69,7 @@ No packages are needed.
 | `node tools/check.cjs` | every check: about four minutes, three at a time. `node tools/check.cjs 'hats fit'` runs one |
 | `node tools/check.cjs --prove` | breaks the kit on purpose, in memory, once for every check, and says whether the check catches it |
 | `node tools/look.cjs LOOKS.json OUT.png` | draws the people listed in a file, only the fields that differ from the plain person |
-| `node tools/gate.cjs`, `people.cjs`, `pieces.cjs`, `skins.cjs`, `screen.cjs` | draw the pictures again |
+| `node tools/gate.cjs`, `people.cjs`, `pieces.cjs`, `screen.cjs` | draw the pictures again |
 | `node tools/table.cjs` | writes `data/parts.json`, `look.json`, `colours.json`, `old-looks.json` and adds new ids to the end of `ids.json` |
 | `node tools/measure.cjs`, `measure.worn.cjs`, `measure.moves.cjs` | write `data/pieces.json`, `worn.json` and `moves.json`: faces and sizes, how a piece changes under another, and how well one set of movements fits every body. The first two take about three minutes each |
 

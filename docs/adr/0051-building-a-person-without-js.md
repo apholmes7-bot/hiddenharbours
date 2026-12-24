@@ -5,6 +5,8 @@
   as the PR 2 charter's B1 says. Cells marked **Phase B** were measured in the PR's editor run
   (Unity 6000.5.0f1, batch mode, 2026-10-17). The node numbers beside them are the forecast they
   were checked against.
+  **Amended 2026-12-24 (`art/character-parts-1`):** §11 records the owner's yes to twelve more
+  finished bodies, and to a trial of candidate A on one of them.
 - **Date:** 2026-10-07
 - **Decision owner:** the owner, by merging. `lead-architect` owns what it adds to Core
   (`CharacterBuilder`, `CharacterRecipe`, `IPlayerAppearance`) and save version 15.
@@ -260,3 +262,36 @@ beside the rig's own paint. The owner rules on that swap in the PR.
 | `IsoCharacterFigureRecolourTests` | Art EditMode | 9 | `Recolour` and `ResetColours`: only colour moves, on fresh textures, and nothing leaks. |
 | `PlayerAppearanceTests` | EditMode | 13 | The seam: preview, cancel and commit; a reload; refusals. All on an injected temporary save path. |
 | `SaveMigrationV15Tests` | EditMode | 9 | v14 → v15 from a real v14 file: `WornOutfitId` kept, idempotent, and a round trip. |
+
+## 11. Amendment 2026-12-24: twelve more finished bodies, and a trial of candidate A
+
+The parts kit (`docs/art/rigs/character/rig13-parts/`) draws a person from 244 pieces on rig 13's
+skeleton. Its `PLAN.md` holds the measurements this section rests on. The owner's answers of
+2026-12-24:
+
+- **The twelve starters may be baked as further finished bodies,** beside the ten of §4, and
+  offered to the player. This is the second way §4 names, a bake per offered body.
+  - They are the twelve people in `data/starters.json`, and no others. All twelve are grown up, so
+    the ruling on children (§1) stands.
+  - §4's rule holds for them: structure is baked, colour is a lookup, and a recipe names the body
+    it starts from.
+  - The recipe has seven colour fields and a starter has up to thirteen. Proposed: skin, hair and
+    eyes can be changed at first, and the clothes stay as they are drawn.
+- **Candidate A gets a trial, on one starter, on a test body.** The building step is written in C#
+  for that starter and compared with the baked one, surface by surface and on the screen.
+  - The trial ships nothing and saves nothing.
+  - It decides nothing by itself. A free creator, in which a player chooses single pieces, needs
+    its own decision once the trial has been judged.
+- **An old save keeps its body.** The new creator is offered to it; nobody's person changes by
+  itself.
+
+What does not change:
+
+- **§3 still rules B out.** Measured again on the 244 pieces: baked once each, they fit a dressed
+  person within 10 pixels in only 37 of 300 people, because a hat, a coat or a boot changes the
+  piece under it.
+- **The save.** This section adds no field and no version.
+- **The refusals of §6.** The builder refuses every body that is not baked.
+
+What comes first: rig 13's rounder hats and two warmer skins (pull request 1990) change the rig's
+script, so its bodies have to be baked again. The starters are drawn over that rig, and come after.
