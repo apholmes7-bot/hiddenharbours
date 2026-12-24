@@ -3,6 +3,9 @@ using System;
 using System.Collections;
 using System.Linq;
 using HiddenHarbours.App.Editor;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Tests.Support;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
 using HiddenHarbours.Player;
@@ -30,12 +33,79 @@ namespace HiddenHarbours.Tests.PlayMode
         PlayerWalkController player;
         HeldWalkIntents held;
 
+        string proof;
+
+        [UnityTest]
+        public IEnumerator YardBookAndBerth()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            proof = System.Environment.GetEnvironmentVariable("HH_SALE_PROOF");
+            if (string.IsNullOrEmpty(proof)) Assert.Ignore("Set HH_SALE_PROOF for yard pictures.");
+            yield return TheYard_WalkUpAndTalk_OpensTheBoatBook();
+            var book = Object.FindAnyObjectByType<CatalogBookPresenter>();
+            Time.timeScale = 1;
+            yield return stage.FrameOn(player.transform.position + Vector3.down);
+            foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+            {
+                if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                if (canvas.name != "Catalog_Canvas") continue;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = stage.Camera;
+                canvas.planeDistance = 1;
+                canvas.sortingLayerID = SortingLayer.layers.Last().id;
+                canvas.sortingOrder += 30000;
+            }
+            yield return SceneSettle.Frames();
+            stage.SavePlate("01-before-yard-book.png", stage.Capture());
+            book.Close();
+            Time.timeScale = 1;
+            yield return LowWater("02-before-dory-low.png");
+        }
+
+        IEnumerator LowWater(string name)
+        {
+            var clock = GameServices.Clock;
+            double day = GameServices.Config.SecondsPerDay;
+            double best = 0;
+            float low = float.MaxValue;
+            for (int i = 0; i < 56; ++i)
+            for (int j = 8 * 60; j <= 17 * 60; ++j)
+            {
+                double t = day * (i + j / 1440.0);
+                float water = GameServices.Environment.WaterLevelAt(t);
+                if (water < low) { best = t; low = water; }
+            }
+            Debug.Log($"Yard proof {name} water {low} time {best} boat {GameServices.Whereabouts.Boat.X}");
+            Time.timeScale = 1;
+            clock.SeekTo(best);
+            yield return SceneSettle.Frames();
+            var follow = stage.Camera.GetComponent<HiddenHarbours.App.CameraFollow>();
+            follow.FramingHeld = true;
+            follow.SetFraming(UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>(
+                "Assets/_Project/Data/Boats/MusselBoat.asset").CameraWorldHeightMeters, false);
+            yield return stage.ReFrameOn(new Vector2(92, 84));
+            yield return SceneSettle.Frames();
+            stage.SavePlate(name, stage.Capture());
+        }
+
         IEnumerator Load()
         {
             Assert.That(System.Environment.GetEnvironmentVariable(SaveStore.TestRunSaveVariable), Is.Not.Null.And.Not.Empty,
                 "the run must save under its own path, never the shared save");
-            stage = new WharfNightStage("NineMileCreek", "NmcVendorAnchors");
+            stage = proof == null ? new WharfNightStage("NineMileCreek", "NmcVendorAnchors")
+                : new WharfNightStage("StPeters", proof, 720);
             yield return stage.Load();
+            if (proof != null)
+            {
+                yield return SceneSettle.Load("NineMileCreek", LoadSceneMode.Single);
+                ShellFlow.Reset();
+                GameServices.OpeningCinematicRunning = false;
+                yield return stage.SetNight(14f);
+                var boat = Object.FindAnyObjectByType<OwnedFleet>(FindObjectsInactive.Include).GetComponent<BoatController>();
+                var slot = Resources.Load<PlayerBerth>("PlayerBerths/NineMileCreekApron");
+                GameServices.Whereabouts.RestoreBoat(new Whereabouts(slot.RegionId, slot.Centre(boat.Hull), -slot.Heading));
+                GameServices.Wallet.Add(20000);
+            }
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
             InteractionGate.Reset();
             player = Object.FindAnyObjectByType<PlayerWalkController>();
@@ -49,7 +119,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (player != null) player.ConfigureWalkInput(null);
             Time.timeScale = 1f;
             if (stage != null) yield return stage.TearDown();
-            stage = null; player = null; held = null;
+            proof = null; stage = null; player = null; held = null;
         }
 
         [UnityTest]
