@@ -43,6 +43,7 @@ Shader "HiddenHarbours/Plant"
             float4 _UnderWaterTint;
             CBUFFER_END
             float4 _WindWorld, _SunDir;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             float4 _SnowGround;
             float4 _SnowEdgeGrade;
             float _FoliageSnow, _ShadowStrength, _SunElevation;
@@ -81,6 +82,8 @@ Shader "HiddenHarbours/Plant"
                         if (push > best) { best = push; direction = dist > 0.0001 ? delta / dist : float2(0, 1); }
                     }
                 }
+                wp.xy += GaleBend(v.root.xy, dot(v.root.xy, float2(12.9, 7.8)), _WindWorld, _GaleBend.xy)
+                       * (min(bend * 2.0, 1.5) * (1 - saturate(_FoliageSnow) * 0.8));
                 wp.xy += (offset + direction * best * _FootStrength * foot) * bend * (1 - saturate(_FoliageSnow) * 0.8);
                 o.tone = toneStep < 0.5 ? half3(1, 1, 1) : _PlantTone[(int)min(toneStep, TONES_N - 1)].rgb;
                 o.vertex = TransformWorldToHClip(wp); o.uv = v.uv; return o;

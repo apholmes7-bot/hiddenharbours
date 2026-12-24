@@ -1223,6 +1223,11 @@ namespace HiddenHarbours.Core
         public static BoatLoadSettings BoatLoad =>
             Config != null ? Config.BoatLoad : BoatLoadSettings.Default;
 
+        /// <summary>What a hard wind looks like (plants, boats at their lines, lamps and spray by the water), same
+        /// contract as <see cref="BoatLoad"/>. Pictures only.</summary>
+        public static GaleLookSettings GaleLook =>
+            Config != null ? Config.GaleLook : GaleLookSettings.Default;
+
         /// <summary>The SEA-YAW policy (the wind and the sea turn a hull's head), same contract as
         /// <see cref="HullTrim"/>: the <c>Config != null</c> discipline and resolved per read, so the
         /// sliders move the next tick. Falls back to <see cref="SeaYawSettings.Default"/> with no config

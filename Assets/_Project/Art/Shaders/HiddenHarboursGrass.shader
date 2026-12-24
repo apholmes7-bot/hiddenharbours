@@ -126,6 +126,7 @@ Shader "HiddenHarbours/GrassWind"
             // GLOBAL sim/player inputs (set by the bridges; not per-material, so OUTSIDE the per-material CBUFFER).
             // _WindWorld = wind dir * normalized strength (0..1). Default (0,0,0,0): no wind.
             float4 _WindWorld;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             // _GrassTrail = the walkers' recent PATHS (GrassFootstep, via SetGlobalVectorArray), as WALKERS_N
             // fixed-stride SEGMENTS of POINTS_N points. Per point: xy = world pos, z = recency 0..1 (1 just
             // stepped, fading to 0 as the grass springs back), w = the heading ANGLE (radians) that walker was
@@ -210,6 +211,7 @@ Shader "HiddenHarbours/GrassWind"
                 float  swayMag = _IdleSway + windStr * _SwayAmount;
                 float  lean    = windStr * _WindLean;
                 float2 windOffset = wdir * ((lean + gust * _GustStrength) * swayMag);
+                windOffset += GaleBend(wp.xy, phase, _WindWorld, _GaleBend.xy);
 
                 // ---- FOOTSTEP TRAIL ----
                 // Bend away from each walker's recent PATH, not a single point: every _GrassTrail point disturbs

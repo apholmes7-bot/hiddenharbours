@@ -229,6 +229,7 @@ Shader "HiddenHarbours/TreeWind"
             // CBUFFER). _WindWorld = wind dir * normalized strength (0..1). Default (0,0,0,0) = no wind.
             // Tree-only: the shared include carries the lighting globals, this one is the wind's.
             float4 _WindWorld;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
@@ -334,6 +335,9 @@ Shader "HiddenHarbours/TreeWind"
                     wp.xy += offset;
                     wp.y  += PixelSnap(float2(0.0, yDip)).y;
                 }
+
+                // ---- a gale: both generations of tree lie over from the foot (nothing under a fresh breeze) ----
+                wp.xy += PixelSnap(GaleTreeBend(wp.xy, _SpriteRootWS, IN.uv.y, _WindWorld, _GaleBend.zw));
 
                 OUT.positionCS = TransformWorldToHClip(wp);
                 OUT.color = IN.color * _Color;

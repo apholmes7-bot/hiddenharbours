@@ -1,0 +1,121 @@
+using System;
+using UnityEngine;
+
+namespace HiddenHarbours.Core
+{
+    /// <summary>
+    /// <b>What a hard wind looks like</b>, apart from the sea: how far plants lie over and shake, how a boat
+    /// jerks at her line, how passing spray darkens a lamp by the water, how much blown wet flies. One wind scale
+    /// for all of it, so everything gets up together: nothing under <see cref="StartsAtWind"/>, all of it from
+    /// <see cref="FullAtWind"/>.
+    ///
+    /// <para>Pictures only. Nothing here moves a body, a tide or a wave, and nothing is saved.</para>
+    /// </summary>
+    [Serializable]
+    public struct GaleLookSettings
+    {
+        [Tooltip("Under this wind (metres per second) nothing here shows: the picture is the ordinary one.")]
+        [Min(0f)] public float StartsAtWind;
+        [Tooltip("From this wind all of it shows at full strength.")]
+        [Min(0f)] public float FullAtWind;
+
+        [Header("Plants and smoke")]
+        [Tooltip("How much further the tip of a grass tuft or a flower lies over in a full gale, metres.")]
+        [Min(0f)] public float PlantLeanMetres;
+        [Tooltip("How far that tip shakes back and forth, metres.")]
+        [Min(0f)] public float PlantShakeMetres;
+        [Tooltip("How much further a tree's crown lies over in a full gale, metres.")]
+        [Min(0f)] public float TreeLeanMetres;
+        [Tooltip("How far a tree's crown shakes, metres.")]
+        [Min(0f)] public float TreeShakeMetres;
+        [Tooltip("How much harder chimney smoke is torn sideways in a full gale (1 = twice the ordinary bend).")]
+        [Min(0f)] public float SmokeBend;
+
+        [Header("Boats at their lines")]
+        [Tooltip("How far a small boat lying at her line is thrown back before the line checks her, metres. The " +
+                 "picture only: where she counts as lying never moves.")]
+        [Min(0f)] public float BoatSurgeMetres;
+        [Tooltip("How far her head is thrown to either side, degrees.")]
+        [Range(0f, 20f)] public float BoatYawDegrees;
+
+        [Header("Lamps and spray by the water")]
+        [Tooltip("How much of a waterside lamp's light a sheet of passing spray takes at most (0 to 1).")]
+        [Range(0f, 1f)] public float LampSprayDim;
+        [Tooltip("A lamp with water within this many metres gets spray across it.")]
+        [Min(0f)] public float LampWatersideMetres;
+        [Tooltip("Most streaks of blown wet alive at once.")]
+        [Range(0, 128)] public int StreakCount;
+        [Tooltip("Streaks a second in a full gale.")]
+        [Min(0f)] public float StreaksPerSecond;
+        [Tooltip("Longest streak, game pixels.")]
+        [Range(2, 32)] public int StreakPixels;
+        [Tooltip("How solid a streak is inside a lamp's light.")]
+        [Range(0f, 1f)] public float StreakAlphaLit;
+        [Tooltip("How solid a streak is outside it.")]
+        [Range(0f, 1f)] public float StreakAlphaUnlit;
+
+        public static GaleLookSettings Default => new GaleLookSettings
+        {
+            StartsAtWind = 6f, FullAtWind = 12f,
+            PlantLeanMetres = 0.32f, PlantShakeMetres = 0.12f,
+            TreeLeanMetres = 0.5f, TreeShakeMetres = 0.15f,
+            SmokeBend = 1.5f,
+            BoatSurgeMetres = 0.35f, BoatYawDegrees = 6f,
+            LampSprayDim = 0.45f, LampWatersideMetres = 7f,
+            StreakCount = 80, StreaksPerSecond = 140f, StreakPixels = 18,
+            StreakAlphaLit = 0.85f, StreakAlphaUnlit = 0.5f,
+        };
+
+        /// <summary>How much of it shows at a wind: 0 up to the start, climbing evenly to 1.</summary>
+        public float Strength01(float windMs)
+            => FullAtWind <= StartsAtWind ? (windMs > StartsAtWind ? 1f : 0f)
+                                          : Mathf.Clamp01((windMs - StartsAtWind) / (FullAtWind - StartsAtWind));
+    }
+
+    /// <summary>The uneven beat of a hard wind. Pure functions of a time and a seed: no state, no allocation.</summary>
+    public static class GaleBeat
+    {
+        /// <summary>0..1, a gust going by: mostly low, now and then a hard one, never on a regular beat.</summary>
+        public static float Gust01(double seconds, int seed)
+        {
+            double t = seconds / 0.9;
+            int k = (int)Math.Floor(t);
+            float f = Mathf.SmoothStep(0f, 1f, (float)(t - k));
+            float v = Mathf.Lerp(Unit(k, seed), Unit(k + 1, seed), f);
+            return v * v;
+        }
+
+        /// <summary>
+        /// A boat at her line: 0 at rest, thrown back to 1, checked hard by the line, a small rebound, still.
+        /// Each jerk has its own length and weight. <paramref name="side"/> is which way her head is thrown,
+        /// -1..1, over the same jerk.
+        /// </summary>
+        public static float Jerk01(double seconds, int seed, out float side)
+        {
+            const double beat = 3.1;
+            double t = seconds / beat + Unit(seed, 17);
+            int k = (int)Math.Floor(t);
+            float u = (float)(t - k);
+            float weight = 0.35f + 0.65f * Unit(k, seed);
+            float start = 0.3f * Unit(k, seed + 1);           // she does not start on the beat
+            float p = Mathf.Clamp01((u - start) / (1f - start));
+            float back;
+            if (p < 0.55f) back = Mathf.SmoothStep(0f, 1f, p / 0.55f);                 // the wind takes her
+            else if (p < 0.68f) back = Mathf.Lerp(1f, 0.12f, (p - 0.55f) / 0.13f);     // the line checks her
+            else if (p < 0.82f) back = Mathf.Lerp(0.12f, 0.3f, Mathf.Sin((p - 0.68f) / 0.14f * Mathf.PI * 0.5f));
+            else back = Mathf.SmoothStep(0.3f, 0f, (p - 0.82f) / 0.18f);
+            side = (Unit(k, seed + 2) * 2f - 1f) * back * weight;
+            return back * weight;
+        }
+
+        private static float Unit(int a, int b)
+        {
+            unchecked
+            {
+                uint h = (uint)a * 0x27D4EB2Fu ^ (uint)b * 0x165667B1u;
+                h ^= h >> 15; h *= 0x85EBCA77u; h ^= h >> 13; h *= 0xC2B2AE3Du; h ^= h >> 16;
+                return (h >> 8) / 16777216f;
+            }
+        }
+    }
+}

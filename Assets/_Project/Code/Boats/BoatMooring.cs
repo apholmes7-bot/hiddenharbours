@@ -136,6 +136,7 @@ namespace HiddenHarbours.Boats
         private BoatController _boat;
         private LineRenderer _rope;
         private Transform _madeFastVisual;
+        private MooredTug _tug;   // how her picture is thrown about at her line in a hard wind
         private IConstrainedWalker _heldWalker;
         private Rigidbody2D _heldBody;
         private Vector2 _lastHullPosition;
@@ -854,6 +855,7 @@ namespace HiddenHarbours.Boats
 
             Vector2 tie = _anchor.Position;
             Vector2 boat = transform.position;
+            if (_tug == null) _tug = GetComponent<MooredTug>();
 
             // A MADE-FAST line is drawn between the two FITTINGS — from the hull's own cleat to the
             // bollard, not from the middle of the boat to the middle of the wharf. And its sag is graded
@@ -864,6 +866,7 @@ namespace HiddenHarbours.Boats
             if (State == MooringState.MadeFastToCleat && _boatCleat != null && _shoreCleat != null)
             {
                 boat = _boatCleat.WorldPosition;
+                if (_tug != null) boat.x += _tug.Offset.x;   // her line stays on her cleat; the height is read below
                 // The plan cleat stays put for span and reach. Only the drawn end follows
                 // the vertical displacement already applied to the hull by BoatWaveMotion.
                 if (_madeFastVisual != null)
@@ -874,6 +877,7 @@ namespace HiddenHarbours.Boats
             else
             {
                 slack = Slack01((boat - tie).magnitude, RopeLength);
+                if (_tug != null) boat += _tug.Offset;
             }
 
             int n = Mathf.Max(2, _ropeSegments);

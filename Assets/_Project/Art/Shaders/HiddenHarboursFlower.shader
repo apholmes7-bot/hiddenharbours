@@ -151,6 +151,7 @@ Shader "HiddenHarbours/FlowerWind"
             // GLOBAL sim/player inputs (set by the bridges; not per-material, so OUTSIDE the per-material CBUFFER).
             // _WindWorld = wind dir * normalized strength (0..1). Default (0,0,0,0): no wind.
             float4 _WindWorld;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             // _GrassTrail = the walkers' recent PATHS (GrassFootstep, via SetGlobalVectorArray), as WALKERS_N
             // fixed-stride SEGMENTS of POINTS_N points: xy = world pos, z = recency 0..1, w = the heading angle
             // (radians) that walker was moving when the footprint was laid. _GrassWalkers = one record per
@@ -256,6 +257,7 @@ Shader "HiddenHarbours/FlowerWind"
                 float  swayMag = _IdleSway + windStr * _SwayAmount;
                 float  lean    = windStr * _WindLean;
                 float2 windOffset = wdir * ((lean + gust * _GustStrength) * swayMag);
+                windOffset += GaleBend(root, phase, _WindWorld, _GaleBend.xy * 0.5);
 
                 // ---- FOOTSTEP TRAIL ----
                 // Tested at the flower's ROOT (not per vertex) so a flower gives as a whole. Take the STRONGEST

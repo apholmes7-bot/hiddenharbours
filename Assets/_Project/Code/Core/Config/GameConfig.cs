@@ -2112,6 +2112,12 @@ namespace HiddenHarbours.Core
                  "picture only; nothing here is saved. Read through WashVisualsSettings.Current.")]
         public WashVisualsSettings WashVisuals = WashVisualsSettings.Default;
 
+        [Header("A hard wind (the look, not the sea)")]
+        [Tooltip("From a fresh breeze up to a gale: plants lie over and shake, smoke is torn, boats jerk at their " +
+                 "lines, spray blows through the lamps by the water. Pictures only; nothing under its start wind. " +
+                 "Read through GameServices.GaleLook.")]
+        public GaleLookSettings GaleLook = GaleLookSettings.Default;
+
         public float SecondsPerHour => SecondsPerDay / 24f;
         public float SecondsPerWeek => SecondsPerDay * DaysPerWeek;
         public float SecondsPerSeason => SecondsPerDay * DaysPerSeason;

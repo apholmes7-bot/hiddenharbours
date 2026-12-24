@@ -123,6 +123,7 @@ Shader "HiddenHarbours/TreeStepped"
         float4 _SnowEdgeGrade;
         // GLOBAL shared wind (GrassWindBridge), outside the CBUFFER.
         float4 _WindWorld;
+        #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
             float4 _Color;
@@ -302,7 +303,7 @@ Shader "HiddenHarbours/TreeStepped"
                 float  lean    = windStr * _WindLean;
                 float2 offset = wdir * ((lean + gust * _GustStrength) * swayMag) * bendW;
                 float  yDip   = -length(offset) * _BendY;
-                wp.xy += PixelSnap(offset);
+                wp.xy += PixelSnap(offset + GaleTreeBend(wp.xy, _SpriteRootWS, IN.uv.y, _WindWorld, _GaleBend.zw));
                 wp.y  += PixelSnap(float2(0.0, yDip)).y;
 
                 OUT.positionCS = TransformWorldToHClip(wp);

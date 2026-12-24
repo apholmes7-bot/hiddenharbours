@@ -125,7 +125,8 @@ namespace HiddenHarbours.Art
             SyncSortingOrder();
             bool shows = PlumeShows(_reference);
             Vector2 flue = (Vector2)transform.position + _chimneyOffset;
-            Vector2 wind = AmbientGlobals.Wind;
+            // The shared wind stops growing at a stiff breeze; a gale tears the plume flatter still.
+            Vector2 wind = AmbientGlobals.Wind * (1f + AmbientGlobals.Gale01 * GameServices.GaleLook.SmokeBend);
             Color tint = AmbientGlobals.DayNightTint;
             float brightness = AmbientParticleMath.DayNightBrightness(tint);
             float dayOpacity = AmbientParticleMath.DayNightOpacity(brightness, _config.NightFade);

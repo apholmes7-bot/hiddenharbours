@@ -31,6 +31,9 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>How much of a gale it is, 0 under a fresh breeze to 1 (<c>_WindWorld.z</c>, <see cref="GrassWindBridge"/>).</summary>
+        public static float Gale01 => Mathf.Clamp01(Shader.GetGlobalVector(IdWindWorld).z);
+
         /// <summary>
         /// The global day/night MULTIPLY tint published by <see cref="DayNightController"/> — READ ONLY. When
         /// the controller hasn't pushed it yet (EditMode / pre-boot) the global is unset; we treat an
