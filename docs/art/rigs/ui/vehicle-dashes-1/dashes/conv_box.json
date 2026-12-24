@@ -1,0 +1,139 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.conv_box",
+ "title": "Long-nose box truck",
+ "shape": "band",
+ "size": [1216, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.conv_box",
+   "top_speed": 10.5,
+   "reverse": 3.2
+  }
+ ],
+ "speed_full_scale": 12,
+ "stack": [
+  {
+   "piece": "dash_piece.conv_box_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.conv_box_driver",
+   "at": [164, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.conv_box_centre",
+   "at": [494, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.conv_box_passenger",
+   "at": [834, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.conv_box_paint",
+   "at": [0, 0],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.conv_box_speed",
+   "at": [294, 46],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.conv_box_lamps",
+   "at": [447, 80],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.conv_box_lamp_switch",
+   "at": [643, 76],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.conv_box_wheel",
+   "at": [213, 32],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [294, 46, 72, 58],
+   "holds": "dash_piece.conv_box_speed",
+   "blank": "dash_piece.conv_box_blank"
+  }
+ ],
+ "tile": "dash_piece.conv_box_tile",
+ "phone": {
+  "rows": 104,
+  "x": 20,
+  "width": 844,
+  "pedals_from": 732,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [212, 42, 80, 62],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [368, 42, 78, 62],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [308, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [630, 60, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [62, 58, 84, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [49, 6],
+  "rows": [
+   "llllll...........................................",
+   "ddddddllllwwwwwwlllllllllllllllllllllllllllllllll",
+   "dddddddddwwdddddwwddddddddddddddddddddddddddddddd",
+   "ddddddddwddddfdddwddddddddddddddddddddddddddddddd",
+   "ddddddddwdddddddddddddddddddddddddddddddddddddddd",
+   "ddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 8885748
+}

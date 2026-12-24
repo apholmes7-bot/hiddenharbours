@@ -7,6 +7,7 @@
   const BODY={ label:'HERRING GULL', length_m:0.60, wingspan_m:1.40, mass_kg:1.0, standZ:0.200, perchZ:0.190, floatZ:0.040, draft:0.05 };
   const MATS={
     white: { ramp:['#8e979c','#b0b8ba','#d9dcd8','#e8eae7','#f4f5f3'] },
+    breast:{ ramp:['#7b868c','#98a2a6','#bac1c1','#cdd2d0','#dfe2df'] },   // white in its own shade: breast and belly, one step under the head
     mantle:{ ramp:['#565f66','#6f7980','#8a9298','#9da5aa','#b0b7bb'] },
     tip:   { ramp:['#0f1214','#15191b','#1c2124','#252b2f','#2f363b'] },
     bill:  { ramp:['#7a5f1c','#ab862c','#d4a83a','#e2bd5e','#ecd088'] },
@@ -22,7 +23,7 @@
     { id:'fly', n:8, ms:85, loop:1, surface:'air', gull:'fly', motion:{ v:9.0, vz:0, alt:[6,25] }, pose:i=>mk(AIR,N.out,flyBeat(i,0.88,0.035,{ sweep:0.04, hand:0.06, z:0.08 })) },
     { id:'glide', n:2, ms:320, loop:1, surface:'air', gull:'glide', motion:{ v:8.0, vz:-0.4, alt:[3,25] }, pose:i=>mk(AIR,N.out,{ f:0, dh:0.17+0.03*i, eh:0.03+0.03*i, ph:-0.12, sw:-0.04, es:0.08, hs:0.40, tl:0.45, roll:i?-0.05:0.05, z:0.08+0.004*i }) },
     { id:'swoop', n:4, ms:120, loop:1, surface:'air', gull:'swoop', motion:{ v:8.0, vz:-2.5, alt:[1,8], note:'banked pass; page steers the heading round the target' }, pose:i=>mk(N.low,{ f:0, z:0.10, pitch:[-0.18,-0.24,-0.20,-0.14][i], roll:[0.42,0.52,0.46,0.34][i], dh:[0.05,0.12,0.02,-0.02][i], eh:[-0.02,0.06,-0.05,-0.08][i], ph:[-0.15,-0.05,-0.18,-0.20][i], sw:[0.20,0.30,0.24,0.14][i], es:[0.02,-0.06,0.0,0.05][i], hs:[0.75,0.95,0.85,0.62][i], tl:0.4, hp:-0.25 }) },
-    { id:'dive', n:4, ms:100, surface:'air', gull:'dive', motion:{ v:3.0, vz:-2.5, alt:[0.3,6], next:'splash', note:'tips, half folds, goes in bill first; hold f3 until the surface' }, keys:[[0,mk(N.down,{ f:0, pitch:-0.25, dh:0.42, eh:0.32, ph:0.10, sw:0.25, es:-0.18, hs:0.8, tl:0.4 })],[1,mk(N.down,{ f:0, pitch:-0.70, dh:0.45, eh:0.30, ph:0.10, sw:0.40, es:-0.22, hs:1.0, tl:0.2, hdy:0.055, hdz:-0.055, na:-0.7, ne:-0.9, hp:-1.0 })],[2,mk(N.down,{ f:0, pitch:-1.00, dh:0.40, eh:0.25, ph:0.08, sw:0.60, es:-0.20, hs:1.15, tl:0.1, hdy:0.040, hdz:-0.075, na:-1.0, ne:-1.1, hp:-1.15 })],[3,mk(N.down,{ f:0, pitch:-1.12, dh:0.34, eh:0.18, ph:0.05, sw:0.75, es:-0.18, hs:1.25, ck:0.92, tl:0.05, hdy:0.034, hdz:-0.080, na:-1.1, ne:-1.2, hp:-1.25 })]] },
+    { id:'dive', n:4, ms:100, surface:'air', gull:'dive', motion:{ v:3.0, vz:-2.5, alt:[0.3,6], next:'splash', hold_frames:[2,3], hold_ms:280, note:'tips, half folds, goes in bill first; then falls with f2 and f3 in turn (hold_frames, hold_ms each: wings let out a little, drawn in again) until the surface' }, keys:[[0,mk(N.down,{ f:0, pitch:-0.25, dh:0.42, eh:0.32, ph:0.10, sw:0.25, es:-0.18, hs:0.8, tl:0.4 })],[1,mk(N.down,{ f:0, pitch:-0.70, dh:0.45, eh:0.30, ph:0.10, sw:0.40, es:-0.22, hs:1.0, tl:0.2, hdy:0.055, hdz:-0.055, na:-0.7, ne:-0.9, hp:-1.0 })],[2,mk(N.down,{ f:0, pitch:-0.98, roll:0.06, dh:0.36, eh:0.24, ph:0.08, sw:0.46, es:-0.20, hs:1.05, tl:0.2, hdy:0.040, hdz:-0.075, na:-1.0, ne:-1.1, hp:-1.15 })],[3,mk(N.down,{ f:0, pitch:-1.16, roll:-0.04, dh:0.38, eh:0.18, ph:0.05, sw:0.84, es:-0.18, hs:1.32, ck:0.92, tl:0.05, hdy:0.034, hdz:-0.080, na:-1.1, ne:-1.2, hp:-1.25 })]] },
     { id:'splash', n:5, ms:115, surface:'water', gull:'splash', motion:{ v:1.2, vz:0, alt:[0,0], next:'float', travel:0.6, ring_frame:2, note:'brakes with wings up, sits, folds; splashRig.js burst at f2' },
       keys:[[0,mk(W0,N.low,{ f:0, dh:0.62,eh:0.52,ph:0.32,sw:0,es:0,hs:0.3, wp:0.5, pitch:0.40, tl:0.9, lm:2, ha:0.4, z:0.30 })],[1,mk(W0,N.low,{ f:0, dh:-0.05,eh:-0.08,ph:-0.05,sw:-0.05,es:-0.05,hs:0.25, wp:0.35, pitch:0.36, tl:1, lm:2, ha:0.5, z:0.19 })],[2,mk(W0,N.low,{ f:0, dh:0.62,eh:0.55,ph:0.38,sw:0.05,es:-0.05,hs:0.45, pitch:0.22, tl:0.8, z:0.075 })],[3,sw({ f:0.55, dh:0.34,eh:0.40,ph:0.10,ck:0.8,lk:0.85, pitch:0.10, z:0.045, tl:0.4 })],[4,sw({ puff:0.5, tl:0.3, hdz:0.080 })]] },
     { id:'float', n:3, ms:460, loop:1, surface:'water', gull:'float', motion:{ v:0.15, vz:0, alt:[0,0], note:'drifts with the surface current' }, pose:i=>sw({ hy:[0,0.45,-0.35][i], z:[0.040,0.046,0.042][i] }) },
@@ -69,10 +70,10 @@
     return out;
   }
   const SP={
-    file:'seagullIsoRig.js', global:'SeagullIso', cell:[56,64], pivotY:46, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, exports:{ FLOCK, flock },
-    TRUNK:{ nose:0.030, rump:0.03, st:[[0.140,0.042,0.042,-0.042],[0.090,0.070,0.062,-0.070],[0.010,0.080,0.070,-0.080],[-0.075,0.066,0.060,-0.062],[-0.145,0.040,0.044,-0.034],[-0.185,0.024,0.032,-0.014]], mat:(i,s)=>s>0.5&&i>0&&i<4?'mantle':'white' },
-    NECK:{ seg:4, r:t=>0.043-0.008*t, mat:()=>'white' },
-    HEAD:{ root:[0,0.120,0.026], follow:0.4, r:0.046, l:1.28, w:0.90, mat:()=>'white', eye:[0.018,0.010], eyeSee:0.26, eyeTone:2, tip:[0,0.118,-0.012],
+    file:'seagullIsoRig.js', global:'SeagullIso', cell:[56,64], pivotY:46, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, billEdge:1, lineWeight:0.6, exports:{ FLOCK, flock },
+    TRUNK:{ nose:0.030, rump:0.03, st:[[0.140,0.042,0.042,-0.042],[0.090,0.070,0.062,-0.070],[0.010,0.080,0.070,-0.080],[-0.075,0.066,0.060,-0.062],[-0.145,0.040,0.044,-0.034],[-0.185,0.024,0.032,-0.014]], mat:(i,s)=>s>0.5&&i>0&&i<4?'mantle':i<2&&s<0.5?'breast':'white' },
+    NECK:{ seg:4, r:t=>0.043-0.008*t, mat:t=>t<0.35?'breast':'white' },
+    HEAD:{ root:[0,0.120,0.026], follow:0.4, front:0.190, r:0.046, l:1.28, w:0.90, mat:()=>'white', eye:[0.018,0.010], eyeSee:0.26, eyeTone:2, tip:[0,0.118,-0.012],
       bill:(r)=>[{ a:[0,0.052,-0.004],b:[0,0.116,-0.010],mat:'bill',tone:2 }], lines:[] },
     WING:{ root:[0.050,0.062,0.040], arm:0.195, fore:0.215, hand:0.250, chord:[0.155,0.160,0.138,0.090,0.022], lead:0.34, covert:0.72, under:(i,j)=>i===3||(i===2&&j===1)?'tip':'white', upper:(i,j)=>i===3||(i===2&&j===1)?'tip':j===1?'white':'mantle',
       spot:[0.62,0.84], spotMat:'white', spotOn:['tip'],

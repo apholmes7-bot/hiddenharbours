@@ -1,0 +1,133 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.medium_truck_paint",
+ "dash": "vehicle_dash.medium_truck",
+ "kind": "paint",
+ "size": [178, 64],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [178, 64],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.wharf_stake_supply",
+      "vehiclepaint.wharf_stake_flat_supply",
+      "vehiclepaint.quarry_tipper_supply",
+      "vehiclepaint.quarry_tipper_high_supply",
+      "vehiclepaint.banks_boom_supply",
+      "vehiclepaint.banks_boom_bolsters_supply",
+      "vehiclepaint.strait_freight_supply",
+      "vehiclepaint.strait_freight_barn_supply",
+      "vehiclepaint.strait_freight_curtain_supply",
+      "vehiclepaint.strait_freight_long_supply",
+      "vehiclepaint.strait_freight_short_supply"
+     ],
+     "ramp": [
+      "#3a4636",
+      "#4a5843",
+      "#5c6b52",
+      "#718063",
+      "#889777",
+      "#a1ae90"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.wharf_stake_blue",
+      "vehiclepaint.wharf_stake_flat_blue",
+      "vehiclepaint.landings_reefer_blue",
+      "vehiclepaint.landings_reefer_overnight_blue",
+      "vehiclepaint.ironbound_oil_blue",
+      "vehiclepaint.ironbound_oil_split_blue",
+      "vehiclepaint.quarry_tipper_blue",
+      "vehiclepaint.quarry_tipper_high_blue",
+      "vehiclepaint.banks_boom_blue",
+      "vehiclepaint.banks_boom_bolsters_blue",
+      "vehiclepaint.strait_freight_blue",
+      "vehiclepaint.strait_freight_barn_blue",
+      "vehiclepaint.strait_freight_curtain_blue",
+      "vehiclepaint.strait_freight_long_blue",
+      "vehiclepaint.strait_freight_short_blue"
+     ],
+     "ramp": [
+      "#33454a",
+      "#43585d",
+      "#556d72",
+      "#6a848a",
+      "#849ea3",
+      "#a3b9bd"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.wharf_stake_red",
+      "vehiclepaint.wharf_stake_flat_red",
+      "vehiclepaint.landings_reefer_red",
+      "vehiclepaint.landings_reefer_overnight_red",
+      "vehiclepaint.ironbound_oil_fuel",
+      "vehiclepaint.ironbound_oil_red",
+      "vehiclepaint.ironbound_oil_split_fuel",
+      "vehiclepaint.ironbound_oil_split_red",
+      "vehiclepaint.quarry_tipper_red",
+      "vehiclepaint.quarry_tipper_high_red",
+      "vehiclepaint.banks_boom_red",
+      "vehiclepaint.banks_boom_bolsters_red",
+      "vehiclepaint.strait_freight_red",
+      "vehiclepaint.strait_freight_barn_red",
+      "vehiclepaint.strait_freight_curtain_red",
+      "vehiclepaint.strait_freight_long_red",
+      "vehiclepaint.strait_freight_short_red"
+     ],
+     "ramp": [
+      "#4a130f",
+      "#671b14",
+      "#88271c",
+      "#a33124",
+      "#bd4230",
+      "#d25a42"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.landings_reefer_fish",
+      "vehiclepaint.landings_reefer_overnight_fish"
+     ],
+     "ramp": [
+      "#8c928c",
+      "#a6aaa2",
+      "#bfc2b9",
+      "#d5d8cf",
+      "#e7e9e0",
+      "#f3f4ec"
+     ]
+    }
+   ],
+   "sheet": "sheets/medium_truck_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 364544
+}
