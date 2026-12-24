@@ -35,8 +35,10 @@ namespace HiddenHarbours.UI
         /// carries the selection without relying on the strip's tint (§8).</summary>
         public const string MenuMarker = "▸";
 
-        /// <summary>How to drive the page, said once, quietly, at the foot of it.</summary>
-        public const string MenuHint = KeyNames.UpDown + KeyNames.Says + "choose" + KeyNames.Gap + KeyNames.Confirm + KeyNames.Says + "pick";
+        /// <summary>How to drive the page, said once, quietly, at the foot of it.
+        /// Each stands beside its key, drawn as a key cap.</summary>
+        public const string HintChoose = "choose";
+        public const string HintPick   = "pick";
 
         /// <summary>Shown under Continue on a first launch, where there is nothing to go back to.</summary>
         public const string NoGameYet = "No harbour yet — start one.";

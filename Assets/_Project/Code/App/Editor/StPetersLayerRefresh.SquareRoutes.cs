@@ -45,6 +45,15 @@ namespace HiddenHarbours.App.Editor
             return patch.Seal(scene);
         }
 
+        static string SetRowField(string row, string field, string value)
+        {
+            var lines = row.Split('\n');
+            int at = Array.FindIndex(lines, l => l.StartsWith("    " + field + ": ", StringComparison.Ordinal));
+            if (at < 0) throw new Refusal("Station row has no " + field);
+            lines[at] = "    " + field + ": " + value;
+            return string.Join("\n", lines);
+        }
+
         static void SquareStops(SceneYaml scene,StPetersRoutines.LaneTable table,
             Dictionary<string,string> rows,List<string> order)
         {
@@ -66,6 +75,10 @@ namespace HiddenHarbours.App.Editor
             Inside("home_farmhouse_b","whiteFarmhouse","lane_farmhouse",-StPetersRoutines.HousemateStrideMetres);
             Inside("home_farmhouse_c","whiteFarmhouse","lane_farmhouse",StPetersRoutines.HousemateStrideMetres);
             Inside("post_office_counter","postOffice","lane_post_office",0);
+            // Ginny's garden stop keeps its row and follows the plot, as the opening in her rail does.
+            Vector2 garden = StPetersGinnyPlot.GardenPos;
+            rows[StPetersRoutines.StationCottageGarden] = SetRowField(rows[StPetersRoutines.StationCottageGarden],
+                "Position", Vec2Yaml(garden));
             foreach (var item in HallSquarePlan.Stations)
                 Move(item.Get("id").Text,HallSquarePlan.At(item),item.Get("node").Text,item.Get("heading").Float("heading"));
         }

@@ -59,7 +59,7 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 Key = "caboverBox", Global = "BoxIso",
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                Faces = 2555, BodyFaces = 2555 - 548 - 224, UsedRamps = 16,
+                Faces = 2171, BodyFaces = 2171 - 164 - 224, UsedRamps = 16,
                 Slots = new[] { "WheelFL", "WheelFR", "WheelRL", "WheelRR", "KnuckleFL", "KnuckleFR" },
             },
             new Baked
@@ -69,14 +69,14 @@ namespace HiddenHarbours.Tests.RigBaking
                 // the extractor reads off HER global — the assertion that a bake did not quietly
                 // take the road cell and crop her tail.
                 CellW = 448, CellH = 352, PivotX = 224, PivotY = 214,
-                Faces = 3796, BodyFaces = 3796 - 612 - 224, UsedRamps = 16,
+                Faces = 3348, BodyFaces = 3348 - 164 - 224, UsedRamps = 16,
                 Slots = new[] { "WheelFL", "WheelFR", "WheelRL", "WheelRR", "KnuckleFL", "KnuckleFR" },
             },
             new Baked
             {
                 Key = "aeroSemi", Global = "AeroSemiIso",
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                Faces = 5110, BodyFaces = 5110 - 1014 - 224, UsedRamps = 16,
+                Faces = 4342, BodyFaces = 4342 - 246 - 224, UsedRamps = 16,
                 // EIGHT fittings, not six: her rear is a TANDEM on one axis per side, split by
                 // station window into two axles apiece.
                 Slots = new[] { "WheelFL", "WheelFR", "WheelRL1", "WheelRL2", "WheelRR1", "WheelRR2",
@@ -86,7 +86,7 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 Key = "classicSemi", Global = "ClassicSemiIso",
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                Faces = 5306, BodyFaces = 5306 - 1014 - 224, UsedRamps = 16,
+                Faces = 4538, BodyFaces = 4538 - 246 - 224, UsedRamps = 16,
                 Slots = new[] { "WheelFL", "WheelFR", "WheelRL1", "WheelRL2", "WheelRR1", "WheelRR2",
                                 "KnuckleFL", "KnuckleFR" },
             },
@@ -100,28 +100,28 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 Key = "trailerFlatbed28", Global = "TrailerIso", Pick = "flatbed28",
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                Faces = 1633, BodyFaces = 1633 - 354, UsedRamps = 16,
+                Faces = 1361, BodyFaces = 1361 - 82, UsedRamps = 16,
                 Slots = new[] { "WheelL", "WheelR" }, WearsAVehicleDef = false,
             },
             new Baked
             {
                 Key = "trailerFlatbed53", Global = "TrailerIso", Pick = "flatbed53",
                 CellW = 640, CellH = 480, PivotX = 320, PivotY = 300,
-                Faces = 2950, BodyFaces = 2950 - 708, UsedRamps = 16,
+                Faces = 2406, BodyFaces = 2406 - 164, UsedRamps = 16,
                 Slots = new[] { "WheelL1", "WheelL2", "WheelR1", "WheelR2" }, WearsAVehicleDef = false,
             },
             new Baked
             {
                 Key = "trailerReefer28", Global = "TrailerIso", Pick = "reefer28",
                 CellW = 384, CellH = 320, PivotX = 192, PivotY = 214,
-                Faces = 1610, BodyFaces = 1610 - 354, UsedRamps = 16,
+                Faces = 1338, BodyFaces = 1338 - 82, UsedRamps = 16,
                 Slots = new[] { "WheelL", "WheelR" }, WearsAVehicleDef = false,
             },
             new Baked
             {
                 Key = "trailerReefer53", Global = "TrailerIso", Pick = "reefer53",
                 CellW = 640, CellH = 480, PivotX = 320, PivotY = 300,
-                Faces = 2433, BodyFaces = 2433 - 708, UsedRamps = 16,
+                Faces = 1889, BodyFaces = 1889 - 164, UsedRamps = 16,
                 Slots = new[] { "WheelL1", "WheelL2", "WheelR1", "WheelR2" }, WearsAVehicleDef = false,
             },
         };

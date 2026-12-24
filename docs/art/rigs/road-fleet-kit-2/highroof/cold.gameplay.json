@@ -8,7 +8,7 @@
   "variant": "cold",
   "kind": "road_vehicle",
   "label": "High-roof work van",
-  "derivedFromRigSha256": "bceda044ef4c1aa650fffbe34e57c04b63e8ba1c2d190ccbc970c01cc5e7aee1",
+  "derivedFromRigSha256": "b2569ccb87caec43406926d1e6e16af805df8e58741c0ec441c39798b74d87d8",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -235,7 +235,7 @@
       "parent": "body",
       "faces": [
         1582,
-        1715
+        1691
       ],
       "axis": "x",
       "pivot": [
@@ -255,8 +255,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1716,
-        1849
+        1692,
+        1801
       ],
       "axis": "x",
       "pivot": [
@@ -276,8 +276,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1850,
-        1983
+        1802,
+        1911
       ],
       "axis": "x",
       "pivot": [
@@ -297,8 +297,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1984,
-        2117
+        1912,
+        2021
       ],
       "axis": "x",
       "pivot": [

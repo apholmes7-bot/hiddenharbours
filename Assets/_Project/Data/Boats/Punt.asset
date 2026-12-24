@@ -16,6 +16,7 @@ MonoBehaviour:
   DisplayName: The Punt
   PurchaseVariants:
   - {fileID: 11400000, guid: 66058f1703a59044ca34a2ef2624b023, type: 2}
+  - {fileID: 11400000, guid: 5d5d02b705816c5408cc195efa525c79, type: 2}
   Visual: {fileID: 11400000, guid: 659bf2471d548444ea2d4b2389c7e79e, type: 2}
   Sprite: {fileID: -9123468264540553371, guid: 316df445f2d30ea48931a6a543c821bc, type: 3}
   LengthMeters: 5.2

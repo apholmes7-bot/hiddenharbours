@@ -8,7 +8,7 @@
   "variant": "overnight",
   "kind": "road_vehicle",
   "label": "Fish buyer reefer",
-  "derivedFromRigSha256": "f9ff345d3e02702681ce6de6a95acb061b3350d6e454a435db447932d8d72a5a",
+  "derivedFromRigSha256": "162b776b1ad20802f170c08929086dd5ed572875b385ac35400db91975eef04a",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -235,7 +235,7 @@
       "parent": "body",
       "faces": [
         1706,
-        1839
+        1815
       ],
       "axis": "x",
       "pivot": [
@@ -255,8 +255,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1840,
-        1995
+        1816,
+        1947
       ],
       "axis": "x",
       "pivot": [
@@ -276,8 +276,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1996,
-        2129
+        1948,
+        2057
       ],
       "axis": "x",
       "pivot": [
@@ -297,8 +297,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        2130,
-        2285
+        2058,
+        2189
       ],
       "axis": "x",
       "pivot": [

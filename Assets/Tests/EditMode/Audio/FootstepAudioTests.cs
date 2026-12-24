@@ -187,6 +187,9 @@ namespace HiddenHarbours.Tests.Audio
         public void EveryPaintedZone_IsMapped_AndEveryNamedGroundHasSteps()
         {
             FootstepTuning t = Shipped();
+            Assert.AreEqual(t.SurfaceForZone("grass"), t.SurfaceForZone("woodsfloor"));
+            Assert.AreEqual(t.SurfaceForZone("grass"), t.SurfaceForZone("heath"));
+            Assert.AreEqual(t.SurfaceForZone("dirt"), t.SurfaceForZone("tilled"));
             foreach (string zone in TerrainPlanZones.Names)
                 Assert.IsTrue(t.Zones.Any(z => z.Zone == zone), $"zone '{zone}' is not in Footsteps.Zones");
             var named = t.Zones.Select(z => z.Surface).Where(s => !string.IsNullOrEmpty(s))

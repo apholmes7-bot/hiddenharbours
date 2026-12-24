@@ -375,7 +375,7 @@ namespace HiddenHarbours.Tests.RigBaking
         /// each; take a hull off this list when her other schemes are baked.</summary>
         static readonly HashSet<string> DefaultSchemeOnlyForNow = new HashSet<string>
         {
-            "leaseScow", "seaKayak", "oysterSkiff", "canoe", "musselBoat",
+            "leaseScow", "seaKayak", "oysterSkiff", "canoe", "musselBoat", "lobsterCarrier",
             // Bake 3: the fishing and service hulls.
             "purseSeiner", "coastGuardLifeboat", "scallopDragger", "harbourTug",
         };

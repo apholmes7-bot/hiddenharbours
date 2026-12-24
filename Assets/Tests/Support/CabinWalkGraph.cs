@@ -574,7 +574,6 @@ namespace HiddenHarbours.Tests.Support
         }
 
         public float Tolerance => Def.FloorTolerance;
-        public float Reach => Def.RouteEndReach;
         public int AreaCount => Deck != null && Deck.Areas != null ? Deck.Areas.Length : 0;
         public DeckArea AreaAt(int i) => i >= 0 && i < AreaCount ? Deck.Areas[i] : null;
         public string AreaId(int i) => AreaAt(i) != null ? AreaAt(i).Id : "?";
@@ -780,7 +779,8 @@ namespace HiddenHarbours.Tests.Support
                     Vector3 np = end == 0 ? r.FromPoint : r.ToPoint, fp = end == 0 ? r.ToPoint : r.FromPoint;
                     if (DeckWalkController.ClassifyRouteEnd(floors, Deck, nearLevel, np, out _)
                         != DeckWalkController.RouteEnd.Deck) continue;
-                    if (DeckPointsNear(i, new Vector2(np.x, np.y), Reach, np.z).Count == 0) continue;
+                    var catchArea = r.CatchAt(end == 0, Def);
+                    if (DeckPointsNear(i, catchArea.centre, catchArea.radius, np.z).Count == 0) continue;
                     CabinNode to = FarEndOf(farLevel, fp, floors, post, -1, n.Loaded);
                     if (to.IsSomewhere)
                         go(n, to, CabinHopKind.Route, ri, end, "route " + r.Id);
@@ -821,8 +821,9 @@ namespace HiddenHarbours.Tests.Support
                     Vector3 np = end == 0 ? r.FromPoint : r.ToPoint, fp = end == 0 ? r.ToPoint : r.FromPoint;
                     if (DeckWalkController.ClassifyRouteEnd(post, Deck, nearLevel, np, out int ni)
                         != DeckWalkController.RouteEnd.Room || ni != j) continue;
+                    var catchArea = r.CatchAt(end == 0, Def);
                     if (Mathf.Abs(level.SoleZMeters - np.z) > Tolerance
-                        || !grid.AnyComponentPointWithin(c, new Vector2(np.x, np.y), Reach)) continue;
+                        || !grid.AnyComponentPointWithin(c, catchArea.centre, catchArea.radius)) continue;
                     CabinNode to = FarEndOf(farLevel, fp, post, post, j, true);
                     if (to.IsSomewhere)
                         go(n, to, CabinHopKind.Route, ri, end, "route " + r.Id);

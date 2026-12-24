@@ -1,0 +1,35 @@
+{
+  "note": "Words and measures of the field guide. cmPerKg: length in centimetres of a one kilogram animal; length = cmPerKg x cube root of the weight. span: which part of the drawn width is measured, as fractions. short: two lines of at most 18 letters. long: two lines of at most 33.",
+  "chapters": [
+    { "key": "fish", "head": "FISH", "tab": "CATCH" },
+    { "key": "shells", "head": "SHELLS", "tab": "CATCH" },
+    { "key": "claws", "head": "LOBSTER AND CRAB", "tab": "CATCH" },
+    { "key": "seen", "head": "SEEN, NOT CAUGHT", "tab": "SEEN" }
+  ],
+  "animals": [
+    { "id": "fish.atlantic_cod", "name": "Atlantic Cod", "chapter": "fish", "plate": "cod", "cmPerKg": 48.4, "short": ["Lies near bottom.", "Fills a hold."], "long": ["Lies near bottom, any weather.", "This fish built every wharf here."] },
+    { "id": "fish.winter_flounder", "name": "Winter Flounder", "chapter": "fish", "plate": "flounder", "cmPerKg": 46.1, "short": ["Flat on soft sand.", "Bites on a worm."], "long": ["Flat on the soft ground inshore.", "Both eyes on the up side."] },
+    { "id": "fish.haddock", "name": "Haddock", "chapter": "fish", "plate": "haddock", "cmPerKg": 45.8, "short": ["Out in deep water.", "Dark thumb mark."], "long": ["Out in the deep water, on bottom.", "A dark thumbprint on each side."] },
+    { "id": "fish.mackerel", "name": "Mackerel", "chapter": "fish", "plate": "mackerel", "cmPerKg": 48.1, "short": ["The summer run.", "Fast, near top."], "long": ["The summer run. They come fast.", "Easy buckets while it lasts."] },
+    { "id": "fish.pollock", "name": "Pollock", "chapter": "fish", "plate": "pollock", "cmPerKg": 47.8, "short": ["Packs off a ledge.", "Hits a jig hard."], "long": ["Packs of them hunt off a ledge.", "Hits a lure like a thrown stone."] },
+    { "id": "fish.striped_bass", "name": "Striped Bass", "chapter": "fish", "plate": "bass", "cmPerKg": 45.1, "short": ["Early, in a rip.", "Moving tide only."], "long": ["In the rips and the river mouths.", "Early, and on a moving tide."] },
+    { "id": "fish.atlantic_herring", "name": "Atlantic Herring", "chapter": "fish", "plate": "herring", "cmPerKg": 46.9, "short": ["Schools, by net.", "Bait for the rest."], "long": ["Comes in schools. Use a net.", "Bait for everything else."] },
+    { "id": "fish.rainbow_smelt", "name": "Rainbow Smelt", "chapter": "fish", "plate": "smelt", "cmPerKg": 55.6, "short": ["Cucumber smell.", "Comes with cold."], "long": ["Silver, smells of cucumber.", "Comes in with the cold."] },
+    { "id": "fish.atlantic_tomcod", "name": "Atlantic Tomcod", "chapter": "fish", "plate": "tomcod", "cmPerKg": 48.3, "short": ["Creek fish.", "Runs in the cold."], "long": ["A small brown cod of the creek.", "Runs in to spawn in the cold."] },
+    { "id": "fish.cunner", "name": "Cunner", "chapter": "fish", "plate": "cunner", "cmPerKg": 36.7, "short": ["Weed and rubble.", "Steals the bait."], "long": ["Lives in the weed on any ledge.", "Steals the bait off the hook."] },
+    { "id": "fish.soft_shell_clam", "name": "Soft-shell Clam", "chapter": "shells", "plate": "soft_shell_clam", "cmPerKg": 22.5, "span": [0, 0.605], "short": ["Two small holes.", "Dig at low water."], "long": ["Two small holes give it away.", "Dig when the flats are bare."] },
+    { "id": "fish.northern_quahog", "name": "Northern Quahog", "chapter": "shells", "plate": "northern_quahog", "cmPerKg": 17, "short": ["Low on the flat.", "Hard shell. Rake."], "long": ["Lower on the flat than the clams.", "Hard shell. Dig it or rake it."] },
+    { "id": "fish.atlantic_surf_clam", "name": "Atlantic Surf Clam", "chapter": "shells", "plate": "atlantic_surf_clam", "cmPerKg": 22.7, "short": ["Clean open sand.", "Big low tides."], "long": ["Clean sand, right at the edge.", "Only on the biggest low tides."] },
+    { "id": "fish.blue_mussel", "name": "Blue Mussel", "chapter": "shells", "plate": "blue_mussel", "cmPerKg": 26.2, "short": ["On the rocks.", "Pick by hand."], "long": ["Thick on the rocks at low water.", "Twist them off by hand."] },
+    { "id": "fish.american_oyster", "name": "American Oyster", "chapter": "shells", "plate": "american_oyster", "cmPerKg": 22.3, "short": ["Out on the reef.", "Slow to find."], "long": ["Out on the reef, lowest ground.", "Slow to come by. Worth the wait."] },
+    { "id": "fish.sea_scallop", "name": "Sea Scallop", "chapter": "shells", "plate": "sea_scallop", "cmPerKg": 23.2, "short": ["Deep gravel beds.", "Needs a dredge."], "long": ["Off the gravel beds, by dredge.", "The meat is what sells."] },
+    { "id": "fish.lobster", "name": "American Lobster", "chapter": "claws", "plate": "lobster", "cmPerKg": 45, "span": [0.265, 1], "short": ["Takes a pot.", "Keep it alive."], "long": ["Rocky bottom. Takes a baited pot.", "Keep it alive or it is worthless."] },
+    { "id": "fish.rock_crab", "name": "Rock Crab", "chapter": "claws", "plate": "rock_crab", "cmPerKg": 17.6, "span": [0.265, 0.735], "short": ["In any tide pool.", "Good bait."], "long": ["Underfoot in every tide pool.", "Good bait and a small sale."] },
+    { "id": "fish.green_crab", "name": "Green Crab", "chapter": "claws", "plate": "green_crab", "cmPerKg": 19, "span": [0.32, 0.685], "short": ["Eats young clams.", "Never throw back."], "long": ["Came from away. Eats young clams.", "Keep it. Never throw it back."] },
+    { "id": "wildlife.grey_seal", "name": "Grey Seal", "chapter": "seen", "plate": "GreySeal", "middle": "GreySeal_plate_middle.png", "grownCm": 230, "short": ["Come up slowly.", "Let it sleep."], "long": ["A long flat nose, a heavy body.", "Come slowly and it sleeps on."] },
+    { "id": "wildlife.harbour_porpoise", "name": "Harbour Porpoise", "chapter": "seen", "plate": "HarbourPorpoise", "grownCm": 160, "short": ["Shy of engines.", "Stop and listen."], "long": ["Rolls over once, like a wheel.", "Stop, and listen for the puff."] },
+    { "id": "wildlife.long_finned_pilot_whale", "name": "Pilot Whale", "chapter": "seen", "plate": "PilotWhale", "grownCm": 500, "short": ["Never alone.", "Rests when calm."], "long": ["A blunt head, like a kettle.", "Never alone. Rests on still days."] },
+    { "id": "wildlife.minke_whale", "name": "Minke Whale", "chapter": "seen", "plate": "MinkeWhale", "grownCm": 800, "short": ["Sharp nose first.", "Hides its tail."], "long": ["The nose comes first, very sharp.", "It does not show you its tail."] },
+    { "id": "wildlife.humpback_whale", "name": "Humpback Whale", "chapter": "seen", "plate": "HumpbackWhale", "grownCm": 1300, "short": ["Look for breath.", "The tail goes up."], "long": ["You see the breath before it.", "Then the whole tail goes up."] }
+  ]
+}

@@ -702,6 +702,8 @@ MonoBehaviour:
     SeaSurcharge: 0.6
     BurnScale: 1
     LowFuelFraction: 0.15
+    DryTankCrawlKnots: 1.5
+    DryTankEaseSeconds: 1.5
     NewBoatArrivesFull: 1
   StarterPotKit:
   - TrapDefId: trap.crab
@@ -1230,6 +1232,12 @@ MonoBehaviour:
       Surface: 1
     - Zone: lawn
       Surface: 1
+    - Zone: woodsfloor
+      Surface: 1
+    - Zone: heath
+      Surface: 1
+    - Zone: tilled
+      Surface: 4
     - Zone: sedge
       Surface: 1
     - Zone: marram

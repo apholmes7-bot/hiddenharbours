@@ -43,11 +43,15 @@ namespace HiddenHarbours.Boats
         // taken WHILE aboard still reframes to the new hull. Cross-module talk stays one-way via Core.
         private bool _aboard;
 
-        private void Awake()
+        private void OnEnable()
         {
             EventBus.Subscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+        }
+
+        private void Awake()
+        {
             // Deckhand slice S2: every hull the player can own is known to the crew roster.
             foreach (var hull in RegisteredHulls()) BoatVoyageRegistration.RegisterHull(hull);
         }
@@ -132,7 +136,28 @@ namespace HiddenHarbours.Boats
         /// dead boat or throw. Public so EditMode tests can drive it through the bus without the
         /// play-mode lifecycle.
         /// </summary>
-        public void OnBoatPurchased(BoatPurchased e) => ApplyHull(e.BoatId);
+        public void OnBoatPurchased(BoatPurchased e)
+        {
+            // The travel code handles a delivery as one operation, even if this
+            // boat is inactive in another region. Never try to fit her at the old berth.
+            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyPurchase(e.BoatId);
+        }
+
+        /// <summary>Put a bought hull on this boat where she lies. The travel code calls it for a boat hidden
+        /// in another region, which does not hear the sale. Null when the id is unknown: nothing changed.</summary>
+        public BoatHullDef ApplyPurchase(string boatId)
+        {
+            var hull = FindHull(boatId);
+            ApplyHull(hull);
+            return hull;
+        }
+
+        public BoatHullDef ApplyDelivery(string boatId)
+        {
+            var hull = FindHull(boatId);
+            if (hull != null) WearHull(hull);
+            return hull;
+        }
 
         /// <summary>
         /// Restore the owned fleet from the loaded save (VS-08 load-restore), fired off the Core
@@ -152,22 +177,38 @@ namespace HiddenHarbours.Boats
         /// save or empty active id.</summary>
         public void RestoreFromSave(SaveData data)
         {
-            if (data == null) return;
-            ApplyHull(data.ActiveHullId);
+            var hull = SavedHull(data);
+            // Too big for the berth she is loaded at: she only changes hull here, and the travel code lays
+            // her at the berth she was delivered to. No refusal, and no trip to the roads.
+            if (DeliveryOnLoad(hull, "") != null) WearHull(hull);
+            else ApplyHull(hull);
         }
 
+        /// <summary>The registered hull this save has in use, or null.</summary>
+        public BoatHullDef SavedHull(SaveData data) => data != null ? FindHull(data.ActiveHullId) : null;
+
+        /// <summary>The named berth a loaded hull goes to instead of the one this boat stands at, or null when
+        /// she stays. <paramref name="region"/> is where she is if she has not been told herself yet.</summary>
+        public PlayerBerth DeliveryOnLoad(BoatHullDef hull, string region) => _boat == null ? null
+            : _boat.Berths.DeliveryInstead(string.IsNullOrEmpty(_boat.BerthRegionId) ? region : _boat.BerthRegionId,
+                                           transform.position, hull);
+
         /// <summary>
-        /// Swap the active boat to the hull with this stable id: feel + hold + sprite, and (only when
+        /// Swap the active boat to this hull: feel + hold + sprite, and (only when
         /// piloting) the camera framing. The one place the swap happens, shared by a live purchase and a
         /// save-restore. An unknown id (or a registry miss) is a graceful no-op so we never null-swap the
         /// player into a dead boat or throw.
         /// </summary>
-        private void ApplyHull(string boatId)
+        private void ApplyHull(BoatHullDef hull)
         {
-            var hull = FindHull(boatId);
             if (hull == null) return;   // unknown id → no-op: no exception, no null-swap
 
             if (_boat != null) _boat.Berths.FitAtMark(transform, hull, false, _boat.BerthRegionId);
+            WearHull(hull);
+        }
+
+        private void WearHull(BoatHullDef hull)
+        {
             if (_boat != null) _boat.SetHull(hull);                                  // feel + mass
             if (_hold != null) _hold.SetHull(hull);                                  // capacity 6→14
 

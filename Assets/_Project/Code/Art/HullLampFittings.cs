@@ -131,7 +131,8 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < lamps.Length; i++)
             {
                 if (BoatLampFittingSet.IsRoomLight(lamps[i].Kind)) continue;
-                if (hullId != null && BoatLampFittingSet.IsSidelight(lamps[i].Kind) && set.TryMount(hullId, i, out var m))
+                if (hullId != null && (BoatLampFittingSet.IsSidelight(lamps[i].Kind) || lamps[i].Kind == HullLampKind.Spotlight)
+                    && set.TryMount(hullId, i, out var m))
                 {
                     if (m.Mount == BoatLampFittingSet.SidelightMount.Rig) continue;   // her rig draws the box
                     if (set.TryFlushFor(lamps[i].Kind, out var flush))

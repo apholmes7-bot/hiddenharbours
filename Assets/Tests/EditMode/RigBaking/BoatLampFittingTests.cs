@@ -26,6 +26,22 @@ namespace HiddenHarbours.Tests.RigBaking
     /// </summary>
     public class BoatLampFittingTests
     {
+        [Test]
+        public void OnlyTheTwoRoofMountedKitsLiftWithTheHouse()
+        {
+            var set = Set();
+            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+                LampedHulls().Where(h => set.LiftsWithRoof(h.Id)).Select(h => h.Id));
+        }
+
+        [Test]
+        public void FreshMountChoicesLiftOnlyTheTwoRoofKits()
+        {
+            var choices = BoatLampFittingBaker.FirstMountChoices();
+            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+                choices.Where(c => c.LiftWithRoof).Select(c => c.HullId));
+        }
+
         const string BoatsFolder = "Assets/_Project/Data/Boats";
 
         [Test]
@@ -46,6 +62,30 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.IsEmpty(HullLampFittings.WorkPlacements(set, hull.Id));
             Assert.IsFalse(hull.Lamps.Any(l => l.Kind == HullLampKind.Spotlight));
             Assert.AreEqual(8, hull.Panes.Length);
+        }
+
+        [Test]
+        public void CarrierLightsItsRoofLampsOnceAtTheirDrawnPositions()
+        {
+            var set = Set();
+            var hull = LampedHulls().Single(h => h.Id == "hullmesh.lobster_carrier_iso");
+            var heads = HullLampFittings.WorkLightsOf(set, hull.Id).OrderBy(h => h.LensMetres.x).ToArray();
+            Assert.AreEqual(2, heads.Length);
+            var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+            for (int i = 0; i < heads.Length; i++)
+            {
+                Assert.AreEqual(BoatLampFittingSet.WorkLightKind.RigFlood, heads[i].Kind);
+                Vector3 p = heads[i].LensMetres;
+                Assert.AreEqual(new Vector3(i == 0 ? -1.05f : 1.05f, -.06f, 3.7f), p);
+                Assert.LessOrEqual(LampMountGeometry.SegmentToMesh(p, p, shape.V, shape.T), RigBoxReachMetres);
+            }
+            Assert.IsEmpty(HullLampFittings.WorkPlacements(set, hull.Id));
+            var beam = hull.Lamps.Single(l => l.Kind == HullLampKind.Spotlight);
+            var lens = HullLampFittings.LensRigMetres(beam);
+            Assert.AreEqual(new Vector3(.95f, 2.45f, 4.01f), lens);
+            Assert.LessOrEqual(LampMountGeometry.SegmentToMesh(lens, lens, shape.V, shape.T), .14f);
+            Assert.IsFalse(HullLampFittings.Placements(set, hull).Any(p => p.Kind == HullLampKind.Spotlight));
+            Assert.AreEqual(new Vector3(0, 1.4f, 3.44f), hull.Lamps.Single(l => l.Kind == HullLampKind.CabinGlow).RigLocalMetres);
         }
 
         static BoatLampFittingSet Set()

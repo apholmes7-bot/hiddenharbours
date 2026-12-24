@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using HiddenHarbours.Core;
@@ -214,6 +215,10 @@ namespace HiddenHarbours.Player
         /// scolding, and it names the fix — the machine is the way out, so the answer is to drive her in.
         /// A const so tests assert the behaviour without transcribing the string (BoatAnchor's pattern).</summary>
         public const string NoticeTooDeepToStepOut = "Too deep to step out — take her in to the shallows";
+
+        /// <summary>What the player is told when a machine stands with a wall or a fence hard against both
+        /// sides of her. Like the one above, it names the way out.</summary>
+        public const string NoticeNoRoomToStepOff = "No room to step off here — move her along a little";
         public const string NoticeNoLadder = "No ladder here — follow the wharf to a ladder";
 
         private ControlMode _mode = ControlMode.OnFoot;
@@ -1414,6 +1419,8 @@ namespace HiddenHarbours.Player
             // or nothing with that switch off) and nobody is counted inside.
             var deck = DeckWalk;
             if (deck != null && Player != null && Boat != null) deck.EnterTheRoomSheStandsIn();
+            // The key that was steering is still under her hand: it walks her, and no stair takes her on it.
+            if (deck != null) deck.StepBackFromTheWheel();
             Mode = ControlMode.OnDeck;
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
         }
@@ -1640,6 +1647,19 @@ namespace HiddenHarbours.Player
 
             // All read BEFORE the controls are given up and before the seat is forgotten.
             Vector2 door = alive ? DriveSeatSides.NearestDoor(seat, rider) : rider;
+
+            // Beside a wall she steps off the other way. Asked only of a machine with two ways off: a cab
+            // has the one door, and refusing it would shut the driver in.
+            if (alive && seat.HasAltDoor && !HasRoomToStepOff(seat, door))
+            {
+                door = DriveSeatSides.OtherDoor(seat, rider);
+                if (!HasRoomToStepOff(seat, door))
+                {
+                    EventBus.Publish(new DevNotice(NoticeNoRoomToStepOff));
+                    return false;                 // still riding, and nothing given up
+                }
+            }
+
             Vector3 landing = alive ? (Vector3)door
                                     : (Player != null ? Player.position : Vector3.zero);
             Vector2 outward = alive
@@ -1680,6 +1700,38 @@ namespace HiddenHarbours.Player
             EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
             return true;
         }
+
+        /// <summary>
+        /// Can the rider stand at <paramref name="door"/>, and get there from the saddle? The spot must be clear
+        /// of every solid a walker cannot walk through, and so must the way to it: a machine left along a yard
+        /// fence has open ground on the far side of the pickets, and stepping off must not carry anyone through
+        /// them. Measured with the walker's own footprint, which is switched off while she rides but keeps its
+        /// size. No footprint, no rule.
+        /// </summary>
+        private bool HasRoomToStepOff(IDriveSeat seat, Vector2 door)
+        {
+            if (_playerWalk == null || !_playerWalk.TryGetComponent(out CircleCollider2D feet)) return true;
+
+            Vector3 scale = feet.transform.lossyScale;
+            float radius = feet.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y))
+                           - Physics2D.defaultContactOffset;     // touching a wall is standing beside it
+            Vector2 stand = door + Vector2.Scale(feet.offset, scale);     // her feet, not the middle of her
+            var solids = new ContactFilter2D { useTriggers = false };
+
+            Physics2D.OverlapCircle(stand, radius, solids, _stepOffSolids);
+            if (_stepOffSolids.Exists(c => InTheWay(c, seat))) return false;
+
+            // The way there is a line from the machine's middle, which no wall can reach while she is driven.
+            // A solid that line STARTS in was put down on her, and is not between her and the ground.
+            Physics2D.Linecast(seat.Root.position, stand, solids, _stepOffHits);
+            return !_stepOffHits.Exists(h => h.distance > 0f && InTheWay(h.collider, seat));
+        }
+
+        private readonly List<Collider2D> _stepOffSolids = new List<Collider2D>();
+        private readonly List<RaycastHit2D> _stepOffHits = new List<RaycastHit2D>();
+
+        private bool InTheWay(Collider2D c, IDriveSeat seat) =>
+            c != null && !c.transform.IsChildOf(seat.Root) && !c.transform.IsChildOf(_playerWalk.transform);
 
         /// <summary>
         /// The on-foot <see cref="DepthBand"/> at a would-be step-out point, read through the very seam

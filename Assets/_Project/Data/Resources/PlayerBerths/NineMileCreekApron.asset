@@ -25,7 +25,7 @@ MonoBehaviour:
   NorthHead: 0
   Heading: 90
   Length: 12.9
-  HalfBeam: 2.4
+  HalfBeam: 2.55
   Draught: 1.4
   Roads: {x: 285, y: 50}
   Deck:

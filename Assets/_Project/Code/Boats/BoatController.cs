@@ -144,6 +144,8 @@ namespace HiddenHarbours.Boats
 
         private Rigidbody2D _rb;
         private float _throttle;   // Engine: -1..1 (negative = astern)
+        private BoatFuelTank _fuelTank;   // resolved lazily; none in an EditMode rig that adds none
+        private float _dryTank01;         // 0 = her full engine, 1 = down to the dry crawl
         private float _steer;      // Engine: -1..1 (rudder)
         private float _leftOar;    // Oars: -1..1 (port-oar pull; negative = back-water)
         private float _rightOar;   // Oars: -1..1 (starboard-oar pull)
@@ -1153,19 +1155,42 @@ namespace HiddenHarbours.Boats
         /// Throttle + rudder are applied REGARDLESS of grounding — the helm never cuts out. Aground the
         /// boat is merely SLOWED by the grounded-slowdown drag (FixedUpdate); the player keeps full throttle
         /// and steering to work back to deep water (P5, never-punishing).
+        ///
+        /// A dry tank does not cut the helm out either: the push falls off to a crawl (see
+        /// <see cref="DryTankCrawl"/>) and the rudder goes on answering to the way she still has.
         /// </summary>
         private void ApplyEngineDrive(Vector2 fwd, Vector2 vel, EnvironmentSample env)
         {
             // --- Engine thrust along the hull. Ahead full, astern weaker. Always live (never killed by ground). ---
             // The load's speed factor scales the push (power to weight); exactly 1 with nothing aboard.
             float thrust = EngineThrust(_throttle, _hull.EnginePower, _asternThrustFactor) * ForceFeelScale
-                           * _load.SpeedFactor;
+                           * _load.SpeedFactor * StepFuelledPowerShare();
             _rb.AddForce(fwd * thrust, ForceMode2D.Force);
             _trimDrive += thrust;
 
             // --- Rudder: authority scales with WAY (forward speed through the water, §2) — nil at rest. ---
             float way = Vector2.Dot(vel - env.CurrentVector, fwd);   // forward way through the moving water
             _rb.AddTorque(RudderTorque(_steer, _hull.RudderAuthority, way) * RudderFeelScale * _load.TurnFactor);
+        }
+
+        /// <summary>
+        /// The share of her engine's push she has this tick: 1 with fuel or with no tank at all, easing
+        /// down to the dry crawl's share as the tank runs out and back up when fuel goes in. Derived
+        /// from the tank and never saved, so a save made dry loads dry.
+        /// </summary>
+        private float StepFuelledPowerShare()
+        {
+            if (_fuelTank == null) TryGetComponent(out _fuelTank);
+            bool dry = _fuelTank != null && _fuelTank.State == BoatFuelState.Dry;
+            if (!dry && _dryTank01 <= 0f) return 1f;
+
+            FuelSettings fuel = GameServices.Fuel;
+            _dryTank01 = DryTankCrawl.Ease(_dryTank01, dry, Time.fixedDeltaTime, fuel.DryTankEaseSeconds);
+            // Against her speed as loaded: the load's factor is already in the push, so a full hold must
+            // not be charged a second time on the way home.
+            float topSpeed = _load.SpeedFactor * FuelSpeedMeter.StillWaterTopSpeedMps(
+                _hull.EnginePower, _hull.ForwardDrag, _hull.MassKg);
+            return Mathf.Lerp(1f, DryTankCrawl.PowerShare(fuel.DryTankCrawlKnots, topSpeed), _dryTank01);
         }
 
         /// <summary>
