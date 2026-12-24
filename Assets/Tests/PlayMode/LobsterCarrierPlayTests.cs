@@ -43,7 +43,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             while (presenter.HelmMove.Active) yield return null;
 
-            IEnumerator Plate(string file, bool overlay, bool original = false)
+            IEnumerator Plate(string file, bool overlay, bool original = false, bool foot = false)
             {
                 for (int f = 0; f < 15; f++) yield return null;
                 Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
@@ -53,7 +53,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 var pixels = _stage.Capture();
                 if (overlay)
                 {
-                    var (centre, radius) = original ? (route.FromPoint, def.RouteEndReach) : route.CatchAt(true, def);
+                    var (centre, radius) = original ? (foot ? route.ToPoint : route.FromPoint, def.RouteEndReach)
+                        : route.CatchAt(!foot, def);
                     // Project the floor through the same lens as the rider. Tint only walkable pixels.
                     Vector2 Screen(Vector2 local) => camera.WorldToScreenPoint(presenter.PresentationRoot.position +
                         (Vector3)DeckAreaMath.DeckToWorld(local - deck.DeckLocalPosition, 0f,
@@ -101,6 +102,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 input.Release();
                 Assert.AreNotEqual(bridge, cabin.Level);
                 yield return Plate("below", false);
+                Time.timeScale = 0;
+                try
+                {
+                    yield return Plate("foot-before", true, true, true);
+                    yield return Plate("foot-after", true, false, true);
+                }
+                finally { Time.timeScale = 1; }
                 for (int f = 0; f < 8; f++)
                 {
                     input.Walk(Vector2.down);

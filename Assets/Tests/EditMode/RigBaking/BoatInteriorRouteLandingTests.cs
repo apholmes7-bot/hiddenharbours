@@ -31,15 +31,43 @@ namespace HiddenHarbours.Tests.RigBaking
                     UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
                 foreach (var route in def.Routes ?? System.Array.Empty<BoatInteriorRoute>())
                 {
-                    Assert.AreEqual(default(BoatInteriorRoute.EndReach), route.ToReach, def.name);
-                    if (route.FromReach.Equals(default(BoatInteriorRoute.EndReach))) continue;
+                    if (route.FromReach.Equals(default(BoatInteriorRoute.EndReach))
+                        && route.ToReach.Equals(default(BoatInteriorRoute.EndReach))) continue;
                     Assert.AreEqual("interior.lobster_carrier_iso", def.Id);
                     Assert.AreEqual("companion", route.Id);
                     Assert.Greater(route.FromReach.RadiusMetres, def.RouteEndReach);
+                    Assert.Greater(route.ToReach.RadiusMetres, def.RouteEndReach);
                     overrides++;
                 }
             }
             Assert.AreEqual(1, overrides);
+        }
+
+        /// <summary>The foot of the carrier's stairs has two bounds, and little room between them. It must span
+        /// her cuddy's floor from the bunk side to the hull, or a player walks past it. And both bunks' stands
+        /// must lie outside the distance at which the stair comes alive again (its reach and the hull's), or
+        /// she would have to leave a bunk before she could go up.</summary>
+        [Test]
+        public void TheCarriersFootSpansHerCuddy_AndBothBunksStandClearOfIt()
+        {
+            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(
+                "Assets/_Project/Data/Boats/Interiors/LobsterCarrierIso.asset");
+            var (centre, radius) = System.Array.Find(def.Routes, r => r.Id == "companion").CatchAt(false, def);
+            var cuddy = System.Array.Find(def.Levels, l => l.Id == "below");
+            int floor = 0;
+            for (float x = 0.9f; x < 1.4f; x += 0.001f)
+            {
+                var at = new Vector2(x, centre.y);
+                if (!BoatCabinWalkMath.IsStandable(cuddy, at)) continue;
+                floor++;
+                Assert.LessOrEqual(Vector2.Distance(at, centre), radius, $"she passes the foot at x {x:0.000}");
+            }
+            Assert.Greater(floor, 100, "the cuddy is a quarter of a metre wide at the foot");
+            foreach (string id in new[] { "berth_aft", "berth_v" })
+            {
+                Vector2 stand = System.Array.Find(def.Anchors, a => a.Id == id).ReachPoint;
+                Assert.Greater(Vector2.Distance(stand, centre), radius + def.RouteEndReach, id);
+            }
         }
 
         static BoatInteriorLevel Level(string id, float x0, float x1, float y0, float y1, float z) =>
