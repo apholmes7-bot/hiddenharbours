@@ -10,5 +10,7 @@ namespace HiddenHarbours.Environment
         public LandHabits Habits;
         [Tooltip("Leave after a sustained approach even on a walked path. Close approaches and running always count.")]
         public bool LeaveAfterPathAlert = true;
+        public Sprite[] Cells;
+        public Sprite[] WinterCells;
     }
 }

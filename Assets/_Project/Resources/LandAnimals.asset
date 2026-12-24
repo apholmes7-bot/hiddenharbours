@@ -19,3 +19,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9b2afbb80ce64cc19acf1bf6ac2dac00, type: 2}
   - {fileID: 11400000, guid: 1ccbc90e6a8142fdbb730ddc9967fac0, type: 2}
   - {fileID: 11400000, guid: a2f60cc27cd849ffbd755032a28685f5, type: 2}
+  DenBySeason:
+  - {fileID: 21300000, guid: 297c80d45f3d4f3a99bb7112643570ba, type: 3}
+  - {fileID: 21300000, guid: 270764f478f24c19a3417804e31dda80, type: 3}
+  - {fileID: 21300000, guid: 58a846850a7449d1bafef4a91a61639d, type: 3}
+  - {fileID: 21300000, guid: f491fb1349cc4a468b1762186e1ef788, type: 3}

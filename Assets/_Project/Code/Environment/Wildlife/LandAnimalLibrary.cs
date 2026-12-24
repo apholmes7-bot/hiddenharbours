@@ -8,5 +8,6 @@ namespace HiddenHarbours.Environment
         public string SceneName;
         [Min(0.01f)] public float ThinkSeconds;
         public LandDenDef[] Places;
+        public Sprite[] DenBySeason;
     }
 }
