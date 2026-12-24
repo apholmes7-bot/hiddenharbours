@@ -9,26 +9,9 @@ using UnityEngine.Rendering.Universal;
 namespace HiddenHarbours.Art
 {
     /// <summary>
-    /// <b>The fisher's shape, stamped into a screen texture before any sprite draws.</b> One
-    /// RenderGraph raster pass per camera: a renderer list of every <c>HHSilhouette</c> renderer
-    /// carrying <see cref="SilhouetteRegistry.RenderingLayer"/> (in the shipped game, exactly one — the
-    /// hidden child <see cref="SilhouetteMaskSource"/> keeps on the player), drawn into a persistent
-    /// single-channel target published globally as <c>_HHSilhouetteMaskTex</c>.
-    ///
-    /// <para>The foliage shaders then read that texture at their own screen pixel and lerp toward the
-    /// owner's tint where it is set (<c>SilhouetteThrough</c> in Include/SpriteLitDecor.hlsl). That is
-    /// the whole mechanism: dense woods draw in FRONT of the fisher, opaque and correctly sorted, and
-    /// she reads through them as a tinted silhouette — the classic top-down RPG treatment the owner
-    /// ruled for on 2026-08-16.</para>
-    ///
-    /// <para><b>⚠️ ONE DRAW CALL, AT ANY DENSITY — and that is the whole design.</b> The same question
-    /// could be answered by masking the FOLIAGE instead, which is how it is usually written up. That
-    /// would mean rasterising every tree and shrub a second time, and at forest density the foliage IS
-    /// the expensive thing on screen; the cost of the effect would grow with exactly the number this
-    /// arc exists to raise. Masking the BODY costs one extra draw of one sprite, forever. Sorting
-    /// answers the "in front" half for free — foliage behind the fisher is painted over by her own
-    /// sprite, so the tint it received is never seen — and the per-fragment price on the foliage side
-    /// is one point-sampled Load, skipped entirely when the dial is 0 (rule 7).</para>
+    /// One screen mask for the fisher (red) and standing sun receivers (green).
+    /// Both use their existing sprite geometry, separated by ColorMask. Max blending
+    /// keeps the highest opaque row at an overlap, independent of submission order.
     ///
     /// <para><b>Injection point.</b> <see cref="ScriptableRenderPass2D"/> with
     /// <c>renderPassEvent2D = BeforeRenderingSprites</c> on the LOWEST sorting layer — inside the 2D
@@ -38,12 +21,7 @@ namespace HiddenHarbours.Art
     /// injection <see cref="IsoFacetHullFeature"/> probed against URP 17.5's
     /// <c>Renderer2DRendergraph</c> source, reused rather than re-derived.</para>
     ///
-    /// <para><b>Cost when idle: zero.</b> No live <see cref="SilhouetteMaskSource"/> — the menu, a bare
-    /// art scene, every EditMode fixture, any scene with no player — and
-    /// <see cref="AddRenderPasses"/> enqueues nothing AND
-    /// <see cref="SilhouetteRegistry.BindIdle"/> zeroes the foliage's read strength, so the consumers
-    /// stop paying too. Both halves, because a buffer needs a SOURCE and a zero must be a STRENGTH:
-    /// the rendering-guards-rot lesson.</para>
+    /// <para>No silhouette source or sun caster means no mask work.</para>
     ///
     /// <para><b>Why this is its own feature and not another branch of
     /// <see cref="IsoFacetHullFeature"/>.</b> That feature already carries five unrelated concerns
@@ -75,7 +53,7 @@ namespace HiddenHarbours.Art
             bool live = SilhouetteRegistry.Count > 0;
             FoliageSilhouetteGate.Apply(live);
 
-            if (!live)
+            if (!live && LampShadowSystem.LiveCasterCount == 0)
             {
                 SilhouetteRegistry.BindIdle();   // never leave a frozen silhouette bound on the trees
                 return;                          // the zero-cost guarantee
@@ -160,11 +138,6 @@ namespace HiddenHarbours.Art
 
                 var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
                 var drawing = new DrawingSettings(s_MaskTag, sorting) { perObjectData = PerObjectData.None };
-                // Membership is the EXPLICIT rendering-layer bit, not the shader tag alone. Nothing
-                // but the mask material carries HHSilhouette today — and "nothing but" is exactly what
-                // the displaced water believed about the water shader before the flat Sea sprite
-                // shared it, and what the reflection pass believed before every tree turned out to
-                // carry an HHReflect pass. See SilhouetteRegistry.RenderingLayer.
                 var filtering = new FilteringSettings(RenderQueueRange.all, -1,
                                                       SilhouetteRegistry.RenderingLayer);
                 passData.Renderers = renderGraph.CreateRendererList(
@@ -189,12 +162,8 @@ namespace HiddenHarbours.Art
             private RTHandle GetTarget(EntityId cameraId, int w, int h)
             {
                 _targets.TryGetValue(cameraId, out RTHandle handle);
-                // R8 at camera resolution, point-filtered and clamped. A single channel is all a
-                // coverage mask needs; the read is a Load at an integer screen pixel, so filtering
-                // never runs and any smoothing would only smear the silhouette off the body. Budget:
-                // 1920x1080 x R8 = 2.0 MB per camera, against the hull resolve's ARGB32 at 8.3 MB and
-                // the foam buffer's 1.1 MB (rule 7 — and it keeps the later mobile port affordable).
-                var descriptor = new RenderTextureDescriptor(w, h, RenderTextureFormat.R8, 0)
+                // RG8, one byte per channel, point sampled at camera resolution.
+                var descriptor = new RenderTextureDescriptor(w, h, RenderTextureFormat.RG16, 0)
                 {
                     sRGB = false,
                     msaaSamples = 1,

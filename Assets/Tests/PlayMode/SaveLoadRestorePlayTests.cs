@@ -82,6 +82,39 @@ namespace HiddenHarbours.Tests.PlayMode
             if (Directory.Exists(_saveDir)) Directory.Delete(_saveDir, recursive: true);
         }
 
+        [Test]
+        public void OldOutdoorSave_InsideNewHall_WakesAtNearestClearEdge()
+        {
+            string path = Path.Combine(_saveDir, "pre-hall.json");
+            GameServices.CurrentRegionId = "region.st_peters";
+            var oldPoint = new Vector2(9.3f, 20.7f);
+            var save = SaveMigration.NewGame();
+            Assert.IsTrue(RestLocker.Stamp(save, new RestAnchor(GameServices.CurrentRegionId, oldPoint, 0)));
+            SaveStore.Write(save, path);
+            var hall = new GameObject("island_hall");
+            var player = new GameObject("walker");
+            _spawned.Add(hall);
+            _spawned.Add(player);
+            hall.transform.position = oldPoint;
+            hall.AddComponent<WakeClearance>();
+            // The plan gives the 13.2 m hall a 9 m depth at the ground projection.
+            var wall = hall.AddComponent<BoxCollider2D>();
+            wall.size = new Vector2(13.2f, 9 * IsoGround.GroundDepthScale);
+            var feet = player.AddComponent<CircleCollider2D>();
+            feet.radius = .25f;
+            GameServices.PlayerTransform = player.transform;
+            GameServices.Save = new MemorySaveService(SaveStore.Read(path), path);
+            var wake = RestWakeRestorer.Wake();
+            Physics2D.SyncTransforms();
+            Assert.AreEqual(oldPoint, RestLocker.Anchor().Position, "The original save position must survive");
+            Assert.AreEqual(wake.Position, (Vector2)player.transform.position);
+            Assert.AreEqual(oldPoint.x, wake.Position.x, .001f);
+            Assert.AreEqual(wall.size.y/2 + feet.radius + Physics2D.defaultContactOffset,
+                Vector2.Distance(oldPoint, wake.Position), .001f);
+            Assert.IsFalse(wall.Distance(feet).isOverlapped);
+            Assert.AreEqual(wake.Position, RestWakeRestorer.Wake().Position);
+        }
+
         // ---- rig builders --------------------------------------------------------------------
 
         private GameConfig MakeConfig()

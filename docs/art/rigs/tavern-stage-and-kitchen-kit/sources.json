@@ -1,0 +1,28 @@
+{
+  "schema": "hidden-harbours/kit-sources@1",
+  "scripts": {
+    "docs/art/rigs/nmc-set-pieces-kit/lib/weatherSky.js": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062",
+    "docs/art/rigs/nmc-set-pieces-kit/lib/coastalPass.js": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da",
+    "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js": "cf9d5cb88ae06d7195201b96f8a67cec49b3980dbe72cb5b09c3d420785b8f2c",
+    "docs/art/rigs/plaza-stores/nmcStores.js": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8",
+    "docs/art/rigs/tavern-flat-and-bar-kit/tavernFurniture.js": "2c95565939c1f3b19af2eeaa8753ea90ed3d544accc544f5b63f534d8a14d99c",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/tavernStageKitchen.js": "c5ddf208a83484338360ce22e407c811492ca3fe5d3365856d01b2dc3bb3b8f9",
+    "docs/art/rigs/tavern-flat-and-bar-kit/lib/host.cjs": "4f4cc5c5f6395240b924c6cb731c98206d470a0f72c9de393ef4e2b4f603adb3",
+    "docs/art/rigs/tavern-flat-and-bar-kit/lib/draw.cjs": "1f2fff64fc64bfbd5d723f0566dd38b64b4732460acabd272143fe74a4e7a21c",
+    "docs/art/rigs/tavern-flat-and-bar-kit/lib/look.cjs": "efb4bb216e115971c2504a12875cdde433e74aca50aba012f5a8beb52bf1ab00",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/lib/host.cjs": "54667ee212830a45bafc8a30e5158241046f3ea77023bc3f4ead91c96aa9347a",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/bake.cjs": "9b7ea6f67750059894c6b3121880128a632b161e8bcc09e5eb8333c4bce55f49"
+  },
+  "pictures": {
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_stage.png": "4296ed7179ced652b002e3d497b645e755edf46f797f0dcab6bf115b4dd6372d",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_stageSmall.png": "853d45c61066b0531240cc9b758ddf143d25c318a65979b47aa3e3dbdb2e8a4a",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_stageStep.png": "179c3c02e151e279cd71ba0f9fa631aa1633c93ea874acba693717d68ec97650",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_stageChair.png": "3296a6632aa0d01bc312465a10e64b809a0449c87708be4b5a0414495e9ad2a1",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_musicBoard.png": "df5da5d899a5e124c9a73a196e26a314f33b238cb1534f43ea0684b11f9edf5d",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_kitchenRange.png": "324fd5ed0a4f9597d8361db7a063eb69245adf52014c3827fd308df691bacf7f",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_cookPot.png": "fd00eb6d66098c6e13213bcbad76c2fe4030d9f54ef09fb2c0e696b55cf63c57",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_kettle.png": "10d4dd3f6473600de19009f3580326fa9c6572867012f0e18919cd51bb77646f",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_storesShelf.png": "46491beef8435d095b6c71cb51a0074cfcaaad8119e07cf865ebf3264ca9b8ed",
+    "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/SetPiece_tavern_prepCounter.png": "06c7c233c4ecd7f8cd0fda072a1a82027ce7e2a954c08f9086522a5589c00a59"
+  }
+}

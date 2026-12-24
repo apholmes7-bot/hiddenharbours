@@ -239,7 +239,17 @@ namespace HiddenHarbours.Tools.RigBaking
                 foreach (string v in VariantsOf(host, f))
                     all.Add(Make(f, v));
             }
+            all.Add(KitchenSpoon());
             return all;
+        }
+
+        // Only this new variant is carried from the stage kit. Keep the original instrument sources.
+        internal static HeldProp KitchenSpoon()
+        {
+            var source = FamilyNamed(HeldPropMeshDef.TavernFamily);
+            var kitchen = new HeldPropFamily(source.Family, "tavernStageProps", source.CellPath,
+                "the keeper's spoon", extraSymbols: source.ExtraSymbols, materialsBuilder: source.MaterialsBuilder);
+            return Make(kitchen, "spoon");
         }
 
         /// <summary>One state's id, asset path, mesh name and extraction.</summary>

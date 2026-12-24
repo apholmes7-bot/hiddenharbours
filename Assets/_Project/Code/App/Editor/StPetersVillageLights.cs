@@ -16,8 +16,7 @@ namespace HiddenHarbours.App.Editor
         public const float StoreGlassHeight = 2.7f;
         public const float PostOfficeGlassHeight = 2.75f;
 
-        public static bool IsLit(string id) => id != "light.st_peters.fire_pit_square" &&
-            id != "light.st_peters.battery_shed_light_sage_cottage";
+        public static bool IsLit(string id) => id != "light.st_peters.battery_shed_light_sage_cottage";
 
         public static LightPresets.Kind Preset(string value)
         {
@@ -26,11 +25,21 @@ namespace HiddenHarbours.App.Editor
             return kind;
         }
 
+        // The shared carried flame stays at its own temperature. Village fittings
+        // overlap along the paths, multiplying their tint on every pass.
+        public static Color FittingColour(string piece) => piece == "firePit"
+            ? LampPalette.Current.VillageHearth : LampPalette.Current.VillageGlass;
+
         public static float FittingHeight(string id, string piece) => piece == LampPosts.LanternPost
             ? LampPosts.LanternPostFittingHeightMetres
+            : piece == "firePit" ? .35f
             : id == "light.st_peters.doorstep_lantern_general_store" ? StoreGlassHeight
             : id == "light.st_peters.doorstep_lantern_post_office" ? PostOfficeGlassHeight
             : HouseGlassHeight;
+
+        // Bloom on the bright central tongue in hearthRing (0.16 m on either side).
+        public static float FittingWidth(string piece) => piece == LampPosts.LanternPost
+            ? LampPosts.LanternPostFittingWidthMetres : piece == "firePit" ? .32f : 0f;
 
         public static Vector2 PostSpriteOffset => new Vector2(0,-.31f * IsoGround.GroundDepthScale);
         public static float BloomLift(string id,string piece) => FittingHeight(id,piece) * IsoGround.HeightScale;
@@ -41,16 +50,19 @@ namespace HiddenHarbours.App.Editor
             if (float.IsNaN(def.Reach) || float.IsInfinity(def.Reach) || def.Reach <= 0f)
                 throw new InvalidOperationException("Invalid village light reach: " + def.Id);
             LightPresets.Kind kind = Preset(def.Preset);
-            bool post = def.KitPiece == LampPosts.LanternPost;
-            float width = post ? LampPosts.LanternPostFittingWidthMetres : 0f;
+            float width = FittingWidth(def.KitPiece);
             var light = go.AddComponent<SceneLight>();
             LightPresets.ApplyFitting(light, kind, width);
+            light.Intensity *= def.IntensityScale;
             light.ReachMetres = def.Reach;
             light.CastsShadows = def.CastsShadow;
             light.LampHeightMeters = FittingHeight(def.Id, def.KitPiece);
             light.BloomLiftMetres = BloomLift(def.Id, def.KitPiece);
             var preset = go.AddComponent<PreconfiguredLight>();
             preset.Preset = kind;
+            preset.FittingColour = FittingColour(def.KitPiece);
+            light.Color = preset.FittingColour;
+            preset.IntensityScale = def.IntensityScale;
             preset.FittingWidthMetres = width;
             preset.ReachOverrideMetres = def.Reach;
         }

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RouteDef
   Id: "route.stpeters.green_step"
   Class: "footpath"
-  WidthMetres: 1.5
+  WidthMetres: 2.5
   Points:
-  - {x: 2.5, y: 7.0}
-  - {x: 2.5, y: 12.5}
+  - {x: 2.5, y: 7}
+  - {x: 2.5, y: 11}
   LotId: ""

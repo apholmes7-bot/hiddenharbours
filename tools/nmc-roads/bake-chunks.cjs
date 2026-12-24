@@ -101,17 +101,40 @@ function png(rgba, w, h) {
 const sha = (a) => crypto.createHash('sha256').update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest('hex');
 const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 
+// Check the winning *painted* roles, after the kit's cross-group kerb rule.
+// E > 0 is inside a group's carriageway. Private drives may cross walks.
+function checkCarriageways(RK, net, routes, wx, wy) {
+  const { W, N, groups, rid, role } = net;
+  const roads = routes.map(r => r.id.startsWith('road.nmc_'));
+  const { kerb, walk, gutter } = RK.RI;
+  for (let i = 0; i < N; i++) {
+    if (role[i] !== kerb && role[i] !== walk && role[i] !== gutter) continue;
+    for (const g of groups) {
+      if (g.E[i] <= 0 || !roads[g.R1[i]]) continue;
+      const x = wx + (i % W + .5) / RK.PPM, y = wy - (Math.floor(i / W) + .5) / RK.PPM;
+      throw Error(`${routes[g.R1[i]].id} under ${routes[rid[i]].id} ${RK.ROLES[role[i]]} at ${x}, ${y}`);
+    }
+  }
+}
+
 // ---- the routes, in world metres ----------------------------------------------------------------------------
 // the network's own fields the kit reads; part, from and clip are the network's notes. The corner flares (the owner's
 // Q4, 10-24) follow the routes, so a route's index in the kit, and with it its seed, is the same with or without them
 // The fuel stop's lot (NMC H9, the owner's 11-14) follows them too, its routes overriding their class's group, priority,
-// strength, lift, wear, rag, camber and marks (keys no network route or flare carries, so those routes are unchanged)
+// strength, lift, wear, rag, camber and marks. Public roads and flares may also override priority.
 const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks'];
 // the lot's groups the paint lands on: its asphalt and its flush concrete (not the raised islands or the kerbed walk)
 const FORECOURT_PAINTED = new Set(['fc_asphalt', 'fc_slab']);
 const FORECOURT_MARK0 = 57000;      // the paint's mark ids: past the kit's own (edge 1.., centre 20001.., crosswalk 50000.., stop 56000..)
 function readRoutes(RK) {
   const doc = JSON.parse(fs.readFileSync(NETWORK, 'utf8'));
+  for (const r of doc.routes) {
+    if (!/^lot\.nmc_(water_street_stalls_[ab]|main_street_row_(s0|s1|n0)|east_court)$/.test(r.id)) continue;
+    if (!r.marks || r.marks.centre || !r.stallLines || r.stallLines.length < 2 ||
+        r.stallLines.some(l => l.colour !== 'W' || l.w !== .12 ||
+          Math.abs(Math.hypot(l.pts[1][0] - l.pts[0][0], l.pts[1][1] - l.pts[0][1]) - 5.1) > .002))
+      throw Error(r.id + ': parking requires white stall dividers and no centre line');
+  }
   const lot = doc.forecourt ? doc.forecourt.routes : [];
   const routes = doc.routes.concat(doc.flares || [], lot).map((r, k, all) => {
     const o = {}; for (const k of KIT_FIELDS) if (r[k] !== undefined) o[k] = r[k];
@@ -120,10 +143,14 @@ function readRoutes(RK) {
     // the kit's reach (prep): the carriage half-width with its wave, the bands, the rag, 4 px
     const bands = r.bands || C.bands, rag = r.rag !== undefined ? r.rag : C.rag;
     o.reachMetres = (r.w || C.w) / 2 * (1 + (C.wv || 0)) + bands.reduce((a, b) => a + b.w, 0) + (rag || 0) + 4 / PPM;
-    if (k >= all.length - lot.length && FORECOURT_PAINTED.has(r.group)) o.painted = true;
+    if (r.stallLines || (k >= all.length - lot.length && FORECOURT_PAINTED.has(r.group))) o.painted = true;
     return o;
   });
   routes.paint = doc.forecourt ? doc.forecourt.paint : null;
+  if (routes.paint) {
+    // Append after the pump lines and arrows so their existing mark ids remain stable.
+    routes.paint = { ...routes.paint, stalls: doc.routes.flatMap(r => r.stallLines || []) };
+  }
   return { doc, routes, sha256: crypto.createHash('sha256').update(fs.readFileSync(NETWORK)).digest('hex') };
 }
 
@@ -147,8 +174,8 @@ function paintForecourt(net, t, P, painted, frame) {
     const py0 = Math.max(0, Math.floor((wy - y1) * PPM)), py1 = Math.min(H - 1, Math.ceil((wy - y0) * PPM));
     for (let y = py0; y <= py1; y++) for (let x = px0; x <= px1; x++) f(x, y, wx + (x + 0.5) / PPM, wy - (y + 0.5) / PPM);
   };
-  P.lines.forEach((l, k) => {
-    const hw = l.w / 2, mark = FORECOURT_MARK0 + k;
+  P.lines.concat(P.stalls).forEach((l, k) => {
+    const hw = l.w / 2, mark = FORECOURT_MARK0 + k + (k < P.lines.length ? 0 : P.arrows.length);
     for (let s = 0; s < l.pts.length - 1; s++) {
       const [ax, ay] = l.pts[s], [bx, by] = l.pts[s + 1];
       box(Math.min(ax, bx) - hw, Math.min(ay, by) - hw, Math.max(ax, bx) + hw, Math.max(ay, by) + hw, (x, y, mx, my) => { if (segDist(mx, my, ax, ay, bx, by) <= hw) put(x, y, l.colour, mark); });
@@ -263,6 +290,7 @@ function bakeWindow(kit, routes, win, opts) {
   });
   // roadScenes4.build: the zones (the base is grass: only the routes' own roles ship), the floor, the paint
   const net = RK.network(kr, { w: W, h: H, seed: SEED });
+  checkCarriageways(RK, net, routes, wx, wy);
   const Z = ['grass', 'dirt', 'path', 'sedge', 'sand', 'marram', 'mud'], zi = {}; Z.forEach((k, i) => { zi[k] = i; });
   const zone = new Uint8Array(N); RK.zones(net, zone, zi);
   const seen = new Uint8Array(Z.length); for (let j = 0; j < N; j++) seen[zone[j]] = 1;
