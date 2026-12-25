@@ -5,7 +5,7 @@ const M = require('../marinas.cjs'), A = require('./water.cjs'), F = require('./
 const { PLACES, ROADS, BOATS, TRIP } = M, KEEL = 1;
 const berth = (p, b) => PLACES[p].berths.find(q => q.id === b), point = b => b.box ? b.box.at : b.buoy;
 /** the boat lies here: 'yes', 'dug' when some digging comes first, or the reason why not */
-function fits(p, id, boat) { const b = berth(p, id), s = S[p + '.' + id], q = BOATS[boat]; if (q.L > b.takes[0] && !(b.dug && q.L <= b.dug[0])) return 'too long'; if (b.box && b.box.long < q.L) return 'too long'; if (b.dries) return q.draught <= b.takes[1] ? 'yes' : 'too deep'; if (s.least >= q.draught + q.keel - .01 && q.draught <= b.takes[1]) return 'yes'; return b.dug && q.draught <= b.dug[1] ? 'dug' : 'too deep'; }
+function fits(p, id, boat) { const b = berth(p, id), s = S[p + '.' + id], q = BOATS[boat], dug = b.dug && q.L <= b.dug[0] && q.draught <= b.dug[1]; if (b.box && b.box.long < q.L) return 'too long'; if (b.dries) return q.L > b.takes[0] ? 'too long' : q.draught <= b.takes[1] ? 'yes' : 'too deep'; if (s.least < q.draught + q.keel - .01) return dug ? 'dug' : 'too deep'; if (q.L > b.takes[0]) return dug ? 'dug' : 'too long'; return q.draught <= b.takes[1] ? 'yes' : dug ? 'dug' : 'too deep'; }
 /** what a boat sweeps at anchor: her length and four times the depth at the highest tide */
 const swing = (at, L) => L + 4 * (A.depth(...at) + 2 * A.rise(...at));
 /** what she sweeps on a mooring whose chain is two metres longer than the highest water */
@@ -15,8 +15,9 @@ const cargo = C.ROUNDS.flatMap(r => Object.values(r.lines).flatMap(l => l.filter
 function road(k) { const r = ROADS[k], b = BOATS[r.takes], w = winds(r.at); return { r, b, deep: A.depth(...r.at), has: A.room(...r.at, b.draught + b.keel), wants: r.moored || swing(r.at, b.L), off: offCargo(r.at), ...w }; }
 /** the winds: sheltered where less than 800 m of open water lie to windward */
 const NEAR = 800; function winds(at) { const f = A.fetch(...at, 6000); return { f, lee: A.WINDS.filter(w => f[w] < NEAR), open: A.WINDS.filter(w => f[w] >= NEAR) }; }
-/* ways, kept once found */
-const memo = new Map(); function way(a, bs, need, part, half) { const k = JSON.stringify([a, bs, need, part, half]); if (!memo.has(k)) memo.set(k, A.ways(a, bs, need, part, half)); return memo.get(k); }
+/* ways, kept once found. The new pier at Kingsbridge is in no height picture, so it is shut here */
+const PIERS = Object.values(PLACES).flatMap(p => p.berths.map(b => b.pier).filter(Boolean));
+const memo = new Map(); function way(a, bs, need, part, half, shut = PIERS) { const k = JSON.stringify([a, bs, need, part, half, shut]); if (!memo.has(k)) memo.set(k, A.ways(a, bs, need, part, half, shut)); return memo.get(k); }
 /** from place to place, for a boat to 14 m at half tide or better. A place that dries has a rule of its own */
 const ids = Object.keys(PLACES); let net = null;
 function table() { if (net) return net; net = {}; const plain = ids.filter(k => !PLACES[k].way), put = (a, b, m) => { (net[a] = net[a] || {})[b] = m; (net[b] = net[b] || {})[a] = m; };

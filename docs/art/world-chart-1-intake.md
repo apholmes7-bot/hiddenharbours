@@ -113,10 +113,11 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 ### For the marinas (section 13 of the design page)
 
 - **A proposal only.** Nothing is drawn, nothing is on the player's chart, no region's rectangle moves. The places are in `marinas.cjs`, `checks/marinas.cjs` tests them, `chart/world-of-marinas.png` shows them.
-- **Three things to draw**, if the director says yes. At Kingsbridge a pier of 120 x 8 m with its yacht on the north side (berth middle -3334, -612) and 15 berths of 12 m behind it (-3376, -646), with a gate, a lamp,
-  a pump and a way ashore. At East Point a working float along the inner end of the fleet wharf's north side (2492, -219.5), 56 x 16 m, with half a metre dug under part of it. Five buoys: two at Martin Islands (2826, 1910
-  and 2852, 1906), two at Port St. Aubin (-3390, 25 and -3335, 22), one in Fraser's Passage (-1928, -1964).
+- **Three things to draw**, if the director says yes. At Kingsbridge a pier of 120 x 8 m with its yacht on the north side (berth middle -3334, -612) and 15 berths of 12 m in one row along its south side (middle -3355, -636), with a gate, a lamp,
+  a pump and a way ashore. The draggers' way from the fish quay runs through that water today; it goes round the pier's west end instead. Between quay and pier lie 30 m, and a lane 12 m broad keeps the 3.4 m a dragger wants at the lowest tide. At East Point a working float along the inner end of the fleet wharf's north side (2492, -219.5), 56 x 16 m, with 2.0 m under it at the lowest tide, so nothing is dug. Five buoys: two at Martin Islands (2826, 1910
+  and 2852, 1906), two at Port St. Aubin (-3390, 25 and -3335, 22), one in Fraser's Passage (-1928, -1964). And four small ones for the stern lines: two at Harbour Mouth, two at Martin Islands.
 - **New Scotland's yacht quay and marina are its own artist's** (`plan.json`, `yachts`, on that artist's branch). This page only counts them in.
+- **Boats that are drawn where a guest would lie:** every berth of the city, both buoys at Harbour Mouth, one buoy at Hollett's Harbour, the stage and the pool at Port Harding, the south wall of New Scotland's landing (a tug and a Cape Islander). Section 13.3 says at each place what has to move; for New Scotland's landing it is in 13.4.
 - **What each artist would be asked** stands under "Who must agree" in section 13.3. Nobody has been asked yet.
 - **Boats for it are in the game already**: the Sloop 30, the 12 m lobster boats, the sport fisher, the larger motor yachts to 36.75 m, and a yacht tender. Yachts of 58, 78 and 104 m would be new. The nearest that are drawn are two pieces of scenery of 50 and 75 m.
 
