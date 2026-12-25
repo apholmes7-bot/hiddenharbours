@@ -5,7 +5,7 @@ A whole region: the commercial fishing port on the east side of the home bay, as
 
 Look first at `review/`, twelve numbered sheets made to be read on a phone.
 
-Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need a browser, to set the words on the sheets; if it is missing they say what to install.
+Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs`, `review.cjs` and `cargo-pier/pictures.cjs` need a browser, to set the words on the sheets; if it is missing they say what to install.
 
 ```
 node ground/build.cjs            heights, still water, six splats, plan.json, seams.json        20 s

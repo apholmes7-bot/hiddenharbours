@@ -203,11 +203,11 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 
 The world chart gives East Point a pier for the cargo roads: a ship of 110 m, a crane, a fuel pipe, lorries over the hill. It is offered here as a plan and a picture, in `docs/art/rigs/east-point-1/cargo-pier/`, and is in none of the lists.
 
-**As the chart words it, it would hurt.** A solid wall as long as the ship is five screens of bare planks, empty on most days, on the one quiet side of the place. And a great ship under a crane is what New Scotland is for.
+**Built to the full length the chart has for it, it would hurt.** A solid wall of 124 m is five screens of bare planks, empty on most days, on the one quiet side of the place. And a great ship under a crane is what New Scotland is for.
 
-**So here is a smaller one for the same ship.** A short wooden head, 38 m, with one red derrick and a hut. Four posts in the water take her lines. One lane of gravel comes over the hill past the hay, and the pipe goes in the ground to two low tanks behind the net loft. She brings salt, twine, rope, boxes and fuel, and takes frozen fish. You would come on it by the cliff walk: most days a bare pier and gulls, now and then a green ship more than four screens long.
+**So here is a smaller one for the same ship.** A short wooden head, 38 m, with one red derrick and a hut. Four posts in the water take her lines. One lane of gravel comes over the hill past the hay, and the pipe goes in the ground to two low tanks behind the net loft. The big ship is a tanker and brings only fuel. Salt, twine, rope and wood for boxes come in a smaller ship of 60 m, which lies at the same head and takes the frozen fish; the derrick and the lorries are for her. You would come on it by the cliff walk: most days a bare pier and gulls, now and then a green ship more than four screens long.
 
-It stands clear of the ships' lane, the harbour and the way in, and you do not see it as you arrive. It costs the quiet of the cliff walk and the farm. **My advice: take the small one, and build it last**, or leave it out; East Point does not need it to be East Point.
+It stands clear of the ships' lane, the harbour and the way in, and you do not see it as you arrive. It costs the quiet of the cliff walk and the farm, and a quarter of one hay field. **My advice: take the small one, and build it last**, or leave it out; East Point does not need it to be East Point.
 
 ## Names, all of them proposals
 
