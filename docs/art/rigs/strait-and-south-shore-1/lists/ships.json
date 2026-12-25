@@ -1,0 +1,470 @@
+{
+ "schema": "hidden-harbours/strait-ships@1",
+ "note": "The ferries' hours follow from the ports' own papers. The cargo ships' rounds are ours, no other paper has them. A round is eight days, then it begins again; day 0 is any day you like. Everyone keeps to the right of the way: 12 m off the middle at the doors, 26 m between. No two ships ever come nearer than 45 m, middle to middle, on any day of the round (checked every two minutes by the clock).",
+ "ferries": {
+  "schema": "hidden-harbours/strait-ferry@1",
+  "note": "hours by the clock, every day of the year. From the Harbour Mouth's day (harbour-mouth-1/day/hours.json) with the strait at 2,654 m; the old 2458 there is changed when that part is built. On odd days the black ferry goes out and her sister comes home; on even days the other way round.",
+  "speedMetresPerSecond": 6,
+  "out": {
+   "leavesTheCity": 7,
+   "entersFromHarbourMouth": 10.538,
+   "leavesForNewScotland": 16.436,
+   "leads": "stern first, she never turns round: her second set of lamps burns",
+   "side": "south"
+  },
+  "home": {
+   "leavesNewScotland": 7,
+   "entersFromNewScotland": 8.227,
+   "leavesForHarbourMouth": 14.124,
+   "leads": "bow first",
+   "side": "north"
+  },
+  "meet": {
+   "hour": 12.331,
+   "metresFromHarbourMouth": 807
+  }
+ },
+ "atAnchor": {
+  "ship": "sleeper",
+  "at": [
+   3120,
+   316
+  ],
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "note": "she sails on the morning tide of day 6 and is back by day 8. Then the ground is empty, and you notice"
+ },
+ "ships": {
+  "ferry_a": {
+   "what": "the ferry with the black hull, red line and two tall round funnels",
+   "L": 58,
+   "B": 15,
+   "v": 6,
+   "asset": false
+  },
+  "ferry_b": {
+   "what": "her sister: pale hull, slate band, ochre square funnels, orange lifeboats, awnings",
+   "L": 58,
+   "B": 15,
+   "v": 6,
+   "asset": false
+  },
+  "tanker": {
+   "what": "the gas tanker",
+   "L": 110,
+   "B": 17.4,
+   "v": 1.82,
+   "asset": true
+  },
+  "cargo_ship": {
+   "what": "the cargo ship",
+   "L": 108,
+   "B": 16.4,
+   "v": 1.9,
+   "asset": false,
+   "speedIs": "proposed"
+  },
+  "products": {
+   "what": "the oil products ship",
+   "L": 92,
+   "B": 14.4,
+   "v": 1.9,
+   "asset": false,
+   "speedIs": "proposed"
+  },
+  "container": {
+   "what": "the container coaster",
+   "L": 90,
+   "B": 14.2,
+   "v": 2.1,
+   "asset": false,
+   "speedIs": "proposed"
+  },
+  "sleeper": {
+   "what": "the old cargo ship with four derricks, the one that sleeps",
+   "L": 88,
+   "B": 14,
+   "v": 1.8,
+   "asset": false,
+   "speedIs": "proposed"
+  },
+  "reefer": {
+   "what": "the cold ship",
+   "L": 74,
+   "B": 11.8,
+   "v": 2.2,
+   "asset": false,
+   "speedIs": "proposed"
+  },
+  "packet": {
+   "what": "the coastal packet",
+   "L": 60,
+   "B": 10.4,
+   "v": 2.22,
+   "asset": true
+  },
+  "fuel_coaster": {
+   "what": "the fuel coaster",
+   "L": 42,
+   "B": 8.2,
+   "v": 2.2,
+   "asset": false,
+   "speedIs": "proposed"
+  },
+  "island_coaster": {
+   "what": "the island coaster",
+   "L": 36,
+   "B": 7.6,
+   "v": 2.2,
+   "asset": false,
+   "speedIs": "proposed"
+  }
+ },
+ "ways": {
+  "harbour>newScotland": [
+   [
+    2280,
+    179
+   ],
+   [
+    2400,
+    179
+   ],
+   [
+    3380,
+    90
+   ],
+   [
+    3401.6,
+    60
+   ],
+   [
+    4180,
+    -1022
+   ],
+   [
+    4360,
+    -1022
+   ]
+  ],
+  "newScotland>harbour": [
+   [
+    4360,
+    -1022
+   ],
+   [
+    4180,
+    -1022
+   ],
+   [
+    3401.6,
+    60
+   ],
+   [
+    3380,
+    90
+   ],
+   [
+    2400,
+    179
+   ],
+   [
+    2280,
+    179
+   ]
+  ],
+  "harbour>north": [
+   [
+    2280,
+    179
+   ],
+   [
+    2400,
+    179
+   ],
+   [
+    3380,
+    90
+   ],
+   [
+    3440,
+    230
+   ],
+   [
+    3520,
+    420
+   ],
+   [
+    3780,
+    790
+   ],
+   [
+    4000,
+    1100
+   ]
+  ],
+  "north>harbour": [
+   [
+    4000,
+    1100
+   ],
+   [
+    3780,
+    790
+   ],
+   [
+    3520,
+    420
+   ],
+   [
+    3440,
+    230
+   ],
+   [
+    3380,
+    90
+   ],
+   [
+    2400,
+    179
+   ],
+   [
+    2280,
+    179
+   ]
+  ],
+  "north>newScotland": [
+   [
+    4000,
+    1100
+   ],
+   [
+    3780,
+    790
+   ],
+   [
+    3520,
+    420
+   ],
+   [
+    3440,
+    230
+   ],
+   [
+    3401.6,
+    60
+   ],
+   [
+    4180,
+    -1022
+   ],
+   [
+    4360,
+    -1022
+   ]
+  ],
+  "harbour>west": [
+   [
+    2280,
+    179
+   ],
+   [
+    2400,
+    179
+   ],
+   [
+    3380,
+    90
+   ],
+   [
+    3440,
+    -200
+   ],
+   [
+    3330,
+    -620
+   ],
+   [
+    2700,
+    -1200
+   ],
+   [
+    2300,
+    -1330
+   ],
+   [
+    1900,
+    -1377
+   ]
+  ],
+  "west>harbour": [
+   [
+    1900,
+    -1377
+   ],
+   [
+    2300,
+    -1330
+   ],
+   [
+    2700,
+    -1200
+   ],
+   [
+    3330,
+    -620
+   ],
+   [
+    3440,
+    -200
+   ],
+   [
+    3380,
+    90
+   ],
+   [
+    2400,
+    179
+   ],
+   [
+    2280,
+    179
+   ]
+  ],
+  "west>newScotland": [
+   [
+    1900,
+    -1377
+   ],
+   [
+    2300,
+    -1330
+   ],
+   [
+    2700,
+    -1200
+   ],
+   [
+    3330,
+    -620
+   ],
+   [
+    3440,
+    -200
+   ],
+   [
+    3401.6,
+    60
+   ],
+   [
+    4180,
+    -1022
+   ],
+   [
+    4360,
+    -1022
+   ]
+  ],
+  "newScotland>west": [
+   [
+    4360,
+    -1022
+   ],
+   [
+    4180,
+    -1022
+   ],
+   [
+    3401.6,
+    60
+   ],
+   [
+    3440,
+    -200
+   ],
+   [
+    3330,
+    -620
+   ],
+   [
+    2700,
+    -1200
+   ],
+   [
+    2300,
+    -1330
+   ],
+   [
+    1900,
+    -1377
+   ]
+  ],
+  "west>north": [
+   [
+    1900,
+    -1377
+   ],
+   [
+    2300,
+    -1330
+   ],
+   [
+    2700,
+    -1200
+   ],
+   [
+    3330,
+    -620
+   ],
+   [
+    3440,
+    -200
+   ],
+   [
+    3440,
+    230
+   ],
+   [
+    3520,
+    420
+   ],
+   [
+    3780,
+    790
+   ],
+   [
+    4000,
+    1100
+   ]
+  ]
+ },
+ "rows": [
+  {"id":"passage.tanker_harbour_newscotland","ship":"tanker","way":"harbour>newScotland","day":0,"hour":16.5,"hoursOnTheWay":19.44,"carries":"gas for New Scotland; two days alongside"},
+  {"id":"passage.reefer_north_newscotland","ship":"reefer","way":"north>newScotland","day":0,"hour":6,"hoursOnTheWay":16.52,"carries":"frozen fish from the Banks"},
+  {"id":"passage.packet_harbour_north","ship":"packet","way":"harbour>north","day":0,"hour":18.5,"hoursOnTheWay":13.78,"carries":"mail, stores and people for the north"},
+  {"id":"passage.cargo_ship_west_newscotland","ship":"cargo_ship","way":"west>newScotland","day":1,"hour":7,"hoursOnTheWay":27.3,"carries":"timber and flour from Port St. Aubin, too deep for the bay"},
+  {"id":"passage.products_harbour_north","ship":"products","way":"harbour>north","day":1,"hour":17,"hoursOnTheWay":16.1,"carries":"fuel for the ships on the Banks; she lies off"},
+  {"id":"passage.container_harbour_newscotland","ship":"container","way":"harbour>newScotland","day":2,"hour":17.25,"hoursOnTheWay":16.85,"carries":"mixed goods"},
+  {"id":"passage.reefer_newscotland_harbour","ship":"reefer","way":"newScotland>harbour","day":2,"hour":14.25,"hoursOnTheWay":16.08,"carries":"granite blocks as ballast, fish for the city"},
+  {"id":"passage.fuel_coaster_harbour_north","ship":"fuel_coaster","way":"harbour>north","day":2,"hour":20,"hoursOnTheWay":13.91,"carries":"lamp oil and diesel for Hollett's Harbour"},
+  {"id":"passage.tanker_newscotland_harbour","ship":"tanker","way":"newScotland>harbour","day":3,"hour":14.25,"hoursOnTheWay":19.44,"carries":"home empty"},
+  {"id":"passage.products_north_harbour","ship":"products","way":"north>harbour","day":3,"hour":15,"hoursOnTheWay":16.1,"carries":"home empty"},
+  {"id":"passage.island_coaster_west_north","ship":"island_coaster","way":"west>north","day":3,"hour":7,"hoursOnTheWay":21.71,"carries":"Port Harding to Gannet Head, by the outside road"},
+  {"id":"passage.packet_north_newscotland","ship":"packet","way":"north>newScotland","day":4,"hour":6,"hoursOnTheWay":16.37,"carries":"mail for New Scotland"},
+  {"id":"passage.cargo_ship_newscotland_harbour","ship":"cargo_ship","way":"newScotland>harbour","day":4,"hour":14.25,"hoursOnTheWay":18.62,"carries":"granite, spruce and rope"},
+  {"id":"passage.container_newscotland_harbour","ship":"container","way":"newScotland>harbour","day":5,"hour":14.25,"hoursOnTheWay":16.85,"carries":"empty boxes"},
+  {"id":"passage.packet_newscotland_west","ship":"packet","way":"newScotland>west","day":5,"hour":16.5,"hoursOnTheWay":23.36,"carries":"mail for Port St. Aubin"},
+  {"id":"passage.fuel_coaster_north_harbour","ship":"fuel_coaster","way":"north>harbour","day":6,"hour":15,"hoursOnTheWay":13.91,"carries":"home for more"},
+  {"id":"passage.cargo_ship_harbour_west","ship":"cargo_ship","way":"harbour>west","day":6,"hour":17,"hoursOnTheWay":24.66,"carries":"potatoes and salt fish for the river"},
+  {"id":"passage.reefer_harbour_north","ship":"reefer","way":"harbour>north","day":6,"hour":19,"hoursOnTheWay":13.91,"carries":"back to the Banks"},
+  {"id":"passage.island_coaster_north_harbour","ship":"island_coaster","way":"north>harbour","day":7,"hour":15.5,"hoursOnTheWay":13.91,"carries":"barrels and wool from the Martin Islands"},
+  {"id":"passage.packet_west_harbour","ship":"packet","way":"west>harbour","day":6,"hour":21.75,"hoursOnTheWay":21.11,"carries":"the river's mail, home by the outside road"},
+  {"id":"passage.island_coaster_harbour_west","ship":"island_coaster","way":"harbour>west","day":1,"hour":18.5,"hoursOnTheWay":21.3,"carries":"stores for Port Harding"}
+ ]
+}
