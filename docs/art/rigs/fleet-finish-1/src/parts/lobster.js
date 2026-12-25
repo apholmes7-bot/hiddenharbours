@@ -82,9 +82,12 @@
     V.roof = { hx:V.extAft==null?HX+0.10:HX+0.14*bK, y0:V.extAft==null?HYaft-0.26:V.extAft, y1:V.FYt+V.region.house.visor*lK, bot:stack?V.ROOFZ-0.004:V.ROOFZ-0.005, top:stack?V.ROOFZ+0.113:V.ROOFZ+0.095, cove:stack };
     V.hatches = []; const hf=[0.26,0.47,0.69]; for (let i=0;i<V.size.hatches;i++) V.hatches.push({ x:0, y:V.cy(hf[i]), w:0.50*bK*(i===2?0.89:1), l:0.42*lK*(i===2?0.95:1) });
     if (V.size.hatches>=3) V.hatches.push({ x:-1.02*bK, y:V.cy(0.52), w:0.24*bK, l:0.30*lK });
+    // where the skipper stands to take the wheel, given to a boat when she comes into play: just abaft the chair. Halfway to the
+    // door, where it was, the wheel was the nearer thing to work from every spot at the shut door and she could not be let out.
+    const STEP_OFF={ lobster_inshore_hardtop_northumberland:0.98 };
     const S=0.79, seatY=(D.helm_seat[2]+D.helm_seat[3])/2; V.seat=[0,seatY,DECK+0.51]; V.hub=[0,seatY+0.42,DECK+S]; V.seatHalf=V.size.id==='inshore'?0.17:0.21;
     V.P = { bow:[0,V.fy(0.93),V.fz(0.93)+0.09], stern:[[-(s0.ws-0.22*bK),s0.y+0.28*lK,s0.kz+s0.dep+0.03],[s0.ws-0.22*bK,s0.y+0.28*lK,s0.kz+s0.dep+0.03]], nav:{ port:D.port, stern:D.stern, mast:D.mast }, search:[0,D.search[1],V.roof.top+0.08],
-      hauler:[0.60*sh.ws,yh,sh.kz+sh.dep+0.14], glow:D.glow, cabin:[0,D.glow[1],V.HZ1-0.26], helm:[0,V.hy(0.16),DECK], tubs:[[-0.38,0.450],[0.38,0.450],[-0.38,0.649],[0.38,0.649],[0,0.847]].map(([a,b])=>{ const y=V.cy(b); return [a*st(y).ws,y,DECK]; }),
+      hauler:[0.60*sh.ws,yh,sh.kz+sh.dep+0.14], glow:D.glow, cabin:[0,D.glow[1],V.HZ1-0.26], helm:[0,STEP_OFF[id]||V.hy(0.16),DECK], tubs:[[-0.38,0.450],[0.38,0.450],[-0.38,0.649],[0.38,0.649],[0,0.847]].map(([a,b])=>{ const y=V.cy(b); return [a*st(y).ws,y,DECK]; }),
       bait:[0.42*s0.ws,-L/2+0.62*Math.max(1,lK),DECK], pots:[-0.42*st(V.cy(0.60)).ws,V.cy(0.60),DECK] };
     V.mastOnArch = V.style.arch && V.region.sig!=='mastboom';
     V.mastMount = V.style.arch && V.region.sig!=='mastboom' ? 'the crossbar of the arch over the roof' : V.region.sig==='mastboom' ? 'the head of the hauling mast' : 'the head of the light pole on the roof';

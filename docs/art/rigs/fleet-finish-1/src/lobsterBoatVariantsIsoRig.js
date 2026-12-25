@@ -950,7 +950,7 @@
       pen.span(hx+0.02,hx+0.16,hy-0.11,hy+0.11,z+0.03,z+0.25,'iron',0.6,0);                          // the hydraulic motor
       pen.prism([hx-0.05,hy,hz+0.02],[hx+0.03,hy,hz+0.02],0.17,10,'steel',0,0);                     // the two plates the line runs between
       pen.prism([hx-0.07,hy,hz+0.02],[hx-0.05,hy,hz+0.02],0.06,6,'iron',0.6,0);
-      if(V.davit){ const px=hx+0.22, py=hy-0.02, up=z+0.92; pen.at('rigging','rig');
+      if(V.davit){ const px=hx+0.22, py=hy-0.02, up=z+0.92; pen.at('hull','fit'); /* the hauler's own arm stands on the deck table: it stays when the roof and the mast on it lift */
         pen.bar([px,py,z],[px,py,up],0.036,'steel',0.6,0); pen.bar([px,py,up],[px+0.46,py,up+0.10],0.034,'steel',0.6,0); pen.block([px+0.46,py,up-0.02],[0.045,0.06,0.08],'iron',1.0,0); }
     })();
     V.gear(pen, { half, sheer, fdZ, wbZ, HX, washIn });
@@ -1079,9 +1079,9 @@
         const e=(f.lv===LV.below) ? Math.max(Math.abs(p[0])-half(y,z), z-(zs-V.fdDrop), fair(uAt(y,0)).kz-z) : Math.max(Math.abs(p[0])-(z<zs?half(y,z):HXat(y)), Math.abs(p[0])-HXz(y,z), HYaft-y, y-yFront(z), DECK-z, z-HZ1);
         if(e>tol) outside++; if(e>worst){ worst=e; at=v3(p); } }
       return { tol, faces:RF.length, vertices:nv, outside, worst:q3(worst), worstAt:at }; }
-    const CUTAWAY={ ghost:{ deck:[], house:['top','house'] }, gate:{ deck:[], house:['top','house'] }, shows:{ deck:null, house:'house' },
-      note:'gate lists are complete lift sets in ghost’s vocabulary (whole levels). deck lifts nothing. house lifts the roof and the house; the rigging stays.' };
-    if(V.cuddy){ CUTAWAY.ghost.below=['top','house','foredeck']; CUTAWAY.gate.below=['top','house','foredeck']; CUTAWAY.shows.below='below'; CUTAWAY.note+=' below lifts the foredeck too, and shows the cuddy.'; }
+    const CUTAWAY={ ghost:{ deck:[], house:['top','house','rigging'] }, gate:{ deck:[], house:['top','house','rigging'] }, shows:{ deck:null, house:'house' },
+      note:'gate lists are complete lift sets in ghost’s vocabulary (whole levels). deck lifts nothing. house lifts the roof, the house and the mast and gear that stand on the roof.' };
+    if(V.cuddy){ CUTAWAY.ghost.below=['top','house','foredeck','rigging']; CUTAWAY.gate.below=['top','house','foredeck','rigging']; CUTAWAY.shows.below='below'; CUTAWAY.note+=' below lifts the foredeck too, and shows the cuddy.'; }
     const { render, renderCut }=layoutOf({ painter, CUTAWAY, faceList, doorFaces, interiorFaces, matsFor:tables.matsFor });
     function doorGeo(){ const D=door, w=D.x1-D.x0, z1=D.z1; const clearAt=q3(Math.min(1,Math.acos(Math.max(-1,Math.min(1,(w-2*R)/w)))/DEG/HINGE_DEG));
       const keep=[[q3(D.x0),q3(HYaft)]]; for(let k=0;k<=8;k++){ const a=k/8*HINGE_DEG*DEG; keep.push([q3(D.x0+w*Math.cos(a)),q3(HYaft-w*Math.sin(a))]); }
@@ -1305,9 +1305,12 @@
     V.roof = { hx:V.extAft==null?HX+0.10:HX+0.14*bK, y0:V.extAft==null?HYaft-0.26:V.extAft, y1:V.FYt+V.region.house.visor*lK, bot:stack?V.ROOFZ-0.004:V.ROOFZ-0.005, top:stack?V.ROOFZ+0.113:V.ROOFZ+0.095, cove:stack };
     V.hatches = []; const hf=[0.26,0.47,0.69]; for (let i=0;i<V.size.hatches;i++) V.hatches.push({ x:0, y:V.cy(hf[i]), w:0.50*bK*(i===2?0.89:1), l:0.42*lK*(i===2?0.95:1) });
     if (V.size.hatches>=3) V.hatches.push({ x:-1.02*bK, y:V.cy(0.52), w:0.24*bK, l:0.30*lK });
+    // where the skipper stands to take the wheel, given to a boat when she comes into play: just abaft the chair. Halfway to the
+    // door, where it was, the wheel was the nearer thing to work from every spot at the shut door and she could not be let out.
+    const STEP_OFF={ lobster_inshore_hardtop_northumberland:0.98 };
     const S=0.79, seatY=(D.helm_seat[2]+D.helm_seat[3])/2; V.seat=[0,seatY,DECK+0.51]; V.hub=[0,seatY+0.42,DECK+S]; V.seatHalf=V.size.id==='inshore'?0.17:0.21;
     V.P = { bow:[0,V.fy(0.93),V.fz(0.93)+0.09], stern:[[-(s0.ws-0.22*bK),s0.y+0.28*lK,s0.kz+s0.dep+0.03],[s0.ws-0.22*bK,s0.y+0.28*lK,s0.kz+s0.dep+0.03]], nav:{ port:D.port, stern:D.stern, mast:D.mast }, search:[0,D.search[1],V.roof.top+0.08],
-      hauler:[0.60*sh.ws,yh,sh.kz+sh.dep+0.14], glow:D.glow, cabin:[0,D.glow[1],V.HZ1-0.26], helm:[0,V.hy(0.16),DECK], tubs:[[-0.38,0.450],[0.38,0.450],[-0.38,0.649],[0.38,0.649],[0,0.847]].map(([a,b])=>{ const y=V.cy(b); return [a*st(y).ws,y,DECK]; }),
+      hauler:[0.60*sh.ws,yh,sh.kz+sh.dep+0.14], glow:D.glow, cabin:[0,D.glow[1],V.HZ1-0.26], helm:[0,STEP_OFF[id]||V.hy(0.16),DECK], tubs:[[-0.38,0.450],[0.38,0.450],[-0.38,0.649],[0.38,0.649],[0,0.847]].map(([a,b])=>{ const y=V.cy(b); return [a*st(y).ws,y,DECK]; }),
       bait:[0.42*s0.ws,-L/2+0.62*Math.max(1,lK),DECK], pots:[-0.42*st(V.cy(0.60)).ws,V.cy(0.60),DECK] };
     V.mastOnArch = V.style.arch && V.region.sig!=='mastboom';
     V.mastMount = V.style.arch && V.region.sig!=='mastboom' ? 'the crossbar of the arch over the roof' : V.region.sig==='mastboom' ? 'the head of the hauling mast' : 'the head of the light pole on the roof';
