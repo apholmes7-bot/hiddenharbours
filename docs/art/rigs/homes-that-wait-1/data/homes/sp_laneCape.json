@@ -42,6 +42,24 @@
   "boarded": {
    "file": "homes/sp_laneCape/boarded.png",
    "night": null,
+   "snow": "homes/sp_laneCape/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-1.65, -1.45],
+     "n": [-3.92, -3.7]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/sp_laneCape/boarded_winter.png",
+   "night": null,
+   "snow": "homes/sp_laneCape/boarded_winter_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -58,6 +76,7 @@
   "moving": {
    "file": "homes/sp_laneCape/moving.png",
    "night": null,
+   "snow": "homes/sp_laneCape/moving_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -90,6 +109,7 @@
   "opened": {
    "file": "homes/sp_laneCape/opened.png",
    "night": "homes/sp_laneCape/opened_night.png",
+   "snow": "homes/sp_laneCape/opened_snow.png",
    "household": null,
    "smoke": true,
    "lamps": [
@@ -115,6 +135,7 @@
   "lived_a": {
    "file": "homes/sp_laneCape/lived_a.png",
    "night": "homes/sp_laneCape/lived_a_night.png",
+   "snow": "homes/sp_laneCape/lived_a_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -155,6 +176,7 @@
   "lived_b": {
    "file": "homes/sp_laneCape/lived_b.png",
    "night": "homes/sp_laneCape/lived_b_night.png",
+   "snow": "homes/sp_laneCape/lived_b_snow.png",
    "household": "oldGardeners",
    "smoke": true,
    "lamps": [
@@ -201,6 +223,7 @@
   "lived_c": {
    "file": "homes/sp_laneCape/lived_c.png",
    "night": "homes/sp_laneCape/lived_c_night.png",
+   "snow": "homes/sp_laneCape/lived_c_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [
@@ -241,6 +264,7 @@
   "grown_a": {
    "file": "homes/sp_laneCape/grown_a.png",
    "night": "homes/sp_laneCape/grown_a_night.png",
+   "snow": "homes/sp_laneCape/grown_a_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -281,6 +305,7 @@
   "grown_b": {
    "file": "homes/sp_laneCape/grown_b.png",
    "night": "homes/sp_laneCape/grown_b_night.png",
+   "snow": "homes/sp_laneCape/grown_b_snow.png",
    "household": "oldGardeners",
    "smoke": true,
    "lamps": [
@@ -327,6 +352,136 @@
   "grown_c": {
    "file": "homes/sp_laneCape/grown_c.png",
    "night": "homes/sp_laneCape/grown_c_night.png",
+   "snow": "homes/sp_laneCape/grown_c_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.33,
+     "n": -3.02,
+     "z": 2.13,
+     "at": [76, 236],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.24,
+     "n": -5.8,
+     "z": 1.9,
+     "at": [191, 299],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-3.66, -1.07],
+     "n": [-4.42, -3.22],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": -6.86,
+     "n": -2.62
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/sp_laneCape/winter_a.png",
+   "night": "homes/sp_laneCape/winter_a_night.png",
+   "snow": "homes/sp_laneCape/winter_a_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.33,
+     "n": -3.02,
+     "z": 2.13,
+     "at": [76, 236],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.24,
+     "n": -5.8,
+     "z": 1.9,
+     "at": [191, 299],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-3.66, -1.07],
+     "n": [-4.42, -3.22],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -6.11,
+     "n": -2.62
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/sp_laneCape/winter_b.png",
+   "night": "homes/sp_laneCape/winter_b_night.png",
+   "snow": "homes/sp_laneCape/winter_b_snow.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.33,
+     "n": -3.02,
+     "z": 2.13,
+     "at": [76, 236],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.24,
+     "n": -5.8,
+     "z": 1.9,
+     "at": [191, 299],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-3.66, -1.07],
+     "n": [-4.42, -3.22],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.49, 2.83],
+     "n": [-4.29, -3.19],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": 5.24,
+     "n": -2.62
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/sp_laneCape/winter_c.png",
+   "night": "homes/sp_laneCape/winter_c_night.png",
+   "snow": "homes/sp_laneCape/winter_c_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [

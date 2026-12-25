@@ -42,6 +42,24 @@
   "boarded": {
    "file": "homes/rpt_wharfHouse/boarded.png",
    "night": null,
+   "snow": "homes/rpt_wharfHouse/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-0.8, -0.6],
+     "n": [-5.03, -4.81]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/rpt_wharfHouse/boarded_winter.png",
+   "night": null,
+   "snow": "homes/rpt_wharfHouse/boarded_winter_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -58,6 +76,7 @@
   "moving": {
    "file": "homes/rpt_wharfHouse/moving.png",
    "night": null,
+   "snow": "homes/rpt_wharfHouse/moving_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -90,6 +109,7 @@
   "opened": {
    "file": "homes/rpt_wharfHouse/opened.png",
    "night": "homes/rpt_wharfHouse/opened_night.png",
+   "snow": "homes/rpt_wharfHouse/opened_snow.png",
    "household": null,
    "smoke": true,
    "lamps": [
@@ -115,6 +135,7 @@
   "lived_a": {
    "file": "homes/rpt_wharfHouse/lived_a.png",
    "night": "homes/rpt_wharfHouse/lived_a_night.png",
+   "snow": "homes/rpt_wharfHouse/lived_a_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -148,6 +169,7 @@
   "lived_b": {
    "file": "homes/rpt_wharfHouse/lived_b.png",
    "night": "homes/rpt_wharfHouse/lived_b_night.png",
+   "snow": "homes/rpt_wharfHouse/lived_b_snow.png",
    "household": "oldGardeners",
    "smoke": true,
    "lamps": [
@@ -187,6 +209,7 @@
   "lived_c": {
    "file": "homes/rpt_wharfHouse/lived_c.png",
    "night": "homes/rpt_wharfHouse/lived_c_night.png",
+   "snow": "homes/rpt_wharfHouse/lived_c_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [
@@ -226,6 +249,7 @@
   "grown_a": {
    "file": "homes/rpt_wharfHouse/grown_a.png",
    "night": "homes/rpt_wharfHouse/grown_a_night.png",
+   "snow": "homes/rpt_wharfHouse/grown_a_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -259,6 +283,7 @@
   "grown_b": {
    "file": "homes/rpt_wharfHouse/grown_b.png",
    "night": "homes/rpt_wharfHouse/grown_b_night.png",
+   "snow": "homes/rpt_wharfHouse/grown_b_snow.png",
    "household": "oldGardeners",
    "smoke": true,
    "lamps": [
@@ -298,6 +323,121 @@
   "grown_c": {
    "file": "homes/rpt_wharfHouse/grown_c.png",
    "night": "homes/rpt_wharfHouse/grown_c_night.png",
+   "snow": "homes/rpt_wharfHouse/grown_c_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 4.25,
+     "at": [149, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "stacked firewood",
+     "e": [2.25, 3.6],
+     "n": [-4.61, -4.13]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": 5.59,
+     "n": -3.58
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/rpt_wharfHouse/winter_a.png",
+   "night": "homes/rpt_wharfHouse/winter_a_night.png",
+   "snow": "homes/rpt_wharfHouse/winter_a_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2,
+     "n": -3.93,
+     "z": 4.25,
+     "at": [85, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": 6.14,
+     "n": -3.58
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/rpt_wharfHouse/winter_b.png",
+   "night": "homes/rpt_wharfHouse/winter_b_night.png",
+   "snow": "homes/rpt_wharfHouse/winter_b_snow.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2,
+     "n": -3.93,
+     "z": 4.25,
+     "at": [85, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "a bench",
+     "e": [2.11, 3.63],
+     "n": [-4.63, -4.15]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": -5.49,
+     "n": -3.58
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/rpt_wharfHouse/winter_c.png",
+   "night": "homes/rpt_wharfHouse/winter_c_night.png",
+   "snow": "homes/rpt_wharfHouse/winter_c_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [

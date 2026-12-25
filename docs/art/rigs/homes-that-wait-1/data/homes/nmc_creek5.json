@@ -48,6 +48,24 @@
   "boarded": {
    "file": "homes/nmc_creek5/boarded.png",
    "night": null,
+   "snow": "homes/nmc_creek5/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-1.65, -1.45],
+     "n": [-7.12, -6.9]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/nmc_creek5/boarded_winter.png",
+   "night": null,
+   "snow": "homes/nmc_creek5/boarded_winter_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -64,6 +82,7 @@
   "moving": {
    "file": "homes/nmc_creek5/moving.png",
    "night": null,
+   "snow": "homes/nmc_creek5/moving_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -96,6 +115,7 @@
   "opened": {
    "file": "homes/nmc_creek5/opened.png",
    "night": "homes/nmc_creek5/opened_night.png",
+   "snow": "homes/nmc_creek5/opened_snow.png",
    "household": null,
    "smoke": true,
    "lamps": [
@@ -121,6 +141,7 @@
   "lived_a": {
    "file": "homes/nmc_creek5/lived_a.png",
    "night": "homes/nmc_creek5/lived_a_night.png",
+   "snow": "homes/nmc_creek5/lived_a_snow.png",
    "household": "beeKeepers",
    "smoke": true,
    "lamps": [
@@ -170,6 +191,7 @@
   "lived_b": {
    "file": "homes/nmc_creek5/lived_b.png",
    "night": "homes/nmc_creek5/lived_b_night.png",
+   "snow": "homes/nmc_creek5/lived_b_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [
@@ -219,6 +241,7 @@
   "lived_c": {
    "file": "homes/nmc_creek5/lived_c.png",
    "night": "homes/nmc_creek5/lived_c_night.png",
+   "snow": "homes/nmc_creek5/lived_c_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -268,6 +291,7 @@
   "grown_a": {
    "file": "homes/nmc_creek5/grown_a.png",
    "night": "homes/nmc_creek5/grown_a_night.png",
+   "snow": "homes/nmc_creek5/grown_a_snow.png",
    "household": "beeKeepers",
    "smoke": true,
    "lamps": [
@@ -317,6 +341,7 @@
   "grown_b": {
    "file": "homes/nmc_creek5/grown_b.png",
    "night": "homes/nmc_creek5/grown_b_night.png",
+   "snow": "homes/nmc_creek5/grown_b_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [
@@ -366,6 +391,157 @@
   "grown_c": {
    "file": "homes/nmc_creek5/grown_c.png",
    "night": "homes/nmc_creek5/grown_c_night.png",
+   "snow": "homes/nmc_creek5/grown_c_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.9,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [386, 317],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.9,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [572, 317],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [479, 249],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": -11.8,
+     "n": -2.64,
+     "z": 4.01,
+     "at": [101, 214],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -16.36,
+     "n": -4.33
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/nmc_creek5/winter_a.png",
+   "night": "homes/nmc_creek5/winter_a_night.png",
+   "snow": "homes/nmc_creek5/winter_a_snow.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.9,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [386, 317],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.9,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [572, 317],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -11.8,
+     "n": -2.64,
+     "z": 4.01,
+     "at": [101, 214],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": -2.9,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [386, 249],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [],
+   "yard": [
+    {
+     "piece": "hives_grown",
+     "e": -15.81,
+     "n": -4.33
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/nmc_creek5/winter_b.png",
+   "night": "homes/nmc_creek5/winter_b_night.png",
+   "snow": "homes/nmc_creek5/winter_b_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.9,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [386, 317],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.9,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [572, 317],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -8.6,
+     "n": -2.64,
+     "z": 4.01,
+     "at": [204, 214],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [479, 249],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": 8.52,
+     "n": -4.33
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/nmc_creek5/winter_c.png",
+   "night": "homes/nmc_creek5/winter_c_night.png",
+   "snow": "homes/nmc_creek5/winter_c_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [

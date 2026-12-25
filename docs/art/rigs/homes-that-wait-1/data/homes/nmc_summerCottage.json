@@ -42,6 +42,24 @@
   "boarded": {
    "file": "homes/nmc_summerCottage/boarded.png",
    "night": null,
+   "snow": "homes/nmc_summerCottage/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-2.6, -2.4],
+     "n": [-9.02, -8.8]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/nmc_summerCottage/boarded_winter.png",
+   "night": null,
+   "snow": "homes/nmc_summerCottage/boarded_winter_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -58,6 +76,7 @@
   "moving": {
    "file": "homes/nmc_summerCottage/moving.png",
    "night": null,
+   "snow": "homes/nmc_summerCottage/moving_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -90,6 +109,7 @@
   "opened": {
    "file": "homes/nmc_summerCottage/opened.png",
    "night": "homes/nmc_summerCottage/opened_night.png",
+   "snow": "homes/nmc_summerCottage/opened_snow.png",
    "household": null,
    "smoke": true,
    "lamps": [
@@ -115,6 +135,7 @@
   "lived_a": {
    "file": "homes/nmc_summerCottage/lived_a.png",
    "night": "homes/nmc_summerCottage/lived_a_night.png",
+   "snow": "homes/nmc_summerCottage/lived_a_snow.png",
    "household": "potFisher",
    "smoke": true,
    "lamps": [
@@ -155,6 +176,7 @@
   "lived_b": {
    "file": "homes/nmc_summerCottage/lived_b.png",
    "night": "homes/nmc_summerCottage/lived_b_night.png",
+   "snow": "homes/nmc_summerCottage/lived_b_snow.png",
    "household": "beeKeepers",
    "smoke": true,
    "lamps": [
@@ -201,6 +223,7 @@
   "lived_c": {
    "file": "homes/nmc_summerCottage/lived_c.png",
    "night": "homes/nmc_summerCottage/lived_c_night.png",
+   "snow": "homes/nmc_summerCottage/lived_c_snow.png",
    "household": "henKeepers",
    "smoke": true,
    "lamps": [
@@ -251,6 +274,7 @@
   "grown_a": {
    "file": "homes/nmc_summerCottage/grown_a.png",
    "night": "homes/nmc_summerCottage/grown_a_night.png",
+   "snow": "homes/nmc_summerCottage/grown_a_snow.png",
    "household": "potFisher",
    "smoke": true,
    "lamps": [
@@ -291,6 +315,7 @@
   "grown_b": {
    "file": "homes/nmc_summerCottage/grown_b.png",
    "night": "homes/nmc_summerCottage/grown_b_night.png",
+   "snow": "homes/nmc_summerCottage/grown_b_snow.png",
    "household": "beeKeepers",
    "smoke": true,
    "lamps": [
@@ -337,6 +362,146 @@
   "grown_c": {
    "file": "homes/nmc_summerCottage/grown_c.png",
    "night": "homes/nmc_summerCottage/grown_c_night.png",
+   "snow": "homes/nmc_summerCottage/grown_c_snow.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.3,
+     "n": -4.44,
+     "z": 2.15,
+     "at": [116, 330],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -4.44,
+     "z": 5.22,
+     "at": [190, 254],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-4.31, -0.91],
+     "n": [-9.39, -8.29],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [3.42, 4.76],
+     "n": [-8.69, -8.21]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_grown",
+     "e": 6.85,
+     "n": -9.81
+    },
+    {
+     "piece": "wash_grown",
+     "e": -7.85,
+     "n": -9.81
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/nmc_summerCottage/winter_a.png",
+   "night": "homes/nmc_summerCottage/winter_a_night.png",
+   "snow": "homes/nmc_summerCottage/winter_a_snow.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.3,
+     "n": -4.44,
+     "z": 2.15,
+     "at": [116, 330],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -4.44,
+     "z": 5.22,
+     "at": [190, 254],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-4.31, -0.91],
+     "n": [-9.49, -8.29],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_grown",
+     "e": 7.35,
+     "n": -9.81
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/nmc_summerCottage/winter_b.png",
+   "night": "homes/nmc_summerCottage/winter_b_night.png",
+   "snow": "homes/nmc_summerCottage/winter_b_snow.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.3,
+     "n": -4.44,
+     "z": 2.15,
+     "at": [116, 330],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -4.44,
+     "z": 5.22,
+     "at": [190, 254],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-4.31, -0.91],
+     "n": [-9.49, -8.29],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.44, 4.84],
+     "n": [-9.49, -8.29],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_grown",
+     "e": -6.55,
+     "n": -9.81
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/nmc_summerCottage/winter_c.png",
+   "night": "homes/nmc_summerCottage/winter_c_night.png",
+   "snow": "homes/nmc_summerCottage/winter_c_snow.png",
    "household": "henKeepers",
    "smoke": true,
    "lamps": [

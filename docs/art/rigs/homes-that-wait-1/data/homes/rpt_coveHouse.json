@@ -42,6 +42,24 @@
   "boarded": {
    "file": "homes/rpt_coveHouse/boarded.png",
    "night": null,
+   "snow": "homes/rpt_coveHouse/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-0.6, -0.4],
+     "n": [-4.37, -4.15]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/rpt_coveHouse/boarded_winter.png",
+   "night": null,
+   "snow": "homes/rpt_coveHouse/boarded_winter_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -58,6 +76,7 @@
   "moving": {
    "file": "homes/rpt_coveHouse/moving.png",
    "night": null,
+   "snow": "homes/rpt_coveHouse/moving_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -90,6 +109,7 @@
   "opened": {
    "file": "homes/rpt_coveHouse/opened.png",
    "night": "homes/rpt_coveHouse/opened_night.png",
+   "snow": "homes/rpt_coveHouse/opened_snow.png",
    "household": null,
    "smoke": true,
    "lamps": [
@@ -115,6 +135,7 @@
   "lived_a": {
    "file": "homes/rpt_coveHouse/lived_a.png",
    "night": "homes/rpt_coveHouse/lived_a_night.png",
+   "snow": "homes/rpt_coveHouse/lived_a_snow.png",
    "household": "beeKeepers",
    "smoke": true,
    "lamps": [
@@ -153,6 +174,7 @@
   "lived_b": {
    "file": "homes/rpt_coveHouse/lived_b.png",
    "night": "homes/rpt_coveHouse/lived_b_night.png",
+   "snow": "homes/rpt_coveHouse/lived_b_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [
@@ -190,6 +212,7 @@
   "lived_c": {
    "file": "homes/rpt_coveHouse/lived_c.png",
    "night": "homes/rpt_coveHouse/lived_c_night.png",
+   "snow": "homes/rpt_coveHouse/lived_c_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -222,6 +245,7 @@
   "grown_a": {
    "file": "homes/rpt_coveHouse/grown_a.png",
    "night": "homes/rpt_coveHouse/grown_a_night.png",
+   "snow": "homes/rpt_coveHouse/grown_a_snow.png",
    "household": "beeKeepers",
    "smoke": true,
    "lamps": [
@@ -260,6 +284,7 @@
   "grown_b": {
    "file": "homes/rpt_coveHouse/grown_b.png",
    "night": "homes/rpt_coveHouse/grown_b_night.png",
+   "snow": "homes/rpt_coveHouse/grown_b_snow.png",
    "household": "carpenter",
    "smoke": true,
    "lamps": [
@@ -297,6 +322,117 @@
   "grown_c": {
    "file": "homes/rpt_coveHouse/grown_c.png",
    "night": "homes/rpt_coveHouse/grown_c_night.png",
+   "snow": "homes/rpt_coveHouse/grown_c_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 1,
+     "n": -1.44,
+     "z": 1.65,
+     "at": [212, 144],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-0.23, 3.17],
+     "n": [-4.84, -3.64],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -7.77,
+     "n": -1.08
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/rpt_coveHouse/winter_a.png",
+   "night": "homes/rpt_coveHouse/winter_a_night.png",
+   "snow": "homes/rpt_coveHouse/winter_a_snow.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 1,
+     "n": -1.44,
+     "z": 1.65,
+     "at": [212, 144],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-0.23, 3.17],
+     "n": [-4.84, -3.64],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [-4.57, -2.98],
+     "n": [-4.84, -3.64],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_grown",
+     "e": -7.22,
+     "n": -1.08
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/rpt_coveHouse/winter_b.png",
+   "night": "homes/rpt_coveHouse/winter_b_night.png",
+   "snow": "homes/rpt_coveHouse/winter_b_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 1,
+     "n": -1.44,
+     "z": 1.65,
+     "at": [212, 144],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-0.23, 3.17],
+     "n": [-4.84, -3.64],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [-4.49, -3.15],
+     "n": [-4.04, -3.56]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": 6.47,
+     "n": -1.08
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/rpt_coveHouse/winter_c.png",
+   "night": "homes/rpt_coveHouse/winter_c_night.png",
+   "snow": "homes/rpt_coveHouse/winter_c_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [

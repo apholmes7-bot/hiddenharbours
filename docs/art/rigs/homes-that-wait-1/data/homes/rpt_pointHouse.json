@@ -42,6 +42,24 @@
   "boarded": {
    "file": "homes/rpt_pointHouse/boarded.png",
    "night": null,
+   "snow": "homes/rpt_pointHouse/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [1.45, 1.65],
+     "n": [-4.94, -4.72]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/rpt_pointHouse/boarded_winter.png",
+   "night": null,
+   "snow": "homes/rpt_pointHouse/boarded_winter_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -58,6 +76,7 @@
   "moving": {
    "file": "homes/rpt_pointHouse/moving.png",
    "night": null,
+   "snow": "homes/rpt_pointHouse/moving_snow.png",
    "household": null,
    "smoke": false,
    "lamps": [],
@@ -90,6 +109,7 @@
   "opened": {
    "file": "homes/rpt_pointHouse/opened.png",
    "night": "homes/rpt_pointHouse/opened_night.png",
+   "snow": "homes/rpt_pointHouse/opened_snow.png",
    "household": null,
    "smoke": true,
    "lamps": [
@@ -115,6 +135,7 @@
   "lived_a": {
    "file": "homes/rpt_pointHouse/lived_a.png",
    "night": "homes/rpt_pointHouse/lived_a_night.png",
+   "snow": "homes/rpt_pointHouse/lived_a_snow.png",
    "household": "oldGardeners",
    "smoke": true,
    "lamps": [
@@ -169,6 +190,7 @@
   "lived_b": {
    "file": "homes/rpt_pointHouse/lived_b.png",
    "night": "homes/rpt_pointHouse/lived_b_night.png",
+   "snow": "homes/rpt_pointHouse/lived_b_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -217,6 +239,7 @@
   "lived_c": {
    "file": "homes/rpt_pointHouse/lived_c.png",
    "night": "homes/rpt_pointHouse/lived_c_night.png",
+   "snow": "homes/rpt_pointHouse/lived_c_snow.png",
    "household": "youngFamily",
    "smoke": true,
    "lamps": [
@@ -275,6 +298,7 @@
   "grown_a": {
    "file": "homes/rpt_pointHouse/grown_a.png",
    "night": "homes/rpt_pointHouse/grown_a_night.png",
+   "snow": "homes/rpt_pointHouse/grown_a_snow.png",
    "household": "oldGardeners",
    "smoke": true,
    "lamps": [
@@ -329,6 +353,7 @@
   "grown_b": {
    "file": "homes/rpt_pointHouse/grown_b.png",
    "night": "homes/rpt_pointHouse/grown_b_night.png",
+   "snow": "homes/rpt_pointHouse/grown_b_snow.png",
    "household": "rowers",
    "smoke": true,
    "lamps": [
@@ -377,6 +402,7 @@
   "grown_c": {
    "file": "homes/rpt_pointHouse/grown_c.png",
    "night": "homes/rpt_pointHouse/grown_c_night.png",
+   "snow": "homes/rpt_pointHouse/grown_c_snow.png",
    "household": "youngFamily",
    "smoke": true,
    "lamps": [
@@ -422,6 +448,164 @@
      "what": "a bicycle",
      "e": [4.03, 5.29],
      "n": [-4.32, -4.08]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "washSmall_grown",
+     "e": 8.27,
+     "n": -3.58
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/rpt_pointHouse/winter_a.png",
+   "night": "homes/rpt_pointHouse/winter_a_night.png",
+   "snow": "homes/rpt_pointHouse/winter_a_snow.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.2,
+     "n": -3.54,
+     "z": 1.65,
+     "at": [129, 232],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.2,
+     "n": -3.53,
+     "z": 1.65,
+     "at": [269, 232],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 4.3,
+     "at": [199, 176],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-5.07, -1.73],
+     "n": [-5.01, -3.81],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.83, 5.17],
+     "n": [-4.94, -3.84],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": 6.72,
+     "n": -3.58
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/rpt_pointHouse/winter_b.png",
+   "night": "homes/rpt_pointHouse/winter_b_night.png",
+   "snow": "homes/rpt_pointHouse/winter_b_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.2,
+     "n": -3.54,
+     "z": 1.65,
+     "at": [129, 232],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.2,
+     "n": -3.53,
+     "z": 1.65,
+     "at": [269, 232],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 4.3,
+     "at": [199, 176],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-5.07, -1.73],
+     "n": [-5.01, -3.81],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -7.52,
+     "n": -3.58
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/rpt_pointHouse/winter_c.png",
+   "night": "homes/rpt_pointHouse/winter_c_night.png",
+   "snow": "homes/rpt_pointHouse/winter_c_snow.png",
+   "household": "youngFamily",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -2.2,
+     "n": -3.54,
+     "z": 1.65,
+     "at": [129, 232],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.2,
+     "n": -3.53,
+     "z": 1.65,
+     "at": [269, 232],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 4.3,
+     "at": [199, 176],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-5.07, -1.73],
+     "n": [-5.01, -3.81],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [3.57, 5.07],
+     "n": [-4.24, -3.76]
     }
    ],
    "yard": [
