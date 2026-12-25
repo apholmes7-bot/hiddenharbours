@@ -17,6 +17,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest] public IEnumerator CapeIslanderAtBerth_0800()=>Check("CapeIslander",8,true);
         [UnityTest] public IEnumerator CapeIslanderAtBerth_1700()=>Check("CapeIslander",17,true);
         [UnityTest] public IEnumerator CapeIslanderAtBerth_2230()=>Check("CapeIslander",22.5f,false);
+        [UnityTest] public IEnumerator InshoreHardtopAtBerth_0800()=>Check("LobsterInshoreHardtopNorthumberland",8,true);
+        [UnityTest] public IEnumerator InshoreHardtopAtBerth_1700()=>Check("LobsterInshoreHardtopNorthumberland",17,true);
         [UnityTest] public IEnumerator DoryAtSea_CastsNoDeckShadow()=>Check("Dory",8,false);
         static IEnumerator Check(string name,float hour,bool casts)
         {
@@ -38,7 +40,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var hull=(IsoFacetHullRenderer)new IsoFacetHullPresentationService().Install(host,def);
                 foreach(Transform child in host.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;
                 host.GetComponent<HullSunShadowCaster>().enabled=false;
-                hull.HeadingDirUnits=2;hull.ApplyPose();
+                
                 var profile=Resources.Load<DayNightProfile>("DayNightProfile");
                 Vector2 sun=DayNightMath.SunDirection(hour,profile.SunriseHour,profile.SunsetHour,profile.ShadowSouthBias,profile.ShadowNoonLift);
                 Shader.SetGlobalVector("_SunDir",new Vector4(sun.x,sun.y,0,0));Shader.SetGlobalFloat("_SunElevation",DayNightMath.SunElevation(hour,profile.SunriseHour,profile.SunsetHour));
@@ -52,9 +54,17 @@ namespace HiddenHarbours.Tests.PlayMode
                     deck.enabled=on;deck.Tick();camera.Render();camera.Render();
                     RenderTexture previous=RenderTexture.active;RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,256,256),0,0);pixels.Apply();RenderTexture.active=previous;return pixels.GetPixels32();
                 }
-                var before=Read(false);var after=Read(true);int changed=0;
-                for(int i=0;i<before.Length;i++)if(!before[i].Equals(after[i]))changed++;
-                if(casts){Assert.That(deck.ShadowRenderer.enabled,Is.True);Assert.That(changed,Is.GreaterThan(0));}
+                // Whichever way she lies: from some headings the low sun throws the whole shade over her rail.
+                int changed=0,shaded=0;var each=new System.Text.StringBuilder();
+                for(int unit=0;unit<8;unit++)
+                {
+                    hull.HeadingDirUnits=unit;hull.ApplyPose();
+                    var before=Read(false);var after=Read(true);int here=0;
+                    for(int i=0;i<before.Length;i++)if(!before[i].Equals(after[i]))here++;
+                    changed+=here;if(here>50)shaded++;each.Append(here).Append(' ');
+                }
+                Debug.Log($"[deck shade] {name} {hour:0.0}: {each}");
+                if(casts){Assert.That(deck.ShadowRenderer.enabled,Is.True);Assert.That(changed,Is.GreaterThan(0));Assert.That(shaded,Is.GreaterThanOrEqualTo(3),"headings with the house's shade on her planks: "+each);}
                 else{Assert.That(changed,Is.Zero);if(name=="Dory")Assert.That(deck.ShadowRenderer,Is.Null);else Assert.That(deck.ShadowRenderer.enabled,Is.False);}
             }
             finally

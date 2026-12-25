@@ -13,6 +13,10 @@ namespace HiddenHarbours.Art
         public struct Triangle { public Vector4 A, B, C, N; }
         [StructLayout(LayoutKind.Sequential)]
         public struct Node { public Vector4 Low, High; }
+        /// <summary>How far over the deck plane its own covering may stand and still be deck: laid planks (4 mm) and the
+        /// flush hatches let into them (38 mm) on the redrawn boats. The planks hide the plane under them, so the house's
+        /// shadow must fall on the planks. Read only on hulls whose faces carry the room tags of a measured walk.</summary>
+        public const float DeckCoverMetres=0.04f;
         public readonly Mesh Receiver;
         public readonly Triangle[] Triangles;
         public readonly Node[] Nodes;
@@ -34,7 +38,7 @@ namespace HiddenHarbours.Art
             var vertices=new List<Vector3>();var normals=new List<Vector3>();var tags=new List<Vector4>();var indices=new List<int>();
             foreach(var t in triangles)
             {
-                if(!IsPlane(t,DeckHeight)||t.B.w!=DeckLevel)continue;
+                if(!IsDeckOrItsCover(t,DeckHeight)||t.B.w!=DeckLevel)continue;
                 int start=vertices.Count;
                 vertices.Add(t.A);vertices.Add(t.B);vertices.Add(t.C);
                 for(int i=0;i<3;i++){normals.Add(t.N);tags.Add(new Vector4(t.B.w,t.C.w,t.N.w,0));indices.Add(start+i);}
@@ -47,6 +51,9 @@ namespace HiddenHarbours.Art
             NodeBuffer=new ComputeBuffer(Nodes.Length,32);NodeBuffer.SetData(Nodes);
         }
 
+        static bool IsDeckOrItsCover(Triangle t,float height) => IsPlane(t,height)
+            ||t.N.w>0&&t.N.z>0.9f&&IsOver(t.A.z-height)&&IsOver(t.B.z-height)&&IsOver(t.C.z-height);
+        static bool IsOver(float metres) => metres>-1e-5f&&metres<=DeckCoverMetres;
         static bool IsPlane(Triangle t,float height) => t.N.z>0.9f&&Mathf.Abs(t.A.z-height)<1e-5f&&Mathf.Abs(t.B.z-height)<1e-5f&&Mathf.Abs(t.C.z-height)<1e-5f;
         static void Append(Mesh mesh,int part,List<Triangle> into)
         {

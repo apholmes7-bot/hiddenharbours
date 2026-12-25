@@ -28,7 +28,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     Assert.That(hull.SunShadowState.DeckHeight,Is.EqualTo(def.WatertightDeckHeightMeters));
                     Assert.That(deck.Geometry.DeckHeight,Is.EqualTo(def.WatertightDeckHeightMeters));
                     Assert.That(deck.Geometry.Receiver.vertexCount,Is.GreaterThan(0));
-                    foreach(var p in deck.Geometry.Receiver.vertices)Assert.That(p.z,Is.EqualTo(def.WatertightDeckHeightMeters).Within(1e-5f));
+                    foreach(var p in deck.Geometry.Receiver.vertices)Assert.That(p.z,Is.InRange(def.WatertightDeckHeightMeters-1e-5f,def.WatertightDeckHeightMeters+HullDeckShadowMesh.DeckCoverMetres+1e-5f));
                 }
                 finally{ReleaseDeckCasterForFixture(host);Object.DestroyImmediate(host);}
             }
