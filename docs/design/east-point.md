@@ -37,10 +37,10 @@ The city is brick and does every trade. New Scotland is grey granite and moves c
 | Door | Line | Length | Leads to | Bed | State |
 |---|---|---|---|---|---|
 | West | x = 1900, from y -460 to y 60 | 520 m, the whole wall | the East Water | -4.00, flat | open. As the East Water stands today the two touch from y -420 to 60; if it moves to (1520, -200), as the Harbour Mouth plan asks, they touch along all of it |
-| North, west part | y = 60, from x 1900 to x 2280 | 380 m, the whole of that stretch | Harbour Mouth | -4.00, flat | open |
-| North, east part | y = 60, from x 2280 to x 2860 | 580 m, the whole of that stretch | the strait | falls to -10 by x 2350, then flat | the fleet's way out. Shut until the strait is drawn: the edge holds you, but the working boats leave and come back by it |
-| South | y = -460, from x 1900 to x 2860 | 960 m | the Smother | 4.0 to 6.4 m of water below mean tide | shut: cliffs and no landing. It could be opened later without changing a sounding here |
-| East | x = 2860. The road crosses it at y -112, 5.8 m wide, +7.4 | | the rest of the island, drawn by nobody | land | **shut**, a bar across the road |
+| North, west part | y = 60, from x 1900 to x 2280 | 380 m, the whole of that stretch | Harbour Mouth | -4.00, flat | open as soon as Harbour Mouth is a scene in the game; until then the edge holds you |
+| North, east part | y = 60, from x 2280 to x 2860 | 580 m, the whole of that stretch | the strait | falls to -10 by x 2350, then flat | the fleet's way out. Shut until the strait is a scene in the game: till then the edge holds you, but the working boats leave and come back by it |
+| South | y = -460, from x 1900 to x 2860 | 960 m | Bell Bank, called the Smother in older papers | 4.0 to 6.4 m of water below mean tide | shut: cliffs and no landing. It could be opened later without changing a sounding here |
+| East | x = 2860. The road crosses it at y -112, 5.8 m wide, +7.4 | | the rest of the island, drawn by nobody | land, with 54 m of water beside it in the north and 54 m in the south | **shut**: a bar across the road, and on the water the edge holds you |
 
 **Does it cover a neighbour?**
 
@@ -50,13 +50,13 @@ The city is brick and does every trade. New Scotland is grey granite and moves c
 | The East Water | x 1140 to 1900, y -420 to 100 | nothing. They touch along x = 1900 |
 | The strait, west half | x 2280 to 3520, y 60 to 1100 | nothing. They touch along y = 60 for 580 m |
 | The strait, east half | x 3320 to 4360, y -1180 to 60 | nothing. The rest of the island lies between |
-| The Smother | x 1900 to 3320, y -1480 to -460 | nothing. They touch along y = -460 |
+| Bell Bank | x 1900 to 3320, y -1480 to -460 | nothing. They touch along y = -460 |
 
-The last three stand where the world chart of 25 December puts them. That chart is on its own branch and not yet part of the game.
+The last three stand where the world chart of 25 December puts them, and have a plan of their own now. None of them is in the game yet. The strait's bed meets ours: 10 m down to the centimetre along the flat, and within 16 cm on the slope at the west end.
 
-**The great ships pass by.** Tankers, and two ferries a day, sail a lane of 2,654 m through the strait, from Harbour Mouth's sea door at (2280, 179) to New Scotland. Nothing in East Point lies on it: the water along that edge is 10 m deep and holds no buoy, rock or net. The lighthouse and the fog signal serve the lane as well as the harbour. The light stands 304 m from the lane at its nearest and nothing on the point stands before it; the horn is heard for 460 m.
+**The great ships pass by.** Cargo ships, a gas tanker among them, and two ferries a day sail a lane of 2,654 m through the strait, from Harbour Mouth's sea door at (2280, 179) to New Scotland. Nothing in East Point lies on it: the water along that edge is 10 m deep and holds no buoy, rock or net. The ships keep their course. Every boat out of East Point, yours or the fleet's, gives way and waits south of the lane. The lighthouse and the fog signal serve the lane as well as the harbour. The light stands 304 m from the lane at its nearest and nothing on the point stands before it; the horn is heard for 460 m.
 
-**There is no land between East Point and the city.** The road can only go east, to a part of the island nobody has drawn.
+**There is no land between East Point and the city.** The road can only go east, to a part of the island nobody has drawn; a stand of the same low, bent spruce may show there from the sea.
 
 ## Two ways in, and why the big boats use only one
 
@@ -64,12 +64,12 @@ The East Water is 4 m deep and stays so. At the lowest tide that leaves 1.8 m.
 
 - **A lobster boat, a Cape Islander or a skiff** crosses it on any tide and comes straight at the point from the west.
 - **A side dragger (2.9 m)** can cross only for a bit more than half of a big tide, **a stern trawler (4.2 m)** for well under half of it.
-- **When a dragger or a trawler is your own**, those hours are yours too, over the East Water or at Harbour Mouth's door, which is just as shallow, for as long as the strait is not drawn: until then no way out is open to you at every state of the tide.
+- **When a dragger or a trawler is your own**, those hours are yours too, over the East Water or at Harbour Mouth's door, which is just as shallow, for as long as the strait is not in the game: until then no way out is open to you at every state of the tide.
 - So the fleet goes by the **dug way**: from the strait, along the north shore, round the light and in at the gap. 40 m wide, bed -7.5. It is the only road a trawler has on every tide, and it is why the town is on this corner and not on a kinder one.
 
 Off the point lie the **ledges**, awash at half tide, with seals on them at low water. **From the west**, steer for the red light on the end of the breakwater, not for the big one, and leave the bell to port. **From the north**, keep outside the bell, round the ledges, and then in. The two heads stand 70 m apart, wider than one screen: you find the red one, round it, and the water goes flat.
 
-| Mark | Where | Pass it | Shows (every light's rhythm is a proposal) |
+| Mark | Where | Pass it | Shows |
 |---|---|---|---|
 | The lighthouse | (-232, 105) | | one long white flash every eight seconds |
 | The fog signal | (-233, 93) | | a blast of three seconds every half minute |
@@ -179,7 +179,7 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 **Things to find.**
 - two old hulls on the beach, and what the sand uncovers after a gale
 - the tide pools under the south bank, at low water
-- seals on the ledges, in summer porpoises off the point, and a whale out in the strait once that is drawn: to watch and to photograph, never more
+- seals on the ledges, in summer porpoises off the point, and a whale out in the strait once that is in the game: to watch and to photograph, never more
 - the lightkeeper's log, with the weather of every bad night there has been
 - the memorial above the harbour, where there is nothing to do but stand
 - the seven houses of the row, and who changed what
@@ -198,6 +198,16 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 **What it asks of you.** The way in is narrow and the sea is on the corner. In fog you steer by the horn and the bell. In a gale from the south-east the gap breaks, and the right thing is to have been in since yesterday.
 
 **Which pillars it serves.** P1: the gap, the ledges, the storm day. P2: the step from one boat to a crew. P3: a port that works whether you are there or not. P4: you carry the boxes yourself until you can pay someone to. P5: warm windows behind a hard corner.
+
+## A cargo pier, if you want one
+
+The world chart gives East Point a pier for the cargo roads: a ship of 110 m, a crane, a fuel pipe, lorries over the hill. It is offered here as a plan and a picture, in `docs/art/rigs/east-point-1/cargo-pier/`, and is in none of the lists.
+
+**As the chart words it, it would hurt.** A solid wall as long as the ship is five screens of bare planks, empty on most days, on the one quiet side of the place. And a great ship under a crane is what New Scotland is for.
+
+**So here is a smaller one for the same ship.** A short wooden head, 38 m, with one red derrick and a hut. Four posts in the water take her lines. One lane of gravel comes over the hill past the hay, and the pipe goes in the ground to two low tanks behind the net loft. She brings salt, twine, rope, boxes and fuel, and takes frozen fish. You would come on it by the cliff walk: most days a bare pier and gulls, now and then a green ship more than four screens long.
+
+It stands clear of the ships' lane, the harbour and the way in, and you do not see it as you arrive. It costs the quiet of the cliff walk and the farm. **My advice: take the small one, and build it last**, or leave it out; East Point does not need it to be East Point.
 
 ## Names, all of them proposals
 

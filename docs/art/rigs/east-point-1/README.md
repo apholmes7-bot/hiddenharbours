@@ -24,11 +24,13 @@ node scenes/aerial.cjs lib/cache/winter.png -120 200 -60 50 5 day winter 11 day 
 node scenes/aerial.cjs lib/cache/gap.png -335 -175 -45 45 2                       sheet 4, both heads
 node review.cjs --day N          one panel of sheet 12, N from 0 to 7
 node review.cjs [2 to 12]        the review sheets, once those are drawn
+node cargo-pier/check.cjs --prove    the offered pier against the ground, the houses and the ships' lane
+node cargo-pier/pictures.cjs         its plan and its picture, 2 minutes
 ```
 
 | Folder | What it is |
 |---|---|
-| `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. The rest is written: the trodden picture by `winter.cjs`, `cliffs.json` by `cliffs.cjs`, all else by `build.cjs`. Run all three after a change; no check notices an old `cliffs.json` |
+| `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. `neighbour_StraitWest_south_edge.png` is the strait's own bed along our wall, cut out of its plan. The rest is written: the trodden picture by `winter.cjs`, `cliffs.json` by `cliffs.cjs`, all else by `build.cjs`. Run all three after a change; no check notices an old `cliffs.json` |
 | `buildings/` | 49 pieces: the 46 buildings, the ice chute, the covered belt and the fuel pumps |
 | `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`: 210 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
 | `place/` | where things, lamps, people, boats, floats and sounds are, and when |
@@ -36,13 +38,14 @@ node review.cjs [2 to 12]        the review sheets, once those are drawn
 | `scenes/` | the world put together, the ten scenes |
 | `bake/` | the delivery: 312 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 199 reused pieces |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 24 checks of the plan, 47 of the pictures and lists |
+| `checks/` | 25 checks of the plan, 47 of the pictures and lists |
+| `cargo-pier/` | an offer, and in nothing else here: a pier for a cargo ship on the strait side, as a plan, a picture and its own check |
 
 ## How the pictures are made
 
 32 px a metre. Depth is drawn at 0.643, height at 0.766. Light from the upper left, in flat steps. A pixel is there or it is not. No light, no shade cast on anything else, no outline.
 Everything is seeded by name: the same pictures every time.
 
-A **normal** is in view space: x right, y up, z to the camera, `(n x .5 + .5) x 255`; empty is 128, 128, 255. A **height** is `R x 256 + G`, millimetres above -10 m, counted from the ground at the piece's own pivot.
+A **normal** is in view space: x right, y up, z to the camera, `(n x .5 + .5) x 255`; empty is 128, 128, 255. A **height** is one channel of sixteen bits: 0 is empty, any other code is millimetres above -10 m, counted from the ground at the piece's own pivot.
 
 To add a building: copy the shape of a file in `buildings/`, give it a lot in `ground/places.cjs` and a line in `LOTS` in `scenes/world.cjs`; the three of `ground/`, bake, lists, checks. To move a thing: change its numbers in `place/`, then `lists/build.cjs` and the checks.

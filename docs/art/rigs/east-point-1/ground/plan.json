@@ -3,7 +3,7 @@
  "id": "terrain_plan.epw",
  "name": "East Point, the ground",
  "status": "proposed; no game file reads it yet",
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "units": {
   "position": "East Point's own region metres: centre (0, 0), 960 x 520 m (x -480..480, y -260..260); x east, y north",
   "world": "world = region + (2380, -200): x 1900..2860, y -460..60 in the shared frame (ADR 0057). On the map a metre is 32 px both ways; inside a picture depth is squashed to 0.643 and height to 0.766 (ADR 0042). A lot's footprint here is its place on the map: width by depth x 0.643.",
@@ -59,8 +59,8 @@
   ],
   "neighbours": {
    "west": "region.east_water",
-   "north": "region.harbour_mouth for the western 380 m, then region.strait_west, not drawn yet",
-   "south": "region.smother, shut: cliffs and no landing",
+   "north": "region.harbour_mouth for the western 380 m, then region.strait_west, which has a plan but no scene yet",
+   "south": "region.bell_bank, shut: cliffs and no landing",
    "east": "nobody: the rest of the island"
   },
   "frame": {
@@ -94,7 +94,7 @@
     4360,
     60
    ],
-   "smother": [
+   "bell_bank": [
     1900,
     -1480,
     3320,
@@ -129,7 +129,10 @@
      ]
     ],
     "metres": 2654,
-    "uses": "tankers, and two ferries a day"
+    "half": 45,
+    "ways": "out 26 m south of the middle, home 26 m north of it",
+    "uses": "cargo ships, a gas tanker among them, and two ferries a day, one each way",
+    "rule": "a ship in the lane keeps her course; whoever comes out of East Point waits south of it, own y 300 or less, until the way is clear"
    }
   }
  },
@@ -820,7 +823,7 @@
      ],
      "shows": "red",
      "side": "to starboard coming in",
-     "flash": "red, two seconds lit and two dark (proposed)"
+     "flash": "red, two seconds lit and two dark"
     },
     {
      "id": "light.epw_gap_green",
@@ -830,7 +833,7 @@
      ],
      "shows": "green",
      "side": "to port coming in",
-     "flash": "green, two seconds lit and two dark (proposed)"
+     "flash": "green, two seconds lit and two dark"
     }
    ],
    "gap": {
@@ -1258,14 +1261,14 @@
     105
    ],
    "h": 19,
-   "flash": "one long white flash every eight seconds (proposed): her own",
+   "flash": "one long white flash every eight seconds: her own",
    "fog": {
     "id": "fog.epw",
     "at": [
      -233,
      93.4
     ],
-    "sound": "one blast of three seconds every half minute (proposed)",
+    "sound": "one blast of three seconds every half minute",
     "heard": 460
    },
    "seen": "from both sea doors and from the ships' lane in the strait, 270 m and more to the north; nothing on the point stands before it"
@@ -1342,7 +1345,7 @@
     ],
     "keep": "to port",
     "colour": "green",
-    "light": "one green flash every four seconds (proposed)",
+    "light": "one green flash every four seconds",
     "of": "the foul ground off the point"
    },
    {
@@ -9033,7 +9036,8 @@
     ]
    ],
    "to": "region.harbour_mouth",
-   "bed": -4
+   "bed": -4,
+   "note": "open as soon as Harbour Mouth is a scene in the game; until then the edge holds the mover"
   },
   {
    "id": "door.epw_strait",
@@ -9052,7 +9056,7 @@
    "to": "region.strait_west",
    "bed": -10,
    "shut": true,
-   "note": "the strait: the fleet goes out here, and past it run the great ships. No region is drawn there yet, so the edge holds the mover; the boats that go fishing leave and come back by it"
+   "note": "the strait: the fleet goes out here, and past it run the great ships. It has a plan but no scene yet: until region.strait_west is a scene in the game the edge holds the mover, and the boats that go fishing leave and come back by it. The dug way ends 2 m past the edge, at own (40, 262), world (2420, 62); from there to the lane it is 6.6 m deep or more at the lowest tide"
   },
   {
    "id": "door.epw_island_road",
@@ -9067,7 +9071,7 @@
    "to": null,
    "shut": true,
    "barrier": "a red and white bar, a road-works lamp and a board with trade words only",
-   "note": "to the rest of the island"
+   "note": "to the rest of the island. The sea beside it, 54 m at the north end of the edge and 54 m at the south, is shut too: the edge holds the mover"
   }
  ],
  "winter": {

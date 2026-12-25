@@ -4,10 +4,10 @@
    On the map a metre is 32 px both ways. A piece carries its own squash, so a thing W x D true metres covers W x D * 0.643 on the map. */
 const P = module.exports = {};
 P.SIZE = [960, 520]; P.X0 = -480; P.Y1 = 260; P.PER = 2; P.RANGE = [-24, 24]; P.TIDE = 2.2; P.PICTURE_TIDE = 1.1; P.ORIGIN = [2380, -200];
-/* the neighbours' rectangles in the shared frame, [x0, y0, x1, y1]. East Point is [1900, -460, 2860, 60]. The strait lies as the world chart of 25 December has it: its west half on its side over this region,
+/* the neighbours' rectangles in the shared frame, [x0, y0, x1, y1]. East Point is [1900, -460, 2860, 60]. The strait lies as the world chart of 25 December and its own plan have it: its west half on its side over this region,
    its east half beyond the island. The ships' lane runs in it, round this island to the north and east; it never enters this region, and this region keeps its own northern water deep and empty for it */
-P.frame = { rect: [1900, -460, 2860, 60], harbour_mouth: [380, 60, 2280, 498], east_water: [1140, -420, 1900, 100], strait_west: [2280, 60, 3520, 1100], strait_east: [3320, -1180, 4360, 60], smother: [1900, -1480, 3320, -460],
-  ship_lane: { id: 'lane of the great ships, Harbour Mouth to New Scotland', world: [[2280, 179], [2400, 179], [3380, 90], [3401.6, 60], [4180, -1022], [4360, -1022]], metres: 2654, uses: 'tankers, and two ferries a day' } };
+P.frame = { rect: [1900, -460, 2860, 60], harbour_mouth: [380, 60, 2280, 498], east_water: [1140, -420, 1900, 100], strait_west: [2280, 60, 3520, 1100], strait_east: [3320, -1180, 4360, 60], bell_bank: [1900, -1480, 3320, -460],
+  ship_lane: { id: 'lane of the great ships, Harbour Mouth to New Scotland', world: [[2280, 179], [2400, 179], [3380, 90], [3401.6, 60], [4180, -1022], [4360, -1022]], metres: 2654, half: 45, ways: 'out 26 m south of the middle, home 26 m north of it', uses: 'cargo ships, a gas tanker among them, and two ferries a day, one each way', rule: 'a ship in the lane keeps her course; whoever comes out of East Point waits south of it, own y 300 or less, until the way is clear' } };
 P.DEPTH = 0.643; P.UP = 0.766;
 
 /* ---- the shore at mean water; the land lies inside. Walls are true steps, the rest is low red cliff, ledge and beach ---- */
@@ -31,10 +31,10 @@ P.steepTo = [[0, 0], [2, -0.7], [5, -1.7], [10, -2.6], [18, -3.4], [34, -4.4], [
 /* ---- the breakwater of great blocks, and the gap ---- */
 P.breakwater = { id: 'breakwater.epw', crest: 4.6, half: 3.2, top: { surface: 'concrete slabs', width: 5.2, along: 'south and north, from the shore to the head', z: 4.6 }, side: 1.0, blocks: 'cast and cut blocks of 2 to 3 m, fitted on the harbour side, thrown on the sea side',
   south: [[-74, -152], [-110, -160], [-158, -160], [-200, -146], [-228, -116], [-240, -80], [-242, -36]], north: [[-206, 66], [-219, 50], [-226, 36]],
-  heads: [{ id: 'light.epw_gap_red', at: [-242, -34], shows: 'red', side: 'to starboard coming in', flash: 'red, two seconds lit and two dark (proposed)' }, { id: 'light.epw_gap_green', at: [-226, 34], shows: 'green', side: 'to port coming in', flash: 'green, two seconds lit and two dark (proposed)' }],
+  heads: [{ id: 'light.epw_gap_red', at: [-242, -34], shows: 'red', side: 'to starboard coming in', flash: 'red, two seconds lit and two dark' }, { id: 'light.epw_gap_green', at: [-226, 34], shows: 'green', side: 'to port coming in', flash: 'green, two seconds lit and two dark' }],
   gap: { from: [-242, -34], to: [-226, 34], clear: 'about 40 m of water at full depth between the feet of the two heads' } };
 P.marks = [ // coming in from the sea: red to starboard, green to port
-  { id: 'mark.epw_bell', what: 'bell buoy', piece: 'bell_buoy', at: [-330, 40], keep: 'to port', colour: 'green', light: 'one green flash every four seconds (proposed)', of: 'the foul ground off the point' },
+  { id: 'mark.epw_bell', what: 'bell buoy', piece: 'bell_buoy', at: [-330, 40], keep: 'to port', colour: 'green', light: 'one green flash every four seconds', of: 'the foul ground off the point' },
   { id: 'mark.epw_nun_outer', what: 'nun', piece: 'nun_red', at: [-272, -24], keep: 'to starboard', colour: 'red' }, { id: 'mark.epw_can_outer', what: 'can', piece: 'can_green', at: [-270, 22], keep: 'to port', colour: 'green' },
   { id: 'mark.epw_nun_gap', what: 'nun', piece: 'nun_red', at: [-228.5, -34.5], keep: 'to starboard', colour: 'red', of: 'the foot of the south head' }, { id: 'mark.epw_can_gap', what: 'can', piece: 'can_green', at: [-212.5, 31], keep: 'to port', colour: 'green', of: 'the foot of the north head' }];
 P.ledges = { id: 'shoal.epw_point', at: [-306, 62], across: 34, top: -0.7, what: 'the foul ground off the point: its tops are awash at half tide, and seals lie on them at low water', buoy: [-330, 40] };
@@ -136,7 +136,7 @@ const DOOR = { fuel: -2.6, bait: -1.45, lockers: .65, cafe: .75, garage: .7, fog
 for (const l of P.lots) l.door = [l.at[0] + (DOOR[l.id.slice(8)] || 0), l.at[1] - .8].map(v => Math.round(v * 1000) / 1000);
 
 P.memorial = { id: 'memorial.epw', at: [-150, 76], z: 7.2, faces: 'the water', what: 'a plain red stone with a flat place for flowers, a low chain, a bench behind it. No names' };
-P.light = { id: 'light.epw', at: [-232, 105], h: 19, flash: 'one long white flash every eight seconds (proposed): her own', fog: { id: 'fog.epw', at: [-233, 93.4], sound: 'one blast of three seconds every half minute (proposed)', heard: 460 }, seen: 'from both sea doors and from the ships\' lane in the strait, 270 m and more to the north; nothing on the point stands before it' };
+P.light = { id: 'light.epw', at: [-232, 105], h: 19, flash: 'one long white flash every eight seconds: her own', fog: { id: 'fog.epw', at: [-233, 93.4], sound: 'one blast of three seconds every half minute', heard: 460 }, seen: 'from both sea doors and from the ships\' lane in the strait, 270 m and more to the north; nothing on the point stands before it' };
 P.woods = [{ id: 'wood.epw_row', kind: 'spruce, bent by the wind', poly: [[138, 140], [168, 136], [184, 150], [170, 164], [142, 160]] }, { id: 'wood.epw_farm', kind: 'spruce, bent by the wind', poly: [[364, 150], [392, 146], [398, 172], [370, 176]] }];
 P.heaths = [{ id: 'heath.epw_point', poly: [[-240, 134], [-176, 134], [-120, 120], [-104, 130], [-88, 186], [-150, 180], [-196, 174], [-226, 156]] }, { id: 'heath.epw_cliffs', poly: [[-88, 176], [0, 176], [40, 188], [104, 184], [170, 194], [236, 190], [300, 200], [360, 196], [420, 202], [480, 196], [480, 180], [300, 178], [180, 172], [60, 164], [0, 160], [-88, 164]] }, { id: 'heath.epw_south', poly: [[104, -166], [180, -188], [290, -186], [392, -190], [480, -196], [480, -160], [380, -150], [260, -152], [170, -156]] }];
 P.fields = [ // windswept: hay and pasture, no hedge; wire and a few posts
@@ -166,9 +166,9 @@ P.berths.push(FL('own', 'the player\'s own berth, at the gangway\'s foot', 2, 1,
 
 P.doors = [
   { id: 'door.epw_east_water', kind: 'sea', edge: 'west, the whole wall', span: [[-480, -220], [-480, 260]], to: 'region.east_water', bed: -4, note: 'shared from y -220 to 260 as East Water stands now (origin (1520, -160), 760 x 520); the last 40 m at the south meet nobody' },
-  { id: 'door.epw_harbour_mouth', kind: 'sea', edge: 'north, x -480 to -100', span: [[-480, 260], [-100, 260]], to: 'region.harbour_mouth', bed: -4 },
-  { id: 'door.epw_strait', kind: 'sea', edge: 'north, x -100 to 480', span: [[-100, 260], [480, 260]], to: 'region.strait_west', bed: -10, shut: true, note: 'the strait: the fleet goes out here, and past it run the great ships. No region is drawn there yet, so the edge holds the mover; the boats that go fishing leave and come back by it' },
-  { id: 'door.epw_island_road', kind: 'road', edge: 'east', at: [480, 88], width: 5.8, z: 7.4, to: null, shut: true, barrier: 'a red and white bar, a road-works lamp and a board with trade words only', note: 'to the rest of the island' }];
+  { id: 'door.epw_harbour_mouth', kind: 'sea', edge: 'north, x -480 to -100', span: [[-480, 260], [-100, 260]], to: 'region.harbour_mouth', bed: -4, note: 'open as soon as Harbour Mouth is a scene in the game; until then the edge holds the mover' },
+  { id: 'door.epw_strait', kind: 'sea', edge: 'north, x -100 to 480', span: [[-100, 260], [480, 260]], to: 'region.strait_west', bed: -10, shut: true, note: 'the strait: the fleet goes out here, and past it run the great ships. It has a plan but no scene yet: until region.strait_west is a scene in the game the edge holds the mover, and the boats that go fishing leave and come back by it. The dug way ends 2 m past the edge, at own (40, 262), world (2420, 62); from there to the lane it is 6.6 m deep or more at the lowest tide' },
+  { id: 'door.epw_island_road', kind: 'road', edge: 'east', at: [480, 88], width: 5.8, z: 7.4, to: null, shut: true, barrier: 'a red and white bar, a road-works lamp and a board with trade words only', note: 'to the rest of the island. The sea beside it, 54 m at the north end of the edge and 54 m at the south, is shut too: the edge holds the mover' }];
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.epw_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);

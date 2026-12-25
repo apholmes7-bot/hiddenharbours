@@ -17,11 +17,14 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 | People by job, with hours | `lists/people.json` |
 | Sounds | `lists/sounds.json` (none of the files exists) |
 
-## Decide first
+## Settled on 25 December
 
-1. **The strait first, or later.** Its place is settled on the world chart of 25 December: west half x 2280 to 3520, y 60 to 1100, covering nobody. It is not drawn yet, so the big boats' way out, the east part of the north wall, stays shut. Everything else can go in without it, but as long as it is missing a player's own side dragger can come and go only over 4 m of water, by the East Water or, once that region is in, by Harbour Mouth's door, for about six tenths of a big tide, and a stern trawler for four tenths. When it is drawn, its bed must be 10 m down along y 60 from x 2350 to 2860, and fall to it from 4 m between x 2280 and 2350.
-2. **The East Water stays 4 m deep.** Built that way here. It is why the dug way exists.
-3. **The lights' rhythms.** Four are proposed, in `sea_lights` in `lists/lamps.json`. The lighthouse is her own: one long white flash every eight seconds, and no other light may have the same, because the great ships in the strait steer by her too.
+1. **East Point may go in before the strait.** The strait has a plan of its own now and no scene yet. Until it has one, the big boats' way out, the east part of the north wall, stays shut. Everything else can go in without it. Till then a player's own side dragger comes and goes only over 4 m of water, by the East Water or, once that region is in, by Harbour Mouth's door, for about six tenths of a big tide, and a stern trawler for four tenths.
+2. **The East Water stays 4 m deep, and the dug way with it.** Built that way here.
+3. **The lights' rhythms stand as proposed**, in `sea_lights` in `lists/lamps.json`, written the way the game's reader of lights takes them. The lighthouse is her own: one long white flash every eight seconds. No other light within sight of her may show a single long white flash, because the great ships in the strait steer by her too.
+4. **Heights are stored in one channel of two bytes; the normals stay at full size** until they have been judged in the game. See Memory.
+
+Taken as recommended where nobody has said otherwise: the big boats' berths at -7.2, the island road shut with a bar, every small name still a proposal. **Open: the cargo pier**, further down. Nothing else waits for it.
 
 ## What has to be built
 
@@ -29,30 +32,36 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 |---|---|
 | Region and scene records | `region.east_point`, one scene, loaded additively. Shared frame x 1900 to 2860, y -460 to 60; own + (2380, -200) = shared. Do not reuse `region.port_greywick` |
 | A ground reader for the wider range | heights run -24 to 24: `height = -24 + 48 x code / 65535`, as New Scotland's do |
-| Doors | the whole west wall (East Water) and the west 380 m of the north wall (Harbour Mouth) open; the other 580 m of the north wall, the south wall and the road shut. The heights along the shut walls are in `seams.json` too, for whoever draws the strait and the Smother. The shut north wall holds the player only: the working boats use it. The great ships' lane passes 77 to 119 m north of that wall, on the strait's side |
+| Doors | the whole west wall (East Water) open; the west 380 m of the north wall open as soon as Harbour Mouth is a scene in the game; its other 580 m as soon as the strait's west half is one. Until then the edge holds the player there, and only the working boats pass. The south wall, the road and the water at both ends of the east wall stay shut. The heights along every wall are in `seams.json`; the strait and Bell Bank were drawn to them |
+| The way out into the strait | the dug way ends 2 m past the wall, at (2420, 62): the strait should take it on from there. Ships and ferries in the strait's lane keep their course; every boat out of East Point, yours or the game's, gives way and waits south of the lane, y below 100 at x 2420. The middle of the lane passes 77 to 119 m north of the wall. The outgoing ships keep about 26 m south of it, so at the wall's east end a ferry's side is 44 m off and the edge of the lane 32 m |
 | Boats two and three abreast | the game lies one boat to a berth today, save Rice Point's one raft. Without rafting, use rank 0 of every berth: the wharf still looks worked |
+| Berth records | one `PlayerBerth` for each place the player may lie, in `Data/Resources/PlayerBerths/`, in the region's own metres. The hall's second berth: `Face` (-2, 30), `Approach` x -22 to 18 and y 18 to 30, `WallBearing` 90, `Heading` 90, `Length` 39, `HalfBeam` 4.5, `Draught` 4.3; leave the list's own boats out of it while the player lies there. The player's own berth, bow north on the east side of the middle finger: `Face` (107.5, 15.48), `Approach` x 107.5 to 112.9 and y 8 to 23, `WallBearing` 0, `Heading` 0, `Length` 14.6, `HalfBeam` 2.5, `Draught` 1.45. Both: `LipElevation` 3.4, `Gap` 0, `Roads` (-300, 0), on the dug way outside the gap. The game lays her side right at the foot of the wall; our pictures leave 0.35 m for the fenders. `BerthDef` holds the water of the bigger working boats' berths, as at Rice Point: measure it where the boat stands in the game, 2.6 m south of her row on the south sides |
 | The auction | a sale at an hour, lots, bids. No such system exists. The buyer at the plant is the ordinary one and can stand alone at first. Nine Mile Creek's trade seal is the proposed key |
 | Snow on the ground and on the floors | see "In winter" below: the ground's own snow, `floor_snow` over concrete, planks and boards, and the trodden picture that takes both away |
 | Snow on the roofs | `FoliageSnowBridge.cs` knows sheets by the start of their name; a new start needs one line there. East Point's snow comes as whole-tone overlays, the way the outskirts' does |
 | The overlays | the outskirts' importer reads this form of overlay (`NmcOutskirtsLayer`, `bake/outskirts.json`). `bake/east-point.json` has the same names for the same things, `file, w, h, pivotPx, pivotUnity`; what is new is `at`, the corner on a shared sheet, `normal` and `height` |
-| The slip | the cradle comes in two halves, `cradle_ew_back` before the boat and `cradle_ew_front` after her. The boat stands with her keel 1.2 m up. Order: the cradle's back, `hull_stern_gear` (her rudder, propeller and skeg), the boat, the cradle's front. When no boat is up, use `cradle_empty` |
+| The slip | the cradle comes in two halves, `cradle_ew_back` before the boat and `cradle_ew_front` after her. The boat stands with her keel 1.2 m up. Order: the cradle's back, `hull_stern_gear` (her rudder, propeller and skeg), the boat, the cradle's front. When no boat is up, use `cradle_empty`. This boat and the one for sale stand on dry ground at +3.5. If they are hulls of the game, give each `HullTideRide.Configure(3.5, 0)`; left as it comes, it lifts them by ground and draught together, 4.9 m and 3.75 m north of where they stand |
 | Floats and gangway | six float pieces ride the tide with the boats beside them. The gangway is a piece of its own: it hangs from the quay's lip at (106, 30) and changes its slope. `byTide` names nine pictures, one for every 0.55 m of tide. Between two, take the lower tide's, which is the steeper gangway: `GangwayVisual.cs` rounds the same way |
 | The low cliffs | eight lines in `ground/cliffs.json`. `red` wears the Sandstone face and `soil` the Till face of `docs/art/coast-11-intake.md`, under its TurfLip; until that is in, today's faces of the same names |
 | Eight paints | the game has the hulls, but the scallop dragger only in fundy blue and the seiner only in spruce green. Eight boats here, in ten rows of the list, wear eight others: the dragger in oxide red, black and buff, spruce green, tar black; the seiner in fundy blue, tar black, oxide red, black and buff. The fleet kit draws all of them. Each boat's row names its `asset` and `paint`, and says `paintInGame: false` where it is missing |
 | Lamps by the sun | the lamps say `dusk to dawn, and all day in a storm or a fog`; the game's one sun decides the hour, the same in every season (up 05:30, down 21:30, full night at 22:00). The two fires in a drum have hours of their own, and are not lit in a storm. Their `night` layer is the fire itself: show it in the `lit` hours, by day too. A lamp on a thing that is not always there carries that thing's `when` |
 | Colliders | every lot has a footprint and a door in `plan.json`, and the door is where it is painted, not in the middle of the front; where a front has several, it is the one the player uses, and `bake/east-point.json` names them all; loose pieces have `metres`, across, deep and high: true metres, but for the floors (`deck_`, `walk_`, `floor_snow`), whose depth is metres of the map. The breakwater's top is walked on; its sides are not |
+| Birds | the rows show where they are seen, as still pictures. Living gulls can stand in for the gull rows: one `BirdHauntDef` each for the hall's quay and the fleet wharf, listed in `BirdHauntLibrary`; then leave the still gulls there out. The eiders, crows and herons of St Peters cannot come here yet: `CoastalFlock` knows only the region of the first place in its list. Until it asks each place for its region, the winter eiders at (-120, 40) stay a still picture |
 | Rooms | none is drawn |
 
 ## How it lies on the screen
 
 - **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up. Land height does not lift the ground: a drop shows by its face and by nothing else.
 - **Walls.** A wall's face hangs below its lip: the steel of the landing quay starts at y 30 and hangs south over the water. The pieces are listed under `walls`, each with the middle it is laid at; the last piece of a run is cut, and says where.
-- **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down with the tide by that rule. Floats (`ridesWall`), and boats beside floats, do the same. A boat lying outside another counts from the wall as well: every row's `at` is her own place. What lies on open water (`onWater`: buoys, foam, the raft, birds) is drawn just where its row says. On the south sides she hides the foot of the wall. **On the north side of the fleet wharf the deck hides her near side**: draw her first, then the deck, sorted at its north edge, y -28.
+- **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of the place in her row. The game draws everything afloat `tide x 0.766` m north of where it stands (`TidalRide`, `HullTideRide`). So on the south sides and at the floats stand her 2.6 m (3.4 x 0.766) south of her row's `at`, and leave `_bakedWaterlineElevation` at 0: she then lies where these pictures have her at every tide, and her outline is clear of the wall. Floats (`ridesWall`) go 2.6 m south too, footprint and all, with `_bakedDeckElevation` their freeboard. Every `sortY` stays as it is, and so does the gangway's hinge. Do not give the player's boat a baked waterline of 3.4: she takes the number with her into every other region. A boat lying outside another counts from the wall as well: every row's `at` is her own place. On the south sides she hides the foot of the wall.
+- **The north side of the fleet wharf is different: the deck hides her near side.** Draw her first, then the deck, sorted at its north edge, y -28 (the game's rule for this is `StPetersPierBoatSorting`). Do not move her 2.6 m south there: her middle would come over the planks, which are +3.4 in the height picture, and the game would set her aground on them. Leave her at her row's `at`. With a baked waterline of 3.4 she lies as in these pictures; a boat that sails must then change to 0, and stand 2.6 m further south, once she is 2 m north of her berth. Simpler, and what the player's dory does at St Peters: 0 from the start. She is then drawn 2.6 m further north than here, just clear of the planks at mean tide and 2 m off them at the highest.
+- **What lies on open water** (`onWater`: buoys, foam, spray, the raft, birds) stands where its row says, and the game draws it `tide x 0.766` m north of there, up to 1.7 m either way. The marks get this from `BuoyWaveVisual`; give the rest `TidalRide.ScreenRise(tide, 0)`. Not `SurfaceRiseNow`: it stops at the ground, and the spray's rows lie on the back of the breakwater, at +1.6 to +2.7 m. Our own pictures, all at +1.1 m, draw them at the row itself.
+- **The working boats' hours are hours at the berth, not voyages.** At a cruise of about 2.4 m a second it is 4.4 to 5.3 hours by the clock from a berth to the north wall. So the first of the morning's boats would reach it at about twenty past nine and the last at about twenty-five past ten, and four of the boats are away for less time than the way out and back takes. Take a boat off, and bring her back, out of the player's sight on the dug way; do not run her by these hours.
 - **Roads.** `pts` in `ground/plan.json` lie close enough that straight legs, the road kit's curve and `TerrainPlanMath.Catmull` all give the same road within a third of a metre. `corners` are the plan's own few points, for reading. A path without `surface` is trodden earth. Not painted: `path.epw_hall_west` and `path.epw_hall_east`, which only say how people cross the court; the two stairs; and the roads whose surface is concrete or plank, where the floor is the surface. `path.epw_beach` is painted only down to about (66, -153), where the ground falls below +2.5 m. The breakwater's top is concrete slabs, 5.2 m wide, along `coast.breakwater` south and north: the road kit's walk in concrete, on the splat and under the stones. `path.epw_breakwater_n` and `_s` are trodden earth only as far as the first slab, at (-206, 66) and (-74, -152).
 - **What the tide covers.** For what stands still, not for what floats (`ridesWall`, `onWater`). A pixel stands at its row's `z` (for a wall, its lip, 3.4) plus the metres in its height picture. Below the tide it is under water. The scenes let a third of it go at 0.1 m down, two thirds at 0.3, most at 0.6, and then all.
 - **Way of lying.** On the south sides bows point east, port side to the wall, because the gear hangs over the starboard rail. On the north side bows point west.
 - **Mooring lines.** Each boat's row has `ties`: where a line leaves her, and the bollard, float or boat it goes to. They hang a little. A line to a bollard on the south sides is sorted 0.06 m south of the wall's lip, at y -44.06 and 29.94: after the wall, before the boat, whose house then hides its end. On the north side of the fleet wharf: after the planks. From boat to boat: after the inner boat, before the outer one. At the floats: after both. A float is named by the `of` of its pieces, and its middle is in `plan.json`, `water.floats`. The scenes' lines are plain strokes of one colour: use the game's own rope if it has one. On a storm day every line is doubled.
-- **People aboard.** Who works on a boat has a place on her instead of a place on the map: `aboard`, in metres of the hull, with the height of the deck. The note in `lists/people.json` says how that becomes a place on the screen; they are drawn just after her, and only while she is in.
+- **People aboard.** Who works on a boat has a place on her instead of a place on the map: `aboard`, in metres of the hull, with the height of the deck. The note in `lists/people.json` says how that becomes a place on the screen; they are drawn just after her, and only while she is in. Two of the six stand under her deck lights before dawn: the man at the hall's quay, and the one on the first boat of `fleet_4`. The game lights its own figures (`IsoCharacterFigureRenderer`) one by one from those lamps, and not a flat picture laid over the boat, so let at least these two be such figures.
 - **Order on the ground:** splat; roads, lanes and paths; then concrete and the boardwalk over them (each floor's `laid` says which piece lies where; the last three, narrow strips, show the edge of a wall that runs away from the player, and go over the rest), the snow on them in winter; what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is. Two floors are sorted, by the `sortY` in their rows: the fleet wharf's planks at y -28.01, and the rail along its west end (`rail_side`, the last row) just after them, at -28.015.
 - **When is it there.** Hours run from the first up to, but not including, the second. `season`, `weather` and `tide` are asked first, and a no there is final. Then a storm, then winter, then the hours: `storm` and `winter` say yes or no for the whole of such a day. So on a storm day in winter it is `storm` that rules. `tide: low` is there only while the water stands below -1.4 m.
 - **In winter** everything level is white except where people and wheels go, and where the tide comes. `ground/EastPointTrodden_plan.png` says where feet and wheels go: white is bare, black is snow. The tide is not in it: below +2.2 m the game's own ground snow already stays away (`SpringHighWater`). Off the quays the ground's own snow does it. Over the concrete, the wharf's planks and the boardwalk lay `floor_snow`, 24 x 16 m, which repeats both ways, and leave it out where the picture is white. It lies under everything that stands. On the fleet wharf it is sorted with the planks, just after them, so that it hides the boats on the north side as they do. The scenes roughen the edge by a quarter of a metre and put a rim of grey, broken snow along it, two to five pixels; that rim is not in the pictures.
@@ -71,24 +80,43 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 
 ## Memory
 
-RGBA with nothing compressed. The first four rows are the new pictures; the ground maps and the reused pieces have a row each.
+Nothing compressed: four bytes a pixel for colour and normals, two for a height. The first four rows are the new pictures; the ground maps and the reused pieces have a row each.
 
 | | MB |
 |---|---|
 | A summer day, colour only | 61 |
-| With normals and heights | 183 |
-| A summer night, everything on | 208 |
-| A winter night, everything on | 245 |
+| With normals and heights | 153 |
+| A summer night, everything on | 177 |
+| A winter night, everything on | 214 |
 | The ground maps | 53, and in winter 8 for the trodden picture |
 | The reused pieces, colour only | 12, with their winter 23 |
 
-That is a lot for one region. Three ways down:
+**Import the `_height` pictures as one channel of sixteen bits**, linear, not as colour and not compressed, like the ground's own heights. 0 is empty; any other code is millimetres above -10 m, counted from the ground at the piece's pivot. This took 30 MB off and lost nothing: every pixel was compared with the earlier form.
 
-- **Normals at half size**: 61 to 15 MB, saves 46. The light on shingles and planks gets a little coarser, so look at it in the game first.
-- **Heights in one channel of two bytes**: 61 to 30 MB, saves 30, and nothing is lost.
+It is still a lot for one region. Two ways further down, once the light on the normals has been judged in the game:
+
+- **Normals at half size**: 61 to 15 MB, saves 46, and makes a summer day 107. The light on shingles and planks gets a little coarser.
 - **Sheets split by quarter**, so that the farm and the row wait until you walk up the hill.
 
-The first two together make a summer day 107 MB instead of 183. On disk it is 2.6 MB, and half a megabyte for the reused pieces.
+On disk it is 2.8 MB, and half a megabyte for the reused pieces.
+
+## A cargo pier, offered and not built
+
+Asked for after the rest was done: a pier on the strait side for a ship of 110 m, with one crane, a fuel pipe and a lorry road over the hill. It is in `cargo-pier/`: `cargo-pier-plan.png`, `cargo-pier.png`, the numbers in `offer.cjs`. **Nothing of it is in the plan, the lists or the bake.** Say yes, no, or smaller.
+
+**Built as the world chart words it, it would hurt the place.** A solid face of 124 m is five screens of bare planks, empty on most days, on the one quiet side: cliff walk, heath, farm. With a two-lane road and a rail crane it is New Scotland again. So this is smaller, for the same ship.
+
+| | |
+|---|---|
+| The ship | 110 m, 17.4 m wide, drawing 6.5. Her middle at own (312, 248), shared (2692, 48), bow east. All of her inside East Point's own rectangle |
+| Water | 7.7 m under every part of her at the lowest tide, after taking less than half a metre off a strip of the bed: x 254 to 370, y 242 to 248, down to -9.9 |
+| The head | 38 m long, deck at +3.4, on piles. One red derrick for five tonnes, a hut, two valves |
+| Her lines | two posts beside her on foot bridges, and two free posts 124 m apart; the harbour's skiff takes the lines out |
+| Trestle and lane | 51 m of trestle, one lorry wide and one lorry at a time; 102 m of gravel, 4.2 m wide, with a passing place, off the hill road at (303, 98). Steepest one in ten |
+| Fuel | two pipes along the trestle, then in the ground to two low tanks at (262, 60) and (274, 60), behind the net loft |
+| Clear of | the ships' lane by 43 m, the fishing boats' dug way by 197 m, the nearest house by 15 m |
+
+It touches neither harbour, street, fleet nor the first sight of the place. **It costs** the quiet of the cliff walk and the farm, and a strip of hay. `node cargo-pier/check.cjs --prove` holds these numbers. **Smaller still:** only the pipe on a narrow walkway and the four posts, no derrick and no lorries; it would do for fuel. If it is taken, build it last. It then needs its own pictures with normals and heights (these are painted for the offer only), a row for how often a ship lies there, and the two changes under "For others".
 
 ## What is a stand-in
 
@@ -109,10 +137,32 @@ The first two together make a summer day 107 MB instead of 183. On disk it is 2.
 5. **The plant's lorry doors are 6 m apart; Nine Mile Creek's page asks for 8.** Two lorries can stand side by side with 3.5 m between them, but not both open their cab doors wide. A narrower plan was chosen to keep the plant's court 27 m deep.
 6. **One long ice chute and one 50 m belt** were made where the brief says chutes and conveyors, and there is no chute on the fleet wharf.
 7. **The gap is wider than a screen.** The two heads stand 70 m apart and are never seen together in the game's camera; the key scene shows the red one. Sheet 4 has a wide picture of both.
-8. **The world chart these edges follow is on its own branch.** On main, `docs/design/world-map-plan.md` says on which side of the bay East Point lies, and gives no rectangle for it or for the strait.
+8. **The world chart and the strait's plan, which these edges follow, were not on main when this was drawn.** There, `docs/design/world-map-plan.md` says on which side of the bay East Point lies, and gives no rectangle for it or for the strait.
+
+## For others: what does not meet
+
+Written down here and changed nowhere.
+
+**The strait** (`strait-and-south-shore-1`, read at commit 084e40ee). The bed is as we asked: 10 m down from x 2350 to 2860, to the centimetre. What is left:
+
+1. On the slope, x 2287 to 2343, its floor goes down in stairs, up to 16 cm off ours, where its page says 3. It was drawn from a copy of our edge with one height to 4 m; `ground/seams.json` has one to every half metre.
+2. No road of its own picks up our dug way. One line would do: from (2420, 62) to (2420, 218), across the lane and into the sand run.
+3. "She keeps her course, the player gives way" should say every boat out of East Point, not only the player's.
+4. Its door to us is drawn open and ours shut. One rule for both: it opens when both scenes stand.
+5. Its timeline has our draggers standing out at half past four. That is when they leave their berths; they would cross the lane at about (2420, 120) between half past nine and eleven.
+6. It lets you hear our horn at lane buoy 1, which is 635 m away; the horn carries 460. It shows our light there by day, 581 m to the side of the picture: by night only.
+7. Lane buoy 1 shows one long white flash, 630 m from a lighthouse that does the same. The short and long flash of its other buoys would tell them apart.
+8. The ground east of us, x 2860 to 3320, is no gap: about 72 percent of it is land by its own heights, and our road runs into it. Do not widen Strait East over it.
+9. The four signs of a shut edge, as listed for that same side, reach across the lane, which runs only 35 to 77 m from it. There only the shore should hold you.
+
+**The world chart:** our light stands at (2148, -95) and the horn at (2147, -107), not at (2168, -94) and (2152, -102). If the cargo pier is taken: the ship's middle at (2692, 48), and a head of 38 m with posts 124 m apart in place of a face of 124 m. The strait then needs a call at East Point in one ship's round.
+
+**The bell buoy and Harbour Mouth's green cans**, 357 and 373 m off, all flash green every four seconds, as every lit port-hand mark in the game does. The rhythms are settled, so she keeps hers, and her bell tells her. If they are mixed up when it is played, `Fl(2) G 6s` would be her own.
 
 ## Checked, and not checked
 
 Checked by code, and each check but the last shown to fail when its subject is spoilt: seams to the centimetre; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; no two boats, buildings or things in one another; nothing standing in a road, a lane or a path; doors reached dry-shod from your berth; whole lorry trips with no bend under 11 m; traffic on the right and off the boardwalk; nobody in two places at once, a third hidden behind something, or aboard a boat that is out; the same ship never at two berths; no boat coming or going in a storm; deck lights on before each boat sails and never two at once; roads that stay on their line however the curve is drawn, and no drop beside them; the trodden ways of winter all joined to one another; every mooring line on a bollard, a cleat or a neighbour's rail; the ships' lane clear and within reach of light and horn; no light without a lamp; no half-clear pixel; every reused piece has its picture; no outline shared with Nine Mile Creek; and last, everything drawn a second time and the same to the byte. That East Point cannot be taken for New Scotland or the city was judged by eye, on sheet 10.
+
+The bed along the strait is checked against a strip of the strait's own heights, kept as `ground/neighbour_StraitWest_south_edge.png`. If the strait's plan changes at that wall, take the strip again.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, colliders, real light on the normals, the tide moving the boats, how loud, how crowded, how long it takes to walk.

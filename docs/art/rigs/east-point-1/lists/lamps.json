@@ -1,12 +1,12 @@
 {
- "schema": "east-point/lamps@2",
- "note": "every light of the night comes from one of these fittings, or from a boat or a lorry. at: where the lamp hangs, in region metres on the map; heightM above the ground there; reachM and colour as the pictures use them, for the game side to tune. when: the lamp is there only while the thing it hangs on is. Where bake/east-point.json gives a lamp less, this list rules. The ice, the breakwater and the point have few: the dark there is meant.",
+ "schema": "east-point/lamps@3",
+ "note": "sea_lights: rhythm is written the way the game's own reader of lights takes it (two seconds lit and two dark is a long flash every four seconds: it has no word for an even light); seenFromM is a proposal. lamps: every light of the night comes from one of these fittings, or from a boat or a lorry. at: where the lamp hangs, in region metres on the map; heightM above the ground there; reachM and colour as the pictures use them, for the game side to tune. when: the lamp is there only while the thing it hangs on is. Where bake/east-point.json gives a lamp less, this list rules. The ice, the breakwater and the point have few: the dark there is meant.",
  "kinds": {"incandescent":207,"led":1,"light":1,"navigation":3,"metalHalide":15,"fire":2},
  "sea_lights": [
-  {"id":"light.epw","what":"the lighthouse","at":[-232,105],"character":"one long white flash every eight seconds (proposed): her own","lit":"dusk to dawn, and all day in a storm or a fog","serves":"the way in from both sea doors, and the ships' lane in the strait"},
-  {"id":"light.epw_gap_red","what":"red, to starboard coming in","at":[-242,-34],"character":"red, two seconds lit and two dark (proposed)","lit":"dusk to dawn, and all day in a storm or a fog"},
-  {"id":"light.epw_gap_green","what":"green, to port coming in","at":[-226,34],"character":"green, two seconds lit and two dark (proposed)","lit":"dusk to dawn, and all day in a storm or a fog"},
-  {"id":"mark.epw_bell","what":"bell buoy, to port coming in","at":[-330,40],"character":"one green flash every four seconds (proposed)","lit":"dusk to dawn, and all day in a storm or a fog"}
+  {"id":"light.epw","what":"the lighthouse","at":[-232,105],"character":"one long white flash every eight seconds: her own","rhythm":"LFl W 8s","onOffSeconds":[2,6],"seenFromM":1400,"lit":"dusk to dawn, and all day in a storm or a fog","serves":"the way in from both sea doors, and the ships' lane in the strait"},
+  {"id":"light.epw_gap_red","what":"red, to starboard coming in","at":[-242,-34],"character":"red, two seconds lit and two dark","rhythm":"LFl R 4s","onOffSeconds":[2,2],"seenFromM":700,"lit":"dusk to dawn, and all day in a storm or a fog"},
+  {"id":"light.epw_gap_green","what":"green, to port coming in","at":[-226,34],"character":"green, two seconds lit and two dark","rhythm":"LFl G 4s","onOffSeconds":[2,2],"seenFromM":700,"lit":"dusk to dawn, and all day in a storm or a fog"},
+  {"id":"mark.epw_bell","what":"bell buoy, to port coming in","at":[-330,40],"character":"one green flash every four seconds","rhythm":"Fl G 4s","onOffSeconds":[1,3],"seenFromM":700,"lit":"dusk to dawn, and all day in a storm or a fog"}
  ],
  "lamps": [
   {"id":"lamp.epw_fuel_1","type":"incandescent","at":[-113.28,47.71],"heightM":2.3,"reachM":7.5,"colour":"#ffcd80","on":"building.epw_fuel","what":"the lamp by the door","lit":"dusk to dawn, and all day in a storm or a fog"},
