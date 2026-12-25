@@ -101,8 +101,9 @@ if os.environ.get('WET'):
     for r in range(max(F, 0), H):
         s0 = 2 * F - r - 1
         if s0 < 0: break
-        off = int((hsh(r // 3, 11) - .5) * 5); q = np.arange(W); from_ = np.clip(q + off, 0, W - 1); a = src[s0][from_]; l = lit[s0][from_]; n = np.array([hsh((c + OX) // 9, (r + OY) // 3 + 5) for c in range(0, W, 9)]).repeat(9)[:W]; m = ~cov[r] & (n > .38)
-        t = np.where(l, .5, .2)[:, None] * max(.25, 1 - (r - F) / (7 * M)); img[r] = np.where(m[:, None], img[r] * (1 - t) + a * t, img[r]).astype(np.uint8)
+        off = int((hsh(r // 3, 11) - .5) * 5); q = np.arange(W); from_ = np.clip(q + off, 0, W - 1); a = src[s0][from_]; l = lit[s0][from_]; n = np.array([hsh((c + OX) // 22, (r + OY) // 4 + 5) for c in range(0, W, 22)]).repeat(22)[:W]; m = ~cov[r] & (((r + OY) % 4 != 3) | (n > .8)) & (n > .12)
+        l = np.convolve(l, np.ones(9) / 9, 'same') > .5; g = 16; a = np.stack([np.convolve(np.pad(a[:, k].astype(float), g, 'edge'), np.ones(2 * g + 1) / (2 * g + 1), 'valid') for k in range(3)], 1); a = np.round(a / 14) * 14   # wide soft bars, in steps
+        t = np.where(l, .42, .16)[:, None] * max(.25, 1 - (r - F) / (7 * M)); img[r] = np.where(m[:, None], img[r] * (1 - t) + a * t, img[r]).astype(np.uint8)
 if os.environ.get('RAIN'):
     img = (img * np.array([.93, .96, .99])).astype(np.uint8); c = np.array([0x9f, 0xb0, 0xbc])
     for gy in range(OY // 40 - 1, (OY + H) // 40 + 1):

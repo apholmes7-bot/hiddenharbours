@@ -1,7 +1,7 @@
 {"schema":"new-scotland-2/sounds@1","note":"id, where, how far it carries in metres, what one hears. None is recorded","sounds":[
-{"id":"whistle","at":[387,53],"far":900,"what":"the yard's steam whistle: seven, noon, one, five; the whole harbour hears it, and it comes back from the headland a breath later"},
+{"id":"whistle","at":[397,58],"far":900,"what":"the yard's steam whistle: seven, noon, one, five; the whole harbour hears it, and it comes back from the headland a breath later"},
 {"id":"rivets","at":[385,-80],"far":260,"what":"hammers on plate in bursts of eight or nine, seven to noon and one to five; the one sound that says yard"},
-{"id":"steam_hammer","at":[387,53],"far":160,"what":"a slow thud in the ground"},
+{"id":"steam_hammer","at":[387,58],"far":160,"what":"a slow thud in the ground"},
 {"id":"crane","at":[437,-50],"far":180,"what":"electric hum, a bell before she turns"},
 {"id":"saws","at":[351,25],"far":70,"what":"a band saw rising and falling"},
 {"id":"tram_rope","at":[196,260],"far":40,"what":"the rope running in its slot, always, a low iron song; it stops when the cars stop"},

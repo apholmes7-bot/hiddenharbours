@@ -123,7 +123,7 @@ the whole west side, which is heath and spruce down to deep water.
 
 ## What moves, and why
 
-One piece of today's harbour: **the south wall of the yard**. It goes out 6 to 30 m, round the slip. No other water beside the dock is deep enough to launch
+One piece of today's harbour: **the south wall of the yard**. It goes out 11 to 35 m, round the slip. No other water beside the dock is deep enough to launch
 a ship of 92 m into, and the slip has to lie next to the shops that feed it. The dry dock, the cranes, the quay, the lane and the depths stay as they are. Eight knobs of bare rock, some stacks of logs and
 stone, one light mast and the trees in the gaps give way to houses.
 

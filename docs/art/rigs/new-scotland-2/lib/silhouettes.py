@@ -4,11 +4,11 @@ Every shape is the drawn piece itself, all one black, standing on one line; scre
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-A, B, SA, SB, OUT = sys.argv[1:6]; W = 1600; GAP = 24; M = 7.6   # pixels to the metre on the sheet
+A, B, SA, SB, OUT = sys.argv[1:6]; W = 1600; GAP = 24; M = 6.4   # pixels to the metre on the sheet
 F = lambda s, k=1: ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf' % ('Bold' if k else 'Regular'), s)
 INK, PAPER = (28, 34, 40), (240, 238, 230)
-US = [['n2_hammerhead', 'n2_ship_2', 'n2_plate_shop'], ['n2_church_spire', 'n2_row_long_c', 'n2_time_ball', 'n2_ware_4', 'n2_tram_green_quay', 'n2_customs', 'n2_church_round', 'n2_row_rope_a', 'n2_concert_hall']]
-THEM = [['liner_w', 'tallcrane_a', 'terminal'], ['hotel', 'latch', 'exchange', 'kettle', 'icehouse', 'chapel', 'bolt', 'sloop88_w', 'yachtclub']]
+US = [['n2_hammerhead', 'n2_ship_4', 'n2_plate_shop'], ['n2_church_spire', 'n2_row_church_c', 'n2_time_ball', 'n2_ware_4', 'n2_tram_green_full', 'n2_customs', 'n2_church_round', 'n2_row_upper_a', 'n2_concert_hall']]
+THEM = [['tallcrane_a', 'liner_w'], ['terminal', 'yachtclub', 'sloop88_w', 'bolt'], ['hotel', 'latch', 'exchange', 'kettle', 'icehouse', 'chapel']]
 missing = []
 def shape(d, n):
     f = '%s/%s' % (d, n)

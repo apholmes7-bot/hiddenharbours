@@ -1,7 +1,7 @@
 'use strict';
 /* node lib/groundRun2.cjs <outDir> <i>/<n> <hours> <x0> <y0> <x1> <y1>   the ground of a window in blocks of 60 x 56 m, counted from (0, 0) so that no block lies across the seam. A block already there is
-   kept (FORCE=1 draws it again); a block another process has begun is left to it, so start as many as there are processors. m stands for minus. */
-const fs = require('fs'), G = require('./ground2.cjs'), png = require('../../new-scotland-1/lib/png.cjs'), [, , out, part, hours, ...w] = process.argv, [i, n] = part.split('/').map(Number), [x0, y0, x1, y1] = w.map(v => Number(v.replace('m', '-'))); fs.mkdirSync(out + '/lock', { recursive: true });
+   kept (FORCE=1 draws it again); a block another process has begun is left to it, so start as many as there are processors. m stands for minus. TODAY=1 draws today's ground with today's kit, to lay beside it. */
+const fs = require('fs'), G = process.env.TODAY ? Object.assign({}, require('../../new-scotland-1/lib/ground.cjs'), { nameOf: (b) => b.map(v => String(v).replace('-', 'm')).join('_') }) : require('./ground2.cjs'), png = require('../../new-scotland-1/lib/png.cjs'), [, , out, part, hours, ...w] = process.argv, [i, n] = part.split('/').map(Number), [x0, y0, x1, y1] = w.map(v => Number(v.replace('m', '-'))); fs.mkdirSync(out + '/lock', { recursive: true });
 const all = []; for (let y = Math.floor(y0 / 56) * 56; y < y1; y += 56) for (let x = Math.floor(x0 / 60) * 60; x < x1; x += 60) all.push([x, y, x + 60, y + 56]);
 const SHADES = process.env.SHADES ? process.env.SHADES.split(',').map(Number) : null;
 for (const b of all.filter((_, k) => k % n === i).concat(all.filter((_, k) => k % n !== i))) { const t = Date.now(), name = G.nameOf(b), need = hours.split(',').filter(h => process.env.FORCE || !fs.existsSync(`${out}/${name}-${h}-0.png`)); if (!need.length) continue;
