@@ -16,6 +16,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var p = Resources.Load<LampShadowProfile>("LampShadowProfile");
             Assert.AreEqual(0f, p.PoolHoldAt, "no limit until it is chosen");
+            Assert.AreEqual(0f, p.PoolHoldEase);
             Assert.AreEqual(1f, p.PoolShareOf(Pit), "the hall's fire pit as built");
             Assert.AreEqual(1f, p.PoolShareOf("any other lamp"));
         }

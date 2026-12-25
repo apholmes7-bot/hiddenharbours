@@ -19,6 +19,7 @@ MonoBehaviour:
   _poolMaxGain: 48
   _poolAmbientInFrameSpace: 1
   _poolHoldAt: 0
+  _poolHoldEase: 0
   _poolTrims:
   - Lamp: light.st_peters.fire_pit_square
     Share: 1

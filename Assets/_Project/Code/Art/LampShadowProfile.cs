@@ -62,6 +62,10 @@ namespace HiddenHarbours.Art
                  "them never pass their own colours by day.")]
         [Range(0f, 2f)] [SerializeField] private float _poolHoldAt;
 
+        [Tooltip("How far light past the hold may still rise. 0 = the hold is a flat ceiling, which also flattens a " +
+                 "pool's bright middle; higher keeps the middle brighter than the edge.")]
+        [Range(0f, 1f)] [SerializeField] private float _poolHoldEase;
+
         [Tooltip("Turn one lamp's ground pool down without touching the scene: the lamp object's name and a share " +
                  "of its pool (1 = as built).")]
         [SerializeField] private PoolTrim[] _poolTrims = System.Array.Empty<PoolTrim>();
@@ -269,6 +273,7 @@ namespace HiddenHarbours.Art
         /// <summary>The ceiling on a pool's multiply (dst x (1 + gain)).</summary>
         public float PoolMaxGain { get => _poolMaxGain; set => _poolMaxGain = Mathf.Max(1f, value); }
         public float PoolHoldAt { get => _poolHoldAt; set => _poolHoldAt = Mathf.Clamp(value, 0f, 2f); }
+        public float PoolHoldEase { get => _poolHoldEase; set => _poolHoldEase = Mathf.Clamp01(value); }
 
         /// <summary>The share of its pool the lamp called <paramref name="lamp"/> keeps; 1 when it is not listed.</summary>
         public float PoolShareOf(string lamp)

@@ -538,8 +538,9 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalFloat(IdFaceScale, HiddenHarbours.Core.IsoGround.HeightScale);
             Shader.SetGlobalFloat(IdFaceCount, faces ? Mathf.Min(drawn, MaxFaceLamps) : 0f);
             Shader.SetGlobalFloat(IdHoldCount, p.PoolHoldAt > 0f ? Mathf.Min(drawn, MaxFaceLamps) : 0f);
-            Shader.SetGlobalVector(IdHold, LightMath.PoolHold(tint, p.PoolHoldAt,
-                                                              QualitySettings.activeColorSpace == ColorSpace.Linear));
+            Vector4 hold = LightMath.PoolHold(tint, p.PoolHoldAt, QualitySettings.activeColorSpace == ColorSpace.Linear);
+            hold.w = p.PoolHoldEase;
+            Shader.SetGlobalVector(IdHold, hold);
         }
 
         /// <summary>The world Z the pool quads sit at: <see cref="PoolDepthOffset"/> in front of the camera,

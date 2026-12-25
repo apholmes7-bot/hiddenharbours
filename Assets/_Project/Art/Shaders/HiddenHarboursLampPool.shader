@@ -161,9 +161,11 @@ Shader "HiddenHarbours/LampPool"
             // THE HOLD (LampShadowProfile.PoolHoldAt; off = x 0). Pools stack by MULTIPLYING, so where several
             // overlap the ground went past full day to plain yellow and white. Held, the pools together lift a
             // pixel to at most that share of full day, in the light's own colour; one that is under it is left alone.
+            // With an ease, light past the hold still rises, by the logarithm of how far past it is: a pool keeps
+            // its bright middle, and twenty times too much light is still only a little brighter than twice.
             #define HH_POOL_HOLD_MAX 32
             float  _HHPoolHoldCount;                       // the pools drawn this frame (0 = the hold is off)
-            float4 _HHPoolHold;                            // rgb the most this frame may be lifted, per channel
+            float4 _HHPoolHold;                            // rgb the lift at the hold, per channel; w the ease past it
             float4 _HHLampFaceColor[HH_POOL_HOLD_MAX];     // the overlay's own copies of every pool drawn
             float4 _HHLampFaceLamp[HH_POOL_HOLD_MAX];
             float4 _HHLampFaceCone[HH_POOL_HOLD_MAX];
@@ -192,6 +194,7 @@ Shader "HiddenHarbours/LampPool"
                 float3 room = max(_HHPoolHold.rgb - 1.0, 0.0) / max(over, 1e-4);
                 float share = min(1.0, min(room.r, min(room.g, room.b)));
                 if (share >= 1.0) return own;
+                share *= 1.0 - _HHPoolHold.w * log(max(share, 1e-4));
                 // Each pool gives up the same share of its logarithm, so their product is the held light exactly.
                 return pow(own, log(1.0 + over * share) / max(log(all), 1e-4));
             }
