@@ -39,7 +39,7 @@ P.dredges = [
   { id: 'dredge.psa_foundry', name: 'the foundry\'s landing', poly: [[-216, 47], [-184, 47], [-184, 32], [-216, 32]], bed: -4.6 },
   { id: 'dredge.psa_yard', name: 'where the yard\'s hulls go in', poly: [[176, 34], [224, 34], [224, 12], [176, 12]], bed: -4.6 },
   { id: 'hole.psa_anchorage', name: 'the hole where ships wait: the spring flood scours it, nobody dug it', poly: [62, 57, 52, 50, 51, 54, 59, 66, 72, 68, 60, 53, 50, 50, 52, 55, 60, 65].map((r, i) => [+(20 + Math.cos(i / 9 * Math.PI) * r).toFixed(1), +(-84 + Math.sin(i / 9 * Math.PI) * r).toFixed(1)]), bed: -7.2 }];
-P.current = { id: 'current.psa', what: 'the river runs to the east. The tide holds it back on the flood and helps it on the ebb', speeds: { ebb: 1.1, slack: .5, flood: .1 }, unit: 'metres a second in the channel; half of that within 25 m of a bank and next to nothing under the church point, where the foundry\'s landing breaks it', freshet: 'EarlySpring 7 to 16, half as much again' };
+P.current = { id: 'current.psa', what: 'the river runs to the east. The tide holds it back on the flood and helps it on the ebb', speeds: { ebb: 1.1, slack: .5, flood: .1 }, unit: 'metres a second in the channel; half of that within 25 m of a bank and next to nothing under the church point, where the foundry\'s landing breaks it', freshet: 'EarlySpring 7 to 16, half as much again', soft: { factor: .5, visits: 2, what: 'the first two times the player comes, every speed is halved; from the third visit on they hold as they stand' } };
 
 /* ---- the brook, its pond and its weir ---- */
 P.brook = { id: 'brook.psa', name: 'the mill brook', half: 2.6, pts: [[-206, 300], [-214, 262], [-208, 226], [-220, 196], [-226, 178], [-229, 163], [-229.4, 160.7], [-229.4, 160.5], [-230, 150], [-233, 128], [-231, 112], [-235, 92], [-231, 76], [-229, 60]], z: [17.6, 16, 14.4, 12.4, 10.6, 10.4, 10.4, 7.2, 6.6, 5.6, 4.6, 3, 1.2, -.7], water: .4 };
@@ -208,7 +208,8 @@ P.berths.push({ id: 'berth.psa_float', what: 'visitors, dories and skiffs, at th
 P.doors = [
   { id: 'door.psa_timber_bay', kind: 'sea', edge: 'east, y -280 to 140', span: [[480, -280], [480, 140]], to: 'region.timber_bay', bed: 'the chart\'s own soundings, see seams.json', winter: 'open to the point; from there the river is frozen. Tie up at the pilots\' float, in the sawn lead, and walk up' },
   { id: 'door.psa_king_road', kind: 'road', edge: 'west', at: [-480, 112], width: 4.6, z: 8, to: null, shut: true, barrier: 'a rail fence across it, and a signpost with trade words only', note: 'the road on up the river' }, { id: 'door.psa_wood_road', kind: 'road', edge: 'north', at: [-176, 280], width: 2.8, z: 18, to: null, shut: true, barrier: 'a felled log and a stack of cordwood', note: 'over the hill to the wood camps' },
-  { id: 'door.psa_south_road', kind: 'road', edge: 'west and south', at: [-480, -262], width: 3, z: 3.6, to: null, shut: true, barrier: 'a rail fence across each of its two ends', note: 'the south shore\'s own road' }];
+  { id: 'door.psa_south_road', kind: 'road', edge: 'west', at: [-480, -262], width: 3, z: 3.6, to: null, shut: true, barrier: 'a rail fence across it', note: 'the south shore\'s own road, up the river' },
+  { id: 'door.psa_south_road_east', kind: 'road', edge: 'south', at: [230, -280], width: 3, z: 3.6, to: null, proposed_to: 'Kingsbridge, the city planned south of this line', shut: true, barrier: 'a rail fence across it, at x 206; it goes when the city stands', note: 'the other end of the same road: an earth road for carts and people on foot. No railway crosses this line' }];
 
 /* ---- street lamps, set one by one: where a street turns, at the head and foot of a stair, by a berth ---- */
 P.lamps = [

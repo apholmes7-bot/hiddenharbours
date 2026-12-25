@@ -7,7 +7,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/
 |---|---|
 | Heights, still water, six splats, 1920 x 1120 at half a metre | `ground/PortStAubinSeabed_HeightTex_plan.png`, `..._StillTex_plan.png`, `PortStAubinSplatA` to `F` |
 | Coast, channel, streets, lots, berths, doors, ice, scene boxes | `ground/plan.json` |
-| What the east edge must meet | `ground/seams.json`, `ground/neighbours.json` |
+| What the east edge must meet, and what the south edge offers | `ground/seams.json`; the chart's own rows in `ground/neighbours.json` |
 | The low cliffs, lip and foot metre by metre | `ground/cliffs.json` |
 | The new pictures and where each lies | `bake/port-st-aubin.json` and the two folders beside it |
 | Where everything goes, and when it is there | `lists/placements.json`; what grows is in `lists/green.json` |
@@ -19,11 +19,14 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/
 | When the river is open, frozen, or at its sugar | `lists/calendar.json` |
 | Picture memory | `lists/memory.json` |
 
-## Decide first
+## Settled before you start
 
-1. **Timber Bay comes with it.** Port St. Aubin touches none of the six regions in the game. Alone it cannot be reached at all. Timber Bay (world x -3060 to -2020, y -980 to 260) joins it to South Water. Its bed at our edge is in `seams.json`; it may be open brown water with a hut on stilts at first.
-2. **The ice.** St Peters' lagoon has been approved as the first water that freezes, together with ice fishing. This river should come after it and use the same code, or the owner says otherwise.
+1. **Timber Bay comes with it.** Port St. Aubin touches none of the six regions in the game. Alone it cannot be reached at all. Timber Bay (world x -3060 to -2020, y -980 to 260) joins it to South Water. Its bed at our edge is in `seams.json`; it is to be built with the town, as simply as possible: open brown water with a hut on stilts will do.
+2. **The ice.** St Peters' lagoon is the first water that freezes, together with ice fishing. This river comes after it and uses the same code, days 10 to 24 of Hard Winter, with a marked road over it.
 3. **Market day.** The game has one, Friday, for the whole coast. Here it is Saturday, so that nobody has to choose. That needs no code: people's routines can already carry another day for one weekday.
+4. **The yard only repairs at first.** The hull in frame is somebody else's. A ship for the player is a later step of its own.
+5. **The current is soft at first:** half speeds on the first two visits. The numbers are under `river.current` in `plan.json`, in `soft`.
+6. **The south shore road** will lead to Kingsbridge, the city planned south of this region: `door.psa_south_road_east` in `plan.json`. It stays shut until the city stands. No railway comes in.
 
 **How the lists say when.** `season: winter` is every part of the year the calendar calls `white`: HardWinter and EarlySpring 1 to 7. `spring` is EarlySpring 8 to 28, `summer` is HighSummer, `autumn` is TheTurn. `part` is `open`, `ice` or `sap`, by the calendar. A `!` before a word means every one but that; a `|` between two words means either. What is `on: ice` stands on the frozen river at height 0, not on the bed.
 
@@ -33,13 +36,13 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/
 |---|---|---|
 | Region and scene | not there | `RegionDef` `region.port_st_aubin`: 960 x 560, `WorldOrigin` (-3540, 120), 2 texels a metre, `TideMeanLevel` 0, `TideAmplitude` 2.2, `TidePhaseHours` 1, as South Water (a new one starts at 1.6 and 0, and every depth here would be wrong); its line in `WorldMap`; a `LandScenePlanDef`; `WorldLayoutTests` and `world-frame.md` brought up to date. The placements are in the region's own metres and must stay so |
 | Ground reader | one reader for each region, each refusing the others' files | a copy of `GroundFileIntake.Cumberland.cs` for this plan. The heights run -24 to 24: `height = -24 + 48 x code / 65535`. All 24 paint channels are the game's own |
-| **The current** | one vector for the whole world, turning with the tide, about 0.4 m/s at most; no place, no river | a small river block on `RegionDef` (direction, speeds at ebb, slack and flood, freshet days) that `EnvironmentService` uses while you are in the region. Second step: ask for the current at a point, so that it is slower by the banks. The flood here holds the river **back**, toward the west; the game's flood runs east |
+| **The current** | one vector for the whole world, turning with the tide, about 0.4 m/s at most; no place, no river | a small river block on `RegionDef` (direction, speeds at ebb, slack and flood, freshet days) that `EnvironmentService` uses while you are in the region. Second step: ask for the current at a point, so that it is slower by the banks. The flood here holds the river **back**, toward the west; the game's flood runs east. For the soft start the game must know whether this is the first, second or third visit. It keeps no such count today, but it saves yes-and-no flags, and two of them are enough |
 | Brown water, no swell | a `WaterTypeDef` for each region, with tea stain built in; no `SwellClimate` means no ocean swell | data only: `WaterType_PortStAubin`. Set `WaterSurface._waterTypeSeamMeters` to 0, or the river turns green in its last 32 m |
 | **Ice** | none: nothing freezes, a boat would sail through it | one pure question in Core, `is it frozen, on this day of the season`, days as data. An ice road that answers as an `IStandableSurface` at the water's level; `BoatCrossing` that says no; a white picture for the ice, because ground snow stops at +2.36 m |
 | A log in the river | nothing drifts and knocks. Nav buoys give way to a hull but are moored | `NavBuoyMooring` without its chain, carried by the current, taken away at the region's edge. No damage, and no towing at first |
 | **Goods** | the hold and the market know fish and nothing else. `Data/Commodities` is empty | selling syrup, cheese and wool to the player needs only `SupplyDef` and `SellerDef` assets. Timber, salt and casks in a hold need a second list beside the catch, with weight, and a save step. Then one buyer of salt and one seller of deals. No contracts yet |
 | Loading by the gang | cranes are pictures | a talk that moves goods into that list in an hour or two, only near high water |
-| **The yard** | a yard sells and repairs, at once, on payment | first a second yard with the same service. Building a ship: save one number, the day she was ordered. Her keel is laid the day after the next launch and she is launched at the one after; the calendar gives both, and the stage between them. The hull in frame that stands here belongs to somebody else and needs nothing saved |
+| **The yard** | a yard sells and repairs, at once, on payment | a second yard with the same service, and nothing new to save. **Later, when it is asked for:** building a ship for the player. Save one number, the day she was ordered. Her keel is laid the day after the next launch and she is launched at the one after; the calendar gives both, and the stage between them. The hull in frame that stands here belongs to somebody else and needs nothing saved |
 | The packet | no cargo ship moves; `NpcTrawlDay` starts and ends at a berth | the same pattern, but in by the east door, alongside, and out again. Until then she lies at the first berth by the hour. Berths: `BerthDef` for hers, `PlayerBerth` for yours |
 | **Pictures of the people** | the character rig draws them; there are no files of these figures | write them out once. `lists/people.json` names 126 pictures, most with a winter twin; `require('./lib/cells.cjs').get(name)` draws any of them |
 | **Sugar maple** | the game has the apple tree and ten others, not this one | export it from tree rig 7, which has it. A third of all trees here, and the red of the hill, is sugar maple |
@@ -63,9 +66,9 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/
 1. **Timber Bay's water, then ground, river, doors, the point, the quay's walls and the church.** A place to sail to: brown water, the pilots' station, the spire and its two leading lamps. With the river's current from the first day.
 2. **The quay, the lower street and the square**: your berth, the harbour office, the store, the bakery, the inn. Nothing is bought or sold yet, and the houses are shut.
 3. **The nine people, then the standing ones**, and the bells.
-4. **The upper street and the stairs.** 5. **The yard**, with the hull in frame.
+4. **The upper street and the stairs.** 5. **The yard**, with the hull in frame. It repairs.
 6. **Small goods to buy**: syrup, cheese, wool. 7. **The farms, the hill, the sugar bush, the far shore.**
-8. **Snow and lamps in deep winter, river still open.** 9. **Goods in the hold, the timber gang, the packet.** 10. **The ice.** 11. **A ship built for you.**
+8. **Snow and lamps in deep winter, river still open.** 9. **Goods in the hold, the timber gang, the packet.** 10. **The ice.** 11. **A ship built for you**, when it is asked for.
 
 Steps 1 to 5 need three new things in the code beyond readers: **the river's current**, **a still figure shown by the hour**, and **a sound at a place**. The last two are for step 3.
 
@@ -96,7 +99,7 @@ New pictures only, four bytes a pixel, nothing compressed. The kits' own trees, 
 | A winter night, all of it | 257 MB |
 | Ground: heights, still water, six splats | 57 MB |
 
-On disk the 308 pictures are 3.8 MB. The world chart guessed 58 MB for the whole region; colour alone is a little over that. Three ways down, in the order they cost least to look at:
+On disk the 308 pictures are 3.8 MB. The world chart guessed 58 MB for the whole region; colour alone is a little over that. Three ways down. Recommended: the second and third from the start, the first after a look at a few buildings in the game.
 
 1. **Compress.** Block compression on a desktop card takes a byte a pixel in place of four: a winter night with everything comes to about 64 MB. Whole-pixel art can show it, so look first; normals and heights will not.
 2. **Leave the heights out** of everything that never stands in moving water. Only the quay walls, the river pieces, the yard's ways and the boats need them: about 40 MB saved, uncompressed.

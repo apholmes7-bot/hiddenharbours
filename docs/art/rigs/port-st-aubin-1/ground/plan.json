@@ -61,7 +61,7 @@
    "east": "region.timber_bay, by water, y -280 to 140; the last 140 m at the north meet nobody",
    "north": "nobody: woods",
    "west": "nobody: the river and the king's road go on",
-   "south": "nobody: woods and farms"
+   "south": "nobody yet: woods and farms. Kingsbridge is planned there; the south shore road would lead to it"
   },
   "frame": {
    "rect": [
@@ -598,7 +598,12 @@
     "flood": 0.1
    },
    "unit": "metres a second in the channel; half of that within 25 m of a bank and next to nothing under the church point, where the foundry's landing breaks it",
-   "freshet": "EarlySpring 7 to 16, half as much again"
+   "freshet": "EarlySpring 7 to 16, half as much again",
+   "soft": {
+    "factor": 0.5,
+    "visits": 2,
+    "what": "the first two times the player comes, every speed is halved; from the third visit on they hold as they stand"
+   }
   },
   "booms": [
    {
@@ -7931,7 +7936,7 @@
   {
    "id": "door.psa_south_road",
    "kind": "road",
-   "edge": "west and south",
+   "edge": "west",
    "at": [
     -480,
     -262
@@ -7940,8 +7945,24 @@
    "z": 3.6,
    "to": null,
    "shut": true,
-   "barrier": "a rail fence across each of its two ends",
-   "note": "the south shore's own road"
+   "barrier": "a rail fence across it",
+   "note": "the south shore's own road, up the river"
+  },
+  {
+   "id": "door.psa_south_road_east",
+   "kind": "road",
+   "edge": "south",
+   "at": [
+    230,
+    -280
+   ],
+   "width": 3,
+   "z": 3.6,
+   "to": null,
+   "proposed_to": "Kingsbridge, the city planned south of this line",
+   "shut": true,
+   "barrier": "a rail fence across it, at x 206; it goes when the city stands",
+   "note": "the other end of the same road: an earth road for carts and people on foot. No railway crosses this line"
   }
  ],
  "keyscenes": {

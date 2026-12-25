@@ -915,7 +915,7 @@
   {"id":"place.psa_fence_rail_ns_59","piece":"fence_rail_ns","at":[-477.6,109],"z":7.99,"of":"door.psa_king_road"},
   {"id":"place.psa_sign_ways_e_2","piece":"sign_ways_e","at":[-471.4,115.4],"z":8.2},
   {"id":"place.psa_fence_rail_ns_60","piece":"fence_rail_ns","at":[-477.6,-266],"z":3.81,"of":"door.psa_south_road"},
-  {"id":"place.psa_fence_rail_ns_61","piece":"fence_rail_ns","at":[206,-278.7],"z":3.6,"of":"door.psa_south_road"},
+  {"id":"place.psa_fence_rail_ns_61","piece":"fence_rail_ns","at":[206,-278.7],"z":3.6,"of":"door.psa_south_road_east"},
   {"id":"place.psa_bench_quay_8","piece":"bench_quay","at":[309.4,11.4],"z":4.6},
   {"id":"place.psa_rope_coils_5","piece":"rope_coils","at":[289,14],"z":4.6},
   {"id":"place.psa_cask_one_8","piece":"cask_one","at":[295.6,12.4],"z":4.6},

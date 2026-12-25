@@ -1,6 +1,6 @@
 # Port St. Aubin: the plan
 
-**Status: proposed.** Art and plan only. No game file reads any of this yet, and nothing here has been run in the game.
+**Status: the four questions this plan asked are settled (see the end); it waits to be built.** Art and plan only. No game file reads any of this yet, and nothing here has been run in the game.
 The numbers live in `docs/art/rigs/port-st-aubin-1/ground/plan.json`; this page says them in plain words. Every name but PORT ST. AUBIN is a proposal.
 
 ![The plan, north up](../art/rigs/port-st-aubin-1/review/01-plan-map.png)
@@ -39,9 +39,16 @@ It is the place the world chart of 25 December gives it, 4,460 m from the home w
 | East, above that | x = -3060, from y 260 to y 400 | nobody yet | land; the woods go on |
 | King's road, west | (-4020, 232), 4.6 m wide | the road on up the river | shut: a rail fence across it |
 | Wood road, north | (-3716, 400), 2.8 m | the wood camps over the hill | shut: a felled log and a stack of cordwood |
-| South shore road, west | (-4020, -142), 3 m | the far shore's own road | shut: a rail fence across each end |
+| South shore road, west | (-4020, -142), 3 m | the far shore's own road, up the river | shut: a rail fence across it |
+| South shore road, south | (-3310, -160), 3 m | **Kingsbridge**, when it stands | shut until then: a rail fence across it |
 
-The rectangle covers no neighbour. **Timber Bay is not drawn yet.** The bed along the door takes the mean of the two rows of soundings the chart planned, one on each side of the line, so whoever draws Timber Bay meets us half way (`ground/seams.json`).
+**The city to the south.** Kingsbridge, a city of grain and railways, is planned down the coast on the west side of Timber Bay; its north edge would lie along our south edge. A road between the two makes sense, and it is there already: the far shore's own road leaves our south edge at (-3310, -160), 250 m west of the corner where the three regions meet, on level ground at +3.6. It stays what it is, a narrow earth road for carts and people on foot. From it you cross to the town as the farmers do: on the scow while the river is open, over the ice in deep winter, and not at all in the eleven days when the ice is grey and goes out. So there will be a way here by land, but the good way in is still by water.
+
+**No railway comes in.** Planks leave this town by ship because there is no other way out, and that is why the quay, the gang and the coasters are here. The rails end on the Kingsbridge side. If the city wants our timber, it goes down the river, or by sleigh in the deep of winter.
+
+One thing for whoever draws Kingsbridge: from the road east to the corner, some 245 m, our edge is a beach that the highest tides cover. The heights along the whole edge are in `ground/seams.json`.
+
+The rectangle covers no neighbour. **Timber Bay is not drawn yet**; it is to be built together with this town, as simply as possible. The bed along the door takes the mean of the two rows of soundings the chart planned, one on each side of the line, so whoever draws Timber Bay meets us half way (`ground/seams.json`).
 
 ## The way in
 
@@ -51,7 +58,7 @@ The rectangle covers no neighbour. **Timber Bay is not drawn yet.** The bed alon
 4. **The bend.** The river turns north west and gives your engine back to you off the rock. For a hundred metres you see only woods.
 5. **It opens.** First the yard, with a ship standing in it like the ribs of a whale. Then the quay. Then the spire. A white board with a lamp stands on the wall under the church, and a second lamp hangs in the belfry above it. Keep the two in one line and you are in deep water from the bend to the quay.
 
-**The current** runs east, toward the sea, all day. The tide holds it back or helps it: 1.1 metres a second against you in the channel on the ebb, half that at slack, almost nothing on the flood. Near the banks it is half as strong. So a rowing boat waits for the flood, or creeps up along the reeds; a small engine feels it; the packet pushes through it whenever her hours say. That is the whole lesson of the place: *come up with the tide, go home with the river.*
+**The current** runs east, toward the sea, all day. The tide holds it back or helps it: 1.1 metres a second against you in the channel on the ebb, half that at slack, almost nothing on the flood. Near the banks it is half as strong. So a rowing boat waits for the flood, or creeps up along the reeds; a small engine feels it; the packet pushes through it whenever her hours say. That is the whole lesson of the place: *come up with the tide, go home with the river.* It is taught gently: on your first two visits the river runs at half these speeds, and from the third on as written.
 
 **The pilots** are for ships. A small boat needs none and is greeted all the same. For a deep ship, take one.
 
@@ -131,7 +138,7 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 | 21:30 | Lamps on the streets, a watchman with a lantern on the quay |
 | 22:30 | House by house the windows go dark; the inn an hour later. The doctor's red lamp burns all night |
 
-**Market day** is Saturday, from half past seven until half past one: eight stalls, some eighty people, a farm's pickup full of crates. Cheese, syrup, wool, bread, apples, potatoes, ironware, and smelt and eel. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river and the beasts need: the harbour master, the ferryman, the boom master, the pilots, the innkeeper, the doctor, the watchman, and whoever has hens or cows; in winter the snow shovellers, and in March the sugar cabin, since sap does not wait. Every forge and oven is cold. **In a storm** the quay is bare. By day three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass. The baker still opens his half door twice, and lamps burn at noon.
+**Market day** is Saturday, from half past seven until half past one: eight stalls, some eighty people, a farm's pickup full of crates. Cheese, syrup, wool, bread, apples, potatoes, ironware, and smelt and eel. (The game's own market day is Friday; one day later, nobody has to choose. That is settled.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river and the beasts need: the harbour master, the ferryman, the boom master, the pilots, the innkeeper, the doctor, the watchman, and whoever has hens or cows; in winter the snow shovellers, and in March the sugar cabin, since sap does not wait. Every forge and oven is cold. **In a storm** the quay is bare. By day three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass. The baker still opens his half door twice, and lamps burn at noon.
 
 # What a player does here
 
@@ -139,7 +146,7 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 
 **Buy and sell.** *They want:* salt cod, barrel herring, salt, coal, rope, sugar, tea. *They sell:* squared timber and deals, maple syrup and sugar, cheese, iron stoves, wool cloth, and small wooden ships. A smaller boat takes syrup, cheese and wool home. Timber needs a real hold, and the gang will load you only on the tide. Salt up, deals down is the first cargo round that pays both ways. *(What it pays is the owner's to set. There are no prices here.)*
 
-**Have a ship built.** The yard is where a small wooden coaster comes from. You talk to the yard master, bring part of the timber yourself if you like, and order her. Her keel is laid the morning after the next launch, and she goes down the ways at the launch after that, a season later, or in spring if she was laid down in the Turn. Each time you come up the river she is further on: keel, frames, planks, deck. On the day, you are there. This is the only port where you watch a boat become one. The yard also hauls out, planks and caulks what you already own, up to 16 m.
+**Have a ship built.** At first the yard only repairs: it hauls out, planks and caulks what you already own, up to 16 m, and the hull in frame is somebody else's. Later, as a step of its own, it builds for you: the river's own small wooden coaster, 18 m. You talk to the yard master, bring part of the timber yourself if you like, and order her. Her keel is laid the morning after the next launch, and she goes down the ways at the launch after that, a season later, or in spring if she was laid down in the Turn. Each time you come up the river she is further on: keel, frames, planks, deck. On the day, you are there. This is the only port where you watch a boat become one.
 
 **Lend a hand.** Roll casks with the dockers. Row a letter over to the far shore. Hold the other end of a two metre saw. Drive a load of cordwood. Empty sap pails, all of them. Carry the bread round when the girl is ill, and learn every door in the town. Later you pay somebody to do these things, and you will know what the work is worth.
 
@@ -164,7 +171,7 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 | **The Turn** | The hill goes red from the second week. The best timber, the new cheese, stoves wanted everywhere on the coast before winter. This is the season to see it first |
 | **Hard Winter** | To day 9 the last ships leave. **Days 10 to 24 the river is ice**: a road marked with little spruces, sleighs with bells, smelt through a hole, skating on the mill pond. From day 25 the ice is grey and nobody walks on it, and up on the hill the sap has started |
 
-**In deep winter you can still come.** Ice begins at the point; the tide keeps it open below. The pilots saw a lead, an open lane of water, to their float and lay their own boat up for the winter: you tie up in her place, with a boat of up to 11 m that draws no more than 1.3, and walk round the point by the lane. The marked road over the ice is further in: it runs from the quay's ramp to the south landing. No boat is ever lost to it: everybody is told a week ahead. A boat up to 16 m that stays is hauled up on the yard's slip; a bigger one lies in the ice at the quay, boarded over, and is yours again when it goes. *(The West River says nobody walks on its ice. Here the road is marked, tested and nearly half a metre thick, and safe on the road and the ice round it. That is a decision to make on purpose; see the questions.)*
+**In deep winter you can still come.** Ice begins at the point; the tide keeps it open below. The pilots saw a lead, an open lane of water, to their float and lay their own boat up for the winter: you tie up in her place, with a boat of up to 11 m that draws no more than 1.3, and walk round the point by the lane. The marked road over the ice is further in: it runs from the quay's ramp to the south landing. No boat is ever lost to it: everybody is told a week ahead. A boat up to 16 m that stays is hauled up on the yard's slip; a bigger one lies in the ice at the quay, boarded over, and is yours again when it goes. *(The West River says nobody walks on its ice. This river is the exception, and on purpose: the road is marked, tested and nearly half a metre thick, and safe on the road and the ice round it. St Peters' lagoon freezes in the game first, and this river after it, by the same code.)*
 
 **What it asks of you.** To read a river: when to push, when to wait, which side to creep up. To leave before you are frozen in.
 
@@ -194,7 +201,7 @@ Only PORT ST. AUBIN is settled. None of these is on a sign or in a picture; in t
 
 | Thing | Called here | A name to consider |
 |---|---|---|
-| The river | the river | none proposed: see question 1 |
+| The river | the river | none, until a reader has answered question 1 |
 | The point at the bend | the point | Pointe aux Pilotes |
 | The church and its point | the church, the church point | Saint-Aubin; Pointe de l'Église |
 | The quay | the long quay | Quai du Bois |
@@ -207,9 +214,17 @@ Only PORT ST. AUBIN is settled. None of these is on a sign or in a picture; in t
 
 Several of these are common names on such rivers and are meant to be. Whether a real parish of this name lies on a real river could not be checked from here; look before a sign is painted.
 
-## Questions for the owner
+## Settled
 
-1. **May this river freeze too, with a marked road over it?** St Peters' lagoon is already meant to freeze first, for smelt. Recommended: yes, on the road and the ice round it, days 10 to 24 of Hard Winter, after St Peters and with the same code. A road over a river is what no other port has.
-2. **Does a boat of yours come from this yard?** Recommended: yes, the river's own 18 m wooden coaster, one season on the blocks, from one launch day to the next (over the winter, if she was laid down in the Turn). If that is too much at first, the yard only repairs, and the hull in frame is somebody else's.
-3. **When does the current start to matter?** Recommended: from the first visit, but soft: half the plan's speeds until the player has been here three times.
-4. **Build Timber Bay with it, or after?** Recommended: with it, and as simply as you like. This town touches no region the game has today, so without the bay nobody can get here; and the bay's brown line, its drifting logs and the two lamps are half of the arrival.
+The four questions this page asked were answered on 25 December, each as recommended.
+
+1. **The river freezes, with a marked road over it**, days 10 to 24 of Hard Winter, after St Peters' lagoon and with the same code. A road over a river is what no other port has.
+2. **A boat of your own comes from this yard**: the river's own 18 m wooden coaster, one season on the blocks, from one launch day to the next (over the winter, if she was laid down in the Turn). In the first version the yard only repairs, and the hull in frame is somebody else's. What an order has to save is a separate step, for later.
+3. **The current matters from the first visit, but softly**: half speeds until the third.
+4. **Timber Bay is built with the town**, as simply as possible. This town touches no region the game has today, so without the bay nobody can get here; and the bay's brown line, its drifting logs and the two lamps are half of the arrival.
+
+Market day stays Saturday.
+
+**Smaller things, taken as recommended:** the lamps show as in the table of marks, all steady, red only when no pilot is to be had. The far shore's road is the road to Kingsbridge, and no railway comes in. A French speaker reads the greetings and the signs before they are used.
+
+**Still open:** the seven questions for a reader from a nation of such a river. Until they are answered the river has no name, and no line of story is written about whose it is.
