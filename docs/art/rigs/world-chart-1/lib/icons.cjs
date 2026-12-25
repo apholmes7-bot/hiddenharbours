@@ -21,6 +21,7 @@ const A = {
   logs: ['EEEEEE....', '...EEEEEE.', '.EEEEEE...', '....EEEEEE'],
   kelp: ['.N...N...', '..N.N..N.', '.N..N.N..', '..N..N...', '.N..N.N..'],
   cairn: ['...I...', '..PPP..', '.PPPPP.', '.PPPPP.', 'PPPPPPP', 'IIIIIII'],
+  cottage: ['.....I...', '...RRI...', '..RRRR...', '.RRRRRR..', 'RRRRRRRR.', '.PPIPPI..', '.PPIPPP..', '.IIIIII..'],
   spruce: ['..T..', '..T..', '.TTt.', '.TTt.', 'TTTtt', '..E..'], leaf: ['.TT..', 'TTTt.', 'TTtt.', '.tt..', '.E...'],
   rock: ['+'],
 };

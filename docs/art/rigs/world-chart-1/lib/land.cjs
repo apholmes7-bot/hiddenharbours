@@ -8,7 +8,7 @@ const ss = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
 /** a curve through the points, one step to about `step` metres */
 const bend = (P, step) => { const o = []; for (let i = 0; i + 1 < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], n = Math.max(1, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / (step || 20))); for (let k = 0; k < n; k++) { const t = k / n, q = m => .5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t * t * t); o.push([q(0), q(1)]); } } o.push(P[P.length - 1]); return o; };
 
-const X0 = -4300, X1 = 5900, Y0 = -2500, Y1 = 3000;          // the paper's corners, a little past the drawing
+const X0 = -4480, X1 = 5900, Y0 = -2500, Y1 = 3000;          // the paper's corners, a little past the drawing
 /* ------------------------------------------------------------ country outside the regions */
 const HOME = [[2196, 440], [2204, 498], [2222, 590], [2236, 700], [2190, 790], [2090, 850], [2110, 960], [2160, 1060], [2110, 1190], [1980, 1240], [1890, 1330], [1910, 1450], [1800, 1560], [1610, 1590], [1500, 1680], [1330, 1690], [1210, 1640], [1040, 1730], [900, 1860], [700, 1900], [560, 1830], [430, 1870], [250, 1980], [0, 2010], [-170, 1950], [-330, 1990], [-560, 2060], [-790, 2010], [-900, 1890], [-1080, 1860], [-1270, 1770], [-1330, 1610], [-1300, 1500], [-1440, 1420], [-1640, 1390], [-1760, 1270], [-1740, 1120], [-1660, 1010], [-1760, 900], [-1880, 820], [-1920, 680], [-1870, 560], [-1910, 470], [-1965, 330], [-2036, 210], [-2052, 90], [-2044, -30], [-2050, -130], [-2004, -204], [-1920, -232], [-1820, -224], [-1710, -236], [-1590, -222], [-1480, -230], [-1370, -212], [-1270, -204], [-1190, -176], [-1130, -150], [-1000, -60], [-300, 0], [300, 700], [1000, 1150], [1400, 1240], [1656, 1240], [1656, 502], [1720, 430]];
 const MAIN = [[-4300, 1500], [-3300, 1480], [-3120, 1300], [-3000, 1100], [-2930, 900], [-2960, 720], [-2920, 560], [-2990, 420], [-3040, 330], [-3065, 245], [-3130, 205], [-3240, 182], [-3360, 170], [-3480, 166], [-3600, 172], [-3720, 190], [-3850, 182], [-4020, 160], [-4300, 175]];
@@ -46,5 +46,9 @@ const CITY = {
 /* rivers that run on into the country, drawn as lines: [points, width at the mouth, width at the end] */
 const RIVERS = [[[[-380, 1310], [-560, 1345], [-740, 1300], [-900, 1330], [-1040, 1290]], 60, 14], [[[546, 1218], [566, 1320], [510, 1420], [540, 1520], [500, 1600]], 80, 14], [[[1578, 1218], [1570, 1290], [1480, 1350], [1420, 1430]], 90, 16], [[[1335, -1892], [1310, -1960], [1350, -2040], [1330, -2140]], 9, 5], [[[4060, 2642], [4080, 2732], [4040, 2812]], 10, 5]];
 const wide = (P, n) => bend(P, 14).map(p => [0, 1].map(m => p[m] + (soft(p[0] / 150, p[1] / 150, 61 + m) - .5) * n * 2 + (soft(p[0] / 46, p[1] / 46, 63 + m) - .5) * n));
-const LANDS = { home: wide(HOME, 34), main: wide(MAIN, 26), main_s: wide(MAIN_S, 26), south: wide(SOUTH, 34), scot: wide(SCOT, 40), north: wide(NORTH, 40), far_end: bend(FAR_END, 14), ...ISLES };
-module.exports = { X0, X1, Y0, Y1, LANDS, ISLES, CITY, RIVERS, hash, soft, ss, bend, ring, bar };
+/* the paper's west edge moved out for Kingsbridge: the same three coasts carried on, laid under the old ends so that no old shore moves */
+const WEST = { far_n: [[-4490, 1500], [-4250, 1486], [-4250, 215], [-4290, 184], [-4490, 178]], far_w: [[-4490, 22], [-4290, 14], [-4250, -20], [-4250, -1490], [-4290, -1524], [-4490, -1530]], far_s: [[-4490, -1612], [-4290, -1616], [-4250, -1650], [-4250, -2510], [-4490, -2510]] };
+/* dug out of the land: the water before Kingsbridge's quay */
+const DUG = { kings_quay: [[-3170, -712], [-3170, -428], [-3000, -428], [-3000, -712]] };
+const LANDS = { ...WEST, home: wide(HOME, 34), main: wide(MAIN, 26), main_s: wide(MAIN_S, 26), south: wide(SOUTH, 34), scot: wide(SCOT, 40), north: wide(NORTH, 40), far_end: bend(FAR_END, 14), ...ISLES };
+module.exports = { DUG, X0, X1, Y0, Y1, LANDS, ISLES, CITY, RIVERS, hash, soft, ss, bend, ring, bar };

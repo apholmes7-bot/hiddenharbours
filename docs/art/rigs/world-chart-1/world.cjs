@@ -57,7 +57,7 @@ add('CTY', { n: 9, name: 'Finnigan\'s Landing', state: 'drawn', kind: 'both', re
   doors: [['w', 498, 840, 'CUM', 'sea'], ['w', 840, 1218, 'WSR', 'sea'], ['s', 380, 1660, 'HBM', 'sea']] });
 add('NSC', { n: 10, name: 'New Scotland', state: 'drawn', kind: 'both', rect: [4360, -1212, 5320, -652], cross: [[4360, -1022], [4720, -900]],
   see: 'grey granite, dark spruce, cranes', act: 'cargo, the great ships\' yard', need: 'the far end of the strait', job: 'pictures and ground done, scene to build',
-  doors: [['w', -1180, -652, 'STE', 'sea']] });
+  doors: [['w', -1180, -652, 'STE', 'sea'], ['n', 4360, 5320, 'NSG', 'road']] });
 add('EPT', { n: 11, name: 'East Point', state: 'other', kind: 'both', rect: [1900, -460, 2860, 60], cross: [[2420, 60], [2350, 46], [2260, 32], [2174, 22], [2118, -6], [2088, -50], [2080, -82], [2028, -116], [2016, -152], [2036, -184], [2080, -199], [2146, -200], [2204, -206], [2260, -210]],
   see: 'the fishing port', act: 'land big catches', need: 'the fleet\'s home', job: 'another artist draws it now', note: 'its rectangle, doors, land and soundings are its own artist\'s plan, copied in lib/eastpoint.json; its road runs on east into the rest of its island, which no one has drawn',
   doors: [['w', -460, 60, 'EAW', 'sea'], ['n', 1900, 2280, 'HBM', 'sea'], ['n', 2280, 2860, 'STW', 'sea'], ['s', 1900, 2860, 'SMO', 'shut']] });
@@ -68,7 +68,7 @@ add('STW', { n: 12, name: 'Strait West', state: 'ruled', kind: 'water', rect: [2
   doors: [['w', 60, 498, 'HBM', 'sea'], ['n', 2280, 3320, 'SAN', 'sea'], ['n', 3320, 3520, 'IRB', 'sea'], ['e', 60, 1100, 'BNK', 'sea'], ['s', 2280, 2860, 'EPT', 'sea'], ['s', 3320, 3520, 'STE', 'sea']] });
 add('STE', { n: 13, name: 'Strait East', state: 'ruled', kind: 'water', rect: [3320, -1180, 4360, 60], cross: [[3401.6, 60], [4180, -1022], [4360, -1022]],
   see: 'the long swell, the far light, granite rising', act: 'fish the drop, find the leading light', need: 'the second half of the strait', job: 'small once Strait West stands',
-  doors: [['w', -1180, -460, 'SMO', 'sea'], ['n', 3320, 3520, 'STW', 'sea'], ['n', 3520, 4360, 'BNK', 'sea'], ['e', -1180, -652, 'NSC', 'sea']] });
+  doors: [['w', -1180, -460, 'SMO', 'sea'], ['n', 3320, 3520, 'STW', 'sea'], ['n', 3520, 4360, 'BNK', 'sea'], ['e', -1180, -652, 'NSC', 'sea'], ['e', -652, -92, 'NSG', 'sea']] });
 add('SNK', { n: 14, name: 'Shag Rocks', was: 'The Sunkers', state: 'offered', kind: 'water', rect: [380, -1480, 1900, -460], cross: [[380, -640], [1330, -1480]],
   see: 'reefs that rise twice a day, seals, one green island', act: 'thread the gut, lift pots, land on Governors Island', need: 'joins the empty middle of the bay, Governors Island and the reef', job: 'big (the seabed is the scene)',
   doors: [['w', -1480, -460, 'SOW', 'sea'], ['n', 380, 1140, 'STP', 'sea'], ['n', 1140, 1900, 'EAW', 'sea'], ['e', -1480, -460, 'SMO', 'sea'], ['s', 380, 1900, 'SSH', 'sea']] });
@@ -83,13 +83,13 @@ add('IRB', { n: 17, name: 'Gannet Head', was: 'Ironbound', state: 'offered', kin
   doors: [['w', 1100, 2200, 'SAN', 'sea'], ['n', 3640, 4440, 'OUT', 'sea'], ['s', 3320, 3520, 'STW', 'sea'], ['s', 3520, 4720, 'BNK', 'sea']] });
 add('DRL', { n: 18, name: 'Cobb\'s Flats', was: 'The Drownded Lands', state: 'offered', kind: 'water', rect: [-3220, -1980, -2020, -980], cross: [[-2020, -1700], [-3220, -1560]],
   see: 'miles of brown flat, stumps of a drowned wood, old ribs', act: 'walk the sea floor, dig, beat the tide back', need: 'the outer bay of Port Harding', job: 'big (walked and sailed)',
-  doors: [['w', -1820, -1260, 'GTD', 'sea'], ['n', -3060, -2020, 'FRE', 'sea'], ['e', -1980, -1480, 'RIP', 'sea'], ['e', -1480, -980, 'SOW', 'sea']] });
+  doors: [['w', -1820, -1260, 'GTD', 'sea'], ['n', -3220, -3060, 'KNG', 'foot'], ['n', -3060, -2020, 'FRE', 'sea'], ['e', -1980, -1480, 'RIP', 'sea'], ['e', -1480, -980, 'SOW', 'sea']] });
 add('RIP', { n: 19, name: 'Fraser\'s Passage', was: 'The Rips', state: 'offered', kind: 'water', rect: [-2020, -2280, -1020, -1480], cross: [[-1300, -1480], [-1560, -1880], [-2020, -1720]],
   see: 'two headlands and a river of sea between them', act: 'wait in the eddy for slack water, then go through', need: 'the only deep way to Port Harding', job: 'big for the game (the current), small to draw',
   doors: [['w', -1980, -1480, 'DRL', 'sea'], ['n', -2020, -1020, 'SOW', 'sea']] });
 add('FRE', { n: 20, name: 'Timber Bay', was: 'The Freshet', state: 'offered', kind: 'water', rect: [-3060, -980, -2020, 260], cross: [[-2020, -620], [-3060, 40]],
   see: 'brown river water meeting green sea along one line', act: 'take a pilot, dodge logs, net the run', need: 'the mouth of Port St. Aubin', job: 'small',
-  doors: [['w', -160, 260, 'RIV', 'sea'], ['e', -980, -280, 'SOW', 'sea'], ['s', -3060, -2020, 'DRL', 'sea']] });
+  doors: [['w', -160, 260, 'RIV', 'sea'], ['w', -980, -160, 'KNG', 'sea'], ['e', -980, -280, 'SOW', 'sea'], ['s', -3060, -2020, 'DRL', 'sea']] });
 
 /* ---------------------------------------------------------------- the south shore and the four far ports */
 add('SSH', { n: 21, name: 'Burnt Point Shore', was: 'The South Shore', state: 'offered', kind: 'both', rect: [380, -2000, 2280, -1480], cross: [[1330, -1480], [1330, -1760]],
@@ -105,8 +105,18 @@ add('GTD', { n: 24, name: 'Port Harding', was: 'The Great Tides', state: 'offere
   see: 'a harbour with no water in it, twice a day', act: 'come on the flood, sit on the mud, leave on the next', need: 'the tide as a clock', job: 'big',
   doors: [['e', -1820, -1260, 'DRL', 'sea']] });
 add('RIV', { n: 25, name: 'Port St. Aubin', was: 'The River Port', state: 'offered', kind: 'both', rect: [-4020, -160, -3060, 400], cross: [[-3060, 40], [-3480, 80]],
-  see: 'grey quays, steep tin roofs, one silver spire', act: 'load timber, buy a small ship, walk the winter ice', need: 'the inland world\'s door', job: 'big',
-  doors: [['e', -160, 260, 'FRE', 'sea']] });
+  see: 'grey quays, steep tin roofs, one silver spire', act: 'load timber, buy a small ship, walk the winter ice', need: 'the river\'s own trade: timber, cheese, a yard for wooden ships', job: 'big',
+  doors: [['e', -160, 260, 'FRE', 'sea'], ['s', -4020, -3060, 'KNG', 'road']] });
+
+/* ---------------------------------------------------------------- the two new cities. The director gave each a room to grow in; other artists draw them, and the rectangle inside the room is theirs to propose.
+   Kingsbridge is shown with its whole room; New Scotland's city with the part north of the harbour that stands, for a rectangle cannot go round a corner. ROOMS holds the whole of both */
+add('NSG', { n: 26, name: 'New Scotland, the city', city: true, state: 'offered', kind: 'both', rect: [4360, -652, 5640, -92], cross: [[4360, -330], [4640, -330]],
+  see: 'granite streets, slips and steel hulls, warehouses in rows', act: 'order a big ship, sell to a city, load engines and stone', need: 'the east end of the cities\' trade', job: 'another artist draws it; only its room and its doors are set here',
+  doors: [['w', -652, -92, 'STE', 'sea'], ['s', 4360, 5320, 'NSC', 'road']] });
+add('KNG', { n: 27, name: 'Kingsbridge', city: true, state: 'offered', kind: 'both', rect: [-4340, -980, -3060, -160], cross: [[-3060, -570], [-3158, -570]],
+  see: 'grain towers against the sky, long trains, two big ships at one quay', act: 'load grain for the other cities, send fish inland by rail', need: 'the west end of the cities\' trade, and the railway', job: 'another artist draws it; only its room, its doors and one berth are set here',
+  doors: [['n', -4020, -3060, 'RIV', 'road'], ['e', -980, -160, 'FRE', 'sea'], ['s', -3220, -3060, 'DRL', 'foot']] });
+const ROOMS = { NSG: [4360, -1212, 5640, -92], KNG: [-4340, -980, -3060, -160] };
 
 /* ---------------------------------------------------------------- places cut, and what became of them */
 const CUT = [
@@ -119,15 +129,15 @@ const CUT = [
   ['the sea east of New Scotland', 'the weather keeps it; it is the world\'s far wall'],
 ];
 /* what the sea is on a fair day and on a hard one (0 glass .. 7 storm), for the regions the ways lead to */
-const SEA = { EPT: [1, 4], STW: [2, 5], STE: [3, 6], SNK: [1, 4], SMO: [1, 3], BNK: [3, 7], IRB: [4, 7], DRL: [1, 3], RIP: [4, 6], FRE: [2, 4], SSH: [2, 5], SAN: [2, 5], OUT: [1, 3], GTD: [0, 2], RIV: [0, 2], NSC: [1, 3], SOW: [2, 5] };
+const SEA = { EPT: [1, 4], STW: [2, 5], STE: [3, 6], SNK: [1, 4], SMO: [1, 3], BNK: [3, 7], IRB: [4, 7], DRL: [1, 3], RIP: [4, 6], FRE: [2, 4], SSH: [2, 5], SAN: [2, 5], OUT: [1, 3], GTD: [0, 2], RIV: [0, 2], KNG: [0, 2], NSC: [1, 3], NSG: [1, 3], SOW: [2, 5] };
 /* which way leads there, how far along it the place itself stands (metres; null: the way's end), and the last stretch off that way, if it lies off it */
-const BY = { EPT: ['strait', 128, [[2420, 60], [2350, 46], [2260, 32], [2174, 22], [2118, -6], [2088, -50], [2080, -82]]], STW: ['strait', 1104], STE: ['strait', 1790], SNK: ['south', 1050], SMO: ['fog', 2250], BNK: ['north', 1800], IRB: ['north', 2590], DRL: ['tides', 3900], RIP: ['tides', 2600], FRE: ['west', 3400], SSH: ['south', null], SAN: ['sand', null], OUT: ['north', null], GTD: ['tides', null], RIV: ['west', null], NSC: ['strait', null] };
+const BY = { EPT: ['strait', 128, [[2420, 60], [2350, 46], [2260, 32], [2174, 22], [2118, -6], [2088, -50], [2080, -82]]], STW: ['strait', 1104], STE: ['strait', 1790], SNK: ['south', 1050], SMO: ['fog', 2250], BNK: ['north', 1800], IRB: ['north', 2590], DRL: ['tides', 3900], RIP: ['tides', 2600], FRE: ['west', 3400], SSH: ['south', null], SAN: ['sand', null], OUT: ['north', null], GTD: ['tides', null], RIV: ['west', null], NSC: ['strait', null], KNG: ['grain', null] };
 /* from the wharf at Nine Mile Creek to the Harbour Mouth's east door, where three of the ways begin */
 const OUT_OF_HOME = [[300, -60], [440, 120], [1330, 183], [2280, 179]];
 /* the outside road, for ships that draw too much for the home bay: round the far end of East Point's island, by Bell Bank, the sound south of the reefs and the deep of South Water */
 const OUTSIDE = [[2280, 179], [2400, 179], [3380, 90], [3440, -200], [3330, -620], [2700, -1200], [2300, -1330], [1500, -1420], [380, -1400]];
-const BIG_ROAD = { SNK: OUTSIDE.slice(0, 8), SSH: OUTSIDE.slice(0, 8).concat([[1330, -1480], [1330, -1600]]), FRE: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60]]), RIV: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60], [-2940, 60], [-3060, 72], [-3480, 90]]), RIP: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840]]), DRL: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640]]), GTD: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640], [-2820, -1600], [-3060, -1570], [-3230, -1560], [-3600, -1522]]) };
+const BIG_ROAD = { KNG: OUTSIDE.concat([[-1000, -980], [-1900, -450], [-2020, -400], [-2300, -405], [-2860, -560], [-2960, -570], [-3150, -570]]), SNK: OUTSIDE.slice(0, 8), SSH: OUTSIDE.slice(0, 8).concat([[1330, -1480], [1330, -1600]]), FRE: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60]]), RIV: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60], [-2940, 60], [-3060, 72], [-3480, 90]]), RIP: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840]]), DRL: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640]]), GTD: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640], [-2820, -1600], [-3060, -1570], [-3230, -1560], [-3600, -1522]]) };
 /* the strait's lane, decided: East Point's island lies across the straight line from the Harbour Mouth to New Scotland, so the lane goes round
    it. Metres, and minutes at the tanker's cruise. */
 const LANE = { m: 2654, minutes: 24.3 };
-module.exports = { LANE, OUTSIDE, SEA, BY, OUT_OF_HOME, BIG_ROAD, BOATS, TIDE, DAY_MINUTES, R, CUT };
+module.exports = { ROOMS, LANE, OUTSIDE, SEA, BY, OUT_OF_HOME, BIG_ROAD, BOATS, TIDE, DAY_MINUTES, R, CUT };

@@ -3,7 +3,7 @@
  "perMetre": 0.5,
  "range": [
   -200,
-  12
+  20
  ],
  "regions": [
   {
@@ -228,6 +228,38 @@
     280
    ],
    "lowest": -8.2,
+   "highest": 6
+  },
+  {
+   "id": "NSG",
+   "name": "New Scotland, the city",
+   "rect": [
+    4360,
+    -652,
+    5640,
+    -92
+   ],
+   "texels": [
+    640,
+    280
+   ],
+   "lowest": -116,
+   "highest": 16.1
+  },
+  {
+   "id": "KNG",
+   "name": "Kingsbridge",
+   "rect": [
+    -4340,
+    -980,
+    -3060,
+    -160
+   ],
+   "texels": [
+    640,
+    410
+   ],
+   "lowest": -10.2,
    "highest": 6
   }
  ]
