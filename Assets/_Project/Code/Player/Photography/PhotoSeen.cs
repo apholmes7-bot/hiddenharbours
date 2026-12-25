@@ -44,7 +44,7 @@ namespace HiddenHarbours.Player
         {
             public string SubjectId;
             public int Key;
-            public bool Seen, Covered;
+            public bool Seen, Covered, Hidden;
             public Rect Body;
             public Vector2 Stood;
             public long Order;
@@ -56,6 +56,9 @@ namespace HiddenHarbours.Player
             public long Order;
             public bool IsAnimal;
             public int Pass;
+            // Which animal it is of, where it was when that was looked up, and how far it is to be put back.
+            public int Of;
+            public Vector2 Was, Back;
         }
 
         private struct Thing
@@ -95,6 +98,9 @@ namespace HiddenHarbours.Player
         private static bool _toDraw, _hooked;
         // A photograph is waiting to be named, and whether what it holds has been sent for.
         private static bool _settling, _sent;
+        // What was in the frame at that press, in Asked and List, and how many pictures it is.
+        private static bool _taken;
+        private static int _drawn;
         private static int _stale;
         private static readonly Action<AsyncGPUReadbackRequest> Answer = OnAnswer;
 
@@ -124,8 +130,9 @@ namespace HiddenHarbours.Player
         public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
             _settling = false;
-            if (count == 0 || sightings == null || !Can(def)) return count;
-            return IsKnown(def, frame, sightings, count, now) ? Left(sightings, count) : LookNow(def, standingAt, frame, sightings, count, now);
+            if (count == 0 || sightings == null || !Can(def)) { Drop(); return count; }
+            if (!_taken && IsKnown(def, frame, sightings, count, now)) return Left(sightings, count);
+            return LookNow(def, standingAt, frame, sightings, count, now);
         }
 
         /// <summary>Is it known already, for all of them, which can be seen?</summary>
@@ -142,18 +149,26 @@ namespace HiddenHarbours.Player
             return known || !any;
         }
 
+        /// <summary>A photograph is taken of what is not looked up yet: where each animal is now, and before and behind
+        /// what, is remembered for <see cref="Settle"/>, wherever it runs meanwhile.</summary>
+        public static void Pressed(PhotoCameraDef def, Rect frame, WildlifeSighting[] sightings, int count)
+        {
+            if (sightings == null || !Can(def)) return;
+            // What was being looked up for the view is not wanted any more.
+            if (_waiting && !_toDraw) _stale++;
+            _waiting = _toDraw = _sent = false;
+            _settling = true;
+            Drop();
+            Take(def, frame, sightings, count);
+            _taken = true;
+        }
+
         /// <summary>The look for a photograph already taken, a share in every frame until it gives true; then
-        /// <paramref name="count"/> is how many of them could be seen. <paramref name="start"/>: a new photograph.</summary>
-        public static bool Settle(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, ref int count, float now, bool start)
+        /// <paramref name="count"/> is how many of them could be seen, as it was at the press.</summary>
+        public static bool Settle(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, ref int count, float now)
         {
             if (sightings == null || !Can(def)) return true;
-            if (start || !_settling)
-            {
-                // What was being looked up for the view is not wanted any more.
-                if (_waiting && !_toDraw) _stale++;
-                _waiting = _toDraw = _sent = false;
-                _settling = true;
-            }
+            if (!_settling) Pressed(def, frame, sightings, count);
             if (!_sent)
             {
                 if (Make(ref _one, frame, 1, 24) || Make(ref _both, frame, 2, 0) || !Gather(def, standingAt, now, false, Hurry)) return false;
@@ -364,27 +379,24 @@ namespace HiddenHarbours.Player
         /// <summary>Settle what can be told at once, and send for a drawing of the rest. False: all is known now.</summary>
         private static bool Ask(PhotoCameraDef def, Rect frame, WildlifeSighting[] sightings, int count)
         {
-            _asked = 0;
-            int drawn = 0;
-            Rect all = default;
-            for (int i = 0; i < count && _asked < Most; i++)
+            if (!_taken) Take(def, frame, sightings, count);
+            _taken = false;
+            int drawn = _drawn;
+            for (int i = 0; i < drawn; i++)
             {
-                WildlifeSighting s = sightings[i];
-                if (!Judged(def, frame, s)) continue;
-                int n = WildlifePresences.CopyPictures(s.SubjectId, s.Key, Pictures, 0);
-                var a = new Animal { SubjectId = s.SubjectId, Key = s.Key, Stood = s.WorldPosition, Order = long.MinValue, Seen = n == 0 };
-                for (int p = 0; p < n; p++)
+                // One that is gone since the press cannot be drawn any more, and is not held to have been hidden.
+                Renderer r = List[i].Picture;
+                if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r.sharedMaterial == null)
                 {
-                    Rect body = Flatten(Pictures[p].bounds);
-                    long order = OrderOf(Pictures[p].sortingLayerID, Pictures[p].sortingOrder);
-                    a.Body = p == 0 ? body : Union(a.Body, body);
-                    a.Order = Math.Max(a.Order, order);
-                    if (drawn < MostDrawn) List[drawn++] = new Drawn { Picture = Pictures[p], Order = order, IsAnimal = true, Pass = PassOf(Pictures[p].sharedMaterial.shader) };
+                    Asked[List[i].Of].Seen = true;
+                    List[i].Pass = -1;
                 }
-                Array.Clear(Pictures, 0, n);
-                if (n > 0) all = all.width > 0f ? Union(all, a.Body) : a.Body;
-                Asked[_asked++] = a;
+                else List[i].Back = List[i].Was - (Vector2)r.transform.position;
             }
+            Rect all = default;
+            for (int i = 0; i < _asked; i++)
+                if (Asked[i].Body.width > 0f) all = all.width > 0f ? Union(all, Asked[i].Body) : Asked[i].Body;
+
 
             // What lies over any of them.
             int animals = drawn;
@@ -406,13 +418,64 @@ namespace HiddenHarbours.Player
             bool any = false;
             for (int i = 0; i < _asked; i++)
             {
-                Asked[i].Seen |= !Asked[i].Covered;
-                any |= !Asked[i].Seen;
+                Asked[i].Seen |= !Asked[i].Covered && !Asked[i].Hidden;
+                any |= !Asked[i].Seen && !Asked[i].Hidden;
             }
             if (any) Draw(def, frame, drawn);
             else Keep();
             Array.Clear(List, 0, drawn);
+            _drawn = 0;
             return any;
+        }
+
+        /// <summary>The animals in the frame and the pictures they are drawn with, as they are now. A picture that is
+        /// switched off, as the wake and the ring of a swimmer are for the most part, shows nothing of it.</summary>
+        private static void Take(PhotoCameraDef def, Rect frame, WildlifeSighting[] sightings, int count)
+        {
+            _asked = _drawn = 0;
+            for (int i = 0; i < count && _asked < Most; i++)
+            {
+                WildlifeSighting s = sightings[i];
+                if (!Judged(def, frame, s)) continue;
+                int n = WildlifePresences.CopyPictures(s.SubjectId, s.Key, Pictures, 0), on = 0;
+                var a = new Animal { SubjectId = s.SubjectId, Key = s.Key, Stood = s.WorldPosition, Order = long.MinValue, Seen = n == 0 };
+                for (int p = 0; p < n; p++)
+                {
+                    Renderer r = Pictures[p];
+                    if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r.sharedMaterial == null) continue;
+                    Rect body = Flatten(r.bounds);
+                    long order = OrderOf(r.sortingLayerID, r.sortingOrder);
+                    a.Body = on++ == 0 ? body : Union(a.Body, body);
+                    a.Order = Math.Max(a.Order, order);
+                    if (_drawn < MostDrawn) List[_drawn++] = new Drawn { Picture = r, Order = order, IsAnimal = true, Pass = PassOf(r.sharedMaterial.shader), Of = _asked, Was = r.transform.position };
+                }
+                a.Hidden = n > 0 && on == 0;
+                Array.Clear(Pictures, 0, n);
+                Asked[_asked++] = a;
+            }
+        }
+
+        private static void Drop()
+        {
+            if (_taken) Array.Clear(List, 0, _drawn);
+            _taken = false;
+            _drawn = 0;
+        }
+
+        /// <summary>The camera is gone: give back the targets and the commands.</summary>
+        public static void Release()
+        {
+            if (_waiting && !_toDraw) _stale++;
+            _waiting = _toDraw = _settling = _sent = false;
+            Drop();
+            Forget();
+            if (_hooked) RenderPipelineManager.beginCameraRendering -= WithTheView;
+            _hooked = false;
+            _commands?.Release();
+            _commands = null;
+            if (_one != null) Object.Destroy(_one);
+            if (_both != null) Object.Destroy(_both);
+            _one = _both = null;
         }
 
         private static bool IsAnimal(Renderer r, int animals)
@@ -453,7 +516,12 @@ namespace HiddenHarbours.Player
                 for (int i = 0; i < drawn; i++)
                 {
                     if (half == 1 && List[i].IsAnimal) continue;
-                    if (List[i].Pass >= 0) _commands.DrawRenderer(List[i].Picture, List[i].Picture.sharedMaterial, 0, List[i].Pass);
+                    if (List[i].Pass < 0) continue;
+                    // An animal that has moved since the press is drawn where it was then.
+                    bool moved = List[i].Back != Vector2.zero;
+                    if (moved) _commands.SetViewProjectionMatrices(view * Matrix4x4.Translate(List[i].Back), project);
+                    _commands.DrawRenderer(List[i].Picture, List[i].Picture.sharedMaterial, 0, List[i].Pass);
+                    if (moved) _commands.SetViewProjectionMatrices(view, project);
                 }
                 _commands.CopyTexture(_one, 0, 0, 0, 0, w, h, _both, 0, 0, 0, half * h);
             }
@@ -505,7 +573,7 @@ namespace HiddenHarbours.Player
         {
             if (!_toDraw) _stale++;
             _toDraw = _waiting = false;
-            for (int i = 0; i < _asked; i++) Asked[i].Seen = true;
+            for (int i = 0; i < _asked; i++) Asked[i].Seen = !Asked[i].Hidden;
             Keep();
         }
 
@@ -549,7 +617,8 @@ namespace HiddenHarbours.Player
         private static void ResetForPlay()
         {
             _asked = _known = 0;
-            _waiting = _toDraw = _settling = _sent = false;
+            _waiting = _toDraw = _settling = _sent = _taken = false;
+            _drawn = 0;
             _stale = 0;
             _again = _soonest = 0f;
             RenderPipelineManager.beginCameraRendering -= WithTheView;

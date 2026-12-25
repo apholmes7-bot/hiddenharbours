@@ -30,6 +30,7 @@ namespace HiddenHarbours.Player
         private PhotoThumbnailCapture.Held _held;
         private float _now;   // of the last frame
         private bool _drawn;   // the first drawing, which is slow, is done
+        private bool _saving;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Install()
@@ -82,8 +83,11 @@ namespace HiddenHarbours.Player
             if (_instance == null) _instance = this;
         }
 
+        private void OnEnable() => EventBus.Subscribe<SaveSnapshotting>(OnSaveSnapshotting);
+
         private void OnDisable()
         {
+            EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshotting);
             Settle(true);
             LowerNow();
             PhotoThumbnailCapture.Finish();
@@ -96,14 +100,32 @@ namespace HiddenHarbours.Player
             PhotoThumbnailCapture.Finish();
         }
 
+        /// <summary>The save is about to be written, by a quit too: a picture taken and not yet named is named now, and
+        /// every print is finished, so both are in the file. Whoever hears of the picture may set a flag, which saves
+        /// again inside this save; by then there is nothing left to do.</summary>
+        private void OnSaveSnapshotting(SaveSnapshotting _)
+        {
+            if (_saving) return;
+            _saving = true;
+            try
+            {
+                Settle(true);
+                PhotoThumbnailCapture.Finish();
+            }
+            finally { _saving = false; }
+        }
+
         private void OnDestroy()
         {
             LowerNow();
-            if (_instance == this) _instance = null;
+            if (_instance != this) return;
+            _instance = null;
+            PhotoSeen.Release();
         }
 
         private void Update()
         {
+            PhotoThumbnailCapture.Deliver();
             if (_model == null || _model.Def == null) return;
             PhotoCameraDef def = _model.Def;
             float now = Time.unscaledTime;
@@ -158,7 +180,10 @@ namespace HiddenHarbours.Player
             if (outcome == PhotoShotOutcome.Looking)
             {
                 // Taken now, before the flash is drawn; its words come when it is known what can be seen in it.
-                _held = PhotoThumbnailCapture.Hold(def, _model.PressedFrame);
+                // The background had no time to go soft in the view; in the print it is.
+                _model.FocusPressed(PhotoSoftBackgroundDef.Load());
+                try { _held = PhotoThumbnailCapture.Hold(def, _model.PressedFrame); }
+                finally { PhotoFocus.EndPrint(); }
                 PhotoViewfinder.Shot("", now + def.FlashSeconds, now + def.FlashSeconds);
                 return;
             }
@@ -190,6 +215,7 @@ namespace HiddenHarbours.Player
             SaveData save = _model.PressedSave;
             PhotoThumbnailCapture.Develop(held, PhotoThumbnailCapture.AlbumFrame(def, _model.PressedFrame, _model.LastResults[0]),
                                           thumbnail => PhotoAlbumRows.SetThumbnail(save, number, thumbnail));
+            if (atOnce) PhotoThumbnailCapture.Finish();   // before anybody hears of it and saves
             EventBus.Publish(new PhotoTaken(_model.LastKept.PlayerKey, number));
         }
 

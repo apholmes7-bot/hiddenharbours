@@ -131,6 +131,56 @@ namespace HiddenHarbours.Core
                 if (!Animals[i].Counts && (Amount <= 0f || (!Animals[i].Near && Animals[i].Sharp <= 0f))) Animals[i] = Animals[--_animals];
             }
 
+            CopyPictures();
+        }
+
+        /// <summary>A photograph taken before the background has gone soft: until <see cref="EndPrint"/> all of
+        /// <paramref name="seen"/> that are near enough are in focus and the rest is wholly soft, for the print
+        /// alone. False when there is nothing to soften.</summary>
+        public static bool BeginPrint(PhotoCameraDef camera, PhotoSoftBackgroundDef def, Vector2 standingAt, WildlifeSighting[] seen, int count)
+        {
+            if (camera == null || def == null || !def.IsOn || seen == null || _printing) return false;
+            int had = PictureCount, to = 0;
+            bool any = false, dark = true;
+            for (int i = 0; i < Mathf.Min(count, seen.Length); i++)
+            {
+                WildlifeSighting s = seen[i];
+                if (!s.Visible || !camera.Knows(s.SubjectId) ||
+                    (s.WorldPosition - standingAt).sqrMagnitude > def.FocusWithinMetres * def.FocusWithinMetres) continue;
+                any = true;
+                dark &= def.IsDark(s.SubjectId);
+                to = WildlifePresences.CopyPictures(s.SubjectId, s.Key, Pictures, to);
+            }
+            if (!any) return false;
+            for (int i = 0; i < to; i++) Sharpness[i] = 1f;
+            for (int i = to; i < had; i++) Pictures[i] = null;
+            PictureCount = to;
+            _wasDef = Def;
+            _wasAmount = Amount;
+            _wasDark = _dark;
+            Def = def;
+            Amount = 1f;
+            _dark = dark ? 1f : 0f;
+            return _printing = true;
+        }
+
+        /// <summary>The view is as it was before <see cref="BeginPrint"/>.</summary>
+        public static void EndPrint()
+        {
+            if (!_printing) return;
+            _printing = false;
+            Def = _wasDef;
+            Amount = _wasAmount;
+            _dark = _wasDark;
+            CopyPictures();
+        }
+
+        private static bool _printing;
+        private static PhotoSoftBackgroundDef _wasDef;
+        private static float _wasAmount, _wasDark;
+
+        private static void CopyPictures()
+        {
             int had = PictureCount;
             PictureCount = 0;
             for (int i = 0; i < _animals; i++)
@@ -167,6 +217,7 @@ namespace HiddenHarbours.Core
         {
             Clear();
             Print = null;
+            _printing = false;
         }
     }
 }

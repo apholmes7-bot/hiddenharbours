@@ -45,7 +45,6 @@ namespace HiddenHarbours.Player
         private float _readyAt;
         // The picture taken but not yet named: what was in it, and where and when it was taken.
         private int _pressedCount;
-        private bool _pressedNow;
         private string _pressedKey, _pressedRegion;
         private double _pressedAt;
         private Vector2 _pressedFrom;
@@ -122,6 +121,10 @@ namespace HiddenHarbours.Player
             PhotoFocus.Step(_def, soft, standingAt, frame, _inFrame, n, now, dt);
         }
 
+        /// <summary>The picture just taken is to be drawn with its animals in focus and the rest soft, though the view
+        /// is not soft yet; <see cref="PhotoFocus.EndPrint"/> when it is drawn.</summary>
+        public void FocusPressed(PhotoSoftBackgroundDef soft) => PhotoFocus.BeginPrint(_def, soft, _pressedFrom, _pressed, _pressedCount);
+
         /// <summary>The patch of world the picture takes in, for a camera at <paramref name="standingAt"/>.</summary>
         public Rect FrameFor(Vector2 standingAt) => PhotoScoring.FrameAt(_def, standingAt + Aim);
 
@@ -149,7 +152,8 @@ namespace HiddenHarbours.Player
                     _pressedAt = gameSeconds;
                     _pressedFrom = standingAt;
                     PressedFrame = frame;
-                    IsLooking = _pressedNow = true;
+                    IsLooking = true;
+                    PhotoSeen.Pressed(_def, frame, _pressed, n);
                     return PhotoShotOutcome.Looking;
                 }
                 n = PhotoSeen.AtThePress(_def, standingAt, frame, _inFrame, n, now);
@@ -166,11 +170,7 @@ namespace HiddenHarbours.Player
         {
             if (!IsLooking) return PhotoShotOutcome.Cooling;
             if (atOnce) _pressedCount = PhotoSeen.AtThePress(_def, _pressedFrom, PressedFrame, _pressed, _pressedCount, now);
-            else if (!PhotoSeen.Settle(_def, _pressedFrom, PressedFrame, _pressed, ref _pressedCount, now, _pressedNow))
-            {
-                _pressedNow = false;
-                return PhotoShotOutcome.Looking;
-            }
+            else if (!PhotoSeen.Settle(_def, _pressedFrom, PressedFrame, _pressed, ref _pressedCount, now)) return PhotoShotOutcome.Looking;
             IsLooking = false;
             return Judge(PressedSave, _pressedKey, _pressedFrom, _pressedAt, _pressedRegion, PressedFrame, _pressed, _pressedCount);
         }

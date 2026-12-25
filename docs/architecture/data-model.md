@@ -434,7 +434,8 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   implements `IWildlifePictures`; one that does not goes soft with the rest,
 >   so every producer of the game does (a test says so). The same pictures tell what of it can be seen: one
 >   behind a building is neither counted, scored nor in focus (`PhotoSeen`, `LeastSeenPixels`);
->   pressed before that is known, the picture is taken at once and named a few frames later. Animals darker than what they
+>   pressed before that is known, the picture is taken at once and named a few frames later, as things
+>   stood at the press. Any save finishes it first (`SaveSnapshotting`), so a quit never loses it. Animals darker than what they
 >   are seen against are listed in `DarkAnimals`: with only those in focus the ground goes greyer, no darker.
 >   In the kept picture the whole ground is lighter by up to `ApartMostSteps` steps when much of the animal is as dark as it.
 > - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and

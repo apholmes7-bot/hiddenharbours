@@ -587,6 +587,13 @@ namespace HiddenHarbours.Tests.PlayMode
             List<double> press = new List<double>(), after = new List<double>(), frames = new List<double>(), known = new List<double>();
             SaveData album = GameServices.Save.Current;
             int hidden = 0;
+#if UNITY_EDITOR
+            var shutter = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/Indoor/camera_shutter.ogg");
+            var was = shutter.loadState;
+            clock.Restart();
+            shutter.LoadAudioData();
+            Debug.Log($"[early shutter] the sound was {was}; to load it took {clock.Elapsed.TotalMilliseconds:0.0} ms");
+#endif
             // By the frame after the press, and last the one that names it: work of its own is there every time.
             var steps = new List<List<double>>();
             var naming = new List<double>();
@@ -645,6 +652,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     Assert.IsNotNull(camera.Model.LastKept, "a seal in the open is in the album");
                     Assert.AreEqual(had + 1, album.Photos.Count);
+                    for (int i = 0; i < 120 && string.IsNullOrEmpty(album.Photos[had].Thumbnail); i++)
+                    {
+                        yield return null;
+                        clock.Restart();
+                        update();
+                        after.Add(clock.Elapsed.TotalMilliseconds);
+                    }
                     Assert.IsTrue(PhotoThumbnail.IsValid(album.Photos[had].Thumbnail), "with its print");
                     if (turn == 0 && !string.IsNullOrEmpty(_out))
                     {

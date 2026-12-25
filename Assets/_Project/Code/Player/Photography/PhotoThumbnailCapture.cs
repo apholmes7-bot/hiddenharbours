@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
 using HiddenHarbours.Core;
@@ -21,6 +22,14 @@ namespace HiddenHarbours.Player
     {
         private static Camera _capture;
         private static readonly List<AsyncGPUReadbackRequest> Waiting = new List<AsyncGPUReadbackRequest>();
+        private static readonly List<Working> Prints = new List<Working>();
+
+        // A print being worked beside the game.
+        private struct Working
+        {
+            public Task<string> Work;
+            public Action<string> Kept;
+        }
 
         /// <summary>Only the album print is reframed. Scoring and the viewfinder keep the entire frame.</summary>
         public static Rect AlbumFrame(PhotoCameraDef def, Rect frame, in PhotoSubjectResult best)
@@ -58,7 +67,7 @@ namespace HiddenHarbours.Player
             Waiting.Add(AsyncGPUReadback.Request(drawn, 0, TextureFormat.RGBA32, read =>
             {
                 Waiting.RemoveAll(r => r.done);
-                try { if (!read.hasError) kept(Keep(read.GetData<Color32>().ToArray(), sourceW, sourceH, w, h, print.width, soft, amount, calm)); }
+                try { if (!read.hasError) KeepLater(kept, read.GetData<Color32>().ToArray(), sourceW, sourceH, w, h, print.width, soft, amount, calm); }
                 finally { RenderTexture.ReleaseTemporary(drawn); }
             }));
         }
@@ -131,7 +140,7 @@ namespace HiddenHarbours.Player
             var part = new Color32[w * h];
             for (int y = 0; y < h; y++) Array.Copy(held.Pixels, (low + y) * held.Width + left, part, y * w, w);
             held.Pixels = null;
-            held.Kept(Keep(part, w, h, held.Def.ThumbnailWidthPx, held.Def.ThumbnailHeightPx, held.Print.width, held.Soft, held.Amount, held.Calm));
+            KeepLater(held.Kept, part, w, h, held.Def.ThumbnailWidthPx, held.Def.ThumbnailHeightPx, held.Print.width, held.Soft, held.Amount, held.Calm);
         }
 
         /// <summary>Wait for the pictures still being read: before the game is left or put away.</summary>
@@ -139,7 +148,26 @@ namespace HiddenHarbours.Player
         {
             for (int i = Waiting.Count - 1; i >= 0 && i < Waiting.Count; i--) Waiting[i].WaitForCompletion();
             Waiting.Clear();
+            Deliver(true);
         }
+
+        /// <summary>Hand over the prints that are ready, or with <paramref name="wait"/> every one.</summary>
+        public static void Deliver(bool wait = false)
+        {
+            for (int i = 0; i < Prints.Count;)
+            {
+                Working p = Prints[i];
+                if (!wait && !p.Work.IsCompleted) { i++; continue; }
+                Prints.RemoveAt(i);
+                try { p.Kept(p.Work.GetAwaiter().GetResult()); }
+                catch (Exception e) { Debug.LogException(e); }
+            }
+        }
+
+        // The softening is plain arithmetic of some fifteen milliseconds: too much for one frame, so it is done beside it.
+        private static void KeepLater(Action<string> kept, Color32[] source, int sourceW, int sourceH, int w, int h, float metres,
+                                      PhotoSoftBackgroundDef soft, float amount, Vector3 calm)
+            => Prints.Add(new Working { Kept = kept, Work = Task.Run(() => Keep(source, sourceW, sourceH, w, h, metres, soft, amount, calm)) });
 
         /// <summary>The stored thumbnail of <paramref name="frame"/> (world metres), or null when there is
         /// nothing to render with.</summary>
