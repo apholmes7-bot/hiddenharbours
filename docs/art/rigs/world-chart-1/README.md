@@ -22,10 +22,12 @@ Nothing here is a finished region and nothing is wired into the game. The words 
 | `lib/pieces.cjs`, `lib/hull.cjs`, `lib/wild.cjs`, `lib/leaf.cjs`, `lib/plan.cjs` | houses and small things; boats; trees, plants and animals; a sheet of pictures; a port's plan |
 | `tables.cjs` | writes the tables of the design page from the same data |
 | `checks/world.cjs` | what can be proved without a game; `--prove` breaks each rule once to see that it notices |
+| `checks/pictures.cjs` | every piece is see-through or solid, every stored scene is what the code draws today, and the review sheets are in order; name a part (`cove`, `outport`, `sands`, `tides`, `river`) to run only that |
 
 **The pieces carry no light and no shadow.** The mood pictures add them, and say so on the sheet. Every piece is a concept: the artist who builds a
 port draws it again, properly, from here.
 
 Everything is Node alone: `node chart.cjs`, `node floor.cjs`, `node between.cjs`, `node cove.cjs`, `node south.cjs`,
-`node ports/outport.cjs` (and the other three), `node sheets.cjs`, `node tables.cjs`, `node checks/world.cjs --prove`. Same seed, same picture.
+`node ports/outport.cjs` (and the other three), `node sheets.cjs`, `node tables.cjs`, `node checks/world.cjs --prove`,
+`node checks/pictures.cjs`. Same seed, same picture.
 It reads, and never writes, the height pictures of the standing regions and the kits beside this folder, so run `git lfs pull` for them first.

@@ -36,7 +36,7 @@ const PIECES = {
   canoeUp: () => { const s = new Solid(), n = 14, L = 2.35; for (const x of [-1.2, 1.2]) { s.beam([x - .25, -.1, 0], [x, .2, .62], .08, 'driven'); s.beam([x + .25, -.1, 0], [x, .2, .62], .08, 'driven'); } for (let i = 0; i < n; i++) { const a = -L + i / n * 2 * L, b = -L + (i + 1) / n * 2 * L, W = q => .42 * Math.pow(1 - (q / L) ** 2, .7), Hh = q => 1.02 - .1 * (q / L) ** 4; const p = [[-1, 0], [-.8, .75], [0, 1], [.8, .75], [1, 0]].map(([u, v]) => q => [q, .3 + u * W(q), .62 - .16 * (q / L) ** 4 + v * (Hh(q) - .62)]); for (let j = 0; j < 4; j++) s.quad(p[j](a), p[j](b), p[j + 1](b), p[j + 1](a), 'canvasg', { flatTone: [-1, 1, 2, 0][j] }); } s.beam([-2.2, .3, 1.0], [2.2, .3, 1.04], .06, 'cutwood'); return s; },
   /* moss and drift thrown up by the last gale */
   log: () => { const s = new Solid(); s.beam([-2.1, 0, .16], [2, .7, .2], .32, 'drift'); s.beam([-1.2, .9, .12], [1.1, .2, .4], .2, 'weather'); s.beam([1.7, .6, .25], [2.4, 1.1, .75], .12, 'drift'); return s; } };
-const P = (n, win, tide) => once('cove-' + n + !!win, () => PIECES[n](win).cell('cove-' + n + (win ? '-snow' : ''), tide == null ? {} : { tide }));
+const P = (n, win, tide) => once('cove-' + n + !!win + (tide == null ? '' : tide), () => PIECES[n](win).cell('cove-' + n + (win ? '-snow' : ''), tide == null ? {} : { tide }));
 /* air, not a thing: smoke from the pipe, let through in steps; `lean` is the wind */
 const smoke = (lean, tall, seed) => once(['smoke', lean, tall, seed].join(), () => { const w = 190, h = tall, day = new Uint8ClampedArray(w * h * 4), veil = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const t = 1 - y / h, c = 95 + lean * Math.pow(t, 1.4) * 80 + (soft(t * 5, seed, 41) - .5) * 26 * t, r = 3 + t * 13, e = Math.abs(x - c) / r + (soft(x / 7, y / 6 + seed, 42) - .5) * .9; if (e < 1 && !(t < .02)) { const i = y * w + x, g = e < .4 ? 226 : 206; day.set([g, g + 2, g + 4, 255], i * 4); veil[i] = t > .72 ? 3 : e < .55 && t < .5 ? 1 : 2; } } return { own: true, w, h, px: 95, py: h, day, veil }; });
 
@@ -73,7 +73,9 @@ const PANELS = {
   fog: { at: [14, 5], weather: 'fog', fog: { eye: [27, 16.4], clear: 2.6, span: 15, thick: .84 }, items: () => [swim('lobster_e', 27, 14.2)] },
   night: { at: [52, -3.6], hour: 'night', moon: true, lamps: [{ at: [66.7, -2.3], reach: 6, z: 3.2, glade: 1.1, c: [3.4, 2.6, 1.6] }, { at: [58.3, -5.8], reach: 3, glade: 0 }], items: () => [swim('dory_w', 62.4, 4.4), { c: 'p_by_elder', at: [68.5, -3] }] },
   bog: { at: [67, -26.6], season: 'turn', swell: 0, sea: PEAT, tide: 0, items: () => [{ c: W.moose(), at: [77.6, -18.6] }, { c: W.moose({ cow: true, flip: true }), at: [82.8, -20.2] }, { c: W.bird('crow', 'stand', 0, 6), at: [86.4, -23.6] }] } };
-function panel(id) { const v = PANELS[id], sn = v.season || 'summer', p = place(sn), all = (id === 'bog' ? back(sn) : p.items).concat(v.items()), im = S.scene(Object.assign({}, p, v, { season: p.season, items: all })); im.save(path.join(OUT, 'dark-' + id + '.png')); return im; }
-function draw(id) { if (PANELS[id]) return panel(id); const v = VIEWS[id], p = place(id), im = S.scene(Object.assign({}, p, v, { at: AT, items: p.items.concat(v.items()) })); im.save(path.join(OUT, 'cove-' + id + '.png')); return im; }
-module.exports = { place, VIEWS, PANELS, AT, draw, P, smoke };
-if (require.main === module) for (const k of process.argv.length > 2 ? process.argv.slice(2) : [...Object.keys(VIEWS), ...Object.keys(PANELS)]) { const t = Date.now(); draw(k); console.log(k, Date.now() - t, 'ms'); }
+function panel(id) { const v = PANELS[id], sn = v.season || 'summer', p = place(sn), all = (id === 'bog' ? back(sn) : p.items).concat(v.items()), im = S.scene(Object.assign({}, p, v, { season: p.season, items: all })); return im; }
+function draw(id) { if (PANELS[id]) return panel(id); const v = VIEWS[id], p = place(id), im = S.scene(Object.assign({}, p, v, { at: AT, items: p.items.concat(v.items()) })); return im; }
+/* drawing never writes; only running this file does */
+const file = id => path.join(OUT, (PANELS[id] ? 'dark-' : 'cove-') + id + '.png');
+module.exports = { place, VIEWS, PANELS, AT, draw, file, P, smoke };
+if (require.main === module) for (const k of process.argv.length > 2 ? process.argv.slice(2) : [...Object.keys(VIEWS), ...Object.keys(PANELS)]) { const t = Date.now(); draw(k).save(file(k)); console.log(k, Date.now() - t, 'ms'); }

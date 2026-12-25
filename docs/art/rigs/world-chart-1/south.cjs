@@ -33,6 +33,6 @@ const PANELS = {
   'barrens-night': [barrens, { at: [30, -4], hour: 'night', moon: true, lamps: [{ at: [45.5, -2.8], reach: 5, glade: 0, c: [1.9, 1.6, 1.2] }], beams: [{ at: [45.5, -.4], foot: [45.5, -2.4], z: 8.5, a: 24, wide: 7, reach: 24 }] }],
   'barrens-find': [barrens, { at: [58, -3], items: [{ c: 'p_paul_boathook', at: [71.2, 2.6] }] }],
 };
-function draw(id) { const [place, o] = PANELS[id], im = S.scene(Object.assign({}, place, o, { items: place.items.concat(o.items || []) })); im.save(path.join(OUT, id + '.png')); return im; }
+function draw(id) { const [place, o] = PANELS[id], im = S.scene(Object.assign({}, place, o, { items: place.items.concat(o.items || []) })); return im; }
 module.exports = { PANELS, draw, dunes, barrens };
-if (require.main === module) { const a = process.argv.slice(2), ids = Object.keys(PANELS).filter(k => !a.length || a.some(q => k.startsWith(q))); for (const k of ids) { const t = Date.now(); draw(k); console.log(k, Date.now() - t, 'ms'); } }
+if (require.main === module) { const a = process.argv.slice(2), ids = Object.keys(PANELS).filter(k => !a.length || a.some(q => k.startsWith(q))); for (const k of ids) { const t = Date.now(); draw(k).save(path.join(OUT, k + '.png')); console.log(k, Date.now() - t, 'ms'); } }
