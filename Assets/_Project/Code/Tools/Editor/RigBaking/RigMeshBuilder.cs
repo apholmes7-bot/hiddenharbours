@@ -206,7 +206,7 @@ namespace HiddenHarbours.Tools.RigBaking
             int faceIndex = 0;
             foreach (var f in data.Faces)
             {
-                Vector3 n = ObjectNormal(f.V[0], f.V[1], f.V[2]).ToVector3();
+                Vector3 n = FaceNormal(f.V).ToVector3();
                 float sideCode = interiorSides != null && faceIndex < interiorSides.Length
                     ? interiorSides[faceIndex] : 0f;
                 faceIndex++;
@@ -313,6 +313,39 @@ namespace HiddenHarbours.Tools.RigBaking
             double m = Hypot3(nx, ny, nz);
             if (m == 0.0) m = 1.0;   // the rig's `Math.hypot(...) || 1`
             return new Vector3d(nx / m, ny / m, nz / m);
+        }
+
+        /// <summary>Sine of the angle at a panel's first corner at or under which its first three corners lie on one
+        /// line. The rigs' own <c>fromCorner</c> uses the same figure.</summary>
+        public const double OnOneLineSine = 1e-6;
+
+        /// <summary>
+        /// The facing a panel is baked with: the rig's <see cref="ObjectNormal"/> of its first three corners. Where those
+        /// lie on one line they give none, only rounding noise, and the panel is lit from the wrong side or not drawn;
+        /// then it is the facing of the whole panel, wound as the rig wound it. A panel that begins at a true corner
+        /// keeps the rig's number to the last bit.
+        /// </summary>
+        public static Vector3d FaceNormal(Vector3d[] v)
+        {
+            Vector3d first = ObjectNormal(v[0], v[1], v[2]);
+            if (v.Length < 4 || !OnOneLine(v[0], v[1], v[2])) return first;
+            double x = 0, y = 0, z = 0;
+            for (int k = 1; k + 1 < v.Length; k++)
+            {
+                double ux = v[k].X - v[0].X, uy = v[k].Y - v[0].Y, uz = v[k].Z - v[0].Z;
+                double wx = v[k + 1].X - v[0].X, wy = v[k + 1].Y - v[0].Y, wz = v[k + 1].Z - v[0].Z;
+                x += uy * wz - uz * wy; y += uz * wx - ux * wz; z += ux * wy - uy * wx;
+            }
+            double m = Hypot3(x, y, z);
+            return m > 1e-12 ? new Vector3d(x / m, y / m, z / m) : first;
+        }
+
+        static bool OnOneLine(in Vector3d a, in Vector3d b, in Vector3d c)
+        {
+            double ux = b.X - a.X, uy = b.Y - a.Y, uz = b.Z - a.Z;
+            double vx = c.X - a.X, vy = c.Y - a.Y, vz = c.Z - a.Z;
+            return Hypot3(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx)
+                   <= OnOneLineSine * Hypot3(ux, uy, uz) * Hypot3(vx, vy, vz);
         }
 
         /// <summary>
