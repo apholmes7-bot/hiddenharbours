@@ -1,0 +1,8 @@
+'use strict';
+/* The birds a quiet minute shows, from the bird kits (lib/life2.cjs, b_ep_). Few: this is a river, not the sea. Each is one still picture here; in the game the kits' own birds sit, walk and fly from these places. z0: metres above the ground it stands on (a roof, a post, the air).
+   The kits have no osprey, no jay, no small birds. */
+const list = [], birds = [], B = (id, kind, what, c, x, y, o = {}) => { birds.push(Object.assign({ id: 'bird.psa_' + id, kind, what, picture: c, at: [x, y] }, o)); list.push(Object.assign({ c, x, y }, o, o.up ? { q: { lift: o.up, key: o.key, shadow: false } } : {})); }, OPEN = { part: 'open', wx: '!storm' }, DAY = [[5.5, 20.5]];
+B('gull_lip', 'herring gull', 'on the lip of the quay, waiting for a crust', 'b_ep_gull_se', -101.6, 58.8, { ...OPEN, t: DAY }); B('gull_walk', 'herring gull', 'walks the quay as if it were paid to', 'b_ep_gull_walk', -90.8, 66.6, { ...OPEN, t: DAY }); B('gulls_rest', 'herring gull', 'six asleep on the quay\'s quiet end, heads to the wind', 'b_ep_flock_rest', -16, 60.8, { ...OPEN, t: [[12, 20.5]] });
+B('gull_market', 'herring gull', 'has its eye on the bread', 'b_ep_gull_peck', -73.4, 79.6, { ...OPEN, day_of: 'market', t: [[8, 14]] }); B('gulls_yard', 'herring gull', 'on the south landing', 'b_ep_gull_w', 92, -252, { ...OPEN, t: DAY }); B('crow_hill', 'crow', 'on the felled log\'s end, saying so', 'b_ep_crow', 90.6, 161.6, { wx: '!storm', season: 'autumn|winter', t: DAY }); B('crow_street', 'crow', 'first in the street, before the brooms', 'b_ep_crow', -33.6, 86.4, { wx: '!storm', t: [[4.8, 6.4]] });
+B('black_point', 'great black-backed gull', 'on the pilots\' rock, alone', 'b_ep_black_e', 281, -3, { wx: '!storm', t: DAY });
+module.exports = { list, birds };

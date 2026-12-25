@@ -508,6 +508,85 @@
      ]
     ],
     "bed": -4.6
+   },
+   {
+    "id": "hole.psa_anchorage",
+    "name": "the hole where ships wait: the spring flood scours it, nobody dug it",
+    "poly": [
+     [
+      82,
+      -84
+     ],
+     [
+      73.6,
+      -64.5
+     ],
+     [
+      59.8,
+      -50.6
+     ],
+     [
+      45,
+      -40.7
+     ],
+     [
+      28.9,
+      -33.8
+     ],
+     [
+      10.6,
+      -30.8
+     ],
+     [
+      -9.5,
+      -32.9
+     ],
+     [
+      -30.6,
+      -41.6
+     ],
+     [
+      -47.7,
+      -59.4
+     ],
+     [
+      -48,
+      -84
+     ],
+     [
+      -36.4,
+      -104.5
+     ],
+     [
+      -20.6,
+      -118.1
+     ],
+     [
+      -5,
+      -127.3
+     ],
+     [
+      11.3,
+      -133.2
+     ],
+     [
+      29,
+      -135.2
+     ],
+     [
+      47.5,
+      -131.6
+     ],
+     [
+      66,
+      -122.6
+     ],
+     [
+      81.1,
+      -106.2
+     ]
+    ],
+    "bed": -7.2
    }
   ],
   "current": {
@@ -758,9 +837,22 @@
     "piece": "lead_low",
     "at": [
      -102.4,
-     32.4
+     39.2
     ],
     "keep": "in line with the upper",
+    "colour": "white",
+    "light": "a steady white lamp (proposed)",
+    "of": "the way in from the bend"
+   },
+   {
+    "id": "mark.psa_lead_high",
+    "what": "the leading lamp in the church's belfry, the upper",
+    "piece": null,
+    "at": [
+     -110.5,
+     41
+    ],
+    "keep": "over the lower",
     "colour": "white",
     "light": "a steady white lamp (proposed)",
     "of": "the way in from the bend"
@@ -2278,6 +2370,190 @@
      ]
     ],
     "what": "the market square"
+   },
+   {
+    "id": "paving.psa_door_smith",
+    "surface": "flags",
+    "poly": [
+     [
+      -119.4,
+      81
+     ],
+     [
+      -116.4,
+      81
+     ],
+     [
+      -116.4,
+      83.6
+     ],
+     [
+      -119.4,
+      83.6
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_low_b",
+    "surface": "flags",
+    "poly": [
+     [
+      16.1,
+      81.2
+     ],
+     [
+      17.5,
+      81.2
+     ],
+     [
+      17.5,
+      83.9
+     ],
+     [
+      16.1,
+      83.9
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_up_c",
+    "surface": "flags",
+    "poly": [
+     [
+      -107.9,
+      106.4
+     ],
+     [
+      -106.5,
+      106.4
+     ],
+     [
+      -106.5,
+      108.6
+     ],
+     [
+      -107.9,
+      108.6
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_town_hall",
+    "surface": "flags",
+    "poly": [
+     [
+      -73.2,
+      106.4
+     ],
+     [
+      -70.8,
+      106.4
+     ],
+     [
+      -70.8,
+      109.4
+     ],
+     [
+      -73.2,
+      109.4
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_doctor",
+    "surface": "flags",
+    "poly": [
+     [
+      -55.1,
+      106.4
+     ],
+     [
+      -53.5,
+      106.4
+     ],
+     [
+      -53.5,
+      108.6
+     ],
+     [
+      -55.1,
+      108.6
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_up_f",
+    "surface": "flags",
+    "poly": [
+     [
+      -13.3,
+      106.4
+     ],
+     [
+      -11.9,
+      106.4
+     ],
+     [
+      -11.9,
+      108.7
+     ],
+     [
+      -13.3,
+      108.7
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_up_h",
+    "surface": "flags",
+    "poly": [
+     [
+      22.3,
+      106.4
+     ],
+     [
+      23.7,
+      106.4
+     ],
+     [
+      23.7,
+      109.9
+     ],
+     [
+      22.3,
+      109.9
+     ]
+    ],
+    "what": "from the footway to a door"
+   },
+   {
+    "id": "paving.psa_door_up_j",
+    "surface": "flags",
+    "poly": [
+     [
+      48.8,
+      106.4
+     ],
+     [
+      50.2,
+      106.4
+     ],
+     [
+      50.2,
+      109.1
+     ],
+     [
+      48.8,
+      109.1
+     ]
+    ],
+    "what": "from the footway to a door"
    }
   ],
   "sugar_bush": {
@@ -2803,8 +3079,8 @@
     "beam": 11.8,
     "maxLength": 68,
     "maxDraught": 5,
-    "gear": "the stone crane, 5 tonnes at 9 m; bollards every 12 m; hand trucks",
-    "regular": "the coastal packet, 60 m",
+    "gear": "the stone crane, 5 tonnes at 9 m, over a ship's fore hatch; her other holds with her own boom; bollards every 8 m; hand trucks",
+    "regular": "the coastal packet, 60 m, from six to noon on working days",
     "water_box": [
      -98,
      -29,
@@ -2822,7 +3098,7 @@
    },
    {
     "id": "berth.psa_second",
-    "what": "the second berth: island coasters, fuel",
+    "what": "the second berth: island coasters, and fuel for whoever needs it",
     "x": [
      0,
      44
@@ -2833,7 +3109,7 @@
     "beam": 8.2,
     "maxLength": 42,
     "maxDraught": 3.2,
-    "gear": "a pole derrick, 1.5 tonnes; bollards; planks and rollers",
+    "gear": "a pole derrick, 1.5 tonnes; a fuel tank with a hand pump; bollards; planks and rollers",
     "water_box": [
      0,
      44,
@@ -4092,6 +4368,10 @@
     "group": "point",
     "faces": "S",
     "art": "new",
+    "door": [
+     -110.5,
+     40.2
+    ],
     "footprint": [
      [
       -117,
@@ -4109,10 +4389,6 @@
       -117,
       53.86
      ]
-    ],
-    "door": [
-     -110.5,
-     40.2
     ]
    },
    {
@@ -4131,6 +4407,10 @@
     "group": "point",
     "faces": "S",
     "art": "new",
+    "door": [
+     -147,
+     43.2
+    ],
     "footprint": [
      [
       -152.5,
@@ -4148,10 +4428,6 @@
       -152.5,
       49.787
      ]
-    ],
-    "door": [
-     -147,
-     43.2
     ]
    },
    {
@@ -4170,6 +4446,10 @@
     "group": "quay",
     "faces": "S",
     "art": "new",
+    "door": [
+     -47,
+     65.2
+    ],
     "footprint": [
      [
       -51,
@@ -4187,10 +4467,6 @@
       -51,
       69.215
      ]
-    ],
-    "door": [
-     -47,
-     65.2
     ]
    },
    {
@@ -4209,6 +4485,10 @@
     "group": "quay",
     "faces": "S",
     "art": "new",
+    "door": [
+     65.8,
+     81.2
+    ],
     "footprint": [
      [
       58.5,
@@ -4226,10 +4506,6 @@
       58.5,
       88.43
      ]
-    ],
-    "door": [
-     68,
-     81.2
     ]
    },
    {
@@ -4248,6 +4524,10 @@
     "group": "quay",
     "faces": "S",
     "art": "new",
+    "door": [
+     83.4,
+     82.2
+    ],
     "footprint": [
      [
       79.9,
@@ -4265,10 +4545,6 @@
       79.9,
       88.787
      ]
-    ],
-    "door": [
-     87.4,
-     82.2
     ]
    },
    {
@@ -4287,6 +4563,10 @@
     "group": "brook",
     "faces": "S",
     "art": "new",
+    "door": [
+     -197.7,
+     73.2
+    ],
     "footprint": [
      [
       -208.5,
@@ -4304,10 +4584,6 @@
       -208.5,
       81.073
      ]
-    ],
-    "door": [
-     -196,
-     73.2
     ]
    },
    {
@@ -4326,6 +4602,10 @@
     "group": "brook",
     "faces": "S",
     "art": "new",
+    "door": [
+     -177,
+     85.2
+    ],
     "footprint": [
      [
       -181.5,
@@ -4343,10 +4623,6 @@
       -181.5,
       90.501
      ]
-    ],
-    "door": [
-     -176,
-     85.2
     ]
    },
    {
@@ -4365,6 +4641,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -145.7,
+     81.8
+    ],
     "footprint": [
      [
       -155.5,
@@ -4382,10 +4662,6 @@
       -155.5,
       88.387
      ]
-    ],
-    "door": [
-     -147,
-     81.8
     ]
    },
    {
@@ -4404,6 +4680,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -130.3,
+     80.4
+    ],
     "footprint": [
      [
       -136.6,
@@ -4421,10 +4701,6 @@
       -136.6,
       86.987
      ]
-    ],
-    "door": [
-     -129.6,
-     80.4
     ]
    },
    {
@@ -4443,6 +4719,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -117.9,
+     82.6
+    ],
     "footprint": [
      [
       -119.9,
@@ -4460,10 +4740,6 @@
       -119.9,
       88.222
      ]
-    ],
-    "door": [
-     -115.4,
-     82.6
     ]
    },
    {
@@ -4482,6 +4758,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -91,
+     83.2
+    ],
     "footprint": [
      [
       -98,
@@ -4499,10 +4779,6 @@
       -98,
       87.858
      ]
-    ],
-    "door": [
-     -91,
-     83.2
     ]
    },
    {
@@ -4521,6 +4797,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -46.7,
+     80.4
+    ],
     "footprint": [
      [
       -53,
@@ -4538,10 +4818,6 @@
       -53,
       86.987
      ]
-    ],
-    "door": [
-     -47,
-     80.4
     ]
    },
    {
@@ -4560,6 +4836,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -34,
+     82
+    ],
     "footprint": [
      [
       -38.8,
@@ -4577,10 +4857,6 @@
       -38.8,
       88.266
      ]
-    ],
-    "door": [
-     -34,
-     82
     ]
    },
    {
@@ -4599,6 +4875,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     -19.3,
+     80.8
+    ],
     "footprint": [
      [
       -25.5,
@@ -4616,10 +4896,6 @@
       -25.5,
       87.709
      ]
-    ],
-    "door": [
-     -18,
-     80.8
     ]
    },
    {
@@ -4638,6 +4914,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     6,
+     81.8
+    ],
     "footprint": [
      [
       1.5,
@@ -4655,10 +4935,6 @@
       1.5,
       87.744
      ]
-    ],
-    "door": [
-     6,
-     81.8
     ]
    },
    {
@@ -4677,6 +4953,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     16.8,
+     83.2
+    ],
     "footprint": [
      [
       13,
@@ -4694,10 +4974,6 @@
       13,
       89.466
      ]
-    ],
-    "door": [
-     18,
-     83.2
     ]
    },
    {
@@ -4716,6 +4992,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     30.2,
+     80.6
+    ],
     "footprint": [
      [
       25,
@@ -4733,10 +5013,6 @@
       25,
       86.544
      ]
-    ],
-    "door": [
-     29,
-     80.6
     ]
    },
    {
@@ -4755,6 +5031,10 @@
     "group": "lower",
     "faces": "S",
     "art": "new",
+    "door": [
+     42.2,
+     81.8
+    ],
     "footprint": [
      [
       35.8,
@@ -4772,10 +5052,6 @@
       35.8,
       88.387
      ]
-    ],
-    "door": [
-     41,
-     81.8
     ]
    },
    {
@@ -4794,6 +5070,10 @@
     "group": "hill",
     "faces": "S",
     "art": "new",
+    "door": [
+     -133.6,
+     134.2
+    ],
     "footprint": [
      [
       -145.5,
@@ -4811,10 +5091,6 @@
       -145.5,
       140.787
      ]
-    ],
-    "door": [
-     -138,
-     134.2
     ]
    },
    {
@@ -4833,6 +5109,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -150.3,
+     105.8
+    ],
     "footprint": [
      [
       -154.5,
@@ -4850,10 +5130,6 @@
       -154.5,
       112.066
      ]
-    ],
-    "door": [
-     -149,
-     105.8
     ]
    },
    {
@@ -4872,6 +5148,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -136.1,
+     107.2
+    ],
     "footprint": [
      [
       -140.3,
@@ -4889,10 +5169,6 @@
       -140.3,
       113.466
      ]
-    ],
-    "door": [
-     -134,
-     107.2
     ]
    },
    {
@@ -4911,6 +5187,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -119.3,
+     105.6
+    ],
     "footprint": [
      [
       -124.6,
@@ -4928,10 +5208,6 @@
       -124.6,
       111.544
      ]
-    ],
-    "door": [
-     -119.6,
-     105.6
     ]
    },
    {
@@ -4950,6 +5226,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -107.2,
+     108
+    ],
     "footprint": [
      [
       -111.6,
@@ -4967,10 +5247,6 @@
       -111.6,
       114.266
      ]
-    ],
-    "door": [
-     -106.6,
-     108
     ]
    },
    {
@@ -4989,6 +5265,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -91,
+     106.6
+    ],
     "footprint": [
      [
       -96.7,
@@ -5006,10 +5286,6 @@
       -96.7,
       113.187
      ]
-    ],
-    "door": [
-     -91,
-     106.6
     ]
    },
    {
@@ -5028,6 +5304,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -72,
+     109.2
+    ],
     "footprint": [
      [
       -78.5,
@@ -5045,10 +5325,6 @@
       -78.5,
       116.43
      ]
-    ],
-    "door": [
-     -72,
-     109.2
     ]
    },
    {
@@ -5067,6 +5343,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -54.3,
+     108.4
+    ],
     "footprint": [
      [
       -61.8,
@@ -5084,10 +5364,6 @@
       -61.8,
       114.987
      ]
-    ],
-    "door": [
-     -56,
-     108.4
     ]
    },
    {
@@ -5106,6 +5382,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -44.2,
+     105.4
+    ],
     "footprint": [
      [
       -48.1,
@@ -5123,10 +5403,6 @@
       -48.1,
       111.344
      ]
-    ],
-    "door": [
-     -43.6,
-     105.4
     ]
    },
    {
@@ -5145,6 +5421,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -29.1,
+     106.8
+    ],
     "footprint": [
      [
       -37.5,
@@ -5162,10 +5442,6 @@
       -37.5,
       113.066
      ]
-    ],
-    "door": [
-     -32.8,
-     106.8
     ]
    },
    {
@@ -5184,6 +5460,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -19,
+     105.6
+    ],
     "footprint": [
      [
       -26,
@@ -5201,10 +5481,6 @@
       -26,
       111.866
      ]
-    ],
-    "door": [
-     -21,
-     105.6
     ]
    },
    {
@@ -5223,6 +5499,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     -12.6,
+     107.8
+    ],
     "footprint": [
      [
       -14,
@@ -5240,10 +5520,6 @@
       -14,
       114.066
      ]
-    ],
-    "door": [
-     -9,
-     107.8
     ]
    },
    {
@@ -5262,6 +5538,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     8.1,
+     105.8
+    ],
     "footprint": [
      [
       1.5,
@@ -5279,10 +5559,6 @@
       1.5,
       112.066
      ]
-    ],
-    "door": [
-     9,
-     105.8
     ]
    },
    {
@@ -5301,6 +5577,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     23,
+     109
+    ],
     "footprint": [
      [
       19,
@@ -5318,10 +5598,6 @@
       19,
       114.622
      ]
-    ],
-    "door": [
-     23,
-     109
     ]
    },
    {
@@ -5340,6 +5616,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     34.6,
+     106.8
+    ],
     "footprint": [
      [
       30,
@@ -5357,10 +5637,6 @@
       30,
       113.066
      ]
-    ],
-    "door": [
-     35,
-     106.8
     ]
    },
    {
@@ -5379,6 +5655,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     49.5,
+     108.2
+    ],
     "footprint": [
      [
       43,
@@ -5396,10 +5676,6 @@
       43,
       114.466
      ]
-    ],
-    "door": [
-     48,
-     108.2
     ]
    },
    {
@@ -5418,6 +5694,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     61.5,
+     105.8
+    ],
     "footprint": [
      [
       57,
@@ -5435,10 +5715,6 @@
       57,
       111.744
      ]
-    ],
-    "door": [
-     63,
-     105.8
     ]
    },
    {
@@ -5457,6 +5733,10 @@
     "group": "upper",
     "faces": "S",
     "art": "new",
+    "door": [
+     78,
+     107.6
+    ],
     "footprint": [
      [
       73.5,
@@ -5474,10 +5754,6 @@
       73.5,
       113.544
      ]
-    ],
-    "door": [
-     78,
-     107.6
     ]
    },
    {
@@ -5497,6 +5773,10 @@
     "faces": "S",
     "art": "new",
     "twin": "low_a",
+    "door": [
+     -92,
+     140.2
+    ],
     "footprint": [
      [
       -96.5,
@@ -5514,10 +5794,6 @@
       -96.5,
       146.144
      ]
-    ],
-    "door": [
-     -92,
-     140.2
     ]
    },
    {
@@ -5537,6 +5813,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_e",
+    "door": [
+     -48.3,
+     138.2
+    ],
     "footprint": [
      [
       -56.7,
@@ -5554,10 +5834,6 @@
       -56.7,
       144.144
      ]
-    ],
-    "door": [
-     -52,
-     138.2
     ]
    },
    {
@@ -5577,6 +5853,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_i",
+    "door": [
+     -12.4,
+     137.2
+    ],
     "footprint": [
      [
       -17,
@@ -5594,10 +5874,6 @@
       -17,
       143.466
      ]
-    ],
-    "door": [
-     -12,
-     137.2
     ]
    },
    {
@@ -5617,6 +5893,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_d",
+    "door": [
+     56.4,
+     137.2
+    ],
     "footprint": [
      [
       52.5,
@@ -5634,10 +5914,6 @@
       52.5,
       143.144
      ]
-    ],
-    "door": [
-     57,
-     137.2
     ]
    },
    {
@@ -5656,6 +5932,10 @@
     "group": "brook",
     "faces": "S",
     "art": "new",
+    "door": [
+     -208.9,
+     123.2
+    ],
     "footprint": [
      [
       -216,
@@ -5673,10 +5953,6 @@
       -216,
       131.073
      ]
-    ],
-    "door": [
-     -206,
-     123.2
     ]
    },
    {
@@ -5695,6 +5971,10 @@
     "group": "yard",
     "faces": "S",
     "art": "new",
+    "door": [
+     154.4,
+     81.2
+    ],
     "footprint": [
      [
       135,
@@ -5712,10 +5992,6 @@
       135,
       90.359
      ]
-    ],
-    "door": [
-     147,
-     81.2
     ]
    },
    {
@@ -5734,6 +6010,10 @@
     "group": "yard",
     "faces": "S",
     "art": "new",
+    "door": [
+     170.4,
+     83.2
+    ],
     "footprint": [
      [
       165,
@@ -5751,10 +6031,6 @@
       165,
       89.144
      ]
-    ],
-    "door": [
-     172,
-     83.2
     ]
    },
    {
@@ -5773,6 +6049,10 @@
     "group": "yard",
     "faces": "S",
     "art": "new",
+    "door": [
+     190.9,
+     84.2
+    ],
     "footprint": [
      [
       185.5,
@@ -5790,10 +6070,6 @@
       185.5,
       89.179
      ]
-    ],
-    "door": [
-     190,
-     84.2
     ]
    },
    {
@@ -5812,6 +6088,10 @@
     "group": "yard",
     "faces": "S",
     "art": "new",
+    "door": [
+     228,
+     79.2
+    ],
     "footprint": [
      [
       221.5,
@@ -5829,10 +6109,6 @@
       221.5,
       83.215
      ]
-    ],
-    "door": [
-     228,
-     79.2
     ]
    },
    {
@@ -5851,6 +6127,10 @@
     "group": "pilot",
     "faces": "S",
     "art": "new",
+    "door": [
+     302.8,
+     12.2
+    ],
     "footprint": [
      [
       297,
@@ -5868,10 +6148,6 @@
       297,
       17.501
      ]
-    ],
-    "door": [
-     302,
-     12.2
     ]
    },
    {
@@ -5890,6 +6166,10 @@
     "group": "pilot",
     "faces": "S",
     "art": "new",
+    "door": [
+     288,
+     4.6
+    ],
     "footprint": [
      [
       285,
@@ -5907,10 +6187,6 @@
       285,
       9.258
      ]
-    ],
-    "door": [
-     288,
-     4.6
     ]
    },
    {
@@ -5930,6 +6206,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_a",
+    "door": [
+     -455.3,
+     118.2
+    ],
     "footprint": [
      [
       -459,
@@ -5947,10 +6227,6 @@
       -459,
       124.466
      ]
-    ],
-    "door": [
-     -454,
-     118.2
     ]
    },
    {
@@ -5969,6 +6245,10 @@
     "group": "farms",
     "faces": "S",
     "art": "new",
+    "door": [
+     -436.6,
+     138.2
+    ],
     "footprint": [
      [
       -443,
@@ -5986,10 +6266,6 @@
       -443,
       144.787
      ]
-    ],
-    "door": [
-     -434,
-     138.2
     ]
    },
    {
@@ -6009,6 +6285,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_b",
+    "door": [
+     -412.1,
+     119.2
+    ],
     "footprint": [
      [
       -415.5,
@@ -6026,10 +6306,6 @@
       -415.5,
       125.466
      ]
-    ],
-    "door": [
-     -410,
-     119.2
     ]
    },
    {
@@ -6048,6 +6324,10 @@
     "group": "farms",
     "faces": "S",
     "art": "new",
+    "door": [
+     -390,
+     140.2
+    ],
     "footprint": [
      [
       -397,
@@ -6065,10 +6345,6 @@
       -397,
       150.002
      ]
-    ],
-    "door": [
-     -390,
-     140.2
     ]
    },
    {
@@ -6087,6 +6363,10 @@
     "group": "farms",
     "faces": "S",
     "art": "new",
+    "door": [
+     -363.4,
+     119.8
+    ],
     "footprint": [
      [
       -369,
@@ -6104,10 +6384,6 @@
       -369,
       126.066
      ]
-    ],
-    "door": [
-     -364,
-     119.8
     ]
    },
    {
@@ -6127,6 +6403,10 @@
     "faces": "S",
     "art": "new",
     "twin": "barn_1",
+    "door": [
+     -346.6,
+     138.2
+    ],
     "footprint": [
      [
       -352,
@@ -6144,10 +6424,6 @@
       -352,
       144.787
      ]
-    ],
-    "door": [
-     -344,
-     138.2
     ]
    },
    {
@@ -6167,6 +6443,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_f",
+    "door": [
+     -323.6,
+     119.2
+    ],
     "footprint": [
      [
       -325,
@@ -6184,10 +6464,6 @@
       -325,
       125.144
      ]
-    ],
-    "door": [
-     -320,
-     119.2
     ]
    },
    {
@@ -6207,6 +6483,10 @@
     "faces": "S",
     "art": "new",
     "twin": "barn_1",
+    "door": [
+     -301.6,
+     142.2
+    ],
     "footprint": [
      [
       -308,
@@ -6224,10 +6504,6 @@
       -308,
       148.787
      ]
-    ],
-    "door": [
-     -299,
-     142.2
     ]
    },
    {
@@ -6246,6 +6522,10 @@
     "group": "farms",
     "faces": "S",
     "art": "new",
+    "door": [
+     -272.6,
+     119.6
+    ],
     "footprint": [
      [
       -284,
@@ -6263,10 +6543,6 @@
       -284,
       125.866
      ]
-    ],
-    "door": [
-     -277,
-     119.6
     ]
    },
    {
@@ -6285,6 +6561,10 @@
     "group": "farms",
     "faces": "S",
     "art": "new",
+    "door": [
+     -259.4,
+     138.2
+    ],
     "footprint": [
      [
       -267.5,
@@ -6302,10 +6582,6 @@
       -267.5,
       144.787
      ]
-    ],
-    "door": [
-     -260,
-     138.2
     ]
    },
    {
@@ -6324,6 +6600,10 @@
     "group": "farms",
     "faces": "S",
     "art": "new",
+    "door": [
+     -350.4,
+     118.2
+    ],
     "footprint": [
      [
       -352.1,
@@ -6341,10 +6621,6 @@
       -352.1,
       120.929
      ]
-    ],
-    "door": [
-     -350.4,
-     118.2
     ]
    },
    {
@@ -6363,6 +6639,10 @@
     "group": "sugar",
     "faces": "S",
     "art": "new",
+    "door": [
+     -149.4,
+     205.2
+    ],
     "footprint": [
      [
       -154,
@@ -6380,10 +6660,6 @@
       -154,
       210.179
      ]
-    ],
-    "door": [
-     -149,
-     205.2
     ]
    },
    {
@@ -6403,6 +6679,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_h",
+    "door": [
+     -330,
+     -255.8
+    ],
     "footprint": [
      [
       -335,
@@ -6420,10 +6700,6 @@
       -335,
       -249.534
      ]
-    ],
-    "door": [
-     -330,
-     -255.8
     ]
    },
    {
@@ -6443,6 +6719,10 @@
     "faces": "S",
     "art": "new",
     "twin": "barn_1",
+    "door": [
+     -304.6,
+     -256.8
+    ],
     "footprint": [
      [
       -310,
@@ -6460,10 +6740,6 @@
       -310,
       -250.213
      ]
-    ],
-    "door": [
-     -302,
-     -256.8
     ]
    },
    {
@@ -6483,6 +6759,10 @@
     "faces": "S",
     "art": "new",
     "twin": "up_d",
+    "door": [
+     -158.6,
+     -260.4
+    ],
     "footprint": [
      [
       -163,
@@ -6500,10 +6780,6 @@
       -163,
       -254.134
      ]
-    ],
-    "door": [
-     -158,
-     -260.4
     ]
    },
    {
@@ -6522,6 +6798,10 @@
     "group": "south",
     "faces": "S",
     "art": "new",
+    "door": [
+     87.4,
+     -262.8
+    ],
     "footprint": [
      [
       84.5,
@@ -6539,10 +6819,6 @@
       84.5,
       -259.428
      ]
-    ],
-    "door": [
-     87,
-     -262.8
     ]
    }
   ]
@@ -6552,7 +6828,7 @@
    "id": "lamp.psa_quay_1",
    "piece": "lamp_quay",
    "at": [
-    -99.4,
+    -102,
     61
    ]
   },
@@ -6608,8 +6884,8 @@
    "id": "lamp.psa_point_1",
    "piece": "lamp_post",
    "at": [
-    -103,
-    38
+    -102.6,
+    45.4
    ]
   },
   {
@@ -7631,8 +7907,8 @@
     "box": [
      -113,
      -88,
-     53.5,
-     67.5
+     51.9,
+     65.9
     ],
     "hour": "day"
    },
@@ -7665,8 +7941,8 @@
     "id": "keyscene.psa_market",
     "name": "market day",
     "box": [
-     -91,
-     -66,
+     -94,
+     -69,
      78.4,
      92.4
     ],
@@ -7917,12 +8193,12 @@
     20,
     -84
    ],
-   "bed": -6.548,
+   "bed": -7.2,
    "water": {
-    "spring_low": 4.348,
-    "neap_low": 5.558,
-    "mean": 6.548,
-    "spring_high": 8.748
+    "spring_low": 5,
+    "neap_low": 6.21,
+    "mean": 7.2,
+    "spring_high": 9.4
    }
   },
   {
@@ -8237,12 +8513,12 @@
   "paintM2": {
    "Silt": 246558.25,
    "Woodsfloor": 111461.25,
-   "Grass": 91287,
+   "Grass": 91269.5,
    "Mud": 24420.25,
    "Marsh": 13869,
-   "Dirt": 12424,
+   "Dirt": 12409.25,
    "Shingle": 10460,
-   "Path": 8977.5,
+   "Path": 9009.75,
    "Sedge": 6006.5,
    "Tilled": 5340,
    "Heath": 2926,
@@ -8257,9 +8533,9 @@
    "file": "PortStAubinSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2771370,
-   "fileSha256": "2a5c77fa4591ddad9cd7edad741e0e40d96442c79965cc8c97911201933e86d2",
-   "pixelsSha256": "6be8e2b9ebcf0a78661124d03deae3298f574f130ae087a425014d48588f948a"
+   "fileBytes": 2720378,
+   "fileSha256": "4146134065d72f97588f95e5a33c34974d395daa7dd12d4222b3bc6fe8cb3660",
+   "pixelsSha256": "e457938ec4355c3a2b780a60b44cc604e58194763250a7bc5cc5dccd56d3cd1e"
   },
   "still": {
    "file": "PortStAubinSeabed_StillTex_plan.png",
@@ -8273,17 +8549,17 @@
    "file": "PortStAubinSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 79438,
-   "fileSha256": "c86b120344ae1bec062b0b83619b3cdee334b4d39627cecc83b56d2fbe0452c7",
-   "pixelsSha256": "036507985b05ac7ce26c6969d1024a7261b01a9a22597d6f4d7df3ffd1df001d"
+   "fileBytes": 79436,
+   "fileSha256": "0ae91a0dfd93b8597af8370d9c69e1c40b3925ea8fbe6f8359a5f329d3e31a9e",
+   "pixelsSha256": "6586c2fa91043135f99e66f442c2b27a40e6b6f5588b53298ae2dee6f7c5adf4"
   },
   "splatB": {
    "file": "PortStAubinSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 79727,
-   "fileSha256": "6f5522c4bdf32c2a131dc2540cbc4717b5585eed5ff9e7e483cf1bf3cb33b446",
-   "pixelsSha256": "89c72826dda7ec12d2f18d8130b820ddbcde3c6a47f7140f02d37905be19d07d"
+   "fileBytes": 79736,
+   "fileSha256": "f62b20f1b191e0239f686c001ae01e0aa990e0b85626476ccbc89c6ec184eb2d",
+   "pixelsSha256": "cdd265feb220901c62398839eabc919f588ee58a4e23831c86128ab96ac60950"
   },
   "splatC": {
    "file": "PortStAubinSplatC.png",
@@ -8313,9 +8589,9 @@
    "file": "PortStAubinSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 63003,
-   "fileSha256": "a5e60e578efbd0e5ded5dadf614c4a23f0e4a96723eb8a0ea78eee9e6d2afb85",
-   "pixelsSha256": "0b1ed79791952a051bdd7a6b645b86dda901b2961284ed0982ace0e05c1d78bf"
+   "fileBytes": 63041,
+   "fileSha256": "c1d20f50861dcfae74da6a7f9e42e12ceea6d9b59391e788da022f7c22d586aa",
+   "pixelsSha256": "7ba9df3bec61ba44eb1c8c4492c7f3c4e8c5a395436ba71cd2ca352a34e47ae1"
   }
  }
 }

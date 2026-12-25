@@ -36,7 +36,8 @@ P.way = { id: 'way.psa_channel', what: 'the channel, scoured by the river: from 
 P.dredges = [
   { id: 'dredge.psa_first', name: 'the first berth\'s water', poly: [[-100.6, 58], [-14, 58], [-14, 30], [-100.6, 30]], bed: -7.8 }, { id: 'dredge.psa_second', name: 'the timber berths\' water', poly: [[-14, 58], [99.5, 58], [99.5, 32], [-14, 32]], bed: -7.6 },
   { id: 'dredge.psa_foundry', name: 'the foundry\'s landing', poly: [[-216, 47], [-184, 47], [-184, 32], [-216, 32]], bed: -4.6 },
-  { id: 'dredge.psa_yard', name: 'where the yard\'s hulls go in', poly: [[176, 34], [224, 34], [224, 12], [176, 12]], bed: -4.6 }];
+  { id: 'dredge.psa_yard', name: 'where the yard\'s hulls go in', poly: [[176, 34], [224, 34], [224, 12], [176, 12]], bed: -4.6 },
+  { id: 'hole.psa_anchorage', name: 'the hole where ships wait: the spring flood scours it, nobody dug it', poly: [62, 57, 52, 50, 51, 54, 59, 66, 72, 68, 60, 53, 50, 50, 52, 55, 60, 65].map((r, i) => [+(20 + Math.cos(i / 9 * Math.PI) * r).toFixed(1), +(-84 + Math.sin(i / 9 * Math.PI) * r).toFixed(1)]), bed: -7.2 }];
 P.current = { id: 'current.psa', what: 'the river runs to the east. The tide holds it back on the flood and helps it on the ebb', speeds: { ebb: 1.1, slack: .5, flood: .1 }, unit: 'metres a second in the channel; half of that within 25 m of a bank and next to nothing under the church point, where the foundry\'s landing breaks it', freshet: 'EarlySpring 7 to 16, half as much again' };
 
 /* ---- the brook, its pond and its weir ---- */
@@ -95,7 +96,8 @@ P.yards = [ // worn to earth where people work and hang and stack
 P.squares = [ // paved whole, not as a way
   { id: 'paving.psa_cross', surface: 'flags', poly: [[-73.6, 73.6], [-70.4, 73.6], [-70.4, 91.8], [-73.6, 91.8]], what: 'a flagged way over the setts, from the great stair to the quay' }, { id: 'paving.psa_lower', surface: 'setts', poly: [[-56, 73.6], [98.6, 73.6], [98.6, 79.5], [-56, 79.5]], what: 'the lower street, from the square to the ramp' }, { id: 'paving.psa_front', surface: 'flags', poly: [[-55.9, 79.5], [97, 79.5], [97, 81.3], [-55.9, 81.3]], what: 'the footway before the shops of the lower street' }, { id: 'paving.psa_front_west', surface: 'flags', poly: [[-157, 79.3], [-104, 79.3], [-104, 81.1], [-157, 81.1]], what: 'the same before the inn' }, { id: 'paving.psa_upper', surface: 'flags', poly: [[-155, 104.9], [84, 104.9], [84, 106.5], [-155, 106.5]], what: 'the footway of the upper street' },
   { id: 'paving.psa_quay', surface: 'flags', poly: [[-101, 58], [100, 58], [100, 73.6], [-101, 73.6]], what: 'the long quay' }, { id: 'paving.psa_point', surface: 'flags', poly: [[-126, 30], [-101, 30], [-101, 73.6], [-103.4, 73.6], [-103.6, 41], [-126, 40]], what: 'before the church and down its east side' },
-  { id: 'paving.psa_market', surface: 'setts', poly: [[-104, 73.6], [-56, 73.6], [-56, 97.6], [-104, 97.6]], what: 'the market square' }];
+  { id: 'paving.psa_market', surface: 'setts', poly: [[-104, 73.6], [-56, 73.6], [-56, 97.6], [-104, 97.6]], what: 'the market square' },
+  /* from the footway to the doors that stand further back */ ...[['smith', -117.9, 81.1, 83.6, 3], ['low_b', 16.8, 81.3, 83.9, 1.4], ['up_c', -107.2, 106.5, 108.6, 1.4], ['town_hall', -72, 106.5, 109.4, 2.4], ['doctor', -54.3, 106.5, 108.6, 1.6], ['up_f', -12.6, 106.5, 108.7, 1.4], ['up_h', 23, 106.5, 109.9, 1.4], ['up_j', 49.5, 106.5, 109.1, 1.4]].map(([id, x, y0, y1, w]) => ({ id: 'paving.psa_door_' + id, surface: 'flags', poly: [[x - w / 2, y0 - .1], [x + w / 2, y0 - .1], [x + w / 2, y1], [x - w / 2, y1]], what: 'from the footway to a door' }))];
 P.paths = [
   { id: 'path.psa_stair_great', name: 'the great stair, from the market square to the upper street', surface: 'stair', width: 5, pts: [[-72, 99], [-72, 91.6]] }, { id: 'path.psa_stair_mid', name: 'the bakers\' stair', surface: 'stair', width: 2.4, pts: [[-3, 99], [-3, 91.6]] }, { id: 'path.psa_stair_east', name: 'the east stair', surface: 'stair', width: 2.2, pts: [[51, 99], [51, 91.6]] },
   { id: 'path.psa_mid', name: 'the passage below the bakers\' stair', surface: 'setts', width: 2.6, pts: [[-3, 91.6], [-3, 77]] }, { id: 'path.psa_east', name: 'the passage below the east stair', surface: 'setts', width: 2.4, pts: [[51, 91.6], [51, 77]] },
@@ -143,6 +145,9 @@ P.lots = [
   L('cabin', 'the sugar cabin', -149, 206, 10, 6.5, 6.6, 16.4, 'sugar'),
   /* the south shore */
   L('south_house', 'a farmhouse on the south shore', -330, -255, 10, 8.5, 8.6, 3.7, 'south', { twin: 'up_h' }), L('south_barn', 'its barn', -302, -256, 16, 9, 9, 3.7, 'south', { twin: 'barn_1' }), L('south_house_2', 'a farmhouse on the south shore', -158, -259.6, 10, 8.5, 8.6, 3.7, 'south', { twin: 'up_d' }), L('boom', 'the boom master\'s hut', 87, -262, 5, 4, 4.4, 3.4, 'south')];
+/* how far the front door stands from the middle of the front, metres east: the ones that are drawn (checks/art.cjs reads them back) */
+const DOORX = { salt: -2.2, cask: -4, foundry: -1.7, pattern: -1, inn: 1.3, sailloft: -.7, smith: -2.5, bakery: .3, store: -1.3, low_b: -1.2, shoes: 1.2, low_c: 1.2, school: 4.4, up_a: -1.3, up_b: -2.1, cheese: .3, up_c: -.6, doctor: 1.7, up_d: -.6, up_e: 3.7, wool: 2, up_f: -3.6, up_g: -.9, up_i: -.4, up_j: 1.5, cooper: -1.5, hill_b: 3.7, hill_c: -.4, hill_d: -.6, mill: -2.9, yard_shed: 7.4, yard_loft: -1.6, yard_forge: .9, pilot: .8, farm_1: -1.3, barn_1: -2.6, farm_2: -2.1, farm_3: .6, barn_3: -2.6, farm_4: -3.6, barn_4: -2.6, farm_5: 4.4, barn_5: .6, cabin: -.4, boom: .4 };
+for (const l of P.lots) l.door = [+(l.at[0] + (DOORX[l.id.slice(8)] || DOORX[l.twin] || 0)).toFixed(2), +(l.at[1] - .8).toFixed(2)];
 
 /* ---- what grows, and what is worked ---- */
 P.woods = [
@@ -181,7 +186,8 @@ P.cribs = [[-268, -120], [-130, -114], [-22, -142], [-30, -186], [-150, -187], [
 P.ledges = { id: 'shoal.psa_point', at: [306, -30], across: 24, top: -1.4, what: 'the foot of the point runs out under water; the outer mark stands on its edge' };
 P.marks = [ // coming up from the bay: red to starboard, green to port
   { id: 'mark.psa_nun_point', what: 'nun', piece: 'nun_red', at: [306, -44], keep: 'to starboard', colour: 'red', of: 'the foot of the point' }, { id: 'mark.psa_can_bend', what: 'can', piece: 'can_green', at: [256, -92], keep: 'to port', colour: 'green', of: 'the lower boom' },
-  { id: 'mark.psa_can_reach', what: 'can', piece: 'can_green', at: [96, -26], keep: 'to port', colour: 'green', of: 'the slack water on the south side' }, { id: 'mark.psa_lead_low', what: 'a leading board and lamp, the lower', piece: 'lead_low', at: [-102.4, 32.4], keep: 'in line with the upper', colour: 'white', light: 'a steady white lamp (proposed)', of: 'the way in from the bend' }];
+  { id: 'mark.psa_can_reach', what: 'can', piece: 'can_green', at: [96, -26], keep: 'to port', colour: 'green', of: 'the slack water on the south side' }, { id: 'mark.psa_lead_low', what: 'a leading board and lamp, the lower', piece: 'lead_low', at: [-102.4, 39.2], keep: 'in line with the upper', colour: 'white', light: 'a steady white lamp (proposed)', of: 'the way in from the bend' },
+  { id: 'mark.psa_lead_high', what: 'the leading lamp in the church\'s belfry, the upper', piece: null, at: [-110.5, 41], keep: 'over the lower', colour: 'white', light: 'a steady white lamp (proposed)', of: 'the way in from the bend' }];
 P.light = { id: 'light.psa_pilot', at: [302, 13], h: 15, flash: 'a steady white lamp in the pilots\' lookout; a red one beneath it when no pilot is to be had (proposed)', seen: 'from Timber Bay\'s door and from the quay\'s east end' };
 P.anchorage = { id: 'anchorage.psa', at: [20, -84], r: 46, bed: -7, what: 'a place to lie and wait, clear of the channel: silt and good holding', maxLength: 60, maxDraught: 4.3 };
 P.crossing = { id: 'crossing.psa', what: 'the crossing: a flat scow worked over by hand along a rope, five times a day while the river is open', from: [108, 44], to: [94, -240], pts: [[108, 44], [106, -40], [100, -150], [94, -238]] };
@@ -190,7 +196,7 @@ P.ice = { id: 'ice.psa', season: 'deep winter, from the point up; below it the t
 /* ---- berths. Every one is checked: afloat at the lowest tide with 0.45 m under the keel ---- */
 const B = (id, what, x0, x1, y, abreast, beam, max, draught, o) => Object.assign({ id: 'berth.psa_' + id, what, x: [x0, x1], y, heading: 'W', abreast, beam, maxLength: max, maxDraught: draught }, o);
 P.berths = [
-  B('first', 'the first berth: cargo boats on their rounds', -98, -29, 58, 1, 11.8, 68, 5, { gear: 'the stone crane, 5 tonnes at 9 m; bollards every 12 m; hand trucks', regular: 'the coastal packet, 60 m' }), B('second', 'the second berth: island coasters, fuel', 0, 44, 58, 1, 8.2, 42, 3.2, { gear: 'a pole derrick, 1.5 tonnes; bollards; planks and rollers' }),
+  B('first', 'the first berth: cargo boats on their rounds', -98, -29, 58, 1, 11.8, 68, 5, { gear: 'the stone crane, 5 tonnes at 9 m, over a ship\'s fore hatch; her other holds with her own boom; bollards every 8 m; hand trucks', regular: 'the coastal packet, 60 m, from six to noon on working days' }), B('second', 'the second berth: island coasters, and fuel for whoever needs it', 0, 44, 58, 1, 8.2, 42, 3.2, { gear: 'a pole derrick, 1.5 tonnes; a fuel tank with a hand pump; bollards; planks and rollers' }),
   B('timber', 'the timber berth: wooden coasters loading deals', 47, 98, 58, 2, 7.6, 36, 2.9, { gear: 'skids from the stacks to the lip, rollers, tongs; loaded by hand', regular: 'the yard\'s own wooden coasters' }),
   B('small', 'under the church: the player\'s own boat', -124, -108, 30, 1, 5.2, 14.6, 1.45, { own: true, gear: 'iron rings and a ladder; the steps are 3 m astern' }), B('foundry', 'the foundry\'s landing: sand, coal and pig iron in, stoves out', -216, -190, 47, 1, 6, 24, 1.8, { gear: 'a hand crane on a post, 1 tonne' })];
 P.floats = [{ id: 'float.psa_small', at: [-148, 26.6], along: 'x', length: 12, width: 3, what: 'a float under the church point\'s wall, held by two posts; a ladder up' }, { id: 'float.psa_pilot', at: [297.5, -14.2], along: 'x', length: 10, width: 3, what: 'the pilots\' float, inside the point' }];
@@ -202,13 +208,13 @@ P.doors = [
 
 /* ---- street lamps, set one by one: where a street turns, at the head and foot of a stair, by a berth ---- */
 P.lamps = [
-  ...[[-99.4, 61], [-70, 60.6], [-38, 60.6], [-2, 60.6], [30, 60.6], [62, 60.6], [96, 60.6]].map((at, i) => ({ id: 'lamp.psa_quay_' + (i + 1), piece: 'lamp_quay', at })),
-  ...[[-103, 38], [-120, 37.4], [-103, 72.4]].map((at, i) => ({ id: 'lamp.psa_point_' + (i + 1), piece: 'lamp_post', at })),
+  ...[[-102, 61], [-70, 60.6], [-38, 60.6], [-2, 60.6], [30, 60.6], [62, 60.6], [96, 60.6]].map((at, i) => ({ id: 'lamp.psa_quay_' + (i + 1), piece: 'lamp_quay', at })),
+  ...[[-102.6, 45.4], [-120, 37.4], [-103, 72.4]].map((at, i) => ({ id: 'lamp.psa_point_' + (i + 1), piece: 'lamp_post', at })),
   ...[[-137.4, 79.8], [-101, 90], [-58.6, 90.6], [-54.6, 73.7], [-10.4, 80], [12.2, 80.4], [54, 80], [101.4, 80.6], [-171, 79.6]].map((at, i) => ({ id: 'lamp.psa_lower_' + (i + 1), piece: 'lamp_post', at })),
   ...[[-125, 99.4], [-76.4, 99.4], [-67.6, 99.4], [-98, 99.4], [-30, 99.4], [-6, 99.4], [28, 99.4], [54, 99.4], [81.8, 105.8], [119.6, 94]].map((at, i) => ({ id: 'lamp.psa_upper_' + (i + 1), piece: 'lamp_post', at })),
   ...[[122.4, 78.6], [162, 79.6], [216, 76.8]].map((at, i) => ({ id: 'lamp.psa_yard_' + (i + 1), piece: 'lamp_yard', at })), { id: 'lamp.psa_bridge', piece: 'lamp_post', at: [-224.6, 114.4] }];
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.psa_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
-P.scenes = [S(1, 'bend', 'the bend', 286.6, -12.7, 'day', { season: 'autumn' }), S(2, 'quay', 'the quay by day', -100.5, 60.5, 'day'), S(3, 'yard', 'the yard, a hull in frame', 197.4, 63.8, 'day'), S(4, 'lower_street', 'the lower street', -40, 84, 'dawn'), S(5, 'market', 'market day', -78.5, 85.4, 'day'),
+P.scenes = [S(1, 'bend', 'the bend', 286.6, -12.7, 'day', { season: 'autumn' }), S(2, 'quay', 'the quay by day', -100.5, 58.9, 'day'), S(3, 'yard', 'the yard, a hull in frame', 197.4, 63.8, 'day'), S(4, 'lower_street', 'the lower street', -40, 84, 'dawn'), S(5, 'market', 'market day', -81.5, 85.4, 'day'),
   S(6, 'red_hill', 'the hill in red autumn', 85.5, 162.4, 'day', { season: 'autumn' }), S(7, 'sugar', 'the sugar cabin in March', -147, 210, 'day', { season: 'winter' }), S(8, 'rain', 'rain on tin roofs', -56, 110.2, 'storm'), S(9, 'ice_road', 'the ice road', 105.8, 40.4, 'winter', { season: 'winter' }), S(10, 'winter_night', 'a winter night, lamps on snow', -146.4, 84.2, 'night', { season: 'winter' })];

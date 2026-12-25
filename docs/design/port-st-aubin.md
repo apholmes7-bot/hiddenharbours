@@ -11,7 +11,7 @@ The river narrows, the hill turns red, a bell rings, and somebody on the quay ca
 
 You have left salt water behind. The swell is gone, the water is brown and it pushes at your bow. You smell cut wood before you see any. Round the point the river opens and the whole town stands there in one row: grey stone, tin roofs that turn up at the eaves, one silver spire.
 
-People here build ships out of the woods behind them and send the rest of the woods away as planks. It is old, it is busy, and it has been looked after.
+People here build ships out of the woods behind them and send the rest of the woods away as planks. The walls are old, the people are not: they wear the coast's own caps, jackets and rubber boots, and a pickup stands by the market. It is busy, and it has been looked after.
 
 ## Why it is no other port
 
@@ -25,7 +25,7 @@ People here build ships out of the woods behind them and send the rest of the wo
 | What it moves | every trade | cargo | fish | **timber out, salt in, and ships it built itself** |
 | In deep winter | open | open | open | **frozen: a road runs over the river** |
 
-It is not a stage set of old Europe either. There is no castle, no cloister, no half timber and nobody in costume. The houses are the ones this kind of river has: thick walls whitewashed or bare, galleries to sit on, a summer kitchen, wood stacked to the sills.
+It is not a stage set of old Europe either. There is no castle, no cloister, no half timber and nobody in costume. People dress as they do in the towns next door, the bread goes round in a van, and bicycles lean on the wall. No year is claimed. The houses are the ones this kind of river has: thick walls whitewashed or bare, galleries to sit on, a summer kitchen, wood stacked to the sills.
 
 ## Where it lies
 
@@ -49,9 +49,9 @@ The rectangle covers no neighbour. **Timber Bay is not drawn yet.** The bed alon
 2. **The lower boom.** Logs chained end to end on the south side turn the drift timber out of the channel. Even so, keep a watch: a loose log is the danger here, not a rock.
 3. **The point.** Grey rock, a white house on it with a lamp in its top, **PILOTES** on the board. A man on the float calls to you through a trumpet, in French, then in English. Two marks: a red nun on the foot of the point to starboard, a green can to port.
 4. **The bend.** The river turns north west and gives your engine back to you off the rock. For a hundred metres you see only woods.
-5. **It opens.** First the yard, with a ship standing in it like the ribs of a whale. Then the quay. Then the spire. A white board and a lamp under the church stand in line with the spire: that line is deep water.
+5. **It opens.** First the yard, with a ship standing in it like the ribs of a whale. Then the quay. Then the spire. A white board with a lamp stands on the wall under the church, and a second lamp hangs in the belfry above it. Keep the two in one line and you are in deep water from the bend to the quay.
 
-**The current** runs east, toward the sea, all day. The tide holds it back or helps it: 1.1 metres a second against you in the channel on the ebb, half that at slack, almost nothing on the flood. Near the banks it is half as strong. So a rowing boat waits for the flood, or creeps up along the reeds; a small engine feels it; a packet times her day by it. That is the whole lesson of the place: *come up with the tide, go home with the river.*
+**The current** runs east, toward the sea, all day. The tide holds it back or helps it: 1.1 metres a second against you in the channel on the ebb, half that at slack, almost nothing on the flood. Near the banks it is half as strong. So a rowing boat waits for the flood, or creeps up along the reeds; a small engine feels it; the packet pushes through it whenever her hours say. That is the whole lesson of the place: *come up with the tide, go home with the river.*
 
 **The pilots** are for ships. A small boat needs none and is greeted all the same. For a deep ship, take one.
 
@@ -61,7 +61,7 @@ The rectangle covers no neighbour. **Timber Bay is not drawn yet.** The bed alon
 | Red nun | (306, -44) | to starboard | no light |
 | Green can, the lower boom | (256, -92) | to port | no light |
 | Green can, the slack side | (96, -26) | to port | no light |
-| Leading board and lamp, the lower | (-102, 32) | in line with the upper | steady white |
+| Leading board and lamp, the lower | (-102, 39) | in line with the upper | steady white |
 | The upper: a lamp in the belfry | (-110, 41) | | steady white |
 
 "To port" is on your left hand coming in, "to starboard" on your right.
@@ -72,28 +72,28 @@ The channel is scoured to 8.2 m under mean water, 52 m wide, from the door to th
 
 | Berth | Longest | Deepest | Water at the lowest tide | Gear |
 |---|---|---|---|---|
-| **First berth: cargo boats on their rounds** | **68 m** | **5.0 m** | 5.6 m | **the stone crane, 5 tonnes at 9 m reach**; bollards every 12 m; hand trucks |
-| Second berth: island coasters, fuel | 42 m | 3.2 m | 5.4 m | a pole derrick, 1.5 tonnes; planks and rollers |
+| **First berth: cargo boats on their rounds** | **68 m** | **5.0 m** | 5.6 m | **the stone crane, 5 tonnes at 9 m reach**, over a ship's fore hatch; the rest with her own boom; bollards every 8 m; hand trucks |
+| Second berth: island coasters, fuel | 42 m | 3.2 m | 5.4 m | a pole derrick, 1.5 tonnes; **a fuel tank with a hand pump**; planks and rollers |
 | Timber berth: wooden coasters, two abreast | 36 m | 2.9 m | 5.4 m | skids from the stacks to the lip, rollers, tongs: loaded by hand |
 | **Your own**, under the church | 14.6 m | 1.45 m | 5.8 m | iron rings, a ladder, steps |
 | The float beside it: dories, skiffs | 10 m | 0.9 m | 4.5 m | cleats |
 | The foundry's landing | 24 m | 1.8 m | 2.4 m; 1.9 m on the way in | a hand crane, 1 tonne |
 | The pilots' float | 11 m | 1.3 m | 3.2 m | cleats |
 
-**So the cargo boats' round can call here on any tide.** The coastal packet, 60 m and 5.0 m deep, floats at the first berth with 0.6 m under her at the very lowest. She comes up on the flood because of the current, not the depth. She turns off the quay: 170 m of river are clear between the wall and the upper boom. Nothing longer than 68 m should be sent, and no great ship.
+**So the cargo boats' round can call here on any tide.** The coastal packet, 60 m and 5.0 m deep, floats at the first berth with 0.6 m under her at the very lowest. She lies there from six until noon on every working day the river is open. She turns off the quay: 170 m of river are clear between the wall and the upper boom. Nothing longer than 68 m should be sent, and no great ship.
 
-**To lie and wait** there is an anchorage in mid river at (20, -84), silt and good holding, 7 m of bed and 4.8 m of water at the lowest tide: up to 60 m long and 4.3 m deep.
+**To lie and wait** there is an anchorage in mid river at (20, -84), silt and good holding, 92 m across, with at least 4.8 m of water at the lowest tide: for ships up to 60 m long and 4.3 m deep.
 
-When the packet is out, the first berth is yours for your own cargo boat. Bow to the west, against the river, like everybody.
+From noon, and all Sunday, the first berth is free for your own cargo boat. Bow to the west, against the river, like everybody.
 
 ## The town, from the water up
 
 ![The town and the quay](../art/rigs/port-st-aubin-1/review/02-plan-town.png)
 
 - **The long quay**, 201 m of grey blocks facing south, 1.2 m above the highest tide. From the west: the crane, the first berth, the harbour office and its scale, sacks of salt, casks of syrup, the second berth, then the timber: squared logs and stacks of pale deals, open to the wind, and the two warehouses behind them.
-- **The church point** stands out into the river west of it: the church, its yard, the priest's house, and under its wall your berth. From the quay and from both streets the spire is over the roofs.
-- **The market square** opens at the crane's back: flagstones, a pump, the market hall on posts of stone, a stair up.
-- **The lower street** runs behind the quay on grey setts: inn, sail loft, smith, hall, bakery (BOULANGERIE), general store (MAGASIN), post office (POSTE), shoemaker, two tall houses.
+- **The church point** stands out into the river west of it: the church, its yard, the priest's house, and under its wall your berth. On the screen you see the spire from the crane at the west end of the quay and from the lower street before the sail loft. Further east it is out of the picture, and only the bell is left.
+- **The market square** opens at the crane's back: grey setts with one flagged way across, a pump, the market hall on posts of stone, a stair up.
+- **The lower street** runs behind the quay on grey setts: inn, sail loft, smith, hall, bakery (BOULANGERIE), general store (MAGASIN GÉNÉRAL), post office (POSTE), shoemaker, three houses, one of them tall. The bakery's van, the post's van, a few bicycles.
 - **The great stair**, 5 m wide, and two narrow ones climb the terrace wall. So does the hill street, for carts.
 - **The upper street**: seventeen fronts in a row, among them the town hall, cheese, wool, notary, doctor and cooper. White, bare stone, yellow, blue, red, and one half in ivy.
 - **Up the hill lane**: four houses, the school. Then the maples start.
@@ -111,7 +111,7 @@ When the packet is out, the first berth is yours for your own cargo boat. Bow to
 
 The largest boat yard of the far ports. It builds in wood, up to thirty metres, and it is always building one.
 
-She stands bow to the land and stern to the river, keel on blocks: the stem, sternpost and every frame up, the first strakes of plank on, daylight through the rest. Staging round her, shores under her, a carpet of shavings. When a plank is wanted it cooks in the steam box, then three men run it across the yard before it stiffens.
+She lies along the river, bow to the east, and will go in sideways, as ships do where a river is narrow. Her keel is on blocks: the stem, sternpost and every frame up, the first strakes of plank on, daylight through the rest. Staging round her, shores under her, a carpet of shavings. When a plank is wanted it cooks in the steam box, then three men run it across the yard before it stiffens.
 
 **Launch day** comes once a season while the river is open, on that season's biggest tide. The work stops, the town comes down, the flags go up, the wedges are driven, and she goes. The next morning a new keel lies on the blocks. (The pictures hold the hull in frame, the empty ways and the flags. The sliding ship itself is not drawn; see the intake.)
 
@@ -120,17 +120,18 @@ She stands bow to the land and stern to the river, keel on blocks: the stem, ste
 | Hour | What you see and hear |
 |---|---|
 | 02:00 | One window lit in the whole lower street: the baker has the oven going |
-| 05:00 | Bread. The lamplighter goes round putting out the lamps, the first woman is already at the door |
-| 06:00 | The church bell, three times three. The bread girl's two notes along the quay. The packet comes up on the flood in the morning |
-| 07:00 | The mill's whistle, one long breath. Mallets in the yard, the crane's pawl, sixty people out of doors |
+| 05:00 | Bread. The street lamps are still on, the van is loading before the bakery, somebody cycles to work, the first woman is already at the door |
+| 06:00 | The church bell, three times three. The bread girl's two notes along the quay. The packet is in: steam on her winch, the pilot rowed home |
+| 07:00 | The mill's whistle, one long breath. Mallets in the yard, the crane's pawl, and by nine some sixty people out of doors |
 | On the tide | The timber gang works from two and a half hours before high water to two and a half after, whatever the clock says. Between times they sit on the stacks |
-| 12:00 | Whistle, bell, silence. Then a hoop on the setts |
+| 12:00 | Whistle, bell, silence. The packet goes down with the river. Then a ball on the setts |
 | 13:00 to 18:00 | The second half. Two old men who built ships watch how it is done now |
-| 18:30 | The packet goes down with the river |
+| 18:30 | The last vans are home. The mill stops |
 | 19:00 | A fiddle before the inn |
 | 21:30 | Lamps on the streets, a watchman with a lantern on the quay |
+| 22:30 | House by house the windows go dark; the inn an hour later |
 
-**Market day** is Saturday, from half past seven until half past one: six stalls, eighty people. **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but the innkeeper. **In a storm** the quay is bare: three people out of doors in the whole town, and two of them are waiting under the eaves.
+**Market day** is Saturday, from half past seven until half past one: six stalls, eighty people, a farm's pickup full of crates. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river needs: the harbour master, the ferryman, the boom master, the pilots, and the innkeeper. **In a storm** the quay is bare. Three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass.
 
 # What a player does here
 
@@ -138,17 +139,17 @@ She stands bow to the land and stern to the river, keel on blocks: the stem, ste
 
 **Buy and sell.** *They want:* salt cod, barrel herring, salt, coal, rope, sugar, tea. *They sell:* squared timber and sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, and small wooden ships. A smaller boat takes syrup, cheese and wool home. Timber needs a real hold, and the gang will load you only on the tide. Salt up, deals down is the first cargo round that pays both ways. *(What it pays is the owner's to set. There are no prices here.)*
 
-**Have a ship built.** The yard is where a small wooden coaster comes from. You talk to the yard master, bring part of the timber yourself if you like, and come back each season to see her: keel, frames, planks, deck. She is launched on the big tide with you there. This is the only port where you watch a boat become one. The yard also hauls out, planks and caulks what you already own.
+**Have a ship built.** The yard is where a small wooden coaster comes from. You talk to the yard master, bring part of the timber yourself if you like, and come back each season to see her: keel, frames, planks, deck. She is launched on the big tide with you there. This is the only port where you watch a boat become one. The yard also hauls out, planks and caulks what you already own, up to 16 m.
 
 **Lend a hand.** Roll casks with the dockers. Row a letter over to the far shore. Hold the other end of a two metre saw. Drive a load of cordwood. Empty sap pails, all of them. Carry the bread round when the girl is ill, and learn every door in the town. Later you pay somebody to do these things, and you will know what the work is worth.
 
 **Learn a little French.** People speak French to each other and to you first. They mean it kindly. A greeting answered in French is the first friendship here, and the signs teach you the words.
 
 **Find, and photograph.**
-- the hull from under her stern, looking up through her ribs
+- the hull from the shore path, daylight between her ribs
 - the seat on the hill above the town, in the second week of the Turn
 - the mill wheel with ice on it
-- an osprey on the south reeds
+- a heron in the reeds below the point
 - the oven at two in the morning, seen through the only lit window
 - the old cross by the king's road, with fresh flowers whoever passes
 - the laid-up coaster in the ice, roofed over with boards, her stovepipe warm
@@ -163,7 +164,7 @@ She stands bow to the land and stern to the river, keel on blocks: the stem, ste
 | **The Turn** | The hill goes red from the second week. The best timber, the new cheese, stoves wanted everywhere on the coast before winter. This is the season to see it first |
 | **Hard Winter** | To day 9 the last ships leave. **Days 10 to 24 the river is ice**: a road marked with little spruces, sleighs with bells, smelt through a hole, skating on the mill pond. From day 25 the ice is grey and nobody walks on it, and up on the hill the sap has started |
 
-**In deep winter you can still come.** Ice begins at the point; the tide keeps it open below. The pilots saw a lead to their float: you tie up there and walk, round the point by the lane, or over the ice with the spruces on either hand. No boat is ever caught: everybody is told a week ahead, and a boat that stays is hauled up on the yard's slip and given back in spring. *(The rest of the coast says nobody walks on ice. Here the road is marked, tested and half a metre thick, and only inside its spruces. That is a decision to make on purpose; see the questions.)*
+**In deep winter you can still come.** Ice begins at the point; the tide keeps it open below. The pilots saw a lead to their float: you tie up there and walk round the point by the lane. The marked road over the ice is further in: it runs from the quay's ramp to the south landing. No boat is ever lost to it: everybody is told a week ahead. A boat up to 16 m that stays is hauled up on the yard's slip; a bigger one lies in the ice at the quay, boarded over, and is yours again when it goes. *(The West River says nobody walks on its ice. Here the road is marked, tested and nearly half a metre thick, and safe on the road and the ice round it. That is a decision to make on purpose; see the questions.)*
 
 **What it asks of you.** To read a river: when to push, when to wait, which side to creep up. To leave before you are frozen in.
 
@@ -208,7 +209,7 @@ Several of these are common names on such rivers and are meant to be. Whether a 
 
 ## Questions for the owner
 
-1. **May people walk on the ice here, and only here?** Recommended: yes, inside the marked road and the ice round it, days 10 to 24 of Hard Winter. It is the one thing no other port can offer.
+1. **May this river freeze too, with a marked road over it?** St Peters' lagoon is already meant to freeze first, for smelt. Recommended: yes, on the road and the ice round it, days 10 to 24 of Hard Winter, after St Peters and with the same code. A road over a river is what no other port has.
 2. **Does a boat of yours come from this yard?** Recommended: yes, the river's own 18 m wooden coaster, built over three seasons. If that is too much at first, the yard only repairs, and the hull in frame is somebody else's.
 3. **When does the current start to matter?** Recommended: from the first visit, but soft: half the plan's speeds until the player has been here three times.
 4. **Build Timber Bay with it, or after?** Recommended: with it, and as simply as you like. This town touches no region the game has today, so without the bay nobody can get here; and the bay's brown line, its drifting logs and the two lamps are half of the arrival.

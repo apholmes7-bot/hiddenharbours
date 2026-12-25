@@ -1,6 +1,6 @@
 {
  "schema": "port-st-aubin/calendar@1",
- "note": "when each part of the river's year is, in the game's seasons of 28 days, both days counted. The lists say part: open, ice or sap. Proposed",
+ "note": "when each part of the river's year is, in the game's seasons of 28 days, both days counted. The lists say part: open, ice or sap. Seasons: winter means every part of the year that calendar.json calls white, so EarlySpring 1 to 7 as well; spring is EarlySpring 8 to 28, summer HighSummer, autumn TheTurn. Proposed",
  "parts": [
   {"id":"part.psa_open_spring","part":"open","from":["EarlySpring",8],"to":["EarlySpring",28],"white":false,"boats":"to the town","what":"the river runs high and hard to day 16; the log booms are opened between days 8 and 14; the first ship up"},
   {"id":"part.psa_open_summer","part":"open","from":["HighSummer",1],"to":["TheTurn",28],"white":false,"boats":"to the town","what":"the working year; the hill turns red from TheTurn 8 and is bare by TheTurn 26"},
@@ -13,6 +13,6 @@
   {"id":"day.psa_market","every":"Saturday, 07:36 to 13:24"},
   {"id":"day.psa_sunday","every":"Sunday; church out at eleven"},
   {"id":"day.psa_launch","every":"once a season but not in HardWinter, on the biggest tide of that season","what":"a hull goes down the ways"},
-  {"id":"day.psa_packet","every":"every day the river is open but Sunday: up on the morning flood, away on the evening's; the lists give 06:00 to 18:30"}
+  {"id":"day.psa_packet","every":"every day the river is open but Sunday: in by six, away at noon"}
  ]
 }

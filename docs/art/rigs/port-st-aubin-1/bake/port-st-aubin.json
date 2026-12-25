@@ -1,15 +1,15 @@
 {
  "schema": "port-st-aubin/bake@1",
  "ppu": 32,
- "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x, y, width, height in pixels from the top left of the day picture. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766.",
+ "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x the left edge, w the width, foot the row of the sill, in pixels from the top left of the day picture. metres: width, depth, height, true metres: on the map the footprint lies half the width to either side of the pivot and depth x 0.643 to the north of it. solid: false, one walks through or over it. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766.",
  "spaces": {
   "normal": "view space: x right, y up, z to the camera; (n x .5 + .5) x 255; empty 128,128,255",
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
   "pictures": 298,
-  "bytesOnDisk": 3687900,
-  "bytesInMemory": 261721900
+  "bytesOnDisk": 3692190,
+  "bytesInMemory": 261935224
  },
  "pieces": {
   "foundry": {
@@ -83,14 +83,14 @@
    },
    "doors": [
     {
-     "x": 334,
+     "x": 303,
      "w": 126,
-     "foot": 470
+     "foot": 448
     },
     {
-     "x": 706,
+     "x": 675,
      "w": 32,
-     "foot": 470
+     "foot": 448
     }
    ],
    "lamps": [
@@ -214,14 +214,14 @@
    },
    "doors": [
     {
-     "x": 778,
+     "x": 713,
      "w": 32,
-     "foot": 592
+     "foot": 523
     },
     {
-     "x": 433,
+     "x": 368,
      "w": 66,
-     "foot": 592
+     "foot": 523
     }
    ],
    "lamps": [
@@ -321,9 +321,9 @@
    },
    "doors": [
     {
-     "x": 182,
+     "x": 146,
      "w": 34,
-     "foot": 300
+     "foot": 299
     }
    ],
    "lamps": [
@@ -411,9 +411,9 @@
    },
    "doors": [
     {
-     "x": 291,
+     "x": 242,
      "w": 32,
-     "foot": 348
+     "foot": 285
     }
    ],
    "lamps": [
@@ -526,9 +526,9 @@
    },
    "doors": [
     {
-     "x": 102,
+     "x": 64,
      "w": 96,
-     "foot": 262
+     "foot": 248
     }
    ],
    "lamps": [
@@ -617,9 +617,9 @@
    },
    "doors": [
     {
-     "x": 198,
+     "x": 180,
      "w": 32,
-     "foot": 240
+     "foot": 207
     }
    ],
    "lamps": [
@@ -752,32 +752,32 @@
     "night": {
      "file": "buildings/church_night.png",
      "w": 312,
-     "h": 142,
+     "h": 376,
      "pivotPx": [
       156,
-      189
+      423
      ],
      "pivotUnity": [
       0.5,
-      -0.331
+      -0.125
      ]
     }
    },
    "doors": [
     {
-     "x": 114,
+     "x": 81,
      "w": 30,
-     "foot": 1125
+     "foot": 1077
     },
     {
-     "x": 396,
+     "x": 363,
      "w": 30,
-     "foot": 1125
+     "foot": 1077
     },
     {
-     "x": 239,
+     "x": 206,
      "w": 62,
-     "foot": 1139
+     "foot": 1091
     }
    ],
    "lamps": [
@@ -802,6 +802,19 @@
      "eastM": 1.875,
      "heightM": 2.406844689706389,
      "reachM": 6
+    },
+    {
+     "id": "lead_high",
+     "type": "lamp",
+     "px": [
+      237,
+      659
+     ],
+     "eastM": 0,
+     "heightM": 17.25,
+     "reachM": 9,
+     "colour": "#fff3d0",
+     "what": "the upper leading lamp, over the board on the point"
     }
    ]
   },
@@ -876,9 +889,9 @@
    },
    "doors": [
     {
-     "x": 217,
+     "x": 176,
      "w": 42,
-     "foot": 334
+     "foot": 300
     }
    ],
    "lamps": [
@@ -966,14 +979,14 @@
    },
    "doors": [
     {
-     "x": 394,
+     "x": 375,
      "w": 36,
-     "foot": 341
+     "foot": 301
     },
     {
-     "x": 184,
+     "x": 165,
      "w": 32,
-     "foot": 362
+     "foot": 322
     }
    ],
    "lamps": [
@@ -1061,24 +1074,24 @@
    },
    "doors": [
     {
-     "x": 188,
+     "x": 165,
      "w": 118,
-     "foot": 359
+     "foot": 323
     },
     {
-     "x": 420,
+     "x": 397,
      "w": 34,
-     "foot": 372
+     "foot": 336
     },
     {
-     "x": 492,
+     "x": 469,
      "w": 34,
-     "foot": 372
+     "foot": 336
     },
     {
-     "x": 564,
+     "x": 541,
      "w": 34,
-     "foot": 372
+     "foot": 336
     }
    ],
    "lamps": [
@@ -1166,9 +1179,9 @@
    },
    "doors": [
     {
-     "x": 220,
+     "x": 198,
      "w": 100,
-     "foot": 524
+     "foot": 498
     }
    ],
    "lamps": [
@@ -1243,14 +1256,14 @@
    },
    "doors": [
     {
-     "x": 257,
+     "x": 226,
      "w": 104,
-     "foot": 370
+     "foot": 300
     },
     {
-     "x": 435,
+     "x": 404,
      "w": 34,
-     "foot": 370
+     "foot": 300
     }
    ]
   },
@@ -1413,9 +1426,9 @@
    },
    "doors": [
     {
-     "x": 150,
+     "x": 104,
      "w": 98,
-     "foot": 268
+     "foot": 229
     }
    ],
    "lamps": [
@@ -1514,14 +1527,14 @@
    },
    "doors": [
     {
-     "x": 136,
+     "x": 107,
      "w": 48,
-     "foot": 412
+     "foot": 356
     },
     {
-     "x": 234,
+     "x": 205,
      "w": 32,
-     "foot": 412
+     "foot": 356
     }
    ],
    "lamps": [
@@ -1620,9 +1633,9 @@
    },
    "doors": [
     {
-     "x": 220,
+     "x": 189,
      "w": 57,
-     "foot": 415
+     "foot": 361
     }
    ],
    "lamps": [
@@ -1721,9 +1734,9 @@
    },
    "doors": [
     {
-     "x": 174,
+     "x": 147,
      "w": 32,
-     "foot": 345
+     "foot": 327
     }
    ],
    "lamps": [
@@ -1811,9 +1824,9 @@
    },
    "doors": [
     {
-     "x": 167,
+     "x": 126,
      "w": 30,
-     "foot": 347
+     "foot": 316
     }
    ],
    "lamps": [
@@ -1901,9 +1914,9 @@
    },
    "doors": [
     {
-     "x": 192,
+     "x": 172,
      "w": 32,
-     "foot": 386
+     "foot": 363
     }
    ],
    "lamps": [
@@ -1991,14 +2004,14 @@
    },
    "doors": [
     {
-     "x": 130,
+     "x": 95,
      "w": 30,
-     "foot": 462
+     "foot": 395
     },
     {
-     "x": 242,
+     "x": 207,
      "w": 30,
-     "foot": 384
+     "foot": 317
     }
    ],
    "lamps": [
@@ -2086,14 +2099,14 @@
    },
    "doors": [
     {
-     "x": 271,
+     "x": 224,
      "w": 58,
-     "foot": 474
+     "foot": 394
     },
     {
-     "x": 601,
+     "x": 554,
      "w": 30,
-     "foot": 480
+     "foot": 400
     }
    ],
    "lamps": [
@@ -2203,14 +2216,14 @@
    },
    "doors": [
     {
-     "x": 134,
+     "x": 98,
      "w": 76,
-     "foot": 442
+     "foot": 432
     },
     {
-     "x": 390,
+     "x": 354,
      "w": 76,
-     "foot": 442
+     "foot": 432
     }
    ],
    "lamps": [
@@ -2320,9 +2333,9 @@
    },
    "doors": [
     {
-     "x": 195,
+     "x": 157,
      "w": 30,
-     "foot": 340
+     "foot": 328
     }
    ],
    "lamps": [
@@ -2410,19 +2423,19 @@
    },
    "doors": [
     {
-     "x": 348,
+     "x": 319,
      "w": 30,
-     "foot": 377
+     "foot": 335
     },
     {
-     "x": 341,
+     "x": 312,
      "w": 44,
-     "foot": 451
+     "foot": 409
     },
     {
-     "x": 70,
+     "x": 41,
      "w": 84,
-     "foot": 458
+     "foot": 416
     }
    ],
    "lamps": [
@@ -2532,9 +2545,9 @@
    },
    "doors": [
     {
-     "x": 235,
+     "x": 201,
      "w": 46,
-     "foot": 506
+     "foot": 428
     }
    ],
    "lamps": [
@@ -2633,9 +2646,9 @@
    },
    "doors": [
     {
-     "x": 68,
+     "x": 35,
      "w": 88,
-     "foot": 328
+     "foot": 290
     }
    ],
    "lamps": [
@@ -2850,9 +2863,9 @@
    },
    "doors": [
     {
-     "x": 204,
+     "x": 188,
      "w": 32,
-     "foot": 360
+     "foot": 350
     }
    ],
    "lamps": [
@@ -2940,9 +2953,9 @@
    },
    "doors": [
     {
-     "x": 160,
+     "x": 134,
      "w": 30,
-     "foot": 420
+     "foot": 337
     }
    ],
    "lamps": [
@@ -3030,9 +3043,9 @@
    },
    "doors": [
     {
-     "x": 310,
+     "x": 273,
      "w": 30,
-     "foot": 342
+     "foot": 321
     }
    ],
    "lamps": [
@@ -3120,9 +3133,9 @@
    },
    "doors": [
     {
-     "x": 260,
+     "x": 229,
      "w": 30,
-     "foot": 356
+     "foot": 334
     }
    ],
    "lamps": [
@@ -3210,9 +3223,9 @@
    },
    "doors": [
     {
-     "x": 89,
+     "x": 53,
      "w": 32,
-     "foot": 434
+     "foot": 402
     }
    ],
    "lamps": [
@@ -3300,14 +3313,14 @@
    },
    "doors": [
     {
-     "x": 247,
+     "x": 216,
      "w": 31,
-     "foot": 355
+     "foot": 339
     },
     {
-     "x": 302,
+     "x": 271,
      "w": 31,
-     "foot": 355
+     "foot": 339
     }
    ],
    "lamps": [
@@ -3395,9 +3408,9 @@
    },
    "doors": [
     {
-     "x": 155,
+     "x": 132,
      "w": 30,
-     "foot": 316
+     "foot": 288
     }
    ],
    "lamps": [
@@ -3485,9 +3498,9 @@
    },
    "doors": [
     {
-     "x": 193,
+     "x": 141,
      "w": 31,
-     "foot": 423
+     "foot": 391
     }
    ],
    "lamps": [
@@ -3575,9 +3588,9 @@
    },
    "doors": [
     {
-     "x": 242,
+     "x": 211,
      "w": 32,
-     "foot": 376
+     "foot": 331
     }
    ],
    "lamps": [
@@ -3665,9 +3678,9 @@
    },
    "doors": [
     {
-     "x": 143,
+     "x": 104,
      "w": 118,
-     "foot": 330
+     "foot": 304
     }
    ],
    "lamps": [
@@ -3777,9 +3790,9 @@
    },
    "doors": [
     {
-     "x": 184,
+     "x": 153,
      "w": 32,
-     "foot": 384
+     "foot": 351
     }
    ],
    "lamps": [
@@ -3878,14 +3891,14 @@
    },
    "doors": [
     {
-     "x": 79,
+     "x": 38,
      "w": 32,
-     "foot": 426
+     "foot": 395
     },
     {
-     "x": 426,
+     "x": 385,
      "w": 32,
-     "foot": 426
+     "foot": 395
     }
    ],
    "lamps": [
@@ -3973,9 +3986,9 @@
    },
    "doors": [
     {
-     "x": 180,
+     "x": 140,
      "w": 30,
-     "foot": 348
+     "foot": 325
     }
    ],
    "lamps": [
@@ -4063,14 +4076,14 @@
    },
    "doors": [
     {
-     "x": 169,
+     "x": 139,
      "w": 30,
-     "foot": 346
+     "foot": 331
     },
     {
-     "x": 392,
+     "x": 362,
      "w": 26,
-     "foot": 323
+     "foot": 308
     }
    ],
    "lamps": [
@@ -4158,9 +4171,9 @@
    },
    "doors": [
     {
-     "x": 210,
+     "x": 171,
      "w": 42,
-     "foot": 396
+     "foot": 363
     }
    ],
    "lamps": [
@@ -4248,9 +4261,9 @@
    },
    "doors": [
     {
-     "x": 185,
+     "x": 144,
      "w": 32,
-     "foot": 368
+     "foot": 334
     }
    ],
    "lamps": [
@@ -4338,9 +4351,9 @@
    },
    "doors": [
     {
-     "x": 217,
+     "x": 188,
      "w": 36,
-     "foot": 397
+     "foot": 371
     }
    ],
    "lamps": [
@@ -4428,9 +4441,9 @@
    },
    "doors": [
     {
-     "x": 246,
+     "x": 206,
      "w": 48,
-     "foot": 493
+     "foot": 426
     }
    ],
    "lamps": [
@@ -4529,9 +4542,9 @@
    },
    "doors": [
     {
-     "x": 279,
+     "x": 243,
      "w": 32,
-     "foot": 392
+     "foot": 345
     }
    ],
    "lamps": [
@@ -4621,9 +4634,9 @@
    },
    "doors": [
     {
-     "x": 174,
+     "x": 129,
      "w": 32,
-     "foot": 392
+     "foot": 367
     }
    ],
    "lamps": [
@@ -4717,9 +4730,9 @@
    ],
    "doors": [
     {
-     "x": 672,
+     "x": 635,
      "w": 32,
-     "foot": 664
+     "foot": 574
     }
    ],
    "lamps": [
@@ -4857,9 +4870,9 @@
    ],
    "doors": [
     {
-     "x": 214,
+     "x": 177,
      "w": 32,
-     "foot": 340
+     "foot": 308
     }
    ],
    "lamps": [
@@ -4964,9 +4977,9 @@
    ],
    "doors": [
     {
-     "x": 140,
+     "x": 103,
      "w": 168,
-     "foot": 284
+     "foot": 252
     }
    ],
    "lamps": [
@@ -5180,9 +5193,9 @@
    ],
    "doors": [
     {
-     "x": 92,
+     "x": 80,
      "w": 22,
-     "foot": 302
+     "foot": 292
     }
    ],
    "lamps": [
@@ -5319,9 +5332,9 @@
    ],
    "doors": [
     {
-     "x": 92,
+     "x": 80,
      "w": 22,
-     "foot": 302
+     "foot": 292
     }
    ],
    "lamps": [
@@ -5458,9 +5471,9 @@
    ],
    "doors": [
     {
-     "x": 113,
+     "x": 102,
      "w": 22,
-     "foot": 302
+     "foot": 292
     }
    ],
    "lamps": [
@@ -7554,7 +7567,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1204,
+      1076,
       1
      ],
      "w": 135,
@@ -7632,7 +7645,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1340,
+      1212,
       1
      ],
      "w": 135,
@@ -7788,7 +7801,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1800,
+      1672,
       1
      ],
      "w": 115,
@@ -7944,18 +7957,18 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1076,
+      1788,
       1
      ],
      "w": 127,
-     "h": 58,
+     "h": 49,
      "pivotPx": [
       53,
-      65
+      56
      ],
      "pivotUnity": [
       0.417,
-      -0.121
+      -0.143
      ]
     }
    },
@@ -8271,6 +8284,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     2,
     1.6,
@@ -8334,7 +8348,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1476,
+      1348,
       1
      ],
      "w": 82,
@@ -8349,6 +8363,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     2.6,
     1.6,
@@ -8412,7 +8427,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1559,
+      1431,
       1
      ],
      "w": 74,
@@ -8880,7 +8895,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1634,
+      1506,
       1
      ],
      "w": 165,
@@ -9300,14 +9315,14 @@
       1,
       1
      ],
-     "w": 300,
+     "w": 299,
      "h": 284,
      "pivotPx": [
-      68,
+      67,
       225
      ],
      "pivotUnity": [
-      0.227,
+      0.224,
       0.208
      ]
     },
@@ -9317,14 +9332,14 @@
       1,
       1
      ],
-     "w": 300,
+     "w": 299,
      "h": 284,
      "pivotPx": [
-      68,
+      67,
       225
      ],
      "pivotUnity": [
-      0.227,
+      0.224,
       0.208
      ]
     },
@@ -9334,14 +9349,14 @@
       1,
       1
      ],
-     "w": 300,
+     "w": 299,
      "h": 284,
      "pivotPx": [
-      68,
+      67,
       225
      ],
      "pivotUnity": [
-      0.227,
+      0.224,
       0.208
      ]
     },
@@ -9351,14 +9366,14 @@
       1,
       1
      ],
-     "w": 300,
+     "w": 299,
      "h": 263,
      "pivotPx": [
-      68,
+      67,
       226
      ],
      "pivotUnity": [
-      0.227,
+      0.224,
       0.141
      ]
     }
@@ -9455,7 +9470,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1298,
+      1436,
       286
      ],
      "w": 106,
@@ -9472,7 +9487,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1298,
+      1436,
       286
      ],
      "w": 106,
@@ -9489,7 +9504,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1298,
+      1436,
       286
      ],
      "w": 106,
@@ -9585,7 +9600,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1890,
+      1889,
       1
      ],
      "w": 144,
@@ -9692,7 +9707,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1375,
+      1374,
       1
      ],
      "w": 285,
@@ -9709,7 +9724,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1375,
+      1374,
       1
      ],
      "w": 285,
@@ -9726,7 +9741,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1375,
+      1374,
       1
      ],
      "w": 285,
@@ -9743,7 +9758,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1371,
+      1370,
       1
      ],
      "w": 285,
@@ -9771,7 +9786,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1110,
+      1248,
       286
      ],
      "w": 187,
@@ -9788,7 +9803,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1110,
+      1248,
       286
      ],
      "w": 187,
@@ -9805,7 +9820,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1110,
+      1248,
       286
      ],
      "w": 187,
@@ -9850,8 +9865,8 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1822,
-      286
+      1,
+      393
      ],
      "w": 224,
      "h": 35,
@@ -9867,8 +9882,8 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1822,
-      286
+      1,
+      393
      ],
      "w": 224,
      "h": 35,
@@ -9884,8 +9899,8 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1822,
-      286
+      1,
+      393
      ],
      "w": 224,
      "h": 35,
@@ -9901,7 +9916,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1681,
+      1819,
       265
      ],
      "w": 224,
@@ -9929,7 +9944,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1661,
+      1660,
       1
      ],
      "w": 108,
@@ -9946,7 +9961,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1661,
+      1660,
       1
      ],
      "w": 108,
@@ -9963,7 +9978,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1661,
+      1660,
       1
      ],
      "w": 108,
@@ -9980,7 +9995,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1657,
+      1656,
       1
      ],
      "w": 107,
@@ -10002,13 +10017,92 @@
     0.4
    ]
   },
+  "fuel_point": {
+   "drawnBy": "pieces/quay.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/quay_day.png",
+     "at": [
+      983,
+      286
+     ],
+     "w": 137,
+     "h": 58,
+     "pivotPx": [
+      68,
+      57
+     ],
+     "pivotUnity": [
+      0.496,
+      0.017
+     ]
+    },
+    "normal": {
+     "file": "pieces/quay_normal.png",
+     "at": [
+      983,
+      286
+     ],
+     "w": 137,
+     "h": 58,
+     "pivotPx": [
+      68,
+      57
+     ],
+     "pivotUnity": [
+      0.496,
+      0.017
+     ]
+    },
+    "height": {
+     "file": "pieces/quay_height.png",
+     "at": [
+      983,
+      286
+     ],
+     "w": 137,
+     "h": 58,
+     "pivotPx": [
+      68,
+      57
+     ],
+     "pivotUnity": [
+      0.496,
+      0.017
+     ]
+    },
+    "snow": {
+     "file": "pieces/quay_over.png",
+     "at": [
+      1165,
+      265
+     ],
+     "w": 137,
+     "h": 52,
+     "pivotPx": [
+      68,
+      59
+     ],
+     "pivotUnity": [
+      0.496,
+      -0.135
+     ]
+    }
+   },
+   "what": "fuel for boats: a steel tank on a timber cradle, a hand pump with its hose, two drums and a bucket of sand",
+   "metres": [
+    4.4,
+    1.5,
+    1.9
+   ]
+  },
   "casks_row": {
    "drawnBy": "pieces/quay.cjs",
    "layers": {
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      214,
+      439,
       393
      ],
      "w": 140,
@@ -10025,7 +10119,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      214,
+      439,
       393
      ],
      "w": 140,
@@ -10042,7 +10136,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      214,
+      439,
       393
      ],
      "w": 140,
@@ -10059,7 +10153,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1,
+      125,
       366
      ],
      "w": 138,
@@ -10138,7 +10232,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1278,
+      1416,
       265
      ],
      "w": 80,
@@ -10166,7 +10260,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      87,
+      312,
       393
      ],
      "w": 20,
@@ -10183,7 +10277,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      87,
+      312,
       393
      ],
      "w": 20,
@@ -10200,7 +10294,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      87,
+      312,
       393
      ],
      "w": 20,
@@ -10217,7 +10311,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      296,
+      420,
       366
      ],
      "w": 16,
@@ -10245,7 +10339,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1897,
+      1896,
       1
      ],
      "w": 120,
@@ -10262,7 +10356,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1897,
+      1896,
       1
      ],
      "w": 120,
@@ -10279,7 +10373,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1897,
+      1896,
       1
      ],
      "w": 120,
@@ -10296,7 +10390,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1561,
+      1699,
       265
      ],
      "w": 119,
@@ -10312,6 +10406,7 @@
     }
    },
    "what": "a lift of deals in a chain sling. The pivot is the hook it hangs from",
+   "solid": false,
    "metres": [
     3.6,
     0.8,
@@ -10324,7 +10419,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      302,
+      301,
       1
      ],
      "w": 335,
@@ -10341,7 +10436,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      302,
+      301,
       1
      ],
      "w": 335,
@@ -10358,7 +10453,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      302,
+      301,
       1
      ],
      "w": 335,
@@ -10375,7 +10470,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      302,
+      301,
       1
      ],
      "w": 335,
@@ -10403,7 +10498,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      108,
+      333,
       393
      ],
      "w": 30,
@@ -10420,7 +10515,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      108,
+      333,
       393
      ],
      "w": 30,
@@ -10437,7 +10532,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      108,
+      333,
       393
      ],
      "w": 30,
@@ -10454,8 +10549,8 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1999,
-      265
+      94,
+      366
      ],
      "w": 30,
      "h": 32,
@@ -10482,7 +10577,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      64,
+      289,
       393
      ],
      "w": 22,
@@ -10499,7 +10594,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      64,
+      289,
       393
      ],
      "w": 22,
@@ -10516,7 +10611,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      64,
+      289,
       393
      ],
      "w": 22,
@@ -10533,7 +10628,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      349,
+      473,
       366
      ],
      "w": 13,
@@ -10561,7 +10656,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      355,
+      580,
       393
      ],
      "w": 22,
@@ -10578,7 +10673,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      355,
+      580,
       393
      ],
      "w": 22,
@@ -10595,7 +10690,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      355,
+      580,
       393
      ],
      "w": 22,
@@ -10612,7 +10707,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      326,
+      450,
       366
      ],
      "w": 22,
@@ -10640,7 +10735,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1537,
+      1675,
       286
      ],
      "w": 79,
@@ -10657,7 +10752,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1537,
+      1675,
       286
      ],
      "w": 79,
@@ -10674,7 +10769,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1537,
+      1675,
       286
      ],
      "w": 79,
@@ -10691,7 +10786,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1198,
+      1336,
       265
      ],
      "w": 79,
@@ -10719,7 +10814,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1438,
+      1576,
       286
      ],
      "w": 98,
@@ -10736,7 +10831,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1438,
+      1576,
       286
      ],
      "w": 98,
@@ -10753,7 +10848,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1438,
+      1576,
       286
      ],
      "w": 98,
@@ -10770,7 +10865,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1359,
+      1497,
       265
      ],
      "w": 98,
@@ -10798,7 +10893,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1405,
+      1543,
       286
      ],
      "w": 32,
@@ -10815,7 +10910,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1405,
+      1543,
       286
      ],
      "w": 32,
@@ -10832,7 +10927,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1405,
+      1543,
       286
      ],
      "w": 32,
@@ -10849,7 +10944,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1165,
+      1303,
       265
      ],
      "w": 32,
@@ -10877,7 +10972,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1617,
+      1755,
       286
      ],
      "w": 22,
@@ -10894,7 +10989,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1617,
+      1755,
       286
      ],
      "w": 22,
@@ -10911,7 +11006,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1617,
+      1755,
       286
      ],
      "w": 22,
@@ -10928,7 +11023,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1538,
+      1676,
       265
      ],
      "w": 22,
@@ -10956,7 +11051,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      139,
+      364,
       393
      ],
      "w": 74,
@@ -10973,7 +11068,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      139,
+      364,
       393
      ],
      "w": 74,
@@ -10990,7 +11085,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      139,
+      364,
       393
      ],
      "w": 74,
@@ -11007,7 +11102,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      203,
+      327,
       366
      ],
      "w": 73,
@@ -11035,7 +11130,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1720,
+      1858,
       286
      ],
      "w": 101,
@@ -11052,7 +11147,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1720,
+      1858,
       286
      ],
      "w": 101,
@@ -11069,7 +11164,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1720,
+      1858,
       286
      ],
      "w": 101,
@@ -11086,8 +11181,8 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1906,
-      265
+      1,
+      366
      ],
      "w": 92,
      "h": 33,
@@ -11114,7 +11209,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      638,
+      637,
       1
      ],
      "w": 30,
@@ -11131,7 +11226,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      638,
+      637,
       1
      ],
      "w": 30,
@@ -11148,7 +11243,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      638,
+      637,
       1
      ],
      "w": 30,
@@ -11165,7 +11260,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1344,
+      1343,
       1
      ],
      "w": 26,
@@ -11181,6 +11276,7 @@
     }
    },
    "what": "a gangway of battened planks, 6 m, a rope to hold on to. The pivot is its head on the lip; it comes down 1.2 m to a deck in the south",
+   "solid": false,
    "metres": [
     0.9,
     6,
@@ -11272,7 +11368,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1770,
+      1769,
       1
      ],
      "w": 126,
@@ -11289,7 +11385,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1770,
+      1769,
       1
      ],
      "w": 126,
@@ -11306,7 +11402,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1770,
+      1769,
       1
      ],
      "w": 126,
@@ -11323,7 +11419,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1765,
+      1764,
       1
      ],
      "w": 124,
@@ -11430,7 +11526,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      983,
+      1121,
       286
      ],
      "w": 126,
@@ -11447,7 +11543,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      983,
+      1121,
       286
      ],
      "w": 126,
@@ -11464,7 +11560,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      983,
+      1121,
       286
      ],
      "w": 126,
@@ -11509,7 +11605,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1640,
+      1778,
       286
      ],
      "w": 79,
@@ -11526,7 +11622,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1640,
+      1778,
       286
      ],
      "w": 79,
@@ -11543,7 +11639,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1640,
+      1778,
       286
      ],
      "w": 79,
@@ -11560,7 +11656,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      1458,
+      1596,
       265
      ],
      "w": 79,
@@ -11588,7 +11684,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      1,
+      226,
       393
      ],
      "w": 62,
@@ -11605,7 +11701,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      1,
+      226,
       393
      ],
      "w": 62,
@@ -11622,7 +11718,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      1,
+      226,
       393
      ],
      "w": 62,
@@ -11639,7 +11735,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      140,
+      264,
       366
      ],
      "w": 62,
@@ -11814,7 +11910,7 @@
     "night": {
      "file": "pieces/quay_over.png",
      "at": [
-      277,
+      401,
       366
      ],
      "w": 18,
@@ -11923,7 +12019,7 @@
     "night": {
      "file": "pieces/quay_over.png",
      "at": [
-      313,
+      437,
       366
      ],
      "w": 12,
@@ -11964,7 +12060,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      990,
+      989,
       1
      ],
      "w": 384,
@@ -11981,7 +12077,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      990,
+      989,
       1
      ],
      "w": 384,
@@ -11998,7 +12094,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      990,
+      989,
       1
      ],
      "w": 384,
@@ -12015,7 +12111,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      959,
+      958,
       1
      ],
      "w": 384,
@@ -12031,6 +12127,7 @@
     }
    },
    "what": "the float under the church point: planks on logs, two posts it rides on, a ladder up the wall",
+   "solid": false,
    "metres": [
     12,
     3,
@@ -12043,7 +12140,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      669,
+      668,
       1
      ],
      "w": 320,
@@ -12060,7 +12157,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      669,
+      668,
       1
      ],
      "w": 320,
@@ -12077,7 +12174,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      669,
+      668,
       1
      ],
      "w": 320,
@@ -12094,7 +12191,7 @@
     "snow": {
      "file": "pieces/quay_over.png",
      "at": [
-      638,
+      637,
       1
      ],
      "w": 320,
@@ -12110,6 +12207,7 @@
     }
    },
    "what": "the pilots' float: tarred, its kerb white, a boat hook and fenders of rope",
+   "solid": false,
    "metres": [
     10,
     3,
@@ -12189,6 +12287,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 0 degrees from east toward north",
+   "solid": false,
    "metres": [
     6.4,
     0.4,
@@ -12268,6 +12367,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 15 degrees from east toward north",
+   "solid": false,
    "metres": [
     6.2,
     2,
@@ -12347,6 +12447,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 30 degrees from east toward north",
+   "solid": false,
    "metres": [
     5.6,
     3.4,
@@ -12426,6 +12527,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 45 degrees from east toward north",
+   "solid": false,
    "metres": [
     4.6,
     4.6,
@@ -12505,6 +12607,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 60 degrees from east toward north",
+   "solid": false,
    "metres": [
     3.4,
     5.6,
@@ -12584,6 +12687,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 75 degrees from east toward north",
+   "solid": false,
    "metres": [
     2,
     6.2,
@@ -12663,6 +12767,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 90 degrees from east toward north",
+   "solid": false,
    "metres": [
     0.4,
     6.4,
@@ -12742,6 +12847,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 105 degrees from east toward north",
+   "solid": false,
    "metres": [
     2,
     6.2,
@@ -12821,6 +12927,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 120 degrees from east toward north",
+   "solid": false,
    "metres": [
     3.4,
     5.6,
@@ -12900,6 +13007,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 135 degrees from east toward north",
+   "solid": false,
    "metres": [
     4.6,
     4.6,
@@ -12979,6 +13087,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 150 degrees from east toward north",
+   "solid": false,
    "metres": [
     5.6,
     3.4,
@@ -13058,6 +13167,7 @@
     }
    },
    "what": "a pine of the boom, 6 m on the map, 165 degrees from east toward north",
+   "solid": false,
    "metres": [
     6.2,
     2,
@@ -13137,6 +13247,7 @@
     }
    },
    "what": "saw logs packed inside the boom, lying east and west",
+   "solid": false,
    "metres": [
     10,
     6,
@@ -13216,6 +13327,7 @@
     }
    },
    "what": "saw logs packed inside the boom, lying a little across the stream, a hole of open water among them",
+   "solid": false,
    "metres": [
     10,
     6,
@@ -13295,6 +13407,7 @@
     }
    },
    "what": "the loose edge of the drive: packed to the north and west, a few strays swung round at the south-east",
+   "solid": false,
    "metres": [
     10,
     6,
@@ -14273,6 +14386,7 @@
     }
    },
    "what": "the north edge of the cut: the lines scored for the next row, a saw kerf begun, a plank to stand on, slush and chips. Flat; the pivot is on the water's edge",
+   "solid": false,
    "metres": [
     5,
     1.9,
@@ -14456,9 +14570,9 @@
    ],
    "doors": [
     {
-     "x": 22,
+     "x": 12,
      "w": 22,
-     "foot": 101
+     "foot": 90
     }
    ],
    "lamps": [
@@ -14573,9 +14687,9 @@
    ],
    "doors": [
     {
-     "x": 53,
+     "x": 43,
      "w": 22,
-     "foot": 91
+     "foot": 81
     }
    ],
    "lamps": [
@@ -14807,6 +14921,7 @@
     }
    },
    "what": "ploughed snow, heaped",
+   "solid": false,
    "metres": [
     3,
     1,
@@ -14869,6 +14984,7 @@
     }
    },
    "what": "ploughed snow, higher, a shovel left in it",
+   "solid": false,
    "metres": [
     3,
     1.1,
@@ -15965,7 +16081,7 @@
     "snow": {
      "file": "pieces/sugar_over.png",
      "at": [
-      729,
+      690,
       1
      ],
      "w": 13,
@@ -15981,6 +16097,7 @@
     }
    },
    "what": "a sap pail with its round tin lid, hung from a spout; pivot at the foot of the trunk's south side",
+   "solid": false,
    "metres": [
     0.5,
     0.4,
@@ -16060,6 +16177,7 @@
     }
    },
    "what": "two sap pails on one big maple, one higher than the other",
+   "solid": false,
    "metres": [
     0.85,
     0.4,
@@ -16202,7 +16320,7 @@
     "snow": {
      "file": "pieces/sugar_over.png",
      "at": [
-      561,
+      522,
       1
      ],
      "w": 28,
@@ -16281,7 +16399,7 @@
     "snow": {
      "file": "pieces/sugar_over.png",
      "at": [
-      616,
+      577,
       1
      ],
      "w": 60,
@@ -16360,7 +16478,7 @@
     "snow": {
      "file": "pieces/sugar_over.png",
      "at": [
-      743,
+      704,
       1
      ],
      "w": 94,
@@ -16436,27 +16554,10 @@
       -0.031
      ]
     },
-    "snow": {
-     "file": "pieces/sugar_over.png",
-     "at": [
-      522,
-      1
-     ],
-     "w": 38,
-     "h": 20,
-     "pivotPx": [
-      19,
-      28
-     ],
-     "pivotUnity": [
-      0.5,
-      -0.4
-     ]
-    },
     "night": {
      "file": "pieces/sugar_over.png",
      "at": [
-      590,
+      551,
       1
      ],
      "w": 25,
@@ -16706,7 +16807,7 @@
     "snow": {
      "file": "pieces/sugar_over.png",
      "at": [
-      677,
+      638,
       1
      ],
      "w": 44,
@@ -16959,6 +17060,7 @@
     }
    },
    "what": "clean pails nested in stacks, rims down, with a heap of lids",
+   "solid": false,
    "metres": [
     1.55,
     0.8,
@@ -17039,7 +17141,7 @@
     "night": {
      "file": "pieces/sugar_over.png",
      "at": [
-      722,
+      683,
       1
      ],
      "w": 6,
@@ -18016,7 +18118,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      1360,
+      1379,
       1
      ],
      "w": 122,
@@ -18033,7 +18135,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      1360,
+      1379,
       1
      ],
      "w": 122,
@@ -18050,7 +18152,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      1360,
+      1379,
       1
      ],
      "w": 122,
@@ -18067,7 +18169,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      723,
+      742,
       1
      ],
      "w": 122,
@@ -18406,7 +18508,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      1769,
+      1788,
       1
      ],
      "w": 30,
@@ -18423,7 +18525,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      1769,
+      1788,
       1
      ],
      "w": 30,
@@ -18440,7 +18542,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      1769,
+      1788,
       1
      ],
      "w": 30,
@@ -18457,7 +18559,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1656,
+      1675,
       1
      ],
      "w": 22,
@@ -18478,7 +18580,85 @@
     2.4
    ]
   },
-  "sign_ways": {
+  "sign_ways_w": {
+   "drawnBy": "pieces/town.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/town_day.png",
+     "at": [
+      1295,
+      1
+     ],
+     "w": 83,
+     "h": 79,
+     "pivotPx": [
+      77,
+      80
+     ],
+     "pivotUnity": [
+      0.928,
+      -0.013
+     ]
+    },
+    "normal": {
+     "file": "pieces/town_normal.png",
+     "at": [
+      1295,
+      1
+     ],
+     "w": 83,
+     "h": 79,
+     "pivotPx": [
+      77,
+      80
+     ],
+     "pivotUnity": [
+      0.928,
+      -0.013
+     ]
+    },
+    "height": {
+     "file": "pieces/town_height.png",
+     "at": [
+      1295,
+      1
+     ],
+     "w": 83,
+     "h": 79,
+     "pivotPx": [
+      77,
+      80
+     ],
+     "pivotUnity": [
+      0.928,
+      -0.013
+     ]
+    },
+    "snow": {
+     "file": "pieces/town_over.png",
+     "at": [
+      665,
+      1
+     ],
+     "w": 76,
+     "h": 77,
+     "pivotPx": [
+      70,
+      81
+     ],
+     "pivotUnity": [
+      0.921,
+      -0.052
+     ]
+    }
+   },
+   "metres": [
+    3,
+    0.5,
+    3.1
+   ]
+  },
+  "sign_ways_e": {
    "drawnBy": "pieces/town.cjs",
    "layers": {
     "day": {
@@ -18487,14 +18667,14 @@
       1211,
       1
      ],
-     "w": 148,
+     "w": 83,
      "h": 79,
      "pivotPx": [
-      71,
+      6,
       80
      ],
      "pivotUnity": [
-      0.48,
+      0.072,
       -0.013
      ]
     },
@@ -18504,14 +18684,14 @@
       1211,
       1
      ],
-     "w": 148,
+     "w": 83,
      "h": 79,
      "pivotPx": [
-      71,
+      6,
       80
      ],
      "pivotUnity": [
-      0.48,
+      0.072,
       -0.013
      ]
     },
@@ -18521,14 +18701,14 @@
       1211,
       1
      ],
-     "w": 148,
+     "w": 83,
      "h": 79,
      "pivotPx": [
-      71,
+      6,
       80
      ],
      "pivotUnity": [
-      0.48,
+      0.072,
       -0.013
      ]
     },
@@ -18538,20 +18718,20 @@
       588,
       1
      ],
-     "w": 134,
+     "w": 76,
      "h": 78,
      "pivotPx": [
-      64,
+      6,
       81
      ],
      "pivotUnity": [
-      0.478,
+      0.079,
       -0.038
      ]
     }
    },
    "metres": [
-    3.6,
+    3,
     0.5,
     3.1
    ]
@@ -18691,7 +18871,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1317,
+      1336,
       1
      ],
      "w": 164,
@@ -18925,7 +19105,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1748,
+      1767,
       1
      ],
      "w": 104,
@@ -18952,7 +19132,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      1598,
+      1617,
       1
      ],
      "w": 170,
@@ -18969,7 +19149,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      1598,
+      1617,
       1
      ],
      "w": 170,
@@ -18986,7 +19166,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      1598,
+      1617,
       1
      ],
      "w": 170,
@@ -19003,7 +19183,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1047,
+      1066,
       1
      ],
      "w": 170,
@@ -19330,6 +19510,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.1,
     1.5,
@@ -19342,7 +19523,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      1800,
+      1819,
       1
      ],
      "w": 98,
@@ -19359,7 +19540,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      1800,
+      1819,
       1
      ],
      "w": 98,
@@ -19376,7 +19557,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      1800,
+      1819,
       1
      ],
      "w": 98,
@@ -19393,7 +19574,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1482,
+      1501,
       1
      ],
      "w": 98,
@@ -19408,6 +19589,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.1,
     1.5,
@@ -19420,7 +19602,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      1899,
+      1918,
       1
      ],
      "w": 98,
@@ -19437,7 +19619,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      1899,
+      1918,
       1
      ],
      "w": 98,
@@ -19454,7 +19636,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      1899,
+      1918,
       1
      ],
      "w": 98,
@@ -19471,7 +19653,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1218,
+      1237,
       1
      ],
      "w": 98,
@@ -19486,6 +19668,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.1,
     1.5,
@@ -19781,6 +19964,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     2.2,
     1.4,
@@ -19842,6 +20026,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     2.4,
     1.3,
@@ -19903,6 +20088,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3,
     1.1,
@@ -20135,7 +20321,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1581,
+      1600,
       1
      ],
      "w": 74,
@@ -20291,7 +20477,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1853,
+      1872,
       1
      ],
      "w": 80,
@@ -20401,6 +20587,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     7.4,
     0.4,
@@ -20621,7 +20808,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      961,
+      980,
       1
      ],
      "w": 85,
@@ -20699,7 +20886,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1679,
+      1698,
       1
      ],
      "w": 68,
@@ -20882,7 +21069,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      1483,
+      1502,
       1
      ],
      "w": 114,
@@ -20899,7 +21086,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      1483,
+      1502,
       1
      ],
      "w": 114,
@@ -20916,7 +21103,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      1483,
+      1502,
       1
      ],
      "w": 114,
@@ -20933,7 +21120,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      846,
+      865,
       1
      ],
      "w": 114,
@@ -21165,7 +21352,8 @@
       0.46
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_red_b": {
    "drawnBy": "pieces/ways.cjs",
@@ -21221,7 +21409,8 @@
       0.527
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_red_c": {
    "drawnBy": "pieces/ways.cjs",
@@ -21277,7 +21466,8 @@
       0.429
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_gold_a": {
    "drawnBy": "pieces/ways.cjs",
@@ -21333,7 +21523,8 @@
       0.587
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_gold_b": {
    "drawnBy": "pieces/ways.cjs",
@@ -21389,7 +21580,8 @@
       0.564
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_gold_c": {
    "drawnBy": "pieces/ways.cjs",
@@ -21445,7 +21637,8 @@
       0.545
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_birch_a": {
    "drawnBy": "pieces/ways.cjs",
@@ -21501,7 +21694,8 @@
       0.547
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_birch_b": {
    "drawnBy": "pieces/ways.cjs",
@@ -21557,7 +21751,8 @@
       0.559
      ]
     }
-   }
+   },
+   "solid": false
   },
   "leaves_birch_c": {
    "drawnBy": "pieces/ways.cjs",
@@ -21613,7 +21808,8 @@
       0.551
      ]
     }
-   }
+   },
+   "solid": false
   },
   "hull_frame": {
    "drawnBy": "pieces/yard.cjs",
@@ -22162,6 +22358,7 @@
     }
    },
    "what": "a low drift of shavings, pale curls; lies flat",
+   "solid": false,
    "metres": [
     2.6,
     1.7,
@@ -23595,6 +23792,7 @@
     }
    },
    "what": "the launching ways: seven greased timbers from under the hull down to the river, her sliding ways and the cradle timbers at their head; one flat piece, map metres",
+   "solid": false,
    "metres": [
     26,
     27,
@@ -23674,6 +23872,7 @@
     }
    },
    "what": "the mending slip's rails, 3 by 12 map metres, north and south; repeats end to end",
+   "solid": false,
    "metres": [
     3,
     12,
@@ -24116,9 +24315,9 @@
   "buildings/church_day.png": {
    "w": 478,
    "h": 1113,
-   "bytes": 35900,
+   "bytes": 35998,
    "memory": 2128056,
-   "rgbaSha256": "d90af8bc305f309c40ec6e7af510cf9a5d4de51d9f27a70a94028e07922b133f"
+   "rgbaSha256": "7047208d6724f0aacb17285f5b54778546ea7eca13c940d4509802cdcc59a48e"
   },
   "buildings/church_height.png": {
    "w": 478,
@@ -24129,10 +24328,10 @@
   },
   "buildings/church_night.png": {
    "w": 312,
-   "h": 142,
-   "bytes": 1602,
-   "memory": 177216,
-   "rgbaSha256": "8171871d69b9666fbb9c1c7af3a3767202ae72bcaed69b8de9077195358de912"
+   "h": 376,
+   "bytes": 2217,
+   "memory": 469248,
+   "rgbaSha256": "0029c29544bebb5c42bc730312d8ba5a6cb49947d6c6f6075e220893e0143f9a"
   },
   "buildings/church_normal.png": {
    "w": 478,
@@ -24186,16 +24385,16 @@
   "buildings/doctor_day.png": {
    "w": 408,
    "h": 386,
-   "bytes": 13952,
+   "bytes": 13917,
    "memory": 629952,
-   "rgbaSha256": "2b6e2874d9beaad5ebc5f34f3ab684346cf5151ce64293cd479c3223331da543"
+   "rgbaSha256": "140c8e8567c069d821d2cfeabd994c90e100c13d87a138abd432e79faaac5815"
   },
   "buildings/doctor_height.png": {
    "w": 408,
    "h": 386,
    "bytes": 9806,
    "memory": 629952,
-   "rgbaSha256": "026d7ca8cff117f401d91144a2a9ee4bbfb247f5a8813d0df02338d872be6997"
+   "rgbaSha256": "9cc9ef28a4ac39ddae4cb93672bc76e4988263c48733cf4915d9cfa2102aeef6"
   },
   "buildings/doctor_night.png": {
    "w": 303,
@@ -24207,16 +24406,16 @@
   "buildings/doctor_normal.png": {
    "w": 408,
    "h": 386,
-   "bytes": 3553,
+   "bytes": 3555,
    "memory": 629952,
-   "rgbaSha256": "985462e989e2bdc74e42afe32d6a99c6c9cbb7b27f85f2a2d8a269768a77f7c7"
+   "rgbaSha256": "74b9489c4a2f4f680e116a4add13476565c2d1cd0375d47966cc9749e8147df9"
   },
   "buildings/doctor_winter.png": {
    "w": 408,
    "h": 374,
-   "bytes": 5805,
+   "bytes": 5812,
    "memory": 610368,
-   "rgbaSha256": "6a982b323790dbe555e8c43e4ab4ba717a61460beb6a72f45bea844f750888f0"
+   "rgbaSha256": "21198a65b89b385077f846c217b2eab60138de9caa7c46e714b7103e342811e2"
   },
   "buildings/farm_3_day.png": {
    "w": 358,
@@ -25677,30 +25876,30 @@
   "pieces/farm_day.png": {
    "w": 2016,
    "h": 331,
-   "bytes": 67508,
+   "bytes": 67621,
    "memory": 2669184,
-   "rgbaSha256": "905de9ab22d8ac61283a8b597e51bf7c6794e88dfa4250d22a9b9cc7b05f4487"
+   "rgbaSha256": "1da7886b14a1651136d4c7b3af1af92c5c68451fb5b660492550ae8fb0ec0c26"
   },
   "pieces/farm_height.png": {
    "w": 2016,
    "h": 331,
-   "bytes": 124820,
+   "bytes": 124963,
    "memory": 2669184,
-   "rgbaSha256": "d0dc6905dccd6f29c10849e33deb3bbc97d25fd1be08f3f7775b29d319955c64"
+   "rgbaSha256": "b0bf334b8fb20d098f55b8ce28a25c2b8b7bf7a6c8ba94323eda82d8a1582aad"
   },
   "pieces/farm_normal.png": {
    "w": 2016,
    "h": 331,
-   "bytes": 104291,
+   "bytes": 104395,
    "memory": 2669184,
-   "rgbaSha256": "c3f790668ce47867248fadd82f09163a4665d4e81126cd134597e7d8b02bf932"
+   "rgbaSha256": "3970794bb9bcb39d49f96251ed143b8338f5c4060959451b62efef8284dbc6e0"
   },
   "pieces/farm_over.png": {
    "w": 1916,
    "h": 280,
-   "bytes": 22180,
+   "bytes": 22112,
    "memory": 2145920,
-   "rgbaSha256": "b31c902c1ad836f5ddcc9e849b72714a94b72698bfa6e6e644bd6a5a921cbbdb"
+   "rgbaSha256": "158d65ae2fa917633ce76dfa1f697a4b7d85a681b87005ad279343e39fc0f3b8"
   },
   "pieces/ice_day.png": {
    "w": 79,
@@ -25731,32 +25930,32 @@
    "rgbaSha256": "1244b7cf63e0dd2bdc8f1d50b217cf965c1522a5178718582aaa84bccf9c282a"
   },
   "pieces/quay_day.png": {
-   "w": 2047,
+   "w": 2017,
    "h": 429,
-   "bytes": 60815,
-   "memory": 3512652,
-   "rgbaSha256": "31ca42e00dbe3a4b4ae8b7f248a93734fa8ee494322dcf60371b3895275abea3"
+   "bytes": 60966,
+   "memory": 3461172,
+   "rgbaSha256": "4c8480d76e8c7dfb7ec55506d8cbbb8d857110252b824226c393fb4ae513e11f"
   },
   "pieces/quay_height.png": {
-   "w": 2047,
+   "w": 2017,
    "h": 429,
-   "bytes": 87966,
-   "memory": 3512652,
-   "rgbaSha256": "7abfe1fac9fba3fe304a585d112e87597751744732591cb4f8517d2455db5cb2"
+   "bytes": 89072,
+   "memory": 3461172,
+   "rgbaSha256": "ebc27e7abc9af0e9544f612e209746752f7e888fd1628d82cfca32d045ca1fb1"
   },
   "pieces/quay_normal.png": {
-   "w": 2047,
+   "w": 2017,
    "h": 429,
-   "bytes": 40477,
-   "memory": 3512652,
-   "rgbaSha256": "ebda9fc81ecb22604a5acc82beb0413a8f682607a50399feadd2ec7ff18d0bba"
+   "bytes": 41007,
+   "memory": 3461172,
+   "rgbaSha256": "bb9a305ced71cd392c84ebffe92778b3a46e9f826a64aacce7371fd4411581d3"
   },
   "pieces/quay_over.png": {
-   "w": 2035,
-   "h": 397,
-   "bytes": 22090,
-   "memory": 3231580,
-   "rgbaSha256": "9221ae1d2ce31652049c89f43a09b7172e6a08b18c18d05cf040cf849c8ab8ed"
+   "w": 2044,
+   "h": 400,
+   "bytes": 22680,
+   "memory": 3270400,
+   "rgbaSha256": "c80b5c6c7683446ddadece1935d5890f113b7d67964738395006632b28ad87b7"
   },
   "pieces/river_day.png": {
    "w": 2003,
@@ -25836,39 +26035,39 @@
    "rgbaSha256": "763671b52d4d535bb88b1864d0d6db147ef04c8aa656461af271b350ccca4bf2"
   },
   "pieces/sugar_over.png": {
-   "w": 838,
+   "w": 799,
    "h": 68,
-   "bytes": 3452,
-   "memory": 227936,
-   "rgbaSha256": "7c98c19683f678d69f989f24d5ff182cc6fcbf0d98f7d3062b0ab4901cc76251"
+   "bytes": 3332,
+   "memory": 217328,
+   "rgbaSha256": "38da448c731dd8f959ce7be4e31ce1ba2b27ded8729bc10361ff930807d0c31e"
   },
   "pieces/town_day.png": {
-   "w": 2006,
+   "w": 2017,
    "h": 246,
-   "bytes": 55805,
-   "memory": 1973904,
-   "rgbaSha256": "201c63897242168d76b336abb8e2a76ce62e7f78e103145be7b2a4518df64f55"
+   "bytes": 56178,
+   "memory": 1984728,
+   "rgbaSha256": "5a9338dc8b7c4b5fcc591edd84ee1c8693f7e694c1459780b93139f8c3c3e481"
   },
   "pieces/town_height.png": {
-   "w": 2006,
+   "w": 2017,
    "h": 246,
-   "bytes": 73515,
-   "memory": 1973904,
-   "rgbaSha256": "35311388ae49cab6b7cb887b6730807ac809adf7314f87df4c2b9e66cd2801b2"
+   "bytes": 73893,
+   "memory": 1984728,
+   "rgbaSha256": "e569a6499a045825f2f82dccbb87666c86a0986d044c2a6c20c0c4f60855f83b"
   },
   "pieces/town_normal.png": {
-   "w": 2006,
+   "w": 2017,
    "h": 246,
-   "bytes": 62945,
-   "memory": 1973904,
-   "rgbaSha256": "2e60cab0919ea5a491e0403d0d627ad1687569ab364bb79b13f01e26fc958c59"
+   "bytes": 63153,
+   "memory": 1984728,
+   "rgbaSha256": "8b81fc48c0714fdd4fc9783e53c18f1ec0216657904f4681eaa72c4c0f0edf83"
   },
   "pieces/town_over.png": {
-   "w": 1934,
+   "w": 1953,
    "h": 198,
-   "bytes": 17473,
-   "memory": 1531728,
-   "rgbaSha256": "d2ef773bc34af145b266cde1c41e5ed27d9c44f5d3e01cac6af4a55af776f756"
+   "bytes": 17568,
+   "memory": 1546776,
+   "rgbaSha256": "992f10667ebffd0f0b99a3d523f304b69f3b3b9657001c2497051c468a7d1ed9"
   },
   "pieces/ways_day.png": {
    "w": 1556,
