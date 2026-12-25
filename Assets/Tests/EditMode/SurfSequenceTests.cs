@@ -79,7 +79,7 @@ namespace HiddenHarbours.Tests.EditMode
         // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
         // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
         // flat tones and scattered glints on calm water; no march, front, clock or height changed.
-        const string BaseWaterHash = "063c1e8a7a1245ede4b1e229bf3eac18728405056e163e0abf57da40094f460f";
+        const string BaseWaterHash = "7cb4defe754babefe225325fe730384beba4e1e20d1c8e83b71f65c804bb935f";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -579,7 +579,7 @@ namespace HiddenHarbours.Tests.EditMode
                     // fresh sheet to keep the breaker visible at spring low, and the left foam's own churn
                     // _WashLeftFoamForm (1, 2, 8, 0.5), and the shore lip _SurfShoreLip (0.25, 0, 0, 0: narrowed off the beach only,
                     // the round tear off after the blind verdict of 12-17), the openings _SurfShoreOpen (0.06, 0.3, 0.5, 0.5) and the older foam
-                    // _SurfShoreResidue (0.65, 3, 1, 0), and the breaker's stepped lip _SurfLipTones (0.27, 1, 0.14, 0.27).
+                    // _SurfShoreResidue (0.65, 3, 1, 0.85), and the breaker's stepped lip _SurfLipTones (0.27, 1, 0.14, 0.27).
                     // _SurfLipTravel (1, 0.36, 0.68, 0.85) resolves the lip within a step so its whitening travels shoreward.
                     // _SurfJoin (0.75, 0.83, 0.6, 0.78) joins the lip at the still line and overlaps the older wash.
                     // _SurfBank tapers the lip and opens the foam left on shallow banks. _WashBend trims the wash stroke on tight bends.
@@ -630,7 +630,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  // _WashLipLobes breaks the still line's ruled stripes into lobes. Never offshore.
                                  "    - _WashLipLobes: {r: 2.4, g: 0.1, b: 1, a: 0.4}\n",
                                  "    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}\n",
-                                 "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
+                                 "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0.85}\n" })
                     {
                         Assert.That(Regex.Matches(yaml, Regex.Escape(beachKey)).Count, Is.EqualTo(1), files[i] + ": " + beachKey.Trim());
                         yaml = yaml.Replace(beachKey, "");

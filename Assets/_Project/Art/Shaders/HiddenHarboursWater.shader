@@ -574,9 +574,9 @@ Shader "HiddenHarbours/Water"
         // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
         // fresh to x here as it ages (0 = no openings, bit-exact), and its colour walks in y flat tones (0 = the smooth
         // walk, bit-exact), its freshness read over z metres so a lone fresh buffer cell (the dots) cannot lift a tone
-        // on its own (0 = the residue's own read). w unused. Twins: WaterSurface.ShoreResidueOpenThreshold /
+        // on its own (0 = the residue's own read). w = the least wash share where a wave breaks. Twins: WaterSurface.ShoreResidueOpenThreshold /
         // ShoreResidueFreshTone.
-        _SurfShoreResidue  ("Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w unused", Vector) = (0, 0, 0, 0)
+        _SurfShoreResidue  ("Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w least share where a wave breaks (0 off)", Vector) = (0, 0, 0, 0)
         // THE SHORE FOAM'S MARBLING (the owner, 11-25: "the shoreline foam still exhibits marbling ... smoother and
         // less distracting"). The shore surf's whitewater is its churn thresholded, patches with water between them,
         // and the wash and the shore line then tear what is left with the one foam sheet's fine lace: together a
@@ -10832,6 +10832,11 @@ Shader "HiddenHarbours/Water"
                 // Only where a wave is breaking (or its wash still drains): surfLook is floored on ALL water, so without
                 // this weight every boat's trail offshore was drawn as thin beach residue, untorn and nearly invisible.
                 washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (drainRim ? 1.0 : surfBreaking));
+                // The breaker's outer shoulder: on a flat shore or a bar the share above falls back with the gate there, and
+                // the open-water lace came through at the full tone under one depth contour (a ruled line with bright teeth
+                // hanging from it). _SurfShoreResidue.w is the least share wherever a wave breaks, so the deposit thins out
+                // in its own edge tone. Keep it at 0.85: at 1 the deposit's own outer edge is the next ruled line. 0 = off.
+                washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (surfBreaking > 0.002 ? saturate(_SurfShoreResidue.w) : 0.0));
                 // v4: across the hand-off the open-water read is taken WITHOUT its Bayer, so the blend of the
                 // two reads never shows a checker (the owner's "screen door" band in the wash).
                 float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);

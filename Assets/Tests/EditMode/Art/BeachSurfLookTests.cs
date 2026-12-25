@@ -58,7 +58,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int zone = IndexOf(src, "float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));");
             int zoneLook = IndexOf(src, "washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (drainRim ? 1.0 : surfBreaking));");
             int call = IndexOf(src, "float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);");
-            Assert.That(zone < zoneLook && zoneLook < call, "the bore's residue reads the same one look");
+            int shoulder = IndexOf(src, "washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (surfBreaking > 0.002 ? saturate(_SurfShoreResidue.w) : 0.0));");
+            Assert.That(zone < zoneLook && zoneLook < shoulder && shoulder < call, "the bore's residue reads the same one look");
         }
 
         /// <summary>
@@ -310,7 +311,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             string src = Src();
             StringAssert.Contains("_SurfShoreOpen     (\"Shore surf openings: x open at the front, y at the lip's back, z in the oldest sheet, w rag\", Vector) = (0, 0, 0, 0)", src);
-            StringAssert.Contains("_SurfShoreResidue  (\"Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w unused\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("_SurfShoreResidue  (\"Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w least share where a wave breaks (0 off)\", Vector) = (0, 0, 0, 0)", src);
             StringAssert.Contains("surfLipBehind = saturate((throwM + lipWidth - lipAgeM) / (2.0 * lipWidth));", src,
                 "the openings follow the travelling lip through the step");
             int open = IndexOf(src, "surfLipOpen = step(lipThr, openField);");
@@ -1535,7 +1536,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "keep the incoming lip full width and let the water show through its back");
             StringAssert.Contains("\n    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n", mat,
                 "start whitening offshore and keep the lip full as it crosses the shallows");
-            StringAssert.Contains("\n    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n", mat);
+            StringAssert.Contains("\n    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0.85}\n", mat);
         }
     }
 }
