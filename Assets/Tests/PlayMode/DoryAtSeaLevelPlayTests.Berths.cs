@@ -294,7 +294,7 @@ namespace HiddenHarbours.Tests.PlayMode
             landry.transform.position = berth;
             yield return Frames(4);
             Assert.Less(Vector2.Distance(landry.transform.position, berth), 0.1f, "she does not stay where she is laid");
-            PutHer(berth + new Vector2(0f, -8f));
+            PutHer(berth + new Vector2(0f, -4.5f));   // off her beam, so the picture takes in both
             foreach (float water in Waters)
             {
                 yield return Hold(water);
