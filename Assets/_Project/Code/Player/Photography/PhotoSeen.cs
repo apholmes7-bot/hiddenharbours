@@ -28,8 +28,9 @@ namespace HiddenHarbours.Player
         private const float Apart = 0.25f;
         /// <summary>One that was hidden is looked up again when it has moved so far, metres.</summary>
         private const float OutAgain = 0.5f;
-        /// <summary>How many pictures are looked over in a frame while the things about him are gathered.</summary>
-        private const int GatherInAFrame = 128;
+        /// <summary>How many pictures are looked over in a frame while the things about him are gathered; one that is
+        /// near counts for <see cref="NearCounts"/> of those that only have to be passed by.</summary>
+        private const int GatherInAFrame = 768, NearCounts = 4;
         /// <summary>How many of the things gathered are read again in a frame.</summary>
         private const int ReadAgain = 48;
         /// <summary>The gathering is done again when he has gone so far, metres, or after so long, seconds.</summary>
@@ -233,7 +234,7 @@ namespace HiddenHarbours.Player
                     Under.Clear();
                     _next = 0;
                     if (root != null && root.activeInHierarchy) root.GetComponentsInChildren(false, Under);
-                    left -= Under.Count / 8;   // a wide root is most of a frame's share by itself
+                    left -= Under.Count / 4;   // to list them is work as well
                     continue;
                 }
                 Renderer r = Under[_next++];
@@ -242,6 +243,7 @@ namespace HiddenHarbours.Player
                 if (!about.Overlaps(Flatten(b)) || r.sharedMaterial == null || PassOf(r.sharedMaterial.shader) < 0) continue;
                 Near.Add(new Thing { Picture = r, Group = r.GetComponentInParent<SortingGroup>() });
                 Read(Near.Count - 1);
+                left -= NearCounts - 1;
             }
             Roots.Clear();
             Under.Clear();
