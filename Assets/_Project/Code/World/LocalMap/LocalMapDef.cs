@@ -21,6 +21,17 @@ namespace HiddenHarbours.World
             public string Name;
             /// <summary>Where the place itself stands, in world metres.</summary>
             public Vector2 At;
+            /// <summary>Its words and small drawing on the picture, in pixels from the lower left corner.</summary>
+            public RectInt Words;
+            /// <summary>On a crowded sheet its number, with the words in the sheet's list; zero where they stand by the place.</summary>
+            public int Number;
+
+            [Header("Only for a sign that is not always true")]
+            /// <summary>The bed it names. It is shown only while the player sleeps there.</summary>
+            public string BedId;
+            /// <summary>Its own small picture, laid on the sheet at <see cref="Area"/> while it is true.</summary>
+            public string Picture;
+            public RectInt Area;
         }
 
         /// <summary>One sheet of paper. A small village has one; a long shore may need several.</summary>
@@ -47,6 +58,8 @@ namespace HiddenHarbours.World
         /// <summary>Stable id, <c>local_map.snake_case</c>. Append-only.</summary>
         public string Id;
         public string RegionId;
+        /// <summary>The region's name, written at the head of the page.</summary>
+        public string Title;
         public Sheet[] Sheets = Array.Empty<Sheet>();
 
         public static string KeyFor(string regionId) =>

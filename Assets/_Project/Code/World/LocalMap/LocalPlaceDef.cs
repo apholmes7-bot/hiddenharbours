@@ -22,6 +22,13 @@ namespace HiddenHarbours.World
         Wharf = 13,
         Works = 14,
         PhotoStudio = 15,
+        /// <summary>A building nobody uses any more.</summary>
+        Ruin = 16,
+        Meals = 17,
+        Office = 18,
+        Camp = 19,
+        Lodging = 20,
+        Golf = 21,
     }
 
     /// <summary>

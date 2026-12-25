@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.st_peters_cannery
   RegionId: region.st_peters
   SceneObject: StPetersCannery
-  Kind: 14
-  Name: Cannery
+  Kind: 16
+  Name: Old cannery

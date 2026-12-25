@@ -43,6 +43,62 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>Words on a map never touch a road, a path, a building, a deck, a cliff or the shore line. The picture itself is
+        /// read: round each sign's words, just outside the ground that was wiped for them, there is no pen line but
+        /// the sign's own.</summary>
+        [Test]
+        public void NoWordsTouchAnythingDrawn_OnAnyMap()
+        {
+            foreach (LocalMapDef map in Maps)
+                foreach (LocalMapDef.Sheet sheet in map.Sheets)
+                {
+                    var picture = new Texture2D(2, 2);
+                    picture.LoadImage(System.IO.File.ReadAllBytes(UnityEditor.AssetDatabase.GetAssetPath(Resources.Load<Texture2D>(sheet.Picture))));
+                    Color32[] px = picture.GetPixels32();
+                    Object.DestroyImmediate(picture);
+                    foreach (LocalMapDef.Sign sign in sheet.Signs)
+                    {
+                        Assert.Greater(sign.Words.width, 0, sign.Name);
+                        if (sign.Number > 0) continue;      // a row of the list, which is laid over the drawing with its own frame
+                        int lines = 0;
+                        for (int y = sign.Words.yMin - LocalMapPainter.Bared; y < sign.Words.yMax + LocalMapPainter.Bared; y++)
+                            for (int x = sign.Words.xMin - LocalMapPainter.Bared; x < sign.Words.xMax + LocalMapPainter.Bared; x++)
+                            {
+                                if (sign.Words.Contains(new Vector2Int(x, y))) continue;
+                                Color32 c = px[y * sheet.Width + x];
+                                if (c.r < 0x5a) lines++;      // ink or pencil
+                            }
+                        Assert.LessOrEqual(lines, 2, $"{map.Id}: '{sign.Name}' has a pen line against its words");
+                        foreach (LocalMapDef.Sign other in sheet.Signs)
+                            Assert.IsTrue(other.Name == sign.Name || !other.Words.Overlaps(sign.Words), sign.Name + " and " + other.Name);
+                    }
+                }
+        }
+
+        [Test]
+        public void InACrowdedPlace_TheWordsStandFurtherOff_RatherThanOnARoad()
+        {
+            LocalMapPlan plan = Plan();
+            for (int y = 10; y < 118; y += 9)
+                plan.Ways.Add(new LocalMapWay { Kind = LocalMapWayKind.Lane, Width = 4f, Points = new[] { new LocalMapPoint(2, y), new LocalMapPoint(118, y) } });
+            LocalMapPainter.Paint(plan, out string said);
+            StringAssert.DoesNotContain("NO ROOM", said);
+            Assert.GreaterOrEqual(plan.Signs[0].WordsX, 120, "out over the water, with a line");
+        }
+
+        [Test]
+        public void ASignThatIsNotAlwaysTrue_IsAPictureOfItsOwn()
+        {
+            LocalMapPlan plan = Plan(), bare = Plan();
+            plan.Signs[0].Live = "bed";
+            bare.Signs.Clear();
+            int[] drawn = LocalMapPainter.Paint(plan, out _), empty = LocalMapPainter.Paint(bare, out _);
+            LocalMapSign s = plan.Signs[0];
+            for (int y = s.WordsY; y < s.WordsY + s.WordsHeight; y++)
+                for (int x = s.WordsX; x < s.WordsX + s.WordsWidth; x++)
+                    Assert.AreEqual(empty[y * plan.Width + x], drawn[y * plan.Width + x], "its room is empty on the sheet");
+            Assert.IsTrue(s.LivePixels.Any(p => p == 0x22303c), "and its words are in its own picture");
+        }
         [Test]
         public void TheSamePlan_GivesTheSamePicture_AndAPlaceIsDrawnWhereItStands()
         {

@@ -1,0 +1,234 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e99d06167f388b46af37a3f3902b999, type: 3}
+  m_Name: cumberland
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LocalMapDef
+  Id: local_map.cumberland
+  RegionId: region.cumberland
+  Title: Cumberland
+  Sheets:
+  - Picture: LocalMaps/cumberland_map_1
+    Origin: {x: -392, y: 16}
+    MetresPerPixel: 1
+    Width: 448
+    Height: 236
+    Signs: []
+  - Picture: LocalMaps/cumberland_map_2
+    Origin: {x: -56, y: -138}
+    MetresPerPixel: 1
+    Width: 448
+    Height: 236
+    Signs:
+    - Kind: 21
+      Name: Golf clubhouse
+      At: {x: 242, y: 59.98968}
+      Words:
+        x: 186
+        y: 184
+        width: 81
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 20
+      Name: Lodge
+      At: {x: 221.82, y: -59.407703}
+      Words:
+        x: 290
+        y: 90
+        width: 36
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 18
+      Name: Marina office
+      At: {x: 196, y: -111.98393}
+      Words:
+        x: 150
+        y: 70
+        width: 76
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 10
+      Name: Washrooms
+      At: {x: 185.8, y: -120.5}
+      Words:
+        x: 288
+        y: 36
+        width: 56
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+  - Picture: LocalMaps/cumberland_map_3
+    Origin: {x: -355, y: -292}
+    MetresPerPixel: 1
+    Width: 448
+    Height: 236
+    Signs:
+    - Kind: 17
+      Name: Canteen
+      At: {x: 31, y: -240}
+      Words:
+        x: 336
+        y: 44
+        width: 46
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 1
+      Name: Store
+      At: {x: -179, y: -122}
+      Words:
+        x: 176
+        y: 154
+        width: 36
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+  - Picture: LocalMaps/cumberland_map_4
+    Origin: {x: -186, y: -210}
+    MetresPerPixel: 1
+    Width: 448
+    Height: 236
+    Signs:
+    - Kind: 8
+      Name: Church
+      At: {x: -98, y: -31.19987}
+      Words:
+        x: 66
+        y: 188
+        width: 41
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 4
+      Name: Hall
+      At: {x: -150, y: -51.456985}
+      Words:
+        x: 20
+        y: 166
+        width: 31
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 20
+      Name: Lodge
+      At: {x: 221.82, y: -59.407703}
+      Words:
+        x: 314
+        y: 138
+        width: 36
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 6
+      Name: Marina fuel
+      At: {x: 227, y: -158}
+      Words:
+        x: 376
+        y: 38
+        width: 66
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 18
+      Name: Marina office
+      At: {x: 196, y: -111.98393}
+      Words:
+        x: 294
+        y: 40
+        width: 76
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 10
+      Name: Washrooms
+      At: {x: 185.8, y: -120.5}
+      Words:
+        x: 304
+        y: 54
+        width: 56
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LocalMapDef
   Id: local_map.st_peters
   RegionId: region.st_peters
+  Title: St Peters Island
   Sheets:
   - Picture: LocalMaps/st_peters_map
     Origin: {x: -78, y: -84}
@@ -21,30 +22,147 @@ MonoBehaviour:
     Width: 448
     Height: 236
     Signs:
-    - Kind: 14
-      Name: Cannery
-      At: {x: 170, y: 16}
     - Kind: 4
       Name: Hall
       At: {x: 9.299999, y: 20.7}
+      Words:
+        x: 110
+        y: 94
+        width: 31
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 1
       Name: LeBlanc's Store
       At: {x: 2.3999999, y: 34.962868}
+      Words:
+        x: 10
+        y: 218
+        width: 97
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 9
       Name: North-East Light
       At: {x: 206.5, y: 58.8}
+      Words:
+        x: 288
+        y: 196
+        width: 91
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 16
+      Name: Old cannery
+      At: {x: 170, y: 16}
+      Words:
+        x: 226
+        y: 126
+        width: 66
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 7
       Name: Post office
       At: {x: 16.5, y: 35.766}
+      Words:
+        x: 138
+        y: 220
+        width: 66
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 12
       Name: School
       At: {x: -11.4, y: 35.423}
+      Words:
+        x: 24
+        y: 184
+        width: 41
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 3
       Name: The Dory & Lantern
       At: {x: -7.35, y: 8.279789}
+      Words:
+        x: 110
+        y: 74
+        width: 101
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 13
       Name: Wharf
       At: {x: 208.925, y: 4.392827}
+      Words:
+        x: 350
+        y: 96
+        width: 36
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 11
       Name: Your bed at Ginny's
       At: {x: 84, y: 28}
+      Words:
+        x: 150
+        y: 88
+        width: 106
+        height: 9
+      Number: 0
+      BedId: fixture.ginnyCottage.bed_player
+      Picture: LocalMaps/st_peters_bed
+      Area:
+        x: 150
+        y: 88
+        width: 106
+        height: 55

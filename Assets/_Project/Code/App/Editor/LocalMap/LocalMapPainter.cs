@@ -18,7 +18,7 @@ namespace HiddenHarbours.App.Editor
         // The notebook's own colours (NotebookPageInk), and a few mixed from them.
         const int Ink = 0x22303c, Pencil = 0x4d525a, Faint = 0x666c75, Paper = 0xe5dfcf, Edge = 0xd9d3c2,
                   Line = 0xa9b0ad, Shade = 0xb3ab98, Sand = 0xc8b98f, Wood = 0xb09e80, Red = 0xa8654c;
-        static readonly int Water = Mix(Edge, Line, 0.45f), Beach = Mix(Paper, Sand, 0.45f), Leaf = Mix(Paper, Faint, 0.30f);
+        static readonly int Water = Mix(Edge, Line, 0.45f), Beach = Mix(Paper, Sand, 0.45f), Leaf = Mix(Paper, Faint, 0.30f), Tidal = Mix(Water, Beach, 0.5f);
 
         /// <summary>The frame's width, and the bare margin inside it that no word may enter.</summary>
         const int Frame = 3, Margin = 3;
@@ -30,16 +30,24 @@ namespace HiddenHarbours.App.Editor
         /// <summary>Words nearer than this to a building that is not theirs, and what that costs a spot.</summary>
         const int Apart = 5;
         const float WrongHouse = 14f;
+        /// <summary>What a sign's line costs for each path and each road it goes over, and for each pixel of another building.</summary>
+        const float OverPath = 4f, OverLane = 20f, OverHouse = 40f;
+        /// <summary>When a line would be longer than this, or a sign finds no room, the sheet is too full for words at
+        /// every place: each sign whose line would be longer than the second gets a number and its words go in a list.</summary>
+        const float LongestLine = 70f, LongLine = 26f;
+        /// <summary>Ground lying no higher than this above the mean tide, and wide, is a flat the tide goes over.</summary>
+        const float FlatMetres = 0.25f;
+        const int LeastFlat = 60;
         /// <summary>A trodden patch smaller than this is wear on the ground, not a road or a field.</summary>
         const int LeastTrodden = 40;
 
         // What stands on a pixel.
-        const byte Clear = 0, Way = 1, Building = 2, Named = 3, Deck = 4, Coast = 5;
+        const byte Clear = 0, Way = 1, Building = 2, Named = 3, Deck = 4, Coast = 5, Cliff = 6, Lane = 7;
 
         readonly LocalMapPlan _p;
         readonly int _w, _h;
         readonly int[] _px, _flat;
-        readonly bool[] _land;
+        readonly bool[] _land, _tidal;
         readonly byte[] _holds;
         readonly List<Box> _kept = new List<Box>();
         readonly StringBuilder _report = new StringBuilder();
@@ -55,26 +63,41 @@ namespace HiddenHarbours.App.Editor
         LocalMapPainter(LocalMapPlan plan)
         {
             _p = plan; _w = plan.Width; _h = plan.Height;
-            _px = new int[_w * _h]; _flat = new int[_w * _h]; _land = new bool[_w * _h]; _holds = new byte[_w * _h];
+            _px = new int[_w * _h]; _flat = new int[_w * _h]; _land = new bool[_w * _h]; _tidal = new bool[_w * _h]; _holds = new byte[_w * _h];
         }
 
         /// <summary>The picture as 0xRRGGBB, bottom row first, and a line for each sign saying where it was put.</summary>
         public static int[] Paint(LocalMapPlan plan, out string report)
         {
-            var it = new LocalMapPainter(plan);
-            it.LandAndWater();
-            it.CoastLines();
-            it.Marks();
-            it.Cliffs();
-            it.Ways();
-            it.Trodden();
-            it.Shapes(plan.Decks, Deck);
-            it.Shapes(plan.Buildings, Building);
-            it.KeyAndScale();
-            it.PlaceSigns();
-            it.Trees();
-            it.DrawSigns();
+            // Drawn with words at every place first; the places with no room for them then become numbers, the list
+            // of them is laid before the keys, and the sheet is drawn afresh.
+            var numbered = new List<int>();
+            LocalMapPainter it;
+            for (int again = 0; ; again++)
+            {
+                it = new LocalMapPainter(plan);
+                it._numbered.AddRange(numbered);
+                it.LandAndWater();
+                it.CoastLines();
+                it.Marks();
+                it.Cliffs();
+                it.Ways();
+                it.Trodden();
+                it.Shapes(plan.Decks, Deck);
+                it.Shapes(plan.Buildings, Building);
+                it.Spots();
+                it.PlaceList();
+                it.KeyAndScale();
+                it.KeyOfSheets();
+                it.PlaceTags();
+                it.PlaceSigns();
+                if (again == 6 || !it.TooFar(numbered)) break;
+            }
+            it.Report();            it.Trees();
+            it.DrawNumbers();
+            it.DrawSigns(false);
             it.DrawFrame();
+            it.LiveSigns();
             report = it._report.ToString();
             return it._px;
         }
@@ -86,12 +109,34 @@ namespace HiddenHarbours.App.Editor
             for (int i = 0; i < _land.Length; i++) _land[i] = _p.Rise[i] > 0f;
             Tidy(true, 6);
             Tidy(false, 5);
+            Flats();
             for (int i = 0; i < _px.Length; i++)
             {
                 LocalMapGround g = _p.Ground[i];
-                _flat[i] = !_land[i] ? Water : g == LocalMapGround.Sand || g == LocalMapGround.Shingle ? Beach : Paper;
+                _flat[i] = _tidal[i] ? Tidal : !_land[i] ? Water : g == LocalMapGround.Sand || g == LocalMapGround.Shingle ? Beach : Paper;
                 _px[i] = _flat[i];
             }
+        }
+
+        /// <summary>Wide low ground at the shore that every high tide covers: neither land nor sea on the map.</summary>
+        void Flats()
+        {
+            const int Across = 2;
+            bool Low(int x, int y) => x < 0 || y < 0 || x >= _w || y >= _h || _land[y * _w + x] && _p.Rise[y * _w + x] < FlatMetres;
+            for (int y = 0; y < _h; y++)
+                for (int x = 0; x < _w; x++)
+                {
+                    bool wide = true;
+                    for (int dy = -Across; dy <= Across && wide; dy++)
+                        for (int dx = -Across; dx <= Across && wide; dx++) wide = Low(x + dx, y + dy);
+                    if (!wide) continue;
+                    for (int dy = -Across; dy <= Across; dy++)
+                        for (int dx = -Across; dx <= Across; dx++)
+                            if (x + dx >= 0 && y + dy >= 0 && x + dx < _w && y + dy < _h) _tidal[(y + dy) * _w + x + dx] = true;
+                }
+            foreach (List<int> patch in Patches(_tidal, true))
+                if (patch.Count < LeastFlat) foreach (int i in patch) _tidal[i] = false;
+            for (int i = 0; i < _land.Length; i++) _land[i] &= !_tidal[i];
         }
 
         /// <summary>Specks of land or of water smaller than a pen can draw are left out.</summary>
@@ -130,6 +175,7 @@ namespace HiddenHarbours.App.Editor
             return patches;
         }
         bool Land(int x, int y) => _land[Within(y, _h) * _w + Within(x, _w)];
+        bool Dry(int x, int y) { int i = Within(y, _h) * _w + Within(x, _w); return _land[i] || _tidal[i]; }
         float Rise(int x, int y) => _p.Rise[Within(y, _h) * _w + Within(x, _w)];
 
         /// <summary>The shore in ink, and three lines following it out over the water, each fainter.</summary>
@@ -145,12 +191,18 @@ namespace HiddenHarbours.App.Editor
                         if (!Land(x - 1, y) || !Land(x + 1, y) || !Land(x, y - 1) || !Land(x, y + 1)) { _px[i] = Ink; _holds[i] = Coast; }
                         continue;
                     }
+                    if (_tidal[i])
+                    {
+                        bool brink = !Dry(x - 1, y) || !Dry(x + 1, y) || !Dry(x, y - 1) || !Dry(x, y + 1);
+                        if (brink ? (x + y) % 3 == 0 : Scatter(x, y) % 9 == 0) _px[i] = Faint;
+                        continue;
+                    }
                     int best = Far * Far;
                     for (int dy = -Far; dy <= Far; dy++)
                         for (int dx = -Far; dx <= Far; dx++)
                         {
                             int d = dx * dx + dy * dy;
-                            if (d < best && Land(x + dx, y + dy)) best = d;
+                            if (d < best && Dry(x + dx, y + dy)) best = d;
                         }
                     double off = Math.Sqrt(best);
                     if (off >= 2.5 && off < 3.5) _px[i] = Mix(Water, Faint, 0.55f);
@@ -195,7 +247,7 @@ namespace HiddenHarbours.App.Editor
                     float gx = (Rise(x + 1, y) - Rise(x - 1, y)) * 0.5f, gy = (Rise(x, y + 1) - Rise(x, y - 1)) * 0.5f;
                     if (gx * gx + gy * gy < CliffFallMetres * CliffFallMetres) continue;
                     bool across = Math.Abs(gx) > Math.Abs(gy);
-                    if ((across ? y : x) % 2 == 0) _px[i] = Pencil;
+                    if ((across ? y : x) % 2 == 0) { _px[i] = Pencil; _holds[i] = Cliff; }
                 }
         }
 
@@ -212,12 +264,12 @@ namespace HiddenHarbours.App.Editor
                     Trace(way, (x, y, along) =>
                     {
                         int i = y * _w + x;
-                        if (_holds[i] == Way || !_land[i]) return;
+                        if (_holds[i] == Lane || !_land[i] && !_tidal[i]) return;
                         _px[i] = along % 5f < 3f ? Pencil : _flat[i];
                     });
             // One footpath does not stop another, so they are marked only once all of them are drawn.
             foreach (LocalMapWay way in _p.Ways)
-                if (!Edged(way)) Trace(way, (x, y, along) => { int i = y * _w + x; if (_holds[i] == Clear && _land[i]) _holds[i] = Way; });
+                if (!Edged(way)) Trace(way, (x, y, along) => { int i = y * _w + x; if (_holds[i] != Lane && (_land[i] || _tidal[i])) _holds[i] = Way; });
         }
 
         /// <summary>
@@ -241,7 +293,7 @@ namespace HiddenHarbours.App.Editor
                     if (!worn[i - 1] && !worn[i + 1] && !worn[i - _w] && !worn[i + _w]) continue;
                     bool drawn = false;
                     for (int dy = -3; dy <= 3 && !drawn; dy++)
-                        for (int dx = -3; dx <= 3 && !drawn; dx++) drawn = _holds[Within(y + dy, _h) * _w + Within(x + dx, _w)] == Way;
+                        for (int dx = -3; dx <= 3 && !drawn; dx++) { byte on = _holds[Within(y + dy, _h) * _w + Within(x + dx, _w)]; drawn = on == Way || on == Lane; }
                     if (!drawn) _px[i] = Pencil;
                 }
             for (int i = 0; i < worn.Length; i++) if (worn[i] && _holds[i] == Clear) _holds[i] = Way;      // words and trees keep off it
@@ -280,9 +332,9 @@ namespace HiddenHarbours.App.Editor
                     int x = cx + dx, y = cy + dy;
                     if (dx * dx + dy * dy > r * r || x < 0 || y < 0 || x >= _w || y >= _h) continue;
                     int i = y * _w + x;
-                    if (!_land[i]) continue;
+                    if (!_land[i] && !_tidal[i]) continue;
                     _px[i] = colour;
-                    _holds[i] = Way;
+                    _holds[i] = Lane;
                     if (colour != Pencil) _flat[i] = colour;
                 }
         }
@@ -294,21 +346,55 @@ namespace HiddenHarbours.App.Editor
                 List<int> inside = Fill(shape.Corners);
                 if (inside.Count == 0) continue;
                 var set = new HashSet<int>(inside);
-                byte mark = shape.Named && holds == Building ? Named : holds;
+                bool walk = holds == Deck && Boardwalk(shape.Corners);
+                // Only a place that has its name on this sheet is coloured.
+                byte mark = holds == Building && shape.Named && _p.Signs.Exists(s => set.Contains((int)Py(s.At.Y) * _w + (int)Px(s.At.X))) ? Named : holds;
                 if (holds == Building)
                     foreach (int i in inside)      // its shadow, one pixel down and to the right
                     {
                         int x = i % _w + 1, y = i / _w - 1;
-                        if (x < _w && y >= 0 && !set.Contains(y * _w + x) && _holds[y * _w + x] < Building) _px[y * _w + x] = Shade;
+                        if (x < _w && y >= 0 && !set.Contains(y * _w + x) && (_holds[y * _w + x] == Clear || _holds[y * _w + x] == Way || _holds[y * _w + x] == Lane)) _px[y * _w + x] = Shade;
                     }
                 foreach (int i in inside)
                 {
                     int x = i % _w, y = i / _w;
                     bool rim = x == 0 || y == 0 || x == _w - 1 || y == _h - 1 ||
                                !set.Contains(i - 1) || !set.Contains(i + 1) || !set.Contains(i - _w) || !set.Contains(i + _w);
-                    _px[i] = rim ? Ink : holds == Deck ? (x % 3 == 0 ? Wood : Beach) : mark == Named ? Red : Wood;
+                    _px[i] = walk ? Faint : rim ? Ink : holds == Deck ? (x % 3 == 0 ? Wood : Beach) : mark == Named ? Red : Wood;
                     _holds[i] = mark;
                 }
+            }
+        }
+
+        /// <summary>A long narrow deck that runs aslant would be nothing but its own outline.</summary>
+        static bool Boardwalk(LocalMapPoint[] c)
+        {
+            const float Narrow = 3f;
+            float twice = 0f, longest = 0f, aslant = 0f;
+            for (int a = 0, b = c.Length - 1; a < c.Length; b = a++)
+            {
+                float dx = c[a].X - c[b].X, dy = c[a].Y - c[b].Y, length = (float)Math.Sqrt(dx * dx + dy * dy);
+                twice += c[b].X * c[a].Y - c[a].X * c[b].Y;
+                if (length > longest) { longest = length; aslant = Math.Min(Math.Abs(dx), Math.Abs(dy)); }
+            }
+            return longest > 0f && Math.Abs(twice) * 0.5f / longest < Narrow && aslant > 1f;
+        }
+
+        /// <summary>A named place that is no building and no deck (a counter in the open, a wreck) gets a small mark.</summary>
+        void Spots()
+        {
+            foreach (LocalMapSign sign in _p.Signs)
+            {
+                int cx = (int)Px(sign.At.X), cy = (int)Py(sign.At.Y);
+                Box own = OwnBox(sign);
+                if (own.W != 5 || own.H != 5 || own.X != cx - 2 || _holds[Within(cy, _h) * _w + Within(cx, _w)] >= Building && _holds[Within(cy, _h) * _w + Within(cx, _w)] <= Deck) continue;
+                for (int y = own.Y; y < own.Y + 5; y++)
+                    for (int x = own.X; x < own.X + 5; x++)
+                    {
+                        bool rim = x == own.X || y == own.Y || x == own.X + 4 || y == own.Y + 4;
+                        Set(x, y, rim ? Ink : Red);
+                        if (x >= 0 && y >= 0 && x < _w && y < _h) _holds[y * _w + x] = Named;
+                    }
             }
         }
 
@@ -372,7 +458,7 @@ namespace HiddenHarbours.App.Editor
         sealed class Spot
         {
             public Box Box;
-            public float Cost;
+            public float Cost, Gap;
             public int FromX, FromY, ToX, ToY;
             /// <summary>Far enough from its place that a line joins the two.</summary>
             public bool Led;
@@ -383,12 +469,147 @@ namespace HiddenHarbours.App.Editor
         static int TextWidth(string s) => string.IsNullOrEmpty(s) ? 0 : s.Length * 5 - 1;
         static int SignWidth(LocalMapSign s) => LocalMapSigns.Size + (s.Also >= 0 ? LocalMapSigns.Size + 2 : 0) + 3 + TextWidth(s.Name);
 
+        // The signs that are numbers on the sheet and rows in its list.
+        readonly List<int> _numbered = new List<int>();
+        readonly Dictionary<int, Box> _tags = new Dictionary<int, Box>();
+        readonly Dictionary<int, Spot> _tagLines = new Dictionary<int, Spot>();
+        Box _list;
+
+        /// <summary>Adds the places whose words found no room near enough. False when there is none to add.</summary>
+        bool TooFar(List<int> numbered)
+        {
+            if (numbered.Count == 0 && Array.TrueForAll(_spots, s => s != null && s.Gap <= LongestLine)) return false;
+            int before = numbered.Count;
+            for (int n = 0; n < _spots.Length; n++)
+                if (!numbered.Contains(n) && _p.Signs[n].Live == null && (_spots[n] == null || _spots[n].Gap > LongLine)) numbered.Add(n);
+            // From the top of the sheet down, and from left to right, so a number is soon found.
+            numbered.Sort((a, b) =>
+            {
+                int rowA = (int)Py(_p.Signs[a].At.Y) / 12, rowB = (int)Py(_p.Signs[b].At.Y) / 12;
+                return rowA != rowB ? rowB.CompareTo(rowA) : _p.Signs[a].At.X.CompareTo(_p.Signs[b].At.X);
+            });
+            return numbered.Count > before;
+        }
+        const int ListRow = 11;
+
+        void PlaceList()
+        {
+            if (_numbered.Count == 0) return;
+            int widest = 0;
+            foreach (int n in _numbered) widest = Math.Max(widest, SignWidth(_p.Signs[n]));
+            Box box = BarePlace(widest + 13 + 8, _numbered.Count * ListRow + 5);
+            _kept.Add(box);
+            _list = box;
+            for (int row = 0; row < _numbered.Count; row++)
+            {
+                LocalMapSign s = _p.Signs[_numbered[row]];
+                s.Number = row + 1;
+                s.WordsX = box.X + 4 + 13; s.WordsY = box.Y + box.H - 4 - LocalMapSigns.Size - row * ListRow;
+                s.WordsWidth = SignWidth(s); s.WordsHeight = LocalMapSigns.Size;
+            }
+        }
+
+        /// <summary>A number stands in its own building where that is large enough, or else on bare ground beside it.</summary>
+        void PlaceTags()
+        {
+            var tags = new Box?[_numbered.Count];
+            for (int row = 0; row < _numbered.Count; row++)
+            {
+                int n = _numbered[row], w = row >= 9 ? 9 : 4, h = 7;
+                Box own = OwnBox(_p.Signs[n]);
+                bool deck = _holds[Within(own.Y + own.H / 2, _h) * _w + Within(own.X + own.W / 2, _w)] == Deck;
+                if (!deck && own.W >= w + 4 && own.H >= h + 2) { _tags[n] = new Box(own.X + (own.W - w) / 2, own.Y + (own.H - h) / 2, w, h); continue; }
+                Spot best = null;
+                int cx = own.X + own.W / 2, cy = own.Y + own.H / 2;
+                for (int y = Math.Max(Frame + Margin, own.Y - 40); y <= Math.Min(_h - Frame - Margin - h, own.Y + own.H + 40); y++)
+                    for (int x = Math.Max(Frame + Margin, own.X - 40); x <= Math.Min(_w - Frame - Margin - w, own.X + own.W + 40); x++)
+                    {
+                        var box = new Box(x, y, w, h);
+                        if (Inked(x - 1, y - 1, w + 2, h + 2) || box.Meets(own, 1) || _kept.Exists(k => k.Meets(box, 2))) continue;
+                        // Two numbers side by side would read as one.
+                        if (Array.Exists(tags, t => t.HasValue && new Box(t.Value.X - 5, t.Value.Y, t.Value.W + 10, t.Value.H).Meets(box, 1))) continue;
+                        int gapX = Math.Max(0, Math.Max(own.X - (x + w), x - (own.X + own.W))), gapY = Math.Max(0, Math.Max(own.Y - (y + h), y - (own.Y + own.H)));
+                        float cost = (float)Math.Sqrt(gapX * gapX + gapY * gapY) + (Math.Abs(x + w / 2 - cx) + Math.Abs(y + h / 2 - cy)) * 0.1f;
+                        if (best == null || cost < best.Cost)
+                            best = new Spot { Box = box, Cost = cost, Gap = Math.Max(gapX, gapY), Led = gapX > 3 || gapY > 3, FromX = Math.Min(Math.Max(cx, x), x + w - 1), FromY = y > cy ? y - 2 : y + h + 1, ToX = cx, ToY = cy };
+                    }
+                if (best == null) { _report.Append("NO ROOM for the number of ").Append(_p.Signs[n].Name).Append('\n'); continue; }
+                _tags[n] = best.Box;
+                tags[row] = best.Box;
+                _kept.Add(best.Box);
+                if (best.Led) _tagLines[n] = best;
+            }
+        }
+
+        /// <summary>Any line, wall or deck here? The plain ground of a yard or a road is free for a number.</summary>
+        bool Inked(int x, int y, int w, int h)
+        {
+            for (int b = Math.Max(0, y); b < Math.Min(_h, y + h); b++)
+                for (int a = Math.Max(0, x); a < Math.Min(_w, x + w); a++)
+                {
+                    byte on = _holds[b * _w + a];
+                    int c = _px[b * _w + a];
+                    if (on == Building || on == Named || on == Deck || c == Ink || c == Pencil || c == Faint) return true;
+                }
+            return false;
+        }
+
+        void DrawNumbers()
+        {
+            if (_numbered.Count == 0) return;
+            for (int y = 0; y < _list.H; y++)
+                for (int x = 0; x < _list.W; x++)
+                    Set(_list.X + x, _list.Y + y, x == 0 || y == 0 || x == _list.W - 1 || y == _list.H - 1 ? Pencil : Paper);
+            for (int row = 0; row < _numbered.Count; row++)
+            {
+                int n = _numbered[row];
+                LocalMapSign s = _p.Signs[n];
+                string number = (row + 1).ToString(CultureInfo.InvariantCulture);
+                int top = s.WordsY + LocalMapSigns.Size - 1;
+                Words(number, s.WordsX - 4 - TextWidth(number), top - 1, Ink);
+                Row(s, s.WordsX, top);
+                if (!_tags.TryGetValue(n, out Box tag)) continue;
+                bool inside = tag.Meets(OwnBox(s), 0);
+                if (_tagLines.TryGetValue(n, out Spot line))
+                {
+                    Box own = OwnBox(s);
+                    Walk(line, (x, y) => { if (x <= own.X || y <= own.Y || x >= own.X + own.W - 1 || y >= own.Y + own.H - 1) _px[y * _w + x] = Ink; });
+                }
+                // The lines of the sea make way for a number; it stands on nothing else that is drawn.
+                for (int y = -1; y <= tag.H && !inside; y++)
+                    for (int x = -1; x <= tag.W; x++)
+                        if (!Inked(tag.X + x, tag.Y + y, 1, 1)) Bare(tag.X + x, tag.Y + y);
+                Words(number, tag.X, tag.Y + tag.H - 1, inside ? Paper : Ink);
+            }
+        }
+
+        void Row(LocalMapSign s, int x, int top)
+        {
+            x = Icon(s.Kind, x, top) + 2;
+            if (s.Also >= 0) x = Icon(s.Also, x, top) + 2;
+            Words(s.Name, x + 1, top - 1, Ink);
+        }
+
+        void Report()
+        {
+            for (int n = 0; n < _spots.Length; n++)
+            {
+                LocalMapSign s = _p.Signs[n];
+                if (_numbered.Contains(n)) { _report.AppendFormat(CultureInfo.InvariantCulture, "{0} at {1:0.0}, {2:0.0}; number {3}\n", s.Name, s.At.X, s.At.Y, s.Number); continue; }
+                if (_spots[n] == null) { _report.Append("NO ROOM for ").Append(s.Name).Append('\n'); continue; }
+                Box box = _spots[n].Box;
+                s.WordsX = box.X; s.WordsY = box.Y; s.WordsWidth = box.W; s.WordsHeight = box.H;
+                _report.AppendFormat(CultureInfo.InvariantCulture, "{0} at {1:0.0}, {2:0.0}; words at {3}, {4}{5}\n",
+                                     s.Name, s.At.X, s.At.Y, box.X, box.Y, _spots[n].Led ? " with a line" : "");
+            }
+        }
+
         /// <summary>Finds each sign's words a bare spot near its place. The order matters, so many orders are tried
         /// (always the same ones) and the best whole sheet is kept.</summary>
         void PlaceSigns()
         {
             var spots = new List<Spot>[_p.Signs.Count];
-            for (int n = 0; n < spots.Length; n++) spots[n] = SpotsFor(_p.Signs[n]);
+            for (int n = 0; n < spots.Length; n++) spots[n] = _numbered.Contains(n) ? new List<Spot>() : SpotsFor(_p.Signs[n]);
             _spots = new Spot[spots.Length];
             var random = new Random(7);
             var order = new int[spots.Length];
@@ -414,29 +635,26 @@ namespace HiddenHarbours.App.Editor
                         foreach (Spot other in chosen)
                         {
                             if (other == null) continue;
-                            if (spot.Box.Meets(other.Box, 2)) { c = float.MaxValue; break; }
-                            if (spot.Led && Crosses(spot, other.Box) || other.Led && Crosses(other, spot.Box)) c += 60f;
-                            if (spot.Led && other.Led && Cross(spot, other)) c += 60f;
+                            if (spot.Box.Meets(other.Box, BetweenWords)) { c = float.MaxValue; break; }
+                            if (spot.Led && Crosses(spot, other.Box) || other.Led && Crosses(other, spot.Box)) c += 400f;
+                            if (spot.Led && other.Led) c += Cross(spot, other) ? 120f : Near(spot, other) ? 15f : 0f;
                         }
                         if (c < cost) { cost = c; pick = spot; }
                     }
                     chosen[n] = pick;
-                    total += pick == null ? 1000f : cost;
+                    total += pick != null ? cost : _numbered.Contains(n) ? 0f : 1000f;
                     if (total >= best) break;
                 }
                 if (total < best) { best = total; _spots = chosen; }
             }
-            for (int n = 0; n < _spots.Length; n++)
-            {
-                LocalMapSign s = _p.Signs[n];
-                if (_spots[n] == null) { _report.Append("NO ROOM for ").Append(s.Name).Append('\n'); continue; }
-                Box box = _spots[n].Box;
-                _kept.Add(box);
-                _report.AppendFormat(CultureInfo.InvariantCulture, "{0} at {1:0.0}, {2:0.0}; words at {3}, {4}{5}\n",
-                                     s.Name, s.At.X, s.At.Y, box.X, box.Y, _spots[n].Led ? " with a line" : "");
-            }
+            foreach (Spot spot in _spots) if (spot != null) _kept.Add(spot.Box);
         }
 
+        /// <summary>
+        /// Every place this sign's words may stand. <b>Words never touch a road, a path, a building, a deck, the
+        /// shore line or a cliff</b>, nor come nearer than <see cref="Bared"/> pixels to any of them; where there is no such place beside the
+        /// thing itself, they stand further off, often over the sea, and a line joins the two.
+        /// </summary>
         List<Spot> SpotsFor(LocalMapSign sign)
         {
             int w = SignWidth(sign), h = LocalMapSigns.Size;
@@ -451,45 +669,65 @@ namespace HiddenHarbours.App.Editor
             }
             var found = new List<Spot>();
             int inset = Frame + Margin;
-            for (int y = Math.Max(inset, cy - 90); y <= Math.Min(_h - inset - h, cy + 90); y += 2)
-                for (int x = Math.Max(inset, cx - 150); x <= Math.Min(_w - inset - w, cx + 150); x += 2)
+            for (int y = inset; y <= _h - inset - h; y += 2)
+                for (int x = inset; x <= _w - inset - w; x += 2)
                 {
+                    if (Drawn(x - Bared, y - Bared, w + 2 * Bared, h + 2 * Bared) > 0) continue;
                     var box = new Box(x, y, w, h);
-                    if (box.Meets(own, 1) || _kept.Exists(k => k.Meets(box, 2))) continue;
+                    if (box.Meets(own, 1) || _kept.Exists(k => k.Meets(box, BetweenWords))) continue;
                     int gapX = Math.Max(0, Math.Max(own.X - (x + w), x - (own.X + own.W)));
                     int gapY = Math.Max(0, Math.Max(own.Y - (y + h), y - (own.Y + own.H)));
                     float gap = (float)Math.Sqrt(gapX * gapX + gapY * gapY);
-                    var spot = new Spot { Box = box, Cost = gap + Math.Abs(x + w * 0.5f - cx) * 0.06f, Led = gap > 4f };
+                    var spot = new Spot { Box = box, Gap = gap, Cost = gap + Math.Abs(x + w * 0.5f - cx) * 0.06f, Led = gap > 4f };
                     if (spot.Led)
                     {
-                        spot.FromX = gapY == 0 ? (x > cx ? x - 2 : x + w + 1) : Math.Min(Math.Max(cx, x + 2), x + w - 3);
-                        spot.FromY = gapY == 0 ? y + h / 2 : y > cy ? y - 2 : y + h + 1;
+                        spot.FromX = gapY == 0 ? (x > cx ? x - 1 - Bared : x + w + Bared) : Math.Min(Math.Max(cx, x + 2), x + w - 3);
+                        spot.FromY = gapY == 0 ? y + h / 2 : y > cy ? y - 1 - Bared : y + h + Bared;
                         spot.ToX = cx;
                         spot.ToY = cy;
                         spot.Cost += 4f;
                     }
-                    for (int dy = -1; dy <= h; dy++)
-                        for (int dx = -1; dx <= w; dx++)
-                        {
-                            byte on = _holds[(y + dy) * _w + x + dx];
-                            if (on != Clear) spot.Cost += on == Way ? 0.25f : on == Coast ? 0.45f : on == Named ? 4f : 1.6f;
-                        }
                     // Words close to another building would seem to name that one.
                     foreach (Box b in others)
                         if (box.Meets(b, Apart)) spot.Cost += WrongHouse;
-                    if (spot.Led)
-                        Walk(spot, (px, py) =>
-                        {
-                            foreach (Box b in others)
-                                if (px >= b.X - 2 && py >= b.Y - 2 && px <= b.X + b.W + 1 && py <= b.Y + b.H + 1) spot.Cost += 4f;
-                        });
                     found.Add(spot);
                 }
             found.Sort((a, b) => a.Cost.CompareTo(b.Cost));
-            if (found.Count > 1500) found.RemoveRange(1500, found.Count - 1500);
+            if (found.Count > MostSpots) found.RemoveRange(MostSpots, found.Count - MostSpots);
+            foreach (Spot spot in found)
+            {
+                if (!spot.Led) continue;
+                byte over = Clear;
+                Walk(spot, (px, py) =>
+                {
+                    if (px >= own.X - 1 && py >= own.Y - 1 && px <= own.X + own.W && py <= own.Y + own.H) return;
+                    byte on = _holds[py * _w + px];
+                    if (on == Building || on == Named) spot.Cost += OverHouse;
+                    if (on != over) spot.Cost += on == Way ? OverPath : on == Lane ? OverLane : 0f;
+                    over = on;
+                });
+            }
+            found.Sort((a, b) => a.Cost.CompareTo(b.Cost));
             return found;
         }
 
+        public const int Bared = 2;
+        const int MostSpots = 6000, BetweenWords = 5;
+        int[] _sums;
+
+        /// <summary>How many pixels in this rectangle something drawn stands on.</summary>
+        int Drawn(int x, int y, int w, int h)
+        {
+            int W = _w + 1;
+            if (_sums == null)
+            {
+                _sums = new int[W * (_h + 1)];
+                for (int b = 0; b < _h; b++)
+                    for (int a = 0; a < _w; a++)
+                        _sums[(b + 1) * W + a + 1] = _sums[b * W + a + 1] + _sums[(b + 1) * W + a] - _sums[b * W + a] + (_holds[b * _w + a] != Clear ? 1 : 0);
+            }
+            return _sums[(y + h) * W + x + w] - _sums[y * W + x + w] - _sums[(y + h) * W + x] + _sums[y * W + x];
+        }
         Box OwnBox(LocalMapSign sign)
         {
             int x = (int)Px(sign.At.X), y = (int)Py(sign.At.Y);
@@ -501,7 +739,7 @@ namespace HiddenHarbours.App.Editor
                     if (!pixels.Contains(y * _w + x)) continue;
                     return Around(pixels);
                 }
-            return new Box(x - 1, y - 1, 3, 3);
+            return new Box(x - 2, y - 2, 5, 5);
         }
 
         Box Around(List<int> pixels)
@@ -529,7 +767,7 @@ namespace HiddenHarbours.App.Editor
         bool Crosses(Spot line, Box box)
         {
             bool hit = false;
-            Walk(line, (x, y) => hit |= x >= box.X - 1 && y >= box.Y - 1 && x <= box.X + box.W && y <= box.Y + box.H);
+            Walk(line, (x, y) => hit |= x >= box.X - Bared && y >= box.Y - Bared && x < box.X + box.W + Bared && y < box.Y + box.H + Bared);
             return hit;
         }
 
@@ -539,11 +777,46 @@ namespace HiddenHarbours.App.Editor
             return Side(a, b.FromX, b.FromY) != Side(a, b.ToX, b.ToY) && Side(b, a.FromX, a.FromY) != Side(b, a.ToX, a.ToY);
         }
 
-        void DrawSigns()
+        /// <summary>Two lines so close that one could be taken for the other.</summary>
+        static bool Near(Spot a, Spot b)
+        {
+            const float Close = 8f;
+            float Off(Spot s, int x, int y)
+            {
+                float rx = s.ToX - s.FromX, ry = s.ToY - s.FromY, long2 = rx * rx + ry * ry;
+                float t = long2 > 0f ? Math.Max(0f, Math.Min(1f, ((x - s.FromX) * rx + (y - s.FromY) * ry) / long2)) : 0f;
+                float dx = s.FromX + rx * t - x, dy = s.FromY + ry * t - y;
+                return dx * dx + dy * dy;
+            }
+            return Math.Min(Math.Min(Off(a, b.FromX, b.FromY), Off(a, b.ToX, b.ToY)), Math.Min(Off(b, a.FromX, a.FromY), Off(b, a.ToX, a.ToY))) < Close * Close;
+        }
+
+        /// <summary>The signs that are not always true (where the player sleeps): their room is kept on the sheet, and
+        /// each is a small picture of its own that the notebook lays on while it is true.</summary>
+        void LiveSigns()
+        {
+            var sheet = (int[])_px.Clone();
+            DrawSigns(true);
+            foreach (LocalMapSign s in _p.Signs)
+            {
+                if (s.Live == null || _spots[_p.Signs.IndexOf(s)] is not { } spot) continue;
+                Box own = OwnBox(s);
+                int x0 = spot.Box.X, y0 = spot.Box.Y, x1 = x0 + spot.Box.W - 1, y1 = y0 + spot.Box.H - 1;
+                if (spot.Led) { x0 = Math.Min(x0, own.X); y0 = Math.Min(y0, own.Y); x1 = Math.Max(x1, own.X + own.W - 1); y1 = Math.Max(y1, own.Y + own.H - 1); }
+                s.LiveX = x0; s.LiveY = y0; s.LiveWidth = x1 - x0 + 1; s.LiveHeight = y1 - y0 + 1;
+                s.LivePixels = new int[s.LiveWidth * s.LiveHeight];
+                for (int y = y0; y <= y1; y++)
+                    for (int x = x0; x <= x1; x++)
+                        s.LivePixels[(y - y0) * s.LiveWidth + x - x0] = _px[y * _w + x] == sheet[y * _w + x] ? -1 : _px[y * _w + x];
+            }
+            Array.Copy(sheet, _px, sheet.Length);
+        }
+
+        void DrawSigns(bool live)
         {
             for (int n = 0; n < _spots.Length; n++)
             {
-                if (_spots[n] == null || !_spots[n].Led) continue;
+                if (_spots[n] == null || !_spots[n].Led || _p.Signs[n].Live != null != live) continue;
                 Box own = OwnBox(_p.Signs[n]);
                 Walk(_spots[n], (x, y) =>
                 {
@@ -553,19 +826,16 @@ namespace HiddenHarbours.App.Editor
             }
             for (int n = 0; n < _spots.Length; n++)
             {
-                if (_spots[n] == null) continue;
+                if (_spots[n] == null || _p.Signs[n].Live != null != live) continue;
                 LocalMapSign s = _p.Signs[n];
-                int x = _spots[n].Box.X, top = _spots[n].Box.Y + LocalMapSigns.Size - 1;
-                x = Icon(s.Kind, x, top) + 2;
-                if (s.Also >= 0) x = Icon(s.Also, x, top) + 2;
-                Words(s.Name, x + 1, top - 1, Ink, true);
+                Box box = _spots[n].Box;
+                for (int dy = -1; dy <= box.H; dy++) for (int dx = -1; dx <= box.W; dx++) Bare(box.X + dx, box.Y + dy);
+                Row(s, box.X, box.Y + LocalMapSigns.Size - 1);
             }
         }
 
         int Icon(int kind, int x, int top)
         {
-            for (int dy = -LocalMapSigns.Size; dy <= 1; dy++)
-                for (int dx = -1; dx <= LocalMapSigns.Size; dx++) Bare(x + dx, top + dy);
             Stamp(LocalMapSigns.For(kind), x, top, Ink, Red);
             return x + LocalMapSigns.Size;
         }
@@ -576,23 +846,16 @@ namespace HiddenHarbours.App.Editor
             if (x >= 0 && y >= 0 && x < _w && y < _h) _px[y * _w + x] = _flat[y * _w + x];
         }
 
-        void Words(string s, int x, int top, int colour, bool rubOut)
+        void Words(string s, int x, int top, int colour)
         {
-            for (int pass = rubOut ? 0 : 1; pass < 2; pass++)
-                for (int n = 0; n < s.Length; n++)
-                {
-                    if (!_p.Letters.TryGetValue(s[n], out bool[] bits)) continue;
-                    for (int r = 0; r < 8; r++)
-                        for (int c = 0; c < 4; c++)
-                        {
-                            if (!bits[r * 4 + c]) continue;
-                            int px = x + n * 5 + c, py = top - r;
-                            if (pass == 1) Set(px, py, colour);
-                            else for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) Bare(px + dx, py + dy);
-                        }
-                }
+            for (int n = 0; n < s.Length; n++)
+            {
+                if (!_p.Letters.TryGetValue(s[n], out bool[] bits)) continue;
+                for (int r = 0; r < 8; r++)
+                    for (int c = 0; c < 4; c++)
+                        if (bits[r * 4 + c]) Set(x + n * 5 + c, top - r, colour);
+            }
         }
-
         void Stamp(string[] rows, int x, int top, int ink, int second)
         {
             for (int r = 0; r < rows.Length; r++)
@@ -637,7 +900,7 @@ namespace HiddenHarbours.App.Editor
                 {
                     int left = key.X + 4 + (n < deep ? 0 : first + Gap), top = key.Y + key.H - 5 - n % deep * Row;
                     Stamp(LocalMapSigns.For(kinds[n]), left, top, Ink, Red);
-                    Words(_p.KindWords[kinds[n]], left + LocalMapSigns.Size + 4, top - 1, Ink, false);
+                    Words(_p.KindWords[kinds[n]], left + LocalMapSigns.Size + 4, top - 1, Ink);
                 }
             }
             int metres = 10;
@@ -648,33 +911,104 @@ namespace HiddenHarbours.App.Editor
             for (int x = 0; x <= bar; x++)
                 for (int y = 0; y < 4; y++)
                     if (y == 0 || y == 3 || x == 0 || x == bar || x < bar / 2) Set(start + x, foot + y, Ink);
-            Words(metres + " m", start, foot + 13, Ink, false);
-            Words("N", start + bar + 8, foot + 16, Ink, false);
+            Words(metres + " m", start, foot + 13, Ink);
+            Words("N", start + bar + 8, foot + 16, Ink);
             Stamp(NorthArrow, start + bar + 6, foot + 8, Ink, Ink);
         }
 
-        /// <summary>The corner with the least of the drawing under it.</summary>
-        Box Corner(int w, int h)
+        /// <summary>Where this sheet lies among the region's others: the whole shore, small, and every sheet's frame on
+        /// it with its number, this one filled in.</summary>
+        void KeyOfSheets()
         {
-            int e = Frame + Margin;
-            Box best = new Box(e, e, w, h);
-            int least = int.MaxValue;
-            foreach (Box box in new[] { best, new Box(_w - e - w, e, w, h), new Box(e, _h - e - h, w, h), new Box(_w - e - w, _h - e - h, w, h) })
-            {
-                if (_kept.Exists(k => k.Meets(box, 2))) continue;
-                int cost = 0;
-                for (int y = box.Y; y < box.Y + h; y++)
-                    for (int x = box.X; x < box.X + w; x++)
-                    {
-                        int i = y * _w + x;
-                        cost += _holds[i] > Way ? 40 : _land[i] ? 2 : 0;
-                    }
-                if (cost < least) { least = cost; best = box; }
-            }
-            _kept.Add(best);
-            return best;
+            if (_p.Sheets.Count < 2) return;
+            int w = _p.WholeWidth, h = _p.WholeHeight;
+            Box key = Corner(w + 4, h + 4);
+            for (int y = 0; y < key.H; y++)
+                for (int x = 0; x < key.W; x++)
+                {
+                    bool rim = x == 0 || y == 0 || x == key.W - 1 || y == key.H - 1;
+                    bool land = !rim && x >= 2 && y >= 2 && x < w + 2 && y < h + 2 && _p.WholeLand[(y - 2) * w + x - 2];
+                    Set(key.X + x, key.Y + y, rim ? Pencil : land ? Paper : Water);
+                }
+            for (int pass = 0; pass < 2; pass++)
+                for (int n = 0; n < _p.Sheets.Count; n++)
+                {
+                    if (n == _p.Sheet != (pass == 1)) continue;
+                    LocalMapPoint at = _p.Sheets[n];
+                    int x0 = key.X + 2 + (int)Math.Round((at.X - _p.WholeOrigin.X) / _p.WholeScale), y0 = key.Y + 2 + (int)Math.Round((at.Y - _p.WholeOrigin.Y) / _p.WholeScale);
+                    int across = (int)Math.Round(_w * _p.MetresPerPixel / _p.WholeScale), up = (int)Math.Round(_h * _p.MetresPerPixel / _p.WholeScale);
+                    for (int y = 0; y < up; y++)
+                        for (int x = 0; x < across; x++)
+                        {
+                            bool rim = x == 0 || y == 0 || x == across - 1 || y == up - 1;
+                            if (x0 + x <= key.X || y0 + y <= key.Y || x0 + x >= key.X + key.W - 1 || y0 + y >= key.Y + key.H - 1) continue;
+                            if (rim) Set(x0 + x, y0 + y, pass == 1 ? Ink : Faint);
+                            else if (pass == 1) Set(x0 + x, y0 + y, Red);
+                        }
+                    // Its number stands where the fewest other frames run.
+                    int bestX = x0 + across / 2 - 2, bestY = y0 + up / 2 - 3;
+                    float least = float.MaxValue;
+                    for (int y = y0 + 2; y <= y0 + up - 9 && pass == 0; y++)
+                        for (int x = x0 + 2; x <= x0 + across - 6; x++)
+                        {
+                            if (x <= key.X + 1 || y <= key.Y + 1 || x + 5 >= key.X + key.W || y + 8 >= key.Y + key.H) continue;
+                            float cost = 0.1f * (Math.Abs(x - (x0 + across / 2 - 2)) + Math.Abs(y - (y0 + up / 2 - 3)));
+                            for (int o = 0; o < _p.Sheets.Count; o++)
+                            {
+                                if (o == n) continue;
+                                int ox = key.X + 2 + (int)Math.Round((_p.Sheets[o].X - _p.WholeOrigin.X) / _p.WholeScale), oy = key.Y + 2 + (int)Math.Round((_p.Sheets[o].Y - _p.WholeOrigin.Y) / _p.WholeScale);
+                                bool meets = x - 1 < ox + across && x + 5 > ox && y - 1 < oy + up && y + 8 > oy;
+                                bool within = x - 1 > ox && x + 5 < ox + across - 1 && y - 1 > oy && y + 8 < oy + up - 1;
+                                if (meets) cost += o == _p.Sheet ? 1000f : within ? 5f : 100f;
+                            }
+                            if (cost < least) { least = cost; bestX = x; bestY = y; }
+                        }
+                    Words((n + 1).ToString(CultureInfo.InvariantCulture), bestX, bestY + 6, pass == 1 ? Paper : Ink);
+                }
         }
 
+        /// <summary>A place for a key, taken at once.</summary>
+        Box Corner(int w, int h)
+        {
+            Box box = BarePlace(w, h);
+            _kept.Add(box);
+            return box;
+        }
+
+        /// <summary>Where a box of this size covers the least of the drawing, near a corner of the sheet if it can be:
+        /// open water before land, land before a road, and never a named place while there is anywhere else.</summary>
+        Box BarePlace(int w, int h)
+        {
+            const int NearASign = 45;
+            var busy = new List<Box>();
+            foreach (LocalMapSign s in _p.Signs) busy.Add(new Box((int)Px(s.At.X) - NearASign, (int)Py(s.At.Y) - NearASign, 2 * NearASign, 2 * NearASign));
+            int W = _w + 1;
+            var sums = new long[W * (_h + 1)];
+            for (int y = 0; y < _h; y++)
+                for (int x = 0; x < _w; x++)
+                {
+                    int i = y * _w + x;
+                    byte on = _holds[i];
+                    int worth = on == Named ? 4000 : on == Building || on == Deck ? 400 : on == Lane ? 40 : on == Way || on == Coast ? 25 : _land[i] ? 1 : 0;
+                    // The ground round the named places is kept for their words.
+                    if (worth < 3 && busy.Exists(b => x >= b.X && y >= b.Y && x < b.X + b.W && y < b.Y + b.H)) worth = 3;
+                    sums[(y + 1) * W + x + 1] = sums[y * W + x + 1] + sums[(y + 1) * W + x] - sums[y * W + x] + worth;
+                }
+            int e = Frame + Margin, right = _w - e - w, top = _h - e - h;
+            var best = new Box(e, e, w, h);
+            float least = float.MaxValue;
+            for (int y = e; y <= top; y++)
+                for (int x = e; x <= right; x++)
+                {
+                    var box = new Box(x, y, w, h);
+                    long under = sums[(y + h) * W + x + w] - sums[y * W + x + w] - sums[(y + h) * W + x] + sums[y * W + x];
+                    float cost = under + 12f * (Math.Min(x - e, right - x) + Math.Min(y - e, top - y));
+                    if (cost >= least || _kept.Exists(k => k.Meets(box, 2))) continue;
+                    least = cost;
+                    best = box;
+                }
+            return best;
+        }
         void DrawFrame()
         {
             for (int y = 0; y < _h; y++)

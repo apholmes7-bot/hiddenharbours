@@ -28,30 +28,47 @@ namespace HiddenHarbours.App.Editor
         /// <summary>Bare ground kept round everything that stands in the region.</summary>
         const float EdgeMetres = 40f;
         const float ScaleStep = 0.05f;
+        /// <summary>A sheet may show this much past the region's edge, so that a building at the edge is whole.</summary>
+        const float PastEdgeMetres = 12f;
         /// <summary>A building blocks at least this much ground, and is drawn standing this far above it.</summary>
         const float LeastFootprint = 7f, LeastStanding = 2.4f;
+        /// <summary>A big building's blocked ground reaches almost to the back of its picture, so it need stand only this much above it.</summary>
+        const float BigFootprint = 25f, BigStanding = 0.4f;
 
-        public static LocalMapPlan Read(string regionId)
+        /// <summary>One sheet may be drawn no coarser than this; a region that would need more is cut into several
+        /// sheets, every one at <see cref="SheetScale"/>.</summary>
+        const float CoarsestScale = 1.3f, SheetScale = 1f;
+        /// <summary>On one of several sheets, what is built keeps this far inside, and a sign this far so that its
+        /// words find room.</summary>
+        const float InsideMetres = 14f, SignInsideMetres = 30f;
+        const int WholeWidth = 72;
+
+        /// <summary>The region's sheets, one or several, in reading order.</summary>
+        public static List<LocalMapPlan> Read(string regionId)
         {
             _ground = null;
-            var plan = new LocalMapPlan { Width = SheetWidth, Height = SheetHeight };
+            var whole = new LocalMapPlan { Width = SheetWidth, Height = SheetHeight };
             foreach (LocalPlaceKind kind in Enum.GetValues(typeof(LocalPlaceKind)))
-                if (kind != LocalPlaceKind.House) plan.KindWords[(int)kind] = LocalMapStrings.Kind(kind);
-            ReadLetters(plan);
-            ReadBuildings(plan);
-            ReadDecks(plan);
-            ReadSigns(plan, regionId);
-            Frame(plan);
-            ReadGround(plan);
-            KeepTheShoreWhole(plan);
-            ReadWays(plan, regionId);
-            ReadTrees(plan);
-            return plan;
+                if (kind != LocalPlaceKind.House && LocalMapStrings.Kind(kind).Length > 0) whole.KindWords[(int)kind] = LocalMapStrings.Kind(kind);
+            ReadLetters(whole);
+            ReadBuildings(whole);
+            ReadDecks(whole);
+            ReadSigns(whole, regionId);
+            ReadWays(whole, regionId);
+            ReadTrees(whole);
+            if (Frame(whole))
+            {
+                ReadGround(whole);
+                KeepTheShoreWhole(whole);
+                return new List<LocalMapPlan> { whole };
+            }
+            return Cut(whole);
         }
 
         // ---- the sheet ----
 
-        static void Frame(LocalMapPlan plan)
+        /// <summary>One sheet round everything that stands in the region; false when it would be drawn too small.</summary>
+        static bool Frame(LocalMapPlan plan)
         {
             float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue;
             void Take(LocalMapPoint p) { x0 = Mathf.Min(x0, p.X); x1 = Mathf.Max(x1, p.X); y0 = Mathf.Min(y0, p.Y); y1 = Mathf.Max(y1, p.Y); }
@@ -62,8 +79,82 @@ namespace HiddenHarbours.App.Editor
             plan.Origin = new LocalMapPoint(
                 Mathf.Round((x0 + x1) * 0.5f - plan.Width * plan.MetresPerPixel * 0.5f),
                 Mathf.Round((y0 + y1) * 0.5f - plan.Height * plan.MetresPerPixel * 0.5f));
+            return plan.MetresPerPixel <= CoarsestScale;
         }
 
+        /// <summary>
+        /// The fewest sheets that hold everything built, each put where it holds the most that no other does yet,
+        /// then moved to the middle of what is on it. They may overlap: a road is easier to follow from one to the
+        /// next when a corner of it is on both.
+        /// </summary>
+        static List<LocalMapPlan> Cut(LocalMapPlan whole)
+        {
+            float wide = SheetWidth * SheetScale, high = SheetHeight * SheetScale;
+            var sites = whole.Signs.Select(s => (Box: new Rect(s.At.X - SignInsideMetres, s.At.Y - SignInsideMetres, 2f * SignInsideMetres, 2f * SignInsideMetres), Worth: 6))
+                .Concat(whole.Buildings.Select(b => (Box: Grown(b.Corners, InsideMetres), Worth: 1))).ToList();
+            // No sheet looks far past the edge of the region, so a place at the edge stands near the sheet's own edge.
+            Ground land = _ground ?? (_ground = new Ground());
+            var all = new Rect(land.Centre - land.Size * 0.5f - Vector2.one * PastEdgeMetres, land.Size + 2f * PastEdgeMetres * Vector2.one);
+            for (int n = 0; n < sites.Count; n++)
+                sites[n] = (Rect.MinMaxRect(Mathf.Max(all.xMin, sites[n].Box.xMin), Mathf.Max(all.yMin, sites[n].Box.yMin),
+                                            Mathf.Min(all.xMax, sites[n].Box.xMax), Mathf.Min(all.yMax, sites[n].Box.yMax)), sites[n].Worth);
+            float left = sites.Min(s => s.Box.xMin), right = sites.Max(s => s.Box.xMax), low = sites.Min(s => s.Box.yMin), top = sites.Max(s => s.Box.yMax);
+            var open = new List<(Rect Box, int Worth)>(sites);
+            var frames = new List<Rect>();
+            const float Step = 8f;
+            while (open.Count > 0)
+            {
+                Rect best = default;
+                float most = 0f;
+                for (float y = low; y <= Mathf.Max(low, top - high) + Step; y += Step)
+                    for (float x = left; x <= Mathf.Max(left, right - wide) + Step; x += Step)
+                    {
+                        var frame = new Rect(x, y, wide, high);
+                        float got = 0f;
+                        foreach (var site in open) if (Whole(frame, site.Box)) got += site.Worth;
+                        if (got > most) { most = got; best = frame; }
+                    }
+                if (most <= 0f) throw new InvalidOperationException("[local map] something is too large for one sheet.");
+                List<Rect> on = open.Where(s => Whole(best, s.Box)).Select(s => s.Box).ToList();
+                best.center = new Vector2(Mathf.Round((on.Min(b => b.xMin) + on.Max(b => b.xMax)) * 0.5f), Mathf.Round((on.Min(b => b.yMin) + on.Max(b => b.yMax)) * 0.5f));
+                best.x = Mathf.Clamp(best.x, all.xMin, all.xMax - wide);
+                best.y = Mathf.Clamp(best.y, all.yMin, all.yMax - high);
+                open.RemoveAll(s => Whole(best, s.Box));
+                frames.Add(best);
+            }
+            // One whose every sign and building is on the others too is not needed.
+            for (int n = frames.Count - 1; n >= 0; n--)
+                if (sites.All(s => frames.Where((f, k) => k != n).Any(f => Whole(f, s.Box)))) frames.RemoveAt(n);
+            frames = frames.OrderByDescending(f => Mathf.Round(f.center.y / (high * 0.6f))).ThenBy(f => f.center.x).ToList();
+
+            ReadWhole(whole);
+            foreach (Rect f in frames) whole.Sheets.Add(new LocalMapPoint(f.xMin, f.yMin));
+            var sheets = new List<LocalMapPlan>();
+            for (int n = 0; n < frames.Count; n++)
+            {
+                LocalMapPlan sheet = whole.SheetAt(n, SheetScale);
+                ReadGround(sheet);
+                sheets.Add(sheet);
+            }
+            return sheets;
+        }
+
+        static bool Whole(Rect frame, Rect box) => frame.xMin <= box.xMin && frame.yMin <= box.yMin && frame.xMax >= box.xMax && frame.yMax >= box.yMax;
+
+        static Rect Grown(LocalMapPoint[] corners, float by) =>
+            Rect.MinMaxRect(corners.Min(c => c.X) - by, corners.Min(c => c.Y) - by, corners.Max(c => c.X) + by, corners.Max(c => c.Y) + by);
+
+        /// <summary>The whole region's land, a few dozen pixels wide, for the key of its sheets.</summary>
+        static void ReadWhole(LocalMapPlan plan)
+        {
+            Ground ground = _ground ?? (_ground = new Ground());
+            float scale = ground.Size.x / WholeWidth;
+            var small = new LocalMapPlan { Width = WholeWidth, Height = Mathf.RoundToInt(ground.Size.y / scale), MetresPerPixel = scale };
+            small.Origin = new LocalMapPoint(ground.Centre.x - ground.Size.x * 0.5f, ground.Centre.y - ground.Size.y * 0.5f);
+            ReadGround(small);
+            plan.WholeWidth = small.Width; plan.WholeHeight = small.Height; plan.WholeScale = scale; plan.WholeOrigin = small.Origin;
+            plan.WholeLand = small.Rise.Select(r => r > 0f).ToArray();
+        }
         /// <summary>Slides the sheet a little when that cuts less land at its edge, so a beach or a point just past
         /// the frame is drawn whole. Everything built stays well inside.</summary>
         static void KeepTheShoreWhole(LocalMapPlan plan)
@@ -118,6 +209,50 @@ namespace HiddenHarbours.App.Editor
                 High = so.FindProperty("_heightMax").floatValue;
                 Height = Png(so, "_heightTexture");
                 Splats = "ABCDEF".Select(c => Png(so, "_splat" + c)).ToArray();
+                _grass = so.FindProperty("_floorGrass").floatValue;
+                _marram = so.FindProperty("_floorMarram").floatValue;
+                _middle = so.FindProperty("_islandCenter").vector2Value;
+                _weather = so.FindProperty("_weatherFacing").vector2Value;
+                _aspect = so.FindProperty("_islandAspect").floatValue;
+                Object first = so.FindProperty("_splatA").objectReferenceValue;
+                TextAsset encoded = first == null ? null : Resources.Load<TextAsset>("GroundPaint/" + first.name);
+                if (encoded == null) return;
+                using (var bytes = new System.IO.MemoryStream(Convert.FromBase64String(encoded.text)))
+                using (var stream = new System.IO.Compression.GZipStream(bytes, System.IO.Compression.CompressionMode.Decompress))
+                using (var reader = new System.IO.BinaryReader(stream))
+                    _cover = reader.ReadBytes(Splats[0].Width * Splats[0].Height);
+            }
+
+            readonly float _grass, _marram, _aspect;
+            readonly Vector2 _middle, _weather;
+            readonly byte[] _cover;
+
+            /// <summary>What is seen underfoot there, as the ground is drawn in the game: the paint where there is
+            /// enough of it, and otherwise what lies at that height (grass above, and beach below it down to the sea).
+            /// u from the west, v from the north.</summary>
+            public LocalMapGround At(float u, float v, float rise)
+            {
+                int best = -1;
+                float most = 0f, sum = 0f;
+                for (int c = 0; c < Painted.Length; c++)
+                {
+                    TerrainPlanPng.Image map = Splats[c / 4];
+                    if (map == null || c % 4 >= map.Channels) continue;
+                    float s = map.Samples[((int)(v * map.Height) * map.Width + (int)(u * map.Width)) * map.Channels + c % 4] * (map.BitDepth == 16 ? 1f / 65535f : 1f / 255f);
+                    if (c == 0 || c == 18)
+                    {
+                        // Grass and lawn close at once. The later cover of wood floor, heath and field lies the same way up as a picture in memory.
+                        if (c == 0 && _cover != null && _cover[(map.Height - 1 - (int)(v * map.Height)) * map.Width + (int)(u * map.Width)] > 0) s = 1f;
+                        s = Mathf.Min(1f, s * 8f);
+                    }
+                    sum += s;
+                    if (s > most) { most = s; best = c; }
+                }
+                if (best >= 0 && sum >= 0.5f) return Painted[best];
+                var world = new Vector2((u - 0.5f) * Size.x, (0.5f - v) * Size.y) + Centre - _middle;
+                world.y *= _aspect;
+                bool weather = Vector2.Dot(world, _weather) > 0f;
+                return rise >= (weather ? _grass : _marram) ? LocalMapGround.Grass : weather ? LocalMapGround.Shingle : LocalMapGround.Sand;
             }
         }
 
@@ -130,26 +265,19 @@ namespace HiddenHarbours.App.Editor
             float low = ground.Low, high = ground.High;
             TerrainPlanPng.Image height = ground.Height;
             float top = height.BitDepth == 16 ? 65535f : 255f;
-            TerrainPlanPng.Image[] splats = ground.Splats;
             plan.Rise = new float[plan.Width * plan.Height];
             plan.Ground = new LocalMapGround[plan.Width * plan.Height];
             for (int y = 0; y < plan.Height; y++)
                 for (int x = 0; x < plan.Width; x++)
                 {
+                    // Past the region's own edge the ground goes on as it is at the edge.
                     float u = (plan.Origin.X + (x + 0.5f) * plan.MetresPerPixel - centre.x) / size.x + 0.5f;
                     float v = 0.5f - (plan.Origin.Y + (y + 0.5f) * plan.MetresPerPixel - centre.y) / size.y;   // a file's first row is north
                     int i = y * plan.Width + x;
-                    if (u < 0f || v < 0f || u >= 1f || v >= 1f) { plan.Rise[i] = low; continue; }
+                    u = Mathf.Clamp(u, 0f, 0.99999f);
+                    v = Mathf.Clamp(v, 0f, 0.99999f);
                     plan.Rise[i] = Mathf.Lerp(low, high, Smooth(height, u, v) / top);
-                    int best = 0, most = -1;
-                    for (int c = 0; c < Painted.Length; c++)
-                    {
-                        TerrainPlanPng.Image map = splats[c / 4];
-                        if (map == null || c % 4 >= map.Channels) continue;
-                        int s = map.Samples[((int)(v * map.Height) * map.Width + (int)(u * map.Width)) * map.Channels + c % 4];
-                        if (s > most) { most = s; best = c; }
-                    }
-                    plan.Ground[i] = Painted[best];
+                    plan.Ground[i] = ground.At(u, v, plan.Rise[i]);
                 }
         }
 
@@ -193,6 +321,20 @@ namespace HiddenHarbours.App.Editor
                     if (village.RouteIds.Contains(route.Id)) AddWay(plan, route.WidthMetres, route.Points, false);
             }
 
+            foreach (CumberlandGroundZones zones in Standing<CumberlandGroundZones>())
+                foreach (CumberlandGroundZones.Way way in zones.Ways)
+                    AddWay(plan, way.Radius * 2f, way.Line, way.Id.StartsWith("road.", StringComparison.Ordinal));
+            // Tracks that the ground is painted from, where the plan of the ground gives them and no scene object does.
+            var seabed = AssetDatabase.GetAssetPath(new SerializedObject(Object.FindAnyObjectByType<TerrainSplatSurface>()).FindProperty("_splatA").objectReferenceValue);
+            string drawing = System.IO.Path.GetDirectoryName(seabed) + "/plan.json";
+            if (plan.Ways.Count == 0 && System.IO.File.Exists(drawing))
+            {
+                KeySceneImport.Json data = KeySceneImport.Json.Parse(System.IO.File.ReadAllText(drawing), drawing);
+                foreach (string kind in new[] { "roads", "lanes", "drives" })
+                    foreach (KeySceneImport.Json way in data.Get(kind)?.Items ?? new List<KeySceneImport.Json>())
+                        AddWay(plan, way.Get("width").Float(drawing),
+                               way.Get("pts").Items.Select(p => new Vector2(p.Items[0].Float(drawing), p.Items[1].Float(drawing))).ToArray(), false);
+            }
             foreach (PavedRoads roads in Standing<PavedRoads>())
             {
                 var file = new SerializedObject(roads).FindProperty("_network").objectReferenceValue as TextAsset;
@@ -227,30 +369,35 @@ namespace HiddenHarbours.App.Editor
         static void ReadBuildings(LocalMapPlan plan)
         {
             var kit = VillageBuildingCatalog.Scan().Where(p => p.IsValid).ToDictionary(p => p.Key);
+            foreach (BuildingInterior room in Standing<BuildingInterior>())
+            {
+                var walls = new SerializedObject(room).FindProperty("_groundWalls").objectReferenceValue as Transform;
+                if (walls == null) walls = room.transform.Find("Walls");
+                Vector2[] ground = (walls != null ? Blocked(walls) : null) ?? Blocked(room.transform);
+                var drawn = room.GetComponent<SpriteRenderer>();
+                if (ground == null && drawn != null && drawn.sprite != null) ground = FromKit(kit, drawn.sprite.name, drawn.transform.position);
+                if (ground != null) plan.Buildings.Add(new LocalMapShape { Name = PathOf(room.transform), Corners = ground.Select(P).ToArray() });
+            }
             foreach (SpriteRenderer drawn in Standing<SpriteRenderer>())
             {
                 Sprite sprite = drawn.sprite;
                 if (sprite == null || drawn.GetComponent<TreeTrunkAnchor>() != null || drawn.GetComponentInParent<Rigidbody2D>() != null) continue;
-                var room = drawn.GetComponent<BuildingInterior>();
-                if (room == null && drawn.GetComponentInParent<BuildingInterior>() != null) continue;      // furniture and floors
-
-                Vector2[] ground = null;
-                if (room != null)
-                {
-                    var walls = new SerializedObject(room).FindProperty("_groundWalls").objectReferenceValue as Transform;
-                    if (walls == null) walls = room.transform.Find("Walls");
-                    if (walls != null) ground = Blocked(walls);
-                }
-                if (ground == null) ground = Blocked(drawn.transform);
-                if (ground == null) ground = FromKit(kit, sprite.name, drawn.transform.position);
+                if (drawn.GetComponentInParent<BuildingInterior>() != null || IsProp(drawn.transform)) continue;      // furniture, floors and things standing about
+                Vector2[] ground = Blocked(drawn.transform) ?? FromKit(kit, sprite.name, drawn.transform.position);
                 if (ground == null) continue;
-
-                float foot = ground.Min(p => p.y), area = Area(ground);
-                if (room == null && (area < LeastFootprint || drawn.bounds.max.y - ground.Max(p => p.y) < LeastStanding)) continue;
-                if (foot > drawn.bounds.max.y) continue;
+                float area = Area(ground), stands = drawn.bounds.max.y - ground.Max(p => p.y);
+                if (area < LeastFootprint || stands < (area < BigFootprint ? LeastStanding : BigStanding)) continue;
                 plan.Buildings.Add(new LocalMapShape { Name = PathOf(drawn.transform), Corners = ground.Select(P).ToArray() });
-            }
-            plan.Buildings.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
+            }            plan.Buildings.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
+        }
+
+        /// <summary>A thing standing about (a camper, a boat on trestles, a stack of pots), which its own name says.</summary>
+        static bool IsProp(Transform t)
+        {
+            string[] kinds = { "prop.", "boat.", "vehicle.", "plant.", "wreck.", "aid.", "navmark." };
+            for (; t != null; t = t.parent)
+                if (kinds.Any(k => t.name.StartsWith(k, StringComparison.Ordinal))) return true;
+            return false;
         }
 
         /// <summary>The outer edge of what this object's own solid shapes block; null when it blocks nothing.</summary>
@@ -315,33 +462,46 @@ namespace HiddenHarbours.App.Editor
         {
             Dictionary<string, SellerDef> sellers = Assets<SellerDef>().Where(s => !string.IsNullOrEmpty(s.Id)).ToDictionary(s => s.Id);
             var buyers = new List<Vector2>();
+            var pumps = new Dictionary<Object, List<Vector2>>();
+            var counters = new Dictionary<string, (LocalPlaceKind Kind, Vector2 At)>();
             // A bedroom's furniture is put away while nobody is upstairs, so the things that are off count too.
-            foreach (MonoBehaviour part in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (MonoBehaviour part in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                                                 .Where(p => p != null && (p.gameObject.activeInHierarchy || p is InteriorBed))
+                                                 .OrderBy(p => PathOf(p.transform), StringComparer.Ordinal).ThenBy(p => p.GetType().Name, StringComparer.Ordinal)
+                                                 .ThenBy(p => p.transform.position.y).ThenBy(p => p.transform.position.x))
             {
-                if (part == null || !part.gameObject.activeInHierarchy && !(part is InteriorBed)) continue;
+                Vector2 at = part.transform.position;
                 switch (part)
                 {
                     case FishBuyer _:
-                        buyers.Add(part.transform.position);
+                        buyers.Add(at);
                         continue;
                     case LightStationLamp lamp when lamp.Def != null:
-                        AddSign(plan, LocalPlaceKind.Light, lamp.Def.DisplayName, lamp.transform.position);
+                        AddSign(plan, LocalPlaceKind.Light, lamp.Def.DisplayName, at);
                         continue;
                     case InteriorBed bed when bed.IsPlayerBed:
-                        string words = new SerializedObject(bed).FindProperty("_placeName").stringValue;
-                        AddSign(plan, LocalPlaceKind.Bed, words, bed.transform.position);
+                        LocalMapSign sleeps = AddSign(plan, LocalPlaceKind.Bed, new SerializedObject(bed).FindProperty("_placeName").stringValue, at);
+                        if (sleeps != null) sleeps.Live = bed.Id;
                         continue;
                     case FuelPump _:
                         Object station = new SerializedObject(part).FindProperty("_station").objectReferenceValue;
-                        if (station != null) AddSign(plan, LocalPlaceKind.Fuel, new SerializedObject(station).FindProperty("DisplayName")?.stringValue, part.transform.position);
+                        if (station == null) continue;
+                        if (!pumps.TryGetValue(station, out List<Vector2> of)) pumps[station] = of = new List<Vector2>();
+                        of.Add(at);
                         continue;
                 }
-                if (!(part is SupplyShop || part is GearShop || part is BaitShop || part is PotShop || part is InstrumentShop || part is Shipwright)) continue;
-                string id = new SerializedObject(part).FindProperty("_sellerId")?.stringValue;
-                if (!string.IsNullOrEmpty(id) && sellers.TryGetValue(id, out SellerDef seller))
-                    AddSign(plan, part is Shipwright ? LocalPlaceKind.BoatYard : LocalPlaceKind.Store, seller.DisplayName, part.transform.position);
+                SerializedObject counter = new SerializedObject(part);
+                string id = (counter.FindProperty("_sellerId") ?? counter.FindProperty("_buyOnlySellerId"))?.stringValue;
+                if (string.IsNullOrEmpty(id) || !sellers.ContainsKey(id)) continue;
+                LocalPlaceKind kind = part is Shipwright ? LocalPlaceKind.BoatYard : part is LicenseVendor ? LocalPlaceKind.Office
+                    : counter.FindProperty("_sellerId") == null ? LocalPlaceKind.Buyer : LocalPlaceKind.Store;
+                // A store that also gives out licences is a store; an office that sells nothing else is an office.
+                if (!counters.TryGetValue(id, out var known) || known.Kind == LocalPlaceKind.Office) counters[id] = (kind, at);
             }
-            foreach (TavernDef tavern in Assets<TavernDef>())
+            foreach (var counter in counters.OrderBy(c => c.Key, StringComparer.Ordinal)) AddSign(plan, counter.Value.Kind, sellers[counter.Key].DisplayName, counter.Value.At);
+            foreach (var station in pumps)
+                AddSign(plan, LocalPlaceKind.Fuel, new SerializedObject(station.Key).FindProperty("DisplayName")?.stringValue,
+                        new Vector2(station.Value.Average(p => p.x), station.Value.Average(p => p.y)));            foreach (TavernDef tavern in Assets<TavernDef>())
                 if (tavern.RegionId == regionId) AddSign(plan, LocalPlaceKind.Tavern, tavern.DisplayName, FindByName(tavern.BuildingName).position);
             foreach (LocalPlaceDef place in Assets<LocalPlaceDef>())
             {
@@ -354,15 +514,17 @@ namespace HiddenHarbours.App.Editor
                 Vector2 stands = OnItsBuilding(plan, at);
                 LocalMapSign shop = plan.Signs.Find(s => s.Kind == (int)LocalPlaceKind.Store && Vector2.Distance(new Vector2(s.At.X, s.At.Y), stands) < 1f);
                 if (shop != null) shop.Also = (int)LocalPlaceKind.Buyer;
-                else AddSign(plan, LocalPlaceKind.Buyer, LocalMapStrings.FishBuyer, at);
+                else if (!plan.Signs.Exists(s => s.Kind == (int)LocalPlaceKind.Buyer && Vector2.Distance(new Vector2(s.At.X, s.At.Y), stands) < 1f)) AddSign(plan, LocalPlaceKind.Buyer, LocalMapStrings.FishBuyer, at);
             }
             plan.Signs.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
         }
 
-        static void AddSign(LocalMapPlan plan, LocalPlaceKind kind, string name, Vector2 at)
+        static LocalMapSign AddSign(LocalMapPlan plan, LocalPlaceKind kind, string name, Vector2 at)
         {
-            if (string.IsNullOrWhiteSpace(name) || plan.Signs.Exists(s => s.Kind == (int)kind && string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase))) return;
-            plan.Signs.Add(new LocalMapSign { Kind = (int)kind, Name = char.ToUpperInvariant(name[0]) + name.Substring(1), At = P(OnItsBuilding(plan, at)) });
+            if (string.IsNullOrWhiteSpace(name) || plan.Signs.Exists(s => s.Kind == (int)kind && string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase))) return null;
+            var sign = new LocalMapSign { Kind = (int)kind, Name = char.ToUpperInvariant(name[0]) + name.Substring(1), At = P(OnItsBuilding(plan, at)) };
+            plan.Signs.Add(sign);
+            return sign;
         }
 
         /// <summary>A counter or a bed inside a building, or just before its door, is that building on the map.</summary>
@@ -399,6 +561,14 @@ namespace HiddenHarbours.App.Editor
 
         static Vector2 WhereIs(Transform t)
         {
+            var wharf = t.GetComponent<NmcWharfWalkSurface>();
+            if (wharf != null)
+            {
+                SerializedProperty edge = new SerializedObject(wharf).FindProperty("_polygon");
+                Vector2 sum = Vector2.zero;
+                for (int n = 0; n < edge.arraySize; n++) sum += edge.GetArrayElementAtIndex(n).vector2Value;
+                return sum / Mathf.Max(1, edge.arraySize);
+            }
             var deck = t.GetComponentInChildren<StandablePlatform>();
             return deck != null && t.GetComponent<SpriteRenderer>() == null ? deck.Footprint.center : (Vector2)t.position;
         }

@@ -4,7 +4,7 @@ namespace HiddenHarbours.World
     /// places' own data.</summary>
     public static class LocalMapStrings
     {
-        /// <summary>Written beside each small drawing in the map's key.</summary>
+        /// <summary>Written beside each small drawing in the map's key; nothing for one that needs no line there.</summary>
         public static string Kind(LocalPlaceKind kind) => kind switch
         {
             LocalPlaceKind.Store => "store",
@@ -22,6 +22,12 @@ namespace HiddenHarbours.World
             LocalPlaceKind.Wharf => "wharf",
             LocalPlaceKind.Works => "works",
             LocalPlaceKind.PhotoStudio => "photographs",
+            LocalPlaceKind.Ruin => "",      // its name says it
+            LocalPlaceKind.Meals => "meals",
+            LocalPlaceKind.Office => "office",
+            LocalPlaceKind.Camp => "campground",
+            LocalPlaceKind.Lodging => "rooms",
+            LocalPlaceKind.Golf => "golf",
             _ => "house",
         };
 

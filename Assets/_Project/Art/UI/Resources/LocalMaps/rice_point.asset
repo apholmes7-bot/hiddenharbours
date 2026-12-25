@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e99d06167f388b46af37a3f3902b999, type: 3}
+  m_Name: rice_point
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LocalMapDef
+  Id: local_map.rice_point
+  RegionId: region.rice_point
+  Title: Rice Point
+  Sheets:
+  - Picture: LocalMaps/rice_point_map
+    Origin: {x: -212, y: -211}
+    MetresPerPixel: 1.25
+    Width: 448
+    Height: 236
+    Signs:
+    - Kind: 14
+      Name: Gear store
+      At: {x: -107.807, y: -85.11}
+      Words:
+        x: 122
+        y: 104
+        width: 61
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 14
+      Name: Ice house
+      At: {x: -62.003998, y: -104.176}
+      Words:
+        x: 126
+        y: 70
+        width: 56
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 14
+      Name: Net loft
+      At: {x: -130.513, y: -64.417}
+      Words:
+        x: 40
+        y: 86
+        width: 51
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 16
+      Name: Old trawler
+      At: {x: -120, y: -124}
+      Words:
+        x: 40
+        y: 52
+        width: 66
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 13
+      Name: Trawler wharf
+      At: {x: -62.003998, y: -104.176}
+      Words:
+        x: 134
+        y: 84
+        width: 76
+        height: 9
+      Number: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
