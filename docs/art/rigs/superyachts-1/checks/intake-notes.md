@@ -4,14 +4,20 @@
 
 ## Things to know before you bake
 
-- **The sea light is a drawn layer.** `WaterLightBridge.MaxLights` is 4 and each yacht has 14 or more lamps under water. Bake one light picture for each yacht from the lamps of kind `under`; do not feed them to the water one by one.
+- **The sea light is a drawn layer.** `WaterLightBridge.MaxLights` is 4 and each yacht has 12 or more lamps under water. Bake one light picture for each yacht from the lamps of kind `under`; do not feed them to the water one by one.
 - **Pools of light.** Lamps with `pool: true` need one; the rest only shine. A lamp of kind `down` hangs under one deck and lights the one below: `on` names the deck it lights. Keep it burning when the deck above is lifted off. `checks/night-check.mjs` counts what a 25 x 14 m window needs, from outside and on every deck.
 - **People on deck.** `DeckOccupantSlots` is 12 for one hull. A party of guests and crew fills it.
-- **Showing only the deck one is on.** `geometry().cutaway.gate` lists what is lifted for each deck; `shows` names the rooms that are then seen.
+- **Showing only the deck one is on.** `geometry().cutaway.gate` lists what is lifted for each deck; `shows` names the rooms that are then seen. A name with a part after it (`hull:roof`, `upper:shell`) lifts only that part of its level. A reader that knows whole levels only would leave the coloured scales of the 104 standing and hide whoever walks beside her windows. `outside` lifts nothing.
+- **People in a helicopter.** A figure is a flat upright picture and taller on the screen than the room under a helicopter's roof. While the roof is on, draw people behind it: seen only through a door that stands open, cut to the opening. Draw them whole only in the cut `cabin`. The same rule stands in each walk under `anchors.aboard`. The saloon launch has the same need: sort whoever sits in her behind her roof while it is shut.
+- **An empty helicopter is dark.** Set her state `unlit` to 1 when nobody is aboard; otherwise her side panes glow at night. Never cover her with the blades turning or the doors open.
 - **The stairs at the side and the tender door cannot be out together** where they overlap; `with` and the notes at `anchors.garage` say which.
 - **The name on her stern.** There is a plain place on each transom and no lettering anywhere.
-- **Clips that are missing:** eating at a table, showering, sitting in water, lying on a paddle board, holding a wheel while standing (the whole fleet waits on that one), climbing into a helicopter, and flying one.
+- **Clips that are missing:** eating at a table, showering, sitting in water, lying on a paddle board, holding a wheel while standing (the whole fleet waits on that one), climbing into a helicopter, and flying one. The dinghy's two seats ask for a pose with the legs out (`pose: 'legs_out'`, and `feet` where the shoes go); the ordinary sitting clip will do if it is set 0.38 m below the cushion.
 - **The helicopters** are rigs with the same faces, paints and walk as a boat, but they are not boats: the origin is on the ground under the mast. The rotor is three layers, `layerFaces('rotor', 'still' | 'slow' | 'fast', frame)`, and the tail rotor has its own. The game has nothing that flies yet, so flight, height over the sea and its shadow are all new.
+
+## Landing places ashore
+
+Everything is in `landing/`: `landing-places.json` (sizes, clear circle, lamps, foot boxes, sorting lines), `sites.json` (one spot proposed for each region, with what it was read from) and the pictures. Three kinds, 16 x 16 m each, one mark. Nine pools of light at night. None of the spots has been walked in the game, and only Finnigan’s Landing, New Scotland and West River had a height sheet to read, so each needs a look at its ground first.
 
 ## What would have to change outside this folder
 
@@ -25,4 +31,4 @@ Written down only; none of it is done.
 
 ## What the checks do and do not say
 
-They say that a figure of 1.8 m can walk everywhere, that nothing hangs outside a hull, that each boat goes through its door and floats off, that nothing near a pad is as high as the blades, that every light has a fitting, and that the same seed draws the same picture. They do not say how she looks in the game’s light, how she steers, or whether she is pleasant to live in.
+They say that a figure of 1.8 m can walk everywhere, that nothing hangs outside a hull, that each boat goes through its door and floats off, that nothing near a pad is as high as the blades and which way round each helicopter may land, that every light has a fitting, and that the same seed draws the same picture. They do not say how she looks in the game’s light, how she steers, or whether she is pleasant to live in.
