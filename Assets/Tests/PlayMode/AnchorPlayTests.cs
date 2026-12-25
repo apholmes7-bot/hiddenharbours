@@ -183,6 +183,35 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         private const float ClampSampleTolerance = 0.05f;
 
+        // ================= 0. where the rope is drawn =================
+
+        [UnityTest]
+        public IEnumerator TheRope_RunsFromHerPicture_ToTheDrawnSea_AtEveryWater()
+        {
+            BoatAnchor anchor = NewBoat(Hull(rode: 30f, windExposure: 0f), new Vector3(3f, 5f, 0f), out Rigidbody2D rb);
+            yield return null;
+            Assert.AreEqual(AnchorDrop.Set, anchor.TryDrop());
+            var presence = anchor.GetComponent<IHullPresence>();
+            Assert.IsNotNull(presence, "she reports her own picture");
+            if (anchor.GetComponent<HullTideRide>() == null) anchor.gameObject.AddComponent<HullTideRide>();
+            anchor.GetComponent<HullTideRide>().Configure(0f);
+            foreach (float water in new[] { -2.2f, 0f, 2.2f })
+            {
+                _env.BaseLevel = water;
+                yield return null;
+                yield return new WaitForFixedUpdate();   // she draws her line on the physics step
+                yield return new WaitForFixedUpdate();
+                LineRenderer rope = null;
+                foreach (LineRenderer line in anchor.GetComponentsInChildren<LineRenderer>(true)) if (line.name == "AnchorRode") rope = line;
+                Assert.IsNotNull(rope);
+                float owed = water * IsoGround.HeightScale;
+                Assert.AreEqual(owed, presence.PictureRise, 0.05f, $"water {water}: she rides the tide");
+                Assert.AreEqual(rb.transform.position.y + presence.PictureRise, rope.GetPosition(0).y, 1e-3f, $"water {water}: her end is on her picture");
+                Assert.AreEqual(anchor.DropPoint.y + owed, rope.GetPosition(1).y, 1e-3f, $"water {water}: the far end enters the drawn sea");
+                Assert.AreEqual(anchor.DropPoint.x, rope.GetPosition(1).x, 1e-3f);
+            }
+        }
+
         // ================= 1. the drop gate, on a live tide =================
 
         [UnityTest]

@@ -276,7 +276,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.Greater(NineMileCreekMainland.SpringLowWater - creek.ElevationAt(boat.transform.position),
                     boat.Hull.DraughtMeters);
                 Assert.AreEqual(count, Object.FindObjectsByType<OwnedFleet>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length);
-                Assert.IsFalse(notices.Exists(n => n.Contains("Too big")));
+                Assert.IsFalse(notices.Contains(PlayerBerth.NoticeTooBig) || notices.Contains(PlayerBerth.NoticeAtTheRoads));
             }
             finally
             {
@@ -325,7 +325,7 @@ namespace HiddenHarbours.Tests.EditMode
                 fleet.RestoreFromSave(GameServices.Save.Current);
                 Vector3 mark = boat.transform.position;
                 float heading = boat.transform.eulerAngles.z;
-                Assert.AreEqual(delivered, notices.Exists(n => n.Contains("Too big")));
+                Assert.AreEqual(delivered, notices.Contains(PlayerBerth.NoticeAtTheRoads));
                 notices.Clear();
                 boat.SetHull(dory);
                 hold.SetHull(dory);
@@ -346,7 +346,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(delivered ? creek.RegionId : home.RegionId, travel.BoatRegionId);
                 Assert.AreEqual(delivered ? (Vector3)creek.Centre(saved) : mark, boat.transform.position);
                 Assert.AreEqual(0, Mathf.DeltaAngle(delivered ? -creek.Heading : heading, boat.transform.eulerAngles.z), .001f);
-                Assert.IsFalse(notices.Exists(n => n.Contains("Too big")));
+                Assert.IsFalse(notices.Contains(PlayerBerth.NoticeTooBig) || notices.Contains(PlayerBerth.NoticeAtTheRoads));
                 Assert.AreEqual(delivered ? 1 : 0, notices.Count, string.Join(" | ", notices));
                 if (delivered) StringAssert.StartsWith("The Mussel Boat is at the ", notices[0]);
             }
