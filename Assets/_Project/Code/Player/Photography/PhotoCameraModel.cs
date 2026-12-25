@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using HiddenHarbours.Core;
 
@@ -17,6 +18,9 @@ namespace HiddenHarbours.Player
 
         /// <summary>The picture is in the album.</summary>
         Kept = 3,
+
+        /// <summary>The picture is taken; what it holds is known in a few frames (<see cref="PhotoCameraModel.Settle"/>).</summary>
+        Looking = 4,
     }
 
     /// <summary>
@@ -35,9 +39,16 @@ namespace HiddenHarbours.Player
         private readonly PhotoCameraDef _def;
         private readonly WildlifeSighting[] _scratch;
         private readonly WildlifeSighting[] _inFrame;
+        private readonly WildlifeSighting[] _pressed;
         private readonly PhotoSubjectResult[] _results;
         private Vector2 _lastFacing = Vector2.right;
         private float _readyAt;
+        // The picture taken but not yet named: what was in it, and where and when it was taken.
+        private int _pressedCount;
+        private bool _pressedNow;
+        private string _pressedKey, _pressedRegion;
+        private double _pressedAt;
+        private Vector2 _pressedFrom;
 
         public PhotoCameraModel(PhotoCameraDef def)
         {
@@ -45,6 +56,7 @@ namespace HiddenHarbours.Player
             int read = def != null ? Mathf.Max(1, def.MaxSightingsRead) : 1;
             _scratch = new WildlifeSighting[read];
             _inFrame = new WildlifeSighting[read];
+            _pressed = new WildlifeSighting[read];
             _results = new PhotoSubjectResult[def != null ? Mathf.Max(1, def.MaxSubjectsPerPhoto) : 1];
         }
 
@@ -64,6 +76,15 @@ namespace HiddenHarbours.Player
 
         /// <summary>The row the last press kept, or null.</summary>
         public PhotoRecordDto LastKept { get; private set; }
+
+        /// <summary>A picture is taken and not yet named.</summary>
+        public bool IsLooking { get; private set; }
+
+        /// <summary>The frame of the picture <see cref="Settle"/> named last.</summary>
+        public Rect PressedFrame { get; private set; }
+
+        /// <summary>The save that picture belongs to, whichever is loaded by the time it is named.</summary>
+        public SaveData PressedSave { get; private set; }
 
         /// <summary>Remember which way he faces (a zero facing, as on deck, keeps the last one).</summary>
         public void NoteFacing(Vector2 facing)
@@ -105,15 +126,53 @@ namespace HiddenHarbours.Player
         public Rect FrameFor(Vector2 standingAt) => PhotoScoring.FrameAt(_def, standingAt + Aim);
 
         /// <summary>
-        /// Press the shutter, judging what the wildlife seam reports (<see cref="WildlifePresences"/>).
+        /// Press the shutter, judging what the wildlife seam reports (<see cref="WildlifePresences"/>). When it is not
+        /// known yet which of them can be seen, the outcome is <see cref="PhotoShotOutcome.Looking"/>: the caller draws
+        /// the picture now and asks <see cref="Settle"/> in the next frames.
         /// </summary>
         public PhotoShotOutcome Shoot(SaveData save, string playerKey, Vector2 standingAt, double gameSeconds,
                                       string regionId, float now)
         {
             Rect frame = FrameFor(standingAt);
             int n = WildlifePresences.CopyInFrame(frame, _scratch, _inFrame);
-            if (IsUp && _def != null && now >= _readyAt) n = PhotoSeen.AtThePress(_def, standingAt, frame, _inFrame, n, now);
+            if (IsUp && _def != null && now >= _readyAt && !IsLooking)
+            {
+                if (!PhotoSeen.IsKnown(_def, frame, _inFrame, n, now))
+                {
+                    LastKept = null;
+                    _readyAt = now + _def.ShutterCooldownSeconds;
+                    Array.Copy(_inFrame, _pressed, n);
+                    _pressedCount = n;
+                    PressedSave = save;
+                    _pressedKey = playerKey;
+                    _pressedRegion = regionId;
+                    _pressedAt = gameSeconds;
+                    _pressedFrom = standingAt;
+                    PressedFrame = frame;
+                    IsLooking = _pressedNow = true;
+                    return PhotoShotOutcome.Looking;
+                }
+                n = PhotoSeen.AtThePress(_def, standingAt, frame, _inFrame, n, now);
+            }
             return Shoot(save, playerKey, standingAt, gameSeconds, regionId, now, _inFrame, n);
+        }
+
+        /// <summary>
+        /// Go on looking at the picture taken: a share of the work in every frame, or all of it
+        /// <paramref name="atOnce"/> when there will be no next frame. Then it is judged, as it was at the press, and
+        /// kept. <see cref="PhotoShotOutcome.Looking"/> until that is done.
+        /// </summary>
+        public PhotoShotOutcome Settle(float now, bool atOnce = false)
+        {
+            if (!IsLooking) return PhotoShotOutcome.Cooling;
+            if (atOnce) _pressedCount = PhotoSeen.AtThePress(_def, _pressedFrom, PressedFrame, _pressed, _pressedCount, now);
+            else if (!PhotoSeen.Settle(_def, _pressedFrom, PressedFrame, _pressed, ref _pressedCount, now, _pressedNow))
+            {
+                _pressedNow = false;
+                return PhotoShotOutcome.Looking;
+            }
+            IsLooking = false;
+            return Judge(PressedSave, _pressedKey, _pressedFrom, _pressedAt, _pressedRegion, PressedFrame, _pressed, _pressedCount);
         }
 
         /// <summary>
@@ -126,10 +185,14 @@ namespace HiddenHarbours.Player
                                       string regionId, float now, WildlifeSighting[] sightings, int count)
         {
             LastKept = null;
-            if (!IsUp || _def == null || now < _readyAt) return PhotoShotOutcome.Cooling;
+            if (!IsUp || _def == null || now < _readyAt || IsLooking) return PhotoShotOutcome.Cooling;
             _readyAt = now + _def.ShutterCooldownSeconds;
+            return Judge(save, playerKey, standingAt, gameSeconds, regionId, FrameFor(standingAt), sightings, count);
+        }
 
-            Rect frame = FrameFor(standingAt);
+        private PhotoShotOutcome Judge(SaveData save, string playerKey, Vector2 standingAt, double gameSeconds,
+                                       string regionId, Rect frame, WildlifeSighting[] sightings, int count)
+        {
             LastCount = PhotoScoring.Evaluate(_def, standingAt, frame, sightings, count, _results);
             if (LastCount == 0) return PhotoShotOutcome.NothingInFrame;
 

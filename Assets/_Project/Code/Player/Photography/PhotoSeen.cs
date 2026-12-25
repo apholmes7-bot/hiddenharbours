@@ -15,8 +15,8 @@ namespace HiddenHarbours.Player
     /// <para>What could stand before an animal is gathered when the camera is raised, a little in each frame. An
     /// animal with nothing drawn over it is seen, and that is all it costs. For the others only they and what lies
     /// over them are drawn, small, once with the animals and once without: an animal is seen where the two differ.
-    /// While he aims the answer comes a frame or two later; at the press it is there already, and waited for only
-    /// when an animal has just come or moved.</para>
+    /// While he aims the answer comes a frame or two later. At the press it is mostly there already; when it is not,
+    /// the photograph is taken at once and the look finished over the next frames, before it is named (Settle).</para>
     ///
     /// <para>Two animals one behind the other are seen together. Fog and darkness hide nothing, nor do boats and
     /// people that are drawn by a pass of their own. Without a graphics card everything in the frame counts.</para>
@@ -31,6 +31,8 @@ namespace HiddenHarbours.Player
         /// <summary>How many pictures are looked over in a frame while the things about him are gathered; one that is
         /// near counts for <see cref="NearCounts"/> of those that only have to be passed by.</summary>
         private const int GatherInAFrame = 768, NearCounts = 4;
+        /// <summary>The share is so many times larger while a photograph waits for its name.</summary>
+        private const int Hurry = 4;
         /// <summary>An answer that has not come after so long is not waited for: they count as seen.</summary>
         private const float LongestWait = 1f;
         /// <summary>How many of the things gathered are read again in a frame.</summary>
@@ -91,6 +93,8 @@ namespace HiddenHarbours.Player
         private static RenderTexture _one, _both;
         // A drawing not yet handed to the card, and answers on their way that nobody waits for any more.
         private static bool _toDraw, _hooked;
+        // A photograph is waiting to be named, and whether what it holds has been sent for.
+        private static bool _settling, _sent;
         private static int _stale;
         private static readonly Action<AsyncGPUReadbackRequest> Answer = OnAnswer;
 
@@ -119,10 +123,54 @@ namespace HiddenHarbours.Player
         /// <paramref name="standingAt"/>, and returns how many are left.</summary>
         public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
+            _settling = false;
             if (count == 0 || sightings == null || !Can(def)) return count;
-            bool known = now >= _knownWhen && now - _knownWhen <= def.LookAgainSeconds + 1f;
-            for (int i = 0; i < count && known; i++) known = !Judged(def, frame, sightings[i]) || Stands(sightings[i]);
-            return known ? Left(sightings, count) : LookNow(def, standingAt, frame, sightings, count, now);
+            return IsKnown(def, frame, sightings, count, now) ? Left(sightings, count) : LookNow(def, standingAt, frame, sightings, count, now);
+        }
+
+        /// <summary>Is it known already, for all of them, which can be seen?</summary>
+        public static bool IsKnown(PhotoCameraDef def, Rect frame, WildlifeSighting[] sightings, int count, float now)
+        {
+            if (sightings == null || !Can(def)) return true;
+            bool known = now >= _knownWhen && now - _knownWhen <= def.LookAgainSeconds + 1f, any = false;
+            for (int i = 0; i < count; i++)
+                if (Judged(def, frame, sightings[i]))
+                {
+                    any = true;
+                    known &= Stands(sightings[i]);
+                }
+            return known || !any;
+        }
+
+        /// <summary>The look for a photograph already taken, a share in every frame until it gives true; then
+        /// <paramref name="count"/> is how many of them could be seen. <paramref name="start"/>: a new photograph.</summary>
+        public static bool Settle(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, ref int count, float now, bool start)
+        {
+            if (sightings == null || !Can(def)) return true;
+            if (start || !_settling)
+            {
+                // What was being looked up for the view is not wanted any more.
+                if (_waiting && !_toDraw) _stale++;
+                _waiting = _toDraw = _sent = false;
+                _settling = true;
+            }
+            if (!_sent)
+            {
+                if (Make(ref _one, frame, 1, 24) || Make(ref _both, frame, 2, 0) || !Gather(def, standingAt, now, false, Hurry)) return false;
+                _sent = true;
+                _askedWhen = now;
+                _again = now + def.LookAgainSeconds;
+                if (Ask(def, frame, sightings, count))
+                {
+                    _commands.RequestAsyncReadback(_both, 0, TextureFormat.RGBA32, Answer);
+                    return false;
+                }
+            }
+            if (_waiting && (now > _askedWhen + LongestWait || now < _askedWhen)) GiveUp();
+            if (_waiting) return false;
+            count = Left(sightings, count);
+            _settling = false;
+            return true;
         }
 
         private static int LookNow(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
@@ -157,6 +205,7 @@ namespace HiddenHarbours.Player
         public static int WhileAiming(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
             if (sightings == null || !Can(def)) return count;
+            if (_settling) return Left(sightings, count, def, frame);   // the photograph first
             // Making the targets is the share of the first two frames.
             if (Make(ref _one, frame, 1, 24) || Make(ref _both, frame, 2, 0)) return Left(sightings, count, def, frame);
             bool gathered = Gather(def, standingAt, now, false);
@@ -220,7 +269,7 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>The things near him that can stand before an animal. True when they are gathered.</summary>
-        private static bool Gather(PhotoCameraDef def, Vector2 standingAt, float now, bool atOnce)
+        private static bool Gather(PhotoCameraDef def, Vector2 standingAt, float now, bool atOnce, int shares = 1)
         {
             if (!_gathering)
             {
@@ -245,7 +294,7 @@ namespace HiddenHarbours.Player
             }
             float reach = def.MaxReachMetres + def.FrameWidthMetres + GatherAfterMetres;
             var about = new Rect(_gatheredAt.x - reach, _gatheredAt.y - reach, reach * 2f, reach * 2f);
-            for (int left = atOnce ? int.MaxValue : GatherInAFrame; ; left--)
+            for (int left = atOnce ? int.MaxValue : GatherInAFrame * shares; ; left--)
             {
                 if (left <= 0) return false;
                 if (_next >= Under.Count)
@@ -486,7 +535,7 @@ namespace HiddenHarbours.Player
         private static void ResetForPlay()
         {
             _asked = _known = 0;
-            _waiting = _toDraw = false;
+            _waiting = _toDraw = _settling = _sent = false;
             _stale = 0;
             _again = _soonest = 0f;
             RenderPipelineManager.beginCameraRendering -= WithTheView;

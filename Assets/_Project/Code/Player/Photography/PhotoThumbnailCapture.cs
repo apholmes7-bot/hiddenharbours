@@ -63,6 +63,77 @@ namespace HiddenHarbours.Player
             }));
         }
 
+        /// <summary>A picture of the whole frame, taken before it is known which animal it is of.</summary>
+        public sealed class Held
+        {
+            internal PhotoCameraDef Def;
+            internal PhotoSoftBackgroundDef Soft;
+            internal bool Come;
+            internal Rect Print;
+            internal Action<string> Kept;
+
+            /// <summary>The frame, and its pixels when they have come: what is in focus is in the alpha.</summary>
+            public Rect Frame { get; internal set; }
+            public Color32[] Pixels { get; internal set; }
+            public int Width { get; internal set; }
+            public int Height { get; internal set; }
+            /// <summary><see cref="PhotoFocus.Amount"/> and <see cref="PhotoFocus.Calm"/> at the press.</summary>
+            public float Amount { get; internal set; }
+            public Vector3 Calm { get; internal set; }
+        }
+
+        /// <summary>Draw the whole of <paramref name="frame"/> as it is now; <see cref="Develop"/> makes the print
+        /// of it. Null with nothing to draw it with.</summary>
+        public static Held Hold(PhotoCameraDef def, Rect frame)
+        {
+            RenderTexture drawn = Draw(def, frame);
+            if (drawn == null) return null;
+            var held = new Held { Def = def, Frame = frame, Width = drawn.width, Height = drawn.height,
+                                  Soft = PhotoFocus.Def, Amount = PhotoFocus.Amount, Calm = PhotoFocus.Calm };
+            if (!SystemInfo.supportsAsyncGPUReadback)
+            {
+                held.Pixels = Pixels(drawn);
+                held.Come = true;
+                RenderTexture.ReleaseTemporary(drawn);
+                return held;
+            }
+            Waiting.Add(AsyncGPUReadback.Request(drawn, 0, TextureFormat.RGBA32, read =>
+            {
+                Waiting.RemoveAll(r => r.done);
+                try
+                {
+                    if (!read.hasError) held.Pixels = read.GetData<Color32>().ToArray();
+                    held.Come = true;
+                    if (held.Kept != null) Out(held);
+                }
+                finally { RenderTexture.ReleaseTemporary(drawn); }
+            }));
+            return held;
+        }
+
+        /// <summary>The print of <paramref name="print"/>, a part of the frame held, handed to
+        /// <paramref name="kept"/> as soon as the card has given the pixels.</summary>
+        public static void Develop(Held held, Rect print, Action<string> kept)
+        {
+            if (held == null || kept == null) return;
+            held.Print = print;
+            held.Kept = kept;
+            if (held.Come) Out(held);
+        }
+
+        private static void Out(Held held)
+        {
+            if (held.Pixels == null) return;
+            float px = held.Width / held.Frame.width;
+            int w = Mathf.Clamp(Mathf.RoundToInt(held.Print.width * px), 1, held.Width), h = Mathf.Clamp(Mathf.RoundToInt(held.Print.height * px), 1, held.Height);
+            int left = Mathf.Clamp(Mathf.RoundToInt((held.Print.xMin - held.Frame.xMin) * px), 0, held.Width - w);
+            int low = Mathf.Clamp(Mathf.RoundToInt((held.Print.yMin - held.Frame.yMin) * px), 0, held.Height - h);
+            var part = new Color32[w * h];
+            for (int y = 0; y < h; y++) Array.Copy(held.Pixels, (low + y) * held.Width + left, part, y * w, w);
+            held.Pixels = null;
+            held.Kept(Keep(part, w, h, held.Def.ThumbnailWidthPx, held.Def.ThumbnailHeightPx, held.Print.width, held.Soft, held.Amount, held.Calm));
+        }
+
         /// <summary>Wait for the pictures still being read: before the game is left or put away.</summary>
         public static void Finish()
         {
@@ -126,6 +197,9 @@ namespace HiddenHarbours.Player
         }
 
         private static string Read(RenderTexture drawn, int w, int h, float metres, PhotoSoftBackgroundDef soft, float amount, Vector3 calm)
+            => Keep(Pixels(drawn), drawn.width, drawn.height, w, h, metres, soft, amount, calm);
+
+        private static Color32[] Pixels(RenderTexture drawn)
         {
             RenderTexture previous = RenderTexture.active;
             var read = new Texture2D(drawn.width, drawn.height, TextureFormat.RGBA32, false);
@@ -133,7 +207,7 @@ namespace HiddenHarbours.Player
             {
                 RenderTexture.active = drawn;
                 read.ReadPixels(new Rect(0, 0, drawn.width, drawn.height), 0, 0, false);
-                return Keep(read.GetPixels32(), drawn.width, drawn.height, w, h, metres, soft, amount, calm);
+                return read.GetPixels32();
             }
             finally
             {
@@ -149,6 +223,21 @@ namespace HiddenHarbours.Player
             return PhotoSoftBackground.Average(soft, amount, calm, w / metres, source, sourceW, sourceH, small, w, h)
                 ? PhotoThumbnail.Encode(small, w, h) : null;
         }
+
+        /// <summary>What is slow the first time, done while the game loads and not at his first press: a small
+        /// patch is drawn and a small print worked, and both are thrown away.</summary>
+        public static void Ready(PhotoCameraDef def)
+        {
+            Camera main = Camera.main;
+            if (main == null) return;
+            RenderTexture drawn = Draw(def, new Rect((Vector2)main.transform.position, new Vector2(3f, 2.125f)));
+            if (drawn == null) return;
+            RenderTexture.ReleaseTemporary(drawn);
+            var part = new Color32[48];
+            for (int i = 0; i < part.Length; i++) part[i] = new Color32(90, 90, 90, (byte)(i % 3 == 0 ? 255 : 0));
+            Keep(part, 8, 6, 8, 6, 0.25f, PhotoSoftBackgroundDef.Load(), 1f, Vector3.one);
+        }
+
         private static Camera CaptureCamera()
         {
             if (_capture != null) return _capture;

@@ -328,6 +328,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         Color32[] near = PhotoThumbnail.Decode(PhotoThumbnailCapture.Take(_photo,
                             new Rect(s.WorldPosition.x - 1.5f, s.WorldPosition.y - 0.76f, 3f, 2.125f)), out int w, out int h);
                         Write(near, w, h, name + "-near-print-C.png");
+                        yield return Dump(_photo, frame, s.WorldPosition, Path.Combine(_out, name));
                         PhotoFocus.Clear();
                     }
                 }
@@ -548,6 +549,120 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(2, turns, "in once, out once, in once: no flicker");
             Assert.Less(most, 0.2f, "gently");
             Assert.AreEqual(1f, last, "in focus at the end");
+        }
+
+        /// <summary>The whole frame as the camera holds it, for choosing the look of the print.</summary>
+        internal static IEnumerator Dump(PhotoCameraDef def, Rect frame, Vector2 animal, string path)
+        {
+            PhotoThumbnailCapture.Held held = PhotoThumbnailCapture.Hold(def, frame);
+            for (int i = 0; i < 200 && held.Pixels == null; i++) yield return null;
+            var tex = new Texture2D(held.Width, held.Height, TextureFormat.RGBA32, false);
+            tex.SetPixels32(held.Pixels);
+            File.WriteAllBytes(path + "-frame.png", tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            File.WriteAllText(path + "-frame.txt", FormattableString.Invariant($"{animal.x - frame.xMin} {animal.y - frame.yMin} {held.Amount} {held.Calm.x} {held.Calm.y} {held.Calm.z}"));
+        }
+
+        /// <summary>He lifts the camera and presses at once, before anything about him is gathered: the picture is
+        /// taken in that frame, nobody waits, and it is named a few frames later by what could be seen in it.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator PressedAsSoonAsItIsUp()
+        {
+            yield return Island();
+            Screen();
+            var host = Object.FindAnyObjectByType<SealHaulout>();
+            Vector2 seal = _seen.Take(host.CopySightings(_seen)).First(s => s.Visible).WorldPosition;
+            Vector2 behind = Gull(out _).transform.position;
+            Transform player = GameServices.PlayerTransform;
+            var body = player.GetComponent<Rigidbody2D>();
+            body.constraints = RigidbodyConstraints2D.FreezeAll;
+            if (PlayerPhotoCamera.Instance == null) PlayerPhotoCamera.Install();
+            PlayerPhotoCamera camera = PlayerPhotoCamera.Instance;
+            var held = new HeldCameraIntents();
+            camera.Configure(_photo, held);
+            camera.enabled = false;   // its frames are run here, against the clock
+            var update = (System.Action)System.Delegate.CreateDelegate(typeof(System.Action), camera,
+                typeof(PlayerPhotoCamera).GetMethod("Update", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic));
+            var clock = new System.Diagnostics.Stopwatch();
+            List<double> press = new List<double>(), after = new List<double>(), frames = new List<double>(), known = new List<double>();
+            SaveData album = GameServices.Save.Current;
+            for (int turn = 0; turn < 20; turn++)
+            {
+                bool shows = turn % 2 == 0;
+                Vector2 at = shows ? seal : behind, stand = at + new Vector2(-9.5f, 0f);
+                player.position = new Vector3(stand.x, stand.y, player.position.z);
+                body.position = stand;
+                body.linearVelocity = Vector2.zero;
+                Physics2D.SyncTransforms();
+                Look(at);
+                yield return new WaitForSecondsRealtime(0.6f);
+                int had = album.Photos?.Count ?? 0;
+                held.PressRaise();
+                clock.Restart();
+                update();
+                after.Add(clock.Elapsed.TotalMilliseconds);
+                Assert.IsTrue(camera.Model.IsUp);
+                held.Release();
+                Vector2 off = at - camera.Model.FrameFor(InteractActorProbe.Current.Position).center;
+                camera.Model.Steer(off.normalized, off.magnitude / _photo.AimSpeedMetresPerSecond);
+                Rect frame = camera.Model.FrameFor(InteractActorProbe.Current.Position);
+                Assert.IsTrue(frame.Contains(at), $"{frame} holds {at}");
+                yield return null;
+                held.PressShutter();
+                clock.Restart();
+                update();
+                press.Add(clock.Elapsed.TotalMilliseconds);
+                held.Release();
+                Assert.IsTrue(camera.Model.IsLooking, "taken, and not yet named");
+                Assert.AreEqual(had, album.Photos?.Count ?? 0);
+                int took = 0;
+                while (camera.Model.IsLooking && took < 300)
+                {
+                    yield return null;
+                    took++;
+                    clock.Restart();
+                    update();
+                    after.Add(clock.Elapsed.TotalMilliseconds);
+                }
+                frames.Add(took);
+                Assert.IsFalse(camera.Model.IsLooking);
+                for (int i = 0; i < 5; i++) yield return null;
+                int seals = _seen.Take(WildlifePresences.CopyInFrame(frame, _scratch, _seen)).Count();
+                if (shows)
+                {
+                    Assert.IsNotNull(camera.Model.LastKept, "a seal in the open is in the album");
+                    Assert.AreEqual(had + 1, album.Photos.Count);
+                    Assert.IsTrue(PhotoThumbnail.IsValid(album.Photos[had].Thumbnail), "with its print");
+                    if (turn == 0 && !string.IsNullOrEmpty(_out))
+                    {
+                        Color32[] px = PhotoThumbnail.Decode(album.Photos[had].Thumbnail, out int w, out int h);
+                        Write(px, w, h, "early-press-print.png");
+                    }
+                    // And the ordinary press at the same place, when all of it is known.
+                    double until = Time.realtimeSinceStartupAsDouble + _photo.ShutterCooldownSeconds + 0.6d;
+                    while (Time.realtimeSinceStartupAsDouble < until) { update(); yield return null; }
+                    held.PressShutter();
+                    clock.Restart();
+                    update();
+                    double ms = clock.Elapsed.TotalMilliseconds;
+                    held.Release();
+                    if (!camera.Model.IsLooking) known.Add(ms);
+                    while (camera.Model.IsLooking) { update(); yield return null; }
+                }
+                else if (seals == 1) Assert.IsNull(camera.Model.LastKept, "a gull behind the cannery is not");
+                held.PressRaise();
+                update();
+                held.Release();
+                yield return new WaitForSecondsRealtime(_photo.ShutterCooldownSeconds + 0.1f);
+            }
+            camera.enabled = true;
+            double first = press[0];
+            known.Sort();
+            press.Sort();
+            after.Sort();
+            frames.Sort();
+            Debug.Log($"[early press] the press: middle {press[press.Count / 2]:0.0}, longest {string.Join(" ", press.Skip(press.Count - 5).Select(v => v.ToString("0.0")))} ms of {press.Count}, the first of all {first:0.0}; the same press with all known: middle {(known.Count > 0 ? known[known.Count / 2] : 0):0.0}, longest {(known.Count > 0 ? known[known.Count - 1] : 0):0.0} of {known.Count}; " +
+                      $"the frames after: middle {after[after.Count / 2]:0.00}, longest {string.Join(" ", after.Skip(after.Count - 8).Select(v => v.ToString("0.0")))} ms of {after.Count}; named after {frames[frames.Count / 2]} frames, at most {frames[frames.Count - 1]}");
         }
 
         /// <summary>The real camera, by its keys: soft while it is up and a seal is in the frame; nothing once down.</summary>

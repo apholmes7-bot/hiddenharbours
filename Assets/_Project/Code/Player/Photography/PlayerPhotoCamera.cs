@@ -27,6 +27,7 @@ namespace HiddenHarbours.Player
         private PhotoCameraModel _model;
         private IControlIntentSource<CameraIntents> _source;
         private bool _claimedMove;
+        private PhotoThumbnailCapture.Held _held;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Install()
@@ -38,6 +39,7 @@ namespace HiddenHarbours.Player
             DontDestroyOnLoad(go);
             go.AddComponent<PlayerPhotoCamera>().Configure(def, null);
             PhotoSeen.Ready(def);
+            PhotoThumbnailCapture.Ready(def);
         }
 
         /// <summary>The installed camera, or null.</summary>
@@ -49,6 +51,7 @@ namespace HiddenHarbours.Player
         /// <summary>Use <paramref name="def"/>, read <paramref name="source"/> (null: the bindings asset).</summary>
         public void Configure(PhotoCameraDef def, IControlIntentSource<CameraIntents> source)
         {
+            Settle(true);
             _model = new PhotoCameraModel(def);
             _source = source;
         }
@@ -79,13 +82,16 @@ namespace HiddenHarbours.Player
 
         private void OnDisable()
         {
+            Settle(true);
             LowerNow();
             PhotoThumbnailCapture.Finish();
         }
 
         private void OnApplicationPause(bool paused)
         {
-            if (paused) PhotoThumbnailCapture.Finish();
+            if (!paused) return;
+            Settle(true);
+            PhotoThumbnailCapture.Finish();
         }
 
         private void OnDestroy()
@@ -98,6 +104,7 @@ namespace HiddenHarbours.Player
         {
             if (_model == null || _model.Def == null) return;
             PhotoCameraDef def = _model.Def;
+            Settle(false);
 
             bool present = InteractActorProbe.Has;
             InteractActor actor = present ? InteractActorProbe.Current : default;
@@ -144,6 +151,13 @@ namespace HiddenHarbours.Player
             PhotoShotOutcome outcome = _model.Shoot(save, key, actor.Position, gameSeconds,
                                                     GameServices.CurrentRegionId, now);
             if (outcome == PhotoShotOutcome.Cooling) return;
+            if (outcome == PhotoShotOutcome.Looking)
+            {
+                // Taken now, before the flash is drawn; its words come when it is known what can be seen in it.
+                _held = PhotoThumbnailCapture.Hold(def, _model.PressedFrame);
+                PhotoViewfinder.Shot("", now + def.FlashSeconds, now + def.FlashSeconds);
+                return;
+            }
 
             if (outcome == PhotoShotOutcome.Kept && _model.LastKept != null)
             {
@@ -155,6 +169,25 @@ namespace HiddenHarbours.Player
             PhotoViewfinder.Shot(_model.LineFor(outcome), now + def.FlashSeconds, now + def.ResultShowSeconds);
             if (outcome == PhotoShotOutcome.Kept && _model.LastKept != null)
                 EventBus.Publish(new PhotoTaken(_model.LastKept.PlayerKey, _model.LastKept.Number));
+        }
+
+        /// <summary>A photograph taken and not yet named: go on looking, and when it is known keep it.</summary>
+        private void Settle(bool atOnce)
+        {
+            if (_model == null || !_model.IsLooking) return;
+            PhotoCameraDef def = _model.Def;
+            float now = Time.unscaledTime;
+            PhotoShotOutcome outcome = _model.Settle(now, atOnce);
+            if (outcome == PhotoShotOutcome.Looking) return;
+            PhotoThumbnailCapture.Held held = _held;
+            _held = null;
+            PhotoViewfinder.Say(_model.LineFor(outcome), now + def.ResultShowSeconds);
+            if (outcome != PhotoShotOutcome.Kept || _model.LastKept == null) return;
+            int number = _model.LastKept.Number;
+            SaveData save = _model.PressedSave;
+            PhotoThumbnailCapture.Develop(held, PhotoThumbnailCapture.AlbumFrame(def, _model.PressedFrame, _model.LastResults[0]),
+                                          thumbnail => PhotoAlbumRows.SetThumbnail(save, number, thumbnail));
+            EventBus.Publish(new PhotoTaken(_model.LastKept.PlayerKey, number));
         }
 
         private void Show(PhotoCameraDef def, Vector2 standingAt)

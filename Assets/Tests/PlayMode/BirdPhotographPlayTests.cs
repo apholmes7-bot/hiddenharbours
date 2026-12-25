@@ -183,6 +183,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             keys.Release();
             yield return null;
+            for (int i = 0; i < 200 && camera.Model.IsLooking; i++) yield return null;
             Assert.IsNotNull(camera.Model.LastKept, $"{name}: the camera says nothing was there");
             Debug.Log($"[bird photograph] {name}: " + string.Join(", ", camera.Model.LastKept.Subjects
                 .Select(s => $"{s.Count} {s.SubjectId} pose {s.Pose} score {s.Score}")));
@@ -198,6 +199,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 finally { look.Look = before; }
                 Print(soft, name + "-print-C.png");
                 Print(plain, name + "-print-A.png");
+                yield return ZzPhotoSoftBackgroundPlatePlayTests.Dump(def, camera.Model.FrameFor(InteractActorProbe.Current.Position), camera.Model.LastResults[0].WorldPosition, Path.Combine(_output, name));
             }
             keys.PressRaise();
             yield return null;
