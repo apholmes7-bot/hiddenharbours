@@ -5,7 +5,7 @@
  "hull": "superyacht_78",
  "label": "Superyacht, 78 m",
  "kind": "ship",
- "derivedFromRigSha256": "7a5c7f32eee7ecec30f137d3d94d9093a3f0bcdac7af1ac35d544c2f0cd7ca01",
+ "derivedFromRigSha256": "b29a3d7e1896c4d5891c4ac235b8d1db971ba51d0f2be9ec9358eb6a0821aa5b",
  "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -14929,18 +14929,18 @@
    }
   ],
   "garage": {
-   "tender": "launch88",
+   "tender": "tender_launch_88",
    "door": "tenderDoor",
    "beams": "garageBeams",
    "stow": [
     -3.95,
     -15.7,
-    4.2
+    4.33
    ],
    "out": [
     -8.7,
     -15.7,
-    4.2
+    4.33
    ],
    "headingOffset": 0,
    "opening": {
@@ -18005,8 +18005,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 10965,
-   "vertices": 45948,
+   "faces": 10947,
+   "vertices": 45876,
    "outside": 0,
    "worst": 0,
    "worstAt": null

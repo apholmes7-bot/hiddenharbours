@@ -1,6 +1,6 @@
 /* TENDER, COVERED LAUNCH, 8.8 M: the 78 m yacht's own. A small soft sister of her: a long dark hull with a clean bow, facing seats for ten, the wheel
    ahead, a low swept screen that dies away along her sides, and a thin roof on four slim posts with the air let in under it. For the garage the
-   roof sinks 0.52 m on its posts and the screen folds down.
+   roof sinks 0.60 m on its posts and the screen folds down.
    Built from docs/art/rigs/superyachts-1/src by checks/build.mjs. Frame and layout: docs/art/hull-layout-spec.md.
    Metres; +x starboard, +y bow, +z up; origin amidships at the keel's bottom. */
 (function (root) {
@@ -20,9 +20,9 @@
   };
   const EXTRA_MATS={}, ROCK_={ frames:8, rollA:3.0, pitchA:1.6, heaveA:1.4, period:2.8 };
   const META={ rig:'tenderLaunchIsoRig', sym:'TenderLaunchIso', hull:'tender_launch_88', label:'Covered launch, 8.8 m', kind:'open', sole:0.52, spawn:[0,-3.0,0.52], helm:{ x:0.52, y:0.62, z:1.03 }, rock:ROCK_,
-    spec:{ loa:8.8, beam:2.76, draught:0.50, heightRaised:2.89, heightStowed:2.05, seats:12, belongsTo:'superyacht_78' },
+    spec:{ loa:8.8, beam:2.76, draught:0.50, heightRaised:2.89, heightStowed:1.97, seats:12, belongsTo:'superyacht_78' },
     cuts:[['cockpit','the open well aft',[]],['deck','the foredeck',[]],['cabin','under the roof: it lifts off',['top']]],
-    craft:{ stow:{ roof:1 }, height:{ up:2.89, stowed:2.05 }, floatsAt:0.50 } };
+    craft:{ stow:{ roof:1 }, height:{ up:2.89, stowed:1.97 }, floatsAt:0.50 } };
   //@@BOAT
   const _sheer=curve(sheerTab), S2=[-1,1], ZD=(y)=>SHEER(y)-0.05, SOLE=META.sole, Q={ x:1.02, y0:-3.70, y1:1.30 };
   buildHull({ sternTop:0.74, floor:(y)=>y<-3.72?0.74:ZD(y), cap:'teak', capB:0.7, capW:0.10, inMat:'shell', lines:[[(y)=>SHEER(y)-0.16,-4.2,3.6,1.6]], butts:[] });
@@ -43,7 +43,7 @@
   const inw=(p,d)=>{ const f=sm(0.3,2.0,p[1]); return [Math.max(0,p[0]-d*(1-f*0.6)),p[1]-d*f*1.1]; }, zc=(p)=>ZD(Math.min(p[1],2.0))+CO*sm(-3.0,-2.3,p[1]);
   at('hull','fit'); for(const s of S2) for(let i=1;i<CP.length;i++){ const a=CP[i-1], b=CP[i]; if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<1e-6) continue; const A1=inw(a,0.03), B1=inw(b,0.03), A2=inw(a,0.10), B2=inw(b,0.10), q=(p,z)=>[s*p[0],p[1],z], w=[s*(b[1]-a[1]),a[0]-b[0],0.15]; add(fc([],[q(a,ZD(a[1])),q(b,ZD(b[1])),q(B1,zc(b)),q(A1,zc(a))],'shell',0,0.01,w)); add(fc([],[q(A1,zc(a)),q(B1,zc(b)),q(B2,zc(b)),q(A2,zc(a))],'shell',0.9,0.01,[0,0,1])); add(fc([],[q(A2,ZD(a[1])-0.02),q(B2,ZD(b[1])-0.02),q(B2,zc(b)),q(A2,zc(a))],'shell',-0.8,0,[-w[0],-w[1],0])); }
   // ==== the screen and the roof: t 1 sinks the one and folds the other for the garage ====
-  const DROP=0.52, HR=plan({ y0:-2.72, y1:1.02, w0:0.98, w1:0.90, ra:0.5, rf:0.9, A:flatArc(0.4,4,2.4), B:arc(5,2.4) }), hs=(y)=>0.50*sm(-1.5,1.0,y);
+  const DROP=0.60, HR=plan({ y0:-2.72, y1:1.02, w0:0.98, w1:0.90, ra:0.5, rf:0.9, A:flatArc(0.4,4,2.4), B:arc(5,2.4) }), hs=(y)=>0.50*sm(-1.5,1.0,y);
   part({ id:'roof', lv:'top', ro:'roof', pivot:[0,-0.7,2.42], axis:[0,0,1], range:[0,-DROP], note:'the roof and the screen: 0 up, 1 the roof sunk on its posts and the screen folded, for the garage', build:(t)=>{ const d=-DROP*t, zr=2.42+d, f=[], up=1-0.85*t;
       // the screen: low, swept back, and gone by the after seats
       const top=(p)=>{ const h=hs(p[1]), g=sm(-0.2,2.0,p[1]), q=inw(p,0.06); return [Math.max(0,q[0]-0.10*h*(1-g)-0.34*h*g*(p[0]/1.13)),q[1]-g*h*(1.15+t*0.6),zc(p)+h*up]; };

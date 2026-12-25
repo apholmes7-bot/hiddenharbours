@@ -31,8 +31,8 @@
   buildHull({ sternTop:Z_PLAT, floor:floorAt, cap:'teak', capB:0.9, inMat:'shell', lines:[[(y)=>SHEER(y)-0.42,-31,35,1.6],[5.62,-22,33,-0.9]], butts:[] });
   at('hull','trim'); for(const s of S2){ add(alcove(s,-29.8,-25.0,4.18,6.45,1.1,{ back:'win' })); const y0=s>0?-8.0:-6.2; add(alcove(s,y0,y0+4.6,4.18,6.45,0.9,{ back:'win' })); }
   // the garage: a slot in the floor for the launch's keel, two chocks, two beams overhead that run out over the water
-  add(alcove(-1,-20.6,-10.8,4.12,6.46,4.6,{ floor:'padg', back:'shell' })); { const x0=-5.6, x1=-1.9; add(box(x0,x1,-20.3,-11.1,4.12,4.16,'iron',{ bt:0.6 })); for(const y of [-18.2,-13.0]) for(const x of [-4.6,-2.8]) add(box(x-0.10,x+0.10,y-0.3,y+0.3,4.14,4.52,'cush',{ bt:0.4, bs:-0.6 })); }
-  part({ id:'garageBeams', state:'tenderDoor', lv:'hull', ro:'part', pivot:[-3.7,-15.7,6.4], axis:[1,0,0], note:'the beams the launch hangs from run out as her door opens', build:(t)=>{ const f=[]; for(const y of [-18.0,-13.2]){ const out=lerp(-5.9,-9.3,clamp01((t-0.35)/0.65)); f.push(...box(out,-1.8,y-0.09,y+0.09,6.26,6.42,'steel',{ bot:1, bt:0.6 })); } return f; } });
+  add(alcove(-1,-20.6,-10.8,4.12,6.46,4.6,{ floor:'padg', back:'shell' })); { const x0=-5.6, x1=-1.9; add(box(x0,x1,-20.3,-11.1,4.12,4.16,'iron',{ bt:0.6 })); for(const y of [-18.2,-13.2]){ add(box(-4.85,-2.62,y-0.18,y+0.18,4.14,4.31,'cush',{ bt:0.4, bs:-0.6 })); add(box(-2.42,-2.28,y-0.14,y+0.14,4.14,5.10,'cush',{ bt:0.4, bs:-0.4 })); } }
+  part({ id:'garageBeams', state:'tenderDoor', lv:'hull', ro:'part', pivot:[-3.7,-15.7,6.44], axis:[1,0,0], note:'the beams the launch hangs from run out as her door opens', build:(t)=>{ const f=[]; for(const y of [-18.0,-13.2]){ const out=lerp(-5.9,-9.3,clamp01((t-0.35)/0.65)); f.push(...box(out,-1.8,y-0.09,y+0.09,6.38,6.50,'steel',{ bot:1, bt:0.6 })); } return f; } });
   at('hull','trim'); for(const s of S2){ for(let i=0;i<10;i++){ const y=0.6+i*2.75; add(port(s,y,y+1.6,4.85,5.45,'win',0)); } for(const [a,b] of [[-2.2,7.0],[7.8,15.4],[16.2,21.6]]) add(port(s,a,b,7.55,8.95,'win',0,{ k:0.32 })); add(port(s,-23.8,-22.0,4.85,5.45,'win',0)); fairlead(s,-24.0); fairlead(s,-8.6); fairlead(s,30.5); fairlead(s,34.6); anchor(s,31.2,8.55); for(const y of [-10.0,-2.0,6.0,14.0,22.0]) add(onSkin(s,y-0.02,y+0.02,Z_LINE+0.05,5.55,0.01,'hull',HB-0.9,0.02)); }
   namePlate(-39.0,Z_PLAT-0.42,3.6,0.30,'hull','hull');
 
@@ -184,6 +184,6 @@
   const META={ rig:'superyacht78IsoRig', sym:'Superyacht78Iso', hull:'superyacht_78', label:'Superyacht, 78 m', main:'main', spawn:[5.5,-13.0,Z_MAIN], helm:{ x:0, y:8.9, z:Z_BR+0.51 },
     spec:{ loa:78, beam:13.0, draught:3.8, airDraught:22.0, grossTons:1500, floors:6 },
     floors:[['platform','the swim platform',null,[]],['below','the lowest floor','below',['main_deck','house','upper','bridge','sun','top']],['deck','the main deck','house',['upper','bridge','sun','top']],['upper','the upper deck','upper',['bridge','sun','top']],['bridge','the bridge deck','bridge',['sun','top']],['sun','the sun deck','sun',['top']]],
-    anchors:{ garage:{ tender:'launch88', door:'tenderDoor', beams:'garageBeams', stow:[-3.95,-15.7,4.20], out:[-8.7,-15.7,4.20], headingOffset:0, opening:{ y0:-20.6, y1:-10.8, z0:4.12, z1:6.52 }, note:'the keel amidships of the launch, heading as the yacht; from out she is let straight down until she floats' } } };
+    anchors:{ garage:{ tender:'tender_launch_88', door:'tenderDoor', beams:'garageBeams', stow:[-3.95,-15.7,4.33], out:[-8.7,-15.7,4.33], headingOffset:0, opening:{ y0:-20.6, y1:-10.8, z0:4.12, z1:6.52 }, note:'the keel amidships of the launch, heading as the yacht; from out she is let straight down until she floats' } } };
   finish();
 })(typeof globalThis !== 'undefined' ? globalThis : this);

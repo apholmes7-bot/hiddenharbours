@@ -1,6 +1,6 @@
 /* TENDER, COVERED LAUNCH, 8.8 M: the 78 m yacht's own. A small soft sister of her: a long dark hull with a clean bow, facing seats for ten, the wheel
    ahead, a low swept screen that dies away along her sides, and a thin roof on four slim posts with the air let in under it. For the garage the
-   roof sinks 0.52 m on its posts and the screen folds down.
+   roof sinks 0.60 m on its posts and the screen folds down.
    Built from docs/art/rigs/superyachts-1/src by checks/build.mjs. Frame and layout: docs/art/hull-layout-spec.md.
    Metres; +x starboard, +y bow, +z up; origin amidships at the keel's bottom. */
 (function (root) {
@@ -20,9 +20,9 @@
   };
   const EXTRA_MATS={}, ROCK_={ frames:8, rollA:3.0, pitchA:1.6, heaveA:1.4, period:2.8 };
   const META={ rig:'tenderLaunchIsoRig', sym:'TenderLaunchIso', hull:'tender_launch_88', label:'Covered launch, 8.8 m', kind:'open', sole:0.52, spawn:[0,-3.0,0.52], helm:{ x:0.52, y:0.62, z:1.03 }, rock:ROCK_,
-    spec:{ loa:8.8, beam:2.76, draught:0.50, heightRaised:2.89, heightStowed:2.05, seats:12, belongsTo:'superyacht_78' },
+    spec:{ loa:8.8, beam:2.76, draught:0.50, heightRaised:2.89, heightStowed:1.97, seats:12, belongsTo:'superyacht_78' },
     cuts:[['cockpit','the open well aft',[]],['deck','the foredeck',[]],['cabin','under the roof: it lifts off',['top']]],
-    craft:{ stow:{ roof:1 }, height:{ up:2.89, stowed:2.05 }, floatsAt:0.50 } };
+    craft:{ stow:{ roof:1 }, height:{ up:2.89, stowed:1.97 }, floatsAt:0.50 } };
   // >>>> boat core
   // ==== YARD CORE, part 1: numbers, solids, plans. The same text in every rig of this kit (checks/build.mjs copies it in) ====
   const DEG=Math.PI/180, DEFAULT_ELEV=40, GAIN=3.0, BIAS=2.7;
@@ -143,6 +143,7 @@
   // the columns of the rail on one side, less its gates
   const capCols=(s,want)=>{ const G_=HOLES.filter(h=>h[0]===s&&h[4]>50), U=COLS.concat(G_.flatMap(h=>[uAt(h[1],h[3]),uAt(h[2],h[3])])).sort((a,b)=>a-b).filter((u,i,a)=>!i||u-a[i-1]>0.0004), o=[]; for(let i=0;i+1<U.length;i++){ const y=(yAtU(U[i],DWL)+yAtU(U[i+1],DWL))/2, g=G_.find(h=>y>h[1]&&y<h[2]); if((want||null)===(g?g[5]:null)) o.push([U[i],U[i+1]]); } return o; };
   // the rest of the hull: bottom, stern cap, the bulwark's inside and its cap, the stem bar, seams
+  const LINES=[];                                                                               // a seam that runs across a door in her side goes with the door
   let _floorAt=null;                                                                            // the height of the open deck inside her rail, for whoever lines her
   function buildHull(o){ o=o||{}; _floorAt=o.floor; at('hull','shell'); add(shellFaces(null));
     for(let i=0;i+1<COLS.length;i++){ const a=COLS[i], b=COLS[i+1], A=station(a), B=station(b); add(fc([],[hp(-1,a,A.kz),hp(1,a,A.kz),hp(1,b,B.kz),hp(-1,b,B.kz)],'boot',-1.0,0,[0,0,-1])); }
@@ -157,7 +158,7 @@
       if(!o.noCap||!o.noCap(yAtU(1,zt)-0.3)){ const w=xAt(1,zt), zf=o.floor(yAtU(1,zt)); at('hull','lining'); if(zt-zf>0.06) add(fc([],[[-w,yAtU(1,zf)-0.04,zf-0.02],[w,yAtU(1,zf)-0.04,zf-0.02],[w,yAtU(1,zt)-0.04,zt],[-w,yAtU(1,zt)-0.04,zt]],o.inMat||'shell',o.inB==null?-0.7:o.inB,0.02,[0,-1,0])); at('hull','trim'); }
       add(fc([],[[xAt(1,zt)+0.03,yAtU(1,zt)-0.02,zt+0.05],[0,yAtU(1,zt)+0.12,zt+0.05],[-xAt(1,zt)-0.03,yAtU(1,zt)-0.02,zt+0.05]],cap,cb,0.02,[0,0,1])); }
     // seams: a level line or two and staggered butts, so a long smooth side is never empty
-    for(const s of [-1,1]){ for(const [z,y0,y1,b] of o.lines||[]) add(onSkin(s,y0,y1,typeof z==='function'?(y)=>z(y)-0.02:z-0.02,typeof z==='function'?(y)=>z(y)+0.02:z+0.02,0.010,'hull',HB+(b==null?-1:b),0.02));
+    for(const s of [-1,1]){ for(const [z,y0,y1,b] of o.lines||[]){ const fn=typeof z==='function'; let R=[[y0,y1]]; if(!fn) for(const h of HOLES) if(h[0]===s&&z>h[3]&&z<h[4]){ R=R.flatMap(([a,c])=>[[a,Math.min(c,h[1])],[Math.max(a,h[2]),c]]).filter(([a,c])=>c-a>0.05); LINES.push([s,z,Math.max(y0,h[1]),Math.min(y1,h[2]),HB+(b==null?-1:b),h[5]]); } for(const [a,c] of R) add(onSkin(s,a,c,fn?(y)=>z(y)-0.02:z-0.02,fn?(y)=>z(y)+0.02:z+0.02,0.010,'hull',HB+(b==null?-1:b),0.02)); }
       for(const [y,z0,z1] of o.butts||[]) add(fc([],[skin(s,y-0.02,z0,0.01),skin(s,y+0.02,z0,0.01),skin(s,y+0.02,z1,0.01),skin(s,y-0.02,z1,0.01)],'hull',HB-1,0.02,[s,0,0])); } }
   // ==== CORE, part 2b: what every craft of the kit carries: lamps and the wheel ==================================
   // kinds: down (in a ceiling), step (low in a wall), post, pool, under (below the water), pad, flood, side, mast, stern, anchor, room
@@ -276,6 +277,7 @@
         for(const [y,d] of [[o.y0,-1],[o.y1,1]]) fc(f,[skin(s,y,o.z0),skin(s,y,o.z1),inn(y,o.z1),inn(y,o.z0)],'hull',-0.4,0,[0,d,0]);
         // the gap round a shut door, and planks or ribs on its inner face
         for(const [a,b,c,d] of [[o.y0,o.y0+0.05,o.z0,o.z1],[o.y1-0.05,o.y1,o.z0,o.z1],[o.y0,o.y1,o.z1-0.045,o.z1],[o.y0,o.y1,o.z0,o.z0+0.045]]) f.push(...onSkin(s,a,b,c,d,0.008,'hull',HB-1.6,0.02));
+        for(const l of LINES) if(l[5]===o.id&&l[3]-l[2]>0.05) f.push(...onSkin(s,l[2],l[3],l[1]-0.02,l[1]+0.02,0.010,'hull',l[4],0.02));
         if(im==='teak') for(let z=o.z0+0.45;z<o.z1-0.2;z+=0.5) fc(f,[va(inn(o.y0+0.1,z-0.016),[-s*0.006,0,0]),va(inn(o.y1-0.1,z-0.016),[-s*0.006,0,0]),va(inn(o.y1-0.1,z+0.016),[-s*0.006,0,0]),va(inn(o.y0+0.1,z+0.016),[-s*0.006,0,0])],'teak',-1,0.01,[-s,0,0]); else for(let y=o.y0+1;y<o.y1-0.5;y+=1.5) fc(f,[va(inn(y-0.05,o.z0+0.1),[-s*0.02,0,0]),va(inn(y+0.05,o.z0+0.1),[-s*0.02,0,0]),va(inn(y+0.05,o.z1-0.1),[-s*0.02,0,0]),va(inn(y-0.05,o.z1-0.1),[-s*0.02,0,0])],im,-1.2,0.02,[-s,0,0]);
         const a=(o.hinge==='up'?1:-1)*s*deg*DEG*t, T=turnY(hx(),hz,a); let g=moved(f,T); if(t>0.02&&o.hinge==='up') for(const y of [o.y0+0.5,o.y1-0.5]){ const p=T(inn(y,lerp(o.z0,o.z1,0.35))), r=inn(y,o.z1-0.1); g.push(...tube([r[0]-s*0.25,r[1],o.z1-0.5],p,0.05,'steel',0.4)); } if(t>0.02&&o.hinge!=='up') for(const y of [o.y0+0.12,o.y1-0.12]){ const p=T(inn(y,lerp(o.z0,o.z1,0.8))), r=[hx()-s*0.12,y,o.z1-0.1]; g.push(...tube(r,p,0.025,'steel',0.4)); } return g; } });
     return o; }
@@ -285,7 +287,7 @@
   function sideStair(o){ const s=o.s, X0=()=>s*(half(o.y,o.z)+0.12), W_=0.9, dirY=o.dirY||-1, len=o.len||4.2, ang=Math.asin((o.z-(DWL+0.45))/len); part({ id:o.id, group:'sideStairs', lv:'hull', ro:'part', pivot:[X0(),o.y,o.z], axis:[1,0,0], range:[0,q3(ang/DEG)], note:'the boarding stair: 0 stowed, 1 down to a landing 0.45 m over the water', build:(t)=>{ if(t<0.02) return []; const f=[], a=ang*t, L_=len*lerp(0.3,1,Math.min(1,t*1.6)), n=Math.max(3,Math.round(12*L_/len)), P=(u,v,h)=>[X0()+s*v,o.y+dirY*(0.5+u*Math.cos(a)),o.z-u*Math.sin(a)+(h||0)]; f.push(...box(Math.min(X0(),X0()+s*W_),Math.max(X0(),X0()+s*W_),o.y-0.5,o.y+0.5,o.z-0.1,o.z,'steel',{ mt:'teak', bot:1, bt:0.2 })); for(let i=0;i<n;i++){ const u0=L_*i/n, u1=L_*(i+0.8)/n, z=P(L_*(i+0.5)/n,0)[2]; fc(f,[[P(u0,0)[0],P(u0,0)[1],z],[P(u0,W_)[0],P(u0,0)[1],z],[P(u1,W_)[0],P(u1,0)[1],z],[P(u1,0)[0],P(u1,0)[1],z]],'teak',0.2,0,[0,0,1]); } for(const v of [0,W_]) f.push(...beam(P(0,v,-0.05),P(L_,v,-0.05),0.05,0.16,'steel',0.2)); for(const v of [W_]) { const q=[]; for(let i=0;i<=4;i++) q.push(P(L_*i/4,v,0)); f.push(...rail(q,{ h:0.95, step:9, wires:1 })); } if(t>0.95){ const e=P(L_,0), y=e[1]; f.push(...box(Math.min(e[0],e[0]+s*1.2),Math.max(e[0],e[0]+s*1.2),Math.min(y,y+dirY*1.2),Math.max(y,y+dirY*1.2),e[2]-0.12,e[2],'steel',{ mt:'teak', bot:1, bt:0.2 })); } return f; } }); return o; }
   function gangway(o){ const s=o.s, X0=()=>s*(half(o.y,o.z)-0.1); part({ id:o.id, group:'gangways', lv:'hull', ro:'part', pivot:[X0(),o.y,o.z], axis:[1,0,0], range:[0,o.len||4.5], note:'a gangway run straight out through the gate to a wharf; the number is metres', build:(t)=>{ if(t<0.02) return []; const x1=X0()+s*(o.len||4.5)*t, z1=o.z-(o.drop||0.5)*t, f=[], w=0.45; f.push(...beam([X0(),o.y,o.z],[x1,o.y,z1],w*2,0.09,'steel',0.2)); fc(f,[[X0(),o.y-w+0.05,o.z+0.05],[X0(),o.y+w-0.05,o.z+0.05],[x1,o.y+w-0.05,z1+0.05],[x1,o.y-w+0.05,z1+0.05]],'teak',0.2,0.01,[0,0,1]); for(const d of [-w,w]) f.push(...rail([[X0(),o.y+d,o.z+0.05],[x1,o.y+d,z1+0.05]],{ h:0.95, step:1.4, wires:1 })); return f; } }); return o; }
   // what one sees behind an open door in her side: floor, back, ends, ceiling; back paint may be glass
-  function alcove(s,y0,y1,z0,z1,depth,o){ o=o||{}; const f=[], X=(y,z,d)=>s*(half(y,z)-d), n=Math.max(1,Math.round((y1-y0)/2)), xb=s*(Math.min(half(y0,z0),half(y1,z0))-depth), m=o.mat||'shell'; for(let i=0;i<n;i++){ const a=lerp(y0,y1,i/n), b=lerp(y0,y1,(i+1)/n); fc(f,[[X(a,z0,0.06),a,z0],[X(b,z0,0.06),b,z0],[xb,b,z0],[xb,a,z0]],o.floor||'teak',o.floorB||0,0,[0,0,1]); fc(f,[[X(a,z1,0.06),a,z1],[X(b,z1,0.06),b,z1],[xb,b,z1],[xb,a,z1]],m,-1,0,[0,0,-1]); }
+  function alcove(s,y0,y1,z0,z1,depth,o){ o=o||{}; const f=[], X=(y,z,d)=>s*(half(y,z)-d), n=Math.max(1,Math.round((y1-y0)/2)), xb=s*(Math.min(half(y0,z0),half(y1,z0))-depth), m=o.mat||'shell'; for(let i=0;i<n;i++){ const a=lerp(y0,y1,i/n), b=lerp(y0,y1,(i+1)/n); fc(f,[[X(a,z0,0.06),a,z0],[X(b,z0,0.06),b,z0],[xb,b,z0],[xb,a,z0]],o.floor||'teak',o.floorB||0,0,[0,0,1]); }                                  // no ceiling: this camera never sees one
     pX(f,s,xb,y0,y1,z0,z1,o.back||m,o.backB==null?-0.4:o.backB); for(const [y,d] of [[y0,1],[y1,-1]]) fc(f,[[X(y,z0,0.06),y,z0],[xb,y,z0],[xb,y,z1],[X(y,z1,0.06),y,z1]],m,-0.6,0,[0,d,0]); if(o.back==='win'||o.back==='glas') for(let y=y0+0.02;y<=y1;y+=1.2) pX(f,s,xb+s*0.02,y-0.04,y+0.04,z0,z1,m,-0.8,0.03); return f; }
 
   // ---- small ship's gear --------------------------------------------------------------------------------------------------------
@@ -410,7 +412,7 @@
   const inw=(p,d)=>{ const f=sm(0.3,2.0,p[1]); return [Math.max(0,p[0]-d*(1-f*0.6)),p[1]-d*f*1.1]; }, zc=(p)=>ZD(Math.min(p[1],2.0))+CO*sm(-3.0,-2.3,p[1]);
   at('hull','fit'); for(const s of S2) for(let i=1;i<CP.length;i++){ const a=CP[i-1], b=CP[i]; if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<1e-6) continue; const A1=inw(a,0.03), B1=inw(b,0.03), A2=inw(a,0.10), B2=inw(b,0.10), q=(p,z)=>[s*p[0],p[1],z], w=[s*(b[1]-a[1]),a[0]-b[0],0.15]; add(fc([],[q(a,ZD(a[1])),q(b,ZD(b[1])),q(B1,zc(b)),q(A1,zc(a))],'shell',0,0.01,w)); add(fc([],[q(A1,zc(a)),q(B1,zc(b)),q(B2,zc(b)),q(A2,zc(a))],'shell',0.9,0.01,[0,0,1])); add(fc([],[q(A2,ZD(a[1])-0.02),q(B2,ZD(b[1])-0.02),q(B2,zc(b)),q(A2,zc(a))],'shell',-0.8,0,[-w[0],-w[1],0])); }
   // ==== the screen and the roof: t 1 sinks the one and folds the other for the garage ====
-  const DROP=0.52, HR=plan({ y0:-2.72, y1:1.02, w0:0.98, w1:0.90, ra:0.5, rf:0.9, A:flatArc(0.4,4,2.4), B:arc(5,2.4) }), hs=(y)=>0.50*sm(-1.5,1.0,y);
+  const DROP=0.60, HR=plan({ y0:-2.72, y1:1.02, w0:0.98, w1:0.90, ra:0.5, rf:0.9, A:flatArc(0.4,4,2.4), B:arc(5,2.4) }), hs=(y)=>0.50*sm(-1.5,1.0,y);
   part({ id:'roof', lv:'top', ro:'roof', pivot:[0,-0.7,2.42], axis:[0,0,1], range:[0,-DROP], note:'the roof and the screen: 0 up, 1 the roof sunk on its posts and the screen folded, for the garage', build:(t)=>{ const d=-DROP*t, zr=2.42+d, f=[], up=1-0.85*t;
       // the screen: low, swept back, and gone by the after seats
       const top=(p)=>{ const h=hs(p[1]), g=sm(-0.2,2.0,p[1]), q=inw(p,0.06); return [Math.max(0,q[0]-0.10*h*(1-g)-0.34*h*g*(p[0]/1.13)),q[1]-g*h*(1.15+t*0.6),zc(p)+h*up]; };

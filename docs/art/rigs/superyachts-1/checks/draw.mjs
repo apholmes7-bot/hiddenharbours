@@ -42,10 +42,11 @@ export function draw(faces, o) {
   const P = (p) => { const x1 = p[0] * cr + p[2] * sr, z1 = -p[0] * sr + p[2] * cr, y2 = p[1] * cq - z1 * sq, z2 = p[1] * sq + z1 * cq, xr = x1 * ct - y2 * st, yr = x1 * st + y2 * ct; return [xr * PX, -(yr * se + z2 * ce) * PX, yr * ce - z2 * se, xr, yr, z2]; };
   const V = faces.map((f) => f.v.map(P));
   let { W, H, cx, cy } = o;
+  const I = o.into; if (I) { W = I.w; H = I.h; }                    // into: a stage {w, h, im, Z, E} shared by many things; cx, cy, dz place this one
   if (W == null) { let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity; for (const v of V) for (const p of v) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
     const m = o.margin == null ? 8 : o.margin; W = Math.ceil(b - a) + 2 * m; H = Math.ceil(d - c) + 2 * m; cx = Math.round(-a) + m; cy = Math.round(-c) + m; }
-  const im = new Img(W, H), Z = new Float32Array(W * H).fill(Infinity), C = new Uint32Array(im.d.buffer), T = o.ids ? new Int32Array(W * H).fill(-1) : null;
-  for (let k = 0; k < faces.length; k++) { const f = faces[k], v = V[k], db = o.noDb ? 0 : f.db || 0;
+  const im = I ? I.im : new Img(W, H), Z = I ? I.Z : new Float32Array(W * H).fill(Infinity), E = I ? I.E : null, dz = o.dz || 0, C = new Uint32Array(im.d.buffer), T = o.ids ? new Int32Array(W * H).fill(-1) : null;
+  for (let k = 0; k < faces.length; k++) { const f = faces[k], v = V[k], db = (o.noDb ? 0 : f.db || 0) - dz, em = E ? (o.emit ? o.emit(f) : 0) : 0;
     const A = v[0], B = v[1], Q = v[2], ux = B[3] - A[3], uy = B[4] - A[4], uz = B[5] - A[5], wx = Q[3] - A[3], wy = Q[4] - A[4], wz = Q[5] - A[5];
     let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const m = Math.hypot(nx, ny, nz) || 1; nx /= m; ny /= m; nz /= m;
     if ((o.cull || f.front) && -ny * ce + nz * se <= 1e-6) continue;
@@ -60,7 +61,7 @@ export function draw(faces, o) {
       const i0 = (by - gy) / area, i1 = (gy - ay) / area;     // d(w0)/dx, d(w1)/dx
       for (let y = y0; y <= y1; y++) { const py = y + 0.5, px = x0 + 0.5; let w0 = ((bx - px) * (gy - py) - (gx - px) * (by - py)) / area, w1 = ((gx - px) * (ay - py) - (ax - px) * (gy - py)) / area;
         for (let x = x0, j = y * W + x0; x <= x1; x++, j++, w0 += i0, w1 += i1) { const w2 = 1 - w0 - w1; if (w0 < -0.001 || w1 < -0.001 || w2 < -0.001) continue;
-          const d = w0 * a[2] + w1 * b[2] + w2 * c[2] - db; if (d < Z[j]) { Z[j] = d; if (al && C[j]) { const e = C[j], q = (s) => Math.round(((e >>> s) & 255) * (1 - al) + ((col >>> s) & 255) * al); C[j] = (0xff000000 | q(16) << 16 | q(8) << 8 | q(0)) >>> 0; } else C[j] = col; if (T) T[j] = k; } } } } }
+          const d = w0 * a[2] + w1 * b[2] + w2 * c[2] - db; if (d < Z[j]) { Z[j] = d; if (al && C[j]) { const e = C[j], q = (s) => Math.round(((e >>> s) & 255) * (1 - al) + ((col >>> s) & 255) * al); C[j] = (0xff000000 | q(16) << 16 | q(8) << 8 | q(0)) >>> 0; } else C[j] = col; if (T) T[j] = k; if (E) E[j] = em; } } } } }
   // the sea: a level plane; what lies behind it is water (true depth of the plane at a pixel)
   if (o.water != null) { const c = rgb(o.waterHex || '#2b5468'), col = (0xff000000 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0;
     for (let y = 0; y < H; y++) { const yr = (-(y + 0.5 - cy) / PX - o.water * ce) / se, d = yr * ce - o.water * se; for (let x = 0, j = y * W; x < W; x++, j++) if (Z[j] > d && Z[j] < Infinity) C[j] = o.waterFill ? col : 0; else if (Z[j] === Infinity && o.waterFill) C[j] = col; } }
