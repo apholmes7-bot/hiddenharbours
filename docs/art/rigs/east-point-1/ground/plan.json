@@ -62,6 +62,54 @@
    "north": "region.harbour_mouth for the western 380 m, then the strait, undrawn",
    "south": "nobody",
    "east": "nobody: the rest of the island"
+  },
+  "frame": {
+   "rect": [
+    1900,
+    -460,
+    2860,
+    60
+   ],
+   "harbour_mouth": [
+    380,
+    60,
+    2280,
+    498
+   ],
+   "east_water": [
+    1140,
+    -420,
+    1900,
+    100
+   ],
+   "strait_west": {
+    "proposed": [
+     2280,
+     60,
+     3320,
+     1300
+    ],
+    "on_the_world_chart": [
+     2280,
+     -742,
+     3320,
+     498
+    ]
+   },
+   "strait_east": {
+    "proposed": [
+     3320,
+     -680,
+     4360,
+     560
+    ],
+    "on_the_world_chart": [
+     3320,
+     -1212,
+     4360,
+     28
+    ]
+   }
   }
  },
  "coast": {
@@ -582,19 +630,19 @@
     "id": "court.epw_light",
     "poly": [
      [
-      -234,
-      92
+      -237,
+      90.6
      ],
      [
       -176,
-      92
+      90.6
      ],
      [
       -176,
       132
      ],
      [
-      -234,
+      -237,
       132
      ]
     ],
@@ -1130,8 +1178,8 @@
    "fog": {
     "id": "fog.epw",
     "at": [
-     -228,
-     98
+     -233,
+     93.4
     ],
     "sound": "one blast of three seconds every half minute (proposed)"
    },
@@ -2538,12 +2586,12 @@
      101
     ],
     [
-     -220,
-     97
+     -222,
+     94.6
     ],
     [
-     -227.4,
-     96.6
+     -232.4,
+     92
     ]
    ]
   },
@@ -4465,8 +4513,8 @@
     "id": "lot.epw_fog",
     "what": "the fog signal house",
     "at": [
-     -228,
-     98
+     -233,
+     93.4
     ],
     "size": [
      5.4,
@@ -4479,25 +4527,25 @@
     "art": "new",
     "footprint": [
      [
-      -230.7,
-      98
+      -235.7,
+      93.4
      ],
      [
-      -225.3,
-      98
+      -230.3,
+      93.4
      ],
      [
-      -225.3,
-      100.829
+      -230.3,
+      96.229
      ],
      [
-      -230.7,
-      100.829
+      -235.7,
+      96.229
      ]
     ],
     "door": [
-     -228,
-     97.2
+     -233,
+     92.6
     ]
    },
    {
@@ -5162,10 +5210,10 @@
     "id": "keyscene.epw_landfall",
     "name": "landfall in fog",
     "box": [
-     -250.5,
-     -225.5,
-     85,
-     99
+     -253.5,
+     -228.5,
+     84,
+     98
     ],
     "hour": "fog"
    },
@@ -5198,10 +5246,10 @@
     "id": "keyscene.epw_fleet_wharf",
     "name": "the fleet wharf by day",
     "box": [
-     -36.5,
-     -11.5,
-     -50,
-     -36
+     -38.5,
+     -13.5,
+     -52.5,
+     -38.5
     ],
     "hour": "day"
    },
@@ -5672,21 +5720,21 @@
   },
   "paintM2": {
    "Silt": 165199.25,
-   "Grass": 121466.25,
+   "Grass": 121550.75,
    "Shelf": 58661,
    "Dirt": 35334.25,
    "Eelgrass": 33298.75,
-   "Heath": 30271,
+   "Heath": 30284.75,
    "Ripple": 13940,
    "Talus": 10889,
-   "Rockweed": 5621.75,
+   "Rockweed": 5596.75,
    "Irishmoss": 5523.5,
-   "Ledge": 4678.25,
-   "Shingle": 3555.25,
+   "Ledge": 4643,
+   "Shingle": 3537,
    "Lawn": 2372,
    "Sand": 2088.75,
-   "Foreshore": 1973.25,
-   "Marram": 1781.25,
+   "Foreshore": 1972,
+   "Marram": 1762.75,
    "Woodsfloor": 1656.5,
    "Tilled": 890
   }
@@ -5696,9 +5744,9 @@
    "file": "EastPointSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1040",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2297059,
-   "fileSha256": "700ca9b1e2f4f87b9691afb88a1474325236c5357c4155c7f08fdf6b97c0458e",
-   "pixelsSha256": "2da7b97ff85d92f5eb7183f820163e07fb5bfff30da7394eddf9fe90e515b8bc"
+   "fileBytes": 2295401,
+   "fileSha256": "3cc66bc2fac542e6dd473f1a50edbd9cdef63c4de40ae0bd39839b64484f505d",
+   "pixelsSha256": "839bf831d76ed2d48704743578f1e329f2ecb9bf99cb3bdad4a21deb3d1b370f"
   },
   "still": {
    "file": "EastPointSeabed_StillTex_plan.png",
@@ -5712,9 +5760,9 @@
    "file": "EastPointSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 37680,
-   "fileSha256": "68ba575ea3533146fe2817a8ae3adee105f97669a21d14d4341e6a5dd1e49d3f",
-   "pixelsSha256": "a3b1e3c48d771f6c8e67ae5d2593d92ed2cef9a559258fcc0b35e2e86979b9d9"
+   "fileBytes": 53219,
+   "fileSha256": "d44b0ca66bd0db6406123638b0aef7b27211d1e86d39775d32f852e2c3204992",
+   "pixelsSha256": "3e9f13437cd8dc4e652daf992b7cc646b767f3bca3fcefe00a011c1c093399d1"
   },
   "splatB": {
    "file": "EastPointSplatB.png",
@@ -5728,17 +5776,17 @@
    "file": "EastPointSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 13964,
-   "fileSha256": "ada52484916e65a89b343e1b3adfcbeca14cf779c81b7947549706ed9afb9f9b",
-   "pixelsSha256": "83297b0dcda80d86472e0c67a49dfe74a5710c8a8bcb64c1bd20185acef6b5e9"
+   "fileBytes": 13965,
+   "fileSha256": "497648acb3c1ebc295d5748ff621c8b9b29846e5f2063d68e1da8ea2eec3ac26",
+   "pixelsSha256": "fe020cb6621b9fbb3c46bdf54817b358acb6d883364b0b4bc434b79ccdac0254"
   },
   "splatD": {
    "file": "EastPointSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 19864,
-   "fileSha256": "6138411e11bc0c380fac4f0f924a2fdf8a1b237e9d2c56c8f945054aa9cb514e",
-   "pixelsSha256": "c205e1048e6b5993a34b3b9603e11a8aeec7afe9984573a4ea92c9d78a513b46"
+   "fileBytes": 19853,
+   "fileSha256": "7a3eb12f9bc9af0311ec3796f8dd819cd50596807bb2d3e675b43656e769dc2d",
+   "pixelsSha256": "5aea30dff3448c7366b7c3e595db22d344f112fc8d021cad6f9dc52739751850"
   },
   "splatE": {
    "file": "EastPointSplatE.png",
@@ -5752,9 +5800,9 @@
    "file": "EastPointSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 24308,
-   "fileSha256": "0ec9da79a325358072b3bda55651750c5ad236ace34ac4a09923860e777342da",
-   "pixelsSha256": "0f896a2c799597340e1ddf59395c87265cb8ba2e9fc5c3e9d38dda25b05f5638"
+   "fileBytes": 24321,
+   "fileSha256": "a1d4bb9d1920f3d0b135dbdc10f5406b0e2bc645257db818440ddf4aac266562",
+   "pixelsSha256": "237508e8ca88f30e4754bdfbca0d8c56b84d9f80fe2cfc83087290237b7c97f3"
   }
  }
 }

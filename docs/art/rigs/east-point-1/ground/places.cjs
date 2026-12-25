@@ -4,6 +4,9 @@
    On the map a metre is 32 px both ways. A piece carries its own squash, so a thing W x D true metres covers W x D * 0.643 on the map. */
 const P = module.exports = {};
 P.SIZE = [960, 520]; P.X0 = -480; P.Y1 = 260; P.PER = 2; P.RANGE = [-24, 24]; P.TIDE = 2.2; P.PICTURE_TIDE = 1.1; P.ORIGIN = [2380, -200];
+/* the neighbours' rectangles in the shared frame, [x0, y0, x1, y1]. East Point is [1900, -460, 2860, 60]. The strait is ruled, not drawn: its two regions of 1,040 x 1,240 m are placed here where they
+   meet Harbour Mouth, this region's north edge and one another without covering anything (docs/design/east-point.md, Where it lies) */
+P.frame = { rect: [1900, -460, 2860, 60], harbour_mouth: [380, 60, 2280, 498], east_water: [1140, -420, 1900, 100], strait_west: { proposed: [2280, 60, 3320, 1300], on_the_world_chart: [2280, -742, 3320, 498] }, strait_east: { proposed: [3320, -680, 4360, 560], on_the_world_chart: [3320, -1212, 4360, 28] } };
 P.DEPTH = 0.643; P.UP = 0.766;
 
 /* ---- the shore at mean water; the land lies inside. Walls are true steps, the rest is low red cliff, ledge and beach ---- */
@@ -52,7 +55,7 @@ P.benches = [
   { id: 'bench.epw_row', poly: [[10, 131], [134, 131], [134, 150], [10, 150]], z: 11.2, foot: 7.4, wall: null },
   { id: 'yard.epw_ground', poly: [[150, -104], [224, -104], [224, -76], [150, -76]], z: 3.5, foot: 3, wall: null },
   { id: 'court.epw_church', poly: [[-70, 142], [-6, 142], [-6, 172], [-70, 172]], z: 13.6, foot: 9, wall: null },
-  { id: 'court.epw_light', poly: [[-234, 92], [-176, 92], [-176, 132], [-234, 132]], z: 8.6, foot: 6, wall: null }];
+  { id: 'court.epw_light', poly: [[-237, 90.6], [-176, 90.6], [-176, 132], [-237, 132]], z: 8.6, foot: 6, wall: null }];
 P.bluffs = [ // low red cliffs and banks standing inland, seen because they face south
   { id: 'bluff.epw_hill', line: [[-92, 136], [-60, 139], [-20, 137], [-6, 134]], foot: 8.2, top: 12.6 },
   { id: 'bluff.epw_row', line: [[14, 129], [60, 130], [104, 128], [132, 130]], foot: 7.6, top: 11.0 },
@@ -81,7 +84,7 @@ P.paths = [
   { id: 'path.epw_walk_south', name: 'the walk along the rail, over the harbour', surface: 'gravel', width: 2.6, pts: [[-100, 92.2], [190, 92.2]] },
   { id: 'path.epw_stair_west', name: 'the west stair', surface: 'stair', width: 2.4, pts: [[-52, 91], [-52, 82]] }, { id: 'path.epw_stair_east', name: 'the east stair', surface: 'stair', width: 2.4, pts: [[53, 91], [53, 82]] },
   { id: 'path.epw_hall_west', name: 'from the west stair to the quay', width: 2, pts: [[-52, 82], [-52, 36]] }, { id: 'path.epw_hall_east', name: 'from the east stair to the quay', width: 2, pts: [[53, 82], [53, 62], [49, 56], [49, 36]] },
-  { id: 'path.epw_memorial', name: 'to the memorial', width: 1.6, pts: [[-142, 102], [-147, 92], [-150, 80]] }, { id: 'path.epw_fog', name: 'to the fog signal', width: 1.4, pts: [[-206, 101], [-220, 97], [-227.4, 96.6]] },
+  { id: 'path.epw_memorial', name: 'to the memorial', width: 1.6, pts: [[-142, 102], [-147, 92], [-150, 80]] }, { id: 'path.epw_fog', name: 'to the fog signal', width: 1.4, pts: [[-206, 101], [-222, 94.6], [-232.4, 92]] },
   { id: 'path.epw_breakwater_n', name: 'the way on to the north head', width: 1.6, pts: [[-200, 100], [-202, 86], [-206, 70], [-209, 62], [-219, 50], [-225, 38]], z: [8.5, 7.4, 5.2, 4.6, 4.6, 4.6] },
   { id: 'path.epw_breakwater_s', name: 'the walk on the long arm', width: 1.6, pts: [[60, -140], [0, -138], [-44, -146], [-74, -152], [-110, -160], [-158, -160], [-200, -146], [-228, -116], [-240, -80], [-242, -38]], z: [4.2, 4.3, 4.5, 4.6, 4.6, 4.6, 4.6, 4.6, 4.6, 4.6] },
   { id: 'path.epw_beach', name: 'down to the old hulls', width: 1.6, pts: [[60, -140], [58, -148], [55, -155], [53, -162]], z: [4.2, 3.6, 2.7, 1.5] },
@@ -116,12 +119,12 @@ P.lots = [
   L('row_1', 'a company house', 24, 139, 7.4, 8, 8, 11.2, { group: 'row', art: 'new' }), L('row_2', 'a company house, a porch added', 39, 139, 7.4, 8, 8, 11.2, { group: 'row', art: 'new' }), L('row_3', 'a company house, a wing added', 55, 139, 11, 8, 8, 11.2, { group: 'row', art: 'new' }), L('row_4', 'a company house, a dormer added', 71, 139, 7.4, 8, 8.6, 11.2, { group: 'row', art: 'new' }),
   L('row_5', 'a company house, a shop front in its parlour', 86, 139, 7.4, 8, 8, 11.2, { group: 'row', art: 'new' }), L('row_6', 'a company house, a glass porch added', 102, 139, 9, 8, 8, 11.2, { group: 'row', art: 'new' }), L('row_7', 'a company house, as it was built', 118, 139, 7.4, 8, 8, 11.2, { group: 'row', art: 'new' }),
   /* the point */
-  L('light', 'the lighthouse', -212, 106, 7, 7, 19, 8.6, { group: 'point', art: 'new' }), L('keeper', 'the keeper\'s house', -192, 108, 9, 7.5, 7.6, 8.6, { group: 'point', art: 'reuse' }), L('fog', 'the fog signal house', -228, 98, 5.4, 4.4, 5, 8.4, { group: 'point', art: 'new' }),
+  L('light', 'the lighthouse', -212, 106, 7, 7, 19, 8.6, { group: 'point', art: 'new' }), L('keeper', 'the keeper\'s house', -192, 108, 9, 7.5, 7.6, 8.6, { group: 'point', art: 'reuse' }), L('fog', 'the fog signal house', -233, 93.4, 5.4, 4.4, 5, 8.4, { group: 'point', art: 'new' }),
   /* the fields */
   L('farm_house', 'a farmhouse', 322, 146, 9, 8, 8, 9.2, { group: 'fields', art: 'reuse' }), L('farm_barn', 'its barn', 350, 148, 14, 10, 9, 9.4, { group: 'fields', art: 'reuse' }), L('east_house', 'a house by the road', 404, 104, 8.6, 8, 8, 7.8, { group: 'fields', art: 'reuse' }), L('east_barn', 'a hay barn', 436, 128, 13, 9, 8.4, 8.4, { group: 'fields', art: 'reuse' })];
 
 P.memorial = { id: 'memorial.epw', at: [-150, 76], z: 7.2, faces: 'the water', what: 'a plain red stone with a flat place for flowers, a low chain, a bench behind it. No names' };
-P.light = { id: 'light.epw', at: [-212, 106], h: 19, flash: 'one long white flash every eight seconds (proposed): her own', fog: { id: 'fog.epw', at: [-228, 98], sound: 'one blast of three seconds every half minute (proposed)' }, seen: 'from both sea doors; nothing on the point stands before it' };
+P.light = { id: 'light.epw', at: [-212, 106], h: 19, flash: 'one long white flash every eight seconds (proposed): her own', fog: { id: 'fog.epw', at: [-233, 93.4], sound: 'one blast of three seconds every half minute (proposed)' }, seen: 'from both sea doors; nothing on the point stands before it' };
 P.woods = [{ id: 'wood.epw_row', kind: 'spruce, bent by the wind', poly: [[138, 140], [168, 136], [184, 150], [170, 164], [142, 160]] }, { id: 'wood.epw_farm', kind: 'spruce, bent by the wind', poly: [[364, 150], [392, 146], [398, 172], [370, 176]] }];
 P.heaths = [{ id: 'heath.epw_point', poly: [[-240, 134], [-176, 134], [-120, 120], [-104, 130], [-88, 186], [-150, 180], [-196, 174], [-226, 156]] }, { id: 'heath.epw_cliffs', poly: [[-88, 176], [0, 176], [40, 188], [104, 184], [170, 194], [236, 190], [300, 200], [360, 196], [420, 202], [480, 196], [480, 180], [300, 178], [180, 172], [60, 164], [0, 160], [-88, 164]] }, { id: 'heath.epw_south', poly: [[104, -166], [180, -188], [290, -186], [392, -190], [480, -196], [480, -160], [380, -150], [260, -152], [170, -156]] }];
 P.fields = [ // windswept: hay and pasture, no hedge; wire and a few posts
@@ -154,5 +157,5 @@ P.doors = [
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.epw_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
-P.scenes = [S(1, 'landfall', 'landfall in fog', -238, 92, 'fog'), S(2, 'gap', 'the gap in the breakwater', -238, -28, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 48, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -24, -43, 'day'), S(5, 'yard', 'the yard', 180, -84, 'day'),
+P.scenes = [S(1, 'landfall', 'landfall in fog', -241, 91, 'fog'), S(2, 'gap', 'the gap in the breakwater', -238, -28, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 48, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 180, -84, 'day'),
   S(6, 'street', 'the street in summer', -54, 104, 'day'), S(7, 'net_field', 'nets in the field', 250, 22, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 4, -46, 'storm'), S(9, 'night', 'night, lamps on wet planks', 30, -36, 'night'), S(10, 'winter', 'a winter morning', 34, 38, 'winter')];

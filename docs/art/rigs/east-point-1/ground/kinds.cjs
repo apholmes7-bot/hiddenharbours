@@ -22,5 +22,5 @@ function kindAt(x, y, z, slope) {
   if (f) return f.kind === 'tilled' ? ['Tilled', 255] : f.kind === 'the drying field' ? (n3 > .74 ? ['Dirt', 200] : ['Grass', 70]) : f.kind === 'hay' ? ['Grass', 230] : n3 > .86 ? ['Heath', 180] : ['Grass', 120];
   if (inn(P.woods, x, y)) return ['Woodsfloor', 255]; if (inn(P.heaths, x, y)) return n2 > .3 ? ['Heath', 230] : ['Grass', 90];
   if (y > 86 && y < 128 && x > -104 && x < 200) return n3 > .7 ? ['Dirt', 200] : ['Grass', 110]; if (x > 206 && x < 372 && y > 18 && y < 46) return n3 > .5 ? ['Dirt', 230] : ['Grass', 80];
-  return n3 > .8 ? ['Heath', 200] : ['Grass', 128]; }
+  return n3 > .8 ? ['Heath', 200] : ['Grass', n2 > .62 ? 60 : n2 < .28 ? 190 : 118]; }
 module.exports = { NAMES, K: Object.fromEntries(NAMES.map((n, i) => [n, i])), kindAt, made };

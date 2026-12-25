@@ -30,15 +30,35 @@ The city is brick and does every trade. New Scotland is grey granite and moves c
 
 ## Where it lies
 
-960 x 520 m, its middle at (2380, -200) in the shared frame: world x 1900 to 2860, y -460 to 60. Its own metres have (0, 0) in the middle. 58 parts in a hundred are water at mean tide.
+**The rectangle, in the shared frame's metres: x 1900 to 2860, y -460 to 60.** That is 960 x 520 m with its middle at (2380, -200). East Point's own metres have (0, 0) in the middle, so shared = own + (2380, -200). 58 parts in a hundred are water at mean tide.
 
-| Edge | What lies there | Door |
+**The doors, each as a line in the shared frame:**
+
+| Door | Line | Length | Leads to | Bed | State |
+|---|---|---|---|---|---|
+| West | x = 1900, from y -460 to y 60 | 520 m, the whole wall | the East Water | -4.00, flat | open. As the East Water ships today the two touch from y -420 to 60; if it moves to (1520, -200), as the Harbour Mouth plan asks, along all of it |
+| North, west part | y = 60, from x 1900 to x 2280 | 380 m, the whole of that stretch | Harbour Mouth | -4.00, flat | open |
+| North, east part | y = 60, from x 2280 to x 2860 | 580 m, the whole of that stretch | the strait | falls to -10 by x 2380, then flat | the fleet's way out. Shut until the strait is drawn: the edge holds you, the working boats leave and come back by it |
+| South | y = -460, from x 1900 to x 2860 | 960 m | nobody yet | 4.0 to 6.4 m of water below mean tide | closed. A water region can be joined along it later without changing a sounding here |
+| East | x = 2860. The road crosses it at y -112, 5.8 m wide, +7.4 | | the rest of the island, drawn by nobody | land | **shut**, a bar across the road |
+
+**Does it cover a neighbour?**
+
+| Neighbour | Its rectangle | Covered |
 |---|---|---|
-| West | the East Water, bed -4.00 flat along its whole length | **the whole edge** where the two touch (here y -220 to 260). If the East Water moves to (1520, -200), as the Harbour Mouth plan asks, the whole 520 m |
-| North, x -480 to -100 | Harbour Mouth, bed -4.00 flat | **the whole of that stretch** |
-| North, x -100 to 480 | the strait, bed -10. No region is drawn there | the fleet's way out. Until the strait exists the edge holds you; the working boats leave and come back by it |
-| South | open water | closed |
-| East | land; the road leaves at (480, 88), +7.4 | the road to the rest of the island, **shut**, a bar across it |
+| Harbour Mouth | x 380 to 2280, y 60 to 498 | nothing. They touch along y = 60 |
+| The East Water | x 1140 to 1900, y -420 to 100 | nothing. They touch along x = 1900 |
+| The strait, west half, where the world chart of 24 December puts it | x 2280 to 3320, y -742 to 498 | **580 x 520 m of it.** Its place on that chart was made for an East Point 380 m wide |
+
+**How that is solved.** The strait is ruled in size (two regions of about 1,040 x 1,240 m, about 2,460 m of sailing) but no picture of it exists, so it is the one that can move:
+
+- **Strait, west half: x 2280 to 3320, y 60 to 1300.** Its south edge lies level with Harbour Mouth's. It meets Harbour Mouth's whole east edge and the whole of East Point's 580 m of open north shore, and covers neither.
+- **Strait, east half: x 3320 to 4360, y -680 to 560.** The halves share a door 500 m long.
+- **New Scotland moves 532 m north** in the frame, to y -680 to -120, so that its west wall meets the strait's east half along all its 560 m. Only its place on the chart changes. It still lies to the south-east of home, and nothing of it is built.
+- The ferry's line (2280, 179), (2900, 420), (3320, 330), (4180, -490), (4360, -490) is 2,463 m long, against 2,447 m on the chart as it stands. She passes East Point's north shore at a distance and has the light on her right hand going out.
+- South of the strait and east of x 2860 lies the rest of the island: that is where East Point's road goes, and it stays undrawn. The waters the chart offers north of the strait move up with it.
+
+This is a proposal for the world chart, not a ruling. Nothing in East Point changes if the strait is placed another way, as long as no part of it lies south of y 60 between x 1900 and x 2860.
 
 **There is no land between East Point and the city.** Harbour Mouth's ship lane runs out to sea just north of this place, so the road can only go east, to a part of the island nobody has drawn.
 
@@ -55,7 +75,7 @@ Off the point lie the **ledges**, awash at half tide, seals on them at low water
 | Mark | Where | Shows |
 |---|---|---|
 | The light | (-212, 106) | one long white flash every eight seconds (proposed) |
-| The fog signal | (-228, 98) | a blast of three seconds every half minute (proposed) |
+| The fog signal | (-233, 93) | a blast of three seconds every half minute (proposed) |
 | South head of the breakwater | (-242, -34) | red, to starboard coming in |
 | North head | (-226, 34) | green, to port coming in |
 | The ledge buoy | (-330, 40) | a bell |
