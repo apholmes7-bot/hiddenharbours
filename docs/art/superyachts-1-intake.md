@@ -163,9 +163,9 @@ Worked out from every part of each machine with her blades turning, in eight dir
 - **Helicopter, pilot and four, 9.5 m (`heli_shroud`):** 5 seats, the pilot’s at (0.36, 1.62, 0.74). Rotor radius 5 m, tail 6.2 m from the mast, skids inside 2.55 m; the blades at their lowest 2.6 m over the ground. Boarded at: fore port, back port, fore starboard, back starboard. Lamps: 1 room lamp, 2 landing lights, 1 port light, 1 starboard light, 1 stern light, 1 mast light. Parts that move: `doors`, `rotor`, `tailRotor`, `unlit`, `cover`; the state `spin` (still, slow, fast) with `frame` picks the rotor’s layer. Lashed at 4 points.
 - **Helicopter, two engines, pilot and six, 11 m (`heli_twin`):** 7 seats, the pilot’s at (0.44, 1.98, 1.02). Rotor radius 5.6 m, tail 7 m from the mast, skids inside 2.84 m; the blades at their lowest 2.9 m over the ground. Boarded at: pilot port, cabin port, pilot starboard, cabin starboard. Lamps: 1 room lamp, 2 landing lights, 1 port light, 1 starboard light, 1 stern light, 1 mast light. Parts that move: `doors`, `wheels`, `rotor`, `tailRotor`, `unlit`, `cover`; the state `spin` (still, slow, fast) with `frame` picks the rotor’s layer. Lashed at 4 points.
 
-## Decide this before anything floats
+## Do this before anything floats
 
-**What she draws.** Every other ship of the fleet is drawn with a shallow resting waterline, and the game takes her draught as that number divided by 0.38 (`docs/design/fleet-flotation.md`). The yachts are drawn at their true depth: 3.0, 3.8 and 4.4 m. Put through the same rule they would draw 7.9, 10.0 and 11.6 m, and no quay in the game or on any plan could take one with a metre of water under her. **Give the three yachts a ratio of 1**, as the ferry already needs, and `FleetHullDefLadderTests` a line that says so. Their five boats are drawn at their true depth too and want a ratio of 1 as well.
+**What she draws.** Every other ship of the fleet is drawn with a shallow resting waterline, and the game takes her draught as that number divided by 0.38 (`docs/design/fleet-flotation.md`). The yachts are drawn at their true depth: 3.0, 3.8 and 4.4 m. Put through the same rule they would draw 7.9, 10.0 and 11.6 m, and no quay in the game or on any plan could take one with a metre of water under her. The owner has settled that they float as drawn: **give the three yachts a ratio of 1**, as the ferry already needs, and `FleetHullDefLadderTests` a line that says so. Their five boats are drawn at their true depth too and get a ratio of 1 as well.
 
 ## Things to know before you bake
 
@@ -191,7 +191,7 @@ Written down only; none of it is done.
 
 - The fleet table, flotation table, hull records and the tests that count them, for each boat taken in.
 - The draught rule above.
-- A record for aircraft, with how far each may fly (2.5, 3.8 and 6 km are proposed, with the reasons, in `docs/design/superyachts.md`), and a list of landing places.
+- A record for aircraft, with how far each may fly (2.5, 3.8 and 6 km, settled by the owner, and only to places already reached by sea; the reasons are in `docs/design/superyachts.md`), and a list of landing places.
 - The save: which yachts are owned, their paint and name, where each lies, where each boat and helicopter is.
 - World records: an anchorage for each region a yacht can visit, from the table in `docs/design/superyachts.md`.
 

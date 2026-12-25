@@ -1,6 +1,6 @@
-## Decide this before anything floats
+## Do this before anything floats
 
-**What she draws.** Every other ship of the fleet is drawn with a shallow resting waterline, and the game takes her draught as that number divided by 0.38 (`docs/design/fleet-flotation.md`). The yachts are drawn at their true depth: 3.0, 3.8 and 4.4 m. Put through the same rule they would draw 7.9, 10.0 and 11.6 m, and no quay in the game or on any plan could take one with a metre of water under her. **Give the three yachts a ratio of 1**, as the ferry already needs, and `FleetHullDefLadderTests` a line that says so. Their five boats are drawn at their true depth too and want a ratio of 1 as well.
+**What she draws.** Every other ship of the fleet is drawn with a shallow resting waterline, and the game takes her draught as that number divided by 0.38 (`docs/design/fleet-flotation.md`). The yachts are drawn at their true depth: 3.0, 3.8 and 4.4 m. Put through the same rule they would draw 7.9, 10.0 and 11.6 m, and no quay in the game or on any plan could take one with a metre of water under her. The owner has settled that they float as drawn: **give the three yachts a ratio of 1**, as the ferry already needs, and `FleetHullDefLadderTests` a line that says so. Their five boats are drawn at their true depth too and get a ratio of 1 as well.
 
 ## Things to know before you bake
 
@@ -26,7 +26,7 @@ Written down only; none of it is done.
 
 - The fleet table, flotation table, hull records and the tests that count them, for each boat taken in.
 - The draught rule above.
-- A record for aircraft, with how far each may fly (2.5, 3.8 and 6 km are proposed, with the reasons, in `docs/design/superyachts.md`), and a list of landing places.
+- A record for aircraft, with how far each may fly (2.5, 3.8 and 6 km, settled by the owner, and only to places already reached by sea; the reasons are in `docs/design/superyachts.md`), and a list of landing places.
 - The save: which yachts are owned, their paint and name, where each lies, where each boat and helicopter is.
 - World records: an anchorage for each region a yacht can visit, from the table in `docs/design/superyachts.md`.
 

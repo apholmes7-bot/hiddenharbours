@@ -4,6 +4,12 @@ Three yachts a player can own at the very top of the ladder, the boats they carr
 
 **This is a design and its art. Nothing of it is in the game**, and it belongs to the last chapter (M4 in `docs/roadmap.md`): nobody should build it before the ladder below it stands. It is written down now so that ports, regions and the save can leave room for it.
 
+**Settled by the owner on 25 December 2026:**
+
+1. The yachts and their boats float at the depth they are drawn.
+2. Their home port is New Scotland's planned yacht quay. Kingsbridge comes second, and the digging there for the 104 can go ahead.
+3. The helicopters fly out 2.5, 3.8 and 6 km, and only to places the player has already reached by sea.
+
 ## Why they are in the game
 
 After years of wet boots, low roofs and a bunk under a wheelhouse window, the player steps over the rail of a ship where nothing smells of bait. That contrast is the whole point. She is a home, not a tool: she earns nothing, catches nothing and carries no freight.
@@ -70,7 +76,7 @@ Coming home is the same, backwards. The door and beams must be closed before the
 The rule, in the owner's words, is that it can land at most places within a certain distance, on certain yachts, that each region has one safe spot, and that it can always go back to any yacht the player owns. Worked out:
 
 - **It lives on one yacht** and leaves from her pad. It is hers: a unique machine for each.
-- **How far:** proposed as one number for each machine, kept in data for the owner to change:
+- **How far:** one number for each machine, kept in data for the owner to change:
 
   | | Flies out to | What that reaches |
   |---|---|---|
@@ -79,7 +85,7 @@ The rule, in the owner's words, is that it can land at most places within a cert
   | The large one | 6 km | From the city: every place on the world chart. Never from one end of the chart to the other: New Scotland to Kingsbridge is over 8 km |
 
   Measured in a straight line on the world chart (pull request 2005), from the pad to the landing place. The yacht carries the circle with her: to reach farther, move the ship first. At 20 m a second, a little slower than the plane the chart reckons with, the longest flights take two, three and five minutes. The distance limits only the way out.
-- **First by sea:** the chart has settled that a plane ticket can only be bought to a place the player has already reached by sea. The same rule is proposed for the helicopter, for the same reason: first you earn the way, then you may skip it.
+- **First by sea:** the chart has settled that a plane ticket can only be bought to a place the player has already reached by sea. The same rule holds for the helicopter, for the same reason: first you earn the way, then you may skip it.
 - **Where it can land:** the one marked place in each region (below), or the pad of any yacht the player owns.
 - **It can always go home.** If the yacht has moved, it finds her. A player is never stranded by a yacht that was towed, seized by the tide or sailed by a crew.
 - **The 58 takes only her own.** Each pad has a free circle, and the check proves it for every machine on every yacht. The smallest helicopter may land on all three yachts. The other two may land on the 78 and the 104, never on the 58: her house stands 5.8 m from the middle of the pad and they need 6.0 and 6.6 m.
@@ -152,8 +158,8 @@ So today she lies alongside in one port only. Finnigan’s Landing cannot be rea
 
 **Harbours that are planned**
 
-- **New Scotland, a yacht quay** (pull request 2021, still open): 120 m with 6.4 m of water, for one ship of up to 104 m. It is only room on a plan so far. **This is the home port proposed for her:** all three can lie there as it is planned. Her cargo quay (225 m, 8.2 m) takes all three as well, but the 104 is 4 m over its marked 110 m place.
-- **Kingsbridge, a yacht quay** (pull request 2022, open): 120 m with 5.3 m of water, for the 58 and the 78. For the 104 a piece of the harbour has to be dug first, and its plan waits with that until a yacht of 104 m is drawn. Now she is, and she needs less than the plan reckons with: she draws 4.4 m and not 5, and is 15.2 m broad and not 16. So 5.4 m of water are enough where the plan digs for 6.
+- **New Scotland, a yacht quay** (pull request 2021, still open): 120 m with 6.4 m of water, for one ship of up to 104 m. It is only room on a plan so far. **This is her home port:** all three can lie there as it is planned. Her cargo quay (225 m, 8.2 m) takes all three as well, but the 104 is 4 m over its marked 110 m place.
+- **Kingsbridge, a yacht quay** (pull request 2022, open): 120 m with 5.3 m of water, for the 58 and the 78. For the 104 a piece of the harbour has to be dug first, and its plan waited with that until a yacht of 104 m was drawn. Now she is, so the digging can go ahead. She needs less than the plan reckons with: she draws 4.4 m and not 5, and is 15.2 m broad and not 16. So 5.4 m of water are enough where the plan digs for 6.
 - **Kingsbridge’s freight berth** and **East Point’s cargo pier** (pull request 2004, open): all three by their numbers, but both are working berths.
 - **Port St. Aubin** (2008): the 58, for a night at the long quay. **Port Harding** (2009): the 58, between the two buoys of the deep pool, and over the flats only in the upper half of the tide. **Hollett’s Harbour** (2014): the 58; the others lie at the ships’ buoy outside the gap. **Harbour Mouth:** only the 58, and only while the ferry is out. **West River, Martin Islands:** none.
 - The world chart (pull request 2005) lists more places to anchor along these coasts, with the room she needs to swing, for yachts of just these lengths. Its guesses for beam and draught are all a little larger than what is drawn here, so every place it gives her holds.
