@@ -47,8 +47,8 @@ MonoBehaviour:
       Cell: {x: 0, y: 0}
     HullLine:
       Sheet: {fileID: 2800000, guid: c991c101f9e75024f8f2f54b54287773, type: 3}
-      At: {x: 52, y: 11}
-      Cell: {x: 1216, y: 51}
+      At: {x: 52, y: 18}
+      Cell: {x: 1216, y: 44}
     HullLineRamp: 6
     Ledges:
     - OwnerId: 
@@ -82,7 +82,7 @@ MonoBehaviour:
       Width: 112
       Piece: {fileID: 11400000, guid: 8a9279d6a1610444bb778991ad828de5, type: 2}
       Plate: 112
-      Seat: 0
+      Seat: 1
       Gear: {fileID: 0}
       Switches: []
     - Kind: 3
@@ -104,7 +104,7 @@ MonoBehaviour:
       Width: 88
       Piece: {fileID: 11400000, guid: 1907a40e092617545adaa71164fabbae, type: 2}
       Plate: 88
-      Seat: 0
+      Seat: 1
       Gear: {fileID: 0}
       Switches: []
     - Kind: 1
@@ -126,14 +126,14 @@ MonoBehaviour:
       Width: 88
       Piece: {fileID: 11400000, guid: 7b8847f50974ca84ca31632d6010139e, type: 2}
       Plate: 88
-      Seat: 0
+      Seat: 1
       Gear: {fileID: 0}
       Switches: []
     - Kind: 12
       Width: 88
       Piece: {fileID: 11400000, guid: 3a2b3cd73b7ddb745aba375f3c4cf148, type: 2}
       Plate: 88
-      Seat: 0
+      Seat: 1
       Gear: {fileID: 0}
       Switches: []
     - Kind: 0
@@ -143,7 +143,7 @@ MonoBehaviour:
       Seat: 0
       Gear: {fileID: 0}
       Switches: []
-  Wheel: {fileID: 11400000, guid: 26eb866a1ba7938409714f59aaed75d6, type: 2}
+  Wheel: {fileID: 11400000, guid: fd69c997e3860bb4d90d05ad232b4f7a, type: 2}
   Tile:
     Sheet: {fileID: 2800000, guid: 3f668af1e01ced044a261f0706d75996, type: 3}
     At: {x: 0, y: 0}
