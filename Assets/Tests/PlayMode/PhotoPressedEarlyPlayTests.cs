@@ -83,9 +83,14 @@ namespace HiddenHarbours.Tests.PlayMode
             view.orthographic = true;
             view.orthographicSize = 8f;
             view.transform.position = new Vector3(0f, 9f, -10f);
-            var target = new RenderTexture(640, 360, 24);
-            _made.Add(target);
-            view.targetTexture = target;   // or nothing is drawn here, and no answer comes
+            // Or nothing is drawn here, and no answer comes. Without a graphics device a camera with a target takes the
+            // editor down in its first frame, before a case can skip itself.
+            if (HasACard)
+            {
+                var target = new RenderTexture(640, 360, 24);
+                _made.Add(target);
+                view.targetTexture = target;
+            }
 
             Box("ground", new Vector2(0f, 9f), new Vector2(24f, 18f), -10, default, true);
             _fox = Box("fox", new Vector2(0f, 9f), new Vector2(1f, 1f), 1, new Color32(230, 120, 40, 255));
@@ -166,9 +171,11 @@ namespace HiddenHarbours.Tests.PlayMode
             _held.Release();
         }
 
+        static bool HasACard => SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+
         static void NeedsACard()
         {
-            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) Assert.Ignore("nothing is drawn here");
+            if (!HasACard) Assert.Ignore("Needs a graphics device.");
         }
 
         void Call(string message, params object[] with) =>
@@ -178,7 +185,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator LeftOrPutAwayAtOnce_ThePhotographIsInTheFile([Values(true, false)] bool quit)
         {
             yield return Press();
-            bool card = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+            bool card = HasACard;
             if (card) Assert.IsTrue(_photo.Model.IsLooking, "taken, and not yet named");
             Assert.IsNull(SaveStore.Read(_path)?.Photos?.FirstOrDefault(p => card), "not written yet");
 
@@ -188,6 +195,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(1, file.Photos.Count, "the photograph is in the file");
             Assert.AreEqual(Fox, file.Photos[0].Subjects[0].SubjectId);
             if (card) Assert.IsTrue(PhotoThumbnail.IsValid(file.Photos[0].Thumbnail), "with its print");
+            else Assert.IsTrue(string.IsNullOrEmpty(file.Photos[0].Thumbnail), "kept without a print");
             Assert.IsTrue(file.OnboardingFlags.Any(f => f.Key == Heard && f.Value), "and what was set on hearing of it");
             Assert.AreEqual(1, _heard, "heard of once, though that saved again");
 
