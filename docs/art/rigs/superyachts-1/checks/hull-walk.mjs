@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // THE HULL WALKS, WRITTEN BY THE RIGS (ADR 0048 §8 B; the spec is docs/art/hull-layout-spec.md).
 //
-//   node tools/rig-recipes/hull-walk.mjs                  # derive every walk, compare with the file; writes nothing
-//   node tools/rig-recipes/hull-walk.mjs --write          # write docs/art/rigs/gameplay/<rig stem>.<hull id>.walk.json
-//   node tools/rig-recipes/hull-walk.mjs --fit            # also print the character fit, fixture by fixture
-//   node tools/rig-recipes/hull-walk.mjs --hull bowrider  # one hull
+//   node docs/art/rigs/superyachts-1/checks/hull-walk.mjs                  # derive every walk, compare with the file; writes nothing
+//   node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write          # write docs/art/rigs/superyachts-1/gameplay/<rig stem>.<hull id>.walk.json
+//   node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --fit            # also print the character fit, fixture by fixture
+//   node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --hull bowrider  # one hull
 //
 // A WALK IS THE RIG'S OWN. `byId(id).walk()` returns every field of the sidecar: the areas, the climbs, the house,
 // the anchors, interact, cleats, washboards, `_excluded`, rock and the room's fitCheck. This script adds only what a
@@ -28,7 +28,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..');
 export const SCHEMA = 'hidden-harbours/hull-walk@1';
-export const WRITER = 'tools/rig-recipes/hull-walk.mjs';
+export const WRITER = 'docs/art/rigs/superyachts-1/checks/hull-walk.mjs';
 import { SHIPS, TENDERS, AIRCRAFT } from './build.mjs';
 export const BOATS = SHIPS.concat(TENDERS, AIRCRAFT).map(([stem, sym, hull]) => ({ rig: stem + '.js', sym, hull })).filter((b) => fs.existsSync(rigPath(b)));
 export const CHARACTER = {

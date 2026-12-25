@@ -70,9 +70,3 @@ export function draw(faces, o) {
 }
 // one floor as the player sees it while he stands there: everything above lifted, the rooms of that floor laid open
 export function cutList(R, key, st) { const c = R.cutFaces(key, st || {}); return [...c.outside, ...c.rooms.map((f) => Object.assign({}, f, { db: (f.db || 0) + 500, front: true })), ...c.water]; }
-export const man = (x, y, z, mat) => { const o = [], b = (cx, cy, cz, hx, hy, hz, m) => { const p = (a, e, c) => [x + cx + a * hx, y + cy + e * hy, z + cz + c * hz], f = (v) => o.push({ v, mat: m, b: 0.3, db: 0 });
-  f([p(-1, -1, 1), p(1, -1, 1), p(1, 1, 1), p(-1, 1, 1)]); f([p(-1, 1, 1), p(1, 1, 1), p(1, 1, -1), p(-1, 1, -1)]); f([p(1, -1, 1), p(-1, -1, 1), p(-1, -1, -1), p(1, -1, -1)]); f([p(1, 1, 1), p(1, -1, 1), p(1, -1, -1), p(1, 1, -1)]); f([p(-1, -1, 1), p(-1, 1, 1), p(-1, 1, -1), p(-1, -1, -1)]); };
-  b(0, 0, 0.42, 0.15, 0.13, 0.42, 'man_leg'); b(0, 0, 1.16, 0.22, 0.15, 0.32, 'man_coat'); b(0, 0, 1.64, 0.12, 0.12, 0.16, 'man_skin'); return o; };
-export const MAN = { man_leg: { ramp: ['#1b2530', '#243140', '#2d3c4d', '#36485c', '#42566c'], off: 0 }, man_coat: { ramp: ['#7a5a10', '#a37a18', '#c99a24', '#e4b83a', '#f0cc66'], off: 0 }, man_skin: { ramp: ['#7a4f38', '#99694c', '#b88564', '#cf9f7e', '#e0b898'], off: 0 } };
-// today's rigs publish no matsFor: their ramps by name
-export function oldMats(G) { const m = {}, r = { hull: G.HULL, boot: G.BOOT, lime: G.LIME, white: G.WHITE, deck: G.DECKF || G.DECKG, mint: G.MINT, glas: G.GLAS, steel: G.STEEL, iron: G.IRON, orng: G.ORNG, grey: G.GREY, navy: G.NAVY, yell: G.YELL }; for (const k in r) if (r[k]) m[k] = { ramp: r[k], off: 0 }; m.blk = { ramp: G.IRON, off: -1 }; m.dark = { ramp: G.IRON, off: -2 }; return m; }
