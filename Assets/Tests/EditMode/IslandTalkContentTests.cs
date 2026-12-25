@@ -58,6 +58,9 @@ namespace HiddenHarbours.Tests.EditMode
         bool _openedHere;
         RoutineStations _stations;
         RoutineLanes _lanes;
+        /// <summary>Drawn numbers spread evenly. A sample that walks by <see cref="WorldSeeds.After"/> meets the seeds
+        /// that walk ends at a second time, and counts those games twice.</summary>
+        const int BetweenDraws = 19_937;
         EnvironmentService _env;
         SerializedObject _envData;
         Object _windBefore;
@@ -482,7 +485,7 @@ namespace HiddenHarbours.Tests.EditMode
             int drawn = 1000;
             for (int game = 0; game < 40; game++)
             {
-                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
                 foreach (NeighbourTalkDef t in _talks)
                     for (int i = 0; i < t.Lines.Length; i++)
                     {
@@ -506,7 +509,7 @@ namespace HiddenHarbours.Tests.EditMode
             int drawn = 1000;
             for (int game = 0; game < 500; game++)
             {
-                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
                 int day = game % 7;
                 for (int i = 0; i < walkers.Length; i++)
                     Assert.AreEqual(authored[i][day], Stops(PlanOf(walkers[i], day)), $"seed {_env.WorldSeed}, day {day + 1}: {walkers[i].Routine.Id}");
@@ -861,7 +864,7 @@ namespace HiddenHarbours.Tests.EditMode
             int drawn = 1000;
             for (int game = 0; game < 500; game++)
             {
-                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
                 foreach (ConversationDef c in talks)
                     if (!Enumerable.Range(0, 7).Any(d => PlaysOn(c, d)))
                     {

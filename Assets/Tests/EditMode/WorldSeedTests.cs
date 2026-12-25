@@ -28,6 +28,9 @@ namespace HiddenHarbours.Tests.EditMode
     public class WorldSeedTests
     {
         const int Games = 500, Year = 4 * GameConfig.DefaultDaysPerSeason;
+        /// <summary>Drawn numbers spread evenly. A sample that walks by <see cref="WorldSeeds.After"/> meets the seeds
+        /// that walk ends at a second time, and counts those games twice.</summary>
+        const int BetweenDraws = 19_937;
         const string Island = "region.st_peters", Creek = "region.nine_mile_creek";
 
         readonly List<Object> _made = new List<Object>();
@@ -117,7 +120,7 @@ namespace HiddenHarbours.Tests.EditMode
         static List<int> GameSeeds(EnvironmentService world, int count)
         {
             var seeds = new List<int>(count);
-            for (int drawn = 1000; seeds.Count < count;) seeds.Add(world.FairSeed(drawn = WorldSeeds.After(drawn)));
+            for (int drawn = 1000; seeds.Count < count;) seeds.Add(world.FairSeed(drawn += BetweenDraws));
             return seeds;
         }
 
@@ -431,7 +434,7 @@ namespace HiddenHarbours.Tests.EditMode
             int unfit = 0;
             for (int i = 0, drawn = 1000; i < Games; i++)
             {
-                drawn = WorldSeeds.After(drawn);
+                drawn += BetweenDraws;
                 if (!SeedWeather.WillDo(WeatherOf(drawn), in law, in s, GameConfig.DefaultDaysPerSeason)) unfit++;
             }
             string[] seasons = { "high summer", "the turn (autumn)", "hard winter", "early spring" };
