@@ -89,7 +89,7 @@ P.lanes = [
   { id: 'lane.epw_farm', name: 'the farm lane', surface: 'gravel', width: 3, pts: [[330, 98], [334, 118], [336, 140]], z: [7.6, 8.4, 9.2] },
   { id: 'lane.epw_pier', name: 'over the hill to the cargo pier', surface: 'gravel', width: 4.2, pts: [[303, 98], [302.7, 101.6], [302.2, 105], [301.4, 112], [300, 128], [299.6, 146], [300, 164], [301.4, 182], [302, 200]], z: [7.43, 7.46, 7.75, 8.45, 8.3, 8.2, 6.9, 5.1, 3.4], note: 'one lorry wide; whoever comes up waits at the passing place' },
   { id: 'lane.epw_pier_pass', name: 'its passing place', surface: 'gravel', width: 4, pts: [[299, 113], [297.6, 117], [297.4, 127], [298.6, 131]], z: [8.44, 8.4, 8.31, 8.28] },
-  { id: 'lane.epw_tanks', name: 'to the fuel tanks', surface: 'gravel', width: 3.4, pts: [[214, 54], [224, 51.6], [240, 50.6], [284, 50.6]], z: [3.7, 3.85, 4.1, 5.1], note: 'the oil lorry backs in' }];
+  { id: 'lane.epw_tanks', name: 'to the fuel tanks', surface: 'gravel', width: 3.4, pts: [[214, 54], [224, 51.6], [240, 50.6], [284, 50.6]], z: [3.7, 3.85, 4.1, 5.1], note: 'the oil lorry drives in and backs out' }];
 /* back yards, worn to earth where people work and hang and stack */
 P.yards = [[[-90, 113], [-66, 111], [-38, 112], [-8, 112], [-6, 121], [-40, 122.6], [-90, 121]], [[8, 115], [34, 112], [64, 112], [104, 111], [138, 113], [140, 121.6], [84, 122.6], [8, 122.6]], [[18, 140], [124, 140], [125, 151], [100, 157], [60, 155], [18, 156]]];
 P.paths = [
@@ -171,10 +171,10 @@ P.berths.push(FL('own', 'the player\'s own berth, at the gangway\'s foot', 2, 1,
 /* ---- the cargo pier on the strait side. It is built last: the ground, the harbour and every list work without it. A short wooden head on piles, a trestle one lorry wide, four posts in the water for the ships' lines.
    Its deck is a floor laid over the water, not ground: the height picture has the sea bed under it. Boxes [x0, x1, y0, y1] */
 P.pier = { id: 'pier.epw_cargo', name: 'the cargo pier', part: 'cargo_pier', what: 'for the ship that brings the fleet its oil and the smaller one that brings salt, rope and boxes and takes frozen fish', deck: 3.4, face: 242, root: [302, 200],
-  head: [284, 322, 233, 242], trestle: { box: [299, 305, 199.4, 233], carriage: 3.6, walk: 1.2, bents: 9 }, bridges: [{ from: 275.4, to: 284, y: 240.2 }, { from: 322, to: 342.6, y: 240.2 }],
+  head: [284, 322, 233, 242], trestle: { box: [299, 305, 199.4, 233], carriage: 3.6, walk: 1.2, bents: 8 }, bridges: [{ from: 275.4, to: 284, y: 240.2 }, { from: 322, to: 342.6, y: 240.2 }],
   posts: [{ id: 'post.epw_pier_1', at: [250, 236.6] }, { id: 'post.epw_pier_2', at: [274, 241.1], face: true }, { id: 'post.epw_pier_3', at: [344, 241.1], face: true }, { id: 'post.epw_pier_4', at: [374, 236.6] }], postTop: 4.35,
   derrick: { at: [291.2, 238.4], mast: 11, boom: 19, slew: 16, lift: 52, rest: { slew: -84, lift: 33 }, lifts_t: 5 }, valves: [295.2, 240.4], hut: { at: [318.4, 236.8], size: [4, 3.6] },
-  pipe: { pts: [[295.2, 240.4], [300.1, 233], [300.1, 200], [298.4, 164], [295, 131], [295, 113], [299.2, 102.8], [282, 102.8], [282, 66], [274, 60]], what: 'two pipes on the west side of the trestle, then in the ground: beside the lane, under the hill road once, and down the low bank to the two tanks' },
+  pipe: { pts: [[295.2, 240.4], [300.1, 233], [300.1, 200], [298.4, 164], [295, 131], [295, 113], [299.2, 102.8], [282, 102.8], [282, 66], [274, 60]], what: 'two pipes: from the valves under the planks of the head, along the west side of the trestle, then in the ground: beside the lane, under the hill road once, and down the low bank to the two tanks' },
   tanks: [{ id: 'tank.epw_1', at: [262, 60], across: 9, high: 4.6 }, { id: 'tank.epw_2', at: [274, 60], across: 9, high: 4.6 }] };
 P.berths.push(B('pier', 'the cargo pier', 256.5, 367.5, 242, 1, 110, 6.5, { side: 'N', beam: 17.4, use: 'one ship at a time, now and then', bedNote: 'a strip along the face taken down by less than half a metre' }));
 /* who lies there, one at a time. middle: x of her middle; bow east, so her starboard side is to the pier. Her side is .4 m of map off the face */

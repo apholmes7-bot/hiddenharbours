@@ -1472,7 +1472,7 @@
    ],
    "carriage": 3.6,
    "walk": 1.2,
-   "bents": 9
+   "bents": 8
   },
   "bridges": [
    {
@@ -1591,7 +1591,7 @@
      60
     ]
    ],
-   "what": "two pipes on the west side of the trestle, then in the ground: beside the lane, under the hill road once, and down the low bank to the two tanks"
+   "what": "two pipes: from the valves under the planks of the head, along the west side of the trestle, then in the ground: beside the lane, under the hill road once, and down the low bank to the two tanks"
   },
   "tanks": [
    {
@@ -1616,7 +1616,7 @@
  },
  "shipLane": {
   "region": "region.strait_west",
-  "middle": [
+  "world": [
    [
     2400,
     179
@@ -1626,7 +1626,8 @@
     90
    ]
   ],
-  "half": 45
+  "half": 45,
+  "note": "shared frame; take (2380, -200) off for region metres"
  },
  "memorial": {
   "id": "memorial.epw",
@@ -5346,7 +5347,7 @@
     4.986,
     5.1
    ],
-   "note": "the oil lorry backs in",
+   "note": "the oil lorry drives in and backs out",
    "corners": [
     [
      214,
@@ -10208,17 +10209,19 @@
     ],
     [
      300.95,
-     237
-    ]
-   ],
-   [
+     236.4
+    ],
     [
-     302.85,
-     200
+     301.9,
+     237.8
     ],
     [
      302.85,
-     237
+     236.4
+    ],
+    [
+     302.85,
+     200
     ]
    ],
    [
@@ -10242,15 +10245,19 @@
    [
     [
      301.6,
-     238
+     237.8
     ],
     [
-     296,
-     239.4
-    ],
-    [
-     291,
+     297.6,
      236.6
+    ],
+    [
+     292.4,
+     234.2
+    ],
+    [
+     289,
+     234.9
     ]
    ],
    [

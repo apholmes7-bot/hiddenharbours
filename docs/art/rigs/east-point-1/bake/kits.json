@@ -3,10 +3,10 @@
  "ppu": 32,
  "note": "reused pieces, as drawn here: at, w, h, pivotPx and pivotUnity as in east-point.json. winter takes the place of day under snow; glow goes over either from dusk. No normals and no heights. The boats are not here: lists/placements.json names the game's own hull and paint for each.",
  "totals": {
-  "pieces": 205,
+  "pieces": 203,
   "pictures": 13,
-  "bytesOnDisk": 484711,
-  "bytesInMemory": 24400232
+  "bytesOnDisk": 479582,
+  "bytesInMemory": 24391144
  },
  "pieces": {
   "ep_auctioneer": {
@@ -16,7 +16,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1068,
+      969,
       1
      ],
      "w": 25,
@@ -33,7 +33,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1037,
+      935,
       1
      ],
      "w": 26,
@@ -56,7 +56,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1094,
+      995,
       1
      ],
      "w": 27,
@@ -73,7 +73,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1064,
+      962,
       1
      ],
      "w": 27,
@@ -96,7 +96,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1708,
+      1609,
       1
      ],
      "w": 25,
@@ -113,7 +113,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1603,
+      1501,
       1
      ],
      "w": 25,
@@ -176,7 +176,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      117,
+      21,
       128
      ],
      "w": 20,
@@ -193,7 +193,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      136,
+      21,
       129
      ],
      "w": 22,
@@ -216,7 +216,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1531,
+      1432,
       1
      ],
      "w": 30,
@@ -233,7 +233,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1629,
+      1527,
       1
      ],
      "w": 30,
@@ -256,7 +256,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1122,
+      1023,
       1
      ],
      "w": 30,
@@ -273,7 +273,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1092,
+      990,
       1
      ],
      "w": 31,
@@ -296,7 +296,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      272,
+      176,
       128
      ],
      "w": 29,
@@ -313,7 +313,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      354,
+      239,
       129
      ],
      "w": 29,
@@ -336,7 +336,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1153,
+      1054,
       1
      ],
      "w": 16,
@@ -353,7 +353,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1124,
+      1022,
       1
      ],
      "w": 18,
@@ -376,7 +376,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      464,
+      421,
       1
      ],
      "w": 19,
@@ -393,7 +393,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      470,
+      426,
       1
      ],
      "w": 20,
@@ -416,7 +416,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1951,
+      1852,
       1
      ],
      "w": 11,
@@ -433,7 +433,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1921,
+      1819,
       1
      ],
      "w": 11,
@@ -456,7 +456,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      138,
+      42,
       128
      ],
      "w": 16,
@@ -473,8 +473,8 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      54,
-      129
+      1977,
+      1
      ],
      "w": 18,
      "h": 48,
@@ -496,7 +496,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1562,
+      1463,
       1
      ],
      "w": 24,
@@ -513,7 +513,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1933,
+      1831,
       1
      ],
      "w": 25,
@@ -536,7 +536,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1170,
+      1071,
       1
      ],
      "w": 18,
@@ -553,7 +553,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1143,
+      1041,
       1
      ],
      "w": 18,
@@ -576,8 +576,8 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      71,
-      128
+      2006,
+      1
      ],
      "w": 25,
      "h": 46,
@@ -593,7 +593,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      260,
+      145,
       129
      ],
      "w": 26,
@@ -616,7 +616,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1189,
+      1090,
       1
      ],
      "w": 21,
@@ -633,7 +633,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1162,
+      1060,
       1
      ],
      "w": 22,
@@ -656,7 +656,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      806,
+      707,
       1
      ],
      "w": 24,
@@ -673,7 +673,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      890,
+      788,
       1
      ],
      "w": 25,
@@ -696,7 +696,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1734,
+      1635,
       1
      ],
      "w": 22,
@@ -713,7 +713,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1660,
+      1558,
       1
      ],
      "w": 22,
@@ -736,7 +736,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      892,
+      793,
       1
      ],
      "w": 22,
@@ -753,7 +753,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      734,
+      632,
       1
      ],
      "w": 24,
@@ -776,7 +776,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      244,
+      148,
       128
      ],
      "w": 27,
@@ -793,7 +793,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      287,
+      172,
       129
      ],
      "w": 27,
@@ -816,7 +816,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      170,
+      74,
       128
      ],
      "w": 18,
@@ -833,7 +833,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      159,
+      44,
       129
      ],
      "w": 21,
@@ -856,7 +856,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1963,
+      1864,
       1
      ],
      "w": 27,
@@ -873,7 +873,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      181,
+      66,
       129
      ],
      "w": 27,
@@ -896,7 +896,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      831,
+      732,
       1
      ],
      "w": 22,
@@ -913,7 +913,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      759,
+      657,
       1
      ],
      "w": 24,
@@ -928,70 +928,6 @@
      ]
     }
    }
-  },
-  "ep_drum_fire": {
-   "drawnBy": "rig 13 + wharf decor drum",
-   "what": "two warm their hands at a fire in a drum",
-   "layers": {
-    "day": {
-     "file": "kits/people_day.png",
-     "at": [
-      610,
-      1
-     ],
-     "w": 55,
-     "h": 55,
-     "pivotPx": [
-      27,
-      49
-     ],
-     "pivotUnity": [
-      0.491,
-      0.109
-     ]
-    },
-    "winter": {
-     "file": "kits/people_over.png",
-     "at": [
-      617,
-      1
-     ],
-     "w": 57,
-     "h": 57,
-     "pivotPx": [
-      29,
-      51
-     ],
-     "pivotUnity": [
-      0.509,
-      0.105
-     ]
-    },
-    "glow": {
-     "file": "kits/people_over.png",
-     "at": [
-      772,
-      129
-     ],
-     "w": 14,
-     "h": 13,
-     "pivotPx": [
-      7,
-      31
-     ],
-     "pivotUnity": [
-      0.5,
-      -1.385
-     ]
-    }
-   },
-   "lamps": [
-    {
-     "type": "fire",
-     "eastM": 0,
-     "upPx": 25
-    }
-   ]
   },
   "ep_farmer": {
    "drawnBy": "character/rig13 characterIsoRig13.js",
@@ -1040,7 +976,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1250,
+      1151,
       1
      ],
      "w": 18,
@@ -1057,7 +993,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1185,
+      1083,
       1
      ],
      "w": 21,
@@ -1080,7 +1016,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1757,
+      1658,
       1
      ],
      "w": 13,
@@ -1097,7 +1033,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1683,
+      1581,
       1
      ],
      "w": 15,
@@ -1120,7 +1056,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1991,
+      1892,
       1
      ],
      "w": 24,
@@ -1137,8 +1073,8 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      73,
-      129
+      1996,
+      1
      ],
      "w": 24,
      "h": 48,
@@ -1160,7 +1096,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      338,
+      242,
       128
      ],
      "w": 50,
@@ -1177,7 +1113,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      420,
+      305,
       129
      ],
      "w": 51,
@@ -1200,7 +1136,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1269,
+      1170,
       1
      ],
      "w": 18,
@@ -1217,7 +1153,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1207,
+      1105,
       1
      ],
      "w": 19,
@@ -1240,7 +1176,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      2016,
+      1917,
       1
      ],
      "w": 18,
@@ -1257,7 +1193,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      209,
+      94,
       129
      ],
      "w": 18,
@@ -1280,7 +1216,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1771,
+      1672,
       1
      ],
      "w": 16,
@@ -1297,7 +1233,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1959,
+      1857,
       1
      ],
      "w": 18,
@@ -1320,7 +1256,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      915,
+      816,
       1
      ],
      "w": 24,
@@ -1337,7 +1273,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1370,
+      1268,
       1
      ],
      "w": 25,
@@ -1400,7 +1336,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      379,
+      336,
       1
      ],
      "w": 53,
@@ -1417,7 +1353,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      383,
+      339,
       1
      ],
      "w": 53,
@@ -1440,7 +1376,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      940,
+      841,
       1
      ],
      "w": 22,
@@ -1457,7 +1393,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1227,
+      1125,
       1
      ],
      "w": 23,
@@ -1480,7 +1416,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1211,
+      1112,
       1
      ],
      "w": 20,
@@ -1497,7 +1433,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1396,
+      1294,
       1
      ],
      "w": 21,
@@ -1520,7 +1456,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      405,
+      309,
       128
      ],
      "w": 50,
@@ -1537,7 +1473,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      472,
+      357,
       129
      ],
      "w": 51,
@@ -1560,7 +1496,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      655,
+      559,
       128
      ],
      "w": 18,
@@ -1577,7 +1513,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      725,
+      610,
       129
      ],
      "w": 20,
@@ -1640,7 +1576,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      471,
+      375,
       128
      ],
      "w": 16,
@@ -1657,7 +1593,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      556,
+      441,
       129
      ],
      "w": 16,
@@ -1680,7 +1616,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      488,
+      392,
       128
      ],
      "w": 18,
@@ -1697,7 +1633,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      573,
+      458,
       129
      ],
      "w": 18,
@@ -1720,7 +1656,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      456,
+      360,
       128
      ],
      "w": 14,
@@ -1737,7 +1673,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      541,
+      426,
       129
      ],
      "w": 14,
@@ -1760,7 +1696,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      631,
+      535,
       128
      ],
      "w": 23,
@@ -1777,7 +1713,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      746,
+      631,
       129
      ],
      "w": 25,
@@ -1800,7 +1736,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1288,
+      1189,
       1
      ],
      "w": 28,
@@ -1817,7 +1753,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1699,
+      1597,
       1
      ],
      "w": 29,
@@ -1840,7 +1776,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1788,
+      1689,
       1
      ],
      "w": 24,
@@ -1857,7 +1793,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1978,
+      1876,
       1
      ],
      "w": 25,
@@ -1873,46 +1809,6 @@
     }
    }
   },
-  "ep_line_catch": {
-   "drawnBy": "character/rig13 characterIsoRig13.js",
-   "what": "a wharf hand catches a mooring line thrown from a boat to the south",
-   "layers": {
-    "day": {
-     "file": "kits/people_day.png",
-     "at": [
-      336,
-      1
-     ],
-     "w": 42,
-     "h": 63,
-     "pivotPx": [
-      37,
-      42
-     ],
-     "pivotUnity": [
-      0.881,
-      0.333
-     ]
-    },
-    "winter": {
-     "file": "kits/people_over.png",
-     "at": [
-      339,
-      1
-     ],
-     "w": 43,
-     "h": 65,
-     "pivotPx": [
-      37,
-      44
-     ],
-     "pivotUnity": [
-      0.86,
-      0.323
-     ]
-    }
-   }
-  },
   "ep_line_fast": {
    "drawnBy": "character/rig13 characterIsoRig13.js",
    "what": "a wharf hand makes a line fast to a bollard",
@@ -1920,7 +1816,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      572,
+      476,
       128
      ],
      "w": 58,
@@ -1937,7 +1833,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      629,
+      514,
       129
      ],
      "w": 62,
@@ -1960,7 +1856,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      189,
+      93,
       128
      ],
      "w": 38,
@@ -1977,7 +1873,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      315,
+      200,
       129
      ],
      "w": 38,
@@ -2000,7 +1896,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      228,
+      132,
       128
      ],
      "w": 15,
@@ -2017,7 +1913,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      244,
+      129,
       129
      ],
      "w": 15,
@@ -2040,7 +1936,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      302,
+      206,
       128
      ],
      "w": 35,
@@ -2057,7 +1953,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      384,
+      269,
       129
      ],
      "w": 35,
@@ -2080,7 +1976,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      585,
+      542,
       1
      ],
      "w": 24,
@@ -2097,7 +1993,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      491,
+      447,
       1
      ],
      "w": 24,
@@ -2120,7 +2016,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1813,
+      1714,
       1
      ],
      "w": 32,
@@ -2137,7 +2033,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1729,
+      1627,
       1
      ],
      "w": 32,
@@ -2160,7 +2056,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      666,
+      567,
       1
      ],
      "w": 58,
@@ -2177,7 +2073,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      784,
+      682,
       1
      ],
      "w": 58,
@@ -2200,8 +2096,8 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1,
-      128
+      1936,
+      1
      ],
      "w": 20,
      "h": 47,
@@ -2217,7 +2113,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      2004,
+      1902,
       1
      ],
      "w": 21,
@@ -2240,7 +2136,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      155,
+      59,
       128
      ],
      "w": 14,
@@ -2257,7 +2153,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      228,
+      113,
       129
      ],
      "w": 15,
@@ -2280,7 +2176,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      963,
+      864,
       1
      ],
      "w": 24,
@@ -2297,7 +2193,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      843,
+      741,
       1
      ],
      "w": 24,
@@ -2320,7 +2216,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      544,
+      448,
       128
      ],
      "w": 27,
@@ -2337,7 +2233,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      692,
+      577,
       129
      ],
      "w": 32,
@@ -2360,7 +2256,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      389,
+      293,
       128
      ],
      "w": 15,
@@ -2377,7 +2273,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      524,
+      409,
       129
      ],
      "w": 16,
@@ -2400,7 +2296,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1232,
+      1133,
       1
      ],
      "w": 17,
@@ -2417,7 +2313,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1251,
+      1149,
       1
      ],
      "w": 18,
@@ -2440,8 +2336,8 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      22,
-      128
+      1957,
+      1
      ],
      "w": 33,
      "h": 47,
@@ -2457,8 +2353,8 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1,
-      129
+      1924,
+      1
      ],
      "w": 33,
      "h": 49,
@@ -2520,7 +2416,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1587,
+      1488,
       1
      ],
      "w": 34,
@@ -2537,7 +2433,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1418,
+      1316,
       1
      ],
      "w": 34,
@@ -2560,7 +2456,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      988,
+      889,
       1
      ],
      "w": 41,
@@ -2577,7 +2473,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      916,
+      814,
       1
      ],
      "w": 41,
@@ -2600,7 +2496,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1317,
+      1218,
       1
      ],
      "w": 25,
@@ -2617,7 +2513,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1453,
+      1351,
       1
      ],
      "w": 26,
@@ -2640,7 +2536,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      484,
+      441,
       1
      ],
      "w": 100,
@@ -2657,7 +2553,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      516,
+      472,
       1
      ],
      "w": 100,
@@ -2680,7 +2576,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1622,
+      1523,
       1
      ],
      "w": 27,
@@ -2697,7 +2593,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1480,
+      1378,
       1
      ],
      "w": 27,
@@ -2720,7 +2616,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1846,
+      1747,
       1
      ],
      "w": 26,
@@ -2737,7 +2633,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1762,
+      1660,
       1
      ],
      "w": 27,
@@ -2760,7 +2656,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1343,
+      1244,
       1
      ],
      "w": 21,
@@ -2777,7 +2673,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1270,
+      1168,
       1
      ],
      "w": 22,
@@ -2800,7 +2696,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1030,
+      931,
       1
      ],
      "w": 37,
@@ -2817,7 +2713,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      958,
+      856,
       1
      ],
      "w": 37,
@@ -2840,7 +2736,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1365,
+      1266,
       1
      ],
      "w": 24,
@@ -2857,7 +2753,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1508,
+      1406,
       1
      ],
      "w": 27,
@@ -2880,7 +2776,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1650,
+      1551,
       1
      ],
      "w": 15,
@@ -2897,7 +2793,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1536,
+      1434,
       1
      ],
      "w": 17,
@@ -2920,7 +2816,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1390,
+      1291,
       1
      ],
      "w": 16,
@@ -2937,7 +2833,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1790,
+      1688,
       1
      ],
      "w": 18,
@@ -2960,7 +2856,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1873,
+      1774,
       1
      ],
      "w": 17,
@@ -2977,8 +2873,8 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      35,
-      129
+      1958,
+      1
      ],
      "w": 18,
      "h": 49,
@@ -3000,7 +2896,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1407,
+      1308,
       1
      ],
      "w": 14,
@@ -3017,7 +2913,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1293,
+      1191,
       1
      ],
      "w": 17,
@@ -3040,7 +2936,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      854,
+      755,
       1
      ],
      "w": 16,
@@ -3057,7 +2953,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      996,
+      894,
       1
      ],
      "w": 18,
@@ -3080,7 +2976,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      725,
+      626,
       1
      ],
      "w": 21,
@@ -3097,7 +2993,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1015,
+      913,
       1
      ],
      "w": 21,
@@ -3120,7 +3016,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      747,
+      648,
       1
      ],
      "w": 58,
@@ -3137,7 +3033,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      675,
+      573,
       1
      ],
      "w": 58,
@@ -3160,7 +3056,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1422,
+      1323,
       1
      ],
      "w": 67,
@@ -3177,7 +3073,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1809,
+      1707,
       1
      ],
      "w": 69,
@@ -3200,8 +3096,8 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      56,
-      128
+      1991,
+      1
      ],
      "w": 14,
      "h": 47,
@@ -3217,8 +3113,8 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      98,
-      129
+      2021,
+      1
      ],
      "w": 17,
      "h": 48,
@@ -3240,7 +3136,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      871,
+      772,
       1
      ],
      "w": 20,
@@ -3257,7 +3153,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      868,
+      766,
       1
      ],
      "w": 21,
@@ -3280,7 +3176,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1666,
+      1567,
       1
      ],
      "w": 15,
@@ -3297,7 +3193,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1311,
+      1209,
       1
      ],
      "w": 16,
@@ -3320,7 +3216,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1490,
+      1391,
       1
      ],
      "w": 20,
@@ -3337,7 +3233,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1328,
+      1226,
       1
      ],
      "w": 20,
@@ -3360,7 +3256,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1891,
+      1792,
       1
      ],
      "w": 17,
@@ -3377,7 +3273,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1879,
+      1777,
       1
      ],
      "w": 20,
@@ -3400,7 +3296,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      97,
+      1,
       128
      ],
      "w": 19,
@@ -3417,7 +3313,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      116,
+      1,
       129
      ],
      "w": 19,
@@ -3440,7 +3336,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1909,
+      1810,
       1
      ],
      "w": 20,
@@ -3457,7 +3353,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1900,
+      1798,
       1
      ],
      "w": 20,
@@ -3480,7 +3376,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      507,
+      411,
       128
      ],
      "w": 36,
@@ -3497,7 +3393,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      592,
+      477,
       129
      ],
      "w": 36,
@@ -3514,7 +3410,7 @@
     "glow": {
      "file": "kits/people_over.png",
      "at": [
-      796,
+      666,
       129
      ],
      "w": 11,
@@ -3544,7 +3440,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      433,
+      390,
       1
      ],
      "w": 30,
@@ -3561,7 +3457,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      437,
+      393,
       1
      ],
      "w": 32,
@@ -3578,7 +3474,7 @@
     "glow": {
      "file": "kits/people_over.png",
      "at": [
-      787,
+      657,
       129
      ],
      "w": 8,
@@ -3608,7 +3504,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1682,
+      1583,
       1
      ],
      "w": 25,
@@ -3625,7 +3521,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1554,
+      1452,
       1
      ],
      "w": 25,
@@ -3688,7 +3584,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1930,
+      1831,
       1
      ],
      "w": 20,
@@ -3705,7 +3601,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1580,
+      1478,
       1
      ],
      "w": 22,
@@ -3728,7 +3624,7 @@
     "day": {
      "file": "kits/people_day.png",
      "at": [
-      1511,
+      1412,
       1
      ],
      "w": 19,
@@ -3745,7 +3641,7 @@
     "winter": {
      "file": "kits/people_over.png",
      "at": [
-      1349,
+      1247,
       1
      ],
      "w": 20,
@@ -9255,18 +9151,18 @@
  },
  "pictures": {
   "kits/people_day.png": {
-   "w": 2035,
-   "h": 176,
-   "bytes": 83469,
-   "memory": 1432640,
-   "rgbaSha256": "39c133ca8b943583cf23ffe88bed27f8e4d0ff217475436a053c39ad6e4bdbf1"
+   "w": 2032,
+   "h": 175,
+   "bytes": 80805,
+   "memory": 1422400,
+   "rgbaSha256": "f2463659a8c2711052c56127fdb8c31b6184928b1e32334450af86cdaa6c9403"
   },
   "kits/people_over.png": {
-   "w": 2026,
-   "h": 179,
-   "bytes": 89409,
-   "memory": 1450616,
-   "rgbaSha256": "79d20c00dfac0ca74ad1b3dd5e9f93e7f2a7d46c18097dd750545a0d69b20ea7"
+   "w": 2039,
+   "h": 178,
+   "bytes": 86944,
+   "memory": 1451768,
+   "rgbaSha256": "c085d64043a53501c222450c49d625e46eb3d90f1d018b671664aef7131e2355"
   },
   "kits/goods_day.png": {
    "w": 1247,

@@ -9,13 +9,14 @@ Run from this folder. Node 18 or later; nothing to install for the pictures, the
 
 ```
 node ground/build.cjs            heights, still water, six splats, plan.json, seams.json        20 s
-node ground/winter.cjs           where feet and wheels keep the ground bare in winter             45 s
+node ground/winter.cjs           where feet and wheels keep the ground bare in winter             60 s
 node ground/cliffs.cjs           the lines of the low cliffs, read from the heights              8 s
 node bake.cjs                    every new picture and bake/east-point.json                     10 s
 node kits.cjs                    the reused pieces as pictures, and bake/kits.json                15 s (1 s when they are kept)
 node lists/build.cjs             placements, lamps, people, sounds, memory                       1 s
 node checks/ground.cjs --prove   the plan, read back; each check is also shown to fail when its subject is spoilt
-node checks/art.cjs --prove      the pictures and lists, likewise; then everything is drawn again and compared, byte for byte
+node checks/art.cjs --prove      the pictures and lists, likewise; then everything is drawn again and compared, byte for byte   10 min
+node checks/art.cjs --quick --no-pier     the same of the port with the cargo pier left out
 node checks/pier.cjs --prove     the cargo pier against the ground, the houses and the ships' lane
 node chart.cjs                   the map
 node scenes/scenes.cjs all       the ten key scenes, 800 x 448, about 7 s each (longer the first time: the kits' pieces are drawn and kept)
@@ -30,15 +31,15 @@ node cargo-pier/pictures.cjs     the cargo pier's plan and its picture, a minute
 
 | Folder | What it is |
 |---|---|
-| `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. `neighbour_StraitWest_south_edge.png` is the strait's own bed along our wall, cut out of its plan. The rest is written: the trodden picture by `winter.cjs`, `cliffs.json` by `cliffs.cjs`, all else by `build.cjs`. Run all three after a change; no check notices an old `cliffs.json` |
+| `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. `neighbour_StraitWest_south_edge.png` is the strait's own bed along our wall, cut out of its plan. The rest is written: the trodden picture by `winter.cjs`, `cliffs.json` by `cliffs.cjs`, all else by `build.cjs`. Run all three after a change; the checks say so when one of them is old |
 | `buildings/` | 49 pieces: the 46 buildings, the ice chute, the covered belt and the fuel pumps |
-| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`, `pier`: 233 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
+| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`, `pier`: 238 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
 | `place/` | where things, lamps, people, boats, floats and sounds are, and when. `pier.cjs` has all of the cargo pier's, and the days its ships come |
 | `lib/` | `painter.cjs` paints walls and roofs, `solid.cjs` draws small true solids, both keep a normal and a height for every pixel. `hulls`, `wharf`, `life2`, `groundKit`, `faces` read the repository's own kits and change nothing in them. `stage.cjs` puts a scene together. `cache/` is not committed |
 | `scenes/` | the world put together, the ten scenes |
-| `bake/` | the delivery: 316 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 205 reused pieces |
+| `bake/` | the delivery: 316 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 203 reused pieces |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 25 checks of the plan, 49 of the pictures and lists, 14 of the cargo pier |
+| `checks/` | 27 checks of the plan, 49 of the pictures and lists, 14 of the cargo pier |
 | `cargo-pier/` | two sheets that show the cargo pier: its plan and its picture |
 
 ## How the pictures are made

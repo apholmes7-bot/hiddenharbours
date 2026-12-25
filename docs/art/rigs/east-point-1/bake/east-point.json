@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 316,
-  "bytesOnDisk": 3314647,
-  "bytesInMemory": 256472076
+  "bytesOnDisk": 3326544,
+  "bytesInMemory": 256595238
  },
  "pieces": {
   "auction_hall": {
@@ -11787,6 +11787,292 @@
    ],
    "pivotIs": "the middle of its south end, on the deck"
   },
+  "pipes_down_south": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1027,
+      1125
+     ],
+     "w": 36,
+     "h": 31,
+     "pivotPx": [
+      18,
+      23
+     ],
+     "pivotUnity": [
+      0.5,
+      0.258
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1027,
+      1125
+     ],
+     "w": 36,
+     "h": 31,
+     "pivotPx": [
+      18,
+      23
+     ],
+     "pivotUnity": [
+      0.5,
+      0.258
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1027,
+      1125
+     ],
+     "w": 36,
+     "h": 31,
+     "pivotPx": [
+      18,
+      23
+     ],
+     "pivotUnity": [
+      0.5,
+      0.258
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      315,
+      920
+     ],
+     "w": 36,
+     "h": 34,
+     "pivotPx": [
+      18,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.265
+     ]
+    }
+   },
+   "what": "the two oil pipes go down into the ground, at the root of the trestle",
+   "metres": [
+    1.1,
+    0.8,
+    0.65
+   ],
+   "pivotIs": "its middle, on the deck"
+  },
+  "pipes_down_north": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1064,
+      1125
+     ],
+     "w": 36,
+     "h": 23,
+     "pivotPx": [
+      18,
+      15
+     ],
+     "pivotUnity": [
+      0.5,
+      0.348
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1064,
+      1125
+     ],
+     "w": 36,
+     "h": 23,
+     "pivotPx": [
+      18,
+      15
+     ],
+     "pivotUnity": [
+      0.5,
+      0.348
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1064,
+      1125
+     ],
+     "w": 36,
+     "h": 23,
+     "pivotPx": [
+      18,
+      15
+     ],
+     "pivotUnity": [
+      0.5,
+      0.348
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1378,
+      920
+     ],
+     "w": 36,
+     "h": 26,
+     "pivotPx": [
+      18,
+      17
+     ],
+     "pivotUnity": [
+      0.5,
+      0.346
+     ]
+    }
+   },
+   "what": "the two oil pipes go down under the planks of the head",
+   "metres": [
+    1.1,
+    0.8,
+    0.65
+   ],
+   "pivotIs": "its middle, on the deck"
+  },
+  "trestle_bent_dry": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1022,
+      1061
+     ],
+     "w": 226,
+     "h": 56,
+     "pivotPx": [
+      113,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.018
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1022,
+      1061
+     ],
+     "w": 226,
+     "h": 56,
+     "pivotPx": [
+      113,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.018
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1022,
+      1061
+     ],
+     "w": 226,
+     "h": 56,
+     "pivotPx": [
+      113,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.018
+     ]
+    }
+   },
+   "what": "two raking piles that hold up the trestle, tarred, on the stones above the tide",
+   "metres": [
+    9,
+    0.4,
+    2.05
+   ],
+   "pivotIs": "the deck above its middle"
+  },
+  "trestle_bent_shore": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1497,
+      764
+     ],
+     "w": 240,
+     "h": 78,
+     "pivotPx": [
+      120,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.013
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1497,
+      764
+     ],
+     "w": 240,
+     "h": 78,
+     "pivotPx": [
+      120,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.013
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1497,
+      764
+     ],
+     "w": 240,
+     "h": 78,
+     "pivotPx": [
+      120,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.013
+     ]
+    }
+   },
+   "what": "two raking piles that hold up the trestle, tarred, on the shore, where the tide comes and goes",
+   "metres": [
+    9,
+    0.4,
+    2.95
+   ],
+   "pivotIs": "the deck above its middle"
+  },
   "trestle_bent": {
    "drawnBy": "pieces/pier.cjs",
    "layers": {
@@ -11924,7 +12210,7 @@
     "night": {
      "file": "pieces/pier_over.png",
      "at": [
-      1372,
+      1415,
       920
      ],
      "w": 8,
@@ -12035,7 +12321,7 @@
     "night": {
      "file": "pieces/pier_over.png",
      "at": [
-      1381,
+      1424,
       920
      ],
      "w": 8,
@@ -12129,7 +12415,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      1487,
+      1518,
       761
      ],
      "w": 275,
@@ -12209,7 +12495,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      827,
+      858,
       761
      ],
      "w": 659,
@@ -12306,7 +12592,7 @@
     "night": {
      "file": "pieces/pier_over.png",
      "at": [
-      1390,
+      1433,
       920
      ],
      "w": 7,
@@ -12323,9 +12609,9 @@
    },
    "what": "the red derrick: a mast on two stiff legs, a lattice boom, its winch house; the boom lies west, its hook tied back",
    "metres": [
-    27,
+    22,
     8,
-    13
+    12
    ],
    "pivotIs": "the foot of the mast",
    "lamps": [
@@ -12416,7 +12702,7 @@
     "night": {
      "file": "pieces/pier_over.png",
      "at": [
-      1398,
+      1441,
       920
      ],
      "w": 7,
@@ -12433,7 +12719,7 @@
    },
    "what": "the red derrick: a mast on two stiff legs, a lattice boom, its winch house; the boom stands out over the ship",
    "metres": [
-    11,
+    12,
     18,
     17
    ],
@@ -12509,7 +12795,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      1763,
+      1794,
       761
      ],
      "w": 84,
@@ -13051,14 +13337,14 @@
       764
      ],
      "w": 33,
-     "h": 65,
+     "h": 92,
      "pivotPx": [
       16,
-      66
+      93
      ],
      "pivotUnity": [
       0.485,
-      -0.015
+      -0.011
      ]
     },
     "normal": {
@@ -13068,14 +13354,14 @@
       764
      ],
      "w": 33,
-     "h": 65,
+     "h": 92,
      "pivotPx": [
       16,
-      66
+      93
      ],
      "pivotUnity": [
       0.485,
-      -0.015
+      -0.011
      ]
     },
     "height": {
@@ -13085,35 +13371,35 @@
       764
      ],
      "w": 33,
-     "h": 65,
+     "h": 92,
      "pivotPx": [
       16,
-      66
+      93
      ],
      "pivotUnity": [
       0.485,
-      -0.015
+      -0.011
      ]
     },
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      315,
-      920
+      827,
+      761
      ],
      "w": 30,
-     "h": 44,
+     "h": 68,
      "pivotPx": [
       16,
-      46
+      70
      ],
      "pivotUnity": [
       0.533,
-      -0.045
+      -0.029
      ]
     }
    },
-   "what": "the packet's brow, from the pier's head to the gate in her rail",
+   "what": "the packet's brow, from the pier's head to the gate in her rail: level to the edge at low water, and a short ladder down from there, which the deck hides",
    "metres": [
     1,
     4.2,
@@ -13287,7 +13573,7 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      1022,
+      1249,
       1061
      ],
      "w": 274,
@@ -13304,7 +13590,7 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      1022,
+      1249,
       1061
      ],
      "w": 274,
@@ -13321,7 +13607,7 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      1022,
+      1249,
       1061
      ],
      "w": 274,
@@ -13367,7 +13653,7 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      1,
+      546,
       1125
      ],
      "w": 480,
@@ -13384,7 +13670,7 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      1,
+      546,
       1125
      ],
      "w": 480,
@@ -13401,7 +13687,7 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      1,
+      546,
       1125
      ],
      "w": 480,
@@ -13418,7 +13704,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      891,
+      897,
       920
      ],
      "w": 480,
@@ -13447,8 +13733,8 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      1297,
-      1061
+      1,
+      1125
      ],
      "w": 544,
      "h": 32,
@@ -13464,8 +13750,8 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      1297,
-      1061
+      1,
+      1125
      ],
      "w": 544,
      "h": 32,
@@ -13481,8 +13767,8 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      1297,
-      1061
+      1,
+      1125
      ],
      "w": 544,
      "h": 32,
@@ -13498,7 +13784,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      346,
+      352,
       920
      ],
      "w": 544,
@@ -15628,13 +15914,92 @@
     1.95
    ]
   },
+  "fence_end": {
+   "drawnBy": "pieces/shore.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/shore_day.png",
+     "at": [
+      1481,
+      371
+     ],
+     "w": 8,
+     "h": 37,
+     "pivotPx": [
+      4,
+      37
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/shore_normal.png",
+     "at": [
+      1481,
+      371
+     ],
+     "w": 8,
+     "h": 37,
+     "pivotPx": [
+      4,
+      37
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/shore_height.png",
+     "at": [
+      1481,
+      371
+     ],
+     "w": 8,
+     "h": 37,
+     "pivotPx": [
+      4,
+      37
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "snow": {
+     "file": "pieces/shore_over.png",
+     "at": [
+      1458,
+      273
+     ],
+     "w": 6,
+     "h": 7,
+     "pivotPx": [
+      3,
+      38
+     ],
+     "pivotUnity": [
+      0.5,
+      -4.429
+     ]
+    }
+   },
+   "what": "the stout post a run of wire fence ends on",
+   "metres": [
+    0.4,
+    0.3,
+    1.4
+   ]
+  },
   "fence_wire": {
    "drawnBy": "pieces/shore.cjs",
    "layers": {
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1668,
+      1677,
       371
      ],
      "w": 257,
@@ -15651,7 +16016,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1668,
+      1677,
       371
      ],
      "w": 257,
@@ -15668,7 +16033,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1668,
+      1677,
       371
      ],
      "w": 257,
@@ -16114,7 +16479,7 @@
     "night": {
      "file": "pieces/shore_over.png",
      "at": [
-      1458,
+      1465,
       273
      ],
      "w": 18,
@@ -16234,7 +16599,7 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1953,
+      1962,
       371
      ],
      "w": 54,
@@ -16251,7 +16616,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1953,
+      1962,
       371
      ],
      "w": 54,
@@ -16268,7 +16633,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1953,
+      1962,
       371
      ],
      "w": 54,
@@ -16516,7 +16881,7 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1926,
+      1935,
       371
      ],
      "w": 26,
@@ -16533,7 +16898,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1926,
+      1935,
       371
      ],
      "w": 26,
@@ -16550,7 +16915,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1926,
+      1935,
       371
      ],
      "w": 26,
@@ -16567,7 +16932,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1749,
+      1756,
       273
      ],
      "w": 25,
@@ -16674,7 +17039,7 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      2008,
+      2017,
       371
      ],
      "w": 18,
@@ -16691,7 +17056,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      2008,
+      2017,
       371
      ],
      "w": 18,
@@ -16708,7 +17073,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      2008,
+      2017,
       371
      ],
      "w": 18,
@@ -16821,7 +17186,7 @@
     "night": {
      "file": "pieces/shore_over.png",
      "at": [
-      1485,
+      1492,
       273
      ],
      "w": 6,
@@ -17227,7 +17592,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1477,
+      1484,
       273
      ],
      "w": 7,
@@ -17565,7 +17930,7 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1481,
+      1490,
       371
      ],
      "w": 186,
@@ -17582,7 +17947,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1481,
+      1490,
       371
      ],
      "w": 186,
@@ -17599,7 +17964,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1481,
+      1490,
       371
      ],
      "w": 186,
@@ -18104,7 +18469,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1492,
+      1499,
       273
      ],
      "w": 256,
@@ -26495,30 +26860,30 @@
   "pieces/pier_day.png": {
    "w": 2031,
    "h": 1158,
-   "bytes": 77324,
+   "bytes": 79661,
    "memory": 9407592,
-   "rgbaSha256": "9bcd580e51a69449b3c931f1f08bce7a72fbad3c2e307e1134828e12d6780cd8"
+   "rgbaSha256": "931860e764c795a18e0148ee70f0e359fb97f828625b7b79f8a39c17fe3d3a52"
   },
   "pieces/pier_height.png": {
    "w": 2031,
    "h": 1158,
-   "bytes": 298845,
+   "bytes": 302905,
    "memory": 4703796,
-   "codesSha256": "2e66791a735dc6ec162284e7da032996bf6ce447cb425a0b7aa5e9810aaacb64"
+   "codesSha256": "0da56a66f334224e06972b7092693c20ae6a7862b24eceffc1c15f08ccaeadb2"
   },
   "pieces/pier_normal.png": {
    "w": 2031,
    "h": 1158,
-   "bytes": 92721,
+   "bytes": 95027,
    "memory": 9407592,
-   "rgbaSha256": "ad8c755d10b82217e45e00880c568150b1da8d097c098fc9a5ab06c124b848ac"
+   "rgbaSha256": "49d0afa9a5f89b12b6aa848164be81c30157e4dc5430b12e095a6d1e2298d792"
   },
   "pieces/pier_over.png": {
-   "w": 1858,
+   "w": 1879,
    "h": 968,
-   "bytes": 37988,
-   "memory": 7194176,
-   "rgbaSha256": "a539b5ce5a77d77c8ee2e3f4dcdfd80146729175ea4973745f5f07d30d45c695"
+   "bytes": 38565,
+   "memory": 7275488,
+   "rgbaSha256": "1944ff941345c54b23fbe77e7a44efa3e674c738038ff45c77f05415c8f4272e"
   },
   "pieces/quays_day.png": {
    "w": 1967,
@@ -26549,32 +26914,32 @@
    "rgbaSha256": "d5364ebfaf1110f342e3cd2ff01b0459cae9b4b4aa57999679df97100f5963a0"
   },
   "pieces/shore_day.png": {
-   "w": 2027,
+   "w": 2036,
    "h": 465,
-   "bytes": 107301,
-   "memory": 3770220,
-   "rgbaSha256": "d4a3077fdb1a4ba0fd604c06f4c3646e0d4350da697ecc58b5eb484bef815b6b"
+   "bytes": 108683,
+   "memory": 3786960,
+   "rgbaSha256": "301a25e32f27e8e47457dc00994ed93c3897fbb0f6946d0b867b3aac6de68fe5"
   },
   "pieces/shore_height.png": {
-   "w": 2027,
+   "w": 2036,
    "h": 465,
-   "bytes": 124211,
-   "memory": 1885110,
-   "codesSha256": "32185d8c60e0e5331fc5d8794601fd1d824b56dd4fd9cd6f378da0ee8b0e57d9"
+   "bytes": 124642,
+   "memory": 1893480,
+   "codesSha256": "9754fdd593f0db27d69336c9e4507503fb9cf00ef3f33623064a1c859e85696d"
   },
   "pieces/shore_normal.png": {
-   "w": 2027,
+   "w": 2036,
    "h": 465,
-   "bytes": 64654,
-   "memory": 3770220,
-   "rgbaSha256": "b13726abb9361de83038662f8a577dbc2e914157cee46f1f89939982b98668ac"
+   "bytes": 65448,
+   "memory": 3786960,
+   "rgbaSha256": "5148a2470a3b7f99fe52fbf4669bf7999627bd4195a3725db8422d9e730358d2"
   },
   "pieces/shore_over.png": {
    "w": 2020,
    "h": 296,
-   "bytes": 20397,
+   "bytes": 20407,
    "memory": 2391680,
-   "rgbaSha256": "85632e1d62d98ce56609acf98c89172a54128cdd3907f47f00fc5fb5c1a8563d"
+   "rgbaSha256": "6fdfc960cb28b7a50aca4f0982ce42f231fff169d8acd51c5a8b989498430c27"
   },
   "pieces/wharf_day.png": {
    "w": 2019,

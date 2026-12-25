@@ -142,7 +142,7 @@ Asphalt from the island becomes the street. One hill road leads down in two wide
 
 The gear road goes on past the net loft to the yard and out along the south arm. One lane of gravel leaves the hill road by the hay and goes down to the cargo pier; one lorry at a time, with a place to wait. On foot you can walk the whole of the breakwater, both heads.
 
-Checked by code: every door reached dry-shod from your berth, whole lorry trips from the island and back with no bend tighter than 11 m, a court 27 m deep before the plant, no road or lane under water at the highest tide (the foot of the beach path is, from half tide up).
+Checked by code: every door reached dry-shod from your berth, whole lorry trips from the island to the hall, the quay, the plant and the gear road and back with no bend tighter than 11 m, a court 27 m deep before the plant, no road or lane under water at the highest tide (the foot of the beach path is, from half tide up).
 
 ## A day
 
