@@ -170,7 +170,7 @@ namespace HiddenHarbours.Tests.Audio
             // A flat-calm hop to the next beach should end QUIETLY — the home-exhale is not free.
             Assert.IsFalse(AudioDirectorLogic.HomeWarmthOnAshore(0f),
                 "dead-calm trip: coming ashore does NOT swell to warmth");
-            Assert.IsFalse(AudioDirectorLogic.HomeWarmthOnAshore(AudioDirectorLogic.HomeWarmthTellThreshold - 0.01f),
+            Assert.IsFalse(AudioDirectorLogic.HomeWarmthOnAshore(AudioDirectorLogic.HomeWarmthWindMs - 0.1f),
                 "barely-a-breeze trip: still below the bar — quiet");
         }
 
@@ -178,9 +178,9 @@ namespace HiddenHarbours.Tests.Audio
         public void HomeWarmth_FiresWhenTheSeaHadBecomeAWorry()
         {
             // Coming in from a building blow IS the "the sea warned me → I made it" beat (P5).
-            Assert.IsTrue(AudioDirectorLogic.HomeWarmthOnAshore(AudioDirectorLogic.HomeWarmthTellThreshold),
+            Assert.IsTrue(AudioDirectorLogic.HomeWarmthOnAshore(AudioDirectorLogic.HomeWarmthWindMs),
                 "at the threshold the exhale is earned");
-            Assert.IsTrue(AudioDirectorLogic.HomeWarmthOnAshore(1f),
+            Assert.IsTrue(AudioDirectorLogic.HomeWarmthOnAshore(AudioDirectorLogic.TellFullMs),
                 "coming in from a full blow definitely warms");
         }
 
@@ -189,9 +189,9 @@ namespace HiddenHarbours.Tests.Audio
         {
             // The gate is "the wind picked up at all", not "it was a gale" — small, but not zero (else
             // every disembark fires and the cue is constant again).
-            Assert.Greater(AudioDirectorLogic.HomeWarmthTellThreshold, 0f,
+            Assert.Greater(AudioDirectorLogic.HomeWarmthWindMs, 0f,
                 "a non-zero bar is what makes the warmth earned");
-            Assert.Less(AudioDirectorLogic.HomeWarmthTellThreshold, 0.5f,
+            Assert.Less(AudioDirectorLogic.WindTell01(AudioDirectorLogic.HomeWarmthWindMs), 0.5f,
                 "but low enough that any real freshening counts, not just a gale");
         }
 
@@ -200,13 +200,22 @@ namespace HiddenHarbours.Tests.Audio
         {
             // Determinism + sanity: a worse peak sea can never turn a YES into a NO.
             bool prev = false;
-            for (float p = 0f; p <= 1f + Eps; p += 0.05f)
+            for (float p = 0f; p <= AudioDirectorLogic.TellFullMs + Eps; p += 0.8f)
             {
                 bool now = AudioDirectorLogic.HomeWarmthOnAshore(p);
                 Assert.IsFalse(prev && !now, $"a worse sea must not un-earn the warmth (at peak {p})");
                 prev = now;
             }
             Assert.IsTrue(prev, "by a full-tell trip the warmth is certainly earned");
+        }
+
+        [Test]
+        public void HomeWarmth_DoesNotComeSoonerBecauseTheWarningDoes()
+        {
+            // The warning is heard from six metres a second. Coming home from that is not yet coming through a blow.
+            Assert.Greater(AudioDirectorLogic.WindTell01(8.5f), 0f, "control: he is being warned");
+            Assert.IsFalse(AudioDirectorLogic.HomeWarmthOnAshore(8.5f), "a fresh breeze does not earn it");
+            Assert.IsTrue(AudioDirectorLogic.HomeWarmthOnAshore(9.2f), "a strong one does, as before");
         }
 
         [Test]
