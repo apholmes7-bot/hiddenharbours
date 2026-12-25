@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/sportFisherIsoRig2.convertible.walk.json
   SourceInteriorRig: docs/art/rigs/sportFisherIsoRig2.js
   SourceHullRig: docs/art/rigs/sportFisherIsoRig2.js
-  InteriorRigSha256: 69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6
-  HullRigSha256: 69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6
+  InteriorRigSha256: 8f3d04eb5ad25bb167e894c318bff804f0149f52747abb3219efebc9056078f6
+  HullRigSha256: 8f3d04eb5ad25bb167e894c318bff804f0149f52747abb3219efebc9056078f6
   PixelsPerMetre: 32
   CellPixels: {x: 820, y: 770}
   PivotPixels: {x: 410, y: 475}
