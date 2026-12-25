@@ -10,6 +10,7 @@ the ideas; draw every ground and building anew.
   the metre, row 0 the north edge, a dot standing at its middle. They meet each other and the standing regions at the seams.
 - `marks.cjs`: where each buoy, light and wreck stands, in the shared frame.
 
+- `cargo.cjs`: how each port takes cargo, what it sends and wants, the anchorages, and four rounds as lines of points in the shared frame.
 - `ports/*.cjs`: the plan of each far port as numbers (houses, ways, quays, depths of its harbour), in metres of the shared frame.
 
 ## What is only a concept
@@ -47,3 +48,20 @@ the ideas; draw every ground and building anew.
   names beside them; whoever owns those papers should change them. The canon's name for the tide race is a real place's name.
 - The canon puts Bell Bank beyond the Banks. Here it lies south of the strait, where it can guard the southern shore; if the director
   prefers the canon's place, only one rectangle moves.
+
+### For the cargo roads (section 10 of the design page)
+
+- **East Point** needs a cargo pier on its strait side: a face of 124 m near 2711, 62, with 7.7 m at low water. Its own artist decides.
+- **Wharves that are not in the scenes yet:** Hollett's Harbour, 66 m along x 4072, y 2462 to 2528; Martin Islands, along x 2770, y 1898 to
+  1984, with a hole beside it dug to 5.4 m at low water; Port St. Aubin, 82 m along y 112, x -3591 to -3509, on piles from the shore.
+- **Port Harding's gut** is dug to dry out level at low water, from the channel at -3420, -1545 to the wharf. Without it no carrier gets in.
+- **Fuel for ships.** Only the city's Long Quay has tanks and loading arms. The game has no way yet for a big ship to take fuel; an oil store at
+  Port St. Aubin is offered here as the second place.
+- **The island coaster** (`cargo-fleet-1`) has no speed, tank or anchor in any paper. Here she borrows the packet's speed, and lies to a mooring at
+  Nine Mile Creek.
+- **Cumberland's marina** has a float three metres wide and no crane, so sacks go by hand cart. A small derrick there would help.
+- **Nine Mile Creek:** the canon and `docs/design/world-and-regions.md` speak of a bulk terminal there for deep ships. The harbour that is
+  built has about two metres at low water, and its own paper says it is not a deep berth. Here the big ships stop off Rice Point instead. One of
+  the two papers should change.
+- **New to the game, as far as the papers show:** a voyage with many calls, lighters, loading that takes time, room for one ship at a berth, and
+  ports that shut with the season. Freight belongs to a later phase of the roadmap, so none of this is asked for now.
