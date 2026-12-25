@@ -309,8 +309,8 @@ namespace HiddenHarbours.Boats
                 _zeroHeadingDegrees, _azimuthCounterClockwise);
 
         /// <summary>Degrees her picture's head is thrown off her true heading, clockwise: a boat jerking at her line
-        /// (<see cref="MooredTug"/>). Everything drawn aboard her reads the same heading, so it turns with her; her
-        /// body does not. 0 but for a hard wind at a mooring.</summary>
+        /// (<see cref="MooredTug"/>). What is drawn aboard her turns by it too, through
+        /// <see cref="DrawnHull"/>; her body does not. 0 but for a hard wind at a mooring.</summary>
         public float DrawnYawDegrees { get; set; }
 
         /// <summary>

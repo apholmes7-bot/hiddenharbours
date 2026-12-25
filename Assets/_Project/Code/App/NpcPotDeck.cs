@@ -110,7 +110,7 @@ namespace HiddenHarbours.App
                 on = _deck.ClampToWalkable(deckPoint, ref hint, out height);
             }
             if (_hull == null) return NpcPotLanding.ToWorld(_def, on);
-            return DrawnDeckPoint(_hull.transform.position, LiveHull(), new Vector3(on.x, on.y, height),
+            return DrawnDeckPoint(DrawnHull.RootOf(_hull.transform), LiveHull(), new Vector3(on.x, on.y, height),
                                   -_hull.transform.eulerAngles.z);
         }
         public int GradeCount => _crates.Length;
@@ -382,9 +382,9 @@ namespace HiddenHarbours.App
         {
             if (_root == null || _hull == null || _inHand == null) return;   // torn down before she was unbound
             IBoatHullPresenter hull = LiveHull();
-            Vector2 boat = _hull.transform.position;
+            Vector2 boat = DrawnHull.RootOf(_hull.transform);
             float fallbackHeading = -_hull.transform.eulerAngles.z;
-            float heading = hull != null ? hull.DrawnHeadingDegrees() : fallbackHeading;
+            float heading = DrawnHull.HeadingOf(hull, fallbackHeading);
             Vector2 feet = DrawnDeckPoint(boat, hull, OnTheSole(_stand), fallbackHeading);
             int herOrder = _worn != null ? _worn.sortingOrder : _restOrder;
             if (_inHand.enabled)
@@ -689,8 +689,8 @@ namespace HiddenHarbours.App
         /// mesh) is drawn rocked, heaved and bobbed: the point is the picture's own origin plus the point
         /// projected through her drawn heading, bake elevation and APPLIED roll, pitch and heave
         /// (<see cref="MountedRockPoseMath.TryDrawnPoint"/>, the stern gear's placement). A sprite hull's rock
-        /// is her baked frame grid, so the point is projected level from her physics root through her drawn
-        /// heading and elevation, as the rider and the stern gear do. With no presenter at all, the plan view
+        /// is her baked frame grid, so the point is projected level from <paramref name="boatPosition"/>
+        /// (<see cref="DrawnHull.RootOf"/>) through her drawn heading and elevation, as the rider and the stern gear do. With no presenter at all, the plan view
         /// through <paramref name="fallbackHeadingDegrees"/>.
         /// </summary>
         public static Vector2 DrawnDeckPoint(Vector2 boatPosition, IBoatHullPresenter hull, Vector3 deckPoint,
@@ -698,7 +698,7 @@ namespace HiddenHarbours.App
         {
             var flat = new Vector2(deckPoint.x, deckPoint.y);
             if (hull == null) return boatPosition + DeckAreaMath.DeckToWorld(flat, deckPoint.z, fallbackHeadingDegrees);
-            float heading = hull.DrawnHeadingDegrees();
+            float heading = DrawnHull.HeadingOf(hull);
             float elevation = hull.BakeElevationDegrees;
             if (hull.SupportsContinuousRock && hull.Visual != null &&
                 MountedRockPoseMath.TryDrawnPoint(hull.Visual.position, deckPoint, heading, hull.AppliedRollDegrees,
@@ -817,7 +817,7 @@ namespace HiddenHarbours.App
             if (trap == null || trap.SplashBurstFrames == null || trap.SplashBurstFrames.Length == 0) return;
             // Where the hand let go, in the world: the over-the-side point on her drawn hull, even when the
             // animal itself had no held art to draw.
-            Vector2 at = DrawnDeckPoint(_hull.transform.position, LiveHull(), _inHandDeck, -_hull.transform.eulerAngles.z);
+            Vector2 at = DrawnDeckPoint(DrawnHull.RootOf(_hull.transform), LiveHull(), _inHandDeck, -_hull.transform.eulerAngles.z);
             TrapSplashFx.Play(trap.SplashBurstFrames, trap.SplashBurstFps, at);
         }
 

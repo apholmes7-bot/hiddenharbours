@@ -137,6 +137,7 @@ namespace HiddenHarbours.Boats
         private LineRenderer _rope;
         private Transform _madeFastVisual;
         private MooredTug _tug;   // how her picture is thrown about at her line in a hard wind
+        private BoatCleats _cleats;
         private IConstrainedWalker _heldWalker;
         private Rigidbody2D _heldBody;
         private Vector2 _lastHullPosition;
@@ -846,6 +847,13 @@ namespace HiddenHarbours.Boats
 
         private Vector2[] _curveBuffer;
 
+        /// <summary>Her line is drawn on the physics tick; while the wind throws her about, its end is put on her
+        /// picture every frame.</summary>
+        private void LateUpdate()
+        {
+            if (_tug != null && (_tug.Offset != Vector2.zero || _tug.YawDegrees != 0f)) UpdateRopeVisual();
+        }
+
         private void UpdateRopeVisual()
         {
             if (_rope == null) return;
@@ -865,12 +873,12 @@ namespace HiddenHarbours.Boats
             float slack;
             if (State == MooringState.MadeFastToCleat && _boatCleat != null && _shoreCleat != null)
             {
-                boat = _boatCleat.WorldPosition;
-                if (_tug != null) boat.x += _tug.Offset.x;   // her line stays on her cleat; the height is read below
-                // The plan cleat stays put for span and reach. Only the drawn end follows
-                // the vertical displacement already applied to the hull by BoatWaveMotion.
+                // The plan cleat stays put for span and reach. Only the drawn end follows the picture: the throw
+                // and swing of a hard wind, and the vertical displacement BoatWaveMotion has put on the hull.
+                if (_cleats == null) TryGetComponent(out _cleats);
+                if (_cleats == null || !_cleats.TryPicturedAt(_boatCleat, out boat)) boat = _boatCleat.WorldPosition;
                 if (_madeFastVisual != null)
-                    boat.y += _madeFastVisual.position.y - transform.position.y;
+                    boat.y += _madeFastVisual.position.y - DrawnHull.RootOf(transform).y;
                 tie = _shoreCleat.WorldPosition;
                 slack = Mathf.Clamp01(1f - _load01);
             }
