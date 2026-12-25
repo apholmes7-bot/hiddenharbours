@@ -406,6 +406,7 @@ MonoBehaviour:
     ScopeStepMetres: 1
     WorkingLoadFactor: 1.25
     SlipGraceSeconds: 2
+    BerthGlideMetresPerSecond: 1
   LadderBoarding:
     BoardClampMetres: 1.2
     LadderReachMetres: 4

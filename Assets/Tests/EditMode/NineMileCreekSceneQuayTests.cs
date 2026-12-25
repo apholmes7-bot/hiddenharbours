@@ -706,10 +706,11 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Each wall boat's keel clearance at spring low, measured over the G3 bed under her hull where she
         /// lies now: at the centre of the slot the wharf's register gives her (NMC H5). The scope's five numbers were
-        /// measured on the packed line the boats left; these are the same measurement at the registered slots.</summary>
+        /// measured on the packed line the boats left; these are the same measurement at the registered slots, the third since
+        /// taken again where she lies at the wall's drawn foot, her keel 1.3 m nearer the face.</summary>
         static readonly Dictionary<long, float> WallBerthClearance = new Dictionary<long, float>
         {
-            { 439298300, 0.761416f }, { 658256920, 0.824559f }, { 1807033261, 0.715770f },
+            { 439298300, 0.761416f }, { 658256920, 0.824559f }, { 1807033261, 0.688029f },
             { 1930628943, 0.925303f }, { 1964796412, 0.962562f },
         };
 
@@ -726,7 +727,9 @@ namespace HiddenHarbours.Tests.EditMode
                 var (length, draught, halfBeam) = Hull(BoatData(GuidField(owner, "Boat")));
                 Vector2 c = WorldPosition(go);
                 Assert.That(Number(moored, "_headingDegrees"), Is.EqualTo(G.BerthHeadingDegrees), $"{Name(go)} lies along the face");
-                Assert.That(c.y + halfBeam, Is.EqualTo(G.FenderLineY).Within(0.01f), $"{Name(go)} lies against the fender line");
+                Assert.That(c.y + halfBeam * HiddenHarbours.Core.IsoGround.GroundDepthScale,
+                    Is.EqualTo(HiddenHarbours.Art.TidalFaceWaterline.WaterlineWorldY(G.NorthFaceY, G.DeckElevation, 0f)).Within(2f / 32f),
+                    $"{Name(go)} lies with her drawn side at the wall's drawn foot");
                 float bed = Highest(new Rect(c.x - length / 2f, c.y - halfBeam, length, 2f * halfBeam), 0.05f);
                 float clearance = Low - draught - bed;
                 TestContext.WriteLine($"{Name(go)}: {Shown(length)} x {Shown(2f * halfBeam)} m, draught {Shown(draught)}, " +

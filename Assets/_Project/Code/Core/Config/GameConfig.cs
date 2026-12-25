@@ -3089,6 +3089,10 @@ namespace HiddenHarbours.Core
                  "is a SUSTAINED overload (a tide that has run away from your scope) that loses the boat.")]
         [Min(0f)] public float SlipGraceSeconds;
 
+        [Tooltip("How fast (m/s) a tied-up boat eases off a quay she was laid too close to, till her side " +
+                 "lies at the wall as it is drawn. Slow enough to look like a boat settling. 0 = at once.")]
+        [Min(0f)] public float BerthGlideMetresPerSecond;
+
         /// <summary>The St Peters reference tuning: arm's reach to a fitting, a forgiving 1.5 m catch on
         /// the throw, 9 m of scope to start, stepped by the metre between 2 m and 16 m, and a loop that
         /// takes a quarter again its length of strain for a couple of seconds before it surrenders. Sized
@@ -3104,6 +3108,7 @@ namespace HiddenHarbours.Core
             ScopeStepMetres = 1f,
             WorkingLoadFactor = 1.25f,
             SlipGraceSeconds = 2f,
+            BerthGlideMetresPerSecond = 1f,
         };
     }
 
