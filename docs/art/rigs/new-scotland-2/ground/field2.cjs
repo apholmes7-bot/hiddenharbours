@@ -64,6 +64,6 @@ function height(x, y) {
   if (south && x > 394 && x < 470 && y < 192) { const [q, v] = zline(x, y, B.P.brook.pts, B.P.brook.z); if (q < 7 && lined(x, y, B.P.roads[0].pts) > 4.4) z = Math.min(z, v - .55 + Math.max(0, q - B.P.brook.half) * .7); }
   return clamp(z, south ? -24 : -48, south ? 23.98 : 80); }
 function still(x, y) { const Q = P2.quarry.pool; if (y > 280) { if (Math.hypot((x - Q.c[0]) / Q.r[0], (y - Q.c[1]) / Q.r[1]) < 1.25 && height(x, y) < Q.surface - .01) return Q.surface; }
-  for (const w of P2.streams) { const [q, v] = zline(x, y, w.pts, w.z); if (q < 2.2) { const h = height(x, y); if (h < v - .1) return v - .1; } } if (y < 196 && x > 390 && changedAt(x, y)) { const [q, v] = zline(x, y, B.P.brook.pts, B.P.brook.z); if (q < 3 && v > 2.2 && height(x, y) < v - .13) return v - .12; }
+  for (const w of P2.streams) { const [q, v] = zline(x, y, w.pts, w.z); if (q < (y < 214 ? 1.4 : 2.2)) { const h = height(x, y); if (h < v - .1) return v - .1; } } if (y < 196 && x > 390 && changedAt(x, y)) { const [q, v] = zline(x, y, B.P.brook.pts, B.P.brook.z); if (q < 3 && v > 2.2 && height(x, y) < v - .13) return v - .12; }
   if (y <= 280) return changedAt(x, y) ? B.still(x, y) != null && height(x, y) < B.still(x, y) ? B.still(x, y) : null : F1.still(x, y); return null; }
 module.exports = Object.assign({}, F1, { height, still, tz, edgeZ, slipZ, slipY, changedAt, CHANGED, base: B, F1, COAST });

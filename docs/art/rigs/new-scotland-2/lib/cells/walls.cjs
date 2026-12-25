@@ -6,8 +6,10 @@ const B = require('../build.cjs');
 const RE = { wall: /^n2_wall_(\d{2})_(\d{1,2})([WELG]*)([a-h])$/, flight: /^n2_flight([EW])_(\d{2})$/, parapet: /^n2_parapet_(\d{1,2}(?:\.\d)?)(f?)$/, rail: /^n2_(steprail|closerail)_(\d{1,2}(?:\.\d)?)$/, gate: /^n2_closegate_(\d{2})$/, wlamp: /^n2_lamp_wall(?:_(\d{2}))?$/ };
 const ONE = { n2_lamp_street: 'street lamp', n2_lamp_twin: 'street lamp', n2_bollard_granite: 0, n2_ring_stone: 0, n2_mounting_block: 0, n2_gully: 0, n2_coal_hatch: 0 };
 const p = (n, kind, opts, lamp, o) => B.piece(n, kind, opts, Object.assign({ lampKind: lamp || 'wall lamp' }, o));
+/* no flower in the snow: the winter picture of a wall with pots by its door is that of the same wall without their blossom */
+const winterOf = (c, b) => { if (!c.winter || !b.winter) return c; for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) { const X = x - c.px + b.px, Y = y - c.py + b.py, i = (y * c.w + x) * 4, j = X >= 0 && Y >= 0 && X < b.w && Y < b.h ? (Y * b.w + X) * 4 : -1; if (j >= 0 && b.winter[j + 3]) for (let k = 0; k < 4; k++) c.winter[i + k] = b.winter[j + k]; } return c; };
 const make = (n) => { let m; if (n in ONE) return p(n, n, {}, ONE[n], /gully|hatch/.test(n) ? { noShadow: 1 } : null);
-  if ((m = RE.wall.exec(n))) return p(n, 'n2_wall', { h: m[1] / 10, len: +m[2], ends: m[3].replace(/[LG]/g, ''), lamp: m[3].includes('L') ? 1 : 0, gap: m[3].includes('G') ? 1 : 0, kind: m[4] });
+  if ((m = RE.wall.exec(n))) { const o = { h: m[1] / 10, len: +m[2], ends: m[3].replace(/[LG]/g, ''), lamp: m[3].includes('L') ? 1 : 0, gap: m[3].includes('G') ? 1 : 0, kind: m[4] }, c = p(n, 'n2_wall', o); return m[4] === 'd' ? winterOf(c, p(n, 'n2_wall', Object.assign({ bare: 1 }, o))) : c; }
   if ((m = RE.flight.exec(n))) return p(n, 'n2_flight', { to: m[1], h: m[2] / 10 }); if ((m = RE.parapet.exec(n))) return p(n, 'n2_parapet', { len: +m[1], flat: m[2] ? 1 : 0 }); if ((m = RE.rail.exec(n))) return p(n, 'n2_' + m[1], { len: +m[2] });
   if ((m = RE.gate.exec(n))) return p(n, 'n2_closegate', { w: m[1] / 10 }, 'gate lamp'); if ((m = RE.wlamp.exec(n))) return p(n, 'n2_lamp_wall', { h: m[1] ? m[1] / 10 : 0 }); throw Error('no cell ' + n); };
 

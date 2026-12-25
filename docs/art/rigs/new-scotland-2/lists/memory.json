@@ -3,10 +3,10 @@
  "unit": "MiB, RGBA32, no mips; whole = every piece as its own picture; tiles = each different 8 px tile once; light = one channel",
  "parts": {
   "hill": {
-   "pieces": 173,
-   "whole": 30.34,
-   "tiles": 7.63,
-   "light": 0.3
+   "pieces": 171,
+   "whole": 30.13,
+   "tiles": 7.57,
+   "light": 0.29
   },
   "warehouses": {
    "pieces": 22,
@@ -34,14 +34,14 @@
   },
   "yard": {
    "pieces": 41,
-   "whole": 32.91,
+   "whole": 32.88,
    "tiles": 6.41,
    "light": 0.74
   },
   "high_street": {
-   "pieces": 36,
-   "whole": 26.71,
-   "tiles": 10.42,
+   "pieces": 37,
+   "whole": 26.73,
+   "tiles": 10.44,
    "light": 1.12
   },
   "church_street": {
@@ -51,7 +51,7 @@
    "light": 0.42
   },
   "top": {
-   "pieces": 14,
+   "pieces": 13,
    "whole": 12.99,
    "tiles": 3.64,
    "light": 0.31
@@ -63,23 +63,29 @@
    "light": 0.01
   },
   "only for a season or a scene": {
-   "pieces": 95,
-   "whole": 15.03,
-   "tiles": 2.89,
-   "light": 0.12
+   "pieces": 34,
+   "whole": 1.77,
+   "tiles": 0.41,
+   "light": 0.02
+  },
+  "spare: drawn, set down nowhere yet": {
+   "pieces": 41,
+   "whole": 11.05,
+   "tiles": 2.11,
+   "light": 0.08
   }
  },
  "allNewArt": {
-  "pieces": 523,
-  "whole": 182.04,
-  "tiles": 54.25,
-  "light": 4.66
+  "pieces": 501,
+  "whole": 179.61,
+  "tiles": 53.84,
+  "light": 4.63
  },
  "eachRegionAlone": {
   "harbour": {
    "new": {
     "pieces": 261,
-    "whole": 92.37,
+    "whole": 92.34,
     "tiles": 27.59,
     "light": 2.58
    },
@@ -92,15 +98,15 @@
   },
   "upper": {
    "new": {
-    "pieces": 222,
-    "whole": 75.9,
-    "tiles": 26.86,
+    "pieces": 221,
+    "whole": 75.74,
+    "tiles": 26.84,
     "light": 1.97
    },
    "from the kits other towns use, and today's harbour": {
-    "pieces": 75,
-    "whole": 2.37,
-    "tiles": 1.11,
+    "pieces": 76,
+    "whole": 2.38,
+    "tiles": 1.12,
     "light": 0.03
    }
   }
@@ -144,8 +150,8 @@
   }
  },
  "colours": {
-  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 523,
-  "of": 529
+  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 501,
+  "of": 507
  },
  "finnigansLanding": {
   "ownNewArt": 34.1,

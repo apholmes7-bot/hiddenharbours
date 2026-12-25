@@ -1,7 +1,7 @@
 # New Scotland, the city: what the game needs to take it in
 
 The art is in `docs/art/rigs/new-scotland-2/`, the plan in `docs/design/new-scotland-city.md`. **Nothing here has been run in the game**: it was drawn and
-checked in Node and Python on a machine without the game's engine. Nothing under `Assets/` or `tools/` was changed. These are notes; none of it is built. It comes after the first release.
+checked on a machine without the game's engine. Nothing under `Assets/` or `tools/` was changed. These are notes; none of it is built. It comes after the first release.
 What today's harbour needs is in `new-scotland-1-intake.md` and still holds.
 
 ## Decide first
@@ -14,12 +14,12 @@ What today's harbour needs is in `new-scotland-1-intake.md` and still holds.
 
 ## Room kept for later
 
-**Three plots stand empty,** level or nearly, each on a road. Nothing of ours is on them, and a check watches that nothing gets there. Metres of today's region; add (4840, -932) for the world. In `ground/plan.json` under `keptEmpty`.
+**Three plots stand empty,** level or nearly: A and B on a road, C 25 m from the end of one. Nothing of ours is on them, and a check watches that nothing gets there. Metres of today's region; add (4840, -932) for the world. In `ground/plan.json` under `keptEmpty`.
 
 | Plot | Size on the map | Corners, x and y | Road | Loading place | Staff cars | Ground |
 |---|---|---|---|---|---|---|
 | A, by the water | 24 x 16 m | 175.5 to 199.5, 43 to 59 | the quay road, along its east side | 6 m of open yard on the south side, before the cranes | six, on the north side | level, +3.4 |
-| B, on the shore road | 32 x 24 m | 97 to 129, 71 to 95 | the shore road, along its north side | south side, from the quay yard | eight, on the east side | +3.4 to +4.0; rock, heath, two spruces |
+| B, on the shore road | 32 x 24 m | 97 to 129, 71 to 95 | the shore road, along its north side | south side, from the quay yard | eight, on the east side | +3.4 to +4.0; rock and heath, a few low bushes, no trees |
 | C, on the west heath | 48 x 32 m | -112 to -64, 170 to 202 | Lower Street's west end, 25 m off; a gravel lane there is wanted and not drawn | east side | ten, along the south side | +8.8 to +10.1; heath and spruce |
 
 **An airfield does not fit in these two regions.** The city is a hill, and filled land at the shore would lie in the ship lane. **It fits right behind,** on the tops north of the spruce, in the rest of the room the chart
@@ -44,7 +44,7 @@ Smallest first version named in each row.
 | What | Smallest first version | Later |
 |---|---|---|
 | Region record and scene for the upper city | the scene with ground, colliders and the shared edge | its own market list and people |
-| **The shared edge on foot and by lorry**, 960 m. Its west 120 m is open sea, 20 m deep, and the brook crosses it once | five crossings: the tram street's stairs, the Long Stair, the steps from the hill, the close from Long Row to High Street, Quarry Road; the sea part closed to boats | the whole edge open |
+| **The shared edge on foot and by lorry**, 960 m. Its west 120 m is open sea, 20 m deep, and the brook crosses it once | five crossings: the tram street's stairs, the Long Stair, the steps from the hill, the close from Long Row to High Street, Quarry Road; three narrow paths to doors in the walls (x 37, 89 and 169) can be closed at first; the sea part closed to boats | the whole edge open |
 | The harbour's yard wall, moved out 11 to 35 m round the slip | new height and colliders from `ground/` | |
 | **The tram** | two cars on one rope: one number from 0 to 1 and back, the second car is always 1 minus the first; two minutes a way (2.2 m a second), every quarter of an hour. The player steps on, the screen follows, they step off | bell, brake man, tickets, people getting on |
 | **Walls the player walks behind** | terraces are true steps in the height file: a collider along each top edge, stairs as openings | |
@@ -68,7 +68,7 @@ Smallest first version named in each row.
 | The ferry from the upper town | see below | |
 
 **The ferry seen from above.** At the look-out the harbour is about 400 m of map to the south and the player's window is 14 m. As on today's hill, the look-out needs its own wide picture
-(a coin telescope or "sit down on the bench"): the camera goes south and out, and comes back. Smallest first version: the key scene as a still.
+(the brass telescope on the wall, or "sit down on the bench"): the camera goes south and out, and comes back. Smallest first version: the key scene as a still.
 
 **One time on the world chart differs.** The chart now draws a longer lane for the two ferries and has both at their berths at 17:40. The brief for this city says the ferry times stay, so everything here keeps 17:14.
 If 17:40 becomes true, the nine people who walk up from the ferry (`people.json`, 17:15 to 18:00) go 26 minutes later, the third panel of sheet 4 is drawn again, and two sentences of the design page change.
@@ -83,7 +83,7 @@ If 17:40 becomes true, the nine people who walk up from the ferry (`people.json`
 - Cars and people are pieces of their own. The ship's flags are painted into her launch-day picture.
 - The cut faces of the quarry and of the bluffs come from `node lib/faces2.cjs <folder>`; their places stand in `ground/plan.json` under `quarry.faces` and `bluffs`.
 - The ground pictures here show how it should look. The game paints its own from `ground/` (heights, still water, six paint files for each region). Today's ground kit leaves small steps where two of its own
-  pictures of a street meet; `lib/road2.cjs` says in five lines why and cures it.
+  pictures of a street meet; `lib/road2.cjs` says at its head why, and cures it.
 
 ## Parts, each whole by itself
 
@@ -93,21 +93,23 @@ that is not there yet. A piece is counted in the first part that needs it. The M
 | Order | Part | Buildings | Things set down | New pieces | MiB | Why here |
 |---:|---|---:|---:|---:|---:|---|
 | 0 | today's harbour | 46 | as today | 0 | 0 | see `new-scotland-1-intake.md` |
-| 1 | the hill and its tram | 3 | 434 | 173 | 7.9 | the ground of both regions with every wall, street, stair and lamp; the tram, Halfway, the look-out. The way up, and the picture people will remember. The empty plots keep today's spruce |
-| 2 | the warehouse row | 7 | 146 | 22 | 4.7 | the quay side of the city, and the oil store the cargo rounds need |
+| 1 | the hill and its tram | 3 | 444 | 171 | 7.9 | the ground of both regions with every wall, street and stair; the tram, Halfway, the look-out, and the lamps along these, along today's streets and along the paths to the walls' doors. The lamps of every other street come with its houses. The way up, and the picture people will remember. Where a later part will build, today's spruce stands until then |
+| 2 | the warehouse row | 7 | 147 | 22 | 4.7 | the quay side of the city, and the oil store the cargo rounds need |
 | 3 | Office Street and the garden | 8 | 109 | 25 | 3.2 | one wall, its stair starts at the market |
-| 4 | the rows east of the tram, and the gaps in today's streets | 19 | 251 | 50 | 9.0 | fills the hill between today's streets and High Street; can be split by row |
+| 4 | the rows east of the tram, and the gaps in today's streets | 19 | 253 | 50 | 9.0 | fills the hill between today's streets and High Street; can be split by row |
 | 5 | the works by the brook | 5 | 42 | 25 | 1.8 | small sheds on today's road out |
-| 6 | the great yard | 5 | 84 | 41 | 7.2 | brings its own piece of ground, with the south wall moved out. The hull is one picture at a time |
-| 7 | High Street and the crescent | 12 | 164 | 36 | 11.5 | Quarry Road makes it a street for lorries |
-| 8 | Church Street | 8 | 73 | 25 | 5.6 | two churches, the school |
-| 9 | Upper Row, Top Row and the allotments | 8 | 191 | 14 | 4.0 | the last rows, and the gardens under the wood |
-| 10 | the quarry | 2 | 33 | 17 | 1.1 | its road is there already |
+| 6 | the great yard | 5 | 81 | 41 | 7.2 | brings its own piece of ground, with the south wall moved out. The hull is one picture at a time |
+| 7 | High Street and the crescent | 12 | 167 | 37 | 11.6 | Quarry Road makes it a street for lorries |
+| 8 | Church Street | 8 | 75 | 25 | 5.6 | two churches, the school |
+| 9 | Upper Row, Top Row and the allotments | 8 | 192 | 13 | 4.0 | the last rows, and the gardens under the wood |
+| 10 | the quarry | 2 | 34 | 17 | 1.1 | its road is there already |
+
+The ten parts bring 426 of the 507 pieces. Of the others, 34 belong to one season or one scene, 41 are spare (the empty tram cars, the crane at other headings, more people and cats), and six are the hull.
 
 **The ground goes in twice.** With part 1: everything but the yard's piece. With part 6: the harbour's files south of y 61 and east of x 230. Along that line nothing of today's ground is changed, so either piece can lie beside today's.
 
-`lists/placements.json` names the part of every thing, so a part can be switched on by its name. It also lists 867 things of today that give way, each with the part that needs its place: loose stacks, boulders, spruce, the yard's
-old edge. The woods, 2,904 trees among 3,723 wild things, are in `lists/wild.json` and come with part 1. They are all today's own trees and stones, but for the 16 pieces of the new brook.
+`lists/placements.json` names the part of every thing, so a part can be switched on by its name. It also lists 876 things of today that give way, each with the part that needs its place: loose stacks, boulders, spruce, the yard's
+old edge. The woods, 2,904 trees among 3,722 wild things, are in `lists/wild.json` and come with part 1. They are all today's own trees and stones, but for the 16 pieces of the new brook.
 
 ## Lists
 
@@ -115,12 +117,12 @@ All in `docs/art/rigs/new-scotland-2/lists/`, in metres of today's region: its m
 
 | File | What is in it |
 |---|---|
-| `placements.json` | 1,527 things set down by hand, each with a name of its own that stays: piece, place, height of the ground, region, part, lot. `moment` marks what belongs to one scene of the day and not to every hour; for people, `people.json` decides who is where and when |
+| `placements.json` | 1,544 things set down by hand, each with a name of its own that stays: piece, place, height of the ground, region, part, lot. `moment` marks what belongs to one scene of the day and not to every hour; for people, `people.json` decides who is where and when |
 | `wild.json` | trees, shrubs and stones, one row a kind |
-| `lamps.json` | 592 lights, each at a fitting that is drawn: street lamps with the order in which they come on, yard masts, lamps at doors and on walls, shop lamps, the tram's lamps. The lights of lorries and cars are not in it, they belong to the vehicles |
+| `lamps.json` | 604 lights, each at a fitting that is drawn: street lamps with the order in which they come on, yard masts, lamps at doors and on walls, shop lamps, the tram's lamps. The lights of lorries and cars are not in it, they belong to the vehicles |
 | `people.json` | who, how many, from when to when, where, and what they do; the yard's whistle; the time ball |
 | `sounds.json` | 25 sounds: where, how far one hears them, what they are. None is recorded |
-| `paving.json` | the 160 paved ways: what they are paved with, their line and width, their part |
+| `paving.json` | the 176 paved ways: what they are paved with, their line and width, their part |
 | `scenes.json` | the ship's six stages and the 14 key scenes: what each takes away and sets down |
 | `parts.json`, `memory.json` | the parts, and the counting below |
 
@@ -128,22 +130,22 @@ All in `docs/art/rigs/new-scotland-2/lists/`, in metres of today's region: its m
 
 ## Memory, and whether it is lighter than Finnigan's Landing
 
-A count, not a measurement: nothing was loaded. It is counted as the city kit counts, so that the two can be compared: four bytes a pixel, one view of each thing, no smaller copies, each different tile once, the light with one byte.
+A count, not a measurement: nothing was loaded. It is counted as the city kit counts, so that the two can be compared: four bytes a pixel, one view of each thing, no smaller copies, each different tile once, the light with one byte. Each figure is rounded by itself.
 
 | | Buildings loaded | New art | Art from other kits | Together |
 |---|---:|---:|---:|---:|
 | Finnigan's Landing, 1,280 x 720 m | 162 | 34.1 | 10.7 | 44.8 |
 | New Scotland, the harbour, 960 x 560 m | 92 | 30.2 | 18.2 | 48.4 |
-| New Scotland, the upper city, 960 x 280 m | 31 | 28.8 | 1.1 | 30.0 |
+| New Scotland, the upper city, 960 x 280 m | 31 | 28.8 | 1.2 | 30.0 |
 
 - **Things are fewer.** The whole city has 123 buildings, a quarter fewer than 162. At any one time 92 or 31 are loaded: 43 and 81 percent fewer.
-- **New art, one region at a time, is 12 and 15 percent lighter.** That is all the plan gives by itself.
+- **New art, one region at a time, is 12 and 16 percent lighter.** That is all the plan gives by itself.
 - **The harbour region as a whole is 8 percent heavier,** because today's port already brings 18.2 of its own. Of the hull on the slip one stage is loaded, 0.8 to 3.6 more.
-- **Both regions at once would be about 56 of new art, 58.9 with every season's pieces**, a good deal more than Finnigan's. So the join must unload one side, or hold only what stands within a screen or two of the seam.
-- **Do not load the pieces as whole pictures.** They would need 182 MiB, by day only.
+- **Both regions at once would be about 56 of new art, 58.5 with every season's and every spare piece**, a good deal more than Finnigan's. So the join must unload one side, or hold only what stands within a screen or two of the seam.
+- **Do not load the pieces as whole pictures.** They would need 180 MiB, by day only.
 
-**What would make it truly light: one byte a pixel.** No piece has more than 240 colours by day, and for 523 of 529 day and dusk together fit one table of 255. With a table of colours for each piece the new art falls to a quarter,
-54.2 to 13.6 MiB, and dusk costs nothing more. The game cannot do that today. It would help Finnigan's Landing as much. If it is not wanted, High Street (11.5) and the rows (9.0) are the parts to thin first.
+**What would make it truly light: one byte a pixel.** No piece has more than 240 colours by day, and for 501 of 507 day and dusk together fit one table of 255. With a table of colours for each piece the new art falls to a quarter,
+53.8 to 13.5 MiB, and dusk costs nothing more. The game cannot do that today. It would help Finnigan's Landing as much. If it is not wanted, High Street (11.6) and the rows (9.0) are the parts to thin first.
 
 ## People: clothes and movements the kits lack
 

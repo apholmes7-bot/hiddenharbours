@@ -75,10 +75,13 @@ def sheet1():
         if n == 1:   # room for an airfield, in the rest of the room: marked, not drawn
             a = P['airfield']; V = lambda x, y: (x0 + (x - 4360) * k, y0 + h - (y + 1212) * k); R = lambda q, **o: g.rectangle([*V(q['x'][0], q['y'][1]), *V(q['x'][1], q['y'][0])], **o)
             for i in range(0, 1280, 24): [g.line([V(4360 + i, yy), V(4360 + min(i + 14, 1280), yy)], fill=INK, width=3) for yy in (a['region']['y'][0] + 6, a['region']['y'][1] - 4)]
-            g.line([V(*p) for p in a['road']['pts']], fill=(120, 122, 126), width=4, joint='curve'); R(a['apron'], fill=(176, 178, 176)); R(a['runway'], fill=(92, 95, 100)); [g.line([V(x, -277), V(x + 26, -277)], fill=PAPER, width=2) for x in range(4770, 5620, 52)]
+            g.line([V(*p) for p in a['road']['pts']], fill=(120, 122, 126), width=4, joint='curve'); R(a['apron'], fill=(176, 178, 176)); R(a['runway'], fill=(92, 95, 100)); [g.line([V(x, -277), V(x + 26, -277)], fill=PAPER, width=2) for x in range(4770, 5590, 52)]
             [R(q, fill=PAPER, outline=INK) for q in [a['terminal'], a['freightShed']] + a['hangars']]; g.text(V(4384, -122), 'room for an airfield, if one is wanted', font=font(26), fill=INK, anchor='lt')
         g.text((x0, 196), name, font=font(34), fill=RUST if n else INK); wrap(g, (x0, y0 + h + 18), words, font(26, 0), 716)
     I.save(OUT + '01-two-ways.png', optimize=True)
+def ferry(g, U, r=1):   # in her berth, bow to the west; the ramp behind her
+    hull = [(-159, 40), (-154, 44.6), (-140, 47), (-115, 47), (-101, 44.6), (-96, 40), (-101, 35.4), (-115, 33), (-140, 33), (-154, 35.4)]
+    a, b = U(-97, 42), U(-60, 38); g.rectangle([*a, *b], fill=(120, 122, 126), outline=INK); g.polygon([U(*p) for p in hull], fill=(214, 206, 186), outline=INK); a, b = U(-139, 45), U(-116, 35); g.rectangle([*a, *b], fill=(236, 230, 214), outline=INK)
 def sheet2():
     k = 2; c = city(k); I = Image.new('RGB', (1600, 1674), PAPER); g0 = ImageDraw.Draw(I); y = title(g0, 'New Scotland, the city: the map', '%d buildings: today\'s %d in light grey, and %d new. Dashed: where the two regions join. Gold: plots kept empty.' % (P['lots']['count']['all'], P['lots']['count']['today'], P['lots']['count']['new']), 1600)
     x0 = 160; m = c.crop((x0, 0, x0 + 1600 + 160, 1680)).resize((1600, int(1680 * 1600 / 1760)), Image.LANCZOS); I.paste(m, (0, y + 14)); g = ImageDraw.Draw(I); S = 1600 / 1760; U = lambda x, yy: ((T((x, yy))[0] - x0) * S, T((x, yy))[1] * S + y + 14); f = font(25)
@@ -86,8 +89,9 @@ def sheet2():
     a, b = U(242.7, 74.9), U(267.7, 62.5); g.rectangle([*a, *b], fill=(120, 126, 124), outline=INK); [g.ellipse([p[0] - q, p[1] - q, p[0] + q, p[1] + q], fill=(172, 182, 171), outline=INK) for p, q in ((U(249.2, 69), 4.8), (U(261.9, 69.4), 3.8))]; a, b = U(269.3, 66.7), U(273.4, 62.5); g.rectangle([*a, *b], fill=(190, 178, 140), outline=INK)
     for q in P['keptEmpty']:
         x, x2, yy, y2 = q['box']; a, b = U(x, y2), U(x2, yy); g.rectangle([*a, *b], fill=(226, 190, 96), outline=INK, width=2); g.text(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), q['letter'], font=font(28), fill=INK, anchor='mm')
+    ferry(g, U)
     tag(g, U(372, 546), 'beyond: room for an airfield', f)
-    for t, p, to in [('the light', (-250, 60), (-338, 130)), ('ferry', (-150, 56), None), ('Main Street', (-20, 125), (40, 170)), ('cargo quay', (150, 10), None), ('oil store', (262, 14), (256, 58)), ('the great yard, a ship on the slip', (240, -80), (380, -72)), ('hammerhead crane', (350, -118), (437, -54)), ('dry dock', (300, -37), (346, -37)), ('warehouse row', (322, 160), (284, 112)), ('Office Street', (76, 184), (112, 162)), ('market hall', (174, 84), (142, 112)), ('time ball', (160, 186), (187, 162)),
+    for t, p, to in [('the light', (-250, 60), (-338, 130)), ('ferry', (-196, 14), (-150, 38)), ('Main Street', (-20, 125), (40, 170)), ('cargo quay', (150, 10), None), ('oil store', (262, 14), (256, 58)), ('the great yard, a ship on the slip', (240, -80), (380, -72)), ('hammerhead crane', (350, -118), (437, -54)), ('dry dock', (300, -37), (346, -37)), ('warehouse row', (322, 160), (284, 112)), ('Office Street', (76, 184), (112, 162)), ('market hall', (174, 84), (142, 112)), ('time ball', (160, 186), (187, 162)),
                      ('works quarter', (398, 140), (370, 108)), ('the hill', (106, 254), (150, 250)), ('the tram', (196, 486), (196, 380)), ('tea room', (238, 268), (184, 262)), ('the Long Stair', (-30, 274), (57, 270)), ('High Street', (-150, 262), (-40, 292)), ('hospital', (-140, 334), (-94, 314)), ('the crescent', (115, 362), (139, 328)), ('church', (-40, 372), (12, 344)), ('school', (-80, 352), (-34, 334)), ('round church', (330, 366), (307, 336)), ('look-out', (120, 470), (160, 406)), ('allotments', (252, 446), None), ('quarry', (410, 398), (410, 340)), ('Quarry Road', (405, 230), (460, 220)), ('library, concert hall', (-10, 420), (80, 306)), ('sea walk', (-230, 300), (-226, 322)), ('the strait', (-345, 470), None)]:
         tag(g, U(*p), t, f, to=U(*to) if to else None)
     I.save(OUT + '02-map.png', optimize=True)
@@ -109,6 +113,7 @@ def sheet4():
         m = c.copy()
         if h > 18: m = Image.blend(m, Image.new('RGB', m.size, (20, 26, 44)), .62)
         gg = ImageDraw.Draw(m)
+        if 17 < h < 18: ferry(gg, lambda x, y: T((x, y)))
         if h > 18:
             for q in P['lamps']:
                 if q['on'] <= 5:

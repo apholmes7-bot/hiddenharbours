@@ -38,7 +38,7 @@ yard behind the cargo quay. The tanker lies at the quay as every ship does, with
 
 ## In one look
 
-You come in past the light, and behind the quay the whole hill is stone and windows, street above street, with a ship on the slip taller than any house.
+You come in past the light, and behind the quay the whole hill is stone and windows, street above street, with a ship on the slip that ends taller than any house.
 
 ![The plan, north up](../art/rigs/new-scotland-2/review/02-map.png)
 
@@ -57,7 +57,7 @@ Beside each other in black, and in one screen each: [sheet 6](../art/rigs/new-sc
 2. **A second region on the hill, joined along its whole edge.** Today's harbour keeps its size, its middle and every number that is written down
    about it. It can be built first and loaded alone. It needs only 280 m of depth, half of what was allowed.
 
-**I recommend the second.** The price is one seam that has to be invisible. It runs along the back gardens below High Street, where no house stands across it, only streets, stairs, the tram and the brook, and
+**I recommend the second.** The price is one seam that has to be invisible. It runs along the back gardens below High Street, where no house stands across it, only streets, stairs, three narrow paths, the tram and the brook, and
 the ground, the heights and the streets are made from one drawing and cut afterwards. [Sheet 11](../art/rigs/new-scotland-2/review/11-joins.png) shows it from close by.
 
 ## Coming in
@@ -116,8 +116,8 @@ The yard's whistle and the ferry are its clock. It blows at seven, at noon, at o
 - **Before seven** the crews come down the Long Stair with their lunch tins. The first tram goes up empty and comes down full.
 - **Five to twelve** the keeper winds the red ball up its mast on Office Street. The captains have their watches out. At noon it falls, and the whistle blows with it.
 - **At five** the yard is out, and a quarter of an hour later the ferry is in. Everybody is on the hill at once, half of them going up.
-- **At dusk** the lamps come on a street at a time, from the quay to the top, and the lamp man walks just behind them. At eleven at night you still find your way: on every street, stair and quay the next lamp is never more than
-  about eight metres of black away. The sea walk, the allotments, the quarry's track and the open hill stay dark.
+- **At dusk** the lamps come on a street at a time, from the quay to the top, and the lamp man walks just behind them. At eleven at night you still find your way: between two lamps there are never more than
+  eight metres of black on a new street, stair or path, and ten on today's own. The sea walk, the allotments, the quarry's track and the open hill stay dark.
 
 ## The place
 
@@ -130,9 +130,9 @@ No new house stands twice, and none looks like one of today's; today's port repe
 | **The warehouse row** | seven granite warehouses of four to six floors on the shore road, with cart doors, hoists and iron bridges from floor to floor; one more bridge goes from the tram street into the loft of the rope works |
 | **The cargo quay** | today's, with the oil store on the wide yard behind it: two tanks and a pump house, not counted as a building |
 | **Office Street** | customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball on its tower |
-| **The tram** | 283 m of rope, 37 m of climb, one in five and a half where it is steepest; a station at the quay, an engine house at the top |
+| **The tram** | 283 m of rope, 36 m of climb, one in five and a half where it is steepest; a station at the quay, an engine house at the top |
 | **Halfway** | a tea room on a landing, where the cars pass |
-| **The rows** | Rope Row, Middle Row, Long Row, Back Row: tall stone houses on walls, with stairs and narrow stepped passages, called closes, between them |
+| **The rows** | Rope Row, Middle Row, Long Row, Back Row: tall stone houses on walls, with stairs and narrow stepped passages, called closes, between them; and five single houses in the gaps of today's streets |
 | **High Street** | shops with flats over them, the library, the concert hall, the hospital with its verandahs, a crescent of seven houses round a small park |
 | **Church Street and above** | the school, a church with a tall spire, a round church, Upper Row, Top Row, the look-out, allotments |
 | **The east side** | today's road out, now with a small works quarter by the brook: smithy, cooperage (the barrel makers), stone cutters, laundry, a small boat shed; Quarry Road; the quarry; spruce |
@@ -143,8 +143,8 @@ the whole west side, which is heath and spruce down to deep water, and the wood 
 ## What moves, and why
 
 One piece of today's harbour: **the south wall of the yard**. It goes out 11 to 35 m, round the slip. No other water beside the dock is deep enough to launch
-a ship of 92 m into, and the slip has to lie next to the shops that feed it. The dry dock, the cranes, the quay, the lane and the depths stay as they are. Eight knobs of bare rock, some seventy loose stones, some stacks of logs and
-stone, one light mast and the trees in the gaps give way to houses, and a parked car, an oil lorry, a trailer, a dockhand and a few loose goods to a lorry's way or a new door. So do twelve street lamps, where the tram station, the lane behind the warehouses, the yard gate and Quarry Road
+a ship of 92 m into, and the slip has to lie next to the shops that feed it. The dry dock, the cranes, the quay, the lane and the depths stay as they are. Eight knobs of bare rock, some eighty loose stones, some stacks of logs and
+stone, one light mast and some five hundred of today's trees, with the bushes between them, give way to houses, walls and streets, and a parked car, an oil lorry, a trailer, a dockhand and a few loose goods to a lorry's way or a new door. So do twelve street lamps, where the tram station, the lane behind the warehouses, the yard gate and Quarry Road
 now stand; the new streets have their own. Three corners of today's roads get a wedge of paving, at the ferry landing, the cargo quay and the yard gate: a long trailer cuts inside the line its lorry takes. The brook keeps its bed; its last ten metres run on to the new shore.
 
 ## Settled here, until somebody says otherwise
@@ -153,7 +153,7 @@ The brief left these open. I took my own recommendation on each, and everything 
 
 1. **Two regions, not one bigger one.** The numbers of today's harbour stay.
 2. **The rest of the new rectangle stays wild**: spruce to the north, heath and cliff to the west. It keeps the city on its hill and costs no new picture. There is room for more streets later.
-   Three plots on a road are kept empty on purpose, one of them by the water ([sheet 2](../art/rigs/new-scotland-2/review/02-map.png), in gold). An airfield does not fit on this hill; there is room for one
+   Three plots are kept empty on purpose, one of them by the water, two on a road and one 25 m from the end of one ([sheet 2](../art/rigs/new-scotland-2/review/02-map.png), in gold). An airfield does not fit on this hill; there is room for one
    right behind it, on level tops, with a runway of 890 m ([sheet 1](../art/rigs/new-scotland-2/review/01-two-ways.png)). The corners are in the intake page.
 3. **The yard's wall moves out.** It is the only part of today's harbour that moves.
 4. **The hull changes with the calendar at first**, one stage a season. Later, the player's own order decides how far she has grown.

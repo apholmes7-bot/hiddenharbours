@@ -23,12 +23,12 @@ The sheets show the game's own view with the pieces' own shadow masks laid over 
 
 ## New here
 
-529 pieces, each by day and at dusk, with its light, shadow, normals and heights, and with snow on them, but for the cats, the washing and other small things that need none. `bake/` holds them, one or more sheets for each part of the city, with `bake/manifest.json`.
+507 pieces, each by day and at dusk, with its light, shadow, normals and heights, and with snow on them, but for the cats, the washing and other small things that need none. `bake/` holds them, one or more sheets for each part of the city, with `bake/manifest.json`.
 
 - **The great yard**: the slip, one hull of 92 m in four stages and the same hull afloat, cradle, staging, shores, a hammerhead crane 34 m high at any heading, plate shop, foundry, mould loft, joiners' shed.
 - **The quay and Office Street**: seven warehouses with hoists and iron bridges; an oil store of two tanks and a pump house on the cargo quay; customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball.
 - **The tram**: two cars, full and empty, both stations, stops, rails and rope, the engine house, the tea room at Halfway.
-- **The rows**: twenty-nine terraces of two to four stone houses and a crescent of seven, no two alike; seven rows of shops with flats on High Street.
+- **The rows**: twenty-nine terraces of two to four stone houses and a crescent of seven, no two alike; seven rows of shops with flats on High Street; five single houses in the gaps of today's streets.
 - **The hill**: library, concert hall, hospital, school, a church with a spire and a round one, the look-out, allotments.
 - **The works and the quarry**: smithy, cooperage, stone shed, laundry, small boat shed; derrick, drill, saw shed; the cut faces themselves.
 - **Walls, stairs and small things**: terrace walls in runs of 7 to 19 m, with short pieces of 3 m, with cellar doors, spouts and railings; closes; the brook's culvert and fall; lamps, washing, pots, cats, goods, benches, leaves, ice; eleven small bronze plates with arrows, a trail to follow.
@@ -74,4 +74,4 @@ trees, shore and land plants, people, vehicles, boats, marks, street furniture a
     ./make.sh <work folder>                 everything, in about an hour and a half on four processors
     ./make.sh <work folder> scenes sheets   only some steps, from what is already in the work folder
 
-The same seed gives the same picture. Node and Python with PIL and numpy are enough. The plan is `ground/places2.cjs`, set out by hand; everything else reads it.
+The same seed gives the same picture. The little that has to be installed is named at the head of `make.sh`. The plan is `ground/places2.cjs`, set out by hand; everything else reads it.

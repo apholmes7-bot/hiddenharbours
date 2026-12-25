@@ -2085,8 +2085,19 @@
    "id": "corner.nsc_quay",
    "pts": [
     [
+     204.3,
+     64,
+     5.2
+    ],
+    [
+     204.5,
+     69,
+     5.5
+    ],
+    [
      205.4,
-     74
+     75,
+     6.2
     ],
     [
      206.8,
@@ -2115,11 +2126,11 @@
    ],
    "inner": [
     [
-     204,
+     204.4,
      84
     ],
     [
-     207,
+     207.2,
      94.2
     ],
     [
@@ -2142,11 +2153,12 @@
    "id": "corner.nsc_gate",
    "pts": [
     [
-     361.6,
-     80
+     362.1,
+     80,
+     4.8
     ],
     [
-     362.4,
+     362.6,
      86
     ],
     [
@@ -2163,16 +2175,16 @@
     ],
     [
      392,
-     94
+     94.1
     ],
     [
      402,
-     91.1
+     91.42
     ]
    ],
    "inner": [
     [
-     362,
+     362.7,
      87
     ],
     [
@@ -2320,12 +2332,12 @@
      255.6
     ],
     [
-     446.8,
-     268.6
+     447.05,
+     268.85
     ],
     [
-     437,
-     279
+     437.25,
+     279.25
     ],
     [
      428,
@@ -2451,6 +2463,57 @@
    "width": 9,
    "surface": "gravel",
    "what": "the loading lane: in off Quarry Road, under the derrick, out into High Street, one way"
+  },
+  {
+   "id": "corner.nsc_loading_in",
+   "pts": [
+    [
+     439,
+     279,
+     5.8
+    ],
+    [
+     433.6,
+     288
+    ],
+    [
+     427.4,
+     294.6
+    ],
+    [
+     420.4,
+     299.4
+    ]
+   ],
+   "width": 8,
+   "surface": "asphalt",
+   "what": "the loading lane's mouth on Quarry Road"
+  },
+  {
+   "id": "corner.nsc_loading_out",
+   "pts": [
+    [
+     376,
+     291.5,
+     4.6
+    ],
+    [
+     383,
+     291.9,
+     5.8
+    ],
+    [
+     392,
+     293.4
+    ],
+    [
+     400,
+     296.6
+    ]
+   ],
+   "width": 7.4,
+   "surface": "asphalt",
+   "what": "the loading lane's way out into High Street"
   }
  ],
  "lorryWays": [
@@ -5654,6 +5717,86 @@
   },
   {
    "at": [
+    -7.2,
+    228.6
+   ],
+   "of": "path.nsc_back_doors",
+   "what": "the red door in the wall, and a bench"
+  },
+  {
+   "at": [
+    175.8,
+    77.6
+   ],
+   "of": "path.nsc_stall",
+   "what": "the quay's edge, before the stall"
+  },
+  {
+   "at": [
+    18.5,
+    315.2
+   ],
+   "of": "path.nsc_spire_door",
+   "what": "the door in the wall, its lamp and its pots"
+  },
+  {
+   "at": [
+    34.8,
+    347.2
+   ],
+   "of": "path.nsc_mews_door",
+   "what": "the door in the wall"
+  },
+  {
+   "at": [
+    142.8,
+    379.2
+   ],
+   "of": "path.nsc_green_door",
+   "what": "the door in the wall"
+  },
+  {
+   "at": [
+    286.7,
+    315.2
+   ],
+   "of": "path.nsc_round_door",
+   "what": "the door in the wall"
+  },
+  {
+   "at": [
+    248.7,
+    315.1
+   ],
+   "of": "path.nsc_net_store",
+   "what": "the store of nets"
+  },
+  {
+   "at": [
+    272.9,
+    347.6
+   ],
+   "of": "path.nsc_oil_cellar",
+   "what": "the oil cellar"
+  },
+  {
+   "at": [
+    245.2,
+    379.2
+   ],
+   "of": "path.nsc_coal_cellar",
+   "what": "the coal cellar"
+  },
+  {
+   "at": [
+    171.4,
+    282.6
+   ],
+   "of": "path.nsc_hill_store",
+   "what": "the store in the wall"
+  },
+  {
+   "at": [
     -52,
     323
    ],
@@ -6753,12 +6896,12 @@
    "width": 1.8,
    "pts": [
     [
-     148,
-     249
+     146.8,
+     252.4
     ],
     [
-     150.6,
-     252.4
+     149.4,
+     253
     ],
     [
      156,
@@ -6780,8 +6923,8 @@
    "width": 1.8,
    "pts": [
     [
-     148,
-     249
+     147.2,
+     249.2
     ],
     [
      146.4,
@@ -7422,6 +7565,275 @@
     [
      89,
      282.8
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_back_doors",
+   "name": "along the foot of the wall to the store and the red door",
+   "width": 1.1,
+   "pts": [
+    [
+     -43.8,
+     227.6
+    ],
+    [
+     -40,
+     227.1
+    ],
+    [
+     -34,
+     226.8
+    ],
+    [
+     -28.5,
+     227
+    ],
+    [
+     -18,
+     226.7
+    ],
+    [
+     -9.4,
+     227
+    ],
+    [
+     -7.2,
+     228.6
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_stall",
+   "name": "from the shore road past the bread stall to the quay",
+   "width": 1.3,
+   "pts": [
+    [
+     178.6,
+     95.2
+    ],
+    [
+     178.6,
+     89
+    ],
+    [
+     178.6,
+     84.2
+    ],
+    [
+     176.9,
+     82.2
+    ],
+    [
+     175.8,
+     77.6
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_spire_door",
+   "name": "to the door in the wall under Church Street",
+   "width": 1.1,
+   "pts": [
+    [
+     18.5,
+     315.2
+    ],
+    [
+     23,
+     312
+    ],
+    [
+     28.6,
+     307
+    ],
+    [
+     30,
+     303.4
+    ],
+    [
+     30,
+     297
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_mews_door",
+   "name": "to the door in the wall under Upper Row",
+   "width": 1.1,
+   "pts": [
+    [
+     34.8,
+     347.2
+    ],
+    [
+     33,
+     344
+    ],
+    [
+     32.2,
+     338
+    ],
+    [
+     32.2,
+     327.8
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_green_door",
+   "name": "from Upper Row over the Green to the door in the wall",
+   "width": 1.1,
+   "pts": [
+    [
+     142.8,
+     379.2
+    ],
+    [
+     145,
+     372
+    ],
+    [
+     148.6,
+     365
+    ],
+    [
+     149,
+     360.2
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_round_door",
+   "name": "to the door in the wall by the round church",
+   "width": 1.1,
+   "pts": [
+    [
+     286.7,
+     315.2
+    ],
+    [
+     288.2,
+     310
+    ],
+    [
+     288.7,
+     304
+    ],
+    [
+     288.7,
+     297
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_net_store",
+   "name": "from High Street to the nets and the coal in the wall",
+   "width": 1.1,
+   "pts": [
+    [
+     248.7,
+     315.1
+    ],
+    [
+     254.2,
+     314.6
+    ],
+    [
+     258,
+     310.6
+    ],
+    [
+     259.9,
+     304.6
+    ],
+    [
+     259.9,
+     297
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_oil_cellar",
+   "name": "from Church Street to the two cellars in the wall",
+   "width": 0.9,
+   "pts": [
+    [
+     272.9,
+     347.6
+    ],
+    [
+     278.9,
+     346.8
+    ],
+    [
+     283.6,
+     341
+    ],
+    [
+     285.5,
+     335.4
+    ],
+    [
+     285.5,
+     328.4
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_coal_cellar",
+   "name": "from Upper Row to the two cellars in the wall",
+   "width": 1.1,
+   "pts": [
+    [
+     245.2,
+     379.2
+    ],
+    [
+     251.7,
+     378.6
+    ],
+    [
+     257.6,
+     373
+    ],
+    [
+     260.5,
+     367.4
+    ],
+    [
+     260.5,
+     360.2
+    ]
+   ],
+   "upper": 1
+  },
+  {
+   "id": "path.nsc_hill_store",
+   "name": "from the tea room's path to the store in the wall",
+   "width": 1.1,
+   "pts": [
+    [
+     171.4,
+     282.6
+    ],
+    [
+     166.8,
+     275
+    ],
+    [
+     164.8,
+     264
+    ],
+    [
+     162.6,
+     254.4
     ]
    ]
   },
@@ -10713,9 +11125,44 @@
     4
    ],
    [
+    "c_wire_traps",
+    432,
+    -48
+   ],
+   [
     "gr_slab_a_dry",
     124.6,
     172.4
+   ],
+   [
+    "gr_slab_a_dry",
+    153.07,
+    189.78
+   ],
+   [
+    "gr_knuckle_a_dry",
+    168.17,
+    190.63
+   ],
+   [
+    "gr_erratic_a_dry",
+    138.2,
+    170.2
+   ],
+   [
+    "l_fern_c",
+    409.04,
+    94.46
+   ],
+   [
+    "l_grass_a",
+    376.26,
+    104.52
+   ],
+   [
+    "gr_knuckle_b_dry",
+    378.89,
+    104.38
    ],
    [
     "s_lamp_post",
@@ -11014,7 +11461,7 @@
    "id": "lawn.nsc_garden",
    "poly": [
     [
-     106,
+     105,
      203.4
     ],
     [
@@ -11023,11 +11470,47 @@
     ],
     [
      161.6,
-     223
+     222.4
     ],
     [
-     106,
-     223
+     152,
+     224.6
+    ],
+    [
+     141,
+     222.6
+    ],
+    [
+     130,
+     225
+    ],
+    [
+     121,
+     223.2
+    ],
+    [
+     115,
+     224.6
+    ],
+    [
+     109.4,
+     221.4
+    ],
+    [
+     107.8,
+     217.4
+    ],
+    [
+     104.6,
+     214.6
+    ],
+    [
+     103.8,
+     211
+    ],
+    [
+     106.6,
+     207.4
     ]
    ]
   },
@@ -11692,8 +12175,8 @@
      209
     ],
     [
-     202.8,
-     210.6
+     204,
+     211.9
     ],
     [
      189.2,
@@ -12039,6 +12522,41 @@
    ]
   },
   {
+   "street": "the ways to the doors in the walls",
+   "on": 6,
+   "upper": 1,
+   "at": [
+    [
+     29.9,
+     306.4
+    ],
+    [
+     31.1,
+     337
+    ],
+    [
+     148,
+     369.4
+    ],
+    [
+     289.8,
+     304
+    ],
+    [
+     260.6,
+     306.4
+    ],
+    [
+     285.9,
+     338.4
+    ],
+    [
+     260.1,
+     371
+    ]
+   ]
+  },
+  {
    "street": "the tea room",
    "on": 3,
    "at": [
@@ -12057,6 +12575,14 @@
     [
      140.3,
      263.6
+    ],
+    [
+     169.8,
+     276.4
+    ],
+    [
+     163.6,
+     264.6
     ]
    ]
   },
@@ -12744,7 +13270,7 @@
      100
     ],
     [
-     434.6,
+     433.6,
      114.6
     ],
     [
@@ -12752,7 +13278,7 @@
      116.6
     ],
     [
-     447.4,
+     449.8,
      69.6
     ],
     [
@@ -12766,8 +13292,8 @@
    "on": 2,
    "at": [
     [
-     422.6,
-     293.8
+     416.6,
+     295
     ],
     [
      475.9,
@@ -12830,8 +13356,8 @@
      283.4
     ],
     [
-     436.4,
-     292.4
+     438.2,
+     292.6
     ],
     [
      414,
@@ -12869,8 +13395,12 @@
      140.8
     ],
     [
-     40,
-     237.4
+     42.6,
+     232.2
+    ],
+    [
+     177.4,
+     88.6
     ],
     [
      95.6,
@@ -12940,6 +13470,10 @@
      302.6
     ],
     [
+     431.4,
+     299
+    ],
+    [
      431,
      322
     ]
@@ -12974,7 +13508,7 @@
    "road": "the shore road, along its north side",
    "loading": "on its south side, from the quay yard",
    "cars": "eight on its east side, as far as the birches",
-   "now": "rock, heath and a few of today's spruce; half a metre to level"
+   "now": "rock and heath, a few low bushes; half a metre to level"
   },
   {
    "id": "plot.nsc_west_heath",
@@ -13878,7 +14412,7 @@
    "id": "scene.nsc_warehouses_rain",
    "name": "The warehouse row in rain",
    "at": [
-    236,
+    234.5,
     110.6
    ]
   },
@@ -17851,20 +18385,20 @@
    ],
    "waterShare": 0.549,
    "paintM2": {
-    "Silt": 279670.25,
-    "Grass": 74763.75,
-    "Dirt": 74201.5,
+    "Silt": 279669.25,
+    "Grass": 74716.75,
+    "Dirt": 74141.25,
     "Woodsfloor": 35656,
-    "Shelf": 24239.25,
-    "Heath": 20453.5,
-    "Talus": 9629,
+    "Shelf": 24231.75,
+    "Heath": 20453,
+    "Talus": 9627.5,
     "Irishmoss": 4182.25,
     "Mud": 3813.5,
     "Rockweed": 2626,
     "Tilled": 2560,
     "Ledge": 2099.5,
-    "Lawn": 1799.75,
-    "Path": 1335.5,
+    "Lawn": 1828.25,
+    "Path": 1424.75,
     "Shingle": 570.25
    }
   },
@@ -17877,13 +18411,13 @@
    "paintM2": {
     "Woodsfloor": 85476.5,
     "Silt": 56618.25,
-    "Dirt": 40461.75,
-    "Grass": 34835.25,
+    "Dirt": 40304.25,
+    "Grass": 34831.5,
     "Heath": 21601.25,
     "Shelf": 17215.75,
     "Tilled": 6093,
     "Lawn": 3672.75,
-    "Path": 1434,
+    "Path": 1595.25,
     "Ledge": 794.75,
     "Talus": 302,
     "Irishmoss": 177.75,
@@ -17911,9 +18445,9 @@
     1920,
     1120
    ],
-   "fileSha256": "0836495024239f8428ecd87c9dc55475449fe380e642b5fa28599a6762bfe687",
+   "fileSha256": "08ffb87e5b78000616c7d344e6f3af814d4686f407baee10288bb10ab1ea590f",
    "decode": "code 0 = no still water; else as the height",
-   "pixelsSha256": "5eb88744eec285f89d548db1978d1d2765364d61f6680fc17c6dfa5c893b2cc2"
+   "pixelsSha256": "bd61e3755e4f99bfe0d103be9c4a11f2e2028afe00f461493de0fc70e4ae0e76"
   },
   "harbour.splatA": {
    "file": "NewScotland_SplatA.png",
@@ -17922,7 +18456,7 @@
     1920,
     1120
    ],
-   "fileSha256": "d853faadf33fd98051e067fb510e3c35f4fb3c5dc984f2487312c7ef3ca45eda",
+   "fileSha256": "de2b3f032ae0e5f87f67e200bc045d5a38d4e8df55b46fd5e559a4fa78697e7c",
    "kinds": [
     "Grass",
     "Marram",
@@ -17937,7 +18471,7 @@
     1920,
     1120
    ],
-   "fileSha256": "cfb1c0cec487168c4154cb4ae6f1b6c259dbe81bf2194896518de728f391b141",
+   "fileSha256": "f19724d2f6c79d102f44d053ef006f7a5d2a956173ceb75e77c005874f5b5907",
    "kinds": [
     "Ripple",
     "Shelf",
@@ -17952,7 +18486,7 @@
     1920,
     1120
    ],
-   "fileSha256": "446e5b376d47ea03d1ac2a09d8b6976ec18eb51884d84db8d0345fd68fc70bf3",
+   "fileSha256": "7803832926b33e92eaaf475b37022847866d633f6c6cab55e9b15775136ea4b3",
    "kinds": [
     "Marsh",
     "Sedge",
@@ -17982,7 +18516,7 @@
     1920,
     1120
    ],
-   "fileSha256": "9de7f1d46f4b9e0eabb454bf4fc744d72a677b928f2fef12cd016e30b347cb60",
+   "fileSha256": "969995ea5dc9ebb1cf187996a2918a50a163ae536810f36170226bc7d1e9d54a",
    "kinds": [
     "Eelgrass",
     "Irishmoss",
@@ -17997,7 +18531,7 @@
     1920,
     1120
    ],
-   "fileSha256": "097f1d75ef02280f8803ef113f84c9d93119794b2aefd9ec3b4b9dd56ff241fb",
+   "fileSha256": "48c0d37af6540b7a806fe126c50132bb8889ac7d7544fc1b8add3932166551cb",
    "kinds": [
     "Path",
     "Woodsfloor",
@@ -18034,7 +18568,7 @@
     1920,
     560
    ],
-   "fileSha256": "21c0fd08f0c88c618421e55e0e292263aedba332dede6645106a4756d90d3e76",
+   "fileSha256": "81ed1124ea9a751c5e9d5f56a622ee7841444989657b78ad071343983431a7a9",
    "kinds": [
     "Grass",
     "Marram",
@@ -18049,7 +18583,7 @@
     1920,
     560
    ],
-   "fileSha256": "667a15bc0fe8d530cfcdcf11e77b6e35a0b1fcf8ab486c2e97bff5d09573543f",
+   "fileSha256": "d557854d112432144e023fe19d37ccea78cb083a875a41682bcf463207361e6f",
    "kinds": [
     "Ripple",
     "Shelf",
@@ -18109,7 +18643,7 @@
     1920,
     560
    ],
-   "fileSha256": "93622ae99a42c0997eccb73c0d52b98ca8dd6fb23c3e003aa7c7494d815fcc70",
+   "fileSha256": "2cf832832ee7167c6ac64b0db4010726a4b6dd22b211074f9d54fe8009e85325",
    "kinds": [
     "Path",
     "Woodsfloor",

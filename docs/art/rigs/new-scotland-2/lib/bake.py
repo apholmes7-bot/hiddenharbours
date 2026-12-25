@@ -36,7 +36,7 @@ def pages(names, sizes):   # as few sheets as will hold them, the big ones first
         out.append(sorted(rest[:lo])); rest = rest[lo:]
     return out
 SHIP = {n: 'yard' for n in names if n.startswith(('n2_ship_1', 'n2_ship_2', 'n2_ship_3', 'n2_ship_4', 'n2_ship_afloat', 'n2_slip', 'n2_staging', 'n2_launch', 'n2_hammerhead_e'))}; part.update(SHIP)
-out = {'schema': 'new-scotland-2/bake@1', 'pixelsPerMetre': 32, 'layers': {'day': 'flat colour, no cast shadow', 'dusk': 'the evening, windows lit', 'winter': 'snow lying', 'glow': 'only what gives light, for adding', 'normal': 'x right, y up the screen, z to the viewer; 128 is nought',
+out = {'schema': 'new-scotland-2/bake@1', 'pixelsPerMetre': 32, 'layers': {'day': 'flat colour, no cast shadow', 'dusk': 'the evening, windows and lamps still dark; add glow for their light', 'winter': 'snow lying', 'glow': 'only what gives light, for adding', 'normal': 'x right, y up the screen, z to the viewer; 128 is nought',
        'height': 'millimetres above -10 m in red (high byte) and green (low byte), from the ground at the pivot', 'shadow': 'a mask on the ground, sheet of its own'}, 'sheets': {}}
 jobs = []
 for p in [q['id'] for q in json.load(open(LISTS + 'parts.json'))['parts']] + ['spare']:

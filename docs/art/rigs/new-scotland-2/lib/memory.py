@@ -26,8 +26,8 @@ if __name__ == '__main__':
     from multiprocessing import Pool
     names = sorted(os.path.basename(f)[:-5] for f in glob.glob(CELLS + '/n2_*.json')); old = sorted({c for r in where.values() for c in r if not c.startswith('n2_') and os.path.exists('%s/%s.png' % (CELLS, c))})
     with Pool(4) as p: C = dict(zip(names + old, p.map(count, names + old, 8)))
-    mine = [n for n in names if not hull(n)]; order = [q['id'] for q in json.load(open(L + 'parts.json'))['parts'] if q['id'] != 'harbour'] + ['only for a season or a scene']; seen = set(); G = {}
-    for k in order: G[k] = total([n for n in mine if part.get(n, order[-1]) == k], C, seen)
+    mine = [n for n in names if not hull(n)]; order = [q['id'] for q in json.load(open(L + 'parts.json'))['parts'] if q['id'] != 'harbour'] + ['only for a season or a scene', 'spare: drawn, set down nowhere yet']; spare = set(open(os.path.join(HERE, 'spares.txt')).read().split()); seen = set(); G = {}
+    for k in order: G[k] = total([n for n in mine if part.get(n, order[-1 if n in spare else -2]) == k], C, seen)
     G = {k: g for k, g in G.items() if g['pieces']}; all_ = total(mine, C); one = {r: {'new': total([n for n in mine if n in where[r]], C), 'from the kits other towns use, and today\'s harbour': total([n for n in old if n in where[r]], C)} for r in where}
     ship = {v: total([n for n in names if hull(n) == v], C) for v in STAGE.values() if any(hull(n) == v for n in names)}
     json.dump({'schema': 'new-scotland-2/memory@2', 'unit': 'MiB, RGBA32, no mips; whole = every piece as its own picture; tiles = each different 8 px tile once; light = one channel', 'parts': G, 'allNewArt': all_, 'eachRegionAlone': one, 'theHullOneStageAtATime': ship, 'colours': {'piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer': sum(C[n]['colours'] <= 255 for n in names), 'of': len(names)}, 'finnigansLanding': {'ownNewArt': 34.1, 'allowed': 38, 'fromOtherKits': 10.68}}, open(L + 'memory.json', 'w'), indent=1)

@@ -24,11 +24,11 @@
    "what": "the ground of both regions, but for the yard's, with all terrace walls, streets, stairs and the brook; the tram with its two stations and both cars, the tea room at Halfway, the look-out. Today's houses stand among the new walls; today's spruce grows on the plots until their houses come",
    "buildings": 3,
    "frontDoors": 3,
-   "things": 434,
-   "newPieces": 168,
-   "givesWay": 406,
-   "paving": 120,
-   "newPicturesMB": 30.23
+   "things": 444,
+   "newPieces": 166,
+   "givesWay": 414,
+   "paving": 134,
+   "newPicturesMB": 30.03
   },
   {
    "id": "warehouses",
@@ -36,7 +36,7 @@
    "what": "seven warehouses, the lane behind, the iron bridges; the oil store on the quay",
    "buildings": 7,
    "frontDoors": 15,
-   "things": 146,
+   "things": 147,
    "newPieces": 22,
    "givesWay": 42,
    "paving": 10,
@@ -60,7 +60,7 @@
    "what": "Rope Row, Middle Row, Long Row, Back Row, with their lamps, gardens and washing",
    "buildings": 19,
    "frontDoors": 47,
-   "things": 251,
+   "things": 253,
    "newPieces": 50,
    "givesWay": 335,
    "paving": 0,
@@ -84,11 +84,11 @@
    "what": "the yard's own piece of ground with its wall moved out; the slip and its ship, four shops, the big crane",
    "buildings": 5,
    "frontDoors": 5,
-   "things": 84,
+   "things": 81,
    "newPieces": 42,
-   "givesWay": 21,
+   "givesWay": 22,
    "paving": 3,
-   "newPicturesMB": 46.56
+   "newPicturesMB": 46.52
   },
   {
    "id": "high_street",
@@ -96,11 +96,11 @@
    "what": "shops, library, concert hall, hospital, the park; the lamps of Quarry Road, which makes it a street for lorries",
    "buildings": 12,
    "frontDoors": 35,
-   "things": 164,
-   "newPieces": 36,
+   "things": 167,
+   "newPieces": 37,
    "givesWay": 0,
    "paving": 8,
-   "newPicturesMB": 26.71
+   "newPicturesMB": 26.73
   },
   {
    "id": "church_street",
@@ -108,7 +108,7 @@
    "what": "the school, two churches, five rows",
    "buildings": 8,
    "frontDoors": 17,
-   "things": 73,
+   "things": 75,
    "newPieces": 25,
    "givesWay": 0,
    "paving": 2,
@@ -120,8 +120,8 @@
    "what": "the last rows under the wood",
    "buildings": 8,
    "frontDoors": 23,
-   "things": 191,
-   "newPieces": 14,
+   "things": 192,
+   "newPieces": 13,
    "givesWay": 0,
    "paving": 0,
    "newPicturesMB": 12.99
@@ -132,10 +132,10 @@
    "what": "office, saw shed, derrick; the road is there already",
    "buildings": 2,
    "frontDoors": 2,
-   "things": 33,
+   "things": 34,
    "newPieces": 17,
    "givesWay": 0,
-   "paving": 4,
+   "paving": 6,
    "newPicturesMB": 3.39
   }
  ]
