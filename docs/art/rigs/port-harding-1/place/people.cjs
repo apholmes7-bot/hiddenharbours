@@ -19,12 +19,12 @@ who('weir_d', 'drives the tractor out to the weir and home', [['tractor', 'W', 1
 who('dulse_a', 'picks dulse on the ledge; turns it on the racks', [['dulse', 'SE', 305, 40.2, 'low', SW], ['hold', 'E', 152.8, 139, 'wet', SW], ['stand', 'S', 150.8, 136.4, 'all', WIN]]);
 who('dulse_b', 'picks dulse on the ledge; turns it on the racks', [['dulse', 'W', 308.4, 38.6, 'low', SW], ['rake', 'SW', 172.4, 138.6, 'wet', SW]]);
 who('dulse_c', 'carries dulse; learns the trade', [['basket', 'NW', 301.8, 43, 'low', SW], ['barrow', 'E', 163, 137.8, 'wet', SW]]);
-who('yard_a', 'scrapes hulls while the tide is out; floats them off when it is in', [['scrape', 'N', 73.4, 67.3, 'low', { season: '!winter' }], ['worn', 'E', 74.4, 84.4, 'low', { season: 'winter' }], ['coil', 'S', 70.2, 77.4, 'high'], ['stand', 'SW', 79.4, 86.4, 'half']]);
+who('yard_a', 'scrapes hulls while the tide is out; floats them off when it is in', [['scrape', 'NE', 73.4, 67.3, 'low', { season: '!winter' }], ['worn', 'E', 74.4, 84.4, 'low', { season: 'winter' }], ['coil', 'S', 70.2, 77.4, 'high'], ['stand', 'SW', 79.4, 86.4, 'half']]);
 who('yard_b', 'the boat yard\'s oldest hand', [['point', 'NE', 70.2, 67, 'low', { season: '!winter' }], ['mug', 'S', 66, 87, 'low', { season: 'winter' }], ['low', 'SW', 85.6, 84.8, 'high'], ['mug', 'S', 63.4, 87, 'half']]);
 who('yard_c', 'tars and paints; planes planks', [['tar', 'N', 80.6, 67.2, 'low', { season: '!winter' }], ['stand', 'SW', 90.4, 82.4, 'low', { season: 'winter' }], ['worn', 'W', 80, 80.6, 'high'], ['crate', 'E', 92.4, 82.6, 'half']]);
 who('bed_a', 'rakes the tide berth\'s bed level; takes lines', [['rake', 'E', 7.4, 59.8, 'low'], ['fast', 'S', 12.8, 71.4, 'high'], ['look', 'S', 9.6, 72.4, 'half']]);
 who('bed_b', 'rakes the tide berth\'s bed level; takes lines', [['spade', 'SW', 54, 59.4, 'low'], ['coil', 'SW', 50.8, 71.6, 'high'], ['talk', 'W', 11.4, 72.6, 'half']]);
-who('boat_a', 'works on his boat\'s bottom; goes out when she floats', [['scrape', 'N', -53.6, 32.2, 'low'], ['haul', 'NW', 0, 0, 'high', on('west', -3.4, -.6)], ['climb', 'N', -52.4, 69.4, 'half', { q: { key: 69.97, shadow: false } }]]);
+who('boat_a', 'works on his boat\'s bottom; goes out when she floats', [['scrape', 'NE', -53.6, 32.2, 'low'], ['haul', 'NW', 0, 0, 'high', on('west', -3.4, -.6)], ['climb', 'N', -52.4, 69.4, 'half', { q: { key: 69.97, shadow: false } }]]);
 who('boat_b', 'works on her boat\'s bottom; goes out when she floats', [['tar', 'N', -26.2, 60.9, 'low'], ['coil', 'E', 0, 0, 'high', on('middle', -4.2, .2)], ['coil', 'E', 0, 0, 'high', Object.assign({ t: NIGHT }, on('middle', -4.2, .2))], ['sit', 'S', -28.2, 71.8, 'half'], ['tar', 'SW', -29.6, 66.3, 'low', { under: 1 }]]);
 who('boat_c', 'sees to his mooring chain; mends a trap', [['spade', 'E', -31.8, 60.6, 'low'], ['low', 'SE', -11.8, 91.8, 'wet']]);
 who('sluice', 'keeps the dykes and the sluice', [['spade', 'NE', -122.4, 81.8, 'low'], ['stand', 'SE', -146, 110.4, 'half'], ['stand', 'SW', -127.6, 108.2, 'high']]);
@@ -33,8 +33,8 @@ who('wharfinger', 'chalks the next tide on the board; gives every boat her place
 who('hoist', 'works the hoist', [['haul', 'E', -23, 71.4, 'high'], ['mug', 'SW', -25, 92.4, 'low'], ['lean', 'S', -20, 91, 'half'], ['haul', 'E', -23, 71.4, 'high', { t: NIGHT }]]);
 who('porter_a', 'carries', [['crate', 'W', -28.4, 72, 'high'], ['crate', 'E', -40.6, 92.6, 'low'], ['worn', 'N', -2, 95, 'half'], ['crate', 'W', -28.4, 72, 'high', { t: NIGHT }]]);
 who('porter_b', 'carries; sweeps the deck when the water is gone', [['barrow', 'W', -48.6, 72, 'high'], ['sweep', 'SE', -31.4, 72.2, 'low'], ['sweep', 'SW', -13, 72.6, 'half']]);
-who('cargo_a', 'a deckhand off the cargo boat', [['take', 'N', 0, 0, 'high', on('coaster', -2, -.6)], ['tar', 'N', 29, 58.4, 'low'], ['down', 'SW', 24.6, 72.6, 'half']], { all: { season: '!winter' } });
-who('cargo_b', 'the cargo boat\'s mate: counts what goes ashore', [['write', 'SW', 22.4, 72, 'high'], ['stand', 'S', 25.6, 58.6, 'low'], ['mug', 'E', 38.4, 74, 'half']], { all: { season: '!winter' } });
+who('cargo_a', 'a deckhand off the cargo boat', [['take', 'N', 0, 0, 'high', on('coaster', -2, -.6)], ['tar', 'N', 29, 58.4, 'low'], ['down', 'SW', 24.6, 72.6, 'half']]);
+who('cargo_b', 'the cargo boat\'s mate: counts what goes ashore', [['write', 'SW', 22.4, 72, 'high'], ['stand', 'S', 25.6, 58.6, 'low'], ['mug', 'E', 38.4, 74, 'half']]);
 who('salter', 'salts and packs herring', [['herring', 'SW', -53.4, 73.6, 'high'], ['sweep', 'W', -46, 92.2, 'low'], ['stand', 'S', -44.4, 90.8, 'half']]);
 who('mender', 'mends nets', [['lap', 'S', -3.4, 90.8, 'all', { season: '!winter', t: [[8, 12], [13, 18]] }], ['warm', 'NE', -45.8, 93.2, 'all', { season: 'winter', t: [[8, 12], [13, 17]] }]]);
 who('stage_hand', 'takes the lines of whoever comes in; keeps the visitors\' stage clear', [['spade', 'E', -85.6, 63.3, 'low', { stage: 'visitors', season: 'winter' }], ['fast', 'S', -78.4, 62.7, 'high', { stage: 'visitors' }], ['wait', 'SE', -56.2, 71.4, 'half']], { as: 'watchman' }); who('watchman', 'walks the wharf at night', [['stand', 'SE', 32.6, 71.8, 'high', { t: NIGHT }], ['walk', 'E', 8, 73.6, 'low', { t: NIGHT }], ['walk', 'W', -30, 73.6, 'half', { t: NIGHT }]]);
@@ -54,4 +54,4 @@ who('farmer_c', 'builds the stack', [['pitch', 'W', -286.6, 38.9, 'all', HAY], [
 who('picker_a', 'picks apples; prunes in winter', [['pluck', 'N', -27.4, 175.55, 'all', { season: 'autumn', q: { key: 175.39 } }], ['shelf', 'NE', -44, 210, 'all', WIN], ['stand', 'S', -8, 183.2, 'all', SUM]]); who('picker_b', 'picks apples; keeps the bees', [['apples', 'SE', -18.8, 173.2, 'all', AUT], ['kneel', 'E', -10.4, 184, 'all', { season: 'spring|summer' }]]);
 who('picker_c', 'picks apples', [['gather', 'E', -21.9, 175.9, 'all', AUT]]); who('picker_d', 'picks apples, and eats some', [['munch', 'SW', -29, 173.6, 'all', AUT]]);
 who('cooper_a', 'raises barrels round a fire', [['chop', 'W', -178.2, 117.4, 'all', { t: [[7, 12], [13, 18]] }]]); who('cooper_b', 'learns the trade; turns the press in autumn', [['haul', 'NW', -210, 119, 'all', Object.assign({ t: [[8, 18]] }, AUT)], ['low', 'E', -186.2, 117, 'all', { season: '!autumn', t: [[7, 18]] }]]);
-module.exports = { list, people };
+module.exports = { list, people, FAIR };

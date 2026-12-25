@@ -7,9 +7,9 @@
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
-  "pictures": 252,
-  "bytesOnDisk": 4421674,
-  "bytesInMemory": 234218568
+  "pictures": 253,
+  "bytesOnDisk": 4640183,
+  "bytesInMemory": 254574236
  },
  "pieces": {
   "ph_barn": {
@@ -14666,14 +14666,14 @@
    ],
    "pivotIs": "its hinge, at the wharf's deck"
   },
-  "ph_bank_stone": {
+  "ph_bank_stone_full": {
    "drawnBy": "pieces/tidewall.cjs",
    "layers": {
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      551,
-      1571
+      1,
+      1991
      ],
      "w": 384,
      "h": 144,
@@ -14689,8 +14689,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      551,
-      1571
+      1,
+      1991
      ],
      "w": 384,
      "h": 144,
@@ -14706,8 +14706,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      551,
-      1571
+      1,
+      1991
      ],
      "w": 384,
      "h": 144,
@@ -14723,22 +14723,22 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      410,
-      518
+      557,
+      893
      ],
      "w": 384,
-     "h": 124,
+     "h": 27,
      "pivotPx": [
       192,
       9
      ],
      "pivotUnity": [
       0.5,
-      0.927
+      0.667
      ]
     }
    },
-   "what": "the laid stone bank under the store: 12 m, repeats",
+   "what": "the laid stone bank under the store, at the top of the tide: 12 m, repeats",
    "metres": [
     12,
     0.5,
@@ -14746,14 +14746,654 @@
    ],
    "hangsFromM": 5.8
   },
-  "ph_bank_stone_b": {
+  "ph_bank_stone_falling": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      1541,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      1541,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      1541,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      1541,
+      810
+     ],
+     "w": 384,
+     "h": 70,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.871
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, the water going down: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_half": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      386,
+      1991
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      386,
+      1991
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      386,
+      1991
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      771,
+      518
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, at half tide: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_last": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      771,
+      1991
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      771,
+      1991
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      771,
+      1991
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      1156,
+      518
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, the last of the water, its foot still damp: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_empty": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      1156,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      1156,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      1156,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      386,
+      518
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, dry, the water far out: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_b_full": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      1,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      1,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      1,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      172,
+      893
+     ],
+     "w": 384,
+     "h": 27,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.667
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, at the top of the tide: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_b_falling": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      1321,
+      1665
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      1321,
+      1665
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      1321,
+      1665
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      771,
+      810
+     ],
+     "w": 384,
+     "h": 73,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.877
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, the water going down: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_b_half": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      386,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      386,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      386,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      1,
+      667
+     ],
+     "w": 384,
+     "h": 142,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.937
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, at half tide: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_b_last": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      771,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      771,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      771,
+      1846
+     ],
+     "w": 384,
+     "h": 144,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.938
+     ]
+    },
+    "snow": {
+     "file": "pieces/tidewall_over.png",
+     "at": [
+      386,
+      667
+     ],
+     "w": 384,
+     "h": 142,
+     "pivotPx": [
+      192,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.937
+     ]
+    }
+   },
+   "what": "the laid stone bank under the store, the last of the water, its foot still damp: 12 m, repeats",
+   "metres": [
+    12,
+    0.5,
+    5.5
+   ],
+   "hangsFromM": 5.8
+  },
+  "ph_bank_stone_b_empty": {
    "drawnBy": "pieces/tidewall.cjs",
    "layers": {
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
       936,
-      1571
+      1665
      ],
      "w": 384,
      "h": 144,
@@ -14770,7 +15410,7 @@
      "file": "pieces/tidewall_normal.png",
      "at": [
       936,
-      1571
+      1665
      ],
      "w": 384,
      "h": 144,
@@ -14787,7 +15427,7 @@
      "file": "pieces/tidewall_height.png",
      "at": [
       936,
-      1571
+      1665
      ],
      "w": 384,
      "h": 144,
@@ -14803,22 +15443,22 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      795,
+      1541,
       518
      ],
      "w": 384,
-     "h": 124,
+     "h": 142,
      "pivotPx": [
       192,
       9
      ],
      "pivotUnity": [
       0.5,
-      0.927
+      0.937
      ]
     }
    },
-   "what": "the laid stone bank under the store: 12 m, repeats",
+   "what": "the laid stone bank under the store, dry, the water far out: 12 m, repeats",
    "metres": [
     12,
     0.5,
@@ -15141,13 +15781,76 @@
    ],
    "lies": "on the ground, before everything that stands"
   },
+  "ph_deck_creek_wet": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_day.png",
+     "at": [
+      1,
+      514
+     ],
+     "w": 384,
+     "h": 320,
+     "pivotPx": [
+      192,
+      320
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/tidewall_normal.png",
+     "at": [
+      1,
+      514
+     ],
+     "w": 384,
+     "h": 320,
+     "pivotPx": [
+      192,
+      320
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/tidewall_height.png",
+     "at": [
+      1,
+      514
+     ],
+     "w": 384,
+     "h": 320,
+     "pivotPx": [
+      192,
+      320
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    }
+   },
+   "what": "the creek wharf's planks, the oldest, wet: 12 m along, repeats",
+   "metres": [
+    12,
+    10,
+    0
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
   "ph_pier_end_w": {
    "drawnBy": "pieces/tidewall.cjs",
    "layers": {
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      185,
+      681,
       514
      ],
      "w": 35,
@@ -15164,7 +15867,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      185,
+      681,
       514
      ],
      "w": 35,
@@ -15181,7 +15884,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      185,
+      681,
       514
      ],
      "w": 35,
@@ -15228,7 +15931,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      291,
+      787,
       514
      ],
      "w": 33,
@@ -15245,7 +15948,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      291,
+      787,
       514
      ],
      "w": 33,
@@ -15262,7 +15965,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      291,
+      787,
       514
      ],
      "w": 33,
@@ -15279,8 +15982,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1955,
-      750
+      1185,
+      932
      ],
      "w": 28,
      "h": 18,
@@ -15309,7 +16012,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      257,
+      753,
       514
      ],
      "w": 33,
@@ -15326,7 +16029,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      257,
+      753,
       514
      ],
      "w": 33,
@@ -15343,7 +16046,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      257,
+      753,
       514
      ],
      "w": 33,
@@ -15360,8 +16063,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1334,
-      518
+      974,
+      667
      ],
      "w": 32,
      "h": 97,
@@ -15390,7 +16093,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      38,
+      534,
       514
      ],
      "w": 35,
@@ -15407,7 +16110,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      38,
+      534,
       514
      ],
      "w": 35,
@@ -15424,7 +16127,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      38,
+      534,
       514
      ],
      "w": 35,
@@ -15471,7 +16174,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      74,
+      570,
       514
      ],
      "w": 36,
@@ -15488,7 +16191,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      74,
+      570,
       514
      ],
      "w": 36,
@@ -15505,7 +16208,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      74,
+      570,
       514
      ],
      "w": 36,
@@ -15552,7 +16255,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      221,
+      717,
       514
      ],
      "w": 35,
@@ -15569,7 +16272,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      221,
+      717,
       514
      ],
      "w": 35,
@@ -15586,7 +16289,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      221,
+      717,
       514
      ],
      "w": 35,
@@ -15633,8 +16336,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1926,
-      1
+      386,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -15650,8 +16353,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1926,
-      1
+      386,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -15667,8 +16370,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1926,
-      1
+      386,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -15714,7 +16417,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      148,
+      644,
       514
      ],
      "w": 36,
@@ -15731,7 +16434,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      148,
+      644,
       514
      ],
      "w": 36,
@@ -15748,7 +16451,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      148,
+      644,
       514
      ],
      "w": 36,
@@ -15765,8 +16468,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1926,
-      750
+      1156,
+      932
      ],
      "w": 28,
      "h": 18,
@@ -15795,7 +16498,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      111,
+      607,
       514
      ],
      "w": 36,
@@ -15812,7 +16515,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      111,
+      607,
       514
      ],
      "w": 36,
@@ -15829,7 +16532,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      111,
+      607,
       514
      ],
      "w": 36,
@@ -15846,8 +16549,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1301,
-      518
+      941,
+      667
      ],
      "w": 32,
      "h": 97,
@@ -15876,8 +16579,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      2000,
-      1
+      460,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -15893,8 +16596,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      2000,
-      1
+      460,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -15910,8 +16613,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      2000,
-      1
+      460,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -15957,7 +16660,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
+      497,
       514
      ],
      "w": 36,
@@ -15974,7 +16677,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
+      497,
       514
      ],
      "w": 36,
@@ -15991,7 +16694,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
+      497,
       514
      ],
      "w": 36,
@@ -16038,8 +16741,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1963,
-      1
+      423,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -16055,8 +16758,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1963,
-      1
+      423,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -16072,8 +16775,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1963,
-      1
+      423,
+      514
      ],
      "w": 36,
      "h": 226,
@@ -16119,8 +16822,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1156,
-      1159
+      1541,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16136,8 +16839,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1156,
-      1159
+      1541,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16153,8 +16856,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1156,
-      1159
+      1541,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16170,8 +16873,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1541,
-      750
+      771,
+      932
      ],
      "w": 384,
      "h": 26,
@@ -16199,8 +16902,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1156,
-      950
+      1541,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -16216,8 +16919,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1156,
-      950
+      1541,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -16233,8 +16936,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1156,
-      950
+      1541,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -16250,8 +16953,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1156,
-      750
+      386,
+      932
      ],
      "w": 384,
      "h": 26,
@@ -16279,8 +16982,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1232,
-      1365
+      1617,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -16296,8 +16999,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1232,
-      1365
+      1617,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -16313,8 +17016,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1232,
-      1365
+      1617,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -16330,8 +17033,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1,
-      750
+      942,
+      893
      ],
      "w": 384,
      "h": 26,
@@ -16359,8 +17062,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      771,
-      1159
+      1156,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16376,8 +17079,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      771,
-      1159
+      1156,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16393,8 +17096,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      771,
-      1159
+      1156,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16410,8 +17113,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      771,
-      667
+      386,
+      810
      ],
      "w": 384,
      "h": 82,
@@ -16439,8 +17142,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      771,
-      950
+      1156,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -16456,8 +17159,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      771,
-      950
+      1156,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -16473,8 +17176,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      771,
-      950
+      1156,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -16490,8 +17193,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      386,
-      667
+      1,
+      810
      ],
      "w": 384,
      "h": 82,
@@ -16519,8 +17222,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      847,
-      1365
+      1232,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -16536,8 +17239,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      847,
-      1365
+      1232,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -16553,8 +17256,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      847,
-      1365
+      1232,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -16571,7 +17274,7 @@
      "file": "pieces/tidewall_over.png",
      "at": [
       1156,
-      667
+      810
      ],
      "w": 384,
      "h": 71,
@@ -16599,8 +17302,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1541,
-      1159
+      1,
+      1459
      ],
      "w": 384,
      "h": 205,
@@ -16616,8 +17319,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1541,
-      1159
+      1,
+      1459
      ],
      "w": 384,
      "h": 205,
@@ -16633,8 +17336,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1541,
-      1159
+      1,
+      1459
      ],
      "w": 384,
      "h": 205,
@@ -16679,8 +17382,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1541,
-      950
+      1,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16696,8 +17399,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1541,
-      950
+      1,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16713,8 +17416,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1541,
-      950
+      1,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16759,8 +17462,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1617,
-      1365
+      1,
+      1665
      ],
      "w": 384,
      "h": 180,
@@ -16776,8 +17479,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1617,
-      1365
+      1,
+      1665
      ],
      "w": 384,
      "h": 180,
@@ -16793,8 +17496,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1617,
-      1365
+      1,
+      1665
      ],
      "w": 384,
      "h": 180,
@@ -16839,8 +17542,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
-      1365
+      386,
+      1459
      ],
      "w": 384,
      "h": 205,
@@ -16856,8 +17559,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
-      1365
+      386,
+      1459
      ],
      "w": 384,
      "h": 205,
@@ -16873,8 +17576,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
-      1365
+      386,
+      1459
      ],
      "w": 384,
      "h": 205,
@@ -16919,8 +17622,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
-      1159
+      386,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16936,8 +17639,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
-      1159
+      386,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16953,8 +17656,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
-      1159
+      386,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -16999,8 +17702,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
-      1571
+      386,
+      1665
      ],
      "w": 384,
      "h": 180,
@@ -17016,8 +17719,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
-      1571
+      386,
+      1665
      ],
      "w": 384,
      "h": 180,
@@ -17033,8 +17736,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
-      1571
+      386,
+      1665
      ],
      "w": 384,
      "h": 180,
@@ -17079,8 +17782,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      386,
-      1159
+      771,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -17096,8 +17799,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      386,
-      1159
+      771,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -17113,8 +17816,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      386,
-      1159
+      771,
+      1253
      ],
      "w": 384,
      "h": 205,
@@ -17159,8 +17862,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      386,
-      950
+      771,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -17176,8 +17879,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      386,
-      950
+      771,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -17193,8 +17896,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      386,
-      950
+      771,
+      1044
      ],
      "w": 384,
      "h": 205,
@@ -17210,7 +17913,7 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1616,
+      1566,
       193
      ],
      "w": 384,
@@ -17239,8 +17942,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      462,
-      1365
+      847,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -17256,8 +17959,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      462,
-      1365
+      847,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -17273,8 +17976,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      462,
-      1365
+      847,
+      1459
      ],
      "w": 384,
      "h": 180,
@@ -17319,7 +18022,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1095,
+      1591,
       514
      ],
      "w": 384,
@@ -17336,7 +18039,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1095,
+      1591,
       514
      ],
      "w": 384,
@@ -17353,7 +18056,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1095,
+      1591,
       514
      ],
      "w": 384,
@@ -17370,8 +18073,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      386,
-      750
+      1327,
+      893
      ],
      "w": 384,
      "h": 26,
@@ -17399,7 +18102,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      710,
+      1206,
       514
      ],
      "w": 384,
@@ -17416,7 +18119,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      710,
+      1206,
       514
      ],
      "w": 384,
@@ -17433,7 +18136,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      710,
+      1206,
       514
      ],
      "w": 384,
@@ -17450,8 +18153,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1367,
-      518
+      1007,
+      667
      ],
      "w": 384,
      "h": 82,
@@ -17479,8 +18182,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1480,
-      514
+      1,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17496,8 +18199,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1480,
-      514
+      1,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17513,8 +18216,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1480,
-      514
+      1,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17530,7 +18233,7 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      821,
+      771,
       193
      ],
      "w": 384,
@@ -17559,8 +18262,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
-      741
+      386,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17576,8 +18279,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
-      741
+      386,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17593,8 +18296,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
-      741
+      386,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17639,7 +18342,7 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      325,
+      821,
       514
      ],
      "w": 384,
@@ -17656,7 +18359,7 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      325,
+      821,
       514
      ],
      "w": 384,
@@ -17673,7 +18376,7 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      325,
+      821,
       514
      ],
      "w": 384,
@@ -17719,8 +18422,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1156,
-      741
+      1541,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17736,8 +18439,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1156,
-      741
+      1541,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17753,8 +18456,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1156,
-      741
+      1541,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17770,8 +18473,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      771,
-      750
+      1,
+      932
      ],
      "w": 384,
      "h": 26,
@@ -17799,8 +18502,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      771,
-      741
+      1156,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17816,8 +18519,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      771,
-      741
+      1156,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17833,8 +18536,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      771,
-      741
+      1156,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -17850,7 +18553,7 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1,
+      1392,
       667
      ],
      "w": 384,
@@ -17879,8 +18582,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1541,
-      741
+      1,
+      1044
      ],
      "w": 384,
      "h": 208,
@@ -17896,8 +18599,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1541,
-      741
+      1,
+      1044
      ],
      "w": 384,
      "h": 208,
@@ -17913,8 +18616,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1541,
-      741
+      1,
+      1044
      ],
      "w": 384,
      "h": 208,
@@ -17930,7 +18633,7 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1206,
+      1156,
       193
      ],
      "w": 384,
@@ -17959,8 +18662,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
-      950
+      386,
+      1044
      ],
      "w": 384,
      "h": 208,
@@ -17976,8 +18679,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
-      950
+      386,
+      1044
      ],
      "w": 384,
      "h": 208,
@@ -17993,8 +18696,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
-      950
+      386,
+      1044
      ],
      "w": 384,
      "h": 208,
@@ -18039,8 +18742,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      386,
-      741
+      771,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -18056,8 +18759,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      386,
-      741
+      771,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -18073,8 +18776,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      386,
-      741
+      771,
+      835
      ],
      "w": 384,
      "h": 208,
@@ -18119,77 +18822,77 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      386,
-      1365
+      771,
+      1459
      ],
      "w": 36,
-     "h": 201,
+     "h": 193,
      "pivotPx": [
       17,
-      192
+      184
      ],
      "pivotUnity": [
       0.472,
-      0.045
+      0.047
      ]
     },
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      386,
-      1365
+      771,
+      1459
      ],
      "w": 36,
-     "h": 201,
+     "h": 193,
      "pivotPx": [
       17,
-      192
+      184
      ],
      "pivotUnity": [
       0.472,
-      0.045
+      0.047
      ]
     },
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      386,
-      1365
+      771,
+      1459
      ],
      "w": 36,
-     "h": 201,
+     "h": 193,
      "pivotPx": [
       17,
-      192
+      184
      ],
      "pivotUnity": [
       0.472,
-      0.045
+      0.047
      ]
     },
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
       771,
-      193
+      667
      ],
-     "w": 22,
-     "h": 160,
+     "w": 24,
+     "h": 133,
      "pivotPx": [
-      11,
-      192
+      12,
+      184
      ],
      "pivotUnity": [
       0.5,
-      -0.2
+      -0.383
      ]
     }
    },
-   "what": "a pile of the long wharf, 7.6 m, standing in the mud",
+   "what": "a pile of the long wharf, 7.25 m to the beam it carries, standing in the mud",
    "metres": [
     0.563,
     0.563,
-    7.6
+    7.25
    ],
    "pivotIs": "its foot on the mud"
   },
@@ -18199,69 +18902,69 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      423,
-      1365
+      808,
+      1459
      ],
      "w": 38,
-     "h": 201,
+     "h": 193,
      "pivotPx": [
       17,
-      192
+      184
      ],
      "pivotUnity": [
       0.447,
-      0.045
+      0.047
      ]
     },
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      423,
-      1365
+      808,
+      1459
      ],
      "w": 38,
-     "h": 201,
+     "h": 193,
      "pivotPx": [
       17,
-      192
+      184
      ],
      "pivotUnity": [
       0.447,
-      0.045
+      0.047
      ]
     },
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      423,
-      1365
+      808,
+      1459
      ],
      "w": 38,
-     "h": 201,
+     "h": 193,
      "pivotPx": [
       17,
-      192
+      184
      ],
      "pivotUnity": [
       0.447,
-      0.045
+      0.047
      ]
     },
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      794,
-      193
+      1926,
+      364
      ],
-     "w": 26,
-     "h": 160,
+     "w": 25,
+     "h": 152,
      "pivotPx": [
       10,
-      192
+      184
      ],
      "pivotUnity": [
-      0.385,
-      -0.2
+      0.4,
+      -0.211
      ]
     }
    },
@@ -18269,7 +18972,7 @@
    "metres": [
     0.531,
     0.531,
-    7.6
+    7.25
    ],
    "pivotIs": "its foot on the mud"
   },
@@ -18279,8 +18982,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      386,
-      1571
+      771,
+      1665
      ],
      "w": 39,
      "h": 169,
@@ -18296,8 +18999,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      386,
-      1571
+      771,
+      1665
      ],
      "w": 39,
      "h": 169,
@@ -18313,8 +19016,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      386,
-      1571
+      771,
+      1665
      ],
      "w": 39,
      "h": 169,
@@ -18330,7 +19033,7 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1591,
+      1541,
       193
      ],
      "w": 24,
@@ -18359,8 +19062,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1321,
-      1571
+      1156,
+      1991
      ],
      "w": 35,
      "h": 134,
@@ -18376,8 +19079,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1321,
-      1571
+      1156,
+      1991
      ],
      "w": 35,
      "h": 134,
@@ -18393,8 +19096,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1321,
-      1571
+      1156,
+      1991
      ],
      "w": 35,
      "h": 134,
@@ -18410,8 +19113,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      386,
-      518
+      796,
+      667
      ],
      "w": 23,
      "h": 130,
@@ -18439,8 +19142,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1559,
-      1571
+      1394,
+      1991
      ],
      "w": 39,
      "h": 52,
@@ -18456,8 +19159,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1559,
-      1571
+      1394,
+      1991
      ],
      "w": 39,
      "h": 52,
@@ -18473,8 +19176,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1559,
-      1571
+      1394,
+      1991
      ],
      "w": 39,
      "h": 52,
@@ -18490,8 +19193,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      386,
-      777
+      1599,
+      932
      ],
      "w": 13,
      "h": 5,
@@ -18519,8 +19222,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      426,
-      1571
+      811,
+      1665
      ],
      "w": 124,
      "h": 145,
@@ -18536,8 +19239,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      426,
-      1571
+      811,
+      1665
      ],
      "w": 124,
      "h": 145,
@@ -18553,8 +19256,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      426,
-      1571
+      811,
+      1665
      ],
      "w": 124,
      "h": 145,
@@ -18570,8 +19273,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1180,
-      518
+      820,
+      667
      ],
      "w": 120,
      "h": 112,
@@ -18599,8 +19302,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1,
-      1752
+      1543,
+      1991
      ],
      "w": 384,
      "h": 24,
@@ -18616,8 +19319,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1,
-      1752
+      1543,
+      1991
      ],
      "w": 384,
      "h": 24,
@@ -18633,8 +19336,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1,
-      1752
+      1543,
+      1991
      ],
      "w": 384,
      "h": 24,
@@ -18650,8 +19353,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1,
-      777
+      1214,
+      932
      ],
      "w": 384,
      "h": 14,
@@ -18679,8 +19382,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1357,
-      1571
+      1192,
+      1991
      ],
      "w": 201,
      "h": 61,
@@ -18696,8 +19399,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1357,
-      1571
+      1192,
+      1991
      ],
      "w": 201,
      "h": 61,
@@ -18713,8 +19416,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1357,
-      1571
+      1192,
+      1991
      ],
      "w": 201,
      "h": 61,
@@ -18730,8 +19433,8 @@
     "snow": {
      "file": "pieces/tidewall_over.png",
      "at": [
-      1541,
-      667
+      1,
+      893
      ],
      "w": 170,
      "h": 38,
@@ -18759,8 +19462,8 @@
     "day": {
      "file": "pieces/tidewall_day.png",
      "at": [
-      1599,
-      1571
+      1434,
+      1991
      ],
      "w": 108,
      "h": 37,
@@ -18776,8 +19479,8 @@
     "normal": {
      "file": "pieces/tidewall_normal.png",
      "at": [
-      1599,
-      1571
+      1434,
+      1991
      ],
      "w": 108,
      "h": 37,
@@ -18793,8 +19496,8 @@
     "height": {
      "file": "pieces/tidewall_height.png",
      "at": [
-      1599,
-      1571
+      1434,
+      1991
      ],
      "w": 108,
      "h": 37,
@@ -18816,6 +19519,409 @@
    ],
    "pivotIs": "the middle of its front",
    "lies": "on the ground, before everything that stands"
+  },
+  "ph_deck_snow_01": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 383,
+     "h": 543,
+     "pivotPx": [
+      191,
+      544
+     ],
+     "pivotUnity": [
+      0.499,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x -60 to -48: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_02": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      385,
+      1
+     ],
+     "w": 384,
+     "h": 543,
+     "pivotPx": [
+      192,
+      544
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x -48 to -36: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_03": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1569,
+      1
+     ],
+     "w": 384,
+     "h": 542,
+     "pivotPx": [
+      192,
+      543
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x -36 to -24: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_04": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      386,
+      545
+     ],
+     "w": 384,
+     "h": 540,
+     "pivotPx": [
+      192,
+      541
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x -24 to -12: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_05": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      771,
+      545
+     ],
+     "w": 384,
+     "h": 538,
+     "pivotPx": [
+      192,
+      539
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x -12 to 0: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_06": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1,
+      545
+     ],
+     "w": 384,
+     "h": 542,
+     "pivotPx": [
+      192,
+      543
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x 0 to 12: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_07": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      770,
+      1
+     ],
+     "w": 384,
+     "h": 543,
+     "pivotPx": [
+      192,
+      544
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x 12 to 24: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_08": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1156,
+      545
+     ],
+     "w": 384,
+     "h": 537,
+     "pivotPx": [
+      192,
+      538
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x 24 to 36: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_09": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1541,
+      545
+     ],
+     "w": 384,
+     "h": 535,
+     "pivotPx": [
+      192,
+      536
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x 36 to 48: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_snow_10": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1155,
+      1
+     ],
+     "w": 413,
+     "h": 543,
+     "pivotPx": [
+      192,
+      544
+     ],
+     "pivotUnity": [
+      0.465,
+      -0.002
+     ]
+    }
+   },
+   "what": "the snow on the long wharf in winter, from x 48 to 61: only there, on the deck tile of the same place",
+   "metres": [
+    13,
+    17,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_creek_snow_01": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      386,
+      1088
+     ],
+     "w": 383,
+     "h": 340,
+     "pivotPx": [
+      191,
+      342
+     ],
+     "pivotUnity": [
+      0.499,
+      -0.006
+     ]
+    }
+   },
+   "what": "the snow on the creek wharf in winter, from x -136 to -124: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    11,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_creek_snow_02": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      1,
+      1088
+     ],
+     "w": 384,
+     "h": 350,
+     "pivotPx": [
+      192,
+      352
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.006
+     ]
+    }
+   },
+   "what": "the snow on the creek wharf in winter, from x -124 to -112: only there, on the deck tile of the same place",
+   "metres": [
+    12,
+    11,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
+  },
+  "ph_deck_creek_snow_03": {
+   "drawnBy": "pieces/tidewall.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/tidewall_winter_day.png",
+     "at": [
+      770,
+      1088
+     ],
+     "w": 63,
+     "h": 334,
+     "pivotPx": [
+      192,
+      337
+     ],
+     "pivotUnity": [
+      3.048,
+      -0.009
+     ]
+    }
+   },
+   "what": "the snow on the creek wharf in winter, from x -112 to -110: only there, on the deck tile of the same place",
+   "metres": [
+    2,
+    11,
+    0.1
+   ],
+   "pivotIs": "the same as the deck tile it lies on",
+   "lies": "on the ground, before everything that stands",
+   "coat": "six centimetres on the planks, everywhere the same: take the normals of the deck under it"
   },
   "ph_lamp_street": {
    "drawnBy": "pieces/town.cjs",
@@ -19094,7 +20200,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1931,
+      1866,
       1
      ],
      "w": 68,
@@ -19490,7 +20596,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1511,
+      1446,
       1
      ],
      "w": 33,
@@ -19676,7 +20782,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      330,
+      260,
       209
      ],
      "w": 192,
@@ -19693,7 +20799,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      330,
+      260,
       209
      ],
      "w": 192,
@@ -19710,7 +20816,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      330,
+      260,
       209
      ],
      "w": 192,
@@ -19756,7 +20862,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      523,
+      453,
       209
      ],
      "w": 191,
@@ -19773,7 +20879,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      523,
+      453,
       209
      ],
      "w": 191,
@@ -19790,7 +20896,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      523,
+      453,
       209
      ],
      "w": 191,
@@ -19807,7 +20913,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1739,
+      1674,
       1
      ],
      "w": 191,
@@ -20391,7 +21497,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      273,
+      203,
       209
      ],
      "w": 56,
@@ -20408,7 +21514,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      273,
+      203,
       209
      ],
      "w": 56,
@@ -20425,7 +21531,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      273,
+      203,
       209
      ],
      "w": 56,
@@ -20470,7 +21576,7 @@
     "day": {
      "file": "pieces/town_day.png",
      "at": [
-      715,
+      645,
       209
      ],
      "w": 96,
@@ -20487,7 +21593,7 @@
     "normal": {
      "file": "pieces/town_normal.png",
      "at": [
-      715,
+      645,
       209
      ],
      "w": 96,
@@ -20504,7 +21610,7 @@
     "height": {
      "file": "pieces/town_height.png",
      "at": [
-      715,
+      645,
       209
      ],
      "w": 96,
@@ -20679,7 +21785,7 @@
     "snow": {
      "file": "pieces/town_over.png",
      "at": [
-      1545,
+      1480,
       1
      ],
      "w": 193,
@@ -20778,85 +21884,6 @@
     2.6,
     1,
     1.35
-   ]
-  },
-  "ph_basket_traps": {
-   "drawnBy": "pieces/town.cjs",
-   "layers": {
-    "day": {
-     "file": "pieces/town_day.png",
-     "at": [
-      203,
-      209
-     ],
-     "w": 69,
-     "h": 31,
-     "pivotPx": [
-      35,
-      31
-     ],
-     "pivotUnity": [
-      0.507,
-      0
-     ]
-    },
-    "normal": {
-     "file": "pieces/town_normal.png",
-     "at": [
-      203,
-      209
-     ],
-     "w": 69,
-     "h": 31,
-     "pivotPx": [
-      35,
-      31
-     ],
-     "pivotUnity": [
-      0.507,
-      0
-     ]
-    },
-    "height": {
-     "file": "pieces/town_height.png",
-     "at": [
-      203,
-      209
-     ],
-     "w": 69,
-     "h": 31,
-     "pivotPx": [
-      35,
-      31
-     ],
-     "pivotUnity": [
-      0.507,
-      0
-     ]
-    },
-    "snow": {
-     "file": "pieces/town_over.png",
-     "at": [
-      1446,
-      1
-     ],
-     "w": 64,
-     "h": 25,
-     "pivotPx": [
-      31,
-      32
-     ],
-     "pivotUnity": [
-      0.484,
-      -0.28
-     ]
-    }
-   },
-   "what": "long basket traps of split withy, a mud line on every one",
-   "metres": [
-    2.2,
-    1,
-    1.1
    ]
   },
   "ph_dory_up": {
@@ -23737,7 +24764,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1964,
+      1976,
       259
      ],
      "w": 24,
@@ -23754,7 +24781,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1964,
+      1976,
       259
      ],
      "w": 24,
@@ -23771,7 +24798,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1964,
+      1976,
       259
      ],
      "w": 24,
@@ -23788,7 +24815,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1120,
+      1973,
       260
      ],
      "w": 24,
@@ -23816,7 +24843,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1924,
+      1936,
       259
      ],
      "w": 39,
@@ -23833,7 +24860,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1924,
+      1936,
       259
      ],
      "w": 39,
@@ -23850,7 +24877,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1924,
+      1936,
       259
      ],
      "w": 39,
@@ -23867,7 +24894,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1145,
+      1998,
       260
      ],
      "w": 18,
@@ -23895,7 +24922,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1677,
+      1689,
       259
      ],
      "w": 48,
@@ -23912,7 +24939,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1677,
+      1689,
       259
      ],
      "w": 48,
@@ -23929,7 +24956,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1677,
+      1689,
       259
      ],
      "w": 48,
@@ -23946,7 +24973,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      655,
+      1508,
       260
      ],
      "w": 48,
@@ -24268,7 +25295,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1164,
+      2017,
       260
      ],
      "w": 26,
@@ -24429,8 +25456,8 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1971,
-      1
+      829,
+      260
      ],
      "w": 24,
      "h": 82,
@@ -24686,8 +25713,8 @@
     "night": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1197,
-      260
+      7,
+      344
      ],
      "w": 4,
      "h": 3,
@@ -24729,7 +25756,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1435,
+      1447,
       259
      ],
      "w": 13,
@@ -24746,7 +25773,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1435,
+      1447,
       259
      ],
      "w": 13,
@@ -24763,7 +25790,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1435,
+      1447,
       259
      ],
      "w": 13,
@@ -24780,7 +25807,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      392,
+      1245,
       260
      ],
      "w": 8,
@@ -24797,8 +25824,8 @@
     "night": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1191,
-      260
+      1,
+      344
      ],
      "w": 5,
      "h": 3,
@@ -25053,7 +26080,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      472,
+      1325,
       260
      ],
      "w": 40,
@@ -25086,15 +26113,15 @@
       1,
       259
      ],
-     "w": 815,
-     "h": 91,
+     "w": 827,
+     "h": 82,
      "pivotPx": [
-      408,
-      50
+      413,
+      44
      ],
      "pivotUnity": [
-      0.501,
-      0.451
+      0.499,
+      0.463
      ]
     },
     "normal": {
@@ -25103,15 +26130,15 @@
       1,
       259
      ],
-     "w": 815,
-     "h": 91,
+     "w": 827,
+     "h": 82,
      "pivotPx": [
-      408,
-      50
+      413,
+      44
      ],
      "pivotUnity": [
-      0.501,
-      0.451
+      0.499,
+      0.463
      ]
     },
     "height": {
@@ -25120,32 +26147,32 @@
       1,
       259
      ],
-     "w": 815,
-     "h": 91,
+     "w": 827,
+     "h": 82,
      "pivotPx": [
-      408,
-      50
+      413,
+      44
      ],
      "pivotUnity": [
-      0.501,
-      0.451
+      0.499,
+      0.463
      ]
     },
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1230,
-      1
+      1,
+      260
      ],
-     "w": 740,
-     "h": 90,
+     "w": 827,
+     "h": 83,
      "pivotPx": [
-      400,
-      52
+      413,
+      46
      ],
      "pivotUnity": [
-      0.541,
-      0.422
+      0.499,
+      0.446
      ]
     }
    },
@@ -25322,7 +26349,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1139,
+      1151,
       259
      ],
      "w": 72,
@@ -25339,7 +26366,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1139,
+      1151,
       259
      ],
      "w": 72,
@@ -25356,7 +26383,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1139,
+      1151,
       259
      ],
      "w": 72,
@@ -25373,7 +26400,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      332,
+      1185,
       260
      ],
      "w": 59,
@@ -25401,7 +26428,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1293,
+      1305,
       259
      ],
      "w": 141,
@@ -25418,7 +26445,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1293,
+      1305,
       259
      ],
      "w": 141,
@@ -25435,7 +26462,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1293,
+      1305,
       259
      ],
      "w": 141,
@@ -25452,7 +26479,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      513,
+      1366,
       260
      ],
      "w": 141,
@@ -25480,7 +26507,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1989,
+      2001,
       259
      ],
      "w": 43,
@@ -25497,7 +26524,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1989,
+      2001,
       259
      ],
      "w": 43,
@@ -25514,7 +26541,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1989,
+      2001,
       259
      ],
      "w": 43,
@@ -25531,7 +26558,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1032,
+      1885,
       260
      ],
      "w": 43,
@@ -25559,7 +26586,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1726,
+      1738,
       259
      ],
      "w": 197,
@@ -25576,7 +26603,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1726,
+      1738,
       259
      ],
      "w": 197,
@@ -25593,7 +26620,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1726,
+      1738,
       259
      ],
      "w": 197,
@@ -25610,7 +26637,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      769,
+      1622,
       260
      ],
      "w": 197,
@@ -25639,7 +26666,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      916,
+      928,
       259
      ],
      "w": 119,
@@ -25656,7 +26683,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      916,
+      928,
       259
      ],
      "w": 119,
@@ -25673,7 +26700,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      916,
+      928,
       259
      ],
      "w": 119,
@@ -25690,7 +26717,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      216,
+      1069,
       260
      ],
      "w": 115,
@@ -25718,7 +26745,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1607,
+      1619,
       259
      ],
      "w": 69,
@@ -25735,7 +26762,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1607,
+      1619,
       259
      ],
      "w": 69,
@@ -25752,7 +26779,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1607,
+      1619,
       259
      ],
      "w": 69,
@@ -25769,7 +26796,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1076,
+      1929,
       260
      ],
      "w": 43,
@@ -25797,7 +26824,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1449,
+      1461,
       259
      ],
      "w": 73,
@@ -25814,7 +26841,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1449,
+      1461,
       259
      ],
      "w": 73,
@@ -25831,7 +26858,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1449,
+      1461,
       259
      ],
      "w": 73,
@@ -25848,7 +26875,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      401,
+      1254,
       260
      ],
      "w": 70,
@@ -25876,7 +26903,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1212,
+      1224,
       259
      ],
      "w": 80,
@@ -25893,7 +26920,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1212,
+      1224,
       259
      ],
      "w": 80,
@@ -25910,7 +26937,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1212,
+      1224,
       259
      ],
      "w": 80,
@@ -25927,7 +26954,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      136,
+      989,
       260
      ],
      "w": 79,
@@ -25955,7 +26982,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      817,
+      829,
       259
      ],
      "w": 98,
@@ -25972,7 +26999,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      817,
+      829,
       259
      ],
      "w": 98,
@@ -25989,7 +27016,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      817,
+      829,
       259
      ],
      "w": 98,
@@ -26006,7 +27033,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      1,
+      854,
       260
      ],
      "w": 98,
@@ -26034,7 +27061,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1036,
+      1048,
       259
      ],
      "w": 66,
@@ -26051,7 +27078,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1036,
+      1048,
       259
      ],
      "w": 66,
@@ -26068,7 +27095,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1036,
+      1048,
       259
      ],
      "w": 66,
@@ -26085,7 +27112,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      967,
+      1820,
       260
      ],
      "w": 64,
@@ -26113,7 +27140,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1523,
+      1535,
       259
      ],
      "w": 83,
@@ -26130,7 +27157,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1523,
+      1535,
       259
      ],
      "w": 83,
@@ -26147,7 +27174,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1523,
+      1535,
       259
      ],
      "w": 83,
@@ -26164,7 +27191,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      704,
+      1557,
       260
      ],
      "w": 64,
@@ -26192,7 +27219,7 @@
     "day": {
      "file": "pieces/wharfgear_day.png",
      "at": [
-      1103,
+      1115,
       259
      ],
      "w": 35,
@@ -26209,7 +27236,7 @@
     "normal": {
      "file": "pieces/wharfgear_normal.png",
      "at": [
-      1103,
+      1115,
       259
      ],
      "w": 35,
@@ -26226,7 +27253,7 @@
     "height": {
      "file": "pieces/wharfgear_height.png",
      "at": [
-      1103,
+      1115,
       259
      ],
      "w": 35,
@@ -26243,7 +27270,7 @@
     "snow": {
      "file": "pieces/wharfgear_over.png",
      "at": [
-      100,
+      953,
       260
      ],
      "w": 35,
@@ -26419,9 +27446,9 @@
   "buildings/ph_bridge_house_day.png": {
    "w": 245,
    "h": 295,
-   "bytes": 13002,
+   "bytes": 12759,
    "memory": 289100,
-   "rgbaSha256": "1008fdc7576d614509f915b46b6267d570d22b6c28891f58983d6cb353258794"
+   "rgbaSha256": "ba6d1efbc9d564597796302cb6a697d6b8d4921217ad001aec8c262ec430cef4"
   },
   "buildings/ph_bridge_house_fest.png": {
    "w": 14,
@@ -26433,9 +27460,9 @@
   "buildings/ph_bridge_house_height.png": {
    "w": 245,
    "h": 295,
-   "bytes": 4583,
+   "bytes": 4364,
    "memory": 289100,
-   "rgbaSha256": "f6aa911dace9d9f3f68b3314f7df898cb86385f9769cfec927839f6b11b098c1"
+   "rgbaSha256": "053235154c543a7408db67bc885a2d31f8fe042eb3a7a8ea1de95bda2a93da34"
   },
   "buildings/ph_bridge_house_night.png": {
    "w": 36,
@@ -26447,9 +27474,9 @@
   "buildings/ph_bridge_house_normal.png": {
    "w": 245,
    "h": 295,
-   "bytes": 1737,
+   "bytes": 1701,
    "memory": 289100,
-   "rgbaSha256": "cffd9908da7fa24e25fd26ecdaf3d712733bd9755a4688a86af7c7245f191e8b"
+   "rgbaSha256": "f6860f5ae83e2da52c632c8dcadfce0c68868183acf01521354882be7829a6c8"
   },
   "buildings/ph_bridge_house_snow.png": {
    "w": 244,
@@ -27950,60 +28977,67 @@
    "rgbaSha256": "60ad5126883dcdac47f9d68d3605dac04c6b95977cca6e0b2a3ce2b474974a32"
   },
   "pieces/tidewall_day.png": {
-   "w": 2037,
-   "h": 1777,
-   "bytes": 383497,
-   "memory": 14478996,
-   "rgbaSha256": "9d60bc4c3346eaf667993fbbbbd3b9f01b03943a72bab6b0cfedaa5dca238287"
+   "w": 2002,
+   "h": 2136,
+   "bytes": 462753,
+   "memory": 17105088,
+   "rgbaSha256": "01986a95d45c8646761e7fd45ed1e26fe68af57784ed645579993e9e6b979f7b"
   },
   "pieces/tidewall_height.png": {
-   "w": 2037,
-   "h": 1777,
-   "bytes": 105435,
-   "memory": 14478996,
-   "rgbaSha256": "f2a73b4f416029acfc9f5f5d447f469f3d946a56dbaaf8340ba00b44454ddbb7"
+   "w": 2002,
+   "h": 2136,
+   "bytes": 112594,
+   "memory": 17105088,
+   "rgbaSha256": "59b46a874b2685f97c8985f710033a41556ee988a10bf72ba9b22696af9cec8f"
   },
   "pieces/tidewall_normal.png": {
-   "w": 2037,
-   "h": 1777,
-   "bytes": 30080,
-   "memory": 14478996,
-   "rgbaSha256": "8c41622906314de17b8428162c6525f2ef5fa14376b02ee57b887734112ff4bb"
+   "w": 2002,
+   "h": 2136,
+   "bytes": 33616,
+   "memory": 17105088,
+   "rgbaSha256": "b46c4e4fa8a4aedcd916daa68b62f4d40016c85efb6b8abd634a3fd29d0ba40f"
   },
   "pieces/tidewall_over.png": {
-   "w": 2001,
-   "h": 792,
-   "bytes": 46567,
-   "memory": 6339168,
-   "rgbaSha256": "29190a1bb28394bec518d44904c8abeb5a1981bee7bf6ea02f2297058b52cf7f"
+   "w": 1952,
+   "h": 959,
+   "bytes": 55221,
+   "memory": 7487872,
+   "rgbaSha256": "e63ec37b2c42ab32538dff98f736a80c148a83b6a6e9e36f3f1019af8b233534"
+  },
+  "pieces/tidewall_winter_day.png": {
+   "w": 1954,
+   "h": 1439,
+   "bytes": 109802,
+   "memory": 11247224,
+   "rgbaSha256": "a07f6feb14659ffce2e32bbc56e30fb34ba58918ce82d2cbb82b85809c3f0e63"
   },
   "pieces/town_day.png": {
    "w": 2029,
    "h": 243,
-   "bytes": 30299,
+   "bytes": 29649,
    "memory": 1972188,
-   "rgbaSha256": "7acd9c2c0031cdf80ef436b65882c38d9df82322802ed58cfb9ea002887a90d2"
+   "rgbaSha256": "67be5fc101e5a053787e1f39b6caff995f7c0cc96a4443153aec66028c9c7086"
   },
   "pieces/town_height.png": {
    "w": 2029,
    "h": 243,
-   "bytes": 33991,
+   "bytes": 33395,
    "memory": 1972188,
-   "rgbaSha256": "70cebe6f3b1249cb89cdc68c00e83a9fb4a8c0f05b1373a1dd4b80adfcf23f97"
+   "rgbaSha256": "572bba9aa40826ab6b632830152d7646b65bc5a44cb02bf4bad0089a8e7f6aa5"
   },
   "pieces/town_normal.png": {
    "w": 2029,
    "h": 243,
-   "bytes": 15911,
+   "bytes": 15629,
    "memory": 1972188,
-   "rgbaSha256": "6f21854cb649a916736e8c8e29615afacd3e45fddf6de7a735d068de6bb61ba0"
+   "rgbaSha256": "d64994b81a6920fc0ffc613472aca3790a0992c25bad55ee6b860b4980bfd8ab"
   },
   "pieces/town_over.png": {
-   "w": 2000,
+   "w": 1935,
    "h": 87,
-   "bytes": 9617,
-   "memory": 696000,
-   "rgbaSha256": "e2bc07ab042a3446dbd43764306a03693103581ccb36a4192b63174052a6f262"
+   "bytes": 9352,
+   "memory": 673380,
+   "rgbaSha256": "04952b0b29cb7cd46fc2da3259819dd51e6ad20e800722b6f4b19c14bc0bef81"
   },
   "pieces/walk_day.png": {
    "w": 580,
@@ -28083,32 +29117,32 @@
    "rgbaSha256": "bbffdde6628662bb9d9f691b2cd75a0283a32eb3765b6a7f14924b953fb48db8"
   },
   "pieces/wharfgear_day.png": {
-   "w": 2033,
-   "h": 351,
-   "bytes": 68920,
-   "memory": 2854332,
-   "rgbaSha256": "8b329d0319cbb20e8621336131feea8c3759879d26450760dadb47a563ec83cd"
+   "w": 2045,
+   "h": 342,
+   "bytes": 74296,
+   "memory": 2797560,
+   "rgbaSha256": "accef93d8989426575b92d9fc6308ccfb58beabf9ea592ae3dc682a55f394a0a"
   },
   "pieces/wharfgear_height.png": {
-   "w": 2033,
-   "h": 351,
-   "bytes": 64975,
-   "memory": 2854332,
-   "rgbaSha256": "988632af02fd7882e4f83d94bfa57b3cac81b1ca74f7859e2c3cc0cb08f12ad5"
+   "w": 2045,
+   "h": 342,
+   "bytes": 67487,
+   "memory": 2797560,
+   "rgbaSha256": "aff0c19daec7e92127d8ab0c3c895a5f9a1625c3ffaca7dda45a0acdf118b546"
   },
   "pieces/wharfgear_normal.png": {
-   "w": 2033,
-   "h": 351,
-   "bytes": 32243,
-   "memory": 2854332,
-   "rgbaSha256": "3c20476baedc326485982573ac56020a6f039c77f778d665f96ebbb3cc931898"
+   "w": 2045,
+   "h": 342,
+   "bytes": 33935,
+   "memory": 2797560,
+   "rgbaSha256": "b890f317956cc43a60127d71d38a0588c67e2b93a93da4de5f2dd7ff0cb0d4c6"
   },
   "pieces/wharfgear_over.png": {
-   "w": 1996,
-   "h": 322,
-   "bytes": 15596,
-   "memory": 2570848,
-   "rgbaSha256": "146567fe1625fbc501bcc6b44318b797a9a4c4edd03c8058f9b0fdf8a8f88b0e"
+   "w": 2044,
+   "h": 348,
+   "bytes": 18409,
+   "memory": 2845248,
+   "rgbaSha256": "f4f008870f77e9201419976e6dc74baf8b76e5a7851faa181e69ea2bfe0018be"
   }
  }
 }

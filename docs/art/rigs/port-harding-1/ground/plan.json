@@ -5513,7 +5513,8 @@
     44
    ]
   ],
-  "width": 2.6
+  "width": 2.6,
+  "waiting": true
  },
  "weir": {
   "id": "weir.phg",
@@ -9563,7 +9564,7 @@
     232,
     -58
    ],
-   "when": "below -2.2"
+   "when": "one arm of it at any low water; you can walk to it when the water is below -3.7"
   },
   {
    "id": "find.phg_eagle",
@@ -10092,7 +10093,8 @@
      20.8
     ]
    ],
-   "what": "tends the weir; brings the weir boat up on the flood"
+   "what": "tends the weir; brings the weir boat up on the flood",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_a_3",
@@ -10111,7 +10113,8 @@
      20.8
     ]
    ],
-   "what": "tends the weir; brings the weir boat up on the flood"
+   "what": "tends the weir; brings the weir boat up on the flood",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_b_1",
@@ -10130,7 +10133,8 @@
      20.8
     ]
    ],
-   "what": "tends the weir; hands baskets up"
+   "what": "tends the weir; hands baskets up",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_b_2",
@@ -10149,7 +10153,8 @@
      20.8
     ]
    ],
-   "what": "tends the weir; hands baskets up"
+   "what": "tends the weir; hands baskets up",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_b_3",
@@ -10168,7 +10173,8 @@
      20.8
     ]
    ],
-   "what": "tends the weir; hands baskets up"
+   "what": "tends the weir; hands baskets up",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_c_1",
@@ -10187,7 +10193,8 @@
      20.8
     ]
    ],
-   "what": "mends the weir's brush; salts herring"
+   "what": "mends the weir's brush; salts herring",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_c_2",
@@ -10206,7 +10213,8 @@
      20.8
     ]
    ],
-   "what": "mends the weir's brush; salts herring"
+   "what": "mends the weir's brush; salts herring",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_c_3",
@@ -10225,7 +10233,8 @@
      20.8
     ]
    ],
-   "what": "mends the weir's brush; salts herring"
+   "what": "mends the weir's brush; salts herring",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_d_1",
@@ -10244,7 +10253,8 @@
      20.8
     ]
    ],
-   "what": "drives the tractor out to the weir and home"
+   "what": "drives the tractor out to the weir and home",
+   "waiting": true
   },
   {
    "id": "station.phg_weir_d_2",
@@ -10263,7 +10273,8 @@
      20.8
     ]
    ],
-   "what": "drives the tractor out to the weir and home"
+   "what": "drives the tractor out to the weir and home",
+   "waiting": true
   },
   {
    "id": "station.phg_dulse_a_1",
@@ -11236,7 +11247,6 @@
      20.8
     ]
    ],
-   "season": "!winter",
    "what": "a deckhand off the cargo boat"
   },
   {
@@ -11256,7 +11266,6 @@
      20.8
     ]
    ],
-   "season": "!winter",
    "what": "a deckhand off the cargo boat"
   },
   {
@@ -11276,7 +11285,6 @@
      20.8
     ]
    ],
-   "season": "!winter",
    "what": "the cargo boat's mate: counts what goes ashore"
   },
   {
@@ -11296,7 +11304,6 @@
      20.8
     ]
    ],
-   "season": "!winter",
    "what": "the cargo boat's mate: counts what goes ashore"
   },
   {
@@ -11316,7 +11323,6 @@
      20.8
     ]
    ],
-   "season": "!winter",
    "what": "the cargo boat's mate: counts what goes ashore"
   },
   {
@@ -11522,7 +11528,8 @@
     ]
    ],
    "season": "spring",
-   "what": "dips for shad in spring"
+   "what": "dips for shad in spring",
+   "waiting": true
   },
   {
    "id": "station.phg_brook_b_1",
@@ -11542,7 +11549,8 @@
     ]
    ],
    "season": "spring",
-   "what": "dips for shad in spring"
+   "what": "dips for shad in spring",
+   "waiting": true
   },
   {
    "id": "station.phg_brook_b_2",
@@ -11562,7 +11570,8 @@
     ]
    ],
    "season": "spring",
-   "what": "dips for shad in spring"
+   "what": "dips for shad in spring",
+   "waiting": true
   },
   {
    "id": "station.phg_storekeeper_1",
@@ -12523,7 +12532,8 @@
     ],
     "tide": -5,
     "hour": "dusk",
-    "season": "summer"
+    "season": "summer",
+    "waiting": true
    },
    {
     "n": "3",

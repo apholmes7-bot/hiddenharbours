@@ -38,7 +38,7 @@ The foot of the wharf stands at -1.8, so **the harbour dries at every low water 
 | The harbour | water with a tide in it | a road at low water: carts, people, a brook |
 | The day | runs by the clock | runs by the water: the wharf is busy when there is some, the flats when there is none |
 | Behind | potato fields, spruce | dykes, drained meadows, hay on staddles, old orchards |
-| Tallest thing | a gable | the store on its posts, seen from the mud |
+| What stands over you | a gable | the wharf and the store on its posts, seen from the mud |
 | Boat yard | a slip | the mud: she sits on timbers, and you have until the tide is back |
 
 ## Where it lies
@@ -62,16 +62,16 @@ Every berth but one goes dry. That is the port. So each berth promises two thing
 | The long wharf, middle: the fishermen's | 26 m | 2.9 m | 4 to 5 hours | the same |
 | The visitors' stage | 14 m | 1.45 m | 6.5 hours | beside a stage that sits down with her; no ladder |
 | **The tide berth, for cargo boats** | 46 m | 3.4 m | 3 to 5 hours | upright on a prepared bed of raked gravel over brush and timber |
-| The yard's timbers | 20 m | 2.9 m | 3 to 5 hours | upright on timbers, a hand over the mud |
+| The yard's timbers | 20 m | 2.9 m | 3 to 5 hours | upright on timbers, knee high over the mud |
 | The creek wharf | 12 m | 0.8 m | 6 hours | hay scows, flat on the mud |
 | The small boats' stage | 7 m | 0.55 m | 7 hours | skiffs and punts |
 | **The Hole, the ships' anchorage** | 75 m | 5.0 m | always | never: 5.7 m of water or more at the lowest tide, over half a metre under the deepest keel |
 
-**Cargo boats call here on their rounds.** The island coaster (36 m) and the fuel coaster (42 m) come to the tide berth on any tide, sit down, work their cargo while the water is away, and leave on a later one. The gear on the wharf is a five-tonne derrick on the edge, hand trucks and the freight shed; she uses her own gear too. The coastal packet (60 m) and the refrigerated ship (74 m) are too deep for it: they lie in the Hole between two buoys, always afloat, and the port's scow brings the goods up on the flood. No ship over 110 m comes here at all.
+**Cargo boats call here on their rounds.** The island coaster (36 m) and the fuel coaster (42 m) come to the tide berth on any tide, sit down, work their cargo while the water is away, and leave on a later one. The gear on the wharf is a five-tonne derrick on the edge, hand trucks and the freight shed; she uses her own gear too. The coastal packet (60 m) and the refrigerated ship (74 m) are too deep for it: they lie in the Hole between two buoys, always afloat, and the port's scow brings the goods up on the flood. No ship over 110 m comes here at all. In winter the coaster comes on the days when the harbour is open; the ships do not.
 
 ## The place, from the water in
 
-- **Twelve withies**, cut saplings with a rag of colour, mark the channel. At high water they are twigs in a wide brown lake, their rags still clear of it. At low water you walk past most of them on dry ground, and they are as high as a house.
+- **Twelve withies**, cut saplings with a rag of colour, mark the channel: red on your right coming in, green on your left. A few bare ones stand between them for the port's own boats. At high water they are twigs in a wide brown lake, their rags still clear of it. At low water you walk past most of them on dry ground, and they are as high as a house.
 - **The Hole** is the one deep place left, with Dulse Ledge along its north side.
 - **The weir** stands on the flats to the east: stakes, brush and net, with a long fence to the shore. A cart goes out to it when the water is gone. *It waits for a reader's answer; see below.*
 - **The long wharf**, 120 m, on 41 rows of piles, weed to the high mark. On it the salt house, the twine shed, the fish house, the tide office and the freight shed. Under it, at low water, a place to walk.
@@ -117,7 +117,7 @@ The forge, the shops, the school and the church keep to the clock. Nothing else 
 **Things to find.**
 - the ribs of an old boat, and the stumps of the first wharf, both under water most of the day
 - a drowned wood: stumps far older than the port, still rooted, out at every low water
-- the anchor nobody came back for, out only on the biggest tides
+- the anchor nobody came back for: one arm of it shows at any low water, and on the bigger tides you can walk to it
 - the highest tide there ever was, cut as a line in the bridge's stone. It is above your head
 - the path to the hay barn on the south side, where nobody goes
 
@@ -127,7 +127,7 @@ The forge, the shops, the school and the church keep to the clock. Nothing else 
 
 | Season | What brings you |
 |---|---|
-| Spring | Shad run up the brook, and everyone has a net out; the orchards flower; every hull in the port wants scraping |
+| Spring | The orchards flower, and every hull in the port is turned over, tarred and painted. Shad run up the brook, with dip nets on a rail and two people at it, all of it waiting for a reader's answer |
 | Summer | Dulse on the racks, long evenings on the flats, last year's hay going out by scow from the creek wharf |
 | Autumn | The best of it: apples, cider, a gold marsh and the salt hay cut on it in the small tides, and all the barrels in the port going out full |
 | Winter | Ice cakes on the mud. The harbour shuts and opens by the day. Few come, so whoever does is fed |
@@ -138,7 +138,7 @@ The forge, the shops, the school and the church keep to the clock. Nothing else 
 
 ## With care
 
-People have lived on such a shore for thousands of years: this is home to the Mi'kmaq and the Wolastoqiyik. A weir of stakes and brush is far older than any port here. **Nothing in these pictures shows or names a community, clothing, boat or custom of theirs, and nothing was made up to fill the gap.** The weir is drawn as plainly as it can be, a working fence, and it is marked *waiting* in the lists, with everything that goes with it: its store on the shore, one boat, four people's work, one of the ten scenes, and some of the herring. Leave those rows out and the flats are whole; the port has its living without them. Two people with nets at the brook, where the shad run, wait for the same answer.
+People have lived on such a shore for thousands of years: this is home to the Mi'kmaq and the Wolastoqiyik. A weir of stakes and brush is far older than any port here. **Nothing in these pictures shows or names a community, clothing, boat or custom of theirs, and nothing was made up to fill the gap.** The weir is drawn as plainly as it can be, a working fence, and it is marked *waiting* in the lists, with everything that goes with it: the fence, its cart and the ruts to it, its boat, four people's work, one of the ten scenes, and some of the herring. Leave those rows out and the flats are whole; the port has its living without them. Its store on the shore can stay, as a net store. Two people at the brook, where the shad run, and the dip nets beside them wait for the same answer.
 
 What a Mi'kmaw reader and a Wolastoqey reader should be asked, before any of this goes into the game:
 

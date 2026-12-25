@@ -12,7 +12,7 @@ A harbour with no water in it, twice a day. The ground, the art, the scenes and 
 |---|---|
 | `ground/` | the plan as data (`places.cjs`), the heights (`field.cjs`), the ground kinds (`kinds.cjs`), the tide (`tide.cjs`), and what `build.cjs` makes of them: height and still-water pictures, six ground pictures, `plan.json`, `seams.json`; the banks (`banks.json`) |
 | `buildings/`, `pieces/` | what draws the thirty-seven buildings and the loose pieces |
-| `bake/` | the finished pictures, day, snow, night and signs, with normals and heights, and `port-harding.json`, which says where each one lies |
+| `bake/` | the finished pictures, day, snow, night and winter wreaths (`fest`), with normals and heights, and `port-harding.json`, which says where each one lies |
 | `place/` | where everything stands, set out by hand: things, works, boats, people by the water, lamps, birds, sounds, what grows |
 | `lists/` | the same as data for the game side, made from `place/` and `ground/` |
 | `scenes/` | the ten key scenes, 25 x 14 m in the game's camera, and what composes them |
@@ -22,7 +22,7 @@ A harbour with no water in it, twice a day. The ground, the art, the scenes and 
 
 ```
 node ground/build.cjs && node ground/banks.cjs   # the ground files
-node bake.cjs                                    # every picture, about 20 s
+node bake.cjs                                    # every picture, about 30 s
 node lists/build.cjs                             # the lists
 node scenes/scenes.cjs all                       # the ten scenes
 node chart.cjs && node review.cjs                # the sheets
@@ -33,4 +33,4 @@ node checks/art.cjs --prove                      # the baked pictures and the li
 ```
 Rows that say `waiting: true`, in `place/` and in `lists/`, belong to the weir and to the shad in the brook. They wait for a reader's answer; see `With care` in the design page.
 
-The lists need the bake, the last check needs both. Kits are read from the rest of `docs/art/rigs/`; run `git lfs pull` for the folders you use, and for `Assets/_Project/Art/Sprites/Buildings/NineMileCreek`, against which outlines are compared. Sheet 11 also wants the `review/` folders of `nine-mile-creek-1` and `new-scotland-1`. The sheets need the `playwright` package and a browser; nothing else is needed. The first drawing of trees, boats and people is slow; they are kept in `lib/cache/`, which is not committed.
+The lists need the bake, the last check needs both. Kits are read from the rest of `docs/art/rigs/`; run `git lfs pull` for the folders you use, and for `Assets/_Project/Art/Sprites/Buildings/NineMileCreek`, against which outlines are compared. Sheet 11 also wants the `review/` folders of `nine-mile-creek-1`, `new-scotland-1` and `st-peters-village-1`, and `EAST_POINT=` the folder `docs/art/rigs/east-point-1` from its own branch while that is not in main; without it that row is left out. The sheets need a browser that a script can drive; `lib/sheet.cjs` says which. Nothing else is needed. The first drawing of trees, boats and people is slow; they are kept in `lib/cache/`, which is not committed.

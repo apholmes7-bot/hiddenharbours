@@ -6,7 +6,7 @@ B('own', 'wharf_1', 'lobster_standard', 'spruce', { x: -46.4, bottom: 'own', wha
 B('guest', 'stage', 'lobster_standard', 'gelcoat', { x: -83, dy: -.7, bottom: 'own', what: 'another visitor, waiting for the water' });
 B('middle', 'wharf_2', 'cape_islander', 'mackerel', { x: -26.4, roll: -3, what: 'the oldest working boat here' });
 B('weir', 'wharf_2', 'weir_boat', '', { x: -12, waiting: true, what: 'the weir boat, up from the flats with fish' });
-B('coaster', 'tide', 'island_coaster', 'moss-green', { x: 31, what: 'the cargo boat on her round: in on one tide, out on the next but one', season: '!winter' });
+B('coaster', 'tide', 'island_coaster', 'moss-green', { x: 31, what: 'the cargo boat on her round: in on one tide, out on the next but one' });
 B('grid', 'grid', 'cape_islander', 'banks-white', { x: 77, bottom: 'half', what: 'on the yard\'s timbers for one tide, or as many as it takes', storm: false, winter: false });
 B('hay', 'creek', 'hay_boat', '', { x: -122, what: 'hay for the islands', season: 'summer|autumn' });
 B('small_a', 'small', 'skiff', 'bottle-green', { x: -106.8, dy: -.3, winter: false }); B('small_b', 'small', 'punt', 'squall-grey', { x: -100.6, dy: -.4, winter: false });

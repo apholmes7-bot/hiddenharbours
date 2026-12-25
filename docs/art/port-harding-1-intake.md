@@ -20,7 +20,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-harding-1/`
 1. **A tide of its own.** Ten metres here, 4.4 at home. Today the game has one tide everywhere: `RegionDef` carries a mean, an amplitude and an hour for each region, but nothing sets them when a region is entered. `plan.json` gives all three and the formula (`tide`: mean 0, amplitude 5 at springs and 2.25 at neaps, `phase_h` 1). This is the one thing the whole port hangs on.
 2. **The seam with Cobb's Flats.** The rule is that neighbours who share ground share a tide. Either Cobb's Flats has ten metres too, and the change comes further out where the water is deep, or the level is blended across Cobb's Flats, a region's width. The first is simpler and truer. Its mud is also painted redder than ours on the chart's branch: brown on both sides, please.
 3. **How fast it may rise.** At ten metres and the game's day the water climbs fastest at about 3.4 cm in a real second. A test, `TidePacingInvariantTests`, holds home to 1.6. That test is about home; this port needs its own figure, and somebody should look at whether it is fun or only fast.
-4. **The weir waits for a reader.** See `With care` in the design page. Every row that belongs to it says `"waiting": true`, in all four lists: leave those rows out and nothing is missing. That takes away the weir and its fence, the cart and the baskets, the weir boat, two sounds, and what `weir_a` to `weir_d` do there and `brook_a` and `brook_b` at the brook. Two things stay and need a hand: the building `ph_weir_store` becomes a net store, and `ph_house_g` has a bundle of stakes painted beside its door.
+4. **The weir waits for a reader.** See `With care` in the design page. Every row that belongs to it says `"waiting": true`, in the lists and in `plan.json` (the weir, its cart track, scene 2, the stations), and a check looks for any that does not: leave them out and nothing is missing. That takes away the weir and its fence, the stakes, the cart with its ruts and baskets, the weir boat, two sounds, what `weir_a` to `weir_d` do there, and `brook_a`, `brook_b` and the dip nets at the brook. Two things stay and need a hand: the building `ph_weir_store` becomes a net store, and `ph_house_g` has a bundle of stakes painted beside its door.
 
 ## What needs new game code, the smallest first
 
@@ -50,6 +50,10 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-harding-1/`
 - **`z`** is what the foot stands on, in metres over the mean water. Give it to the height picture, so that the sea covers the piece from below: a piece's height at any pixel is `z` plus its own height map. Nothing throws a shadow on the water that covers its foot, and no snow lies on what stands lower than +2.25.
 - **The fields.** `at` east and north; `when` the water it is there for, the hours, the season (`a|b` either, `!a` never), `storm: false` and `winter: false` taken in; `flat` lies on the ground and goes under with it; `waiting` see above; `afloat` the picture an ice cake changes to when the water has lifted it. A plant is one short row, `[name, x, y, seasons]`, and `{season}` in its name is the season's own picture.
 - **Names.** Every id is made from the thing and its place, so a row keeps its name when others come and go.
+- **Layers.** `day`, `snow`, `night` (lit windows and lamps), `normal`, `height`, and `fest` on eighteen buildings: a wreath on the door for the weeks of midwinter. The trade signs are painted into the day picture.
+- **People and hulls** are not baked here. `lib/folk.cjs` draws them from the people kit (`docs/art/rigs/character/rig13`), `lib/hulls.cjs` from the fleet kits, `lib/flora.cjs` and `lib/beasts.cjs` from the plant, bird and farm kits; the names in the lists are what these take.
+- **Decks in winter:** the wet planks, and on each tile the snow made for that one place, in the order the list gives. What is walked is shovelled: along the edge, to the doors, round the hoist and the derrick. Move one of these, and its way in `pieces/tidewall.cjs` moves with it.
+- **`spare`** at the end of `placements.json` names what is drawn and stands nowhere yet.
 - **Lamps.** No light is painted on the ground. The pools, the glints on black water, the fog and the wakes in the scenes are stand-ins for the game's own.
 
 ## An order that is whole at each step
@@ -66,13 +70,13 @@ New pictures only, RGBA with nothing compressed. The kits' own pieces are alread
 
 | | MB in memory |
 |---|---|
-| Everything a summer day shows, colour alone | 60.3 |
-| The same with normals and heights at full size | 180.8 |
-| The same with normals at half size and heights in two bytes | **105.4** |
-| Snow, lit windows, signs and all five waters added | 223.4 |
+| Everything a summer day shows, colour alone | 62.7 |
+| The same with normals and heights at full size | 188.1 |
+| The same with normals at half size and heights in two bytes | **109.7** |
+| At full size, with snow, lit windows and winter wreaths as well | 242.8 |
 | The ground: height, still water, six splats | 47.9 |
 
-252 picture files, 4.4 MB on disk. The walls, stairs and brow drawn for five waters take 14 MB of the colour. One picture of each instead of five is enough for a first version and saves 11, and as much again in normals and in heights.
+253 picture files, 4.4 MB on disk. The walls, the stone bank and the brow drawn for five waters take 15 MB of the colour. One picture of each instead of five is enough for a first version and saves 12, and as much again in normals and in heights. The snow of the decks is a sheet of its own, 11 MB, to be loaded in winter alone; it has no normals and no heights, for it is one flat coat.
 
 ## What the kits lack
 
@@ -83,7 +87,7 @@ Nothing of this was drawn; the pictures use the nearest thing that exists.
 - **What people do:** picking from a tree, pitching hay up, mowing, milking, two people on one saw, pulling boots out of mud.
 - **Animals:** horses, sandpipers and plovers, geese, swallows, shad. An ox pair, cows, sheep and hens are new here as pictures that stand still; nothing of them walks, and a farm tractor draws the carts.
 - **Wires:** the poles along the street carry none. The game's own lines would do.
-- **Boats:** an open wooden boat of nine metres for the weir and a hay scow: both are drawn here as pieces, not as hulls that can sail.
+- **Boats:** an open wooden boat of nine metres for the weir and a hay scow: both are drawn here as pieces, not as hulls that can sail. The port's scow, which brings goods up from the ships in the Hole, is not drawn at all; the hay scow without its hay would do.
 
 ## Where the brief, the repository and this differ
 
@@ -97,8 +101,10 @@ Nothing of this was drawn; the pictures use the nearest thing that exists.
 
 Checked by code, and each check shown to notice when its subject is spoiled:
 
-- **The ground and the plan** (`checks/ground.cjs`, 21 checks): no lot overlaps a lot, a road or a wharf's edge; every door reaches the street on dry ground; every boat that dries comes in with water under her on the weakest high tide and sits down on every low one; the Hole keeps its ships afloat at the lowest of all; a boat can sail to every berth from the east door; more than half of the map is water when it is full; nothing the town stands on is ever under water; no road steeper than one in six; the brook runs downhill to the sea; the east edge is Cobb's Flats' own bed; the same seed gives the same files.
-- **Every piece as it is painted** (`checks/pieces.cjs`, 7 checks): solid or empty, no half see-through pixel; no lone pixels; whole normals and heights; nothing painted outside its picture; no two buildings with one outline; light only from fittings that are drawn.
-- **The baked pictures and the lists** (`checks/art.cjs`, 30 checks): no dark outlines on what is built, measured against the houses of Nine Mile Creek; nothing stands in a wall, on a way or in another thing; doors in the lists are where they are painted; nothing drifts off on the flood; boats lie right at every water, float in the pictures that say so, and their lines end on a post; the marks stand over the highest tide; nobody is in two places, changes clothes or stands on air; half the people are on the flats at low water and half on the wharf at high; the flats are empty in a storm; every name is used once; every picture is drawn a second time and compared.
+- **The ground and the plan** (`checks/ground.cjs`, 21 checks): no lot overlaps a lot, a road or a wharf's edge; every door but the store's, which opens on its own gallery, reaches the street on dry ground; every boat that dries comes in with water under her on the weakest high tide and sits down on every low one; the Hole keeps its ships afloat at the lowest of all; a boat can sail to every berth from the east door; more than half of the map is water when it is full; nothing the town stands on is ever under water; no road steeper than one in six; the brook runs downhill to the sea; the east edge is Cobb's Flats' own bed; the same seed gives the same files.
+- **Every piece as it is painted** (`checks/pieces.cjs`, 8 checks): solid or empty, no half see-through pixel; hardly any lone pixels, 1.2 in a hundred at most; no dark line drawn round a building (at most 8 in a hundred of its edge pixels are near black against what lies inside; by the same rule the houses of Nine Mile Creek have 0 to 1), and none all round a loose piece (40, for planks and staves show a dark lower side); whole normals and heights; nothing painted outside its picture; no two buildings with one outline; light only from fittings that are drawn.
+- **The baked pictures and the lists** (`checks/art.cjs`, 31 checks): no building has the silhouette of a house at Nine Mile Creek; everything that belongs to the weir is marked; nothing stands in a wall, on a way or in another thing; doors in the lists are where they are painted; nothing drifts off on the flood; boats lie right at every water, float in the pictures that say so, and their lines end on a post; the marks stand over the highest tide; nobody is in two places, changes clothes or stands on air; half the people are on the flats at low water and half on the wharf at high; the flats are empty in a storm; every name is used once; every picture is drawn a second time and compared.
+
+Told apart by eye, on review sheet 11: in black from East Point, Nine Mile Creek and New Scotland, and in one screen from these, the city and St Peters. East Point is taken from its own branch, for it is not in main yet.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, the water at ten metres on the shore's edge, sorting by the game's own rules, colliders, real light on the normals, how it feels to wait for a tide.

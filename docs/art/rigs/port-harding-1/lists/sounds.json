@@ -1,6 +1,6 @@
 {
  "schema": "port-harding/sounds@1",
- "note": "sounds the region expects. at: a point, a line or a place, region metres; reach: metres at which it is gone; water: the level it is heard at, [from, to) in metres; run: only while the tide falls (ebb) or rises (flood); once: a single sound at that moment; with: heard with that thing; every: how often; wx: weather; reach 0: heard everywhere. No file exists for any of them.",
+ "note": "sounds the region expects. at: a point, a line or a place, region metres; reach: metres at which it is gone; water: the level it is heard at, [from, to) in metres; run: only while the tide falls (ebb) or rises (flood); once: a single sound at that moment; with: heard with that thing; every: how often; weather: !storm, not in a storm; reach 0: heard everywhere. No file exists for any of them.",
  "sounds": [
   {"id":"sound.phg_drip","what":"water dripping off weed and timber, many at first and then few: the wharf an hour after the tide has left it","at":[[-60,69],[60,69]],"reach":26,"loop":true,"water":[-9,-1.8],"louder":"just after the water has gone"},
   {"id":"sound.phg_mud_tick","what":"the flats ticking and popping as they drain","at":"the flats","reach":60,"loop":true,"water":[-9,-1.8]},
