@@ -171,7 +171,7 @@
   {"id":"lamp.epw_court_2","type":"metalHalide","at":[-53,70.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_2","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_court_3","type":"metalHalide","at":[-9,70.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_3","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_court_4","type":"metalHalide","at":[25,66.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_4","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
-  {"id":"lamp.epw_court_5","type":"metalHalide","at":[59,74.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_5","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
+  {"id":"lamp.epw_court_5","type":"metalHalide","at":[59,73.16],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_5","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_court_6","type":"metalHalide","at":[119,58.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_6","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_court_7","type":"metalHalide","at":[143,66.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_7","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_court_8","type":"metalHalide","at":[184,64.06],"heightM":6.2,"reachM":13,"colour":"#d6e8ff","on":"lamp.epw_court_8","what":"the lamp over the yard","lit":"dusk to dawn, and all day in a storm or a fog"},

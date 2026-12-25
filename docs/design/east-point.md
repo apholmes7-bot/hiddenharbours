@@ -30,9 +30,9 @@ The city is brick and does every trade. New Scotland is grey granite and moves c
 
 ## Where it lies
 
-**The rectangle, in the shared frame's metres: x 1900 to 2860, y -460 to 60.** That is 960 x 520 m with its middle at (2380, -200). East Point's own metres have (0, 0) in the middle, so shared = own + (2380, -200). 58 percent is water at mean tide.
+**The rectangle, in the shared frame's metres: x 1900 to 2860, y -460 to 60.** That is 960 x 520 m with its middle at (2380, -200). The marks further down are given in East Point's own metres, which start from that middle. 58 percent is water at mean tide.
 
-**The doors, each as a line in the shared frame:**
+**The doors, each as a line in the shared frame.** Heights and beds here are metres above or below the middle of the tide: a bed of -4.00 lies four metres down at half tide, and 1.8 m down at the lowest.
 
 | Door | Line | Length | Leads to | Bed | State |
 |---|---|---|---|---|---|
@@ -64,6 +64,7 @@ The East Water is 4 m deep and stays so. At the lowest tide that leaves 1.8 m.
 
 - **A lobster boat, a Cape Islander or a skiff** crosses it on any tide and comes straight at the point from the west.
 - **A side dragger (2.9 m)** can cross only for a bit more than half of a big tide, **a stern trawler (4.2 m)** for well under half of it.
+- **When a dragger or a trawler is your own**, those hours are yours too, for as long as the strait is not drawn: until then there is no other way out for you.
 - So the fleet goes by the **dug way**: from the strait, along the north shore, round the light and in at the gap. 40 m wide, bed -7.5. It is the only road a trawler has on every tide, and it is why the town is on this corner and not on a kinder one.
 
 Off the point lie the **ledges**, awash at half tide, with seals on them at low water. **From the west**, steer for the red light on the end of the breakwater, not for the big one, and leave the bell to port. **From the north**, keep outside the bell, round the ledges, and then in. The two heads stand 70 m apart, wider than one screen: you find the red one, round it, and the water goes flat.
@@ -99,7 +100,7 @@ Walls, by their faces: the **landing quay** is rusted steel sheet pile under a c
 
 ## How deep, and who may lie here
 
-**Proposal: deep enough that every working motor boat of the fleet floats at the lowest tide, and no deeper.** The game has two stern trawlers. The one that lies here draws 4.2 m, her newer sister 4.3, and the berths are dug for the sister: with 0.45 m kept under her she needs -6.95, and the fleet's water is -7.2. Draughts are the ones the game itself grounds a boat on. The kits' only true longliner is a sailing schooner, 40 m and 4.5 m deep; she has no berth here, and the Cape Islanders do that work.
+**Proposal: deep enough that every working motor boat of the fleet floats at the lowest tide, and no deeper.** The game has two stern trawlers. The one that lies here draws 4.2 m, her newer sister 4.3, and the berths are dug for the sister: she draws 4.3 m, the lowest tide takes 2.2 m, and 0.45 m is kept under her. That makes 6.95 m, and the fleet's water is dug to 7.2. Draughts are the ones the game itself grounds a boat on. The kits' only true longliner is a sailing schooner, 40 m and 4.5 m deep; she has no berth here, and the Cape Islanders do that work.
 
 | Berth | Boats | Longest | Deepest it takes | Then under the keel at the lowest tide |
 |---|---|---|---|---|
@@ -109,8 +110,9 @@ Walls, by their faces: the **landing quay** is rusted steel sheet pile under a c
 | The plant's own | 1 | 25 m | 2.9 m | 0.7 m |
 | Fleet wharf, first rank | 3 abreast | 39 m | 4.3 m | 0.7 m |
 | Second to fourth rank | 3 abreast | 28 m | 3.05 m | 1.95 m |
-| Fifth and sixth rank | 2 abreast | 28 and 25 m | 3.05 m | 1.95 m |
-| Fleet wharf, north side | longliners and big lobster boats, 2 abreast | 15 m | 1.45 m | 2.15 m |
+| Fifth rank | 2 abreast | 28 m | 3.05 m | 1.95 m |
+| Sixth rank, by the yard | 2 abreast | 25 m | 2.9 m | 2.1 m |
+| Fleet wharf, north side | longliners and big lobster boats, 2 abreast, the last berth 1 | 15 m | 1.45 m | 2.15 m |
 | One winter berth on the north side | 1 | 28 m | 3.05 m | 0.55 m |
 | The yard's fitting-out berth | 1 | 28 m | 3.05 m | 1.95 m |
 | **Your own berth**, at the floats | 1 | 14.6 m | 1.45 m | 0.55 m |
@@ -124,7 +126,7 @@ At half past nine on a summer evening 26 boats are in, at half past ten in the f
 - **The fleet wharf** runs west from the shore, 230 x 16 m. Boats on both sides, the big ones to the south where you see them. Nets, drums, doors and gallows down the south edge; the crews' lockers on the north.
 - **The small boats' corner** is a little red beach and a long float with three fingers. A gangway comes down to it from the quay, steep at low water and nearly level at high. Your berth is the first one at its foot.
 - **The yard** has a slip that runs east and west, so the boat on the cradle lies side on to you, one big shed, a winch house, an engine shop. There is no travel lift, the wheeled crane that carries boats; that is the city's.
-- **The net loft and the gear stores** stand in one long low line east of the basin, 115 m of silver shingle, with the drying field before them.
+- **The net loft and the gear stores** stand in one long low line east of the basin, 133 m of silver shingle from end to end, with the drying field before them.
 - **The street** runs along the top of a red wall, 7 m up, one side only. The other side is a rail, a gravel walk, and the whole harbour under it. Two stairs go down. Behind the shops a lane runs past sheds, washing, woodpiles and pots.
 - **The hill** has a church and a small school, and the **row**: seven company houses built alike that have grown apart.
 - **The point** has the light, its keeper's house and the fog signal, and on the cliff above the outer basin a **memorial** to those lost at sea: a plain red stone, a flat place for flowers, a bench. No names.
@@ -144,12 +146,12 @@ Checked by code: every door reached dry-shod from your berth, whole lorry trips 
 
 | Hour | What you see and hear |
 |---|---|
-| 04:30 | Deck lights and wheelhouses come on down the wharf one after another, then the first engine. Boxes go out in rows. The cafe is open |
+| 04:30 | Since six minutes past four the deck lights have come on along the wharf, one boat after another, and the engines after them. Boxes go out in rows. The cafe is open |
 | 05:00 | The bell. The sale runs down the rows till seven, first by lamp and then by daylight |
 | 07:00 | The fleet is away and the wharf is thin. Boxes go to the plant and into the lorries |
 | 09:00 to 12:00 | The lorries leave up the hill. The quay is quiet, and gulls have it. Nets mended in the field, a mallet in the yard, people on the street |
 | 12:00 | The yard's bell, and out of summer the school's. The quay empties, and part of it turns up at the cafe door |
-| 14:30 to 18:00 | The boats come home and the quay fills a second time. Hoists, ice wheeled to the hall, the plant's belt running |
+| 14:30 to 18:00 | The boats come home, the last of them not till half past eight, and the quay fills a second time. Hoists, ice wheeled to the hall, the plant's belt running |
 | 19:00 | The wharf winds down: one coils a rope, one sits with a mug, three talk, and the girl from the cafe has more mugs. From half past seven, two at a fire in a drum |
 | 21:30 | Lamps on the wharf, a fire in a drum, a few who talk, the rooming house lit, the light turning |
 
@@ -166,7 +168,7 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 
 **Sell at the auction.** The buyer at Nine Mile Creek pays at once and a little under. Here you set your boxes in the rows before dawn and wait for the bell. Big lots, fine fish and well iced boxes do best. It is higher, slower and never certain: on a poor morning you take what is bid, sell to the plant next door, which always buys and never pays for beauty, or ice your boxes and try tomorrow. Nobody sells on the first visit. The trade seal you earn at Nine Mile Creek, or a word from a skipper you have worked for, opens the sale to you.
 
-**Gear and boats of the middle size.** Oilskins and boots, a better sounder, nets, trawl doors, wire. The yard hauls you out, paints your bottom, looks at your engine, and has a used Cape Islander standing ashore for sale. Licences are not sold over a counter, here or anywhere.
+**Gear and boats of the middle size.** Oilskins and boots, a better sounder, nets, trawl doors, wire. The yard hauls you out, paints your bottom, looks at your engine, and has a used Cape Islander standing ashore for sale. No licence is sold at East Point: the shellfish and the cod licence come from the store at home and the harbourmaster at Nine Mile Creek, and lobster and crab are never sold over any counter.
 
 **A berth of your own.** The first one at the foot of the gangway. Lie there at the lowest tide, sleep aboard or take a room up the street, and be at the sale without crossing the East Water in the dark. When you own a dragger she lies in the ranks with the fleet: that is the day you belong here.
 

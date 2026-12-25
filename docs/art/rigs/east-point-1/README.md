@@ -36,7 +36,7 @@ node review.cjs [2 to 12]        the review sheets, once those are drawn
 | `scenes/` | the world put together, the ten scenes |
 | `bake/` | the delivery: 312 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 199 reused pieces |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 21 checks of the plan, 42 of the pictures and lists |
+| `checks/` | 24 checks of the plan, 43 of the pictures and lists |
 
 ## How the pictures are made
 
