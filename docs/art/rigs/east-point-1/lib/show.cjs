@@ -1,6 +1,6 @@
 'use strict';
 /* node lib/show.cjs <buildings/x|pieces/x[:name]> [out.png] [day|snow|night|normal|height|all] [zoom] [x0 y0 x1 y1]   a look at one piece on plain ground. For the hand that draws, not a deliverable. */
-const path = require('path'), fs = require('fs'), A = require('./painter.cjs'), [, , what, out = '/tmp/show.png', mode = 'all', z = '1', ...win] = process.argv, [file, sub] = what.split(':');
+const path = require('path'), fs = require('fs'), A = require('./painter.cjs'), [, , what, out = require('path').join(__dirname, 'cache/show.png'), mode = 'all', z = '1', ...win] = process.argv, [file, sub] = what.split(':');
 const M = require(path.join(__dirname, '..', file + '.cjs')), list = M.draw ? [M.draw()] : (M.list || M.PIECES).filter(p => !sub || p.name === sub).map(p => p.draw()), GROUND = { day: [152, 134, 112], snow: [226, 232, 238], night: [34, 38, 46], fest: [226, 232, 238], normal: [60, 60, 60], height: [60, 60, 60] };
 const modes = mode === 'all' ? ['day', 'snow', 'night', 'normal'] : [mode], cells = list.map(l => A.cell(l)); const wide = Math.max(...cells.map(q => q.w)), perRow = Math.max(1, Math.floor(1900 / Math.min(1900, wide + 16))); const rows = []; let row = []; for (const q of cells) { if (row.length === perRow) { rows.push(row); row = []; } row.push(q); } rows.push(row);
 const W = Math.min(cells.length, perRow) * (wide + 16) + 16, H1 = rows.reduce((s, r) => s + Math.max(...r.map(q => q.h)) + 16, 16), H = H1 * modes.length, px = Buffer.alloc(W * H * 4);

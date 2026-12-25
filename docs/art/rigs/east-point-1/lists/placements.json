@@ -376,7 +376,8 @@
   {"id":"building.epw_fish_conveyor","piece":"fish_conveyor","at":[33.5,58],"z":3.4,"kit":"new: east-point-1/buildings/plant.cjs"},
   {"id":"building.epw_fuel_pumps","piece":"fuel_pumps","at":[-104,34.6],"z":3.4,"kit":"new: east-point-1/buildings/harbour.cjs"},
   {"id":"building.epw_slip_wall","piece":"slip_wall","at":[161,-87.3],"z":3.5,"kit":"new: east-point-1/pieces/quays.cjs"},
-  {"id":"building.epw_cradle","piece":["cradle_ew_back","cradle_ew_front"],"at":[184,-90.64],"z":3.5,"holds":"boat.epw_on_the_slip","what":"the back is drawn before the boat, the front after her","kit":"new: east-point-1/pieces/yard.cjs"}
+  {"id":"building.epw_cradle","piece":["cradle_ew_back","cradle_ew_front"],"at":[184,-90.64],"z":3.5,"holds":"boat.epw_on_the_slip","what":"the back is drawn before the boat, the front after her","kit":"new: east-point-1/pieces/yard.cjs"},
+  {"id":"building.epw_stern_gear","piece":"hull_stern_gear","at":[173.7,-89.55],"z":3.5,"holds":"boat.epw_on_the_slip","what":"the rudder, propeller and skeg of the boat on the cradle: after the cradle's back, before the boat, and only while she is there","kit":"new: east-point-1/pieces/yard.cjs"}
  ],
  "walls": [
   {"what":"the landing quay's side","from":[-118,30],"to":[128,30],"lip":3.4,"laid":[["quay_sheet_a",-112],["quay_sheet_b",-100],["quay_sheet_a",-88],["quay_sheet_b",-76],["quay_sheet_a",-64],["quay_sheet_b",-52],["quay_sheet_a",-40],["quay_sheet_b",-28],["quay_sheet_a",-16],["quay_sheet_b",-4],["quay_sheet_a",8],["quay_sheet_b",20],["quay_sheet_a",32],["quay_sheet_b",44],["quay_sheet_a",56],["quay_sheet_b",68],["quay_sheet_a",80],["quay_sheet_b",92],["quay_sheet_a",104],["quay_sheet_b",116],["quay_sheet_a",128,122,128]]},

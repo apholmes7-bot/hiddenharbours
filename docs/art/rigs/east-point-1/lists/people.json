@@ -2,9 +2,9 @@
  "schema": "east-point/people@2",
  "note": "by job; no names: names are the owner's to give. day: hours, the picture that shows the work, and where they stand (region metres). A place aboard is [berth, rank out from the wall, metres forward, metres to starboard]. figure: one worker is one figure all day; the few with two pictures wear the same clothes in both. In winter ep_ pictures have a twin that begins ew_.",
  "count": 111,
- "people to be seen, a summer weekday": {"2":1,"5":40,"7":42,"9":40,"13":25,"19":7,"4.5":22,"10.5":41,"16.5":47,"21.5":13},
- "a winter weekday": {"2":1,"5":40,"7":44,"9":39,"13":22,"19":7,"4.5":22,"10.5":36,"16.5":41,"21.5":13},
- "a storm day": {"2":1,"5":8,"7":14,"9":17,"13":14,"19":14,"4.5":3,"10.5":16,"16.5":13,"21.5":5},
+ "people to be seen, a summer weekday": {"04:30":22,"05:00":40,"07:00":42,"09:00":40,"10:30":41,"13:00":25,"16:30":47,"19:00":7,"21:30":13,"02:00":1},
+ "a winter weekday": {"04:30":22,"05:00":40,"07:00":44,"09:00":39,"10:30":36,"13:00":22,"16:30":41,"19:00":7,"21:30":13,"02:00":1},
+ "a storm day": {"04:30":3,"05:00":8,"07:00":14,"09:00":17,"10:30":16,"13:00":14,"16:30":13,"19:00":14,"21:30":5,"02:00":1},
  "people": [
   {"id":"worker.epw_auctioneer","job":"calls the sale and rings the bell","figure":"auctioneer","weather":"!storm","day":[{"from":4.4,"to":7.4,"picture":"ep_auctioneer","at":[-21.2,42.9]}]},
   {"id":"worker.epw_clerk","job":"writes down what is sold, and to whom","figure":"wendell_tally","weather":"!storm","day":[{"from":4.4,"to":7.6,"picture":"q_wendell_tally","at":[-24,42.7]},{"from":9,"to":12,"picture":"q_wendell_tally","at":[-14,43.4]}]},

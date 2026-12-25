@@ -109,7 +109,7 @@ const L = (id, what, x, y, w, d, h, z, o) => Object.assign({ id: 'lot.epw_' + id
 P.lots = [
   /* the landing quay, west to east */
   L('fuel', 'the fuel and ice-ticket hut', -111.5, 48, 7, 5.5, 4.6, 3.4, { group: 'quay', art: 'new' }), L('harbour_office', 'the harbour office: berths, dues, the weather board, the harbour radio', -76, 50, 11, 8, 8.6, 3.4, { group: 'quay', art: 'new' }),
-  L('auction', 'the auction hall', -20, 48, 56, 17, 13.4, 3.4, { group: 'quay', art: 'new', doors: 9 }), L('ice', 'the ice house, its tower and its chutes', 32, 40, 15, 13, 19, 3.4, { group: 'quay', art: 'new' }),
+  L('auction', 'the auction hall', -20, 48, 56, 17, 13.4, 3.4, { group: 'quay', art: 'new', doors: 9 }), L('ice', 'the ice house, its tower and its chute', 32, 40, 15, 13, 19, 3.4, { group: 'quay', art: 'new' }),
   L('plant', 'the fish plant', 88, 57, 58, 18, 10.4, 3.4, { group: 'quay', art: 'new' }), L('bait', 'the bait shed', 134, 34, 11, 8, 5.6, 3.4, { group: 'quay', art: 'new' }), L('boxes', 'the box store', 160, 50, 18, 10, 6.6, 3.4, { group: 'quay', art: 'new' }),
   /* the fleet wharf */
   L('lockers', 'the crews\' gear lockers, a row of twelve doors', 62, -31.6, 26, 3.4, 3.4, 3.4, { group: 'wharf', art: 'new' }), L('hoist_house', 'the hoist man\'s hut', -71, -31.8, 4, 3.6, 3.6, 3.4, { group: 'wharf', art: 'new' }),
@@ -147,7 +147,7 @@ P.pools = { id: 'pools.epw', name: 'the tide pools', poly: [[-64, -163], [-10, -
 /* ---- berths. Every one is checked: afloat at the lowest tide with 0.45 m under the keel ---- */
 const B = (id, what, x0, x1, y, abreast, max, draught, o) => Object.assign({ id: 'berth.epw_' + id, what, x: [x0, x1], y, heading: 'E', abreast, maxLength: max, maxDraught: draught }, o);
 P.berths = [
-  B('landing_1', 'landing at the hall, west', -66, -26, 30, 1, 39, 4.3, { use: 'come in, land, leave' }), B('landing_2', 'landing at the hall, east', -22, 18, 30, 1, 39, 4.3, { use: 'come in, land, leave' }), B('ice', 'under the ice chutes', 22, 51.5, 30, 1, 28, 3.05, { use: 'take ice, leave' }),
+  B('landing_1', 'landing at the hall, west', -66, -26, 30, 1, 39, 4.3, { use: 'come in, land, leave' }), B('landing_2', 'landing at the hall, east', -22, 18, 30, 1, 39, 4.3, { use: 'come in, land, leave' }), B('ice', 'under the ice chute', 22, 51.5, 30, 1, 28, 3.05, { use: 'take ice, leave' }),
   B('fuel', 'the fuel berth', -114, -72, 30, 1, 39, 4.3, { use: 'take fuel, leave' }), B('plant', 'the plant\'s own berth', 54, 82, 30, 1, 25, 2.9, { bedNote: 'inner basin' }),
   B('fleet_1', 'the fleet wharf, first rank', -83, -42.5, -44, 3, 39, 4.3), B('fleet_2', 'the fleet wharf, second rank', -41, -12, -44, 3, 28, 3.05), B('fleet_3', 'the fleet wharf, third rank', -11, 18, -44, 3, 28, 3.05), B('fleet_4', 'the fleet wharf, fourth rank', 19, 48, -44, 3, 28, 3.05), B('fleet_5', 'the fleet wharf, fifth rank', 49, 78, -44, 2, 28, 3.05), B('fleet_6', 'the fleet wharf, by the yard', 79, 106, -44, 2, 25, 2.9),
   B('long_1', 'the longliners', -80, -60, -28, 2, 15, 1.45, { side: 'N' }), B('long_2', 'the longliners', -58, -38, -28, 2, 15, 1.45, { side: 'N' }), B('long_3', 'the big lobster boats', -36, -18, -28, 2, 15, 1.45, { side: 'N' }), B('long_4', 'the big lobster boats', -16, 2, -28, 2, 15, 1.45, { side: 'N' }), B('drag_n', 'a dragger\'s winter berth', 6, 36, -28, 1, 28, 3.05, { side: 'N' }), B('long_5', 'the big lobster boats', 40, 57, -28, 1, 15, 1.45, { side: 'N' }),

@@ -1,15 +1,15 @@
 {
  "schema": "east-point/bake@1",
  "ppu": 32,
- "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. Depth is drawn at 0.643 and height at 0.766.",
+ "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x, y, width, height in pixels from the top left of the day picture. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766.",
  "spaces": {
   "normal": "view space: x right, y up, z to the camera; (n x .5 + .5) x 255; empty 128,128,255",
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
   "pictures": 312,
-  "bytesOnDisk": 2584805,
-  "bytesInMemory": 251277892
+  "bytesOnDisk": 2582672,
+  "bytesInMemory": 250838764
  },
  "pieces": {
   "auction_hall": {
@@ -11608,7 +11608,7 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      386,
+      1,
       1051
      ],
      "w": 699,
@@ -11625,7 +11625,7 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      386,
+      1,
       1051
      ],
      "w": 699,
@@ -11642,7 +11642,7 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      386,
+      1,
       1051
      ],
      "w": 699,
@@ -11659,7 +11659,7 @@
     "snow": {
      "file": "pieces/quays_over.png",
      "at": [
-      771,
+      386,
       32
      ],
      "w": 690,
@@ -11830,85 +11830,6 @@
      "pivotUnity": [
       0.5,
       0.067
-     ]
-    }
-   },
-   "what": "the street's wall, red sandstone: 12 m, repeats",
-   "metres": [
-    12,
-    0.5,
-    3.4
-   ]
-  },
-  "terrace_open": {
-   "drawnBy": "pieces/quays.cjs",
-   "layers": {
-    "day": {
-     "file": "pieces/quays_day.png",
-     "at": [
-      1,
-      1051
-     ],
-     "w": 384,
-     "h": 91,
-     "pivotPx": [
-      192,
-      2
-     ],
-     "pivotUnity": [
-      0.5,
-      0.978
-     ]
-    },
-    "normal": {
-     "file": "pieces/quays_normal.png",
-     "at": [
-      1,
-      1051
-     ],
-     "w": 384,
-     "h": 91,
-     "pivotPx": [
-      192,
-      2
-     ],
-     "pivotUnity": [
-      0.5,
-      0.978
-     ]
-    },
-    "height": {
-     "file": "pieces/quays_height.png",
-     "at": [
-      1,
-      1051
-     ],
-     "w": 384,
-     "h": 91,
-     "pivotPx": [
-      192,
-      2
-     ],
-     "pivotUnity": [
-      0.5,
-      0.978
-     ]
-    },
-    "snow": {
-     "file": "pieces/quays_over.png",
-     "at": [
-      386,
-      32
-     ],
-     "w": 384,
-     "h": 6,
-     "pivotPx": [
-      192,
-      4
-     ],
-     "pivotUnity": [
-      0.5,
-      0.333
      ]
     }
    },
@@ -23933,31 +23854,31 @@
   },
   "pieces/quays_day.png": {
    "w": 1926,
-   "h": 1143,
-   "bytes": 56925,
-   "memory": 8805672,
-   "rgbaSha256": "3188a747b4b858348e7c3a588c1afa11b0efa67f7135ee4db854b7c3039552fc"
+   "h": 1124,
+   "bytes": 55621,
+   "memory": 8659296,
+   "rgbaSha256": "9b6e7d91c313976600394fa5e4ec96f0289e4229135aae6306ee6dcb30536af9"
   },
   "pieces/quays_height.png": {
    "w": 1926,
-   "h": 1143,
-   "bytes": 17051,
-   "memory": 8805672,
-   "rgbaSha256": "3511c1923fbac9ef190d81c2cd5e0a1e85e2b8f7e5aedd98dccea8db150a10b4"
+   "h": 1124,
+   "bytes": 16500,
+   "memory": 8659296,
+   "rgbaSha256": "024cd501ff6fb7e28d46249f818f249813d62c58dac5fd762c6ca5bb236a74cb"
   },
   "pieces/quays_normal.png": {
    "w": 1926,
-   "h": 1143,
-   "bytes": 12015,
-   "memory": 8805672,
-   "rgbaSha256": "1dfcaccda101a08f50351961ce46da2303a54881b665148fb480be5e8d1c62de"
+   "h": 1124,
+   "bytes": 11808,
+   "memory": 8659296,
+   "rgbaSha256": "9be15a5dac1fdf436a0d5130bbbc7c095397dee255015ee3897984d5e3681c9d"
   },
   "pieces/quays_over.png": {
    "w": 1918,
    "h": 41,
-   "bytes": 1369,
+   "bytes": 1298,
    "memory": 314552,
-   "rgbaSha256": "807b947acdf6c0d782478001f4afc6bb6af37470bc3d0355aca9052d2062389a"
+   "rgbaSha256": "d5364ebfaf1110f342e3cd2ff01b0459cae9b4b4aa57999679df97100f5963a0"
   },
   "pieces/shore_day.png": {
    "w": 2023,

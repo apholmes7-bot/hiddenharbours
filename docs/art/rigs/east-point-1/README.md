@@ -5,7 +5,7 @@ A whole region: the commercial fishing port on the east side of the home bay, as
 
 Look first at `review/`, twelve numbered sheets made to be read on a phone.
 
-Run from this folder (Node 18 or later, nothing to install; a browser is used for the words on the sheets and for nothing else):
+Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need the `playwright` package with a browser, to set the words on the sheets.
 
 ```
 node ground/build.cjs            heights, still water, six splats, plan.json, seams.json        20 s
@@ -17,20 +17,24 @@ node checks/art.cjs --prove      the pictures and lists, likewise; then everythi
 node chart.cjs                   the map
 node scenes/scenes.cjs all       the ten key scenes, 800 x 448, about 7 s each (longer the first time: the kits' pieces are drawn and kept)
 node scenes/aerial.cjs OUT x0 x1 y0 y1 [shrink] [hour] [season] [t] [weather]     any stretch, made smaller
-node review.cjs [2 to 12]        the review sheets
+node scenes/aerial.cjs lib/cache/harbour.png -264 236 -184 161 10                 sheet 3 (15 minutes)
+node scenes/aerial.cjs lib/cache/winter.png -120 200 -60 50 5 day winter 11 day   sheet 3, winter
+node scenes/aerial.cjs lib/cache/gap.png -335 -175 -45 45 2                       sheet 4, both heads
+node review.cjs --day N          one panel of sheet 12, N from 0 to 7
+node review.cjs [2 to 12]        the review sheets, once those are drawn
 ```
 
 | Folder | What it is |
 |---|---|
 | `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. The rest is written by `build.cjs` |
-| `buildings/` | 49 painters, one place or one row a file |
-| `pieces/` | `breakwater`, `quays`, `wharf`, `yard`, `shore`, `yards`: 183 loose pieces |
-| `place/` | where things, lamps, people, boats and sounds are, and when |
+| `buildings/` | 49 pieces: the 46 buildings, the ice chute, the covered belt and the fuel pumps |
+| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`: 204 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
+| `place/` | where things, lamps, people, boats, floats and sounds are, and when |
 | `lib/` | `painter.cjs` paints walls and roofs, `solid.cjs` draws small true solids, both keep a normal and a height for every pixel. `hulls`, `wharf`, `life2`, `groundKit`, `faces` read the repository's own kits and change nothing in them. `stage.cjs` puts a scene together. `cache/` is not committed |
 | `scenes/` | the world put together, the ten scenes |
-| `bake/` | the delivery: 308 pictures and one file that says where everything is |
+| `bake/` | the delivery: 312 pictures and one file that says where everything is |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 18 checks of the plan, 22 of the art |
+| `checks/` | 21 checks of the plan, 34 of the pictures and lists |
 
 ## How the pictures are made
 
