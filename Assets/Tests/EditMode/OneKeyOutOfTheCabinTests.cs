@@ -1,6 +1,8 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using HiddenHarbours.App;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
@@ -46,17 +48,41 @@ namespace HiddenHarbours.Tests.EditMode
             return all;
         }
 
-        /// <summary>One frame of her walk below, as ArrivalCabinWalk takes it: the doorway steers and carries her key.</summary>
-        static Vector2 Frame(BoatInteriorLevel house, BoatInteriorDoor door, Vector2 at, Vector2 held, float seconds)
+        /// <summary>Her walk below as the arrival runs it: the game's own ArrivalCabinWalk and the game's own door, on a
+        /// boat of nothing else, drawn bow up from straight above so that a key on the screen is that key on the floor.
+        /// ArrivalCabinWalk.TryOpen wants a whole boat; its constructor is taken instead, as IntroCabinDoorwayReplayTests does.</summary>
+        sealed class HerWalk : System.IDisposable
         {
-            Vector2 outward = Vector2.down, sill = BoatCabinThreshold.PointOf(door);
-            Vector2 steered = BoatCabinThreshold.Steer(door, sill, outward, false, at, held);
-            bool carried = BoatCabinThreshold.IsInThePull(door, outward, false, at, held)
-                           || BoatCabinThreshold.IsInThePull(door, outward, true, at, held)
-                           || (BoatCabinThreshold.IsLeaningThrough(door, outward, held)
-                               && BoatCabinThreshold.IsAgainstFurnitureJustInside(door, house, at));
-            return carried ? BoatCabinWalkMath.StepRound(house, at, steered, Pace, seconds)
-                           : BoatCabinWalkMath.StepHeld(house, at, steered, Pace, seconds);
+            const float BowUp = 0f, FromAbove = 90f;
+            readonly GameObject _boat = new GameObject("OneKeyBoat");
+            readonly ArrivalCabinWalk _walk;
+
+            public HerWalk(BoatInteriorDef def)
+            {
+                SpriteRenderer outside = Part<SpriteRenderer>(), room = Part<SpriteRenderer>();
+                var interior = _boat.AddComponent<BoatInterior>();
+                interior.Configure(def, outside, room, null, room.transform, _boat.transform, new Sprite[1], 1, false, 0f, 0f, 0f, 0f);
+                var door = Part<BoatCabinDoor>();
+                door.Configure(interior, "test.one_key.cabin_door", -1, 1f, "", "");
+                door.SetOpen(true);
+                Assert.GreaterOrEqual(door.RoomLevelIndex, 0, "her door opens into no room");
+                ConstructorInfo made = typeof(ArrivalCabinWalk).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Single();
+                _walk = (ArrivalCabinWalk)made.Invoke(new object[] { interior, door, null, door.RoomLevelIndex,
+                                                                     def.Levels[door.RoomLevelIndex], FromAbove, false, Pace });
+                Assert.IsTrue(_walk.GoBelow(), "her cabin refused the entry");
+            }
+
+            public Vector2 At => _walk.LocalPosition;
+            public void StandAt(Vector2 place) => _walk.SeedFromWorld(_boat.transform, place, BowUp);
+            public void Frame(Vector2 key, float seconds) => _walk.Step(key, seconds, BowUp, 0f);
+            public void Dispose() => Object.DestroyImmediate(_boat);
+
+            T Part<T>() where T : Component
+            {
+                var part = new GameObject(typeof(T).Name).AddComponent<T>();
+                part.transform.SetParent(_boat.transform, false);
+                return part;
+            }
         }
 
         [Test]
@@ -74,17 +100,15 @@ namespace HiddenHarbours.Tests.EditMode
             List<Vector2> places = Places(house);
             Assert.Greater(places.Count, 100, "her sole is hardly there");
             var held = new List<string>();
-            foreach (Vector2 from in places)
-            {
-                Vector2 at = from;
-                float left = 8f;
-                while (left > 0f && !BoatCabinThreshold.IsInBand(def.Door, at))
+            using (var her = new HerWalk(def))
+                foreach (Vector2 from in places)
                 {
-                    at = Frame(house, def.Door, at, (sill - at).normalized, seconds);
-                    left -= seconds;
+                    her.StandAt(from);
+                    Assert.Less(Vector2.Distance(from, her.At), 0.001f, "she was not stood where the walk begins");
+                    for (float left = 8f; left > 0f && !BoatCabinThreshold.IsInBand(def.Door, her.At); left -= seconds)
+                        her.Frame((sill - her.At).normalized, seconds);
+                    if (!BoatCabinThreshold.IsInBand(def.Door, her.At)) held.Add($"{from} -> {her.At}");
                 }
-                if (!BoatCabinThreshold.IsInBand(def.Door, at)) held.Add($"{from} -> {at}");
-            }
             Assert.IsEmpty(held, $"{name} at {1f / seconds:0} frames a second: {held.Count} of {places.Count} places hold her: " +
                                  string.Join("; ", held.Take(6)));
         }
@@ -103,6 +127,32 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(house.Obstructions.Any(o => o.Treatment == "wall" && DeckAreaMath.Contains(o.Footprint, chair.FurniturePoint)));
         }
 
+        /// <summary>Whatever place she gets down to, on any boat, she is on the floor: a step aside from a place that
+        /// furniture holds, or in the middle of the floor when the place is not on it.</summary>
+        [Test]
+        public void NobodyIsStoodNowhere_NorCarriedFar()
+        {
+            int asked = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:BoatInteriorDef", new[] { "Assets/_Project/Data/Boats/Interiors" }))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(AssetDatabase.GUIDToAssetPath(guid));
+                foreach (BoatInteriorLevel level in def.Levels.Where(l => l != null && l.IsUsable() && l.Obstructions != null))
+                {
+                    Vector2 middle = BoatCabinWalkMath.CentroidOf(level.Outline);
+                    IEnumerable<Vector2> places = level.Obstructions.Where(BoatCabinWalkMath.Blocks)
+                        .SelectMany(o => o.Footprint.Append(BoatCabinWalkMath.CentroidOf(o.Footprint)));
+                    foreach (Vector2 place in places)
+                        foreach (Vector2 far in new[] { Vector2.zero, new Vector2(30f, 0f), new Vector2(0f, -30f) })
+                        {
+                            Vector2 got = BoatCabinWalkMath.ClampToSole(level, place + far, place + far);
+                            Assert.IsTrue(BoatCabinWalkMath.IsStandable(level, got), $"{def.name} {level.Id}: from {place + far} she is stood at {got}");
+                            asked++;
+                        }
+                }
+            }
+            Assert.Greater(asked, 100);
+        }
+
         /// <summary>A long frame may not carry her through furniture: wherever a slow frame's step ends, short frames
         /// walking the same key as long end within a stride of it.</summary>
         [Test]
@@ -117,7 +167,7 @@ namespace HiddenHarbours.Tests.EditMode
                     var key = new Vector2(Mathf.Cos(turn), Mathf.Sin(turn));
                     float tick = Frames[Frames.Length - 1];
                     Vector2 slow = BoatCabinWalkMath.StepHeld(house, from, key, Pace, tick), quick = from, hers = from;
-                            for (int i = 0; i < shortFrames; i++)
+                    for (int i = 0; i < shortFrames; i++)
                     {
                         quick = BoatCabinWalkMath.StepHeld(house, quick, key, Pace, tick / shortFrames);
                         hers = DeckWalkController.StepOnInteriorLevel(hers, key, Pace, tick / shortFrames, 0f, 90f, house);

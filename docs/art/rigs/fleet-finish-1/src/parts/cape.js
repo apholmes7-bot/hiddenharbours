@@ -77,7 +77,7 @@
     solids:[[-0.66,-2.01,0.66,-0.49],[0.74,0.20,0.98,0.44]],
     fit:(inner)=>{ const w=(a,b)=>Math.min(inner(a,DECK+0.02),inner(b,DECK+0.02))-0.012, wn=w(1.58,2.40);
       return { console:{ x0:-0.50, x1:0.50, y0:1.70, y1:2.06, h:1.10 }, stove:{ x0:-w(0.60,1.18), x1:-w(0.60,1.18)+0.40, y0:0.60, y1:1.18 }, locker:{ x0:w(0.7,1.48)-0.40, x1:w(0.7,1.48), y0:0.70, y1:1.48, h:1.14 }, cooler:{ x0:wn-0.32, x1:wn, y0:1.56, y1:2.02 }, bunk:null }; },
-    /* the way below is straight ahead of the port aisle, so a man coming up walks aft on one key */ cuddy:{ x0:-1.20, x1:-0.60, z1:1.80, y0:FYb, y1:5.55, soleZ:0.30, single:false, b0:3.40, b1:5.30 },
+    /* the way below is clear of the console, ahead of the port aisle: a man coming up meets the stove if he walks straight aft, and passes it walking aft and to starboard */ cuddy:{ x0:-1.20, x1:-0.60, z1:1.80, y0:FYb, y1:5.55, soleZ:0.30, single:false, b0:3.40, b1:5.30 },
     drawConsole:corkConsole, gear };
 
   const BOAT = cabinBoat(V, painter, TABLES), byId = (id)=>id===V.id?BOAT:null, _o=(o)=>(typeof o==='number'?{elev:o}:(o||{})), at=(P,dir,o)=>painter.at(P,dir,o), DOOR=BOAT.geometry().door;

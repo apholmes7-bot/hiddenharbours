@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
   SourceInteriorRig: docs/art/rigs/capeIslanderIsoRig.js
   SourceHullRig: docs/art/rigs/capeIslanderIsoRig.js
-  InteriorRigSha256: f7646d56deb9c2f68a4eadaf3b655792b48c6c12a7ed954c8e0defebee4c38b3
-  HullRigSha256: f7646d56deb9c2f68a4eadaf3b655792b48c6c12a7ed954c8e0defebee4c38b3
+  InteriorRigSha256: 60f2aa5c52e8f0cf4cc125daf6e173ab2d93ee038c2480a37e5997e43b6992c6
+  HullRigSha256: 60f2aa5c52e8f0cf4cc125daf6e173ab2d93ee038c2480a37e5997e43b6992c6
   PixelsPerMetre: 32
   CellPixels: {x: 456, y: 420}
   PivotPixels: {x: 228, y: 258}
@@ -362,12 +362,12 @@ MonoBehaviour:
     FromPoint: {x: -0.9, y: 2.314, z: 0.72}
     ToPoint: {x: -0.9, y: 2.9, z: 0.3}
     FromReach:
-      RadiusMetres: 0
+      RadiusMetres: 0.3
       OffsetMetres: {x: 0, y: 0}
     ToReach:
-      RadiusMetres: 0
-      OffsetMetres: {x: 0, y: 0}
+      RadiusMetres: 0.34
+      OffsetMetres: {x: 0, y: -0.2}
     NotPlacedBecause: 
   FloorToleranceMetres: 0.1
-  RouteEndReachMetres: 0.3
+  RouteEndReachMetres: 0.12
   RidesHullRock: 1

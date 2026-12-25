@@ -63,6 +63,11 @@ namespace HiddenHarbours.Boats
         /// this size.</summary>
         public const double WalkGridCellMetres = 0.02;
 
+        /// <summary>How far aside she is stood when a piece of furniture holds the place she would get down to: a step,
+        /// from a wheel to the floor beside its chair. A place farther than this from any clear side is no place on this
+        /// floor, and she is stood in the middle of the floor instead.</summary>
+        public const float FarthestAsideMetres = 1f;
+
         /// <summary>The longest piece of a step taken at once, metres. A slow frame's step is longer than her furniture is
         /// deep: taken whole it ends beyond a console, or inside one, and the clamp puts her out at its far side, on
         /// floor she never walked to. In pieces, every frame length walks her the way short frames do. Longer than any
@@ -168,7 +173,9 @@ namespace HiddenHarbours.Boats
             // and there is no arrangement of furniture in which that is worse than standing in a locker.
             if (IsStandable(level, fallback)) return fallback;
             // Nor was she anywhere before (got down from a wheel whose chair stands against the console): out by the
-            // nearest side of a piece that has floor beside it.
+            // nearest side of a piece that has floor beside it, if that is a step away. Farther than a step the place
+            // asked for is not on this floor, and she stands in its middle, or on the clear floor nearest where the clamp
+            // left her when the middle is taken. Never nowhere, while there is any floor to stand on.
             Vector2 best = p;
             float bestSqr = float.PositiveInfinity;
             foreach (BoatInteriorObstruction piece in level.Obstructions)
@@ -188,6 +195,27 @@ namespace HiddenHarbours.Boats
                     bestSqr = sqr;
                 }
             }
+            if (bestSqr <= FarthestAsideMetres * FarthestAsideMetres) return best;
+            Vector2 centre = CentroidOf(level.Outline);
+            return IsStandable(level, centre) ? centre : NearestClearFloor(level, p);
+        }
+
+        /// <summary>The clear place nearest <paramref name="from"/> on a net of strides laid over the whole floor;
+        /// <paramref name="from"/> itself where the net finds none.</summary>
+        private static Vector2 NearestClearFloor(BoatInteriorLevel level, Vector2 from)
+        {
+            Vector4 bounds = DeckAreaMath.BoundsOf(level.Outline);
+            Vector2 best = from;
+            float bestSqr = float.PositiveInfinity;
+            for (float x = bounds.x + 0.5f * LongestStrideMetres; x < bounds.z; x += LongestStrideMetres)
+                for (float y = bounds.y + 0.5f * LongestStrideMetres; y < bounds.w; y += LongestStrideMetres)
+                {
+                    var at = new Vector2(x, y);
+                    float sqr = (at - from).sqrMagnitude;
+                    if (sqr >= bestSqr || !IsStandable(level, at)) continue;
+                    best = at;
+                    bestSqr = sqr;
+                }
             return best;
         }
 
@@ -222,6 +250,10 @@ namespace HiddenHarbours.Boats
             Vector2 inward = sqr > 1e-12f ? edge - p : CentroidOf(outline) - edge;
             if (inward.sqrMagnitude <= 1e-12f) return edge;
             Vector2 nearest = edge + inward.normalized * ClearEpsilonMetres;
+            // In a sharp corner the hair further in, along the way she came, can land outside the other wall: there it goes
+            // toward the middle of the floor.
+            if (!DeckAreaMath.Contains(outline, nearest))
+                nearest = edge + (CentroidOf(outline) - edge).normalized * ClearEpsilonMetres;
             if (sqr <= 1e-12f || HasStandingRoom(outline, nearest, inward)) return nearest;
 
             // Every edge in order, the first of equally near ones kept: a function of the data.
