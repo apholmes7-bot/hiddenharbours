@@ -472,7 +472,7 @@ namespace HiddenHarbours.Tests.EditMode
                         }
                         if (foggy >= 3 * Looks) fogNow++;
                     }
-                    if (q == 0 || q == 2) Assert.GreaterOrEqual(galesNow, 1, $"seed {seed}: {seasons[q]} has no weather");
+                    if (q == 1 || q == 2) Assert.GreaterOrEqual(galesNow, 1, $"seed {seed}: {seasons[q]} has no weather");
                     gales[q].Add(galesNow); work[q].Add(workNow); fog[q].Add(fogNow); mean[q].Add(sum / (28 * 24 * Looks));
                     all += galesNow;
                 }
