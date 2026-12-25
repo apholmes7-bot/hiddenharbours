@@ -2,11 +2,17 @@
 // The six moments, each in the player's own window: 25 x 14 m, 800 x 448 px, one pixel for one pixel. Judging pictures only.
 //   node scenes/key-scenes.mjs            all, into proofs/
 //   node scenes/key-scenes.mjs pool       one
-import fs from 'node:fs'; import path from 'node:path'; import { KIT } from '../checks/draw.mjs'; import { Stage, rig } from './stage.mjs'; import { putDory, oars, seat, lie } from './world.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { KIT } from '../checks/draw.mjs'; import { Stage, rig } from './stage.mjs'; import { putDory, oars, seat, lie, wharf, putBoat } from './world.mjs';
 const W = 800, H = 448, OUT = path.join(KIT, 'proofs');
-const Y78 = () => rig('superyacht78IsoRig', 'Superyacht78Iso'), LAUNCH = () => rig('tenderLaunchIsoRig', 'TenderLaunchIso');
+const Y78 = () => rig('superyacht78IsoRig', 'Superyacht78Iso'), LAUNCH = () => rig('tenderLaunchIsoRig', 'TenderLaunchIso'), Y58 = () => rig('superyacht58IsoRig', 'Superyacht58Iso'), Y104 = () => rig('superyacht104IsoRig', 'Superyacht104Iso'), HELI = () => rig('heliTwinIsoRig', 'HeliTwinIso');
 const wake = (st, list) => st.foam(list);
 export const SCENES = {
+  alongside: { title: 'coming alongside in the dory', make() { const st = new Stage(W, H, 640, 190), y = st.craft(Y58(), { dir: 6, state: { boardingSide: 1, gates: 1 } }), d = putDory(st, { dir: 6, x: -10.6, y: -9.6 });
+    st.sea(); oars(st, d, 6, 0.35); st.person('hubert', 'row_oars', 6, 2, d.to([0, -0.72, 0.06]), 1.1); st.person('claudette_boudreau', 'wave', 5, 2, y.to([6.1, -5.2, 3.4])); st.person('sam_landry', 'lookSea', 4, 0, y.to([4.2, -13.2, 6])); st.foam([[-8.0, -9.6, .5, .05, 0], [-13.4, -9.1, .7, .06, .12], [-13.6, -10.2, .6, .05, -.1]]); return { st }; } },
+  landing: { title: 'the helicopter sets down', make() { const R = Y104(), p = R.walk().anchors.pads[0], st = new Stage(W, H, 400 - p.y * 32, 300 + (p.z - R.DWL) * 24.5), y = st.craft(R, { dir: 6 }), c = y.to([p.x, p.y, p.z + 0.9]), A = HELI(); st.craft(A, { dir: 5, x: c[0], y: c[1], z: c[2], state: { spin: 'fast', frame: 1 } });
+    st.person('dougie_macneil', 'pointWay', 1, 1, y.to([p.x + 5.6, p.y - 5.2, p.z])); st.person('marie_gallant', 'deckBrace', 1, 1, y.to([p.x + 3.4, p.y - 7.6, p.z])); st.sea(); return { st }; } },
+  harbour: { title: 'the great one off a fishing harbour', make(o) { o = o || {}; const st = new Stage(o.w || W, o.h || H, o.ox == null ? 1680 : o.ox, o.oy == null ? 40 : o.oy); st.craft(Y104(), { dir: 6, night: true }); const Q = wharf(st, { x0: o.w ? -62 : -56, x1: -38.6, y0: -14.6, y1: -21, z: 1.4, night: true, traps: [[-51.6, -18.6, 4], [-50.5, -18.6, 3], [-49.4, -18.6, 4], [-42.6, -18.9, 2]], posts: [[-46.2, -15.6]] });
+    putBoat(st, 'fleet-finish-1/src/capeIslanderIsoRig.js', 'CapeIslanderIso', { dir: 2, x: -31.4, y: -15.6, scheme: 'banks-white', night: true }); st.person('hubert', 'lookSea', 0, 0, [-44.2, -15.4, Q.z]); st.person('theresa_gillis', 'talkStanding', 7, 1, [-42.9, -15.8, Q.z]); st.person('angus_gillis', 'sitIdle', 1, 0, [-47.9, -16.3, Q.z]); st.sea(); st.dusk({}); return { st, night: true }; } },
   pool: { title: 'the pool at noon', make() { const st = new Stage(W, H, 1040, 396), y = st.craft(Y78(), { dir: 6 }), p = (who, clip, cell, f, at, b) => st.person(who, clip, cell, f, y.to(at), b), s = (id, who, clip, f, o) => seat(st, y, 2, id, who, clip, f, o);
     p('celeste_bernard', 'swim', 6, 2, [0.5, -25.9, 6.72]); p('sam_landry', 'tread', 5, 2, [-1.3, -23.9, 6.2]); lie(st, y, 2, 'lie_115', 'dan_peters', 0); lie(st, y, 2, 'lie_113', 'rose_macisaac', 2); p('lucie_landry', 'walk', 1, 3, [2.95, -30.6, 6.8]);
     s('seat_138', 'mara_fenwick', 'talkSeated', 1); s('seat_140', 'leo_arsenault', 'drinkSeated', 2); p('marie_gallant', 'lookSea', 6, 0, [-3.6, -20.6, 9.7]); st.sea(); return { st }; } },
