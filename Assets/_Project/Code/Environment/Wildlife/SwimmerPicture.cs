@@ -26,6 +26,17 @@ namespace HiddenHarbours.Environment
         public Vector2 RingPlan { get; private set; }
 
         readonly SpriteRenderer _wake, _ring;
+
+        /// <summary>Everything it is drawn with, its foam and rings too, after the first <paramref name="count"/>.</summary>
+        public int CopyTo(Renderer[] into, int count)
+        {
+            if (count + 4 > into.Length) return count;
+            into[count++] = Back;
+            into[count++] = Under;
+            into[count++] = _wake;
+            into[count++] = _ring;
+            return count;
+        }
         double _lastFin = double.NegativeInfinity;
         double _faint;
         bool _shown;

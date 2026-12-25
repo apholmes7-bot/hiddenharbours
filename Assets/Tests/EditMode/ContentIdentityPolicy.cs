@@ -130,6 +130,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.MovedBerthDef", new[] { "moved_berth" } },
             { "HiddenHarbours.Core.NeedReactionDef", new[] { "reaction" } },
             { "HiddenHarbours.Core.PhotoCameraDef", new[] { "photo_camera" } },
+            { "HiddenHarbours.Core.PhotoSoftBackgroundDef", new[] { "photo_soft_background" } },
             { "HiddenHarbours.Core.ProduceDef", new[] { "produce" } },
             { "HiddenHarbours.Core.RecipeDef", new[] { "recipe" } },
             { "HiddenHarbours.Core.RelationshipTieDef", new[] { "tie" } },
