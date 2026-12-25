@@ -14,153 +14,207 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.BoatInteriorDef
   Id: interior.cape_islander_iso
   FitsHulls:
-  - capeIslanderIsoRig
-  SourceSidecar: docs/art/rigs/boat-interiors-kit/capeIslanderIsoRig.interior.json
-  SourceInteriorRig: docs/art/rigs/boat-interiors-kit/boatInteriorRig.js
-  SourceHullRig: docs/art/rigs/boat-interiors-kit/hull-rigs/capeIslanderIsoRig.js
-  InteriorRigSha256: 34bb781303b9de9a47c7029a685bf83d357adefe2ffb95ff54451233ea7c46a7
-  HullRigSha256: a1304e1b34d3f34797da693e8b53bb8ad58ebfa10a9ff4fd4fdaa00c10dd7ce0
+  - CapeIslanderIso
+  SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
+  SourceInteriorRig: docs/art/rigs/capeIslanderIsoRig.js
+  SourceHullRig: docs/art/rigs/capeIslanderIsoRig.js
+  InteriorRigSha256: 0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66
+  HullRigSha256: 0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66
   PixelsPerMetre: 32
   CellPixels: {x: 456, y: 420}
   PivotPixels: {x: 228, y: 258}
   FootprintOutline:
-  - {x: -1.32, y: 0.5}
-  - {x: -1.32, y: 0.704}
-  - {x: -1.32, y: 0.908}
-  - {x: -1.32, y: 1.112}
-  - {x: -1.32, y: 1.316}
-  - {x: -1.32, y: 1.52}
-  - {x: -1.32, y: 1.724}
-  - {x: -1.32, y: 1.928}
-  - {x: -1.32, y: 2.132}
-  - {x: -1.32, y: 2.336}
-  - {x: -1.32, y: 2.54}
-  - {x: 1.32, y: 2.54}
-  - {x: 1.32, y: 2.336}
-  - {x: 1.32, y: 2.132}
-  - {x: 1.32, y: 1.928}
-  - {x: 1.32, y: 1.724}
-  - {x: 1.32, y: 1.52}
-  - {x: 1.32, y: 1.316}
-  - {x: 1.32, y: 1.112}
-  - {x: 1.32, y: 0.908}
-  - {x: 1.32, y: 0.704}
-  - {x: 1.32, y: 0.5}
+  - {x: 1.04, y: 2.25}
+  - {x: 1.04, y: 2.334}
+  - {x: 0.06999999, y: 2.334}
+  - {x: 0.07, y: 2.9}
+  - {x: 0.97, y: 2.9}
+  - {x: 0.881, y: 3.17}
+  - {x: -0.881, y: 3.17}
+  - {x: -0.97, y: 2.9}
+  - {x: -0.06999999, y: 2.9}
+  - {x: -0.07, y: 2.334}
+  - {x: -1.04, y: 2.334}
+  - {x: -1.04, y: 2.14}
+  - {x: -1.04, y: 1.946}
+  - {x: -1.04, y: 1.751}
+  - {x: -1.04, y: 1.557}
+  - {x: -1.04, y: 1.41}
+  - {x: -0.628, y: 1.41}
+  - {x: -0.628, y: 0.78}
+  - {x: 0.628, y: 0.78}
+  - {x: 0.628, y: 1.47}
+  - {x: -0.73, y: 1.47}
+  - {x: -0.73, y: 2.29}
+  - {x: 0.73, y: 2.29}
+  - {x: 0.73, y: 2.25}
   Levels:
   - Id: house_sole
     SoleZMeters: 0.72
     Outline:
-    - {x: -1.25, y: 0.57}
-    - {x: -1.25, y: 0.766}
-    - {x: -1.25, y: 0.961}
-    - {x: -1.25, y: 1.156}
-    - {x: -1.25, y: 1.352}
-    - {x: -1.25, y: 1.547}
-    - {x: -1.25, y: 1.743}
-    - {x: -1.25, y: 1.938}
-    - {x: -1.25, y: 2.134}
-    - {x: -1.25, y: 2.329}
-    - {x: -1.25, y: 2.525}
-    - {x: 1.25, y: 2.525}
-    - {x: 1.25, y: 2.329}
-    - {x: 1.25, y: 2.134}
-    - {x: 1.25, y: 1.938}
-    - {x: 1.25, y: 1.743}
-    - {x: 1.25, y: 1.547}
-    - {x: 1.25, y: 1.352}
-    - {x: 1.25, y: 1.156}
-    - {x: 1.25, y: 0.961}
-    - {x: 1.25, y: 0.766}
-    - {x: 1.25, y: 0.57}
+    - {x: 1.04, y: 2.25}
+    - {x: 1.04, y: 2.334}
+    - {x: -1.04, y: 2.334}
+    - {x: -1.04, y: 2.14}
+    - {x: -1.04, y: 1.946}
+    - {x: -1.04, y: 1.751}
+    - {x: -1.04, y: 1.557}
+    - {x: -1.04, y: 1.41}
+    - {x: -0.628, y: 1.41}
+    - {x: -0.628, y: 0.78}
+    - {x: 0.628, y: 0.78}
+    - {x: 0.628, y: 1.47}
+    - {x: -0.73, y: 1.47}
+    - {x: -0.73, y: 2.29}
+    - {x: 0.73, y: 2.29}
+    - {x: 0.73, y: 2.25}
     Obstructions:
-    - Id: helm_console
+    - Id: house_sole_hole_0
       Footprint:
-      - {x: -0.58, y: 1.86}
-      - {x: 0.58, y: 1.86}
-      - {x: 0.58, y: 2.34}
-      - {x: -0.58, y: 2.34}
-      HeightAboveSoleMeters: 1.1
+      - {x: 0.28, y: 0.9}
+      - {x: -0.28, y: 0.9}
+      - {x: -0.28, y: 1.46}
+      - {x: 0.28, y: 1.46}
+      HeightAboveSoleMeters: 0
       Treatment: wall
-    - Id: helm_seat
+    - Id: seat_furniture
       Footprint:
-      - {x: -0.24, y: 0.84}
-      - {x: 0.24, y: 0.84}
-      - {x: 0.24, y: 1.32}
-      - {x: -0.24, y: 1.32}
-      HeightAboveSoleMeters: 1.02
-      Treatment: wall
-    - Id: stove_counter
-      Footprint:
-      - {x: -1.18, y: 0.72}
-      - {x: -0.8, y: 0.72}
-      - {x: -0.8, y: 1.58}
-      - {x: -1.18, y: 1.58}
-      HeightAboveSoleMeters: 0.92
-      Treatment: waist_block
-    - Id: locker
-      Footprint:
-      - {x: 0.8, y: 0.7}
-      - {x: 1.2, y: 0.7}
-      - {x: 1.2, y: 1.48}
-      - {x: 0.8, y: 1.48}
-      HeightAboveSoleMeters: 1.6
-      Treatment: wall
+      - {x: -0.21, y: 0.97}
+      - {x: 0.21, y: 0.97}
+      - {x: 0.21, y: 1.39}
+      - {x: -0.21, y: 1.39}
+      HeightAboveSoleMeters: 0.51
+      Treatment: step_over
   - Id: cuddy_sole
     SoleZMeters: 0.3
     Outline:
-    - {x: -1.084, y: 2.54}
-    - {x: -1.001, y: 2.916}
-    - {x: -0.908, y: 3.292}
-    - {x: -0.785, y: 3.669}
-    - {x: -0.665, y: 4.045}
-    - {x: -0.547, y: 4.421}
-    - {x: -0.431, y: 4.797}
-    - {x: -0.3, y: 5.174}
-    - {x: -0.18, y: 5.55}
-    - {x: 0.18, y: 5.55}
-    - {x: 0.3, y: 5.174}
-    - {x: 0.431, y: 4.797}
-    - {x: 0.547, y: 4.421}
-    - {x: 0.665, y: 4.045}
-    - {x: 0.785, y: 3.669}
-    - {x: 0.908, y: 3.292}
-    - {x: 1.001, y: 2.916}
-    - {x: 1.084, y: 2.54}
+    - {x: -0.97, y: 2.9}
+    - {x: 0.97, y: 2.9}
+    - {x: 0.881, y: 3.17}
+    - {x: -0.881, y: 3.17}
     Obstructions:
-    - Id: v_berth
+    - Id: bunk_mattress
       Footprint:
-      - {x: -0.9, y: 3.4}
-      - {x: 0.9, y: 3.4}
-      - {x: 0.4, y: 5.3}
-      - {x: -0.4, y: 5.3}
-      HeightAboveSoleMeters: 0.45
+      - {x: -1.06, y: 3.4}
+      - {x: -0.3, y: 3.4}
+      - {x: -0.05, y: 5.3}
+      - {x: -0.276, y: 5.3}
+      HeightAboveSoleMeters: 0.53
+      Treatment: waist_block
+    - Id: bunk_starboard_mattress
+      Footprint:
+      - {x: 0.3, y: 3.4}
+      - {x: 1.06, y: 3.4}
+      - {x: 0.276, y: 5.3}
+      - {x: 0.05, y: 5.3}
+      HeightAboveSoleMeters: 0.53
       Treatment: waist_block
   Door:
-    Id: entry
+    EntryLanding:
+      OpeningStart: {x: 0, y: 0}
+      OpeningEnd: {x: 0, y: 0}
+      UpperPlateau: []
+      HeightMetres: 0
+      RouteId: 
+    OpeningMode: 0
+    OpeningReason: 
+    Id: wheelhouse_door
     Side: aft
     ClearWidthMeters: 0.74
-    ClearHeightMeters: 1.6
-    ThresholdPoint: {x: 0.03, y: 0.47, z: 0.72}
-    Mechanism: 0
+    ClearHeightMeters: 1.62
+    PullConeDegrees: 30
+    PullReachClearWidths: 1
+    CrossingConeDegrees: 60
+    CrossingSettleSeconds: 0.16
+    ThresholdPoint: {x: 0.030000001, y: 0.5, z: 0.72}
+    Mechanism: 1
     KeepClear:
-    - {x: -0.4, y: 0.47}
-    - {x: 1.26, y: 0.47}
-    - {x: 1.26, y: 0.32}
-    - {x: -0.4, y: 0.32}
-    CueFrames: 8
-    CueMillisecondsPerFrame: 70
+    - {x: -0.34, y: 0.5}
+    - {x: 0.4, y: 0.5}
+    - {x: 0.384, y: 0.346}
+    - {x: 0.336, y: 0.199}
+    - {x: 0.259, y: 0.065}
+    - {x: 0.155, y: -0.05}
+    - {x: 0.03, y: -0.141}
+    - {x: -0.111, y: -0.204}
+    - {x: -0.263, y: -0.236}
+    - {x: -0.417, y: -0.236}
+    CueFrames: 0
+    CueMillisecondsPerFrame: 0
     CueReversedOnExit: 1
   AdditionalDoors: []
+  InternalPassages: []
   Anchors:
   - Id: helm
     Action: enter_helm
-    ReachPoint: {x: 0, y: 0.3, z: 0.72}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - W
-    - NW
+    ReachPoint: {x: 0, y: 1.46, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: wheelhouse_door
+    Action: open_close
+    ReachPoint: {x: 0.4, y: -0.1, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: hauler
+    Action: haul
+    ReachPoint: {x: 0.9, y: -2.56, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: pot_table
+    Action: work_pot
+    ReachPoint: {x: 0.9, y: -3.2, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: bait
+    Action: bait
+    ReachPoint: {x: -1.06, y: -4.3, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: stowed_pots
+    Action: stow
+    ReachPoint: {x: 0.44, y: -5.9, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
     MattressCentre: {x: 0, y: 0, z: 0}
@@ -171,13 +225,9 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: stove
     Action: cook
-    ReachPoint: {x: -0.38, y: 1.15, z: 0.72}
-    VisibleFacings:
-    - N
-    - S
-    - SW
-    - W
-    - NW
+    ReachPoint: {x: -0.62, y: 0.94, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
     MattressCentre: {x: 0, y: 0, z: 0}
@@ -186,15 +236,76 @@ MonoBehaviour:
     FurnitureLevel: 
     FurnitureObstruction: 
     FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: prep
+    Action: prep
+    ReachPoint: {x: -0.62, y: 1.12, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: pantry_locker
+    Action: food_storage
+    ReachPoint: {x: -0.62, y: 0.78, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: kitchen_storage.pantry_locker
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: locker
     Action: storage
-    ReachPoint: {x: 0.38, y: 1.09, z: 0.72}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - SE
-    - S
+    ReachPoint: {x: 0.62, y: 1.08, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: cooler
+    Action: food_storage
+    ReachPoint: {x: 0.62, y: 1.46, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: kitchen_storage.cooler
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: seat
+    Action: sit
+    ReachPoint: {x: -0.5, y: 1.28, z: 0.72}
+    ReachMetres: 0
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: house_sole
+    FurnitureObstruction: seat_furniture
+    FurniturePoint: {x: 0, y: 1.18, z: 1.23}
+  - Id: anchor
+    Action: anchor
+    ReachPoint: {x: 0, y: 3.8, z: 2.271}
+    ReachMetres: 0
+    VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
     MattressCentre: {x: 0, y: 0, z: 0}
@@ -205,133 +316,63 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: bunk
     Action: sleep
-    ReachPoint: {x: -0.314, y: 2.9, z: 0.3}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - SE
-    - S
-    - SW
-    - W
-    - NW
+    ReachPoint: {x: -0.3, y: 3.16, z: 0.3}
+    ReachMetres: 0
+    VisibleFacings: []
     BunkLevel: cuddy_sole
-    BunkObstruction: v_berth
-    MattressCentre: {x: -0.314, y: 4.35, z: 0.75}
-    PillowEnd: {x: -0.393, y: 3.4, z: 0.75}
-    KitchenStorageId: 
-    FurnitureLevel: 
-    FurnitureObstruction: 
-    FurniturePoint: {x: 0, y: 0, z: 0}
-  - Id: prep
-    Action: prep
-    ReachPoint: {x: -0.38, y: 1.365, z: 0.72}
-    VisibleFacings:
-    - N
-    - S
-    - SW
-    - W
-    - NW
-    BunkLevel: 
-    BunkObstruction: 
-    MattressCentre: {x: 0, y: 0, z: 0}
-    PillowEnd: {x: 0, y: 0, z: 0}
+    BunkObstruction: bunk_mattress
+    MattressCentre: {x: -0.4868, y: 4.15, z: 0.83}
+    PillowEnd: {x: -0.67999995, y: 3.4, z: 0.83}
     KitchenStorageId: 
     FurnitureLevel: 
     FurnitureObstruction: 
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: bunk_starboard
     Action: sleep
-    ReachPoint: {x: 0.314, y: 2.9, z: 0.3}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - SE
-    - S
-    - SW
-    - W
-    - NW
+    ReachPoint: {x: 0.3, y: 3.16, z: 0.3}
+    ReachMetres: 0
+    VisibleFacings: []
     BunkLevel: cuddy_sole
-    BunkObstruction: v_berth
-    MattressCentre: {x: 0.314, y: 4.35, z: 0.75}
-    PillowEnd: {x: 0.393, y: 3.4, z: 0.75}
+    BunkObstruction: bunk_starboard_mattress
+    MattressCentre: {x: 0.4868, y: 4.15, z: 0.83}
+    PillowEnd: {x: 0.67999995, y: 3.4, z: 0.83}
     KitchenStorageId: 
-    FurnitureLevel: 
-    FurnitureObstruction: 
-    FurniturePoint: {x: 0, y: 0, z: 0}
-  - Id: seat
-    Action: sit
-    ReachPoint: {x: 0, y: 1.37, z: 0.72}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - SE
-    - S
-    - SW
-    - W
-    - NW
-    BunkLevel: 
-    BunkObstruction: 
-    MattressCentre: {x: 0, y: 0, z: 0}
-    PillowEnd: {x: 0, y: 0, z: 0}
-    KitchenStorageId: 
-    FurnitureLevel: house_sole
-    FurnitureObstruction: helm_seat
-    FurniturePoint: {x: 0, y: 1.1, z: 1.34}
-  - Id: pantry_locker
-    Action: food_storage
-    ReachPoint: {x: -0.38, y: 0.84, z: 0.72}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - SE
-    - S
-    - SW
-    - W
-    - NW
-    BunkLevel: 
-    BunkObstruction: 
-    MattressCentre: {x: 0, y: 0, z: 0}
-    PillowEnd: {x: 0, y: 0, z: 0}
-    KitchenStorageId: kitchen_storage.pantry_locker
-    FurnitureLevel: 
-    FurnitureObstruction: 
-    FurniturePoint: {x: 0, y: 0, z: 0}
-  - Id: cooler
-    Action: food_storage
-    ReachPoint: {x: 0.55, y: 1.68, z: 0.72}
-    VisibleFacings:
-    - N
-    - NE
-    - E
-    - SE
-    - S
-    - SW
-    - W
-    - NW
-    BunkLevel: 
-    BunkObstruction: 
-    MattressCentre: {x: 0, y: 0, z: 0}
-    PillowEnd: {x: 0, y: 0, z: 0}
-    KitchenStorageId: kitchen_storage.cooler
     FurnitureLevel: 
     FurnitureObstruction: 
     FurniturePoint: {x: 0, y: 0, z: 0}
   Routes:
-  - Id: cuddy_companionway
+  - Id: washboard_steps
+    FromLevel: cockpit
+    ToLevel: 
+    Mechanism: InteriorStair
+    Exterior: 1
+    TotalRiseMeters: 0.89699996
+    Placed: 0
+    FromPoint: {x: -0.833, y: 0.13000001, z: 0.72}
+    ToPoint: {x: -1.733, y: 0.13000001, z: 1.617}
+    FromReach:
+      RadiusMetres: 0
+      OffsetMetres: {x: 0, y: 0}
+    ToReach:
+      RadiusMetres: 0
+      OffsetMetres: {x: 0, y: 0}
+    NotPlacedBecause: 'washboard_steps: ramp end has no matching floor'
+  - Id: companionway
     FromLevel: house_sole
     ToLevel: cuddy_sole
     Mechanism: InteriorStair
     Exterior: 0
-    TotalRiseMeters: 0.42
-    Placed: 0
-    FromPoint: {x: 0, y: 0, z: 0}
-    ToPoint: {x: 0, y: 0, z: 0}
-    NotPlacedBecause: its opening names a bulkhead line (at_y), not a hole with a
-      run to walk
+    TotalRiseMeters: -0.42000002
+    Placed: 1
+    FromPoint: {x: 0, y: 2.314, z: 0.72}
+    ToPoint: {x: 0, y: 2.9, z: 0.3}
+    FromReach:
+      RadiusMetres: 0
+      OffsetMetres: {x: 0, y: 0}
+    ToReach:
+      RadiusMetres: 0
+      OffsetMetres: {x: 0, y: 0}
+    NotPlacedBecause: 
   FloorToleranceMetres: 0.1
   RouteEndReachMetres: 0.3
   RidesHullRock: 1

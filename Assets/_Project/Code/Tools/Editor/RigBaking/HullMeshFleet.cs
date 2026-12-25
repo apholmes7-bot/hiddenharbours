@@ -196,11 +196,11 @@ namespace HiddenHarbours.Tools.RigBaking
         /// path and a visual id survives review.</para>
         /// </summary>
         static FleetHull Variant(LobsterVariant v) =>
-            new FleetHull(v.Key, LobsterVariantFleet.ScriptPath, LobsterVariantFleet.GlobalName,
+            new FleetHull(v.Key, v.ScriptPath, LobsterVariantFleet.GlobalName,
                           $"{Meshes}/{v.AssetName}HullMesh.asset", v.MeshId,
                           new[] { $"{Visuals}/{v.AssetName}.asset" }, new[] { v.VisualId },
                           hasBakedSheet: false, v.Label, overlayBlockedReason: null,
-                          extraction: v.Extraction);
+                          extraction: v.Extraction, hasRigLamps: v.Redrawn);
 
         /// <summary>One build of the zodiac generator. Same shape as <see cref="Variant"/> — every
         /// name comes off <see cref="ZodiacBuild"/> rather than being spelled here.</summary>
@@ -283,9 +283,13 @@ namespace HiddenHarbours.Tools.RigBaking
 
             // The biggest hull that wears NO sprite overlay, so she is the one sheeted boat phase 6
             // can actually flip — and therefore the owner's second A/B, after the lobster.
-            Sheeted("capeIslander", "capeIslanderIsoRig.js", "CapeIslanderIso", "CapeIslanderIso",
-                    "cape_islander_iso", "Cape Islander (T2, ~12.8 m — the hub workboat)",
-                    null, "CapeIslanderIso"),
+            // Hull layout: her published scope owns her cell and her walk sidecar answers for her deck
+            // and rooms. She stays a sheeted hull. Every lamp stands on a fitting her rig draws.
+            new FleetHull("capeIslander", $"{Rigs}/capeIslanderIsoRig.js", "CapeIslanderIso",
+                $"{Meshes}/CapeIslanderIsoHullMesh.asset", "hullmesh.cape_islander_iso",
+                new[] { $"{Visuals}/CapeIslanderIso.asset" },
+                Array.Empty<string>(), true, "Cape Islander (T2, ~12.8 m — the hub workboat)",
+                extraction: new RigHullExtraction { HullScope = "byId('cape_islander')" }, hasRigLamps: true),
 
             // Phase 4's hull: the first mesh end-to-end, and the one the owner A/B'd.
             Sheeted("lobsterBoat", "lobsterBoatIsoRig.js", "LobsterBoatIso", "LobsterBoatIso",
@@ -677,6 +681,18 @@ namespace HiddenHarbours.Tools.RigBaking
                 // PRE-rename hash. Measured before the re-stamp: the rename changed 4 lines, 2 of
                 // them the identifier, and moved no number.
             };
+
+        /// <summary>The rig file a sidecar was read from. A redrawn family keeps its old file's name in
+        /// another folder, so a walk's hull says which of the two it is.</summary>
+        public static string RigPathOfSidecar(string json, string rigFile, string repoRoot)
+        {
+            string id = DeckSidecarJson.String(DeckSidecarJson.Member(DeckSidecarJson.Parse(json), "hull"));
+            if (!string.IsNullOrEmpty(id))
+                foreach (var h in Hulls)
+                    if (Path.GetFileName(h.ScriptPath) == rigFile && h.Extraction?.HullScope == $"byId('{id}')")
+                        return Path.Combine(repoRoot, h.ScriptPath);
+            return DeckSidecarReader.ResolveRigPath(repoRoot, rigFile);
+        }
 
         public static FleetHull Get(string key)
         {

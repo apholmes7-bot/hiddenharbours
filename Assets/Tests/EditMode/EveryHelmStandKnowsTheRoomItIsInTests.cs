@@ -137,7 +137,9 @@ namespace HiddenHarbours.Tests.EditMode
             Stand stand = stands[0];
 
             Assert.IsFalse(stand.Nowhere, $"{hullName}: the helm stands her on no floor");
-            Assert.IsFalse(stand.ByTheWalker,
+            // The redrawn boats have no deck under the house: the room is the only floor there, and the walker finds it.
+            bool deckUnderTheHouse = !hull.Visual.Deck.SourceSidecar.EndsWith(".walk.json", System.StringComparison.Ordinal);
+            if (deckUnderTheHouse) Assert.IsFalse(stand.ByTheWalker,
                 $"{hullName}: the walker's own choice was expected to be the DECK (the cockpit's area runs in under " +
                 "the house at the house sole's height, and the deck keeps a tie), which is why nothing entered her " +
                 $"before 2026-11-13. It now chooses a room: {Describe(hull, stand)}. If that is deliberate the " +
@@ -145,6 +147,11 @@ namespace HiddenHarbours.Tests.EditMode
 
             int wheelhouse = LevelIndex(hull.Visual.Interior, WheelhouseLevelId);
             Assert.GreaterOrEqual(wheelhouse, 0, $"{hullName}: her def names no level '{WheelhouseLevelId}'");
+            if (stand.ByTheWalker)
+            {
+                Assert.AreEqual(wheelhouse, stand.WalkerRoom, $"{hullName}: the walker enters another room. {Describe(hull, stand)}");
+                return;
+            }
             Assert.AreEqual(wheelhouse, stand.EnclosedBy,
                 $"{hullName}: the art puts her wheel in the wheelhouse. {Describe(hull, stand)}");
             Assert.AreEqual(wheelhouse, stand.CountedIn,

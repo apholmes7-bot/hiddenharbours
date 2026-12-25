@@ -66,6 +66,7 @@ namespace HiddenHarbours.Tests.EditMode
         private const float MinimumRunSeconds = 4f;
         private const string HelmSeatId = "helm_seat";   // D1 (a): the helm seat just inside is never a wall
         private const float DeckRouteMetres = 1.5f;
+        private const float NearestDeckRouteMetres = 0.5f;
         private const float LaneRouteMetres = 1f;
         private static readonly float[] Rates = { 60f, 30f, 144f };
         private static readonly float[] BackDistances = { 0.1f, 0.25f, 0.5f };
@@ -397,10 +398,11 @@ namespace HiddenHarbours.Tests.EditMode
             // doorway crosses her) takes.
             float since = SinceItsCrossing(hull, rig.Point, near);
             if (r.Spent) rig.SpendTheLatch(since);
+            float beyond = r.Below ? hull.ClearOnDeck : PassBeyondMetres;
             var res = new Replay
             {
                 H = hull, C = c, Dt = dt, R = r, I = input,
-                PassBar = PassSlack * (toDoor / near + PassBeyondMetres / far) + PassGraceSeconds,
+                PassBar = PassSlack * (toDoor / near + beyond / far) + PassGraceSeconds,
                 // S4's bar, never earlier than S6 lets the doorway take her again: the settle's release, on
                 // the tick after it (a turn-back started nearer the wall line than 4 cm meets it first).
                 BackBar = r.Spent
@@ -510,7 +512,7 @@ namespace HiddenHarbours.Tests.EditMode
                                     <= LeanConeDegrees;
                     if (pointing && inReach) res.OwedInReach = true;
                 }
-                if (below != r.Below && fromDoor >= PassBeyondMetres && float.IsNaN(res.Pass)) res.Pass = t;
+                if (below != r.Below && fromDoor >= beyond && float.IsNaN(res.Pass)) res.Pass = t;
                 if (float.IsNaN(res.Pass))
                 {
                     stall = commanded > 0f && moved2 < StallFraction * commanded ? stall + 1 : 0;
@@ -664,7 +666,10 @@ namespace HiddenHarbours.Tests.EditMode
                                 + inward * Mathf.Sqrt(Mathf.Max(0f, LaneRouteMetres * LaneRouteMetres - offset * offset));
                 routes.Add(new Route { Name = name, Below = true, Start = start, Aim = (th - start).normalized });
             }
-            routes.Add(new Route { Name = "deck_1.5", Below = false, Start = th + outward * DeckRouteMetres, Aim = inward });
+            // The cape's engine box stands on the line out of her door: start as far aft as there is floor before it.
+            float aft = DeckRouteMetres;
+            if (hull.Name == "CapeIslanderIso") aft = Mathf.Max(NearestDeckRouteMetres, hull.ClearFloor(DeckRouteMetres));
+            routes.Add(new Route { Name = "deck_1.5", Below = false, Start = th + outward * aft, Aim = inward });
             foreach (float d in BackDistances)
             {
                 // d past the wall line, where the doorway crosses her, on its axis. Where furniture stands
@@ -677,7 +682,7 @@ namespace HiddenHarbours.Tests.EditMode
                                        Start = hull.PastTheLine(d, true), Aim = outward });
             }
             routes.Add(new Route { Name = "lean_deck_1.5", Below = false, LeanOnly = true,
-                                   Start = th + outward * DeckRouteMetres, Aim = inward });
+                                   Start = th + outward * aft, Aim = inward });
             return routes.Where(r => r.Opening || hull.Holds(r) || hull.Skip(r.Name)).ToList();
         }
 
@@ -841,7 +846,12 @@ namespace HiddenHarbours.Tests.EditMode
             if (!below && hull.Deck.Areas != null)
                 foreach (DeckArea a in hull.Deck.Areas)
                     if (a != null && a.Kind == DeckAreaKind.Deck && a.IsUsable())
+                    {
                         Collect(hull, a.Outline, p, $"the edge of {a.Id}", true, hits);
+                        if (a.Holes != null)
+                            foreach (DeckAreaHole hole in a.Holes)
+                                if (hole != null) Collect(hull, hole.Outline, p, $"a fitting on {a.Id}", false, hits);
+                    }
             if (hits.Count == 0) return null;
 
             float best = float.PositiveInfinity;
@@ -945,6 +955,18 @@ namespace HiddenHarbours.Tests.EditMode
 
             /// <summary>One clear width: the door's reach under D1 (a).</summary>
             public float Reach => Door.ClearWidthMeters;
+
+            /// <summary>How far straight out of the door there is deck to stand on, up to <paramref name="most"/>.</summary>
+            public float ClearFloor(float most)
+            {
+                float d = most;
+                while (d > 0.05f && !Holds(new Route { Start = Threshold + Out * d })) d -= 0.05f;
+                return d;
+            }
+
+            /// <summary>S1's metre, or what there is of it: the redrawn cape's engine box stands 0.76 m out.</summary>
+            public float ClearOnDeck => _clearOnDeck > 0f ? _clearOnDeck : _clearOnDeck = ClearFloor(PassBeyondMetres);
+            private float _clearOnDeck;
 
             /// <summary>Does the helm seat come within the reach of the threshold — "just inside", where D1 (a)
             /// takes her round it? On the cape it stands 0.37 m in; on the Northumberland lobster boats, 0.89 m in

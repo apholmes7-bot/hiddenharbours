@@ -293,7 +293,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_EOpensHerDoor_AndHerHouseIsCutOpenOnlyWhileSheIsBelow(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "SternTrawler", "SternTrawlerMk2", "SideDragger", "ExpeditionYacht120", "MotorYacht84",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "SternTrawler", "SternTrawlerMk2", "SideDragger", "ExpeditionYacht120", "MotorYacht84",
                     // 2026-11-14, the fleet audit's slice 5: the packet, and one lobster variant of each size
                     // (all eighteen are in the EditMode cabin census). The express cruiser's door is an entry
                     // landing with its own case, RecreationSwap_CruiserWalksHerLandingAndStair_...
@@ -367,7 +367,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
         {
             if (DoorWaits.TryGetValue((nameof(SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn), subjectName), out string wait))
                 Assert.Ignore(wait);
@@ -507,7 +507,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_SheWalksFromTheHelmThroughHerDoor(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
                     "LobsterStandardHardtopNorthumberland", "LobsterOffshoreOpenNorthumberland",
                     "SportFisherConvertible", "SideDragger", "SportFisherSkybridge", "SternTrawler",
                     "SternTrawlerMk2", "CoastalPacket", "Tanker", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
@@ -568,14 +568,14 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHerAtTheWheel_HerWheelhouseIsOpen_AndSteppingBackStandsHerInsideIt(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             yield return SwappedOnAtTheWheel(subjectName, wheelRoomOpens: true);
         }
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHerAtTheWheel_WithTheOwnersSwitchOff_HerHouseIsClosedUntilSheStepsBack(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             GameServices.Config.CutTheHelmRoomAtTheWheel = false;
             yield return SwappedOnAtTheWheel(subjectName, wheelRoomOpens: false);
@@ -654,7 +654,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_EveryDoorHerDefNamesIsBuilt(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
                     "LobsterStandardHardtopNorthumberland", "LobsterOffshoreOpenNorthumberland",
                     "SportFisherConvertible", "SideDragger", "SportFisherSkybridge", "SternTrawler",
                     "SternTrawlerMk2", "CoastalPacket", "Tanker", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
@@ -1294,7 +1294,24 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithWalksHerOut_AndHerCabinLetsHerGo(
-            [Values("CapeIslander", "LobsterStandardHardtopNorthumberland")] string subjectName)
+            [Values("LobsterStandardHardtopNorthumberland")] string subjectName)
+        {
+            yield return HoldTheSteeringKeyFromTheWheel(subjectName, walksOut: true);
+        }
+
+        /// <summary>
+        /// <b>The redrawn boats have a floor of their own in the house and a chair or a sill on the way.</b> On the
+        /// cape the chair stands squarely behind the wheel, on the inshore boat the held key brings her to the
+        /// sill. She stays in the house, and her cabin still counts her inside: feet and cabin agree.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithLeavesHerInARedrawnHouse_AndHerCabinKnowsIt(
+            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland")] string subjectName)
+        {
+            yield return HoldTheSteeringKeyFromTheWheel(subjectName, walksOut: false);
+        }
+
+        private IEnumerator HoldTheSteeringKeyFromTheWheel(string subjectName, bool walksOut)
         {
             Rig rig = NewDoryRig();
             BoatHullDef subject = LoadHull(subjectName);
@@ -1325,6 +1342,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(cabin.IsInside, "premise: she steps back from the wheel in her wheelhouse");
             for (int f = 0; f < 60; f++) yield return null;
             held.Release();
+            if (!walksOut)
+            {
+                Assert.Greater(deck.DeckLocalPosition.y, door.Door.ThresholdPoint.y, "her feet are in the house");
+                Assert.IsTrue(cabin.IsInside, "and her cabin counts her inside");
+                yield break;
+            }
             Assert.Less(deck.DeckLocalPosition.y, door.Door.ThresholdPoint.y - .2f, "premise: her feet are out on the cockpit");
             Assert.IsFalse(cabin.IsInside, "and her cabin does not count her inside");
         }
@@ -1986,7 +2009,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!w.Rig.Switcher.BeginInteract() || (!door.IsCueing && !door.IsOpen))
                 {
                     w.Fail($"E under the offer '{offer.Label}' did not move the leaf of {door.Id} " +
-                           $"(she is {w.Rig.Switcher.Mode})");
+                           $"(she is {w.Rig.Switcher.Mode}, {w.Where}, " +
+                           $"{(InteractChooser.IsOpen ? "a list of choices opened" : "no list opened")})");
                     yield break;
                 }
                 w.Report.AppendLine($"    E: '{offer.Label}' on {door.Id}");

@@ -909,7 +909,6 @@ namespace HiddenHarbours.Tools.RigBaking
         public static readonly string[] MeshInteriorHulls =
         {
             "LobsterBoatIso",
-            "CapeIslanderIso",
             // The eighteen lobster VARIANTS share one rig global (LobsterVariantFleet.GlobalName) and
             // convert as a family; each hull's own room comes from the variant triple her
             // RigHullExtraction carries, handed to the interior rig nested under `variant`.
@@ -925,6 +924,11 @@ namespace HiddenHarbours.Tools.RigBaking
         /// the bake, the fleet adjudicator and the fixtures.</summary>
         public static bool IsMeshInteriorHull(string globalName)
             => MeshInteriorHulls.Contains(globalName, StringComparer.Ordinal);
+
+        /// <summary>Per hull: one of a family that has moved to its own published scope brings its rooms
+        /// itself and no longer takes the kit's.</summary>
+        public static bool IsMeshInteriorHull(FleetHull hull)
+            => IsMeshInteriorHull(hull.GlobalName) && string.IsNullOrEmpty(hull.Extraction?.HullScope);
 
         /// <summary>
         /// Which key in the interior rig's own <c>HULLS</c> table is this hull — derived by asking

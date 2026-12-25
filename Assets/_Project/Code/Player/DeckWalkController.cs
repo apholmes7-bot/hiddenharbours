@@ -365,6 +365,8 @@ namespace HiddenHarbours.Player
             return -1;
         }
 
+        private static readonly System.Predicate<BoatInteriorRoute> IsOutdoors = r => r == null || r.Exterior;
+
         /// <summary>
         /// A placed route with two usable ends, or a single wheelhouse with its own door directly
         /// onto the deck. Older cabins with unplaced stairs still walk on their deck polygons.
@@ -375,7 +377,8 @@ namespace HiddenHarbours.Player
             if (def == null || def.Routes == null || string.IsNullOrEmpty(levelId)) return false;
             // A rig can supply the wheelhouse sole separately from the outdoor deck without any
             // stairs. Only stand her there if the helm is inside and the door gives a way out.
-            if (def.Routes.Length == 0 && def.Levels != null && def.Levels.Length == 1 &&
+            // A stair on the deck outside (washboard steps) is no way into or out of the room either.
+            if (System.Array.TrueForAll(def.Routes, IsOutdoors) && def.Levels != null && def.Levels.Length == 1 &&
                 deck != null && deck.HasHelmStation && def.Door != null && def.Door.ClearWidthMeters > 0f)
             {
                 var room = def.Levels[0];

@@ -25,6 +25,10 @@ namespace HiddenHarbours.Tests.EditMode
     {
         private const string DataRoot = "Assets/_Project/Data";
         private const float Tol = 1e-3f;
+        // The redrawn cape's hauler stands on a table of its own (x 0.92 to 1.63), solid from the working deck to
+        // the washboard, so no floor lies under it: the nearest is the washboard's inner edge, 0.340 m outboard.
+        private const string HaulerOnItsOwnTable = "deck.cape_islander_iso";
+        private const float OwnTableToFloorMetres = 0.341f;
 
         private static List<T> LoadAll<T>() where T : Object
         {
@@ -225,8 +229,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // The hauler is BOLTED TO THE WASHBOARD (it is a section of washboard, by the kit's own
                 // description), so it is the one mount checked with the side decks open.
                 bool washboard = m.Kind == DeckGearKind.HaulerStation;
+                bool ownTable = washboard && deckId == HaulerOnItsOwnTable;
                 AssertOnDeck(deck, m.MountLocalMeters, washboard,
-                             $"{gearId}: the {m.Kind} mount");
+                             $"{gearId}: the {m.Kind} mount", ownTable ? OwnTableToFloorMetres : Tol);
             }
 
             foreach (var b in gear.StackBases)
@@ -237,14 +242,15 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
-        private static void AssertOnDeck(BoatDeckDef deck, Vector3 local, bool includeWashboards, string what)
+        private static void AssertOnDeck(BoatDeckDef deck, Vector3 local, bool includeWashboards, string what,
+                                         float tolerance = Tol)
         {
             var point = new Vector2(local.x, local.y);
             int hint = -1;
             Vector2 clamped = deck.ClampToWalkable(point, ref hint, out float _, includeWashboards);
-            Assert.AreEqual(point.x, clamped.x, Tol,
+            Assert.AreEqual(point.x, clamped.x, tolerance,
                 $"{what} at {point} is off the hull's authored deck (clamped to {clamped})");
-            Assert.AreEqual(point.y, clamped.y, Tol,
+            Assert.AreEqual(point.y, clamped.y, tolerance,
                 $"{what} at {point} is off the hull's authored deck (clamped to {clamped})");
         }
 

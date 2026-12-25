@@ -25,6 +25,9 @@ namespace HiddenHarbours.Art
         /// <summary>The child slot the merged fittings hang in under the hull's posed mesh.</summary>
         public const string Slot = "LampFittings";
 
+        /// <summary>The fittings that stand on the hull and stay when the rest lift with the roof; drawn only while the roof is open.</summary>
+        public const string StaySlot = "LampFittingsOnHull";
+
         /// <summary>Straight down in her rig metres (+x starboard, +y bow, +z up).</summary>
         static readonly Vector3 RigDown = new Vector3(0f, 0f, -1f);
 
@@ -218,6 +221,30 @@ namespace HiddenHarbours.Art
                 if (mesh != null) def = CreateRuntimeDef(places[0].Fitting.Mesh, mesh, "hullprop.lamp_fittings." + hull.Id);
             }
             s_Built[hull] = (hull.Lamps, set, def);
+            return def;
+        }
+
+        private static readonly Dictionary<HullMeshDef, (HullLamp[] Lamps, BoatLampFittingSet Set, HullPropMeshDef Def)> s_Staying =
+            new Dictionary<HullMeshDef, (HullLamp[], BoatLampFittingSet, HullPropMeshDef)>();
+
+        /// <summary>The part of <see cref="DefFor"/>'s mesh that stands on the hull of a boat whose other fittings lift with
+        /// her roof (<see cref="BoatLampFittingSet.HullLightsStay"/>): her sidelights and stern light. Null when none.</summary>
+        public static HullPropMeshDef StayingDefFor(HullMeshDef hull, BoatLampFittingSet set)
+        {
+            if (hull == null || set == null || !set.HullLightsStay(hull.Id)) return null;
+            if (s_Staying.TryGetValue(hull, out var cached) && cached.Def != null
+                && ReferenceEquals(cached.Lamps, hull.Lamps) && ReferenceEquals(cached.Set, set))
+                return cached.Def;
+
+            List<Placement> places = Placements(set, hull);
+            places.RemoveAll(p => p.Work || !BoatLampFittingSet.IsHullLight(p.Kind));
+            HullPropMeshDef def = null;
+            if (places.Count > 0)
+            {
+                Mesh mesh = Build(places, set.PostUnit, set.PostEmbedMetres);
+                if (mesh != null) def = CreateRuntimeDef(places[0].Fitting.Mesh, mesh, "hullprop.lamp_fittings_on_hull." + hull.Id);
+            }
+            s_Staying[hull] = (hull.Lamps, set, def);
             return def;
         }
 

@@ -85,10 +85,17 @@ namespace HiddenHarbours.Art
             {
                 if (lamps != null) lamps.SetRoofFittings(null);
                 DetachProp(host, HullLampFittings.Slot);
+                DetachProp(host, HullLampFittings.StaySlot);
                 return;
             }
             var prop = AttachProp(host, fittings, HullLampFittings.Slot);
-            if (lamps != null) lamps.SetRoofFittings(set.LiftsWithRoof(def.Id) ? prop as IsoFacetPropRenderer : null);
+            HullPropMeshDef staying = HullLampFittings.StayingDefFor(def, set);
+            IHullPropRenderer stays = null;
+            if (staying != null && staying.IsUsable()) stays = AttachProp(host, staying, HullLampFittings.StaySlot);
+            else DetachProp(host, HullLampFittings.StaySlot);
+            if (lamps != null)
+                lamps.SetRoofFittings(set.LiftsWithRoof(def.Id) ? prop as IsoFacetPropRenderer : null,
+                                      stays as IsoFacetPropRenderer, set.HullLightsStay(def.Id));
         }
 
         static void MakeShadowCasting(GameObject host)
@@ -566,15 +573,14 @@ namespace HiddenHarbours.Art
             return lens;
         }
 
-        /// <summary>Each lamp's flush lens normal (zero for a lamp that shows all round).</summary>
+        /// <summary>Each sidelight's lens normal, on a housing or on a box her rig draws (zero for a lamp that shows all round).</summary>
         static Vector3[] NormalsOf(HullMeshDef def)
         {
             if (def.Lamps == null || def.Lamps.Length == 0) return null;
             BoatLampFittingSet set = BoatLampFittingSet.Current;
             var n = new Vector3[def.Lamps.Length];
             for (int i = 0; i < n.Length; i++)
-                if (set != null && BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind) && set.TryMount(def.Id, i, out var m)
-                    && m.Mount != BoatLampFittingSet.SidelightMount.Rig)
+                if (set != null && BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind) && set.TryMount(def.Id, i, out var m))
                     n[i] = m.NormalMetres;
             return n;
         }

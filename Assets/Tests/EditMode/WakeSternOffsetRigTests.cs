@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using HiddenHarbours.Core;
@@ -195,7 +196,9 @@ namespace HiddenHarbours.Tests.EditMode
                 if (hull.Def == "DeckBargeIsoHullMesh")
                     want -= (1f - def.RestingDraftMeters / 1.48f) * 1.3f; // raked stern at DWL
                 if (hull.Def == "MotorYacht84IsoHullMesh") want = MotorYachtSternAtDwl(src);
-                Assert.AreEqual(hull.Def == "LobsterCarrierIsoHullMesh" || hull.Def == "MusselBoatIsoHullMesh",
+                Assert.AreEqual(hull.Def == "LobsterCarrierIsoHullMesh" || hull.Def == "MusselBoatIsoHullMesh"
+                                || hull.Def == "CapeIslanderIsoHullMesh"
+                                || LobsterVariantFleet.All.Any(v => v.Redrawn && hull.Def == v.AssetName + "HullMesh"),
                     def.WakeRequiresGroundMotion, hull.Def);
                 checkedHulls++;
                 report.AppendLine($"  {hull.Def,-46} rig {loft,7:0.00} m  transom {want,6:0.00} m  " +

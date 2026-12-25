@@ -71,6 +71,11 @@ namespace HiddenHarbours.Boats
         [Tooltip("The deck areas (DeckArea.Id, Kind Deck) that take stacks. Her foredeck and house floor do not.")]
         public string[] AreaIds = { "cockpit" };
 
+        [Tooltip("The inside of her bulwarks, hull-local metres, for a deck whose area is only where a person's " +
+                 "middle may go: stacks are packed to this line instead of to that area's outline and holes. " +
+                 "Empty: the deck area's own.")]
+        public Vector2[] SoleOutlineMeters = Array.Empty<Vector2>();
+
         [Tooltip("The patches of those areas kept clear.")]
         public PotStowageReserve[] Reserves = Array.Empty<PotStowageReserve>();
 

@@ -798,7 +798,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var NewSinceTheCensus = new HashSet<string>(System.StringComparer.Ordinal)
                 { "ExpeditionYacht120Iso", "MotorYacht84Iso",
-                  "CoastGuardLifeboatIso", "HarbourTugIso", "PurseSeinerIso", "ScallopDraggerIso", "MusselBoatIso", "LobsterCarrierIso" };
+                  "CoastGuardLifeboatIso", "HarbourTugIso", "PurseSeinerIso", "ScallopDraggerIso", "MusselBoatIso", "LobsterCarrierIso",
+                  // redrawn, so their doorways were measured anew
+                  "CapeIslanderIso", "LobsterInshoreHardtopNorthumberlandIso" };
             int newRoomEdges = 0;
             // ⭐⭐ THE OTHER HALF, and the one that would TRAP the player rather than merely shut her out.
             // The doorway crosses her on its wall line, and only while she stands in its band (owner ruling
@@ -889,7 +891,7 @@ namespace HiddenHarbours.Tests.EditMode
             Debug.Log($"[cabin-wall-lines] {measured} measured hulls, tightest margin {tightest:F3} m " +
                       $"({tightestHull}):\n{report}");
             Assert.IsEmpty(failures, string.Join("\n", failures));
-            Assert.AreEqual(27, roomEdges, "the Phase A legacy fleet remains room edges");
+            Assert.AreEqual(25, roomEdges, "the Phase A legacy fleet, less the two redrawn boats, remains room edges");
             Assert.AreEqual(NewSinceTheCensus.Count, newRoomEdges, "every hull born after the legacy census was measured");
             Assert.AreEqual(1, landings, "only the cruiser's authored companionway is an entry landing");
         }

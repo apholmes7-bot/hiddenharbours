@@ -26,19 +26,47 @@ namespace HiddenHarbours.Tests.RigBaking
     /// </summary>
     public class BoatLampFittingTests
     {
+        static readonly string[] RedrawnKits = new[] { "hullmesh.cape_islander_iso" }
+            .Concat(LobsterVariantFleet.All.Where(v => v.Redrawn).Select(v => v.MeshId)).ToArray();
+
+        static readonly string[] RoofKits =
+            RedrawnKits.Concat(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" }).ToArray();
+
+        /// <summary>A redrawn boat's mast goes up with her roof; her stern light stands on the taffrail and stays, body and all.</summary>
         [Test]
-        public void OnlyTheTwoRoofMountedKitsLiftWithTheHouse()
+        public void WhereTheHullLightsStay_OnlyTheirOwnBodiesAreLeftBehind()
         {
             var set = Set();
-            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+            var stay = LampedHulls().Where(h => set.HullLightsStay(h.Id)).ToArray();
+            CollectionAssert.AreEquivalent(RedrawnKits,
+                stay.Select(h => h.Id));
+            CollectionAssert.AreEquivalent(stay.Select(h => h.Id),
+                BoatLampFittingBaker.FirstMountChoices().Where(c => c.HullLightsStay).Select(c => c.HullId));
+            foreach (var hull in stay)
+            {
+                var stern = hull.Lamps.Single(l => l.Kind == HullLampKind.SternLight).RigLocalMetres;
+                var onHull = HullLampFittings.StayingDefFor(hull, set);
+                Assert.IsTrue(onHull != null && onHull.IsUsable(), hull.Id);
+                Bounds b = onHull.Mesh.bounds;
+                Assert.Less((b.ClosestPoint(stern) - stern).magnitude, .01f, hull.Id);
+                Assert.Less(b.size.magnitude, 1f, hull.Id + ": something of the mast was left with the stern light");
+            }
+            Assert.IsNull(HullLampFittings.StayingDefFor(LampedHulls().Single(h => h.Id == "hullmesh.mussel_boat_iso"), set));
+        }
+
+        [Test]
+        public void OnlyTheRoofMountedKitsLiftWithTheHouse()
+        {
+            var set = Set();
+            CollectionAssert.AreEquivalent(RoofKits,
                 LampedHulls().Where(h => set.LiftsWithRoof(h.Id)).Select(h => h.Id));
         }
 
         [Test]
-        public void FreshMountChoicesLiftOnlyTheTwoRoofKits()
+        public void FreshMountChoicesLiftOnlyTheRoofKits()
         {
             var choices = BoatLampFittingBaker.FirstMountChoices();
-            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+            CollectionAssert.AreEquivalent(RoofKits,
                 choices.Where(c => c.LiftWithRoof).Select(c => c.HullId));
         }
 
@@ -463,6 +491,9 @@ namespace HiddenHarbours.Tests.RigBaking
                     if (!set.TryMount(hull.Id, i, out var m)) { bad.Add($"{tag}: no measured mount ({set.MountFor(hull.Id)} asked)"); continue; }
                     if (m.Mount != set.MountFor(hull.Id)) bad.Add($"{tag}: measured as {m.Mount} but her choice is {set.MountFor(hull.Id)}");
                     checkedCount++;
+                    // Whoever draws the box, the light has a side it shines to, or it would show through her.
+                    if ((lamp.Kind == HullLampKind.PortSidelight ? -1f : 1f) * m.NormalMetres.normalized.x < SidelightMountProbe.SideFacingMin)
+                        bad.Add($"{tag}: shines {m.NormalMetres:F2}, not outboard to its own side");
                     if (m.Mount == BoatLampFittingSet.SidelightMount.Rig)
                     {
                         if (places.Any(p => p.Row == i)) bad.Add($"{tag}: her rig draws the box, yet a fitting was added (two sets)");

@@ -73,7 +73,7 @@ namespace HiddenHarbours.Tests.RigBaking
 
             foreach (FleetHull hull in HullMeshFleet.Hulls)
             {
-                if (!RigMeshAssetBaker.IsMeshInteriorHull(hull.GlobalName)) continue;
+                if (!RigMeshAssetBaker.IsMeshInteriorHull(hull)) continue;
                 string global = hull.GlobalName;
 
                 if (!hull.MeshId.StartsWith(MeshIdPrefix, StringComparison.Ordinal))

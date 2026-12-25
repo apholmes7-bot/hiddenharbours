@@ -94,7 +94,19 @@ namespace HiddenHarbours.Tools.RigBaking
         /// How the extractor reaches THIS cell's face list: the per-file <c>variantFaces</c> shim
         /// (<see cref="RigMeshSymbols.Reconstructions"/>) called with this cell's descriptor.
         /// </summary>
-        public RigHullExtraction Extraction => new RigHullExtraction
+        /// <summary>Has this boat moved to the redrawn rig and the hull layout? The family moves one
+        /// boat at a time: her row names her here, her walk sidecar is written, and she is baked.</summary>
+        public bool Redrawn => Array.IndexOf(LobsterVariantFleet.Redrawn, Variant) >= 0;
+
+        /// <summary>The redrawn rig's id of this hull, and her walk sidecar's.</summary>
+        public string HullId => $"lobster_{Size}_{Style}_{Region}";
+
+        /// <summary>The rig file this boat is baked from.</summary>
+        public string ScriptPath => Redrawn ? LobsterVariantFleet.RedrawnScriptPath : LobsterVariantFleet.ScriptPath;
+
+        public RigHullExtraction Extraction => Redrawn
+            ? new RigHullExtraction { HullScope = $"byId('{HullId}')" }
+            : new RigHullExtraction
         {
             FaceExpression = $"{LobsterVariantFleet.ShimSymbol}({JsDescriptor})",
             ExtraSymbols = new[] { LobsterVariantFleet.ShimSymbol },
@@ -139,6 +151,14 @@ namespace HiddenHarbours.Tools.RigBaking
     {
         public const string ScriptPath = "docs/art/rigs/lobsterBoatVariantsIsoRig.js";
         public const string GlobalName = "LobsterBoatVariantsIso";
+
+        /// <summary>The redrawn family, one scope per boat (ADR 0048). It exports the same global, so the
+        /// two files never load into one host.</summary>
+        public const string RedrawnScriptPath = "docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js";
+
+        /// <summary>The boats that have moved to it, by <see cref="LobsterVariant.Variant"/>. Delete the
+        /// list and the older path when all eighteen are here.</summary>
+        public static readonly string[] Redrawn = { "inshore/hardtop/northumberland" };
 
         /// <summary>The name <see cref="RigMeshSymbols.Reconstructions"/> binds the generator's
         /// private face builder to. Deliberately not a name any rig already uses.</summary>

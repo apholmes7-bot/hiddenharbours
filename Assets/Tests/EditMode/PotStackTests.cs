@@ -222,6 +222,21 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(1, stowages.Count(s => s.Deck == d), $"{d.name}: one stowage");
         }
 
+        /// <summary>The editor reads a file that names a field twice without a word and keeps one of them.</summary>
+        [Test]
+        public void NoStowageFileListsAFieldTwice()
+        {
+            string[] files = Directory.GetFiles(StowageFolder, "*.asset");
+            Assert.GreaterOrEqual(files.Length, 20);
+            foreach (string file in files)
+            {
+                string[] twice = File.ReadLines(file)
+                    .Select(l => System.Text.RegularExpressions.Regex.Match(l, @"^  (\w+):")).Where(m => m.Success)
+                    .GroupBy(m => m.Groups[1].Value).Where(g => g.Count() > 1).Select(g => g.Key).ToArray();
+                Assert.IsEmpty(twice, $"{file} lists {string.Join(", ", twice)} twice");
+            }
+        }
+
         [Test]
         public void EveryStackStandsInsideItsDeckAndClearOfTheReserves()
         {
@@ -232,6 +247,7 @@ namespace HiddenHarbours.Tests.EditMode
                 List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
                 Assert.Greater(cols.Count(c => c.Surface == DeckStackSurface.Deck), 0, $"{s.Id}: no stack fits");
                 DeckArea area = s.Deck.Areas.First(a => a.Id == s.AreaIds[0]);
+                Vector2[] sole = s.SoleOutlineMeters != null && s.SoleOutlineMeters.Length > 2 ? s.SoleOutlineMeters : area.Outline;
                 for (int i = 0; i < cols.Count; i++)
                 {
                     Rect r = cols[i].PlanRect;
@@ -248,9 +264,9 @@ namespace HiddenHarbours.Tests.EditMode
                     else
                     {
                         Assert.AreEqual(s.Deck.name == "PuntIso", cols[i].AlongHull, $"{s.Id} column {i}: only the narrow Punt loads lengthwise");
-                        Assert.IsTrue(DeckPotPacker.Fits(r, area.Outline, null), $"{s.Id} column {i} leaves the deck");
+                        Assert.IsTrue(DeckPotPacker.Fits(r, sole, null), $"{s.Id} column {i} leaves the deck");
                         float e = s.EdgeInsetMeters;
-                        Assert.IsTrue(DeckPotPacker.Fits(new Rect(r.x - e, r.y - e, r.width + 2f * e, r.height + 2f * e), area.Outline, null),
+                        Assert.IsTrue(DeckPotPacker.Fits(new Rect(r.x - e, r.y - e, r.width + 2f * e, r.height + 2f * e), sole, null),
                                       $"{s.Id} column {i} stands on the line of the bulwarks or the transom");
                         Assert.AreEqual(s.Deck.HeightAt(System.Array.IndexOf(s.Deck.Areas, area), r.center), cols[i].BaseLocalMeters.z, 1e-4f,
                                         $"{s.Id} column {i} stands on the sole");

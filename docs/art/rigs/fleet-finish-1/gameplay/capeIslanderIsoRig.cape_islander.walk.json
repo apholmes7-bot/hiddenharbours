@@ -5,7 +5,7 @@
  "hull": "cape_islander",
  "label": "Cape boat",
  "kind": "cabin",
- "derivedFromRigSha256": "d16d96783e0ccd117171638ba799430b8b175de13c5ce79f644a61fdb3943186",
+ "derivedFromRigSha256": "0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66",
  "authoring": "Written by the rig: CapeIslanderIso.byId('cape_islander').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1006,20 +1006,36 @@
     "door": "wheelhouse_door",
     "poly": [
      [
-      -0.11,
+      -0.245,
+      0.27
+     ],
+     [
+      0.305,
       0.27
      ],
      [
       0.17,
-      0.27
+      0.405
      ],
      [
       0.17,
+      0.693
+     ],
+     [
+      0.257,
+      0.78
+     ],
+     [
+      -0.197,
       0.78
      ],
      [
       -0.11,
-      0.78
+      0.693
+     ],
+     [
+      -0.11,
+      0.405
      ]
     ],
     "holes": [],
@@ -1511,7 +1527,19 @@
     "x": 0,
     "y": 1.52,
     "z": 2.72
-   }
+   },
+   "searchlight": {
+    "x": 0,
+    "y": 2.4,
+    "z": 3.206
+   },
+   "deckFloods": [
+    {
+     "x": 0,
+     "y": 0.35,
+     "z": 2.94
+    }
+   ]
   },
   "cabinGlow": {
    "x": 0,
@@ -1533,6 +1561,70 @@
     "x": 1.33,
     "y": -6.05,
     "z": 1.42
+   }
+  ],
+  "berths": [
+   {
+    "id": "bunk_mattress",
+    "interact": "bunk",
+    "kind": "bow_berth",
+    "at": {
+     "x": -0.4868,
+     "y": 4.15,
+     "z": 0.83
+    },
+    "topZ": 0.83,
+    "head": "aft",
+    "deckheadZ": 1.889,
+    "poly": [
+     [
+      -1.06,
+      3.4
+     ],
+     [
+      -0.3,
+      3.4
+     ],
+     [
+      -0.05,
+      5.3
+     ],
+     [
+      -0.276,
+      5.3
+     ]
+    ]
+   },
+   {
+    "id": "bunk_starboard_mattress",
+    "interact": "bunk_starboard",
+    "kind": "bow_berth",
+    "at": {
+     "x": 0.4868,
+     "y": 4.15,
+     "z": 0.83
+    },
+    "topZ": 0.83,
+    "head": "aft",
+    "deckheadZ": 1.889,
+    "poly": [
+     [
+      0.3,
+      3.4
+     ],
+     [
+      1.06,
+      3.4
+     ],
+     [
+      0.276,
+      5.3
+     ],
+     [
+      0.05,
+      5.3
+     ]
+    ]
    }
   ]
  },
@@ -1660,7 +1752,7 @@
    },
    "reach": {
     "x": -0.62,
-    "y": 0.8,
+    "y": 0.94,
     "z": 0.72
    },
    "area": "house"
@@ -1677,7 +1769,7 @@
    },
    "reach": {
     "x": -0.62,
-    "y": 1.06,
+    "y": 1.12,
     "z": 0.72
    },
    "area": "house"
@@ -1685,6 +1777,7 @@
   {
    "id": "pantry_locker",
    "action": "food_storage",
+   "kitchen_storage": "kitchen_storage.pantry_locker",
    "label": "Cupboard",
    "prompt": "Open",
    "at": {
@@ -1719,6 +1812,7 @@
   {
    "id": "cooler",
    "action": "food_storage",
+   "kitchen_storage": "kitchen_storage.cooler",
    "label": "Cooler",
    "prompt": "Open",
    "at": {
@@ -1734,8 +1828,26 @@
    "area": "house"
   },
   {
-   "id": "chair",
+   "id": "seat",
    "action": "sit",
+   "furniture": [
+    [
+     -0.21,
+     0.97
+    ],
+    [
+     0.21,
+     0.97
+    ],
+    [
+     0.21,
+     1.39
+    ],
+    [
+     -0.21,
+     1.39
+    ]
+   ],
    "label": "Chair",
    "prompt": "Sit",
    "at": {
@@ -1745,7 +1857,7 @@
    },
    "reach": {
     "x": -0.5,
-    "y": 1.18,
+    "y": 1.28,
     "z": 0.72
    },
    "area": "house",
@@ -1773,10 +1885,11 @@
   {
    "id": "bunk",
    "action": "sleep",
+   "mattress": true,
    "label": "Berth",
    "prompt": "Sleep",
    "at": {
-    "x": -0.6798,
+    "x": -0.4868,
     "y": 4.15,
     "z": 0.83
    },
@@ -1790,10 +1903,11 @@
   {
    "id": "bunk_starboard",
    "action": "sleep",
+   "mattress": true,
    "label": "Berth",
    "prompt": "Sleep",
    "at": {
-    "x": 0.6798,
+    "x": 0.4868,
     "y": 4.15,
     "z": 0.83
    },
@@ -2108,6 +2222,47 @@
      "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.79 m), and its seat is 0.42 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.25 m behind the hub) the hands’ midpoint misses the hub by up to 0.498 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
      "builds_ok": 0,
      "of": 30
+    },
+    {
+     "id": "bunk_mattress",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      -0.424,
+      4.394,
+      0.3
+     ],
+     "world_opts": {
+      "bedZ": 0.53
+     },
+     "length_m": 1.9,
+     "deckhead_z": 1.889,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "bunk_starboard_mattress",
+     "what": "the V-berth, asleep",
+     "clip": "sleep",
+     "pivot": [
+      0.424,
+      4.394,
+      0.3
+     ],
+     "world_opts": {
+      "bedZ": 0.53
+     },
+     "length_m": 1.9,
+     "deckhead_z": 1.889,
+     "note": "every pin of every frame inside the mattress outline, the body 0.10 m under the deckhead",
+     "builds_ok": 3,
+     "of": 30,
+     "fit": [
+      "boy",
+      "girl",
+      "paperboy"
+     ]
     },
     {
      "id": "walk_areas",
