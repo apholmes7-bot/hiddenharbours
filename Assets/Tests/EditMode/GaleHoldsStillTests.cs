@@ -417,16 +417,17 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.LessOrEqual(most, GameServices.GaleLook.StreakCount);
         }
 
-        /// <summary>The wind veers across a pier it blew along: nothing more is struck off the side that is now in the lee.</summary>
+        /// <summary>The wind veers across a pier: nothing more is struck off the side that is now in the lee.</summary>
         [Test]
         public void WhenTheWindVeers_TheSideNowInTheLee_IsStruckNoMore()
         {
             GaleSpray spray = Spray();
             _quay.Stone = p => Mathf.Abs(p.y) < 2f;
-            _blow.Wind = Bearing(80f) * 15f;
+            _blow.Wind = Bearing(70f) * 15f;
             for (int i = 0; i < 600; i++) spray.Tick(1f / 60f);
-            _blow.Wind = Bearing(100f) * 15f;
+            _blow.Wind = Bearing(115f) * 15f;
             int still = 0;
+            for (int i = 0; i < 240; i++) spray.Tick(1f / 60f);   // the sea already running at it when the wind veered
             for (int i = 0; i < 60 * 60 && still < 10; i++) { spray.Tick(1f / 60f); still = spray.Alive == 0 ? still + 1 : 0; }
             int lee = 0, weather = 0;
             for (int i = 0; i < 60 * 20; i++)

@@ -36,6 +36,37 @@ namespace HiddenHarbours.Tests.PlayMode
             cam.transform.position = new Vector3(pier.xMax - 1f, pier.center.y, cam.transform.position.z);
         }
 
+        /// <summary>A scene on its way out can lose the weather before the clock: the fleet that is out, the boats at their
+        /// lines, the spray and the smoke wait for it, and nothing throws. An exception in any of them fails this.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator TheClockUp_AndTheWeatherGone_TheFleetWaits()
+        {
+            yield return LoadTheIsland();
+            LookAtThePier();
+            GameServices.Clock.SeekTo(SecondsAt(5 * 24 + 10.0));
+            GameServices.Clock.TimeScale = 1f;
+            GameServices.Clock.IsPaused = false;
+            var fleet = Object.FindAnyObjectByType<AmbientFleetPresenter>();
+            Assert.IsNotNull(fleet);
+            var out1 = new System.Collections.Generic.List<RadarContact>();
+            for (float until = Time.time + 20f; Time.time < until && out1.Count == 0;)
+            {
+                yield return null;
+                fleet.RadarContactsInto(Vector2.zero, 5000f, out1);
+            }
+            Assert.IsNotEmpty(out1, "control: the fleet is out");
+            IEnvironmentService weather = GameServices.Environment;
+            try
+            {
+                GameServices.Environment = null;
+                Assert.IsNotNull(GameServices.Clock);
+                for (float until = Time.time + 1.5f; Time.time < until;) yield return null;
+                Assert.IsNull(GameServices.Environment, "control: it is still gone");
+            }
+            finally { GameServices.Environment = weather; }
+            for (int i = 0; i < 5; i++) yield return null;
+        }
+
         [UnityTest, Timeout(600000)]
         public IEnumerator TheGale_ThrowsBoatsAtTheirLines_AndSpraysTheLamps_AndACalmEveningHasNoneOfIt()
         {

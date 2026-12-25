@@ -141,7 +141,8 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>The share of the longest life the n-th puff gets: all of them reach well along the plume, every other
-        /// one its end. They drop out evenly, so none is left to fly far off by itself.</summary>
+        /// one its end. They drop out evenly, so none is left to fly far off by itself. In a gale all
+        /// last: the wind draws them apart as it is.</summary>
         public static float ShareOfLife(int n) => Mathf.Min(1f, 0.75f + 0.5f * Mathf.Repeat(n % 1000 * 0.618034f, 1f));
 
         private void Update()
@@ -182,7 +183,7 @@ namespace HiddenHarbours.Art
             _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * Mathf.Max(PuffsToAWisp, 1f + gale * GameServices.GaleLook.SmokeCrowd) * dt;
             int toEmit = Mathf.FloorToInt(_emitCarry);
             if (toEmit > 0) _emitCarry -= toEmit;
-            for (int k = 0; k < toEmit; k++) Emit(flue);
+            for (int k = 0; k < toEmit; k++) Emit(flue, gale);
 
             float thick = _config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * dayOpacity;
             // The night's shade lies over the whole picture and darkens it once; its own colour stays smoke's.
@@ -225,7 +226,7 @@ namespace HiddenHarbours.Art
             r.transform.position = new Vector3(low.x, low.y, far);
             r.color = colour;
         }
-        private void Emit(Vector2 flue)
+        private void Emit(Vector2 flue, float gale)
         {
             int i = _emitCursor;
             _emitCursor = (_emitCursor + 1) % _pool.Length;
@@ -243,7 +244,7 @@ namespace HiddenHarbours.Art
                 Alive = true,
                 Origin = origin,
                 Age = 0f,
-                Lifetime = Mathf.Max(0.1f, _config.Lifetime * ShareOfLife(salt)),
+                Lifetime = Mathf.Max(0.1f, _config.Lifetime * Mathf.Lerp(ShareOfLife(salt), 1f, gale)),
                 SizeJit = 1f + (hj - 0.5f) * 2f * _config.SizeJitter,
                 Seed = hseed,
             };
