@@ -187,6 +187,11 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 string path = AssetDatabase.GetAssetPath(n);
                 Assert.IsFalse(string.IsNullOrWhiteSpace(n.DisplayName), $"{path}: NpcDef has an empty DisplayName");
+                if (n.PasserBy)
+                {
+                    Assert.IsFalse(n.HasDialogue, $"{path}: '{n.Id}' only walks by, and has something to say");
+                    continue;
+                }
                 Assert.IsTrue(n.HasDialogue, $"{path}: NpcDef '{n.Id}' has no DialogueDef — it would speak nothing");
                 Assert.IsNotEmpty(n.Dialogue.FirstLines, $"{path}: NpcDef '{n.Id}' points at an empty conversation");
             }

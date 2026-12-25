@@ -1,0 +1,430 @@
+{
+ "schema": "hidden-harbours/finnigans-life@1",
+ "note": "who and what stands about the Landing, in the region's own metres; headings are compass degrees",
+ "parked": [
+  {
+   "id": "vehicle.finnigans_market_stake",
+   "def": "wharf_stake",
+   "at": [
+    -134.6,
+    42.2
+   ],
+   "heading": 90
+  },
+  {
+   "id": "vehicle.finnigans_hotel_van",
+   "def": "FamilyVan",
+   "at": [
+    -97.4,
+    42.2
+   ],
+   "heading": 90
+  },
+  {
+   "id": "vehicle.finnigans_freight_reefer",
+   "def": "landings_reefer",
+   "at": [
+    -31.6,
+    45.4
+   ],
+   "heading": 90
+  }
+ ],
+ "nodes": [
+  {
+   "name": "water_corner",
+   "at": [
+    -122.9,
+    48.1
+   ],
+   "parent": "",
+   "via": []
+  },
+  {
+   "name": "shops",
+   "at": [
+    -137,
+    48.1
+   ],
+   "parent": "water_corner",
+   "via": []
+  },
+  {
+   "name": "shops_west",
+   "at": [
+    -147.5,
+    48.1
+   ],
+   "parent": "shops",
+   "via": []
+  },
+  {
+   "name": "hotel",
+   "at": [
+    -102.4,
+    48.1
+   ],
+   "parent": "water_corner",
+   "via": [
+    [
+     -115.2,
+     48.1
+    ],
+    [
+     -116.3,
+     49.6
+    ],
+    [
+     -122.3,
+     49.6
+    ]
+   ]
+  },
+  {
+   "name": "hotel_corner",
+   "at": [
+    -90.2,
+    48.1
+   ],
+   "parent": "hotel",
+   "via": []
+  },
+  {
+   "name": "chapel",
+   "at": [
+    -73.4,
+    48.1
+   ],
+   "parent": "hotel_corner",
+   "via": [
+    [
+     -82.2,
+     48.1
+    ],
+    [
+     -82.7,
+     49.6
+    ],
+    [
+     -88.6,
+     49.6
+    ]
+   ]
+  },
+  {
+   "name": "exchange",
+   "at": [
+    -52,
+    48.1
+   ],
+   "parent": "chapel",
+   "via": []
+  },
+  {
+   "name": "promenade_west",
+   "at": [
+    -122.6,
+    34.95
+   ],
+   "parent": "water_corner",
+   "via": [
+    [
+     -122.7,
+     38.2
+    ],
+    [
+     -123.6,
+     41
+    ],
+    [
+     -122.9,
+     47
+    ]
+   ]
+  },
+  {
+   "name": "market",
+   "at": [
+    -138.1,
+    34.95
+   ],
+   "parent": "promenade_west",
+   "via": []
+  },
+  {
+   "name": "promenade_hotel",
+   "at": [
+    -102,
+    34.95
+   ],
+   "parent": "promenade_west",
+   "via": []
+  },
+  {
+   "name": "promenade_middle",
+   "at": [
+    -89.3,
+    34.95
+   ],
+   "parent": "hotel_corner",
+   "via": [
+    [
+     -89.3,
+     38.6
+    ],
+    [
+     -90.2,
+     41
+    ],
+    [
+     -90.2,
+     47
+    ]
+   ]
+  },
+  {
+   "name": "promenade_east",
+   "at": [
+    -62,
+    34.95
+   ],
+   "parent": "promenade_middle",
+   "via": [
+    [
+     -85.2,
+     34.95
+    ],
+    [
+     -86.2,
+     35.7
+    ],
+    [
+     -88,
+     35.7
+    ]
+   ]
+  },
+  {
+   "name": "main_corner",
+   "at": [
+    -123.1,
+    67.75
+   ],
+   "parent": "water_corner",
+   "via": []
+  },
+  {
+   "name": "post",
+   "at": [
+    -147.5,
+    67.75
+   ],
+   "parent": "main_corner",
+   "via": []
+  }
+ ],
+ "stations": [
+  {
+   "id": "station.finnigans.stores_door",
+   "at": [
+    -137,
+    49.7
+   ],
+   "heading": 180,
+   "node": "shops",
+   "why": "in at the door beside the general stores",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.hardware_door",
+   "at": [
+    -128.2,
+    49.7
+   ],
+   "heading": 180,
+   "node": "shops",
+   "why": "in at the door beside the hardware",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.hotel_door",
+   "at": [
+    -102.4,
+    50.2
+   ],
+   "heading": 180,
+   "node": "hotel",
+   "why": "in at the hotel door",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.chandlery_door",
+   "at": [
+    -138.8,
+    68.3
+   ],
+   "heading": 180,
+   "node": "post",
+   "why": "in at the door beside the chandlery",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.grocer_door",
+   "at": [
+    -129,
+    68.3
+   ],
+   "heading": 180,
+   "node": "main_corner",
+   "why": "in at the door beside the green grocer",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.bread_stall",
+   "at": [
+    -141.6,
+    35.15
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the bread stall"
+  },
+  {
+   "id": "station.finnigans.produce_stall",
+   "at": [
+    -145.4,
+    35.05
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the produce stall"
+  },
+  {
+   "id": "station.finnigans.fish_stall",
+   "at": [
+    -125,
+    35.05
+   ],
+   "heading": 0,
+   "node": "promenade_west",
+   "why": "at the fish stall"
+  },
+  {
+   "id": "station.finnigans.flower_stall",
+   "at": [
+    -66.6,
+    35.2
+   ],
+   "heading": 0,
+   "node": "promenade_east",
+   "why": "at the flower stall"
+  },
+  {
+   "id": "station.finnigans.post_window",
+   "at": [
+    -146.2,
+    68.1
+   ],
+   "heading": 0,
+   "node": "post",
+   "why": "at the post office window"
+  },
+  {
+   "id": "station.finnigans.main_kerb",
+   "at": [
+    -133,
+    67.9
+   ],
+   "heading": 180,
+   "node": "main_corner",
+   "why": "on the walk, looking down Main Street"
+  },
+  {
+   "id": "station.finnigans.stores_window",
+   "at": [
+    -131.4,
+    48.6
+   ],
+   "heading": 0,
+   "node": "shops",
+   "why": "at the hardware window"
+  },
+  {
+   "id": "station.finnigans.hotel_walk",
+   "at": [
+    -99.5,
+    48.7
+   ],
+   "heading": 180,
+   "node": "hotel",
+   "why": "outside the hotel, looking at the harbour"
+  },
+  {
+   "id": "station.finnigans.chapel_walk",
+   "at": [
+    -73.4,
+    48.3
+   ],
+   "heading": 180,
+   "node": "chapel",
+   "why": "at the foot of the chapel steps"
+  },
+  {
+   "id": "station.finnigans.exchange_walk",
+   "at": [
+    -54.2,
+    48.3
+   ],
+   "heading": 180,
+   "node": "exchange",
+   "why": "outside the exchange"
+  },
+  {
+   "id": "station.finnigans.rail_west",
+   "at": [
+    -105,
+    33.5
+   ],
+   "heading": 180,
+   "node": "promenade_hotel",
+   "why": "at the rail, watching the water"
+  },
+  {
+   "id": "station.finnigans.rail_middle",
+   "at": [
+    -90,
+    33.5
+   ],
+   "heading": 180,
+   "node": "promenade_middle",
+   "why": "at the rail, watching the water"
+  },
+  {
+   "id": "station.finnigans.rail_east",
+   "at": [
+    -61,
+    33.5
+   ],
+   "heading": 180,
+   "node": "promenade_east",
+   "why": "at the rail, watching the water"
+  },
+  {
+   "id": "station.finnigans.bus_stop",
+   "at": [
+    -71.4,
+    35.6
+   ],
+   "heading": 180,
+   "node": "promenade_east",
+   "why": "by the bus shelter"
+  }
+ ],
+ "people": [
+  "FinnigansPasserBy1",
+  "FinnigansPasserBy2",
+  "FinnigansPasserBy3",
+  "FinnigansPasserBy4",
+  "FinnigansPasserBy5"
+ ]
+}

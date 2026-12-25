@@ -32,6 +32,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e50b88a343bd67b1dd883f916c5e66ee, type: 2}
   - {fileID: 11400000, guid: fe1c3e97075f3e6fc013323452dd5cd8, type: 2}
   - {fileID: 11400000, guid: 672a025cd11df8eefd52a4e63ede8f50, type: 2}
+  - {fileID: 11400000, guid: d923e42eaf389b3621af79d76e80a61c, type: 2}
+  - {fileID: 11400000, guid: 227de7359f24948d7159de2a303b75a9, type: 2}
+  - {fileID: 11400000, guid: 8b2be6bb33b34d61434e3ef8cb639059, type: 2}
   Tuning:
     DawnLeadHours: 0.5
     DawnFullHours: 1
