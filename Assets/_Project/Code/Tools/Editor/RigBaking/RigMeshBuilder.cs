@@ -328,7 +328,7 @@ namespace HiddenHarbours.Tools.RigBaking
         public static Vector3d FaceNormal(Vector3d[] v)
         {
             Vector3d first = ObjectNormal(v[0], v[1], v[2]);
-            if (v.Length < 4 || !OnOneLine(v[0], v[1], v[2])) return first;
+            if (!BeginsOnOneLine(v)) return first;
             double x = 0, y = 0, z = 0;
             for (int k = 1; k + 1 < v.Length; k++)
             {
@@ -340,8 +340,11 @@ namespace HiddenHarbours.Tools.RigBaking
             return m > 1e-12 ? new Vector3d(x / m, y / m, z / m) : first;
         }
 
-        static bool OnOneLine(in Vector3d a, in Vector3d b, in Vector3d c)
+        /// <summary>True of a panel of four corners or more whose first three lie on one line.</summary>
+        public static bool BeginsOnOneLine(Vector3d[] v)
         {
+            if (v.Length < 4) return false;
+            Vector3d a = v[0], b = v[1], c = v[2];
             double ux = b.X - a.X, uy = b.Y - a.Y, uz = b.Z - a.Z;
             double vx = c.X - a.X, vy = c.Y - a.Y, vz = c.Z - a.Z;
             return Hypot3(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx)
