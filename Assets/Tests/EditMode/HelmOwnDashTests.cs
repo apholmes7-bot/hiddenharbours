@@ -567,9 +567,21 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- what it costs ------------------------------------------------------------------------------
 
+        // What a dash adds is counted beside the shared strips, as in play, where every hull that names one keeps it
+        // loaded. HelmDashLibrary.OwnArt can only leave out what a strip in memory holds, and in a long run they may
+        // have been dropped before this: her count then took in the parts all boats share as well.
+        private static void HoldTheSharedStrips()
+        {
+            HelmBandLayoutDef.ResetShipped();
+            Assert.IsNotEmpty(HelmBandLayoutDef.Shipped, "premise: there are shared strips");
+            foreach (HelmBandLayoutDef strip in HelmBandLayoutDef.Shipped)
+                Assert.IsTrue(HelmBandLayoutDef.Loaded.Contains(strip), "premise: held: " + strip.Id);
+        }
+
         [Test]
         public void EachDash_HoldsOnlyWhatItDraws()
         {
+            HoldTheSharedStrips();
             var fleet = new HashSet<Object>();
             long most = 0;
             foreach (HelmDashDef dash in Hulls().Select(h => HelmDashLibrary.Load(h.Id)).Distinct())
