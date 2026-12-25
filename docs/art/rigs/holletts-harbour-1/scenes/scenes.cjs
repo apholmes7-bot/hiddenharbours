@@ -4,7 +4,7 @@ const path = require('path'), St = require('../lib/stage.cjs'), P = require('../
 /* a boat under way, with her wake. dy: a sea under her, whole pixels */
 const under = (s, b, dy) => { const f = C.H().facts(b.kind); s.put(SEA.wake({ L: f.L, B: f.beam, heading: b.head, speed: b.speed || .8 }), ...b.at, { flat: true, shadow: false }); s.put(C.get(b.row ? `row:${b.head}:${b.scheme}` : `hull:${b.kind}:${b.head}:${b.scheme}:underway`), ...b.at, { dy: dy || 0 }); };
 /* the boats that move in the pictures: they are in no list. The check asks for deep water under each */
-const OWN = { kind: 'cape_islander', scheme: 'salt-cod' }, PASSING = { 1: [Object.assign({ head: 'N', at: [59.4, -92.6], speed: .45 }, OWN)], 2: [Object.assign({ head: 'N', at: [62.2, 1.4], speed: .6 }, OWN)], 3: [Object.assign({ head: 'NW', at: [-9.6, 93.2], speed: .4 }, OWN)], 8: [{ kind: 'dory', scheme: 'pine-tar', head: 'E', at: [-106.4, 126.6], speed: .35, row: true }] };
+const OWN = { kind: 'cape_islander', scheme: 'salt-cod' }, PASSING = { 1: [Object.assign({ head: 'N', at: [61.8, -92.6], speed: .45 }, OWN)], 2: [Object.assign({ head: 'N', at: [62.2, 1.4], speed: .6 }, OWN)], 3: [Object.assign({ head: 'NW', at: [-15.6, 92.2], speed: .4 }, OWN)], 8: [{ kind: 'dory', scheme: 'pine-tar', head: 'E', at: [-106.4, 126.6], speed: .35, row: true }] };
 const sail = (n) => (s) => { for (const b of PASSING[n]) under(s, b, n === 2 ? -1 : 0); }; for (const n of [1, 2, 3, 8]) MORE[n] = sail(n);
 /* the lamps that stand in a picture, for the wet boards to give back */
 const heads = () => P.lamps.map(l => [l.at[0] + .55, l.at[1], 3.2]);

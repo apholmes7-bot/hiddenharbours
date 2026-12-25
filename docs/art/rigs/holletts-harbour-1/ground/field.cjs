@@ -46,8 +46,10 @@ const seam = (x) => { const s = P.seam, i = clamp((x - s.x0) / s.step, 0, s.bed.
 
 /* ---- the land as laid out: country, then the shelves, sheer at every edge ---- */
 const warp = (x, y, a) => [x + (vn(x / 9, y / 8, 31) - .5) * a * 1.3, y + (vn(x / 4.6, y / 5.4, 32) - .5) * a + (vn(x / 1.6, y / 1.8, 34) - .5) * a * .34];
+/* a shore that runs north and south shows no face, so its line has to be broken by hand: ledges and nicks half a metre deep, square-cut. In the gap it never takes from the water a ship needs: the east wall only gives */
+const broken = (x, y) => { const k = vn(x / 5, y / 2.6, 35) + .5 * vn(x / 3, y / .9, 36); const b = (Math.round(k * 7) / 7 - .75) * 1.4; return near(x, y, P.gate, 0) ? -Math.abs(b) * (x < 62 ? .6 : 1) : b; };
 function target(x, y) {
-  const w = warp(x, y, 3.2), v = warp(x, y, 1.5), quiet = near(x, y, P.village, 0) && inside(x, y, P.village) || near(x, y, P.gate, 0), c = quiet ? v : w; let on = inside(c[0], c[1], P.coast), z = null;
+  const w = warp(x, y, 3.2), v = warp(x, y, 1.5), quiet = near(x, y, P.village, 0) && inside(x, y, P.village) || near(x, y, P.gate, 0), c = quiet ? v : w; let on = inside(c[0] + broken(x, y), c[1], P.coast), z = null;
   for (const s of P.shelves) if ((!s.shore || on) && near(v[0], v[1], s.poly, 0) && inside(v[0], v[1], s.poly)) { z = s.z + (vn(x / 6, y / 5, 37) - .5) * (s.rough == null ? .3 : s.rough); if (s.fall) z += (y - s.fall.y) * s.fall.per; on = on || s.z > 0; }
   if (z == null) { if (!on) return null; z = country(x, y); const e = -sdfCoast(x, y); if (e < 7) z -= (1 - e / 7) * (1.4 + 2.4 * vn(x / 11, y / 9, 25)); z = Math.max(z, 1.2); }
   /* footpaths: a level bed worn into the rock, its sides let down */
@@ -83,7 +85,9 @@ function made(x, y) { let v = null, ramp = null; for (const m of MADE) { if (!ne
 const lotAt = (x, y) => { for (const l of P.lots) { const w = l.size[0] / 2, d = l.size[1] * P.DEPTH; if (Math.abs(x - l.at[0]) <= w && y >= l.at[1] && y <= l.at[1] + d) return l; } return null; };
 /* the slip: a true plane from the yard down into the water */
 const slip = (x, y) => { const S = P.slip; return Math.abs(y - S.y) <= S.half * P.DEPTH && x <= S.foot.x + 1 && x >= S.head.x - 1 ? lerp(S.foot.z, S.head.z, clamp((x - S.foot.x) / (S.head.x - S.foot.x), 0, 1)) : null; };
-function height(x, y) { const q = slip(x, y); if (q != null) return q; const m = made(x, y); if (m != null) return m; const l = lotAt(x, y); if (l && l.floor !== false) return l.z; return clamp(rock(x, y), P.RANGE[0] + .1, P.RANGE[1] - .1); }
+/* and the stone tipped down either side of it and off its end, which is what holds it: the shoulder falls away into deep water */
+const tipped = (x, y) => { const S = P.slip, dx = Math.max(0, x - S.foot.x - 1), dy = Math.max(0, Math.abs(y - S.y) / P.DEPTH - S.half), d = Math.hypot(dx, dy); if (x < -152 || d > 6) return -99; return lerp(S.foot.z, S.head.z, clamp((x - S.foot.x) / (S.head.x - S.foot.x), 0, 1)) - .25 - d * (1 + 1.1 * vn(x / 2.2, y / 1.6, 71)) - (vn(x / 1.1, y / .9, 72) - .3) * 1.1; };
+function height(x, y) { const q = slip(x, y); if (q != null) return q; const m = made(x, y); if (m != null) return m; if (near(x, y, [[P.slip.foot.x - 14, P.slip.y - 6], [P.slip.foot.x + 8, P.slip.y + 6]], 0)) { const r = rock(x, y); if (r < 1) return Math.max(r, tipped(x, y)); } const l = lotAt(x, y); if (l && l.floor !== false) return l.z; return clamp(rock(x, y), P.RANGE[0] + .1, P.RANGE[1] - .1); }
 /* still water: a pond's level, or null */
 function still(x, y) { for (const p of P.ponds) if (near(x, y, [[p.c[0] - p.r[0] * 1.4, p.c[1] - p.r[1] * 1.4], [p.c[0] + p.r[0] * 1.4, p.c[1] + p.r[1] * 1.4]], 0) && pondQ(p, x, y) < 1.15 && height(x, y) < p.surface - .01) return p.surface; return null; }
 module.exports = { height, rock, face, made, still, target, column, lotAt, sdfCoast, pondQ, MADE, sdf, inside, segd, lined, zline, sm, lerp, clamp, vn, h2, prof, near, box, FACE };

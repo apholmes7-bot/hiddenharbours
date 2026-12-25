@@ -1244,12 +1244,16 @@
       154.4
      ],
      [
-      -127,
-      157
+      -130,
+      155.6
+     ],
+     [
+      -129,
+      162.8
      ],
      [
       -121,
-      164
+      165.4
      ],
      [
       -122,
@@ -1283,12 +1287,16 @@
       169
      ],
      [
-      -108,
-      172.6
+      -109.8,
+      171.6
+     ],
+     [
+      -108.6,
+      176.3
      ],
      [
       -102,
-      180
+      181
      ],
      [
       -102,
@@ -2767,7 +2775,7 @@
      -8.4,
      3
     ],
-    "y": 167.6,
+    "y": 169.4,
     "heading": "E",
     "abreast": 1,
     "maxLength": 9,
@@ -2778,17 +2786,17 @@
     "water_box": [
      -8.4,
      3,
-     164.885,
-     167.2
+     166.685,
+     169
     ],
-    "bed": -8.487,
+    "bed": -8.493,
     "water": {
-     "spring_low": 6.287,
-     "neap_low": 7.497,
-     "mean": 8.487,
-     "spring_high": 10.687
+     "spring_low": 6.293,
+     "neap_low": 7.503,
+     "mean": 8.493,
+     "spring_high": 10.693
     },
-    "under_keel_at_lowest": 5.387
+    "under_keel_at_lowest": 5.393
    },
    {
     "id": "berth.hol_stage_1",
@@ -2979,19 +2987,19 @@
       123
      ],
      [
-      -127.6,
+      -123,
       123
      ],
      [
-      -127.6,
+      -123,
       140.2
      ],
      [
-      -105.2,
+      -99.6,
       140.2
      ],
      [
-      -105.2,
+      -99.6,
       158.6
      ],
      [
@@ -3019,7 +3027,7 @@
       176.6
      ],
      [
-      2,
+      5,
       176.6
      ]
     ],
@@ -3335,7 +3343,7 @@
     "width": 1.8,
     "pts": [
      [
-      -6,
+      -3,
       99.4
      ],
      [
@@ -5146,15 +5154,15 @@
     "id": "lot.hol_house_2",
     "what": "a small house with a lean-to, sea green",
     "at": [
-     15.6,
-     109.4
+     -7.3,
+     96.5
     ],
     "size": [
      6.6,
      4.8
     ],
     "h": 4.9,
-    "z": 8.1,
+    "z": 3.4,
     "faces": "S",
     "group": "corner",
     "kind": "leanto",
@@ -5162,25 +5170,25 @@
     "art": "new",
     "footprint": [
      [
-      12.3,
-      109.4
+      -10.6,
+      96.5
      ],
      [
-      18.9,
-      109.4
+      -4,
+      96.5
      ],
      [
-      18.9,
-      112.486
+      -4,
+      99.586
      ],
      [
-      12.3,
-      112.486
+      -10.6,
+      99.586
      ]
     ],
     "door": [
-     15.6,
-     108.6
+     -7.3,
+     95.7
     ]
    },
    {
@@ -6231,14 +6239,14 @@
    {
     "id": "lamp.hol_turn_1",
     "at": [
-     -126.2,
-     139
+     -124.7,
+     138.8
     ],
     "where": "where the lower walk turns",
     "height": 3.6,
     "type": "incandescent",
     "lit": "dusk to eleven; all night on the wharf and in a storm",
-    "z": 6.042
+    "z": 3.394
    },
    {
     "id": "lamp.hol_stair_b",
@@ -6255,14 +6263,14 @@
    {
     "id": "lamp.hol_loft",
     "at": [
-     -103.8,
-     157.4
+     -98.2,
+     157.2
     ],
     "where": "by the twine loft",
     "height": 3.6,
     "type": "incandescent",
     "lit": "dusk to eleven; all night on the wharf and in a storm",
-    "z": 7.368
+    "z": 3.366
    },
    {
     "id": "lamp.hol_stair_c",
@@ -6394,7 +6402,7 @@
     "height": 3.6,
     "type": "incandescent",
     "lit": "dusk to eleven; all night on the wharf and in a storm",
-    "z": 10.06
+    "z": 9.286
    },
    {
     "id": "lamp.hol_turn_3",
@@ -6799,7 +6807,7 @@
     "job": "child",
     "at": [
      -108.4,
-     138.4
+     137.3
     ],
     "hours": [
      9.5,
@@ -6807,7 +6815,7 @@
     ],
     "seasons": "su",
     "what": "cutting out tongues, for pocket money",
-    "z": 3.39
+    "z": 3.3
    },
    {
     "id": "stand.hol_flake_1a",
@@ -6888,8 +6896,8 @@
     "id": "stand.hol_shop",
     "job": "shopkeeper",
     "at": [
-     21.6,
-     178.6
+     23.9,
+     178.9
     ],
     "hours": [
      8,
@@ -7524,10 +7532,10 @@
     "id": "keyscene.hol_opening",
     "name": "the bowl opening",
     "box": [
-     -13.5,
-     11.5,
-     91,
-     105
+     -12.5,
+     12.5,
+     89.4,
+     103.4
     ],
     "hour": "day"
    },
@@ -7538,8 +7546,8 @@
     "box": [
      -84.5,
      -59.5,
-     155,
-     169
+     152.8,
+     166.8
     ],
     "hour": "day"
    },
@@ -7550,8 +7558,8 @@
     "box": [
      -60.5,
      -35.5,
-     170,
-     184
+     171.2,
+     185.2
     ],
     "hour": "day"
    },
@@ -7973,16 +7981,16 @@
    "spring_high": 0.537
   },
   "paintM2": {
-   "Silt": 222075.75,
-   "Ledge": 101664.5,
-   "Heath": 98003,
-   "Shelf": 8828,
-   "Irishmoss": 6283.75,
+   "Silt": 222085,
+   "Ledge": 101728.75,
+   "Heath": 97990,
+   "Shelf": 8794.25,
+   "Irishmoss": 6277.25,
    "Woodsfloor": 4312,
-   "Rockweed": 2490,
-   "Grass": 2051.25,
+   "Rockweed": 2478,
+   "Grass": 2038,
    "Sedge": 1397.75,
-   "Dirt": 400,
+   "Dirt": 405,
    "Shingle": 248.75,
    "Tilled": 245.25
   }
@@ -7992,9 +8000,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2734518,
-   "fileSha256": "80113e959b43fd6fbe6d3a462a81ed8ba97d36a0ec36dfae0d9b8525be6b10c1",
-   "pixelsSha256": "f5735eb9005a4f1f3d383b2ba76ab51ee2f3928b897cc0b132f82df6a8dc3d8b"
+   "fileBytes": 2734450,
+   "fileSha256": "013029c3dc23c561ddc52baf0beb4bc02ab53a4728f95b37ed437954c63e7f81",
+   "pixelsSha256": "c80d152ed88bf9c99e051b78d9c175879871f2806b025b5d1da25fd750c21c90"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -8008,17 +8016,17 @@
    "file": "HollettsHarbourSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 13164,
-   "fileSha256": "38fc735b908a0e8f476b44b8f7e4569990417c7acbf04b71feb508abba43d659",
-   "pixelsSha256": "a19cd7947af00a9f401746fe4acf88f9a2cc1c86d9ccb5421313dc4dbfa70418"
+   "fileBytes": 13142,
+   "fileSha256": "89dba581d8d746a2f4ed15d0c52c51a6fb3a15c599483fb7c334dadb449d961e",
+   "pixelsSha256": "612f36160f46c4460319bf7c3955519011804940dc5f876db30183dc8472c244"
   },
   "splatB": {
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19499,
-   "fileSha256": "5e09093c71ab62567bfa7cdcc4d57d65a15b8ad3a6bb79b596d83fe7dbd483f1",
-   "pixelsSha256": "5c16e5456e3cc66e076d86525380d1244631484559f5904c34829523db222d3f"
+   "fileBytes": 19538,
+   "fileSha256": "c31158a88868b735fa20d8a03d02f81b437a307b001fabb12cb491808b0b0411",
+   "pixelsSha256": "9026f0205ea7cfb6c308474c571d203fc65625041f9a80d0b2acd727524c3d60"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -8032,25 +8040,25 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79356,
-   "fileSha256": "41ea1061917c564934d440174937f69623dc4948745225baf7e45464fe62e322",
-   "pixelsSha256": "761445c632270aae943f155d1090b6461c757ad8a95031d2b3bdb8dd84f785b0"
+   "fileBytes": 79495,
+   "fileSha256": "f6f418636ce451ed41a0a2a7cbb67826d008edd98da39bdb859d82b3d8f3e2ff",
+   "pixelsSha256": "8222433eacafce85995db7e3bf508caf2f1a79aebc2a477b9c9a1bd2c8cc0e35"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17535,
-   "fileSha256": "5667af90c8378b663816bab3c0cf343c608fd9ae6d3b0d0a3277759b23ea1599",
-   "pixelsSha256": "754cf604169a565a6673c9ed348c2d3391771c29cab8a7018327165bac97eda4"
+   "fileBytes": 17543,
+   "fileSha256": "8692352b15c511cc1fbecf907476bbffefbd5165bcb9921300ab58ae97e3f2d0",
+   "pixelsSha256": "d8fae016086c0301ecc6ea28c9672ecb0a415ed8af2c88480d389703ffc2adc2"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 138212,
-   "fileSha256": "55690c4f336804a65f538850fab95d759956e353c1419acca9de484ce664ec07",
-   "pixelsSha256": "ff01c2394bed0243c3bec5ca1f214389a8ec841d73023e97f5c3e96c356a2b04"
+   "fileBytes": 138202,
+   "fileSha256": "9bf11ceff0682ecbd1e88b3f6e55a4b296621dc080d208accd8246c1d826b4a2",
+   "pixelsSha256": "b73d42ca9ac2e32e1062524e7b995c271109200d96bc38d7bc71858b79268c31"
   }
  }
 }

@@ -9,12 +9,24 @@ The northern village of bright houses on bare rock, and the farthest port in the
 ## The files
 - `ground/places.cjs` is the plan, set out by hand: coast, shelves, houses, walks, berths, lamps, where people stand. Change a number there and build again.
 - `ground/build.cjs` makes the ground files, `plan.json` and `seams.json`. `ground/cliffs.cjs` finds every rock face. `chart.cjs` draws the two maps.
-- `checks/ground.cjs --prove` reads the plan back from the ground files and spoils each check once.
+- `buildings/` and `pieces/` draw everything new, one painter a file. `lib/folk.cjs` poses the people out of the character kit; `lib/hulls.cjs` calls the fleet.
+- `place/` says what stands where and when. `scenes/` lays it all out in the game's camera.
+- `bake/` holds the finished pictures with normals and heights, and `holletts-harbour.json`, which says where each lies.
+- `lists/` is for the game side: placements, ice, lamps, people, sounds, memory.
+- `review/src/` holds the other ports in black and one screen of each, for sheet 10.
 
 ## To make it again
-Node 22, no packages. The sheets need a browser for their words only.
+Node 22, no packages. The sheets need a browser for their words only. Run in this order; the same numbers give the same bytes.
 
     node ground/build.cjs
     node ground/cliffs.cjs
     node checks/ground.cjs --prove
+    node bake.cjs
+    node lists/build.cjs
+    node scenes/scenes.cjs all
+    node scenes/views.cjs
     node chart.cjs
+    node review.cjs
+    node checks/art.cjs --prove
+
+To look at any box of the region: `node scenes/look.cjs x0 x1 y0 y1 day summer out.png 11`.
