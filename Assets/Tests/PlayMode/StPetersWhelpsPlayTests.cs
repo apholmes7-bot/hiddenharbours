@@ -260,6 +260,10 @@ namespace HiddenHarbours.Tests.PlayMode
                     (west, east, "west to east on the keys", true), (east, west, "east to west on the keys", true),
                 })
                 {
+                    // The walker takes his heading once a drawn frame, and moves on the physics step. Let one frame
+                    // see the released stick, or his first step here still goes the way the last walk went.
+                    held.Release();
+                    yield return null;
                     Stand(from);
                     yield return new WaitForFixedUpdate();
                     Vector2 run = (to - from).normalized;
