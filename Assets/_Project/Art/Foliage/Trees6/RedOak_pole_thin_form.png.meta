@@ -1,0 +1,1638 @@
+fileFormatVersion: 2
+guid: 291a02186370e8240ab9d5a236ac6b92
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2723688023992278429
+    second: RedOak_pole_thin_form_0
+  - first:
+      213: -4490268190028150354
+    second: RedOak_pole_thin_form_1
+  - first:
+      213: -609991588785445893
+    second: RedOak_pole_thin_form_2
+  - first:
+      213: 5249749064336562731
+    second: RedOak_pole_thin_form_3
+  - first:
+      213: -2409904441485287172
+    second: RedOak_pole_thin_form_4
+  - first:
+      213: -1477313637105952877
+    second: RedOak_pole_thin_form_5
+  - first:
+      213: 6643476258011640103
+    second: RedOak_pole_thin_form_6
+  - first:
+      213: 3658787105064715021
+    second: RedOak_pole_thin_form_7
+  - first:
+      213: -8553931648155009401
+    second: RedOak_pole_thin_form_8
+  - first:
+      213: -1872349098351235224
+    second: RedOak_pole_thin_form_9
+  - first:
+      213: -3811846576055660733
+    second: RedOak_pole_thin_form_10
+  - first:
+      213: -6694093315285025222
+    second: RedOak_pole_thin_form_11
+  - first:
+      213: 2809486649701243869
+    second: RedOak_pole_thin_form_12
+  - first:
+      213: -1822191574400372262
+    second: RedOak_pole_thin_form_13
+  - first:
+      213: 4773699298992977904
+    second: RedOak_pole_thin_form_14
+  - first:
+      213: -3802393865162130158
+    second: RedOak_pole_thin_form_15
+  - first:
+      213: -7287383361944605644
+    second: RedOak_pole_thin_form_16
+  - first:
+      213: -8111867703385075015
+    second: RedOak_pole_thin_form_17
+  - first:
+      213: -298826351815847145
+    second: RedOak_pole_thin_form_18
+  - first:
+      213: -2060047833274884736
+    second: RedOak_pole_thin_form_19
+  - first:
+      213: 7848638662404157558
+    second: RedOak_pole_thin_form_20
+  - first:
+      213: -3150386538640297567
+    second: RedOak_pole_thin_form_21
+  - first:
+      213: 7174957881524053062
+    second: RedOak_pole_thin_form_22
+  - first:
+      213: -7414120058071080193
+    second: RedOak_pole_thin_form_23
+  - first:
+      213: 2390453873471475203
+    second: RedOak_pole_thin_form_24
+  - first:
+      213: 1139259082514843435
+    second: RedOak_pole_thin_form_25
+  - first:
+      213: -3293716624924822097
+    second: RedOak_pole_thin_form_26
+  - first:
+      213: 7748182392925025155
+    second: RedOak_pole_thin_form_27
+  - first:
+      213: 4536750177868444319
+    second: RedOak_pole_thin_form_28
+  - first:
+      213: -2626170493761031214
+    second: RedOak_pole_thin_form_29
+  - first:
+      213: 8322750529930932905
+    second: RedOak_pole_thin_form_30
+  - first:
+      213: -2946484198475988038
+    second: RedOak_pole_thin_form_31
+  - first:
+      213: -5310236052751594858
+    second: RedOak_pole_thin_form_32
+  - first:
+      213: 1905704532355978096
+    second: RedOak_pole_thin_form_33
+  - first:
+      213: 8999596263073965888
+    second: RedOak_pole_thin_form_34
+  - first:
+      213: 5269453475665916952
+    second: RedOak_pole_thin_form_35
+  - first:
+      213: -572896611897842701
+    second: RedOak_pole_thin_form_36
+  - first:
+      213: -3241982144954462204
+    second: RedOak_pole_thin_form_37
+  - first:
+      213: -1564989592363832557
+    second: RedOak_pole_thin_form_38
+  - first:
+      213: -7227294746759500867
+    second: RedOak_pole_thin_form_39
+  - first:
+      213: -843475198639466123
+    second: RedOak_pole_thin_form_40
+  - first:
+      213: 1927133734072153344
+    second: RedOak_pole_thin_form_41
+  - first:
+      213: -8632052423154333246
+    second: RedOak_pole_thin_form_42
+  - first:
+      213: -878672713533355028
+    second: RedOak_pole_thin_form_43
+  - first:
+      213: 5856018608338490104
+    second: RedOak_pole_thin_form_44
+  - first:
+      213: -5875440290371426502
+    second: RedOak_pole_thin_form_45
+  - first:
+      213: 7750463969217813901
+    second: RedOak_pole_thin_form_46
+  - first:
+      213: -6770391752098413366
+    second: RedOak_pole_thin_form_47
+  - first:
+      213: 2906239116361955969
+    second: RedOak_pole_thin_form_48
+  - first:
+      213: 874026552882220494
+    second: RedOak_pole_thin_form_49
+  - first:
+      213: 4212104255701824314
+    second: RedOak_pole_thin_form_50
+  - first:
+      213: 5261639646817180810
+    second: RedOak_pole_thin_form_51
+  - first:
+      213: -5766511215328663196
+    second: RedOak_pole_thin_form_52
+  - first:
+      213: 4864175150435142634
+    second: RedOak_pole_thin_form_53
+  - first:
+      213: -4206546781163566539
+    second: RedOak_pole_thin_form_54
+  - first:
+      213: 2765057157969207775
+    second: RedOak_pole_thin_form_55
+  - first:
+      213: 8691874481255748113
+    second: RedOak_pole_thin_form_56
+  - first:
+      213: -4392009008365514028
+    second: RedOak_pole_thin_form_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_0
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 185
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d9b0db3db7cc520800000000000000
+      internalID: 2723688023992278429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_1
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 208
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9c2232fdc5fa1c0800000000000000
+      internalID: -4490268190028150354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_2
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 192
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3a772c1efd887f0800000000000000
+      internalID: -609991588785445893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 194
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a58bba5fadad840800000000000000
+      internalID: 5249749064336562731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_4
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 131
+        width: 62
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf022aebdac4e8ed0800000000000000
+      internalID: -2409904441485287172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_5
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 187
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397957ef2178f7be0800000000000000
+      internalID: -1477313637105952877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_6
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 136
+        width: 73
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7217680457e523c50800000000000000
+      internalID: 6643476258011640103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_7
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 187
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d03892aac7f96c230800000000000000
+      internalID: 3658787105064715021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_8
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 138
+        width: 68
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ebfb69c745a4980800000000000000
+      internalID: -8553931648155009401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_9
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 180
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f60494a641406e0800000000000000
+      internalID: -1872349098351235224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_10
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 185
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fc9ef2cb9991bc0800000000000000
+      internalID: -3811846576055660733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_11
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 179
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e7e19b89dc913a0800000000000000
+      internalID: -6694093315285025222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_12
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 187
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb15acf83d4df620800000000000000
+      internalID: 2809486649701243869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_13
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 165
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1f72fda6646b6e0800000000000000
+      internalID: -1822191574400372262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_14
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 100
+        width: 111
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7f10568369f3240800000000000000
+      internalID: 4773699298992977904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_15
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 171
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21df2e2fcee2b3bc0800000000000000
+      internalID: -3802393865162130158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_16
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 164
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c233941730eda90800000000000000
+      internalID: -7287383361944605644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_17
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 171
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2d4c26d4bdc6f80800000000000000
+      internalID: -8111867703385075015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_18
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 103
+        width: 76
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7139d7a240b5adbf0800000000000000
+      internalID: -298826351815847145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_19
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 173
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d5655096d3963e0800000000000000
+      internalID: -2060047833274884736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_20
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 137
+        width: 31
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6703ff29747fbec60800000000000000
+      internalID: 7848638662404157558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_21
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 167
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a13c2372249744d0800000000000000
+      internalID: -3150386538640297567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_22
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 150
+        width: 43
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64461aebd22929360800000000000000
+      internalID: 7174957881524053062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_23
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 171
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff22390c611cb1990800000000000000
+      internalID: -7414120058071080193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_24
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 173
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e493cf1299c2120800000000000000
+      internalID: 2390453873471475203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_25
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 151
+        width: 39
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b274f6879167fcf00800000000000000
+      internalID: 1139259082514843435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_26
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 145
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5be843e2e5a42d0800000000000000
+      internalID: -3293716624924822097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_27
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 144
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3837b31b5d2178b60800000000000000
+      internalID: 7748182392925025155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_28
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 143
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92f9820046c5fe30800000000000000
+      internalID: 4536750177868444319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_29
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 159
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3f2c799d7fd8bd0800000000000000
+      internalID: -2626170493761031214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_30
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 94
+        width: 74
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a23abad289508370800000000000000
+      internalID: 8322750529930932905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_31
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 159
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3898d8b3cfb17d0800000000000000
+      internalID: -2946484198475988038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_32
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 152
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ac442e1704e46b0800000000000000
+      internalID: -5310236052751594858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_33
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 150
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0731ee1ec2c627a10800000000000000
+      internalID: 1905704532355978096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_34
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 108
+        width: 85
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047e47e8e1df4ec70800000000000000
+      internalID: 8999596263073965888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_35
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 145
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814b381740cd02940800000000000000
+      internalID: 5269453475665916952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_36
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 115
+        width: 40
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3edca1199ac08f0800000000000000
+      internalID: -572896611897842701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_37
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 138
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40094d97a6a2203d0800000000000000
+      internalID: -3241982144954462204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_38
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 93
+        width: 80
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b68f5e14a084ae0800000000000000
+      internalID: -1564989592363832557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_39
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 145
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb6a5c38bd73bb90800000000000000
+      internalID: -7227294746759500867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_40
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 114
+        width: 47
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5791e3896cf5b44f0800000000000000
+      internalID: -843475198639466123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_41
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 137
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005fa06bbed8eba10800000000000000
+      internalID: 1927133734072153344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_42
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 124
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c906534e0ac43880800000000000000
+      internalID: -8632052423154333246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_43
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 115
+        width: 36
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb040c82d35ec3f0800000000000000
+      internalID: -878672713533355028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_44
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 109
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2d714d5e1c44150800000000000000
+      internalID: 5856018608338490104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_45
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 98
+        width: 63
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37a4617f2e367ea0800000000000000
+      internalID: -5875440290371426502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_46
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 108
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d11b19aed2f8b60800000000000000
+      internalID: 7750463969217813901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_47
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 106
+        width: 45
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac480f1929cba02a0800000000000000
+      internalID: -6770391752098413366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_48
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 108
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a79131419055820800000000000000
+      internalID: 2906239116361955969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_49
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 123
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecdcdc0e48a212c00800000000000000
+      internalID: 874026552882220494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_50
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 128
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33b40ef086647a30800000000000000
+      internalID: 4212104255701824314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_51
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 117
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c56a4a169150940800000000000000
+      internalID: 5261639646817180810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_52
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 109
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46967091a9c39ffa0800000000000000
+      internalID: -5766511215328663196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_53
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 108
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb08fe1785018340800000000000000
+      internalID: 4864175150435142634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_54
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 119
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53acea16df75f95c0800000000000000
+      internalID: -4206546781163566539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_55
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 89
+        width: 33
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1e764d5d47f5620800000000000000
+      internalID: 2765057157969207775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_56
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 86
+        width: 47
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11218870acdbf9870800000000000000
+      internalID: 8691874481255748113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_thin_form_57
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 105
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2de06a3137c03c0800000000000000
+      internalID: -4392009008365514028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RedOak_pole_thin_form_0: 2723688023992278429
+      RedOak_pole_thin_form_1: -4490268190028150354
+      RedOak_pole_thin_form_10: -3811846576055660733
+      RedOak_pole_thin_form_11: -6694093315285025222
+      RedOak_pole_thin_form_12: 2809486649701243869
+      RedOak_pole_thin_form_13: -1822191574400372262
+      RedOak_pole_thin_form_14: 4773699298992977904
+      RedOak_pole_thin_form_15: -3802393865162130158
+      RedOak_pole_thin_form_16: -7287383361944605644
+      RedOak_pole_thin_form_17: -8111867703385075015
+      RedOak_pole_thin_form_18: -298826351815847145
+      RedOak_pole_thin_form_19: -2060047833274884736
+      RedOak_pole_thin_form_2: -609991588785445893
+      RedOak_pole_thin_form_20: 7848638662404157558
+      RedOak_pole_thin_form_21: -3150386538640297567
+      RedOak_pole_thin_form_22: 7174957881524053062
+      RedOak_pole_thin_form_23: -7414120058071080193
+      RedOak_pole_thin_form_24: 2390453873471475203
+      RedOak_pole_thin_form_25: 1139259082514843435
+      RedOak_pole_thin_form_26: -3293716624924822097
+      RedOak_pole_thin_form_27: 7748182392925025155
+      RedOak_pole_thin_form_28: 4536750177868444319
+      RedOak_pole_thin_form_29: -2626170493761031214
+      RedOak_pole_thin_form_3: 5249749064336562731
+      RedOak_pole_thin_form_30: 8322750529930932905
+      RedOak_pole_thin_form_31: -2946484198475988038
+      RedOak_pole_thin_form_32: -5310236052751594858
+      RedOak_pole_thin_form_33: 1905704532355978096
+      RedOak_pole_thin_form_34: 8999596263073965888
+      RedOak_pole_thin_form_35: 5269453475665916952
+      RedOak_pole_thin_form_36: -572896611897842701
+      RedOak_pole_thin_form_37: -3241982144954462204
+      RedOak_pole_thin_form_38: -1564989592363832557
+      RedOak_pole_thin_form_39: -7227294746759500867
+      RedOak_pole_thin_form_4: -2409904441485287172
+      RedOak_pole_thin_form_40: -843475198639466123
+      RedOak_pole_thin_form_41: 1927133734072153344
+      RedOak_pole_thin_form_42: -8632052423154333246
+      RedOak_pole_thin_form_43: -878672713533355028
+      RedOak_pole_thin_form_44: 5856018608338490104
+      RedOak_pole_thin_form_45: -5875440290371426502
+      RedOak_pole_thin_form_46: 7750463969217813901
+      RedOak_pole_thin_form_47: -6770391752098413366
+      RedOak_pole_thin_form_48: 2906239116361955969
+      RedOak_pole_thin_form_49: 874026552882220494
+      RedOak_pole_thin_form_5: -1477313637105952877
+      RedOak_pole_thin_form_50: 4212104255701824314
+      RedOak_pole_thin_form_51: 5261639646817180810
+      RedOak_pole_thin_form_52: -5766511215328663196
+      RedOak_pole_thin_form_53: 4864175150435142634
+      RedOak_pole_thin_form_54: -4206546781163566539
+      RedOak_pole_thin_form_55: 2765057157969207775
+      RedOak_pole_thin_form_56: 8691874481255748113
+      RedOak_pole_thin_form_57: -4392009008365514028
+      RedOak_pole_thin_form_6: 6643476258011640103
+      RedOak_pole_thin_form_7: 3658787105064715021
+      RedOak_pole_thin_form_8: -8553931648155009401
+      RedOak_pole_thin_form_9: -1872349098351235224
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
