@@ -16,9 +16,9 @@ for (const r of P.paths) { if (laid(r) || r.door) continue; routes.push({ id: r.
 for (const r of routes) for (const k in r) if (r[k] === undefined) delete r[k];
 /* what lies there, for the painter: the kerb is told how far in it is, the planks which way they run */
 const SIDEWAYS = new Set(['paving.kbr_platform', 'paving.kbr_island']);
-const paved = (x, y) => { const k = KD.paved(x, y); if (!k) return null; if (k === 'kerb') return ['kerb', KD.onHard(x, y)]; if (k === 'plank') { const q = P.paved.find(p => p.surface === 'plank' && inside(x, y, p.poly)); return q && SIDEWAYS.has(q.id) ? ['plank', 'x'] : k; } return k; };
+const paved = (x, y) => { const k = KD.paved(x, y); if (!k) return null; if (k === 'kerb') return ['kerb', KD.onHard(x, y)]; if (k === 'street') return ['street', ...KD.streetOf(x, y)]; if (k === 'plank') { const q = P.paved.find(p => p.surface === 'plank' && inside(x, y, p.poly)); return q && SIDEWAYS.has(q.id) ? ['plank', 'x'] : k; } return k; };
 /* behind the moles the sea is asleep; outside them it runs */
-const fetch = (x, y) => { const out = sm(505, 575, x), d = Math.min(40, Math.max(0, F.shore(x, y))); return .07 + .13 * sm(4, 40, d) + .5 * out; };
+const fetch = (x, y) => { const out = sm(505, 575, x), d = Math.min(40, Math.max(0, F.shore(x, y))), v = GR.kit.TerrainLight6.vn; /* the sea's light goes by steps of this: a little unrest in it keeps every step a ragged edge and never a ruled line */ return .105 + .1 * sm(4, 40, d) + .5 * out + .03 * v(x / 9, y / 3.4, 641); };
 /* deep winter: [what, 0]. 0 not ice; 1 hard ice (the pond); 3 open water; 5 slabs heaved up along the shore; 6 pancakes; 7 thin sheets, broken */
 const POND = [[100, 230], [440, 230], [470, 200], [468, 170], [446, 134], [396, 137], [340, 146], [300, 150], [300, 175], [252, 175], [252, 165], [100, 165]], LANES = [[[760, -10], [418, -10], [330, -46], [122, -46]], [[418, -10], [300, 20], [122, 36]], [[300, 20], [320, 110], [122, 110]], [[418, -10], [240, -110], [80, -118]]];
 const ice = (x, y, z) => { if (z > 2.6 + (vn(x / 1.9, y / 1.6, 74) - .5) * .5) return [0, 9]; const w = F.wallD(x, y), wob = (vn(x / 6, y / 5, 71) - .5) * 1.1; if (near(x, y, POND, 2) && inside(x, y, POND)) return [w < 3 + wob * 1.5 && w > .4 || z > -.4 + wob ? 5 : 1, 9]; if (z > -.2 + wob) return [5, 9]; if (x > 520) return [3, 9];

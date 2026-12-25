@@ -1,0 +1,14 @@
+'use strict';
+/* run.cjs: draws a window of the city at one hour, in tiles, several at once, and puts the tiles together. One tile or many, it is the same picture.
+     node scenes/run.cjs x0,x1,y0,y1 out.png '{"t":10.4,"hour":"day","season":"summer"}' [processes]
+     require('./run.cjs').shot(box, now, { jobs }) -> { w, h, px } */
+const { fork } = require('child_process'), path = require('path'), M = 32, SIDE = 32;
+function tile(box, now) { const St = require('../lib/stage.cjs'), s = St.open(box, now.hour, { season: now.season, tide: now.tide, melt: now.melt }); require('./world.cjs').fill(s, now); return s.finish(now.fx ? require('./fx.cjs')(now) : undefined); }
+async function shot(box, now, o = {}) { const [x0, x1, y0, y1] = box, W = Math.round((x1 - x0) * M), H = Math.round((y1 - y0) * M), nx = Math.max(1, Math.round((x1 - x0) / SIDE)), ny = Math.max(1, Math.round((y1 - y0) / SIDE)), cut = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => Math.round((a + (b - a) * i / n) * 4) / 4), xs = cut(x0, x1, nx), ys = cut(y0, y1, ny), q = []; xs[nx] = x1; ys[ny] = y1; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) q.push([xs[i], xs[i + 1], ys[j], ys[j + 1]]);
+  const px = Buffer.alloc(W * H * 4), n = Math.min(o.jobs || 4, q.length), seen = {}; const lay = (b, w, h, t) => { const X = Math.round((b[0] - x0) * M), Y = Math.round((y1 - b[3]) * M); for (let y = 0; y < h; y++) t.copy(px, ((y + Y) * W + X) * 4, y * w * 4, (y + 1) * w * 4); };
+  if (n === 1) { for (const b of q) { const r = tile(b, now); lay(b, r.w, r.h, r.px); } return { w: W, h: H, px }; }
+  await Promise.all(Array.from({ length: n }, () => new Promise((ok, no) => { const c = fork(__filename, ['--hand'], { serialization: 'advanced' }), go = () => { if (q.length) c.send({ box: q.shift(), now }); else { c.send(null); ok(); } }; c.on('message', (m) => { if (m.error) return no(Error(m.error)); lay(m.box, m.w, m.h, Buffer.from(m.px)); go(); }); c.on('exit', (e) => { if (e) no(Error('a tile stopped: ' + e)); }); go(); })));
+  return { w: W, h: H, px }; }
+module.exports = { shot, tile };
+if (process.argv[2] === '--hand') process.on('message', (j) => { if (!j) process.exit(0); try { const r = tile(j.box, j.now); process.send({ box: j.box, w: r.w, h: r.h, px: r.px }); } catch (e) { process.send({ error: e.stack }); } });
+else if (require.main === module) { const t = Date.now(), box = process.argv[2].split(',').map(Number), now = JSON.parse(process.argv[4] || '{}'); shot(box, Object.assign({ t: 10.4, hour: 'day', season: 'summer', wx: 'day', day: 'work' }, now), { jobs: +(process.argv[5] || 4) }).then(r => { require('../lib/stage.cjs').save(process.argv[3], r); console.log(process.argv[3], r.w + 'x' + r.h, ((Date.now() - t) / 1000).toFixed(0) + ' s'); }, (e) => { console.error(e); process.exit(1); }); }

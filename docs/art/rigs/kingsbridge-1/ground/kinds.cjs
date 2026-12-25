@@ -9,6 +9,8 @@ const inn = (l, x, y) => l.find(q => { const p = q.poly || q; return near(x, y, 
 /* streets laid in concrete: the slab, then a kerb a hand high */
 const HARD = P.roads.filter(r => r.surface === 'concrete' && !r.hide).concat(P.lanes.filter(r => r.surface === 'concrete')), KERB = .32, OPEN = P.paved.filter(p => /apron|quay$|tug$/.test(p.id));
 const onHard = (x, y) => { let d = 9; for (const r of HARD) if (near(x, y, r.pts, 9)) d = Math.min(d, lined(x, y, r.pts) - r.width / 2); return d; };
+/* the street a point lies in: [metres from its middle, half its width, which way it runs] */
+const streetOf = (x, y) => { let best = null, h = 9; for (const r of HARD) if (near(x, y, r.pts, 9)) { const d = lined(x, y, r.pts), e = d - r.width / 2; if (e < h) { h = e; let k = 0, m = 1e9; for (let i = 1; i < r.pts.length; i++) { const q = lined(x, y, [r.pts[i - 1], r.pts[i]]); if (q < m) { m = q; k = i; } } best = [d, r.width / 2, Math.abs(r.pts[k][0] - r.pts[k - 1][0]) >= Math.abs(r.pts[k][1] - r.pts[k - 1][1]) ? 'x' : 'y']; } } return best; };
 const SLABS = P.paths.filter(p => p.surface === 'slab'), CINDER_WAY = P.lanes.filter(p => p.surface === 'cinder');
 const WALKS = P.paths.filter(p => p.surface !== 'slab');
 const GRAVEL = P.roads.concat(P.lanes).filter(r => r.surface === 'gravel');
@@ -32,4 +34,4 @@ function kindAt(x, y, z, slope) {
   { const e = (vn(x / 7, y / 6, 93) - .5) * 13 + (vn(x / 21, y / 17, 95) - .5) * 14, w = inn(P.woods, Math.max(-559.9, Math.min(559.9, x + e)), Math.max(-319.9, Math.min(319.9, y + e * .7))); if (w) return ['Woodsfloor', n2 > .66 ? 230 : n2 < .22 ? 60 : 150]; }
   { let l = 99; for (const q of P.lots) { const a = Math.max(0, Math.abs(x - q.at[0]) - q.size[0] / 2), b = Math.max(0, q.at[1] - y, y - q.at[1] - q.size[1] * .643); if (a < 9 && b < 9) l = Math.min(l, Math.hypot(a, b * 1.3)); } if (l < 3 && n3 > .32 + l * .13) return ['Dirt', 60]; if (l < 7) return ['Grass', n3 > .5 ? 60 : 118]; }
   return n3 > .86 ? ['Heath', 180] : ['Grass', n2 > .62 ? 60 : n2 < .28 ? 200 : 118]; }
-module.exports = { NAMES, K: Object.fromEntries(NAMES.map((n, i) => [n, i])), kindAt, paved, onHard };
+module.exports = { streetOf, NAMES, K: Object.fromEntries(NAMES.map((n, i) => [n, i])), kindAt, paved, onHard };
