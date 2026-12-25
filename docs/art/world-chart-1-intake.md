@@ -23,13 +23,20 @@ the ideas; draw every ground and building anew.
 - `docs/architecture/world-frame.md` needs a row for every rectangle the director accepts.
 - East Point's row is its own artist's: 960 x 520 m at 1900, -460. Its heights are copied here only until its branch is on main; then
   `lib/eastpoint.json` should give way to the picture itself.
-- The strait's lane is decided at 2,654 m (`docs/design/world-chart.md`, section 2.2), so four older pages need new numbers:
-  `docs/art/rigs/harbour-mouth-1/day/hours.json`, `strait_m` 2458 to 2654; `docs/design/harbour-mouth.md`, the sister in at 14:07 (was 13:41)
-  and berthed at 17:40 (was 17:14), the two passing some 800 m out (was 700); `docs/design/new-scotland.md`, the afternoon ferry over the
-  west edge at 16:26 (was 16:00) and berthed at 17:40 (was 17:14); and wherever the strait is still given as 2,460 m or 22 minutes.
+- The strait's lane is decided at 2,654 m (`docs/design/world-chart.md`, section 2.2), so the ferries' hours move, and these older pages need
+  new numbers:
+  - `docs/art/rigs/harbour-mouth-1/day/hours.json`: `strait_m` 2458 to 2654. Its note also gives the two homecomings: 17:40 (was 17:14) and,
+    for the later sailing, 20:28 (was 20:02).
+  - `docs/art/rigs/harbour-mouth-1/day/README.md`: `node day/page.cjs` writes it anew from that file. The two ferries then pass at 12:20, 807 m
+    out (was 12:07 and 710 m); with the later sailing at 13:44 (was 13:31), over the edge at 16:55 (was 16:29).
+  - `docs/art/rigs/harbour-mouth-1/checks/day.cjs`: the title of one check names 17:14 and 20:02. `keyscenes/README.md` beside it: the
+    terminal's hour, 17:14.
+  - `docs/design/harbour-mouth.md`: the sister in at 14:07 (was 13:41) and berthed at 17:40 (was 17:14), the later homecoming 20:28 (was
+    20:02), the two passing some 800 m out (was 700). `docs/art/harbour-mouth-1-intake.md`, section 6: 20:28 (was 20:02).
+  - `docs/design/new-scotland.md`: the afternoon ferry over the west edge at 16:26 (was 16:00) and berthed at 17:40 (was 17:14).
 - Coddle Cove is dropped. The canon and more than thirty other pages still name it as the home base with the uncle's cottage; section 2.3 of
-  the design page says what that leaves open. South Water's north line west of x -1140, Rice Point's west side and Timber Bay's east side have
-  no door there now.
+  the design page says what that leaves open. South Water's north line west of x -1140, Rice Point's west side, and Timber Bay's east side north
+  of y -280 have no door now; Timber Bay's 700 m door to South Water stands.
 - East Water ships at y -420 to 100, which lies over Harbour Mouth. The chart shows it 40 m south, as the Harbour Mouth papers already ask.
 - South Water can stay where it ships: Shag Rocks now fills the gap south of St Peters and East Water, so its planned move is not needed.
 - South Water's heights and the regions round it do not meet today (St Peters is a level -4 m at a line where South Water is about -20).
