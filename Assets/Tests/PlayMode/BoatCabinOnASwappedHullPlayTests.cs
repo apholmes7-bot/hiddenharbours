@@ -1106,8 +1106,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 Vector2 from = room.At;
                 foreach (Vector2 key in down) yield return HoldKey(room, key, () => room.IsBelow, 2f);
                 Assert.IsTrue(room.IsBelow, $"{name} at {fps} fps, down from {from:F2}: held at {room.At:F3}");
-                // The floor below is hardly deeper than a step, and to turn straight about on it must take her up.
-                yield return HoldKey(room, ahead, () => false, .5f);
+                // The floor below is hardly deeper than a step. She turns about on it at once, a tenth of a second in.
+                yield return HoldKey(room, ahead, () => false, .1f);
                 Vector2 bunks = room.At;
                 foreach (Vector2 key in up) yield return HoldKey(room, key, () => room.IsUp, 2f);
                 Assert.IsTrue(room.IsUp, $"{name} at {fps} fps, up from {bunks:F2}: held at {room.At:F3}");

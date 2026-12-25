@@ -365,9 +365,9 @@ MonoBehaviour:
       RadiusMetres: 0.3
       OffsetMetres: {x: 0, y: 0}
     ToReach:
-      RadiusMetres: 0.34
-      OffsetMetres: {x: 0, y: -0.2}
+      RadiusMetres: 0.38
+      OffsetMetres: {x: 0, y: -0.3}
     NotPlacedBecause: 
   FloorToleranceMetres: 0.1
-  RouteEndReachMetres: 0.12
+  RouteEndReachMetres: 0.04
   RidesHullRock: 1

@@ -130,7 +130,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Whatever place she gets down to, on any boat, she is on the floor: a step aside from a place that
         /// furniture holds, or in the middle of the floor when the place is not on it.</summary>
         [Test]
-        public void NobodyIsStoodNowhere_NorCarriedFar()
+        public void NobodyIsStoodNowhere()
         {
             int asked = 0;
             foreach (string guid in AssetDatabase.FindAssets("t:BoatInteriorDef", new[] { "Assets/_Project/Data/Boats/Interiors" }))
@@ -151,6 +151,25 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.Greater(asked, 100);
+        }
+
+        /// <summary>Furniture from wall to wall across a long floor: a step from its end she is stood beside it, but not
+        /// two and a half metres away. There she is stood in the middle of the floor.</summary>
+        [Test]
+        public void SheIsStoodBesideFurniture_NoFartherThanAStep([Values(0.4f, 2.5f)] float toTheEnd)
+        {
+            const float End = 3f, Across = 0.5f;
+            var floor = new BoatInteriorLevel
+            {
+                Id = "floor",
+                Outline = new[] { new Vector2(0f, 0f), new Vector2(20f, 0f), new Vector2(20f, 1f), new Vector2(0f, 1f) },
+                Obstructions = new[] { new BoatInteriorObstruction { Id = "wall_to_wall", Treatment = "wall",
+                    Footprint = new[] { new Vector2(-3f, -1f), new Vector2(End, -1f), new Vector2(End, 2f), new Vector2(-3f, 2f) } } },
+            };
+            var place = new Vector2(End - toTheEnd, Across);
+            Vector2 got = BoatCabinWalkMath.ClampToSole(floor, place, place);
+            Vector2 meant = toTheEnd <= BoatCabinWalkMath.FarthestAsideMetres ? new Vector2(End, Across) : BoatCabinWalkMath.CentroidOf(floor.Outline);
+            Assert.Less(Vector2.Distance(got, meant), 0.01f, $"she is stood at {got}");
         }
 
         /// <summary>A long frame may not carry her through furniture: wherever a slow frame's step ends, short frames
