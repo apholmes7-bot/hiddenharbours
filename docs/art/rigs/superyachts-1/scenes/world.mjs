@@ -1,0 +1,6 @@
+// What the scenes borrow: the small wooden boat of the game, and the people of the cast. Nothing here is drawn anew.
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { KIT } from '../checks/draw.mjs';
+const _o = {}; export function old(file, sym) { if (_o[file]) return _o[file]; const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.resolve(KIT, '..', file), 'utf8'), c, { filename: file }); return _o[file] = c[sym]; }
+export const dory = () => old('doryIsoRig.js', 'DoryIso');
+// the dory afloat: she comes back with to([x, y, z]) for whoever sits in her
+export function putDory(st, o) { const D = dory(), m = D.matsFor(o.scheme || 'harbour-white'), mats = m.MATS || m, at = [o.x, o.y, -D.DWL + (o.z || 0)], deg = o.deg == null ? o.dir * 45 : o.deg, th = deg * Math.PI / 180; const flat = (f) => { const [a, b, c] = f.v, u = [0, 1, 2].map((k) => b[k] - a[k]), w = [0, 1, 2].map((k) => c[k] - a[k]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return Math.abs(n[2]) > 0.8 * Math.hypot(...n); }; st.add(D.faceList(o.state || {}), mats, { at, deg, emit: (f) => flat(f) ? 3 : 0 }); return { D, to: (p) => [at[0] + p[0] * Math.cos(th) - p[1] * Math.sin(th), at[1] + p[0] * Math.sin(th) + p[1] * Math.cos(th), at[2] + p[2]] }; }

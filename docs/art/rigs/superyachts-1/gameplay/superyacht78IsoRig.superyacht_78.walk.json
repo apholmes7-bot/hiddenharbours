@@ -5,7 +5,7 @@
  "hull": "superyacht_78",
  "label": "Superyacht, 78 m",
  "kind": "ship",
- "derivedFromRigSha256": "b29a3d7e1896c4d5891c4ac235b8d1db971ba51d0f2be9ec9358eb6a0821aa5b",
+ "derivedFromRigSha256": "f0f26815e50c4877ab0aa30026d2294eb07dea03f7adf446eef6132365d61074",
  "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -12456,1292 +12456,1656 @@
   ],
   "seats": [
    {
+    "id": "seat_1",
     "kind": "sofa",
     "deck": "below",
     "x": -4.6,
     "y": 4.115,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_2",
     "kind": "sofa",
     "deck": "below",
     "x": -3.8,
     "y": 4.115,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_3",
     "kind": "sofa",
     "deck": "below",
     "x": 3.8,
     "y": 4.115,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_4",
     "kind": "sofa",
     "deck": "below",
     "x": 4.6,
     "y": 4.115,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_5",
     "kind": "sofa",
     "deck": "below",
     "x": -4.6,
     "y": 9.715,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_6",
     "kind": "sofa",
     "deck": "below",
     "x": -3.8,
     "y": 9.715,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_7",
     "kind": "sofa",
     "deck": "below",
     "x": 3.8,
     "y": 9.715,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_8",
     "kind": "sofa",
     "deck": "below",
     "x": 4.6,
     "y": 9.715,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_9",
     "kind": "bar",
     "deck": "below",
     "x": -1.52,
     "y": -29.88,
-    "z": 5.08
+    "z": 5.08,
+    "face": 90
    },
    {
+    "id": "seat_10",
     "kind": "bar",
     "deck": "below",
     "x": -0.76,
     "y": -29.88,
-    "z": 5.08
+    "z": 5.08,
+    "face": 0
    },
    {
+    "id": "seat_11",
     "kind": "bar",
     "deck": "below",
     "x": 0,
     "y": -29.88,
-    "z": 5.08
+    "z": 5.08,
+    "face": 0
    },
    {
+    "id": "seat_12",
     "kind": "bar",
     "deck": "below",
     "x": 0.76,
     "y": -29.88,
-    "z": 5.08
+    "z": 5.08,
+    "face": 0
    },
    {
+    "id": "seat_13",
     "kind": "bar",
     "deck": "below",
     "x": 1.52,
     "y": -29.88,
-    "z": 5.08
+    "z": 5.08,
+    "face": 270
    },
    {
+    "id": "seat_14",
     "kind": "sofa",
     "deck": "below",
     "x": -2.86,
     "y": -27.4,
-    "z": 4.77
+    "z": 4.77,
+    "face": 270
    },
    {
+    "id": "seat_15",
     "kind": "sofa",
     "deck": "below",
     "x": -2.86,
     "y": -26.6,
-    "z": 4.77
+    "z": 4.77,
+    "face": 270
    },
    {
+    "id": "seat_16",
     "kind": "sofa",
     "deck": "below",
     "x": -2.86,
     "y": -25.8,
-    "z": 4.77
+    "z": 4.77,
+    "face": 270
    },
    {
+    "id": "seat_17",
     "kind": "sofa",
     "deck": "below",
     "x": 2.86,
     "y": -27.4,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_18",
     "kind": "sofa",
     "deck": "below",
     "x": 2.86,
     "y": -26.6,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_19",
     "kind": "sofa",
     "deck": "below",
     "x": 2.86,
     "y": -25.8,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_20",
     "kind": "sofa",
     "deck": "below",
     "x": -2.09,
     "y": -7.067,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_21",
     "kind": "sofa",
     "deck": "below",
     "x": -2.09,
     "y": -6.4,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_22",
     "kind": "sofa",
     "deck": "below",
     "x": -2.09,
     "y": -5.733,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_23",
     "kind": "dining",
     "deck": "below",
     "x": -4.187,
     "y": 11.32,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_24",
     "kind": "dining",
     "deck": "below",
     "x": -4.187,
     "y": 13.08,
-    "z": 4.77
+    "z": 4.77,
+    "face": 90
    },
    {
+    "id": "seat_25",
     "kind": "dining",
     "deck": "below",
     "x": -3.462,
     "y": 11.32,
-    "z": 4.77
+    "z": 4.77,
+    "face": 0
    },
    {
+    "id": "seat_26",
     "kind": "dining",
     "deck": "below",
     "x": -3.462,
     "y": 13.08,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_27",
     "kind": "dining",
     "deck": "below",
     "x": -2.738,
     "y": 11.32,
-    "z": 4.77
+    "z": 4.77,
+    "face": 0
    },
    {
+    "id": "seat_28",
     "kind": "dining",
     "deck": "below",
     "x": -2.738,
     "y": 13.08,
-    "z": 4.77
+    "z": 4.77,
+    "face": 180
    },
    {
+    "id": "seat_29",
     "kind": "dining",
     "deck": "below",
     "x": -2.013,
     "y": 11.32,
-    "z": 4.77
+    "z": 4.77,
+    "face": 270
    },
    {
+    "id": "seat_30",
     "kind": "dining",
     "deck": "below",
     "x": -2.013,
     "y": 13.08,
-    "z": 4.77
+    "z": 4.77,
+    "face": 270
    },
    {
+    "id": "seat_31",
     "kind": "sofa",
     "deck": "deck",
     "x": -3.017,
     "y": -12.59,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_32",
     "kind": "sofa",
     "deck": "deck",
     "x": -2.25,
     "y": -12.59,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_33",
     "kind": "sofa",
     "deck": "deck",
     "x": -1.483,
     "y": -12.59,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_34",
     "kind": "sofa",
     "deck": "deck",
     "x": -0.717,
     "y": -12.59,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_35",
     "kind": "sofa",
     "deck": "deck",
     "x": 0.05,
     "y": -12.59,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_36",
     "kind": "sofa",
     "deck": "deck",
     "x": 0.817,
     "y": -12.59,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_37",
     "kind": "sofa",
     "deck": "deck",
     "x": -3.89,
     "y": -11.225,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_38",
     "kind": "sofa",
     "deck": "deck",
     "x": -3.89,
     "y": -10.475,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_39",
     "kind": "sofa",
     "deck": "deck",
     "x": -3.89,
     "y": -9.725,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_40",
     "kind": "sofa",
     "deck": "deck",
     "x": -3.89,
     "y": -8.975,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_41",
     "kind": "armchair",
     "deck": "deck",
     "x": 1.35,
     "y": -10.75,
-    "z": 7.24
+    "z": 7.24,
+    "face": 270
    },
    {
+    "id": "seat_42",
     "kind": "armchair",
     "deck": "deck",
     "x": 1.35,
     "y": -9.45,
-    "z": 7.24
+    "z": 7.24,
+    "face": 270
    },
    {
+    "id": "seat_43",
     "kind": "piano",
     "deck": "deck",
     "x": 3.45,
     "y": -8.75,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_44",
     "kind": "chair",
     "deck": "deck",
     "x": 3.45,
     "y": -8.75,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_45",
     "kind": "bar",
     "deck": "deck",
     "x": -3.937,
     "y": -6.38,
-    "z": 7.58
+    "z": 7.58,
+    "face": 90
    },
    {
+    "id": "seat_46",
     "kind": "bar",
     "deck": "deck",
     "x": -3.212,
     "y": -6.38,
-    "z": 7.58
+    "z": 7.58,
+    "face": 0
    },
    {
+    "id": "seat_47",
     "kind": "bar",
     "deck": "deck",
     "x": -2.487,
     "y": -6.38,
-    "z": 7.58
+    "z": 7.58,
+    "face": 0
    },
    {
+    "id": "seat_48",
     "kind": "bar",
     "deck": "deck",
     "x": -1.762,
     "y": -6.38,
-    "z": 7.58
+    "z": 7.58,
+    "face": 270
    },
    {
+    "id": "seat_49",
     "kind": "armchair",
     "deck": "deck",
     "x": -4.3,
     "y": -1.8,
-    "z": 7.24
+    "z": 7.24,
+    "face": 90
    },
    {
+    "id": "seat_50",
     "kind": "armchair",
     "deck": "deck",
     "x": -4.3,
     "y": 0.4,
-    "z": 7.24
+    "z": 7.24,
+    "face": 90
    },
    {
+    "id": "seat_51",
     "kind": "dining",
     "deck": "deck",
     "x": -4.012,
     "y": 4.32,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_52",
     "kind": "dining",
     "deck": "deck",
     "x": -4.012,
     "y": 6.58,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_53",
     "kind": "dining",
     "deck": "deck",
     "x": -3.156,
     "y": 4.32,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_54",
     "kind": "dining",
     "deck": "deck",
     "x": -3.156,
     "y": 6.58,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_55",
     "kind": "dining",
     "deck": "deck",
     "x": -2.3,
     "y": 4.32,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_56",
     "kind": "dining",
     "deck": "deck",
     "x": -2.3,
     "y": 6.58,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_57",
     "kind": "dining",
     "deck": "deck",
     "x": -1.444,
     "y": 4.32,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_58",
     "kind": "dining",
     "deck": "deck",
     "x": -1.444,
     "y": 6.58,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_59",
     "kind": "dining",
     "deck": "deck",
     "x": -0.588,
     "y": 4.32,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_60",
     "kind": "dining",
     "deck": "deck",
     "x": -0.588,
     "y": 6.58,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_61",
     "kind": "dining",
     "deck": "deck",
     "x": -4.68,
     "y": 5.45,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_62",
     "kind": "dining",
     "deck": "deck",
     "x": 0.08,
     "y": 5.45,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_63",
     "kind": "sofa",
     "deck": "deck",
     "x": -4.34,
     "y": 15.575,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_64",
     "kind": "sofa",
     "deck": "deck",
     "x": -4.34,
     "y": 16.325,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_65",
     "kind": "sofa",
     "deck": "deck",
     "x": -4.34,
     "y": 17.075,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_66",
     "kind": "sofa",
     "deck": "deck",
     "x": -4.34,
     "y": 17.825,
-    "z": 7.27
+    "z": 7.27,
+    "face": 90
    },
    {
+    "id": "seat_67",
     "kind": "armchair",
     "deck": "deck",
     "x": 4.35,
     "y": 17.25,
-    "z": 7.24
+    "z": 7.24,
+    "face": 270
    },
    {
+    "id": "seat_68",
     "kind": "armchair",
     "deck": "deck",
     "x": 4.35,
     "y": 15.65,
-    "z": 7.24
+    "z": 7.24,
+    "face": 270
    },
    {
+    "id": "seat_69",
     "kind": "chair",
     "deck": "deck",
     "x": 0,
     "y": 24.05,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_70",
     "kind": "sofa",
     "deck": "upper",
     "x": -3.84,
     "y": -8.65,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_71",
     "kind": "sofa",
     "deck": "upper",
     "x": -3.84,
     "y": -7.95,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_72",
     "kind": "sofa",
     "deck": "upper",
     "x": -3.84,
     "y": -7.25,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_73",
     "kind": "sofa",
     "deck": "upper",
     "x": -3.84,
     "y": -6.55,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_74",
     "kind": "sofa",
     "deck": "upper",
     "x": -2.6,
     "y": -4.86,
-    "z": 10.17
+    "z": 10.17,
+    "face": 180
    },
    {
+    "id": "seat_75",
     "kind": "sofa",
     "deck": "upper",
     "x": -1.8,
     "y": -4.86,
-    "z": 10.17
+    "z": 10.17,
+    "face": 180
    },
    {
+    "id": "seat_76",
     "kind": "sofa",
     "deck": "upper",
     "x": -1,
     "y": -4.86,
-    "z": 10.17
+    "z": 10.17,
+    "face": 180
    },
    {
+    "id": "seat_77",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.2,
     "y": -4.86,
-    "z": 10.17
+    "z": 10.17,
+    "face": 180
    },
    {
+    "id": "seat_78",
     "kind": "bar",
     "deck": "upper",
     "x": 2.82,
     "y": -9.025,
-    "z": 10.48
+    "z": 10.48,
+    "face": 0
    },
    {
+    "id": "seat_79",
     "kind": "bar",
     "deck": "upper",
     "x": 2.82,
     "y": -8.275,
-    "z": 10.48
+    "z": 10.48,
+    "face": 90
    },
    {
+    "id": "seat_80",
     "kind": "bar",
     "deck": "upper",
     "x": 2.82,
     "y": -7.525,
-    "z": 10.48
+    "z": 10.48,
+    "face": 90
    },
    {
+    "id": "seat_81",
     "kind": "bar",
     "deck": "upper",
     "x": 2.82,
     "y": -6.775,
-    "z": 10.48
+    "z": 10.48,
+    "face": 180
    },
    {
+    "id": "seat_82",
     "kind": "sofa",
     "deck": "upper",
     "x": 3.94,
     "y": 0.15,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_83",
     "kind": "sofa",
     "deck": "upper",
     "x": 3.94,
     "y": 0.85,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_84",
     "kind": "sofa",
     "deck": "upper",
     "x": 3.94,
     "y": 1.55,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_85",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.06,
     "y": 3.925,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_86",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.06,
     "y": 4.575,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_87",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.06,
     "y": 5.225,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_88",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.06,
     "y": 5.875,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_89",
     "kind": "sofa",
     "deck": "upper",
     "x": -3.033,
     "y": 11.46,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_90",
     "kind": "sofa",
     "deck": "upper",
     "x": -2.3,
     "y": 11.46,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_91",
     "kind": "sofa",
     "deck": "upper",
     "x": -1.567,
     "y": 11.46,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_92",
     "kind": "sofa",
     "deck": "upper",
     "x": 1.567,
     "y": 11.46,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_93",
     "kind": "sofa",
     "deck": "upper",
     "x": 2.3,
     "y": 11.46,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_94",
     "kind": "sofa",
     "deck": "upper",
     "x": 3.033,
     "y": 11.46,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_95",
     "kind": "sofa",
     "deck": "bridge",
     "x": -1.6,
     "y": -6.64,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_96",
     "kind": "sofa",
     "deck": "bridge",
     "x": -0.8,
     "y": -6.64,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_97",
     "kind": "sofa",
     "deck": "bridge",
     "x": 0,
     "y": -6.64,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_98",
     "kind": "sofa",
     "deck": "bridge",
     "x": 0.8,
     "y": -6.64,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_99",
     "kind": "sofa",
     "deck": "bridge",
     "x": -1.6,
     "y": -4.865,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_100",
     "kind": "sofa",
     "deck": "bridge",
     "x": -0.8,
     "y": -4.865,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_101",
     "kind": "sofa",
     "deck": "bridge",
     "x": 0,
     "y": -4.865,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_102",
     "kind": "sofa",
     "deck": "bridge",
     "x": 0.8,
     "y": -4.865,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_103",
     "kind": "sofa",
     "deck": "bridge",
     "x": 3.415,
     "y": -0.033,
-    "z": 13.07
+    "z": 13.07,
+    "face": 270
    },
    {
+    "id": "seat_104",
     "kind": "sofa",
     "deck": "bridge",
     "x": 3.415,
     "y": 0.7,
-    "z": 13.07
+    "z": 13.07,
+    "face": 270
    },
    {
+    "id": "seat_105",
     "kind": "sofa",
     "deck": "bridge",
     "x": 3.415,
     "y": 1.433,
-    "z": 13.07
+    "z": 13.07,
+    "face": 270
    },
    {
+    "id": "seat_106",
     "kind": "helmchair",
     "deck": "bridge",
     "x": 0,
     "y": 8.9,
-    "z": 13.1
+    "z": 13.1,
+    "face": 0
    },
    {
+    "id": "seat_107",
     "kind": "helmchair",
     "deck": "bridge",
     "x": -1.4,
     "y": 8.9,
-    "z": 13.1
+    "z": 13.1,
+    "face": 0
    },
    {
+    "id": "seat_108",
     "kind": "sofa",
     "deck": "bridge",
     "x": -3,
     "y": 6.235,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_109",
     "kind": "sofa",
     "deck": "bridge",
     "x": -2.2,
     "y": 6.235,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_110",
     "kind": "sofa",
     "deck": "bridge",
     "x": -1.4,
     "y": 6.235,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "lie_111",
     "kind": "sunbed",
     "deck": "deck",
     "lie": true,
     "x": -4.05,
     "y": -30.6,
-    "z": 7.16
+    "z": 7.16,
+    "face": 90
    },
    {
+    "id": "lie_112",
     "kind": "sunbed",
     "deck": "deck",
     "lie": true,
     "x": -4.05,
     "y": -28.4,
-    "z": 7.16
+    "z": 7.16,
+    "face": 90
    },
    {
+    "id": "lie_113",
     "kind": "sunbed",
     "deck": "deck",
     "lie": true,
     "x": -4.05,
     "y": -26.2,
-    "z": 7.16
+    "z": 7.16,
+    "face": 90
    },
    {
+    "id": "lie_114",
     "kind": "sunbed",
     "deck": "deck",
     "lie": true,
     "x": 4.05,
     "y": -30.6,
-    "z": 7.16
+    "z": 7.16,
+    "face": 270
    },
    {
+    "id": "lie_115",
     "kind": "sunbed",
     "deck": "deck",
     "lie": true,
     "x": 4.05,
     "y": -28.4,
-    "z": 7.16
+    "z": 7.16,
+    "face": 270
    },
    {
+    "id": "lie_116",
     "kind": "sunbed",
     "deck": "deck",
     "lie": true,
     "x": 4.05,
     "y": -26.2,
-    "z": 7.16
+    "z": 7.16,
+    "face": 270
    },
    {
+    "id": "seat_117",
     "kind": "dining",
     "deck": "deck",
     "x": -1.287,
     "y": -19.38,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_118",
     "kind": "dining",
     "deck": "deck",
     "x": -1.287,
     "y": -17.62,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_119",
     "kind": "dining",
     "deck": "deck",
     "x": -0.162,
     "y": -19.38,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_120",
     "kind": "dining",
     "deck": "deck",
     "x": -0.162,
     "y": -17.62,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_121",
     "kind": "dining",
     "deck": "deck",
     "x": 0.963,
     "y": -19.38,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_122",
     "kind": "dining",
     "deck": "deck",
     "x": 0.963,
     "y": -17.62,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_123",
     "kind": "dining",
     "deck": "deck",
     "x": 2.088,
     "y": -19.38,
-    "z": 7.27
+    "z": 7.27,
+    "face": 0
    },
    {
+    "id": "seat_124",
     "kind": "dining",
     "deck": "deck",
     "x": 2.088,
     "y": -17.62,
-    "z": 7.27
+    "z": 7.27,
+    "face": 180
    },
    {
+    "id": "seat_125",
     "kind": "sofa",
     "deck": "deck",
     "x": 4.94,
     "y": -21.067,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_126",
     "kind": "sofa",
     "deck": "deck",
     "x": 4.94,
     "y": -20.4,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_127",
     "kind": "sofa",
     "deck": "deck",
     "x": 4.94,
     "y": -19.733,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_128",
     "kind": "sofa",
     "deck": "deck",
     "x": 4.94,
     "y": -19.067,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_129",
     "kind": "sofa",
     "deck": "deck",
     "x": 4.94,
     "y": -18.4,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_130",
     "kind": "sofa",
     "deck": "deck",
     "x": 4.94,
     "y": -17.733,
-    "z": 7.27
+    "z": 7.27,
+    "face": 270
    },
    {
+    "id": "seat_131",
     "kind": "sofa",
     "deck": "upper",
     "x": -1.36,
     "y": -21.14,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_132",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.68,
     "y": -21.14,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_133",
     "kind": "sofa",
     "deck": "upper",
     "x": 0,
     "y": -21.14,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_134",
     "kind": "sofa",
     "deck": "upper",
     "x": 0.68,
     "y": -21.14,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_135",
     "kind": "sofa",
     "deck": "upper",
     "x": 1.36,
     "y": -21.14,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_136",
     "kind": "sofa",
     "deck": "upper",
     "x": -2.74,
     "y": -19.5,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_137",
     "kind": "sofa",
     "deck": "upper",
     "x": -2.74,
     "y": -18.7,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_138",
     "kind": "sofa",
     "deck": "upper",
     "x": -2.74,
     "y": -17.9,
-    "z": 10.17
+    "z": 10.17,
+    "face": 90
    },
    {
+    "id": "seat_139",
     "kind": "sofa",
     "deck": "upper",
     "x": 2.74,
     "y": -19.5,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_140",
     "kind": "sofa",
     "deck": "upper",
     "x": 2.74,
     "y": -18.7,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_141",
     "kind": "sofa",
     "deck": "upper",
     "x": 2.74,
     "y": -17.9,
-    "z": 10.17
+    "z": 10.17,
+    "face": 270
    },
    {
+    "id": "seat_142",
     "kind": "bar",
     "deck": "upper",
     "x": -3.817,
     "y": -14.18,
-    "z": 10.48
+    "z": 10.48,
+    "face": 90
    },
    {
+    "id": "seat_143",
     "kind": "bar",
     "deck": "upper",
     "x": -3.05,
     "y": -14.18,
-    "z": 10.48
+    "z": 10.48,
+    "face": 0
    },
    {
+    "id": "seat_144",
     "kind": "bar",
     "deck": "upper",
     "x": -2.283,
     "y": -14.18,
-    "z": 10.48
+    "z": 10.48,
+    "face": 270
    },
    {
+    "id": "seat_145",
     "kind": "sofa",
     "deck": "upper",
     "x": -1.75,
     "y": 16.66,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_146",
     "kind": "sofa",
     "deck": "upper",
     "x": -1.05,
     "y": 16.66,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_147",
     "kind": "sofa",
     "deck": "upper",
     "x": -0.35,
     "y": 16.66,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_148",
     "kind": "sofa",
     "deck": "upper",
     "x": 0.35,
     "y": 16.66,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_149",
     "kind": "sofa",
     "deck": "upper",
     "x": 1.05,
     "y": 16.66,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_150",
     "kind": "sofa",
     "deck": "upper",
     "x": 1.75,
     "y": 16.66,
-    "z": 10.17
+    "z": 10.17,
+    "face": 0
    },
    {
+    "id": "seat_151",
     "kind": "armchair",
     "deck": "upper",
     "x": -2.6,
     "y": 18.3,
-    "z": 10.14
+    "z": 10.14,
+    "face": 90
    },
    {
+    "id": "seat_152",
     "kind": "armchair",
     "deck": "upper",
     "x": 2.6,
     "y": 18.3,
-    "z": 10.14
+    "z": 10.14,
+    "face": 270
    },
    {
+    "id": "seat_153",
     "kind": "dining",
     "deck": "bridge",
     "x": -1.337,
     "y": -14.98,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_154",
     "kind": "dining",
     "deck": "bridge",
     "x": -1.337,
     "y": -13.22,
-    "z": 13.07
+    "z": 13.07,
+    "face": 180
    },
    {
+    "id": "seat_155",
     "kind": "dining",
     "deck": "bridge",
     "x": -0.312,
     "y": -14.98,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_156",
     "kind": "dining",
     "deck": "bridge",
     "x": -0.312,
     "y": -13.22,
-    "z": 13.07
+    "z": 13.07,
+    "face": 180
    },
    {
+    "id": "seat_157",
     "kind": "dining",
     "deck": "bridge",
     "x": 0.713,
     "y": -14.98,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_158",
     "kind": "dining",
     "deck": "bridge",
     "x": 0.713,
     "y": -13.22,
-    "z": 13.07
+    "z": 13.07,
+    "face": 180
    },
    {
+    "id": "seat_159",
     "kind": "dining",
     "deck": "bridge",
     "x": 1.737,
     "y": -14.98,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_160",
     "kind": "dining",
     "deck": "bridge",
     "x": 1.737,
     "y": -13.22,
-    "z": 13.07
+    "z": 13.07,
+    "face": 180
    },
    {
+    "id": "seat_161",
     "kind": "sofa",
     "deck": "bridge",
     "x": -1.52,
     "y": -16.74,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_162",
     "kind": "sofa",
     "deck": "bridge",
     "x": -0.76,
     "y": -16.74,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_163",
     "kind": "sofa",
     "deck": "bridge",
     "x": 0,
     "y": -16.74,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_164",
     "kind": "sofa",
     "deck": "bridge",
     "x": 0.76,
     "y": -16.74,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "seat_165",
     "kind": "sofa",
     "deck": "bridge",
     "x": 1.52,
     "y": -16.74,
-    "z": 13.07
+    "z": 13.07,
+    "face": 0
    },
    {
+    "id": "lie_166",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": 2.9,
     "y": -11,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_167",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": 2.9,
     "y": -9,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_168",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": 3.8,
     "y": -11,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_169",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": 3.8,
     "y": -9,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_170",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": -3.875,
     "y": -9.65,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_171",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": -3.875,
     "y": -7.75,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_172",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": -3.125,
     "y": -9.65,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "lie_173",
     "kind": "sunpad",
     "deck": "sun",
     "lie": true,
     "x": -3.125,
     "y": -7.75,
-    "z": 15.84
+    "z": 15.84,
+    "face": 0
    },
    {
+    "id": "seat_174",
     "kind": "bar",
     "deck": "sun",
     "x": -1.2,
     "y": -7.78,
-    "z": 16.18
+    "z": 16.18,
+    "face": 90
    },
    {
+    "id": "seat_175",
     "kind": "bar",
     "deck": "sun",
     "x": -0.4,
     "y": -7.78,
-    "z": 16.18
+    "z": 16.18,
+    "face": 0
    },
    {
+    "id": "seat_176",
     "kind": "bar",
     "deck": "sun",
     "x": 0.4,
     "y": -7.78,
-    "z": 16.18
+    "z": 16.18,
+    "face": 0
    },
    {
+    "id": "seat_177",
     "kind": "bar",
     "deck": "sun",
     "x": 1.2,
     "y": -7.78,
-    "z": 16.18
+    "z": 16.18,
+    "face": 270
    },
    {
+    "id": "seat_178",
     "kind": "sofa",
     "deck": "sun",
     "x": -1.36,
     "y": 4.16,
-    "z": 15.87
+    "z": 15.87,
+    "face": 0
    },
    {
+    "id": "seat_179",
     "kind": "sofa",
     "deck": "sun",
     "x": -0.68,
     "y": 4.16,
-    "z": 15.87
+    "z": 15.87,
+    "face": 0
    },
    {
+    "id": "seat_180",
     "kind": "sofa",
     "deck": "sun",
     "x": 0,
     "y": 4.16,
-    "z": 15.87
+    "z": 15.87,
+    "face": 0
    },
    {
+    "id": "seat_181",
     "kind": "sofa",
     "deck": "sun",
     "x": 0.68,
     "y": 4.16,
-    "z": 15.87
+    "z": 15.87,
+    "face": 0
    },
    {
+    "id": "seat_182",
     "kind": "sofa",
     "deck": "sun",
     "x": 1.36,
     "y": 4.16,
-    "z": 15.87
+    "z": 15.87,
+    "face": 0
    }
   ],
   "nav": {
