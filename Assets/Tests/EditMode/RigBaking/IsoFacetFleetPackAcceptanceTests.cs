@@ -181,7 +181,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void CaptureTheConfig()
         {
             _prevConfig = GameServices.Config;
-            _keylineConfig = ScriptableObject.CreateInstance<GameConfig>();
+            _keylineConfig = ClearGround.NewConfig();
             GameServices.Config = _keylineConfig;
         }
 
