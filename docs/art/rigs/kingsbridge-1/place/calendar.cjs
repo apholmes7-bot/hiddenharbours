@@ -1,8 +1,8 @@
 'use strict';
 /* The city's year, in the game's own seasons of 28 days (EarlySpring, HighSummer, TheTurn, HardWinter). The lists say part: open, logs, rush or ice; this says when each part is. Proposed: every day here is the owner's to move.
    white: the ground, the roofs and the trees are the winter ones. */
-/* PORT: on which days of the week each ship lies at her berth (1 is Monday, 7 is Sunday), for each part of the year; a part that is missing means every day. The spouts are free on Wednesday, Saturday and Sunday, and that is when the player's own ship can have them without
-   waiting; in the rush there is a ship every day, and one waits one's turn. Under the ice few ships come */
+/* PORT: on which days of the week each ship lies at her berth (1 is Monday, 7 is Sunday), for each part of the year; a part that is missing means every day. The berth is free on Wednesday, Saturday and Sunday. On Wednesday and Saturday the player's own ship can have the spouts without
+   waiting; on Sunday nobody works the piers; in the rush there is a ship every day, and one waits one's turn. Under the ice few ships come */
 const PORT = { grain_ship: { open: [1, 2, 4, 5], logs: [1, 2, 4, 5], rush: [1, 2, 3, 4, 5, 6, 7], ice: [4, 5] }, freighter: { open: [3, 4], logs: [3, 4], rush: [3, 4], ice: [4] }, islander: { open: [1, 4], logs: [1, 4], rush: [1, 4], ice: [] },
   oil_ship: { open: [5, 6], logs: [5, 6], rush: [5, 6], ice: [5] }, paper_ship: { open: [2, 3, 4], logs: [2, 3, 4], rush: [2, 3, 4], ice: [4] }, lumber_ship: { open: [4, 5, 6], logs: [4, 5, 6], rush: [4, 5, 6], ice: [] } };
 /* the day a picture is made for, if it does not say: a working day is a Thursday, the train day a Friday */

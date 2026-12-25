@@ -16420,7 +16420,7 @@
       -13.6
      ]
     ],
-    "what": "before the great elevator, under the track shed"
+    "what": "before the great elevator, under the car shed"
    },
    {
     "id": "paving.kbr_walk_north",
@@ -29609,6 +29609,62 @@
    "at": [
     202.5,
     239.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_1",
+   "piece": "lamp_door",
+   "at": [
+    -196.4,
+    169.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_2",
+   "piece": "lamp_door",
+   "at": [
+    -154.2,
+    170
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_3",
+   "piece": "lamp_door",
+   "at": [
+    -137.6,
+    169.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_4",
+   "piece": "lamp_door",
+   "at": [
+    -90,
+    170.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_5",
+   "piece": "lamp_door",
+   "at": [
+    -74.4,
+    169.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_6",
+   "piece": "lamp_door",
+   "at": [
+    -47.2,
+    -118.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_lantern_7",
+   "piece": "lamp_door",
+   "at": [
+    -69.5,
+    -174.5
    ]
   },
   {

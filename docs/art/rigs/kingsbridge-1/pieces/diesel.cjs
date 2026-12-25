@@ -6,11 +6,11 @@
 const S = require('../lib/solid.cjs'), B = require('../lib/kb.cjs'), { A, V } = S, { K, c, PX, GY, UZ } = A, { vn, hs } = B, R0 = Math.round, FL = Math.floor;
 const list = [], add = (name, draw) => list.push({ name, draw: () => draw(name) });
 
-/* ==== exhaust ==== whole flat shapes: each billow lighter where it looks up and to the left, and darker below. lobes: [x, y, r, how much wider than high] */
-const puff = (name, w, h, lobes, [a, b]) => add(name, () => { const L = A.stage(name, w, h, { px: R0(w / 2), py: h - 2 }), d = L.day; L.front(0); for (const [x, y, r, q = 1.2] of lobes) for (let j = FL(y - r); j <= y + r; j++) for (let i = FL(x - r * q); i <= x + r * q; i++) { const u = (i + .5 - x) / (r * q), v = (j + .5 - y) / r; if (u * u + v * v > 1) continue; d.set(i, j, c('iron', (u + .16) ** 2 + (v + .32) ** 2 < 1 ? b : a)); } L.hold(0, 0, w, h); L.floor = new K.Canvas(w, h); L.info = { metres: [+(w / PX).toFixed(1), .1, +(h / UZ).toFixed(1)] }; return L; });
-puff('exhaust_puff_1', 20, 16, [[8.4, 10.4, 3.9, 1.5], [13, 7.2, 3.7, 1.3], [7, 6, 2.9, 1.3]], [1, 2]);
-puff('exhaust_puff_2', 33, 21, [[8.5, 14.5, 3.6, 1.6], [19, 14, 3.7, 1.8], [23.5, 9, 4.2, 1.5], [13, 8.4, 4.8, 1.5]], [2, 3]);
-puff('exhaust_puff_3', 47, 24, [[36, 6.8, 3.4, 2.4], [25, 8.6, 3.7, 2], [11.5, 13.6, 3.4, 2.4], [21, 15.4, 3, 2.6], [35, 17.8, 2.2, 3]], [3, 4]);
+/* ==== exhaust ==== one round cloud each, not a heap of billows: the whole of it in its dark tone, and the same outline twice more, moved up and to the left, in the middle tone and the light one. lobes: [x, y, r, how much wider than high] */
+const puff = (name, w, h, lobes, tones) => add(name, () => { const L = A.stage(name, w, h, { px: R0(w / 2), py: h - 2 }), d = L.day, on = (x, y) => lobes.some(([a, b, r, q = 1.2]) => ((x - a) / (r * q)) ** 2 + ((y - b) / r) ** 2 <= 1); L.front(0); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = i + .5, y = j + .5; if (on(x, y)) d.set(i, j, c('grey', tones[on(x + h * .24, y + h * .3) && on(x + 3, y + 4) ? 2 : on(x + 1.6, y + 2.6) ? 1 : 0])); } L.hold(0, 0, w, h); L.floor = new K.Canvas(w, h); L.info = { metres: [+(w / PX).toFixed(1), .1, +(h / UZ).toFixed(1)] }; return L; });
+puff('exhaust_puff_1', 22, 19, [[10, 6.6, 5], [13.4, 10, 5.4], [8, 11.4, 5]], [2, 3, 4]);
+puff('exhaust_puff_2', 36, 27, [[14, 9, 7.4], [22.6, 11.6, 8], [11, 16.6, 6.6], [21, 18, 6.6, 1.4]], [3, 4, 5]);
+puff('exhaust_puff_3', 48, 31, [[19, 9.6, 7.8, 1.3], [31, 11.6, 7.4, 1.4], [15, 18.6, 7.4, 1.3], [28, 21, 7.6, 1.5]], [4, 5, 6]);
 
 /* ==== the fuel stand ==== */
 const round = (n) => { const d = V.dot(n, S.SUN); return d > .84 ? 2 : d > .6 ? 1 : d > .2 ? 0 : d > -.1 ? -1 : -2; };

@@ -1,15 +1,15 @@
 {
  "schema": "kingsbridge/bake@1",
  "ppu": 32,
- "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x the left edge, w the width, foot the row of the sill, in pixels from the top left of the day picture. metres: width, depth, height, true metres: on the map the footprint lies half the width to either side of the pivot and depth x 0.643 to the north of it. Of a car: over its couplers, across its body, its height, whatever way it looks, and its pivot is its middle; turned: degrees from east, against the clock. pivotIs: what the pivot is, where it is not the middle of the front edge. solid: false, one walks through or over it. colours: how many different colours a picture holds, so that a table of one byte a pixel can keep it exactly. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766.",
+ "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x the left edge, w the width, foot the row of the sill, in pixels from the top left of the day picture. metres: width, depth, height, true metres: on the map the footprint lies half the width to either side of the pivot and depth x 0.643 to the north of it. Of a car: over its couplers, across its body, its height, whatever way it looks, and its pivot is its middle; turned: degrees from east, against the clock. pivotIs: what the pivot is, where it is not the middle of the front edge. feet: boxes [east from, to, north from, to], true metres from the pivot (on the map the north ones times 0.643): they are solid and nothing else of the piece is, whatever solid says. Without feet: solid: false, one walks through or over it; anything else is solid as a box of its metres. colours: how many different colours a picture holds, so that a table of one byte a pixel can keep it exactly. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766.",
  "spaces": {
   "normal": "view space: x right, y up, z to the camera; (n x .5 + .5) x 255; empty 128,128,255",
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
-  "pictures": 689,
-  "bytesOnDisk": 9048474,
-  "bytesInMemory": 916129784
+  "pictures": 688,
+  "bytesOnDisk": 9044150,
+  "bytesInMemory": 915096608
  },
  "pieces": {
   "church_brick": {
@@ -510,6 +510,20 @@
      ]
     }
    },
+   "feet": [
+    [
+     -17.6,
+     -2.9,
+     3.1,
+     4
+    ],
+    [
+     2.9,
+     17.6,
+     3.1,
+     4
+    ]
+   ],
    "metres": [
     36,
     13,
@@ -585,6 +599,20 @@
      ]
     }
    },
+   "feet": [
+    [
+     -17.6,
+     -2.9,
+     0,
+     1.3
+    ],
+    [
+     2.9,
+     17.6,
+     0,
+     1.3
+    ]
+   ],
    "metres": [
     35.62,
     13,
@@ -12571,21 +12599,16 @@
       0.5,
       0
      ]
-    },
-    "night": {
-     "file": "buildings/track_shed_back_night.png",
-     "w": 1536,
-     "h": 168,
-     "pivotPx": [
-      768,
-      168
-     ],
-     "pivotUnity": [
-      0.5,
-      0
-     ]
     }
    },
+   "feet": [
+    [
+     -24,
+     24,
+     6.8,
+     7.1
+    ]
+   ],
    "metres": [
     48,
     18,
@@ -12661,6 +12684,50 @@
      ]
     }
    },
+   "feet": [
+    [
+     -24.05,
+     -23.25,
+     0,
+     0.7
+    ],
+    [
+     -16.4,
+     -15.6,
+     0,
+     0.7
+    ],
+    [
+     -8.4,
+     -7.6,
+     0,
+     0.7
+    ],
+    [
+     -0.4,
+     0.4,
+     0,
+     0.7
+    ],
+    [
+     7.6,
+     8.4,
+     0,
+     0.7
+    ],
+    [
+     15.6,
+     16.4,
+     0,
+     0.7
+    ],
+    [
+     23.25,
+     24.05,
+     0,
+     0.7
+    ]
+   ],
    "metres": [
     48,
     18,
@@ -14949,6 +15016,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.2,
     0.1,
@@ -15012,6 +15080,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.2,
     0.1,
@@ -15075,6 +15144,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.2,
     0.1,
@@ -15138,6 +15208,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     3.2,
     0.1,
@@ -17085,6 +17156,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     14,
     0,
@@ -17098,59 +17170,60 @@
     "day": {
      "file": "pieces/diesel_day.png",
      "at": [
-      71,
-      89
+      135,
+      53
      ],
-     "w": 15,
-     "h": 11,
+     "w": 18,
+     "h": 14,
      "pivotPx": [
-      7,
-      11
+      9,
+      15
      ],
      "pivotUnity": [
-      0.467,
-      0
+      0.5,
+      -0.071
      ]
     },
     "normal": {
      "file": "pieces/diesel_normal.png",
      "at": [
-      71,
-      89
+      135,
+      53
      ],
-     "w": 15,
-     "h": 11,
+     "w": 18,
+     "h": 14,
      "pivotPx": [
-      7,
-      11
+      9,
+      15
      ],
      "pivotUnity": [
-      0.467,
-      0
+      0.5,
+      -0.071
      ]
     },
     "height": {
      "file": "pieces/diesel_height.png",
      "at": [
-      71,
-      89
+      135,
+      53
      ],
-     "w": 15,
-     "h": 11,
+     "w": 18,
+     "h": 14,
      "pivotPx": [
-      7,
-      11
+      9,
+      15
      ],
      "pivotUnity": [
-      0.467,
-      0
+      0.5,
+      -0.071
      ]
     }
    },
+   "solid": false,
    "metres": [
-    0.6,
+    0.7,
     0.1,
-    0.7
+    0.8
    ]
   },
   "exhaust_puff_2": {
@@ -17159,59 +17232,60 @@
     "day": {
      "file": "pieces/diesel_day.png",
      "at": [
-      43,
-      89
+      135,
+      29
      ],
-     "w": 27,
-     "h": 14,
+     "w": 29,
+     "h": 23,
      "pivotPx": [
-      14,
-      15
+      15,
+      23
      ],
      "pivotUnity": [
-      0.519,
-      -0.071
+      0.517,
+      0
      ]
     },
     "normal": {
      "file": "pieces/diesel_normal.png",
      "at": [
-      43,
-      89
+      135,
+      29
      ],
-     "w": 27,
-     "h": 14,
+     "w": 29,
+     "h": 23,
      "pivotPx": [
-      14,
-      15
+      15,
+      23
      ],
      "pivotUnity": [
-      0.519,
-      -0.071
+      0.517,
+      0
      ]
     },
     "height": {
      "file": "pieces/diesel_height.png",
      "at": [
-      43,
-      89
+      135,
+      29
      ],
-     "w": 27,
-     "h": 14,
+     "w": 29,
+     "h": 23,
      "pivotPx": [
-      14,
-      15
+      15,
+      23
      ],
      "pivotUnity": [
-      0.519,
-      -0.071
+      0.517,
+      0
      ]
     }
    },
+   "solid": false,
    "metres": [
-    1,
+    1.1,
     0.1,
-    0.9
+    1.1
    ]
   },
   "exhaust_puff_3": {
@@ -17220,59 +17294,60 @@
     "day": {
      "file": "pieces/diesel_day.png",
      "at": [
-      1,
-      89
+      135,
+      1
      ],
-     "w": 41,
-     "h": 17,
+     "w": 36,
+     "h": 27,
      "pivotPx": [
-      21,
-      19
+      19,
+      27
      ],
      "pivotUnity": [
-      0.512,
-      -0.118
+      0.528,
+      0
      ]
     },
     "normal": {
      "file": "pieces/diesel_normal.png",
      "at": [
-      1,
-      89
+      135,
+      1
      ],
-     "w": 41,
-     "h": 17,
+     "w": 36,
+     "h": 27,
      "pivotPx": [
-      21,
-      19
+      19,
+      27
      ],
      "pivotUnity": [
-      0.512,
-      -0.118
+      0.528,
+      0
      ]
     },
     "height": {
      "file": "pieces/diesel_height.png",
      "at": [
-      1,
-      89
+      135,
+      1
      ],
-     "w": 41,
-     "h": 17,
+     "w": 36,
+     "h": 27,
      "pivotPx": [
-      21,
-      19
+      19,
+      27
      ],
      "pivotUnity": [
-      0.512,
-      -0.118
+      0.528,
+      0
      ]
     }
    },
+   "solid": false,
    "metres": [
     1.5,
     0.1,
-    1
+    1.3
    ]
   },
   "fuel_stand": {
@@ -17473,9 +17548,35 @@
     }
    },
    "solid": false,
+   "feet": [
+    [
+     5.775,
+     7.125,
+     -0.675,
+     0.675
+    ],
+    [
+     8.875,
+     10.225,
+     -0.675,
+     0.675
+    ],
+    [
+     5.775,
+     7.125,
+     6.9,
+     7.7
+    ],
+    [
+     8.875,
+     10.225,
+     6.9,
+     7.7
+    ]
+   ],
    "metres": [
     16,
-    8.55,
+    8.38,
     21.41
    ],
    "lamps": [
@@ -17582,9 +17683,35 @@
     }
    },
    "solid": false,
+   "feet": [
+    [
+     5.775,
+     7.125,
+     -0.675,
+     0.675
+    ],
+    [
+     8.875,
+     10.225,
+     -0.675,
+     0.675
+    ],
+    [
+     5.775,
+     7.125,
+     6.9,
+     7.7
+    ],
+    [
+     8.875,
+     10.225,
+     6.9,
+     7.7
+    ]
+   ],
    "metres": [
     16,
-    8.79,
+    8.62,
     21.41
    ],
    "lamps": [
@@ -17691,9 +17818,35 @@
     }
    },
    "solid": false,
+   "feet": [
+    [
+     5.775,
+     7.125,
+     -0.675,
+     0.675
+    ],
+    [
+     8.875,
+     10.225,
+     -0.675,
+     0.675
+    ],
+    [
+     5.775,
+     7.125,
+     6.9,
+     7.7
+    ],
+    [
+     8.875,
+     10.225,
+     6.9,
+     7.7
+    ]
+   ],
    "metres": [
     16,
-    9.53,
+    9.35,
     21.41
    ],
    "lamps": [
@@ -17800,9 +17953,35 @@
     }
    },
    "solid": false,
+   "feet": [
+    [
+     0.075,
+     1.425,
+     -0.675,
+     0.675
+    ],
+    [
+     1.675,
+     3.025,
+     -0.675,
+     0.675
+    ],
+    [
+     0.075,
+     1.425,
+     6.9,
+     7.7
+    ],
+    [
+     1.675,
+     3.025,
+     6.9,
+     7.7
+    ]
+   ],
    "metres": [
     5.83,
-    9.03,
+    8.85,
     23.27
    ],
    "lamps": [
@@ -17919,6 +18098,32 @@
      ]
     }
    },
+   "feet": [
+    [
+     -4.25,
+     -2.65,
+     -0.75,
+     0.75
+    ],
+    [
+     2.65,
+     4.25,
+     -0.75,
+     0.75
+    ],
+    [
+     -4.25,
+     -2.65,
+     6.9,
+     7.7
+    ],
+    [
+     2.65,
+     4.25,
+     6.9,
+     7.7
+    ]
+   ],
    "metres": [
     8.82,
     7.95,
@@ -21113,6 +21318,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     2.2,
     0.4,
@@ -21125,7 +21338,7 @@
     "day": {
      "file": "pieces/market_day.png",
      "at": [
-      1,
+      17,
       106
      ],
      "w": 101,
@@ -21142,7 +21355,7 @@
     "normal": {
      "file": "pieces/market_normal.png",
      "at": [
-      1,
+      17,
       106
      ],
      "w": 101,
@@ -21159,7 +21372,7 @@
     "height": {
      "file": "pieces/market_height.png",
      "at": [
-      1,
+      17,
       106
      ],
      "w": 101,
@@ -21203,7 +21416,7 @@
     "day": {
      "file": "pieces/market_day.png",
      "at": [
-      1,
+      17,
       1
      ],
      "w": 103,
@@ -21220,7 +21433,7 @@
     "normal": {
      "file": "pieces/market_normal.png",
      "at": [
-      1,
+      17,
       1
      ],
      "w": 103,
@@ -21237,7 +21450,7 @@
     "height": {
      "file": "pieces/market_height.png",
      "at": [
-      1,
+      17,
       1
      ],
      "w": 103,
@@ -21281,7 +21494,7 @@
     "day": {
      "file": "pieces/market_day.png",
      "at": [
-      196,
+      212,
       104
      ],
      "w": 111,
@@ -21298,7 +21511,7 @@
     "normal": {
      "file": "pieces/market_normal.png",
      "at": [
-      196,
+      212,
       104
      ],
      "w": 111,
@@ -21315,7 +21528,7 @@
     "height": {
      "file": "pieces/market_height.png",
      "at": [
-      196,
+      212,
       104
      ],
      "w": 111,
@@ -21359,7 +21572,7 @@
     "day": {
      "file": "pieces/market_day.png",
      "at": [
-      105,
+      121,
       105
      ],
      "w": 90,
@@ -21376,7 +21589,7 @@
     "normal": {
      "file": "pieces/market_normal.png",
      "at": [
-      105,
+      121,
       105
      ],
      "w": 90,
@@ -21393,7 +21606,7 @@
     "height": {
      "file": "pieces/market_height.png",
      "at": [
-      105,
+      121,
       105
      ],
      "w": 90,
@@ -21437,7 +21650,7 @@
     "day": {
      "file": "pieces/market_day.png",
      "at": [
-      196,
+      212,
       1
      ],
      "w": 98,
@@ -21454,7 +21667,7 @@
     "normal": {
      "file": "pieces/market_normal.png",
      "at": [
-      196,
+      212,
       1
      ],
      "w": 98,
@@ -21471,7 +21684,7 @@
     "height": {
      "file": "pieces/market_height.png",
      "at": [
-      196,
+      212,
       1
      ],
      "w": 98,
@@ -21515,7 +21728,7 @@
     "day": {
      "file": "pieces/market_day.png",
      "at": [
-      105,
+      121,
       1
      ],
      "w": 90,
@@ -21532,7 +21745,7 @@
     "normal": {
      "file": "pieces/market_normal.png",
      "at": [
-      105,
+      121,
       1
      ],
      "w": 90,
@@ -21549,7 +21762,7 @@
     "height": {
      "file": "pieces/market_height.png",
      "at": [
-      105,
+      121,
       1
      ],
      "w": 90,
@@ -21878,8 +22091,8 @@
     "snow": {
      "file": "pieces/market_over.png",
      "at": [
-      692,
-      72
+      676,
+      42
      ],
      "w": 23,
      "h": 4,
@@ -21908,14 +22121,14 @@
       1,
       287
      ],
-     "w": 325,
+     "w": 308,
      "h": 27,
      "pivotPx": [
-      162,
+      154,
       115
      ],
      "pivotUnity": [
-      0.498,
+      0.5,
       -3.259
      ]
     },
@@ -21925,14 +22138,14 @@
       1,
       287
      ],
-     "w": 325,
+     "w": 308,
      "h": 27,
      "pivotPx": [
-      162,
+      154,
       115
      ],
      "pivotUnity": [
-      0.498,
+      0.5,
       -3.259
      ]
     },
@@ -21942,14 +22155,14 @@
       1,
       287
      ],
-     "w": 325,
+     "w": 308,
      "h": 27,
      "pivotPx": [
-      162,
+      154,
       115
      ],
      "pivotUnity": [
-      0.498,
+      0.5,
       -3.259
      ]
     },
@@ -21959,10 +22172,10 @@
       375,
       69
      ],
-     "w": 316,
+     "w": 300,
      "h": 15,
      "pivotPx": [
-      158,
+      150,
       115
      ],
      "pivotUnity": [
@@ -21973,9 +22186,96 @@
    },
    "solid": false,
    "metres": [
-    10,
+    9.5,
     0,
     4.6
+   ]
+  },
+  "bunting_pole": {
+   "drawnBy": "pieces/market.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/market_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 15,
+     "h": 122,
+     "pivotPx": [
+      7,
+      122
+     ],
+     "pivotUnity": [
+      0.467,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/market_normal.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 15,
+     "h": 122,
+     "pivotPx": [
+      7,
+      122
+     ],
+     "pivotUnity": [
+      0.467,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/market_height.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 15,
+     "h": 122,
+     "pivotPx": [
+      7,
+      122
+     ],
+     "pivotUnity": [
+      0.467,
+      0
+     ]
+    },
+    "snow": {
+     "file": "pieces/market_over.png",
+     "at": [
+      676,
+      47
+     ],
+     "w": 15,
+     "h": 2,
+     "pivotPx": [
+      7,
+      10
+     ],
+     "pivotUnity": [
+      0.467,
+      -4
+     ]
+    }
+   },
+   "solid": false,
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
+   "metres": [
+    0.45,
+    0.4,
+    4.9
    ]
   },
   "mole_light_red": {
@@ -23029,6 +23329,62 @@
      ]
     }
    },
+   "feet": [
+    [
+     -2.55,
+     -1.75,
+     10.5,
+     11.3
+    ],
+    [
+     -2.55,
+     -1.75,
+     20.5,
+     21.3
+    ],
+    [
+     -2.55,
+     -1.75,
+     24.8,
+     25.6
+    ],
+    [
+     -2.55,
+     -1.75,
+     29,
+     29.8
+    ],
+    [
+     2.53,
+     3.33,
+     10.5,
+     11.3
+    ],
+    [
+     2.53,
+     3.33,
+     20.5,
+     21.3
+    ],
+    [
+     2.53,
+     3.33,
+     24.8,
+     25.6
+    ],
+    [
+     2.53,
+     3.33,
+     29,
+     29.8
+    ],
+    [
+     -1.8,
+     2.6,
+     4,
+     7.2
+    ]
+   ],
    "metres": [
     5.2,
     33,
@@ -24366,6 +24722,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     2.6,
     0.2,
@@ -25435,8 +25799,8 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      449,
-      262
+      1005,
+      300
      ],
      "w": 26,
      "h": 32,
@@ -25452,8 +25816,8 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      449,
-      262
+      1005,
+      300
      ],
      "w": 26,
      "h": 32,
@@ -25469,8 +25833,8 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      449,
-      262
+      1005,
+      300
      ],
      "w": 26,
      "h": 32,
@@ -25514,7 +25878,7 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      400,
+      442,
       293
      ],
      "w": 47,
@@ -25531,7 +25895,7 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      400,
+      442,
       293
      ],
      "w": 47,
@@ -25548,7 +25912,7 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      400,
+      442,
       293
      ],
      "w": 47,
@@ -25676,6 +26040,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     2.7,
     0.62,
@@ -25796,6 +26168,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     3,
     0.62,
@@ -25905,6 +26285,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.7,
     0.44,
@@ -26025,6 +26413,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.6,
     0.4,
@@ -26134,6 +26530,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     0.9,
     0.4,
@@ -26151,6 +26555,123 @@
      "eastM": 0,
      "heightM": 3.17,
      "reachM": 12
+    }
+   ]
+  },
+  "lamp_door": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      472,
+      196
+     ],
+     "w": 12,
+     "h": 62,
+     "pivotPx": [
+      6,
+      64
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.032
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      472,
+      196
+     ],
+     "w": 12,
+     "h": 62,
+     "pivotPx": [
+      6,
+      64
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.032
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      472,
+      196
+     ],
+     "w": 12,
+     "h": 62,
+     "pivotPx": [
+      6,
+      64
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.032
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      589,
+      270
+     ],
+     "w": 12,
+     "h": 25,
+     "pivotPx": [
+      6,
+      64
+     ],
+     "pivotUnity": [
+      0.5,
+      -1.56
+     ]
+    },
+    "night": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      544,
+      525
+     ],
+     "w": 10,
+     "h": 7,
+     "pivotPx": [
+      5,
+      55
+     ],
+     "pivotUnity": [
+      0.5,
+      -6.857
+     ]
+    }
+   },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
+   "metres": [
+    0.36,
+    0.36,
+    2.5
+   ],
+   "pivotIs": "the front of its foot",
+   "lamps": [
+    {
+     "id": "lamp_door",
+     "type": "incandescent",
+     "px": [
+      6,
+      12
+     ],
+     "eastM": 0,
+     "heightM": 2.06,
+     "reachM": 8
     }
    ]
   },
@@ -26243,6 +26764,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.85,
+     0.85,
+     0,
+     1.6
+    ]
+   ],
    "metres": [
     2.3,
     1.7,
@@ -26414,6 +26943,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.5,
     0.34,
@@ -26538,7 +27075,7 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      76,
+      164,
       309
      ],
      "w": 277,
@@ -26555,7 +27092,7 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      76,
+      164,
       309
      ],
      "w": 277,
@@ -26572,7 +27109,7 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      76,
+      164,
       309
      ],
      "w": 277,
@@ -26766,8 +27303,8 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      449,
-      211
+      130,
+      232
      ],
      "w": 28,
      "h": 50,
@@ -26783,8 +27320,8 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      449,
-      211
+      130,
+      232
      ],
      "w": 28,
      "h": 50,
@@ -26800,8 +27337,8 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      449,
-      211
+      130,
+      232
      ],
      "w": 28,
      "h": 50,
@@ -26846,7 +27383,7 @@
      "file": "pieces/pier_day.png",
      "at": [
       76,
-      258
+      283
      ],
      "w": 87,
      "h": 49,
@@ -26863,7 +27400,7 @@
      "file": "pieces/pier_normal.png",
      "at": [
       76,
-      258
+      283
      ],
      "w": 87,
      "h": 49,
@@ -26880,7 +27417,7 @@
      "file": "pieces/pier_height.png",
      "at": [
       76,
-      258
+      283
      ],
      "w": 87,
      "h": 49,
@@ -27069,6 +27606,32 @@
      ]
     }
    },
+   "feet": [
+    [
+     -4.75,
+     -3.25,
+     -0.25,
+     0.25
+    ],
+    [
+     -4.75,
+     -3.25,
+     5.75,
+     6.25
+    ],
+    [
+     3.25,
+     4.75,
+     -0.25,
+     0.25
+    ],
+    [
+     3.25,
+     4.75,
+     5.75,
+     6.25
+    ]
+   ],
    "metres": [
     8.9,
     6.5,
@@ -27188,6 +27751,32 @@
      ]
     }
    },
+   "feet": [
+    [
+     -4.75,
+     -3.25,
+     -0.25,
+     0.25
+    ],
+    [
+     -4.75,
+     -3.25,
+     5.75,
+     6.25
+    ],
+    [
+     3.25,
+     4.75,
+     -0.25,
+     0.25
+    ],
+    [
+     3.25,
+     4.75,
+     5.75,
+     6.25
+    ]
+   ],
    "metres": [
     8.9,
     6.5,
@@ -34681,6 +35270,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.1,
     0.6,
@@ -34790,6 +35387,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.1,
     0.6,
@@ -34899,6 +35504,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.1,
     0.6,
@@ -35008,6 +35621,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     1.1,
     0.6,
@@ -35927,6 +36548,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     2,
     0.7,
@@ -41163,6 +41792,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     4.3,
     1.1,
@@ -41486,6 +42123,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     2.6,
     1,
@@ -41595,6 +42240,14 @@
      ]
     }
    },
+   "feet": [
+    [
+     -0.22,
+     0.22,
+     0,
+     0.44
+    ]
+   ],
    "metres": [
     2.6,
     1,
@@ -46239,14 +46892,6 @@
    "memory": 1032192,
    "rgbaSha256": "15c22a753959f99b0b2f84872c06c3e5e461dae1d47b79d1f6b0a369abb37e07"
   },
-  "buildings/track_shed_back_night.png": {
-   "w": 1536,
-   "h": 168,
-   "bytes": 4746,
-   "memory": 1032192,
-   "colours": 5,
-   "rgbaSha256": "5968dbf05c8ff3e187fbf2eea2176183cd94d500eb1de88f68ce58af86c2e79d"
-  },
   "buildings/track_shed_back_normal.png": {
    "w": 1536,
    "h": 168,
@@ -46475,26 +47120,26 @@
    "rgbaSha256": "15b67c2a62a1287824f4c40646fdde995bc73d6f2c14bfc93358244428514eaa"
   },
   "pieces/diesel_day.png": {
-   "w": 135,
-   "h": 107,
-   "bytes": 2192,
-   "memory": 57780,
-   "colours": 41,
-   "rgbaSha256": "2f45a4f38c3755678bfd9548ddde6f31d8a690f242fc7171980144d535d55443"
+   "w": 172,
+   "h": 89,
+   "bytes": 2250,
+   "memory": 61232,
+   "colours": 42,
+   "rgbaSha256": "9381f7f8a9fc466a7504e2d9cfb9d8c73def2b82e1d93d9204d88e4811649ab4"
   },
   "pieces/diesel_height.png": {
-   "w": 135,
-   "h": 107,
-   "bytes": 2841,
-   "memory": 57780,
-   "rgbaSha256": "d16eb37f6e461cfcc4f68606346d1fed91eebfcd674bede3228cc37b4cceae14"
+   "w": 172,
+   "h": 89,
+   "bytes": 2904,
+   "memory": 61232,
+   "rgbaSha256": "6296e081e3227fe6ef7783a4936164be6d6d96115db449f0537389ab50513e59"
   },
   "pieces/diesel_normal.png": {
-   "w": 135,
-   "h": 107,
-   "bytes": 1896,
-   "memory": 57780,
-   "rgbaSha256": "5b51d0c60510025d3b52e9264a54d0bf724da88014ba7a1eab4de0fd54403c1e"
+   "w": 172,
+   "h": 89,
+   "bytes": 1893,
+   "memory": 61232,
+   "rgbaSha256": "24261021ba7dc6abf13bb3b81d1f3e61a34fd6b18f65e6c6e19636da5739ae21"
   },
   "pieces/diesel_over.png": {
    "w": 137,
@@ -46507,92 +47152,92 @@
   "pieces/gallery_day.png": {
    "w": 625,
    "h": 3684,
-   "bytes": 93802,
+   "bytes": 93670,
    "memory": 9210000,
    "colours": 69,
-   "rgbaSha256": "7b30ec8424f4782258ef2d91252006001683459b9bf474f21728d02b8c70fdb6"
+   "rgbaSha256": "e8b3eec3b610e839bad9e192e7fe1e514dca7c79d8b75fb315e0bd1882ef02a9"
   },
   "pieces/gallery_height.png": {
    "w": 625,
    "h": 3684,
-   "bytes": 175994,
+   "bytes": 176208,
    "memory": 9210000,
-   "rgbaSha256": "e8f86ea9bf1209ce1ab71240c4ea2454474fd6fcda073380602f84202a034c8c"
+   "rgbaSha256": "447f6f85b0b4e910465c2f65bb0fa6c722e9e646d46a9dfe24e87044d87b2eea"
   },
   "pieces/gallery_normal.png": {
    "w": 625,
    "h": 3684,
-   "bytes": 66159,
+   "bytes": 66130,
    "memory": 9210000,
-   "rgbaSha256": "fdbbbada9b8622de20b860b256095f6ea32c513ef8f92c30b3c5c2b6e1b9ab57"
+   "rgbaSha256": "de8caef1747c5db9df12746a0b2c213237bf6120f82007fce4b8d110b0952148"
   },
   "pieces/gallery_over.png": {
    "w": 2022,
    "h": 1216,
-   "bytes": 41252,
+   "bytes": 40913,
    "memory": 9835008,
    "colours": 8,
-   "rgbaSha256": "cad36a520beda40f352a8c6c8be7da05eb90802fa13e0dda97351ff97799c89f"
+   "rgbaSha256": "33410123ce53768b9f1791888f3f2991edd41a06fbf225786500bd99c1bd765e"
   },
   "pieces/home_day.png": {
    "w": 995,
    "h": 205,
-   "bytes": 29227,
+   "bytes": 28873,
    "memory": 815900,
-   "colours": 143,
-   "rgbaSha256": "58fb9c2de47b1acfa8b2f5942cdb1f45c3ef6eae7caf893c629674be339d6990"
+   "colours": 142,
+   "rgbaSha256": "dced57c90ed4f8bdea9537f4eb9236d0505dff15cfaeeec4950316f45b5ae3d0"
   },
   "pieces/home_height.png": {
    "w": 995,
    "h": 205,
-   "bytes": 26890,
+   "bytes": 26662,
    "memory": 815900,
-   "rgbaSha256": "e0c7cbd217b27d6fa2ed6ce6261931db7781cc62ae9f8b659c3ec9f166fade30"
+   "rgbaSha256": "04bfde7fc5cb2a8f161c3db63d8e087b04097c91e54d653946e7e35db21dd862"
   },
   "pieces/home_normal.png": {
    "w": 995,
    "h": 205,
-   "bytes": 11195,
+   "bytes": 11081,
    "memory": 815900,
-   "rgbaSha256": "bdf44c31edffb2ed651dc2f4a10a4ef5f7051251305ebfaea8347a69d84754cb"
+   "rgbaSha256": "00ed2e366feffdbd40a3374996f34fc63f0c707de3137a13c9eed08dddc0912f"
   },
   "pieces/home_over.png": {
    "w": 1000,
    "h": 121,
-   "bytes": 5435,
+   "bytes": 5404,
    "memory": 484000,
    "colours": 5,
-   "rgbaSha256": "411c33c4823abcbc8860a0ca5ca06e5087f141cccbaa575f74a0ed6d330da5f9"
+   "rgbaSha256": "764917b2908ecd9a240d5c6cc33e02b3734cb47165c115e462e306c8e09fe806"
   },
   "pieces/market_day.png": {
-   "w": 327,
+   "w": 324,
    "h": 315,
-   "bytes": 18366,
-   "memory": 412020,
-   "colours": 107,
-   "rgbaSha256": "c4cbe6884fb27f157b6445701f61c715ae71d816011cbcc40cb55a7ee51c6f00"
+   "bytes": 18415,
+   "memory": 408240,
+   "colours": 110,
+   "rgbaSha256": "9f830e98cdfdda7117e460cdb951703fa56713a74d26e89ce38d426d15d2c40c"
   },
   "pieces/market_height.png": {
-   "w": 327,
+   "w": 324,
    "h": 315,
-   "bytes": 14333,
-   "memory": 412020,
-   "rgbaSha256": "da6a35af5b83c447cfbbca250fde6abf9eca5fd45b1032c6859ba14cd720cc89"
+   "bytes": 14478,
+   "memory": 408240,
+   "rgbaSha256": "51e5d023b5d212f886e0ec2c6e3dd0637bb305f4513868013995164416015fa8"
   },
   "pieces/market_normal.png": {
-   "w": 327,
+   "w": 324,
    "h": 315,
-   "bytes": 5666,
-   "memory": 412020,
-   "rgbaSha256": "5defbdd065122df129956822cc5eaa33a7d02012c8e0925327ce03664557d648"
+   "bytes": 5698,
+   "memory": 408240,
+   "rgbaSha256": "8d416b88ce0137460271964a592b1812284e3848c9fc8de4b0491cfbf0fbd419"
   },
   "pieces/market_over.png": {
    "w": 780,
    "h": 85,
-   "bytes": 2555,
+   "bytes": 2560,
    "memory": 265200,
    "colours": 4,
-   "rgbaSha256": "661c2f22387c21ce014cafb752f66b7da047cba298d1397374aad663674107cb"
+   "rgbaSha256": "0be00770b945eb8a79e471904f940b680ce1cca0c3d53f62e4b8f9c4d95c211c"
   },
   "pieces/marks_day.png": {
    "w": 310,
@@ -46687,32 +47332,32 @@
   "pieces/pier_day.png": {
    "w": 1714,
    "h": 378,
-   "bytes": 67495,
+   "bytes": 67616,
    "memory": 2591568,
    "colours": 122,
-   "rgbaSha256": "14ec1bdab95390858431c5f2a53c1917bf3677645d10714e12ee0aef401c4d01"
+   "rgbaSha256": "5229651148b30ac02edfbe7d9153a05f47cdc94f380b9049a770926ed0c65edc"
   },
   "pieces/pier_height.png": {
    "w": 1714,
    "h": 378,
-   "bytes": 66208,
+   "bytes": 66531,
    "memory": 2591568,
-   "rgbaSha256": "bcb7ae0873a1bcc960d37351e6cdb4abc7c91c5388a1bae8f5ddf843725a8380"
+   "rgbaSha256": "de138796174b06e83baf177c371499c7d11760c528e6c64924ee5ac113ec9964"
   },
   "pieces/pier_normal.png": {
    "w": 1714,
    "h": 378,
-   "bytes": 21496,
+   "bytes": 21670,
    "memory": 2591568,
-   "rgbaSha256": "7b942f138637513c6b28d9afbd1d96c6b3e1879e864a87428aa9b8ffd1575fbc"
+   "rgbaSha256": "13b22dea541e55f9122f9d1f4e884587c7ea1dc62baacda6008b408592a079a4"
   },
   "pieces/pier_over.png": {
    "w": 609,
    "h": 556,
-   "bytes": 12468,
+   "bytes": 12535,
    "memory": 1354416,
    "colours": 16,
-   "rgbaSha256": "e681c6a7c46d0340a5eba02e5df3661766f351ef13812b66b9f728682d100f0e"
+   "rgbaSha256": "537640f17857e46c2e3d49967f4df73d4f04f678bd9e9f2e1ff6d3f32fb8e3e9"
   },
   "pieces/piers_day.png": {
    "w": 1406,
@@ -46919,10 +47564,10 @@
   "pieces/trains_over.png": {
    "w": 1736,
    "h": 1853,
-   "bytes": 110392,
+   "bytes": 110793,
    "memory": 12867232,
-   "colours": 12,
-   "rgbaSha256": "1ae9e38b547100bb3476ee048781fa48fd81a3803c15fd58a7582f725f5e7a0c"
+   "colours": 13,
+   "rgbaSha256": "091099684dd8502419ec0dda028ad538fdb69ca7b0721bb979877d116ab31d61"
   },
   "pieces/yard_day.png": {
    "w": 2012,

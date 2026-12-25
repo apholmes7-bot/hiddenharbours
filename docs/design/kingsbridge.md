@@ -6,6 +6,9 @@ Kingsbridge is the third and last big city of the map, on the west side of Timbe
 long, and very tall in a few places. Finnigan's Landing is red brick on a neck of land, New Scotland is grey granite that climbs, and this is pale
 concrete, iron and painted boards beside a railway yard.
 
+A few words this page uses often. **The elevator** is the store for wheat, 48 m tall: it lifts the grain out of the railway cars, keeps it in its bins, and lets it run down into the ships. **The spouts** are the pipes it runs down through. **The gallery** is
+the long iron house on legs that carries the wheat out over the pier. **The roundhouse** is where the engines sleep, in a half ring around a turntable. **The packet** is the small ship that carries passengers and mail along the coast; **the dragger** is the biggest of the fishing boats.
+
 Status: plan and art, drawn and checked outside the game. Nothing of it is in the game. The files are in [`docs/art/rigs/kingsbridge-1/`](../art/rigs/kingsbridge-1/). What the game side
 needs is in [the intake](../art/kingsbridge-1-intake.md).
 
@@ -14,7 +17,7 @@ needs is in [the intake](../art/kingsbridge-1-intake.md).
 ![Two layouts](../art/rigs/kingsbridge-1/review/01-two-layouts.png)
 
 **A, the comb** (taken). Three long piers reach east into a harbour of our own. Ships lie along the south sides, so the player sees the whole ship
-and the train beside her. Main Street runs dead straight from the station to the water. The tall things stand north of their piers and hide only
+and the train beside her. Main Street starts at the station square, bends once, and then runs dead straight for 260 m to the water. The tall things stand north of their piers and hide only
 their own back yards. The yard lies between the town and the mill, so the crossings are places where people meet.
 
 **B, the long wharf.** One quay 650 m long faces south with every track in a row behind it. It has the finer line of rail. But its
@@ -37,7 +40,9 @@ the town off from its own harbour.
 | Track | 8.3 km, 25 tracks, smallest curve 70 m |
 | Water | a fifth of the region |
 
-The free ground was 1,280 x 820 m and we used less on purpose. The forest closes the west. In the south only a thin screen of trees stands behind the last street, and beyond it lies the open ground we keep for an airfield.
+The ground is lighter than Finnigan's Landing's. The pictures are not: they need about twice as much memory, because our buildings are bigger and nearly every one is its own design. The intake says how to bring that down.
+
+The free ground was 1,280 x 820 m and we used less on purpose. The forest closes the west. In the south a thin screen of trees stands behind part of the last street, and beyond it lies the open ground we keep for an airfield.
 Until that is built, a post-and-wire fence along the south edge should stop the player; the piece for it is drawn already.
 
 *What we measured against.* The world chart and Port St. Aubin's plan were read on 25 December, each from a branch that was not yet part of the main line. Where this page gives their figures, read them again once both are in. How they were read stands in
@@ -48,15 +53,15 @@ Until that is built, a post-and-wire fence along the south edge should stop the 
 The coast runs almost on the region's edge and is shallow there, so the harbour is cut into the land behind two moles, long banks of piled stone, each with a light at its end. A ship comes in
 between them, a tug takes her in the turning circle, 220 m across, and she is laid alongside.
 
-*Draws* is how deep a ship reaches down into the water.
+*Draws* is how deep a ship reaches down into the water. The bed is counted from the middle water level; the lowest tide lies 2.2 m under that, and the highest 2.2 m over it.
 
 | Berth | For | Bed, m | Water at the lowest tide, m | Under her keel then, m |
 |---|---|---|---|---|
 | The grain berth, under the spouts | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
-| The lay-by, north side of the grain pier | 92 m, draws 5.9 | -10.4 | 8.2 | 2.3 |
+| The waiting berth, north side of the grain pier | 92 m, draws 5.9 | -10.4 | 8.2 | 2.3 |
 | The freight berth | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
 | The freight pier's outer berth | 52 m, draws 4.2 | -10.4 | 8.2 | 4.0 |
-| Oil, coal and salt, freight pier north | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
+| Oil, coal, iron and steel, freight pier north | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
 | The paper berth | 92 m, draws 5.9 | -10.5 | 8.3 | 2.4 |
 | The lumber berth | 62 m, draws 5.0 | -10.4 | 8.2 | 3.2 |
 | The town quay: your own boat | 44 m, draws 3.2 | -7.6 | 5.4 | 2.2 |
@@ -94,7 +99,7 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
 
 ### By land
 
-- **The railway** leaves west into the forest. Trains come and go; a person who follows the line is turned back at the west cabin.
+- **The railway** leaves west into the forest. Trains come and go; a person who follows the line is turned back at the west cabin, the signal house at the end of the yard.
 - **The west road** leaves the same way. It is shut at the edge by a gate and a stack of ties: the bridge further on is being mended.
 - **The road north** we do offer. Port St. Aubin's south shore road already ends at our edge, at world (-3310, -160). So the old coast road crosses the creek and meets it. It
   is an earth road for carts and people on foot, never for the long trucks, so ships keep their work. In a hard winter, when the river is frozen, it is how Port St. Aubin is reached at all.
@@ -104,12 +109,12 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
 
 Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. They are outlined in violet on the plan. Nothing that belongs on them is drawn.
 
-**An airfield** fits, along the south edge. Its runway is 900 by 30 m. Beside it there is room for an apron, two hangars, a small terminal, a freight shed, and cars, a bus and lorries, with a road in from the shore road that never crosses the apron. It is
+**An airfield** fits, along the south edge. Its runway is 900 by 30 m. Beside it there is room for an apron, two hangars, a small terminal, a freight shed, and cars, a bus and lorries, with a road in from the shore road that never crosses the apron, the paved ground where planes stand. It is
 271 m from the great elevator, 256 m from the nearest track and 529 m from the mill's chimney. The ground falls almost 4 m from west to east, gently, a little more in the west: less than one metre in a hundred. What is built there should stay under 10 m, or it hides the shore road.
 
 It fits, but not easily. Five things should be known before anybody builds it:
 
-- **It runs close behind the town.** From the edge of the runway it is 36 m to the houses of Fifth Street, 38 m to the white church, which is 16 m tall, 44 m to the nurses' house and 45 m to the hospital, with only a thin screen of trees between. We recommend small planes, by day only.
+- **It runs close behind the town.** From the edge of the runway it is 36 m to the houses of Fifth Street, 38 m to the white church, which is 16 m tall, 44 m to the nurses' house and 45 m to the hospital, with only a thin screen of trees between, and none before the nurses' house. We recommend small planes, by day only.
 - **Planes can use one end only.** The forest begins 62 m from the west end, so they come and go over the open bay in the east. The nearest trees beside the runway are 10 m from it.
 - **It cannot grow.** The forest stops it in the west and the shore in the east. It cannot be widened either: the region ends 2 m from its south side.
 - **The path along the shore crosses the end of it,** 36 m past the paving. It should be shut while a plane lands.
@@ -140,7 +145,7 @@ The town bus is cream and blue-green, with seven windows and people in them. It 
 
 ### At night
 
-A stranger can find the way at eleven at night. We walked every street, lane, path, platform, pier and quay of the plan half a metre at a time: there is never more than 8 m of black between one lit spot and the next, and the step of every house door has light. All of it comes from lamps that are drawn:
+A stranger can find the way at eleven at night. We walked every street, lane, path, platform, pier and quay of the plan half a metre at a time: there is never more than 8 m of black between one lit spot and the next, and the step of every house door has light, from the street or from a small lantern of its own. All of it comes from lamps that are drawn:
 globes on Main Street and the squares, a shade on a timber pole in the side streets, tall steel lamps on the piers, lanterns on the platforms. No view of the game holds twenty of them.
 
 These stay dark on purpose:
@@ -160,14 +165,14 @@ So this is when the trains matter most: they are the only thing on this whole co
 
 ## 3. What a player does here
 
-**The voyage.** Kingsbridge is far. By the chart's own figures it is about half an hour from Nine Mile Creek in a boat of your own, an hour and twenty minutes from Finnigan's Landing in the packet, and an hour and
-a half in the biggest ship. You see it before you see land: a pale block standing straight out of the sea. Then the mill's stack with its thread of white. Then, low down, a line of roofs that never seems to
+**The voyage.** Kingsbridge is far. By the chart's own figures it is about half an hour from Nine Mile Creek in a boat of your own, an hour and twenty minutes from Finnigan's Landing in the packet, and about an hour and
+forty in the biggest ship. You see it before you see land: a pale block standing straight out of the sea. Then the mill's stack with its thread of white. Then, low down, a line of roofs that never seems to
 end. You steer for two green lamps, one above the other, and the stone arms take you in.
 
 **Waiting your turn.** In autumn there are ships ahead of you. You drop anchor in Timber Bay, and the harbour master puts you on a list. You can wait on board, or take the small boat in, sell some fish, eat
 something hot and look at the board outside the harbour office to see how far you have moved up. When your number comes, a tug whistles.
 
-**When the spouts are free.** Outside the rush the big grain ship lies here four days of the week. On Wednesday, Saturday and Sunday the spouts are yours without waiting. In the rush there is a ship every day, and under the ice one a week.
+**When the spouts are free.** Outside the rush the big grain ship lies here four days of the week. On Wednesday and Saturday the spouts are yours without waiting. On Sunday the berth is free, but nobody works the piers. In the rush there is a ship every day, and under the ice one a week.
 
 **Under the spouts.** The tug turns you and lays you alongside the grain pier. Above you a gallery on legs runs the whole length of the pier. You open a hatch, a spout swings
 down, the man on the walk blows his whistle, and the wheat comes. Your work is to keep the ship level: which hatch, how long, when to shift to the next. The trimmers
@@ -222,13 +227,13 @@ the small ports go on buying from Port St. Aubin. The big squared timber stays P
 
 The main places in the chart that name Kingsbridge would read differently:
 
-| Where | Today | With this plan |
+| Where | What the chart says | With this plan |
 |---|---|---|
-| 2.5 and 10.1, the berth | One quay north and south along x -3170, a pool before it, 8.0 m at low tide, the tanker at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for three ships of 110 m. The tanker loads oil at (-3439, -390), the grain ship lies at (-3441, -520) |
+| 2.5 and 10.1, the berth | One long quay on the bay itself, along x -3170, with a dug pool before it, 8.0 m at low tide; the oil ship at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for three ships of 110 m. The oil ship loads at (-3439, -390), the grain ship lies at (-3441, -520) |
 | 2.1 and 2.5, the room | 1,280 x 820 m | 1,120 x 640 m |
-| 7, memory | 113 MB | about 77 MB, counted the same way |
+| 7, memory | 113 MB for the ground | about 77 MB for the ground alone, counted the same way |
 | 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
-| 2, 2.1, 2.4, 3.1, 3.2 and the note under 10.1 | One quay on the bay; a door in the bay's west side; a way on to Cobb's Flats | Three piers in our own harbour, where the ship turns; our whole east side is 640 m of door; no land reaches Cobb's Flats yet |
+| 2, 2.1, 2.4, 3.1, 3.2 and the note under 10.1 | The quay the chart first proposed; one door in the bay's west side; a way on foot to Cobb's Flats | Three piers in a harbour of our own, where ships turn; one can cross from Timber Bay along our whole east side, 640 m; the shore path stops at our edge, for no land reaches Cobb's Flats yet |
 
 ### Which engine does what
 
