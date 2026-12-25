@@ -1,5 +1,5 @@
 'use strict';
-/* wild.cjs: the woods of the dark shore in any season, from the tree and plant kits the game already has, and the few animals those kits lack.
+/* wild.cjs: the woods of Burnt Point Shore in any season, from the tree and plant kits the game already has, and the few animals those kits lack.
    tree('Tamarack', { habit, variant, state, snow, size })   states: bare leafout summer peak fall; evergreens: summer flush
    plant('Bunchberry.carpet', { variant, season })           bird('crow', clip, frame, dir)        moose(coat) loon() osprey() beard(cell) */
 const vm = require('vm'), fs = require('fs'), path = require('path'), R = path.resolve(__dirname, '../..'), S = require('./stage.cjs'), { Sheet, rgb } = require('./sheet.cjs'), { hash, soft } = require('./land.cjs');

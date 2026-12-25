@@ -1,5 +1,5 @@
 'use strict';
-/* cove.cjs: the dark shore, the south shore the director chose. One stretch of coast, 100 m of it, with one cove, one cabin and one lamp, in any season.
+/* cove.cjs: Burnt Point Shore, the south shore the director chose. One stretch of coast, 100 m of it, with one cove, one cabin and one lamp, in any season.
    The woods are the ones this gulf has: red and black spruce, balsam fir, white birch among them, tamarack that turns gold, old man's beard on the dead
    limbs, bunchberry, fern and bog moss on the floor, grey ledges with driftwood. The land lies along the bottom of the picture, the sea above it.
      node cove.cjs [spring|summer|turn|winter|day|fog|night|bog ...]     draws into south/ */

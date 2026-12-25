@@ -23,13 +23,20 @@ the ideas; draw every ground and building anew.
 - `docs/architecture/world-frame.md` needs a row for every rectangle the director accepts.
 - East Point's row is its own artist's: 960 x 520 m at 1900, -460. Its heights are copied here only until its branch is on main; then
   `lib/eastpoint.json` should give way to the picture itself.
-- The strait's lane is 2,654 m, not the ruled 2,460: see the clash in `docs/design/world-chart.md`, section 2.2. The director decides.
+- The strait's lane is decided at 2,654 m (`docs/design/world-chart.md`, section 2.2), so four older pages need new numbers:
+  `docs/art/rigs/harbour-mouth-1/day/hours.json`, `strait_m` 2458 to 2654; `docs/design/harbour-mouth.md`, the sister in at 14:07 (was 13:41)
+  and berthed at 17:40 (was 17:14), the two passing some 800 m out (was 700); `docs/design/new-scotland.md`, the afternoon ferry over the
+  west edge at 16:26 (was 16:00) and berthed at 17:40 (was 17:14); and wherever the strait is still given as 2,460 m or 22 minutes.
+- Coddle Cove is dropped. The canon and more than thirty other pages still name it as the home base with the uncle's cottage; section 2.3 of
+  the design page says what that leaves open. South Water's north line west of x -1140, Rice Point's west side and Timber Bay's east side have
+  no door there now.
 - East Water ships at y -420 to 100, which lies over Harbour Mouth. The chart shows it 40 m south, as the Harbour Mouth papers already ask.
-- South Water can stay where it ships: the Sunkers now fills the gap south of St Peters and East Water, so its planned move is not needed.
+- South Water can stay where it ships: Shag Rocks now fills the gap south of St Peters and East Water, so its planned move is not needed.
 - South Water's heights and the regions round it do not meet today (St Peters is a level -4 m at a line where South Water is about -20).
   The new floors are bent to each; that old step is not theirs to mend.
 - The Loran chains in `docs/design/loran-navigation.md` are laid out for an older, far larger world, in kilometres. They need new masters in
   this frame before a Loran course in the strait can be true.
-- The canon's name for the tide race is a real place's name; the chart letters it "the Rips".
-- The canon puts the Smother beyond the Banks. Here it lies south of the strait, where it can guard the southern shore; if the director
+- The names in the canon and the older papers are the working ones. The table in section 8 of `docs/design/world-chart.md` sets the director's
+  names beside them; whoever owns those papers should change them. The canon's name for the tide race is a real place's name.
+- The canon puts Bell Bank beyond the Banks. Here it lies south of the strait, where it can guard the southern shore; if the director
   prefers the canon's place, only one rectangle moves.

@@ -7,22 +7,6 @@
  ],
  "regions": [
   {
-   "id": "COV",
-   "name": "Coddle Cove",
-   "rect": [
-    -2020,
-    -280,
-    -1140,
-    80
-   ],
-   "texels": [
-    440,
-    180
-   ],
-   "lowest": -20,
-   "highest": 6
-  },
-  {
    "id": "STW",
    "name": "Strait West",
    "rect": [
@@ -56,7 +40,7 @@
   },
   {
    "id": "SNK",
-   "name": "The Sunkers",
+   "name": "Shag Rocks",
    "rect": [
     380,
     -1480,
@@ -72,7 +56,7 @@
   },
   {
    "id": "SMO",
-   "name": "The Smother",
+   "name": "Bell Bank",
    "rect": [
     1900,
     -1480,
@@ -104,7 +88,7 @@
   },
   {
    "id": "IRB",
-   "name": "Ironbound",
+   "name": "Gannet Head",
    "rect": [
     3320,
     1100,
@@ -120,7 +104,7 @@
   },
   {
    "id": "DRL",
-   "name": "The Drownded Lands",
+   "name": "Cobb's Flats",
    "rect": [
     -3220,
     -1980,
@@ -136,7 +120,7 @@
   },
   {
    "id": "RIP",
-   "name": "The Rips",
+   "name": "Fraser's Passage",
    "rect": [
     -2020,
     -2280,
@@ -152,7 +136,7 @@
   },
   {
    "id": "FRE",
-   "name": "The Freshet",
+   "name": "Timber Bay",
    "rect": [
     -3060,
     -980,
@@ -164,11 +148,11 @@
     620
    ],
    "lowest": -70,
-   "highest": 2.7
+   "highest": 6
   },
   {
    "id": "SSH",
-   "name": "The South Shore",
+   "name": "Burnt Point Shore",
    "rect": [
     380,
     -2000,
@@ -184,7 +168,7 @@
   },
   {
    "id": "SAN",
-   "name": "The Sand Islands",
+   "name": "Martin Islands",
    "rect": [
     2280,
     1100,
@@ -200,7 +184,7 @@
   },
   {
    "id": "OUT",
-   "name": "The Northern Outport",
+   "name": "Hollett's Harbour",
    "rect": [
     3640,
     2200,
@@ -216,7 +200,7 @@
   },
   {
    "id": "GTD",
-   "name": "The Great Tides",
+   "name": "Port Harding",
    "rect": [
     -4020,
     -1820,
@@ -232,7 +216,7 @@
   },
   {
    "id": "RIV",
-   "name": "The River Port",
+   "name": "Port St. Aubin",
    "rect": [
     -4020,
     -160,
