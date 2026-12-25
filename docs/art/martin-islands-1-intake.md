@@ -78,9 +78,17 @@ New pictures only, RGBA with nothing compressed. The kits' own pieces are alread
 
 | | MB |
 |---|---|
-@MEM@
+| a summer day: colour alone | 35.3 |
+| normals | 35.3 |
+| heights | 35.3 |
+| colour, normals and heights | 105.9 |
+| the same with normals at half size and heights in two bytes | 61.8 |
+| a summer night, all of it | 123.9 |
+| everything | 135.5 |
+| ground: height, still water, six splats at 2080 x 2400 | 133.3 |
+| the bar's two other places: two height patches of 1120 x 940 | 4 |
 
-Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make @CNH@ MB into @HALF@. On disk the pictures are @DISK@ MB.
+Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make 105.9 MB into 61.8. On disk the pictures are 3.2 MB.
 
 ## What is a stand-in
 

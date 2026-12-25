@@ -3,7 +3,7 @@
      sheet(box)     a flat cell over the box, its pivot at the box's middle; empty where no hay field is
    A stand-in for a state of the ground the game does not have yet: see the intake. The rows are those of ground/kinds.cjs, the same all year. */
 const P = require('../ground/places.cjs'), F = require('../ground/field.cjs'), KD = require('../ground/kinds.cjs'), M = 32, { h2, vn } = F, hex = (l) => l.map(s => [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16)));
-const HAY = hex(['8f7a3c', 'b0964a', 'c9b05c', 'dcc777', 'ead994']), STUB = hex(['7a8148', '8d9253', 'a0a25e', 'b1ae6b']), FIELDS = P.fields.filter(f => f.kind === 'hay');
+const HAY = hex(['8f7a3c', 'b0964a', 'c9b05c', 'dcc777', 'ead994']), STUB = hex(['7a8148', '8d9253', 'a0a25e', 'b1ae6b']), BACK = [109, 122, 66] /* young grass in the stubble */, FIELDS = P.fields.filter(f => f.kind === 'hay');
 /* mown and raked, all but the last field of each hill, where the scythe has only come half way */
 function sheet([x0, x1, y0, y1]) { const w = Math.round((x1 - x0) * M), h = Math.round((y1 - y0) * M), day = new Uint8ClampedArray(w * h * 4); if (!FIELDS.some(f => f.poly.some(([x, y]) => x > x0 - 60 && x < x1 + 60 && y > y0 - 60 && y < y1 + 60))) return null; let any = false;
   const n = Math.ceil(x1 - x0) + 2, m = Math.ceil(y1 - y0) + 2, z = new Float32Array(n * m); for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) z[j * n + i] = F.height(x0 + i, y0 + j); const up = (x, y) => { const u = x - x0, v = y - y0, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * n + i; return (z[k] * (1 - a) + z[k + 1] * a) * (1 - b) + (z[k + n] * (1 - a) + z[k + n + 1] * a) * b; };
@@ -16,6 +16,6 @@ function sheet([x0, x1, y0, y1]) { const w = Math.round((x1 - x0) * M), h = Math
     /* strands: short strokes along the row, one over the other */ const st = vn(x * 3.1 + hz * 9, y * 9 + hz * 14, 585), gr = vn(x * 7, y * 13, 586);
     if (r < .92 + (st - .5) * .5 && !gap) { const lit = s < .18 ? 1 : 0; set(u, v, HAY[Math.max(0, Math.min(4, (r > .74 ? 1 : 2) + lit + (st > .66 ? 1 : st < .3 ? -1 : 0)))]); }
     else if (r < 1.25 && s > .3 && !gap) set(u, v, STUB[0]); /* the row's own dark foot */
-    else { const t = vn(x / 3, y / 2, 587) * .55 + gr * .45; if (t > .3 && t < .37) continue; set(u, v, STUB[t > .66 ? 3 : t > .5 ? 2 : t > .37 ? 1 : 0]); } }
+    else { const t = vn(x / 3, y / 2, 587) * .55 + gr * .45; if (t > .3 && t < .37) { set(u, v, BACK); continue; } set(u, v, STUB[t > .66 ? 3 : t > .5 ? 2 : t > .37 ? 1 : 0]); } }
   return any ? { name: 'hay_sheet', w, h, px: w / 2, py: h / 2, day, lamps: [] } : null; }
 module.exports = { sheet, FIELDS };

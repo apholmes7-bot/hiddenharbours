@@ -8,7 +8,7 @@
  },
  "totals": {
   "pictures": 304,
-  "bytesOnDisk": 3317889,
+  "bytesOnDisk": 3317890,
   "bytesInMemory": 142032592
  },
  "pieces": {
@@ -31775,9 +31775,9 @@
   "buildings/house_four_a_day.png": {
    "w": 220,
    "h": 283,
-   "bytes": 8324,
+   "bytes": 8325,
    "memory": 249040,
-   "rgbaSha256": "29cd617cff16143f20719c41230ae903fd51ffae8aa3a5c99b804833f297af0f"
+   "rgbaSha256": "66a309e3da354258e7fe90fbb7a1c5c2aa13ce2c57c920f5de8f81b0b353c847"
   },
   "buildings/house_four_a_height.png": {
    "w": 220,
