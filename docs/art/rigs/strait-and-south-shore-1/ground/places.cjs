@@ -55,7 +55,7 @@ P.marks = [
 /* ------------------------------------------------------------ what stands, floats or lies there */
 P.lightvessel = { id: 'ship.stw_light_vessel', at: [3420, 150], length: 35, swing: 8, head: 'into the wind; two anchors hold her so that she hardly moves', lies: 28.7,
   light: { colour: 'white', text: 'Fl(3) W 20s', beat: [1, 1, 1, 1, 1, 15], say: 'a slow turning lamp: three white flashes every 20 seconds', sees: 1400, heightM: 11 }, horn: 'two deep blasts every minute in fog', crew: 'six: the master, the mate, the lamp man, the engine man, the cook, and a deckhand who fishes over the stern', moved: 'ten metres from the chart\'s point, so that she lies clear of both ways at the bend' };
-P.birdrock = { id: 'rock.ste_bird', at: [3667, -155], size: [36, 24], top: 13, why: 'the only dry thing in Strait East; gannets, kittiwakes, murres; white ledges' };
+P.birdrock = { id: 'rock.ste_bird', at: [3667, -155], size: [38, 14], top: 13, sizeSays: 'on the map; she is 22 m deep, and depth is drawn at 0.643', why: 'the only dry thing in Strait East; gannets, kittiwakes, murres; white ledges' };
 P.wreck = { id: 'wreck.ste_schooner', at: [3352, 30], lies: 'on her side, in 21 m', mast: { top: -.5, says: 'stands 1.7 m out at the lowest tide, is awash at half tide and gone at high water' } };
 P.anchorage = { id: 'anchorage.stw_waiting', name: 'the waiting ground', at: [3120, 316], radius: 150, bed: -19.6, bottom: 'blue mud, good holding', for: 'ships that wait for their tide: the bar at the Martin Islands, the dry dock at New Scotland, the flats before Port Harding',
   ship: { id: 'ship.stw_sleeper', length: 88, lights: 'a white light forward and one aft, a lamp over the ladder; no bow wave, no smoke but the galley\'s' } };
@@ -69,7 +69,7 @@ P.driftlines = [
   { id: 'drift.stw_sand_seam', pts: [[2560, 850], [2660, 866], [2770, 858], [2860, 880]], what: 'the seam on the sand run' },
   { id: 'drift.bbk_edge', pts: [[3190, -700], [3206, -780], [3196, -870], [3214, -950]], what: 'a line of weed along the foot of the fog' },
 ];
-P.whales = [ { id: 'watch.ste_deep', at: [3800, -560], radius: 120, what: 'minke and humpback whales over the deepest water, High Summer and the Turn' }, { id: 'watch.stw_porpoise', at: [3080, 140], radius: 90, what: 'porpoise at the tide line, all year but for the ice' }, { id: 'watch.ste_seals', at: [3640, -172], radius: 26, what: 'seals on the rock\'s low ledge' } ];
+P.whales = [ { id: 'watch.ste_deep', at: [3800, -560], radius: 120, what: 'minke and humpback whales over the deepest water, High Summer and the Turn' }, { id: 'watch.stw_porpoise', at: [3080, 140], radius: 90, what: 'porpoise at the tide line, all year but for the ice' }, { id: 'watch.ste_seals', at: [3653, -160], radius: 22, what: 'seals on the rock\'s low ledge' } ];
 
 /* ------------------------------------------------------------ where the roads part: at the light vessel. Ships sail rounds with many calls, so they turn here */
 P.roads = [

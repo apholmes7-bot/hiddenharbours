@@ -44,9 +44,9 @@
     "texels": [520, 620],
     "metresPerTexel": 2,
     "range": [-55.65, 11],
-    "waterShare": 0.999,
-    "fileBytes": 578117,
-    "fileSha256": "25a719041d5cb50ab6319a0a81397c16532526add5209d9a395035d8b5296fb0"
+    "waterShare": 1,
+    "fileBytes": 577848,
+    "fileSha256": "5a5b0cbc8808bdd9b4c984990ac0189e540b2f253ca5db823f955682f7de5efb"
    }
   },
   {
@@ -482,7 +482,7 @@
    "moved": "the chart has it in the middle of the lane; a red light belongs on a side mark, so it stands 46 m north-east of there, before the rock",
    "region": "region.strait_east",
    "own": [-226, 403],
-   "depthAtLowTide": 23.838,
+   "depthAtLowTide": 22.296,
    "lane": {
     "along": 1441,
     "off": 46,
@@ -646,8 +646,9 @@
  "birdrock": {
   "id": "rock.ste_bird",
   "at": [3667, -155],
-  "size": [36, 24],
+  "size": [38, 14],
   "top": 13,
+  "sizeSays": "on the map; she is 22 m deep, and depth is drawn at 0.643",
   "why": "the only dry thing in Strait East; gannets, kittiwakes, murres; white ledges",
   "own": [-173, 405],
   "lane": {
@@ -765,8 +766,8 @@
   },
   {
    "id": "watch.ste_seals",
-   "at": [3640, -172],
-   "radius": 26,
+   "at": [3653, -160],
+   "radius": 22,
    "what": "seals on the rock's low ledge"
   }
  ],

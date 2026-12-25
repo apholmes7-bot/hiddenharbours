@@ -1,0 +1,23 @@
+{
+ "schema": "hidden-harbours/strait-ferry@1",
+ "note": "hours by the clock, every day of the year. From the Harbour Mouth's day (harbour-mouth-1/day/hours.json) with the strait at 2,654 m; its strait_m still says 2458 and should be changed there by its owner. On odd days the black ferry goes out and her sister comes home; on even days the other way round.",
+ "speedMetresPerSecond": 6,
+ "out": {
+  "leavesTheCity": 7,
+  "entersFromHarbourMouth": 10.538,
+  "leavesForNewScotland": 16.436,
+  "leads": "stern first, she never turns round: her second set of lamps burns",
+  "side": "south"
+ },
+ "home": {
+  "leavesNewScotland": 7,
+  "entersFromNewScotland": 8.227,
+  "leavesForHarbourMouth": 14.124,
+  "leads": "bow first",
+  "side": "north"
+ },
+ "meet": {
+  "hour": 12.331,
+  "metresFromHarbourMouth": 807
+ }
+}

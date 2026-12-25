@@ -15,7 +15,7 @@ const PASS = Object.assign((s, now, n) => { for (const b of BOATS[n] || []) sail
   6: [{ cell: 'dory_photo_e', at: [3657, -163.4], draws: .3 }],
   7: [{ cell: 'dory_photo_w', at: [3804.6, -565.4], draws: .3 }],
   8: [{ cell: 'hull:cape_islander:W:sage-green:underway', at: [3946.6, -689.2], L: 12.8, B: 4.2, head: 'W', speed: .75, draws: 1.4 }],
-    10: [{ cell: 'dory_motor_w_lit', at: [1299.4, -1817], L: 4.5, B: 1.5, head: 'W', speed: .25, draws: .4 }] };
+    10: [{ cell: 'dory_motor_w_lit', at: [1299.8, -1817.9], L: 4.5, B: 1.5, head: 'W', speed: .25, draws: .4 }] };
 const MORE = {}, FX = {};
 /* ---- weather over a finished picture: flat steps, no see-through veils but the fog's own four */
 const FOAM = [[139, 160, 164], [176, 194, 196], [212, 224, 224]];
@@ -56,7 +56,7 @@ MORE[7] = (s) => { const K = require('../lib/wild.cjs'), X = 3793.6, Y = -558.9;
 MORE[8] = (s) => { bird(s, 'shearwater_glide_w', 3934.6, -690.4, .8); }; FX[8] = (v) => { rollers(v); spray(v, 3940.4, -689.4, .5, 170, { r: 3 }); spray(v, 3941.6, -690.6, .2, 90, { r: 1.7, seed: 93 }); spray(v, 3938, -686.3, .3, 60, { r: 1.5, seed: 94 }); SEA.rain(v, { lean: 1.25, per: 300 }); };
 /* ---- 9, 10 the cove */
 MORE[9] = (s) => { bird(s, 'gull_glide_w', 1298.6, -1805, 3); };
-MORE[10] = () => {}; FX[10] = (v) => { path_(v, 1302.4, -1821.2, 1.6, [255, 240, 200], 2.4, 7); };
+MORE[10] = () => {}; FX[10] = (v) => { path_(v, 1301.2, -1818.4, .8, [255, 240, 200], 2.4, 7); };
 /* ---- farther up */
 MORE[11] = (s, now) => { sail(s, now, 'ship:coastal_packet:W', 3389, 178.5, { L: 60, B: 10.4, head: 'W', speed: .5, dy: 0 }); PASS(s, now, 2); bird(s, 'gull_glide_w', 3437, 170, 5); bird(s, 'gull_fly_e', 3446, 158, 3); };
 MORE[12] = (s, now) => { sail(s, now, 'dory_row_sw', 1330.5, -1829.5, { L: 4.5, B: 1.5, head: 'SW', speed: .2 }); };
@@ -78,12 +78,14 @@ const NOW = { 14: { t: 10, season: 'spring' }, 15: { t: 14, season: 'autumn', se
 P.scenes = [
   { id: 'scene.strait.last_sight', n: 1, name: 'Last sight of East Point', box: box(2726.2, 147.4), hour: 'dusk' }, { id: 'scene.strait.light_vessel', n: 2, name: 'The light vessel, close to', box: box(3424.7, 153.4), hour: 'breeze' }, { id: 'scene.strait.ferries', n: 3, name: 'Two ferries meet, from farther up', box: box(MEET.mid[0], MEET.mid[1] + 5, 150, 84), hour: 'breeze', half: 3 },
   { id: 'scene.strait.tanker_night', n: 4, name: 'A tanker at night, from a small boat', box: box(3304.5, 112.9), hour: 'night' }, { id: 'scene.bank.bell', n: 5, name: 'Fog, and a bell', box: box(2138.6, -1011.4), hour: 'grey' }, { id: 'scene.strait.bird_rock', n: 6, name: 'The bird rock', box: box(3665.4, -158), hour: 'breeze' },
-  { id: 'scene.strait.whale', n: 7, name: 'A whale to photograph', box: box(3799, -561), hour: 'breeze' }, { id: 'scene.strait.gale', n: 8, name: 'A gale in the lane', box: box(3943.4, -688), hour: 'gale' }, { id: 'scene.shore.cove_day', n: 9, name: 'The cove by day', box: box(1286.4, -1806.2), hour: 'breeze' }, { id: 'scene.shore.cove_night', n: 10, name: 'The cove at night, one window', box: box(1289.6, -1811.1), hour: 'night' },
+  { id: 'scene.strait.whale', n: 7, name: 'A whale to photograph', box: box(3799, -561), hour: 'breeze' }, { id: 'scene.strait.gale', n: 8, name: 'A gale in the lane', box: box(3943.4, -688), hour: 'gale' }, { id: 'scene.shore.cove_day', n: 9, name: 'The cove by day', box: box(1286.4, -1806.2), hour: 'breeze' }, { id: 'scene.shore.cove_night', n: 10, name: 'The cove at night, one window', box: box(1289.6, -1811.4), hour: 'night' },
   { id: 'scene.strait.roads_part', n: 11, name: 'Where the roads part, from farther up', box: box(3408, 162, 100, 56), hour: 'breeze', half: 2 }, { id: 'scene.shore.wall', n: 12, name: 'Burnt Point and the wall, from farther up', box: box(1300, -1820, 100, 56), hour: 'breeze', half: 2 }, { id: 'scene.bank.fog_wall', n: 13, name: 'The fog stands as a wall, from farther up', box: box(3244, -1012, 100, 56), hour: 'breeze', half: 2 },
   { id: 'edge.north', n: 14, name: 'North: the ice closes', box: box(3400, 1000), hour: 'grey' }, { id: 'edge.east', n: 15, name: 'East: the swell grows', box: box(4200, -40), hour: 'gale' }, { id: 'edge.west', n: 16, name: 'West: fog, shoals and nobody', box: box(704, -1825.4), hour: 'grey' }, { id: 'edge.south', n: 17, name: 'South: the wall of trees', box: box(1716, -1789.6, 50, 28), hour: 'grey', half: 2 } ];
 /* a picture from farther up is drawn at full size and taken down two or three to one, each pixel the middle of its four or nine */
 function half(r, n = 2) { const w = Math.floor(r.w / n), h = Math.floor(r.h / n), px = Buffer.alloc(w * h * 4), d = n * n; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) { let t = 0; for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) t += r.px[((y * n + v) * r.w + x * n + u) * 4 + c]; px[(y * w + x) * 4 + c] = Math.round(t / d); } return { w, h, px, lamps: r.lamps }; }
 function scene(n, b, o = {}) { const q = P.scenes[n - 1], now = Object.assign({ wx: q.hour }, NOW[n], o.now), s = St.open(b || q.box, o.hour || q.hour, { season: now.season, tide: o.tide == null ? now.tide : o.tide }); W.all(s, now); if (!o.bare) { PASS(s, now, n); if (MORE[n]) MORE[n](s, now); } const r = s.finish(FX[n] && !o.bare && ((v) => FX[n](v, s))); return q.half && !b ? half(r, q.half) : r; }
+/* the landing through the year, 50 x 28 m taken down two to one: node scenes/scenes.cjs year spring */
+function year(season) { const now = { t: 9.5, season, wx: 'breeze' }, s = St.open(box(1303, -1809, 50, 28), 'breeze', { season }); W.all(s, now); return half(s.finish(), 2); }
 const file = (n) => path.join(__dirname, `scene-${String(n).padStart(2, '0')}-${P.scenes[n - 1].id.replace(/^scene\.\w+\./, '').replace('.', '_')}.png`);
-module.exports = { scene, NOW, MORE, FX, BOATS, MEET, FERRY, TANK, LIGHT, lane, half, file, rollers, spray, path_ };
-if (require.main === module) { const [, , n, out, ...b] = process.argv; for (const k of n === 'all' ? P.scenes.map(q => q.n) : n.split(',').map(Number)) { const t = Date.now(), r = scene(k, b.length === 4 ? b.map(Number) : null), f = out || file(k); St.save(f, r); console.log(k, path.basename(f), r.w, r.h, 'lamps ' + r.lamps, Date.now() - t, 'ms'); } }
+module.exports = { scene, year, NOW, MORE, FX, BOATS, MEET, FERRY, TANK, LIGHT, lane, half, file, rollers, spray, path_ };
+if (require.main === module && process.argv[2] === 'year') { for (const q of process.argv.slice(3)) St.save(path.join(__dirname, `year-${q}.png`), year(q)); } else if (require.main === module) { const [, , n, out, ...b] = process.argv; for (const k of n === 'all' ? P.scenes.map(q => q.n) : n.split(',').map(Number)) { const t = Date.now(), r = scene(k, b.length === 4 ? b.map(Number) : null), f = out || file(k); St.save(f, r); console.log(k, path.basename(f), r.w, r.h, 'lamps ' + r.lamps, Date.now() - t, 'ms'); } }

@@ -16,7 +16,7 @@ const S = require('./solid.cjs'), { A, V, EYE, SUN, tone, Mesh } = S, { K, c, PX
 /* ---- colours the painter has not: the red of a ship that must be seen, and old deck paint. Added once, whoever asks first */
 function ramp(name, steps) { if (K.ID[name]) return; K.NAMES.push(name); K.ID[name] = []; steps.forEach((h, s) => { K.ID[name].push(K.RGB.length); K.RGB.push([0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16))); K.RAMP_OF.push(K.NAMES.length - 1); K.STEP_OF.push(s); }); K.RAMPS[name] = steps; }
 ramp('shipred', ['4d1a18', '66201c', '842720', '9f2f25', 'b83a2b', 'c94c39', 'd76a52', 'e08a70']);
-ramp('barked', ['4f2f24', '6b4130', '86543c', '9f694b', 'b4805d', 'c59874', 'd4af8e']);
+ramp('ls_barked', ['2c1c17', '43291f', '5c3828', '754a33', '8f6042', 'a97a57']);   // its own name: another file has a 'barked' with other tones, and whichever came first won
 ramp('lens', ['24423f', '3a645e', '5a8a80', '8db4a6', 'c3dccd', 'eef5e6']);
 
 /* ---- quiet noise over a sheet: metres in, 0..1 out; and a list of runs that hang down from somewhere */

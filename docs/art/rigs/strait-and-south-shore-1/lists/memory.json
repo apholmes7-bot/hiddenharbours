@@ -1,0 +1,99 @@
+{
+ "schema": "hidden-harbours/strait-memory@1",
+ "note": "RGBA, four bytes a pixel, nothing compressed; new pictures only. A crunched texture takes a quarter to an eighth of it. Every season and heading at once is never needed.",
+ "all": {
+  "pictures": 108,
+  "onDiskMB": 9.7,
+  "inMemoryMB": 328.75
+ },
+ "byKind": {
+  "birdrock": {
+   "pictures": 13,
+   "onDiskMB": 1.4,
+   "inMemoryMB": 30.33
+  },
+  "boats": {
+   "pictures": 4,
+   "onDiskMB": 0.22,
+   "inMemoryMB": 3.87
+  },
+  "buoys": {
+   "pictures": 4,
+   "onDiskMB": 0.48,
+   "inMemoryMB": 9.5
+  },
+  "cove_house": {
+   "pictures": 4,
+   "onDiskMB": 0.21,
+   "inMemoryMB": 17.93
+  },
+  "cove_wild": {
+   "pictures": 4,
+   "onDiskMB": 2.36,
+   "inMemoryMB": 47.31
+  },
+  "drift": {
+   "pictures": 4,
+   "onDiskMB": 0.13,
+   "inMemoryMB": 5.33
+  },
+  "fog": {
+   "pictures": 3,
+   "onDiskMB": 0.18,
+   "inMemoryMB": 10.68
+  },
+  "forest": {
+   "pictures": 4,
+   "onDiskMB": 1.04,
+   "inMemoryMB": 16.06
+  },
+  "ice": {
+   "pictures": 3,
+   "onDiskMB": 0.09,
+   "inMemoryMB": 3.93
+  },
+  "lightship": {
+   "pictures": 36,
+   "onDiskMB": 1.23,
+   "inMemoryMB": 63.35
+  },
+  "people": {
+   "pictures": 4,
+   "onDiskMB": 0,
+   "inMemoryMB": 0.02
+  },
+  "seabirds": {
+   "pictures": 3,
+   "onDiskMB": 0.02,
+   "inMemoryMB": 0.26
+  },
+  "sleeper": {
+   "pictures": 19,
+   "onDiskMB": 2.33,
+   "inMemoryMB": 120.05
+  },
+  "wreck": {
+   "pictures": 3,
+   "onDiskMB": 0.01,
+   "inMemoryMB": 0.12
+  }
+ },
+ "what one summer visit holds, day with normals and heights (MB)": {
+  "the light vessel, one heading": 9.7,
+  "the sleeping ship, one heading": 29.6,
+  "all buoys, upright": 1.81,
+  "the bird rock with one colony": 19.36,
+  "the cove, everything in it": 22.97,
+  "the trees of the wall": 6.1,
+  "the fog bank": 7.42
+ },
+ "ground": {
+  "soundings at one dot in two metres (as South Water)": {
+   "strait_west": "620 x 520, 0.6 MB",
+   "strait_east": "520 x 620, 0.6 MB",
+   "bell_bank": "710 x 510, 0.7 MB"
+  },
+  "the cove window, painted at 4 dots a metre": "1120 x 960: 4.1 MB a sheet of four masks",
+  "the rest of the shore": "1,900 m: repeat the wall pieces, paint a strip 90 m deep"
+ }
+}
