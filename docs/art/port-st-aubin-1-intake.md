@@ -41,14 +41,17 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/
 | Loading by the gang | cranes are pictures | a talk that moves goods into that list in an hour or two, only near high water |
 | **The yard** | a yard sells and repairs, at once, on payment | first a second yard with the same service. Building a ship: save one number, the day she was ordered; the stage and the launch day follow from the calendar. The hull in frame that stands here belongs to somebody else and needs nothing saved |
 | The packet | no cargo ship moves; `NpcTrawlDay` starts and ends at a berth | the same pattern, but in by the east door, alongside, and out again. Until then she lies at the first berth by the hour. Berths: `BerthDef` for hers, `PlayerBerth` for yours |
-| **Pictures of the people** | the character rig draws them; there are no files of these figures | write them out once. `lists/people.json` names 122 pictures, most with a winter twin; `require('./lib/cells.cjs').get(name)` draws any of them |
-| **Sugar maple and apple tree** | eleven tree sheets in the game, neither of these two among them | export both from tree rig 7, which has them. A third of all trees here, and the red of the hill, is sugar maple |
+| **Pictures of the people** | the character rig draws them; there are no files of these figures | write them out once. `lists/people.json` names 124 pictures, most with a winter twin; `require('./lib/cells.cjs').get(name)` draws any of them |
+| **Sugar maple** | the game has the apple tree and ten others, not this one | export it from tree rig 7, which has it. A third of all trees here, and the red of the hill, is sugar maple |
 | People | a routine is a list of hours and stations, with another day for one weekday. It knows no storm, no season and no tide | a `when` on a routine day (season, storm), and an entry counted from high water, turned into hours when the day is planned. Two rows carry `on_call`: the crane's hands, when the player's own boat lies at the first berth |
 | Standing figures | a single still picture is accepted for somebody who stands; there is no part that shows it by the hour | that part: show or hide a sprite by hour, weekday, season, part of the year and weather. The nine people who matter most get full bodies first: harbour master, pilot, yard master, baker, innkeeper, priest, gang boss, storekeeper, teacher |
 | French | no field for a second language; **the game's font has no é, è, ç, ô or É** | the letters first. Then the French as one line and its meaning as the next |
-| One window lit at two in the morning | `NightGlass` is lit all night | an optional `from` and `until` on it. The hours stand under `glass` on every building in `placements.json`: most houses until 22:30, the inn until 23:30, the bakery until 21:00 and again from 2:00. The doctor's, the pilots' and the port office burn all night. A sea light must not go out with a house: the one in the belfry is a piece of its own, `lead_lamp` |
-| Vans and pickups | the road kits' vehicles stand still in the other towns | the same: parked by the hour, `vehicles` says where. None has to drive. Their lamps are out unless it says `running` |
+| One window lit at two in the morning | `NightGlass` is lit all night | an optional `from` and `until` on it. The hours stand under `glass` on every building in `placements.json`: most houses until 22:30, the inn until 23:30, the bakery only from 2:00 on working days. The smith's, the foundry's and the mill's are dark at night. The doctor's, the pilots' and the port office burn all night. A sea light must not go out with a house: the one in the belfry is a piece of its own, `lead_lamp` |
+| Vans and pickups | the road kits' vehicles stand still in the other towns | the same: parked by the hour, `vehicles` says where. None has to drive. Their lamps are out |
 | Things to photograph | animals only | a fixed place as a subject: an id, a point, when it shows |
+| **A fire that goes out** | a picture is lit or it is not | the layer `fire`: the coals by day, laid over a cold hearth while people work there. `fire` on a building and `lit` on a thing give the hours; `day: work` means neither on Sunday nor on launch day |
+| A house with two faces | not there | the sugar cabin is `cabin` while the sap runs and `cabin_shut` for the other eleven months: `shut` in the placements says when |
+| A rope from here to there | the kits' mooring lines | `line` on a thing or a person gives both ends, in metres; a fishing line ends at the river, wherever the tide stands |
 | Sounds at a place | loops by the kind of ground near you; no bell, no whistle | a placed sound: point, clip, reach, hours, weekday, season, storm. Bells and whistle first |
 | Snow on these roofs | `FoliageSnowBridge` finds its sheets by the start of their names and lays one-channel masks | these come as painted whole-tone overlays, `*_winter.png`, as the outskirts' do. Either lay them as the outskirts' view does, or turn them into masks and add the new name to its list |
 | Reading the bake | `NmcOutskirtsLayer` reads nearly the same form, day, snow, night and sign | a copy of it. New here: `at` (pieces share a sheet), `normal`, `height`. The names end in `_winter`, not `_snow`, because the importer takes `_snow` for numbers. **`_height` is numbers and must be imported as numbers**; today it would be taken for colour |
@@ -82,22 +85,22 @@ Steps 1 to 5 need three new things in the code beyond readers: **the river's cur
 
 ## Memory
 
-New pictures only, four bytes a pixel, nothing compressed. The kits' own trees, plants, people, vehicles, birds and boats are not counted. About 4,840 trees and 2,760 plants stand in the region, and 2,560 patches of leaves in autumn; the thinning that the game does with distance is needed on the hill.
+New pictures only, four bytes a pixel, nothing compressed. The kits' own trees, plants, people, vehicles, birds and boats are not counted. About 4,870 trees and 2,740 plants stand in the region, 450 rows and stands of crops, and 2,560 patches of leaves in autumn; the thinning that the game does with distance is needed on the hill.
 
 | | In memory |
 |---|---|
-| A summer day, colour alone | 62 MB |
-| The same with normals and heights | 186 MB |
-| The same, normals at half size and heights in two bytes | 108 MB |
-| A summer night, all of it | 217 MB |
-| A winter night, all of it | 250 MB |
+| A summer day, colour alone | 64 MB |
+| The same with normals and heights | 191 MB |
+| The same, normals at half size and heights in two bytes | 111 MB |
+| A summer night, all of it | 223 MB |
+| A winter night, all of it | 257 MB |
 | Ground: heights, still water, six splats | 57 MB |
 
-On disk the 298 pictures are 3.7 MB. The world chart guessed 58 MB for the whole region, and colour alone comes to that. Three ways down, in the order they cost least to look at:
+On disk the 308 pictures are 3.8 MB. The world chart guessed 58 MB for the whole region; colour alone is a little over that. Three ways down, in the order they cost least to look at:
 
-1. **Compress.** Block compression on a desktop card takes a byte a pixel in place of four: a winter night with everything comes to about 62 MB. Whole-pixel art can show it, so look first; normals and heights will not.
+1. **Compress.** Block compression on a desktop card takes a byte a pixel in place of four: a winter night with everything comes to about 64 MB. Whole-pixel art can show it, so look first; normals and heights will not.
 2. **Leave the heights out** of everything that never stands in moving water. Only the quay walls, the river pieces, the yard's ways and the boats need them: about 37 MB saved, uncompressed.
-3. **Load the buildings' snow with the first snow** and their lit windows with dusk, not with the region: 33 MB and 8 MB. The loose pieces keep both on one sheet, 23 MB.
+3. **Load the buildings' snow with the first snow** and their lit windows with dusk, not with the region: 35 MB and 8 MB. The loose pieces keep both on one sheet, 26 MB.
 
 ## What is a stand-in
 
@@ -108,7 +111,7 @@ On disk the 298 pictures are 3.7 MB. The world chart guessed 58 MB for the whole
 - **Horses, cows, sheep and hens** are new, drawn as small solids, one pose each. All horses are one bay animal.
 - **The packet, the skiffs and the dory** wear their kits' present finish.
 - **The river's own coaster** (18 m, for the yard, the timber berth and one day for the player) is drawn from one side, heading east, in three states. She has no rig. To be sailed she needs one.
-- **Launch day** has its ways, its flags and its sound. The ship sliding is not drawn: the hull in frame goes, the ways lie bare, and a finished coaster lies at the timber berth.
+- **Launch day** has its ways, its flags and its sound. The ship sliding is not drawn: the hull in frame goes, the ways lie bare, and a finished coaster lies at the timber berth. The crowd, the flags, the benches and the cold forges are there. The slab ways are in two halves, one dry and one that goes under water with the tide.
 - **A ship under way in the yard** has one stage, in frame. Keel, planked and decked stages are not drawn.
 - **Rooms**: none.
 - **Nothing moves.** The crane, the mill wheel and the pit saw are single pictures.
@@ -136,7 +139,7 @@ Nothing in them was changed; these were gone round, and are listed for whoever k
 
 ## Drawn, but not placed
 
-`river_boat_b`, `drift_log_a`, `_b`, `_c`, `horse_e`, `horse_w`, `cart_w`, `stake_mark`, `ramp_side`, `launch_flags`, and five of the twelve turns of `boom_log`. The logs are for the river to carry; the flags are for launch day.
+`river_boat_b`, `drift_log_a`, `_b`, `_c`, `horse_e`, `horse_w`, `cart_w`, `stake_mark`, `ramp_side`, `rail_iron_e`, and five of the twelve turns of `boom_log`. The logs are for the river to carry. `cabin_shut` is placed, under `shut`.
 
 ## Where the brief, the repository and this differ
 
@@ -148,6 +151,6 @@ Nothing in them was changed; these were gone round, and are listed for whoever k
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to fail when its subject is spoilt: the seam; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; the packet's way up from the door, and room to turn off the quay; no two boats, buildings, trees or things in one another; nothing standing in a street, a lane or a path; every door reached dry-shod; nobody in the river, inside a wall or inside a thing; no work on open water when it is frozen; no light without a fitting; nothing half see-through; no brick red in the paving; every sign a word from the list of trade words, and every signpost pointing the right way; the anchorage deep enough all over; the leading line in the channel; every door where the plan says it is; vehicles clear of walls and of each other; everyday clothes; every picture drawn twice and the same twice, byte for byte.
+Checked by code, and each check shown to fail when its subject is spoilt: the seam; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; the packet's way up from the door, and room to turn off the quay; no two boats, buildings, trees or things in one another; nothing standing in a street, a lane or a path; every door reached dry-shod; nobody in the river, inside a wall or inside a thing; no work on open water when it is frozen; no light without a fitting, no window that goes out before the sun does, no fire on a day nobody works; nothing growing in a way or on the picture of a wall; nobody hidden in a key scene, and everybody on the ice standing on ice; clear water ahead of a boat under way; nothing half see-through; no brick red in the paving; every sign a word from the list of trade words, and every signpost pointing the right way; the anchorage deep enough all over; the leading line in the channel; every door where the plan says it is; vehicles clear of walls and of each other; everyday clothes; every picture drawn twice and the same twice, byte for byte.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, collision, real light on the normals, the tide moving the boats, how the current feels, how loud, how crowded, how long it takes to walk.

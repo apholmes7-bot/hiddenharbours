@@ -37,9 +37,9 @@ It is the place the world chart of 25 December gives it, 4,460 m from the home w
 |---|---|---|---|
 | East | x = -3060, from y -160 to y 260 | Timber Bay | open, 420 m of river |
 | East, above that | x = -3060, from y 260 to y 400 | nobody yet | land; the woods go on |
-| King's road, west | (-4020, 232), 4.6 m wide | the road on up the river | shut: a farm gate |
+| King's road, west | (-4020, 232), 4.6 m wide | the road on up the river | shut: a rail fence across it |
 | Wood road, north | (-3716, 400), 2.8 m | the wood camps over the hill | shut: a felled log and a stack of cordwood |
-| South shore road, west | (-4020, -142), 3 m | the far shore's own road | shut: a farm gate |
+| South shore road, west | (-4020, -142), 3 m | the far shore's own road | shut: a rail fence across each end |
 
 The rectangle covers no neighbour. **Timber Bay is not drawn yet.** The bed along the door takes the mean of the two rows of soundings the chart planned, one on each side of the line, so whoever draws Timber Bay meets us half way (`ground/seams.json`).
 
@@ -91,7 +91,7 @@ From noon, and all Sunday, the first berth is free for your own cargo boat. The 
 ![The town and the quay](../art/rigs/port-st-aubin-1/review/02-plan-town.png)
 
 - **The long quay**, 201 m of grey blocks facing south, 1.2 m above the highest tide. From the west: the crane, the first berth, the harbour office and its scale, sacks of salt, casks of syrup, the second berth, then the timber: squared logs and stacks of pale deals, open to the wind, and the two warehouses behind them.
-- **The church point** stands out into the river west of it: the church, its yard, the priest's house, and under its wall your berth. On the screen you see the spire from the crane at the west end of the quay and from the lower street before the sail loft. Further east it is out of the picture, and only the bell is left.
+- **The church point** stands out into the river west of it: the church, its yard, the priest's house, and under its wall your berth. On the screen you see the spire from the crane at the west end of the quay and from the lower street as far as the smith's. Further east it is out of the picture, and only the bell is left.
 - **The market square** opens at the crane's back: grey setts with one flagged way across, a pump, the market hall on posts of stone, a stair up.
 - **The lower street** runs behind the quay on grey setts: inn, sail loft, smith, hall, bakery (BOULANGERIE), general store (MAGASIN GÉNÉRAL), post office (POSTE), shoemaker, three houses, one of them tall. The bakery's van, the post's van, a few bicycles.
 - **The great stair**, 5 m wide, and two narrow ones climb the terrace wall. So does the hill street, for carts.
@@ -113,7 +113,7 @@ The largest boat yard of the far ports. It builds in wood, up to thirty metres, 
 
 She lies along the river, bow to the east, and will go in sideways, as ships do where a river is narrow. Her keel is on blocks: the stem, sternpost and every frame up, the first strakes of plank on, daylight through the rest. Staging round her, shores under her, a carpet of shavings. When a plank is wanted it cooks in the steam box, then three men run it across the yard before it stiffens.
 
-**Launch day** comes once a season while the river is open, on that season's biggest tide. The work stops, the town comes down, the flags go up, the wedges are driven, and she goes. The next morning a new keel lies on the blocks. (The pictures hold the hull in frame, the empty ways and the flags. The sliding ship itself is not drawn; see the intake.)
+**Launch day** comes once a season while the river is open, on that season's biggest tide. The work stops, the forges are cold, the town comes down with its benches, the flags go up, the wedges are driven, and she goes. The next morning a new keel lies on the blocks. (The pictures hold the hull in frame, the empty ways and the flags. The sliding ship itself is not drawn; see the intake.)
 
 ## A day
 
@@ -121,17 +121,17 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 |---|---|
 | 02:00 | One window lit in the whole lower street: the baker has the oven going |
 | 05:00 | Bread. The street lamps are still on, the van is loading before the bakery, somebody cycles to work, the first woman is already at the door |
-| 06:00 | The church bell, three times three. The bread girl's two notes along the quay. The packet is in: steam on her winch, the pilot rowed home |
+| 06:00 | The church bell, three times three. The bread girl's two notes along the quay. The packet is in: steam on her winch. Her pilot is rowed home by eight |
 | 07:00 | The mill's whistle, one long breath. Mallets in the yard, the crane's pawl, and by nine some sixty people out of doors |
-| On the tide | The timber gang works from two and a half hours before high water to two and a half after, whatever the clock says. Between times they sit on the stacks |
+| On the tide | The timber gang works from two and a half hours before high water to two and a half after, so its hours move from day to day; never before six in the morning or after seven in the evening. Between times they sit on the stacks |
 | 12:00 | Whistle, bell, silence. The packet goes down with the river. Then a ball on the setts |
 | 13:00 to 18:00 | The second half. Two old men who built ships watch how it is done now |
-| 18:30 | The last vans are home. The mill stops |
+| 18:00 | Whistle. The mill stops and the forges go dark; the last vans are home by half past six |
 | 19:00 | A fiddle before the inn |
 | 21:30 | Lamps on the streets, a watchman with a lantern on the quay |
 | 22:30 | House by house the windows go dark; the inn an hour later. The doctor's red lamp burns all night |
 
-**Market day** is Saturday, from half past seven until half past one: six stalls, eighty people, a farm's pickup full of crates. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river needs: the harbour master, the ferryman, the boom master, the pilots, and the innkeeper. **In a storm** the quay is bare. Three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass.
+**Market day** is Saturday, from half past seven until half past one: eight stalls, some eighty people, a farm's pickup full of crates. Cheese, syrup, wool, bread, apples, potatoes, ironware, and smelt and eel. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river needs: the harbour master, the ferryman, the boom master, the pilots, the innkeeper, and whoever has hens to feed. Every forge and oven is cold. **In a storm** the quay is bare. By day three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass. The baker still opens his half door twice, and lamps burn at noon.
 
 # What a player does here
 

@@ -26,11 +26,11 @@ node review.cjs [3 to 12]        the review sheets, once those are drawn. Sheet 
 | Folder | What it is |
 |---|---|
 | `ground/` | `places.cjs` is the plan as data: coast, channel, quays, streets, lots, berths, depths, ice, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of, `neighbours.json` the bed Timber Bay is planned to have. The rest is written by `build.cjs` |
-| `buildings/` | 52 pictures for the 63 buildings: a farmhouse, a barn or a hill house may stand twice |
+| `buildings/` | 51 pictures for the 63 buildings, and one more for the sugar cabin when it is shut: a farmhouse, a barn or a hill house may stand two to four times |
 | `pieces/` | `quay`, `stone`, `yard`, `river`, `boats`, `ice`, `town`, `farm`, `sugar`, `ways`: the loose pieces. Drawn but not placed: see the intake |
 | `place/` | where things, trees, lamps, people, vehicles, birds, boats, floats and sounds are, and when. `calendar.cjs` says when the river is open, frozen, or at its sugar |
 | `lib/` | `painter.cjs` and `town.cjs` paint walls and roofs, `solid.cjs` draws small true solids; both keep a normal and a height for every pixel. `paving.cjs` lays setts and flags. `cast_a`, `cast_b`, `life2` dress the game's own character rig, and take the vehicles and birds from their kits. `hulls`, `wharf`, `groundKit`, `faces` read the repository's kits and change nothing in them. `stage.cjs` puts a scene together. `cache/` is not committed |
-| `scenes/` | the world put together, the ten scenes |
+| `scenes/` | the world put together, the ten scenes; `seen.json` says how much of each figure shows in them |
 | `bake/` | the delivery: the pictures and one file that says where everything is on them |
 | `lists/` | the delivery: where it all goes, and when |
 | `checks/` | the checks of the plan and of the pictures and lists |
