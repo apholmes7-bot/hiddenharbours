@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionSceneName: NineMileCreek
   Season: {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   Trap: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
-  BerthPosition: {x: 118.8, y: 83.1}
+  BerthPosition: {x: 118.8, y: 81.822}
   BerthHeadingDegrees: 90
   DraughtMeters: 1.4
   KeelClearanceMeters: 0.2
