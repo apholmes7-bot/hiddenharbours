@@ -94,6 +94,8 @@ Every 20 m along each strip, `ground/seams.json` gives three heights under `timb
 outer anchorage is deep enough for the biggest ship. One mark moves: the bay's fairway buoy for this city, the one that marks the start of the way in, should stand 17 m further south, at world (-2560, -490). There it is on our
 leading line: two green lamps, one on the end of the grain pier and one on top of the great elevator.
 
+**The tide.** Port Harding's great tide stays out of this harbour: the world chart settles that in its section 11. Every depth on this page is for the tide we have at home.
+
 **The water's colour.** By the chart (3.3) Timber Bay is tea brown from the rivers, and turns green along a line that lies far out, near world (-2230, -470). Our edge is on the brown side of it. Our pictures use the coast's
 ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour run on over the seam: brown in the bay and in our mouth, a little clearer in the basins behind the moles.
 
@@ -107,10 +109,12 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
 
 ### Ground we kept free
 
-Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. One piece of the harbour is kept free too, and is dug to its depth already. All of it is outlined in violet on the plan. Nothing that belongs on them is drawn.
+Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. One piece of the harbour is kept free too. All of it is outlined in violet on the plan. Nothing that belongs on them is drawn.
 
 **An airfield** fits, along the south edge. Its runway is 900 by 30 m. Beside it there is room for an apron, two hangars, a small terminal, a freight shed, and cars, a bus and lorries, with a road in from the shore road that never crosses the apron, the paved ground where planes stand. It is
 271 m from the great elevator, 256 m from the nearest track and 529 m from the mill's chimney. The ground falls almost 4 m from west to east, gently, a little more in the west: less than one metre in a hundred. What is built there should stay under 10 m, or it hides the shore road.
+
+Where one can fly from here, and how long it takes, stands in section 12 of the world chart. A ticket can only be bought to a place the player has already reached by sea.
 
 It fits, but not easily. Five things should be known before anybody builds it:
 
@@ -128,12 +132,23 @@ It fits, but not easily. Five things should be known before anybody builds it:
 | Middle, on the old coast road | 32 x 24 m | 13 x 24 m, two lorries and eight cars | Room behind it to grow. A cannery, a joinery. Lorries reach it; the long trucks do not |
 | Big, above the yard | 48 x 32 m | 10 x 32 m, three lorries and ten cars | A siding can reach it: three railway cars of your own beside the works, on a curve of 90 m that crosses no road. The lane to it is one lorry wide |
 
-**A quay and a marina for private yachts,** off the park, on the quiet side of the harbour. The grain pier, the nearest quay for ships, is 97 m away. The fish quay is a nearer neighbour, 43 m to the west. Under the map on the plan there is a close look at the place. Nothing of it is drawn in the pictures.
+**A quay and a small marina for private yachts,** off the park, on the quiet side of the harbour. The grain pier, the nearest quay for ships, is 97 m away. The fish quay is a nearer neighbour, 43 m to the west. Under the map on the plan there is a close look at the place. Nothing of it is drawn in the pictures.
 
-- **The yacht quay** is 120 m long. One ship of up to 104 m lies on its outside, or two of up to 50 m. The water there is 6.5 m deep at the lowest tide. A ship that draws 5.5 m still has almost a metre under her.
-- **The marina** lies behind it: 31 berths on three floats, six for boats of 25 m, thirteen for 12 m and twelve for 8 m. The quay keeps the waves off, so it has to be built solid and not on open posts. Boats come in round its west end, and each has her own length of open water to back out into.
-- **On foot** both reach the path through the park. From there it is about 500 m along lit ways to the foot of Main Street, round the tug basin. The quay and the floats get their own lamps when they are built. A lane for stores and taxis can come from the shore road, east of the hospital.
-- **The fishing boats and the tugs keep their way out.** It passes north and west of it all, and a long yacht can back out without crossing it.
+*First, as the world chart settles it (its section 13):*
+
+- **The yacht quay** is 120 m long. One yacht of up to 78 m lies on its outside, or two of up to 50 m. The water there is 5.3 m deep at the lowest tide. A yacht that draws 4 m has more than a metre under her.
+- **A small marina** lies behind it: one row of 15 boats, eleven of up to 12 m and four of up to 8 m. They lie to a narrow float along the quay, for at the lowest tide the quay stands more than five metres above the water. The quay keeps the waves off, so it has to be built solid and not on open posts. Boats come in round its west end.
+- **Nothing is dug for this.** The harbour as it is drawn has the water already.
+
+*Later, only if it is wanted:*
+
+- **A yacht of 104 m.** The digging for her waits until such a yacht is drawn. It is about 5,300 cubic metres.
+- **More berths:** 31 instead of 15, on three floats, six of them for boats of 25 m. That takes about 3,100 cubic metres more, and a narrow strip beside the fish quay, so that the fishing boats pass clear of the long yachts. The room for it is kept free.
+
+*For both:*
+
+- **On foot** the quay reaches the path through the park. From there it is about 500 m along lit ways to the foot of Main Street, round the tug basin. The quay gets its own lamps when it is built. A lane for stores and taxis can come from the shore road, east of the hospital.
+- **The fishing boats still get out.** They go round the west end of it, through the 43 m of water beside the fish quay. The tugs and the player's own boat pass north of it all.
 
 One thing should be known: the back of the hospital and its garden look out over this water. A quiet marina suits them; music on deck at night does not.
 
@@ -241,6 +256,7 @@ The main places in the chart that name Kingsbridge would read differently:
 | 2.5 and 10.1, the berth | One long quay on the bay itself, along x -3170, with a dug pool before it, 8.0 m at low tide; the oil ship at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for three ships of 110 m. The oil ship loads at (-3439, -390), the grain ship lies at (-3441, -520) |
 | 2.1 and 2.5, the room | 1,280 x 820 m | 1,120 x 640 m |
 | 7, memory | 113 MB for the ground | about 77 MB for the ground alone, counted the same way |
+| 13 and its data, the pier for yachts | 120 x 8 m, its middle at world (-3334, -626), 15 boats of 12 m behind it | 120 x 10 m, its middle at world (-3320, -616), 14 m further east and 10 m further north. That leaves the fishing boats 44 m to pass instead of 30, and a bigger marina still fits behind it. Eleven boats of 12 m and four of 8 m, because the bed rises towards the east |
 | 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
 | 2, 2.1, 2.4, 3.1, 3.2 and the note under 10.1 | The quay the chart first proposed; one door in the bay's west side; a way on foot to Cobb's Flats | Three piers in a harbour of our own, where ships turn; one can cross from Timber Bay along our whole east side, 640 m; the shore path stops at our edge, for no land reaches Cobb's Flats yet |
 
@@ -269,11 +285,10 @@ communities concerned should be asked:
 1. Is it right to put a railway and a grain port on this shore of an invented coast without saying whose shore it was? How would they want that said, and by whom?
 2. Should the creek, the point or the bay have a name in Mi'kmaw? Who may give it, and how should it be written and spoken?
 3. Would they want anybody of their people shown at work here: in the yard, on the piers, at the mill, as many did work? If so, how?
-4. The harbour is dug through a shore. Is there a place on it that must not be drawn as built over?
+4. The harbour is dug through a shore. Is there a place on it that must not be drawn as built over? The quay for yachts, off the park, would be the next thing built on it.
 5. Is the story of the name, a king's road and a king's bridge, one they would want answered in the game?
 
-The city is based on no real city: no real skyline, landmark or street was used. The name Kingsbridge was chosen for us. A town in the south of England and a small place in Ontario also carry it, and the world chart advises a
-second look before the board is final.
+The city is based on no real city: no real skyline, landmark or street was used. The name Kingsbridge was chosen for us, and it stays: the world chart looked it up. A town in the south of England and one small farming place in Ontario also carry it.
 
 ## 6. Questions we answered ourselves
 
@@ -288,5 +303,5 @@ These were open. We took the answer we would recommend, and drew it. Each can st
 | Does the road from the west ever open? | No | The same reason |
 | When may planes fly? | By day only, small ones | The runway passes close behind Fifth Street, the church and the hospital |
 | How bright are the streets at eleven? | Bright enough to walk everywhere in town; country stays dark | A player who cannot see the way does not come back at night |
-| Where do private yachts lie? | Off the park, and only a place is kept | It is the one deep corner without grain dust, cranes or trains, and the path to town is lit already |
+| Where do private yachts lie? | Off the park, and only a place is kept. The small marina of the world chart comes first, with room for a bigger one | It is the one deep corner without grain dust, cranes or trains, and the path to town is lit already |
 | What are the lots sold as? | Bare ground, with a board and pegs. The siding is laid only when somebody pays for it | A track that leads to an empty field looks like a mistake |

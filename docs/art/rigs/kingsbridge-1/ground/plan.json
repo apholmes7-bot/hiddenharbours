@@ -635,11 +635,11 @@
       -143
      ],
      [
-      198,
+      206,
       -143
      ],
      [
-      198,
+      206,
       -164.5
      ],
      [
@@ -648,64 +648,6 @@
      ]
     ],
     "bed": -5.9
-   },
-   {
-    "id": "dredge.kbr_yachts",
-    "name": "the yacht quay's water, dug already",
-    "poly": [
-     [
-      238,
-      -131
-     ],
-     [
-      368,
-      -131
-     ],
-     [
-      398,
-      -112
-     ],
-     [
-      380,
-      -60
-     ],
-     [
-      238,
-      -60
-     ]
-    ],
-    "bed": -8.8
-   },
-   {
-    "id": "dredge.kbr_marina",
-    "name": "the marina's water, dug already",
-    "poly": [
-     [
-      206,
-      -180
-     ],
-     [
-      270,
-      -180
-     ],
-     [
-      290,
-      -176
-     ],
-     [
-      346,
-      -162
-     ],
-     [
-      346,
-      -141
-     ],
-     [
-      206,
-      -141
-     ]
-    ],
-    "bed": -5.4
    },
    {
     "id": "pond.kbr_logs",
@@ -18147,7 +18089,7 @@
   ]
  },
  "reserved": {
-  "rule": "ground kept free and already level, and water kept free and already dug. Corners go round against the clock from the south-west, in map metres. Nothing may be put on it before its own works are built",
+  "rule": "ground kept free and already level, and water kept free and not dug. Corners go round against the clock from the south-west, in map metres. Nothing may be put on it before its own works are built",
   "airfield": {
    "id": "reserve.kbr_airfield",
    "name": "ground kept for an airfield",
@@ -18548,7 +18490,7 @@
   "yachts": {
    "id": "reserve.kbr_yachts",
    "name": "water kept for a yacht quay and a marina",
-   "status": "kept free and dug to its depth; nothing of it is drawn",
+   "status": "kept free; not drawn and not dug",
    "quay": {
     "id": "reserve.kbr_yacht_quay",
     "what": "the yacht quay, 120 x 10 m; one ship on its outside",
@@ -18598,33 +18540,9 @@
      ]
     ]
    },
-   "ship": {
-    "longest": 104,
-    "beam": 17,
-    "draws": 5.5,
-    "or": "two of up to 50.3 m",
-    "water": [
-     [
-      244,
-      -130.5
-     ],
-     [
-      356,
-      -130.5
-     ],
-     [
-      356,
-      -118
-     ],
-     [
-      244,
-      -118
-     ]
-    ],
-    "bed": -8.674
-   },
    "marina": {
     "id": "reserve.kbr_marina",
+    "what": "the water kept behind the quay, for the first row and for the floats of later",
     "poly": [
      [
       239,
@@ -18650,7 +18568,246 @@
       239,
       -141
      ]
-    ],
+    ]
+   },
+   "first": {
+    "what": "to be built first, in the water as it is; nothing is dug",
+    "ship": {
+     "longest": 78,
+     "beam": 13,
+     "draws": 4,
+     "or": "two of up to 50.3 m",
+     "water": [
+      [
+       244,
+       -130.5
+      ],
+      [
+       356,
+       -130.5
+      ],
+      [
+       356,
+       -118
+      ],
+      [
+       244,
+       -118
+      ]
+     ],
+     "bed": -7.474
+    },
+    "boats": {
+     "what": "one row along the quay's south side, bow or stern to a narrow float, for the deck stands up to 5.6 m above the water",
+     "float": {
+      "id": "reserve.kbr_float_row",
+      "line": [
+       [
+        241,
+        -142.05
+       ],
+       [
+        313.8,
+        -142.05
+       ]
+      ],
+      "width": 2,
+      "gangway": [
+       [
+        318,
+        -142.05
+       ],
+       [
+        330,
+        -142.05
+       ]
+      ]
+     },
+     "berths": 15,
+     "row": [
+      {
+       "n": 11,
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9,
+       "step": 5.2,
+       "from": 241,
+       "bed": -5.935
+      },
+      {
+       "n": 4,
+       "long": 8,
+       "beam": 2.9,
+       "draws": 1.2,
+       "step": 3.9,
+       "from": 298.2,
+       "bed": -6.446
+      }
+     ],
+     "slots": [
+      {
+       "at": [
+        243.6,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        248.8,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        254,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        259.2,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        264.4,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        269.6,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        274.8,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        280,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        285.2,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        290.4,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        295.6,
+        -146.56
+       ],
+       "long": 12,
+       "beam": 4.2,
+       "draws": 1.9
+      },
+      {
+       "at": [
+        300.15,
+        -145.27
+       ],
+       "long": 8,
+       "beam": 2.9,
+       "draws": 1.2
+      },
+      {
+       "at": [
+        304.05,
+        -145.27
+       ],
+       "long": 8,
+       "beam": 2.9,
+       "draws": 1.2
+      },
+      {
+       "at": [
+        307.95,
+        -145.27
+       ],
+       "long": 8,
+       "beam": 2.9,
+       "draws": 1.2
+      },
+      {
+       "at": [
+        311.85,
+        -145.27
+       ],
+       "long": 8,
+       "beam": 2.9,
+       "draws": 1.2
+      }
+     ]
+    }
+   },
+   "later": {
+    "what": "only when a yacht of 104 m is drawn, or more berths are wanted: the floats take the place of the first row",
+    "ship": {
+     "longest": 104,
+     "beam": 16,
+     "draws": 5,
+     "water": [
+      [
+       244,
+       -130.5
+      ],
+      [
+       356,
+       -130.5
+      ],
+      [
+       356,
+       -118
+      ],
+      [
+       244,
+       -118
+      ]
+     ]
+    },
     "berths": 31,
     "floats": [
      {
@@ -19014,6 +19171,92 @@
         "beam": 2.9
        }
       ]
+     }
+    ],
+    "dig": [
+     {
+      "id": "dig.kbr_yacht_ship",
+      "what": "under the great yacht and her way in",
+      "poly": [
+       [
+        238,
+        -131
+       ],
+       [
+        368,
+        -131
+       ],
+       [
+        398,
+        -112
+       ],
+       [
+        380,
+        -60
+       ],
+       [
+        238,
+        -60
+       ]
+      ],
+      "bed": -8.4,
+      "cubic_metres": 5300
+     },
+     {
+      "id": "dig.kbr_yacht_marina",
+      "what": "under the floats",
+      "poly": [
+       [
+        206,
+        -180
+       ],
+       [
+        270,
+        -180
+       ],
+       [
+        290,
+        -176
+       ],
+       [
+        346,
+        -162
+       ],
+       [
+        346,
+        -141
+       ],
+       [
+        206,
+        -141
+       ]
+      ],
+      "bed": -5.4,
+      "cubic_metres": 3100
+     },
+     {
+      "id": "dig.kbr_yacht_fish",
+      "what": "beside the fish quay's east end, so that the fishing boats pass clear of the long yachts",
+      "poly": [
+       [
+        198,
+        -164.5
+       ],
+       [
+        206,
+        -164.5
+       ],
+       [
+        206,
+        -143
+       ],
+       [
+        198,
+        -143
+       ]
+      ],
+      "bed": -5.9,
+      "cubic_metres": 100
      }
     ]
    },
@@ -30861,12 +31104,12 @@
     240,
     -100
    ],
-   "bed": -8.968,
+   "bed": -7.768,
    "water": {
-    "spring_low": 6.768,
-    "neap_low": 7.978,
-    "mean": 8.968,
-    "spring_high": 11.168
+    "spring_low": 5.568,
+    "neap_low": 6.778,
+    "mean": 7.768,
+    "spring_high": 9.968
    }
   },
   {
@@ -31229,7 +31472,7 @@
    11.795
   ],
   "waterShare": {
-   "spring_low": 0.191,
+   "spring_low": 0.19,
    "mean": 0.197,
    "spring_high": 0.219
   },
@@ -31237,13 +31480,13 @@
   "paintM2": {
    "Grass": 228617,
    "Woodsfloor": 155833.5,
-   "Silt": 138678,
+   "Silt": 138340.75,
    "Dirt": 93103.25,
    "Path": 50895.25,
    "Lawn": 16092,
-   "Shingle": 15184,
+   "Shingle": 15424.5,
    "Heath": 6503,
-   "Mud": 2730,
+   "Mud": 2826.75,
    "Marram": 2474.75,
    "Sedge": 1634,
    "Sand": 1274.5,
@@ -31259,9 +31502,9 @@
    "file": "KingsbridgeSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2240 x 1280",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3088978,
-   "fileSha256": "69763b3dfeb6a0326e98610dc368357fcd9277dc8fa0600250fc2701d6bb66a4",
-   "pixelsSha256": "2186bea32e8931084131a61552439bef443141663dab5b4cae43b85402f3744a"
+   "fileBytes": 3087264,
+   "fileSha256": "0dff32717a9c7b9794b2ff147eb20a7914fcc028e3ca44060f036ba22ca04455",
+   "pixelsSha256": "59a4084515eb3d06f3913ef2138973b22236bedd6f4dd6694b254996c5b79966"
   },
   "still": {
    "file": "KingsbridgeSeabed_StillTex_plan.png",
@@ -31275,17 +31518,17 @@
    "file": "KingsbridgeSplatA.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 193936,
-   "fileSha256": "75ba243d8abdc4cd51e1a6dfe6735aa322cfdc966cb7677c187835ee7acb8a0a",
-   "pixelsSha256": "ed750f9ab44e7652999bd7987c3030c653bd37e2b4952e5f4591a40dec9b3951"
+   "fileBytes": 194078,
+   "fileSha256": "97caac1df5284e5fa9e5b8bbdbec813c83d75541245fc16d9df8597b68d7520d",
+   "pixelsSha256": "1a416c6960df7e1c932e7f2c4ae3a3f034731784545e0ce63108e0209ee92629"
   },
   "splatB": {
    "file": "KingsbridgeSplatB.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 79435,
-   "fileSha256": "90c4c1f9d9a5e71fe1c00fa104b05d0e3506d7b04781d0985d8ea902151c8d78",
-   "pixelsSha256": "f6c6befd822c13e864e0ec5c83582e6ee9f8b48d05988b8bc8bfb525de74bc58"
+   "fileBytes": 79458,
+   "fileSha256": "45742beaa8abeacbec28f3861fcd05363531e50235d37e48fdfd5bfbdd9805f1",
+   "pixelsSha256": "bc8dc2971eb44bcbfb675daf8432ad4bb0e5ae420e2f5dd9f2fa216ed40b278d"
   },
   "splatC": {
    "file": "KingsbridgeSplatC.png",
@@ -31307,9 +31550,9 @@
    "file": "KingsbridgeSplatE.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 20656,
-   "fileSha256": "53384cf8a323213a88fe8f874f25fb57003278243d5da6859bd9140d963d9ea3",
-   "pixelsSha256": "d10b572fa1529a9d374aba32d51888146c1b6b7ebb0c30b2a9a15cd43dba578d"
+   "fileBytes": 20750,
+   "fileSha256": "5e83028868a2c32ff9d75522b9eaa9ccf07d429bccafe2024506039f378daba0",
+   "pixelsSha256": "e4eadf3bc26f7292fa3b281e8cd75be5ebc71971dd80546b665d38f5efaaf9c1"
   },
   "splatF": {
    "file": "KingsbridgeSplatF.png",
