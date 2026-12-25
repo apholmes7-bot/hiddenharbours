@@ -90,6 +90,15 @@ MonoBehaviour:
   LaterTodayLines:
   - 'Not so bad this minute, but it comes hard out of the {from} before dark. Keep the dory in.'
   - 'Don''t trust it. There''s a hard wind from the {from} coming yet today. Leave the dory on her line.'
+  NightFairInThickAirLines:
+  - 'Quiet enough tonight. What wind there is comes out of the {from}.'
+  - 'Hardly a breath of wind tonight, and that from the {from}.'
+  ThickAirLines:
+  - 'But you can''t see far in this. Leave the dory be till you can.'
+  - 'You can''t see far, though. Leave the dory be till you can.'
+  ThickAirInHardWindLines:
+  - 'And you can''t see far in it.'
+  - 'You can''t see far, either.'
   LightLines:
   - 'Barely a breath this morning, and what there is comes off the {from}.'
   - 'Light air out of the {from}. Hardly a cat''s paw on her.'

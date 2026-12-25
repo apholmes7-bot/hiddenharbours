@@ -143,6 +143,24 @@ namespace HiddenHarbours.World
         [Tooltip("Quiet at the hour he is asked, but a hard wind comes before dusk.")]
         [TextArea] public string[] LaterTodayLines = Array.Empty<string>();
 
+        [Header("The same in thick air")]
+        [Tooltip("Night lines for a night with nothing in it, but thick now. Empty keeps the usual ones.")]
+        [TextArea] public string[] NightFairInThickAirLines = Array.Empty<string>();
+        [Tooltip("Put after what he says of a fair wind, or of one that is past, when it is thick at the hour he is asked. " +
+                 "Each says he can't see far and to leave the dory.")]
+        [TextArea] public string[] ThickAirLines = Array.Empty<string>();
+        [Tooltip("Put after a line that already keeps the dory in for the wind, when it is thick too. Each says he can't see far.")]
+        [TextArea] public string[] ThickAirInHardWindLines = Array.Empty<string>();
+
+        /// <summary>What he puts after a line about the wind in this air. Never null; empty in any but thick air.</summary>
+        public string[] AddedInThickAir(WeatherAir air, bool keptInByWind) =>
+            (air != WeatherAir.Thick ? null : keptInByWind ? ThickAirInHardWindLines : ThickAirLines) ?? Array.Empty<string>();
+
+        /// <summary>The night lines in this air: a fair night's own words when it is thick, else the usual.</summary>
+        public string[] NightLines(WindBand worst, WeatherAir air) =>
+            air == WeatherAir.Thick && worst < WindBand.Fresh && NightFairInThickAirLines != null && NightFairInThickAirLines.Length > 0
+                ? NightFairInThickAirLines : NightLines(worst);
+
         /// <summary>The pool for a wind that is here at the hour he is asked. Never null; empty below fresh.</summary>
         public string[] BlowingLines(WindBand now)
         {

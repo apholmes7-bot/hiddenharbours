@@ -109,11 +109,21 @@ namespace HiddenHarbours.Tests.EditMode
             float spd = Config().SecondsPerDay;
             const float slack = 0.3f;
             var wrong = new List<string>();
+            int inFog = 0;
             foreach (int day in DaysAsked)
                 for (double hour = 0.25; hour < 24; hour += 1.0)
                 {
                     string line = WeatherRead.LineAt(basil, service, seed, At(day, hour), spd);
                     bool night = hour < basil.MorningFromHour;
+                    // The same hour in thick air: the warning whole, and that he can't see far.
+                    string thick = WeatherRead.LineAt(basil, service, seed, At(day, hour), spd, WeatherAir.Thick);
+                    if (line != WeatherRead.LineFor(basil, service, seed, day, spd))
+                    {
+                        inFog++;
+                        if (WeatherReadTests.LeavesOutTonight(basil, thick, line) is string left) wrong.Add($"in fog leaves out {left}: day {day + 1}, {hour:00.0} h: {thick}");
+                    }
+                    else if (WeatherReadTests.LeavesOut(thick, WeatherRead.Read(basil, service, day, spd).Outlook, WeatherAir.Thick) is string gap)
+                        wrong.Add($"in fog leaves out {gap}: day {day + 1}, {hour:00.0} h: {thick}");
                     float now = Around(service, day, hour, 0.25);
                     float ahead = night || hour < 12 ? Puff(service, day, hour, night ? basil.NightEndHour : 17)
                         : Mathf.Max(Puff(service, day, hour, 24), Puff(service, day + 1, 0, basil.NightEndHour));
@@ -144,6 +154,7 @@ namespace HiddenHarbours.Tests.EditMode
                             else if (now > edge + slack) wrong.Add("foretells what is here: " + asked);
                         }
                 }
+            Assert.Greater(inFog, 300, "control: evenings and nights among them");
             foreach (string w in wrong.Take(12)) TestContext.WriteLine("  " + w);
             Assert.IsEmpty(wrong, $"{wrong.Count} of {DaysAsked.Length * 24} hours");
         }

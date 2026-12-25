@@ -48,6 +48,7 @@ namespace HiddenHarbours.World
         private const uint NowSalt = 0x9E3779B9u;
         private const uint OutlookSalt = 0x85EBCA6Bu;
         private const uint NightSalt = 0xC2B2AE35u;
+        private const uint AirSalt = 0x27D4EB2Du;
 
         /// <summary>
         /// Today's line for <paramref name="def"/>, from the live services: the environment's wind law,
@@ -95,8 +96,8 @@ namespace HiddenHarbours.World
 
             if (now >= WindBand.TooMuch)
             {
-                if (nightTalk && ahead > now) return Say(def.NightLines(ahead), aheadWind);
-                return morningSaysSo ? DayLine() : Say(def.BlowingLines(now), nowWind);
+                if (nightTalk && ahead > now) return Say(def.NightLines(ahead), aheadWind, hard: true);
+                return morningSaysSo ? DayLine() : Say(def.BlowingLines(now), nowWind, hard: true);
             }
             if (ahead >= WindBand.TooMuch)
             {
@@ -108,7 +109,7 @@ namespace HiddenHarbours.World
                     return DayLine();
                 bool beforeDusk = !evening && (!nightTalk
                     || Hardest(def, wind, totalSeconds, dusk, step, out _) >= WindBand.TooMuch);
-                return Say(beforeDusk ? def.LaterTodayLines : def.NightLines(ahead), aheadWind);
+                return Say(beforeDusk ? def.LaterTodayLines : def.NightLines(ahead), aheadWind, hard: true);
             }
             if (nightTalk || morningSaysSo)
             {
@@ -116,13 +117,18 @@ namespace HiddenHarbours.World
                 if (gone >= WindBand.TooMuch) return Say(def.BlownByLines, goneWind);
             }
             if (!evening) return DayLine();
-            return now == WindBand.Fresh ? Say(def.BlowingLines(now), nowWind) : Say(def.NightLines(ahead), aheadWind);
+            return now == WindBand.Fresh ? Say(def.BlowingLines(now), nowWind) : Say(def.NightLines(ahead, air), aheadWind);
 
             string DayLine() => LineFor(def, wind, worldSeed, day, secondsPerDay, air);
 
-            string Say(string[] pool, Vector2 from) => pool.Length == 0
-                ? DayLine()
-                : pool[Pick(worldSeed, about, NightSalt, pool.Length)].Replace("{from}", CompassWord(def, FromPointOf(from)));
+            // Whatever he says of the wind he says whole; in thick air he adds that you can't see far.
+            string Say(string[] pool, Vector2 from, bool hard = false)
+            {
+                if (pool.Length == 0) return DayLine();
+                string line = pool[Pick(worldSeed, about, NightSalt, pool.Length)].Replace("{from}", CompassWord(def, FromPointOf(from)));
+                string[] added = def.AddedInThickAir(air, hard);
+                return added.Length == 0 ? line : line + " " + added[Pick(worldSeed, about, AirSalt, added.Length)];
+            }
         }
 
         /// <summary>How near the hour he is asked at a puff counts as here, game hours either way.</summary>

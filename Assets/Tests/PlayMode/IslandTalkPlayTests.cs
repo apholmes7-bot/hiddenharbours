@@ -242,12 +242,11 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>The longest thing Basil says in thick air and on a clear winter day, looked for in forty games and
         /// then heard from him: all of it is in the bubble.</summary>
         [UnityTest, Timeout(600000)]
-        public IEnumerator Basil_SaysHisLongestWords_InFogAndInWinter([Values(WeatherAir.Thick, WeatherAir.Winter)] WeatherAir air)
+        public IEnumerator Basil_SaysHisLongestWords_InFogAndInWinter([Values(WeatherAir.Thick, WeatherAir.Winter)] WeatherAir air, [Values(9.5f, 19f)] float Hour)
         {
             yield return Load();
             WindField.SetValue(_env, AssetDatabase.LoadAssetAtPath<WindProfileDef>(WindPath));
             var basil = AssetDatabase.LoadAssetAtPath<WeatherReadDef>("Assets/_Project/Data/NPCs/Dialogue/BasilWeatherRead.asset");
-            const float Hour = 9.5f;
             float perDay = _clock.Config.SecondsPerDay;
             int season = _clock.Config.DaysPerSeason, first = _clock.Config.StartDayOfYear;
             string longest = "";
@@ -260,8 +259,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     bool thick = _env.VisibilityAt((d + Hour / 24.0) * perDay) < basil.ThickBelow;
                     bool winter = (Season)((first + d) / season % 4) == Season.HardWinter;
                     if (air == WeatherAir.Thick ? !thick : thick || !winter) continue;
-                    if (WeatherRead.Read(basil, _env, d, perDay).Outlook >= WeatherOutlook.StayIn) continue;
-                    string line = WeatherRead.LineFor(basil, _env, _env.WorldSeed, d, perDay, air);
+                    if (Hour < 12f && WeatherRead.Read(basil, _env, d, perDay).Outlook >= WeatherOutlook.StayIn) continue;
+                    string line = WeatherRead.LineAt(basil, _env, _env.WorldSeed, (d + Hour / 24.0) * perDay, perDay, air);
                     if (line.Length > longest.Length) (longest, seed, day) = (line, _env.WorldSeed, d);
                 }
             }
@@ -276,7 +275,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return new WaitForSecondsRealtime(1.5f);
             yield return Frame((Vector2)who.transform.position + new Vector2(0f, 1f));
             var said = new List<string>();
-            yield return Talk(who, said, "9-basil-" + air.ToString().ToLowerInvariant());
+            yield return Talk(who, said, "9-basil-" + air.ToString().ToLowerInvariant() + (Hour > 12f ? "-evening" : ""));
             CollectionAssert.Contains(said, longest, string.Join(" / ", said));
         }
 
