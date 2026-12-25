@@ -1,6 +1,6 @@
 {
  "schema": "east-point/sounds@1",
- "note": "sounds the region expects. at: a point or a line, region metres; reach: metres at which it is gone. No file exists for any of them.",
+ "note": "sounds the region expects. at: a point or a line, region metres; reach: metres at which it is gone. when: the weather, or low tide (below -1.4 m), ! means not, a comma means and; hours and season as in placements.json. No file exists for any of them.",
  "sounds": [
   {"id":"sound.epw_swell_breakwater","what":"the swell on the breakwater's back: a slow heave, a drag of water out of the stones","at":[[-110,-166],[-200,-150],[-246,-80],[-248,-34]],"reach":70,"loop":true,"louder":"with the sea; a boom and falling water in a storm"},
   {"id":"sound.epw_point_wash","what":"water working along the foot of the red cliffs","at":[[-250,110],[-241,84],[-204,60],[-150,58]],"reach":45,"loop":true},

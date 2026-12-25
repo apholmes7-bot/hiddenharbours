@@ -28,10 +28,10 @@ function plateau(x, y) { // the country before anybody built on it: a low red ba
   if (y < 96) z = lerp(z, Math.min(z, 4.0 + sm(214, 300, x) * 1.0 + sm(330, 430, x) * 1.6), sm(96, 76, y) * sm(205, 216, x) * (1 - sm(-60, -120, y) * .0));
   z += (vn(x / 19, y / 15, 7) - .5) * 1.5 + (vn(x / 7, y / 6, 11) - .5) * .5;
   return z; }
-function natural(x, y, din) {
+function natural(x, y, din, d0) {
   const top = plateau(x, y), k = sm(8, 40, din); let z = Math.min(prof([[0, 0], [2, .8], [5, 1.9], [9, 3], [18, 4.4], [40, 6.6], [80, 9], [999, 40]], din), lerp(Math.min(top, 5.6), top, k));
   for (const c of P.sea_cliffs) { if (!near(x, y, c.line, 30)) continue; const d = lined(x, y, c.line), a = c.line[0][0], b = c.line[c.line.length - 1][0], lo = Math.min(a, b), hi = Math.max(a, b), e = c.id === 'cliff.epw_point' ? sm(-128, -142, x) * sm(116, 104, y) : sm(98, 126, x); if (e <= 0) continue;
-    const lip = c.top + (vn(x / 9, y / 9, 23) - .5) * 1.4, w = 1.1 + vn(x / 4, y / 4, 29) * 1.3; const f = prof([[0, .1], [w, 1.1], [w + .5, lip - .7], [w + 2.2, lip], [30, lip + .4]], d); if (d < 30) z = lerp(z, Math.min(f, top + 1.2), e * sm(30, 9, d)); }
+    const lip = c.top + (vn(x / 9, y / 9, 23) - .5) * 1.4, w = 1.1 + vn(x / 4, y / 4, 29) * 1.3; const f = prof([[0, .1], [w, 1.1], [w + .5, lip - .7], [w + 2.2, lip], [30, lip + .4]], d0 > 0 ? 0 : d); if (d < 30) z = lerp(z, Math.min(f, top + 1.2), e * sm(30, 9, d)); }
   return z; }
 
 function height(x, y) {
@@ -57,20 +57,20 @@ function height(x, y) {
     /* the breakwater, over the bed and never over the land */
     for (const pts of BW) { if (!near(x, y, pts, 24)) continue; const q = lined(x, y, pts); if (q < 22) { const j = (vn(x / 2.4, y / 2.4, 51) - .5) * 1.1 * sm(P.breakwater.half, P.breakwater.half + 1.5, q); z = Math.max(z, P.breakwater.crest - Math.max(0, q - P.breakwater.half) / P.breakwater.side + j); } }
   } else {
-    z = natural(x, y, Math.max(0, -d));
+    z = natural(x, y, Math.max(0, -d), d0);
     if (inside(x, y, APRON)) z = 3.4 + .2 * sm(74, 84, y);
     else { const s = near(x, y, APRON, 16) ? sdf(x, y, APRON) : 99; if (s < 14 && (y < 84 || x > 212 || x < -118) ) z = lerp(clamp(z, 3.4, 3.4 + s * .5), z, sm(7, 14, s)); }
     /* the breakwater's roots come up out of the land */
     for (const pts of BW) { if (!near(x, y, pts, 10)) continue; const q = lined(x, y, pts); if (q < P.breakwater.half + 1) z = Math.max(z, P.breakwater.crest); }
     /* the shelf behind the lorry road, the street's terrace, its wall a true step */
-    if (x > -118 && x < 212 && y >= 84 && y < 90) z = 3.6;
-    for (const b of P.benches) { const s = near(x, y, b.poly, 16) ? sdf(x, y, b.poly) : 99; if (s <= 0) z = b.z; else if (s < 14) { const south = b.wall && y < b.wall[0][1]; if (south && x > b.wall[0][0] - 2 && x < b.wall[1][0] + 2) z = Math.min(z, b.foot); else if (!south || x < b.wall[0][0]) z = lerp(b.z, z, sm(0, 14, s)); } }
+    if (x > -118 && x < 212 && y >= 84 && y < 90) z = lerp(clamp(z, 3.6, 3.6 + (y - 84) * .5), 3.6, sm(-118, -108, x));
+    for (const b of P.benches) { const s = near(x, y, b.poly, 16) ? sdf(x, y, b.poly) : 99; if (s <= 0) z = b.z; else if (s < 14) { const south = b.wall && y < b.wall[0][1]; if (south && x > b.wall[0][0] - 2 && x < b.wall[1][0] + 2) z = Math.min(z, b.foot); else if (!south) z = lerp(b.z, z, sm(0, 14, s)); } }
     for (const b of P.bluffs) { const x0 = b.line[0][0], x1 = b.line[b.line.length - 1][0]; if (x < x0 - 14 || x > x1 + 14 || y < b.line[0][1] - 40 || y > b.line[0][1] + 40) continue; const ly = lineY(b.line, x), e = Math.min(sm(x0 - 1, x0 + 9, x), sm(x1 + 1, x1 - 9, x)); if (e <= 0) continue;
       if (y < ly && y > ly - 12) z = lerp(z, Math.min(z, b.foot), e * sm(ly - 12, ly - 4, y)); if (y >= ly && y < ly + 18) z = lerp(z, Math.max(z, lerp(b.top, z, sm(ly + 5, ly + 18, y))), e); }
     /* lots stand level, and the ground is let down from them */
     for (const l of P.lots) { const w = l.size[0] / 2 + .8, dn = l.size[1] * P.DEPTH, dx = Math.max(0, Math.abs(x - l.at[0]) - w), dy = Math.max(0, l.at[1] - 1.2 - y, y - l.at[1] - dn - .8), q = Math.hypot(dx, dy); if (q < 6) z = q === 0 ? l.z : lerp(l.z, z, sm(0, 6, q)); }
     /* ways: a level bed, its sides let down into the ground */
-    for (const r of WAYS) { if (!near(x, y, r.pts, 14)) continue; const [q, v] = zline(x, y, r.pts, r.z), hw = r.width / 2 + .7; if (q < hw) { if (!(inside(x, y, APRON) && r.id === 'road.epw.wharf')) z = v; } else if (inside(x, y, APRON)) { if (r.id !== 'road.epw.wharf' && q < hw + 9) z = Math.max(z, v - (q - hw) / 2.4); } else if (!(y > 84 && y < 90 && x > -118 && x < 212) && q < hw + 9) { const g = (q - hw) / 2.4; const s = near(x, y, P.benches[0].poly, 2) && inside(x, y, P.benches[0].poly); z = s ? Math.max(z, v - g) : clamp(z, v - g, v + g); } }
+    for (const r of WAYS) { if (!near(x, y, r.pts, 14)) continue; const [q, v] = zline(x, y, r.pts, r.z), hw = r.width / 2 + .7; if (q < hw) { if (!(inside(x, y, APRON) && r.id === 'road.epw.wharf')) z = v; } else if (inside(x, y, APRON)) { if (r.id !== 'road.epw.wharf' && q < hw + 9) z = Math.max(z, v - (q - hw) / 2.4); } else if (!(y > 84 && y < 90 && x > -118 && x < 212) && q < hw + 9) { const g = (q - hw) / 2.4; const s = near(x, y, P.benches[0].poly, 2) && inside(x, y, P.benches[0].poly); z = lerp(z, s ? Math.max(z, v - g) : clamp(z, v - g, v + g), sm(hw + 9, hw + 5, q)); } }
     if (x > -104 && x < 192 && y >= 84 && y < 90) z = 3.6;
     /* the two stairs down the street's wall */
     for (const sx of [-52, 53]) if (Math.abs(x - sx) < 1.4 && y > 82 && y < 90) z = lerp(3.5, 7, clamp((y - 82.4) / 7.4, 0, 1));
@@ -86,7 +86,7 @@ function height(x, y) {
 function still(x, y) { for (const p of P.ponds) if (Math.hypot((x - p.c[0]) / p.r[0], (y - p.c[1]) / p.r[1]) < 1.2 && height(x, y) < p.surface - .01) return p.surface; return null; }
 /* a way as it is driven and drawn: every corner of the plan rounded, 12 m or more on a road where lorries go, and points enough along it. The road kit and the game's own TerrainPlanMath.Catmull both bend a curve through
    the points they are given; through a few far apart it swings metres off the straight, through these it stays on them. -> { pts, z }; z of a way with heights: the height at each point */
-function dense(r) { const turn = (a, b, c) => Math.abs(Math.atan2((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]), (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]))), p = r.pts.filter((q, i, l) => !i || i === l.length - 1 || turn(l[i - 1], q, l[i + 1]) >= .02), lorry = r.cls === 'route' || r.cls === 'service', o = [], L = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), go = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)], run = (a, b) => { const l = L(a, b), n = l > 17 ? Math.ceil((l - 10) / 12) + 2 : Math.max(1, Math.ceil(l / 6)); for (let k = 1; k <= n; k++) o.push(l > 17 ? go(a, b, k === n ? 1 : (5 + (l - 10) * (k - 1) / (n - 2)) / l) : go(a, b, k / n)); };
+function dense(r) { const turn = (a, b, c) => Math.abs(Math.atan2((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]), (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]))), p = r.pts.filter((q, i, l) => !i || i === l.length - 1 || turn(l[i - 1], q, l[i + 1]) >= .005), lorry = r.cls === 'route' || r.cls === 'service', o = [], L = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), go = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)], run = (a, b) => { const l = L(a, b), n = l > 17 ? Math.ceil((l - 10) / 12) + 2 : Math.max(1, Math.ceil(l / 6)); for (let k = 1; k <= n; k++) o.push(l > 17 ? go(a, b, k === n ? 1 : (5 + (l - 10) * (k - 1) / (n - 2)) / l) : go(a, b, k / n)); };
   let from = p[0]; o.push(from); for (let i = 1; i < p.length; i++) { if (i === p.length - 1) { run(from, p[i]); break; } const A = L(p[i - 1], p[i]), B = L(p[i], p[i + 1]), u = go([0, 0], [p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]], 1 / A), v = go([0, 0], [p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]], 1 / B), th = turn(p[i - 1], p[i], p[i + 1]);
     const h = Math.tan(th / 2), soft = .5 / (1 / Math.cos(th / 2) - 1), R = Math.min(Math.min(A, B) / 2 / h, Math.max(lorry ? 14 : 1.5, Math.min(soft, 40))), t = R * h, a = go(p[i], p[i - 1], t / A), b = go(p[i], p[i + 1], t / B), side = u[0] * v[1] - u[1] * v[0] > 0 ? 1 : -1, c = [a[0] - u[1] * side * R, a[1] + u[0] * side * R], n = Math.max(1, Math.ceil(R * th / 4), Math.ceil(th / .3)); if (L(from, a) > .05) run(from, a);
     for (let k = 1; k <= n; k++) { const w = th * k / n * side, dx = a[0] - c[0], dy = a[1] - c[1]; o.push([c[0] + dx * Math.cos(w) - dy * Math.sin(w), c[1] + dx * Math.sin(w) + dy * Math.cos(w)]); } from = b; }

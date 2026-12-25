@@ -5,11 +5,11 @@ A whole region: the commercial fishing port on the east side of the home bay, as
 
 Look first at `review/`, twelve numbered sheets made to be read on a phone.
 
-Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need the `playwright` package with a browser, to set the words on the sheets.
+Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need a browser, to set the words on the sheets; if it is missing they say what to install.
 
 ```
 node ground/build.cjs            heights, still water, six splats, plan.json, seams.json        20 s
-node ground/winter.cjs           where feet and wheels keep the ground bare in winter             15 s
+node ground/winter.cjs           where feet and wheels keep the ground bare in winter             45 s
 node ground/cliffs.cjs           the lines of the low cliffs, read from the heights              8 s
 node bake.cjs                    every new picture and bake/east-point.json                     10 s
 node kits.cjs                    the reused pieces as pictures, and bake/kits.json                15 s (1 s when they are kept)
@@ -30,13 +30,13 @@ node review.cjs [2 to 12]        the review sheets, once those are drawn
 |---|---|
 | `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. The rest is written by `build.cjs` |
 | `buildings/` | 49 pieces: the 46 buildings, the ice chute, the covered belt and the fuel pumps |
-| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`: 207 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
+| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`: 210 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
 | `place/` | where things, lamps, people, boats, floats and sounds are, and when |
 | `lib/` | `painter.cjs` paints walls and roofs, `solid.cjs` draws small true solids, both keep a normal and a height for every pixel. `hulls`, `wharf`, `life2`, `groundKit`, `faces` read the repository's own kits and change nothing in them. `stage.cjs` puts a scene together. `cache/` is not committed |
 | `scenes/` | the world put together, the ten scenes |
 | `bake/` | the delivery: 312 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 199 reused pieces |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 24 checks of the plan, 43 of the pictures and lists |
+| `checks/` | 24 checks of the plan, 47 of the pictures and lists |
 
 ## How the pictures are made
 

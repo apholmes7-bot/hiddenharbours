@@ -125,7 +125,7 @@ At half past nine on a summer evening 26 boats are in, at half past ten in the f
 - **The landing quay** faces south, 246 m. From the west: fuel, the harbour office, the **auction hall** (56 m, nine doors on the quay), the **ice house** with its tower and its chute, the **plant** with its covered belt and its lorry court, the bait shed, the box store.
 - **The fleet wharf** runs west from the shore, 230 x 16 m. Boats on both sides, the big ones to the south where you see them. Nets, drums, doors and gallows down the south edge; the crews' lockers on the north.
 - **The small boats' corner** is a little red beach and a long float with three fingers. A gangway comes down to it from the quay, steep at low water and nearly level at high. Your berth is the first one at its foot.
-- **The yard** has a slip that runs east and west, so the boat on the cradle lies side on to you, one big shed, a winch house, an engine shop. There is no travel lift, the wheeled crane that carries boats; that is the city's.
+- **The yard** has a slip that runs east and west, so the boat on the cradle lies side on to you, one big shed, a winch house, an engine shop. There is no travel lift, the wheeled crane that carries boats; Nine Mile Creek has that.
 - **The net loft and the gear stores** stand in one long low line east of the basin, 133 m of silver shingle from end to end, with the drying field before them.
 - **The street** runs along the top of a red wall, 7 m up, one side only. The other side is a rail, a gravel walk, and the whole harbour under it. Two stairs go down. Behind the shops a lane runs past sheds, washing, woodpiles and pots.
 - **The hill** has a church and a small school, and the **row**: seven company houses built alike that have grown apart.
@@ -158,7 +158,7 @@ Checked by code: every door reached dry-shod from your berth, whole lorry trips 
 **A storm day.** Nobody sails, nobody sells. The whole fleet lies in, three abreast, every line doubled, spray over the breakwater. There is no sale: the auction hall stands open and empty with its lamps lit, and people wait it out at the door of the fishermen's hall.
 **Winter.** The berths stay open. Ten boats that would sail in summer stay in. White roofs, white quays and a white hill, and every way people use trodden dark.
 
-The lamps burn from dusk to dawn, whatever the season makes of that, and all day in a storm or a fog. Who stands where at each hour, and every lamp, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
+The lamps burn from dusk to dawn, at the same hours in every season, and all day in a storm or a fog. Who stands where at each hour, and every lamp, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
 
 ![Who is where](../art/rigs/east-point-1/review/02-people-boats-lamps.png)
 
@@ -189,7 +189,7 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 | Season | What brings you |
 |---|---|
 | Spring | The yard is full, boats go down the slip, and everybody is short of hands and paint |
-| Summer | The biggest landings and the lowest prices; fog in the mornings, and the horn to bring you in |
+| Summer | The biggest landings and the lowest prices; fog, and the horn to bring you in |
 | Autumn | The best fish, the strongest sales, and the worst weather |
 | Winter | The berths stay open when home is frozen in. Few boats go, so what is landed is wanted. A dance in the fishermen's hall |
 
