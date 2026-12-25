@@ -23,8 +23,9 @@ The words are in [docs/design/kingsbridge.md](../../../design/kingsbridge.md), a
     node lists/build.cjs             lists/
     node scenes/scenes.cjs [1 2 ..]  the key scenes (40 seconds)
     node scenes/run.cjs 50,170,-80,30 out.png '{"t":10.4,"hour":"day"}'    any window; the hour, the season, the kind of day
-    node scenes/above.cjs            the city from above, the strips at the sea edge (some minutes)
+    node scenes/above.cjs            the city from above by day, in snow and at night, the strips at the sea edge (an hour)
     node layouts.cjs; node chart.cjs; node review.cjs                     the sheets
+    node checks/night.cjs            how dark it is at eleven at night, way by way
     node checks/ground.cjs --prove; node checks/art.cjs --prove           the checks (five minutes; --quick leaves out drawing all of it twice)
 
 In order: ground, bake, lists, scenes, sheets. Everything is in the region's own metres: x east, y north, centre (0, 0), 1,120 x 640 m. World = region + (-3620, -480).

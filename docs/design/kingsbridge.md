@@ -94,6 +94,24 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
   is an earth road for carts and people on foot, never for the long trucks, so ships keep their work. In a hard winter, when the river is frozen, it is how Port St. Aubin is reached at all.
 - **A path along the shore** goes south towards Cobb's Flats, as the chart wishes. Our land ends 180 m short of it, because we used less of the room. Until somebody draws that strip the path stops at our edge.
 
+### Ground we kept free
+
+Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. They are violet on the plan. Nothing that belongs on them is drawn.
+
+**An airfield** fits, along the south edge. Its runway is 900 by 30 m, with room for an apron, a small terminal, a freight shed, two hangars, parked cars, and a road in from the shore road. It is 271 m from the great elevator, 256 m from the
+nearest track and 529 m from the mill's chimney, and planes come and go over the open bay. It falls almost 4 m from west to east, evenly, less than one step in a hundred. It has two faults, and both should be known before anybody builds it:
+
+- **It runs close behind the town.** The gardens of Fifth Street are 36 m from the edge of the runway and the hospital is 45 m from it, with only a thin screen of spruce between them. We recommend small planes, by day only.
+- **It uses up the south edge.** The end of the ground is 2 m from the region's edge, so there is no room for a longer runway. If a big plane should ever land here, the airfield belongs in the empty land south of us, towards Cobb's Flats, not in this region.
+
+**Three lots for works of the player's own,** each on a road, with a yard beside it for loading and for the cars of whoever works there. A board says FOR SALE, and small pegs mark the corners.
+
+| Lot | Works | Yard | What is good about it |
+|---|---|---|---|
+| Small, beside the tug basin, at the corner of Second Street | 24 x 16 m | 12 x 16 m, five cars | Close to your own berth. A sail loft, a bakery, a smokehouse |
+| Middle, on the old coast road | 32 x 24 m | 13 x 24 m, two lorries and eight cars | Room behind it to grow. A cannery, a joinery |
+| Big, above the yard | 48 x 32 m | 10 x 32 m, three lorries and ten cars | A siding can reach it: three or four cars of your own along its south side, on a curve of 90 m that crosses no road |
+
 **The name** comes from that road. It was the king's road once, and it crosses the creek on one small arch of field stones: the king's bridge. The railway came a hundred years
 later and took the name for its station. Most people in town have never walked out to see it.
 
@@ -101,6 +119,18 @@ later and took the name for its station. Most people in town have never walked o
 
 A tractor with a 16.3 m trailer drives from each of the six quays to the west road without once reversing. The grain and the paper pier are ten metres wider at their
 ends so that she can turn there. Trucks keep right, and the brick walks are for feet.
+
+### Main Street from above
+
+It is fourteen metres wide, and it looked bare. Now a strip of brick runs down the middle in three pieces, with a kerb and maples and mountain ash in beds of earth. More cars and vans stand along both kerbs, and a row of them on the waste ground behind the south walk.
+The town bus stops at the foot of the street, by a green shelter with a bench. It comes once an hour, waits twenty minutes and goes back up to the square. No kit has a bus, so it is a red crew van with windows all round. The strip leaves gaps where the long trucks turn.
+
+### At night
+
+A stranger can find the way at eleven at night. Along every street, platform, pier and quay there is never more than 8 m of black between one lit spot and the next, and there is light by every house door. All of it comes from lamps that are drawn:
+globes on Main Street and the squares, a shade on a timber pole in the side streets, tall steel lamps on the piers, lanterns on the platforms. No view of the game holds twenty of them.
+
+Dark on purpose: the tracks of the yard, the two moles, the lookout, the shore road past the hospital, the road into the forest, the fields and the ground we kept free.
 
 ### Deep winter
 
@@ -222,3 +252,5 @@ These were open. We took the answer we would recommend, and drew it. Each can st
 | Which clock hands does the station show? | Four pictures of the hands, at 6:30, 10:40, noon and 8:40 in the evening | Enough for pictures. The game should turn two hands of its own |
 | Can the player ride the passenger train out? | No. It comes, it stands, it leaves | There is nothing drawn beyond the forest, and a train that never takes you is better than one that takes you nowhere |
 | Does the road from the west ever open? | No | The same reason |
+| When may planes fly? | By day only, small ones | The runway passes close behind Fifth Street and the hospital |
+| What are the lots sold as? | Bare ground, with a board and pegs. The siding is laid only when somebody pays for it | A track that leads to an empty field looks like a mistake |

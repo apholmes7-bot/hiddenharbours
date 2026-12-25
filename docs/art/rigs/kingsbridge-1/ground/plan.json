@@ -15586,6 +15586,135 @@
       250
      ]
     ]
+   },
+   {
+    "id": "ground.kbr_airfield",
+    "ease": 12,
+    "poly": [
+     [
+      -460,
+      -318
+     ],
+     [
+      506,
+      -318
+     ],
+     [
+      506,
+      -282
+     ],
+     [
+      302,
+      -282
+     ],
+     [
+      302,
+      -255.4
+     ],
+     [
+      130,
+      -255.4
+     ],
+     [
+      130,
+      -282
+     ],
+     [
+      -460,
+      -282
+     ]
+    ],
+    "grade": [
+     [
+      -460,
+      8.2
+     ],
+     [
+      -400,
+      8
+     ],
+     [
+      100,
+      5.1
+     ],
+     [
+      300,
+      4.7
+     ],
+     [
+      506,
+      4.2
+     ]
+    ]
+   },
+   {
+    "id": "ground.kbr_lot_small",
+    "z": 3.6,
+    "ease": 7,
+    "poly": [
+     [
+      21,
+      -130.5
+     ],
+     [
+      57,
+      -130.5
+     ],
+     [
+      57,
+      -114.5
+     ],
+     [
+      21,
+      -114.5
+     ]
+    ]
+   },
+   {
+    "id": "ground.kbr_lot_middle",
+    "z": 4.2,
+    "ease": 7,
+    "poly": [
+     [
+      20,
+      178
+     ],
+     [
+      65,
+      178
+     ],
+     [
+      65,
+      202
+     ],
+     [
+      20,
+      202
+     ]
+    ]
+   },
+   {
+    "id": "ground.kbr_lot_big",
+    "z": 3.8,
+    "ease": 7,
+    "poly": [
+     [
+      -85,
+      76
+     ],
+     [
+      -27,
+      76
+     ],
+     [
+      -27,
+      108
+     ],
+     [
+      -85,
+      108
+     ]
+    ]
    }
   ],
   "spots": [
@@ -16557,6 +16686,89 @@
      ]
     ],
     "what": "the market floor, through the hall and out to Main Street"
+   },
+   {
+    "id": "paving.kbr_strip_1",
+    "surface": "brick",
+    "poly": [
+     [
+      36,
+      -61.3
+     ],
+     [
+      74,
+      -61.3
+     ],
+     [
+      74,
+      -58.7
+     ],
+     [
+      36,
+      -58.7
+     ]
+    ],
+    "what": "the strip down the middle of Main Street",
+    "beds": [
+     44,
+     55,
+     66
+    ]
+   },
+   {
+    "id": "paving.kbr_strip_2",
+    "surface": "brick",
+    "poly": [
+     [
+      -49,
+      -61.3
+     ],
+     [
+      -30,
+      -61.3
+     ],
+     [
+      -30,
+      -58.7
+     ],
+     [
+      -49,
+      -58.7
+     ]
+    ],
+    "what": "the strip down the middle of Main Street",
+    "beds": [
+     -45,
+     -34
+    ]
+   },
+   {
+    "id": "paving.kbr_strip_3",
+    "surface": "brick",
+    "poly": [
+     [
+      -96,
+      -61.3
+     ],
+     [
+      -66,
+      -61.3
+     ],
+     [
+      -66,
+      -58.7
+     ],
+     [
+      -96,
+      -58.7
+     ]
+    ],
+    "what": "the strip down the middle of Main Street",
+    "beds": [
+     -92,
+     -81,
+     -70
+    ]
    }
   ],
   "cinder": [
@@ -17612,35 +17824,53 @@
      ],
      [
       -180,
-      -284
+      -271
      ],
      [
       -60,
-      -286
+      -272
      ],
      [
       60,
-      -288
+      -272
      ],
      [
-      110,
-      -284
+      112,
+      -270
      ],
      [
-      150,
-      -278
+      120,
+      -281
      ],
      [
-      240,
-      -276
+      -464,
+      -281
+     ],
+     [
+      -464,
+      -320
+     ],
+     [
+      -560,
+      -320
+     ]
+    ]
+   },
+   {
+    "id": "wood.kbr_south",
+    "kind": "spruce and fir, a screen between the hospital and the ground kept for an airfield",
+    "poly": [
+     [
+      306,
+      -266
      ],
      [
       330,
-      -276
+      -264
      ],
      [
       430,
-      -272
+      -264
      ],
      [
       470,
@@ -17655,12 +17885,12 @@
       -260
      ],
      [
-      536,
-      -320
+      532,
+      -281
      ],
      [
-      -560,
-      -320
+      306,
+      -281
      ]
     ]
    },
@@ -17803,6 +18033,680 @@
     ]
    }
   ]
+ },
+ "reserved": {
+  "rule": "ground kept free and already level. Corners go round against the clock from the south-west, in map metres. Nothing may be put on it before its own works are built",
+  "airfield": {
+   "id": "reserve.kbr_airfield",
+   "name": "ground kept for an airfield",
+   "status": "kept free, not drawn",
+   "poly": [
+    [
+     -460,
+     -318
+    ],
+    [
+     506,
+     -318
+    ],
+    [
+     506,
+     -282
+    ],
+    [
+     302,
+     -282
+    ],
+    [
+     302,
+     -255.4
+    ],
+    [
+     130,
+     -255.4
+    ],
+    [
+     130,
+     -282
+    ],
+    [
+     -460,
+     -282
+    ]
+   ],
+   "grade": [
+    [
+     -460,
+     8.2
+    ],
+    [
+     -400,
+     8
+    ],
+    [
+     100,
+     5.1
+    ],
+    [
+     300,
+     4.7
+    ],
+    [
+     506,
+     4.2
+    ]
+   ],
+   "runway": {
+    "id": "reserve.kbr_runway",
+    "what": "the runway, 900 x 30 m, paved, west to east; planes come and go over the bay",
+    "corners": [
+     [
+      -400,
+      -315
+     ],
+     [
+      500,
+      -315
+     ],
+     [
+      500,
+      -285
+     ],
+     [
+      -400,
+      -285
+     ]
+    ]
+   },
+   "parts": [
+    {
+     "id": "reserve.kbr_apron",
+     "what": "the apron",
+     "corners": [
+      [
+       130,
+       -285
+      ],
+      [
+       300,
+       -285
+      ],
+      [
+       300,
+       -267
+      ],
+      [
+       130,
+       -267
+      ]
+     ]
+    },
+    {
+     "id": "reserve.kbr_hangar_1",
+     "what": "a hangar for private planes",
+     "corners": [
+      [
+       132,
+       -267
+      ],
+      [
+       156,
+       -267
+      ],
+      [
+       156,
+       -256
+      ],
+      [
+       132,
+       -256
+      ]
+     ]
+    },
+    {
+     "id": "reserve.kbr_hangar_2",
+     "what": "the second hangar",
+     "corners": [
+      [
+       160,
+       -267
+      ],
+      [
+       184,
+       -267
+      ],
+      [
+       184,
+       -256
+      ],
+      [
+       160,
+       -256
+      ]
+     ]
+    },
+    {
+     "id": "reserve.kbr_terminal",
+     "what": "a small terminal",
+     "corners": [
+      [
+       188,
+       -266
+      ],
+      [
+       210,
+       -266
+      ],
+      [
+       210,
+       -257
+      ],
+      [
+       188,
+       -257
+      ]
+     ]
+    },
+    {
+     "id": "reserve.kbr_air_road",
+     "what": "the road in, from the shore road",
+     "corners": [
+      [
+       213,
+       -267
+      ],
+      [
+       219,
+       -267
+      ],
+      [
+       219,
+       -254.4
+      ],
+      [
+       213,
+       -254.4
+      ]
+     ]
+    },
+    {
+     "id": "reserve.kbr_air_freight",
+     "what": "the freight shed",
+     "corners": [
+      [
+       222,
+       -267
+      ],
+      [
+       250,
+       -267
+      ],
+      [
+       250,
+       -257
+      ],
+      [
+       222,
+       -257
+      ]
+     ]
+    },
+    {
+     "id": "reserve.kbr_air_cars",
+     "what": "cars, a bus, lorries",
+     "corners": [
+      [
+       254,
+       -267
+      ],
+      [
+       300,
+       -267
+      ],
+      [
+       300,
+       -256
+      ],
+      [
+       254,
+       -256
+      ]
+     ]
+    }
+   ],
+   "road": "road.kbr.shore"
+  },
+  "lots": [
+   {
+    "id": "reserve.kbr_lot_small",
+    "name": "the small lot, by the tug basin",
+    "size": [
+     24,
+     16
+    ],
+    "z": 3.6,
+    "road": "road.kbr.second",
+    "corners": [
+     [
+      33,
+      -130.5
+     ],
+     [
+      57,
+      -130.5
+     ],
+     [
+      57,
+      -114.5
+     ],
+     [
+      33,
+      -114.5
+     ]
+    ],
+    "yard": {
+     "id": "reserve.kbr_lot_small_yard",
+     "what": "loading and five cars",
+     "corners": [
+      [
+       21,
+       -130.5
+      ],
+      [
+       33,
+       -130.5
+      ],
+      [
+       33,
+       -114.5
+      ],
+      [
+       21,
+       -114.5
+      ]
+     ]
+    },
+    "good": "a sail loft, a bakery, a smokehouse: 90 m from your own berth"
+   },
+   {
+    "id": "reserve.kbr_lot_middle",
+    "name": "the middle lot, on the old coast road",
+    "size": [
+     32,
+     24
+    ],
+    "z": 4.2,
+    "road": "road.kbr.old",
+    "corners": [
+     [
+      33,
+      178
+     ],
+     [
+      65,
+      178
+     ],
+     [
+      65,
+      202
+     ],
+     [
+      33,
+      202
+     ]
+    ],
+    "yard": {
+     "id": "reserve.kbr_lot_middle_yard",
+     "what": "two lorries and eight cars",
+     "corners": [
+      [
+       20,
+       178
+      ],
+      [
+       33,
+       178
+      ],
+      [
+       33,
+       202
+      ],
+      [
+       20,
+       202
+      ]
+     ]
+    },
+    "good": "a cannery, a joinery: room behind it to grow"
+   },
+   {
+    "id": "reserve.kbr_lot_big",
+    "name": "the big lot, with a place for a siding",
+    "size": [
+     48,
+     32
+    ],
+    "z": 3.8,
+    "road": "lane.kbr_yard",
+    "corners": [
+     [
+      -75,
+      76
+     ],
+     [
+      -27,
+      76
+     ],
+     [
+      -27,
+      108
+     ],
+     [
+      -75,
+      108
+     ]
+    ],
+    "yard": {
+     "id": "reserve.kbr_lot_big_yard",
+     "what": "three lorries and ten cars",
+     "corners": [
+      [
+       -85,
+       76
+      ],
+      [
+       -75,
+       76
+      ],
+      [
+       -75,
+       108
+      ],
+      [
+       -85,
+       108
+      ]
+     ]
+    },
+    "good": "the one lot in the city where a car of your own can be loaded"
+   }
+  ],
+  "siding": {
+   "id": "reserve.kbr_siding",
+   "name": "the big lot's siding, not laid",
+   "start": [
+    -184,
+    57
+   ],
+   "heading": 0,
+   "runs": [
+    [
+     null,
+     90,
+     23.556
+    ],
+    [
+     null,
+     90,
+     -23.556
+    ],
+    [
+     null,
+     82
+    ]
+   ],
+   "smallest": 90,
+   "length": 156.005,
+   "end": [
+    -30.063,
+    72
+   ],
+   "from": "track.kbr_up_5",
+   "to": null,
+   "use": "three or four cars along the lot's south side",
+   "points": [
+    [
+     -184,
+     57,
+     0,
+     0
+    ],
+    [
+     -180,
+     57.09,
+     2.55,
+     4
+    ],
+    [
+     -176.01,
+     57.35,
+     5.09,
+     8
+    ],
+    [
+     -172.03,
+     57.8,
+     7.64,
+     12
+    ],
+    [
+     -168.08,
+     58.42,
+     10.19,
+     16
+    ],
+    [
+     -164.16,
+     59.21,
+     12.73,
+     20
+    ],
+    [
+     -160.28,
+     60.18,
+     15.28,
+     24
+    ],
+    [
+     -156.45,
+     61.32,
+     17.83,
+     28
+    ],
+    [
+     -152.67,
+     62.63,
+     20.37,
+     32
+    ],
+    [
+     -148.95,
+     64.11,
+     22.92,
+     36
+    ],
+    [
+     -145.26,
+     65.65,
+     21.65,
+     40
+    ],
+    [
+     -141.51,
+     67.05,
+     19.1,
+     44
+    ],
+    [
+     -137.7,
+     68.27,
+     16.55,
+     48
+    ],
+    [
+     -133.84,
+     69.32,
+     14.01,
+     52
+    ],
+    [
+     -129.94,
+     70.21,
+     11.46,
+     56
+    ],
+    [
+     -126.01,
+     70.91,
+     8.91,
+     60
+    ],
+    [
+     -122.04,
+     71.44,
+     6.37,
+     64
+    ],
+    [
+     -118.06,
+     71.8,
+     3.82,
+     68
+    ],
+    [
+     -114.06,
+     71.98,
+     1.27,
+     72
+    ],
+    [
+     -110.06,
+     72,
+     0,
+     76
+    ],
+    [
+     -106.06,
+     72,
+     0,
+     80
+    ],
+    [
+     -102.06,
+     72,
+     0,
+     84
+    ],
+    [
+     -98.06,
+     72,
+     0,
+     88
+    ],
+    [
+     -94.06,
+     72,
+     0,
+     92
+    ],
+    [
+     -90.06,
+     72,
+     0,
+     96
+    ],
+    [
+     -86.06,
+     72,
+     0,
+     100
+    ],
+    [
+     -82.06,
+     72,
+     0,
+     104
+    ],
+    [
+     -78.06,
+     72,
+     0,
+     108
+    ],
+    [
+     -74.06,
+     72,
+     0,
+     112
+    ],
+    [
+     -70.06,
+     72,
+     0,
+     116
+    ],
+    [
+     -66.06,
+     72,
+     0,
+     120
+    ],
+    [
+     -62.06,
+     72,
+     0,
+     124
+    ],
+    [
+     -58.06,
+     72,
+     0,
+     128
+    ],
+    [
+     -54.06,
+     72,
+     0,
+     132
+    ],
+    [
+     -50.06,
+     72,
+     0,
+     136
+    ],
+    [
+     -46.06,
+     72,
+     0,
+     140
+    ],
+    [
+     -42.06,
+     72,
+     0,
+     144
+    ],
+    [
+     -38.06,
+     72,
+     0,
+     148
+    ],
+    [
+     -34.06,
+     72,
+     0,
+     152
+    ],
+    [
+     -30.06,
+     72,
+     0,
+     156
+    ]
+   ]
+  }
  },
  "roads": [
   {
@@ -18621,12 +19525,20 @@
      90
     ],
     [
-     -104,
-     72
+     -101,
+     80.5
+    ],
+    [
+     -118,
+     77.5
     ],
     [
      -150,
-     66.6
+     73.4
+    ],
+    [
+     -176,
+     67.4
     ],
     [
      -236,
@@ -18649,6 +19561,8 @@
     4.4,
     4,
     3.8,
+    3.7,
+    3.6,
     3.6,
     3.6,
     3.6,
@@ -25270,6 +26184,118 @@
    ]
   },
   {
+   "id": "lamp.kbr_main_18",
+   "piece": "lamp_main",
+   "at": [
+    -141,
+    -52
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_19",
+   "piece": "lamp_main",
+   "at": [
+    -109,
+    -52
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_20",
+   "piece": "lamp_main",
+   "at": [
+    -48,
+    -52
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_21",
+   "piece": "lamp_main",
+   "at": [
+    -2,
+    -52
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_22",
+   "piece": "lamp_main",
+   "at": [
+    41,
+    -52
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_23",
+   "piece": "lamp_main",
+   "at": [
+    73.5,
+    -52
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_24",
+   "piece": "lamp_main",
+   "at": [
+    -118.5,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_25",
+   "piece": "lamp_main",
+   "at": [
+    -101.5,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_26",
+   "piece": "lamp_main",
+   "at": [
+    -69,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_27",
+   "piece": "lamp_main",
+   "at": [
+    -32,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_28",
+   "piece": "lamp_main",
+   "at": [
+    4,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_29",
+   "piece": "lamp_main",
+   "at": [
+    21.5,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_30",
+   "piece": "lamp_main",
+   "at": [
+    54.5,
+    -68.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_main_31",
+   "piece": "lamp_main",
+   "at": [
+    86.5,
+    -68.2
+   ]
+  },
+  {
    "id": "lamp.kbr_square_1",
    "piece": "lamp_square",
    "at": [
@@ -25331,6 +26357,38 @@
    "at": [
     -184,
     -78
+   ]
+  },
+  {
+   "id": "lamp.kbr_square_9",
+   "piece": "lamp_square",
+   "at": [
+    -238,
+    -53.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_square_10",
+   "piece": "lamp_square",
+   "at": [
+    -219.6,
+    -52.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_square_11",
+   "piece": "lamp_square",
+   "at": [
+    -201,
+    -52.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_square_12",
+   "piece": "lamp_square",
+   "at": [
+    -183,
+    -52.6
    ]
   },
   {
@@ -25398,6 +26456,86 @@
    ]
   },
   {
+   "id": "lamp.kbr_quay_9",
+   "piece": "lamp_quay",
+   "at": [
+    116.6,
+    -54.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_10",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    -9.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_11",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    16.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_12",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    47
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_13",
+   "piece": "lamp_quay",
+   "at": [
+    116.6,
+    64.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_14",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    83.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_15",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    123
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_16",
+   "piece": "lamp_quay",
+   "at": [
+    120.4,
+    149
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_17",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    162
+   ]
+  },
+  {
+   "id": "lamp.kbr_quay_18",
+   "piece": "lamp_quay",
+   "at": [
+    115.4,
+    -153
+   ]
+  },
+  {
    "id": "lamp.kbr_grain_1",
    "piece": "lamp_pier",
    "at": [
@@ -25446,6 +26584,54 @@
    ]
   },
   {
+   "id": "lamp.kbr_grain_7",
+   "piece": "lamp_pier",
+   "at": [
+    156,
+    -9
+   ]
+  },
+  {
+   "id": "lamp.kbr_grain_8",
+   "piece": "lamp_pier",
+   "at": [
+    188,
+    -9
+   ]
+  },
+  {
+   "id": "lamp.kbr_grain_9",
+   "piece": "lamp_pier",
+   "at": [
+    220,
+    -9
+   ]
+  },
+  {
+   "id": "lamp.kbr_grain_10",
+   "piece": "lamp_pier",
+   "at": [
+    252,
+    -9
+   ]
+  },
+  {
+   "id": "lamp.kbr_grain_11",
+   "piece": "lamp_pier",
+   "at": [
+    279,
+    -12.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_grain_12",
+   "piece": "lamp_pier",
+   "at": [
+    275.5,
+    -31.4
+   ]
+  },
+  {
    "id": "lamp.kbr_freight_1",
    "piece": "lamp_pier",
    "at": [
@@ -25475,6 +26661,102 @@
    "at": [
     304.4,
     52
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_5",
+   "piece": "lamp_pier",
+   "at": [
+    131.5,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_6",
+   "piece": "lamp_pier",
+   "at": [
+    151.5,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_7",
+   "piece": "lamp_pier",
+   "at": [
+    185,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_8",
+   "piece": "lamp_pier",
+   "at": [
+    207.5,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_9",
+   "piece": "lamp_pier",
+   "at": [
+    242,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_10",
+   "piece": "lamp_pier",
+   "at": [
+    262.5,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_11",
+   "piece": "lamp_pier",
+   "at": [
+    278.5,
+    58.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_12",
+   "piece": "lamp_pier",
+   "at": [
+    159.5,
+    82.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_13",
+   "piece": "lamp_pier",
+   "at": [
+    182,
+    82.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_14",
+   "piece": "lamp_pier",
+   "at": [
+    230,
+    82.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_15",
+   "piece": "lamp_pier",
+   "at": [
+    277,
+    82.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_freight_16",
+   "piece": "lamp_pier",
+   "at": [
+    298.5,
+    82.8
    ]
   },
   {
@@ -25510,6 +26792,102 @@
    ]
   },
   {
+   "id": "lamp.kbr_paper_5",
+   "piece": "lamp_pier",
+   "at": [
+    298.2,
+    162.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_6",
+   "piece": "lamp_pier",
+   "at": [
+    139.5,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_7",
+   "piece": "lamp_pier",
+   "at": [
+    164.5,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_8",
+   "piece": "lamp_pier",
+   "at": [
+    189,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_9",
+   "piece": "lamp_pier",
+   "at": [
+    212.5,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_10",
+   "piece": "lamp_pier",
+   "at": [
+    235.5,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_11",
+   "piece": "lamp_pier",
+   "at": [
+    257.5,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_12",
+   "piece": "lamp_pier",
+   "at": [
+    279.5,
+    138.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_13",
+   "piece": "lamp_pier",
+   "at": [
+    163,
+    163
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_14",
+   "piece": "lamp_pier",
+   "at": [
+    210,
+    163
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_15",
+   "piece": "lamp_pier",
+   "at": [
+    232,
+    163
+   ]
+  },
+  {
+   "id": "lamp.kbr_paper_16",
+   "piece": "lamp_pier",
+   "at": [
+    274,
+    162
+   ]
+  },
+  {
    "id": "lamp.kbr_fish_1",
    "piece": "lamp_quay",
    "at": [
@@ -25531,6 +26909,30 @@
    "at": [
     192,
     -161
+   ]
+  },
+  {
+   "id": "lamp.kbr_fish_4",
+   "piece": "lamp_quay",
+   "at": [
+    133,
+    -158
+   ]
+  },
+  {
+   "id": "lamp.kbr_fish_5",
+   "piece": "lamp_quay",
+   "at": [
+    152,
+    -158
+   ]
+  },
+  {
+   "id": "lamp.kbr_fish_6",
+   "piece": "lamp_quay",
+   "at": [
+    171,
+    -158
    ]
   },
   {
@@ -25686,6 +27088,78 @@
    ]
   },
   {
+   "id": "lamp.kbr_platform_11",
+   "piece": "lamp_platform",
+   "at": [
+    -303,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_12",
+   "piece": "lamp_platform",
+   "at": [
+    -276,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_13",
+   "piece": "lamp_platform",
+   "at": [
+    -244,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_14",
+   "piece": "lamp_platform",
+   "at": [
+    -226.5,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_15",
+   "piece": "lamp_platform",
+   "at": [
+    -209.5,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_16",
+   "piece": "lamp_platform",
+   "at": [
+    -193,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_17",
+   "piece": "lamp_platform",
+   "at": [
+    -177,
+    -18
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_18",
+   "piece": "lamp_platform",
+   "at": [
+    -137.5,
+    -19
+   ]
+  },
+  {
+   "id": "lamp.kbr_platform_19",
+   "piece": "lamp_platform",
+   "at": [
+    -113.5,
+    -18
+   ]
+  },
+  {
    "id": "lamp.kbr_crossing_1",
    "piece": "lamp_post",
    "at": [
@@ -25822,6 +27296,134 @@
    ]
   },
   {
+   "id": "lamp.kbr_second_10",
+   "piece": "lamp_post",
+   "at": [
+    -318.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_11",
+   "piece": "lamp_post",
+   "at": [
+    -286,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_12",
+   "piece": "lamp_post",
+   "at": [
+    -270.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_13",
+   "piece": "lamp_post",
+   "at": [
+    -242,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_14",
+   "piece": "lamp_post",
+   "at": [
+    -226.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_15",
+   "piece": "lamp_post",
+   "at": [
+    -196,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_16",
+   "piece": "lamp_post",
+   "at": [
+    -178.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_17",
+   "piece": "lamp_post",
+   "at": [
+    -146.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_18",
+   "piece": "lamp_post",
+   "at": [
+    -129.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_19",
+   "piece": "lamp_post",
+   "at": [
+    -100.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_20",
+   "piece": "lamp_post",
+   "at": [
+    -85,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_21",
+   "piece": "lamp_post",
+   "at": [
+    -59,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_22",
+   "piece": "lamp_post",
+   "at": [
+    -43.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_23",
+   "piece": "lamp_post",
+   "at": [
+    -17.5,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_24",
+   "piece": "lamp_post",
+   "at": [
+    -2,
+    -112.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_second_25",
+   "piece": "lamp_post",
+   "at": [
+    45,
+    -112.3
+   ]
+  },
+  {
    "id": "lamp.kbr_third_1",
    "piece": "lamp_post",
    "at": [
@@ -25883,6 +27485,158 @@
    "at": [
     23,
     -154
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_9",
+   "piece": "lamp_post",
+   "at": [
+    -322,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_10",
+   "piece": "lamp_post",
+   "at": [
+    -296.5,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_11",
+   "piece": "lamp_post",
+   "at": [
+    -276.5,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_12",
+   "piece": "lamp_post",
+   "at": [
+    -257,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_13",
+   "piece": "lamp_post",
+   "at": [
+    -222,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_14",
+   "piece": "lamp_post",
+   "at": [
+    -205,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_15",
+   "piece": "lamp_post",
+   "at": [
+    -174.5,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_16",
+   "piece": "lamp_post",
+   "at": [
+    -158.5,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_17",
+   "piece": "lamp_post",
+   "at": [
+    -131,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_18",
+   "piece": "lamp_post",
+   "at": [
+    -100,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_19",
+   "piece": "lamp_post",
+   "at": [
+    -84,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_20",
+   "piece": "lamp_post",
+   "at": [
+    -56,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_21",
+   "piece": "lamp_post",
+   "at": [
+    -40,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_22",
+   "piece": "lamp_post",
+   "at": [
+    -24,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_23",
+   "piece": "lamp_post",
+   "at": [
+    6.5,
+    -154.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_24",
+   "piece": "lamp_post",
+   "at": [
+    41.1,
+    -155.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_25",
+   "piece": "lamp_post",
+   "at": [
+    58.2,
+    -156.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_26",
+   "piece": "lamp_post",
+   "at": [
+    76.7,
+    -157.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_third_27",
+   "piece": "lamp_post",
+   "at": [
+    93.1,
+    -157.9
    ]
   },
   {
@@ -25950,6 +27704,134 @@
    ]
   },
   {
+   "id": "lamp.kbr_fourth_9",
+   "piece": "lamp_post",
+   "at": [
+    -280,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_10",
+   "piece": "lamp_post",
+   "at": [
+    -242.5,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_11",
+   "piece": "lamp_post",
+   "at": [
+    -223,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_12",
+   "piece": "lamp_post",
+   "at": [
+    -205.5,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_13",
+   "piece": "lamp_post",
+   "at": [
+    -172,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_14",
+   "piece": "lamp_post",
+   "at": [
+    -156,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_15",
+   "piece": "lamp_post",
+   "at": [
+    -128.5,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_16",
+   "piece": "lamp_post",
+   "at": [
+    -100,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_17",
+   "piece": "lamp_post",
+   "at": [
+    -84,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_18",
+   "piece": "lamp_post",
+   "at": [
+    -53,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_19",
+   "piece": "lamp_post",
+   "at": [
+    -20,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_20",
+   "piece": "lamp_post",
+   "at": [
+    -4,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_21",
+   "piece": "lamp_post",
+   "at": [
+    24.9,
+    -203.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_22",
+   "piece": "lamp_post",
+   "at": [
+    57.9,
+    -202.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_23",
+   "piece": "lamp_post",
+   "at": [
+    74.7,
+    -201.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fourth_24",
+   "piece": "lamp_post",
+   "at": [
+    90.9,
+    -198.1
+   ]
+  },
+  {
    "id": "lamp.kbr_fifth_1",
    "piece": "lamp_post",
    "at": [
@@ -25990,6 +27872,110 @@
    ]
   },
   {
+   "id": "lamp.kbr_fifth_6",
+   "piece": "lamp_post",
+   "at": [
+    -178,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_7",
+   "piece": "lamp_post",
+   "at": [
+    -159,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_8",
+   "piece": "lamp_post",
+   "at": [
+    -126.5,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_9",
+   "piece": "lamp_post",
+   "at": [
+    -111.5,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_10",
+   "piece": "lamp_post",
+   "at": [
+    -81,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_11",
+   "piece": "lamp_post",
+   "at": [
+    -62.5,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_12",
+   "piece": "lamp_post",
+   "at": [
+    -26.5,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_13",
+   "piece": "lamp_post",
+   "at": [
+    -7.5,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_14",
+   "piece": "lamp_post",
+   "at": [
+    25,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_15",
+   "piece": "lamp_post",
+   "at": [
+    42.5,
+    -254
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_16",
+   "piece": "lamp_post",
+   "at": [
+    76.1,
+    -252.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_17",
+   "piece": "lamp_post",
+   "at": [
+    97.2,
+    -257.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_fifth_18",
+   "piece": "lamp_post",
+   "at": [
+    115.7,
+    -247.7
+   ]
+  },
+  {
    "id": "lamp.kbr_row_1",
    "piece": "lamp_post",
    "at": [
@@ -26019,6 +28005,102 @@
    "at": [
     9,
     160.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_5",
+   "piece": "lamp_post",
+   "at": [
+    -7.5,
+    161.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_6",
+   "piece": "lamp_post",
+   "at": [
+    -24,
+    161.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_7",
+   "piece": "lamp_post",
+   "at": [
+    -40,
+    161.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_8",
+   "piece": "lamp_post",
+   "at": [
+    -74,
+    161.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_9",
+   "piece": "lamp_post",
+   "at": [
+    -90.5,
+    161.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_10",
+   "piece": "lamp_post",
+   "at": [
+    -107,
+    161.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_11",
+   "piece": "lamp_post",
+   "at": [
+    -142,
+    162.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_12",
+   "piece": "lamp_post",
+   "at": [
+    -158,
+    162.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_13",
+   "piece": "lamp_post",
+   "at": [
+    -174,
+    162.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_14",
+   "piece": "lamp_post",
+   "at": [
+    -190,
+    162.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_15",
+   "piece": "lamp_post",
+   "at": [
+    -223.4,
+    161.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_row_16",
+   "piece": "lamp_post",
+   "at": [
+    -239.4,
+    160.5
    ]
   },
   {
@@ -26078,6 +28160,126 @@
    ]
   },
   {
+   "id": "lamp.kbr_park_8",
+   "piece": "lamp_post",
+   "at": [
+    115.7,
+    -189.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_9",
+   "piece": "lamp_post",
+   "at": [
+    129.8,
+    -196.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_10",
+   "piece": "lamp_post",
+   "at": [
+    161.7,
+    -204.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_11",
+   "piece": "lamp_post",
+   "at": [
+    181.2,
+    -210
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_12",
+   "piece": "lamp_post",
+   "at": [
+    196.4,
+    -210.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_13",
+   "piece": "lamp_post",
+   "at": [
+    237,
+    -209.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_14",
+   "piece": "lamp_post",
+   "at": [
+    256.9,
+    -208.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_15",
+   "piece": "lamp_post",
+   "at": [
+    275.4,
+    -206.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_16",
+   "piece": "lamp_post",
+   "at": [
+    311.9,
+    -197.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_17",
+   "piece": "lamp_post",
+   "at": [
+    331,
+    -193.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_18",
+   "piece": "lamp_post",
+   "at": [
+    349.4,
+    -189.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_19",
+   "piece": "lamp_post",
+   "at": [
+    366.3,
+    -184.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_20",
+   "piece": "lamp_post",
+   "at": [
+    142.1,
+    -236.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_21",
+   "piece": "lamp_post",
+   "at": [
+    159.2,
+    -228.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_park_22",
+   "piece": "lamp_post",
+   "at": [
+    244.9,
+    -232.2
+   ]
+  },
+  {
    "id": "lamp.kbr_far_1",
    "piece": "lamp_post",
    "at": [
@@ -26099,6 +28301,1022 @@
    "at": [
     148,
     259
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_1",
+   "piece": "lamp_post",
+   "at": [
+    -162.2,
+    -67.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_2",
+   "piece": "lamp_post",
+   "at": [
+    -177.4,
+    -72
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_3",
+   "piece": "lamp_post",
+   "at": [
+    -194.3,
+    -74.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_4",
+   "piece": "lamp_post",
+   "at": [
+    -211.5,
+    -74.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_5",
+   "piece": "lamp_post",
+   "at": [
+    -226.5,
+    -74.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_6",
+   "piece": "lamp_post",
+   "at": [
+    -244,
+    -74.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_7",
+   "piece": "lamp_post",
+   "at": [
+    -261.6,
+    -74.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_8",
+   "piece": "lamp_post",
+   "at": [
+    -279.6,
+    -74
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_9",
+   "piece": "lamp_post",
+   "at": [
+    -297.6,
+    -73.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_10",
+   "piece": "lamp_post",
+   "at": [
+    -310.6,
+    -73.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_west_11",
+   "piece": "lamp_post",
+   "at": [
+    -323.6,
+    -72.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_1",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    -47.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_2",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    -21
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_3",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    -3
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_4",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    14.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_5",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    44.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_6",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    62
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_7",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    78.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_8",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    95.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_9",
+   "piece": "lamp_post",
+   "at": [
+    11.3,
+    111
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_10",
+   "piece": "lamp_post",
+   "at": [
+    12.3,
+    130
+   ]
+  },
+  {
+   "id": "lamp.kbr_harbour_11",
+   "piece": "lamp_post",
+   "at": [
+    12.3,
+    146.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_1",
+   "piece": "lamp_post",
+   "at": [
+    20.3,
+    -86
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_2",
+   "piece": "lamp_post",
+   "at": [
+    11.8,
+    -121
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_3",
+   "piece": "lamp_post",
+   "at": [
+    20.3,
+    -140
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_4",
+   "piece": "lamp_post",
+   "at": [
+    20.3,
+    -152
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_5",
+   "piece": "lamp_post",
+   "at": [
+    20.3,
+    -169.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_6",
+   "piece": "lamp_post",
+   "at": [
+    20.3,
+    -187
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_7",
+   "piece": "lamp_post",
+   "at": [
+    20.8,
+    -220
+   ]
+  },
+  {
+   "id": "lamp.kbr_bridge_8",
+   "piece": "lamp_post",
+   "at": [
+    11.8,
+    -237
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_1",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -85
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_2",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -120
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_3",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -138.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_4",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -169.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_5",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -188
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_6",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -218.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_union_7",
+   "piece": "lamp_post",
+   "at": [
+    -104.3,
+    -236
+   ]
+  },
+  {
+   "id": "lamp.kbr_station_1",
+   "piece": "lamp_post",
+   "at": [
+    -226.3,
+    -94
+   ]
+  },
+  {
+   "id": "lamp.kbr_station_2",
+   "piece": "lamp_post",
+   "at": [
+    -226.3,
+    -129.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_station_3",
+   "piece": "lamp_post",
+   "at": [
+    -226.3,
+    -146.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_station_4",
+   "piece": "lamp_post",
+   "at": [
+    -226.3,
+    -163.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_station_5",
+   "piece": "lamp_post",
+   "at": [
+    -226.3,
+    -180.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_station_6",
+   "piece": "lamp_post",
+   "at": [
+    -226.3,
+    -197
+   ]
+  },
+  {
+   "id": "lamp.kbr_rink_1",
+   "piece": "lamp_post",
+   "at": [
+    -326.3,
+    -86.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_rink_2",
+   "piece": "lamp_post",
+   "at": [
+    -326.3,
+    -104
+   ]
+  },
+  {
+   "id": "lamp.kbr_rink_3",
+   "piece": "lamp_post",
+   "at": [
+    -326.3,
+    -119
+   ]
+  },
+  {
+   "id": "lamp.kbr_rink_4",
+   "piece": "lamp_post",
+   "at": [
+    -326.3,
+    -134
+   ]
+  },
+  {
+   "id": "lamp.kbr_rink_5",
+   "piece": "lamp_post",
+   "at": [
+    -326.3,
+    -149
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_1",
+   "piece": "lamp_post",
+   "at": [
+    99.6,
+    -170.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_2",
+   "piece": "lamp_post",
+   "at": [
+    98.9,
+    -187.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_3",
+   "piece": "lamp_post",
+   "at": [
+    99.2,
+    -205.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_4",
+   "piece": "lamp_post",
+   "at": [
+    100.3,
+    -221.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_5",
+   "piece": "lamp_post",
+   "at": [
+    109.7,
+    -236.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_6",
+   "piece": "lamp_post",
+   "at": [
+    137.4,
+    -253.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_7",
+   "piece": "lamp_post",
+   "at": [
+    157.4,
+    -254.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_8",
+   "piece": "lamp_post",
+   "at": [
+    177.1,
+    -247.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_9",
+   "piece": "lamp_post",
+   "at": [
+    196.1,
+    -248.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_10",
+   "piece": "lamp_post",
+   "at": [
+    214.5,
+    -248.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_11",
+   "piece": "lamp_post",
+   "at": [
+    232.5,
+    -248.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_12",
+   "piece": "lamp_post",
+   "at": [
+    249.5,
+    -248.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_13",
+   "piece": "lamp_post",
+   "at": [
+    284,
+    -254.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_14",
+   "piece": "lamp_post",
+   "at": [
+    304,
+    -254.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_15",
+   "piece": "lamp_post",
+   "at": [
+    323,
+    -254.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_16",
+   "piece": "lamp_post",
+   "at": [
+    357,
+    -253.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_17",
+   "piece": "lamp_post",
+   "at": [
+    373.5,
+    -253.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_shore_18",
+   "piece": "lamp_post",
+   "at": [
+    389.5,
+    -253.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_1",
+   "piece": "lamp_post",
+   "at": [
+    26,
+    31.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_2",
+   "piece": "lamp_post",
+   "at": [
+    45.4,
+    38.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_3",
+   "piece": "lamp_post",
+   "at": [
+    63.7,
+    43
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_4",
+   "piece": "lamp_post",
+   "at": [
+    82.6,
+    46
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_5",
+   "piece": "lamp_post",
+   "at": [
+    98.4,
+    46.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_6",
+   "piece": "lamp_post",
+   "at": [
+    28,
+    75.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_7",
+   "piece": "lamp_post",
+   "at": [
+    48.4,
+    77
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_8",
+   "piece": "lamp_post",
+   "at": [
+    68.4,
+    77.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_9",
+   "piece": "lamp_post",
+   "at": [
+    86.1,
+    82.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_10",
+   "piece": "lamp_post",
+   "at": [
+    98.4,
+    93.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_11",
+   "piece": "lamp_post",
+   "at": [
+    104.9,
+    109.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_goods_12",
+   "piece": "lamp_post",
+   "at": [
+    117,
+    136.7
+   ]
+  },
+  {
+   "id": "lamp.kbr_mill_road_1",
+   "piece": "lamp_post",
+   "at": [
+    138.5,
+    267.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_mill_road_2",
+   "piece": "lamp_post",
+   "at": [
+    165,
+    265.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_tug_1",
+   "piece": "lamp_post",
+   "at": [
+    96,
+    -91.9
+   ]
+  },
+  {
+   "id": "lamp.kbr_tug_2",
+   "piece": "lamp_post",
+   "at": [
+    81.5,
+    -89.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_tug_3",
+   "piece": "lamp_post",
+   "at": [
+    68.5,
+    -90.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_tug_4",
+   "piece": "lamp_post",
+   "at": [
+    52,
+    -94
+   ]
+  },
+  {
+   "id": "lamp.kbr_express_1",
+   "piece": "lamp_post",
+   "at": [
+    -167.8,
+    -38.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_express_2",
+   "piece": "lamp_post",
+   "at": [
+    -151.5,
+    -31.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_express_3",
+   "piece": "lamp_post",
+   "at": [
+    -135.5,
+    -31.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_wagon_1",
+   "piece": "lamp_post",
+   "at": [
+    -36.6,
+    -33
+   ]
+  },
+  {
+   "id": "lamp.kbr_wagon_2",
+   "piece": "lamp_post",
+   "at": [
+    -17.1,
+    -26.5
+   ]
+  },
+  {
+   "id": "lamp.kbr_wagon_3",
+   "piece": "lamp_post",
+   "at": [
+    0.7,
+    -33.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_1",
+   "piece": "lamp_quay",
+   "at": [
+    173.6,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_2",
+   "piece": "lamp_quay",
+   "at": [
+    220,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_3",
+   "piece": "lamp_quay",
+   "at": [
+    239,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_4",
+   "piece": "lamp_quay",
+   "at": [
+    258,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_5",
+   "piece": "lamp_quay",
+   "at": [
+    276.5,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_6",
+   "piece": "lamp_quay",
+   "at": [
+    324,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_7",
+   "piece": "lamp_quay",
+   "at": [
+    343,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_8",
+   "piece": "lamp_quay",
+   "at": [
+    362,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_9",
+   "piece": "lamp_quay",
+   "at": [
+    380.5,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_wharf_10",
+   "piece": "lamp_quay",
+   "at": [
+    425,
+    227.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_round_1",
+   "piece": "lamp_quay",
+   "at": [
+    -362.5,
+    84.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_round_2",
+   "piece": "lamp_quay",
+   "at": [
+    -319.5,
+    87.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_round_3",
+   "piece": "lamp_quay",
+   "at": [
+    -299.5,
+    88.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_round_4",
+   "piece": "lamp_quay",
+   "at": [
+    -280,
+    89.3
+   ]
+  },
+  {
+   "id": "lamp.kbr_shed_1",
+   "piece": "lamp_post",
+   "at": [
+    43,
+    -32.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_shed_2",
+   "piece": "lamp_post",
+   "at": [
+    63,
+    -32.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_shed_3",
+   "piece": "lamp_post",
+   "at": [
+    81.5,
+    -32.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_1",
+   "piece": "lamp_post",
+   "at": [
+    85.4,
+    -177
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_2",
+   "piece": "lamp_post",
+   "at": [
+    -278.6,
+    -102
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_3",
+   "piece": "lamp_post",
+   "at": [
+    -57.6,
+    -94
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_4",
+   "piece": "lamp_post",
+   "at": [
+    293.4,
+    -244
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_5",
+   "piece": "lamp_post",
+   "at": [
+    -172.2,
+    -174.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_6",
+   "piece": "lamp_post",
+   "at": [
+    -137.8,
+    -175
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_7",
+   "piece": "lamp_post",
+   "at": [
+    -51.4,
+    -174.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_8",
+   "piece": "lamp_post",
+   "at": [
+    34.4,
+    -175.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_9",
+   "piece": "lamp_post",
+   "at": [
+    492.9,
+    -159.4
+   ]
+  },
+  {
+   "id": "lamp.kbr_door_10",
+   "piece": "lamp_post",
+   "at": [
+    -72.3,
+    -167.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_hall_1",
+   "piece": "lamp_square",
+   "at": [
+    -203.4,
+    -101
+   ]
+  },
+  {
+   "id": "lamp.kbr_hall_2",
+   "piece": "lamp_square",
+   "at": [
+    -196.6,
+    -101
+   ]
+  },
+  {
+   "id": "lamp.kbr_hall_3",
+   "piece": "lamp_square",
+   "at": [
+    -274.7,
+    -56.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_1",
+   "piece": "lamp_post",
+   "at": [
+    188.9,
+    -213.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_2",
+   "piece": "lamp_post",
+   "at": [
+    213.5,
+    -217.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_3",
+   "piece": "lamp_post",
+   "at": [
+    205.8,
+    -231.6
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_4",
+   "piece": "lamp_post",
+   "at": [
+    190.2,
+    -230.8
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_5",
+   "piece": "lamp_post",
+   "at": [
+    309.2,
+    -237.2
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_6",
+   "piece": "lamp_post",
+   "at": [
+    312.6,
+    -220.1
+   ]
+  },
+  {
+   "id": "lamp.kbr_garden_7",
+   "piece": "lamp_post",
+   "at": [
+    320.2,
+    -205.2
    ]
   }
  ],
@@ -26913,20 +30131,20 @@
   },
   "buildings": 119,
   "paintM2": {
-   "Woodsfloor": 193284.75,
-   "Grass": 190766.25,
+   "Grass": 223093.5,
+   "Woodsfloor": 160036,
    "Silt": 138340.75,
-   "Dirt": 95346.75,
-   "Path": 49905,
+   "Dirt": 95440.75,
+   "Path": 49881,
    "Lawn": 16092,
    "Shingle": 15424.5,
-   "Heath": 5680.25,
+   "Heath": 6507.75,
    "Mud": 2826.75,
    "Marram": 2476,
    "Sedge": 1634,
    "Sand": 1274.5,
    "Rockweed": 1020,
-   "Tilled": 960,
+   "Tilled": 984,
    "Talus": 700.5,
    "Marsh": 659.25,
    "Shelf": 408.75
@@ -26937,9 +30155,9 @@
    "file": "KingsbridgeSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2240 x 1280",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3389274,
-   "fileSha256": "c061259e567a58419a3069b5f01e05b3e73d7bf3561736cea9314dd3f44504f7",
-   "pixelsSha256": "8a942be82dd281f782b7a2e69f058bbe066a57a13ee5d2ae74513ef52bd6efc6"
+   "fileBytes": 3117577,
+   "fileSha256": "395a80f60281875c4783b9843c060886fd79166961507a7483dd88db8aad631f",
+   "pixelsSha256": "127635125923c6b98d32533640703d0a5902cb6b8a6d91e0b1c8cb99fc139d9b"
   },
   "still": {
    "file": "KingsbridgeSeabed_StillTex_plan.png",
@@ -26953,17 +30171,17 @@
    "file": "KingsbridgeSplatA.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 169743,
-   "fileSha256": "a46ca294a56237f3b112d572c8453f0deb4f710f5668ad263530dcd10219b2c7",
-   "pixelsSha256": "fbc0e9e118b7790fbe5a044847ba64b6b29fd5699cbdaea7717fe61452a0c26e"
+   "fileBytes": 186277,
+   "fileSha256": "1025d0b2d860a99e5d4c5e7412dd267285b24e37a79ce5819568ccc1ecbb2e04",
+   "pixelsSha256": "7d01bac90d1188e925a274eee589d10d4c4bf90d6da76606c333fa0be83b6c8c"
   },
   "splatB": {
    "file": "KingsbridgeSplatB.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 78665,
-   "fileSha256": "61acff5ca855c1ede64a9cd758a71fc1b134d2dfdd6f70805dc30acd5a5d1830",
-   "pixelsSha256": "0b01e01ab23e9515b384d86facbe969e65e79ad9e698fd70fdd64ce1d4e44e7e"
+   "fileBytes": 78790,
+   "fileSha256": "801c1661d1a19d59d49701f7d4a97031dcdafd88c5513e53db09691d55aae06c",
+   "pixelsSha256": "7259dd76d278039ec14fdd5bb62517e92845f96e99dde7275ae47697e162b572"
   },
   "splatC": {
    "file": "KingsbridgeSplatC.png",
@@ -26993,9 +30211,9 @@
    "file": "KingsbridgeSplatF.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 116816,
-   "fileSha256": "a69542c6b1a9bf06428ae21b8ca7188fbadcadf08eff975c8ad63bd1da861525",
-   "pixelsSha256": "d559019f5c86aae56ae82a4cb9fbf31c406c5a38194fa362d7fd2a963ad1b4bc"
+   "fileBytes": 111765,
+   "fileSha256": "9ccec80f67004e20025f3cdc4b9d23b76a7fc8b0f2c7fa91bd451c55536b9bae",
+   "pixelsSha256": "0fdd57d391a25ea1f5e4116b555571e14576cf6a60ec4a8a1c311b0519eaf966"
   }
  }
 }

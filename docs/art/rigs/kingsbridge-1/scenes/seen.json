@@ -9,6 +9,6 @@
  "8": {"snow_e":1,"driver":1,"snow_a":1,"snow_c":1,"snow_b":0.88},
  "9": {"head_talk":1,"head_talk_b":1,"head_rod":1,"head_agent":1,"head_master":1,"head_mug":1,"head_lines":1},
  "10": {"noon_c":1,"noon_a":1,"noon_d":1,"noon_e":1,"noon_g":1,"noon_h":1,"noon_b":1,"noon_f":1},
- "11": {"see_driver":1,"see_fireman":1,"see_wave":1,"see_old":1,"see_class_a":1,"see_mother":1,"see_class_b":1,"see_teacher":1,"see_class_c":1,"see_pair":1,"see_sunday":1,"see_draws":0.99},
+ "11": {"see_driver":1,"see_fireman":0.97,"see_wave":1,"see_old":1,"see_class_a":1,"see_mother":1,"see_class_b":1,"see_teacher":1,"see_class_c":1,"see_pair":1,"see_sunday":1,"see_draws":0.99},
  "12": {"dusk_buys":1,"dusk_pair":1,"dusk_porter":1}
 }
