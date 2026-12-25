@@ -249,7 +249,7 @@ namespace HiddenHarbours.Art
             // hull consumers read — that shared instance is the whole reason the lee the player sees is
             // the lee the boat feels.
             PublishFetchGlobals(GameServices.WaveFetch, GameServices.FetchWindAt(env, time, in field));
-            PublishSwellGlobals(GameServices.SwellClimate, env.WorldSeed, time, GameServices.SecondsPerDay, GameServices.SwellShelter);
+            PublishSwellGlobals(GameServices.SwellClimate, env.WeatherSeeds, time, GameServices.SecondsPerDay, GameServices.SwellShelter);
 
             // BREAKING (ADR 0040) rides alongside both: it consumes the SAME eased trains that were
             // just published and the SAME fetch settings, so the surf line the player sees stands on
@@ -327,7 +327,7 @@ namespace HiddenHarbours.Art
             PublishSwellGlobals(null, 0, 0.0, 1f);
         }
 
-        public static void PublishSwellGlobals(SwellClimateDef climate, int seed, double time, float secondsPerDay,
+        public static void PublishSwellGlobals(SwellClimateDef climate, WeatherSeeds seed, double time, float secondsPerDay,
                                               SwellShelterSettings shelter = default)
         {
             PublishSwellShelterGlobals(in shelter);

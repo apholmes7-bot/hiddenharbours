@@ -63,7 +63,8 @@ namespace HiddenHarbours.Tests.EditMode
         private void Set(string field, object value) => typeof(EnvironmentService).GetField(field, Hidden).SetValue(_service, value);
 
         [Test]
-        public void NoReadOfTheWeatherMakesGarbage_ThroughTheHoursAndAcrossJumps([Values(true, false)] bool ownWind)
+        public void NoReadOfTheWeatherMakesGarbage_ThroughTheHoursAndAcrossJumps(
+            [Values(true, false)] bool ownWind, [Values(true, false)] bool drawnSeed)
         {
             Assert.That(() => { GC.KeepAlive(new byte[1024]); }, Is.AllocatingGCMemory(), "control: the recorder records");
             if (ownWind)
@@ -71,12 +72,22 @@ namespace HiddenHarbours.Tests.EditMode
                 Set(StPetersLayerRefresh.WindField, AssetDatabase.LoadAssetAtPath<WindProfileDef>(StPetersLayerRefresh.WindAssetPath));
                 _service.StandIn("region.st_peters");
             }
+            if (drawnSeed)
+            {
+                // a game of its own: the authored weather, the change to its own on the eighth day, and after it
+                var save = new NeighbourTalkFakes.Save();
+                save.Data.WorldSeed = _service.FairSeed(2026);
+                GameServices.Save = save;
+                Assert.AreNotEqual(WorldSeeds.Authored, _service.WorldSeed);
+            }
             float sum = 0f;
             var parts = new (string Name, TestDelegate Read)[]
             {
                 ("the sample", () => sum += _service.Sample().WindVector.x),
                 ("the wind at a time", () => sum += _service.WaveWindAt(_clock.TotalSeconds).Wind.x),
                 ("the sight at a time", () => sum += ((IVisibilitySource)_service).VisibilityAt(_clock.TotalSeconds)),
+                ("the sea state at a time", () => sum += ((IEnvironmentService)_service).SeaState01At(_clock.TotalSeconds)),
+                ("the seeds", () => sum += _service.WorldSeed + _service.WeatherSeeds.Own),
                 ("the tide", () => sum += ((IEnvironmentService)_service).TideHeightAt(_clock.TotalSeconds)),
                 ("the water level", () => sum += ((IEnvironmentService)_service).WaterLevelAt(_clock.TotalSeconds)),
                 ("the snow", () => sum += GameServices.SnowToday.Cover),

@@ -254,7 +254,8 @@ namespace HiddenHarbours.App
             IEnvironmentService env = GameServices.Environment;
             double now = clock.TotalSeconds;
             double secondsPerDay = GameServices.SecondsPerDay;
-            int seed = env.WorldSeed;
+            WeatherSeeds seeds = env.WeatherSeeds;
+            int seed = seeds.Own;
             int dayIndex = NpcPotDay.DayIndexOf(now, secondsPerDay);
 
             float level = 0f;
@@ -277,9 +278,9 @@ namespace HiddenHarbours.App
                     int startDayOfYear = config != null ? config.StartDayOfYear : GameConfig.DefaultDaysPerSeason;
                     // A boat with a limit of her own stays in when her region blows past it.
                     System.Func<double, float> wind = NpcPotDay.WindOver(boat.Def, env);
-                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear, wind);
-                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear, wind);
-                    boat.Catch = NpcPotDayCatch.Build(boat.Def, seed, boat.Today, boat.Yesterday, clock.Season,
+                    boat.Today = NpcPotDay.Build(boat.Def, seeds, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear, wind);
+                    boat.Yesterday = NpcPotDay.Build(boat.Def, seeds, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear, wind);
+                    boat.Catch = NpcPotDayCatch.Build(boat.Def, seeds, boat.Today, boat.Yesterday, clock.Season,
                                                       env.WaterLevelAt, secondsPerDay);
                     boat.Landing = NpcPotLanding.Build(boat.Def, boat.Today, boat.Catch);
                     boat.Seed = seed;

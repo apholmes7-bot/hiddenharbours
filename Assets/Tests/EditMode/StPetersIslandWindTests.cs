@@ -280,7 +280,7 @@ namespace HiddenHarbours.Tests.EditMode
             double hour = Config().SecondsPerHour;
             for (int day = 0; day < 7; day++)
             {
-                NpcPotDay plan = NpcPotDay.Build(def, service.WorldSeed, day, spd, NpcPotDay.WindOver(def, service));
+                NpcPotDay plan = NpcPotDay.Build(def, service.WeatherSeeds, day, spd, NpcPotDay.WindOver(def, service));
                 for (int i = 0; i < plan.TripDepartSeconds.Length; i++)
                 {
                     double from = plan.TripDepartSeconds[i] / hour - day * 24, to = plan.TripReturnSeconds[i] / hour - day * 24;

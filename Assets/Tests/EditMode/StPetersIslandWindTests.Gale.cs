@@ -88,12 +88,15 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine("  ten weeks of evenings: " + string.Join(", ", told.OrderBy(b => (int)b)));
         }
 
-        /// <summary>He is asked at every hour of five weeks in four worlds, and what he says is held against the wind
+        /// <summary>He is asked at every hour of five weeks in seven worlds, and what he says is held against the wind
         /// before, at and after that hour, read here minute by minute.</summary>
         [TestCase(12345)]
         [TestCase(1)]
         [TestCase(777)]
         [TestCase(987654)]
+        [TestCase(20251224)]
+        [TestCase(4711)]
+        [TestCase(9999999)]
         public void Basil_SpeaksOfTheHourHeIsAskedAt(int seed)
         {
             EnvironmentService service = SceneService();
@@ -262,13 +265,13 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(wind, "the island's wind can be asked for by region");
             for (int day = 0; day < 6; day++)
             {
-                NpcPotDay usual = NpcPotDay.Build(def, service.WorldSeed, day, spd), plan = NpcPotDay.Build(def, service.WorldSeed, day, spd, wind);
+                NpcPotDay usual = NpcPotDay.Build(def, service.WeatherSeeds, day, spd), plan = NpcPotDay.Build(def, service.WeatherSeeds, day, spd, wind);
                 Assert.AreEqual(usual.TripDepartSeconds, plan.TripDepartSeconds, $"day {day + 1}");
                 Assert.AreEqual(usual.HaulStart, plan.HaulStart, $"day {day + 1}");
                 Assert.AreEqual(usual.SetPositions, plan.SetPositions, $"day {day + 1}");
                 Assert.IsFalse(plan.HeldByWind(plan.DayStartSeconds), $"day {day + 1}");
             }
-            NpcPotDay before = NpcPotDay.Build(def, service.WorldSeed, Sunday, spd), sunday = NpcPotDay.Build(def, service.WorldSeed, Sunday, spd, wind);
+            NpcPotDay before = NpcPotDay.Build(def, service.WeatherSeeds, Sunday, spd), sunday = NpcPotDay.Build(def, service.WeatherSeeds, Sunday, spd, wind);
             double hour = Config().SecondsPerHour;
             float met = Puff(service, Sunday, before.TripDepartSeconds[0] / hour - Sunday * 24, before.TripReturnSeconds[0] / hour - Sunday * 24);
             Assert.GreaterOrEqual(met, def.StaysInFromWind, "control: at her usual hour she would sail into it");
@@ -284,8 +287,38 @@ namespace HiddenHarbours.Tests.EditMode
 
             // The same day read from another region.
             service.StandIn("region.nine_mile_creek");
-            NpcPotDay fromAway = NpcPotDay.Build(def, service.WorldSeed, Sunday, spd, NpcPotDay.WindOver(def, service));
+            NpcPotDay fromAway = NpcPotDay.Build(def, service.WeatherSeeds, Sunday, spd, NpcPotDay.WindOver(def, service));
             Assert.AreEqual(sunday.DepartSeconds, fromAway.DepartSeconds);
+        }
+
+        /// <summary>The neighbour's days are the game's own from the eighth on, and she still stays in for its gales; the
+        /// first week is everybody's.</summary>
+        [Test]
+        public void HerDays_AreTheGamesOwn_AndStillMindTheWind()
+        {
+            NpcPotDayDef def = Landry();
+            float spd = Config().SecondsPerDay;
+            NpcPotDay[] Weeks(int seed, out int held)
+            {
+                EnvironmentService service = SceneService();
+                Set(service, "_worldSeed", seed);
+                service.StandIn(Island);
+                Func<double, float> wind = NpcPotDay.WindOver(def, service);
+                NpcPotDay[] days = Enumerable.Range(0, 42).Select(day => NpcPotDay.Build(def, service.WeatherSeeds, day, spd, wind)).ToArray();
+                held = days.Skip(7).Count(p => p.StaysIn || p.WaitedSeconds > 0.0 || p.LeavesTheAfternoon);
+                return days;
+            }
+            NpcPotDay[] first = Weeks(12345, out _);
+            int heldInAll = 0;
+            foreach (int seed in new[] { 1, 777, 987654, 20251224, 4711 })
+            {
+                NpcPotDay[] own = Weeks(seed, out int held);
+                heldInAll += held;
+                for (int day = 0; day < 7; day++) Assert.AreEqual(first[day].SetPositions, own[day].SetPositions, $"seed {seed}, day {day + 1} is not the first week's");
+                Assert.IsTrue(Enumerable.Range(8, 30).Any(day => !first[day].StaysIn && !own[day].StaysIn && first[day].SetPositions[0] != own[day].SetPositions[0]),
+                    $"seed {seed}: she sets her pots as in every other game");
+            }
+            Assert.Greater(heldInAll, 5, "she no longer minds the wind");
         }
 
         /// <summary>From the second week every world has weather of its own: whatever blows, she is never out in more
@@ -294,6 +327,8 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase(777)]
         [TestCase(987654)]
         [TestCase(20251224)]
+        [TestCase(4711)]
+        [TestCase(9999999)]
         public void InAnyWorldsWeather_SheIsNeverOutInABlow_AndBasilIsRight(int seed)
         {
             EnvironmentService service = SceneService();
@@ -308,7 +343,7 @@ namespace HiddenHarbours.Tests.EditMode
             int sailed = 0, stayed = 0, waited = 0, hard = 0;
             for (int day = 0; day < 35; day++)
             {
-                NpcPotDay plan = NpcPotDay.Build(def, seed, day, spd, wind);
+                NpcPotDay plan = NpcPotDay.Build(def, service.WeatherSeeds, day, spd, wind);
                 if (plan.StaysIn) stayed++;
                 else
                 {

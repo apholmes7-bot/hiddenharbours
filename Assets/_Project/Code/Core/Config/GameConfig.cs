@@ -446,6 +446,9 @@ namespace HiddenHarbours.Core
         public float WeatherChangeHours = 6f;
         [Tooltip("Base fog tendency for the world (0..1). Regions add their own bias later.")]
         [Range(0f, 1f)] public float BaseFogBias = 0.15f;
+        [Tooltip("Every new game draws a seed: how long the first week's written weather blows, and what the " +
+                 "weather after it must hold for a seed to be taken.")]
+        public WorldSeedSettings WorldSeed = WorldSeedSettings.Default;
 
         [Header("On-foot / Wading")]
         [Tooltip("Deepest water still WALKABLE on foot (m). At/under this the player wades — walkable but " +

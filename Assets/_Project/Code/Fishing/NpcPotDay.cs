@@ -270,10 +270,10 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>A stable 0..1 draw for this boat, day, pot and stream. No hidden state.</summary>
-        public static float Hash01(int worldSeed, string defId, int dayIndex, int potIndex, int stream)
+        public static float Hash01(WeatherSeeds worldSeed, string defId, int dayIndex, int potIndex, int stream)
         {
             uint h = 2166136261u;
-            h = StableHash.Fold(h, worldSeed);
+            h = StableHash.Fold(h, worldSeed.OnDay(dayIndex));
             h = StableHash.Fold(h, defId);
             h = StableHash.Fold(h, dayIndex);
             h = StableHash.Fold(h, potIndex);
@@ -282,7 +282,7 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>Where day <paramref name="dayIndex"/>'s set puts pot <paramref name="potIndex"/> on the seabed.</summary>
-        public static Vector2 PotPosition(NpcPotDayDef def, int worldSeed, int dayIndex, int potIndex)
+        public static Vector2 PotPosition(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, int potIndex)
         {
             float shift = Hash01(worldSeed, def.Id, dayIndex, potIndex, StreamShift) * def.DailyShiftMeters;
             return def.StringStart + Along(def.StringBearingDegrees) * (potIndex * def.PotSpacingMeters + shift);
@@ -317,7 +317,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Builds the day. Call <see cref="Problem"/> first; a Def with a problem gives a day at the berth.
         /// Reads no season: every day is a working day (see the calendar overload).</summary>
-        public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+        public static NpcPotDay Build(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, double secondsPerDay,
                                       Func<double, float> windAt = null)
             => ReadsTheWind(def, windAt)
                 ? BuildInWind(def, worldSeed, dayIndex, secondsPerDay, windAt, null)
@@ -325,7 +325,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Day <paramref name="dayIndex"/> built as her setting day whatever her season says: what setting her
         /// whole string would take (a def with no season never has one on the calendar).</summary>
-        public static NpcPotDay BuildSettingDay(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay)
+        public static NpcPotDay BuildSettingDay(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, double secondsPerDay)
             => Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: true);
 
         /// <summary>
@@ -333,7 +333,7 @@ namespace HiddenHarbours.Fishing
         /// her pots ashore, and the first open day after a closed one is setting day. A Def with no season
         /// builds exactly the day the plain overload does.
         /// </summary>
-        public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+        public static NpcPotDay Build(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, double secondsPerDay,
                                       int daysPerSeason, int startDayOfYear, Func<double, float> windAt = null)
         {
             if (ReadsTheWind(def, windAt))
@@ -404,7 +404,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>The day under the wind. Every answer comes from the season, the seed and the wind of the hours
         /// concerned, so any day can be asked for by itself and nothing is saved.</summary>
-        private static NpcPotDay BuildInWind(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+        private static NpcPotDay BuildInWind(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, double secondsPerDay,
                                              Func<double, float> windAt, Func<int, bool> openOn)
         {
             bool Open(int d) => openOn == null || openOn(d);
@@ -492,11 +492,11 @@ namespace HiddenHarbours.Fishing
             }
         }
 
-        private static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+        private static NpcPotDay Build(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, double secondsPerDay,
                                        bool fishing, bool settingDay)
             => Build(def, worldSeed, dayIndex, secondsPerDay, fishing, settingDay, WindPlan.AsUsual, dayIndex - 1, dayIndex - 1);
 
-        private static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+        private static NpcPotDay Build(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, double secondsPerDay,
                                        bool fishing, bool settingDay, WindPlan plan, int morningLaid, int afternoonLaid)
         {
             var day = new NpcPotDay
@@ -608,7 +608,7 @@ namespace HiddenHarbours.Fishing
         /// Exactly the day a one-section string has always had. A hauling day of a Def that
         /// <see cref="SplitsTheDay"/> comes home after the morning's pots, lands, lies alongside, and goes out
         /// again for the rest (<see cref="NpcPotDayDef.SecondTripPots"/>).</summary>
-        private static void SailAndWork(NpcPotDayDef def, int worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
+        private static void SailAndWork(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
                                         ref Cursor cursor, bool settingDay, double secondsPerDay,
                                         bool goesOutAgain, int morningLaid, int afternoonLaid)
         {
@@ -878,7 +878,7 @@ namespace HiddenHarbours.Fishing
         /// 0..PotCount-1 (today's section, the ones drawn as floats) go over on the first trip, at the first pot
         /// of each mark.
         /// </summary>
-        private static void SetInTrips(NpcPotDayDef def, int worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
+        private static void SetInTrips(NpcPotDayDef def, WeatherSeeds worldSeed, int dayIndex, NpcPotDay day, List<Segment> segments,
                                        ref Cursor cursor)
         {
             int n = def.PotCount, total = day.StringPots;

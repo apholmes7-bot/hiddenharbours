@@ -57,6 +57,7 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             float _HullId;
             float _HullIdFore;
             float _HullIdForeSpan;
+            float _HHFigureOverlay;       // 1 on the overlay of a figure standing on her own feet, else unset = 0
             float _HHCalmMirrorMeshTag;   // global: 1 while the calm mirror runs (CalmMirror), else unset = 0
 
             // The figure pixel look (route 1, GameConfig.FigurePixelTarget; IsoFacetFigureTarget): the
@@ -69,15 +70,17 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             // A non-empty texel takes the place of the resolved pixel BEFORE the id test, so the test
             // keeps it for the overlay whose id it carries and drops it from every other: the
             // art-pixel image sorts exactly where the full-size one did.
-            float4 HHFigureOver(float4 c, float2 pos)
+            float4 HHFigureOver(float4 c, float2 pos, out bool isFigure)
             {
+                isFigure = false;
                 if (_HHFigurePixelMap.w < 0.5) return c;
                 int2 t = int2(floor((pos - _HHFigurePixelMap.xy) * _HHFigurePixelMap.z));
                 uint w, h;
                 _HHFigureScreenTex.GetDimensions(w, h);
                 if (any(t < 0) || t.x >= (int)w || t.y >= (int)h) return c;
                 float4 f = _HHFigureScreenTex.Load(int3(t, 0));
-                return f.a >= 0.5 / 255.0 ? f : c;
+                isFigure = f.a >= 0.5 / 255.0;
+                return isFigure ? f : c;
             }
 
             // True when a resolved alpha is one of THIS hull's ids. Ids are small integers over
@@ -488,7 +491,8 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                     if (encoded >= 0.5 && encoded < 1.0)
                         hull.rgb += _CausticColor.rgb * ((1.0 - encoded) * 2.0 * _HHHullCausticGain);
                 }
-                float4 c = HHFigureOver(hull, i.positionCS.xy);
+                bool isFigure;
+                float4 c = HHFigureOver(hull, i.positionCS.xy, isFigure);
                 // Only THIS hull's pixels — either of her ids.
                 clip(HHIsThisHull(c.a) ? 1.0 : -1.0);
                 clip(c.a - 0.5 / 255.0);
@@ -499,7 +503,11 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 if (room > 0.0 && SAMPLE_TEXTURE2D_LOD(_HHRoomSheet, sampler_HHRoomSheet, _HHRoomFoot.xy, 0).a < _HHRoomFoot.z)
                     room = 0.0;
                 float3 paint = c.rgb;
-                if (room < 1.0)
+                // Not for a figure: it keeps the light the pool gives the ground it stands on. Magnified, the depth
+                // and the id here belong to the mesh BEHIND it, so somebody in front of a truck wore the truck's
+                // dark side; at one screen pixel per art pixel they are its own, but its folds are finer than a
+                // pixel and its height is not the lamp's, and somebody beside a lamp went black.
+                if (room < 1.0 && !isFigure && _HHFigureOverlay < 0.5)
                     c.rgb *= HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel);
                 if (room > 0.0)
                 {

@@ -247,6 +247,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // what she carries is face over ground, so the pool's ground multiply leaves her lit by her face
             StringAssert.Contains("ratio *= (1.0 + col * f) / (1.0 + col * g);", shader);
             StringAssert.Contains("c.rgb *= HHLampFaceRatio(", shader);
+            // never on a figure: the face read at its pixel belongs to whatever stands behind it
+            StringAssert.Contains("if (room < 1.0 && !isFigure && _HHFigureOverlay < 0.5)", shader);
             StringAssert.Contains("#define HH_LAMP_FACE_MAX 32", shader);
             Assert.AreEqual(32, LampPoolSystem.MaxFaceLamps, "the arrays and the shader disagree on their size");
         }
