@@ -68,7 +68,8 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>The animals in his pictures, in the guide's order: how many pictures hold each, and the
-        /// earliest of them. Only animals that have a page for looking at.</summary>
+        /// earliest of them. Only animals that have a page for looking at, and one whose page waits for a good picture
+        /// only once there is one.</summary>
         public static List<NotebookMet> Sightings(SaveData save, string playerKey, PhotoCameraDef camera,
                                                   float secondsPerDay, IReadOnlyList<NotebookAnimalDef> animals)
         {
@@ -77,6 +78,7 @@ namespace HiddenHarbours.World
             string key = SavePlayerKeys.Normalise(playerKey);
             double day = secondsPerDay > 0f ? secondsPerDay : 1d;
             var first = new Dictionary<string, double>();
+            var good = new HashSet<string>();
 
             foreach (PhotoRecordDto photo in save.Photos)
             {
@@ -95,6 +97,7 @@ namespace HiddenHarbours.World
                         met.Add(row);
                     }
                     row.Count++;
+                    if (camera == null || subject.Score >= camera.GoodScore) good.Add(subject.SubjectId);
                     if (first.TryGetValue(subject.SubjectId, out double earliest) && earliest <= photo.GameTimeSeconds) continue;
                     first[subject.SubjectId] = photo.GameTimeSeconds;
                     double days = Math.Max(0d, photo.GameTimeSeconds) / day;
@@ -103,6 +106,7 @@ namespace HiddenHarbours.World
                     row.FirstPlace = camera != null ? camera.PlaceName(photo.RegionId) : "";
                 }
             }
+            met.RemoveAll(m => m.Def.WaitsForAGoodPicture && !good.Contains(m.SubjectId));
             SortByBook(met);
             return met;
         }

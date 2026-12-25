@@ -21,7 +21,7 @@ namespace HiddenHarbours.Environment
     /// <para><b>No per-frame allocation</b> (rule 7): every array is made in <see cref="Build"/>.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class SealHaulout : MonoBehaviour, IWildlifePresence
+    public sealed class SealHaulout : MonoBehaviour, IWildlifePresence, IWildlifePictures
     {
         // Frame choreography inside each row of the sheet (indices into the species' frame arrays). Which
         // frame follows which is the drawing's own grammar, not a balance number.
@@ -507,6 +507,14 @@ namespace HiddenHarbours.Environment
                     (int)SealHash.Mix(_placeHash ^ _spotHash[i]));
             }
             return n;
+        }
+
+        public int CopyPictures(string subjectId, int key, Renderer[] into, int count)
+        {
+            if (!_built || !string.Equals(subjectId, _haulout.Species.Id, System.StringComparison.Ordinal)) return count;
+            for (int i = 0; i < _count && count < into.Length; i++)
+                if ((int)SealHash.Mix(_placeHash ^ _spotHash[i]) == key && _renderers[i] != null) into[count++] = _renderers[i];
+            return count;
         }
 
         /// <summary>The environment service seen as the schedule's tide source (made once, no allocation).</summary>

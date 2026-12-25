@@ -640,11 +640,13 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             keys.Release();
             yield return null;
+            for (int i = 0; i < 200 && camera.Model.IsLooking; i++) yield return null;
             Assert.IsNotNull(camera.Model.LastKept, "the shutter kept the back in the frame");
             keys.PressRaise();
             yield return null;
             keys.Release();
             yield return null;
+            PhotoThumbnailCapture.Finish();   // the print is worked beside the game
             string path = Path.Combine("Temp", "Swimmer-" + System.Guid.NewGuid() + ".json");
             try
             {
