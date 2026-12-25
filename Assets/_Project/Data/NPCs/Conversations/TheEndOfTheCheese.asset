@@ -30,7 +30,7 @@ MonoBehaviour:
   StationId: station.st_peters.store_counter
   RadiusMetres: 3
   EarliestHour: 13.2667
-  LatestHour: 13.4833
+  LatestHour: 13.3833
   When:
     Days: 2
     Seasons: 0

@@ -298,6 +298,29 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>A pot set while no world answers (none up, or one with no seed) leaves the game its own seed, and
+        /// its catch is the same before and after a load.</summary>
+        [Test]
+        public void Place_WithNoWorldToAsk_LeavesTheGameItsSeed([Values(true, false)] bool noWorldAtAll, [Values(777, 0)] int held)
+        {
+            RegisterCatchSpecies();
+            _env.Seed = 0;
+            if (noWorldAtAll) GameServices.Environment = null;
+            _save.WorldSeed = held;
+            var svc = MakeService();
+            PlacedTrap live = svc.PlaceTrap(_lobsterTrap, _herring, new Vector2(3f, -4f), "region.coddle_cove");
+            Assert.AreEqual(held != 0 ? held : WorldSeeds.Authored, _save.WorldSeed);
+
+            double midFill = live.PlacementGameTimeSeconds + 24.0 * 75.0;
+            var ctx = TrapContext();
+            List<CatchItem> before = new List<CatchItem>(), after = new List<CatchItem>();
+            live.ResolveCatches(midFill, in ctx, before);
+            svc.RestoreFromSave(_save);
+            svc.Live[0].ResolveCatches(midFill, in ctx, after);
+            Assert.IsNotEmpty(before);
+            CollectionAssert.AreEqual(before.ConvertAll(c => $"{c.SpeciesId} {c.WeightKg:R}"), after.ConvertAll(c => $"{c.SpeciesId} {c.WeightKg:R}"));
+        }
+
         [Test]
         public void Place_ConsumesOneBaitFromStock()
         {
