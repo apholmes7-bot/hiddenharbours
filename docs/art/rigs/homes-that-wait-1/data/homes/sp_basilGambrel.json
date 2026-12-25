@@ -25,7 +25,14 @@
   "at": [149, 410],
   "seen": true
  },
- "smoke": [],
+ "smoke": [
+  {
+   "e": 2,
+   "n": 1.2,
+   "z": 8.07,
+   "at": [213, 114]
+  }
+ ],
  "shut": {
   "style": "batten",
   "mat": "hwPine",

@@ -1,0 +1,9341 @@
+{
+ "units": {
+  "pixelsPerMetre": 32,
+  "depth": 0.6428,
+  "height": 0.766,
+  "pivot": "pixels from the left and from the top; the point of the ground at the middle of the house",
+  "groundLine": "the picture row where the front wall meets the ground: sort by it"
+ },
+ "steps": [
+  "boarded",
+  "moving",
+  "opened",
+  "lived_a | lived_b | lived_c",
+  "grown_a | grown_b | grown_c"
+ ],
+ "places": {
+  "StPeters": [
+   {
+    "order": 1,
+    "house": "sp_laneCape",
+    "at": [-32, 21.5],
+    "isNew": true,
+    "name": "The shore path cape",
+    "beside": "the shore path, five metres off it",
+    "near": "the beach, the net loft and the common garden",
+    "neighbours": "Basil’s gambrel to the south, the sage cottage to the north",
+    "moves": "Nothing. The maple and the garden hedge stay; twelve metres of new footpath.",
+    "footpath": [
+     [-32, 19.1],
+     [-32.3, 17.1],
+     [-35.6, 16.3],
+     [-40.6, 16.6]
+    ]
+   },
+   {
+    "order": 2,
+    "house": "sp_laneSaltbox",
+    "at": [169, -21],
+    "isNew": true,
+    "name": "The wharf path saltbox",
+    "beside": "the path from the wharf to the south shore",
+    "near": "the wharf, the bait store and the cannery",
+    "neighbours": "Odile’s cottage and the boathouse",
+    "moves": "Nothing. The mending gear behind the boathouse stays in sight above its roof; eight metres of new footpath.",
+    "footpath": [
+     [169, -23.6],
+     [169.2, -25.6],
+     [171.2, -26.2],
+     [173.4, -25.8]
+    ]
+   }
+  ],
+  "NineMileCreek": [
+   {
+    "order": 1,
+    "house": "nmc_creek6",
+    "at": [-32, 218.5],
+    "name": "The middle house, south bank",
+    "beside": "Creek Lane South",
+    "near": "its own dock on the creek",
+    "neighbours": "a lived-in house on each side",
+    "moves": "Nothing."
+   },
+   {
+    "order": 2,
+    "house": "nmc_creek2",
+    "at": [-46, 263.15],
+    "name": "The second house, north bank",
+    "beside": "North Creek Lane",
+    "near": "its own dock on the creek",
+    "neighbours": "a lived-in house on each side",
+    "moves": "Nothing."
+   },
+   {
+    "order": 3,
+    "house": "nmc_gardenCape",
+    "at": [-150, -161],
+    "name": "The last house on Shore Lane",
+    "beside": "Shore Lane, by its turning place",
+    "near": "the shore",
+    "neighbours": "the summer cottage",
+    "moves": "Nothing. Its garden is hidden while it waits."
+   }
+  ],
+  "Cumberland": [
+   {
+    "order": 1,
+    "house": "cmb_house1",
+    "at": [-120, -80],
+    "name": "House 1, by the hall",
+    "beside": "the village street",
+    "near": "the hall, the church and the store",
+    "neighbours": "house 2",
+    "moves": "Nothing. Its yard things and garage door stay shut and bare while it waits."
+   },
+   {
+    "order": 2,
+    "house": "cmb_house5",
+    "at": [20, -12],
+    "name": "House 5, at the beach road",
+    "beside": "the corner of the street and the beach road",
+    "near": "the way to the water",
+    "neighbours": "houses 3 and 4",
+    "moves": "Nothing. Its yard things are hidden while it waits."
+   },
+   {
+    "order": 3,
+    "house": "cmb_house7",
+    "at": [-222, -198],
+    "name": "The second house on the route",
+    "beside": "the route north, on the way in",
+    "near": "the south farm",
+    "neighbours": "the bungalow over the road",
+    "moves": "Nothing."
+   }
+  ],
+  "RicePoint": [
+   {
+    "order": 1,
+    "house": "rpt_marshCottage",
+    "at": [-40, -2],
+    "name": "The marsh cottage",
+    "beside": "the road’s last bend before the wharf",
+    "near": "the wharf and the marsh",
+    "neighbours": "the wharf house",
+    "moves": "Nothing."
+   },
+   {
+    "order": 2,
+    "house": "rpt_coveHouse",
+    "at": [140, -44],
+    "name": "The cove house",
+    "beside": "the road, by its own drive",
+    "near": "the cove",
+    "neighbours": "the strand house further on",
+    "moves": "Nothing."
+   }
+  ]
+ },
+ "firstVersion": {
+  "house": "sp_laneCape",
+  "at": [-32, 21.5],
+  "pictures": [
+   "homes/sp_laneCape/boarded.png",
+   "homes/sp_laneCape/moving.png",
+   "homes/sp_laneCape/opened.png",
+   "homes/sp_laneCape/opened_night.png",
+   "homes/sp_laneCape/opened_emit.png",
+   "homes/sp_laneCape/lived_a.png",
+   "homes/sp_laneCape/lived_a_night.png",
+   "homes/sp_laneCape/lived_a_emit.png",
+   "homes/sp_laneCape/lived_b.png",
+   "homes/sp_laneCape/lived_b_night.png",
+   "homes/sp_laneCape/lived_b_emit.png",
+   "homes/sp_laneCape/lived_c.png",
+   "homes/sp_laneCape/lived_c_night.png",
+   "homes/sp_laneCape/lived_c_emit.png",
+   "homes/sp_laneCape/grown_a.png",
+   "homes/sp_laneCape/grown_a_night.png",
+   "homes/sp_laneCape/grown_a_emit.png",
+   "homes/sp_laneCape/grown_b.png",
+   "homes/sp_laneCape/grown_b_night.png",
+   "homes/sp_laneCape/grown_b_emit.png",
+   "homes/sp_laneCape/grown_c.png",
+   "homes/sp_laneCape/grown_c_night.png",
+   "homes/sp_laneCape/grown_c_emit.png",
+   "yard/cart.png",
+   "yard/boat_begun.png",
+   "yard/barrow_begun.png",
+   "yard/sawhorses_begun.png",
+   "yard/boat_grown.png",
+   "yard/barrow_grown.png",
+   "yard/sawhorses_grown.png",
+   "yard/longGrass_a.png",
+   "yard/longGrass_b.png",
+   "yard/longGrass_c.png"
+  ],
+  "memory": {
+   "pictures": 33,
+   "plainMB": 9.69,
+   "packedMB": 2.42
+  },
+  "smaller": {
+   "say": "one household only",
+   "memory": {
+    "pictures": 21,
+    "plainMB": 4.72,
+    "packedMB": 1.18
+   }
+  }
+ },
+ "memory": {
+  "note": "plainMB is four bytes for a pixel, packedMB one byte for a pixel, as the usual packed formats take",
+  "whole": {
+   "pictures": 1018,
+   "plainMB": 781.9,
+   "packedMB": 195.47
+  },
+  "homes": {
+   "pictures": 850,
+   "plainMB": 711.12,
+   "packedMB": 177.78
+  },
+  "shed": {
+   "pictures": 92,
+   "plainMB": 35.35,
+   "packedMB": 8.84
+  },
+  "lots": {
+   "pictures": 50,
+   "plainMB": 34.92,
+   "packedMB": 8.73
+  },
+  "yard": {
+   "pictures": 26,
+   "plainMB": 0.5,
+   "packedMB": 0.12
+  },
+  "proposedHomesOneHouseholdEach": {
+   "StPeters": {
+    "pictures": 22,
+    "plainMB": 9.07,
+    "packedMB": 2.27
+   },
+   "NineMileCreek": {
+    "pictures": 24,
+    "plainMB": 21.22,
+    "packedMB": 5.3
+   },
+   "Cumberland": {
+    "pictures": 24,
+    "plainMB": 17.14,
+    "packedMB": 4.29
+   },
+   "RicePoint": {
+    "pictures": 16,
+    "plainMB": 5.47,
+    "packedMB": 1.37
+   }
+  },
+  "oneShedOnePaint": {
+   "pictures": 11,
+   "plainMB": 3.39,
+   "packedMB": 0.85
+  }
+ },
+ "details": {
+  "homes": "data/homes/<key>.json: footprint, door, smoke, and for each step the household, lamps, what blocks the way and the yard things",
+  "shed": "data/shed.json",
+  "lots": "data/lots.json",
+  "yard": "data/yard.json"
+ },
+ "pictures": [
+  {
+   "file": "homes/cmb_farmNorth/boarded.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/moving.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/opened.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/opened_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/lived_a.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/lived_a_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/lived_b.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/lived_b_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/lived_c.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/lived_c_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/grown_a.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/grown_a_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/grown_b.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/grown_b_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/grown_c.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmNorth/grown_c_night.png",
+   "group": "homes/cmb_farmNorth",
+   "w": 348,
+   "h": 433,
+   "pivot": [173, 289],
+   "groundLine": 404,
+   "bytes": 150684
+  },
+  {
+   "file": "homes/cmb_farmSouth/boarded.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/moving.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/opened.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/opened_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/lived_a.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/lived_a_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/lived_b.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/lived_b_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/lived_c.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/lived_c_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/grown_a.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/grown_a_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/grown_b.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/grown_b_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/grown_c.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_farmSouth/grown_c_night.png",
+   "group": "homes/cmb_farmSouth",
+   "w": 361,
+   "h": 478,
+   "pivot": [180, 329],
+   "groundLine": 451,
+   "bytes": 172558
+  },
+  {
+   "file": "homes/cmb_house1/boarded.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/moving.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/opened.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/opened_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/lived_a.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/lived_a_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/lived_b.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/lived_b_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/lived_c.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/lived_c_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/grown_a.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/grown_a_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/grown_b.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/grown_b_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/grown_c.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house1/grown_c_night.png",
+   "group": "homes/cmb_house1",
+   "w": 413,
+   "h": 423,
+   "pivot": [206, 219],
+   "groundLine": 403,
+   "bytes": 174699
+  },
+  {
+   "file": "homes/cmb_house2/boarded.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/moving.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/opened.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/opened_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/lived_a.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/lived_a_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/lived_b.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/lived_b_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/lived_c.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/lived_c_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/grown_a.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/grown_a_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/grown_b.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/grown_b_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/grown_c.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house2/grown_c_night.png",
+   "group": "homes/cmb_house2",
+   "w": 483,
+   "h": 397,
+   "pivot": [287, 225],
+   "groundLine": 372,
+   "bytes": 191751
+  },
+  {
+   "file": "homes/cmb_house3/boarded.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/moving.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/opened.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/opened_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/lived_a.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/lived_a_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/lived_b.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/lived_b_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/lived_c.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/lived_c_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/grown_a.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/grown_a_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/grown_b.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/grown_b_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/grown_c.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house3/grown_c_night.png",
+   "group": "homes/cmb_house3",
+   "w": 519,
+   "h": 360,
+   "pivot": [242, 202],
+   "groundLine": 337,
+   "bytes": 186840
+  },
+  {
+   "file": "homes/cmb_house4/boarded.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/moving.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/opened.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/opened_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/lived_a.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/lived_a_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/lived_b.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/lived_b_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/lived_c.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/lived_c_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/grown_a.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/grown_a_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/grown_b.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/grown_b_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/grown_c.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house4/grown_c_night.png",
+   "group": "homes/cmb_house4",
+   "w": 399,
+   "h": 455,
+   "pivot": [201, 268],
+   "groundLine": 436,
+   "bytes": 181545
+  },
+  {
+   "file": "homes/cmb_house5/boarded.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/moving.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/opened.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/opened_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/lived_a.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/lived_a_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/lived_b.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/lived_b_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/lived_c.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/lived_c_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/grown_a.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/grown_a_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/grown_b.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/grown_b_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/grown_c.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house5/grown_c_night.png",
+   "group": "homes/cmb_house5",
+   "w": 429,
+   "h": 405,
+   "pivot": [212, 253],
+   "groundLine": 392,
+   "bytes": 173745
+  },
+  {
+   "file": "homes/cmb_house6/boarded.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/moving.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/opened.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/opened_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/lived_a.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/lived_a_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/lived_b.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/lived_b_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/lived_c.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/lived_c_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/grown_a.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/grown_a_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/grown_b.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/grown_b_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/grown_c.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house6/grown_c_night.png",
+   "group": "homes/cmb_house6",
+   "w": 483,
+   "h": 388,
+   "pivot": [256, 257],
+   "groundLine": 360,
+   "bytes": 187404
+  },
+  {
+   "file": "homes/cmb_house7/boarded.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/moving.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/opened.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/opened_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/lived_a.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/lived_a_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/lived_b.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/lived_b_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/lived_c.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/lived_c_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/grown_a.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/grown_a_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/grown_b.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/grown_b_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/grown_c.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/cmb_house7/grown_c_night.png",
+   "group": "homes/cmb_house7",
+   "w": 496,
+   "h": 430,
+   "pivot": [320, 292],
+   "groundLine": 401,
+   "bytes": 213280
+  },
+  {
+   "file": "homes/nmc_centreGable/boarded.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/moving.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/opened.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/opened_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/lived_a.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/lived_a_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/lived_b.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/lived_b_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/lived_c.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/lived_c_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/grown_a.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/grown_a_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/grown_b.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/grown_b_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/grown_c.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_centreGable/grown_c_night.png",
+   "group": "homes/nmc_centreGable",
+   "w": 429,
+   "h": 327,
+   "pivot": [155, 303],
+   "groundLine": 322,
+   "bytes": 140283
+  },
+  {
+   "file": "homes/nmc_creek1/boarded.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/moving.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/opened.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/opened_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/lived_a.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/lived_a_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/lived_b.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/lived_b_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/lived_c.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/lived_c_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/grown_a.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/grown_a_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/grown_b.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/grown_b_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/grown_c.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek1/grown_c_night.png",
+   "group": "homes/nmc_creek1",
+   "w": 881,
+   "h": 535,
+   "pivot": [415, 243],
+   "groundLine": 511,
+   "bytes": 471335
+  },
+  {
+   "file": "homes/nmc_creek2/boarded.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/moving.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/opened.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/opened_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/lived_a.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/lived_a_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/lived_b.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/lived_b_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/lived_c.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/lived_c_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/grown_a.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/grown_a_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/grown_b.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/grown_b_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/grown_c.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek2/grown_c_night.png",
+   "group": "homes/nmc_creek2",
+   "w": 591,
+   "h": 584,
+   "pivot": [231, 241],
+   "groundLine": 493,
+   "bytes": 345144
+  },
+  {
+   "file": "homes/nmc_creek3/boarded.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/moving.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/opened.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/opened_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/lived_a.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/lived_a_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/lived_b.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/lived_b_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/lived_c.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/lived_c_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/grown_a.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/grown_a_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/grown_b.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/grown_b_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/grown_c.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek3/grown_c_night.png",
+   "group": "homes/nmc_creek3",
+   "w": 802,
+   "h": 521,
+   "pivot": [367, 243],
+   "groundLine": 493,
+   "bytes": 417842
+  },
+  {
+   "file": "homes/nmc_creek4/boarded.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/moving.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/opened.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/opened_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/lived_a.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/lived_a_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/lived_b.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/lived_b_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/lived_c.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/lived_c_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/grown_a.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/grown_a_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/grown_b.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/grown_b_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/grown_c.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek4/grown_c_night.png",
+   "group": "homes/nmc_creek4",
+   "w": 925,
+   "h": 541,
+   "pivot": [472, 248],
+   "groundLine": 507,
+   "bytes": 500425
+  },
+  {
+   "file": "homes/nmc_creek5/boarded.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/moving.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/opened.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/opened_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/lived_a.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/lived_a_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/lived_b.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/lived_b_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/lived_c.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/lived_c_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/grown_a.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/grown_a_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/grown_b.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/grown_b_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/grown_c.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek5/grown_c_night.png",
+   "group": "homes/nmc_creek5",
+   "w": 721,
+   "h": 414,
+   "pivot": [479, 258],
+   "groundLine": 392,
+   "bytes": 298494
+  },
+  {
+   "file": "homes/nmc_creek6/boarded.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/moving.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/opened.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/opened_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/lived_a.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/lived_a_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/lived_b.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/lived_b_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/lived_c.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/lived_c_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/grown_a.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/grown_a_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/grown_b.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/grown_b_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/grown_c.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek6/grown_c_night.png",
+   "group": "homes/nmc_creek6",
+   "w": 447,
+   "h": 367,
+   "pivot": [236, 194],
+   "groundLine": 344,
+   "bytes": 164049
+  },
+  {
+   "file": "homes/nmc_creek7/boarded.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/moving.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/opened.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/opened_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/lived_a.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/lived_a_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/lived_b.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/lived_b_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/lived_c.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/lived_c_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/grown_a.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/grown_a_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/grown_b.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/grown_b_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/grown_c.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_creek7/grown_c_night.png",
+   "group": "homes/nmc_creek7",
+   "w": 633,
+   "h": 409,
+   "pivot": [228, 228],
+   "groundLine": 382,
+   "bytes": 258897
+  },
+  {
+   "file": "homes/nmc_estate1/boarded.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/moving.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/opened.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/opened_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/lived_a.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/lived_a_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/lived_b.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/lived_b_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/lived_c.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/lived_c_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/grown_a.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/grown_a_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/grown_b.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/grown_b_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/grown_c.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate1/grown_c_night.png",
+   "group": "homes/nmc_estate1",
+   "w": 919,
+   "h": 540,
+   "pivot": [461, 291],
+   "groundLine": 515,
+   "bytes": 496260
+  },
+  {
+   "file": "homes/nmc_estate2/boarded.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/moving.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/opened.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/opened_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/lived_a.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/lived_a_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/lived_b.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/lived_b_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/lived_c.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/lived_c_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/grown_a.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/grown_a_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/grown_b.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/grown_b_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/grown_c.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate2/grown_c_night.png",
+   "group": "homes/nmc_estate2",
+   "w": 1024,
+   "h": 487,
+   "pivot": [533, 279],
+   "groundLine": 462,
+   "bytes": 498688
+  },
+  {
+   "file": "homes/nmc_estate3/boarded.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/moving.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/opened.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/opened_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/lived_a.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/lived_a_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/lived_b.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/lived_b_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/lived_c.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/lived_c_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/grown_a.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/grown_a_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/grown_b.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/grown_b_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/grown_c.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate3/grown_c_night.png",
+   "group": "homes/nmc_estate3",
+   "w": 1169,
+   "h": 749,
+   "pivot": [617, 499],
+   "groundLine": 727,
+   "bytes": 875581
+  },
+  {
+   "file": "homes/nmc_estate4/boarded.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/moving.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/opened.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/opened_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/lived_a.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/lived_a_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/lived_b.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/lived_b_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/lived_c.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/lived_c_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/grown_a.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/grown_a_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/grown_b.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/grown_b_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/grown_c.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate4/grown_c_night.png",
+   "group": "homes/nmc_estate4",
+   "w": 1220,
+   "h": 504,
+   "pivot": [515, 270],
+   "groundLine": 464,
+   "bytes": 614880
+  },
+  {
+   "file": "homes/nmc_estate5/boarded.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/moving.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/opened.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/opened_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/lived_a.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/lived_a_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/lived_b.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/lived_b_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/lived_c.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/lived_c_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/grown_a.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/grown_a_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/grown_b.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/grown_b_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/grown_c.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate5/grown_c_night.png",
+   "group": "homes/nmc_estate5",
+   "w": 704,
+   "h": 455,
+   "pivot": [262, 286],
+   "groundLine": 434,
+   "bytes": 320320
+  },
+  {
+   "file": "homes/nmc_estate6/boarded.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/moving.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/opened.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/opened_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/lived_a.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/lived_a_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/lived_b.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/lived_b_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/lived_c.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/lived_c_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/grown_a.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/grown_a_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/grown_b.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/grown_b_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/grown_c.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_estate6/grown_c_night.png",
+   "group": "homes/nmc_estate6",
+   "w": 736,
+   "h": 528,
+   "pivot": [376, 343],
+   "groundLine": 505,
+   "bytes": 388608
+  },
+  {
+   "file": "homes/nmc_gardenCape/boarded.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/moving.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/opened.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/opened_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/lived_a.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/lived_a_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/lived_b.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/lived_b_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/lived_c.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/lived_c_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/grown_a.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/grown_a_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/grown_b.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/grown_b_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/grown_c.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_gardenCape/grown_c_night.png",
+   "group": "homes/nmc_gardenCape",
+   "w": 491,
+   "h": 379,
+   "pivot": [190, 211],
+   "groundLine": 354,
+   "bytes": 186089
+  },
+  {
+   "file": "homes/nmc_hipBungalow/boarded.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/moving.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/opened.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/opened_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/lived_a.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/lived_a_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/lived_b.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/lived_b_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/lived_c.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/lived_c_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/grown_a.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/grown_a_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/grown_b.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/grown_b_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/grown_c.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_hipBungalow/grown_c_night.png",
+   "group": "homes/nmc_hipBungalow",
+   "w": 424,
+   "h": 341,
+   "pivot": [198, 306],
+   "groundLine": 336,
+   "bytes": 144584
+  },
+  {
+   "file": "homes/nmc_redSaltbox/boarded.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/moving.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/opened.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/opened_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/opened_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_a.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_a_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_a_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_b.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_b_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_b_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_c.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_c_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/lived_c_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_a.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_a_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_a_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_b.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_b_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_b_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_c.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_c_night.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_redSaltbox/grown_c_emit.png",
+   "group": "homes/nmc_redSaltbox",
+   "w": 473,
+   "h": 436,
+   "pivot": [218, 279],
+   "groundLine": 418,
+   "bytes": 206228
+  },
+  {
+   "file": "homes/nmc_sageCottage/boarded.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/moving.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/opened.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/opened_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/opened_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_a.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_a_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_a_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_b.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_b_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_b_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_c.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_c_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/lived_c_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_a.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_a_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_a_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_b.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_b_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_b_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_c.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_c_night.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_sageCottage/grown_c_emit.png",
+   "group": "homes/nmc_sageCottage",
+   "w": 398,
+   "h": 345,
+   "pivot": [175, 245],
+   "groundLine": 315,
+   "bytes": 137310
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/boarded.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/moving.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/opened.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/opened_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/lived_a.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/lived_a_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/lived_b.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/lived_b_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/lived_c.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/lived_c_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/grown_a.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/grown_a_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/grown_b.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/grown_b_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/grown_c.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_saleSaltbox/grown_c_night.png",
+   "group": "homes/nmc_saleSaltbox",
+   "w": 373,
+   "h": 493,
+   "pivot": [243, 418],
+   "groundLine": 488,
+   "bytes": 183889
+  },
+  {
+   "file": "homes/nmc_summerCottage/boarded.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/moving.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/opened.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/opened_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/lived_a.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/lived_a_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/lived_b.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/lived_b_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/lived_c.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/lived_c_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/grown_a.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/grown_a_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/grown_b.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/grown_b_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/grown_c.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/nmc_summerCottage/grown_c_night.png",
+   "group": "homes/nmc_summerCottage",
+   "w": 389,
+   "h": 557,
+   "pivot": [190, 291],
+   "groundLine": 521,
+   "bytes": 216673
+  },
+  {
+   "file": "homes/rpt_brookHouse/boarded.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/moving.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/opened.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/opened_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/lived_a.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/lived_a_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/lived_b.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/lived_b_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/lived_c.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/lived_c_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/grown_a.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/grown_a_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/grown_b.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/grown_b_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/grown_c.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_brookHouse/grown_c_night.png",
+   "group": "homes/rpt_brookHouse",
+   "w": 289,
+   "h": 408,
+   "pivot": [147, 274],
+   "groundLine": 389,
+   "bytes": 117912
+  },
+  {
+   "file": "homes/rpt_coveHouse/boarded.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/moving.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/opened.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/opened_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/lived_a.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/lived_a_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/lived_b.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/lived_b_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/lived_c.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/lived_c_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/grown_a.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/grown_a_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/grown_b.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/grown_b_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/grown_c.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_coveHouse/grown_c_night.png",
+   "group": "homes/rpt_coveHouse",
+   "w": 359,
+   "h": 266,
+   "pivot": [180, 155],
+   "groundLine": 246,
+   "bytes": 95494
+  },
+  {
+   "file": "homes/rpt_marshCottage/boarded.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/moving.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/opened.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/opened_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/lived_a.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/lived_a_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/lived_b.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/lived_b_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/lived_c.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/lived_c_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/grown_a.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/grown_a_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/grown_b.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/grown_b_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/grown_c.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_marshCottage/grown_c_night.png",
+   "group": "homes/rpt_marshCottage",
+   "w": 323,
+   "h": 259,
+   "pivot": [165, 164],
+   "groundLine": 238,
+   "bytes": 83657
+  },
+  {
+   "file": "homes/rpt_pointHouse/boarded.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/moving.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/opened.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/opened_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/lived_a.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/lived_a_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/lived_b.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/lived_b_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/lived_c.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/lived_c_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/grown_a.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/grown_a_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/grown_b.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/grown_b_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/grown_c.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_pointHouse/grown_c_night.png",
+   "group": "homes/rpt_pointHouse",
+   "w": 395,
+   "h": 314,
+   "pivot": [199, 200],
+   "groundLine": 301,
+   "bytes": 124030
+  },
+  {
+   "file": "homes/rpt_strandHouse/boarded.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/moving.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/opened.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/opened_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/lived_a.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/lived_a_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/lived_b.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/lived_b_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/lived_c.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/lived_c_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/grown_a.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/grown_a_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/grown_b.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/grown_b_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/grown_c.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_strandHouse/grown_c_night.png",
+   "group": "homes/rpt_strandHouse",
+   "w": 452,
+   "h": 342,
+   "pivot": [230, 226],
+   "groundLine": 321,
+   "bytes": 154584
+  },
+  {
+   "file": "homes/rpt_wharfHouse/boarded.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/moving.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/opened.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/opened_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/lived_a.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/lived_a_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/lived_b.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/lived_b_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/lived_c.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/lived_c_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/grown_a.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/grown_a_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/grown_b.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/grown_b_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/grown_c.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/rpt_wharfHouse/grown_c_night.png",
+   "group": "homes/rpt_wharfHouse",
+   "w": 303,
+   "h": 413,
+   "pivot": [149, 288],
+   "groundLine": 389,
+   "bytes": 125139
+  },
+  {
+   "file": "homes/sp_basilGambrel/boarded.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/moving.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/opened.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/opened_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/opened_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_a.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_a_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_a_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_b.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_b_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_b_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_c.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_c_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/lived_c_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_a.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_a_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_a_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_b.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_b_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_b_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_c.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_c_night.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_basilGambrel/grown_c_emit.png",
+   "group": "homes/sp_basilGambrel",
+   "w": 296,
+   "h": 484,
+   "pivot": [149, 336],
+   "groundLine": 464,
+   "bytes": 143264
+  },
+  {
+   "file": "homes/sp_creamSaltbox/boarded.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/moving.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/opened.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/opened_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/opened_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_a.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_a_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_a_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_b.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_b_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_b_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_c.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_c_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/lived_c_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_a.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_a_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_a_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_b.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_b_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_b_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_c.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_c_night.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_creamSaltbox/grown_c_emit.png",
+   "group": "homes/sp_creamSaltbox",
+   "w": 298,
+   "h": 437,
+   "pivot": [149, 289],
+   "groundLine": 417,
+   "bytes": 130226
+  },
+  {
+   "file": "homes/sp_ginnyCottage/boarded.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/moving.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/opened.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/opened_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/opened_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_a.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_a_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_a_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_b.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_b_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_b_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_c.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_c_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/lived_c_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_a.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_a_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_a_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_b.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_b_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_b_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_c.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_c_night.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_ginnyCottage/grown_c_emit.png",
+   "group": "homes/sp_ginnyCottage",
+   "w": 428,
+   "h": 372,
+   "pivot": [244, 264],
+   "groundLine": 340,
+   "bytes": 159216
+  },
+  {
+   "file": "homes/sp_harbourGable/boarded.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/moving.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/opened.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/opened_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/opened_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_a.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_a_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_a_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_b.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_b_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_b_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_c.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_c_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/lived_c_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_a.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_a_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_a_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_b.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_b_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_b_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_c.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_c_night.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_harbourGable/grown_c_emit.png",
+   "group": "homes/sp_harbourGable",
+   "w": 340,
+   "h": 411,
+   "pivot": [170, 286],
+   "groundLine": 386,
+   "bytes": 139740
+  },
+  {
+   "file": "homes/sp_laneCape/boarded.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/moving.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/opened.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/opened_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/opened_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_a.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_a_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_a_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_b.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_b_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_b_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_c.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_c_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/lived_c_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_a.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_a_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_a_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_b.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_b_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_b_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_c.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_c_night.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneCape/grown_c_emit.png",
+   "group": "homes/sp_laneCape",
+   "w": 301,
+   "h": 361,
+   "pivot": [151, 226],
+   "groundLine": 344,
+   "bytes": 108661
+  },
+  {
+   "file": "homes/sp_laneSaltbox/boarded.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/moving.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/opened.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/opened_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/opened_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_a.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_a_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_a_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_b.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_b_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_b_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_c.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_c_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/lived_c_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_a.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_a_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_a_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_b.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_b_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_b_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_c.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_c_night.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_laneSaltbox/grown_c_emit.png",
+   "group": "homes/sp_laneSaltbox",
+   "w": 298,
+   "h": 361,
+   "pivot": [153, 226],
+   "groundLine": 344,
+   "bytes": 107578
+  },
+  {
+   "file": "homes/sp_nursesEll/boarded.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/moving.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/opened.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/opened_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/opened_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_a.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_a_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_a_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_b.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_b_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_b_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_c.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_c_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/lived_c_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_a.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_a_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_a_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_b.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_b_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_b_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_c.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_c_night.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_nursesEll/grown_c_emit.png",
+   "group": "homes/sp_nursesEll",
+   "w": 268,
+   "h": 436,
+   "pivot": [136, 265],
+   "groundLine": 416,
+   "bytes": 116848
+  },
+  {
+   "file": "homes/sp_redSaltbox/boarded.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/moving.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/opened.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/opened_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/opened_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_a.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_a_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_a_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_b.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_b_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_b_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_c.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_c_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/lived_c_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_a.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_a_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_a_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_b.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_b_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_b_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_c.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_c_night.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_redSaltbox/grown_c_emit.png",
+   "group": "homes/sp_redSaltbox",
+   "w": 296,
+   "h": 446,
+   "pivot": [150, 294],
+   "groundLine": 424,
+   "bytes": 132016
+  },
+  {
+   "file": "homes/sp_sageCottage/boarded.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/moving.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/opened.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/opened_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/opened_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_a.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_a_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_a_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_b.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_b_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_b_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_c.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_c_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/lived_c_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_a.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_a_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_a_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_b.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_b_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_b_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_c.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_c_night.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_sageCottage/grown_c_emit.png",
+   "group": "homes/sp_sageCottage",
+   "w": 285,
+   "h": 434,
+   "pivot": [143, 290],
+   "groundLine": 414,
+   "bytes": 123690
+  },
+  {
+   "file": "homes/sp_teachersCape/boarded.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/moving.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/opened.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/opened_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/opened_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_a.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_a_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_a_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_b.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_b_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_b_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_c.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_c_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/lived_c_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_a.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_a_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_a_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_b.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_b_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_b_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_c.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_c_night.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_teachersCape/grown_c_emit.png",
+   "group": "homes/sp_teachersCape",
+   "w": 298,
+   "h": 371,
+   "pivot": [153, 233],
+   "groundLine": 351,
+   "bytes": 110558
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/boarded.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/moving.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/opened.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/opened_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/opened_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_a.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_a_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_a_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_b.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_b_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_b_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_c.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_c_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/lived_c_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_a.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_a_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_a_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_b.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_b_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_b_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_c.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_c_night.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteFarmhouse/grown_c_emit.png",
+   "group": "homes/sp_whiteFarmhouse",
+   "w": 364,
+   "h": 493,
+   "pivot": [207, 328],
+   "groundLine": 471,
+   "bytes": 179452
+  },
+  {
+   "file": "homes/sp_whiteGable/boarded.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/moving.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/opened.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/opened_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/opened_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_a.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_a_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_a_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_b.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_b_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_b_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_c.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_c_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/lived_c_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_a.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_a_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_a_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_b.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_b_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_b_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_c.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_c_night.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "homes/sp_whiteGable/grown_c_emit.png",
+   "group": "homes/sp_whiteGable",
+   "w": 341,
+   "h": 440,
+   "pivot": [145, 292],
+   "groundLine": 420,
+   "bytes": 150040
+  },
+  {
+   "file": "shed/8m_south/0_lot.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/1_stakes.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/2_footing.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/3_frame.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/4_half_red.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_done_red.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_done_red_night.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_open_red.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/near_red.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/roof_red.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/4_half_sea.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_done_sea.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_done_sea_night.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_open_sea.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/near_sea.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/roof_sea.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/4_half_tin.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_done_tin.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_done_tin_night.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/5_open_tin.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/near_tin.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/roof_tin.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_south/room.png",
+   "group": "shed/8m_south",
+   "w": 306,
+   "h": 264,
+   "pivot": [158, 150],
+   "groundLine": 215,
+   "bytes": 80784
+  },
+  {
+   "file": "shed/8m_east/0_lot.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/1_stakes.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/2_footing.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/3_frame.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/4_half_red.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_done_red.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_done_red_night.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_open_red.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/near_red.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/roof_red.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/4_half_sea.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_done_sea.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_done_sea_night.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_open_sea.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/near_sea.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/roof_sea.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/4_half_tin.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_done_tin.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_done_tin_night.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/5_open_tin.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/near_tin.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/roof_tin.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/8m_east/room.png",
+   "group": "shed/8m_east",
+   "w": 255,
+   "h": 366,
+   "pivot": [116, 231],
+   "groundLine": 316,
+   "bytes": 93330
+  },
+  {
+   "file": "shed/12m_south/0_lot.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/1_stakes.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/2_footing.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/3_frame.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/4_half_red.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_done_red.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_done_red_night.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_open_red.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/near_red.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/roof_red.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/4_half_sea.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_done_sea.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_done_sea_night.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_open_sea.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/near_sea.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/roof_sea.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/4_half_tin.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_done_tin.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_done_tin_night.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/5_open_tin.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/near_tin.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/roof_tin.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_south/room.png",
+   "group": "shed/12m_south",
+   "w": 434,
+   "h": 264,
+   "pivot": [222, 150],
+   "groundLine": 215,
+   "bytes": 114576
+  },
+  {
+   "file": "shed/12m_east/0_lot.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/1_stakes.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/2_footing.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/3_frame.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/4_half_red.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_done_red.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_done_red_night.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_open_red.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/near_red.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/roof_red.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/4_half_sea.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_done_sea.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_done_sea_night.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_open_sea.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/near_sea.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/roof_sea.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/4_half_tin.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_done_tin.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_done_tin_night.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/5_open_tin.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/near_tin.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/roof_tin.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "shed/12m_east/room.png",
+   "group": "shed/12m_east",
+   "w": 255,
+   "h": 448,
+   "pivot": [116, 272],
+   "groundLine": 399,
+   "bytes": 114240
+  },
+  {
+   "file": "lots/shore_small.png",
+   "group": "lots",
+   "w": 540,
+   "h": 384,
+   "pivot": [270, 192],
+   "bytes": 207360
+  },
+  {
+   "file": "lots/shore_small_ground.png",
+   "group": "lots",
+   "w": 540,
+   "h": 316,
+   "pivot": [270, 158],
+   "bytes": 170640
+  },
+  {
+   "file": "lots/shore_middle.png",
+   "group": "lots",
+   "w": 924,
+   "h": 507,
+   "pivot": [462, 254],
+   "bytes": 468468
+  },
+  {
+   "file": "lots/shore_middle_ground.png",
+   "group": "lots",
+   "w": 924,
+   "h": 439,
+   "pivot": [462, 220],
+   "bytes": 405636
+  },
+  {
+   "file": "lots/shore_large.png",
+   "group": "lots",
+   "w": 1436,
+   "h": 631,
+   "pivot": [718, 316],
+   "bytes": 906116
+  },
+  {
+   "file": "lots/shore_large_ground.png",
+   "group": "lots",
+   "w": 1436,
+   "h": 563,
+   "pivot": [718, 282],
+   "bytes": 808468
+  },
+  {
+   "file": "lots/town_small.png",
+   "group": "lots",
+   "w": 540,
+   "h": 384,
+   "pivot": [270, 192],
+   "bytes": 207360
+  },
+  {
+   "file": "lots/town_small_ground.png",
+   "group": "lots",
+   "w": 540,
+   "h": 316,
+   "pivot": [270, 158],
+   "bytes": 170640
+  },
+  {
+   "file": "lots/town_middle.png",
+   "group": "lots",
+   "w": 924,
+   "h": 507,
+   "pivot": [462, 254],
+   "bytes": 468468
+  },
+  {
+   "file": "lots/town_middle_ground.png",
+   "group": "lots",
+   "w": 924,
+   "h": 439,
+   "pivot": [462, 220],
+   "bytes": 405636
+  },
+  {
+   "file": "lots/town_large.png",
+   "group": "lots",
+   "w": 1436,
+   "h": 631,
+   "pivot": [718, 316],
+   "bytes": 906116
+  },
+  {
+   "file": "lots/town_large_ground.png",
+   "group": "lots",
+   "w": 1436,
+   "h": 563,
+   "pivot": [718, 282],
+   "bytes": 808468
+  },
+  {
+   "file": "lots/farm_small.png",
+   "group": "lots",
+   "w": 540,
+   "h": 384,
+   "pivot": [270, 192],
+   "bytes": 207360
+  },
+  {
+   "file": "lots/farm_small_ground.png",
+   "group": "lots",
+   "w": 540,
+   "h": 316,
+   "pivot": [270, 158],
+   "bytes": 170640
+  },
+  {
+   "file": "lots/farm_middle.png",
+   "group": "lots",
+   "w": 924,
+   "h": 507,
+   "pivot": [462, 254],
+   "bytes": 468468
+  },
+  {
+   "file": "lots/farm_middle_ground.png",
+   "group": "lots",
+   "w": 924,
+   "h": 439,
+   "pivot": [462, 220],
+   "bytes": 405636
+  },
+  {
+   "file": "lots/farm_large.png",
+   "group": "lots",
+   "w": 1436,
+   "h": 631,
+   "pivot": [718, 316],
+   "bytes": 906116
+  },
+  {
+   "file": "lots/farm_large_ground.png",
+   "group": "lots",
+   "w": 1436,
+   "h": 563,
+   "pivot": [718, 282],
+   "bytes": 808468
+  },
+  {
+   "file": "lots/way_shore_s.png",
+   "group": "lots",
+   "w": 125,
+   "h": 152,
+   "pivot": [63, 76],
+   "bytes": 19000
+  },
+  {
+   "file": "lots/way_shore_n.png",
+   "group": "lots",
+   "w": 125,
+   "h": 152,
+   "pivot": [63, 76],
+   "bytes": 19000
+  },
+  {
+   "file": "lots/way_shore_e.png",
+   "group": "lots",
+   "w": 227,
+   "h": 86,
+   "pivot": [114, 43],
+   "bytes": 19522
+  },
+  {
+   "file": "lots/way_shore_w.png",
+   "group": "lots",
+   "w": 227,
+   "h": 86,
+   "pivot": [114, 43],
+   "bytes": 19522
+  },
+  {
+   "file": "lots/way_town_s.png",
+   "group": "lots",
+   "w": 125,
+   "h": 152,
+   "pivot": [63, 76],
+   "bytes": 19000
+  },
+  {
+   "file": "lots/way_town_n.png",
+   "group": "lots",
+   "w": 125,
+   "h": 152,
+   "pivot": [63, 76],
+   "bytes": 19000
+  },
+  {
+   "file": "lots/way_town_e.png",
+   "group": "lots",
+   "w": 227,
+   "h": 86,
+   "pivot": [114, 43],
+   "bytes": 19522
+  },
+  {
+   "file": "lots/way_town_w.png",
+   "group": "lots",
+   "w": 227,
+   "h": 86,
+   "pivot": [114, 43],
+   "bytes": 19522
+  },
+  {
+   "file": "lots/way_farm_s.png",
+   "group": "lots",
+   "w": 125,
+   "h": 152,
+   "pivot": [63, 76],
+   "bytes": 19000
+  },
+  {
+   "file": "lots/way_farm_n.png",
+   "group": "lots",
+   "w": 125,
+   "h": 152,
+   "pivot": [63, 76],
+   "bytes": 19000
+  },
+  {
+   "file": "lots/way_farm_e.png",
+   "group": "lots",
+   "w": 227,
+   "h": 86,
+   "pivot": [114, 43],
+   "bytes": 19522
+  },
+  {
+   "file": "lots/way_farm_w.png",
+   "group": "lots",
+   "w": 227,
+   "h": 86,
+   "pivot": [114, 43],
+   "bytes": 19522
+  },
+  {
+   "file": "lots/pieces/post_shore.png",
+   "group": "lots",
+   "w": 10,
+   "h": 34,
+   "pivot": [5, 31],
+   "bytes": 340
+  },
+  {
+   "file": "lots/pieces/post_town.png",
+   "group": "lots",
+   "w": 10,
+   "h": 35,
+   "pivot": [5, 31],
+   "bytes": 350
+  },
+  {
+   "file": "lots/pieces/post_farm.png",
+   "group": "lots",
+   "w": 8,
+   "h": 30,
+   "pivot": [4, 27],
+   "bytes": 240
+  },
+  {
+   "file": "lots/pieces/board_shore.png",
+   "group": "lots",
+   "w": 58,
+   "h": 40,
+   "pivot": [29, 38],
+   "bytes": 2320
+  },
+  {
+   "file": "lots/pieces/board_town.png",
+   "group": "lots",
+   "w": 62,
+   "h": 39,
+   "pivot": [31, 37],
+   "bytes": 2418
+  },
+  {
+   "file": "lots/pieces/board_farm.png",
+   "group": "lots",
+   "w": 58,
+   "h": 40,
+   "pivot": [29, 37],
+   "bytes": 2320
+  },
+  {
+   "file": "lots/pieces/stones_shore.png",
+   "group": "lots",
+   "w": 44,
+   "h": 26,
+   "pivot": [23, 17],
+   "bytes": 1144
+  },
+  {
+   "file": "lots/pieces/stone_shore.png",
+   "group": "lots",
+   "w": 21,
+   "h": 19,
+   "pivot": [11, 12],
+   "bytes": 399
+  },
+  {
+   "file": "lots/pieces/stones_town.png",
+   "group": "lots",
+   "w": 44,
+   "h": 26,
+   "pivot": [23, 17],
+   "bytes": 1144
+  },
+  {
+   "file": "lots/pieces/stone_town.png",
+   "group": "lots",
+   "w": 21,
+   "h": 19,
+   "pivot": [11, 12],
+   "bytes": 399
+  },
+  {
+   "file": "lots/pieces/stones_farm.png",
+   "group": "lots",
+   "w": 44,
+   "h": 26,
+   "pivot": [23, 17],
+   "bytes": 1144
+  },
+  {
+   "file": "lots/pieces/stone_farm.png",
+   "group": "lots",
+   "w": 21,
+   "h": 19,
+   "pivot": [11, 12],
+   "bytes": 399
+  },
+  {
+   "file": "lots/pieces/log_shore.png",
+   "group": "lots",
+   "w": 81,
+   "h": 23,
+   "pivot": [41, 19],
+   "bytes": 1863
+  },
+  {
+   "file": "lots/pieces/rocks_farm.png",
+   "group": "lots",
+   "w": 57,
+   "h": 33,
+   "pivot": [28, 21],
+   "bytes": 1881
+  },
+  {
+   "file": "lots/pieces/grass_shore_a.png",
+   "group": "lots",
+   "w": 58,
+   "h": 25,
+   "pivot": [28, 20],
+   "bytes": 1450
+  },
+  {
+   "file": "lots/pieces/grass_shore_b.png",
+   "group": "lots",
+   "w": 44,
+   "h": 23,
+   "pivot": [20, 20],
+   "bytes": 1012
+  },
+  {
+   "file": "lots/pieces/grass_town_a.png",
+   "group": "lots",
+   "w": 55,
+   "h": 18,
+   "pivot": [24, 13],
+   "bytes": 990
+  },
+  {
+   "file": "lots/pieces/grass_town_b.png",
+   "group": "lots",
+   "w": 31,
+   "h": 14,
+   "pivot": [14, 11],
+   "bytes": 434
+  },
+  {
+   "file": "lots/pieces/grass_farm_a.png",
+   "group": "lots",
+   "w": 61,
+   "h": 28,
+   "pivot": [28, 23],
+   "bytes": 1708
+  },
+  {
+   "file": "lots/pieces/grass_farm_b.png",
+   "group": "lots",
+   "w": 38,
+   "h": 22,
+   "pivot": [16, 19],
+   "bytes": 836
+  },
+  {
+   "file": "yard/cart.png",
+   "group": "yard",
+   "w": 99,
+   "h": 63,
+   "pivot": [67, 50],
+   "bytes": 6237
+  },
+  {
+   "file": "yard/cart_blue.png",
+   "group": "yard",
+   "w": 99,
+   "h": 63,
+   "pivot": [32, 50],
+   "bytes": 6237
+  },
+  {
+   "file": "yard/washSmall_begun.png",
+   "group": "yard",
+   "w": 132,
+   "h": 54,
+   "pivot": [66, 52],
+   "bytes": 7128
+  },
+  {
+   "file": "yard/washSmall_grown.png",
+   "group": "yard",
+   "w": 170,
+   "h": 54,
+   "pivot": [85, 52],
+   "bytes": 9180
+  },
+  {
+   "file": "yard/wash_begun.png",
+   "group": "yard",
+   "w": 132,
+   "h": 54,
+   "pivot": [66, 52],
+   "bytes": 7128
+  },
+  {
+   "file": "yard/wash_grown.png",
+   "group": "yard",
+   "w": 170,
+   "h": 54,
+   "pivot": [85, 52],
+   "bytes": 9180
+  },
+  {
+   "file": "yard/nets_begun.png",
+   "group": "yard",
+   "w": 90,
+   "h": 44,
+   "pivot": [45, 37],
+   "bytes": 3960
+  },
+  {
+   "file": "yard/nets_grown.png",
+   "group": "yard",
+   "w": 158,
+   "h": 45,
+   "pivot": [78, 38],
+   "bytes": 7110
+  },
+  {
+   "file": "yard/pots_begun.png",
+   "group": "yard",
+   "w": 68,
+   "h": 32,
+   "pivot": [29, 26],
+   "bytes": 2176
+  },
+  {
+   "file": "yard/pots_grown.png",
+   "group": "yard",
+   "w": 98,
+   "h": 45,
+   "pivot": [45, 37],
+   "bytes": 4410
+  },
+  {
+   "file": "yard/barrow_begun.png",
+   "group": "yard",
+   "w": 69,
+   "h": 51,
+   "pivot": [32, 43],
+   "bytes": 3519
+  },
+  {
+   "file": "yard/barrow_grown.png",
+   "group": "yard",
+   "w": 69,
+   "h": 41,
+   "pivot": [32, 33],
+   "bytes": 2829
+  },
+  {
+   "file": "yard/sawhorses_begun.png",
+   "group": "yard",
+   "w": 78,
+   "h": 36,
+   "pivot": [39, 28],
+   "bytes": 2808
+  },
+  {
+   "file": "yard/sawhorses_grown.png",
+   "group": "yard",
+   "w": 120,
+   "h": 37,
+   "pivot": [39, 29],
+   "bytes": 4440
+  },
+  {
+   "file": "yard/boat_begun.png",
+   "group": "yard",
+   "w": 114,
+   "h": 44,
+   "pivot": [57, 34],
+   "bytes": 5016
+  },
+  {
+   "file": "yard/boat_grown.png",
+   "group": "yard",
+   "w": 114,
+   "h": 51,
+   "pivot": [57, 34],
+   "bytes": 5814
+  },
+  {
+   "file": "yard/hives_begun.png",
+   "group": "yard",
+   "w": 50,
+   "h": 36,
+   "pivot": [25, 31],
+   "bytes": 1800
+  },
+  {
+   "file": "yard/hives_grown.png",
+   "group": "yard",
+   "w": 78,
+   "h": 36,
+   "pivot": [39, 31],
+   "bytes": 2808
+  },
+  {
+   "file": "yard/hens_begun.png",
+   "group": "yard",
+   "w": 86,
+   "h": 74,
+   "pivot": [37, 50],
+   "bytes": 6364
+  },
+  {
+   "file": "yard/hens_grown.png",
+   "group": "yard",
+   "w": 118,
+   "h": 74,
+   "pivot": [37, 50],
+   "bytes": 8732
+  },
+  {
+   "file": "yard/longGrass_a.png",
+   "group": "yard",
+   "w": 79,
+   "h": 42,
+   "pivot": [40, 31],
+   "bytes": 3318
+  },
+  {
+   "file": "yard/longGrass_b.png",
+   "group": "yard",
+   "w": 66,
+   "h": 40,
+   "pivot": [32, 30],
+   "bytes": 2640
+  },
+  {
+   "file": "yard/longGrass_c.png",
+   "group": "yard",
+   "w": 106,
+   "h": 41,
+   "pivot": [52, 32],
+   "bytes": 4346
+  },
+  {
+   "file": "yard/goods_1.png",
+   "group": "yard",
+   "w": 52,
+   "h": 24,
+   "pivot": [25, 17],
+   "bytes": 1248
+  },
+  {
+   "file": "yard/goods_2.png",
+   "group": "yard",
+   "w": 97,
+   "h": 35,
+   "pivot": [49, 29],
+   "bytes": 3395
+  },
+  {
+   "file": "yard/goods_3.png",
+   "group": "yard",
+   "w": 160,
+   "h": 57,
+   "pivot": [78, 41],
+   "bytes": 9120
+  }
+ ]
+}

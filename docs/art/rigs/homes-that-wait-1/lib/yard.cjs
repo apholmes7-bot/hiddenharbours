@@ -27,4 +27,8 @@ def('hens_begun', [-0.95, 1.6, -0.75, 0.75], C => { P.piece(C, 'henHouse', {}, -
 for (const [k, w, s] of [['a', 2.2, 3], ['b', 1.5, 11], ['c', 3.0, 23]]) def('longGrass_' + k, null, C => { for (let i = 0; i < w * 6; i++) { const q = P.hsh(i, 1, s), r = P.hsh(i, 2, s); P.tuft(C, (q - 0.5) * w, (r - 0.5) * 0.9, 0.36 + 0.5 * P.hsh(i, 3, s), s + i * 3, { n: 5, dry: r > 0.5 }); } }, { soft: true });
 def('sign_empty', [-0.1, 0.1, -0.12, 0.1], C => P.signPost(C, 0, 0, {})); 
 const draw = (name, cell) => { const s = D.piece('htw_' + name, {}, cell == null ? 4 : cell); return s; };
-module.exports = { K, def, draw, hen, pot, buoy };
+/* the strip of ground a person needs from a door to 1.2 m clear of the house: [e0, e1, n0, n1] */
+const way = (d, F) => { const [z, m] = [['s', d.n - F.n[0]], ['n', F.n[1] - d.n], ['e', F.e[1] - d.e], ['w', d.e - F.e[0]]].sort((a, b) => a[1] - b[1])[0], L = m + 1.2, t = 0.35; return z === 's' ? [d.e - t, d.e + t, d.n - L, d.n] : z === 'n' ? [d.e - t, d.e + t, d.n, d.n + L] : z === 'e' ? [d.e, d.e + L, d.n - t, d.n + t] : [d.e - L, d.e, d.n - t, d.n + t]; };
+/* yard things that would stand in that strip, or in each other, step aside along the wall by the shortest way */
+const aside = (list, d, F) => { const W = d ? [way(d, F)] : [], put = [], at = (p) => { const b = K[p.piece].foot; return [p.e + b[0], p.e + b[1], p.n + b[2], p.n + b[3]]; }, hit = (a, b) => a[0] < b[1] && a[1] > b[0] && a[2] < b[3] && a[3] > b[2]; for (const p of list) { if (K[p.piece].foot) { const e = p.e; for (let k = 0; k < 60; k++) { p.e = e + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.25; if (!W.concat(put).some(r => hit(at(p), r))) break; } put.push(at(p)); } } return list; };
+module.exports = { way, aside, K, def, draw, hen, pot, buoy };
