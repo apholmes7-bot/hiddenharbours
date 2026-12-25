@@ -24,7 +24,7 @@ MonoBehaviour:
     Why: 'woods'
   - Id: path.stp_bait_store_walk
     Lit: 1
-    AllNight: 0
+    AllNight: 1
     FromMetres: 0
     ToMetres: 0
     Points: []
@@ -465,7 +465,7 @@ MonoBehaviour:
     AllNight: 1
   - Id: door.bait_store
     Position: {x: 186, y: -9.8}
-    AllNight: 0
+    AllNight: 1
   - Id: door.odile
     Position: {x: 166.35, y: -32.2}
     AllNight: 0

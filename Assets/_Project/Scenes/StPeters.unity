@@ -56749,7 +56749,7 @@ MonoBehaviour:
   _flickerSpeed: 1
   _sortingOrder: 32767
   _cameraDepthOffset: 0.1
-  _castsShadows: 1
+  _castsShadows: 0
   _lampHeightMeters: 2.46
   _bloomLiftMetres: 2.09
   _reachMetres: 7.5
@@ -56932,7 +56932,7 @@ MonoBehaviour:
   _flickerSpeed: 1
   _sortingOrder: 32767
   _cameraDepthOffset: 0.1
-  _castsShadows: 1
+  _castsShadows: 0
   _lampHeightMeters: 2.46
   _bloomLiftMetres: 2.09
   _reachMetres: 7.5
@@ -194475,7 +194475,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.14
   _color: {r: 1, g: 0.88, b: 0.64, a: 1}
-  _intensity: 1.785
+  _intensity: 1.05
   _edgeSoftness: 0.9
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -194489,7 +194489,7 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 2.09
   _bloomLiftMetres: 1.6010329
-  _reachMetres: 10
+  _reachMetres: 8
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &187343332
@@ -194505,23 +194505,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 6
-  _intensityScale: 1.7
+  _intensityScale: 1
   _fittingWidthMetres: 0.14
-  _reachOverrideMetres: 10
+  _reachOverrideMetres: 8
   _fittingColour: {r: 1, g: 0.88, b: 0.64, a: 1}
---- !u!114 &2090758743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1207487147}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 423e219e11954de08367bedee7a6a220, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LampLateHours
-  _outAtHour: 23.5
 --- !u!1 &1207487147
 GameObject:
   m_ObjectHideFlags: 0
@@ -194533,7 +194520,6 @@ GameObject:
   - component: {fileID: 732366681}
   - component: {fileID: 1215900149}
   - component: {fileID: 187343332}
-  - component: {fileID: 2090758743}
   m_Layer: 0
   m_Name: light.st_peters_lantern_post_bait_store
   m_TagString: Untagged

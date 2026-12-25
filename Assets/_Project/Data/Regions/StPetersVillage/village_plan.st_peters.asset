@@ -1697,7 +1697,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"whoever buys bait last\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":8,\"when\":\"dusk\",\"whoLights\":\"whoever buys bait last\"}}"
   - Id: "light.st_peters_lantern_post_bluff"
     Kit: "wharfDecor"
     Piece: "lanternPost"

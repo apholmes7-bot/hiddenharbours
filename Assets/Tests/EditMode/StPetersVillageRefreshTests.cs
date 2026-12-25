@@ -140,7 +140,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(48));
             Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(30));
             // Fourteen go out late, when their houses sleep; the rest burn until morning.
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(LampLateHours).FullName)), Is.EqualTo(defs.Count(d => d.OutAtHour > 0f)).And.EqualTo(14));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(LampLateHours).FullName)), Is.EqualTo(defs.Count(d => d.OutAtHour > 0f)).And.EqualTo(13));
             foreach (var def in defs)
             {
                 var go = after.ChildNamed(after.TransformOf(root), def.Id);
@@ -489,7 +489,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(48));
             Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(30));
             // Fourteen go out late, when their houses sleep; the rest burn until morning.
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(LampLateHours).FullName)), Is.EqualTo(defs.Count(d => d.OutAtHour > 0f)).And.EqualTo(14));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(LampLateHours).FullName)), Is.EqualTo(defs.Count(d => d.OutAtHour > 0f)).And.EqualTo(13));
             foreach (var def in defs)
             {
                 var go = after.Docs.Single(d => d.ClassId == 1 && d.Field("m_Name") == def.Id);

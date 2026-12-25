@@ -57,7 +57,18 @@ namespace HiddenHarbours.Tests.EditMode
 
         [Test]
         public void NoPostStandsInAWay_OrADoorway([Values("StPeters")] string place) =>
-            Assert.That(NightWalkAudit.PostsInTheWay(NightWalkAudit.LitLines(Walk(place), NightWalkAudit.KnownLines()), In(place).doors, In(place).lamps, Rule), Is.Empty);
+            Assert.That(NightWalkAudit.PostsInTheWay(NightWalkAudit.EveryLine(Walk(place), NightWalkAudit.KnownLines()), In(place).doors, In(place).lamps, Rule), Is.Empty);
+
+        [Test]
+        public void TheWharfsOwnPosts_AreLookedAtToo_AndASometimesFireIsNoLamp()
+        {
+            var lamps = In("StPeters").lamps;
+            Assert.That(lamps.Count(l => l.HasPost && l.Id.StartsWith("lanternPost_")), Is.EqualTo(StPetersWharf.AllLampPostSites().Count));
+            Assert.That(lamps.Select(l => l.Id), Has.None.Contains("fire_pit"));
+            var pier = lamps.First(l => l.Id == "lanternPost_3");
+            var across = new NightWalkAudit.Line { Id = "across", Width = 1f, Points = new[] { pier.Foot + Vector2.left, pier.Foot + Vector2.right } };
+            Assert.That(NightWalkAudit.PostsInTheWay(new[] { across }, new Vector2[0], new[] { pier }, Rule), Is.Not.Empty);
+        }
 
         [Test]
         public void TheCountrysideStaysDark([Values("StPeters")] string place)
@@ -103,6 +114,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(late, Is.Not.Empty, "some go out when people sleep");
             Assert.That(late, Has.None.StartsWith("lanternPost_"));
             Assert.That(late, Has.None.Contains("camper"));
+            Assert.That(late, Has.None.Contains("bait_store"), "one low lamp stays by the way up from the wharf");
         }
     }
 }

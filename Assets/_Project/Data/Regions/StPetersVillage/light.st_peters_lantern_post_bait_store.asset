@@ -20,7 +20,6 @@ MonoBehaviour:
   Position: {x: 187.9, y: -7.2}
   Preset: "HungLantern"
   LitBy: "dusk, by whoever buys bait last"
-  Reach: 10
-  IntensityScale: 1.7
+  Reach: 8
+  IntensityScale: 1
   CastsShadow: 0
-  OutAtHour: 23.5

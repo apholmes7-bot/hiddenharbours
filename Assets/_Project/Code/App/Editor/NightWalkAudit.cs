@@ -30,6 +30,7 @@ namespace HiddenHarbours.App.Editor
             public float Height, Reach, Intensity, EdgeSoftness, WallBack, WallSoft, OutAtHour;
             public Vector2 WallFacing;
             public bool HasPost;
+            public Vector2 Foot;
             public bool BurnsAt(float hour) => OutAtHour <= 0f || !LampLateHours.IsOut(hour, OutAtHour);
         }
 
@@ -184,12 +185,17 @@ namespace HiddenHarbours.App.Editor
         static IEnumerable<T> Load<T>() where T : UnityEngine.Object => AssetDatabase.FindAssets("t:" + typeof(T).Name)
             .Select(g => AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(g))).Where(d => d);
 
-        public static List<Line> LitLines(NightWalkDef walk, IReadOnlyDictionary<string, Line> known)
+        public static List<Line> LitLines(NightWalkDef walk, IReadOnlyDictionary<string, Line> known) => Lines(walk, known, true);
+
+        /// <summary>The place's every way, lit or left dark: a lamp post must stand clear of them all.</summary>
+        public static List<Line> EveryLine(NightWalkDef walk, IReadOnlyDictionary<string, Line> known) => Lines(walk, known, false);
+
+        static List<Line> Lines(NightWalkDef walk, IReadOnlyDictionary<string, Line> known, bool litOnly)
         {
             var lines = new List<Line>();
             foreach (var way in walk.Ways)
             {
-                if (!way.Lit) continue;
+                if (litOnly && !way.Lit) continue;
                 var line = new Line { Id = way.Id, Width = 1.5f, Points = way.Points };
                 if (way.Points == null || way.Points.Length == 0)
                 {
@@ -208,6 +214,9 @@ namespace HiddenHarbours.App.Editor
             var mount = preset ? LampMounts.Current.For(light.name, preset.Preset) : default;
             var late = light.GetComponent<LampLateHours>();
             float height = light.LampHeightMeters;
+            // A post is drawn on a child in the village and on the lamp itself on a wharf.
+            var post = light.transform.Find("Post");
+            if (!post && light.GetComponent<SpriteRenderer>()) post = light.transform;
             return new Lamp
             {
                 Id = light.name, Position = light.WorldOrigin, Height = height,
@@ -215,17 +224,17 @@ namespace HiddenHarbours.App.Editor
                 Intensity = preset ? LightPresets.For(preset.Preset).Intensity * preset.IntensityScale : light.Intensity,
                 EdgeSoftness = LampShadowProfileSoftness, OutAtHour = late ? late.OutAtHour : 0f,
                 WallFacing = mount.HasWall ? mount.Facing : Vector2.zero, WallBack = mount.WallBackMetres,
-                WallSoft = LampMounts.Current.WallSoftMetres, HasPost = light.transform.Find("Post"),
+                WallSoft = LampMounts.Current.WallSoftMetres, HasPost = post, Foot = post ? (Vector2)post.position : light.WorldOrigin,
             };
         }
 
         static float LampShadowProfileSoftness => Pools.PoolEdgeSoftness;
         public static LampShadowProfile Pools => Resources.Load<LampShadowProfile>("LampShadowProfile");
 
-        /// <summary>Lamps that light the ground outdoors in the open scenes.</summary>
+        /// <summary>Lamps that light the ground outdoors in the open scenes, every evening: a fire lit only on some is no lamp.</summary>
         public static List<Lamp> LampsInOpenScenes() =>
             UnityEngine.Object.FindObjectsByType<SceneLight>(FindObjectsInactive.Exclude)
-                .Where(l => l.enabled && !l.Indoor && l.Intensity > 0f && l.LampHeightMeters > 0f)
+                .Where(l => l.enabled && !l.Indoor && l.Intensity > 0f && l.LampHeightMeters > 0f && !l.GetComponent<VillageHearthHours>())
                 .Select(Read).Where(l => l.Reach > 0f).OrderBy(l => l.Id, StringComparer.Ordinal).ToList();
 
         /// <summary>Doors and ladders the open scenes have, so a place's list can be held against them.</summary>
@@ -255,7 +264,7 @@ namespace HiddenHarbours.App.Editor
             Case("evening, fog", rule.EveningHour, rule.FogVisibility, false);
             Case("asleep, clear", rule.SleepingHour, 1f, true);
             Case("asleep, fog", rule.SleepingHour, rule.FogVisibility, true);
-            foreach (string wrong in PostsInTheWay(KnownLines().Values, DoorsInOpenScenes().Select(d => d.at), lamps, rule)) text.Append("  post ").Append(wrong).Append('\n');
+            foreach (string wrong in PostsInTheWay(EveryLine(walk, KnownLines()), DoorsInOpenScenes().Select(d => d.at), lamps, rule)) text.Append("  post ").Append(wrong).Append('\n');
             return text.ToString();
         }
 
@@ -265,7 +274,7 @@ namespace HiddenHarbours.App.Editor
             var wrong = new List<string>();
             foreach (var l in lamps.Where(l => l.HasPost))
             {
-                Vector2 foot = l.Position + StPetersVillageLights.PostSpriteOffset;
+                Vector2 foot = l.Foot;
                 foreach (var way in ways)
                 {
                     float off = Mathf.Sqrt(WalkedPathMap.DistanceSquared(new WalkedPathMap.Line { Points = way.Points }, foot));

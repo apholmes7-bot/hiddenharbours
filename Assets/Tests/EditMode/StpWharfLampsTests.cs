@@ -253,7 +253,7 @@ namespace HiddenHarbours.Tests.EditMode
             // The head lantern went shadowless because the red can stood 4 m off it and its silhouette was thrown
             // across open water. The can has moved out to the entrance's mouth with the berth; the setting is kept so
             // the night look does not change. The rule it served still holds for every lantern that casts.
-            Assert.That(Lighting.LanternsWithoutShadows, Is.EqualTo(new[] { "lanternPost_0" }), "only the head lantern");
+            Assert.That(Lighting.LanternsWithoutShadows, Is.EqualTo(new[] { "lanternPost_0", "lanternPost_3", "lanternPost_4" }), "the head lantern, and the two between the ends: their shadows would take the player's own");
             Assert.That(Lighting.LanternCastsShadows("lanternPost_1"), Is.True, "the root lantern still casts (the 11-25 ruling)");
             string text = File.ReadAllText(ScenePath).Replace("\r\n", "\n");
             var sites = StPetersWharf.AllLampPostSites();
