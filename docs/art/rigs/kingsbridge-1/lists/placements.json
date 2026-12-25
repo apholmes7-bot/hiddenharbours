@@ -2166,7 +2166,7 @@
   {"id":"bird.kbr_21","picture":"b_ep_corm_dry_s","at":[300.4,141],"step":6,"when":{"hours":[[5,21.4]],"weather":"!storm"}},
   {"id":"bird.kbr_22","picture":"b_ep_corm_dry_se","at":[545.4,-68],"step":5,"when":{"hours":[[5,21.4]],"weather":"!storm"}},
   {"id":"bird.kbr_23","picture":"b_ep_heron","at":[262.4,188],"step":6,"when":{"hours":[[5,21.4]],"weather":"!storm","season":"!winter"}},
-  {"id":"bird.kbr_24","picture":"b_ep_eider_pair","at":[330,-150],"step":5,"when":{"hours":[[5,21.4]],"weather":"!storm"}},
+  {"id":"bird.kbr_24","picture":"b_ep_eider_pair","at":[384,-148],"step":5,"when":{"hours":[[5,21.4]],"weather":"!storm"}},
   {"id":"bird.kbr_25","picture":"b_ep_gull_float","at":[318,-27],"step":4,"when":{"hours":[[5,21.4]],"weather":"!storm","part":"rush"}},
   {"id":"bird.kbr_26","picture":"b_ep_gull_float_w","at":[308,-20.4],"step":1,"when":{"hours":[[5,21.4]],"weather":"!storm","part":"rush"}},
   {"id":"bird.kbr_27","picture":"b_ep_gull_glide_e","at":[300,24],"step":1,"when":{"hours":[[5,21.4]],"weather":"!storm"}},

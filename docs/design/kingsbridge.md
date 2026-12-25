@@ -107,7 +107,7 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
 
 ### Ground we kept free
 
-Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. They are outlined in violet on the plan. Nothing that belongs on them is drawn.
+Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. One piece of the harbour is kept free too, and is dug to its depth already. All of it is outlined in violet on the plan. Nothing that belongs on them is drawn.
 
 **An airfield** fits, along the south edge. Its runway is 900 by 30 m. Beside it there is room for an apron, two hangars, a small terminal, a freight shed, and cars, a bus and lorries, with a road in from the shore road that never crosses the apron, the paved ground where planes stand. It is
 271 m from the great elevator, 256 m from the nearest track and 529 m from the mill's chimney. The ground falls almost 4 m from west to east, gently, a little more in the west: less than one metre in a hundred. What is built there should stay under 10 m, or it hides the shore road.
@@ -127,6 +127,15 @@ It fits, but not easily. Five things should be known before anybody builds it:
 | Small, beside the tug basin, at the corner of Second Street | 24 x 16 m | 12 x 16 m, five cars | Close to your own berth. A sail loft, a bakery, a smokehouse |
 | Middle, on the old coast road | 32 x 24 m | 13 x 24 m, two lorries and eight cars | Room behind it to grow. A cannery, a joinery. Lorries reach it; the long trucks do not |
 | Big, above the yard | 48 x 32 m | 10 x 32 m, three lorries and ten cars | A siding can reach it: three railway cars of your own beside the works, on a curve of 90 m that crosses no road. The lane to it is one lorry wide |
+
+**A quay and a marina for private yachts,** off the park, on the quiet side of the harbour. The grain pier, the nearest quay for ships, is 97 m away. The fish quay is a nearer neighbour, 43 m to the west. Under the map on the plan there is a close look at the place. Nothing of it is drawn in the pictures.
+
+- **The yacht quay** is 120 m long. One ship of up to 104 m lies on its outside, or two of up to 50 m. The water there is 6.5 m deep at the lowest tide. A ship that draws 5.5 m still has almost a metre under her.
+- **The marina** lies behind it: 31 berths on three floats, six for boats of 25 m, thirteen for 12 m and twelve for 8 m. The quay keeps the waves off, so it has to be built solid and not on open posts. Boats come in round its west end, and each has her own length of open water to back out into.
+- **On foot** both reach the path through the park. From there it is about 500 m along lit ways to the foot of Main Street, round the tug basin. The quay and the floats get their own lamps when they are built. A lane for stores and taxis can come from the shore road, east of the hospital.
+- **The fishing boats and the tugs keep their way out.** It passes north and west of it all, and a long yacht can back out without crossing it.
+
+One thing should be known: the back of the hospital and its garden look out over this water. A quiet marina suits them; music on deck at night does not.
 
 **The name** comes from that road. It was the king's road once, and it crosses the creek on one small arch of field stones: the king's bridge. The railway came a hundred years
 later and took the name for its station. Most people in town have never walked out to see it.
@@ -279,4 +288,5 @@ These were open. We took the answer we would recommend, and drew it. Each can st
 | Does the road from the west ever open? | No | The same reason |
 | When may planes fly? | By day only, small ones | The runway passes close behind Fifth Street, the church and the hospital |
 | How bright are the streets at eleven? | Bright enough to walk everywhere in town; country stays dark | A player who cannot see the way does not come back at night |
+| Where do private yachts lie? | Off the park, and only a place is kept | It is the one deep corner without grain dust, cranes or trains, and the path to town is lit already |
 | What are the lots sold as? | Bare ground, with a board and pegs. The siding is laid only when somebody pays for it | A track that leads to an empty field looks like a mistake |
