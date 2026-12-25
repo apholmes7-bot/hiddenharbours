@@ -560,6 +560,11 @@ Rather than rolling weather purely per-tick, we model **fronts**: discrete weath
 >
 > **Games older than the drawn seed** hold the authored one, and that one has no seasons: their weather stays as it
 > was to the last hour, and nothing about it is saved.
+>
+> **Only St Peters has gales.** Its wind asset blows there and nowhere else. In every other region the wind is the
+> plain one kept in the island's scene, which never passes 5.7 m/s: no gale and no day too rough for a dory, in any
+> season. Fog and its seasons are the same everywhere.
+
 ### 4.7 Forecasting weather (the player's tools — P1)
 
 Three escalating instruments. The reward for using them is *foresight*; the cost of ignoring them is getting caught out (P5):
