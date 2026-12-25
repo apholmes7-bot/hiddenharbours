@@ -667,11 +667,23 @@
       -6.4
      ],
      [
-      88,
+      87,
       -6
      ],
      [
-      88,
+      90.6,
+      -3.4
+     ],
+     [
+      88.4,
+      -0.6
+     ],
+     [
+      91.4,
+      2.2
+     ],
+     [
+      89,
       5.4
      ],
      [
@@ -694,11 +706,23 @@
       12.4
      ],
      [
-      90,
+      89,
       12
      ],
      [
-      90,
+      91.6,
+      15.4
+     ],
+     [
+      89.4,
+      18.8
+     ],
+     [
+      92,
+      23
+     ],
+     [
+      89,
       27
      ],
      [
@@ -6239,14 +6263,14 @@
    {
     "id": "lamp.hol_turn_1",
     "at": [
-     -124.7,
-     138.8
+     -124.5,
+     137.4
     ],
     "where": "where the lower walk turns",
     "height": 3.6,
     "type": "incandescent",
     "lit": "dusk to eleven; all night on the wharf and in a storm",
-    "z": 3.394
+    "z": 3.399
    },
    {
     "id": "lamp.hol_stair_b",
@@ -6396,13 +6420,13 @@
     "id": "lamp.hol_turn_2",
     "at": [
      -125.4,
-     157.4
+     155.5
     ],
     "where": "where the middle walk climbs",
     "height": 3.6,
     "type": "incandescent",
     "lit": "dusk to eleven; all night on the wharf and in a storm",
-    "z": 9.286
+    "z": 8.235
    },
    {
     "id": "lamp.hol_turn_3",
@@ -6479,14 +6503,14 @@
    {
     "id": "lamp.hol_church_2",
     "at": [
-     5.4,
-     224.8
+     5.5,
+     223.1
     ],
     "where": "the church court",
     "height": 3.6,
     "type": "incandescent",
     "lit": "dusk to eleven; all night on the wharf and in a storm",
-    "z": 16.101
+    "z": 15.988
    },
    {
     "id": "lamp.hol_high_w",
@@ -7151,8 +7175,8 @@
     "id": "stand.hol_wash",
     "job": "neighbour",
     "at": [
-     -157,
-     145
+     -162.8,
+     144.7
     ],
     "hours": [
      9,
@@ -7160,7 +7184,7 @@
     ],
     "seasons": "all",
     "what": "at the line, on a dry day",
-    "z": 8.011
+    "z": 8.017
    },
    {
     "id": "stand.hol_house_13",
@@ -7181,8 +7205,8 @@
     "id": "stand.hol_hens",
     "job": "neighbour",
     "at": [
-     -100.6,
-     173.8
+     -88.7,
+     173.2
     ],
     "hours": [
      7,
@@ -7190,7 +7214,7 @@
     ],
     "seasons": "all",
     "what": "feeding hens",
-    "z": 7.96
+    "z": 8.2
    },
    {
     "id": "stand.hol_water_a",
@@ -7981,16 +8005,16 @@
    "spring_high": 0.537
   },
   "paintM2": {
-   "Silt": 222085,
-   "Ledge": 101728.75,
-   "Heath": 97990,
-   "Shelf": 8794.25,
-   "Irishmoss": 6277.25,
+   "Silt": 222077.75,
+   "Ledge": 101741.75,
+   "Heath": 97981.25,
+   "Shelf": 8801,
+   "Irishmoss": 6263,
    "Woodsfloor": 4312,
-   "Rockweed": 2478,
-   "Grass": 2038,
+   "Rockweed": 2488,
+   "Grass": 2038.25,
    "Sedge": 1397.75,
-   "Dirt": 405,
+   "Dirt": 405.25,
    "Shingle": 248.75,
    "Tilled": 245.25
   }
@@ -8000,9 +8024,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2734450,
-   "fileSha256": "013029c3dc23c561ddc52baf0beb4bc02ab53a4728f95b37ed437954c63e7f81",
-   "pixelsSha256": "c80d152ed88bf9c99e051b78d9c175879871f2806b025b5d1da25fd750c21c90"
+   "fileBytes": 2734539,
+   "fileSha256": "2642edb86432727eec0164fc9c483e09c6e3af5783e26851e41b3252be81c9e4",
+   "pixelsSha256": "17070a4e0241a39baeb6f4a7769bcdf902f7f5350de8fb5e5fdcf2cf93f6431e"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -8016,17 +8040,17 @@
    "file": "HollettsHarbourSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 13142,
-   "fileSha256": "89dba581d8d746a2f4ed15d0c52c51a6fb3a15c599483fb7c334dadb449d961e",
-   "pixelsSha256": "612f36160f46c4460319bf7c3955519011804940dc5f876db30183dc8472c244"
+   "fileBytes": 13130,
+   "fileSha256": "9ff9d4fc1746ec240de6baa6585eefd0b157b07f7fd79cbce321ce678caefd51",
+   "pixelsSha256": "5e07712d73d78c4205fa51ef1e8c62b216a6fde6625ecef30d6db4148552d291"
   },
   "splatB": {
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19538,
-   "fileSha256": "c31158a88868b735fa20d8a03d02f81b437a307b001fabb12cb491808b0b0411",
-   "pixelsSha256": "9026f0205ea7cfb6c308474c571d203fc65625041f9a80d0b2acd727524c3d60"
+   "fileBytes": 19494,
+   "fileSha256": "8caf4f1d972511cb5d2a7507b6251a9d0f761dd4b03fce65da429fb6f7e46c36",
+   "pixelsSha256": "3d366a560e1d948ab23ad4ee4400e440428270a3f5c0d66e060c1420d1868cb0"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -8040,25 +8064,25 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79495,
-   "fileSha256": "f6f418636ce451ed41a0a2a7cbb67826d008edd98da39bdb859d82b3d8f3e2ff",
-   "pixelsSha256": "8222433eacafce85995db7e3bf508caf2f1a79aebc2a477b9c9a1bd2c8cc0e35"
+   "fileBytes": 79446,
+   "fileSha256": "dd8db8c7b26fcf3d221549f98a423c0c8cd32d93255296baa218922d0bf81a9a",
+   "pixelsSha256": "821112b07a7b8eca9c34e747698226e18013d23f4d34b5cab43ffcb35f46acb2"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
    "fileBytes": 17543,
-   "fileSha256": "8692352b15c511cc1fbecf907476bbffefbd5165bcb9921300ab58ae97e3f2d0",
-   "pixelsSha256": "d8fae016086c0301ecc6ea28c9672ecb0a415ed8af2c88480d389703ffc2adc2"
+   "fileSha256": "3ae37c894632508df191376235531dfdb38485ff5c1392cbb0a87e2daea3eb48",
+   "pixelsSha256": "6d8d105568e2c615df22f09625720022536bdf52757259c16894f2af7ba9706f"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 138202,
-   "fileSha256": "9bf11ceff0682ecbd1e88b3f6e55a4b296621dc080d208accd8246c1d826b4a2",
-   "pixelsSha256": "b73d42ca9ac2e32e1062524e7b995c271109200d96bc38d7bc71858b79268c31"
+   "fileBytes": 138227,
+   "fileSha256": "6cacf79408c6f9eb4813677a1928a8282cfe87b76cd161bfdcdde6f52df87ebd",
+   "pixelsSha256": "7757b4feb23bc301db5d3a3a46d3c2e9d1c65d78b074b7d863df6120e47e0ec3"
   }
  }
 }

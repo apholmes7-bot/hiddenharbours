@@ -5,9 +5,9 @@
 const P = require('../ground/places.cjs'), list = [], put = (c, x, y, o) => list.push(Object.assign({ c, x, y }, o));
 const OPEN = { season: '!winter' }, WINTER = { season: 'winter' }, WARM = { season: 'summer|autumn' }, FALL = { season: 'autumn|winter' }, FLAT = { q: { flat: true } };
 
-/* ---- the flakes. Bare till the caplin are over. Then the fish is spread at eight, taken up in round piles at four before the dew, and lies under canvas and stones while it blows */
+/* ---- the flakes. Bare till the caplin are over. Then the fish is spread at eight, taken up in round piles at four before the dew, and lies under canvas and stones while it blows or the fog is in */
 P.flakes.forEach((f, i) => { const n = 'flake_' + (i + 1) + '_', [x, y] = f.at, w = f.size[0] / 2 + 2, SEASON = 'summer|autumn', at = (s, o) => put(n + s, x, y, Object.assign({ id: f.id, w }, o));
-  at('bare', { season: 'winter|spring' }); at('fish', { season: SEASON, wx: '!storm', t: [[8, 16]] }); at('piled', { season: SEASON, wx: '!storm', t: [[16, 8]] }); at('covered', { season: SEASON, wx: 'storm' }); });
+  at('bare', { season: 'winter|spring' }); at('fish', { season: SEASON, wx: '!storm|fog', t: [[8, 16]] }); at('piled', { season: SEASON, wx: '!storm|fog', t: [[16, 8]] }); at('covered', { season: SEASON, wx: 'storm|fog' }); });
 
 /* ---- the lamps. The arm goes over the walk; on the wharf the post is spiked to the deck instead of wedged in stones */
 const WEST = new Set(['turn_1', 'store', 'high', 'turn_2', 'turn_3', 'wharf_5', 'church_1', 'church_2', 'loft', 'corner', 'fifth']);

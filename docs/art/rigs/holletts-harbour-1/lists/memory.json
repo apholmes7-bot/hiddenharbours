@@ -1,0 +1,7 @@
+{
+ "schema": "holletts-harbour/memory@1",
+ "note": "RGBA, four bytes a pixel, nothing compressed; new pictures only. The ground is counted as the splat surface holds it. Of the kits, only what is not yet loaded by a neighbour is added: people and boats, which this list does not count.",
+ "layers": {"buildings day":{"pictures":107,"onDisk":426965,"inMemory":15880108},"buildings height":{"pictures":107,"onDisk":418645,"inMemory":15880108},"buildings night":{"pictures":35,"onDisk":23392,"inMemory":1308476},"buildings normal":{"pictures":107,"onDisk":171864,"inMemory":15880108},"buildings snow":{"pictures":104,"onDisk":132983,"inMemory":13167236},"pieces day":{"pictures":10,"onDisk":1260795,"inMemory":40831920},"pieces height":{"pictures":10,"onDisk":1455229,"inMemory":40831920},"pieces normal":{"pictures":10,"onDisk":963754,"inMemory":40831920},"pieces over":{"pictures":10,"onDisk":421537,"inMemory":30098532}},
+ "by_kind_megabytes": {"barrens":8.8,"buildings":59.2,"craft":12.7,"flakes":23.7,"gear":5.4,"hill":4.5,"ice":65.3,"stagegear":0.7,"stock":1.5,"walks":11.3,"wharf":11.5},
+ "megabytes": {"a summer day: colour alone":54.1,"normals":54.1,"heights":54.1,"colour, normals and heights":162.3,"the same with normals at half size and heights in two bytes":94.6,"everything":204.8,"ground: height, still water, six splats at 1600 x 1120":47.9}
+}

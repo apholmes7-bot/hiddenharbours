@@ -11,7 +11,7 @@ const kind = (x, y, z) => { const s = Math.abs(height(x + .4, y) - height(x - .4
 /* the footpaths. Boards and decks are pieces of their own and are laid by the scenes */
 const routes = P.paths.map(r => ({ id: r.id, cls: 'footpath', w: +(r.width * .66).toFixed(2), pts: r.pts }));
 /* how open the water is: 1 in the swell outside, falling away through the gap, black glass in the bowl */
-const fetch = (x, y) => { if (y > 82 || x < 20 && y > 40) return .02; if (y > 26) return .05; if (y > -16 && x > 40 && x < 84) return .05 + .33 * sm(22, -16, y); return .38 + .6 * sm(-14, -60, y); };
+const fetch = (x, y) => { if (y > 82 || x < 20 && y > 40) return .02; if (y > 26) return .05; if (y > -16 && x > 40 && x < 84) return .05 + .33 * sm(10, -16, y); return .38 + .6 * sm(-14, -60, y); };
 /* where feet go every winter day */
 const LANES = P.paths.filter(p => !/berries|gulls|goats|lookout/.test(p.id)).map(r => [r.pts, r.width / 2 + .1]);
 const walked = (x, y) => { const n = vn(x / 7, y / 5, 401); for (const [p, w] of LANES) if (F.near(x, y, p, 3) && lined(x, y, p) < Math.min(w, .8) + (n - .5) * .5) return true; return P.lots.some(l => { const [dx, dy] = l.door || [l.at[0], l.at[1] - .8]; return Math.abs(x - dx) < 1.1 && y < l.at[1] + .1 && y > dy - .6 - n * 1.1; }); };

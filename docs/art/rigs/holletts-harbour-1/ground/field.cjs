@@ -47,7 +47,8 @@ const seam = (x) => { const s = P.seam, i = clamp((x - s.x0) / s.step, 0, s.bed.
 /* ---- the land as laid out: country, then the shelves, sheer at every edge ---- */
 const warp = (x, y, a) => [x + (vn(x / 9, y / 8, 31) - .5) * a * 1.3, y + (vn(x / 4.6, y / 5.4, 32) - .5) * a + (vn(x / 1.6, y / 1.8, 34) - .5) * a * .34];
 /* a shore that runs north and south shows no face, so its line has to be broken by hand: ledges and nicks half a metre deep, square-cut. In the gap it never takes from the water a ship needs: the east wall only gives */
-const broken = (x, y) => { const k = vn(x / 5, y / 2.6, 35) + .5 * vn(x / 3, y / .9, 36); const b = (Math.round(k * 7) / 7 - .75) * 1.4; return near(x, y, P.gate, 0) ? -Math.abs(b) * (x < 62 ? .6 : 1) : b; };
+const NS = P.coast.map((a, i) => [a, P.coast[(i + 1) % P.coast.length]]).filter(([a, b]) => Math.abs(b[0] - a[0]) < .45 * Math.abs(b[1] - a[1])).map(([a, b]) => [Math.min(a[0], b[0]) - 3.4, Math.max(a[0], b[0]) + 3.4, Math.min(a[1], b[1]), Math.max(a[1], b[1])]);
+const broken = (x, y) => { if (!NS.some(b => x > b[0] && x < b[1] && y >= b[2] && y <= b[3])) return 0; const k = vn(x / 5, y / 2.6, 35) + .5 * vn(x / 3, y / .9, 36); const b = (Math.round(k * 7) / 7 - .75) * 1.9; return near(x, y, P.gate, 0) ? -Math.abs(b) * (x < 62 ? .45 : 1) : b; };
 function target(x, y) {
   const w = warp(x, y, 3.2), v = warp(x, y, 1.5), quiet = near(x, y, P.village, 0) && inside(x, y, P.village) || near(x, y, P.gate, 0), c = quiet ? v : w; let on = inside(c[0] + broken(x, y), c[1], P.coast), z = null;
   for (const s of P.shelves) if ((!s.shore || on) && near(v[0], v[1], s.poly, 0) && inside(v[0], v[1], s.poly)) { z = s.z + (vn(x / 6, y / 5, 37) - .5) * (s.rough == null ? .3 : s.rough); if (s.fall) z += (y - s.fall.y) * s.fall.per; on = on || s.z > 0; }
