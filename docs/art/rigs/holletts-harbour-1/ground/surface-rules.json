@@ -28,5 +28,5 @@
  ],
  "marsh": [],
  "stillChannel": 6,
- "stone": "dark: Ledge, Shelf, Talus, Shingle, Rockweed and Irishmoss take this place's own seven tones, #17161a to #7e7671"
+ "stone": "dark: Ledge, Shelf, Talus, Shingle, Rockweed and Irishmoss take this place's own seven tones, #221f24 to #989089 (lib/stone.cjs); Ledge and Shelf break into low plates along the bed, lit on the upper left edge (grain() in lib/ground.cjs)"
 }

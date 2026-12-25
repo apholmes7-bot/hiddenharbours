@@ -47,7 +47,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 | Region and scene records | `region.holletts_harbour`, one scene, loaded additively. Shared frame x 3640 to 4440, y 2200 to 2760; own + (4040, 2480) = shared |
 | A ground reader for the wider range | heights run -64 to 64: `height = -64 + 128 x code / 65535`, 2 mm a step. New Scotland's -24 to 24 cannot hold the bed at the door |
 | The door | the whole south edge, by sea. North is land and holds the player. **West (y -280 to 19) and east (y -280 to -6) are open sea with nobody beyond:** they need the water that turns a boat back, or a wall. `seams.json` lists the two stretches under `open` |
-| Dark rock on the splats | the ground uses the same 24 kinds; the dark stone needs its own colour ramps for ledge, talus, shelf and rockweed, the way New Scotland's grey ones are made. The ramps used in the pictures are in `lib/land.cjs` |
+| Dark rock on the splats | the ground uses the same 24 kinds; the dark stone needs its own colour ramps for ledge, talus, shelf and rockweed, the way New Scotland's grey ones are made. The seven tones are in `lib/stone.cjs`, and floors, faces and pieces all take them from there. The floors also need the grain of the bed, low plates in one tone up or down: `grain()` in `lib/ground.cjs`; without it large slabs look smooth |
 | Rock faces | `ground/cliffs.json` gives a lip and a foot for each. Faces hang to the south only; build them from the `rock_*` pieces, or from the game's cliff wall with a dark skin. **The game's wall blocks from brow to foot**, so every walk and stair here has its own deck, and every path goes round a wall and never down one |
 | Walkable decks | boardwalks, stairs, stage heads and the wharf: `placements.json` marks them `floor`. Heights are in `plan.json` under `walks` and `decks` |
 | Boats beside a deck | drawn (deck - tide) x 0.766 m south of their place on the chart, and they ride by that rule |
@@ -105,7 +105,7 @@ New pictures only, four bytes a pixel, nothing compressed; `lists/memory.json` h
 
 - **The coastal packet, the punts, dories, the Cape Islander and the draggers** are the fleet's own hulls in their kits' present finish. The trap skiff and the lighter are new.
 - **The way people row, chop, knit, peg out washing and pull a sledge** are the nearest poses the character kit has. Rowing is a standing figure cut by the boat's side.
-- **Winter clothes** are the kit's one winter cut for everybody. What is missing is listed in the design page.
+- **Clothes** are the kit's own: trousers, jumpers, work shirts, overalls, aprons over trousers, oilskins, rubber boots, and in winter its one padded coat for most, a pea jacket and a knitted cap for eleven, a long buttoned coat for four. What is missing is listed in the design page.
 - **Seals, gulls and hens** are the kits'. There is no gannet, puffin, raven or kittiwake; none was drawn.
 - **Moving water, spray on the rocks, wakes, fog, rain, lamp light, the light's beam and its glitter, ropes from boat to wharf, people's soft shadow on the boards** are painted for the scenes only.
 - **The bed under Gannet Head's side of the door** comes from the world chart, which is a plan.

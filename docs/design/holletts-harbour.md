@@ -129,22 +129,23 @@ A coast like this has been home to Inuit and Innu for thousands of years. This p
 
 We say "hand sledge" and never use a word from another language for it.
 
+## What people wear
+
+Everyday work clothes that belong to no particular decade, the same for women and men: trousers, jumpers, work shirts, overalls, jackets, aprons over trousers, oilskins, knitted caps or a head cloth, rubber boots. Children wear the same, smaller and brighter.
+
 ## Winter clothes the figures lack
 
 The kit has one winter cut: a padded knee-length coat, a scarf, a bobble hat, mitts, trousers. Nothing was drawn for this place; these are missing, the most wanted first.
 
-1. Mitts with anything but that one coat: with oilskins, a pea coat, a jumper, a shawl. No gloves at all.
-2. A woman's winter coat over a long skirt. The winter cut turns every skirt into trousers.
-3. A plain wool cap without the bobble, a cap with ear flaps, and free choice of colours in the winter cut.
-4. A long wool coat to the calf.
-5. A thick shawl over a coat or over the head.
-6. Scarves on more than three garments; a scarf over the mouth.
-7. Boots to the knee or the thigh. Wool stockings turned down over boots.
-8. Winter oilskins: with cap, mitts and scarf showing; with ice on them. Snow on shoulders and hats.
-9. A patterned jumper; a canvas smock; quilted trousers.
-10. Children's own winter things: mitts on a string, leggings. A carried or bundled small child.
-11. Winter Sunday clothes.
-12. A plain hood on the padded coat.
+1. Mitts with anything but that one coat: with oilskins, a pea jacket, a jumper. No gloves at all.
+2. A short work jacket, padded, over trousers of another colour. The kit dyes a pea jacket and its trousers alike.
+3. In the padded cut, its cap without the bobble and free choice of colours. For anybody, a cap with ear flaps.
+4. Scarves on more than three garments; a scarf over the mouth.
+5. Boots to the knee or the thigh. Wool socks turned down over boots.
+6. Winter oilskins: with cap, mitts and scarf showing; with ice on them. Snow on shoulders and hats.
+7. A patterned jumper; a canvas smock; quilted trousers.
+8. Children's own winter things: mitts on a string, snow trousers. A carried or bundled small child.
+9. A plain hood on the padded coat.
 
 **Poses that are missing too:** rowing sitting down, splitting wood, pulling a sledge, knitting, pegging out washing, a child sliding. The nearest pose the kit has is used.
 

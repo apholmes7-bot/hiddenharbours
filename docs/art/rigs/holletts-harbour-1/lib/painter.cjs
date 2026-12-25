@@ -39,7 +39,7 @@ const MORE = {
   cod: ['8f8973', 'a59e86', 'bab39a', 'ccc6ad', 'dbd6c0', 'e8e4d2'],                               // split fish
   berg: ['8fb4c6', 'a9c9d6', 'c2dbe3', 'd8e9ed', 'e9f3f4', 'f7fbfa'],                              // ice above water
   bergfoot: ['3f8ba0', '4f9db0', '66b0c0', '7fc0cc', '98cfd7', 'b2dde1'],                          // ice under water, and its cracks
-  dark: ['17161a', '221f24', '2e2a2f', '3d383b', '4f494a', '655e5c', '7e7671'],                    // this place's stone
+  dark: require('./stone.cjs'),                    // this place's stone
   weedrock: ['1f1b1c', '2b2524', '3a322c', '4a4036', '5a4e41', '6b5e4f'],                          // the same between the tides
   moss: ['3c3a22', '4d4a2b', '605c35', '757042', '8b8552', 'a09a66'], crow: ['1f2a20', '2a372a', '374635', '465741', '58694f'],
 };
