@@ -59,11 +59,11 @@ Smallest first version in the right-hand column.
 - **Boats beside a wall.** The sea is lower than the deck, so a boat is drawn `(3 - tide) x 0.766` m south of her place on the chart, and rides up and down by that rule. At the two hill stages the deck is 2.8 m.
 - **Marks and piles that stand in the water** are placed by their foot at mean sea level (`z` 0). Their lower part is drawn wet and dark to the sea floor; the game's water covers it to the tide.
 - **What hangs on a cliff**, swallow holes, turf lips, undercuts, is placed on the lip or on the foot line of `ground/cliffs.json`, with that height in `z`.
-- **Arches, stacks and ribs** stand on the ledge, each at the height of the ground under it, 0.9 to 1.6 m below mean water: `z` in `placements.json`. The floor of the large arch's opening is at about -1.0 m. A player may walk through when it is dry; the holes are open in the picture.
+- **Arches, stacks and ribs** stand on the ledge, each at the height of the ground under it, 0.9 to 1.6 m below mean water: `z` in `placements.json`. Their legs reach down to it. Above mean water the openings end at 3.85 m (the large arch), 1.4 m (the low one), 2.95 and 2.2 m (the east arch); the floor of the large arch's opening is at about -1.0 m. A player may walk through when it is dry; the holes are open in the picture.
 - **Order on the ground:** splat, planks, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
 - **In winter** the ground is white except where people and wheels go. The scenes use the lists `RUTS`, `TRODDEN` and `BEFORE` in `lib/land.cjs`.
 - **Stages.** The two hill stages stand on piles. Their faces are cut off below where the ground is, for the shore ends stand over the beach, and no foam runs along them.
-- **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. Of @LAMPS@ lights @INDOORS@ stand indoors (`indoors: true`): they show as a lit window and reach only the step and the path before it, never the wall they stand behind. In the pictures no lamp lifts a thing above its own day colour. `night` is lit glass and lamp heads only, from dusk. The dark between the houses is meant.
+- **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. Of 103 lights 71 stand indoors (`indoors: true`): they show as a lit window and reach only the step and the path before it, never the wall they stand behind. In the pictures no lamp lifts a thing above its own day colour. `night` is lit glass and lamp heads only, from dusk. The dark between the houses is meant.
 - **Sheep, hens and gulls** are placed still. The game's own flock may walk instead of them.
 
 ## An order that is whole at each step
@@ -83,17 +83,17 @@ All that is in `bake/`, people, birds and seals with it, RGBA with nothing compr
 
 | | MB |
 |---|---|
-| a summer day: colour alone | 35.3 |
-| normals | 35.3 |
-| heights | 35.3 |
-| colour, normals and heights | 105.9 |
-| the same with normals at half size and heights in two bytes | 61.8 |
-| a summer night, all of it | 123.9 |
-| everything | 135.5 |
+| a summer day: colour alone | 37.7 |
+| normals | 37.7 |
+| heights | 37.7 |
+| colour, normals and heights | 113.2 |
+| the same with normals at half size and heights in two bytes | 66.1 |
+| a summer night, all of it | 131.2 |
+| everything | 142.8 |
 | ground: height, still water, six splats at 2080 x 2400 | 133.3 |
 | the bar's two other places: two height patches of 1120 x 940 | 4 |
 
-Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make 105.9 MB into 61.8. On disk the pictures are 3.2 MB.
+Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make 113.2 MB into 66.1. On disk the pictures are 3.6 MB.
 
 ## What is a stand-in
 

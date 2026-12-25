@@ -31,13 +31,13 @@ Sheet 11 wants East Point's silhouettes: its folder is on another branch, so nam
 |---|---|
 | `ground/` | `places.cjs` is the plan as data: hills, bars, channel, berths, tracks, paths, trodden ground, guts, pools, lots, fields, posts, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. The rest is written by `build.cjs` and `cliffs.cjs` |
 | `buildings/` | 53 pieces: 33 houses and what is built for work and for Sunday |
-| `pieces/` | `wharf`, `smoke`, `boats`, `marks`, `yard`, `beach`, `cliffs`, `farm`, `crown`, `ice`: @LOOSE@ loose pieces |
+| `pieces/` | `wharf`, `smoke`, `boats`, `marks`, `yard`, `beach`, `cliffs`, `farm`, `crown`, `ice`: 341 loose pieces |
 | `place/` | where things, lamps, people, boats, ice and sounds are, and when |
 | `lib/` | what draws. Most of it was first made for `east-point-1`, which is on another branch, and is copied here so that this folder stands alone: `painter` (itself read from `nmc-outskirts-1`), `solid`, `house`, `stage`, `hulls`, `wharf`, `faces`, `life2`, `sea`, `ground`, `groundKit`, `png`, `sheet`. New here: `folk` (the people), `hay`, `ice`, and most of `land`. The kits themselves are read from the repository and never changed. `cache/` is not committed |
 | `scenes/` | the world put together, the ten scenes |
-| `bake/` | the delivery: @PICS@ pictures and one file that says where everything is. `buildings`, `pieces`, `people` (each in warm and in winter clothes), `life` (birds and seals) |
+| `bake/` | the delivery: 315 pictures and one file that says where everything is. `buildings`, `pieces`, `people` (each in warm and in winter clothes), `life` (birds and seals) |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | @GC@ checks of the plan, @AC@ of the pictures and lists |
+| `checks/` | 40 checks of the plan, 51 of the pictures and lists |
 
 ## How the pictures are made
 
