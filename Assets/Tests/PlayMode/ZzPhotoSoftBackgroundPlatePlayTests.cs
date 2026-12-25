@@ -590,6 +590,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // By the frame after the press, and last the one that names it: work of its own is there every time.
             var steps = new List<List<double>>();
             var naming = new List<double>();
+            double firstNamed = -1d;
             for (int turn = 0; turn < 20; turn++)
             {
                 bool shows = turn % 2 == 0;
@@ -634,6 +635,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     after.Add(clock.Elapsed.TotalMilliseconds);
                     while (steps.Count < took) steps.Add(new List<double>());
                     (camera.Model.IsLooking ? steps[took - 1] : naming).Add(after[after.Count - 1]);
+                    if (!camera.Model.IsLooking && firstNamed < 0d) firstNamed = after[after.Count - 1];
                 }
                 if (there > 0) frames.Add(took);
                 Assert.IsFalse(camera.Model.IsLooking);
@@ -674,7 +676,7 @@ namespace HiddenHarbours.Tests.PlayMode
             after.Sort();
             frames.Sort();
             string Of(List<double> of) { of.Sort(); return of.Count == 0 ? "-" : $"{of[of.Count / 2]:0.0}/{of[of.Count - 1]:0.0}"; }
-            Debug.Log($"[early steps] middle/longest ms, frame by frame after the press: {string.Join(" ", steps.Select(Of))}; the frame that names it: {Of(naming)}");
+            Debug.Log($"[early steps] middle/longest ms, frame by frame after the press: {string.Join(" ", steps.Select(Of))}; the frame that names it: {Of(naming)}, the first of all {firstNamed:0.0}");
             Debug.Log($"[early press] the press: middle {press[press.Count / 2]:0.0}, longest {string.Join(" ", press.Skip(press.Count - 5).Select(v => v.ToString("0.0")))} ms of {press.Count}, the first of all {first:0.0}; the same press with all known: middle {(known.Count > 0 ? known[known.Count / 2] : 0):0.0}, longest {(known.Count > 0 ? known[known.Count - 1] : 0):0.0} of {known.Count}; " +
                       $"the frames after: middle {after[after.Count / 2]:0.00}, longest {string.Join(" ", after.Skip(after.Count - 8).Select(v => v.ToString("0.0")))} ms of {after.Count}; named after {frames[frames.Count / 2]} frames, at most {frames[frames.Count - 1]}");
         }

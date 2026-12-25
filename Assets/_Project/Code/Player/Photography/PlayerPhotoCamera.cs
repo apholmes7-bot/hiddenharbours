@@ -29,6 +29,7 @@ namespace HiddenHarbours.Player
         private bool _claimedMove;
         private PhotoThumbnailCapture.Held _held;
         private float _now;   // of the last frame
+        private bool _drawn;   // the first drawing, which is slow, is done
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Install()
@@ -111,6 +112,7 @@ namespace HiddenHarbours.Player
 
             bool present = InteractActorProbe.Has;
             InteractActor actor = present ? InteractActorProbe.Current : default;
+            if (present && !_drawn) _drawn = PhotoThumbnailCapture.ReadyToDraw(def);
             if (!present || !Answers(actor.Context) || InteractionGate.IsBlocked)
             {
                 LowerNow();

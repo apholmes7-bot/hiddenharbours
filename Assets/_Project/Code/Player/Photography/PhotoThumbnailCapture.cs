@@ -224,18 +224,24 @@ namespace HiddenHarbours.Player
                 ? PhotoThumbnail.Encode(small, w, h) : null;
         }
 
-        /// <summary>What is slow the first time, done while the game loads and not at his first press: a small
-        /// patch is drawn and a small print worked, and both are thrown away.</summary>
+        /// <summary>What is slow the first time is done before his first press: here a small print is worked, while
+        /// the game loads, and thrown away.</summary>
         public static void Ready(PhotoCameraDef def)
         {
-            Camera main = Camera.main;
-            if (main == null) return;
-            RenderTexture drawn = Draw(def, new Rect((Vector2)main.transform.position, new Vector2(3f, 2.125f)));
-            if (drawn == null) return;
-            RenderTexture.ReleaseTemporary(drawn);
             var part = new Color32[48];
             for (int i = 0; i < part.Length; i++) part[i] = new Color32(90, 90, 90, (byte)(i % 3 == 0 ? 255 : 0));
             Keep(part, 8, 6, 8, 6, 0.25f, PhotoSoftBackgroundDef.Load(), 1f, Vector3.one);
+        }
+
+        /// <summary>And here a small patch of the world is drawn, when there is one. False: not yet.</summary>
+        public static bool ReadyToDraw(PhotoCameraDef def)
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return true;
+            Camera main = Camera.main;
+            if (main == null) return false;
+            var patch = new Rect((Vector2)main.transform.position, new Vector2(3f, 2.125f));
+            Develop(Hold(def, patch), patch, _ => { });
+            return true;
         }
 
         private static Camera CaptureCamera()
