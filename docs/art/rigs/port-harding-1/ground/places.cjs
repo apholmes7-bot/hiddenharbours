@@ -143,7 +143,7 @@ P.paths = [
   { id: 'path.phg_dyke', name: 'the walk on the dyke', width: 1.2, pts: P.dyke.pts, z: 6.7 },
   { id: 'path.phg_walk', name: 'the plank walk before the shops', surface: 'plank', width: 2.2, pts: [[-130, 116.4], [118, 116.4]] },
   { id: 'path.phg_school', name: 'the short cut to the school', width: 1.4, pts: [[-22, 116], [-22, 128], [-22, 142]] },
-  { id: 'path.phg_church', name: 'the church path', width: 1.6, pts: [[100, 154], [100, 159]], z: [13.8, 14] }, { id: 'path.phg_church_down', name: 'from the church down to the shore road', width: 1.4, pts: [[104, 158], [120, 146], [134, 128], [139, 119]] },
+  { id: 'path.phg_church', name: 'the church path', width: 1.6, pts: [[100, 154], [100, 160]], z: [13.8, 14] }, { id: 'path.phg_church_down', name: 'from the church down to the shore road', width: 1.4, pts: [[100.6, 156.8], [106, 155.4], [120, 146], [134, 128], [139, 119]] },
   { id: 'path.phg_dulse', name: 'over the flats to Dulse Ledge', width: 1.6, pts: [[160, 62], [186, 66], [222, 58], [252, 46], [280, 42]], tide: 'dry below -1.9; you must be back before the water is' },
   { id: 'path.phg_south_farm', name: 'to the hay barn', width: 1.6, pts: [[-36, -242], [-36, -237]] }];
 /* a trodden way from every door to its road. The door's place along the front is the picture's own, metres from the lot's middle */
@@ -188,8 +188,8 @@ P.WATER_RULE = { afloat: 'only the Hole keeps a ship afloat on every tide. Every
 
 /* ---- lamp posts ---- */
 P.lamps = []; { const l = (c, x, y, n) => P.lamps.push({ id: 'lamp.phg_' + n, c, at: [x, y] });
-  [-57, -38.6, -22, -3, 14, 45, 57].forEach((x, i) => l('wharf', x, 71.2, 'wharf_' + (i + 1))); [63, 103].forEach((x, i) => l('wharf', x, 77.2, 'yard_' + (i + 1))); l('wharf', -134, 87.4, 'creek_1'); l('wharf', -111.4, 87.4, 'creek_2');
-  [[-138], [-114], [-98], [-80], [-62], [-42], [-24.6], [0], [19.8], [45], [64], [82, 115.3], [100, 115.7], [124, 118]].forEach(([x, y = 115], i) => l('street', x, y, 'street_' + (i + 1))); l('street', -168, 109.6, 'bridge_w'); l('street', -196, 110.5, 'farm_1'); l('street', -237, 112, 'farm_2');
+  [-57, -38.6, -26.6, -3, 14, 45, 57].forEach((x, i) => l('wharf', x, 71.2, 'wharf_' + (i + 1))); [63, 103].forEach((x, i) => l('wharf', x, 77.2, 'yard_' + (i + 1))); l('wharf', -134, 87.4, 'creek_1'); l('wharf', -111.4, 87.4, 'creek_2');
+  [[-138], [-114], [-98], [-80], [-62], [-42], [-24.6], [0], [19.8], [45], [64], [82, 115.3], [100, 115.2], [124, 118]].forEach(([x, y = 115], i) => l('street', x, y, 'street_' + (i + 1))); l('street', -168, 109.6, 'bridge_w'); l('street', -196, 110.5, 'farm_1'); l('street', -237, 112, 'farm_2');
   l('street', 26.4, 130, 'hill_1'); l('street', 26.6, 145, 'hill_2'); l('street', -40, 144.6, 'lane_1'); l('street', -88, 144.4, 'lane_2'); l('street', 92, 153.4, 'church'); l('street', 137, 113.6, 'hard'); l('street', 162, 135.6, 'dulse'); l('wharf', -66, 101.6, 'stair'); }
 
 /* ---- where people stand and work. The tide decides, not the clock: when gives the water, not the hour ---- */
@@ -205,5 +205,5 @@ P.arrive = { at: [372, -20], heading: 'west', then: 'up the channel between the 
 
 /* ---- the ten scenes: 25 x 14 m each. at: the middle ---- */
 P.scenes = []; const C = (n, id, name, x, y, tide, hour, season) => P.scenes.push({ n, id: 'scene.phg_' + id, name, at: [x, y], box: [x - 12.5, x + 12.5, y - 7, y + 7], tide, hour, season });
-C('1a', 'wharf_high', 'The wharf, high water', -22, 67, 5, 'day', 'summer'); C('1b', 'wharf_low', 'The same wharf, low water', -22, 67, -5, 'day', 'summer'); C('2', 'weir', 'The weir at dusk', 198.4, 35, -5, 'dusk', 'summer'); C('3', 'under', 'Under the wharf, among the piles', -36, 71, -5, 'day', 'summer'); C('4', 'fog', 'Fog coming up the channel', 177.5, -2.5, -2.2, 'fog', 'summer'); C('5', 'orchard', 'The low orchard in October', -22, 176, -1.3, 'day', 'autumn');
+C('1a', 'wharf_high', 'The wharf, high water', -22, 67, 5, 'day', 'summer'); C('1b', 'wharf_low', 'The same wharf, low water', -22, 67, -5, 'day', 'summer'); C('2', 'weir', 'The weir at dusk', 198.4, 35, -5, 'dusk', 'summer'); C('3', 'under', 'Under the wharf, among the piles', -36, 71, -5, 'day', 'summer'); C('4', 'fog', 'Fog coming up the channel', 177.5, -2.5, -2, 'fog', 'summer'); C('5', 'orchard', 'The low orchard in October', -22, 176, -1.3, 'day', 'autumn');
 C('6', 'hay', 'Hay on the marsh', -298, 42, 3, 'day', 'autumn'); C('7', 'bridge', 'The covered bridge', -150, 110.5, -1.3, 'day', 'summer'); C('8', 'yard', 'A hull scraped before the tide is back', 77, 70, -5, 'day', 'summer'); C('9', 'ice', 'Ice cakes on the mud', -84, 63.5, -5, 'winter', 'winter'); C('10', 'night', 'A night flood, lamps on black water', -91, 95.5, 3, 'night', 'summer');

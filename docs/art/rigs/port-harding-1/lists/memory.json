@@ -1,0 +1,6 @@
+{
+ "schema": "port-harding/memory@1",
+ "note": "RGBA, four bytes a pixel, nothing compressed; new pictures only. Ground maps are counted as the splat surface holds them.",
+ "layers": {"buildings day":{"pictures":37,"onDisk":592032,"inMemory":18031852},"buildings fest":{"pictures":18,"onDisk":4255,"inMemory":36768},"buildings height":{"pictures":37,"onDisk":252137,"inMemory":18031852},"buildings night":{"pictures":35,"onDisk":32046,"inMemory":2274212},"buildings normal":{"pictures":37,"onDisk":90380,"inMemory":18031852},"buildings snow":{"pictures":37,"onDisk":133542,"inMemory":17089472},"pieces day":{"pictures":12,"onDisk":1195736,"inMemory":44659176},"pieces height":{"pictures":12,"onDisk":1232254,"inMemory":44659176},"pieces normal":{"pictures":12,"onDisk":594282,"inMemory":44659176},"pieces over":{"pictures":12,"onDisk":263743,"inMemory":25465952}},
+ "megabytes": {"a summer day: colour alone":59.8,"normals":59.8,"heights":59.8,"colour, normals and heights":179.4,"the same with normals at half size and heights in two bytes":104.6,"everything":222.1,"ground: height, still water, six splats at 1600 x 1120":47.9}
+}

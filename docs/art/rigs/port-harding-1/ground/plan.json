@@ -6664,7 +6664,7 @@
     ],
     [
      100,
-     159
+     160
     ]
    ],
    "z": [
@@ -6678,8 +6678,12 @@
    "width": 1.4,
    "pts": [
     [
-     104,
-     158
+     100.6,
+     156.8
+    ],
+    [
+     106,
+     155.4
     ],
     [
      120,
@@ -9481,7 +9485,7 @@
    "id": "lamp.phg_wharf_3",
    "c": "wharf",
    "at": [
-    -22,
+    -26.6,
     71.2
    ]
   },
@@ -9650,7 +9654,7 @@
    "c": "street",
    "at": [
     100,
-    115.7
+    115.2
    ]
   },
   {
@@ -10207,7 +10211,7 @@
      -9.5,
      4.5
     ],
-    "tide": -2.2,
+    "tide": -2,
     "hour": "fog",
     "season": "summer"
    },
@@ -10819,9 +10823,9 @@
    "file": "PortHardingSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2737925,
-   "fileSha256": "75e00d6539a84736d9ee5631bc5bca4070e38bfb7ff2e3c4e08a930e5f7d81bd",
-   "pixelsSha256": "ff12784b04d1b7e914b0f7ad9a9786ce4b2bd3a4cc0743f47351f2541f4463bb"
+   "fileBytes": 2737932,
+   "fileSha256": "a5cdbcfcdd62b033e5bd1d5b25c8290bb652ad90df8b6f6b2b075b8a32e0d6af",
+   "pixelsSha256": "d89dda4390caef49b33d921b50692cc8075d3efa1fdb3fc6d527bcd1bbd10554"
   },
   "still": {
    "file": "PortHardingSeabed_StillTex_plan.png",
