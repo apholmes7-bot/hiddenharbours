@@ -455,7 +455,30 @@ namespace HiddenHarbours.Boats
                 totalAmplitude = 0f;
             }
 
+            TideRise = TideRiseNow();
             ApplyHeight(wave.Height, totalAmplitude);
+        }
+
+        /// <summary>How far up-screen the tide draws her picture (world units): the hulls' rule, so a mark and the
+        /// boat beside it stand on one sea. Her root, where every reach is measured, never moves.</summary>
+        public float TideRise { get; private set; }
+
+        private Vector2 _bedAt = new Vector2(float.NaN, float.NaN);
+        private ITidalTerrain _bedOf;
+        private float _bed;
+
+        /// <summary>Read it now, for a presenter that draws the float while this component is off.</summary>
+        public float TideRiseNow()
+        {
+            Vector2 at = transform.position;
+            ITidalTerrain terrain = GameServices.TidalTerrain;
+            if (at != _bedAt || !ReferenceEquals(terrain, _bedOf))
+            {
+                _bedAt = at;
+                _bedOf = terrain;
+                _bed = terrain != null ? terrain.ElevationAt(at) : float.NegativeInfinity;
+            }
+            return TidalRide.SurfaceRiseNow(_bed);
         }
 
         private void ApplyHeight(float height, float totalAmplitude)
@@ -496,7 +519,7 @@ namespace HiddenHarbours.Boats
             if (_visual != null)
             {
                 _visual.localPosition = _baseLocalPosition;
-                _visual.position += new Vector3(0f, bob, 0f);
+                _visual.position += new Vector3(0f, TideRise + bob, 0f);
             }
 
             // WATERLINE + the animating frame's texture/height (the PlayerSubmergeVisual push).
