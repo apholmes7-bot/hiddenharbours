@@ -328,6 +328,7 @@ namespace HiddenHarbours.App
                 EventBus.Publish(new ActiveBoatChanged(hullDef.Id, hullDef.CameraWorldHeightMeters, hullDef.LengthMeters));
             EventBus.Publish(new CarriedAboardChanged(true));
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+            _hull.PlayerAboard = true;
             Interactables.Register(_ashoreOffer);
         }
 
@@ -350,6 +351,7 @@ namespace HiddenHarbours.App
             _phase = Phase.Ashore;
             _defId = null;
             _def = null;
+            if (_hull != null) _hull.PlayerAboard = false;
             _hull = null;
             _hullRoot = null;
             _walk = null;

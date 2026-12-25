@@ -16,7 +16,7 @@ namespace HiddenHarbours.Boats
     /// boat with a line out is thrown away from what she is tied to, or along it; one with no line drawn lies bow
     /// in, and is thrown astern; a neighbour's boat on her two lines goes along her keel and a little off. The
     /// longer she is, the smaller her swing: her ends go no further than her middle does. On the bottom she lies
-    /// still, and the player's boats lie still while he is aboard one.</para>
+    /// still, and so does the boat the player stands on, whoever's she is.</para>
     ///
     /// <para>Runs after <see cref="BoatWaveMotion"/> has put the picture on her line and before
     /// <see cref="MeshHullDriver"/> hands it to the renderer. Holds with the game's clock.</para>
@@ -44,7 +44,7 @@ namespace HiddenHarbours.Boats
         private Vector2 _way;
         private Vector3 _written, _offset;
         private int _seed;
-        private bool _playerAboard;
+        private static bool s_aboard;       // he is on deck or at the wheel; for a neighbour's boat, she says it herself
 
         /// <summary>How far her picture stands off where she lies, world metres.</summary>
         public Vector2 Offset => _offset;
@@ -66,15 +66,19 @@ namespace HiddenHarbours.Boats
             _seed = Mathf.RoundToInt(at.x * 7f) * 31 + Mathf.RoundToInt(at.y * 7f);
         }
 
-        private void OnEnable() => EventBus.Subscribe<ControlModeChanged>(OnControlMode);
+        private void OnDisable() => Clear();
 
-        private void OnDisable()
+        /// <summary>Heard from the start of play, not by each boat: one made after the word has gone out must know it
+        /// too.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void HearWhereHeStands()
+            s_aboard = false;
         {
             EventBus.Unsubscribe<ControlModeChanged>(OnControlMode);
-            Clear();
+            EventBus.Subscribe<ControlModeChanged>(OnControlMode);
         }
 
-        private void OnControlMode(ControlModeChanged e) => _playerAboard = e.Mode == ControlMode.Aboard || e.Mode == ControlMode.OnDeck;
+        private static void OnControlMode(ControlModeChanged e) => s_aboard = e.Mode == ControlMode.Aboard || e.Mode == ControlMode.OnDeck;
 
         private void LateUpdate() => Tick(Time.deltaTime);
 
@@ -143,7 +147,7 @@ namespace HiddenHarbours.Boats
             // TryGetComponent: asking plainly for a part she has not got makes garbage at every step.
             if ((_neighbour != null || TryGetComponent(out _neighbour)) && _neighbour.isActiveAndEnabled)
             {
-                if (_neighbour.Way != VesselWay.Moored) return false;
+                if (_neighbour.Way != VesselWay.Moored || _neighbour.PlayerAboard) return false;
                 Vector2 keel = transform.up, d = wind.normalized;
                 float along = Vector2.Dot(d, keel);
                 way = keel * along + (d - keel * along) * AbeamShare;
@@ -151,8 +155,9 @@ namespace HiddenHarbours.Boats
             }
 
             if (_mooring == null) TryGetComponent(out _mooring);
+            if (s_aboard) return false;
             if (_boat == null) TryGetComponent(out _boat);
-            if (_mooring == null || _playerAboard || (_boat != null && _boat.enabled)) return false;
+            if (_mooring == null || (_boat != null && _boat.enabled)) return false;
             if (!_mooring.HasLineOut || _mooring.IsHeld)
             {
                 // Left lying with no line drawn, bow in to what she lies at: she can only be thrown astern.

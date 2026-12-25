@@ -58,9 +58,14 @@ namespace HiddenHarbours.Tests.EditMode
         private Blow _blow;
         private Quay _quay;
 
+        /// <summary>Out of play nothing starts by itself: she is told to listen as the start of play tells her.</summary>
+        private static void HearTheRealEvent() => typeof(MooredTug)
+            .GetMethod("HearWhereHeStands", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).Invoke(null, null);
+
         [SetUp]
         public void Wire()
         {
+            HearTheRealEvent();
             GameServices.Reset();
             GameServices.Clock = _clock = new HeldClock();
             GameServices.Environment = _blow = new Blow();
@@ -72,6 +77,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TearDown]
         public void Unwire()
         {
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
             foreach (var o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
             HullPresences.Clear();
@@ -219,7 +225,7 @@ namespace HiddenHarbours.Tests.EditMode
             _blow.Wind = new Vector2(15f, 0f);
             Blowing(tug, 4f, () => { });
             while (tug.Offset.magnitude < 0.2f) tug.Tick(1f / 60f);
-            typeof(MooredTug).GetField("_playerAboard", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(tug, true);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
             Vector2 last = tug.Offset;
             for (int i = 0; i < 60; i++)
             {

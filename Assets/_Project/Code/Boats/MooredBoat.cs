@@ -66,6 +66,13 @@ namespace HiddenHarbours.Boats
 
         private VesselWay _way = VesselWay.Moored;
 
+        /// <summary>The region of the scene she lies in, given by its anchor; null for one brought in later.</summary>
+        public string RegionId { get; set; }
+
+        /// <summary>He is standing aboard her, or stepping over: said by whoever carries him. She then lies still
+        /// under him in a gale (<see cref="MooredTug"/>).</summary>
+        public bool PlayerAboard { get; set; }
+
         /// <summary>
         /// <b>Declare how she is lying</b> — under way while somebody is running her, moored once her
         /// lines are fast. Re-throws her lamps immediately, so the change is visible in the frame it
