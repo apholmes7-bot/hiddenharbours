@@ -341,12 +341,36 @@
     97
    ],
    [
-    -152,
-    100
+    -150,
+    98.4
    ],
    [
-    -152,
-    117.5
+    -153.2,
+    100.6
+   ],
+   [
+    -151.6,
+    103
+   ],
+   [
+    -151.8,
+    108.4
+   ],
+   [
+    -154,
+    110.4
+   ],
+   [
+    -153,
+    113.2
+   ],
+   [
+    -150,
+    114.8
+   ],
+   [
+    -149.4,
+    117.6
    ],
    [
     -138,
@@ -357,8 +381,24 @@
     121.5
    ],
    [
-    -124,
-    134.4
+    -124.6,
+    124
+   ],
+   [
+    -122.6,
+    126.4
+   ],
+   [
+    -125.2,
+    129
+   ],
+   [
+    -124.8,
+    132
+   ],
+   [
+    -122.4,
+    134.6
    ],
    [
     -112,
@@ -370,6 +410,22 @@
    ],
    [
     -102,
+    140.8
+   ],
+   [
+    -104.8,
+    143.4
+   ],
+   [
+    -104,
+    146.4
+   ],
+   [
+    -101.4,
+    148.6
+   ],
+   [
+    -101.8,
     151
    ],
    [
@@ -405,12 +461,32 @@
     174
    ],
    [
-    82,
-    168
+    79.6,
+    170.6
    ],
    [
-    90,
-    158
+    83.6,
+    167.4
+   ],
+   [
+    84.2,
+    163.4
+   ],
+   [
+    88.6,
+    161.2
+   ],
+   [
+    90.2,
+    157
+   ],
+   [
+    87.8,
+    153.4
+   ],
+   [
+    89.6,
+    150.8
    ],
    [
     88,
@@ -3096,14 +3172,14 @@
      111.728,
      113.4
     ],
-    "bed": -4.78,
+    "bed": -4.755,
     "water": {
-     "spring_low": 2.58,
-     "neap_low": 3.79,
-     "mean": 4.78,
-     "spring_high": 6.98
+     "spring_low": 2.555,
+     "neap_low": 3.765,
+     "mean": 4.755,
+     "spring_high": 6.955
     },
-    "under_keel_at_lowest": 1.78
+    "under_keel_at_lowest": 1.755
    },
    {
     "id": "berth.hol_stage_2",
@@ -3125,14 +3201,14 @@
      128.928,
      130.6
     ],
-    "bed": -4.739,
+    "bed": -4.728,
     "water": {
-     "spring_low": 2.539,
-     "neap_low": 3.749,
-     "mean": 4.739,
-     "spring_high": 6.939
+     "spring_low": 2.528,
+     "neap_low": 3.738,
+     "mean": 4.728,
+     "spring_high": 6.928
     },
-    "under_keel_at_lowest": 1.739
+    "under_keel_at_lowest": 1.728
    },
    {
     "id": "berth.hol_stage_3",
@@ -3154,14 +3230,14 @@
      147.128,
      148.8
     ],
-    "bed": -4.608,
+    "bed": -4.601,
     "water": {
-     "spring_low": 2.408,
-     "neap_low": 3.618,
-     "mean": 4.608,
-     "spring_high": 6.808
+     "spring_low": 2.401,
+     "neap_low": 3.611,
+     "mean": 4.601,
+     "spring_high": 6.801
     },
-    "under_keel_at_lowest": 1.608
+    "under_keel_at_lowest": 1.601
    },
    {
     "id": "berth.hol_stage_4",
@@ -6400,15 +6476,15 @@
      206
     ],
     [
-     -140,
-     204
+     -144.6,
+     204.4
     ],
     [
-     -132,
+     -139.4,
      220
     ],
     [
-     -140,
+     -144.6,
      236
     ],
     [
@@ -7407,7 +7483,7 @@
     "id": "stand.hol_yard_b",
     "job": "apprentice",
     "at": [
-     -161.6,
+     -161.1,
      105.6
     ],
     "hours": [
@@ -7416,14 +7492,14 @@
     ],
     "seasons": "all",
     "what": "caulking on the slip, before the boat",
-    "z": 3.433
+    "z": 3.435
    },
    {
     "id": "stand.hol_yard_kettle",
     "job": "apprentice",
     "at": [
-     -181.6,
-     112.5
+     -181.72,
+     112.42
     ],
     "hours": [
      10,
@@ -7662,8 +7738,8 @@
     "id": "stand.hol_berries_a",
     "job": "picker",
     "at": [
-     -196,
-     207.4
+     -197.05,
+     208.15
     ],
     "hours": [
      10,
@@ -7671,7 +7747,7 @@
     ],
     "seasons": "au",
     "what": "with a pail",
-    "z": 15.7
+    "z": 16.361
    },
    {
     "id": "stand.hol_berries_b",
@@ -7692,8 +7768,8 @@
     "id": "stand.hol_berries_c",
     "job": "child",
     "at": [
-     -192,
-     209.6
+     -194.9,
+     209.3
     ],
     "hours": [
      10,
@@ -7701,7 +7777,7 @@
     ],
     "seasons": "au",
     "what": "eating more than it picks",
-    "z": 16.234
+    "z": 16.499
    },
    {
     "id": "stand.hol_lookout",
@@ -8095,12 +8171,12 @@
     -111.4,
     129
    ],
-   "bed": -5.366,
+   "bed": -5.364,
    "water": {
-    "spring_low": 3.166,
-    "neap_low": 4.376,
-    "mean": 5.366,
-    "spring_high": 7.566
+    "spring_low": 3.164,
+    "neap_low": 4.374,
+    "mean": 5.364,
+    "spring_high": 7.564
    }
   },
   {
@@ -8292,19 +8368,19 @@
    26.013
   ],
   "waterShare": {
-   "spring_low": 0.527,
+   "spring_low": 0.526,
    "mean": 0.531,
    "spring_high": 0.536
   },
   "paintM2": {
    "Silt": 221588.25,
-   "Ledge": 101909.5,
-   "Heath": 98213.25,
-   "Shelf": 8828,
-   "Irishmoss": 6296.5,
+   "Ledge": 102013.25,
+   "Heath": 98250.25,
+   "Shelf": 8828.75,
+   "Irishmoss": 6271.25,
    "Woodsfloor": 4312,
-   "Rockweed": 2494,
-   "Grass": 2068.75,
+   "Rockweed": 2510.5,
+   "Grass": 1936,
    "Sedge": 1397.75,
    "Dirt": 398,
    "Shingle": 248.75,
@@ -8316,9 +8392,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2740398,
-   "fileSha256": "c7c5e516ce164d389e0ea9b2d061e264507019fab0c598836540e51eeb3477c4",
-   "pixelsSha256": "c24d2d702ff9ea03ab33a377ec7b58f26802672a1f2602b7f3a5afc8be79fa17"
+   "fileBytes": 2740442,
+   "fileSha256": "b7843ed4601c7c687795c7c7690cc1e19ee9ae7079a9e8cfba1896035fc8910f",
+   "pixelsSha256": "a02b3ba1d342d333bf40600290d6e5e94db9b36195dbab0a0933e2ea97da1339"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -8332,17 +8408,17 @@
    "file": "HollettsHarbourSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 13239,
-   "fileSha256": "399264aeae8ff4a4807421a2e01c935405d7c2d7f79611413dc6b466b2d34398",
-   "pixelsSha256": "3f6672ccf5c97632c08f9093aeb537375b49e701053911feaa904f572e94f9e4"
+   "fileBytes": 13139,
+   "fileSha256": "3892669889882e4d57ff6dcc681af1d1fc9cab7fad0689fcd91e70e87e8c23fe",
+   "pixelsSha256": "963114543f2dea295c4b424ed13a48ad53d8685e9cb4cf1d3f36adf87f97e75d"
   },
   "splatB": {
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19639,
-   "fileSha256": "817a898472aa1b1dbb7100dfa94066e6da376800b8dac8b25d8f804cc1651a5a",
-   "pixelsSha256": "220c86b88a1304cb51b1fd5070d03496468d7bdebbb037093808ac250c0d15d6"
+   "fileBytes": 19614,
+   "fileSha256": "4908d134e25f305cd37ea6cb3e84451a34d25723bb6250694442fd77da6eb96a",
+   "pixelsSha256": "b804dbdef6d269986b8d4ee7f984673d353fdf2307dfdf153b64162ac2b05183"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -8356,25 +8432,25 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79409,
-   "fileSha256": "d57af5ae18cc939e0ec04472b4863ddf8219c2d05629d9f9b42a91ecd0cd08c5",
-   "pixelsSha256": "6f81b37801d2e54165e872e7bcbbf279c39fb7ef4d6e7e1e9d409d72182a10d5"
+   "fileBytes": 79486,
+   "fileSha256": "b92b32ea87a4e605e778f9d6d813831c6cae1d219fd1a109dd1a764cb2cd6ef2",
+   "pixelsSha256": "3da4d8420ce08aa8364685db2d62b234c319e044232addd27dabc274db2a173f"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17647,
-   "fileSha256": "5cf94bafb4196b3e254101494bddeef06ac944a9a4552c5bdd45c60b1a89a38e",
-   "pixelsSha256": "a0b8603c9e464edef38b85001c73c409ad30dbae53bb94f9ac0a3d0e5951e419"
+   "fileBytes": 17620,
+   "fileSha256": "28baba4af54297fa6e24c4c78e7d88387779b33a986ab469b70d5e7b3f637018",
+   "pixelsSha256": "f2cb62968643d841058ea24448d815e04d7a5e63e2dd4b4691e6a4d0822ec70b"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 138236,
-   "fileSha256": "1cde1abe066a8163f18ab6a5cc83f55fd84fa7d5cac91e959053b65266982596",
-   "pixelsSha256": "bc0ff31d414a98eb9276e6575fed1f9a2317d0f1df9347a8d16b200eb5688259"
+   "fileBytes": 138266,
+   "fileSha256": "752048597b7a61f6eb107898cd0d19397a76c32b1cc7343530af832a309641e5",
+   "pixelsSha256": "75344c1f0cae97757c8dc65308ccf7bd4f7adaf95bec80f4c28ab2c3257ce8c8"
   }
  }
 }

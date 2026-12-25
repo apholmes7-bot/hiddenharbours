@@ -36,7 +36,7 @@ From the light to the wharf is about 230 metres of steering. With the camera clo
 
 **The voyage.** It is the longest one there is. You need a boat with fuel for both ways, or a plan for fuel at the wharf. Fog, swell and ice are told at home by the old hands and on the wireless; whoever does not ask finds out. Turning back at Gannet Head is a good decision and the game should say so.
 
-**The ice.** Early spring only. You steer along the lanes. A small pan can be pushed aside, a middle one stops you, a big one hurts the boat. @@LANES@@ The lanes shift with the wind, so the way that was open in the morning may be shut at noon. On the lookout an old hand is always watching, and can tell you which is good today.
+**The ice.** Early spring only. You steer along the lanes. A small pan can be pushed aside, a middle one stops you, a big one hurts the boat. Three lanes lead through: the middle one is 15 m wide and is the packet's road; one past the sunker and one past the seal rock are 9 m. Five more look as good and go nowhere. The lanes shift with the wind, so the way that was open in the morning may be shut at noon. On the lookout an old hand is always watching, and can tell you which is good today.
 
 **Dry fish.** This is the one port that wants your cod for salt and not for ice. Land it at a stage and it is split, salted and laid on the flakes. It takes days. It must be turned at noon, taken up before the dew and covered when it rains. You can do that work yourself, or leave a share to the family that does it. Dry salt cod keeps for ever and weighs a quarter: it is the best cargo home.
 
@@ -78,7 +78,7 @@ A full hold of flour in November makes you a friend for life.
 
 | Hours | What you see |
 |---|---|
-| 4 to 5 | lamps on the stage heads, gear handed down, six skiffs out through the gap |
+| 3.30 to 5 | lamps on the stage heads, gear handed down, six skiffs out through the gap |
 | 7 to 9 | fish spread on the flakes, water fetched, hens fed, the shop opened |
 | 8.30 | the skiffs home, low in the water |
 | 9 to 12.30 | the splitting tables, all six |
@@ -105,7 +105,7 @@ Depths are at the lowest tide.
 | Your berth | 6.4 m | any boat you can own |
 | The lighter's berth, west end | 6.3 m | the lighter draws 0.9 |
 | Stage heads | 2.4 m at the shallowest | skiffs and dories, up to 0.8 |
-| The small moorings | @@MOOR@@ | boats up to 10 m |
+| The small moorings | 2.3 m by the stages, 4.8 m by the wharf | boats up to 10 m |
 | The outer buoy | 21 m at the buoy, 9 m at the least in the 118 m a ship swings | ships up to 110 m |
 
 The packet is 60 m long and 10.4 m wide, so she has two and a half metres on each side between the first rocks, and no more than that again where her stern swings. She comes in at slack water, slowly, and everybody watches.
