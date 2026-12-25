@@ -239,6 +239,47 @@ namespace HiddenHarbours.Tests.PlayMode
             check(after);
         }
 
+        /// <summary>The longest thing Basil says in thick air and on a clear winter day, looked for in forty games and
+        /// then heard from him: all of it is in the bubble.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Basil_SaysHisLongestWords_InFogAndInWinter([Values(WeatherAir.Thick, WeatherAir.Winter)] WeatherAir air)
+        {
+            yield return Load();
+            WindField.SetValue(_env, AssetDatabase.LoadAssetAtPath<WindProfileDef>(WindPath));
+            var basil = AssetDatabase.LoadAssetAtPath<WeatherReadDef>("Assets/_Project/Data/NPCs/Dialogue/BasilWeatherRead.asset");
+            const float Hour = 9.5f;
+            float perDay = _clock.Config.SecondsPerDay;
+            int season = _clock.Config.DaysPerSeason, first = _clock.Config.StartDayOfYear;
+            string longest = "";
+            int seed = 0, day = 0;
+            for (int game = 1, drawn = 1000; game <= 40; game++)
+            {
+                _save.Current.WorldSeed = _env.FairSeed(drawn += 19937);
+                for (int d = basil.AirFromDay - 1; d < 4 * season; d++)
+                {
+                    bool thick = _env.VisibilityAt((d + Hour / 24.0) * perDay) < basil.ThickBelow;
+                    bool winter = (Season)((first + d) / season % 4) == Season.HardWinter;
+                    if (air == WeatherAir.Thick ? !thick : thick || !winter) continue;
+                    if (WeatherRead.Read(basil, _env, d, perDay).Outlook >= WeatherOutlook.StayIn) continue;
+                    string line = WeatherRead.LineFor(basil, _env, _env.WorldSeed, d, perDay, air);
+                    if (line.Length > longest.Length) (longest, seed, day) = (line, _env.WorldSeed, d);
+                }
+            }
+            Assert.IsNotEmpty(longest);
+            _save.Current.WorldSeed = seed;
+            Debug.Log($"[{Plates}] Basil's longest, {air}: seed {seed} day {day + 1}, {longest.Length} letters: {longest}");
+            yield return At(day, Hour);
+            Interactable who = Neighbour("npc.basil_samson");
+            Assert.IsNotNull(who, "Basil is not about");
+            if (!string.IsNullOrEmpty(who.Npc.CompletionFlag)) _save.Flags.Add(who.Npc.CompletionFlag);
+            StandPlayer((Vector2)who.transform.position + TalkFrom);
+            yield return new WaitForSecondsRealtime(1.5f);
+            yield return Frame((Vector2)who.transform.position + new Vector2(0f, 1f));
+            var said = new List<string>();
+            yield return Talk(who, said, "9-basil-" + air.ToString().ToLowerInvariant());
+            CollectionAssert.Contains(said, longest, string.Join(" / ", said));
+        }
+
         [UnityTest, Timeout(600000)]
         public IEnumerator JuniorAndEileen_AreOverheard_OnTheTuesdayEvening()
         {

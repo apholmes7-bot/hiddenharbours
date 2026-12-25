@@ -21,7 +21,7 @@ namespace HiddenHarbours.Environment
         /// character; fog/visibility still read <see cref="GameConfig.BaseFogBias"/> /
         /// <see cref="GameConfig.WeatherChangeHours"/> (unchanged).
         /// </summary>
-        public static void Sample(double totalSeconds, int seed, GameConfig cfg, WindProfile wind,
+        public static void Sample(double totalSeconds, WeatherSeeds seed, GameConfig cfg, WindProfile wind,
                                   out Vector2 windVector, out SeaState sea, out float visibility)
         {
             double secondsPerHour = cfg.SecondsPerDay / 24.0;
@@ -31,9 +31,8 @@ namespace HiddenHarbours.Environment
 
             // Fog is an independent slow channel (unchanged), kept biasable from config.
             double hours = totalSeconds / secondsPerHour;
-            float fogT = (float)(hours / Mathf.Max(0.1f, cfg.WeatherChangeHours));
-            float fogN = Noise(fogT + 911.0f, seed) * 0.5f + 0.5f;             // 0..1
-            float fog = Mathf.Clamp01(cfg.BaseFogBias + (fogN - 0.5f));
+            float fogN = Channel(hours, Mathf.Max(0.1f, cfg.WeatherChangeHours), 911.0f, in seed) * 0.5f + 0.5f; // 0..1
+            float fog = Mathf.Clamp01(cfg.BaseFogBias + seed.SeasonAt(hours).Fog + (fogN - 0.5f));
             visibility = 1f - fog;
         }
 
@@ -41,7 +40,7 @@ namespace HiddenHarbours.Environment
         /// Backwards-compatible overload using the greybox <see cref="WindProfile.CoddleCove"/>
         /// (the only region in M1). Callers that want a specific region pass a profile.
         /// </summary>
-        public static void Sample(double totalSeconds, int seed, GameConfig cfg,
+        public static void Sample(double totalSeconds, WeatherSeeds seed, GameConfig cfg,
                                   out Vector2 windVector, out SeaState sea, out float visibility)
             => Sample(totalSeconds, seed, cfg, WindProfile.CoddleCove, out windVector, out sea, out visibility);
 
@@ -52,45 +51,56 @@ namespace HiddenHarbours.Environment
         /// Smooth in time (value noise with a smoothstep fade — C1, so it never pops).
         /// </summary>
         /// <param name="totalSeconds">Master clock value (in-game seconds).</param>
-        /// <param name="seed">World seed — the only entropy source (no hidden RNG).</param>
+        /// <param name="seed">The world's weather seeds, or one plain seed — the only entropy source (no hidden RNG).</param>
         /// <param name="secondsPerHour">In-game seconds per in-game hour (<c>GameConfig.SecondsPerHour</c>).</param>
         /// <param name="p">Region wind character. A default/unset profile heals to Coddle Cove.</param>
-        public static Vector2 SampleWind(double totalSeconds, int seed, double secondsPerHour, WindProfile p)
+        public static Vector2 SampleWind(double totalSeconds, WeatherSeeds seed, double secondsPerHour, WindProfile p)
+        {
+            float strength = Blow(totalSeconds / System.Math.Max(1e-6, secondsPerHour), in seed, ref p, out float dirRad);
+            return new Vector2(Mathf.Cos(dirRad), Mathf.Sin(dirRad)) * strength;
+        }
+
+        /// <summary>The strength alone (m/s) of <see cref="SampleWind"/>, at an in-game hour from the start of the
+        /// game: the one read a look over whole seasons needs (<see cref="SeedWeather"/>).</summary>
+        public static float WindStrength(double hours, in WeatherSeeds seed, in WindProfile law)
+        {
+            WindProfile p = law;
+            return Blow(hours, in seed, ref p, out _);
+        }
+
+        private static float Blow(double hours, in WeatherSeeds seed, ref WindProfile p, out float dirRad)
         {
             if (p.CalmMaxStrength <= 0f) p = WindProfile.CoddleCove;   // heal a default/unset profile
 
-            double hours = totalSeconds / System.Math.Max(1e-6, secondsPerHour);
-
             // Slow channel: the prevailing wander + the strength swell.
-            float slowT = (float)(hours / Mathf.Max(0.01f, p.ChangeHours));
-            float dirN = Noise(slowT + 17.0f, seed);      // [-1, 1]
-            float strN = Noise(slowT + 137.0f, seed);     // [-1, 1]
+            float slowHours = Mathf.Max(0.01f, p.ChangeHours);
+            float dirN = Channel(hours, slowHours, 17.0f, in seed);      // [-1, 1]
+            float strN = Channel(hours, slowHours, 137.0f, in seed);     // [-1, 1]
 
             // Fast channel: the gusts (and a small direction veer that rides with them).
-            float gustT = (float)(hours / Mathf.Max(0.01f, p.GustChangeHours));
-            float gustN = Noise(gustT + 523.0f, seed);    // [-1, 1]
+            float gustN = Channel(hours, Mathf.Max(0.01f, p.GustChangeHours), 523.0f, in seed);    // [-1, 1]
 
             // 🔴 WEATHER-SYSTEM channel (owner ruling 2026-09-09: every rung reachable). A gale is
             // not a big gust; it is a depression walking through, so it gets its own channel: much
             // slower than the other two, and SKEWED by SystemShape so it rests at zero most of the
             // time and occasionally builds for hours. That is what puts Gale and Storm on the map
             // without making the average day rough.
-            float systemFactor = WeatherSystemFactor(hours, seed);
+            float systemFactor = WeatherSystemFactor(hours, in seed);
 
-            float dirRad = p.PrevailingDirectionDeg * Mathf.Deg2Rad
+            dirRad = p.PrevailingDirectionDeg * Mathf.Deg2Rad
                          + dirN  * p.DirectionWanderDeg * Mathf.Deg2Rad
                          + gustN * p.GustVeerDeg        * Mathf.Deg2Rad;
 
-            float strength = p.MeanStrength
+            SeasonWeather season = seed.SeasonAt(hours);
+            float strength = (p.MeanStrength
                            + strN  * p.StrengthVariability
-                           + gustN * p.GustStrength
-                           + systemFactor * Mathf.Max(0f, p.SystemStrength);
+                           + gustN * p.GustStrength) * season.Wind
+                           + systemFactor * Mathf.Max(0f, p.SystemStrength) * season.Storm;
             // The ceiling is a RAIL, not the tuning (see WindProfile.CalmMaxStrength): the law's own
             // amplitudes are what decide the weather. Through M1 this clamp never once bound.
             strength = Mathf.Clamp(strength, 0f,
                                    p.CalmMaxStrength > 0f ? p.CalmMaxStrength : float.MaxValue);
-
-            return new Vector2(Mathf.Cos(dirRad), Mathf.Sin(dirRad)) * strength;
+            return strength;
         }
 
         /// <summary>
@@ -110,10 +120,9 @@ namespace HiddenHarbours.Environment
         /// symmetric channel would have made the average day rough, which is not what P5 asks for.
         /// Pure in <c>(seed, hours)</c>: no accumulator, no state, nothing saved (rule 5).</para>
         /// </summary>
-        public static float WeatherSystemFactor(double hours, int seed)
+        public static float WeatherSystemFactor(double hours, in WeatherSeeds seed)
         {
-            float t = (float)(hours / SystemChangeHours);
-            float n = Noise(t + 313.0f, seed);                    // [-1, 1], the world's own stream
+            float n = Channel(hours, SystemChangeHours, 313.0f, in seed);   // [-1, 1], the world's own stream
             return Mathf.Pow(Mathf.Max(0f, n), SystemShape);      // [0, 1], resting at 0
         }
 
@@ -190,6 +199,20 @@ namespace HiddenHarbours.Environment
             int k = Mathf.Min(Mathf.FloorToInt(pos), top - 1);      // band k .. k+1
             float t = pos - k;
             return Mathf.Lerp(SeaBandEdges[k], SeaBandEdges[k + 1], t);
+        }
+
+        /// <summary>One noise channel of the weather at an in-game hour: a point every
+        /// <paramref name="changeHours"/>, shifted along the noise by <paramref name="offset"/>, each point the seed's whose
+        /// weather it belongs to (<see cref="WeatherSeeds.At"/>). With one plain seed it is that seed's noise.</summary>
+        internal static float Channel(double hours, float changeHours, float offset, in WeatherSeeds seeds)
+        {
+            float x = (float)(hours / changeHours) + offset;
+            if (seeds.AllOwn) return Noise(x, seeds.Own);
+            float authoredTo = (float)(seeds.AuthoredHours / changeHours) + offset;
+            int xi = Mathf.FloorToInt(x);
+            float xf = x - xi;
+            return Mathf.Lerp(Hash(xi, seeds.At(xi, authoredTo)), Hash(xi + 1, seeds.At(xi + 1, authoredTo)),
+                              xf * xf * (3f - 2f * xf));
         }
 
         // --- deterministic 1D value noise in [-1, 1] ---
