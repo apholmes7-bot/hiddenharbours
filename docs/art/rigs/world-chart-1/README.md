@@ -1,6 +1,6 @@
 # world-chart-1
 
-The whole world as one chart, a south shore to close it, and four far ports: **concept and plan**, drawn so that the director can choose.
+The whole world as one chart, a south shore to close it, four far ports, and room for two new cities: **concept and plan**, drawn so that the director can choose.
 Nothing here is a finished region and nothing is wired into the game. The words that go with it are in
 [`docs/design/world-chart.md`](../../../design/world-chart.md); what a builder should know is in
 [`docs/art/world-chart-1-intake.md`](../../world-chart-1-intake.md).
@@ -12,20 +12,20 @@ Nothing here is a finished region and nothing is wired into the game. The words 
 | `world.cjs`, `marks.cjs`, `waters.cjs` | the world as data: rectangles, doors, boats; buoys, lights and the ways that pass them; the character of each water |
 | `lib/land.cjs`, `lib/bed.cjs` | the coasts, and one sea floor for the whole world, bent to the edges of the regions that already have heights |
 | `chart.cjs` | draws `chart/world-chart.png` (the paper chart), `chart/world-plan.png` (the plain one) and review sheets 1 and 2 |
-| `floor.cjs` | writes `ground/<ID>.png`: planned heights of each new region, sixteen bits, half a dot to the metre, -200 to 12 m |
+| `floor.cjs` | writes `ground/<ID>.png`: planned heights of each new region, sixteen bits, half a dot to the metre, -200 to 20 m |
 | `between.cjs` | one picture for every water between the places (`waters/`) and for the other edges (`edges/`) |
 | `cove.cjs` | Burnt Point Shore, the south shore the director chose: by day, in fog, at night, the bog behind it, and one cove in four seasons (`south/`) |
 | `south.cjs` | the two south shores that were not chosen, kept for the record (`south/not-chosen/`) |
 | `ports/outport.cjs`, `sands.cjs`, `tides.cjs`, `river.cjs` | the four far ports, Hollett's Harbour, Martin Islands, Port Harding and Port St. Aubin (the files keep their working names): each file holds its houses, its boat, its ground, its plan, its scenes and its words; pictures in the folder of the same name |
-| `cargo.cjs`, `lib/roads.cjs`, `rounds.cjs` | the cargo roads: ships, berths, goods, anchorages and four rounds as data; the sums; review sheet 12 |
+| `cargo.cjs`, `lib/roads.cjs`, `rounds.cjs` | the cargo roads: ships, berths, goods, anchorages and four rounds that tie three big cities together, as data; the sums; review sheet 12 |
 | `ports/page.cjs`, `sheets.cjs` | lay the pictures out as review sheets 3 to 11 |
 | `lib/stage.cjs` | paints one window of ground in the game's camera and stands the pieces on it; the only place where light, fog, rain or snow is added |
 | `lib/pieces.cjs`, `lib/hull.cjs`, `lib/wild.cjs`, `lib/leaf.cjs`, `lib/plan.cjs` | houses and small things; boats; trees, plants and animals; a sheet of pictures; a port's plan |
 | `tables.cjs` | writes the tables of the design page from the same data |
 | `checks/world.cjs` | what can be proved without a game; `--prove` breaks each rule once to see that it notices |
-| `checks/cargo.cjs` | the cargo roads: water under every hull, room to swing and to pass, fuel, and something in the hold on every stretch; `--prove` as above |
+| `checks/cargo.cjs` | the cargo roads: water under every hull, room to swing and to pass, fuel, something in the hold on every stretch, three cities that feed each other, and a reason for every small port; `--prove` as above |
 | `checks/race.cjs` | the tide race in Fraser's Passage guards Cobb's Flats: there is no deeper way round it |
-| `checks/pictures.cjs` | every piece is see-through or solid, every stored scene is what the code draws today, and the review sheets are in order; name a part (`cove`, `outport`, `sands`, `tides`, `river`, `waters`) to run only that |
+| `checks/pictures.cjs` | every piece is see-through or solid, every stored scene is what the code draws today, and the review sheets are in order; name a part (`cove`, `outport`, `sands`, `tides`, `river`, `waters`, `review`) to run only that |
 
 **The pieces carry no light and no shadow.** The mood pictures add them, and say so on the sheet. Every piece is a concept: the artist who builds a
 port draws it again, properly, from here.

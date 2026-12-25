@@ -6,10 +6,9 @@ the ideas; draw every ground and building anew.
 ## What can be used as it is
 
 - `world.cjs`: the rectangles in the shared frame, tested for overlap and for doors that meet on one line.
-- `ground/<ID>.png` with `ground/floor.json`: planned heights, metres about mean sea, sixteen bits on one range (-200 to 12), half a dot to
+- `ground/<ID>.png` with `ground/floor.json`: planned heights, metres about mean sea, sixteen bits on one range (-200 to 20), half a dot to
   the metre, row 0 the north edge, a dot standing at its middle. They meet each other and the standing regions at the seams.
 - `marks.cjs`: where each buoy, light and wreck stands, in the shared frame.
-
 - `cargo.cjs`: how each port takes cargo, what it sends and wants, the anchorages, and four rounds as lines of points in the shared frame.
 - `ports/*.cjs`: the plan of each far port as numbers (houses, ways, quays, depths of its harbour), in metres of the shared frame.
 
@@ -35,8 +34,7 @@ the ideas; draw every ground and building anew.
   - `docs/design/harbour-mouth.md`: the sister in at 14:07 (was 13:41) and berthed at 17:40 (was 17:14), the later homecoming 20:28 (was
     20:02), the two passing some 800 m out (was 700). `docs/art/harbour-mouth-1-intake.md`, section 6: 20:28 (was 20:02).
   - `docs/design/new-scotland.md`: the afternoon ferry over the west edge at 16:26 (was 16:00) and berthed at 17:40 (was 17:14).
-- Coddle Cove is dropped. The canon and more than thirty other pages still name it as the home base with the uncle's cottage; section 2.3 of
-  the design page says what that leaves open. South Water's north line west of x -1140, Rice Point's west side, and Timber Bay's east side north
+- Coddle Cove is dropped, and South Water's north line west of x -1140, Rice Point's west side, and Timber Bay's east side north
   of y -280 have no door now; Timber Bay's 700 m door to South Water stands.
 - East Water ships at y -420 to 100, which lies over Harbour Mouth. The chart shows it 40 m south, as the Harbour Mouth papers already ask.
 - South Water can stay where it ships: Shag Rocks now fills the gap south of St Peters and East Water, so its planned move is not needed.
@@ -44,10 +42,35 @@ the ideas; draw every ground and building anew.
   The new floors are bent to each; that old step is not theirs to mend.
 - The Loran chains in `docs/design/loran-navigation.md` are laid out for an older, far larger world, in kilometres. They need new masters in
   this frame before a Loran course in the strait can be true.
-- The names in the canon and the older papers are the working ones. The table in section 8 of `docs/design/world-chart.md` sets the director's
-  names beside them; whoever owns those papers should change them. The canon's name for the tide race is a real place's name.
-- The canon puts Bell Bank beyond the Banks. Here it lies south of the strait, where it can guard the southern shore; if the director
-  prefers the canon's place, only one rectangle moves.
+
+### Lines in the canon and the older papers that no longer agree
+
+Listed for whoever owns them; none was changed. Line numbers are those of main at 2eaa42f52, 24 December.
+
+- **The uncle's cottage** stands at Nine Mile Creek by the director's word, near 24, -116. These still put it elsewhere:
+  - `docs/vision-and-pillars.md` 230: "its place on St Peters is not settled here".
+  - `docs/design/world-and-regions.md` 334: "the cottage he left (in the Cove)". Its section 6.1 is kept as history.
+  - `docs/design/progression-and-housing.md` 236 and 237: rungs R0 and R1, "Coddle Cove".
+  - `docs/design/npcs-and-routines.md` 448: "his cottage in Coddle Cove".
+  - `docs/design/world-map-plan.md` 309: the open question where the home cove lies.
+  - The early plans: `docs/roadmap.md` 164 and 221; `backlog/backlog.md` 91 and 143; `backlog/milestone-1-vertical-slice.md` 51, 63, 99 and 341.
+- **The great bulk terminals** belong to the three cities, not to Nine Mile Creek. These still put one there: `docs/vision-and-pillars.md` 243;
+  `docs/design/world-and-regions.md` 769 and 1017 to 1019. The harbour that is built has about two metres at low water.
+- **Bell Bank** lies south of the strait by the director's word. `docs/design/world-and-regions.md` 54 calls its place unruled, and 148 and 150 make it a
+  neighbour of the Banks only. Here its neighbours are Shag Rocks, Strait East and Burnt Point Shore; East Point's side is shut.
+- **Three big cities.** `docs/design/new-scotland.md` 77 says "home's city stays the big port"; New Scotland now grows into a second one.
+- **New names** the canon does not have yet: Kingsbridge, and Keating's Island in Fraser's Passage.
+
+### For the artists of the two new cities
+
+- The rooms are in `world.cjs` as `ROOMS`: New Scotland x 4360 to 5640, y -1212 to -92; Kingsbridge x -4340 to -3060, y -980 to -160. A finished rectangle
+  may be smaller; then its doors move with it, on both sides, and `checks/world.cjs` says where one is missing.
+- `ground/NSG.png` and `ground/KNG.png` are planned floors only: flat land, the coast and the water before it.
+- **Kingsbridge's water is dug** to -10.2 m: the quay along x -3170 from y -712 to -428, the pool round -2965, -570, and the way from there to -2420, -432. If the quay
+  moves, move the two berths in `cargo.cjs` with it. The ships' waiting place nearest to it is the inner anchorage of Timber Bay, -2654, -770.
+- **New Scotland:** the cargo roads use the quay of the harbour that is planned, 225 m and 8.2 m deep. Deeper or longer quays for the city are its artist's to offer.
+  The waiting place for ships is at 4124, -478, clear of the room.
+- Kingsbridge's railway leaves the chart to the west. The home island has none: the old siding in the city is out of use.
 
 ### For the cargo roads (section 10 of the design page)
 
@@ -58,14 +81,13 @@ the ideas; draw every ground and building anew.
 - **Rice Point:** the coaster's berth is the face trawler's. She uses it while the trawler is at sea, and lies outside her at other times.
 - **St Peters:** the coaster lies across the end of the landing as it was lengthened, at x 999. Nothing there has to be built.
 - **The ice** is proposed to leave Hollett's bay on day 14 of Early Spring. The director may move the day.
-- **Fuel for ships.** Only the city's Long Quay has tanks and loading arms. The game has no way yet for a big ship to take fuel; stores at New Scotland, at East Point's pier and
-  at Port St. Aubin are offered here. On the ranges of `docs/design/fuel-and-refuelling.md` (9.6.2) the packet cannot do the northern round without one.
+- **Fuel for ships.** Only the city's Long Quay has tanks and loading arms. The game has no way yet for a big ship to take fuel. The director keeps three stores in the plan: at New
+  Scotland, at East Point's pier and at Port St. Aubin. On the ranges of `docs/design/fuel-and-refuelling.md` (9.6.2) the packet cannot do the northern round without the first, nor
+  the western one without the last. The tanker fills her own tanks at Kingsbridge from the pipe she loads by.
 - **The island coaster** (`cargo-fleet-1`) has no speed, tank or anchor in any paper. Here she borrows the packet's speed, and lies to a mooring at Nine Mile Creek
   that keeps her 40 m from the wall. The lobster carrier, used as the lighter, borrows the same speed.
 - **Cumberland's marina** has a float three metres wide and no crane, so sacks go by hand cart. A small derrick there would help.
-- **Nine Mile Creek:** the canon and `docs/design/world-and-regions.md` speak of a bulk terminal there for deep ships. The harbour that is
-  built has about two metres at low water, and its own paper says it is not a deep berth. Here the big ships stop off Rice Point instead. One of
-  the two papers should change.
+- **Nine Mile Creek** keeps a small working harbour; the big ships stop off Rice Point instead.
 - **New to the game, as far as the papers show:** a voyage with many calls, lighters, oil and gas in drums and bottles, loading
   that takes time, room for one ship at a berth, and
   ports that shut with the season. Freight belongs to a later phase of the roadmap, so none of this is asked for now.

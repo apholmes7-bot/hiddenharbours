@@ -6,8 +6,7 @@
 > Creek at 0, 0. The tables between the comment marks are written by `node docs/art/rigs/world-chart-1/tables.cjs` from the same data that
 > draws the charts; `node docs/art/rigs/world-chart-1/checks/world.cjs --prove` tests them.
 >
-> The names are the director's. Section 8 sets each beside the working name it replaces, because the canon still
-> uses the old ones.
+> The names are the director's, and the canon has carried them since 24 December. Section 8 sets each beside the working name it replaces.
 >
 > **Chosen by the director:** the south shore is **the dark forest shore**, and the whole chart "should still feel like Canada". We read that
 > as a rule for every place here, the four far ports too: Atlantic Canada and its neighbours along the gulf, in land, plants, weather,
@@ -15,17 +14,18 @@
 
 The pictures: [`review/01-the-world.png`](../art/rigs/world-chart-1/review/01-the-world.png) first, on a phone. The full paper chart, five
 metres to a dot, is [`chart/world-chart.png`](../art/rigs/world-chart-1/chart/world-chart.png); the plain one with numbers, sizes and doors
-is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png). The voyages of the cargo ships are in section 10.
+is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png). The three big cities are in section 2.5, the voyages of the cargo ships in
+section 10, and what we settled by our own recommendation in section 11.
 
 ## 1. The world in ten sentences
 
 1. Home is a round red island in the middle of the chart, and everything the game has today lies on its south and east side.
 2. In front of it is the bay: South Water, St Peters and East Water stand already, and **Shag Rocks**, a garden of reefs, fills the empty middle.
-3. East of the harbour is the strait, two regions and about 24 minutes long for the tanker: it runs along **East Point**'s north shore, turns south at a light vessel, and ends at New Scotland.
+3. East of the harbour is the strait, two regions and about 24 minutes long for the tanker: it runs along **East Point**'s north shore, turns south at a light vessel, and ends at New Scotland, which grows from a harbour into a granite city of slips and warehouses.
 4. North of the strait lie **the Martin Islands**, the nearest far port, and east of it **the Banks**, where the fleet works a shoal in mid-ocean.
 5. North of the Banks stands **Gannet Head**, one rock with one light, and beyond that **Hollett's Harbour**, a bare-rock outport, the farthest north.
 6. South of East Point lies **Bell Bank**, a bank of fog that hides the shortest way home.
-7. West of the bay the water turns brown in **Timber Bay**, and a river leads up to **Port St. Aubin**.
+7. West of the bay the water turns brown in **Timber Bay**: a river leads up to **Port St. Aubin**, and south of it, on a coast that was empty, stands **Kingsbridge**, the city of the railway and the grain.
 8. In the south-west a race of tide, **Fraser's Passage**, guards **Cobb's Flats**, and behind them is **Port Harding**, a harbour that empties twice a day.
 9. All along the south runs one dark forest, **Burnt Point Shore**, joined to New Scotland at its east end: the world's southern border.
 10. Everywhere else the weather keeps the edge: ice off a bare coast in the north, ocean swell in the east, empty coast in the west.
@@ -59,7 +59,9 @@ is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png). The
 | 22 | **Martin Islands** | offered | land and water | low green hills with red cliffs, on a string of sand | buy smoked fish, watch the seals, haul the boat up in a gale | the nearest far port | big |
 | 23 | **Hollett's Harbour** | offered | land and water | bare rock, bright small houses on legs | dry fish, find the way in through the ice | the farthest north | big |
 | 24 | **Port Harding** | offered | land and water | a harbour with no water in it, twice a day | come on the flood, sit on the mud, leave on the next | the tide as a clock | big |
-| 25 | **Port St. Aubin** | offered | land and water | grey quays, steep tin roofs, one silver spire | load timber, buy a small ship, walk the winter ice | the inland world's door | big |
+| 25 | **Port St. Aubin** | offered | land and water | grey quays, steep tin roofs, one silver spire | load timber, buy a small ship, walk the winter ice | the river's own trade: timber, cheese, a yard for wooden ships | big |
+| 26 | **New Scotland, the city** | offered | land and water | granite streets, slips and steel hulls, warehouses in rows | order a big ship, sell to a city, load engines and stone | the east end of the cities' trade | another artist draws it; only its room and its doors are set here |
+| 27 | **Kingsbridge** | offered | land and water | grain towers against the sky, long trains, two big ships at one quay | load grain for the other cities, send fish inland by rail | the west end of the cities' trade, and the railway | another artist draws it; only its room, its doors and one berth are set here |
 <!-- end table: regions -->
 
 ### 2.1 Sizes, doors and crossing times
@@ -79,22 +81,24 @@ dry land have no crossing by boat, so their boat columns say "by road".
 | 7 | Harbour Mouth | 1,900 x 438 | 380, 60 | 2280, 498 | Nine Mile Creek west 220; Cumberland west 218; Finnigan's Landing north 1,280; Strait West east 438; St Peters Island south 760; East Water south 760; East Point south 380 | 1,584 | 14.5 | 11.9 | 9.0 | 13.0 |
 | 8 | West River | 760 x 560 | -380, 840 | 380, 1400 | Finnigan's Landing east 378; Cumberland south 760 by road | 777 | 7.1 | 5.8 | 4.4 | 6.4 |
 | 9 | Finnigan's Landing | 1,280 x 720 | 380, 498 | 1660, 1218 | Cumberland west 342; West River west 378; Harbour Mouth south 1,280 | 288 | 2.6 | 2.2 | 1.6 | 2.4 |
-| 10 | New Scotland | 960 x 560 | 4360, -1212 | 5320, -652 | Strait East west 528 | 380 | 3.5 | 2.9 | 2.2 | 3.1 |
+| 10 | New Scotland | 960 x 560 | 4360, -1212 | 5320, -652 | Strait East west 528; New Scotland, the city north 960 by road | 380 | 3.5 | 2.9 | 2.2 | 3.1 |
 | 11 | East Point | 960 x 520 | 1900, -460 | 2860, 60 | East Water west 520; Harbour Mouth north 380; Strait West north 580; Bell Bank south 960, shut | 763 | 7.0 | 5.7 | 4.3 | 6.3 |
 | 12 | Strait West | 1,240 x 1,040 | 2280, 60 | 3520, 1100 | Harbour Mouth west 438; Martin Islands north 1,040; Gannet Head north 200; The Banks east 1,040; East Point south 580; Strait East south 200 | 1,141 | 10.4 | 8.6 | 6.5 | 9.4 |
-| 13 | Strait East | 1,040 x 1,240 | 3320, -1180 | 4360, 60 | Bell Bank west 720; Strait West north 200; The Banks north 840; New Scotland east 528 | 1,513 | 13.9 | 11.4 | 8.6 | 12.4 |
+| 13 | Strait East | 1,040 x 1,240 | 3320, -1180 | 4360, 60 | Bell Bank west 720; Strait West north 200; The Banks north 840; New Scotland east 528; New Scotland, the city east 560 | 1,513 | 13.9 | 11.4 | 8.6 | 12.4 |
 | 14 | Shag Rocks | 1,520 x 1,020 | 380, -1480 | 1900, -460 | South Water west 1,020; St Peters Island north 760; East Water north 760; Bell Bank east 1,020; Burnt Point Shore south 1,520 | 1,268 | 11.6 | 9.5 | 7.2 | 10.4 |
 | 15 | Bell Bank | 1,420 x 1,020 | 1900, -1480 | 3320, -460 | Shag Rocks west 1,020; East Point north 960, shut; Strait East east 720; Burnt Point Shore south 380 | 1,420 | 13.0 | 10.7 | 8.0 | 11.7 |
 | 16 | The Banks | 1,940 x 1,040 | 3520, 60 | 5460, 1100 | Strait West west 1,040; Gannet Head north 1,200; Strait East south 840 | 832 | 7.6 | 6.2 | 4.7 | 6.8 |
 | 17 | Gannet Head | 1,400 x 1,100 | 3320, 1100 | 4720, 2200 | Martin Islands west 1,100; Hollett's Harbour north 800; Strait West south 200; The Banks south 1,200 | 1,101 | 10.1 | 8.3 | 6.2 | 9.0 |
-| 18 | Cobb's Flats | 1,200 x 1,000 | -3220, -1980 | -2020, -980 | Port Harding west 560; Timber Bay north 1,040; Fraser's Passage east 500; South Water east 500 | 1,208 | 11.1 | 9.1 | 6.8 | 9.9 |
+| 18 | Cobb's Flats | 1,200 x 1,000 | -3220, -1980 | -2020, -980 | Port Harding west 560; Kingsbridge north 160 by foot; Timber Bay north 1,040; Fraser's Passage east 500; South Water east 500 | 1,208 | 11.1 | 9.1 | 6.8 | 9.9 |
 | 19 | Fraser's Passage | 1,000 x 800 | -2020, -2280 | -1020, -1480 | Cobb's Flats west 500; South Water north 1,000 | 964 | 8.8 | 7.2 | 5.5 | 7.9 |
-| 20 | Timber Bay | 1,040 x 1,240 | -3060, -980 | -2020, 260 | Port St. Aubin west 420; South Water east 700; Cobb's Flats south 1,040 | 1,232 | 11.3 | 9.2 | 7.0 | 10.1 |
+| 20 | Timber Bay | 1,040 x 1,240 | -3060, -980 | -2020, 260 | Port St. Aubin west 420; Kingsbridge west 820; South Water east 700; Cobb's Flats south 1,040 | 1,232 | 11.3 | 9.2 | 7.0 | 10.1 |
 | 21 | Burnt Point Shore | 1,900 x 520 | 380, -2000 | 2280, -1480 | Shag Rocks north 1,520; Bell Bank north 380 | 280 | 2.6 | 2.1 | 1.6 | 2.3 |
 | 22 | Martin Islands | 1,040 x 1,200 | 2280, 1100 | 3320, 2300 | Gannet Head east 1,100; Strait West south 1,040 | 632 | 5.8 | 4.7 | 3.6 | 5.2 |
 | 23 | Hollett's Harbour | 800 x 560 | 3640, 2200 | 4440, 2760 | Gannet Head south 800 | 252 | 2.3 | 1.9 | 1.4 | 2.1 |
 | 24 | Port Harding | 800 x 560 | -4020, -1820 | -3220, -1260 | Cobb's Flats east 560 | 380 | 3.5 | 2.9 | 2.2 | 3.1 |
-| 25 | Port St. Aubin | 960 x 560 | -4020, -160 | -3060, 400 | Timber Bay east 420 | 422 | 3.9 | 3.2 | 2.4 | 3.5 |
+| 25 | Port St. Aubin | 960 x 560 | -4020, -160 | -3060, 400 | Timber Bay east 420; Kingsbridge south 960 by road | 422 | 3.9 | 3.2 | 2.4 | 3.5 |
+| 26 | New Scotland, the city | 1,280 x 560 | 4360, -652 | 5640, -92 | Strait East west 560; New Scotland south 960 by road | 280 | 2.6 | 2.1 | 1.6 | 2.3 |
+| 27 | Kingsbridge | 1,280 x 820 | -4340, -980 | -3060, -160 | Port St. Aubin north 960 by road; Timber Bay east 820; Cobb's Flats south 160 by foot | 98 | 0.9 | 0.7 | 0.6 | 0.8 |
 <!-- end table: sizes -->
 
 ### 2.2 East Point as it is drawn, and the lane round it
@@ -149,12 +153,12 @@ ends it falls back: to some 140 m beside Rice Point, and to some 240 m at the we
 (240 m of Timber Bay's east side, just north of its door, and the lowest 137 m of Rice Point's west side), and the weather must turn her, as the fog marks on the
 chart show.
 
-Two things follow, for others to settle:
+Two things follow:
 
-- **The uncle's cottage has no place now.** The canon makes the cove the home base, with the cottage and its wharf (`vision-and-pillars.md`,
-  the region table and section 5.8), and more than thirty other pages name it. We would stand the cottage at **Nine Mile Creek**: the player
-  reaches it next in any case, on foot over the bar, and can then sail the dory there; the wharf, the market and the road are there too. The
-  director decides.
+- **The uncle's cottage stands at Nine Mile Creek**, as the director decided: on the rise above the landing of the bar, about 24, -116, where the ground is
+  4 to 5 m high and nothing stands today. The player reaches it next in any case, on foot over the bar, and can then sail the dory there; the wharf, the
+  market and the road are close. It looks back over the bar to St Peters, which stays the home island. The exact plot is for that place's own artist. The
+  canon still says otherwise; the lines are listed in the [intake page](../art/world-chart-1-intake.md) and not changed here.
 - South Water is still 5 to 18 m deep at that line at low water. When its ground is next touched, let the shore come inside it, so that the
   eye sees why the boat turns, at both ends as well.
 
@@ -194,11 +198,37 @@ canon put it beyond the Banks for the same reason.
 | **Hollett's Harbour** | 5,582 | 46 min; fair days; a day at the oars | 32 min; fair days; needs fuel there | 31 min; fair days | 24 min | 32 min |
 | **Port Harding** | 4,918 | 40 min; on the tide; fair days; a day at the oars | 28 min; on the tide; fair days; needs fuel there | 27 min; on the tide | 64 min; on the tide; needs fuel there | no: too shallow |
 | **Port St. Aubin** | 4,460 | 37 min; fair days; a day at the oars | 26 min | 24 min; on the tide | 63 min; needs fuel there | 85 min; on the tide |
+| **Kingsbridge** | 3,928 | 32 min; fair days; a day at the oars | 23 min | 22 min; on the tide | 24 min | 32 min |
 <!-- end table: who -->
+
+### 2.5 Three big cities
+
+The director's word: the map gets three big cities. **The city**, Finnigan's Landing, is drawn. **New Scotland** grows into the second, and **Kingsbridge**
+is the third. Both are offered here and drawn by other artists. This chart sets only the room each may use, its doors, the water before it and what it trades.
+
+| | New Scotland, the city | Kingsbridge |
+|---|---|---|
+| What it is | granite streets, slips, steel hulls, rows of warehouses | the end of the railway: grain towers, long trains, a quay |
+| The whole room | x 4360 to 5640, y -1212 to -92, north and east of today's harbour | x -4340 to -3060, y -980 to -160, on the coast west of Timber Bay |
+| On the chart | the part north of the harbour, 1,280 by 560 m, is region 26; the strip east of it, 320 by 560 m, is a broken line marked "room to grow", for a rectangle cannot go round a corner | the whole room, 1,280 by 820 m, is region 27 |
+| Its doors | by road to the harbour, 960 m; by sea to Strait East, 560 m | by sea to Timber Bay, 820 m; by road to Port St. Aubin's south bank, 960 m; on foot along the shore to Cobb's Flats, 160 m |
+| The way in for a ship | the strait's lane, to the cargo quay of the harbour that is planned | a dug way from Timber Bay's fairway buoy, and a pool to turn in |
+| Water at the quay at low tide | 8.2 m | 8 m, dug to -10.2 |
+
+The rectangles are the rooms, not the finished sizes: each artist proposes their own inside them. The grey blocks on the chart only say "a city stands here".
+
+**Kingsbridge's berth.** The coast is cut back to a straight quay that runs north and south, along x -3170 from y -712 to -428. The tanker lies at -3160, -640
+and the packet north of her, with 25 m between them. Before the quay lies a pool where a ship of 110 m can turn, and from there the dug way runs out
+to the deep of the bay, some 600 m from the quay. All of it has 8 m at the lowest tide. Two lamps in line over the quay lead a ship in.
+
+**Two things give each city a face from the sea.** You see Kingsbridge's grain towers before you see its land. New Scotland climbs, grey on grey, above a harbour that is
+already there. Between the two lies the whole width of the world, and most of what they trade must pass the ports between them.
+
+The home island has no railway: its old siding stands in the grass, and its line is gone. So Kingsbridge is the only place in the world where a train comes in.
 
 ## 3. The waters between
 
-### 3.1 Seven ways, timed
+### 3.1 Eight ways, timed
 
 <!-- table: ways -->
 | The way | From | To | Length, m | Tanker | Packet | Cape boat | Dory, rowed | Least water at low tide, m | New things on the way |
@@ -209,6 +239,7 @@ canon put it beyond the Banks for the same reason.
 | **The south road** | Nine Mile Creek | Burnt Point Shore | 2,241 | 20.5 | 16.8 | 12.7 | 18.4 | dries | 10 |
 | **The west road** | Nine Mile Creek | Port St. Aubin | 4,460 | 40.8 | 33.5 | 25.3 | 36.6 | 1.2 | 15 |
 | **The tide road** | Nine Mile Creek | Port Harding | 4,918 | 45.0 | 36.9 | 27.9 | 40.4 | dries | 17 |
+| **The grain road** | Nine Mile Creek | Kingsbridge | 3,928 | 36.0 | 29.5 | 22.3 | 32.3 | 1.2 | 14 |
 | **The fog road** | New Scotland | Nine Mile Creek | 4,526 | 41.4 | 34.0 | 25.7 | 37.2 | 1.8 | 15 |
 <!-- end table: ways -->
 
@@ -230,7 +261,9 @@ of fog, a horn a long way off. They lie outside the screen, and the game must fi
 
 **The west road**, Nine Mile Creek to Port St. Aubin: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 red cliffs and the shore road's lamps · 13.1 the bay's whales, in summer · 16.1 porpoise at the bow · 19.1 a plain low shore in the north: hayfields, no harbour, no lamp · 22.2 the cape goes by and the wind comes round it · 25.3 the deep turns green and shoal · 27.7 the line where brown water meets green · 30.5 loose logs: keep a watch · 33.5 the pilot's hut on stilts · 36.1 the log booms · 38.3 a silver spire over grey stone.
 
-**The tide road**, Nine Mile Creek to Port Harding: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 the deep: blue, slow, a whale's back in summer · 13.1 Gate Island's red light · 16.1 gannets, high and white · 19.0 the race, before you see it · 22.0 the first standing wave · 25.7 the Boiling Ground · 28.1 Gate Island light · 30.3 the bottom comes up: brown water · 33.4 the first withy · 35.0 the bones · 37.9 the last withy · 40.7 the weir, and herons · 43.2 tall wharves with no water under them.
+**The tide road**, Nine Mile Creek to Port Harding: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 the deep: blue, slow, a whale's back in summer · 13.1 the red light on Keating's Island · 16.1 gannets, high and white · 19.0 the race, before you see it · 22.0 the first standing wave · 25.7 the Boiling Ground · 28.1 Keating's Island light · 30.3 the bottom comes up: brown water · 33.4 the first withy · 35.0 the bones · 37.9 the last withy · 40.7 the weir, and herons · 43.2 tall wharves with no water under them.
+
+**The grain road**, Nine Mile Creek to Kingsbridge: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 red cliffs and the shore road's lamps · 13.1 the bay's whales, in summer · 16.1 porpoise at the bow · 19.1 a plain low shore in the north: hayfields, no harbour, no lamp · 22.2 the cape goes by and the wind comes round it · 25.3 grain towers standing on the sea, before there is any land · 27.6 loose logs from the river · 30.5 Kingsbridge's fairway buoy · 32.6 a train, long before the town · 35.0 the pool: a big ship turning in her own length.
 
 **The fog road**, New Scotland to Nine Mile Creek: 2.3 the landfall bell · 4.0 shearwaters, low and fast · 7.1 a white wall lying on the sea · 10.4 the edge buoy · 12.7 no sky, no bow; the Loran drifts · 15.2 the cold-hole whistle · 17.8 cold rises: the hole below · 20.3 Bell Bank's own bell · 23.1 East Point's horn, a long way off to the right · 26.1 out into sun, and a reef close by · 29.0 jigging boats on East Water · 32.1 St Peters' light · 35.1 the island's back, green and red · 38.0 the harbour ships going in · 40.3 the wharf at home.
 <!-- end table: beats -->
@@ -370,8 +403,8 @@ of fog, a horn a long way off. They lie outside the screen, and the game must fi
 | Tide and current | the strongest in the world of the game; boats go through at slack or not at all |
 | Weather | wind against tide doubles it |
 | Birds and animals | gannets, porpoise and big fish feeding in the seam |
-| Marks and lights | Gate Island light: red over the race, white over the way in |
-| A thing to do | wait in the eddy under Gate Island, then go |
+| Marks and lights | the light on Keating's Island: red over the race, white over the way in |
+| A thing to do | wait in the eddy under Keating's Island, then go |
 | A thing to find | an old tide mill on the south head, its wheel still wet |
 
 #### 20. Timber Bay
@@ -380,7 +413,7 @@ of fog, a horn a long way off. They lie outside the screen, and the game must fi
 
 |  |  |
 |---|---|
-| Depth at low water | 2 to 53 m, mostly about 9 |
+| Depth at low water | 2 to 52 m, mostly about 9 |
 | Bottom | silt over clay, sunk logs |
 | Colour | tea brown on one side of a line, green on the other |
 | Swell | dies on the bar |
@@ -495,7 +528,7 @@ that can take her.
 
 **25. Port St. Aubin** (960 by 560 m, 4,460 m from the home wharf). Up the brown river: grey stone quays, tin roofs that turn up at the eaves, one silver spire.
 
-- **Buys:** salt cod, barrel herring, salt, coal, fuel oil, wool, rope, sugar, tea. **Sells:** squared timber and sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, small wooden ships.
+- **Buys:** salt cod, barrel herring, salt, coal, iron, fuel oil, wool, rope, sugar, tea. **Sells:** squared timber and sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, small wooden ships.
 - **Why come twice:** in autumn you load timber under red maples; in deep winter no boat gets in and you walk over the ice; in spring the sap runs, and the log booms open.
 - **Who:** some four hundred people, most of them French speaking. Sawyers, bakers, boat yard hands, and a farmer to every strip.
 - **Boat yard:** the biggest of the four, a shed, a slip and a wooden coaster in frame; up to thirty metres.
@@ -537,11 +570,14 @@ please ask:
 After those, in this order:
 
 - **Shag Rocks**, whenever there is a gap: it lies next to home, and waits for nothing.
+- **Timber Bay and Kingsbridge**, then **Port St. Aubin**: a city at the other end of the world gives the big ships a reason to sail. They need the outside
+  road, so the south of Shag Rocks and Bell Bank must be there first; then a pilot, a current, and river ice you can cross.
 - **Fraser's Passage, Cobb's Flats and Port Harding**, together, for the race is the only deep way in. They need a current that carries you
   and turns, boats that sit on the mud, a wharf you climb down from, and mud you walk on.
-- **Timber Bay and Port St. Aubin**: the same current, a pilot, river ice you can cross.
 - **The Banks, then Gannet Head, then Hollett's Harbour**: a fleet that works, floes that move, leads that open. The longest road and the
   hardest sea, so it comes last. Strait West has a door of its own to Gannet Head, so the Banks can wait if they must.
+
+New Scotland's city and Kingsbridge are drawn by other artists, in their own time. New Scotland's can open as soon as the strait does; Kingsbridge waits for Timber Bay.
 
 One need belongs to all of it: letting go of regions far behind you (section 7).
 
@@ -552,7 +588,7 @@ Nothing in this list has been tried in the game. It is what the pictures ask for
 Counted, not measured. A painted ground is counted as Harbour Mouth's is made today: two heights and six pictures, 112 bytes for each square
 metre. Open water has only its floor: half a byte. Houses, boats and people come on top and are shared between places. Today
 the game keeps every region you have entered, switched off, for as long as you play. So a voyage round the whole world in one sitting would
-come near the sum below. Letting go of the regions far behind you is something the game side would have to add.
+come near the sum below. The two new cities are counted with their whole rooms, so they will cost less once their artists have drawn the line. Letting go of the regions far behind you is something the game side would have to add.
 
 <!-- table: memory -->
 | No. | Region | Share of it that is painted ground | Megabytes while it is loaded |
@@ -582,46 +618,44 @@ come near the sum below. Letting go of the regions far behind you is something t
 | 23 | Hollett's Harbour | 100% | 48 |
 | 24 | Port Harding | 100% | 48 |
 | 25 | Port St. Aubin | 100% | 58 |
+| 26 | New Scotland, the city | 100% | 77 |
+| 27 | Kingsbridge | 100% | 113 |
 
-All twenty-five together: **879 MB**. What stands today: 165 MB. Drawn or decided: 346 MB. Offered here: 368 MB. The heaviest single place is Finnigan's Landing, 99 MB.
+All 27 together: **1,068 MB**. What stands today: 165 MB. Drawn or decided: 346 MB. Offered here: 557 MB. The heaviest single place is Kingsbridge, 113 MB.
 <!-- end table: memory -->
 
 ## 8. Names
 
-Chosen by the director, who wants traditional, realistic ones. They were looked up in Canada's official list of place names before they came
+Chosen by the director, who wants traditional, realistic ones. The first twelve were looked up in Canada's official list of place names before they came
 here: seven have no exact match, and five (Shag Rocks, Gannet Head, Timber Bay, Martin Islands, Burnt Point) are also small natural features or
-hamlets somewhere, which is how such names work. Where the table says yes, the canon and the older papers still use the working name on the
-left; the others were only ever used while this chart was being drawn. None of those papers has been changed.
+hamlets somewhere, which is how such names work. The canon has carried them since 24 December, with a table of its own from old to new
+([`vision-and-pillars.md`](../vision-and-pillars.md), section 5.3). Kingsbridge and Keating's Island are newer, and not in the canon yet.
 
 <!-- table: names -->
-| No. | Working name | Name now | In the canon | Its code and file here |
-|---|---|---|---|---|
-| 14 | The Sunkers | **Shag Rocks** | yes | SNK |
-| 15 | The Smother | **Bell Bank** | yes | SMO |
-| 16 | The Banks | **The Banks** (stays) | yes | BNK |
-| 17 | Ironbound | **Gannet Head** | yes | IRB |
-| 18 | The Drownded Lands | **Cobb's Flats** | yes | DRL |
-| 19 | The Rips | **Fraser's Passage** | under another name | RIP |
-| 20 | The Freshet | **Timber Bay** | no | FRE |
-| 21 | The South Shore | **Burnt Point Shore** | no | SSH, `cove.cjs` |
-| 22 | The Sand Islands | **Martin Islands** | no | SAN, `ports/sands.cjs` |
-| 23 | The Northern Outport | **Hollett's Harbour** | no | OUT, `ports/outport.cjs` |
-| 24 | The Great Tides | **Port Harding** | no | GTD, `ports/tides.cjs` |
-| 25 | The River Port | **Port St. Aubin** | no | RIV, `ports/river.cjs` |
+| No. | Working name | Name now | Its code and file here |
+|---|---|---|---|
+| 14 | The Sunkers | **Shag Rocks** | SNK |
+| 15 | The Smother | **Bell Bank** | SMO |
+| 16 | The Banks | **The Banks** (stays) | BNK |
+| 17 | Ironbound | **Gannet Head** | IRB |
+| 18 | The Drownded Lands | **Cobb's Flats** | DRL |
+| 19 | The Rips | **Fraser's Passage** | RIP |
+| 20 | The Freshet | **Timber Bay** | FRE |
+| 21 | The South Shore | **Burnt Point Shore** | SSH, `cove.cjs` |
+| 22 | The Sand Islands | **Martin Islands** | SAN, `ports/sands.cjs` |
+| 23 | The Northern Outport | **Hollett's Harbour** | OUT, `ports/outport.cjs` |
+| 24 | The Great Tides | **Port Harding** | GTD, `ports/tides.cjs` |
+| 25 | The River Port | **Port St. Aubin** | RIV, `ports/river.cjs` |
+| 27 | none, new | **Kingsbridge** | KNG |
+| in 19 | Gate Island | **Keating's Island** | `gate` in `lib/bed.cjs` |
 <!-- end table: names -->
 
 These stand as they were: St Peters, Nine Mile Creek, Rice Point, Cumberland, East Point, Finnigan's Landing, New Scotland.
 
-**One name is still open: "Gate Island"**, the long flat rock with a light at the west end of Fraser's Passage. Three in the same spirit:
-
-| Name | Kind | Why |
-|---|---|---|
-| **Keating's Island** | a family | the people who kept the light. We lean to this one: it sits well beside Cobb's Flats and Fraser's Passage |
-| **Hagdown Island** | a bird | the old fishermen's word for the shearwater, which feeds in the race |
-| **Anvil Island** | the shape | flat on top and narrow at the waist |
-
-A web search showed neither of the first two on this coast; there is a real Anvil Island on the west coast. The official list could not be reached
-from here, so please look the chosen one up there before it is painted.
+**Keating's Island** is the long flat rock with a light at the west end of Fraser's Passage, named for the people who kept the light. It was our own offer, and
+the director took it. A web search found no such island on this coast. **Kingsbridge** is the director's. It is also the name of a real town in the south
+of England and of a small farming place in Ontario, so it is worth a second look before it is painted on a board. The official list could not be reached
+from here for either.
 
 ## 9. What reads wrong, and what could not be checked
 
@@ -640,6 +674,8 @@ from here, so please look the chosen one up there before it is painted.
   carry the place.
 - Houses on the four plans are set out by a rule, not one by one. Each port is drawn only in the four windows marked on its plan; the streets between
   them have not been drawn.
+- **Kingsbridge and New Scotland's city** are only on the charts. The mood picture of Timber Bay does not show the towers that would now stand on its west side, and the plan of
+  Port St. Aubin stops at the road that leads south to them.
 - **The cargo roads:** on the chart the lines run side by side so that each can be followed; the ships would sail the same water. The new wharves
   are only on the plans, not in the scenes.
 - Depths, crossing times and memory are worked out from the data here. Nothing was opened in the game, and no game test was run.
@@ -667,7 +703,8 @@ lighters, nothing more.
 | Port | Kind | Water at low tide, m | Longest ship, m | Where she lies | Her middle, x, y | How the goods are handled |
 |---|---|---|---|---|---|---|
 | **The city** | deep berth | 8.0 | 110 | On the Long Quay: tanker and packet together, at any tide | 1276, 866 | Four tall cranes; loading arms and tanks for fuel |
-| **New Scotland** | deep berth | 8.2 | 110 | On the cargo quay: two ships together, at any tide | 4987, -942 | Two rail cranes, three sheds, a cold store |
+| **New Scotland** | deep berth | 8.2 | 110 | On the cargo quay of the harbour that is planned: two ships together, at any tide. The new city's artist may give it more | 4987, -942 | Two rail cranes, three sheds, a cold store |
+| **Kingsbridge** (offered) | deep berth | 8.0 | 110 | On a quay that runs north and south: tanker and packet together, at any tide, with a pool to turn in before it | -3160, -640 | Grain spouts from the towers, railway cranes, a pipe for oil |
 | **East Point** (offered) | deep berth | 7.7 | 110 | On a new cargo pier on the strait side, at any tide; the fishing harbour itself takes 39 m | 2711, 72 | One crane and a fuel pipe on the pier; lorries over the hill |
 | **Hollett's Harbour** | deep berth | 7.1 | 60 | On a wharf inside the gap, at any tide; she swings round on a line, with five metres to spare | 4067, 2495 | The ship's own crane; barrows along the plank road |
 | **Port St. Aubin** | deep berth | 6.0 | 74 | At the end of a long plank wharf that reaches the deep of the river, at any tide | -3550, 106 | The ship's own crane, and rafts of timber alongside |
@@ -680,10 +717,11 @@ lighters, nothing more.
 | **West River** | anchorage with lighters | 1.7 | 14 | No ship comes up the river; its own mussel boats run down to the city's Long Quay | 120, 1054 | A hand crane on the landing |
 <!-- end table: cargo -->
 
-Four of these need a word.
+Five of these need a word.
 
+- **Kingsbridge** is the one port made for big ships from the first day: tanker and packet lie at one straight quay, under grain spouts and railway cranes.
 - **East Point's own harbour takes a boat of 39 m**, no more. So the big berth is offered as a new pier on the north side, facing the strait,
-  where the cliff already has a path. It is clear of the lane and in the lee of the bad winds. The harbour is another artist's, so this is a
+  where the cliff already has a path. The director keeps it in the plan. It is clear of the lane and in the lee of the bad winds. The harbour is another artist's, so this is a
   request to them, and nothing of theirs was changed.
 - **Port St. Aubin's river allows the packet at any tide, but not the tanker.** She draws 6.5 m and the river has 6.0 m at low water. She could come
   up on the tide, but she would sit on the bottom when it leaves, and the river there is hardly wide enough to turn her. We advise against digging:
@@ -704,31 +742,49 @@ ashore in drums and bottles, filled on board the ship.
 | off Rice Point | Rice Point | 435 | 4.8 | at any tide |
 | off the bar | Martin Islands | 982 | 3.1 | at any tide |
 | below the gap | Hollett's Harbour | 799 | 10.1 | at any tide |
-| Timber Bay, the outer | Port Harding | 2,268 | dry | two tides: 6 minutes of every 15.5 to cross the flats, a wait afloat in the channel, then 4 minutes of every 15.5 to go up to the wharf |
-| Timber Bay, the inner | Port Harding | 2,712 | dry | two tides: 7 minutes of every 15.5 to cross the flats, a wait afloat in the channel, then 4 minutes of every 15.5 to go up to the wharf |
-| Timber Bay, the outer | Port St. Aubin | 1,663 | 6.0 | at any tide |
+| Timber Bay, the outer | Port Harding | 2,269 | dry | two tides: 8 minutes of every 15.5 to cross the flats, a wait afloat in the channel, then 4 minutes of every 15.5 to go up to the wharf |
+| Timber Bay, the inner | Port Harding | 2,357 | dry | two tides: 4 minutes of every 15.5 to cross the flats, a wait afloat in the channel, then 4 minutes of every 15.5 to go up to the wharf |
+| Timber Bay, the outer | Port St. Aubin | 1,674 | 6.0 | at any tide |
 <!-- end table: lighters -->
 
 ### 10.2 What each port sends, and what it wants
 
+**The three cities feed each other.** Kingsbridge has what a railway brings from inland, New Scotland what is cut and built, the city what is made, stored and
+shipped in. Each needs the other two. The table is worked out from the goods and the rounds below:
+
+<!-- table: three -->
+| From | To the city | To New Scotland | To Kingsbridge |
+|---|---|---|---|
+| **The city** |  | Flour, coal, oil and gas, hardware, potatoes, fish: the northern round | Salt, sugar and tea, fish: the western round, the grand tour |
+| **New Scotland** | Granite, cut and rough, ship's engines and machinery, sawn spruce: the northern round, the grand tour |  | Granite, cut and rough, ship's engines and machinery, rope and chain: the grand tour |
+| **Kingsbridge** | Wheat, by the trainload, coal, iron and steel, oil from inland: the western round, the grand tour | Flour, coal, iron and steel, oil from inland: the grand tour |  |
+<!-- end table: three -->
+
+So the great bulk terminals belong to the cities: grain, coal, iron and oil at Kingsbridge; granite at New Scotland; the tanks, the salt and the coal store at
+the city. Nine Mile Creek keeps a small working harbour. The canon still speaks of a bulk terminal there; the lines are in the intake page.
+
+**Every small port still has a reason.** No city makes salt cod, shad, lobster, mussels, lamb or squared timber. The last column says what each small port has
+that the three have not, and a round carries it to a city. West River's mussels go down in its own boats.
+
 Every want below is sent by some other port, and everything sent is wanted somewhere. The four far ports' lists are those of section 5, where stove oil,
-fuel oil and wool are new, so that the tanker has a reason to go and Cumberland's wool has a buyer.
+fuel oil, wool and iron are new, so that the tanker has a reason to go, Cumberland's wool has a buyer, and Port St. Aubin's stoves have something to be cast from.
 
 <!-- table: goods -->
-| Port | Sends | Wants |
-|---|---|---|
-| **The city** | Flour, salt, coal, oil and gas (by ship), heating oil (in drums), sugar and tea, groceries, boots, hardware, machine parts, twine, paint, barrels, home potatoes, home firewood, home fish | Granite, sawn wood, salt cod, smoked herring, cheese, maple syrup and sugar, wool cloth, iron stoves, apples and cider, berries, knitted mitts, lamb, salt hay (it packs ice and stone), dulse, shad, potatoes, grain, firewood, frozen and canned fish, iced fish, mussels and oysters, clams, lobster |
-| **New Scotland** | Granite, sawn spruce, rope | Fish, salt cod, potatoes, fuel, flour, hardware |
-| **East Point** | Frozen fish, iced fish | Salt, twine, rope, fuel, herring for bait, wood for boxes |
-| **Hollett's Harbour** | Dry salt cod, barrel herring, berries, knitted mitts | Flour, salt, lumber, coal, apples, boots, stove oil |
-| **Port St. Aubin** | Squared timber and planks, maple syrup and sugar, cheese, iron stoves, wool cloth | Salt cod, barrel herring, salt, coal, rope, sugar and tea, wool, fuel oil |
-| **Martin Islands** | Smoked herring, lamb | Lumber, firewood, potatoes, salt, paint, stove oil |
-| **Port Harding** | Weir herring and shad, dulse, apples and cider, salt hay | Barrels, salt, twine, machine parts, coal, stove oil |
-| **Rice Point** | Iced fish | Salt, twine, lumber, diesel for the wharf pump |
-| **Cumberland** | Potatoes, grain, wool | Groceries, hardware, lumber |
-| **Nine Mile Creek** | Frozen and canned fish, lobster | Lumber, groceries, salt, machine parts |
-| **St Peters** | Clams, firewood, dulse | Heating oil, groceries, herring for bait, hardware |
-| **West River** | Mussels and oysters | Rope, hardware |
+| Port | Sends | Wants | What it has that the three cities have not |
+|---|---|---|---|
+| **The city** (city) | Flour, salt, coal, oil and gas (by ship), heating oil (in drums), sugar and tea, groceries, boots, hardware, machine parts, twine, paint, barrels, home potatoes, home firewood, home fish | Wheat, oats and barley, coal, iron and steel, oil for its tanks, ship's engines, granite, sawn wood, salt cod, smoked herring, cheese, maple syrup and sugar, wool cloth, iron stoves, apples and cider, berries, knitted mitts, lamb, salt hay (it packs ice and stone), dulse, shad, potatoes, wool, firewood, frozen and canned fish, iced fish, mussels and oysters, clams, lobster |  |
+| **New Scotland** (city) | Granite, cut and rough, ship's engines and machinery, rope and chain, sawn spruce | Coal, iron and steel, squared timber for its slips, flour, oil, fish, salt cod, potatoes, apples, hardware |  |
+| **Kingsbridge** (city) | Wheat, by the trainload, flour, coal, iron and steel, oil from inland | Granite for its bridges, ship's engines and machinery, fish for the inland trains, salt cod, shad in barrels, lobster, apples, sugar and tea, salt, rope and chain |  |
+| **East Point** | Frozen fish, iced fish | Salt, twine, rope, fuel, herring for bait, wood for boxes | Frozen fish by the shipload, more than any other port can land |
+| **Hollett's Harbour** | Dry salt cod, barrel herring, berries, knitted mitts | Flour, salt, lumber, coal, apples, boots, stove oil | Dry salt cod: it needs no ice, so it goes anywhere, inland by train too; and herring to bait the fleets |
+| **Port St. Aubin** | Squared timber, planks, maple syrup and sugar, cheese, iron stoves, wool cloth | Salt cod, barrel herring, salt, iron for its stoves, coal, rope, sugar and tea, wool, fuel oil | The big timber: New Scotland's slips cannot build without it; and cheese, maple and cloth |
+| **Martin Islands** | Smoked herring, lamb | Lumber, firewood, potatoes, salt, paint, stove oil | Smoked herring and lamb |
+| **Port Harding** | Weir herring and shad, dulse, apples and cider, salt hay | Barrels, salt, twine, machine parts, coal, stove oil | Shad, apples, cider and salt hay |
+| **Rice Point** | Iced fish | Salt, twine, lumber, diesel for the wharf pump | The freshest fish: caught by day, on the city's stalls next morning; and the big ships' stop for home lies off it |
+| **Cumberland** | Potatoes, oats and barley, wool | Groceries, hardware, lumber | Potatoes and wool; wheat it leaves to Kingsbridge |
+| **Nine Mile Creek** | Frozen and canned fish, lobster | Lumber, groceries, salt, machine parts | Lobster, and the fish plant's cans and frozen blocks: food that travels, for all three cities |
+| **St Peters** | Clams, firewood, dulse | Heating oil, groceries, herring for bait, hardware | Clams and dulse off its own flats, and firewood |
+| **West River** | Mussels and oysters | Rope, hardware | Mussels and oysters, the only beds in the world |
 <!-- end table: goods -->
 
 ### 10.3 Four rounds
@@ -739,29 +795,38 @@ fuel oil and wool are new, so that the tanker has a reason to go and Cumberland'
 | **The home round** | The city, Cumberland, Nine Mile Creek, Rice Point, St Peters, The city | Island coaster | 7,157 | 54 | the bar off the home bay: open 8 minutes or more of every 15.5, and she waits 8 at most; the shoal water round St Peters: open 8 minutes or more of every 15.5, and she waits 10 at most | her tank is not in any paper |
 | **The northern round** | The city, New Scotland, Martin Islands, Hollett's Harbour, The city | Coastal packet | 18,397 | 138 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 13,169 of 17,700 |
 |  |  | Tanker | 14,682 | 134 | none | 9,486 of 18,400 |
-| **The western round** | The city, Port Harding, Port St. Aubin, The city | Coastal packet | 22,827 | 171 | none | 11,707 of 17,700 |
-|  |  | Tanker | 19,903 | 182 | none | 15,221 of 18,400 |
-| **The grand tour** | The city, East Point, New Scotland, Martin Islands, Hollett's Harbour, The city, Rice Point, Port Harding, Port St. Aubin, The city | Coastal packet | 41,283 | 310 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 13,169 of 17,700 |
-|  |  | Tanker | 34,644 | 317 | none | 15,251 of 18,400 |
+| **The western round** | The city, Port St. Aubin, Port Harding, Kingsbridge, The city | Coastal packet | 24,252 | 182 | none | 13,132 of 17,700 |
+|  |  | Tanker | 21,735 | 199 | none | 11,006 of 18,400 |
+| **The grand tour** | The city, East Point, Rice Point, Port St. Aubin, Port Harding, Kingsbridge, New Scotland, Martin Islands, Hollett's Harbour, The city | Coastal packet | 35,393 | 266 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 13,169 of 17,700 |
+|  |  | Tanker | 29,005 | 266 | none | 9,486 of 18,400 |
 
 - **The home round.** Open all year. If the home bay ever freezes, she waits for the thaw. Fuel: at the city.
-- **The northern round.** Shut in Hard Winter and the first half of Early Spring, until the ice leaves Hollett's bay. Fuel: the city, and a store offered at New Scotland.
-- **The western round.** Shut in Hard Winter: the river is frozen. Fuel: the city; the packet at Port St. Aubin, the tanker at East Point's pier as she passes. Both stores are offers.
-- **The grand tour.** Open from the middle of Early Spring, when the ice leaves Hollett's bay, to the end of the Turn. Fuel: the city twice, and offered stores at East Point's pier, New Scotland and, for the packet, Port St. Aubin.
+- **The northern round.** Shut in Hard Winter and the first half of Early Spring, for ice. Fuel: the city and New Scotland.
+- **The western round.** In Hard Winter the river is frozen. Then she runs straight to Kingsbridge and back. Packet 160 minutes, tanker 197. Fuel: the city; Port St. Aubin (packet), Kingsbridge (tanker).
+- **The grand tour.** Open from the middle of Early Spring to the end of the Turn. A true ring: she may keep goods aboard through the city. Fuel: the city, New Scotland; Port St. Aubin (packet), Kingsbridge (tanker).
 <!-- end table: rounds -->
 
 The longest wait is longer than the time the water is too low, because she does not start in unless she can also get through.
 
-**Fuel.** Today only the city can fill a big ship. One tank is not enough for the packet's northern round, nor for either ship's western one. So three
-stores are offered: at New Scotland, at East Point's new pier, and at Port St. Aubin. The tanker brings the oil to all three, which gives her work.
+**Fuel.** Today only the city can fill a big ship. Three stores are planned: at New Scotland, at East Point's new pier, and at Port St. Aubin. The tanker brings
+the oil. At Kingsbridge she fills her own tanks from the pipe she loads by; that is no fourth store. We tried the rounds without each of them:
+
+- without **New Scotland's**, neither the northern round nor the grand tour can be sailed;
+- without **Port St. Aubin's**, the packet cannot sail the western round or the tour;
+- without the pipe at **Kingsbridge**, the tanker cannot;
+- **East Point's** is not needed by any of these rounds now. It fills the fishing fleet, and it is the spare when weather holds a ship on that side.
 
 **The long way round.** The home waters are too shallow for the packet, so the western round must first go east, round East Point, and then
-back along the whole south: about ten kilometres before the first call. There is a shorter way, and we lean to it. The packet **starts and ends off
-Rice Point**, and the coaster brings the goods out to her there. Then the western round is 46 minutes, and the small carrier has work that matters:
-five or six trips fill the packet. The tanker loads only at the city, so she still goes the long way.
+back along the whole south: about ten kilometres before the first call. There is a shorter way, and we take it as the usual one for the player's packet. She **starts
+and ends off Rice Point**, and the coaster brings the goods out to her there. Then the western round is 57 minutes, and the small carrier has work that matters:
+five or six trips fill the packet. The tanker loads only at the cities, so she still goes the long way.
 
-**The grand tour is five hours at the wheel.** It is a voyage for many evenings, not one. Every call on it is a place to stop, and no
-stretch between two calls is longer than about an hour and a half. A crew who can sail a known leg on their own would suit it well, later.
+**Kingsbridge comes last in the west**, because her load there is the heaviest, and from there she sails straight home with it.
+
+**The grand tour is one true ring of calls**: she comes to every port once, and only the southern road is sailed both ways. It is about four and a half hours
+at the wheel: a voyage for many evenings, not one. Every call on it is a place to stop, and no stretch between two calls is longer than about an hour and a
+quarter. What she loads in New Scotland for Kingsbridge stays aboard through the city, into the next time round. A crew who can sail a known leg on their own would
+suit it well, later.
 
 What is in the hold on every stretch:
 
@@ -771,41 +836,42 @@ What is in the hold on every stretch:
 | From | To | Island coaster, minutes | In the hold |
 |---|---|---|---|
 | The city | Cumberland | 11 | Groceries, hardware, salt, machine parts, twine, heating oil |
-| Cumberland | Nine Mile Creek | 3 | Salt, machine parts, twine, heating oil, potatoes, grain |
-| Nine Mile Creek | Rice Point | 13 | Twine, heating oil, potatoes, grain, frozen and canned fish |
-| Rice Point | St Peters | 16 | Heating oil, potatoes, grain, frozen and canned fish, iced fish |
-| St Peters | The city | 11 | Potatoes, grain, frozen and canned fish, iced fish, clams, firewood |
+| Cumberland | Nine Mile Creek | 3 | Salt, machine parts, twine, heating oil, potatoes, oats and barley |
+| Nine Mile Creek | Rice Point | 13 | Twine, heating oil, potatoes, oats and barley, frozen and canned fish |
+| Rice Point | St Peters | 16 | Heating oil, potatoes, oats and barley, frozen and canned fish, iced fish |
+| St Peters | The city | 11 | Potatoes, oats and barley, frozen and canned fish, iced fish, clams, firewood |
 
 **The northern round**
 
 | From | To | Coastal packet, minutes | Tanker, minutes | In the packet's hold |
 |---|---|---|---|---|
-| The city | New Scotland | 39 | 48 | Potatoes, hardware, paint, firewood, flour, boots, coal; the tanker: oil and gas |
-| New Scotland | Martin Islands | 33 | 30 | Paint, firewood, flour, boots, coal, sawn spruce, granite; the tanker: oil and gas |
-| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, boots, coal, sawn spruce, granite, smoked herring, lamb; the tanker: oil and gas |
-| Hollett's Harbour | The city | 40 | 44 | Granite, smoked herring, lamb, dry salt cod, knitted mitts; the tanker comes home empty |
+| The city | New Scotland | 39 | 48 | Potatoes, hardware, fish, paint, firewood, flour, boots, coal; the tanker: oil and gas |
+| New Scotland | Martin Islands | 33 | 30 | Paint, firewood, flour, boots, coal, sawn spruce, granite, cut and rough, ship's engines and machinery; the tanker: oil and gas |
+| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, boots, coal, sawn spruce, granite, cut and rough, ship's engines and machinery, smoked herring, lamb; the tanker: oil and gas |
+| Hollett's Harbour | The city | 40 | 44 | Granite, cut and rough, ship's engines and machinery, smoked herring, lamb, dry salt cod, knitted mitts; the tanker sails light, to load |
 
 **The western round**
 
 | From | To | Coastal packet, minutes | Tanker, minutes | In the packet's hold |
 |---|---|---|---|---|
-| The city | Port Harding | 76 | 91 | Barrels, machine parts, salt, coal, sugar and tea; the tanker: oil and gas |
-| Port Harding | Port St. Aubin | 12 | same anchorage | Coal, sugar and tea, apples and cider, dulse, salt hay; the tanker: oil and gas |
-| Port St. Aubin | The city | 83 | 91 | Apples and cider, dulse, salt hay, squared timber and planks, cheese, iron stoves, wool cloth; the tanker comes home empty |
+| The city | Port St. Aubin | 83 | 91 | Coal, sugar and tea, barrels, machine parts, salt, fish; the tanker: oil and gas |
+| Port St. Aubin | Port Harding | 14 | same anchorage | Barrels, machine parts, salt, sugar and tea, fish, planks, cheese, iron stoves, wool cloth; the tanker: oil and gas |
+| Port Harding | Kingsbridge | 5 | 10 | Sugar and tea, salt, fish, planks, cheese, iron stoves, wool cloth, weir herring and shad, apples and cider, dulse, salt hay; the tanker sails light, to load |
+| Kingsbridge | The city | 80 | 98 | Planks, cheese, iron stoves, wool cloth, dulse, salt hay, wheat, by the trainload, coal, iron and steel; the tanker: oil and gas |
 
 **The grand tour**
 
 | From | To | Coastal packet, minutes | Tanker, minutes | In the packet's hold |
 |---|---|---|---|---|
-| The city | East Point | 17 | 22 | Twine, salt, hardware, flour, coal; the tanker: oil and gas |
-| East Point | New Scotland | 22 | 26 | Hardware, frozen fish, flour, coal; the tanker: oil and gas |
-| New Scotland | Martin Islands | 33 | 30 | Sawn spruce, flour, coal, rope; the tanker: oil and gas |
-| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, coal, rope, smoked herring, sawn spruce; the tanker: oil and gas |
-| Hollett's Harbour | The city | 40 | 44 | Rope, smoked herring, dry salt cod, barrel herring, sawn spruce; the tanker comes home empty |
-| The city | Rice Point | 63 | 77 | Rope, dry salt cod, barrel herring, salt, sawn spruce, machine parts, barrels; the tanker: oil and gas |
-| Rice Point | Port Harding | 14 | 14 | Rope, dry salt cod, barrel herring, machine parts, barrels; the tanker: oil and gas |
-| Port Harding | Port St. Aubin | 12 | same anchorage | Rope, dry salt cod, barrel herring, apples and cider, salt hay; the tanker: oil and gas |
-| Port St. Aubin | The city | 83 | 91 | Apples and cider, salt hay, squared timber and planks, maple syrup and sugar, cheese; the tanker comes home empty |
+| The city | East Point | 17 | 22 | Salt, twine, sugar and tea, barrels, machine parts, rope and chain, sawn spruce, granite, cut and rough, ship's engines and machinery, barrel herring, dry salt cod; the tanker: oil and gas |
+| East Point | Rice Point | 46 | 56 | Salt, sugar and tea, barrels, machine parts, frozen fish, sawn spruce, granite, cut and rough, ship's engines and machinery, barrel herring, dry salt cod; the tanker: oil and gas |
+| Rice Point | Port St. Aubin | 21 | 14 | Sugar and tea, barrels, machine parts, frozen fish, granite, cut and rough, ship's engines and machinery, barrel herring, dry salt cod; the tanker: oil and gas |
+| Port St. Aubin | Port Harding | 14 | same anchorage | Barrels, machine parts, sugar and tea, frozen fish, squared timber, maple syrup and sugar, cheese, granite, cut and rough, ship's engines and machinery, dry salt cod; the tanker: oil and gas |
+| Port Harding | Kingsbridge | 5 | 10 | Sugar and tea, frozen fish, squared timber, maple syrup and sugar, cheese, weir herring and shad, apples and cider, granite, cut and rough, ship's engines and machinery, dry salt cod; the tanker sails light, to load |
+| Kingsbridge | New Scotland | 64 | 77 | Frozen fish, squared timber, maple syrup and sugar, cheese, apples and cider, coal, iron and steel, flour; the tanker: oil and gas |
+| New Scotland | Martin Islands | 33 | 30 | Maple syrup and sugar, cheese, apples and cider, flour, coal, sawn spruce, granite, cut and rough, ship's engines and machinery, rope and chain; the tanker: oil and gas |
+| Martin Islands | Hollett's Harbour | 26 | 13 | Maple syrup and sugar, cheese, apples and cider, flour, coal, sawn spruce, granite, cut and rough, ship's engines and machinery, rope and chain, smoked herring, lamb; the tanker: oil and gas |
+| Hollett's Harbour | The city | 40 | 44 | Maple syrup and sugar, cheese, granite, cut and rough, ship's engines and machinery, rope and chain, sawn spruce, smoked herring, lamb, dry salt cod, barrel herring; the tanker: oil and gas |
 <!-- end table: legs -->
 
 ### 10.4 Room to wait, meet and turn
@@ -817,12 +883,12 @@ every cargo road but her own.
 | Where | In | Middle, x, y | For | Room she swings in, m across | Water, m | What it is for |
 |---|---|---|---|---|---|---|
 | **The strait roads** | Strait West | 2850, 575 | the tanker | 468 | 21 | Waiting for the city, for East Point, or for fog to lift |
-| **Under New Scotland's light** | Strait East | 4200, -500 | the tanker | 461 | 40 | Waiting for the cargo quay |
+| **Under New Scotland's light** | Strait East | 4124, -478 | the tanker | 460 | 42 | Waiting for a quay at New Scotland |
 | **Off the bar** | Martin Islands | 3225, 1120 | the tanker | 468 | 19 | The tanker works Martin Islands from here; the packet waits here for water |
 | **Below the gap** | Gannet Head | 4310, 1800 | the tanker | 445 | 66 | The tanker works Hollett's Harbour from here; one waits while another is in the gap |
 | **Off Rice Point** | South Water | -900, -620 | the tanker | 452 | 56 | The big ships' stop for home: the coaster and lighters come out from Rice Point and Nine Mile Creek |
-| **Timber Bay, the outer** | Timber Bay | -2290, -690 | the tanker | 466 | 27 | The tanker works Port Harding and Port St. Aubin from here |
-| **Timber Bay, the inner** | Timber Bay | -2620, -420 | the coastal packet | 319 | 10 | The packet works Port Harding from here, and waits here for her turn at the wharf |
+| **Timber Bay, the outer** | Timber Bay | -2260, -690 | the tanker | 465 | 30 | The tanker works Port St. Aubin and Port Harding from here |
+| **Timber Bay, the inner** | Timber Bay | -2654, -770 | the coastal packet | 320 | 7 | The packet works Port Harding from here; a ship waits here for a quay at Kingsbridge |
 <!-- end table: rooms -->
 
 Everywhere else on these roads two such ships can pass, but for the last hundred metres to a berth, which belong to the ship that is using it. In
@@ -844,8 +910,8 @@ open for long enough, even on the smallest tides, for her to get through before 
 the least that keeps her off the bottom. The fleet's own paper asks for a whole metre at a berth; the wharf at Martin Islands has 40 cm.
 
 `node docs/art/rigs/world-chart-1/checks/cargo.cjs --prove` works all this out again from the depths of the chart: water under every road,
-the berths, the circles, the narrow places, fuel, and that no stretch is sailed with nothing in the hold that the next ports want. Only the
-tanker comes home empty.
+the berths, the circles, the narrow places, fuel, that no stretch is sailed with nothing in the hold that the next ports want, that the three cities feed each other, and that every small port
+has something of its own to send them. Only the tanker sometimes sails light, and only to a place where she loads: from Timber Bay to Kingsbridge, and home to the city from the north.
 
 ### 10.5 The far ports' plans
 
@@ -853,3 +919,23 @@ Each plan (sheets 8 to 11) now shows the cargo berth with a white ship in it, at
 in her way. Three have a new wharf for it: a short one inside the gap at Hollett's Harbour, a long one below the town on Martin Islands with a hole dug beside it, and a
 plank wharf reaching into the river at Port St. Aubin. At Port Harding she uses the wharf that was there. The outer anchorages lie beyond the
 edge of the plans; sheet 12 shows them.
+
+## 11. What we settled by our own recommendation
+
+The director asked us to take our own advice on what was still open. This is what we took; any of it can be turned round.
+
+1. **The western round has two forms.** The player's packet starts and ends off Rice Point, 57 minutes. The long one from the city is for the tanker, and for ships that sail
+   without the player.
+2. **Kingsbridge stays open in Hard Winter.** Timber Bay has only skim ice, and a tug keeps the dug way open. The river is frozen, so then the western round is the city,
+   Kingsbridge and back, and Port St. Aubin is reached from Kingsbridge by the south bank and over the ice. The rest of the year a small ferry crosses the river there.
+3. **The ice leaves Hollett's bay on day 14 of Early Spring.** The northern round and the grand tour open that day.
+4. **Port St. Aubin's river is not dug deeper.** The tanker lies in Timber Bay. The deep quay is Kingsbridge's.
+5. **Oil.** It comes by train to Kingsbridge, and by tanker from there to the city and New Scotland. That answers where the city's tanks are filled from.
+6. **Cumberland keeps potatoes and wool**, with oats and barley. Wheat is Kingsbridge's.
+7. **Bell Bank stays south of the strait**, as the director said, where it guards the southern shore. The canon's line that puts it beyond the Banks is in the intake page.
+8. **The far end of East Point's island**, some 440 m that no one has drawn, belongs to East Point's artist. Until then it is red cliff with no landing.
+9. **The 32 m of open sea at the south end of New Scotland's west side** are kept by the weather, like every other edge.
+10. **East Water moves 40 m south**, as the Harbour Mouth papers ask; the chart already shows it there.
+11. **The order of building** is that of section 6: the strait, Burnt Point Shore, the Martin Islands, then the rest.
+
+Not settled, and not ours to settle: everything section 5 keeps for a Mi'kmaw, Wolastoqey, Inuit or Innu reader, and every change to other people's files.
