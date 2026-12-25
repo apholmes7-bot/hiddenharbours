@@ -110,6 +110,98 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Shader.SetGlobalVector("_MoonPhaseState", Vector4.zero);
         }
 
+        // ------------------------------------------------------------- boat trails offshore
+
+        static bool s_seaDrawnOnce;
+
+        /// <summary>
+        /// A boat's trail on open water is her own torn foam, whatever look the beach wears. The beach look is floored on
+        /// every pixel of the sea, and its residue read once took the trails with it: a fifth of their strength and
+        /// untorn, for every hull from the rowed dory to the dragger. Each case lays the trail that hull lays (her speed,
+        /// her half beam, rowed or under motor) and asks that the beach look leaves it alone.
+        /// </summary>
+        [TestCase("a dory, rowed", 2f, 0.7f, false)]
+        [TestCase("a skiff on a dry tank, at a crawl", 0.5f, 0.8f, true)]
+        [TestCase("an inflatable, fast", 6f, 0.9f, true)]
+        [TestCase("a small sailing boat", 2.2f, 0.9f, false)]
+        [TestCase("a lobster boat in the harbour", 1.5f, 1.8f, true)]
+        [TestCase("a dragger under way", 4.5f, 3f, true)]
+        public void ABoatsTrailOffshore_IsHerOwnFoam_WhateverTheBeachWears(string boat, float speed, float halfBeam, bool motor)
+        {
+            RequireAGraphicsDevice();
+            // A fresh editor builds the sea's shader on first use, and the first boat measured drew no trail at all.
+            // One sea is drawn and thrown away, so every boat is measured on the same footing.
+            if (!s_seaDrawnOnce)
+            {
+                using (var first = new SeaFrameScene(withShoreGradient: false)) { first.MakeStatic(); first.Render(); first.Render(); }
+                s_seaDrawnOnce = true;
+            }
+            using var scene = new SeaFrameScene(withShoreGradient: false);
+            Material mat = scene.WaterMat;
+            float wakeStrength = mat.GetFloat("_WakeFoamStrength"), beachLook = mat.GetFloat("_SurfShoreLook");
+            Assert.Greater(beachLook, 0f, "the shipped beach wears its look, or this proves nothing");
+            Apply(mat, At("trail", new Vector2(-2f, -3.5f), 0.25f, Color.white, 0.85f));
+            scene.MakeStatic();
+            mat.SetFloat("_WakeFoamStrength", wakeStrength);
+
+            // What she lays (FoamInjector's shipped knee 3, exponent 1 and 2.5 a second), steady astern of her.
+            HullWaveSettings waves = HullWaveSettings.Default;
+            float rate = FoamBuffer.Injection01(speed, 0f, 3f, 1f, 1f, 0.5f, 2.5f, 1f);
+            float half = HullWaveMath.TrailFoamRadius(halfBeam, true, in waves);
+            if (motor)
+            {
+                rate = HullWaveMath.MotorSlowTrail01(rate, speed, in waves);
+                half = HullWaveMath.MotorTrailRadius(half, speed, in waves);
+            }
+            float laid = Mathf.Clamp01(rate * 2.5f * 2f * half / speed);
+
+            const int cells = 256;
+            float extent = cells * FoamBuffer.CellSize;
+            var trail = new Texture2D(cells, cells, TextureFormat.RGFloat, false, true)
+                { hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color[cells * cells];
+            for (int y = 0; y < cells; y++)
+                for (int x = 0; x < cells; x++)
+                {
+                    float off = Mathf.Abs((x + 0.5f) * FoamBuffer.CellSize - extent * 0.5f);
+                    px[y * cells + x] = off <= half ? new Color(laid * FoamBuffer.Profile(off, half), rate, 0f, 0f) : Color.clear;
+                }
+            trail.SetPixels(px);
+            trail.Apply(false, false);
+            Texture wasTex = Shader.GetGlobalTexture("_HHFoamBufferTex");
+            Vector4 wasWorld = Shader.GetGlobalVector("_HHFoamBufferWorld");
+            try
+            {
+                WaveTrains trains = WaveMath.TrainsFrom(new Vector2(-2f, -3.5f), 0.25f, WaveFieldSettings.Default);
+                WaveTrain dominant = trains.Dominant;
+                WaveFieldBridge.PublishBreakerGlobals(in dominant, WaveFetchSettings.Default, BreakerSettings.Default);
+                Shader.SetGlobalTexture("_HHFoamBufferTex", trail);
+                float Drawn(float look)
+                {
+                    mat.SetFloat("_SurfShoreLook", look);
+                    Shader.SetGlobalVector("_HHFoamBufferWorld", Vector4.zero);
+                    Color[] sea = scene.Render();
+                    Shader.SetGlobalVector("_HHFoamBufferWorld", new Vector4(-extent * 0.5f, -extent * 0.5f, extent, 1f / extent));
+                    Color[] with = scene.Render();
+                    double sum = 0;
+                    for (int i = 0; i < sea.Length; i++) sum += Mathf.Abs(Luma(with[i]) - Luma(sea[i]));   // old foam is darker than new, and still foam
+                    return (float)(sum / sea.Length);
+                }
+                float own = Drawn(0f), worn = Drawn(beachLook);
+                Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                    "[trail] {0}: laid {1:F2} over {2:F2} m; drawn {3:F5} alone, {4:F5} under the beach look", boat, laid, half * 2f, own, worn));
+                Assert.Greater(own, 1e-4f, boat + ": her trail does not show at all, so the comparison is empty");
+                Assert.AreEqual(own, worn, own * 0.05f, boat + ": the beach's look changed her trail on open water");
+            }
+            finally
+            {
+                WaveFieldBridge.PublishBreakersOff();
+                Shader.SetGlobalTexture("_HHFoamBufferTex", wasTex);
+                Shader.SetGlobalVector("_HHFoamBufferWorld", wasWorld);
+                Object.DestroyImmediate(trail);
+            }
+        }
+
         // ------------------------------------------------------------- the sea publisher
 
         /// <summary>Publish the field for a game time through the production packing — phases
