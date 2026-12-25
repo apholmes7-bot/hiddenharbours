@@ -18,12 +18,14 @@ Nothing here is a finished region and nothing is wired into the game. The words 
 | `south.cjs` | the two south shores that were not chosen, kept for the record (`south/not-chosen/`) |
 | `ports/outport.cjs`, `sands.cjs`, `tides.cjs`, `river.cjs` | the four far ports, Hollett's Harbour, Martin Islands, Port Harding and Port St. Aubin (the files keep their working names): each file holds its houses, its boat, its ground, its plan, its scenes and its words; pictures in the folder of the same name |
 | `cargo.cjs`, `lib/roads.cjs`, `rounds.cjs` | the cargo roads: ships, berths, goods, anchorages and four rounds that tie three big cities together, as data; the sums; review sheet 12 |
+| `air.cjs`, `lib/skies.cjs`, `airmap.cjs` | a proposal for flying: where three airports and a few short strips could lie, as data; the sums; `chart/world-by-air.png`, the plan with the minutes by air beside the minutes by sea |
 | `ports/page.cjs`, `sheets.cjs` | lay the pictures out as review sheets 3 to 11 |
 | `lib/stage.cjs` | paints one window of ground in the game's camera and stands the pieces on it; the only place where light, fog, rain or snow is added |
 | `lib/pieces.cjs`, `lib/hull.cjs`, `lib/wild.cjs`, `lib/leaf.cjs`, `lib/plan.cjs` | houses and small things; boats; trees, plants and animals; a sheet of pictures; a port's plan |
 | `tables.cjs` | writes the tables of the design page from the same data |
 | `checks/world.cjs` | what can be proved without a game; `--prove` breaks each rule once to see that it notices |
 | `checks/cargo.cjs` | the cargo roads: water under every hull, room to swing and to pass, fuel, something in the hold on every stretch, three cities that feed each other, and a reason for every small port; `--prove` as above |
+| `checks/air.cjs` | the runways: true size, dry at the highest tide with clear ground round them, off every river, no ground taken from a place, none at St Peters, and every flight shorter than the voyage; `--prove` as above |
 | `checks/race.cjs` | the tide race in Fraser's Passage guards Cobb's Flats: there is no deeper way round it |
 | `checks/pictures.cjs` | every piece is see-through or solid, every stored scene is what the code draws today, and the review sheets are in order; name a part (`cove`, `outport`, `sands`, `tides`, `river`, `waters`, `review`) to run only that |
 
@@ -31,6 +33,6 @@ Nothing here is a finished region and nothing is wired into the game. The words 
 port draws it again, properly, from here.
 
 Everything is Node alone: `node chart.cjs`, `node floor.cjs`, `node between.cjs`, `node cove.cjs`, `node south.cjs`,
-`node ports/outport.cjs` (and the other three), `node sheets.cjs`, `node rounds.cjs`, `node tables.cjs`, `node checks/world.cjs --prove`,
-`node checks/cargo.cjs --prove`, `node checks/race.cjs`, `node checks/pictures.cjs`. Same seed, same picture.
+`node ports/outport.cjs` (and the other three), `node sheets.cjs`, `node rounds.cjs`, `node airmap.cjs`, `node tables.cjs`, `node checks/world.cjs --prove`,
+`node checks/cargo.cjs --prove`, `node checks/air.cjs --prove`, `node checks/race.cjs`, `node checks/pictures.cjs`. Same seed, same picture.
 It reads, and never writes, the height pictures of the standing regions and the kits beside this folder, so run `git lfs pull` for them first.
