@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-8883309064922429872
+--- !u!43 &-6968553770820699640
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,7 +178,7 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!43 &-3661323897041854632
+--- !u!43 &-5829347628308710746
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -356,7 +356,7 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!43 &-2962712769389224260
+--- !u!43 &-5487901725644020390
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -559,24 +559,24 @@ MonoBehaviour:
   - Key: house
     DeckId: house_sole
     Level: 2
-    LiftLevels: 128
+    LiftLevels: 160
     ShownRoles: 2147483647
     RoleMasks: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   - Key: below
     DeckId: cuddy_sole
     Level: 4
-    LiftLevels: 196
+    LiftLevels: 228
     ShownRoles: 0
     RoleMasks: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   SourceFaceBuilder: CapeIslanderIso.byId('cape_islander').faceList({})
-  Mesh: {fileID: -3661323897041854632}
+  Mesh: {fileID: -5829347628308710746}
   DriveFaceVertexRanges: []
-  DoorLeafClosed: {fileID: -8883309064922429872}
-  DoorLeafOpen: {fileID: -2962712769389224260}
+  DoorLeafClosed: {fileID: -6968553770820699640}
+  DoorLeafOpen: {fileID: -5487901725644020390}
   DoorLeaves:
   - Id: wheelhouse_door
-    Closed: {fileID: -8883309064922429872}
-    Open: {fileID: -2962712769389224260}
+    Closed: {fileID: -6968553770820699640}
+    Open: {fileID: -5487901725644020390}
   Ramps:
   - Colors:
     - serializedVersion: 2
@@ -945,7 +945,7 @@ MonoBehaviour:
   WatertightDeckHeightMeters: 0.72
   WatertightHalfBeamMeters: 2.4
   WakeSternOffsetMeters: 6.4
-  WakeRequiresGroundMotion: 0
+  WakeRequiresGroundMotion: 1
   Lamps:
   - Kind: 0
     RigLocalMetres: {x: -0.3024, y: 5.752, z: 3.224}
