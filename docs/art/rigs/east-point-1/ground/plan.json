@@ -168,18 +168,6 @@
    ],
    [
     146,
-    -78
-   ],
-   [
-    150,
-    -81
-   ],
-   [
-    150,
-    -99
-   ],
-   [
-    146,
     -102
    ],
    [
@@ -1236,7 +1224,7 @@
   "id": "slip.epw",
   "axis": "east and west",
   "y": -90,
-  "half": 5.4,
+  "half": 2.7,
   "foot": {
    "x": 108,
    "z": -4.6
@@ -5236,8 +5224,8 @@
     "box": [
      -34.5,
      -9.5,
-     41,
-     55
+     38.4,
+     52.4
     ],
     "hour": "dawn"
    },
@@ -5258,10 +5246,10 @@
     "id": "keyscene.epw_yard",
     "name": "the yard",
     "box": [
-     167.5,
-     192.5,
-     -91,
-     -77
+     169,
+     194,
+     -94.4,
+     -80.4
     ],
     "hour": "day"
    },
@@ -5272,8 +5260,8 @@
     "box": [
      -66.5,
      -41.5,
-     97,
-     111
+     95,
+     109
     ],
     "hour": "day"
    },
@@ -5284,8 +5272,8 @@
     "box": [
      237.5,
      262.5,
-     15,
-     29
+     13,
+     27
     ],
     "hour": "day"
    },
@@ -5296,8 +5284,8 @@
     "box": [
      -8.5,
      16.5,
-     -53,
-     -39
+     -54,
+     -40
     ],
     "hour": "storm"
    },
@@ -5308,8 +5296,8 @@
     "box": [
      17.5,
      42.5,
-     -43,
-     -29
+     -45,
+     -31
     ],
     "hour": "night"
    },
@@ -5320,8 +5308,8 @@
     "box": [
      21.5,
      46.5,
-     31,
-     45
+     28,
+     42
     ],
     "hour": "winter"
    }
@@ -5716,25 +5704,26 @@
   "waterShare": {
    "spring_low": 0.544,
    "mean": 0.579,
-   "spring_high": 0.597
+   "spring_high": 0.596
   },
   "paintM2": {
-   "Silt": 165199.25,
-   "Grass": 121550.75,
+   "Silt": 165176.75,
+   "Grass": 121494.5,
    "Shelf": 58661,
-   "Dirt": 35334.25,
    "Eelgrass": 33298.75,
-   "Heath": 30284.75,
-   "Ripple": 13940,
+   "Dirt": 32104.25,
+   "Heath": 30117,
+   "Ripple": 13931.5,
    "Talus": 10889,
-   "Rockweed": 5596.75,
-   "Irishmoss": 5523.5,
-   "Ledge": 4643,
-   "Shingle": 3537,
+   "Rockweed": 5588.5,
+   "Irishmoss": 5517,
+   "Ledge": 4635.25,
+   "Shingle": 3547.5,
+   "Path": 3512.5,
    "Lawn": 2372,
    "Sand": 2088.75,
-   "Foreshore": 1972,
-   "Marram": 1762.75,
+   "Foreshore": 1963.25,
+   "Marram": 1756,
    "Woodsfloor": 1656.5,
    "Tilled": 890
   }
@@ -5744,9 +5733,9 @@
    "file": "EastPointSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1040",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2295401,
-   "fileSha256": "3cc66bc2fac542e6dd473f1a50edbd9cdef63c4de40ae0bd39839b64484f505d",
-   "pixelsSha256": "839bf831d76ed2d48704743578f1e329f2ecb9bf99cb3bdad4a21deb3d1b370f"
+   "fileBytes": 2296368,
+   "fileSha256": "29af84f35034a154179c73cde6ef97b0fa8c8082b21ac9314d7a1988c6e95516",
+   "pixelsSha256": "842ca4247977a7a5566e4362fc6658693d4a8a7c87a1a884164b09760637a5ae"
   },
   "still": {
    "file": "EastPointSeabed_StillTex_plan.png",
@@ -5760,49 +5749,49 @@
    "file": "EastPointSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 53219,
-   "fileSha256": "d44b0ca66bd0db6406123638b0aef7b27211d1e86d39775d32f852e2c3204992",
-   "pixelsSha256": "3e9f13437cd8dc4e652daf992b7cc646b767f3bca3fcefe00a011c1c093399d1"
+   "fileBytes": 53380,
+   "fileSha256": "167ac5ab16f57bffdbd2d13e8e11bcf20bcb22ff8d46b10cb74d3c6ca68582f6",
+   "pixelsSha256": "106ca139de3cbcd5dbbedd1111dc9e561e381a61c0ec43bb602d1357792b4cbb"
   },
   "splatB": {
    "file": "EastPointSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 61607,
-   "fileSha256": "d0b7b3e5e21ac3df2dac07e65bca8faa665c280295b0f10a11fc0656bd779226",
-   "pixelsSha256": "2fd5b992be59ab9a1367bcf4859e510e09e6cab836d8faa6d30470ad722dcb79"
+   "fileBytes": 85795,
+   "fileSha256": "95120ed208868002c9e8a0afd5a9c564d81688be7f4a76108a34d132e9bebe24",
+   "pixelsSha256": "5297c3a391d979ab4a1a09a6a90f3a38f7752750c731443af97ffe05a9e18caf"
   },
   "splatC": {
    "file": "EastPointSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 13965,
-   "fileSha256": "497648acb3c1ebc295d5748ff621c8b9b29846e5f2063d68e1da8ea2eec3ac26",
-   "pixelsSha256": "fe020cb6621b9fbb3c46bdf54817b358acb6d883364b0b4bc434b79ccdac0254"
+   "fileBytes": 13932,
+   "fileSha256": "93758e3d75651e0f6234a2e2352771a4f4cbc1d5193e250c9d9305d61d520dbf",
+   "pixelsSha256": "94eb4a1d523127ffd68490bbb4d18f79b59c17f09f1ef9c843d8c18a6434d4f7"
   },
   "splatD": {
    "file": "EastPointSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 19853,
-   "fileSha256": "7a3eb12f9bc9af0311ec3796f8dd819cd50596807bb2d3e675b43656e769dc2d",
-   "pixelsSha256": "5aea30dff3448c7366b7c3e595db22d344f112fc8d021cad6f9dc52739751850"
+   "fileBytes": 19770,
+   "fileSha256": "4bddcb0a44e0e5d142aaac8442cb3e0a8b22fb2d46d28baf6af5ce5739ed9b25",
+   "pixelsSha256": "fcda3b5b1d0b0d8e07c67d21f3d4cf300f7858d3a9eef91a3a9c7d0c4b8b4c31"
   },
   "splatE": {
    "file": "EastPointSplatE.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 31956,
-   "fileSha256": "3856c5fc6c8fe524ffbd85ac0c7575853a715d209f42420944adfa021c2e54b5",
-   "pixelsSha256": "c12004603b698bc51e7729e3be5c99d85313a1a7f731bdc13a985b7975690bc3"
+   "fileBytes": 31932,
+   "fileSha256": "c3c27f3402153ffc4dbe9dffa9dc8ae3500c97cee9c75ed68e1d7d3a16e3517f",
+   "pixelsSha256": "89863202f9c2d9acdaae1b785f1a06cd23e98e99e04d27974bae6db43af15dba"
   },
   "splatF": {
    "file": "EastPointSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 24321,
-   "fileSha256": "a1d4bb9d1920f3d0b135dbdc10f5406b0e2bc645257db818440ddf4aac266562",
-   "pixelsSha256": "237508e8ca88f30e4754bdfbca0d8c56b84d9f80fe2cfc83087290237b7c97f3"
+   "fileBytes": 28049,
+   "fileSha256": "c1e24690cf35783030890d7d24a8efe06e5ded62cc497eb0b6234908edf4f6be",
+   "pixelsSha256": "f07eff265b15d93fcc0b9dedec05f9d0e3f148041ac94add7d6aba1ef13dc114"
   }
  }
 }

@@ -1,6 +1,12 @@
 'use strict';
 /* node scenes/scenes.cjs <n|all> [out.png]    the key scenes, 800 x 448: the region as the lists have it at that hour, and what only that moment has (a boat under way, spray, rain, fog) */
-const path = require('path'), St = require('../lib/stage.cjs'), P = require('../ground/places.cjs'), W = require('./world.cjs'), C = require('../lib/cells.cjs'), FX = {}, MORE = {};
+const path = require('path'), St = require('../lib/stage.cjs'), P = require('../ground/places.cjs'), W = require('./world.cjs'), C = require('../lib/cells.cjs'), SEA = require('../lib/sea.cjs'), FX = {}, MORE = {};
+/* a boat under way, with her wake. dy: a sea under her, whole pixels */
+const under = (s, kind, scheme, head, x, y, o = {}) => { const f = C.H().facts(kind); s.put(SEA.wake({ L: f.L, B: f.beam, heading: head, speed: o.speed || .8 }), x, y, { flat: true, shadow: false }); s.put(C.get(`hull:${kind}:${head}:${scheme}:${o.state || 'underway'}`), x, y, { dy: o.dy || 0 }); };
+MORE[1] = (s) => { under(s, 'lobster_standard', 'buff', 'S', -249.4, 88.8, { speed: .5 }); s.put(C.get('b_ep_gull_e'), -244.4, 92.2, { lift: 2, dy: -50, shadow: false }); s.put(C.get('b_ep_corm_dry_s'), -240.2, 85.6); };
+FX[1] = (v) => { SEA.loom(v, [-212, 106, 17.2], { bearing: 213, width: .085 }); SEA.fog(v, { thick: (X, Y) => .1 + .012 * (Y - 84) + (X < -243 ? .02 * (-243 - X) : 0) }); };
+MORE[2] = (s) => { under(s, 'side_dragger', 'moss-green', 'E', -254.6, -21.2, { speed: .7 }); under(s, 'lobster_standard', 'buff', 'E', -232.4, -24.2, { speed: .8 }); s.put(C.get('b_ep_flock_fly'), -240.4, -22.4, { shadow: false }); };
+FX[8] = (v) => SEA.rain(v, {});
 const NOW = { 1: { t: 5.8, wx: 'fog', season: 'summer' }, 2: { t: 10, wx: 'day', season: 'summer' }, 3: { t: 5, wx: 'dawn', season: 'summer' }, 4: { t: 11, wx: 'day', season: 'summer' }, 5: { t: 13.5, wx: 'day', season: 'summer' }, 6: { t: 14.5, wx: 'day', season: 'summer' }, 7: { t: 15, wx: 'day', season: 'summer' }, 8: { t: 13, wx: 'storm', season: 'autumn' }, 9: { t: 21.5, wx: 'night', season: 'summer' }, 10: { t: 8.5, wx: 'day', season: 'winter' } };
 function scene(n, box) { const q = P.scenes[n - 1], now = NOW[n], s = St.open(box || q.box, q.hour, { season: now.season }); W.all(s, now); if (MORE[n]) MORE[n](s, now); return s.finish(FX[n] && ((v) => FX[n](v, s))); }
 module.exports = { scene, NOW, MORE, FX };

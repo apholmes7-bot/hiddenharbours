@@ -11,7 +11,7 @@ P.DEPTH = 0.643; P.UP = 0.766;
 
 /* ---- the shore at mean water; the land lies inside. Walls are true steps, the rest is low red cliff, ledge and beach ---- */
 P.coast = [
-  [-118, 30], [128, 30], [130, 22], [142, 17], [158, 12], [169, 2], [170, -10], [160, -19], [147, -24], [146, -28], [-84, -28], [-84, -44], [146, -44], [146, -78], [150, -81], [150, -99], [146, -102], [132, -110], [96, -117], [56, -119], [10, -124], [-34, -133], [-64, -142], [-80, -152],
+  [-118, 30], [128, 30], [130, 22], [142, 17], [158, 12], [169, 2], [170, -10], [160, -19], [147, -24], [146, -28], [-84, -28], [-84, -44], [146, -44], [146, -102], [132, -110], [96, -117], [56, -119], [10, -124], [-34, -133], [-64, -142], [-80, -152],
   [-74, -163], [-40, -169], [-8, -171], [16, -166], [44, -160], [78, -162], [104, -172], [140, -186], [178, -196], [232, -201], [290, -194], [338, -204], [392, -198], [436, -207], [470, -204], [520, -206],
   [520, 206], [470, 204], [420, 212], [360, 206], [300, 211], [236, 201], [170, 204], [104, 194], [40, 199], [-30, 188], [-96, 192], [-150, 184], [-196, 178], [-226, 160], [-243, 134], [-248, 108], [-241, 84], [-224, 68],
   [-204, 62], [-176, 66], [-150, 60], [-132, 63], [-124, 56], [-118, 50]];
@@ -46,7 +46,7 @@ P.dredges = [ // polygons, dredged to bed with a side of 1 in 2.2 outside
   { id: 'dredge.epw_slip', name: 'the water off the slip', poly: [[60, -78], [112, -80], [112, -100], [60, -98]], bed: -5.8 }];
 
 /* ---- the yard's slip: rails running east and west, so a hull on the cradle lies broadside to the player ---- */
-P.slip = { id: 'slip.epw', axis: 'east and west', y: -90, half: 5.4, foot: { x: 108, z: -4.6 }, head: { x: 206, z: 3.5 }, level: { from: 172, z: 3.5 }, cradle: 184, length: 98, slope: '1 in 7.9 from the foot to x 172, then level', takes: 'boats to 28 m and 3.1 m draught at the top of the tide', winch: [212, -90] };
+P.slip = { id: 'slip.epw', axis: 'east and west', y: -90, half: 2.7, foot: { x: 108, z: -4.6 }, head: { x: 206, z: 3.5 }, level: { from: 172, z: 3.5 }, cradle: 184, length: 98, slope: '1 in 7.9 from the foot to x 172, then level', takes: 'boats to 28 m and 3.1 m draught at the top of the tide', winch: [212, -90] };
 
 /* ---- benches, walls and bluffs ---- */
 P.street = { z: 7.0, y: 97, x: [-100, 206] };
@@ -157,5 +157,5 @@ P.doors = [
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.epw_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
-P.scenes = [S(1, 'landfall', 'landfall in fog', -241, 91, 'fog'), S(2, 'gap', 'the gap in the breakwater', -238, -28, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 48, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 180, -84, 'day'),
-  S(6, 'street', 'the street in summer', -54, 104, 'day'), S(7, 'net_field', 'nets in the field', 250, 22, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 4, -46, 'storm'), S(9, 'night', 'night, lamps on wet planks', 30, -36, 'night'), S(10, 'winter', 'a winter morning', 34, 38, 'winter')];
+P.scenes = [S(1, 'landfall', 'landfall in fog', -241.4, 91, 'fog'), S(2, 'gap', 'the gap in the breakwater', -238, -26.6, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 45.4, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 181.5, -87.4, 'day'),
+  S(6, 'street', 'the street in summer', -54, 102, 'day'), S(7, 'net_field', 'nets in the field', 250, 20, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 4, -47, 'storm'), S(9, 'night', 'night, lamps on wet planks', 30, -38, 'night'), S(10, 'winter', 'a winter morning', 34, 35, 'winter')];
