@@ -1158,8 +1158,8 @@
   "light": {
    "id": "light.epw",
    "at": [
-    -212,
-    106
+    -232,
+    105
    ],
    "h": 19,
    "flash": "one long white flash every eight seconds (proposed): her own",
@@ -2801,8 +2801,12 @@
    "width": 1.4,
    "pts": [
     [
-     -212,
-     104.6
+     -232,
+     103.8
+    ],
+    [
+     -222,
+     101.6
     ],
     [
      -206,
@@ -4423,8 +4427,8 @@
     "id": "lot.epw_light",
     "what": "the lighthouse",
     "at": [
-     -212,
-     106
+     -232,
+     105
     ],
     "size": [
      7,
@@ -4437,25 +4441,25 @@
     "art": "new",
     "footprint": [
      [
-      -215.5,
-      106
+      -235.5,
+      105
      ],
      [
-      -208.5,
-      106
+      -228.5,
+      105
      ],
      [
-      -208.5,
-      110.501
+      -228.5,
+      109.501
      ],
      [
-      -215.5,
-      110.501
+      -235.5,
+      109.501
      ]
     ],
     "door": [
-     -212,
-     105.2
+     -232,
+     104.2
     ]
    },
    {
@@ -5059,20 +5063,44 @@
    "id": "grass.epw_church",
    "poly": [
     [
-     -68,
-     144
+     -70,
+     145
+    ],
+    [
+     -64,
+     142.6
+    ],
+    [
+     -40,
+     143.2
+    ],
+    [
+     -16,
+     143.6
     ],
     [
      -10,
-     144
+     146
     ],
     [
-     -10,
-     170
+     -9.6,
+     166
     ],
     [
-     -68,
-     170
+     -14,
+     171
+    ],
+    [
+     -44,
+     172
+    ],
+    [
+     -66,
+     171
+    ],
+    [
+     -71,
+     166
     ]
    ]
   },
@@ -5080,20 +5108,36 @@
    "id": "grass.epw_keeper",
    "poly": [
     [
-     -202,
+     -203,
+     101.6
+    ],
+    [
+     -199,
      100
     ],
     [
-     -180,
-     100
+     -184,
+     99.6
     ],
     [
-     -180,
+     -179.4,
+     102
+    ],
+    [
+     -179,
+     120
+    ],
+    [
+     -182,
      124
     ],
     [
-     -202,
-     124
+     -198,
+     124.6
+    ],
+    [
+     -202.6,
+     121
     ]
    ]
   },
@@ -5101,20 +5145,84 @@
    "id": "grass.epw_memorial",
    "poly": [
     [
-     -162,
-     74
+     -137.6,
+     80.6
     ],
     [
-     -138,
-     74
+     -138.21,
+     82.82
     ],
     [
-     -138,
-     88
+     -139.97,
+     84.83
     ],
     [
-     -162,
-     88
+     -142.71,
+     86.42
+    ],
+    [
+     -146.17,
+     87.45
+    ],
+    [
+     -150,
+     87.8
+    ],
+    [
+     -153.83,
+     87.45
+    ],
+    [
+     -157.29,
+     86.42
+    ],
+    [
+     -160.03,
+     84.83
+    ],
+    [
+     -161.79,
+     82.82
+    ],
+    [
+     -162.4,
+     80.6
+    ],
+    [
+     -161.79,
+     78.38
+    ],
+    [
+     -160.03,
+     76.37
+    ],
+    [
+     -157.29,
+     74.78
+    ],
+    [
+     -153.83,
+     73.75
+    ],
+    [
+     -150,
+     73.4
+    ],
+    [
+     -146.17,
+     73.75
+    ],
+    [
+     -142.71,
+     74.78
+    ],
+    [
+     -139.97,
+     76.37
+    ],
+    [
+     -138.21,
+     78.38
     ]
    ]
   }
@@ -5198,10 +5306,10 @@
     "id": "keyscene.epw_landfall",
     "name": "landfall in fog",
     "box": [
-     -253.5,
-     -228.5,
-     84,
-     98
+     -254,
+     -229,
+     104.4,
+     118.4
     ],
     "hour": "fog"
    },
@@ -5212,8 +5320,8 @@
     "box": [
      -250.5,
      -225.5,
-     -35,
-     -21
+     -33.6,
+     -19.6
     ],
     "hour": "day"
    },
@@ -5294,10 +5402,10 @@
     "id": "keyscene.epw_night",
     "name": "night, lamps on wet planks",
     "box": [
-     17.5,
-     42.5,
-     -45,
-     -31
+     30.5,
+     55.5,
+     -43.6,
+     -29.6
     ],
     "hour": "night"
    },
@@ -5707,23 +5815,23 @@
    "spring_high": 0.596
   },
   "paintM2": {
-   "Silt": 165176.75,
-   "Grass": 121494.5,
-   "Shelf": 58661,
-   "Eelgrass": 33298.75,
-   "Dirt": 32104.25,
-   "Heath": 30117,
-   "Ripple": 13931.5,
+   "Silt": 173853.5,
+   "Grass": 124837.25,
+   "Shelf": 54942.75,
+   "Dirt": 30551.5,
+   "Heath": 28696.5,
+   "Eelgrass": 28340.25,
+   "Ripple": 14550.25,
    "Talus": 10889,
-   "Rockweed": 5588.5,
-   "Irishmoss": 5517,
-   "Ledge": 4635.25,
-   "Shingle": 3547.5,
-   "Path": 3512.5,
-   "Lawn": 2372,
-   "Sand": 2088.75,
-   "Foreshore": 1963.25,
-   "Marram": 1756,
+   "Rockweed": 5194.25,
+   "Ledge": 5192.5,
+   "Irishmoss": 4942,
+   "Path": 3001.5,
+   "Shingle": 2897.25,
+   "Lawn": 2513.5,
+   "Foreshore": 2277.5,
+   "Sand": 2042.25,
+   "Marram": 1931.75,
    "Woodsfloor": 1656.5,
    "Tilled": 890
   }
@@ -5733,9 +5841,9 @@
    "file": "EastPointSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1040",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2296368,
-   "fileSha256": "29af84f35034a154179c73cde6ef97b0fa8c8082b21ac9314d7a1988c6e95516",
-   "pixelsSha256": "842ca4247977a7a5566e4362fc6658693d4a8a7c87a1a884164b09760637a5ae"
+   "fileBytes": 2296363,
+   "fileSha256": "1560123e32392cac7d32bb308d73af69425b566bea5c8195443b8ae1fd3b0552",
+   "pixelsSha256": "f06d1b2f5edc1bb56acea63540cb67ec30c96a8ac5ef40548dd57056528f7255"
   },
   "still": {
    "file": "EastPointSeabed_StillTex_plan.png",
@@ -5749,49 +5857,49 @@
    "file": "EastPointSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 53380,
-   "fileSha256": "167ac5ab16f57bffdbd2d13e8e11bcf20bcb22ff8d46b10cb74d3c6ca68582f6",
-   "pixelsSha256": "106ca139de3cbcd5dbbedd1111dc9e561e381a61c0ec43bb602d1357792b4cbb"
+   "fileBytes": 91910,
+   "fileSha256": "9194862c4efeac51338ed3a91527efe04105465c860c6ca50181acae605ee6ef",
+   "pixelsSha256": "c447ab93220b8e068f41afe1546dbe2c2d63bc208966924ed88332d4f50a907c"
   },
   "splatB": {
    "file": "EastPointSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 85795,
-   "fileSha256": "95120ed208868002c9e8a0afd5a9c564d81688be7f4a76108a34d132e9bebe24",
-   "pixelsSha256": "5297c3a391d979ab4a1a09a6a90f3a38f7752750c731443af97ffe05a9e18caf"
+   "fileBytes": 132311,
+   "fileSha256": "a071099ab11dd56394b95f96b3b9e12bed638fc29a659f4bb523b771221d55e8",
+   "pixelsSha256": "1e5d324e388cf50bce03f152dfd8a67841429c1d45a41d2a536f017c8a37ec59"
   },
   "splatC": {
    "file": "EastPointSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 13932,
-   "fileSha256": "93758e3d75651e0f6234a2e2352771a4f4cbc1d5193e250c9d9305d61d520dbf",
-   "pixelsSha256": "94eb4a1d523127ffd68490bbb4d18f79b59c17f09f1ef9c843d8c18a6434d4f7"
+   "fileBytes": 15352,
+   "fileSha256": "bd40a97d307d1552bc4eb4aadd5e8485d5e70fd76dd759bed0e81be5fd14870a",
+   "pixelsSha256": "6cd4715f35d74f82b6a61197d1130850599975452d463ea7ce5fb8925ca3ecc1"
   },
   "splatD": {
    "file": "EastPointSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 19770,
-   "fileSha256": "4bddcb0a44e0e5d142aaac8442cb3e0a8b22fb2d46d28baf6af5ce5739ed9b25",
-   "pixelsSha256": "fcda3b5b1d0b0d8e07c67d21f3d4cf300f7858d3a9eef91a3a9c7d0c4b8b4c31"
+   "fileBytes": 22228,
+   "fileSha256": "f0863dfcf1ecc7d9de29abc716fe1b4c69f3757dcd2f19cb97cd7acb1909e047",
+   "pixelsSha256": "e696fc4872cccc965e3189d5dd91a97168073303289fcdf29355f61b76440746"
   },
   "splatE": {
    "file": "EastPointSplatE.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 31932,
-   "fileSha256": "c3c27f3402153ffc4dbe9dffa9dc8ae3500c97cee9c75ed68e1d7d3a16e3517f",
-   "pixelsSha256": "89863202f9c2d9acdaae1b785f1a06cd23e98e99e04d27974bae6db43af15dba"
+   "fileBytes": 52608,
+   "fileSha256": "90f29a75c1c296948a5f873acc71e5842fe0b457e64cc242a58a6d11e1270cd9",
+   "pixelsSha256": "eb911d4bf03521c2b7fa100703c279f75574297e34755d3fe462193ebaee7d86"
   },
   "splatF": {
    "file": "EastPointSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 28049,
-   "fileSha256": "c1e24690cf35783030890d7d24a8efe06e5ded62cc497eb0b6234908edf4f6be",
-   "pixelsSha256": "f07eff265b15d93fcc0b9dedec05f9d0e3f148041ac94add7d6aba1ef13dc114"
+   "fileBytes": 40891,
+   "fileSha256": "b5aa0f50608c7a0a643ef7a24496d772c985bd9a503329264a300c3991ca6465",
+   "pixelsSha256": "68ad27d95212147d8272cc8231f5fb7cb7275a3ac84ac0eec7b86d6025fd4d08"
   }
  }
 }

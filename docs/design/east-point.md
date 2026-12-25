@@ -74,7 +74,7 @@ Off the point lie the **ledges**, awash at half tide, seals on them at low water
 
 | Mark | Where | Shows |
 |---|---|---|
-| The light | (-212, 106) | one long white flash every eight seconds (proposed) |
+| The light | (-232, 105) | one long white flash every eight seconds (proposed) |
 | The fog signal | (-233, 93) | a blast of three seconds every half minute (proposed) |
 | South head of the breakwater | (-242, -34) | red, to starboard coming in |
 | North head | (-226, 34) | green, to port coming in |
