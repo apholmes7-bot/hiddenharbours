@@ -136,7 +136,8 @@ namespace HiddenHarbours.Boats
         {
             string region = _boat != null ? _boat.BerthRegionId : _neighbour != null ? _neighbour.RegionId : null;
             _berths ??= _boat != null && _boat.Berths != null ? _boat.Berths : new BerthChart();
-            if (_berths.TryWallBeside(region, lies, near, out Vector2 away)) _room.KeepOff(away);
+            PlayerBerth berth = _berths.WallBeside(region, lies, near);
+            if (berth != null) _room.KeepOff(berth.AwayFromWall, berth.WallDepthScale);
         }
 
         /// <summary>Is she lying at a line with nobody aboard, and which way may the wind throw her?</summary>

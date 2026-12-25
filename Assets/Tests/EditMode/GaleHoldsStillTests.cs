@@ -331,12 +331,47 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var berths = new BerthChart();
             HullFootprint At(float x, float y) => HullFootprint.FromHeading(new Vector2(x, y), 90f, 11f, 1.9f);
-            Assert.IsTrue(berths.TryWallBeside("region.nine_mile_creek", At(86.2f, 83.4f), 0.85f, out Vector2 his));
-            Assert.AreEqual(Vector2.down, his);
-            Assert.IsTrue(berths.TryWallBeside("region.nine_mile_creek", At(120f, 83.4f), 0.85f, out Vector2 theirs), "a neighbour at the wall");
-            Assert.AreEqual(Vector2.down, theirs);
-            Assert.IsFalse(berths.TryWallBeside("region.nine_mile_creek", At(120f, 60f), 0.85f, out _), "out in the creek");
-            Assert.IsFalse(berths.TryWallBeside("region.st_peters", At(120f, 83.4f), 0.85f, out _), "another harbour");
+            float drawn = berths.ById("player_berth.nine_mile_creek_apron").Centre(11f, 1.9f).y;
+            PlayerBerth his = berths.WallBeside("region.nine_mile_creek", At(86.2f, drawn), 0.85f);
+            Assert.IsNotNull(his);
+            Assert.AreEqual(0f, his.WallClearance(At(86.2f, drawn)), 1e-3f, "measured from the wall as it is drawn");
+            Assert.Less((his.AwayFromWall - Vector2.down).magnitude, 1e-5f);
+            Assert.IsNotNull(berths.WallBeside("region.nine_mile_creek", At(120f, drawn), 0.85f), "a neighbour at the wall");
+            Assert.IsNotNull(berths.WallBeside("region.nine_mile_creek", At(120f, drawn - 0.5f), 0.85f), "a neighbour half a metre off it");
+            Assert.IsNull(berths.WallBeside("region.nine_mile_creek", At(120f, 60f), 0.85f), "out in the creek");
+            Assert.IsNull(berths.WallBeside("region.st_peters", At(120f, drawn), 0.85f), "another harbour");
+        }
+
+        /// <summary>Rice Point's wall runs on a slant and is drawn below its lip: every hull that lies there keeps every
+        /// end of her out of it as it is drawn, in a hard wind from any side, and is still thrown along it.</summary>
+        [Test]
+        public void AtRicePointsSlantedWall_SheIsThrownAlongIt_AndNoEndOfHerGoesIn()
+        {
+            var berths = new BerthChart();
+            PlayerBerth berth = berths.ById("player_berth.rice_point_face");
+            Assert.IsTrue(berth.HasDrawnWall && berth.WallBearing != 90f, "her wall is the slanted one");
+            float most = 0f;
+            foreach (BoatHullDef hull in UnityEditor.AssetDatabase.FindAssets("t:BoatHullDef", new[] { "Assets/_Project/Data/Boats" })
+                         .Select(id => UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(id))))
+            {
+                if (!berth.Fits(hull)) continue;
+                for (float toward = 0f; toward < 360f; toward += 30f)
+                {
+                    HullPresences.Clear();
+                    _blow.Wind = 15f * new Vector2(Mathf.Sin(toward * Mathf.Deg2Rad), Mathf.Cos(toward * Mathf.Deg2Rad));
+                    MooredTug tug = Lay(hull.LengthMeters, HullPresence.HalfBeamOf(hull), berth.Centre(hull), berth.Heading);
+                    tug.GetComponent<MooredBoat>().RegionId = berth.RegionId;
+                    float nearest = float.PositiveInfinity;
+                    Blowing(tug, 20f, () =>
+                    {
+                        nearest = Mathf.Min(nearest, berth.DrawnClearance(Drawn(tug)));
+                        most = Mathf.Max(most, tug.Offset.magnitude);
+                    });
+                    Assert.Greater(nearest, -0.01f, $"{hull.Id}, wind toward {toward}: she is drawn in the wall");
+                    Object.DestroyImmediate(tug.gameObject);
+                }
+            }
+            Assert.Greater(most, 0.1f, "she never stirred");
         }
 
         [Test]

@@ -19,7 +19,7 @@ namespace HiddenHarbours.Boats
         private const float DryAboveWaterMetres = 0.1f;
         private const float SlackMetres = 1e-3f;
 
-        private readonly Vector2[] _away = new Vector2[MostSides];
+        private readonly Vector2[] _away = new Vector2[MostSides], _reach = new Vector2[MostSides];
         private HullFootprint _lies;
 
         /// <summary>How many sides something stands close on.</summary>
@@ -66,10 +66,15 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>Something close that no ground or deck shows (a wall drawn away from its place): she never
-        /// comes nearer to it. <paramref name="away"/> points from it to her.</summary>
-        public void KeepOff(Vector2 away)
+        /// comes nearer to it. <paramref name="away"/> points from it to her. Against a drawn wall her ends reach
+        /// as they are drawn, their depth squashed by <paramref name="depthScale"/>: on a slant the end nearest the
+        /// wall on the plan is not the one nearest it in the picture.</summary>
+        public void KeepOff(Vector2 away, float depthScale = 1f)
         {
-            if (Sides < MostSides && away.sqrMagnitude > 1e-6f) _away[Sides++] = away.normalized;
+            if (Sides >= MostSides || away.sqrMagnitude <= 1e-6f) return;
+            Vector2 n = away.normalized;
+            _away[Sides] = n;
+            _reach[Sides++] = new Vector2(n.x, n.y * depthScale);
         }
 
         /// <summary>Cut a throw and a swing (degrees, clockwise) down to what there is room for.</summary>
@@ -100,9 +105,9 @@ namespace HiddenHarbours.Boats
             var beam = new Vector2(bow.y, -bow.x);
             for (int i = 0; i < Sides; i++)
             {
-                Vector2 n = _away[i];
+                Vector2 n = _reach[i];
                 float swung = _lies.HalfLength * Mathf.Abs(Vector2.Dot(n, bow)) + _lies.HalfBeam * Mathf.Abs(Vector2.Dot(n, beam));
-                if (Vector2.Dot(shift, n) + HalfWidth(_lies, n) - swung < -SlackMetres) return false;
+                if (Vector2.Dot(shift, _away[i]) + HalfWidth(_lies, n) - swung < -SlackMetres) return false;
             }
             return true;
         }
