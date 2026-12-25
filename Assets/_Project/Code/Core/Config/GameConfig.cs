@@ -1985,6 +1985,13 @@ namespace HiddenHarbours.Core
                  "through before the new scene appears.")]
         [Min(0f)] public float RegionCrossingHysteresisMetres = DefaultRegionCrossingHysteresisMetres;
 
+        /// <summary>Shipped room at a region's edge for a driven vehicle (m), also the fallback for a rig with no GameConfig.</summary>
+        public const float DefaultVehicleRegionEdgeMetres = 1.25f;
+
+        [Tooltip("How far (m) inside a region's edge the body of a vehicle the player drives is stopped. It leaves the " +
+                 "driver room to step out on the inside, whichever side the door is on.")]
+        [Min(0f)] public float VehicleRegionEdgeMetres = DefaultVehicleRegionEdgeMetres;
+
         /// <summary>Shipped preload distance (m), also the fallback for a rig with no GameConfig.</summary>
         public const float DefaultRegionPreloadDistanceMetres = 40f;
 

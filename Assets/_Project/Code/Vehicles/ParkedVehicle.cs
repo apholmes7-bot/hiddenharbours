@@ -187,6 +187,7 @@ namespace HiddenHarbours.Vehicles
             body.rotation = angle.eulerAngles.z;
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0;
+            if (here) Controller.ComeInside(_region);   // an older save can hold her past an edge, out of anyone's reach
         }
 
         internal void WritePose(SaveSnapshotting _)

@@ -131,6 +131,9 @@ InitTestScene*.unity*
 # A fresh clone renders the road floor untextured until the bake is run once.
 /[Aa]ssets/StreamingAssets/RoadFloor/NineMileCreek/*.png
 /[Aa]ssets/StreamingAssets/RoadFloor/NineMileCreek/*.png.meta
+# The city's streets, the same bake: tools/nmc-roads/bake-chunks.cjs with --network (FinnigansLandingRoadNetwork.json).
+/[Aa]ssets/StreamingAssets/RoadFloor/FinnigansLanding/*.png
+/[Aa]ssets/StreamingAssets/RoadFloor/FinnigansLanding/*.png.meta
 
 # ADR 0047: terrain arrays are recipe import artifacts in Library.
 /[Aa]ssets/_Project/Art/Terrain/Derived/
