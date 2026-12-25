@@ -326,18 +326,18 @@
     "poly": [
      [
       539,
-      42
+      43.8
      ],
      [
-      551,
-      42
+      547.6,
+      43.8
      ],
      [
-      551,
+      547.6,
       88
      ],
      [
-      545,
+      541.6,
       104
      ],
      [
@@ -353,6 +353,24 @@
     "head": [
      545,
      45
+    ],
+    "line": [
+     [
+      545,
+      43.8
+     ],
+     [
+      545,
+      88
+     ],
+     [
+      539,
+      104
+     ]
+    ],
+    "crest": [
+     6,
+     2.6
     ]
    },
    {
@@ -364,15 +382,15 @@
       -62
      ],
      [
-      551,
+      547.6,
       -62
      ],
      [
-      551,
+      547.6,
       -104
      ],
      [
-      545,
+      541.6,
       -118
      ],
      [
@@ -388,6 +406,24 @@
     "head": [
      545,
      -65
+    ],
+    "line": [
+     [
+      545,
+      -62
+     ],
+     [
+      545,
+      -104
+     ],
+     [
+      539,
+      -118
+     ]
+    ],
+    "crest": [
+     6,
+     2.6
     ]
    }
   ],
@@ -416,7 +452,7 @@
   "turning": {
    "id": "turn.kbr",
    "at": [
-    418,
+    422,
     -10
    ],
    "r": 110,
@@ -1062,7 +1098,7 @@
      -143.2
     ],
     "along": "x",
-    "length": 26,
+    "length": 24,
     "width": 3,
     "what": "a float on the fish quay's lee side for dories, skiffs and visitors; a ladder up"
    },
@@ -1073,7 +1109,7 @@
      160
     ],
     "along": "y",
-    "length": 9,
+    "length": 12,
     "width": 3,
     "what": "the boom boat's float at the pond"
    }
@@ -1137,25 +1173,26 @@
      297,
      -10
     ],
-    "colour": "white",
+    "colour": "green",
     "light": "a steady green lamp, as the chart has it"
    },
    {
     "id": "mark.kbr_lead_high",
     "what": "the upper leading light, on the great elevator's top",
-    "piece": "on the elevator",
+    "piece": "great_elevator",
+    "lamp": "lead_high",
     "hung": true,
     "at": [
      97,
      -10
     ],
-    "colour": "white",
+    "colour": "green",
     "light": "a steady green lamp over the other: green over green, and steer at the elevator"
    },
    {
     "id": "mark.kbr_nun",
     "what": "nun",
-    "piece": "nun_red",
+    "piece": "wh_buoy_nun_stbd",
     "at": [
      505,
      74
@@ -1167,7 +1204,7 @@
    {
     "id": "mark.kbr_can",
     "what": "can",
-    "piece": "can_green",
+    "piece": "wh_buoy_can_port",
     "at": [
      482,
      -108
@@ -15400,8 +15437,26 @@
     254
    ],
    "length": 13,
-   "width": 5,
+   "width": 3.8,
    "z": 5,
+   "water": 2.9,
+   "pieces": [
+    [
+     "king_bridge_deck",
+     66.75,
+     254
+    ],
+    [
+     "king_bridge_back",
+     66.75,
+     256
+    ],
+    [
+     "king_bridge_front",
+     66.75,
+     251.875
+    ]
+   ],
    "what": "one low arch of field stone, older than anything else here. The old coast road crossed the creek on it before there was a city or a railway. It carries a cart, a lorry with care, and moss"
   },
   "lookout": {
@@ -20534,7 +20589,7 @@
     "group": "grain",
     "faces": "S",
     "door": [
-     65,
+     102.2,
      -14.4
     ],
     "footprint": [
@@ -21147,7 +21202,7 @@
     "faces": "S",
     "art": "bow",
     "door": [
-     -330,
+     -309.6,
      100.2
     ],
     "footprint": [
@@ -21375,7 +21430,7 @@
     "group": "rail",
     "faces": "S",
     "door": [
-     -44,
+     -40.8,
      40.2
     ],
     "footprint": [
@@ -21413,7 +21468,7 @@
     "group": "rail",
     "faces": "S",
     "door": [
-     -549,
+     -546.4,
      40.2
     ],
     "footprint": [
@@ -21793,7 +21848,7 @@
     "group": "mill",
     "faces": "S",
     "door": [
-     424,
+     428.6,
      242.2
     ],
     "footprint": [
@@ -25360,6 +25415,14 @@
    ]
   },
   {
+   "id": "lamp.kbr_grain_6",
+   "piece": "lamp_pier",
+   "at": [
+    289.2,
+    -0.9
+   ]
+  },
+  {
    "id": "lamp.kbr_freight_1",
    "piece": "lamp_pier",
    "at": [
@@ -25995,7 +26058,7 @@
    "id": "lamp.kbr_far_1",
    "piece": "lamp_post",
    "at": [
-    61,
+    58.6,
     249.6
    ]
   },
@@ -26165,8 +26228,8 @@
     "box": [
      -68.5,
      -43.5,
-     -79,
-     -65
+     -76.5,
+     -62.5
     ],
     "hour": "day"
    },
@@ -26200,10 +26263,10 @@
     "id": "keyscene.kbr_rush",
     "name": "ships waiting off the pier in the autumn rush",
     "box": [
-     295.5,
-     320.5,
-     -30.25,
-     -16.25
+     286,
+     311,
+     -5.75,
+     8.25
     ],
     "hour": "dawn",
     "season": "autumn"
@@ -26231,6 +26294,18 @@
      -9.5
     ],
     "hour": "day"
+   },
+   {
+    "n": 12,
+    "id": "keyscene.kbr_front",
+    "name": "the station from the square, the same evening",
+    "box": [
+     -218.5,
+     -193.5,
+     -43.75,
+     -29.75
+    ],
+    "hour": "dusk"
    }
   ]
  },
@@ -26815,22 +26890,23 @@
   },
   "buildings": 119,
   "paintM2": {
-   "Woodsfloor": 193289.5,
-   "Grass": 190535.5,
-   "Silt": 138898.75,
-   "Dirt": 95431.75,
-   "Path": 51050.75,
+   "Woodsfloor": 193284.75,
+   "Grass": 190766.25,
+   "Silt": 139651.75,
+   "Dirt": 95346.75,
+   "Path": 49905,
    "Lawn": 16092,
-   "Shingle": 14207.25,
-   "Heath": 5676,
-   "Sedge": 2524.5,
-   "Marram": 2353,
-   "Mud": 1800.25,
-   "Rockweed": 1471,
-   "Sand": 1103,
+   "Shingle": 15068.25,
+   "Heath": 5680.25,
+   "Marram": 2476,
+   "Mud": 1872,
+   "Sedge": 1634,
+   "Sand": 1274.5,
+   "Rockweed": 1020,
    "Tilled": 960,
-   "Shelf": 784.25,
-   "Talus": 622.5
+   "Talus": 700.5,
+   "Marsh": 659.25,
+   "Shelf": 408.75
   }
  },
  "textures": {
@@ -26838,65 +26914,65 @@
    "file": "KingsbridgeSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2240 x 1280",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3369198,
-   "fileSha256": "b4579837869f5873e1c364d8776e89f6b4dae130f91c4d89669afa49f3d611cb",
-   "pixelsSha256": "ff4ce64cace724377e6ac7fc9e0fa087e9b26be6efd1f0e0ef55bc78165809a2"
+   "fileBytes": 3370871,
+   "fileSha256": "a9b851ae5a0dab30c2f427218988b3dc667e2ef2ee4af2b8f4d5bcce60aec096",
+   "pixelsSha256": "adb9634ea741fa2243b2e6e60ae5c974888491b416ba48e2628a48d49dbda82d"
   },
   "still": {
    "file": "KingsbridgeSeabed_StillTex_plan.png",
    "format": "the same",
    "decode": "code 0 = no still water; else level = -24 + 48 x code / 65535",
-   "fileBytes": 18680,
-   "fileSha256": "591a6e349b4f52d56736917fa28408bc0639181c5dcb27c5c6a679211f8e1619",
-   "pixelsSha256": "da7a9dd6035754be1bf0476cc0d22209f43cf3854cc5487960da9a1d4c68b610"
+   "fileBytes": 19469,
+   "fileSha256": "099d771bae35c25115c5697a6c444cdd369efc1446491886d396b4acf831bba0",
+   "pixelsSha256": "28b7abbfd7a4d1dde8241d75193c0b055ec5b6b073357d7046c86e5fd13b5d36"
   },
   "splatA": {
    "file": "KingsbridgeSplatA.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 167755,
-   "fileSha256": "9bd4bdf034b05df331b5f71581368e052ab82212b07a91a77b1929022bf96578",
-   "pixelsSha256": "2b9258cdefbada47e45d9a88abdca542ee8636c9ddbc82c1586ea91064e2ea6f"
+   "fileBytes": 169591,
+   "fileSha256": "d31848f5a2dbd90e3734b92c8243884a15d1b579533f63a1352a0ca7001af413",
+   "pixelsSha256": "b95e0ce918d7958389104a9a55f3835b681d697176881da1a323c78da5d00e2f"
   },
   "splatB": {
    "file": "KingsbridgeSplatB.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 76750,
-   "fileSha256": "42b6a52864b9aacf415ca96bf1c5b84f42a015a50a242cdd02b967c9779a893c",
-   "pixelsSha256": "e7ea4dd16c08bf3ad4e77aaad3dbb1f542ee67c2f0ff0d8ab91a740764f89c7b"
+   "fileBytes": 77536,
+   "fileSha256": "d8b40fc1d237df6639c80177b5e7bb8964acbe5ea62f4e8eb19f53c9ea9850e6",
+   "pixelsSha256": "6099313d34e1fe6d2af7562ebf09b78bd545d8b3832bc43623fd142026b67f6a"
   },
   "splatC": {
    "file": "KingsbridgeSplatC.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 19665,
-   "fileSha256": "0a42c3fa8311c7d3765799c26ac794d1bc06198bb9c0f2dbbff23f5fb0ee0110",
-   "pixelsSha256": "8b5d1d4e15520feca93ee84cdc3aae7176b2c7040aa2806d78e6dceaa2e5c3c6"
+   "fileBytes": 19912,
+   "fileSha256": "f86a0ddc25a47fd2993a9e5f69b53288e53e4578ecf282b9287b9a93b11c1751",
+   "pixelsSha256": "6715604fc026be1551ecd7dd6a1daf3fae3e4621ac003c4ca5448e1e587cc740"
   },
   "splatD": {
    "file": "KingsbridgeSplatD.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 14942,
-   "fileSha256": "dba04fca66f48aafda6f7b64c161fc1620c774bd282f0fefffb052b7c99fdf45",
-   "pixelsSha256": "a2c8fe20f9c79626dcac516c87d8ffdf6beb42cb95c54f3a7a15206193597dd3"
+   "fileBytes": 15424,
+   "fileSha256": "1fb053d80b8f0c69ab651b1ec5b560811c944ae191afcd4b15b6b41ba27b77a5",
+   "pixelsSha256": "b8f2a824f76df279d976d19f008fd860fb76c12649c9c579a54f957f36e6c230"
   },
   "splatE": {
    "file": "KingsbridgeSplatE.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 19073,
-   "fileSha256": "b95d8ce65191c6ce59f972ca695fc17be71d887514b853853ae8b22a6185ef08",
-   "pixelsSha256": "069b60db26d7ade8550df0ce0ec7dda56c85771f078b64636a2001c19960c01b"
+   "fileBytes": 19335,
+   "fileSha256": "e7db4bb86e1b5de9a9d4bff3743752c87a6c231ee810c56456adc2aa0d380c33",
+   "pixelsSha256": "192adb2b0ef1ac46668b730842bfe7d2249fd06530ced32e55620159645a533a"
   },
   "splatF": {
    "file": "KingsbridgeSplatF.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 116911,
-   "fileSha256": "49dff8bfa6fbf3b06ab38950c7457ed98f66790d632dcb4f7718bcb7d8cd081a",
-   "pixelsSha256": "2f3f55b8b2619fa4d7fa6f31d222750408a6f2269b3251600b0bbf8eba5efa23"
+   "fileBytes": 116816,
+   "fileSha256": "a69542c6b1a9bf06428ae21b8ca7188fbadcadf08eff975c8ad63bd1da861525",
+   "pixelsSha256": "d559019f5c86aae56ae82a4cb9fbf31c406c5a38194fa362d7fd2a963ad1b4bc"
   }
  }
 }

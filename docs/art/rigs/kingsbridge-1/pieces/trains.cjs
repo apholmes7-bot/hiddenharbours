@@ -476,7 +476,11 @@ const KIND = { engine_freight: [engineFreight, 16], engine_yard: [engineYard, 10
   flat_empty: [flat(loadNothing), 12.2], flat_timber: [flat(loadTimber, { mat: ['coat', 1] }), 12.2], flat_machine: [flat(loadMachine, { mat: ['ironold', 1] }), 12.2], flat_rolls: [flat(loadRolls, { mat: ['sage', 0] }), 12.2],
   tankcar: [tankcar, 11.6], logcar: [logcar, 12], gondola_coal: [gondola, 12.2],
   caboose: [caboose, 10], coach: [coach(), 20], baggage_coach: [coach({ baggage: true }), 20] };
+/* over the couplers, across the body, from the ground to the highest point: the car's own, whatever its heading */
+const size = (k, over) => { let y = 0, z = 0; for (const f of k.m.f) for (const p of f.v || []) { y = Math.max(y, Math.abs(k.home(p)[1])); z = Math.max(z, p[2]); } return [over, +(2 * y).toFixed(2), +z.toFixed(2)]; };
 function vehicle(kind, deg = 0, name) { const K0 = KIND[kind]; if (!K0) throw Error('no vehicle ' + kind); const k = new Car(K0[2] || kind, deg); K0[0](k); k.finish(); const L = S.draw(name || kind + '_' + deg, k.m, { pad: 6 }), px = (p) => L.turned(p); snow(L, k);
-  for (const [id, p, o] of k.lights) L.lamp(kind + '_' + id, px(p), Object.assign({ heightM: +p[2].toFixed(2) }, o)); L.info = Object.assign(L.info, { over: K0[1], heading: deg, sink: 3, hooks: [K0[1] / 2, -K0[1] / 2].map(x => px([x, 0, .95])), smokes: k.smokes.map(q => [...px(q), ...q.slice(3)]), spots: Object.fromEntries(Object.entries(k.spots).map(([n, p]) => [n, px(p)])) }); return L; }
+  for (const [id, p, o] of k.lights) L.lamp(kind + '_' + id, px(p), Object.assign({ heightM: +p[2].toFixed(2) }, o)); L.info = Object.assign(L.info, { metres: size(k, K0[1]), pivot: 'the middle of the car, between the rails', over: K0[1], heading: deg, turned: deg % 180 ? deg : undefined, sink: 3, hooks: [K0[1] / 2, -K0[1] / 2].map(x => px([x, 0, .95])), smokes: k.smokes.map(q => [...px(q), ...q.slice(3)]), spots: Object.fromEntries(Object.entries(k.spots).map(([n, p]) => [n, px(p)])) }); return L; }
 const list = []; for (const kind of Object.keys(KIND)) for (const [h, d] of [['e', 0], ['w', 180]]) list.push({ name: kind + '_' + h, draw: () => vehicle(kind, d, kind + '_' + h) });
+/* cars that stand on a slanting track: the name lib/cells.cjs gives a turned car, in degrees from east against the clock */
+for (const [kind, d] of [['boxcar_green', 25], ['boxcar_brown', 5], ['engine_yard', 15]]) list.push({ name: kind + '@' + d, draw: () => vehicle(kind, d) });
 module.exports = { list, vehicle, over: Object.fromEntries(Object.entries(KIND).map(([n, q]) => [n, q[1]])) };

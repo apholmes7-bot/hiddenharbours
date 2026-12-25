@@ -62,12 +62,12 @@ The turning circle and the way in have their bed at -10.5 m, and never above -10
 
 ### What must change in Timber Bay
 
-We changed nothing of theirs. The numbers are measured against the world chart as it stands on 25 December.
+We changed nothing of theirs.
 
-The way in needs the bay's floor at -10.2 m or lower from our edge out to where it is as deep by nature: **197 m, to world x -2863**, 70 m wide. We ask for a bed of -10.5 on 74 m, with sides at one in
-three. Dug through the natural shore, that is 20,200 m2 and 86,400 m3.
+**The chart as it stands already gives our ships their water:** its pool for this city is at -10.2 m across our whole way. We ask to keep only this strip of it, **197 m long and 70 m wide**, out to world x -2863, if
+possible 30 cm deeper (about 4,000 m3 more). The rest of the pool, 370 m long, can be shore again, as it was in the chart before, because our ships turn inside our own harbour. So we need a quarter of it.
 
-The chart has already cut a whole pool for this city there, 370 m long and to -10.2 m. **We need a quarter of it**, because our ships turn inside our own harbour. The rest can be shore again, as it was in the chart before.
+Counted from the natural shore, as it was before that pool was cut, the strip is 20,200 m2 and 86,400 m3 of digging: a bed at -10.5 m on 74 m, with sides at one in three. The table says how far out each line must be dug.
 
 | World y | Dig from x -3060 out to x | | World y | Dig from x -3060 out to x |
 |---|---|---|---|---|
@@ -82,6 +82,9 @@ The chart has already cut a whole pool for this city there, 370 m long and to -1
 Every 20 m along each strip, `ground/seams.json` gives three heights under `timber_bay_must_change`: the natural shore, what we need, and the chart as it stands. From the end of the way, the water out to the
 outer anchorage is deep enough for the biggest ship. One mark moves: the bay's fairway buoy for this city should stand 17 m further south, at world (-2560, -490). There it is on our
 leading line: two green lamps, one on the end of the grain pier and one on top of the great elevator.
+
+**The water's colour.** By the chart (3.3) Timber Bay is tea brown from the rivers, and turns green along a line that lies far out, near world (-2230, -470). Our edge is on the brown side of it. Our pictures use the coast's
+ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour run on over the seam: brown in the bay and in our mouth, a little clearer in the basins behind the moles.
 
 ### By land
 
@@ -114,6 +117,8 @@ end. You steer for two green lamps, one above the other, and the stone arms take
 **Waiting your turn.** In autumn there are ships ahead of you. You drop anchor in Timber Bay, and the harbour master puts you on a list. You can wait on board, or take the small boat in, sell some fish, eat
 something hot and look at the board outside the harbour office to see how far you have moved up. When your number comes, a tug whistles.
 
+**When the spouts are free.** Outside the rush the big grain ship lies here four days of the week. On Wednesday, Saturday and Sunday the spouts are yours without waiting. In the rush there is a ship every day, and under the ice one a week.
+
 **Under the spouts.** The tug turns you and lays you alongside the grain pier. Above you a gallery on legs runs the whole length of the pier. You open a hatch, a spout swings
 down, the man on the walk blows his whistle, and the wheat comes. Your work is to keep the ship level: which hatch, how long, when to shift to the next. The trimmers
 below shovel it into the corners. Do it badly and she lists, and you wait while they put it right. Nobody shouts.
@@ -121,8 +126,8 @@ below shovel it into the corners. Do it badly and she lists, and you wait while 
 **An errand with the yard engine.** The yard is short of hands. You ride the little engine with its driver, throw the switches, and put three cars in the order the elevator wants
 them. Later you may drive her yourself, at a walking pace, along one track.
 
-**Something to find.** The king's bridge, on the old road, with letters cut under the arch where only a dory at high water or a wet pair of boots can reach them. And the lookout: children
-come there after school to wave at the engine, and if you wave too, long enough, the driver answers with the horn. Twice a week it is the old whistle, and then even the grown-ups wave.
+**Something to find.** The king's bridge, on the old road, with letters cut low beside the arch, where only a wet pair of boots can reach them. And the lookout: children
+come there after school to wave at the engine, and if you wave too, long enough, the driver answers with the horn. Twice a week the teacher brings the class up in time for the old whistle, and then even the grown-ups wave.
 
 **The old engine.** Freight here is pulled by plain hard-worked diesels. But twice a week the passenger train comes in behind steam: one of two old sisters the railway could never bring itself to
 part with. From half past eleven to half past two she stands at the open end of the platform. The driver polishes her brass, the teacher brings the class, and a man who fired her at sixteen tells you what
@@ -137,7 +142,7 @@ he told you last time. On Sundays she is washed at the roundhouse by whoever wan
 | Autumn | The harvest. Trains day and night, ships waiting in the bay, the best freights of the year for whoever has a big hold |
 | Winter | Steam and ice. The trains carry frozen fish inland, the rink is full, and any ship that gets in is news |
 
-**The week.** The passenger train comes twice, with the old steam engine. The evening freight stops at the platform for the mail, and the night freight comes in after ten. At noon the mill's whistle goes and the whole city stops for its dinner.
+**The week.** The passenger train comes twice, with the old steam engine. The afternoon freight leaves for the inland country on every working day, when the children have come up to the lookout. The evening freight stops at the platform for the mail, and the night freight comes in after ten. At noon the mill's whistle goes and the whole city stops for its dinner.
 
 ### The three cities
 
@@ -154,18 +159,19 @@ has never seen the sea, will eat them.
 
 ### The rows we would change
 
-The table of goods in section 10.2 of the world chart already has a row for Kingsbridge. It fits this city as drawn, but for one thing: it has no paper mill. We would change these rows, all by adding. Nothing is taken from anybody.
+The table of goods in section 10.2 of the world chart already has a row for Kingsbridge. It fits this city as drawn, but for one thing: it has no paper mill. We would change these rows, all by adding.
 
 | Port | Add to what it sends | Add to what it wants |
 |---|---|---|
-| **Kingsbridge** | Paper in rolls; boards by the carload | Nothing: its list fits as it is |
-| **The city** | | Paper |
+| **Kingsbridge** | Paper in rolls; boards by the shipload | Nothing: its list fits as it is |
+| **The city** | | Paper; boards |
 | **New Scotland** | | Paper |
 | **East Point** | | Nothing new, but its "wood for boxes" can come from here |
 
-Boards are wanted already by Hollett's Harbour, Martin Islands, Rice Point, Cumberland and Nine Mile Creek. The big squared timber stays Port St. Aubin's alone, so it keeps its reason.
+Paper takes nothing from anybody; boards do. They would compete with Port St. Aubin's planks and New Scotland's sawn spruce. We recommend that ours go by the shipload to Finnigan's Landing only, which wants sawn wood, and that
+the small ports go on buying from Port St. Aubin. The big squared timber stays Port St. Aubin's alone, so it keeps its reason.
 
-Four other places in the chart name Kingsbridge, and would read differently:
+The main places in the chart that name Kingsbridge would read differently:
 
 | Where | Today | With this plan |
 |---|---|---|
@@ -173,6 +179,7 @@ Four other places in the chart name Kingsbridge, and would read differently:
 | 2.1 and 2.5, the room | 1,280 x 820 m | 1,120 x 640 m |
 | 7, memory | 113 MB | about 77 MB, counted the same way |
 | 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
+| 2, 2.1, 2.4, 3.1, 3.2 and the note under 10.1 | One quay on the bay; a door in the bay's west side; a way on to Cobb's Flats | Three piers in our own harbour, where the ship turns; our whole east side is 640 m of door; no land reaches Cobb's Flats yet |
 
 ### Which engine does what
 
@@ -187,7 +194,7 @@ White steam comes from the old engine, the mill, the laundry and the noon whistl
 ## 4. Names
 
 Only *Kingsbridge* is decided. It stands on the station and on the harbour board. The others are proposals, and none is painted on anything: Main Street, Water Street, Harbour Road, Union Street, Second to
-Fifth Street, Railway Row, Tug Lane, the king's bridge, the old coast road.
+Fifth Street, Station Street, Rink Street, Bridge Street (the south end of the straight street that goes on as Harbour Road), Station Square, Railway Row, Tug Lane, the king's bridge, the old coast road.
 
 ## 5. With care
 
@@ -202,7 +209,8 @@ communities concerned should be asked:
 4. The harbour is dug through a shore. Is there a place on it that must not be drawn as built over?
 5. Is the story of the name, a king's road and a king's bridge, one they would want answered in the game?
 
-Kingsbridge is based on no real city. No real skyline, landmark, street or place name was used.
+The city is based on no real city: no real skyline, landmark or street was used. The name Kingsbridge was chosen for us. A town in the south of England and a small place in Ontario also carry it, and the world chart advises a
+second look before the board is final.
 
 ## 6. Questions we answered ourselves
 

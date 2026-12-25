@@ -12,7 +12,7 @@ The words are in [docs/design/kingsbridge.md](../../../design/kingsbridge.md), a
 | `buildings/` | the 119 buildings, a file for each kind |
 | `pieces/` | trains, piers, cranes, lamps, goods, gardens, the market, the mill's and the station's things |
 | `place/` | who and what is where, and when: people, trains, goods, boats, trucks, birds, trees, lamps, sounds, the year |
-| `scenes/` | the drawing of any window at any hour (`run.cjs`), the first picture, the eleven key scenes, the city from above, the strips at the sea edge |
+| `scenes/` | the drawing of any window at any hour (`run.cjs`), the first picture, the twelve key scenes, the city from above, the strips at the sea edge |
 | `bake/` | every new piece as finished pictures: day, snow, lit windows, normals and heights, and `kingsbridge.json`, which says where each one lies |
 | `lists/` | the lists for the game side, made from the same numbers |
 | `lib/` | the drawing tools. Taken over from the Port St. Aubin, Harbour Mouth and New Scotland folders, and added to |
@@ -28,7 +28,7 @@ The words are in [docs/design/kingsbridge.md](../../../design/kingsbridge.md), a
     node checks/ground.cjs --prove; node checks/art.cjs --prove           the checks (five minutes; --quick leaves out drawing all of it twice)
 
 In order: ground, bake, lists, scenes, sheets. Everything is in the region's own metres: x east, y north, centre (0, 0), 1,120 x 640 m. World = region + (-3620, -480).
-Only Node and its own modules; Playwright sets the words on the sheets. The same seed draws the same picture, byte for byte. `lib/cache/` is made while drawing and is not kept; `KBR_FRESH=1` draws without it.
+Only Node and its own modules; a browser that runs without a window sets the words on the sheets (`lib/sheet.cjs`). The same seed draws the same picture, byte for byte. `lib/cache/` is made while drawing and is not kept; `KBR_FRESH=1` draws without it.
 
 **What is not ours.** People, ships, road vehicles, birds, trees and plants are drawn by the kits beside this folder, loaded and never changed. The workers' houses are new designs for the outskirts' house builder.
 `scenes/others/` holds the other ports in black and one screen of each, cut from Port St. Aubin's own sheet of the same name; Finnigan's Landing and New Scotland on sheets 5 and 6 are their own finished pictures.

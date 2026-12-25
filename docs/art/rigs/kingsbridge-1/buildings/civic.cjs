@@ -9,7 +9,9 @@ const S = require('../lib/solid.cjs'), B = require('../lib/kb.cjs'), H = require
 /* solids laid over what is painted already, with their own faces, snow and night */
 function over(L, fn) { const m = S.mesh(); fn(m); const q = S.draw(L.name, m, { pad: 3, snow: true }), dx = L.px - q.px, dy = L.py - q.py, was = L.day.on, to = []; for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) { const i = y * q.w + x, v = q.day.d[i]; if (!v) continue; const f = q.day.of[i]; L.day.on = to[f] || (to[f] = L.add(q.faces[f].n, q.faces[f].at)); L.day.set(x + dx, y + dy, v); if (q.snow.d[i]) L.snow.set(x + dx, y + dy, q.snow.d[i]); if (q.night.d[i]) L.night.set(x + dx, y + dy, q.night.d[i]); } L.day.on = was; }
 const start = (name, m) => { const L = S.draw(name, m, { pad: 44, floor: true, snow: true }); L.smokes = []; L.front(0); return L; };
-const end = (L, doors) => { delete L.floor; L.doors = doors.map(([x, w, foot]) => ({ x: R0(L.px + x * PX - w / 2), w, foot: foot || L.py })); L.info = Object.assign({}, L.info, { group: L.group || 'second', smokes: L.smokes }); return L; };
+/* how deep and how high a house is: its lot in ground/places.cjs */
+const LOTS = require('../ground/places.cjs').lots, size = (id) => { const l = LOTS.find(q => q.id === 'lot.kbr_' + id); return [l.size[1], l.h]; };
+const end = (L, doors) => { delete L.floor; L.doors = doors.map(([x, w, foot]) => ({ x: R0(L.px + x * PX - w / 2), w, foot: foot || L.py })); L.info = Object.assign({}, L.info, { metres: [L.info.metres[0], ...size(/^market_/.test(L.name) ? 'market' : L.name)], group: L.group || 'second', smokes: L.smokes }); return L; };
 /* brick for solids, on the same courses as the brick painted on the fronts */
 const tBrick = (key) => { const k = B.hs(key); return (q) => { if (q.n[2] > .7) return 0; const Y = FL(q.z * UZ + 1000), a = FL(Y / 4), X = FL(q.x * PX + 4000) + (a & 1) * 5, b = FL(X / 10); if (((Y % 4) + 4) % 4 === 0) return -1; if (((X % 10) + 10) % 10 === 0 && a % 2 === 0) return -1; const e = B.h2(FL(b / 2), a, k); return e < .1 ? -1 : e > .94 ? 1 : 0; }; };
 /* roofing felt in long strips from front to back; a strip here and there newer */

@@ -34,21 +34,21 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/kingsbridge-1/`.
 |---|---|---|
 | Region and scene | not there | `RegionDef` `region.kingsbridge`: 1120 x 640, `WorldOrigin` (-3620, -480), 2 texels a metre, `TideAmplitude` 2.2, `TideMeanLevel` 0 and `TidePhaseHours` as Timber Bay gets; its line in `WorldMap`; the world-frame tests brought up to date. Placements are in the region's own metres and must stay so |
 | Ground reader | one reader for each region | one more, for this plan. Heights: `height = -24 + 48 x code / 65535` |
-| **A train** | nothing runs on rails. But `ScheduledTrip` already drives a truck along a line of points straight from the clock: nothing ticked, nothing saved | **One train that only runs along one track.** The same idea with cars in place of a truck: each car is a picture at its own metre behind the engine. `runs_first` in `trains.json` has it whole: nine cars, track `grain_3`, 250 m from the pier to the yard at a walking pace, leaving at ten past eleven on work days. It takes 104 seconds. The track is straight, so two pictures of each car are enough. **Second:** bends, with a picture for every five degrees (`lib/show.cjs name@degrees`; not baked), and trains that come out of the forest. **Later:** the player drives the yard engine along one track. **Not needed:** switches, a dispatcher, a railway system |
-| Trains that stand | nothing | the 40 rows in `trains.json` are trains and cuts of cars at rest, with their hours. They are pictures in a place, and most of the yard is made of them |
-| A gate that goes down | nothing | show `gate_down` in place of `gate_up` while a train stands or runs within reach, and a wall across the road for player and trucks. Two crossings have gates, five have a sign |
-| Wheat falling into a ship | nothing | `grain_fall_a`, `_b`, `_c` turned over like a film, on during the berth's hours; the sound with it |
+| **A train** | nothing runs on rails. But `ScheduledTrip` already drives a truck along a line of points straight from the clock: nothing ticked, nothing saved | **One train that only runs along one track.** The same idea with cars in place of a truck: each car is a picture at its own metre behind the engine. `runs_first` in `trains.json` has it whole: the afternoon freight, eight cars, out of the yard and into the forest on the straight middle track. 433 m at 5 m a second, 87 seconds, leaving at about twenty past four on work days. No street crosses that track, so there is no gate, and the flat pictures of each car are enough. **Second:** `runs_second`, the grain train over the elevator crossing: 155 m in 39 seconds. She bends there, so her cars need turned pictures at 5, 10 and 15 degrees (`lib/show.cjs name@degrees` draws any; only the three that standing trains use are baked), and the gates must go down for her. After that, trains that come out of the forest. **Later:** the player drives the yard engine along one track. **Not needed:** switches, a dispatcher, a railway system |
+| Trains that stand | nothing | the rows in `trains.json` are trains and cuts of cars at rest, with their hours. They are pictures in a place, and most of the yard is made of them |
+| A gate that goes down | nothing | show `gate_down` in place of `gate_up` while a train stands or runs within reach, and a wall across the road for player and trucks. Two crossings have gates; at the three quay crossings and at the upper one signs stand; the boards by the roundhouse are for the yard's own people and have none. A train at the freight or the grain pier is parted where the quay road crosses, as the rule is, so trucks can pass |
+| Wheat falling into a ship | nothing | `grain_fall_a`, `_b`, `_c` turned over like a film, on while the big grain ship is in and the men work; the sound with it. When she is not there the spouts are up: `spout_up` |
 | A long truck that turns | the road fleet, trailers and scheduled trips with a trailer are there. A trip needs a way it can drive **through** at both ends | that is how these six ways are drawn: from every quay to the west road without reversing, checked with a 16.3 m trailer. The routes come from `ground/trucks.cjs`. Trucks have no colliders yet, so people must not stand in the way: none does |
 | **Goods** | the hold and the market know fish. `Data/Commodities` is empty | first a freight run without any new goods: a paid errand, sealed cargo, by the harbour office's list. Then wheat, flour, coal and paper by weight, in a second list beside the catch, with a save step. No contracts yet |
 | A ship's turn at the spouts | nothing | a talk with the harbour master that gives a berth and an hour |
-| Ships that come and go | none moves; `NpcTrawlDay` is a day read from the clock | the grain ship and the tug lie at their berths by the hour. Later the same pattern: in by the way, round the circle, alongside |
+| Ships that come and go | no big ship moves. But the trawler (`NpcTrawlBoats`) and the pot boats (`NpcPotBoats`) already leave their berths and come home by the clock | each big ship lies at her berth on her own days of the week: `weekdays` in her row, and `ships` in `calendar.json`. Later the same pattern: in by the way, round the circle, alongside |
 | Ice | nothing freezes | the shared question "is it frozen on this day" that Port St. Aubin also needs. Here nobody walks on it. First version: the white picture for the basins, less traffic, and the tug's broken way stays open |
-| People at work | routines have hours, stations and another day for one weekday. They know no storm, no season, no part of the year | the ten who matter get bodies: harbour master, stationmaster, gatekeeper, yard engine's driver, spoutsman, grain inspector, baker, lunch counter's cook, the old engine's driver, the child at the crossing. All others are still figures shown by the hour: a part that shows and hides a sprite by hour, weekday, season, part of year and weather. The children who wave need one thing more: wave only while an engine is within 40 m |
+| People at work | routines have hours, stations and other days for any weekdays (`WeeklyDays` is a list). They know no storm, no season, no part of the year | the ten who matter get bodies: harbour master, stationmaster, gatekeeper, yard engine's driver, spoutsman, grain inspector, baker, lunch counter's cook, the old engine's driver, the child at the crossing. All others are still figures shown by the hour: a part that shows and hides a sprite by hour, weekday, season, part of year and weather. The children who wave need one thing more: wave only while an engine moves near them: within 40 m at the crossing, within 160 m at the lookout |
 | Pictures of the people | the character rig draws them; there are no files | write them out once. `people.json` names 167, most with a winter twin; `require('./lib/cells.cjs').get(name)` draws any of them |
 | A clock that tells the time | nothing | two hands turned by the game over a face without hands. Today there are four fixed pictures |
-| One window lit at two in the morning | `NightGlass` is lit all night | an optional from and until on it. `glass` on every building in the placements gives the hours |
+| One window lit at two in the morning | `NightGlass` is lit all night | an optional from and until on it. `glass` on every building in the placements gives the hours: pairs of from and until, or `dusk to dawn`, or `never`. The 48 houses each have their own bedtime |
 | A fire that goes out | a picture is lit or it is not | the layer `fire`, over the day picture, while people work there |
-| Sounds at a place | loops by the kind of ground; no whistle, no bell | a placed sound: point, clip, reach, hours, weekday. The noon whistle, the yard bell and wheat in a spout first |
+| Sounds at a place | loops by the kind of ground, and one placed loop, the tavern's hearth (`HearthAudio`); no whistle, no bell | a placed sound: point, clip, reach, hours, weekday. The noon whistle, the yard bell and wheat in a spout first |
 | Riding the yard engine, the night in the roundhouse, washing the old engine | nothing | three small errands made of talk and one short walk each. No new system |
 | Snow on the new roofs | `FoliageSnowBridge` lays masks | ours are painted whole-tone overlays, `*_winter.png` and the snow on `pieces/*_over.png`, as the outskirts have |
 | Reading the bake | `NmcOutskirtsLayer` reads nearly the same form | a copy of it. A building's snow ends in `_winter`, because the importer takes `_snow` for numbers. **`_height` is numbers and must be imported as numbers** |
@@ -60,19 +60,19 @@ The ground, the harbour and the tracks lie from the first day: they are one file
 
 | Step | What | Buildings | New code | MB by day | MB, all |
 |---|---|---|---|---|---|
-| 1 | **The grain pier, the quay, the foot of Main Street.** A place to sail to: elevator, ship, gallery, your berth, the harbour office, lunch | 16 | the region and its readers; still figures by the hour | 39 | 179 |
-| 2 | **Main Street, the square, the station, the hotel** | 24 | the market by weekday; the clock | 35 | 158 |
-| 3 | **The yard and the roundhouse, and the first train that runs** | 9 | the train along one track, the gate, sounds at a place | 18 | 81 |
-| 4 | **The freight pier** | 2 | the paid freight run | 6 | 28 |
-| 5 | **The houses, churches, school, rink, park, hospital** | 49 | nothing | 35 | 149 |
-| 6 | **The paper mill, the log pond, the paper pier** | 9 | goods by weight | 31 | 135 |
-| 7 | **Railway Row, the lookout, the king's bridge, the road north** | 10 | the join with Port St. Aubin | 4 | 17 |
+| 1 | **The grain pier, the quay, the foot of Main Street.** A place to sail to: elevator, ship, gallery, your berth, the harbour office, lunch | 16 | the region and its readers; still figures by the hour | 37 | 171 |
+| 2 | **Main Street, the square, the station, the hotel** | 24 | the market by weekday; the clock | 33 | 151 |
+| 3 | **The yard and the roundhouse, and the first train that runs** | 9 | the train along one track, the gate, sounds at a place | 18 | 77 |
+| 4 | **The freight pier** | 2 | the paid freight run | 6 | 26 |
+| 5 | **The houses, churches, school, rink, park, hospital** | 49 | nothing | 33 | 142 |
+| 6 | **The paper mill, the log pond, the paper pier** | 9 | goods by weight | 29 | 128 |
+| 7 | **Railway Row, the lookout, the king's bridge, the road north** | 10 | the join with Port St. Aubin | 4 | 16 |
 
-Deep winter, the log drive and the grain rush are not steps: each is a set of rows with a `part`, and can be switched on when all it touches is there. `steps.json` says which building belongs to which step. The 193 kinds of loose pieces lie on sheets by kind, are shared by all steps, and take 58 MB by day.
+Deep winter, the log drive and the grain rush are not steps: each is a set of rows with a `part`, and can be switched on when all it touches is there. `steps.json` says which building belongs to which step, and every row of things, trains, lamps, people and boats says its own `step`. The 284 loose pieces lie on 16 sets of sheets by kind, are shared by all steps, and take 40 MB by day. (One MB here is always 1,048,576 bytes.)
 
 If you only ever build steps 1 to 3, Kingsbridge is still a whole place.
 
-## Lighter than Finnigan's Landing
+## Beside Finnigan's Landing
 
 | | Finnigan's Landing | Kingsbridge | |
 |---|---|---|---|
@@ -80,7 +80,24 @@ If you only ever build steps 1 to 3, Kingsbridge is still a whole place.
 | Buildings | 162 | 119 | 27 percent fewer |
 | Ground files in memory, counted as the world chart counts | 99 MB | 77 MB | 22 percent less |
 
-**Lighter in ground and in number, but not in pictures.** The great elevator, the mill and the station are large, and every one of them is a single picture. We could not compare pictures with Finnigan's Landing: nothing there counts them the same way. Port St. Aubin's bake, counted the same way, is about 270 MB with every layer; ours is 977.
+**Lighter in ground and in number, but about twice as heavy in pictures.** The brief asked for lighter, and in pictures this is not. That city's papers count its pictures in two ways: every picture once and whole, and every different little square of 8 x 8 pixels once. Ours are counted here in the same two ways. Both columns are colour by day only, four bytes a pixel; light, snow, people, trees, ships and vehicles are left out on both sides. We drew that city's own pieces again and got its printed figures back, so the columns can be compared.
+
+| Colour by day, MB | Finnigan's Landing | Kingsbridge | |
+|---|---|---|---|
+| The buildings, whole pictures | 80 (94 designs for 162 buildings) | 160 (125 pictures for 119 buildings) | 2.0 times |
+| The buildings, different squares | 22 | 46 | 2.1 times |
+| Everything newly drawn, whole pictures | 104 | 196 | 1.9 times |
+| Everything newly drawn, different squares | about 20 | 59 | 2.9 times |
+
+There are two reasons. Our buildings are bigger: the elevator, the roundhouse, the station and the mill's hall are each one large picture. And nearly every one of ours is its own design, where that city sets down 94 designs 162 times. For the same painted area we are no more wasteful: in both cities the different squares of the buildings come to about 28 percent of their whole pictures.
+
+**Small savings will not bring us under it.** Three were tried and measured: twelve workers' houses in place of forty-eight save 5 MB of squares, walls and roofs that repeat every few metres save 3, squares that start where they fit each picture best save 1 to 2, and all three together 9.
+
+**What does help is keeping the pictures in another way, and none of it changes a pixel:**
+
+- **A table of colours.** No picture here holds more than 196 colours, so one byte a pixel with a small table is exact. A summer day falls from 200 to 50 MB. Finnigan's Landing could do the same, so it would still be the lighter of the two.
+- **Twelve houses in four coats of paint.** With such a table the game can paint one house green, yellow, white or red, so forty-eight houses need twelve pictures and still do not look alike.
+- **Load by step.** The grain pier and Main Street with all loose pieces are 33 MB of squares, Main Street and the houses 34, the yard and the mill 26, against 59 for the whole city.
 
 ## Memory
 
@@ -88,17 +105,17 @@ New pictures only, four bytes a pixel, nothing compressed. The kits' trees, plan
 
 | | In memory |
 |---|---|
-| A summer day, colour alone | 216 MB |
-| The same with normals and heights | 648 MB |
-| The same, normals at half size and heights in two bytes | 378 MB |
-| A summer night, all of it | 783 MB |
-| A winter night, all of it | 932 MB |
+| A summer day, colour alone | 200 MB |
+| The same with normals and heights | 601 MB |
+| The same, normals at half size and heights in two bytes | 351 MB |
+| A summer night, all of it | 723 MB |
+| A winter night, all of it | 873 MB |
 | Ground: heights, still water, six splats | 77 MB |
 
-On disk the 672 pictures are 9 MB. **This must not go in as it is.** Four ways down, all recommended:
+On disk the 685 pictures are 9 MB. **This must not go in as it is.** Four ways down, all recommended:
 
-1. **Compress.** A byte a pixel in place of four: a winter night with everything comes to about 233 MB, a summer day in colour to 54 MB. Look at a few buildings first; whole-pixel art can show it.
-2. **Leave the heights out** of everything that never stands in moving water. Only the quay walls, the pond's pieces, the jack ladder and the boats need them: more than 200 MB saved, uncompressed.
+1. **A byte a pixel in place of four,** with a table of colours for each picture. For the colour pictures this is exact: `colours` in the bake says how many each holds, 196 at the most by day, 24 in snow, 51 for lit windows. A summer day in colour comes to 50 MB, and a winter night's colour, snow and light together to 118. It needs a small shader. Block compression needs none, but can show in whole-pixel art. The normals are not colours: compress those, about 50 MB.
+2. **Leave the heights out** of everything that never stands in moving water. Only the quay walls, the pond's pieces, the jack ladder, the floats and the boats need them: nearly 200 MB saved, uncompressed.
 3. **Load snow with the first snow** and lit windows with dusk.
 4. **Load by step, not by region.** The mill and the houses are never on one screen with the elevator.
 
@@ -108,9 +125,11 @@ About 6,390 trees, bushes and plants stand in the region, most of them in the fo
 
 - **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up.
 - **The great elevator hides what is behind it** for about 37 m behind its back wall. Nothing the player needs stands there. While the player is behind it, it should fade as other tall houses do.
-- **The gallery stands on legs.** People, trucks and trains pass under it. `gallery_front`, `transfer_tower_front` and `gallery_end_front` are second pieces on the same foot, drawn before whoever is under it. The car shed, the farmers' market and the station's roofs have the same two halves (`front` in the placements).
-- **Boats beside a wall** are drawn `(3.4 - tide) x 0.766` m south of their place on the chart and ride up and down by that rule. Boats beside floats ride with the float.
+- **The gallery stands on legs.** People, trucks and trains pass under it. `gallery_front`, `transfer_tower_front` and `gallery_end_front` are second pieces on the same foot, drawn before whoever is under it. The car shed and the farmers' market have the same two halves: `piece` is the back one and sorts at the row's `sortY`, `front` sorts at the building's own y.
+- **Boats beside a wall** are listed where they are drawn at mean tide: at a wall that looks south, the wall's own drop is in it already. As the water rises or falls, move a boat `tide x 0.766` m north or south, and nothing else. Boats beside floats ride with the float.
 - **Trains** are drawn 3 px south of their track's line, so that the wheels sit on the near rail. The rails themselves are laid by `lib/track.cjs` in the scenes along `plan.json`'s tracks. The game needs them as a decal: a strip for the straights and one for the bends.
+- **The king's bridge** is three pieces on one road: `king_bridge_deck` lies on the ground, `king_bridge_back` sorts by its own foot behind whoever crosses, `king_bridge_front` before them. The road is at 5 m, the creek about 2 m lower.
+- **Walls and floats** are lists of pieces, each with its place; the last piece of a wall is cut where the wall ends.
 - **Paving.** Brick on the walks of Main Street, the two squares and the passage to the quay. No vehicle drives on it: checked. Concrete on Main Street, Water Street, Harbour Road and the piers, cinders in the yard, gravel in the side streets.
 - **Order on the ground:** splat, paving, rails, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
 - **Solid or not.** `solid: false` stands where you walk through or over a thing. Everything else with a size is solid. There are no collider shapes: the footprint is a box. `doors` on a building's picture gives left edge, width and sill; the plan's `door` is the same place in metres.
@@ -130,11 +149,14 @@ About 6,390 trees, bushes and plants stand in the region, most of them in the fo
 
 ## What still reads wrong
 
-1. **No track reaches the car shop's doors.** The shop stands beside the roundhouse with a yard before it. A track to its door would need one more switch.
-2. **At night a lamp at an engine's far end** shines round from behind when she stands north and south, on bends.
-3. **The yard is very grey from above.** At the game's own window it is not, because the cars fill it. An empty yard track in step 1 will look bare.
-4. **The two sisters are one drawing.** Which of them is out cannot be told.
-5. **The tug and the steam engine** have no motion, so their steam stands still.
+1. **It is about twice as heavy in pictures as Finnigan's Landing.** The table above says why, and what would help.
+2. **No track reaches the car shop's doors.** The shop stands beside the roundhouse with a yard before it. A track to its door would need one more switch.
+3. **At night a lamp at an engine's far end** shines round from behind when she stands north and south, on bends.
+4. **The yard is very grey from above.** At the game's own window it is not, because the cars fill it. An empty yard track in step 1 will look bare.
+5. **The two sisters are one drawing.** Which of them is out cannot be told.
+6. **The tug and the steam engine** have no motion, so their steam stands still.
+7. **The far hold's falling wheat** is dim at night: no lamp hangs near it.
+8. **The gate at the edge of the forest** is seen from its end, so it is a narrow thing on the road rather than a barrier across the screen.
 
 ## Clothes the kits do not have
 
@@ -154,7 +176,7 @@ None of these was drawn, as the brief says. Everybody wears what the rest of the
 
 ## Drawn, but not placed
 
-`grain_fall_c` (the third picture of the falling wheat), `crane_sling_crate`, `crane_sling_rolls`, `crane_sling_lumber` (for a crane that moves), `boom_log_e`, `wall_end_e`, `wall_end_w`, `edge_ns_w`, `fender_tyres`, `iron_ladder_float`, `stall_tracks`, `steam_jet_w` and four pigeons.
+`grain_fall_c` (the third picture of the falling wheat), `crane_sling_crate`, `crane_sling_rolls`, `crane_sling_lumber` (for a crane that moves), `boom_log_e`, `wall_end_e`, `wall_end_w`, `fender_tyres`, `iron_ladder_float`, `steam_jet_w` and four pigeons.
 
 ## Where the brief, the repository and this differ
 
@@ -166,6 +188,6 @@ None of these was drawn, as the brief says. Everybody wears what the rest of the
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to fail when its subject is spoilt (`node checks/ground.cjs --prove`, `node checks/art.cjs --prove`): nothing overlaps; every door is reached on foot over dry ground; every ship floats in her berth and on her way in at the lowest tide; two big ships fit at once; the circle and the way are wide and deep enough; a tractor with a 16.3 m trailer gets from each quay to the west road without reversing, and touches nothing on the way; the seams and the soundings agree; trains stay on their tracks, clear of one another, and gates are down when they pass; no two houses are the same; nobody stands in water, in a wall, on a rail or behind something in a key scene; no lamp without a fitting; no soft pixel and no speckle; the same seed draws the same bytes twice.
+Checked by code, and each check shown to fail when its subject is spoilt (`node checks/ground.cjs --prove`, `node checks/art.cjs --prove`): nothing overlaps; every door is reached on foot over dry ground; every ship floats in her berth and on her way in at the lowest tide; two big ships fit at once; the circle and the way are wide and deep enough; a tractor with a 16.3 m trailer gets from each quay to the west road without reversing, and touches nothing on the way; the seams and the soundings agree; trains stay on their tracks, clear of one another, and gates are down when they pass; no two houses are the same; nobody stands in water, in a wall, on a rail or behind something in a key scene; no lamp without a fitting; the first two trains run their whole way clear of everything; every row says its step, and every house where its doors are; no soft pixel and no speckle; the same seed draws the same bytes twice.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, collision, real light on the normals, the tide moving the boats, how loud, how crowded, how long it takes to walk from the quay to the station, and whether bringing a big ship in is fun.

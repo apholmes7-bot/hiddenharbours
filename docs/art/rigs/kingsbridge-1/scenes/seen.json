@@ -4,10 +4,11 @@
  "3": {"night_b":1,"night_a":1,"night_fitter":1},
  "4": {"eve_clerk":1,"eve_mail":1,"eve_guard":1,"eve_child":1,"eve_pair":1},
  "5": {"boom_4":1,"boom_2":1,"boom_1":1},
- "6": {"mk_flow":1,"mk_honey":1,"mk_bread":1,"mk_veg":1,"mk_eggs":1,"mk_buy_a":1,"mk_buy_f":1,"mk_buy_e":1,"mk_buy_g":1,"mk_buy_d":1,"mk_buy_b":1,"mk_buy_c":1,"mk_buy_h":1,"mk_kids":0.99,"mk_fiddle":0.99,"mk_clap":1,"mk_old":0.99,"mk2_d":1,"mk2_f":0.71,"mk2_e":1,"mk2_g":0.91,"mk2_b":1,"mk2_a":1,"mk2_c":1},
- "7": {"hm_hens":1,"wash_ball":1,"hm_split":0.99,"hm_wash_a":1,"wash_kid":1,"hm_wash_kid":0.74,"wash_porch":1,"hm_wash_b":0.71},
- "8": {"snow_e":1,"snow_a":1,"snow_c":1,"driver":1,"snow_b":0.88},
- "9": {"head_rod":1,"head_agent":1,"head_master":0.73},
+ "6": {"mk_flow":1,"mk_honey":1,"mk_bread":1,"mk_veg":1,"mk_eggs":1,"mk_buy_a":1,"mk_buy_f":1,"mk_buy_e":1,"mk_buy_g":1,"mk_buy_d":1,"mk_buy_b":1,"mk_buy_c":1,"mk_buy_h":1,"mk_kids":0.99,"mk_fiddle":0.99,"mk_clap":1,"mk_old":0.99,"mk2_d":1,"mk2_f":0.71,"mk2_e":1,"mk2_g":0.91,"mk2_b":0.99},
+ "7": {"hm_hens":1,"wash_ball":1,"hm_split":1,"hm_wash_a":1,"wash_kid":1,"hm_wash_kid":0.74,"wash_porch":1,"hm_wash_b":0.71},
+ "8": {"snow_e":1,"driver":1,"snow_a":1,"snow_c":1,"snow_b":0.88},
+ "9": {"head_talk":1,"head_talk_b":1,"head_rod":1,"head_agent":1,"head_master":1,"head_mug":1,"head_lines":1},
  "10": {"noon_c":1,"noon_a":1,"noon_d":1,"noon_e":1,"noon_g":1,"noon_h":1,"noon_b":1,"noon_f":1},
- "11": {"see_driver":1,"see_fireman":1,"see_wave":1,"see_old":1,"see_class_a":1,"see_mother":1,"see_class_b":1,"see_teacher":1,"see_class_c":1,"see_pair":1,"see_sunday":1,"see_draws":0.99}
+ "11": {"see_driver":1,"see_fireman":1,"see_wave":1,"see_old":1,"see_class_a":1,"see_mother":1,"see_class_b":1,"see_teacher":1,"see_class_c":1,"see_pair":1,"see_sunday":1,"see_draws":0.99},
+ "12": {"dusk_buys":1,"dusk_pair":1,"dusk_porter":1}
 }

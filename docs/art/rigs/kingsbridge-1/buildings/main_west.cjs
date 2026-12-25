@@ -10,7 +10,9 @@ function over(L, fn) { const m = S.mesh(); fn(m); const q = S.draw(L.name, m, { 
 /* snow on a slope that looks away from the light lies a tone darker, so a white roof keeps its shape */
 const lee = (n, v) => n[0] > .2 || n[1] > .25 ? K.stepBy(v, -1) : v;
 const start = (name, m) => { const L = S.draw(name, m, { pad: 44, floor: true, snow: true }); for (let i = 0; i < L.snow.d.length; i++) if (L.snow.d[i]) L.snow.d[i] = lee(L.faces[L.day.of[i]].n, L.snow.d[i]); L.smokes = []; L.front(0); return L; };
-const end = (L, doors) => { delete L.floor; L.doors = doors.map(([x, w, foot]) => ({ x: R0(L.px + x * PX - w / 2), w, foot: foot || L.py })); L.info = Object.assign({}, L.info, { group: 'main', smokes: L.smokes }); return L; };
+/* how deep and how high a house is: its lot in ground/places.cjs */
+const LOTS = require('../ground/places.cjs').lots, size = (id) => { const l = LOTS.find(q => q.id === 'lot.kbr_' + id); return [l.size[1], l.h]; };
+const end = (L, doors) => { delete L.floor; L.doors = doors.map(([x, w, foot]) => ({ x: R0(L.px + x * PX - w / 2), w, foot: foot || L.py })); L.info = Object.assign({}, L.info, { metres: [L.info.metres[0], ...size(L.name)], group: 'main', smokes: L.smokes }); return L; };
 /* brick for solids, on the same courses as the brick painted on the fronts */
 const tBrick = (key) => { const k = B.hs(key); return (q) => { if (q.n[2] > .7) return 0; const Y = FL(q.z * UZ + 1000), a = FL(Y / 4), X = FL(q.x * PX + 4000) + (a & 1) * 5, b = FL(X / 10); if (((Y % 4) + 4) % 4 === 0) return -1; if (((X % 10) + 10) % 10 === 0 && a % 2 === 0) return -1; const e = B.h2(FL(b / 2), a, k); return e < .1 ? -1 : e > .94 ? 1 : 0; }; };
 /* roofing felt in long strips from front to back; a strip here and there newer */

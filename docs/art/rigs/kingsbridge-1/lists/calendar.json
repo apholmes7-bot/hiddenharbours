@@ -1,13 +1,14 @@
 {
  "schema": "kingsbridge/calendar@1",
- "note": "when each part of the city's year is, in the game's seasons of 28 days, both days counted. The lists say part. Proposed",
+ "note": "when each part of the city's year is, in the game's seasons of 28 days, both days counted. The lists say part. ships: the days of the week (1 is Monday) on which each lies at her berth, by the part of the year; when the player's own ship is at a berth, or first in the line, she waits. Proposed",
+ "ships": {"boat.kbr_grain_ship":{"open":[1,2,4,5],"logs":[1,2,4,5],"rush":[1,2,3,4,5,6,7],"ice":[4,5]},"boat.kbr_freighter":{"open":[3,4],"logs":[3,4],"rush":[3,4],"ice":[4]},"boat.kbr_islander":{"open":[1,4],"logs":[1,4],"rush":[1,4],"ice":[]},"boat.kbr_oil_ship":{"open":[5,6],"logs":[5,6],"rush":[5,6],"ice":[5]},"boat.kbr_paper_ship":{"open":[2,3,4],"logs":[2,3,4],"rush":[2,3,4],"ice":[4]},"boat.kbr_lumber_ship":{"open":[4,5,6],"logs":[4,5,6],"rush":[4,5,6],"ice":[]}},
  "parts": [
   {"id":"part.kbr_open_early","part":"open","from":["EarlySpring",1],"to":["EarlySpring",3],"white":true,"what":"the last snow; the pond is still shut and the mill eats what is stacked ashore"},
   {"id":"part.kbr_logs","part":"logs","from":["EarlySpring",4],"to":["EarlySpring",24],"white":false,"what":"the wood comes: rafts from the bay and log cars from inland; the pond is full from shore to boom"},
   {"id":"part.kbr_open","part":"open","from":["EarlySpring",25],"to":["TheTurn",5],"white":false,"what":"the working summer: general freight, paper, market days, the band in the park"},
   {"id":"part.kbr_rush","part":"rush","from":["TheTurn",6],"to":["TheTurn",26],"white":false,"what":"the grain rush: wheat on every track, a ship under the spouts day and night, one at the pier's head and others out at the anchorage"},
   {"id":"part.kbr_open_snow","part":"open","from":["TheTurn",27],"to":["HardWinter",9],"white":true,"what":"first snow on the yard, and the rink opens"},
-  {"id":"part.kbr_ice","part":"ice","from":["HardWinter",10],"to":["HardWinter",24],"white":true,"what":"skim ice in the basins; a tug breaks the way out every morning; the harbour works, with fewer ships"},
+  {"id":"part.kbr_ice","part":"ice","from":["HardWinter",10],"to":["HardWinter",24],"white":true,"what":"skim ice in the basins; a tug breaks the way out every morning; the harbour works, with fewer ships: one a week under the spouts"},
   {"id":"part.kbr_open_late","part":"open","from":["HardWinter",25],"to":["HardWinter",28],"white":true,"what":"the ice goes; the first two ships of the year race for the spouts"}
  ],
  "days": [

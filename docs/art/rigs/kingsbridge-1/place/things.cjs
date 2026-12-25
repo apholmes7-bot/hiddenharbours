@@ -5,8 +5,20 @@ const WORK = { t: [[7, 12], [13, 18]], day_of: 'work', wx: '!storm' }, FAIR = { 
 /* ---- the grain pier: the gallery on its legs, a bay every sixteen metres, and the spouts */
 const LEG = -32, BAY = ['gallery_a', 'gallery_b', 'gallery_c', 'gallery_a', 'gallery_c', 'gallery_b', 'gallery_a', 'gallery_b', 'gallery_c'], BEHIND = { q: { key: LEG + 5.4 } }, BEFORE = { q: { key: LEG, shadow: false } };
 T('transfer_tower', 101, LEG, BEHIND); T('transfer_tower_front', 101, LEG, BEFORE); BAY.forEach((c, i) => { T(c, 113 + i * 16, LEG, BEHIND); T(c === 'gallery_b' ? 'gallery_front_b' : 'gallery_front', 113 + i * 16, LEG, BEFORE); }); T('gallery_end', 251.5, LEG, BEHIND); T('gallery_end_front', 251.5, LEG, BEFORE);
-const SPOUTS = [[130, 'up'], [146.3, 'down'], [165.7, 'down_b'], [186, 'up'], [214.6, 'up'], [236, 'up']]; for (const [x, w] of SPOUTS) T('spout_' + w, x, LEG, { q: { key: LEG - 15.4 } });
-for (let x = 126, i = 0; x < 260; x += 16, i++) T(i === 0 || i === 6 || i === 7 ? 'bollard_rope' : 'bollard', x, -33.2); for (let x = 130; x < 262; x += 16) T('bollard', x, -8.6);
+const SPOUTS = [[130, 'up'], [146.3, 'down'], [165.7, 'down_b'], [186, 'up'], [214.6, 'up'], [236, 'up']]; /* they hang down only while the ship is in */
+const SHIP = { port: 'grain_ship' }, NOSHIP = { port: 'grain_ship', away: true }; for (const [x, w] of SPOUTS) { const q = { q: { key: LEG - 15.4 } }; if (w === 'up') T('spout_up', x, LEG, q); else { T('spout_' + w, x, LEG, Object.assign({}, q, SHIP)); T('spout_up', x, LEG, Object.assign({}, q, NOSHIP)); } }
+for (let x = 126, i = 0; x < 260; x += 16, i++) if (i === 0 || i === 6 || i === 7) { T('bollard_rope', x, -33.2, SHIP); T('bollard', x, -33.2, NOSHIP); } else T('bollard', x, -33.2); for (const y of [-30.6, -6.6]) T('bollard', 299.1, y); for (const x of [275, 291]) T('bollard', x, .9);
+/* whoever turns a hand wheel has the winding post under it (0.84 m to the side the wheel is on), whoever sits down to eat has a crate */
+T('winding_post', 24.64, -33); T('winding_post', 147.76, -30.8, { q: { key: -30.59 } }); T('winding_post', -106.84, 38.4, { q: { key: 38.61 } });
+T('sitting_crate', 118.85, -8.88); T('sitting_crate', 218.65, 226.52, { season: '!winter' }); T('sitting_crate', 262.65, 240.52); T('sitting_crate', -140.75, 106.92); T('sitting_crate', -54.35, -75.88, { t: [[7, 13]], day_of: 'market' });
+/* the first trunks off the train, and the fireman's back */
+T('trunk_pile', -245.9, -16.7, { t: [[11.6, 14.4]], day_of: 'train' });
+/* the king's bridge on the old road: its deck on the ground, its two walls standing, so that whoever crosses walks between them */
+T('king_bridge_deck', 66.75, 254, flat); T('king_bridge_back', 66.75, 256); T('king_bridge_front', 66.75, 251.875);
+/* where the region ends in the west: the gate and the ties across the road, and the board beside the line */
+T('forest_gate', -556, -72.97); T('tie_stack', -553.4, -65.6); T('line_board', -551, 28.4);
+/* the pier's head in the rush: what waits there with the ships */
+{ const RU = { part: 'rush' }; T('sacks_pile', 297.3, -3.7, RU); T('sacks_few', 295.4, -.5, RU); T('barrels_row', 297.9, .1, RU); } for (let x = 130; x < 262; x += 16) T('bollard', x, -8.6);
 T('buffer_stop_e', 254.6, -17); T('buffer_stop_e', 254.6, -23); T('buffer_stop_e', 254.6, -28.5); T('life_ring_post', 121.4, -10.2); T('life_ring_post', 189, -10.2);
 /* spilled wheat lies where the cars stand and under the spouts, and the pigeons know it */
 T('wheat_spill_a', 142.4, -31.2, flat); T('wheat_spill_c', 158.6, -31, flat); T('wheat_spill_b', 126.4, -26.2, flat); T('wheat_spill_a', 174, -26.1, flat); T('wheat_heap', 150.4, -30.9); T('pigeon_flock_a', 156.2, -30.8, FAIR); T('pigeon_pair', 128.6, -26.4, FAIR); T('pigeon_peck', 141.2, -30.9, FAIR); T('pigeon_walk', 140.4, -31.4, FAIR);
@@ -20,7 +32,7 @@ for (let y = -95; y < -48; y += 8) T('bollard', 117.2, y); T('life_ring_post', 1
 /* ---- the walks at the foot of Main Street */
 T('bench_iron', 73.6, -49.7); T('planter_box', 69.8, -49.4); T('planter_box', 84.6, -49.4); T('barrels_row', 41.2, -49.6); T('crates_general', 26.4, -49.8); T('news_box', 86.2, -50.4); T('bicycle_rack', 66, -51.9); T('hydrant', 98.4, -52.2); T('notice_post', 75.6, -69.4); T('bench_iron', 64, -69.6); T('planter_box', 60, -69.4); T('drinking_trough', 45, -69.6); T('ash_can', 55.6, -49.5);
 /* the wheat itself, falling: from the two mouths that are down, while the ship is being filled */
-const LOAD = { t: [[7, 12], [13, 18], [19, 24]], day_of: 'work', wx: '!storm' }; T('grain_fall_a', 146.3, LEG, Object.assign({ q: { key: LEG - 15.42, dy: 210, shadow: false } }, LOAD)); T('grain_fall_b', 165.7, LEG, Object.assign({ q: { key: LEG - 15.42, dx: 88, dy: 153, shadow: false } }, LOAD));
+const LOAD = { t: [[7, 12], [13, 18], [19, 24]], day_of: 'work', wx: '!storm', port: 'grain_ship', over: 'grain_ship' }; T('grain_fall_a', 146.3, LEG, Object.assign({ q: { key: LEG - 15.42, dy: 210, shadow: false } }, LOAD)); T('grain_fall_b', 165.7, LEG, Object.assign({ q: { key: LEG - 15.42, dx: 88, dy: 153, shadow: false } }, LOAD));
 /* what would stand wholly behind a house, where the camera never looks, is left out: [height of the body for buildings whose size counts a tower] */
 const BODY = { boilers: 14, station: 13, town_hall: 13, fire: 9, church_brick: 9, church_dome: 9, church_white: 8, chapel: 6, elevator: 30, elevator_old: 14 }, hidden = (x, y) => P.lots.some(l => { const h = BODY[l.id.slice(8)] || l.h; return Math.abs(x - l.at[0]) < l.size[0] / 2 - .3 && y > l.at[1] + .3 && y < l.at[1] + l.size[1] * .643 + h * .766 - 1.7 && !/track_shed|lumber_shed|market/.test(l.id); });
 { const all = [...list, ...require('./city.cjs').list, ...require('./homes.cjs').list]; list.length = 0; for (const o of all) if (/^(gallery|transfer|spout|grain_fall|telegraph|canopy|crane|jack|washing_bare|fence)/.test(o.c) || !hidden(o.x, o.y)) list.push(o); }

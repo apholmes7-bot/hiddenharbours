@@ -140,6 +140,8 @@ function endWall(side) { const wide = (RB + .35 - RD + .75) * SEC, high = 10.35,
 
 function draw() { const m = build(), L = S.draw('roundhouse', m, { pad: 14, snow: true }), d = L.day; L.floor = new K.Canvas(L.w, L.h); finishCards(L);
   const P3 = (r, a, z = 0) => L.at(...pt(r, a, z)), up = (r, a, fn) => { L.front(at(r, a)[1]); fn(L.at(...at(r, a), 0)); };
+  /* the doors as one sees them: the eight of the stalls, then the men's in the two end walls; each stands aslant, foot is the row of its sill's middle; the end walls hide a strip of the first and the last */
+  { const E = at((RD - .75) * SEC + .02, 34)[0] + .12 - .25, way = ([x, n], z, u, e = 99) => { const a = L.at(Math.max(-e, x - u), n, z), b = L.at(Math.min(e, x + u), n, z); L.doors.push({ x: a[0], w: b[0] - a[0], foot: a[1] }); }; for (const i of STALL) way(at(RD, ang(i)), 0, DW / 2 * Math.sin(ang(i) * D), E); for (const [a, e] of [[34, 1], [146, -1]]) { const [x, n] = at(24.3 * SEC + .02, a); way([x + e * .12, n - .18], 4 / UZ, 20 / PX * Math.cos(34 * D)); } }
   /* lamps on bent arms on the piers between the doors */
   for (const [k, id] of [[1, 'roundhouse_1'], [3, 'roundhouse_3'], [5, 'roundhouse_5'], [7, 'roundhouse_7']]) { const r = RD * SEC, q = P3(r, edge(k), 5.75); L.front(at(r, edge(k))[1]); const p = F.gooseneck(L, q[0], q[1], 11, 'ink'); L.lamp(id, p, { heightM: 5.4, reach: 8, type: 'incandescent', north: +at(r, edge(k))[1].toFixed(2) }); }
   /* light that falls out of the open stalls, and the headlight of the engine in 4 */

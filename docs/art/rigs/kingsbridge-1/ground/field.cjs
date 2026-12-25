@@ -31,6 +31,15 @@ const wayZ = (x, y) => { const d = Math.max(0, lined(x, y, P.way.pts) - P.way.ha
 /* the east edge as we need it: the chart's floor, cut where the way goes through */
 const seamZ = (y) => Math.min(chartZ(y), wayZ(560, y));
 
+/* a mole's own section. o: metres east of its middle line; a: metres back from its head; z: the top of it here. Level on top; out to sea and round the head stone lies as it fell, one metre down for one out;
+   on the harbour's side stand cribs of squared timber, a true wall, and the stone of the head runs out along their foot. Null where no mole is near */
+const LINES = P.moles.map(m => { const n = m.line, up = Math.sign(n[1][1] - n[0][1]); return { m, up, y0: n[0][1], len: Math.abs(n[n.length - 1][1] - n[0][1]), mid: up > 0 ? n : n.map(p => [p[0], -p[1]]) }; });
+/* the strip along Timber Bay, x 555 to 560: the bay's floor banked up against the moles, by their first and wider outline */
+const RIM = [[[539, 42], [551, 42], [551, 88], [545, 104], [533, 104], [539, 88]], [[539, -62], [551, -62], [551, -104], [545, -118], [533, -118], [539, -104]]];
+const rimAt = (x, y, r) => x > 545 && RIM.some(p => near(x, y, p, r) && sdf(x, y, p) < r), rim = (x, y, z) => { for (const p of RIM) if (near(x, y, p, 24)) { const s = sdf(x, y, p); if (s < 24) z = Math.max(z, Math.min(4.2, 4.2 - s * 1.05)); } return z; };
+function moleAt(x, y) { for (const { m, up, y0, len, mid } of LINES) { const a = (y - y0) * up; if (a < -26 || a > len + 24 || x < 510) continue; const o = x - lineY(mid.map(([u, v]) => [v, u]), y * up), [W, E] = m.crest, r = 2, rough = (vn(x / 2.3, y / 1.7, 171) - .5) * 1.7 + (vn(x / .9, y / .7, 172) - .5) * .8;
+    const back = Math.max(0, r - a), side = o > 0 ? Math.max(0, o - E + r) : Math.max(0, -o - W + r), root = Math.max(0, a - len), s = Math.hypot(side, back) - r + root * .4, wall = o < 0 ? sm(3, 8, a) * (1 - sm(len - 18, len - 10, a)) : 0, heap = Math.max(0, a - 3) * wall * 1.2;
+    /* a crib falls straight, thrown stone lies at its slope */ const z = s <= 0 ? m.top : wall ? m.top - Math.max(0, Math.min(s * 9, s + heap + rough * .6 * sm(0, 2, s))) : m.top - Math.max(-.3, s + .013 * s * s + rough * sm(0, 1.6, s)); return { m, o, a, s, z, wall, len }; } return null; }
 function plateau(x, y) { let s = 0, t = 0; for (const [a, b, z] of P.spots) { const d = (a - x) ** 2 + ((b - y) * 1.2) ** 2 + 900, w = 1 / (d * d * d); s += w; t += w * z; }
   return t / s + (vn(x / 23, y / 19, 7) - .5) * .7 + (vn(x / 7, y / 6, 11) - .5) * .22; }
 const BANK = [[0, 0], [2.4, .8], [6, 1.9], [10, 2.8], [15, 3.4], [26, 4], [60, 9], [999, 60]], SLACK = [[0, -.05], [5, -.8], [12, -1.8], [24, -3.2], [44, -5], [80, -6.4], [140, -7.4]];
@@ -48,14 +57,13 @@ function height(x, y) {
     /* lots stand level, and the ground is let down from them */
     if (!onPier(x, y)) for (const l of P.lots) { const w = l.size[0] / 2 + .8, dn = l.size[1] * P.DEPTH, dx = Math.max(0, Math.abs(x - l.at[0]) - w), dy = Math.max(0, l.at[1] - 1 - y, y - l.at[1] - dn - .8); if (dx > 6 || dy > 6) continue; const q = Math.hypot(dx, dy); if (q < 6) z = q === 0 ? l.z : lerp(l.z, z, sm(0, 6, q)); }
     /* the creek has cut its own bed */
-    if (near(x, y, P.creek.pts, 12)) { const [q, b] = zline(x, y, P.creek.pts, P.creek.z), h = P.creek.half + (vn(x / 4, y / 4, 63) - .5) * 1.2; if (q < h + 9) z = Math.min(z, q < h ? b - .15 * (1 - q / h) : b + (q - h) / 1.5); }
+    if (near(x, y, P.creek.pts, 12)) { const [q, b] = zline(x, y, P.creek.pts, P.creek.z), h = P.creek.half + (vn(x / 4, y / 4, 63) - .5) * 1.8 + (vn(x / 1.5, y / 1.2, 64) - .5) * .6; if (q < h + 9) z = Math.min(z, q < h ? b - .15 * (1 - q / h) : b + (q - h) / 1.5); }
     /* ways: a level bed, its sides let down into the ground. The old bridge carries its road over the creek: there the ground stays the creek's */
-    for (const r of WAYS) { if (!near(x, y, r.pts, 14)) continue; const [q, v] = zline(x, y, r.pts, r.z), hw = r.width / 2 + .6; if (q >= hw + 7) continue; if (lined(x, y, P.creek.pts) < P.creek.half + (r.id === 'road.kbr.old' ? 1 : 9) && Math.hypot(x - P.bridge.at[0], y - P.bridge.at[1]) < 14) continue; if (onPier(x, y)) continue; if (q < hw) z = v; else { const g = (q - hw) / 2.4; z = clamp(z, v - g, v + g); } }
+    for (const r of WAYS) { if (!near(x, y, r.pts, 14)) continue; const [q, v] = zline(x, y, r.pts, r.z), hw = r.width / 2 + .6 - (r.id === 'road.kbr.old' ? 1.1 * sm(11, 7, Math.hypot(x - P.bridge.at[0], y - P.bridge.at[1])) : 0) /* at the bridge the road is no wider than its parapets */; if (q >= hw + 7) continue; if (lined(x, y, P.creek.pts) < P.creek.half + (r.id === 'road.kbr.old' ? 1 : 9) && Math.hypot(x - P.bridge.at[0], y - P.bridge.at[1]) < 14) continue; if (onPier(x, y)) continue; if (q < hw) z = v; else { const g = (q - hw) / 2.4; /* the road's foot never lies in the creek */ z = r.id === 'road.kbr.old' && near(x, y, P.creek.pts, 12) && lined(x, y, P.creek.pts) < P.creek.half + 9 ? Math.min(z, v + g) : clamp(z, v - g, v + g); } }
     /* and the rails: level at the height of the yard, only cut into what stands higher */
     if (!onPier(x, y) && nearRail(x, y)) { const d = railD(x, y); if (d < 6) z = lerp(3.6 + (x < -480 ? sm(-480, -560, x) : 0) - .2 * sm(60, 92, x) * (1 - sm(150, 176, y)), z, sm(2.4, 6, d)); } }
-  for (const m of P.moles) if (near(x, y, m.poly, 24)) { const s = sdf(x, y, m.poly); if (s < 0) z = Math.max(z, m.top); else if (s < 24) { const out = x > 545, lee = m.top - s * (out ? 1.05 : 9); z = Math.max(z, Math.min(m.top, lee)); } }
-  /* the edges: Timber Bay's floor as the chart planned it with our way cut through; Port St. Aubin's own heights. Our own ground runs into them over thirty metres */
-  if (x > 526) { const e = seamZ(y), t = sm(527, 559.4, x), mole = P.moles.some(m => near(x, y, m.poly, 2) && sdf(x, y, m.poly) < .6) || (x < 545 && MOLEWALK.some(p => lined(x, y, p.pts) < p.width / 2 + 1)); if (!mole) z = lerp(z, e, t); }
+  /* the edges: Timber Bay's floor as the chart planned it with our way cut through; Port St. Aubin's own heights. Our own ground runs into them over thirty metres; the moles lie on top of that, and their last stones are gone before x 555: the strip beyond is the one Timber Bay was matched to, and stays as it was (rim) */
+  const mole = moleAt(x, y); if (x > 526) { const e = seamZ(y), t = sm(527, 559.4, x), own = z; if (!(x < 545 && MOLEWALK.some(p => lined(x, y, p.pts) < p.width / 2 + 1))) z = lerp(z, e, t); if (mole) z = Math.max(z, mole.z); if (x > 552) { const o = lerp(rim(x, y, own), e, t); z = x < 555 ? lerp(z, o, sm(552, 555, x)) : o; } } else if (mole) z = Math.max(z, mole.z);
   if (y > 288) { const w = sm(-430, -396, x); if (w > 0) z = lerp(z, northZ(x), sm(290, 319.4, y) * w * (1 - sm(552, 559.4, x))); }
   return clamp(z, -23.9, 23.9); }
 const onPier = (x, y) => P.piers.some(b => x >= b.box[0] && x <= b.box[1] && y >= b.box[2] && y <= b.box[3]);
@@ -64,5 +72,5 @@ const RG = new Map(); for (const t of P.tracks) { const p = t.pts; for (let i = 
 const railD = (x, y) => { let d = 1e9; const X = Math.floor(x / 8), Y = Math.floor(y / 8); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const a = RG.get((X + i) * 1000 + Y + j); if (a) for (let k = 0; k < a.length; k += 2) { const q = (a[k] - x) ** 2 + (a[k + 1] - y) ** 2; if (q < d) d = q; } } return Math.sqrt(d); };
 const nearRail = (x, y) => { const X = Math.floor(x / 8), Y = Math.floor(y / 8); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) if (RG.has((X + i) * 1000 + Y + j)) return true; return false; };
 /* water that stands or runs above the sea: the creek; its level, or null */
-function still(x, y) { if (!near(x, y, P.creek.pts, 5)) return null; const [q, b] = zline(x, y, P.creek.pts, P.creek.z); if (q > P.creek.half + .8) return null; const l = b + P.creek.water; return l > 1.4 && height(x, y) < l - .02 ? l : null; }
-module.exports = { height, still, shore, sdf, inside, segd, lined, zline, sm, lerp, clamp, vn, h2, prof, lineY, near, wallD, bankD, inWater, onPier, railD, nearRail, chartZ, northZ, seamZ, wayZ, BASIN };
+function still(x, y) { if (!near(x, y, P.creek.pts, 5)) return null; const [q, b] = zline(x, y, P.creek.pts, P.creek.z); if (q > P.creek.half + 2) return null; const l = b + P.creek.water; return l > 1.4 && height(x, y) < l - .02 ? l : null; }
+module.exports = { height, still, moleAt, rimAt, shore, sdf, inside, segd, lined, zline, sm, lerp, clamp, vn, h2, prof, lineY, near, wallD, bankD, inWater, onPier, railD, nearRail, chartZ, northZ, seamZ, wayZ, BASIN };
