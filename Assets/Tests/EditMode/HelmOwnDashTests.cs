@@ -100,6 +100,40 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(OwnStrips, hulls);
         }
 
+        /// <summary>A phone has no room for the radar's and the plotter's housings: what is bought of them has a small
+        /// button beside the wheel, which raises its card and is in nobody's way.</summary>
+        [Test]
+        public void OnAPhone_ABoughtRadarOrPlotter_IsOpenedByItsButton()
+        {
+            var phone = new Vector2Int(844, 390);
+            int buttons = 0;
+            foreach (BoatHullDef hull in Hulls())
+            {
+                HelmBandController ctl = Band(hull, out HelmFit fit, Everything, phone);
+                HelmBandController bare = Band(hull, out HelmFit none, new string[0], phone);
+                Rect wheel = ctl.PieceRect(ctl.Band.WheelIndex);
+                foreach (HelmBandPieceKind kind in new[] { HelmBandPieceKind.RadarPlate, HelmBandPieceKind.GpsPlate })
+                {
+                    HelmInstrumentSlot slot = HelmBandController.SlotOf(kind, in fit);
+                    int i = ctl.Band.IndexOf(kind);
+                    if (slot == HelmInstrumentSlot.None || i < 0) continue;
+                    Rect button = ctl.CardButton(kind, in fit);
+                    Assert.AreEqual(ctl.Shows(i), button.width <= 0f, $"{hull.Id} {kind}: a housing or a button, never both nor neither");
+                    if (button.width <= 0f) continue;
+                    buttons++;
+                    Assert.AreEqual(slot, ctl.PlateAt(in fit, button.center), $"{hull.Id} {kind}: a press opens it");
+                    Assert.IsTrue(wheel.Contains(button.min) && wheel.Contains(button.max), $"{hull.Id} {kind}: over no other piece");
+                    float inboard = kind == HelmBandPieceKind.RadarPlate ? button.xMax + 1f : button.xMin - 1f;
+                    foreach (Vector2 rim in new[] { new Vector2(inboard, button.center.y), new Vector2(button.center.x, button.yMax + 1f),
+                                                    new Vector2(wheel.center.x, wheel.center.y) })
+                        Assert.AreEqual(HelmInstrumentSlot.None, ctl.PlateAt(in fit, rim), $"{hull.Id} {kind}: past its edge the wheel is hers");
+                    if (HelmBandController.SlotOf(kind, in none) == HelmInstrumentSlot.None)
+                        Assert.AreEqual(0f, bare.CardButton(kind, in none).width, $"{hull.Id} {kind}: not bought, no button");
+                }
+            }
+            Assert.Greater(buttons, 0, "premise: a phone leaves some housings out");
+        }
+
         [Test]
         public void EveryInstrumentAHullCanCarry_HasItsPlace_ShowsWhenBought_AndAPressRaisesIt()
         {

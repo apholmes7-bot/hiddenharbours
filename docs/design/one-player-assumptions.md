@@ -291,7 +291,6 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.BuildState|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|UI/FishFinderOverlayHost.cs|FishFinderOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
-- `service-use|UI/HelmOverlayHost.cs|HelmOverlayHost.Glance|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|UI/HelmOverlayHost.cs|HelmOverlayHost.SampleHeadingDegrees|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|UI/HelmOverlayHost.cs|HelmOverlayHost.Update|GameServices.Helm` (1) -- PER PLAYER -- Hand this player's helm slot to his view: his controls, her instruments and the boat underfoot come from it together.
 - `service-use|UI/HudController.cs|HudController.UpdateNavReads|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.

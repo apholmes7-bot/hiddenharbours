@@ -126,6 +126,28 @@ namespace HiddenHarbours.Core
         /// <summary>His own boat while he is ashore and near her, else null. Published by the Player lane.</summary>
         public object BoatAtHand => _boatAtHand;
 
+        /// <summary>
+        /// The helm of the boat to make ready (<see cref="BoatToMakeReadyId"/>): she can be read, so that her
+        /// dash is drawn before he takes the wheel. Reading her is not holding her: the grant is
+        /// <see cref="Control"/> alone. False when no such boat has a whole relay.
+        /// </summary>
+        public bool TryHelmToMakeReady(out IHelmControl control, out IHelmInstruments instruments)
+        {
+            control = null;
+            instruments = null;
+            object boat = HullIdOf(_playersBoat).Length > 0 ? _playersBoat : _boatAtHand;
+            if (!Alive(boat)) return false;
+            for (int i = 0; i < _registered.Count; i++)
+            {
+                Entry entry = _registered[i];
+                if (!ReferenceEquals(entry.Hull, boat) || !Alive(entry.Control) || !Alive(entry.Instruments)) continue;
+                control = entry.Control;
+                instruments = entry.Instruments;
+                return true;
+            }
+            return false;
+        }
+
         private string HullIdOf(object boat)
         {
             if (!Alive(boat)) return "";

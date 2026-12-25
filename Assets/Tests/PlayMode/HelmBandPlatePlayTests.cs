@@ -593,6 +593,9 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 yield return SetScreen(s);
                 yield return Settle(SettleSeconds);
+                _boat.transform.position = Station + 3f * Vector3.down;   // she drifts, and out of view the card has no one to clear
+                yield return null;
+                yield return null;
                 Assert.IsTrue(HelmHullView.TryScreenRect(_relay, Camera.main, s.x, s.y, out Rect hull), "her hull is in view");
                 SpriteRenderer mark = Quad(_boat.transform, "RealHull", 12);
                 mark.color = HullDay;
@@ -706,22 +709,26 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsFalse(_relay.DevAllInstrumentsEnabled, "the dev switch would hide an empty place");
                 yield return Shoot("P11", tag + "_bare_day", BandRect(), tag + ": nothing bought, by day");
                 SetNight(true);
-                yield return null;
-                yield return null;
+                yield return EveryPieceSent();
                 yield return Shoot("P11", tag + "_bare_night", BandRect(), tag + ": nothing bought, by night");
                 SetNight(false);
                 foreach (string id in FullKit(hull)) InstrumentLocker.Add(_save.Current, hull.Id, id);
                 yield return Settle(SettleSeconds);
                 yield return Shoot("P11", tag + "_full_day", BandRect(), tag + ": everything her helm can carry, by day");
                 SetNight(true);
-                yield return null;
-                yield return null;
+                yield return EveryPieceSent();
                 yield return Shoot("P11", tag + "_full_night", BandRect(), tag + ": everything her helm can carry, by night");
                 SetNight(false);
                 _relay.DragDrive(0f);
                 _relay.EndDrag();
             }
             Assert.AreEqual(27, shot, "the hulls with a strip of their own");
+        }
+
+        // A strip that is up sends a few of its pictures a frame, in turn: in as many frames as it has pieces, all.
+        private IEnumerator EveryPieceSent()
+        {
+            for (int i = 0; i < _host.BandController.PieceCount; i++) yield return null;
         }
 
         /// <summary>P12: the same boats on a phone's screen, everything fitted: what is kept, by day and by night.</summary>
@@ -749,8 +756,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsNotNull(band.PlateDigitsShown(band.Band.IndexOf(HelmBandPieceKind.SounderPlate)), tag + ": the depth in digits");
                 yield return Shoot("P12", tag + "_phone_day", BandRect(), tag + ": on a phone, by day");
                 SetNight(true);
-                yield return null;
-                yield return null;
+                yield return EveryPieceSent();
                 yield return Shoot("P12", tag + "_phone_night", BandRect(), tag + ": on a phone, by night");
                 SetNight(false);
             }

@@ -123,6 +123,16 @@ namespace HiddenHarbours.UI
             }
         }
 
+        /// <summary>The small button of an instrument that got no place of its own (<see cref="Pack"/>), band px.</summary>
+        public const int CardButtonW = 28, CardButtonH = 32;
+        private const int CardButtonGap = 2;
+
+        /// <summary>Where such a button stands: in a lower corner of the wheel's place, where her rim leaves the
+        /// panel free. To port the radar's, to starboard the plotter's.</summary>
+        public static Rect CardButtonRect(Rect wheel, int k, bool starboard)
+            => new Rect(starboard ? wheel.xMax - (CardButtonW + CardButtonGap) * k : wheel.xMin + CardButtonGap * k,
+                        wheel.yMin + CardButtonGap * k, CardButtonW * k, CardButtonH * k);
+
         /// <summary>A screen point in a piece's own px (origin top-left, y down, unscaled). The point
         /// is mapped whether or not it lies inside, so a drag that leaves the piece still tracks;
         /// the return says whether it is inside.</summary>

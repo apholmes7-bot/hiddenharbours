@@ -113,6 +113,19 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 helm.Steer = 0.5f;
                 Paint(ctl, helm, 10f * frames, HelmBandGlance.None);
                 Assert.AreEqual(before + 1, ctl.UploadCount, "and at once: the wheel alone");
+
+                // Much changes at once in a strip that is up: still a few a frame, and all of it in the end.
+                helm.Fit = new HelmFit(ConsoleRigKind.Cape, SounderKind.Fish, CompassMount.Dome, true, true);
+                int pieces = ctl.PieceCount, start = ctl.UploadCount;
+                for (int f = 0; f < pieces; f++)
+                {
+                    before = ctl.UploadCount;
+                    Paint(ctl, helm, 10f * frames, HelmBandGlance.None);
+                    Assert.IsTrue(ctl.Whole, "she stays up");
+                    Assert.LessOrEqual(ctl.UploadCount - before, few);
+                }
+                Assert.AreEqual(before, ctl.UploadCount, "and nothing is left over");
+                Assert.Greater(before - start, few, "premise: more than goes in one frame");
             }
             finally { ctl.ReleaseTextures(); }
         }
