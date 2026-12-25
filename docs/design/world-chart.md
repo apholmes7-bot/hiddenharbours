@@ -15,7 +15,7 @@
 The pictures: [`review/01-the-world.png`](../art/rigs/world-chart-1/review/01-the-world.png) first, on a phone. The full paper chart, five
 metres to a dot, is [`chart/world-chart.png`](../art/rigs/world-chart-1/chart/world-chart.png); the plain one with numbers, sizes and doors
 is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png). The three big cities are in section 2.5, the voyages of the cargo ships in
-section 10, and what we settled by our own recommendation in section 11.
+section 10, what we settled by our own recommendation in section 11, and a proposal for airports and small runways in section 12.
 
 ## 1. The world in ten sentences
 
@@ -198,7 +198,7 @@ canon put it beyond the Banks for the same reason.
 | **Hollett's Harbour** | 5,582 | 46 min; fair days; a day at the oars | 32 min; fair days; needs fuel there | 31 min; fair days | 24 min | 32 min |
 | **Port Harding** | 4,918 | 40 min; on the tide; fair days; a day at the oars | 28 min; on the tide; fair days; needs fuel there | 27 min; on the tide | 64 min; on the tide; needs fuel there | no: too shallow |
 | **Port St. Aubin** | 4,460 | 37 min; fair days; a day at the oars | 26 min | 24 min; on the tide | 63 min; needs fuel there | 85 min; on the tide |
-| **Kingsbridge** | 3,928 | 32 min; fair days; a day at the oars | 23 min | 22 min; on the tide | 24 min | 32 min |
+| **Kingsbridge** | 3,928 | 32 min; fair days; a day at the oars | 23 min | 22 min; on the tide | 60 min; needs fuel there | 81 min |
 <!-- end table: who -->
 
 ### 2.5 Three big cities
@@ -939,3 +939,101 @@ The director asked us to take our own advice on what was still open. This is wha
 11. **The order of building** is that of section 6: the strait, Burnt Point Shore, the Martin Islands, then the rest.
 
 Not settled, and not ours to settle: everything section 5 keeps for a Mi'kmaw, Wolastoqey, Inuit or Innu reader, and every change to other people's files.
+
+## 12. By air: where runways could go
+
+The director's word: the game will get airports at the major hubs and small runways at a few remote places, for tickets, freight and private planes.
+This section says where we would put them. It is a proposal. Nothing of it is on the player's sea chart, and no airport is drawn.
+
+![The world plan with the runways and the minutes by air and by sea](../art/rigs/world-chart-1/chart/world-by-air.png)
+
+### 12.1 Three airports, two strips, and one on the winter ice
+
+<!-- table: air -->
+| No. | Place | What | Where | Middle of the runway, x, y | It runs | Why there |
+|---|---|---|---|---|---|---|
+| 1 | **Finnigan's Landing** | airport, 700 x 30 m, paved | The farm country just north of the city's plan, between the North River and the East River | 1010, 1310 | east and west | The middle of the world: every place in the table is within five minutes of it. The planes come in low over one river and leave over the other |
+| 2 | **New Scotland** | airport, 700 x 30 m, paved | The low woods south-east of the harbour, just south of its plan | 5450, -1330 | east and west | The city on the far side of the strait. The city itself is too steep, up to 50 m, but the shore across the harbour is low. Planes come in from the sea, just south of the harbour |
+| 3 | **Kingsbridge** | airport, 700 x 30 m, paved | The forest just south of the city's plan | -3800, -900 | east and west | The city farthest away by sea. One airport serves the west: Port St. Aubin lies over the river from it, and Port Harding is the next bay |
+| 4 | **Hollett's Harbour** | short strip, 450 x 18 m, gravel | The bare rock behind the village, just north of its plan | 4040, 2830 | east and west | The place farthest north. In Hard Winter and until day 14 of Early Spring no cargo ship calls, for ice. The plane can bring the mail, the doctor and what the shop has run out of |
+| 5 | **Port Harding** | short strip, 450 x 18 m, grass | The south meadows behind the dyke, across the harbour from the town | -3893, -1677 | east-south-east and west-north-west (107°) | The only far place with level ground that is ready: the meadow is flat within ten centimetres. The harbour is dry twice a day and a ship waits for the tide; a plane does not. A good place for a player's own first plane |
+| 6 | **Martin Islands** | winter strip, 450 x 18 m, ice | The frozen lagoon, marked with spruce boughs, in Hard Winter only | 2815, 1660 | east and west | An extra, for later. The islands' own plan keeps the ice for a second version. Then no boat gets in for a while, and that is when a plane on skis can land |
+<!-- end table: air -->
+
+All six run east and west, or nearly, so the player sees a plane from the side as it lands. The strips' size was given to us; the airports' 700 by 30 m is
+our own guess.
+
+**Hollett's Harbour needs its strip most.** In Hard Winter no cargo ship calls, and a small boat gets in only in mild spells. In Early Spring a small boat can
+follow the open lanes through the ice. That voyage is what the place is for, and the plane must not take it away: the ticket rule in 12.2 sees to that.
+
+**Port Harding asks for a choice.** A strip there costs the land very little, but its artist keeps that side of the harbour empty on purpose, and from the
+strip there is only a footpath to the town. It also lies only 800 m from Kingsbridge's runway.
+
+| | A grass strip on the south meadows | No strip, a road from Kingsbridge instead |
+|---|---|---|
+| The land | five ditches in pipes | some 700 m of new road, round the end of the runway, through forest nobody has drawn |
+| What it is good for | private planes, the mail bag, visitors on foot | freight and tickets too: the road comes down the hill into the town street |
+| What it costs the place | the quiet of the south side on the days a plane comes, and a second way in for the few who fly | the port is no longer a place you reach only by water: anybody can come, at any state of the tide |
+
+We would take the strip, for private planes only, with no building and no more than a wind sock, and leave the freight to the ships. If only one strip is
+built, it should be Hollett's Harbour.
+
+### 12.2 By air and by sea
+
+<!-- table: flights -->
+| Between | Through the air, m | **Minutes by air** | By sea, m | **Minutes by sea, in the packet** |
+|---|---|---|---|---|
+| Finnigan's Landing and New Scotland | 5,166 | 4.6 | 5,227 | 39 |
+| Finnigan's Landing and Kingsbridge | 5,293 | 4.7 | 10,646 | 80 |
+| Finnigan's Landing and Hollett's Harbour | 3,390 | 3.4 | 5,318 | 40 |
+| Finnigan's Landing and Port Harding | 5,741 | 5.0 | 12,665 | 95, the last 18 in a lighter |
+| Finnigan's Landing and Martin Islands (on the ice) | 1,839 | 2.3 | 4,666 | no way in while the ice lasts; 35 in the open season |
+| New Scotland and Kingsbridge | 9,260 | 7.4 | 8,559 | 64 |
+| New Scotland and Hollett's Harbour | 4,392 | 4.1 | 5,002 | 38 |
+| New Scotland and Port Harding | 9,349 | 7.5 | 10,578 | 79, the last 18 in a lighter |
+| Kingsbridge and Hollett's Harbour | 8,682 | 7.0 | 10,668 | 80 |
+| Kingsbridge and Port Harding | 783 | 1.5 | 3,000 | 23, the last 18 in a lighter |
+| Hollett's Harbour and Port Harding | 9,124 | 7.3 | 12,687 | 95, the last 18 in a lighter |
+<!-- end table: flights -->
+
+**No paper in the project has a plane, so its speed is our guess:** 24 m a second, not quite twice the game's fastest road car, and one minute more for every
+flight to take off, turn in and stop. The sea minutes are the packet's own, under way, along the roads of section 10; waiting for a tide is not counted.
+Her road from the city to the west is long because she goes round East Point and the outside of everything. The air is measured from runway to runway and the sea
+from quay to quay. Between New Scotland and Kingsbridge the runways lie farther apart than the quays, so there the flight is the longer way, but still the quicker.
+
+**The player has shorter ways.** The player's own packet starts off Rice Point (section 11), and from there Kingsbridge is 17 minutes. A small boat with
+an engine needs 22 or 23 from the home wharf (section 2.4). The nearest runway to that wharf is the city's, so a flight west begins with the trip to the city.
+
+**A flight of five minutes takes the place of a voyage of eighty.** So we suggest one rule: a ticket can only be bought to a place the player has already
+reached by sea. First you earn the way, then you may skip it.
+
+### 12.3 What the land needs
+
+<!-- table: airland -->
+| Place | What the land needs | Whose plan it touches | New ground, m | In memory, MB |
+|---|---|---|---|---|
+| **Finnigan's Landing** | Nothing that is drawn. The country there comes new: level hay land without hedges, both rivers kept on the lines this chart gives them, and the wood by the East River ends at the plan's edge | The city's artist: three farm lanes, 3.5 m wide, leave the plan northward and would run into the runway. One is widened and leads to the airport; two end at its fence | 1,000 x 200, from 510, 1218 | 21 |
+| **New Scotland** | Trees felled, and the new country kept low, about 5 m, as the drawn corner beside it is. A road round the head of the harbour | New Scotland's artist: some 350 m of new road down the east side of the harbour. For 80 m of it the small beach reaches the plan's edge, so there it needs a low bank, or runs just outside the plan | 1,000 x 200, from 4900, -1412 | 21 |
+| **Kingsbridge** | Trees felled. At the plan's edge, 85 m from the runway, the ground falls 4 m from west to east. If the new country goes on like that, the runway can lie on it as it is | Kingsbridge's artist: Bridge Street goes on 60 m, to the south edge of the plan | 1,000 x 180, from -4300, -980 | 19, counted in section 7 already |
+| **Hollett's Harbour** | The most work of all: a level shelf cut and filled in the rock, with gravel on it. The drawn rock at the plan's edge, 60 m away, goes up and down between 10 and 15 m. No drawn ground changes | The harbour's artist: a path of some 50 m from the graveyard to the north edge | 560 x 140, from 3760, 2760 | 8 |
+| **Port Harding** | Five field ditches, half a metre deep, led through pipes under the grass. The first 90 m of the strip lie west of the plan, where nobody has drawn: the meadow goes on there, level, and the plan's west edge, shut today, opens for those 90 m. The haystacks, the barn and the track stay | The port's artist, before all others: they keep this side of the harbour empty, "there to be quiet". The town is a walk of some 400 m along the dyke, and there is no road for freight | 120 x 90, from -4140, -1670 | 1 |
+| **Martin Islands** | Nothing | The islands' artist, when the winter ice is drawn | none, inside its plan | 0 |
+<!-- end table: airland -->
+
+The heights come from the plans the other artists have drawn so far, which are not final. Those plans end 60 to 85 m short of the runways at Hollett's Harbour and
+Kingsbridge, so there the table says what stands at the edge, not under the runway: whoever draws the new country decides that.
+The new ground at Kingsbridge lies in the part of the room its artist did not need. A piece of new ground is only in memory while the player is near it.
+
+### 12.4 Where not, and why
+
+<!-- table: noair -->
+| Place | Why none |
+|---|---|
+| **St Peters** | The director's word: none here |
+| **Martin Islands, on dry ground** | The ground does not allow it. The longest straight sand, on the outer beach, is some 300 m, and it is dry only at half tide. The one longer level place, 350 m, is the village itself |
+| **Port St. Aubin** | Its level fields are 230 m long, and the hill behind the town is maple wood. Kingsbridge's runway is near: over the river by the small ferry, then about a kilometre by a road both artists have drawn |
+| **Burnt Point Shore** | One keeper lives there, and the place is meant to be empty; forest and bog |
+| **East Point** | A strip would fit, but it is not far: 17 minutes from the city by ship |
+| **Gannet Head, Cobb's Flats** | Rock with ten thousand birds, and sand that the tide covers |
+| **The rest of home** | Near enough to the city by boat, and home is meant to stay small |
+<!-- end table: noair -->

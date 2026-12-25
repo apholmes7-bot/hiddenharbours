@@ -91,3 +91,20 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 - **New to the game, as far as the papers show:** a voyage with many calls, lighters, oil and gas in drums and bottles, loading
   that takes time, room for one ship at a berth, and
   ports that shut with the season. Freight belongs to a later phase of the roadmap, so none of this is asked for now.
+
+### For the airports and strips (section 12 of the design page)
+
+- **A proposal only.** Nothing here is on the player's sea chart, no airport is drawn, and no region's rectangle moves. The places are in `air.cjs`; `checks/air.cjs` tests them.
+- **Four pieces of new ground**, if the director says yes, each a row for `docs/architecture/world-frame.md`: 1,000 x 200 m north of the city, 1,000 x 200 m south-east of New
+  Scotland's harbour, 1,000 x 180 m south of Kingsbridge, 560 x 140 m north of Hollett's Harbour. The first three each open by one road, the last by a path.
+- **Kingsbridge's** new ground lies inside the room this chart still shows for the city, in the part its artist gave back. If the airport is taken, that room must shrink to
+  the artist's own rectangle first, or two regions overlap.
+- **A fifth, small piece at Port Harding:** the first 90 m of the grass strip lie west of the plan, a corner of 120 x 90 m. The port's artist has level meadow right up to that edge. This chart's own
+  ground still shows the low end of an old inlet just outside it, so the corner must be drawn from the port's plan, not from this chart. The port's west edge is shut today: it would open along
+  the corner, y -1670 to -1580, and the corner's own three outer sides are shut instead. The strip lies so far west to keep clear of the
+  tidal creek, whose head lies 30 m beyond its east end.
+- **What each artist would have to add** stands in the table of section 12.3: a road or a path to the edge of the plan, and at Port Harding five short pipes. Nobody has been asked yet.
+  Port Harding's artist comes first: their page keeps the south side empty on purpose.
+- **New to the game, as far as the papers show:** a plane, a flight, a ticket and a wind sock. At 24 m a second a plane crosses a piece of a thousand metres in 42 seconds, not quite twice as fast as the
+  fastest car, so the pieces ahead must load that much sooner. A plane at height h stands 0.766 h higher in the picture than its shadow, so the view has to follow the plane, or it leaves the picture.
+- **The canon** has no word on flying. If the director takes this, the canon and the roadmap need a line; it is not in today's phase.
