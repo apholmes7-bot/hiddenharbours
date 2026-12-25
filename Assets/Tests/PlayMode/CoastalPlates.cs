@@ -453,7 +453,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 Debug.Log($"BIRD CHECK speed={speed} flushed {flushed}/10 morning={morning}");
             }
-            CheckTrackThroughTheYear();
+            // The eagle overhead sends him off by design, whoever walks below. She is no part of what a walk does.
+            double passes=_library.Pass.Chance;
+            _library.Pass.Chance=0;
+            try { CheckTrackThroughTheYear(); }
+            finally { _library.Pass.Chance=passes; }
             Assert.IsTrue(_flock.QuietPaths);
             Step(morning,far);
             var fen=_flock.Decision(0);
