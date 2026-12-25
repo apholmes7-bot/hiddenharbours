@@ -130,7 +130,11 @@
      [-211, 336.75],
      [-210, 329.25]
     ],
-    "top": 21.5
+    "top": 21.5,
+    "summit": {
+     "at": [-8.25, 400.75],
+     "z": 21.806
+    }
    },
    {
     "id": "hill.mis_west",
@@ -225,7 +229,11 @@
      [-297.25, 26.63],
      [-294.75, 34.88]
     ],
-    "top": 17.5
+    "top": 17.5,
+    "summit": {
+     "at": [-384.25, 108.75],
+     "z": 18.109
+    }
    },
    {
     "id": "hill.mis_east",
@@ -312,9 +320,14 @@
      [302.75, 67.31],
      [307.75, 63.44]
     ],
-    "top": 18.5
+    "top": 18.5,
+    "summit": {
+     "at": [345.75, 177.25],
+     "z": 19.639
+    }
    }
   ],
+  "hill_rule": "top: the number the hill is shaped with; summit: the highest texel of the height texture on it, and where",
   "bars": [
    {
     "id": "bar.mis_west_spit",
@@ -445,6 +458,145 @@
     [150, 262]
    ]
   },
+  "worn": [
+   {
+    "what": "before the smokehouses",
+    "half": 1.7,
+    "pts": [
+     [-124, 287.4],
+     [-90, 286.4],
+     [-58, 287.2],
+     [-40, 287.6]
+    ]
+   },
+   {
+    "what": "from the row to the track",
+    "half": 0.9,
+    "pts": [
+     [-104, 286.6],
+     [-98, 281]
+    ]
+   },
+   {
+    "what": "from the box shed to the track",
+    "half": 0.8,
+    "pts": [
+     [-60, 287],
+     [-52, 281.4]
+    ]
+   },
+   {
+    "what": "up from the west bridge",
+    "half": 1.2,
+    "pts": [
+     [-95, 270],
+     [-95.4, 276],
+     [-94.4, 283]
+    ]
+   },
+   {
+    "what": "up from the middle bridge",
+    "half": 1.4,
+    "pts": [
+     [-14, 270],
+     [-14, 283]
+    ]
+   },
+   {
+    "what": "up from the east bridge",
+    "half": 1.2,
+    "pts": [
+     [56, 270],
+     [56.3, 275],
+     [55.4, 282]
+    ]
+   },
+   {
+    "what": "before the store",
+    "half": 1.6,
+    "pts": [
+     [24, 291.6],
+     [40, 291.4]
+    ]
+   },
+   {
+    "what": "where nets are mended",
+    "half": 1.5,
+    "pts": [
+     [66, 287.4],
+     [82, 283.8],
+     [92, 285.4]
+    ]
+   },
+   {
+    "what": "from the shed to the capstan",
+    "half": 1.3,
+    "pts": [
+     [96, 285],
+     [104, 287],
+     [108.6, 284.2],
+     [118, 282.4],
+     [130, 282]
+    ]
+   },
+   {
+    "what": "round the capstan, at the bars",
+    "half": 3.4,
+    "pts": [
+     [130.8, 282.4],
+     [131.2, 282.4]
+    ]
+   },
+   {
+    "what": "where boats are hauled",
+    "half": 1.5,
+    "pts": [
+     [131, 281],
+     [131.4, 271],
+     [131, 262]
+    ]
+   },
+   {
+    "what": "down to the hulls on the west side",
+    "half": 1,
+    "pts": [
+     [116, 282.6],
+     [114.6, 275],
+     [112.4, 267.4]
+    ]
+   },
+   {
+    "what": "down to the hulls on the east side",
+    "half": 1,
+    "pts": [
+     [133, 281.4],
+     [142.6, 275.4],
+     [149, 267.6]
+    ]
+   }
+  ],
+  "red_earth": [
+   {
+    "what": "the shed's door",
+    "at": [104, 287.3],
+    "r": [2.7, 1.3]
+   },
+   {
+    "what": "by the steam box",
+    "at": [107.8, 284.6],
+    "r": [2, 1]
+   },
+   {
+    "what": "the stringing table",
+    "at": [-86.4, 288.7],
+    "r": [2.7, 0.9]
+   },
+   {
+    "what": "the smoker's door",
+    "at": [-96.6, 288.8],
+    "r": [1.8, 0.9]
+   }
+  ],
   "sea_cliffs": [
    {
     "id": "cliff.mis_west_head",
@@ -551,7 +703,7 @@
   ],
   "pools": {
    "id": "pools.mis_east",
-   "what": "tide pools on the ledge under the east hill",
+   "what": "the ledge under the east hill, with nine of the pools",
    "poly": [
     [415, 112],
     [432, 116],
@@ -561,136 +713,171 @@
     [416, 196]
    ],
    "top": -0.4,
-   "list": [
-    [
-     434.4,
-     126.6,
-     2.4,
-     1.4,
-     0.3,
-     0.5
-    ],
-    [
-     431.8,
-     134.6,
-     3.1,
-     1.8,
-     -0.2,
-     0.6
-    ],
-    [
-     436.8,
-     141.6,
-     1.8,
-     1.2,
-     0.4,
-     0.45
-    ],
-    [
-     432.2,
-     148.4,
-     2,
-     1.3,
-     0.1,
-     0.5
-    ],
-    [
-     437.4,
-     154.6,
-     2.8,
-     1.7,
-     0.5,
-     0.6
-    ],
-    [
-     432.6,
-     162,
-     1.7,
-     1.2,
-     0,
-     0.45
-    ],
-    [
-     436.6,
-     168.6,
-     3.2,
-     1.8,
-     -0.3,
-     0.7
-    ],
-    [
-     431.4,
-     175.6,
-     2,
-     1.3,
-     0.2,
-     0.5
-    ],
-    [
-     434.8,
-     183,
-     2.5,
-     1.4,
-     -0.2,
-     0.55
-    ],
-    [
-     -404,
-     -71.2,
-     2.3,
-     1.2,
-     0.1,
-     0.5
-    ],
-    [
-     -393.4,
-     -66,
-     2.7,
-     1.4,
-     -0.15,
-     0.6
-    ],
-    [
-     -383.8,
-     -72.6,
-     1.8,
-     1.1,
-     0.3,
-     0.45
-    ],
-    [
-     -364.6,
-     -65.6,
-     2,
-     1.2,
-     0.1,
-     0.5
-    ],
-    [
-     334.6,
-     40.8,
-     2.2,
-     1.2,
-     0.1,
-     0.5
-    ],
-    [
-     346,
-     41,
-     1.6,
-     1,
-     -0.2,
-     0.45
-    ],
-    [
-     360.4,
-     42.6,
-     2.4,
-     1.3,
-     0.15,
-     0.55
-    ]
-   ]
+   "groups": [
+    {
+     "id": "pools.mis_east",
+     "what": "on the ledge under the east hill, where children are shown them",
+     "list": [
+      {
+       "id": "pool.mis_east_1",
+       "at": [434.4, 126.6],
+       "half_long": 2.4,
+       "half_short": 1.4,
+       "turn": 0.3,
+       "deep": 0.5,
+       "level": -0.686
+      },
+      {
+       "id": "pool.mis_east_2",
+       "at": [431.8, 134.6],
+       "half_long": 3.1,
+       "half_short": 1.8,
+       "turn": -0.2,
+       "deep": 0.6,
+       "level": -0.431
+      },
+      {
+       "id": "pool.mis_east_3",
+       "at": [436.8, 141.6],
+       "half_long": 1.8,
+       "half_short": 1.2,
+       "turn": 0.4,
+       "deep": 0.45,
+       "level": -0.695
+      },
+      {
+       "id": "pool.mis_east_4",
+       "at": [432.2, 148.4],
+       "half_long": 2,
+       "half_short": 1.3,
+       "turn": 0.1,
+       "deep": 0.5,
+       "level": -0.134
+      },
+      {
+       "id": "pool.mis_east_5",
+       "at": [437.4, 154.6],
+       "half_long": 2.8,
+       "half_short": 1.7,
+       "turn": 0.5,
+       "deep": 0.6,
+       "level": -0.401
+      },
+      {
+       "id": "pool.mis_east_6",
+       "at": [432.6, 162],
+       "half_long": 1.7,
+       "half_short": 1.2,
+       "turn": 0,
+       "deep": 0.45,
+       "level": -0.106
+      },
+      {
+       "id": "pool.mis_east_7",
+       "at": [436.6, 168.6],
+       "half_long": 3.2,
+       "half_short": 1.8,
+       "turn": -0.3,
+       "deep": 0.7,
+       "level": -0.493
+      },
+      {
+       "id": "pool.mis_east_8",
+       "at": [431.4, 175.6],
+       "half_long": 2,
+       "half_short": 1.3,
+       "turn": 0.2,
+       "deep": 0.5,
+       "level": -0.286
+      },
+      {
+       "id": "pool.mis_east_9",
+       "at": [434.8, 183],
+       "half_long": 2.5,
+       "half_short": 1.4,
+       "turn": -0.2,
+       "deep": 0.55,
+       "level": -0.748
+      }
+     ]
+    },
+    {
+     "id": "pools.mis_arches",
+     "what": "on the shelf under the arches' cliff, the west hill",
+     "list": [
+      {
+       "id": "pool.mis_arches_1",
+       "at": [-404, -71.2],
+       "half_long": 2.3,
+       "half_short": 1.2,
+       "turn": 0.1,
+       "deep": 0.5,
+       "level": -1.295
+      },
+      {
+       "id": "pool.mis_arches_2",
+       "at": [-393.4, -66],
+       "half_long": 2.7,
+       "half_short": 1.4,
+       "turn": -0.15,
+       "deep": 0.6,
+       "level": -1.649
+      },
+      {
+       "id": "pool.mis_arches_3",
+       "at": [-383.8, -72.6],
+       "half_long": 1.8,
+       "half_short": 1.1,
+       "turn": 0.3,
+       "deep": 0.45,
+       "level": -1.022
+      },
+      {
+       "id": "pool.mis_arches_4",
+       "at": [-364.6, -65.6],
+       "half_long": 2,
+       "half_short": 1.2,
+       "turn": 0.1,
+       "deep": 0.5,
+       "level": -1.349
+      }
+     ]
+    },
+    {
+     "id": "pools.mis_swallows",
+     "what": "on the shelf under the swallows' cliff, the east hill",
+     "list": [
+      {
+       "id": "pool.mis_swallows_1",
+       "at": [334.6, 40.8],
+       "half_long": 2.2,
+       "half_short": 1.2,
+       "turn": 0.1,
+       "deep": 0.5,
+       "level": -1.759
+      },
+      {
+       "id": "pool.mis_swallows_2",
+       "at": [346, 41],
+       "half_long": 1.6,
+       "half_short": 1,
+       "turn": -0.2,
+       "deep": 0.45,
+       "level": -1.373
+      },
+      {
+       "id": "pool.mis_swallows_3",
+       "at": [360.4, 42.6],
+       "half_long": 2.4,
+       "half_short": 1.3,
+       "turn": 0.15,
+       "deep": 0.55,
+       "level": -1.222
+      }
+     ]
+    }
+   ],
+   "rule": "at: the middle; half_long and half_short along and across the way it is turned (turn: radians, anticlockwise from east); deep: metres of water in the middle when the tide has gone; level: metres about mean sea, the same as in the still-water map. The rim is uneven by a tenth or so"
   },
   "brows": [
    {
@@ -710,23 +897,35 @@
     "id": "brow.mis_east_foot",
     "drop": 1.8,
     "pts": [
-     [-4, 341],
-     [18, 334],
-     [44, 331],
-     [70, 332],
-     [94, 339],
-     [104, 345]
+     [24, 334.4],
+     [42, 331.4],
+     [58, 330.6],
+     [74, 332],
+     [90, 335.8],
+     [104, 340.6],
+     [113, 344]
     ]
    },
    {
     "id": "brow.mis_hall",
     "drop": 2,
+    "end": 7,
     "pts": [
-     [-138, 392],
-     [-114, 385],
-     [-88, 382],
-     [-62, 383],
-     [-46, 388]
+     [-146, 395],
+     [-133, 391],
+     [-119, 387.6],
+     [-104, 386]
+    ]
+   },
+   {
+    "id": "brow.mis_hall_2",
+    "drop": 1.5,
+    "end": 6,
+    "pts": [
+     [-92, 380.6],
+     [-80, 379.4],
+     [-68, 381.6],
+     [-60, 385.4]
     ]
    },
    {
@@ -934,6 +1133,210 @@
     ]
    }
   ],
+  "guts": [
+   {
+    "id": "gut.mis_west_1",
+    "pts": [
+     [-265.6, 168],
+     [-271, 172.5],
+     [-276, 171],
+     [-280, 176],
+     [-286, 174],
+     [-291, 180]
+    ],
+    "arms": [
+     [
+      2,
+      [-279, 165],
+      [-285, 163],
+      [-291, 165.6]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_west_2",
+    "pts": [
+     [-243.6, 194.6],
+     [-249.5, 199.5],
+     [-252, 205],
+     [-258, 205.5],
+     [-261, 212],
+     [-267, 213],
+     [-271, 219]
+    ],
+    "arms": [
+     [
+      3,
+      [-263, 201],
+      [-265, 195],
+      [-271, 194]
+     ],
+     [
+      4,
+      [-256.6, 218],
+      [-259, 225]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_west_3",
+    "pts": [
+     [-217.4, 223.8],
+     [-223, 228.6],
+     [-222.4, 234.6],
+     [-228, 238],
+     [-227, 244.6],
+     [-233, 248],
+     [-234, 254]
+    ],
+    "arms": [
+     [
+      3,
+      [-234.6, 236],
+      [-238, 230.6],
+      [-243.6, 231.4]
+     ],
+     [
+      4,
+      [-221, 248],
+      [-220, 255]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_west_4",
+    "pts": [
+     [-188.8, 248.2],
+     [-192.4, 254.4],
+     [-189.6, 259.6],
+     [-194, 264.4],
+     [-200, 263.6],
+     [-204.6, 268.6]
+    ],
+    "arms": [
+     [
+      3,
+      [-191.6, 270.4],
+      [-186, 272.6]
+     ],
+     [
+      4,
+      [-204.4, 258.4],
+      [-210.6, 258.8]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_east_1",
+    "pts": [
+     [230.8, 228.4],
+     [236.6, 233.4],
+     [238.4, 239.4],
+     [244.4, 239.6],
+     [247.4, 245.4],
+     [252.4, 241.4],
+     [255.4, 236.4]
+    ],
+    "arms": [
+     [
+      2,
+      [234, 244.6],
+      [236, 250.4],
+      [232.6, 255]
+     ],
+     [
+      4,
+      [244.4, 251],
+      [247, 256]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_east_2",
+    "pts": [
+     [200.8, 269.8],
+     [207.4, 272.4],
+     [211.4, 268.6],
+     [216.6, 271.4],
+     [217.6, 277.4],
+     [223.6, 278.4]
+    ],
+    "arms": [
+     [
+      3,
+      [221, 266.4],
+      [227.4, 267.4]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_spit_1",
+    "pts": [
+     [-280.6, 2.8],
+     [-287, 4.6],
+     [-290.6, 0.6],
+     [-296, 3],
+     [-297, 9.4],
+     [-302.4, 11.4]
+    ],
+    "arms": [
+     [
+      2,
+      [-292.4, -6],
+      [-298, -8.6],
+      [-299, -14.4]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_spit_2",
+    "pts": [
+     [-277.4, -37.4],
+     [-284, -35.4],
+     [-287.4, -39.6],
+     [-293, -37],
+     [-295.4, -43],
+     [-301, -43.6]
+    ],
+    "arms": [
+     [
+      2,
+      [-288.6, -46.4],
+      [-294, -49.6],
+      [-295.6, -56]
+     ],
+     [
+      3,
+      [-296, -31],
+      [-293.6, -25]
+     ]
+    ]
+   },
+   {
+    "id": "gut.mis_spit_3",
+    "pts": [
+     [-272.6, -79.4],
+     [-279.4, -81],
+     [-282.4, -76.6],
+     [-288, -78.6],
+     [-289.4, -84.6],
+     [-295, -86.4]
+    ],
+    "arms": [
+     [
+      2,
+      [-284.4, -70],
+      [-290, -67.6],
+      [-292.6, -62.4]
+     ],
+     [
+      4,
+      [-286.4, -90.6],
+      [-288.6, -96.4]
+     ]
+    ]
+   }
+  ],
   "dredges": [
    {
     "id": "basin.mis_harbour",
@@ -1063,7 +1466,7 @@
       {
        "id": "range.mis_outer_back",
        "what": "the outer back mark",
-       "at": [40, -91.2],
+       "at": [40, -93.9],
        "height": 5.6,
        "line": "outer"
       },
@@ -1373,7 +1776,7 @@
       {
        "id": "range.mis_outer_back",
        "what": "the outer back mark",
-       "at": [64, -91.2],
+       "at": [64, -93.9],
        "height": 5.6,
        "line": "outer"
       },
@@ -1688,7 +2091,7 @@
       {
        "id": "range.mis_outer_back",
        "what": "the outer back mark",
-       "at": [18, -91.2],
+       "at": [18, -93.9],
        "height": 5.6,
        "line": "outer"
       },
@@ -2061,14 +2464,14 @@
     "longest": 110,
     "maxDraught": 6.5,
     "what": "the tanker and anything over 60 m lies here in sand, open from south-east to south-west; lighters come out to her",
-    "bed": -10.832,
+    "bed": -10.539,
     "water": {
-     "spring_low": 8.632,
-     "neap_low": 9.842,
-     "mean": 10.832,
-     "spring_high": 13.032
+     "spring_low": 8.339,
+     "neap_low": 9.549,
+     "mean": 10.539,
+     "spring_high": 12.739
     },
-    "under_keel_at_lowest": 2.132
+    "under_keel_at_lowest": 1.839
    }
   ]
  },
@@ -2925,6 +3328,48 @@
     [334, 224],
     [342, 212],
     [343.4, 198]
+   ]
+  },
+  {
+   "id": "path.mis_byre_1",
+   "width": 0.8,
+   "pts": [
+    [-128, 334],
+    [-130.4, 331],
+    [-135.4, 328.6],
+    [-140, 329]
+   ]
+  },
+  {
+   "id": "path.mis_byre_2",
+   "width": 0.8,
+   "pts": [
+    [70, 417],
+    [66.6, 413],
+    [61.4, 410.4],
+    [56, 411]
+   ]
+  },
+  {
+   "id": "path.mis_byre_3",
+   "width": 0.8,
+   "pts": [
+    [-420, 95],
+    [-413.6, 96],
+    [-403.6, 100],
+    [-398.8, 106],
+    [-399.4, 115],
+    [-406, 124]
+   ]
+  },
+  {
+   "id": "path.mis_byre_4",
+   "width": 0.8,
+   "pts": [
+    [324, 200],
+    [318.6, 200.8],
+    [314, 203],
+    [310, 205]
    ]
   }
  ],
@@ -4096,10 +4541,10 @@
   {
    "id": "kept.mis_church",
    "poly": [
-    [-32, 397],
-    [-8, 397],
-    [-6, 416],
-    [-34, 416]
+    [-32.9, 399.5],
+    [-9, 399.5],
+    [-9, 417.5],
+    [-32.9, 417.5]
    ]
   },
   {
@@ -4188,578 +4633,202 @@
   ]
  },
  "posts": {
-  "rule": "where people stand and work: from, to, what, x, y; hours of a summer day unless a season is named",
+  "rule": "where people stand and work, and what is done there. The places only: who comes, at what hours and in which season is in lists/people.json, and that list is the one to use. Hands aboard a boat are in it by their boat and have no place here",
   "list": [
    {
-    "id": "post.mis_stringer_a",
-    "job": "puts herring on the rods",
-    "day": [
-     [
-      6,
-      12,
-      "at the stringing table",
-      -88.4,
-      288.8
-     ],
-     [
-      13,
-      17,
-      "at the stringing table",
-      -88.4,
-      288.8
-     ]
-    ]
+    "id": "post.mis_stringing",
+    "what": "herring go on the rods, at the table",
+    "at": [-87, 289]
    },
    {
-    "id": "post.mis_stringer_b",
-    "job": "puts herring on the rods",
-    "day": [
-     [
-      6,
-      12,
-      "at the stringing table",
-      -85.2,
-      288.8
-     ],
-     [
-      13,
-      17,
-      "hanging rods on the horse",
-      -92.2,
-      286.6
-     ]
-    ]
+    "id": "post.mis_stringing_seat",
+    "what": "the same, sitting on a box by the tub",
+    "at": [-82.3, 287.5]
    },
    {
-    "id": "post.mis_stringer_c",
-    "job": "an older hand, sits to it",
-    "day": [
-     [
-      7,
-      12,
-      "on a box by the tub",
-      -82.2,
-      287.6
-     ],
-     [
-      13,
-      16,
-      "on a box by the tub",
-      -82.2,
-      287.6
-     ]
-    ]
+    "id": "post.mis_horse",
+    "what": "rods are hung on the horse",
+    "at": [-92.3, 286.5]
    },
    {
-    "id": "post.mis_smoker",
-    "job": "keeps the smokehouse fires",
-    "day": [
-     [
-      5,
-      7,
-      "raking the coals",
-      -96.4,
-      288.4
-     ],
-     [
-      9,
-      11,
-      "splitting drift wood",
-      -70.4,
-      287
-     ],
-     [
-      15,
-      16,
-      "opening the vents",
-      -76.4,
-      288.2
-     ],
-     [
-      20,
-      22,
-      "banking the fires",
-      -96.4,
-      288.4
-     ]
-    ]
+    "id": "post.mis_rods",
+    "what": "rods are carried to the smokehouses and back",
+    "at": [-99, 285.2]
    },
    {
-    "id": "post.mis_barrow",
-    "job": "wheels herring from the wharf",
-    "day": [
-     [
-      5,
-      9,
-      "over the bridge with a barrow",
-      -14,
-      262
-     ],
-     [
-      9,
-      11,
-      "before the row",
-      -100,
-      283
-     ]
-    ]
+    "id": "post.mis_fires",
+    "what": "the smokehouse fires are raked and banked",
+    "at": [-97.3, 288.7]
    },
    {
-    "id": "post.mis_packer",
-    "job": "packs and nails boxes",
-    "day": [
-     [
-      8,
-      12,
-      "before the box shed",
-      -61.4,
-      288.4
-     ],
-     [
-      13,
-      17,
-      "before the box shed",
-      -61.4,
-      288.4
-     ]
-    ]
+    "id": "post.mis_splitting",
+    "what": "drift wood is split",
+    "at": [-71.4, 286.6]
    },
    {
-    "id": "post.mis_tally",
-    "job": "counts what comes ashore",
-    "day": [
-     [
-      5,
-      11,
-      "on the wharf by the scale",
-      -2.4,
-      251.6
-     ],
-     [
-      13,
-      16,
-      "at the freight shed",
-      -66,
-      252.4
-     ]
-    ]
+    "id": "post.mis_vents",
+    "what": "the vents are looked at",
+    "at": [-74, 286.8]
+   },
+   {
+    "id": "post.mis_boxes",
+    "what": "smoked herring is packed and nailed up",
+    "at": [-61.2, 288.2]
+   },
+   {
+    "id": "post.mis_barrow_bridge",
+    "what": "herring is wheeled over the bridge",
+    "at": [-13.6, 257.4]
+   },
+   {
+    "id": "post.mis_barrow_row",
+    "what": "and up to the row",
+    "at": [-104.6, 284.4]
+   },
+   {
+    "id": "post.mis_scale",
+    "what": "what comes ashore is weighed and counted",
+    "at": [-3.1, 251.5]
+   },
+   {
+    "id": "post.mis_freight",
+    "what": "what goes away is counted, before the freight shed",
+    "at": [-64.6, 252.2]
    },
    {
     "id": "post.mis_hoist",
-    "job": "works the hoist",
-    "day": [
-     [
-      9,
-      12,
-      "at the hoist, when the packet is in",
-      -82,
-      251.2
-     ]
-    ]
+    "what": "the hoist is worked, while the packet is in",
+    "at": [-81.6, 249.4]
    },
    {
-    "id": "post.mis_boat_a",
-    "job": "herring boat, four hands: fishes in the dark, hoes in the afternoon",
-    "day": [
-     [
-      5,
-      8.5,
-      "dipping herring up to the wharf",
-      -16.4,
-      249.4
-     ],
-     [
-      14,
-      17,
-      "in the potatoes",
-      -168,
-      324
-     ]
-    ]
+    "id": "post.mis_landing_1",
+    "what": "the fall is hauled and the tub taken",
+    "at": [-19, 249.9]
    },
    {
-    "id": "post.mis_boat_b",
-    "job": "herring boat",
-    "day": [
-     [
-      5,
-      8.5,
-      "aboard, filling the tub",
-      -13,
-      246
-     ],
-     [
-      14,
-      18,
-      "in the hay",
-      -88,
-      342
-     ]
-    ]
+    "id": "post.mis_mending",
+    "what": "net is mended",
+    "at": [83, 284.2]
    },
    {
-    "id": "post.mis_boat_c",
-    "job": "herring boat",
-    "day": [
-     [
-      5.5,
-      9,
-      "aboard, filling the tub",
-      2,
-      246
-     ],
-     [
-      13,
-      17,
-      "in the hay",
-      340,
-      192
-     ]
-    ]
+    "id": "post.mis_hulls_west",
+    "what": "a hull is planked and caulked",
+    "at": [112.1, 267.7]
    },
    {
-    "id": "post.mis_boat_d",
-    "job": "herring boat",
-    "day": [
-     [
-      5.5,
-      9,
-      "at the landing boom",
-      -1,
-      249.6
-     ],
-     [
-      15,
-      18,
-      "mending net",
-      82,
-      285
-     ]
-    ]
+    "id": "post.mis_steam_box",
+    "what": "planks are steamed",
+    "at": [107.4, 284.4]
    },
    {
-    "id": "post.mis_builder_a",
-    "job": "mends boats on the beach",
-    "day": [
-     [
-      7,
-      12,
-      "on a hull on the rollers",
-      114,
-      272
-     ],
-     [
-      13,
-      17,
-      "at the steam box",
-      108,
-      285
-     ]
-    ]
-   },
-   {
-    "id": "post.mis_builder_b",
-    "job": "mends boats on the beach",
-    "day": [
-     [
-      7,
-      12,
-      "caulking",
-      118,
-      273
-     ],
-     [
-      13,
-      17,
-      "on a hull on the rollers",
-      148,
-      273
-     ]
-    ]
+    "id": "post.mis_hulls_east",
+    "what": "a hull is caulked",
+    "at": [148.6, 267.2]
    },
    {
     "id": "post.mis_capstan",
-    "job": "two at the bars when a boat comes up",
-    "day": [
-     [
-      10,
-      11,
-      "at the capstan",
-      129,
-      281.6
-     ],
-     [
-      16,
-      17,
-      "at the capstan",
-      133,
-      281.6
-     ]
-    ]
-   },
-   {
-    "id": "post.mis_store",
-    "job": "keeps the store and the post",
-    "day": [
-     [
-      8,
-      12,
-      "at the door",
-      34,
-      292.4
-     ],
-     [
-      13,
-      18,
-      "at the door",
-      34,
-      292.4
-     ]
-    ]
-   },
-   {
-    "id": "post.mis_teacher",
-    "job": "the school",
-    "day": [
-     [
-      8.5,
-      9,
-      "at the bell",
-      60,
-      367.8
-     ],
-     [
-      12,
-      13,
-      "on the step",
-      63,
-      367.8
-     ]
-    ],
-    "season": "!summer"
+    "what": "two walk the bars when a boat comes up",
+    "at": [131.1, 282.4]
    },
    {
     "id": "post.mis_children",
-    "job": "five of them",
-    "day": [
-     [
-      9,
-      12,
-      "on the beach by the yard",
-      160,
-      268.6
-     ],
-     [
-      13,
-      17,
-      "on the beach by the yard",
-      160,
-      268.6
-     ]
-    ],
-    "season": "summer"
+    "what": "children on the beach by the yard, in the holidays",
+    "at": [163.6, 268.4]
    },
    {
-    "id": "post.mis_minister",
-    "job": "the church",
-    "day": [
-     [
-      9,
-      10,
-      "in the churchyard",
-      -28,
-      400
-     ]
-    ]
+    "id": "post.mis_store",
+    "what": "the store and the post",
+    "at": [34.6, 291.8]
    },
    {
-    "id": "post.mis_shepherd",
-    "job": "sheep on the salt grass, a goat or two",
-    "day": [
-     [
-      6,
-      8,
-      "on the west salt grass",
-      -284,
-      208
-     ],
-     [
-      17,
-      19,
-      "on the west salt grass",
-      -262,
-      232
-     ]
-    ]
+    "id": "post.mis_school_bell",
+    "what": "the school bell is rung",
+    "at": [60, 367.4]
    },
    {
-    "id": "post.mis_hay_a",
-    "job": "hay, July to September",
-    "day": [
-     [
-      9,
-      12,
-      "raking",
-      334,
-      193
-     ],
-     [
-      13,
-      18,
-      "pitching to the barrack",
-      340,
-      197
-     ]
-    ],
-    "season": "summer"
+    "id": "post.mis_school_step",
+    "what": "the school's step at noon",
+    "at": [63.2, 367.4]
    },
    {
-    "id": "post.mis_hay_b",
-    "job": "hay",
-    "day": [
-     [
-      9,
-      12,
-      "mowing round the hill",
-      356,
-      190
-     ],
-     [
-      13,
-      18,
-      "on the load",
-      344,
-      194
-     ]
-    ],
-    "season": "summer"
+    "id": "post.mis_churchyard",
+    "what": "the church and its yard",
+    "at": [-26.4, 401.5]
    },
    {
-    "id": "post.mis_hay_c",
-    "job": "hay",
-    "day": [
-     [
-      13,
-      18,
-      "raking after the cart",
-      330,
-      190
-     ]
-    ],
-    "season": "summer"
+    "id": "post.mis_potatoes_n",
+    "what": "the town's potatoes",
+    "at": [-168, 324.6]
+   },
+   {
+    "id": "post.mis_hay_n",
+    "what": "the town's hay",
+    "at": [-87.6, 340.4]
+   },
+   {
+    "id": "post.mis_salt_grass_1",
+    "what": "the sheep are looked over in the morning",
+    "at": [-284, 204]
+   },
+   {
+    "id": "post.mis_salt_grass_2",
+    "what": "and at evening",
+    "at": [-252, 236]
+   },
+   {
+    "id": "post.mis_hay_rake",
+    "what": "hay is raked",
+    "at": [333.4, 192]
+   },
+   {
+    "id": "post.mis_hay_pitch",
+    "what": "hay is pitched to the barrack",
+    "at": [335.3, 194.9]
+   },
+   {
+    "id": "post.mis_hay_mow",
+    "what": "hay is mown, round the hill",
+    "at": [357, 190.4]
+   },
+   {
+    "id": "post.mis_hay_load",
+    "what": "the load is trodden",
+    "at": [343.3, 194.6]
+   },
+   {
+    "id": "post.mis_hay_cart",
+    "what": "raking after the cart",
+    "at": [347.2, 191.4]
    },
    {
     "id": "post.mis_washing",
-    "job": "hangs washing at the four houses",
-    "day": [
-     [
-      9,
-      10,
-      "at the line",
-      -394,
-      56.4
-     ]
-    ]
+    "what": "washing is hung at the four houses",
+    "at": [-389.6, 51.9]
    },
    {
     "id": "post.mis_watch",
-    "job": "the life saving station's watch",
-    "day": [
-     [
-      0,
-      24,
-      "in the lookout or on the beach",
-      381,
-      288.8
-     ]
-    ]
+    "what": "the life saving station's watch",
+    "at": [384.4, 288.4]
    },
    {
     "id": "post.mis_patrol",
-    "job": "walks the long beach",
-    "day": [
-     [
-      5,
-      6.5,
-      "on the beach",
-      414,
-      440
-     ],
-     [
-      20,
-      22,
-      "on the beach",
-      414,
-      440
-     ]
-    ]
+    "what": "the long beach is walked",
+    "at": [414, 440]
    },
    {
-    "id": "post.mis_ferry",
-    "job": "the lagoon boat, round the three hills",
-    "day": [
-     [
-      8,
-      9,
-      "at the west stage",
-      -276,
-      39
-     ],
-     [
-      12,
-      13,
-      "at the east stage",
-      230,
-      136.2
-     ],
-     [
-      17,
-      18,
-      "at the west stage",
-      -276,
-      39
-     ]
-    ]
+    "id": "post.mis_ferry_west",
+    "what": "the lagoon boat is met at the west stage",
+    "at": [-272.4, 39.2]
    },
    {
-    "id": "post.mis_eeler",
-    "job": "eels and mussels in the lagoon",
-    "day": [
-     [
-      6,
-      10,
-      "in a flat boat",
-      -128,
-      40
-     ]
-    ]
+    "id": "post.mis_lamps",
+    "what": "the wharf lamps are lit",
+    "at": [20, 251.6]
    },
    {
-    "id": "post.mis_lamplighter",
-    "job": "the range lamps and the wharf lamps",
-    "day": [
-     [
-      19.5,
-      20.5,
-      "on the wharf",
-      20,
-      252.6
-     ]
-    ]
-   },
-   {
-    "id": "post.mis_mail",
-    "job": "three hands and an ice boat",
-    "day": [
-     [
-      8,
-      10,
-      "coming in over the lagoon ice",
-      126,
-      250
-     ]
-    ],
-    "season": "winter"
+    "id": "post.mis_ice",
+    "what": "the mail comes in over the lagoon ice, winter only",
+    "at": [124.2, 256.1]
    }
   ]
  },
@@ -4796,7 +4865,7 @@
     "n": 1,
     "id": "keyscene.mis_range",
     "name": "the range marks lined up",
-    "box": [17.1, 42.1, -99.6, -85.6],
+    "box": [23.4, 48.4, -102.3, -88.3],
     "hour": "day",
     "season": "summer",
     "tide": 1.1
@@ -5219,6 +5288,7 @@
  "stats": {
   "texels": 4992000,
   "heightRange": [-24.649, 21.806],
+  "stillTexels": 577,
   "waterShare": {
    "spring_low": 0.689,
    "mean": 0.845,
@@ -5226,24 +5296,24 @@
   },
   "paintM2": {
    "Silt": 624988.75,
-   "Ripple": 375390.25,
-   "Grass": 89969.5,
+   "Ripple": 375409,
+   "Grass": 91324.5,
    "Eelgrass": 54860,
-   "Sand": 37449.5,
-   "Marram": 25458.75,
-   "Mud": 16226.25,
+   "Sand": 40811.25,
+   "Marram": 25310.25,
+   "Mud": 16647.25,
    "Ledge": 5988.75,
-   "Path": 3362,
-   "Marsh": 3064,
-   "Heath": 2397,
-   "Dirt": 1985.5,
+   "Marsh": 2930.25,
+   "Path": 2136.75,
    "Rockweed": 1549.25,
    "Musselbed": 1293.5,
-   "Shingle": 1085,
-   "Sedge": 804,
+   "Heath": 1030,
+   "Shingle": 707.5,
    "Irishmoss": 694,
-   "Lawn": 644,
+   "Sedge": 642.5,
+   "Lawn": 582,
    "Tilled": 536.5,
+   "Dirt": 304.5,
    "Talus": 253.5
   }
  },
@@ -5252,9 +5322,17 @@
    "file": "MartinIslandsSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2080 x 2400",
    "decode": "height = -28 + 56 x code / 65535",
-   "fileBytes": 8037343,
-   "fileSha256": "4e6d65d751ca48f24b04ad5d1dd6041e4b6f4c757d6e177c843cb782b0b05cbf",
-   "pixelsSha256": "599970dea39c9ed5e39d8527ec1c81508cf5c67732fc7a6097ca2902a258f74c"
+   "fileBytes": 8037891,
+   "fileSha256": "e0bbdce8cd4aa07a108375a40affd17ced142998480560a541d3fe8d8b8cf952",
+   "pixelsSha256": "ccebdb0312402f7cadb69e2132f8250059dc004e26eeb37be4ea6a339ae65cf3"
+  },
+  "still": {
+   "file": "MartinIslandsSeabed_StillTex_plan.png",
+   "format": "the same",
+   "decode": "code 0 = no still water; else level = -28 + 56 x code / 65535 (filter the codes, then decode)",
+   "fileBytes": 10173,
+   "fileSha256": "e9b57d18ca919db7ca5e38e928dec05634862c0bdf4156749dfc730993b40e72",
+   "pixelsSha256": "65f839e13d23e938677f75d8b44484d6704f1a489dc4df94d5544cbb7cadfd38"
   },
   "bar_b": {
    "file": "MartinIslandsBarB_HeightTex_plan.png",
@@ -5276,25 +5354,25 @@
    "file": "MartinIslandsSplatA.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 177548,
-   "fileSha256": "7e58a110dd136eaad7cf8eb0f906088c1b436c2c89e71bf52f285eaa1abe2a6b",
-   "pixelsSha256": "641748f963da38d1b90f7b0112fda0b599642a623cda1389097c3bd8110fc62f"
+   "fileBytes": 158483,
+   "fileSha256": "ef688bf223b9504f565dc460f6c60872e1b39401f71ead7375124497e01a9226",
+   "pixelsSha256": "b35f159de359246c5981f73fc5076020bbabd9cd5a303f20e281757c81ed6f63"
   },
   "splatB": {
    "file": "MartinIslandsSplatB.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 164149,
-   "fileSha256": "0412b0d3cff9a49d438ae045c82fe54848f1bfd6d3aa1e7faf9ef4384e471be0",
-   "pixelsSha256": "6f831e81374c052daba8965a0a0fad4fb30ae88cd54b355948faf30eb4dddd40"
+   "fileBytes": 162322,
+   "fileSha256": "32f48f21b85c71f0109ba1d156dce5f8c459ed4236f793a8914711c73229ca80",
+   "pixelsSha256": "e38f2a69ffae3cc26610a89490375794df538f155ce67a0f38872215d1f31fa0"
   },
   "splatC": {
    "file": "MartinIslandsSplatC.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 35030,
-   "fileSha256": "f31fc9f6bd24e9c9deb9d8326948e1f4d49fd050e122443e025590ab698e95e5",
-   "pixelsSha256": "51daa9c8b524c09f4726aa783792162dde644002cc0e025326eff56ff9a116f6"
+   "fileBytes": 34775,
+   "fileSha256": "1fda14f72102ade9f6a659565c196bd3138bf74dcd7083fc0d6cd6584523b0a9",
+   "pixelsSha256": "b5cbaa87e9941712e269c9e677aaef6a91eedee06ce64afa00257aa08a599728"
   },
   "splatD": {
    "file": "MartinIslandsSplatD.png",
@@ -5308,17 +5386,17 @@
    "file": "MartinIslandsSplatE.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 119885,
-   "fileSha256": "21cac8103bd0a8c0132ac215d549b29ad3351c91a4a5c0d553a1e54296cf1e22",
-   "pixelsSha256": "5eed4f60e13b1505cb9fe3374471ba9e52a58617bfa332198b26530b9050f42b"
+   "fileBytes": 119531,
+   "fileSha256": "b9df8975a5e6d3324805e13c2addf960437e5d8b9cbfa9999db3f372355718a6",
+   "pixelsSha256": "e9913c741d90b8cb6572c2174acb37ec68f50392838cb4d8d510b2f23527107c"
   },
   "splatF": {
    "file": "MartinIslandsSplatF.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 37741,
-   "fileSha256": "65cddc7877b67891c3340fa676915590a06369a4c1289c6a4e12c817d855a9f1",
-   "pixelsSha256": "eb82b0c667ea1f560639e5ea57a822d3cdb7444e6a58c01b190b0f4ecc193cff"
+   "fileBytes": 34459,
+   "fileSha256": "2fe169d84b25cd786aab94ecc69ad99dfa2798c93a0e925ce9403ddacdf56221",
+   "pixelsSha256": "42d8f8db8a685b1a6872c8b9506db3980e24827b22eb0f1c56294cac070fb75b"
   }
  }
 }

@@ -16,4 +16,6 @@ T('ice_ridge_a', 142, 236, { floats: true, ice: true }); T('ice_ridge_b', 88, 23
 for (const r of P.marks(0).range.slice(0, 3)) T('ice_skirt_pile', r.at[0], r.at[1] - .1, { ice: true, floats: true }); T('ice_skirt_pile', 36, 246.5, { ice: true, floats: true });
 /* icicles from the wharf's lip, not along the whole of it */
 for (const x of [-108, -90, -84, -58, -46, -30, -12, 6, 30, 48]) T('icicles_deck', x, 248, { q: { key: 247.95, z0: P.DECK, shadow: false } });
-module.exports = { list, WAY };
+/* the two hauling lines: from the ice boat's stem head to the strap across each man's back (place/people.cjs, mail_b and mail_c). from and to: east, north, metres above the ice */
+const LINES = [['a', 124.3, 256.1], ['b', 125.9, 255.9]].map(([k, x, y]) => ({ id: 'line.mis_ice_' + k, from: [125.1, 254.18, 1.08], to: [x, y, .98], between: ['boat.mis_ice', 'worker.mis_mail_' + (k === 'a' ? 'b' : 'c')], what: 'a hauling line, tarred, nearly tight', t: [[8, 10]], wx: '!storm', ...WIN }));
+module.exports = { list, WAY, lines: LINES };

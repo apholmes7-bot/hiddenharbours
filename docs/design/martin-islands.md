@@ -53,7 +53,7 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 | The player's own | 13 m | 3.6 m | a ladder, a lamp, bollards |
 | Skiffs | 8.6 m | 3.6 m | a ladder |
 | The two hill stages | 7.2 m | 1.1 m | a ladder |
-| **The Roads, outside** | **110 m, 6.5 m draught** | **8.6 m, sand** | lighters come out; open from south-east to south-west |
+| **The Roads, outside** | **110 m, 6.5 m draught** | **8.3 m, sand** | lighters come out; open from south-east to south-west |
 
 The channel itself holds 3.6 m at the lowest tide.
 
@@ -79,7 +79,7 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 
 - The four bright houses on the west hill in the last light.
 - Smoke leaning off the row, all one way, telling the wind to the whole harbour.
-- The red arches under the west hill. At the lowest tides one can walk through the larger one, for @ARCH@. Then the sea has it again.
+- The red arches under the west hill. At the lowest tides one can walk through the larger one, for about four hours. Then the sea has it again.
 - Seals on the west spit, below half tide, across a gut of deep water from the end of the path. From a boat: come in slowly, and stop when a head goes up. They are watched and photographed, nothing else.
 - The wreck on the long beach: grey rib tips in summer. The first gale of autumn lays her bare to her floor, and so she lies until spring brings the sand back.
 - Small things for whoever walks: swallows at the cliff in early summer, terns on their islet, nine tide pools under the east hill with something living in each, and what a blow leaves along the tide line.

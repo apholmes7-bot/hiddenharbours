@@ -1,6 +1,13 @@
 {
- "schema": "martin-islands/memory@1",
- "note": "RGBA, four bytes a pixel, nothing compressed; new pictures only, people and kit boats not counted. Ground maps are counted as the splat surface holds them.",
- "layers": {"buildings day":{"pictures":53,"onDisk":357541,"inMemory":12501684},"buildings height":{"pictures":53,"onDisk":247794,"inMemory":12501684},"buildings night":{"pictures":53,"onDisk":19636,"inMemory":994424},"buildings normal":{"pictures":53,"onDisk":104930,"inMemory":12501684},"buildings snow":{"pictures":53,"onDisk":123030,"inMemory":12066960},"pieces day":{"pictures":10,"onDisk":672180,"inMemory":24523724},"pieces height":{"pictures":10,"onDisk":1007675,"inMemory":24523724},"pieces normal":{"pictures":10,"onDisk":569550,"inMemory":24523724},"pieces over":{"pictures":9,"onDisk":215554,"inMemory":17894984}},
- "megabytes": {"a summer day: colour alone":35.3,"normals":35.3,"heights":35.3,"colour, normals and heights":105.9,"the same with normals at half size and heights in two bytes":61.8,"a summer night, all of it":123.9,"everything":135.5,"ground: height, still water, six splats at 2080 x 2400":133.3,"the bar's two other places: two height patches of 1120 x 940":4}
+ "schema": "martin-islands/memory@2",
+ "note": "RGBA, four bytes a pixel, nothing compressed: everything in bake/, people, birds and seals with it. The ships of the fleet are not counted: the game has them. Ground maps are counted as the splat surface holds them.",
+ "fields": {
+  "layers": "the folder of bake/ and the layer",
+  "pictures": "how many",
+  "onDisk": "bytes",
+  "inMemory": "bytes",
+  "megabytes": "sums, in megabytes of 1,048,576 bytes"
+ },
+ "layers": {"buildings day":{"pictures":53,"onDisk":356165,"inMemory":12501684},"buildings height":{"pictures":53,"onDisk":247774,"inMemory":12501684},"buildings night":{"pictures":53,"onDisk":19589,"inMemory":994424},"buildings normal":{"pictures":53,"onDisk":104930,"inMemory":12501684},"buildings snow":{"pictures":53,"onDisk":121434,"inMemory":12066960},"life day":{"pictures":1,"onDisk":10541,"inMemory":622120},"life height":{"pictures":1,"onDisk":7368,"inMemory":622120},"life normal":{"pictures":1,"onDisk":4273,"inMemory":622120},"people day":{"pictures":2,"onDisk":122082,"inMemory":1585980},"people height":{"pictures":2,"onDisk":146133,"inMemory":1585980},"people normal":{"pictures":2,"onDisk":172648,"inMemory":1585980},"people over":{"pictures":2,"onDisk":216,"inMemory":640},"pieces day":{"pictures":10,"onDisk":680922,"inMemory":24517696},"pieces height":{"pictures":10,"onDisk":1012146,"inMemory":24517696},"pieces normal":{"pictures":10,"onDisk":571030,"inMemory":24517696},"pieces over":{"pictures":9,"onDisk":214824,"inMemory":17864800}},
+ "megabytes": {"a summer day: colour alone":37.4,"normals":37.4,"heights":37.4,"colour, normals and heights":112.2,"the same with normals at half size and heights in two bytes":65.5,"a summer night, all of it":130.2,"everything":141.7,"ground: height, still water, six splats at 2080 x 2400":133.3,"the bar's two other places: two height patches of 1120 x 940":4}
 }
