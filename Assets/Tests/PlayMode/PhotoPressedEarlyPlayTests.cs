@@ -27,15 +27,16 @@ namespace HiddenHarbours.Tests.PlayMode
         sealed class Herd : IWildlifePresence, IWildlifePictures
         {
             public Renderer[] Pictures;
+            public int Key = 5;
             public int Count => 1;
             public int CopySightings(WildlifeSighting[] into)
             {
-                into[0] = new WildlifeSighting(Fox, Pictures[0].transform.position, WildlifePose.Resting, 5);
+                into[0] = new WildlifeSighting(Fox, Pictures[0].transform.position, WildlifePose.Resting, Key);
                 return 1;
             }
             public int CopyPictures(string subjectId, int key, Renderer[] into, int count)
             {
-                if (key != 5 || subjectId != Fox) return count;
+                if (key != Key || subjectId != Fox) return count;
                 foreach (Renderer r in Pictures) if (count < into.Length) into[count++] = r;
                 return count;
             }
@@ -49,7 +50,8 @@ namespace HiddenHarbours.Tests.PlayMode
         HeldCameraIntents _held;
         SpriteRenderer _fox, _wall;
         Action<PhotoTaken> _hears;
-        int _heard;
+        Action<PhotoShutterClicked> _click;
+        int _heard, _clicks, _late;
 
         [UnitySetUp]
         public IEnumerator SetUp()
@@ -96,8 +98,10 @@ namespace HiddenHarbours.Tests.PlayMode
             _photo = PlayerPhotoCamera.Instance;
             _held = new HeldCameraIntents();
             _photo.Configure(PhotoCameraDef.Load(), _held);
-            _heard = 0;
-            _hears = _ => { _heard++; _service.SetFlag(Heard, true); };   // saves again, inside the save
+            _heard = _clicks = _late = 0;
+            _click = _ => _clicks++;
+            EventBus.Subscribe(_click);
+            _hears = e => { _heard++; if (!e.Clicked) _late++; _service.SetFlag(Heard, true); };   // saves again, inside the save
             EventBus.Subscribe(_hears);
             yield return null;
             yield return null;
@@ -107,6 +111,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TearDown()
         {
             EventBus.Unsubscribe(_hears);
+            EventBus.Unsubscribe(_click);
             if (_photo != null) Object.DestroyImmediate(_photo.gameObject);
             InteractActorProbe.Clear();
             WildlifePresences.Reset();
@@ -244,6 +249,124 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log($"[early print] largest step in the ground {rough} of 255, the animal {fox} pixels of {w}x{h}");
             Assert.Less(rough, 45, "the chequers (110 apart) have run together");
             Assert.Greater(fox, 500, "and he is there in his own colour");
+        }
+
+        static int Rough(Color32[] px, int w, int fromX, int toX, int fromY, int toY)
+        {
+            int rough = 0;
+            for (int y = fromY; y < toY; y++)
+                for (int x = fromX; x < toX; x++) rough = Mathf.Max(rough, Mathf.Abs(px[y * w + x].g - px[y * w + x - 1].g));
+            return rough;
+        }
+
+        IEnumerator Printed()
+        {
+            for (int i = 0; i < 300 && string.IsNullOrEmpty(_service.Current.Photos[0].Thumbnail); i++) yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator APressWhileTheSoftnessComesIn_KeepsAWhollySoftPrint()
+        {
+            NeedsACard();
+            _held.PressRaise();
+            yield return null;
+            _held.Release();
+            for (int i = 0; i < 600 && PhotoFocus.Amount <= 0f; i++) yield return null;
+            _held.PressShutter();
+            yield return null;
+            _held.Release();
+            Assert.IsFalse(_photo.Model.IsLooking, "known already");
+            Assert.IsNotNull(_photo.Model.LastKept);
+            Assert.That(PhotoFocus.Amount, Is.GreaterThan(0f).And.LessThan(0.7f), "the view is on its way");
+            yield return Printed();
+            Color32[] px = PhotoThumbnail.Decode(_service.Current.Photos[0].Thumbnail, out int w, out int _);
+            Assert.Less(Rough(px, w, 1, w / 3, 1, 12), 45, "the chequers (110 apart) have run together");
+            Assert.AreEqual(0, _clicks);
+            Assert.AreEqual(1, _late, "heard with its name, as ever");
+        }
+
+        [UnityTest]
+        public IEnumerator ASaveWhileTheCardAnswers_JudgesAsItWasAtThePress([Values(true, false)] bool open, [Values(true, false)] bool drawn)
+        {
+            NeedsACard();
+            _fox.transform.position = new Vector3(open ? 0f : 2.4f, 9f, 0f);
+            yield return Press();
+            _fox.transform.position = new Vector3(open ? 2.4f : -2f, 9f, 0f);
+            FieldInfo waiting = typeof(PhotoSeen).GetField("_waiting", BindingFlags.Static | BindingFlags.NonPublic);
+            for (int i = 0; i < 300 && !(bool)waiting.GetValue(null); i++) yield return null;
+            Assert.IsTrue((bool)waiting.GetValue(null), "the card is asked");
+            if (drawn) yield return null;
+            Call("OnApplicationQuit");
+            Assert.AreEqual(open ? 1 : 0, SaveStore.Read(_path).Photos?.Count ?? 0, open ? "in the open at the press" : "behind the wall at the press");
+            Assert.IsFalse(_photo.Model.IsLooking);
+        }
+
+        [UnityTest]
+        public IEnumerator AWakeThatStopsAfterThePressShowsNothing_UnlessAllIsGone([Values(true, false)] bool all)
+        {
+            NeedsACard();
+            _fox.transform.position = new Vector3(2.4f, 9f, 0f);
+            SpriteRenderer wake = Box("wake", new Vector2(2.4f, 8.5f), Vector2.one, 1, Color.white);
+            Show(_fox, wake);
+            yield return Press();
+            Assert.IsTrue(_photo.Model.IsLooking, "taken, and not yet named");
+            wake.enabled = false;
+            if (all) _fox.enabled = false;
+            yield return Named();
+            Assert.AreEqual(all, _photo.Model.LastKept != null, "behind the wall; only when nothing is left to look at is it believed");
+        }
+
+        [UnityTest]
+        public IEnumerator AnAnimalFoundHiddenLeavesNoSharpPatch([Values(true, false)] bool hidden)
+        {
+            NeedsACard();
+            Object.DestroyImmediate(_wall.gameObject);
+            _wall = Box("chequered wall", new Vector2(2.4f, 9f), new Vector2(4f, 4f), 5, default, true);
+            SpriteRenderer second = Box("second", new Vector2(1f, 9f), new Vector2(0.9f, 0.9f), hidden ? 1 : 6, new Color32(230, 120, 40, 255));
+            WildlifePresences.Register(new Herd { Pictures = new Renderer[] { second }, Key = 6 });
+            yield return Press();
+            Assert.IsTrue(_photo.Model.IsLooking, "taken, and not yet named");
+            yield return Named();
+            Assert.AreEqual(hidden ? 1 : 2, _service.Current.Photos[0].Subjects[0].Count);
+            yield return Printed();
+            Color32[] px = PhotoThumbnail.Decode(_service.Current.Photos[0].Thumbnail, out int w, out int _);
+            // Where the second is: by the first, which is in the middle of the print or beside it.
+            Rect print = PhotoThumbnailCapture.AlbumFrame(PhotoCameraDef.Load(), _photo.Model.PressedFrame, _photo.Model.LastResults[0]);
+            int X(float at) => Mathf.RoundToInt((at - print.xMin) * 32f);
+            int Y(float at) => Mathf.RoundToInt((at - print.yMin) * 32f);
+            int rough = Rough(px, w, X(0.7f), Mathf.Min(w, X(1.3f)), Y(8.7f), Y(9.3f)), own = 0;
+            for (int y = Y(8.7f); y < Y(9.3f); y++) for (int x = X(0.7f); x < Mathf.Min(w, X(1.3f)); x++) if (px[y * w + x].r > 150 && px[y * w + x].b < 90) own++;
+            Debug.Log($"[early hidden] hidden {hidden}: largest step where the second is {rough}, of its own colour {own}");
+            if (hidden) Assert.Less(rough, 45, "the wall before it is soft like the rest");
+            else Assert.Greater(own, 300, "seen, it is sharp and in its own colour");
+        }
+
+        [UnityTest]
+        public IEnumerator TheShutterIsHeardAtThePress_Once_AndNotWhenRefused()
+        {
+            NeedsACard();
+            yield return Press();
+            Assert.IsTrue(_photo.Model.IsLooking, "taken, and not yet named");
+            Assert.AreEqual(1, _clicks, "at the press");
+            _held.PressShutter();   // too soon: refused
+            yield return null;
+            _held.Release();
+            yield return Named();
+            Assert.AreEqual(1, _clicks);
+            Assert.AreEqual(1, _heard);
+            Assert.AreEqual(0, _late, "and not again with the name");
+
+            // An album that is full refuses as well.
+            PhotoCameraDef full = Object.Instantiate(PhotoCameraDef.Load());
+            _made.Add(full);
+            full.AlbumCapacity = 1;
+            _photo.Configure(full, _held);
+            PhotoSeen.Release();
+            yield return Press();
+            Assert.IsTrue(_photo.Model.IsLooking);
+            yield return Named();
+            Assert.AreEqual(1, _clicks);
+            Assert.AreEqual(1, _heard);
         }
 
         [UnityTest]

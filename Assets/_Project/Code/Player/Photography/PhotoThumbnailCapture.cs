@@ -80,6 +80,8 @@ namespace HiddenHarbours.Player
             internal bool Come;
             internal Rect Print;
             internal Action<string> Kept;
+            internal WildlifeSighting[] Animals;
+            internal byte[] Sharp;
 
             /// <summary>The frame, and its pixels when they have come: what is in focus is in the alpha.</summary>
             public Rect Frame { get; internal set; }
@@ -98,7 +100,7 @@ namespace HiddenHarbours.Player
             RenderTexture drawn = Draw(def, frame);
             if (drawn == null) return null;
             var held = new Held { Def = def, Frame = frame, Width = drawn.width, Height = drawn.height,
-                                  Soft = PhotoFocus.Def, Amount = PhotoFocus.Amount, Calm = PhotoFocus.Calm };
+                                  Soft = PhotoFocus.Def, Amount = PhotoFocus.Amount, Calm = PhotoFocus.Calm, Animals = PhotoFocus.CopyPrinted() };
             if (!SystemInfo.supportsAsyncGPUReadback)
             {
                 held.Pixels = Pixels(drawn);
@@ -121,10 +123,26 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>The print of <paramref name="print"/>, a part of the frame held, handed to
-        /// <paramref name="kept"/> as soon as the card has given the pixels.</summary>
-        public static void Develop(Held held, Rect print, Action<string> kept)
+        /// <paramref name="kept"/> as soon as the card has given the pixels. <paramref name="seen"/> says which of its animals
+        /// were seen after all.</summary>
+        public static void Develop(Held held, Rect print, Action<string> kept, Predicate<WildlifeSighting> seen = null)
         {
             if (held == null || kept == null) return;
+            if (seen != null && held.Animals.Length > 0)
+            {
+                // One that turned out to be hidden is ground like the rest: a patch of wall in its shape must not stay sharp.
+                held.Sharp = new byte[256];
+                bool any = false, dark = true;
+                for (int i = 0; i < held.Animals.Length; i++)
+                {
+                    if (!seen(held.Animals[i])) continue;
+                    held.Sharp[PhotoFocus.PrintSharp(i)] = 255;
+                    any = true;
+                    dark &= held.Soft.IsDark(held.Animals[i].SubjectId);
+                }
+                held.Calm = dark ? held.Soft.CalmForDark : held.Soft.Calm;
+                if (!any) held.Amount = 0f;
+            }
             held.Print = print;
             held.Kept = kept;
             if (held.Come) Out(held);
@@ -139,6 +157,7 @@ namespace HiddenHarbours.Player
             int low = Mathf.Clamp(Mathf.RoundToInt((held.Print.yMin - held.Frame.yMin) * px), 0, held.Height - h);
             var part = new Color32[w * h];
             for (int y = 0; y < h; y++) Array.Copy(held.Pixels, (low + y) * held.Width + left, part, y * w, w);
+            if (held.Sharp != null) for (int i = 0; i < part.Length; i++) part[i].a = held.Sharp[part[i].a];
             held.Pixels = null;
             KeepLater(held.Kept, part, w, h, held.Def.ThumbnailWidthPx, held.Def.ThumbnailHeightPx, held.Print.width, held.Soft, held.Amount, held.Calm);
         }

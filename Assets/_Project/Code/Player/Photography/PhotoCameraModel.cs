@@ -48,6 +48,9 @@ namespace HiddenHarbours.Player
         private string _pressedKey, _pressedRegion;
         private double _pressedAt;
         private Vector2 _pressedFrom;
+        // How many of _inFrame the last press at once saw, and from where.
+        private int _shotCount;
+        private Vector2 _shotFrom;
 
         public PhotoCameraModel(PhotoCameraDef def)
         {
@@ -122,8 +125,24 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>The picture just taken is to be drawn with its animals in focus and the rest soft, though the view
-        /// is not soft yet; <see cref="PhotoFocus.EndPrint"/> when it is drawn.</summary>
-        public void FocusPressed(PhotoSoftBackgroundDef soft) => PhotoFocus.BeginPrint(_def, soft, _pressedFrom, _pressed, _pressedCount);
+        /// is not soft yet; <see cref="PhotoFocus.EndPrint"/> when it is drawn. While it is not yet known which of
+        /// them can be seen they are told apart in it.</summary>
+        public void FocusPressed(PhotoSoftBackgroundDef soft)
+        {
+            if (IsLooking) PhotoFocus.BeginPrint(_def, soft, _pressedFrom, _pressed, _pressedCount, true);
+            else PhotoFocus.BeginPrint(_def, soft, _shotFrom, _inFrame, _shotCount);
+        }
+
+        /// <summary>Is there room in this album for one more?</summary>
+        public bool HasRoom(SaveData save, string playerKey) => save != null && _def != null && PhotoAlbumRows.Count(save, playerKey) < _def.AlbumCapacity;
+
+        /// <summary>Was this animal seen in the picture <see cref="Settle"/> named last?</summary>
+        public bool SawPressed(in WildlifeSighting animal)
+        {
+            for (int i = 0; i < _pressedCount; i++)
+                if (_pressed[i].Key == animal.Key && string.Equals(_pressed[i].SubjectId, animal.SubjectId, StringComparison.Ordinal)) return true;
+            return false;
+        }
 
         /// <summary>The patch of world the picture takes in, for a camera at <paramref name="standingAt"/>.</summary>
         public Rect FrameFor(Vector2 standingAt) => PhotoScoring.FrameAt(_def, standingAt + Aim);
@@ -158,6 +177,8 @@ namespace HiddenHarbours.Player
                 }
                 n = PhotoSeen.AtThePress(_def, standingAt, frame, _inFrame, n, now);
             }
+            _shotCount = n;
+            _shotFrom = standingAt;
             return Shoot(save, playerKey, standingAt, gameSeconds, regionId, now, _inFrame, n);
         }
 

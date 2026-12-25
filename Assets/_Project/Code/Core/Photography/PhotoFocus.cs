@@ -136,11 +136,14 @@ namespace HiddenHarbours.Core
 
         /// <summary>A photograph taken before the background has gone soft: until <see cref="EndPrint"/> all of
         /// <paramref name="seen"/> that are near enough are in focus and the rest is wholly soft, for the print
-        /// alone. False when there is nothing to soften.</summary>
-        public static bool BeginPrint(PhotoCameraDef camera, PhotoSoftBackgroundDef def, Vector2 standingAt, WildlifeSighting[] seen, int count)
+        /// alone. False when there is nothing to soften. With <paramref name="apart"/> each animal has a sharpness of
+        /// its own, <see cref="PrintSharp"/>, the foremost the highest, so that one that turns out to be hidden can be
+        /// told from the others in the print; <see cref="CopyPrinted"/> says which is which.</summary>
+        public static bool BeginPrint(PhotoCameraDef camera, PhotoSoftBackgroundDef def, Vector2 standingAt, WildlifeSighting[] seen, int count, bool apart = false)
         {
             if (camera == null || def == null || !def.IsOn || seen == null || _printing) return false;
             int had = PictureCount, to = 0;
+            _printed = 0;
             bool any = false, dark = true;
             for (int i = 0; i < Mathf.Min(count, seen.Length); i++)
             {
@@ -149,10 +152,22 @@ namespace HiddenHarbours.Core
                     (s.WorldPosition - standingAt).sqrMagnitude > def.FocusWithinMetres * def.FocusWithinMetres) continue;
                 any = true;
                 dark &= def.IsDark(s.SubjectId);
+                int from = to;
                 to = WildlifePresences.CopyPictures(s.SubjectId, s.Key, Pictures, to);
+                if (_printed == Printed.Length) continue;
+                var p = new PrintedAnimal { Animal = s, From = from, To = to, Order = long.MinValue };
+                for (int k = from; k < to; k++)
+                    if (Pictures[k] != null && Pictures[k].enabled)
+                        p.Order = System.Math.Max(p.Order, ((long)SortingLayer.GetLayerValueFromID(Pictures[k].sortingLayerID) << 32) + Pictures[k].sortingOrder);
+                int at = _printed++;
+                for (; at > 0 && Printed[at - 1].Order < p.Order; at--) Printed[at] = Printed[at - 1];
+                Printed[at] = p;
             }
             if (!any) return false;
             for (int i = 0; i < to; i++) Sharpness[i] = 1f;
+            if (apart)
+                for (int i = 0; i < _printed; i++)
+                    for (int k = Printed[i].From; k < Printed[i].To; k++) Sharpness[k] = PrintSharp(i) / 255f;
             for (int i = to; i < had; i++) Pictures[i] = null;
             PictureCount = to;
             _wasDef = Def;
@@ -175,6 +190,26 @@ namespace HiddenHarbours.Core
             CopyPictures();
         }
 
+        /// <summary>The alpha, of 255, of the animal at <paramref name="place"/> of <see cref="CopyPrinted"/>.</summary>
+        public static int PrintSharp(int place) => 255 - place;
+
+        /// <summary>The animals of the print now begun, the foremost first.</summary>
+        public static WildlifeSighting[] CopyPrinted()
+        {
+            var all = new WildlifeSighting[_printing ? _printed : 0];
+            for (int i = 0; i < all.Length; i++) all[i] = Printed[i].Animal;
+            return all;
+        }
+
+        private struct PrintedAnimal
+        {
+            public WildlifeSighting Animal;
+            public int From, To;
+            public long Order;
+        }
+
+        private static readonly PrintedAnimal[] Printed = new PrintedAnimal[MaxPictures];
+        private static int _printed;
         private static bool _printing;
         private static PhotoSoftBackgroundDef _wasDef;
         private static float _wasAmount, _wasDark;

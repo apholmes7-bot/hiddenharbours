@@ -31,6 +31,7 @@ namespace HiddenHarbours.Player
         private float _now;   // of the last frame
         private bool _drawn;   // the first drawing, which is slow, is done
         private bool _saving;
+        private bool _clicked;   // the shutter of the picture not yet named was heard
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Install()
@@ -184,6 +185,8 @@ namespace HiddenHarbours.Player
                 _model.FocusPressed(PhotoSoftBackgroundDef.Load());
                 try { _held = PhotoThumbnailCapture.Hold(def, _model.PressedFrame); }
                 finally { PhotoFocus.EndPrint(); }
+                _clicked = _model.HasRoom(save, key);
+                if (_clicked) EventBus.Publish(new PhotoShutterClicked());
                 PhotoViewfinder.Shot("", now + def.FlashSeconds, now + def.FlashSeconds);
                 return;
             }
@@ -192,8 +195,14 @@ namespace HiddenHarbours.Player
             {
                 // The album's little Polaroid: rendered before the viewfinder flash is drawn, once per shutter.
                 int number = _model.LastKept.Number;
-                PhotoThumbnailCapture.TakeLater(def, _model.FrameFor(actor.Position), _model.LastResults[0],
-                                                thumbnail => PhotoAlbumRows.SetThumbnail(save, number, thumbnail));
+                // Just known, and the background still going soft: in the print it is.
+                if (PhotoFocus.Amount < 1f) _model.FocusPressed(PhotoSoftBackgroundDef.Load());
+                try
+                {
+                    PhotoThumbnailCapture.TakeLater(def, _model.FrameFor(actor.Position), _model.LastResults[0],
+                                                    thumbnail => PhotoAlbumRows.SetThumbnail(save, number, thumbnail));
+                }
+                finally { PhotoFocus.EndPrint(); }
             }
             PhotoViewfinder.Shot(_model.LineFor(outcome), now + def.FlashSeconds, now + def.ResultShowSeconds);
             if (outcome == PhotoShotOutcome.Kept && _model.LastKept != null)
@@ -214,9 +223,9 @@ namespace HiddenHarbours.Player
             int number = _model.LastKept.Number;
             SaveData save = _model.PressedSave;
             PhotoThumbnailCapture.Develop(held, PhotoThumbnailCapture.AlbumFrame(def, _model.PressedFrame, _model.LastResults[0]),
-                                          thumbnail => PhotoAlbumRows.SetThumbnail(save, number, thumbnail));
+                                          thumbnail => PhotoAlbumRows.SetThumbnail(save, number, thumbnail), s => _model.SawPressed(s));
             if (atOnce) PhotoThumbnailCapture.Finish();   // before anybody hears of it and saves
-            EventBus.Publish(new PhotoTaken(_model.LastKept.PlayerKey, number));
+            EventBus.Publish(new PhotoTaken(_model.LastKept.PlayerKey, number, _clicked));
         }
 
         private void Show(PhotoCameraDef def, Vector2 standingAt)

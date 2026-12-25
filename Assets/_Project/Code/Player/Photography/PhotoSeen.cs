@@ -45,6 +45,8 @@ namespace HiddenHarbours.Player
             public string SubjectId;
             public int Key;
             public bool Seen, Covered, Hidden;
+            // How many of its pictures can still be drawn.
+            public int Still;
             public Rect Body;
             public Vector2 Stood;
             public long Order;
@@ -129,8 +131,21 @@ namespace HiddenHarbours.Player
         /// <paramref name="standingAt"/>, and returns how many are left.</summary>
         public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
+            bool sent = _settling && _sent;
             _settling = false;
             if (count == 0 || sightings == null || !Can(def)) { Drop(); return count; }
+            if (sent)
+            {
+                // The card is at work on this very photograph, as it was at the press: wait for it.
+                if (_waiting && _toDraw)
+                {
+                    _toDraw = false;
+                    Graphics.ExecuteCommandBuffer(_commands);
+                }
+                if (_waiting) AsyncGPUReadback.WaitAllRequests();
+                if (_waiting) GiveUp();
+                return Left(sightings, count);
+            }
             if (!_taken && IsKnown(def, frame, sightings, count, now)) return Left(sightings, count);
             return LookNow(def, standingAt, frame, sightings, count, now);
         }
@@ -384,15 +399,17 @@ namespace HiddenHarbours.Player
             int drawn = _drawn;
             for (int i = 0; i < drawn; i++)
             {
-                // One that is gone since the press cannot be drawn any more, and is not held to have been hidden.
+                // A picture that is gone since the press, as a wake that has stopped, cannot be drawn any more.
                 Renderer r = List[i].Picture;
-                if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r.sharedMaterial == null)
+                if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r.sharedMaterial == null) List[i].Pass = -1;
+                else
                 {
-                    Asked[List[i].Of].Seen = true;
-                    List[i].Pass = -1;
+                    List[i].Back = List[i].Was - (Vector2)r.transform.position;
+                    Asked[List[i].Of].Still++;
                 }
-                else List[i].Back = List[i].Was - (Vector2)r.transform.position;
             }
+            // An animal of which nothing is left is not held to have been hidden.
+            for (int i = 0; i < _asked; i++) Asked[i].Seen |= Asked[i].Still == 0 && !Asked[i].Hidden;
             Rect all = default;
             for (int i = 0; i < _asked; i++)
                 if (Asked[i].Body.width > 0f) all = all.width > 0f ? Union(all, Asked[i].Body) : Asked[i].Body;
@@ -469,6 +486,7 @@ namespace HiddenHarbours.Player
             _waiting = _toDraw = _settling = _sent = false;
             Drop();
             Forget();
+            _asked = _known = 0;
             if (_hooked) RenderPipelineManager.beginCameraRendering -= WithTheView;
             _hooked = false;
             _commands?.Release();
