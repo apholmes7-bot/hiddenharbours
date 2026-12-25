@@ -45,13 +45,14 @@ namespace HiddenHarbours.Tests.EditMode
                 creek.Map = NineMileCreekBuilder.LoadGround();
                 var painted = StPetersNorthPocketTests.PaintedBed();
                 var slots = Resources.LoadAll<PlayerBerth>("PlayerBerths");
-                Assert.AreEqual(3, slots.Length);
+                Assert.AreEqual(4, slots.Length);
+                var ricePoint = RicePointBuilder.LoadPlan().Ground.Field;
                 var chart = new BerthChart();
                 int total = 0;
                 var faults = new List<string>();
                 foreach (var slot in slots)
                 {
-                    bool home = slot.RegionId == "region.st_peters";
+                    bool home = slot.RegionId == "region.st_peters", rice = slot.RegionId == "region.rice_point";
                     Rect planks = home ? StPetersWharf.WholeFootprint() : slot.Deck;
                     var deck = HullFootprint.FromHeading(planks.center, 90, planks.width, planks.height * .5f);
                     float water = home ? StPetersBuilder.TideMean + (high ? 1 : -1) * StPetersBuilder.TideAmplitude
@@ -69,14 +70,18 @@ namespace HiddenHarbours.Tests.EditMode
                         var centre = slot.Centre(hull);
                         Assert.AreSame(slot, chart.At(slot.RegionId, centre));
                         var outline = HullFootprint.FromHeading(centre, slot.Heading, hull.LengthMeters, beam);
-                        Assert.GreaterOrEqual(outline.SignedGapTo(deck), slot.Gap - .001f, hull.Id);
+                        // A slanted face has no deck rectangle; DrawnWallBerthTests holds it to its own lip.
+                        if (!rice) Assert.GreaterOrEqual(outline.SignedGapTo(deck), slot.Gap - .001f, hull.Id);
                         float depth = float.PositiveInfinity;
                         for (int i = 0; i <= 32; i++)
                         for (int j = 0; j <= 8; j++)
                         {
+                            // Laid to LOOK parallel to a slanted face, a long hull's stern corner is over the crib by
+                            // plan and clear of it as drawn. There the bed is read where the game reads it: amidships.
+                            if (rice && (i != 16 || j != 4)) continue;
                             var p = Vector2.Lerp(outline.SternPoint, outline.BowPoint, i / 32f)
                                     + outline.StarboardDirection * (beam * (j / 4f - 1));
-                            depth = Mathf.Min(depth, water - (home ? Mathf.Max(st.ElevationAt(p), painted.ElevationAt(p)) : creek.ElevationAt(p)));
+                            depth = Mathf.Min(depth, water - (home ? Mathf.Max(st.ElevationAt(p), painted.ElevationAt(p)) : rice ? ricePoint.ElevationAt(p) : creek.ElevationAt(p)));
                         }
                         if (slot.Working.width > 0)
                             TestContext.WriteLine($"{slot.Id} {hull.Id} centre {centre:F3} depth {depth:F4} spare {depth-hull.DraughtMeters:F4}");
@@ -84,7 +89,7 @@ namespace HiddenHarbours.Tests.EditMode
                             faults.Add($"{slot.Id} {hull.Id} depth {depth:F2} needs {hull.DraughtMeters}");
                     }
                 }
-                Assert.GreaterOrEqual(total, 3 * 29);
+                Assert.GreaterOrEqual(total, 4 * 29);
                 Assert.IsEmpty(faults, string.Join("\n", faults));
             }
             finally

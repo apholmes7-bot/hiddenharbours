@@ -348,7 +348,10 @@ namespace HiddenHarbours.Player
         /// dock-plank landing on disembark — boarding no longer depends on it).</summary>
         public bool InDockZone()
             => Boat != null && _dockZone != null
-               && Vector2.Distance(Boat.position, _dockZone.position) <= _zoneRadius;
+               && Vector2.Distance((Vector2)Boat.position + BerthPlanSide, _dockZone.position) <= _zoneRadius;
+
+        // At a drawn quay wall the hull stands off to the wall's drawn foot. Reaches do not grow with it.
+        private Vector2 BerthPlanSide => _boatController != null ? _boatController.BerthPlanSide : Vector2.zero;
 
         /// <summary>
         /// True when the on-foot player is close enough to the boat to BOARD it — board from anywhere within
@@ -362,7 +365,7 @@ namespace HiddenHarbours.Player
             => !_carriedAboard
                && Player != null && Boat != null
                && Boat.gameObject.activeInHierarchy   // a boat kept out of the world cannot be boarded
-               && Vector2.Distance(Player.position, NearestPointOnHull()) <= BoardReachMetres;
+               && Vector2.Distance(Player.position, NearestPointOnHull(BerthPlanSide)) <= BoardReachMetres;
 
         /// <summary>
         /// ⭐ <b>The nearest point of the boat's OUTLINE to where the player stands</b> — her rail, not
@@ -385,15 +388,15 @@ namespace HiddenHarbours.Player
         /// <para>Falls back to the boat's origin when there is no deck walk to ask (a bare rig, an
         /// unbound hull), which is exactly the behaviour that predates this.</para>
         /// </summary>
-        private Vector3 NearestPointOnHull()
+        private Vector3 NearestPointOnHull(Vector2 planSide)
         {
             if (Boat == null) return Vector3.zero;
             var deck = DeckWalk;
             if (deck != null && Player != null
-                && deck.TryDeckPointWorldOn(Boat, (Vector2)(Player.position - Boat.position),
+                && deck.TryDeckPointWorldOn(Boat, (Vector2)(Player.position - Boat.position) - planSide,
                                             includeWashboards: true, out Vector3 rail))
-                return rail;
-            return Boat.position;
+                return rail + (Vector3)planSide;
+            return Boat.position + (Vector3)planSide;
         }
 
         // ---- the boarding rule: only ladders, and rails stop you jumping in (2026-11-13) ---------
@@ -963,6 +966,7 @@ namespace HiddenHarbours.Player
                 && walk.TryDeckBox(Boat, out Vector2 centre, out Vector2 half))
             {
                 float reach = Mathf.Max(0.01f, StepAshoreReachMetres);
+                Vector3 planSide = BerthPlanSide;
                 float water = GameServices.Environment != null
                     ? GameServices.Environment.WaterLevelAt(
                           GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0)
@@ -992,6 +996,7 @@ namespace HiddenHarbours.Player
                         {
                             Vector2 deckPoint = station + outward * (reach * s / PlankProbeSteps);
                             if (!walk.TryDeckFramePointWorld(Boat, deckPoint, out Vector3 at)) continue;
+                            at += planSide;
                             if (!StandableSurfaces.TryGetDeckElevationNow(at, out float deckY)) continue;
                             if (deckY < water) continue;        // awash — not somewhere to stand
                             _plankFound = true;
@@ -1272,7 +1277,13 @@ namespace HiddenHarbours.Player
             => Mode == ControlMode.OnFoot
                && Mooring != null && Mooring.IsMoored
                && Player != null && Boat != null
-               && Vector2.Distance(Player.position, Boat.position) <= _moorReach;
+               && Vector2.Distance(Player.position, LineReachPoint()) <= _moorReach;
+
+        // Letting go counts to her nearest side: from the usual landing a wide hull's middle is out of reach.
+        // Taking the line up again counts to her middle, which is what the painter's length holds him to.
+        private Vector2 LineReachPoint() => Mooring.IsHeld
+            ? (Vector2)NearestPointOnHull(BerthPlanSide)
+            : (Vector2)Boat.position + BerthPlanSide;
 
         /// <summary>
         /// Toggle HOLD ⇄ ROOT the rope (the root key). Held → root the line at the player's feet (the boat

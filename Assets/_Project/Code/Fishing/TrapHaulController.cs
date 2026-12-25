@@ -418,7 +418,7 @@ namespace HiddenHarbours.Fishing
             // the landing path can remove the trap object.
             if (trap.Trap != null)
                 TrapSplashFx.Play(trap.Trap.SplashBurstFrames, trap.Trap.SplashBurstFps,
-                                  trap.transform.position);
+                                  trap.transform.position, TidalRide.SurfaceRiseNow((Vector2)trap.transform.position));
 
             EnsureHold();
             CatchContext ctx = BuildContext();
@@ -635,6 +635,8 @@ namespace HiddenHarbours.Fishing
             return new Vector2(anchor.x + side * handOffset.x, anchor.y + handOffset.y);
         }
 
+        private IHullTideRide _ride;
+
         private void UpdateRope()
         {
             if (_rope == null || _hauling == null) return;
@@ -646,6 +648,10 @@ namespace HiddenHarbours.Fishing
             Vector2 rail = _ropeAnchor != null
                 ? RopeStartPoint(_ropeAnchor.position, pot, _ropeHandOffset)
                 : (Vector2)Rail.position;
+            // Both ends are drawn where the tide draws them: the buoy on the sea, his hands with her picture.
+            pot.y += TidalRide.SurfaceRiseNow(pot);
+            if (_ride as Object == null) _ride = Rail.GetComponentInParent<IHullTideRide>();
+            if (_ride as Object != null) rail.y += _ride.ScreenRiseNow();
 
             // Taut/slack from the swell load (slack on the lift, taut on the drop) OR the active fight,
             // whichever is tauter — the diegetic phase read the player acts on.
@@ -700,6 +706,7 @@ namespace HiddenHarbours.Fishing
         {
             _service = service;
             _rail = rail;
+            _ride = null;
             _hold = hold;
             _catchRegionId = catchRegionId;
             if (calmHaulRate >= 0f) _calmHaulRate = calmHaulRate;

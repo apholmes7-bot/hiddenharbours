@@ -242,6 +242,15 @@ namespace HiddenHarbours.Fishing
         private Vector2 WorkerPos => _worker != null ? (Vector2)_worker.position : BoatPos;
         private Vector2 PotWorldPos => BoatPos + (_pot != null ? _pot.Def.PotDeckOffset : Vector2.zero);
 
+        /// <summary>Where a deck prop at a plan point is DRAWN: up or down the screen with her picture, as her
+        /// hull and the hand working beside it are. Reach is measured in the plan and never reads this.</summary>
+        private Vector2 Drawn(Vector2 plan)
+        {
+            if (_ride as Object == null && _boatRoot != null) _ride = _boatRoot.GetComponent<IHullTideRide>();
+            return _ride as Object != null ? plan + Vector2.up * _ride.ScreenRiseNow() : plan;
+        }
+        private IHullTideRide _ride;
+
         private void OnEnable()
         {
             // Deck work is a DECK action — the same Core-mediated gate every gear verb uses. Fresh
@@ -302,6 +311,7 @@ namespace HiddenHarbours.Fishing
             _service = service;
             _hold = hold;
             _boatRoot = boatRoot;
+            _ride = null;
             _worker = worker;
 
             // Pots-are-owned: the pot riding the deck is one of the player's OWNED pots, so it must
@@ -773,7 +783,7 @@ namespace HiddenHarbours.Fishing
             if (sr == null) return;
             sr.color = Color.white;
             sr.enabled = true;
-            sr.transform.position = KeeperWorldPos(a);
+            sr.transform.position = Drawn(KeeperWorldPos(a));
         }
 
         private void HideAnimal(DeckPot.Animal a)
@@ -795,7 +805,7 @@ namespace HiddenHarbours.Fishing
             Vector2 from = PotWorldPos;
             Vector2 dir = from - WorkerPos;
             dir = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
-            _splashes.Add(new SplashAnim { AnimalIndex = a.Index, From = from, Dir = dir, T = 0f, Active = true });
+            _splashes.Add(new SplashAnim { AnimalIndex = a.Index, From = Drawn(from), Dir = dir, T = 0f, Active = true });
         }
 
         private SpriteRenderer RendererFor(DeckPot.Animal a)
@@ -820,7 +830,7 @@ namespace HiddenHarbours.Fishing
             // The props ride the boat but stay screen-upright (the DirectionalBoatSprite convention —
             // position from the physics root, rotation stomped by never rotating at all).
             if (_potRenderer != null)
-                _potRenderer.transform.position = PotWorldPos;
+                _potRenderer.transform.position = Drawn(PotWorldPos);
 
             var animals = _pot.Animals;
             for (int i = 0; i < animals.Count; i++)
@@ -835,7 +845,7 @@ namespace HiddenHarbours.Fishing
                     // 0-5, authored on the rule) — staggered by its stable index so a row of keepers
                     // doesn't move in lockstep. No frames authored → the still (the greybox behaviour).
                     sr.enabled = true;
-                    sr.transform.position = KeeperWorldPos(a);
+                    sr.transform.position = Drawn(KeeperWorldPos(a));
                     SetSpriteIfChanged(sr, CrawlSprite(a));
                 }
                 else if (a.Fate == DeckAnimalFate.InPot)
@@ -850,14 +860,14 @@ namespace HiddenHarbours.Fishing
                     if (nipped && _pot.Def != null)
                     {
                         // At the top of the reach — where she got you (the Def's lift height, no new number).
-                        sr.transform.position = PotWorldPos + Vector2.up * _pot.Def.GrabLiftMeters;
+                        sr.transform.position = Drawn(PotWorldPos) + Vector2.up * _pot.Def.GrabLiftMeters;
                         SetSpriteIfChanged(sr, a.DefendSprite != null ? a.DefendSprite : StillSprite(a));
                     }
                     else if (lifting && _pot.Def != null)
                     {
                         float lift01 = _pot.Def.FullGrabSeconds > 0f
                             ? Mathf.Clamp01(_holdSeconds / _pot.Def.FullGrabSeconds) : 1f;
-                        sr.transform.position = PotWorldPos + Vector2.up * (_pot.Def.GrabLiftMeters * lift01);
+                        sr.transform.position = Drawn(PotWorldPos) + Vector2.up * (_pot.Def.GrabLiftMeters * lift01);
                         // Lifted clear, the animal REARS (the sheet's frame-6 pose) — the picked/held read.
                         SetSpriteIfChanged(sr, a.RearSprite != null ? a.RearSprite : StillSprite(a));
                     }

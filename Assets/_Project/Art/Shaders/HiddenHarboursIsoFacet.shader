@@ -287,6 +287,9 @@ Shader "HiddenHarbours/IsoFacet"
             float4 _HHFigureWater;
             float4 _HHFigureWaterTint;      // rgb = the sea colour the submerged part tints toward, a = how far
             float4 _HHFigureWaterLook;      // x = how much the submerged part dims, y = 1 while it is drawn
+            // 1 while she stands aboard a hull: the interior guard then marks her as it marks the deck under her.
+            // Unmarked, she is outside, and a sea standing higher than a low sole drew over her boots.
+            float  _HHFigureAboard;
 #endif
 
             float _SnowSurface, _FoliageSnow;
@@ -915,6 +918,9 @@ Shader "HiddenHarbours/IsoFacet"
                 // run, so its side code is 0, and without this the sea drew on the cabin's lining
                 // below the waterline. The caustic path above has always read the flag the same way.
                 interior = interior || v.levelTag.y > 0.5;
+#endif
+#ifdef HH_FIGURE
+                interior = interior || _HHFigureAboard > 0.5;
 #endif
                 o.interior = interior ? 1.0 : 0.0;
                 return o;

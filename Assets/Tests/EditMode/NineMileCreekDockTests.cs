@@ -95,10 +95,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(RegionTravelCoordinator.ApplyArrival(player.transform, boatGo.transform, switcher, anchor, null),
                 "the region's own arrival is an alongside berth, so she is laid alongside it");
 
-            // An edit-mode rig carries no hull presence (SetHull registers one in play mode only), so she reports
-            // no beam and lies as the design boat: on the point itself.
-            Assert.AreEqual(NineMileCreekBuilder.ArrivalPos, boatGo.transform.position,
-                "the boat is parked at the Nine Mile Creek arrival point on arrival");
+            // The arrival point is the way in. Where she lies there is the berth's to say, from her beam: her drawn
+            // side at the drawn foot of the wall (DrawnWallBerthTests holds the line itself).
+            Vector2 laid = new BerthChart().At("region.nine_mile_creek", NineMileCreekBuilder.ArrivalPos).Centre(hull);
+            Assert.That(Vector2.Distance(laid, boatGo.transform.position), Is.LessThan(0.01f),
+                $"she is laid in the Nine Mile Creek berth on arrival, at {laid}, not {boatGo.transform.position}");
             Assert.That(Quaternion.Angle(NineMileCreekGroundPlan.ArrivalRotation, boatGo.transform.rotation),
                 Is.LessThan(0.01f), "…heading east along the face, her port side to the fender line");
             Assert.AreEqual(ControlMode.OnDeck, switcher.Mode, "you arrive still aboard — standing on the deck");

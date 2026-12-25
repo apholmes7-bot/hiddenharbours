@@ -1322,6 +1322,13 @@ namespace HiddenHarbours.App
                                         CurrentPpu(), _cam.orthographicSize);
         }
 
+        /// <summary>The follow has his own boat under it: she is the target at the helm, or the target is him
+        /// standing on her deck. Another vessel's passenger is not on her, and is followed at his root.</summary>
+        private bool RidesHisOwnBoat =>
+            _boatTarget != null &&
+            ((_mode == ControlMode.Aboard && Target == _boatTarget) ||
+             (_mode == ControlMode.OnDeck && Target == _onFootTarget && Target.IsChildOf(_boatTarget)));
+
         private void FollowTarget(float dt)
         {
             if (Target == null) return;
@@ -1361,8 +1368,9 @@ namespace HiddenHarbours.App
             Vector3 goal = tp + (Vector3)_lookahead;
             // The camera follows the visible boat at the helm, including the difference
             // between the baked and live waterline. Never move the simulation root.
-            if (_mode == ControlMode.Aboard && Target == _boatTarget &&
-                Target.TryGetComponent<IHullPresence>(out var hull))
+            // On her deck the target is the walking player: his root rides her plan, his figure her picture,
+            // and the close deck view would cut him off at spring high and low water without the same rise.
+            if (RidesHisOwnBoat && _boatTarget.TryGetComponent<IHullPresence>(out var hull))
                 goal.y += hull.PictureRise;
             // ADR 0050: with a full-width helm band up, the goal stands below her by the band's shift,
             // so she sits higher on screen — added with the look-ahead, ahead of the feel, the snap

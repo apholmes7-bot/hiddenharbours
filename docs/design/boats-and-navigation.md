@@ -573,6 +573,8 @@ When stability fully fails (sustained broachRisk → knockdown → capsize) or t
 
 ### 4.3 Navigation instruments (detail — ties to fog/The Smother, P1/P5)
 
+> The Smother is now Bell Bank (owner, 2026-12-24). See the names table in [`vision-and-pillars.md`](../vision-and-pillars.md) §5.3.
+
 | Instrument | Gives | Mitigates / enables |
 |---|---|---|
 | **Compass** | Reliable heading even with no landmarks (fog/night). | Basic fog/night nav; baseline for The Smother. |

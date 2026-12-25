@@ -1578,6 +1578,7 @@ namespace HiddenHarbours.Art
             _props.SetFloat(IsoFacetShaderIds.HullId, _figureId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, 0f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, 0f);
+            _props.SetFloat(IsoFacetFigureShaderIds.FigureAboard, 0f);
             _meshRenderer.SetPropertyBlock(_props);
             if (OnFloor)
             {
@@ -1681,6 +1682,7 @@ namespace HiddenHarbours.Art
             _props.SetVector(IsoFacetShaderIds.HullOrigin, new Vector4(p.x, p.y, 0f, 0f));
             _props.SetVector(IsoFacetShaderIds.HullShear, _hull.DepthShear);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hull.HullId / 255f);
+            _props.SetFloat(IsoFacetFigureShaderIds.FigureAboard, 1f);
             _meshRenderer.SetPropertyBlock(_props);
         }
 
@@ -1832,6 +1834,10 @@ namespace HiddenHarbours.Art
         /// <summary><c>float4</c>, per material: <c>(dim, drawn, 0, 0)</c>. <c>drawn</c> 1 draws the part
         /// under the line tinted and dimmed by <c>dim</c>; 0 discards it (the hard cut).</summary>
         public static readonly int FigureWaterLook = Shader.PropertyToID("_HHFigureWaterLook");
+
+        /// <summary>1 while a figure stands aboard a hull: the interior guard marks it, so the sea is kept off it
+        /// as it is kept off the deck.</summary>
+        public static readonly int FigureAboard = Shader.PropertyToID("_HHFigureAboard");
 
         /// <summary><see cref="FigureInkOn"/> for a figure inked by its rig's rules, keyline ring and all
         /// (rig 9).</summary>

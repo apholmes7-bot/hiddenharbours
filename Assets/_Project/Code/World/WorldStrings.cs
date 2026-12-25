@@ -150,7 +150,7 @@ namespace HiddenHarbours.World
         // ---- onboarding nudges — the St Peters BUY-AND-REPAIR opening (one gentle line per step) ----
         // The new arc (canon §5.8): dig CLAMS at low water → walk the bared sandbar to Nine Mile Creek → buy a
         // cod LICENCE + a ROD, sell clams, save → BUY the damaged dory + PAY to REPAIR her → sail home to
-        // Coddle Cove. The dory is EARNED, never inherited. Each line points at the next beat; the director
+        // St Peters. The dory is EARNED, never inherited. Each line points at the next beat; the director
         // (OnboardingDirector) picks which one to show from the opening flags + Core signals.
         public const string OnboardTalkGinny = "Find Aunt Ginny on the island and press " + KeyNames.Interact + " — she'll set you straight.";
         // The tide table's key is named where the player first needs it. World may not see the UI
@@ -162,9 +162,9 @@ namespace HiddenHarbours.World
         public const string OnboardCrossBar  = "Walk the bared sandbar east to Nine Mile Creek before the tide floods it back.";
         public const string OnboardBuyLicence= "At Nine Mile Creek: sell your clams, then buy a COD LICENCE to fish.";
         public const string OnboardBuyRod    = "Buy a fishing ROD from the shop — then you can hand-line cod.";
-        public const string OnboardBuyDory   = "Save up, then BUY the damaged dory at the Nine Mile Creek shipwright.";
-        public const string OnboardRepairDory= "She's yours but broken — pay the shipwright to REPAIR her.";
-        public const string OnboardSailHome  = "Seaworthy at last — sail your dory home to Coddle Cove.";
+        public const string OnboardBuyDory   = "Save up, then BUY the damaged dory at the Nine Mile Creek boat yard.";
+        public const string OnboardRepairDory= "She's yours but broken — pay the boat yard to REPAIR her.";
+        public const string OnboardSailHome  = "Seaworthy at last — sail your dory home to St Peters.";
         public const string OnboardDone      = "You earned her, plank and rope. Fair winds, skipper!";
 
         // ---- wash stations (washrooms plan: the first placed basins and showers) --------------------

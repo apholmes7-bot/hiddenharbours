@@ -31,7 +31,9 @@ namespace HiddenHarbours.Tests.PlayMode
         const int WorkedDay = 2;
         const float OnDeckSlackMetres = 0.02f;
         const float DrawnLiftSlackMetres = 1f;   // a deck point is drawn lifted by its height above the keel
-        const float StepTimeoutSeconds = 5f;
+        // No ladder stands in this fixture, so he hops the whole way from the wharf's top to her deck: some five
+        // seconds, now that she lies at the wall as it is drawn.
+        const float StepTimeoutSeconds = 7f;
 
         sealed class Sea : IEnvironmentService
         {

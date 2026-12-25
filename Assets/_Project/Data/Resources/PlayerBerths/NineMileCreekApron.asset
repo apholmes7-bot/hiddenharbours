@@ -37,6 +37,8 @@ MonoBehaviour:
   Working:
     serializedVersion: 2
     x: 93.8
-    y: 80.5
+    y: 79.2
     width: 72
-    height: 5.5
+    height: 6.8
+  LipElevation: 3.44
+  WallBearing: 90

@@ -673,6 +673,8 @@ relationship to the player · questline/service hook.**
 
 ### 3.13 Iris Halloran — *the buoy-tender / coast-tech* (instruments & the Smother)
 
+> The Smother is now Bell Bank (owner, 2026-12-24). See the names table in [`vision-and-pillars.md`](../vision-and-pillars.md) §5.3.
+
 - **Role:** Tends the **buoys, range markers, and navigation instruments** of the Banks, and is the
   town's expert on **sounders, radar, and fog navigation** — the technical key to the late-game
   instrument regions (`world-and-regions.md` §6.8, `boats-and-navigation.md`).

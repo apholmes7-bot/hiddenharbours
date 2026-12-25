@@ -61,13 +61,13 @@ namespace HiddenHarbours.Fishing
         /// or a non-positive <paramref name="fps"/> is a silent no-op — the greybox (no splash authored)
         /// behaviour, the empty-art-slot rule everywhere in the trap arc. Event-time only, never per frame.
         /// </summary>
-        public static void Play(Sprite[] frames, float fps, Vector2 at)
+        public static void Play(Sprite[] frames, float fps, Vector2 at, float rise = 0f)
         {
             if (frames == null || frames.Length == 0 || fps <= 0f) return;
             if (!Application.isPlaying) return;   // EditMode tests build Defs; no FX host outside play
 
             if (_instance == null) Install();
-            _instance.Emit(frames, fps, at);
+            _instance.Emit(frames, fps, at, rise);
         }
 
         private static void Install()
@@ -103,7 +103,7 @@ namespace HiddenHarbours.Fishing
             if (_instance == this) _instance = null;
         }
 
-        private void Emit(Sprite[] frames, float fps, Vector2 at)
+        private void Emit(Sprite[] frames, float fps, Vector2 at, float rise)
         {
             int slot = _cursor;
             _cursor = (_cursor + 1) % PoolSize;
@@ -113,7 +113,7 @@ namespace HiddenHarbours.Fishing
 
             SpriteRenderer sr = _renderers[slot];
             _groups[slot].sortingOrder = EffectSorting.OrderAt(SortedEffect.TrapSplash, at.y);   // ADR 0059 step 2
-            sr.transform.position = new Vector3(at.x, at.y, -CameraZOffset);
+            sr.transform.position = new Vector3(at.x, at.y + rise, -CameraZOffset);
             sr.sprite = frames[0];
             sr.enabled = true;
         }

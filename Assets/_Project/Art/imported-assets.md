@@ -47,6 +47,8 @@ Source design (read-only reference, not shipped): `Hidden Harbours Assets.dc.htm
 
 ## Batch 2 — full Coddle Cove slice art set + wiring owners
 
+> Coddle Cove was retired by the owner on 2026-12-24; St Peters is the home island. See the names table in [`vision-and-pillars.md`](../../../docs/vision-and-pillars.md) §5.3.
+
 Imported the rest of the slice art (same 32 px = 1 m / no-AA standard — the import lock auto-applies on
 first Unity import). Existing canonical files were kept (`Boats/Dory.png`, `Characters/FisherSheet.png`,
 `Tilesets/Water/SeaTile.png`); identical re-exports were skipped.
