@@ -47,7 +47,7 @@ namespace HiddenHarbours.Tests.EditMode
             new[] { "    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}\n", "    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}\n" },
             new[] { "    - _EnvelopeBandDitherWin: 0\n", "" },
             new[] { "    - _SurfArrivalCover: 0.1\n", "    - _SurfArrivalCover: 0.47\n" },
-            new[] { "    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 0}\n", "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n" },
+            new[] { "    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 1}\n", "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n" },
             new[] { "    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}\n", "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n" },
             new[] { "    - _BeamLitStrength: 1.2\n", "    - _BeamLitStrength: 1.6\n" },
             new[] { "    - _BeamReliefMaxGain: 2\n", "    - _BeamReliefMaxGain: 2.5\n" },
@@ -82,7 +82,7 @@ namespace HiddenHarbours.Tests.EditMode
         // The changes after that do move the breaker as drawn: its march step and sheet front bend by _SurfEdgeBend, the wash
         // lip stands in lobes (_WashLipLobes), a weak crest on a steep shore lays no sheet (_SurfWeakCrest), and old foam keeps
         // a least wash share at the breaker's outer edge (_SurfShoreResidue.w). Each dial at 0 is the arithmetic before it.
-        const string BaseWaterHash = "7cb4defe754babefe225325fe730384beba4e1e20d1c8e83b71f65c804bb935f";
+        const string BaseWaterHash = "50d5917f751d12eb489c6fba62be9a0e35278091048661767acdef83c8bba4c4";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

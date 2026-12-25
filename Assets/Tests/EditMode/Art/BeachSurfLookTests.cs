@@ -183,7 +183,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
             Assert.Less(tear, evening, "the tear reads the churn before it is evened");
             StringAssert.Contains("if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);", src);
-            StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w unused\", Vector) = (1, 0, 0, 0)", src);
+            StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w leading bites spare the older foam (0 off)\", Vector) = (1, 0, 0, 0)", src);
         }
 
         [Test]
@@ -1600,7 +1600,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "drain through connected gaps on water and freeze separate remnants per crest on sand");
             StringAssert.Contains("\n    - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}\n", mat,
                 "split large rounded openings into smaller irregular gaps on sand and water");
-            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 0}\n", mat,
+            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 1}\n", mat,
                 "a narrower, torn lip: the 12-20 look asked for roughly half the solid mid-tide foam and a rough seaward edge");
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat,
                 "wider openings (12-20 sweep) stopped the swept front tracking the bore at site 2; these stay");

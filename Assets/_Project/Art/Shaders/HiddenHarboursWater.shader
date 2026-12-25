@@ -539,8 +539,9 @@ Shader "HiddenHarbours/Water"
         // under the surf look worn off the beach (bars, ledges; beside a beach it keeps its width) over _SurfLipWidth
         // (1 = as wide), y = how much of the churn's own tear it keeps, read
         // before the evening (0 = the evened break alone, bit-exact), z = the share of a
-        // bank below which its tears are one thin tone (0 = off, bit-exact). w unused.
-        _SurfShoreLip      ("Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w unused", Vector) = (1, 0, 0, 0)
+        // bank below which its tears are one thin tone (0 = off, bit-exact), w = how far the small bites out of the crest's
+        // leading edge (_SurfRafts) keep to the crest and spare the foam already on the water (0 = they cut both, bit-exact).
+        _SurfShoreLip      ("Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w leading bites spare the older foam (0 off)", Vector) = (1, 0, 0, 0)
         // THE SHORE SURF'S OPENINGS (the blind verdict of 12-17: the torn lip's holes were round soft grey stains, the
         // sheet behind an even milky veil): water opens through the shore surf where a ragged churn read falls under a
         // threshold that grows with the foam's age, as a hard step on the art grid, so the holes are irregular, flat
@@ -9483,7 +9484,7 @@ Shader "HiddenHarbours/Water"
                 // different size and turn give the shape and the draining water moves it: no seam lattice,
                 // which read as a net lying still over the moving foam. The openings close over a shallow bank.
                 // Only the drawn foam is affected. Keep the swash and bore clocks separate.
-                float raftKeep = 1.0;
+                float raftKeep = 1.0, crestKeep = 1.0;
                 [branch] if (_SurfRafts.x > 0.0 && surfShoreX > _SurfJoin.x && surfBank < 0.5
                     && (surfBreaking > 0.002 || drainRim) && surfLook > 0.0 && _WashDrainPatches.y > 0.0)
                 {
@@ -9508,7 +9509,16 @@ Shader "HiddenHarbours/Water"
                     // separate reef breakers, well before the crest reaches them.
                     // These bites shorten the individual white tops.
                     if (surfLip > 0.0 && surfShore > 0.0 && surfLipBehind < 0.5 * _SurfRafts.z && drainField >= 1.0 - 0.5 * afloat)
-                        gaps = 1.0;
+                    {
+                        // THE OLD FOAM MUST NOT BLINK. The leading edge reaches a place about a tenth of a second before any
+                        // white is drawn there, and on a flat shore one whole march step at once. A bite taken from all the
+                        // foam put out the heart of the last wave's deposit over that band, once a beat, ending on the step's
+                        // ruled line. The bite is the crest's own: with w at 1 it cuts the crest (crestKeep) and nothing
+                        // under it. _SurfShoreLip.w 0 = it cuts everything, bit for bit. Twin: BeachSurfLookTests.LeadingBite.
+                        float spare = saturate(_SurfShoreLip.w);
+                        crestKeep = 1.0 - spare * saturate(_SurfRafts.w);
+                        gaps = max(gaps, 1.0 - spare);
+                    }
                     raftKeep -= gaps * saturate(_SurfRafts.w);
                 }
 
@@ -10336,6 +10346,7 @@ Shader "HiddenHarbours/Water"
                         }
                     }
                     lip *= brokenCover;
+                    lip *= crestKeep;   // the leading edge's bites, out of the crest alone
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
                     col.a   = max(col.a, lip * _SurfLipColor.a);
