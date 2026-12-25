@@ -21,7 +21,7 @@ You already know how to use it, and it does not look like the place you learned 
 | Shape of the harbour | a wharf in a creek, land all round | a basin built out into open water behind a wall of blocks |
 | Wharf | timber cribs, small boats one deep | a plank pier 230 m long, big boats lying two and three side by side |
 | Sale | a buyer who pays you | a hall, a clock and a bell |
-| Tallest thing | a gable roof | the ice tower, the light and the draggers' gallows |
+| Tallest thing | a gable roof | the church spire on the hill; by the water the light, the ice tower and the draggers' gallows |
 | Street | gables to the street, painted | one side only, mostly long fronts in bare grey shingle, along a rail over the roofs of the harbour |
 | Trees | spruce behind the houses | none to speak of |
 | Colour | painted boards | grey shingle and tar, and bright only where people work: nets, oilskins, twine |
@@ -78,7 +78,7 @@ Off the point lie the **ledges**, awash at half tide, with seals on them at low 
 | North head | (-226, 34) | to port | green, two seconds lit and two dark |
 | Inner pair: red cone, green can | (-228, -34), (-212, 31) | between them | no light |
 
-"To port" is on your left hand coming in, "to starboard" on your right. The lights burn from dusk to dawn, and by day in fog.
+"To port" is on your left hand coming in, "to starboard" on your right. The lights burn from dusk to dawn, and by day in a storm or a fog.
 
 ## Ground, heights and water
 
@@ -116,7 +116,7 @@ Walls, by their faces: the **landing quay** is rusted steel sheet pile under a c
 | **Your own berth**, at the floats | 1 | 14.6 m | 1.45 m | 0.55 m |
 | The other float berths | 5 | 13 m, one of 9 m | 1.4 m | 0.6 m |
 
-On a summer night 25 boats are in, at half past ten in the forenoon 14, your own among them. On a storm day all 30 that are afloat lie in: 15 big ones at the fleet wharf's south side, 9 on its north side, 5 at the floats and one fitting out at the yard. Two more stand ashore.
+At half past nine on a summer evening 26 boats are in, at half past ten in the forenoon 14, your own among them. On a storm day all 30 that are afloat lie in: 15 big ones at the fleet wharf's south side, 9 on its north side, 5 at the floats and one fitting out at the yard. Two more stand ashore.
 
 ## The harbour, from the water in
 
@@ -127,7 +127,7 @@ On a summer night 25 boats are in, at half past ten in the forenoon 14, your own
 - **The net loft and the gear stores** stand in one long low line east of the basin, 115 m of silver shingle, with the drying field before them.
 - **The street** runs along the top of a red wall, 7 m up, one side only. The other side is a rail, a gravel walk, and the whole harbour under it. Two stairs go down. Behind the shops a lane runs past sheds, washing, woodpiles and pots.
 - **The hill** has a church and a small school, and the **row**: seven company houses built alike that have grown apart.
-- **The point** has the light, its keeper's house and the fog signal, and on the lip of the cliff over the gap a **memorial** to those lost at sea: a plain red stone, a flat place for flowers, a bench. No names.
+- **The point** has the light, its keeper's house and the fog signal, and on the cliff above the outer basin a **memorial** to those lost at sea: a plain red stone, a flat place for flowers, a bench. No names.
 - **Round it**: hay, a potato field, pasture, wire and no hedges; low red cliffs; the old ice pond; tide pools; and a beach with two hulls gone to ribs.
 
 46 buildings.
@@ -138,7 +138,7 @@ Asphalt from the island becomes the street. One hill road leads down in two wide
 
 The gear road goes on past the net loft to the yard and out along the south arm. On foot you can walk the whole of the breakwater, both heads.
 
-Checked by code: every door reached dry-shod from your berth, whole lorry trips from the island and back with no bend tighter than 11 m, a court 27 m deep before the plant, no way under water at the highest tide.
+Checked by code: every door reached dry-shod from your berth, whole lorry trips from the island and back with no bend tighter than 11 m, a court 27 m deep before the plant, no road or lane under water at the highest tide (the foot of the beach path is, from half tide up).
 
 ## A day
 
@@ -148,15 +148,15 @@ Checked by code: every door reached dry-shod from your berth, whole lorry trips 
 | 05:00 | The bell. The sale runs down the rows till seven, first by lamp and then by daylight |
 | 07:00 | The fleet is away and the wharf is thin. Boxes go to the plant and into the lorries |
 | 09:00 to 12:00 | The lorries leave up the hill. The quay is quiet, and gulls have it. Nets mended in the field, a mallet in the yard, people on the street |
-| 12:00 | School out. Dinner at the cafe, the bank, twine and boots at the outfitter |
-| 14:30 to 18:00 | The boats come home and the quay fills a second time. Hoists, ice down the chute, the plant's belt running |
-| 19:00 | Evening on the wharf: hoses, wet planks, crews sitting on boxes |
+| 12:00 | The yard's bell, and out of summer the school's. The quay empties, and part of it turns up at the cafe door |
+| 14:30 to 18:00 | The boats come home and the quay fills a second time. Hoists, ice wheeled to the hall, the plant's belt running |
+| 19:00 | The wharf winds down: one coils a rope, one sits with a mug, three talk, and the girl from the cafe has more mugs. From half past seven, two at a fire in a drum |
 | 21:30 | Lamps on the wharf, a fire in a drum, a few who talk, the rooming house lit, the light turning |
 
 **A storm day.** Nobody sails, nobody sells. The whole fleet lies in, three abreast, every line doubled, spray over the breakwater. There is no sale: the auction hall stands open and empty with its lamps lit, and people wait it out at the door of the fishermen's hall.
 **Winter.** The berths stay open. Ten boats that would sail in summer stay in. White roofs and a white hill, and every way people use trodden dark.
 
-The lamps burn from dusk to dawn, whatever the season makes of that. Who stands where at each hour, and every lamp, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
+The lamps burn from dusk to dawn, whatever the season makes of that, and all day in a storm or a fog. Who stands where at each hour, and every lamp, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
 
 ![Who is where](../art/rigs/east-point-1/review/02-people-boats-lamps.png)
 
@@ -176,10 +176,10 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 
 **Things to find.**
 - two old hulls on the beach, and what the sand uncovers after a gale
-- the tide pools under the south bank, on the lowest tides only
+- the tide pools under the south bank, at low water
 - seals on the ledges, and in summer a whale off the point: to watch and to photograph, never more
 - the lightkeeper's log, with the weather of every bad night there has been
-- the memorial over the gap, where there is nothing to do but stand
+- the memorial above the harbour, where there is nothing to do but stand
 - the seven houses of the row, and who changed what
 
 **Reasons to come in each season.**

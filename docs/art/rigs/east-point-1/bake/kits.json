@@ -1,0 +1,8927 @@
+{
+ "schema": "east-point/kits@1",
+ "ppu": 32,
+ "note": "reused pieces, as drawn here: at, w, h, pivotPx and pivotUnity as in east-point.json. winter takes the place of day under snow; glow goes over either from dusk. No normals and no heights. The boats are not here: lists/placements.json names the game's own hull and paint for each.",
+ "totals": {
+  "pieces": 199,
+  "pictures": 13,
+  "bytesOnDisk": 466264,
+  "bytesInMemory": 23823576
+ },
+ "pieces": {
+  "ep_auctioneer": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the auctioneer in a dust coat rings the hand bell",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      938,
+      1
+     ],
+     "w": 25,
+     "h": 51,
+     "pivotPx": [
+      16,
+      47
+     ],
+     "pivotUnity": [
+      0.64,
+      0.078
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      902,
+      1
+     ],
+     "w": 26,
+     "h": 53,
+     "pivotPx": [
+      16,
+      49
+     ],
+     "pivotUnity": [
+      0.615,
+      0.075
+     ]
+    }
+   }
+  },
+  "ep_bait_woman": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a woman carries two pails of bait south",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      964,
+      1
+     ],
+     "w": 27,
+     "h": 51,
+     "pivotPx": [
+      13,
+      44
+     ],
+     "pivotUnity": [
+      0.481,
+      0.137
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      929,
+      1
+     ],
+     "w": 27,
+     "h": 53,
+     "pivotPx": [
+      13,
+      46
+     ],
+     "pivotUnity": [
+      0.481,
+      0.132
+     ]
+    }
+   }
+  },
+  "ep_banker": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a man in a suit and bowler with a case walks west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1547,
+      1
+     ],
+     "w": 25,
+     "h": 48,
+     "pivotPx": [
+      12,
+      45
+     ],
+     "pivotUnity": [
+      0.48,
+      0.063
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1436,
+      1
+     ],
+     "w": 25,
+     "h": 50,
+     "pivotPx": [
+      12,
+      47
+     ],
+     "pivotUnity": [
+      0.48,
+      0.06
+     ]
+    }
+   }
+  },
+  "ep_barrow_ice": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "wheels a barrow of ice south-west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      249,
+      1
+     ],
+     "w": 42,
+     "h": 65,
+     "pivotPx": [
+      33,
+      48
+     ],
+     "pivotUnity": [
+      0.786,
+      0.262
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      250,
+      1
+     ],
+     "w": 43,
+     "h": 65,
+     "pivotPx": [
+      33,
+      48
+     ],
+     "pivotUnity": [
+      0.767,
+      0.262
+     ]
+    }
+   }
+  },
+  "ep_bench_old": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "an old man sits, both hands on his stick: for the front edge of a bench of the street",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1990,
+      1
+     ],
+     "w": 20,
+     "h": 45,
+     "pivotPx": [
+      10,
+      47
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.044
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1994,
+      1
+     ],
+     "w": 22,
+     "h": 47,
+     "pivotPx": [
+      11,
+      49
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.043
+     ]
+    }
+   }
+  },
+  "ep_box_cod_e": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "carries an iced box of cod east",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1370,
+      1
+     ],
+     "w": 30,
+     "h": 49,
+     "pivotPx": [
+      9,
+      47
+     ],
+     "pivotUnity": [
+      0.3,
+      0.041
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1462,
+      1
+     ],
+     "w": 30,
+     "h": 50,
+     "pivotPx": [
+      9,
+      48
+     ],
+     "pivotUnity": [
+      0.3,
+      0.04
+     ]
+    }
+   }
+  },
+  "ep_buyer_back": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer seen from behind, still, in a tan coat",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      992,
+      1
+     ],
+     "w": 16,
+     "h": 51,
+     "pivotPx": [
+      8,
+      49
+     ],
+     "pivotUnity": [
+      0.5,
+      0.039
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      957,
+      1
+     ],
+     "w": 18,
+     "h": 53,
+     "pivotPx": [
+      9,
+      51
+     ],
+     "pivotUnity": [
+      0.5,
+      0.038
+     ]
+    }
+   }
+  },
+  "ep_buyer_bid": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer seen from behind lifts a hand to bid",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      390,
+      1
+     ],
+     "w": 19,
+     "h": 59,
+     "pivotPx": [
+      9,
+      56
+     ],
+     "pivotUnity": [
+      0.474,
+      0.051
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      393,
+      1
+     ],
+     "w": 20,
+     "h": 60,
+     "pivotPx": [
+      9,
+      57
+     ],
+     "pivotUnity": [
+      0.45,
+      0.05
+     ]
+    }
+   }
+  },
+  "ep_buyer_far": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer from away in a pale coat, seen from the side",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1790,
+      1
+     ],
+     "w": 11,
+     "h": 47,
+     "pivotPx": [
+      5,
+      44
+     ],
+     "pivotUnity": [
+      0.455,
+      0.064
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1754,
+      1
+     ],
+     "w": 11,
+     "h": 49,
+     "pivotPx": [
+      5,
+      46
+     ],
+     "pivotUnity": [
+      0.455,
+      0.061
+     ]
+    }
+   }
+  },
+  "ep_buyer_look": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a young buyer bends over the boxes, hands on his knees",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      2011,
+      1
+     ],
+     "w": 16,
+     "h": 45,
+     "pivotPx": [
+      6,
+      42
+     ],
+     "pivotUnity": [
+      0.375,
+      0.067
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1912,
+      1
+     ],
+     "w": 18,
+     "h": 48,
+     "pivotPx": [
+      8,
+      45
+     ],
+     "pivotUnity": [
+      0.444,
+      0.063
+     ]
+    }
+   }
+  },
+  "ep_buyer_man": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer in a dark overcoat writes on a clipboard",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1401,
+      1
+     ],
+     "w": 24,
+     "h": 49,
+     "pivotPx": [
+      5,
+      45
+     ],
+     "pivotUnity": [
+      0.208,
+      0.082
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1766,
+      1
+     ],
+     "w": 25,
+     "h": 49,
+     "pivotPx": [
+      6,
+      45
+     ],
+     "pivotUnity": [
+      0.24,
+      0.082
+     ]
+    }
+   }
+  },
+  "ep_buyer_note": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer in a green suit puts down figures",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1009,
+      1
+     ],
+     "w": 18,
+     "h": 51,
+     "pivotPx": [
+      8,
+      47
+     ],
+     "pivotUnity": [
+      0.444,
+      0.078
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      976,
+      1
+     ],
+     "w": 18,
+     "h": 53,
+     "pivotPx": [
+      8,
+      49
+     ],
+     "pivotUnity": [
+      0.444,
+      0.075
+     ]
+    }
+   }
+  },
+  "ep_buyer_woman": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer, a woman in a wine coat, with a clipboard",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1944,
+      1
+     ],
+     "w": 25,
+     "h": 46,
+     "pivotPx": [
+      17,
+      41
+     ],
+     "pivotUnity": [
+      0.68,
+      0.109
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      80,
+      129
+     ],
+     "w": 26,
+     "h": 45,
+     "pivotPx": [
+      17,
+      40
+     ],
+     "pivotUnity": [
+      0.654,
+      0.111
+     ]
+    }
+   }
+  },
+  "ep_caulker": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a yard hand with mallet and iron works along a seam to the north",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1028,
+      1
+     ],
+     "w": 21,
+     "h": 51,
+     "pivotPx": [
+      6,
+      46
+     ],
+     "pivotUnity": [
+      0.286,
+      0.098
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      995,
+      1
+     ],
+     "w": 22,
+     "h": 53,
+     "pivotPx": [
+      7,
+      48
+     ],
+     "pivotUnity": [
+      0.318,
+      0.094
+     ]
+    }
+   }
+  },
+  "ep_clerk": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the clerk of the sale writes down what is sold",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      676,
+      1
+     ],
+     "w": 24,
+     "h": 53,
+     "pivotPx": [
+      5,
+      49
+     ],
+     "pivotUnity": [
+      0.208,
+      0.075
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      755,
+      1
+     ],
+     "w": 25,
+     "h": 54,
+     "pivotPx": [
+      6,
+      50
+     ],
+     "pivotUnity": [
+      0.24,
+      0.074
+     ]
+    }
+   }
+  },
+  "ep_coil": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "walks north-east with a coil of rope on his shoulder",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1573,
+      1
+     ],
+     "w": 22,
+     "h": 48,
+     "pivotPx": [
+      11,
+      44
+     ],
+     "pivotUnity": [
+      0.5,
+      0.083
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1493,
+      1
+     ],
+     "w": 22,
+     "h": 50,
+     "pivotPx": [
+      11,
+      46
+     ],
+     "pivotUnity": [
+      0.5,
+      0.08
+     ]
+    }
+   }
+  },
+  "ep_cook": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a cook in white with a tray of loaves",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      762,
+      1
+     ],
+     "w": 22,
+     "h": 52,
+     "pivotPx": [
+      10,
+      45
+     ],
+     "pivotUnity": [
+      0.455,
+      0.135
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      599,
+      1
+     ],
+     "w": 24,
+     "h": 55,
+     "pivotPx": [
+      11,
+      48
+     ],
+     "pivotUnity": [
+      0.458,
+      0.127
+     ]
+    }
+   }
+  },
+  "ep_cook_mugs": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a cook’s girl carries mugs down to a boat",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      75,
+      128
+     ],
+     "w": 27,
+     "h": 43,
+     "pivotPx": [
+      8,
+      40
+     ],
+     "pivotUnity": [
+      0.296,
+      0.07
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      107,
+      129
+     ],
+     "w": 27,
+     "h": 45,
+     "pivotPx": [
+      8,
+      42
+     ],
+     "pivotUnity": [
+      0.296,
+      0.067
+     ]
+    }
+   }
+  },
+  "ep_coveralls": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a winch man in rust coveralls walks north",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1,
+      128
+     ],
+     "w": 18,
+     "h": 44,
+     "pivotPx": [
+      10,
+      44
+     ],
+     "pivotUnity": [
+      0.556,
+      0
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      2017,
+      1
+     ],
+     "w": 21,
+     "h": 47,
+     "pivotPx": [
+      11,
+      47
+     ],
+     "pivotUnity": [
+      0.524,
+      0
+     ]
+    }
+   }
+  },
+  "ep_crate_boy": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the yard's boy walks east with a crate of parts",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1802,
+      1
+     ],
+     "w": 27,
+     "h": 47,
+     "pivotPx": [
+      9,
+      45
+     ],
+     "pivotUnity": [
+      0.333,
+      0.043
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1,
+      129
+     ],
+     "w": 27,
+     "h": 47,
+     "pivotPx": [
+      9,
+      45
+     ],
+     "pivotUnity": [
+      0.333,
+      0.043
+     ]
+    }
+   }
+  },
+  "ep_driver_b": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a lorry driver tells one",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      701,
+      1
+     ],
+     "w": 22,
+     "h": 53,
+     "pivotPx": [
+      12,
+      47
+     ],
+     "pivotUnity": [
+      0.545,
+      0.113
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      624,
+      1
+     ],
+     "w": 24,
+     "h": 55,
+     "pivotPx": [
+      13,
+      49
+     ],
+     "pivotUnity": [
+      0.542,
+      0.109
+     ]
+    }
+   }
+  },
+  "ep_farmer": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a farmer in braces wheels a barrow of sacks south-west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      292,
+      1
+     ],
+     "w": 43,
+     "h": 63,
+     "pivotPx": [
+      33,
+      46
+     ],
+     "pivotUnity": [
+      0.767,
+      0.27
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      294,
+      1
+     ],
+     "w": 44,
+     "h": 65,
+     "pivotPx": [
+      33,
+      48
+     ],
+     "pivotUnity": [
+      0.75,
+      0.262
+     ]
+    }
+   }
+  },
+  "ep_fire_man": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "warms his hands; a fire stands to the east of him",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1089,
+      1
+     ],
+     "w": 18,
+     "h": 50,
+     "pivotPx": [
+      4,
+      47
+     ],
+     "pivotUnity": [
+      0.222,
+      0.06
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1018,
+      1
+     ],
+     "w": 21,
+     "h": 52,
+     "pivotPx": [
+      6,
+      49
+     ],
+     "pivotUnity": [
+      0.286,
+      0.058
+     ]
+    }
+   }
+  },
+  "ep_fire_woman": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "warms her hands; a fire stands to the west of her",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1596,
+      1
+     ],
+     "w": 13,
+     "h": 48,
+     "pivotPx": [
+      9,
+      44
+     ],
+     "pivotUnity": [
+      0.692,
+      0.083
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1516,
+      1
+     ],
+     "w": 15,
+     "h": 50,
+     "pivotPx": [
+      10,
+      46
+     ],
+     "pivotUnity": [
+      0.667,
+      0.08
+     ]
+    }
+   }
+  },
+  "ep_floats": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a girl of eighteen carries two orange floats",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1830,
+      1
+     ],
+     "w": 24,
+     "h": 47,
+     "pivotPx": [
+      12,
+      41
+     ],
+     "pivotUnity": [
+      0.5,
+      0.128
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1931,
+      1
+     ],
+     "w": 24,
+     "h": 48,
+     "pivotPx": [
+      12,
+      42
+     ],
+     "pivotUnity": [
+      0.5,
+      0.125
+     ]
+    }
+   }
+  },
+  "ep_fuel_hose": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "fuels a boat, the hose over the edge",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      139,
+      128
+     ],
+     "w": 50,
+     "h": 41,
+     "pivotPx": [
+      43,
+      33
+     ],
+     "pivotUnity": [
+      0.86,
+      0.195
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      210,
+      129
+     ],
+     "w": 51,
+     "h": 42,
+     "pivotPx": [
+      43,
+      34
+     ],
+     "pivotUnity": [
+      0.843,
+      0.19
+     ]
+    }
+   }
+  },
+  "ep_grocer": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the grocer stands by her crates, hands on her hips",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1108,
+      1
+     ],
+     "w": 18,
+     "h": 50,
+     "pivotPx": [
+      7,
+      45
+     ],
+     "pivotUnity": [
+      0.389,
+      0.1
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1040,
+      1
+     ],
+     "w": 19,
+     "h": 52,
+     "pivotPx": [
+      8,
+      47
+     ],
+     "pivotUnity": [
+      0.421,
+      0.096
+     ]
+    }
+   }
+  },
+  "ep_hand_laugh": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a deckhand laughs",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1855,
+      1
+     ],
+     "w": 18,
+     "h": 47,
+     "pivotPx": [
+      10,
+      42
+     ],
+     "pivotUnity": [
+      0.556,
+      0.106
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      29,
+      129
+     ],
+     "w": 18,
+     "h": 47,
+     "pivotPx": [
+      10,
+      42
+     ],
+     "pivotUnity": [
+      0.556,
+      0.106
+     ]
+    }
+   }
+  },
+  "ep_hand_talk": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a deckhand, a woman, says her piece",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1610,
+      1
+     ],
+     "w": 16,
+     "h": 48,
+     "pivotPx": [
+      8,
+      44
+     ],
+     "pivotUnity": [
+      0.5,
+      0.083
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1792,
+      1
+     ],
+     "w": 18,
+     "h": 49,
+     "pivotPx": [
+      9,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      0.082
+     ]
+    }
+   }
+  },
+  "ep_harbour_master": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the harbour master shades his eyes and looks out to sea",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      785,
+      1
+     ],
+     "w": 24,
+     "h": 52,
+     "pivotPx": [
+      16,
+      47
+     ],
+     "pivotUnity": [
+      0.667,
+      0.096
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1203,
+      1
+     ],
+     "w": 25,
+     "h": 51,
+     "pivotPx": [
+      16,
+      46
+     ],
+     "pivotUnity": [
+      0.64,
+      0.098
+     ]
+    }
+   }
+  },
+  "ep_hauler": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "hauls a line in hand over hand, the slack in a coil behind him",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      42,
+      1
+     ],
+     "w": 48,
+     "h": 69,
+     "pivotPx": [
+      38,
+      50
+     ],
+     "pivotUnity": [
+      0.792,
+      0.275
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      43,
+      1
+     ],
+     "w": 48,
+     "h": 71,
+     "pivotPx": [
+      38,
+      52
+     ],
+     "pivotUnity": [
+      0.792,
+      0.268
+     ]
+    }
+   }
+  },
+  "ep_ice_shovel": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "shovels ice",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      336,
+      1
+     ],
+     "w": 53,
+     "h": 62,
+     "pivotPx": [
+      8,
+      30
+     ],
+     "pivotUnity": [
+      0.151,
+      0.516
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      339,
+      1
+     ],
+     "w": 53,
+     "h": 62,
+     "pivotPx": [
+      8,
+      30
+     ],
+     "pivotUnity": [
+      0.151,
+      0.516
+     ]
+    }
+   }
+  },
+  "ep_keeper_look": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the keeper of the light looks at the weather",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      810,
+      1
+     ],
+     "w": 22,
+     "h": 52,
+     "pivotPx": [
+      15,
+      47
+     ],
+     "pivotUnity": [
+      0.682,
+      0.096
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1060,
+      1
+     ],
+     "w": 23,
+     "h": 52,
+     "pivotPx": [
+      15,
+      47
+     ],
+     "pivotUnity": [
+      0.652,
+      0.096
+     ]
+    }
+   }
+  },
+  "ep_keeper_sweep": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the keeper of the light sweeps his step",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1050,
+      1
+     ],
+     "w": 20,
+     "h": 51,
+     "pivotPx": [
+      5,
+      43
+     ],
+     "pivotUnity": [
+      0.25,
+      0.157
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1229,
+      1
+     ],
+     "w": 21,
+     "h": 51,
+     "pivotPx": [
+      6,
+      43
+     ],
+     "pivotUnity": [
+      0.286,
+      0.157
+     ]
+    }
+   }
+  },
+  "ep_kid_chase": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "two children run, one after the other, west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      206,
+      128
+     ],
+     "w": 50,
+     "h": 40,
+     "pivotPx": [
+      26,
+      35
+     ],
+     "pivotUnity": [
+      0.52,
+      0.125
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      262,
+      129
+     ],
+     "w": 51,
+     "h": 41,
+     "pivotPx": [
+      27,
+      36
+     ],
+     "pivotUnity": [
+      0.529,
+      0.122
+     ]
+    }
+   }
+  },
+  "ep_kid_pool": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a girl crouches to look into a tide pool",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      456,
+      128
+     ],
+     "w": 18,
+     "h": 23,
+     "pivotPx": [
+      10,
+      18
+     ],
+     "pivotUnity": [
+      0.556,
+      0.217
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      515,
+      129
+     ],
+     "w": 20,
+     "h": 26,
+     "pivotPx": [
+      11,
+      19
+     ],
+     "pivotUnity": [
+      0.55,
+      0.269
+     ]
+    }
+   }
+  },
+  "ep_kid_rod": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a boy fishes off the quay for mackerel, south-east (the line drops 2.5 m)",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 40,
+     "h": 126,
+     "pivotPx": [
+      7,
+      41
+     ],
+     "pivotUnity": [
+      0.175,
+      0.675
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 41,
+     "h": 127,
+     "pivotPx": [
+      8,
+      42
+     ],
+     "pivotUnity": [
+      0.195,
+      0.669
+     ]
+    }
+   }
+  },
+  "ep_kid_school": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a boy walks to school with his bag",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      272,
+      128
+     ],
+     "w": 16,
+     "h": 37,
+     "pivotPx": [
+      8,
+      35
+     ],
+     "pivotUnity": [
+      0.5,
+      0.054
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      346,
+      129
+     ],
+     "w": 16,
+     "h": 38,
+     "pivotPx": [
+      8,
+      36
+     ],
+     "pivotUnity": [
+      0.5,
+      0.053
+     ]
+    }
+   }
+  },
+  "ep_kid_skip": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a small girl skips",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      289,
+      128
+     ],
+     "w": 18,
+     "h": 33,
+     "pivotPx": [
+      8,
+      30
+     ],
+     "pivotUnity": [
+      0.444,
+      0.091
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      363,
+      129
+     ],
+     "w": 18,
+     "h": 35,
+     "pivotPx": [
+      9,
+      32
+     ],
+     "pivotUnity": [
+      0.5,
+      0.086
+     ]
+    }
+   }
+  },
+  "ep_kid_stone": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a boy throws a stone into the water",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      257,
+      128
+     ],
+     "w": 14,
+     "h": 38,
+     "pivotPx": [
+      8,
+      35
+     ],
+     "pivotUnity": [
+      0.571,
+      0.079
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      331,
+      129
+     ],
+     "w": 14,
+     "h": 40,
+     "pivotPx": [
+      8,
+      37
+     ],
+     "pivotUnity": [
+      0.571,
+      0.075
+     ]
+    }
+   }
+  },
+  "ep_land_take": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "on the wharf edge: reaches down for the box from the boat south of him",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      432,
+      128
+     ],
+     "w": 23,
+     "h": 24,
+     "pivotPx": [
+      12,
+      15
+     ],
+     "pivotUnity": [
+      0.522,
+      0.375
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      536,
+      129
+     ],
+     "w": 25,
+     "h": 26,
+     "pivotPx": [
+      13,
+      16
+     ],
+     "pivotUnity": [
+      0.52,
+      0.385
+     ]
+    }
+   }
+  },
+  "ep_land_up": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "in a boat: lifts a fish box up to the wharf north of him (his feet 1.25 m under the wharf)",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1127,
+      1
+     ],
+     "w": 28,
+     "h": 50,
+     "pivotPx": [
+      14,
+      48
+     ],
+     "pivotUnity": [
+      0.5,
+      0.04
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1532,
+      1
+     ],
+     "w": 29,
+     "h": 50,
+     "pivotPx": [
+      14,
+      48
+     ],
+     "pivotUnity": [
+      0.483,
+      0.04
+     ]
+    }
+   }
+  },
+  "ep_lean_driver": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a truck driver leans back against a wall or his truck (to the west of him)",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1627,
+      1
+     ],
+     "w": 24,
+     "h": 48,
+     "pivotPx": [
+      11,
+      44
+     ],
+     "pivotUnity": [
+      0.458,
+      0.083
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1811,
+      1
+     ],
+     "w": 25,
+     "h": 49,
+     "pivotPx": [
+      12,
+      45
+     ],
+     "pivotUnity": [
+      0.48,
+      0.082
+     ]
+    }
+   }
+  },
+  "ep_line_fast": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a wharf hand makes a line fast to a bollard",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      373,
+      128
+     ],
+     "w": 58,
+     "h": 26,
+     "pivotPx": [
+      10,
+      21
+     ],
+     "pivotUnity": [
+      0.172,
+      0.192
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      419,
+      129
+     ],
+     "w": 62,
+     "h": 31,
+     "pivotPx": [
+      14,
+      22
+     ],
+     "pivotUnity": [
+      0.226,
+      0.29
+     ]
+    }
+   }
+  },
+  "ep_mechanic": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a mechanic bends over an engine part on the ground, spanner in hand",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      20,
+      128
+     ],
+     "w": 38,
+     "h": 44,
+     "pivotPx": [
+      16,
+      25
+     ],
+     "pivotUnity": [
+      0.421,
+      0.432
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      135,
+      129
+     ],
+     "w": 38,
+     "h": 45,
+     "pivotPx": [
+      16,
+      26
+     ],
+     "pivotUnity": [
+      0.421,
+      0.422
+     ]
+    }
+   }
+  },
+  "ep_memorial": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a woman stands still, hands folded, looking north; for the memorial",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      59,
+      128
+     ],
+     "w": 15,
+     "h": 44,
+     "pivotPx": [
+      7,
+      42
+     ],
+     "pivotUnity": [
+      0.467,
+      0.045
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      64,
+      129
+     ],
+     "w": 15,
+     "h": 46,
+     "pivotPx": [
+      7,
+      44
+     ],
+     "pivotUnity": [
+      0.467,
+      0.043
+     ]
+    }
+   }
+  },
+  "ep_mop": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "washes the step, a pail beside her",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      103,
+      128
+     ],
+     "w": 35,
+     "h": 42,
+     "pivotPx": [
+      24,
+      29
+     ],
+     "pivotUnity": [
+      0.686,
+      0.31
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      174,
+      129
+     ],
+     "w": 35,
+     "h": 43,
+     "pivotPx": [
+      24,
+      30
+     ],
+     "pivotUnity": [
+      0.686,
+      0.302
+     ]
+    }
+   }
+  },
+  "ep_mother_child": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a mother walks west with her small boy",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      511,
+      1
+     ],
+     "w": 24,
+     "h": 56,
+     "pivotPx": [
+      12,
+      48
+     ],
+     "pivotUnity": [
+      0.5,
+      0.143
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      414,
+      1
+     ],
+     "w": 24,
+     "h": 58,
+     "pivotPx": [
+      12,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.138
+     ]
+    }
+   }
+  },
+  "ep_mug_seat": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a deckhand rests on an upturned box with a mug",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1652,
+      1
+     ],
+     "w": 32,
+     "h": 48,
+     "pivotPx": [
+      24,
+      44
+     ],
+     "pivotUnity": [
+      0.75,
+      0.083
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1562,
+      1
+     ],
+     "w": 32,
+     "h": 50,
+     "pivotPx": [
+      24,
+      46
+     ],
+     "pivotUnity": [
+      0.75,
+      0.08
+     ]
+    }
+   }
+  },
+  "ep_net_mender": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "an old man on a crate mends a trawl net with a needle, the net over his knees",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      536,
+      1
+     ],
+     "w": 58,
+     "h": 54,
+     "pivotPx": [
+      35,
+      31
+     ],
+     "pivotUnity": [
+      0.603,
+      0.426
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      649,
+      1
+     ],
+     "w": 58,
+     "h": 55,
+     "pivotPx": [
+      35,
+      32
+     ],
+     "pivotUnity": [
+      0.603,
+      0.418
+     ]
+    }
+   }
+  },
+  "ep_net_woman": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a woman mends a hanging net, her back half turned; stands before a net frame to the north",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1874,
+      1
+     ],
+     "w": 20,
+     "h": 47,
+     "pivotPx": [
+      5,
+      44
+     ],
+     "pivotUnity": [
+      0.25,
+      0.064
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1837,
+      1
+     ],
+     "w": 21,
+     "h": 49,
+     "pivotPx": [
+      6,
+      46
+     ],
+     "pivotUnity": [
+      0.286,
+      0.061
+     ]
+    }
+   }
+  },
+  "ep_old_walk": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "an old woman walks east, stooped, with a basket",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      2028,
+      1
+     ],
+     "w": 14,
+     "h": 45,
+     "pivotPx": [
+      6,
+      42
+     ],
+     "pivotUnity": [
+      0.429,
+      0.067
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      48,
+      129
+     ],
+     "w": 15,
+     "h": 47,
+     "pivotPx": [
+      6,
+      44
+     ],
+     "pivotUnity": [
+      0.4,
+      0.064
+     ]
+    }
+   }
+  },
+  "ep_painter": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a painter lays on red with a brush, the pot in his other hand; the hull is north-east of him",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      833,
+      1
+     ],
+     "w": 24,
+     "h": 52,
+     "pivotPx": [
+      8,
+      49
+     ],
+     "pivotUnity": [
+      0.333,
+      0.058
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      708,
+      1
+     ],
+     "w": 24,
+     "h": 55,
+     "pivotPx": [
+      8,
+      52
+     ],
+     "pivotUnity": [
+      0.333,
+      0.055
+     ]
+    }
+   }
+  },
+  "ep_painter_low": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a painter kneels to a boot top with green paint, the pot on the ground",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      345,
+      128
+     ],
+     "w": 27,
+     "h": 30,
+     "pivotPx": [
+      10,
+      21
+     ],
+     "pivotUnity": [
+      0.37,
+      0.3
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      482,
+      129
+     ],
+     "w": 32,
+     "h": 31,
+     "pivotPx": [
+      14,
+      22
+     ],
+     "pivotUnity": [
+      0.438,
+      0.29
+     ]
+    }
+   }
+  },
+  "ep_paper": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "an old woman reads the paper",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      190,
+      128
+     ],
+     "w": 15,
+     "h": 41,
+     "pivotPx": [
+      7,
+      37
+     ],
+     "pivotUnity": [
+      0.467,
+      0.098
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      314,
+      129
+     ],
+     "w": 16,
+     "h": 41,
+     "pivotPx": [
+      7,
+      37
+     ],
+     "pivotUnity": [
+      0.438,
+      0.098
+     ]
+    }
+   }
+  },
+  "ep_peacoat": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a buyer in a slate pea coat walks west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1071,
+      1
+     ],
+     "w": 17,
+     "h": 51,
+     "pivotPx": [
+      11,
+      49
+     ],
+     "pivotUnity": [
+      0.647,
+      0.039
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1084,
+      1
+     ],
+     "w": 18,
+     "h": 52,
+     "pivotPx": [
+      11,
+      50
+     ],
+     "pivotUnity": [
+      0.611,
+      0.038
+     ]
+    }
+   }
+  },
+  "ep_plant_box": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a plant worker in a white apron and head cloth carries a box of silver fish",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1895,
+      1
+     ],
+     "w": 33,
+     "h": 47,
+     "pivotPx": [
+      9,
+      44
+     ],
+     "pivotUnity": [
+      0.273,
+      0.064
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1859,
+      1
+     ],
+     "w": 33,
+     "h": 49,
+     "pivotPx": [
+      9,
+      46
+     ],
+     "pivotUnity": [
+      0.273,
+      0.061
+     ]
+    }
+   }
+  },
+  "ep_plant_hose": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a plant worker hoses the floor",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      179,
+      1
+     ],
+     "w": 69,
+     "h": 66,
+     "pivotPx": [
+      39,
+      46
+     ],
+     "pivotUnity": [
+      0.565,
+      0.303
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      180,
+      1
+     ],
+     "w": 69,
+     "h": 68,
+     "pivotPx": [
+      39,
+      48
+     ],
+     "pivotUnity": [
+      0.565,
+      0.294
+     ]
+    }
+   }
+  },
+  "ep_plant_smoke": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "break time: a plant worker sits on a box with her tea",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1426,
+      1
+     ],
+     "w": 34,
+     "h": 49,
+     "pivotPx": [
+      19,
+      37
+     ],
+     "pivotUnity": [
+      0.559,
+      0.245
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1251,
+      1
+     ],
+     "w": 34,
+     "h": 51,
+     "pivotPx": [
+      19,
+      39
+     ],
+     "pivotUnity": [
+      0.559,
+      0.235
+     ]
+    }
+   }
+  },
+  "ep_plant_stack": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a plant worker sets an empty box on a stack",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      858,
+      1
+     ],
+     "w": 41,
+     "h": 52,
+     "pivotPx": [
+      5,
+      47
+     ],
+     "pivotUnity": [
+      0.122,
+      0.096
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      781,
+      1
+     ],
+     "w": 41,
+     "h": 54,
+     "pivotPx": [
+      5,
+      49
+     ],
+     "pivotUnity": [
+      0.122,
+      0.093
+     ]
+    }
+   }
+  },
+  "ep_plant_sweep": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a plant worker pushes water with a squeegee",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1156,
+      1
+     ],
+     "w": 25,
+     "h": 50,
+     "pivotPx": [
+      6,
+      39
+     ],
+     "pivotUnity": [
+      0.24,
+      0.22
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1286,
+      1
+     ],
+     "w": 26,
+     "h": 51,
+     "pivotPx": [
+      7,
+      40
+     ],
+     "pivotUnity": [
+      0.269,
+      0.216
+     ]
+    }
+   }
+  },
+  "ep_plant_table": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "two women gut cod at a steel table, a box of fish beside",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      410,
+      1
+     ],
+     "w": 100,
+     "h": 57,
+     "pivotPx": [
+      35,
+      50
+     ],
+     "pivotUnity": [
+      0.35,
+      0.123
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      439,
+      1
+     ],
+     "w": 100,
+     "h": 58,
+     "pivotPx": [
+      35,
+      51
+     ],
+     "pivotUnity": [
+      0.35,
+      0.121
+     ]
+    }
+   }
+  },
+  "ep_porter_n": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "carries a box up to the hall doors, seen from behind",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1461,
+      1
+     ],
+     "w": 27,
+     "h": 49,
+     "pivotPx": [
+      13,
+      45
+     ],
+     "pivotUnity": [
+      0.481,
+      0.082
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1313,
+      1
+     ],
+     "w": 27,
+     "h": 51,
+     "pivotPx": [
+      13,
+      47
+     ],
+     "pivotUnity": [
+      0.481,
+      0.078
+     ]
+    }
+   }
+  },
+  "ep_porter_w": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "carries a box of fish west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1685,
+      1
+     ],
+     "w": 26,
+     "h": 48,
+     "pivotPx": [
+      21,
+      45
+     ],
+     "pivotUnity": [
+      0.808,
+      0.063
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1595,
+      1
+     ],
+     "w": 27,
+     "h": 50,
+     "pivotPx": [
+      21,
+      47
+     ],
+     "pivotUnity": [
+      0.778,
+      0.06
+     ]
+    }
+   }
+  },
+  "ep_postie": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the postwoman walks her round with a bag and a letter",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1182,
+      1
+     ],
+     "w": 21,
+     "h": 50,
+     "pivotPx": [
+      12,
+      43
+     ],
+     "pivotUnity": [
+      0.571,
+      0.14
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1103,
+      1
+     ],
+     "w": 22,
+     "h": 52,
+     "pivotPx": [
+      12,
+      45
+     ],
+     "pivotUnity": [
+      0.545,
+      0.135
+     ]
+    }
+   }
+  },
+  "ep_pots": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "carries a wooden lobster pot south-east",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      900,
+      1
+     ],
+     "w": 37,
+     "h": 52,
+     "pivotPx": [
+      9,
+      45
+     ],
+     "pivotUnity": [
+      0.243,
+      0.135
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      823,
+      1
+     ],
+     "w": 37,
+     "h": 54,
+     "pivotPx": [
+      9,
+      47
+     ],
+     "pivotUnity": [
+      0.243,
+      0.13
+     ]
+    }
+   }
+  },
+  "ep_skipper": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a skipper, a woman of fifty in a peaked cap and pea coat, points out a berth",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1204,
+      1
+     ],
+     "w": 24,
+     "h": 50,
+     "pivotPx": [
+      17,
+      46
+     ],
+     "pivotUnity": [
+      0.708,
+      0.08
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1341,
+      1
+     ],
+     "w": 27,
+     "h": 51,
+     "pivotPx": [
+      18,
+      47
+     ],
+     "pivotUnity": [
+      0.667,
+      0.078
+     ]
+    }
+   }
+  },
+  "ep_skipper_b": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a skipper waits for his price, arms folded",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1489,
+      1
+     ],
+     "w": 15,
+     "h": 49,
+     "pivotPx": [
+      6,
+      44
+     ],
+     "pivotUnity": [
+      0.4,
+      0.102
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1369,
+      1
+     ],
+     "w": 17,
+     "h": 51,
+     "pivotPx": [
+      8,
+      46
+     ],
+     "pivotUnity": [
+      0.471,
+      0.098
+     ]
+    }
+   }
+  },
+  "ep_skipper_c": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a skipper, a young woman in a yellow bib, follows the bids",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1229,
+      1
+     ],
+     "w": 16,
+     "h": 50,
+     "pivotPx": [
+      8,
+      46
+     ],
+     "pivotUnity": [
+      0.5,
+      0.08
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1623,
+      1
+     ],
+     "w": 18,
+     "h": 50,
+     "pivotPx": [
+      9,
+      46
+     ],
+     "pivotUnity": [
+      0.5,
+      0.08
+     ]
+    }
+   }
+  },
+  "ep_talk_a": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "one of three talking: a hand out",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1712,
+      1
+     ],
+     "w": 17,
+     "h": 48,
+     "pivotPx": [
+      9,
+      44
+     ],
+     "pivotUnity": [
+      0.529,
+      0.083
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1893,
+      1
+     ],
+     "w": 18,
+     "h": 49,
+     "pivotPx": [
+      10,
+      45
+     ],
+     "pivotUnity": [
+      0.556,
+      0.082
+     ]
+    }
+   }
+  },
+  "ep_talk_b": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "one of three: listens, thumbs in her bib",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1246,
+      1
+     ],
+     "w": 14,
+     "h": 50,
+     "pivotPx": [
+      7,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      0.1
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1126,
+      1
+     ],
+     "w": 17,
+     "h": 52,
+     "pivotPx": [
+      9,
+      47
+     ],
+     "pivotUnity": [
+      0.529,
+      0.096
+     ]
+    }
+   }
+  },
+  "ep_talk_c": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "one of three: laughs",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      724,
+      1
+     ],
+     "w": 16,
+     "h": 53,
+     "pivotPx": [
+      8,
+      49
+     ],
+     "pivotUnity": [
+      0.5,
+      0.075
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      861,
+      1
+     ],
+     "w": 18,
+     "h": 54,
+     "pivotPx": [
+      9,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.074
+     ]
+    }
+   }
+  },
+  "ep_teacher": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the teacher rings the school in with a hand bell, a book in her other hand",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      595,
+      1
+     ],
+     "w": 21,
+     "h": 54,
+     "pivotPx": [
+      12,
+      49
+     ],
+     "pivotUnity": [
+      0.571,
+      0.093
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      880,
+      1
+     ],
+     "w": 21,
+     "h": 54,
+     "pivotPx": [
+      12,
+      49
+     ],
+     "pivotUnity": [
+      0.571,
+      0.093
+     ]
+    }
+   }
+  },
+  "ep_truck_boxes": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "wheels a hand truck of fish boxes east",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      617,
+      1
+     ],
+     "w": 58,
+     "h": 54,
+     "pivotPx": [
+      10,
+      47
+     ],
+     "pivotUnity": [
+      0.172,
+      0.13
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      540,
+      1
+     ],
+     "w": 58,
+     "h": 56,
+     "pivotPx": [
+      10,
+      49
+     ],
+     "pivotUnity": [
+      0.172,
+      0.125
+     ]
+    }
+   }
+  },
+  "ep_two_box": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "two carry a long fish box between them, walking east: a man in orange, a woman in blue",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1261,
+      1
+     ],
+     "w": 67,
+     "h": 50,
+     "pivotPx": [
+      33,
+      46
+     ],
+     "pivotUnity": [
+      0.493,
+      0.08
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1642,
+      1
+     ],
+     "w": 69,
+     "h": 50,
+     "pivotPx": [
+      35,
+      46
+     ],
+     "pivotUnity": [
+      0.507,
+      0.08
+     ]
+    }
+   }
+  },
+  "ep_visitor": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a visitor looks up at the buildings, her back to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1929,
+      1
+     ],
+     "w": 14,
+     "h": 47,
+     "pivotPx": [
+      7,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      0.043
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1956,
+      1
+     ],
+     "w": 17,
+     "h": 48,
+     "pivotPx": [
+      8,
+      46
+     ],
+     "pivotUnity": [
+      0.471,
+      0.042
+     ]
+    }
+   }
+  },
+  "ep_walk_duffel": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a crewman off a boat walks south with his bag on his shoulder",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      741,
+      1
+     ],
+     "w": 20,
+     "h": 53,
+     "pivotPx": [
+      12,
+      46
+     ],
+     "pivotUnity": [
+      0.6,
+      0.132
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      733,
+      1
+     ],
+     "w": 21,
+     "h": 55,
+     "pivotPx": [
+      12,
+      48
+     ],
+     "pivotUnity": [
+      0.571,
+      0.127
+     ]
+    }
+   }
+  },
+  "ep_walk_glove": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a deckhand walks south, done for the day",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1505,
+      1
+     ],
+     "w": 15,
+     "h": 49,
+     "pivotPx": [
+      8,
+      42
+     ],
+     "pivotUnity": [
+      0.533,
+      0.143
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1144,
+      1
+     ],
+     "w": 16,
+     "h": 52,
+     "pivotPx": [
+      8,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      0.135
+     ]
+    }
+   }
+  },
+  "ep_walk_orange": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a deckhand in orange walks west",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1329,
+      1
+     ],
+     "w": 20,
+     "h": 50,
+     "pivotPx": [
+      11,
+      47
+     ],
+     "pivotUnity": [
+      0.55,
+      0.06
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1161,
+      1
+     ],
+     "w": 20,
+     "h": 52,
+     "pivotPx": [
+      11,
+      49
+     ],
+     "pivotUnity": [
+      0.55,
+      0.058
+     ]
+    }
+   }
+  },
+  "ep_walk_teal": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a deckhand in blue-green walks north",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1730,
+      1
+     ],
+     "w": 17,
+     "h": 48,
+     "pivotPx": [
+      9,
+      47
+     ],
+     "pivotUnity": [
+      0.529,
+      0.021
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1712,
+      1
+     ],
+     "w": 20,
+     "h": 50,
+     "pivotPx": [
+      10,
+      49
+     ],
+     "pivotUnity": [
+      0.5,
+      0.02
+     ]
+    }
+   }
+  },
+  "ep_walk_yellow": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a woman in yellow oilskins and sou’wester walks east",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1970,
+      1
+     ],
+     "w": 19,
+     "h": 46,
+     "pivotPx": [
+      9,
+      43
+     ],
+     "pivotUnity": [
+      0.474,
+      0.065
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1974,
+      1
+     ],
+     "w": 19,
+     "h": 48,
+     "pivotPx": [
+      9,
+      45
+     ],
+     "pivotUnity": [
+      0.474,
+      0.063
+     ]
+    }
+   }
+  },
+  "ep_watchman": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the night watchman, in a long coat, walks his round",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1748,
+      1
+     ],
+     "w": 20,
+     "h": 48,
+     "pivotPx": [
+      9,
+      47
+     ],
+     "pivotUnity": [
+      0.45,
+      0.021
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1733,
+      1
+     ],
+     "w": 20,
+     "h": 50,
+     "pivotPx": [
+      9,
+      49
+     ],
+     "pivotUnity": [
+      0.45,
+      0.02
+     ]
+    }
+   }
+  },
+  "ep_welder": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a welder kneels, mask down, at the arc (a light of its own at dusk)",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      308,
+      128
+     ],
+     "w": 36,
+     "h": 32,
+     "pivotPx": [
+      17,
+      19
+     ],
+     "pivotUnity": [
+      0.472,
+      0.406
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      382,
+      129
+     ],
+     "w": 36,
+     "h": 32,
+     "pivotPx": [
+      17,
+      19
+     ],
+     "pivotUnity": [
+      0.472,
+      0.406
+     ]
+    },
+    "glow": {
+     "file": "kits/people_over.png",
+     "at": [
+      562,
+      129
+     ],
+     "w": 11,
+     "h": 9,
+     "pivotPx": [
+      -8,
+      -4
+     ],
+     "pivotUnity": [
+      -0.727,
+      1.444
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "weld",
+     "eastM": 0.406,
+     "upPx": -9
+    }
+   ]
+  },
+  "ep_wharf_boss": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "the wharf boss, a woman in an orange vest, with a clipboard",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1521,
+      1
+     ],
+     "w": 25,
+     "h": 49,
+     "pivotPx": [
+      6,
+      45
+     ],
+     "pivotUnity": [
+      0.24,
+      0.082
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1387,
+      1
+     ],
+     "w": 25,
+     "h": 51,
+     "pivotPx": [
+      6,
+      47
+     ],
+     "pivotUnity": [
+      0.24,
+      0.078
+     ]
+    }
+   }
+  },
+  "ep_winchman": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "a winchman tends the turns of a hauling line on a capstan",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      91,
+      1
+     ],
+     "w": 87,
+     "h": 68,
+     "pivotPx": [
+      26,
+      45
+     ],
+     "pivotUnity": [
+      0.299,
+      0.338
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      92,
+      1
+     ],
+     "w": 87,
+     "h": 69,
+     "pivotPx": [
+      26,
+      46
+     ],
+     "pivotUnity": [
+      0.299,
+      0.333
+     ]
+    }
+   }
+  },
+  "ep_worn_walk": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "home from a long trip: a tired man walks north",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1769,
+      1
+     ],
+     "w": 20,
+     "h": 48,
+     "pivotPx": [
+      10,
+      47
+     ],
+     "pivotUnity": [
+      0.5,
+      0.021
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1413,
+      1
+     ],
+     "w": 22,
+     "h": 51,
+     "pivotPx": [
+      11,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.02
+     ]
+    }
+   }
+  },
+  "ep_yawn": {
+   "drawnBy": "character/rig13 characterIsoRig13.js",
+   "what": "half past four: yawns with a mug in the other hand",
+   "layers": {
+    "day": {
+     "file": "kits/people_day.png",
+     "at": [
+      1350,
+      1
+     ],
+     "w": 19,
+     "h": 50,
+     "pivotPx": [
+      8,
+      46
+     ],
+     "pivotUnity": [
+      0.421,
+      0.08
+     ]
+    },
+    "winter": {
+     "file": "kits/people_over.png",
+     "at": [
+      1182,
+      1
+     ],
+     "w": 20,
+     "h": 52,
+     "pivotPx": [
+      9,
+      48
+     ],
+     "pivotUnity": [
+      0.45,
+      0.077
+     ]
+    }
+   }
+  },
+  "ec_box_crab": {
+   "drawnBy": "catch-storage-1 storageDeck.js",
+   "what": "one fish box, lobster and crab on ice, long side to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1111,
+      1
+     ],
+     "w": 27,
+     "h": 15,
+     "pivotPx": [
+      14,
+      10
+     ],
+     "pivotUnity": [
+      0.519,
+      0.333
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      974,
+      1
+     ],
+     "w": 27,
+     "h": 15,
+     "pivotPx": [
+      14,
+      10
+     ],
+     "pivotUnity": [
+      0.519,
+      0.333
+     ]
+    }
+   }
+  },
+  "ec_box_empty": {
+   "drawnBy": "catch-storage-1 storageDeck.js",
+   "what": "one empty fish box",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1139,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      1002,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    }
+   }
+  },
+  "ec_box_flat": {
+   "drawnBy": "catch-storage-1 storageDeck.js",
+   "what": "one fish box, flatfish on ice, long side to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1166,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      1029,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    }
+   }
+  },
+  "ec_box_ice": {
+   "drawnBy": "catch-storage-1 storageDeck.js",
+   "what": "one fish box of ice, no fish",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1193,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      1056,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    }
+   }
+  },
+  "ec_box_mixed": {
+   "drawnBy": "catch-storage-1 storageDeck.js",
+   "what": "one fish box, mixed fish on ice, long side to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1084,
+      1
+     ],
+     "w": 26,
+     "h": 17,
+     "pivotPx": [
+      13,
+      12
+     ],
+     "pivotUnity": [
+      0.5,
+      0.294
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      947,
+      1
+     ],
+     "w": 26,
+     "h": 17,
+     "pivotPx": [
+      13,
+      12
+     ],
+     "pivotUnity": [
+      0.5,
+      0.294
+     ]
+    }
+   }
+  },
+  "ec_box_scallop": {
+   "drawnBy": "catch-storage-1 storageDeck.js",
+   "what": "one fish box, scallops in the shell on ice, long side to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1220,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      1083,
+      1
+     ],
+     "w": 26,
+     "h": 15,
+     "pivotPx": [
+      13,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.333
+     ]
+    }
+   }
+  },
+  "ec_crate_lobster": {
+   "drawnBy": "catch-storage-1 crate",
+   "what": "a wooden lobster crate, open, full",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1059,
+      1
+     ],
+     "w": 24,
+     "h": 25,
+     "pivotPx": [
+      12,
+      19
+     ],
+     "pivotUnity": [
+      0.5,
+      0.24
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      922,
+      1
+     ],
+     "w": 24,
+     "h": 25,
+     "pivotPx": [
+      12,
+      19
+     ],
+     "pivotUnity": [
+      0.5,
+      0.24
+     ]
+    }
+   }
+  },
+  "ec_oilskins": {
+   "drawnBy": "wharfdecor shapes, rig 13 painter",
+   "what": "oilskins on a line (wharf decor kit, flat steps)",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      364,
+      1
+     ],
+     "w": 82,
+     "h": 55,
+     "pivotPx": [
+      41,
+      47
+     ],
+     "pivotUnity": [
+      0.5,
+      0.145
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      307,
+      1
+     ],
+     "w": 82,
+     "h": 55,
+     "pivotPx": [
+      41,
+      47
+     ],
+     "pivotUnity": [
+      0.5,
+      0.145
+     ]
+    }
+   }
+  },
+  "ec_pallet_boxes": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a pallet with four piles of iced boxes",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      614,
+      1
+     ],
+     "w": 54,
+     "h": 51,
+     "pivotPx": [
+      28,
+      40
+     ],
+     "pivotUnity": [
+      0.519,
+      0.216
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      557,
+      1
+     ],
+     "w": 54,
+     "h": 51,
+     "pivotPx": [
+      28,
+      40
+     ],
+     "pivotUnity": [
+      0.519,
+      0.216
+     ]
+    }
+   }
+  },
+  "ec_stack_empty": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "eight empty boxes in a stack",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      669,
+      1
+     ],
+     "w": 26,
+     "h": 49,
+     "pivotPx": [
+      13,
+      44
+     ],
+     "pivotUnity": [
+      0.5,
+      0.102
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      612,
+      1
+     ],
+     "w": 26,
+     "h": 49,
+     "pivotPx": [
+      13,
+      44
+     ],
+     "pivotUnity": [
+      0.5,
+      0.102
+     ]
+    }
+   }
+  },
+  "ec_stacks_empty": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a wall of empty boxes by a shed: six stacks, three to nine high",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      447,
+      1
+     ],
+     "w": 166,
+     "h": 54,
+     "pivotPx": [
+      83,
+      49
+     ],
+     "pivotUnity": [
+      0.5,
+      0.093
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      390,
+      1
+     ],
+     "w": 166,
+     "h": 54,
+     "pivotPx": [
+      83,
+      49
+     ],
+     "pivotUnity": [
+      0.5,
+      0.093
+     ]
+    }
+   }
+  },
+  "ec_stacks_empty_two": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "empty boxes two rows deep: nine stacks",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      225,
+      1
+     ],
+     "w": 138,
+     "h": 61,
+     "pivotPx": [
+      69,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.18
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      168,
+      1
+     ],
+     "w": 138,
+     "h": 61,
+     "pivotPx": [
+      69,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.18
+     ]
+    }
+   }
+  },
+  "ec_tub_cod": {
+   "drawnBy": "catch-storage-1 storageDeck.js drawn at tub size",
+   "what": "an insulated tub of cod in ice",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      953,
+      1
+     ],
+     "w": 38,
+     "h": 39,
+     "pivotPx": [
+      19,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.256
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      816,
+      1
+     ],
+     "w": 38,
+     "h": 39,
+     "pivotPx": [
+      19,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.256
+     ]
+    }
+   }
+  },
+  "ec_tub_ice": {
+   "drawnBy": "catch-storage-1 storageDeck.js drawn at tub size",
+   "what": "an insulated tub of ice",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      992,
+      1
+     ],
+     "w": 38,
+     "h": 39,
+     "pivotPx": [
+      19,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.256
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      855,
+      1
+     ],
+     "w": 38,
+     "h": 39,
+     "pivotPx": [
+      19,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.256
+     ]
+    }
+   }
+  },
+  "ec_tubs_block": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "lidded tubs stacked: four across, two deep, one to three high",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      58,
+      1
+     ],
+     "w": 166,
+     "h": 104,
+     "pivotPx": [
+      83,
+      83
+     ],
+     "pivotUnity": [
+      0.5,
+      0.202
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 166,
+     "h": 104,
+     "pivotPx": [
+      83,
+      83
+     ],
+     "pivotUnity": [
+      0.5,
+      0.202
+     ]
+    }
+   }
+  },
+  "ec_tubs_row": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "four tubs in a row: cod, ice, lidded, silver fish",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      776,
+      1
+     ],
+     "w": 176,
+     "h": 41,
+     "pivotPx": [
+      88,
+      30
+     ],
+     "pivotUnity": [
+      0.5,
+      0.268
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      639,
+      1
+     ],
+     "w": 176,
+     "h": 41,
+     "pivotPx": [
+      88,
+      30
+     ],
+     "pivotUnity": [
+      0.5,
+      0.268
+     ]
+    }
+   }
+  },
+  "ec_tyres": {
+   "drawnBy": "wharfdecor shapes, rig 13 painter",
+   "what": "a pile of tyres for fenders (wharf decor kit, flat steps)",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1031,
+      1
+     ],
+     "w": 27,
+     "h": 34,
+     "pivotPx": [
+      13,
+      27
+     ],
+     "pivotUnity": [
+      0.481,
+      0.206
+     ]
+    },
+    "winter": {
+     "file": "kits/goods_over.png",
+     "at": [
+      894,
+      1
+     ],
+     "w": 27,
+     "h": 34,
+     "pivotPx": [
+      13,
+      27
+     ],
+     "pivotUnity": [
+      0.481,
+      0.206
+     ]
+    }
+   }
+  },
+  "s_flagpole": {
+   "drawnBy": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit",
+   "what": "a flagpole, 7.2 m",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 56,
+     "h": 186,
+     "pivotPx": [
+      4,
+      184
+     ],
+     "pivotUnity": [
+      0.071,
+      0.011
+     ]
+    }
+   }
+  },
+  "s_life_ring": {
+   "drawnBy": "nmc-set-pieces-kit NmcSetPieces",
+   "what": "a life ring on its post",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      745,
+      1
+     ],
+     "w": 30,
+     "h": 44,
+     "pivotPx": [
+      15,
+      43
+     ],
+     "pivotUnity": [
+      0.5,
+      0.023
+     ]
+    }
+   }
+  },
+  "s_notice_board": {
+   "drawnBy": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js",
+   "what": "a headed notice board",
+   "layers": {
+    "day": {
+     "file": "kits/goods_day.png",
+     "at": [
+      696,
+      1
+     ],
+     "w": 48,
+     "h": 46,
+     "pivotPx": [
+      24,
+      46
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    }
+   }
+  },
+  "ev_box_n": {
+   "drawnBy": "road-fleet-kit-2/cube",
+   "what": "box truck, white, nose north, its doors to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      604,
+      1
+     ],
+     "w": 84,
+     "h": 185,
+     "pivotPx": [
+      42,
+      107
+     ],
+     "pivotUnity": [
+      0.5,
+      0.422
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      766,
+      1
+     ],
+     "w": 84,
+     "h": 185,
+     "pivotPx": [
+      42,
+      107
+     ],
+     "pivotUnity": [
+      0.5,
+      0.422
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1264,
+      297
+     ],
+     "w": 74,
+     "h": 68,
+     "pivotPx": [
+      37,
+      -3
+     ],
+     "pivotUnity": [
+      0.5,
+      1.044
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "tail lamp",
+     "eastM": -1.031,
+     "upPx": -5
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1,
+     "upPx": -5
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -0.75,
+     "upPx": -69
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.594,
+     "upPx": -69
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.563,
+     "upPx": -69
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 0.75,
+     "upPx": -69
+    }
+   ]
+  },
+  "ev_flat_e": {
+   "drawnBy": "road-fleet-kit-2/stake",
+   "what": "flatbed with pallets of fish boxes, nose east",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      1320,
+      1
+     ],
+     "w": 246,
+     "h": 116,
+     "pivotPx": [
+      134,
+      95
+     ],
+     "pivotUnity": [
+      0.545,
+      0.181
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1786,
+      1
+     ],
+     "w": 246,
+     "h": 116,
+     "pivotPx": [
+      134,
+      95
+     ],
+     "pivotUnity": [
+      0.545,
+      0.181
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      38,
+      297
+     ],
+     "w": 242,
+     "h": 88,
+     "pivotPx": [
+      132,
+      84
+     ],
+     "pivotUnity": [
+      0.545,
+      0.045
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": 1.563,
+     "upPx": 83
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.563,
+     "upPx": 72
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.563,
+     "upPx": 67
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.563,
+     "upPx": 61
+    },
+    {
+     "type": "headlamp",
+     "eastM": 3.406,
+     "upPx": 54
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.563,
+     "upPx": 50
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -4.125,
+     "upPx": 31
+    },
+    {
+     "type": "amber marker",
+     "eastM": -4.125,
+     "upPx": 27
+    },
+    {
+     "type": "headlamp",
+     "eastM": 3.406,
+     "upPx": 15
+    },
+    {
+     "type": "amber marker",
+     "eastM": 3.406,
+     "upPx": 7
+    },
+    {
+     "type": "amber marker",
+     "eastM": -4.125,
+     "upPx": 4
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -4.125,
+     "upPx": -1
+    },
+    {
+     "type": "amber marker",
+     "eastM": -3.875,
+     "upPx": 1
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.375,
+     "upPx": 1
+    }
+   ]
+  },
+  "ev_flat_n": {
+   "drawnBy": "road-fleet-kit-2/stake",
+   "what": "flatbed with pallets of fish boxes, nose north, its doors to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      430,
+      1
+     ],
+     "w": 86,
+     "h": 189,
+     "pivotPx": [
+      43,
+      111
+     ],
+     "pivotUnity": [
+      0.5,
+      0.413
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      592,
+      1
+     ],
+     "w": 86,
+     "h": 189,
+     "pivotPx": [
+      43,
+      111
+     ],
+     "pivotUnity": [
+      0.5,
+      0.413
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1013,
+      1
+     ],
+     "w": 80,
+     "h": 172,
+     "pivotPx": [
+      40,
+      101
+     ],
+     "pivotUnity": [
+      0.5,
+      0.413
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -0.813,
+     "upPx": 99
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.281,
+     "upPx": 99
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0,
+     "upPx": 99
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.25,
+     "upPx": 99
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.781,
+     "upPx": 99
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -53
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -53
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -0.75,
+     "upPx": -69
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.594,
+     "upPx": -69
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.563,
+     "upPx": -69
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 0.75,
+     "upPx": -69
+    }
+   ]
+  },
+  "ev_flat_s": {
+   "drawnBy": "road-fleet-kit-2/stake",
+   "what": "flatbed with pallets of fish boxes, nose to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      517,
+      1
+     ],
+     "w": 86,
+     "h": 189,
+     "pivotPx": [
+      43,
+      127
+     ],
+     "pivotUnity": [
+      0.5,
+      0.328
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      679,
+      1
+     ],
+     "w": 86,
+     "h": 189,
+     "pivotPx": [
+      43,
+      127
+     ],
+     "pivotUnity": [
+      0.5,
+      0.328
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1094,
+      1
+     ],
+     "w": 80,
+     "h": 149,
+     "pivotPx": [
+      40,
+      108
+     ],
+     "pivotUnity": [
+      0.5,
+      0.275
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 106
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 106
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.813,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.281,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.25,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.781,
+     "upPx": 34
+    },
+    {
+     "type": "headlamp",
+     "eastM": -1.063,
+     "upPx": -37
+    },
+    {
+     "type": "headlamp",
+     "eastM": -0.781,
+     "upPx": -37
+    },
+    {
+     "type": "headlamp",
+     "eastM": 0.781,
+     "upPx": -37
+    },
+    {
+     "type": "headlamp",
+     "eastM": 1.031,
+     "upPx": -37
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.906,
+     "upPx": -40
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.906,
+     "upPx": -40
+    }
+   ]
+  },
+  "ev_fork_boxes_e": {
+   "drawnBy": "forklift-kit + rig 13",
+   "what": "a forklift and driver with a pallet of iced boxes, heading east",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      773,
+      297
+     ],
+     "w": 112,
+     "h": 74,
+     "pivotPx": [
+      38,
+      63
+     ],
+     "pivotUnity": [
+      0.339,
+      0.149
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      868,
+      297
+     ],
+     "w": 112,
+     "h": 74,
+     "pivotPx": [
+      38,
+      63
+     ],
+     "pivotUnity": [
+      0.339,
+      0.149
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1577,
+      297
+     ],
+     "w": 3,
+     "h": 4,
+     "pivotPx": [
+      29,
+      46
+     ],
+     "pivotUnity": [
+      9.667,
+      -10.5
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -0.875,
+     "upPx": 44
+    }
+   ]
+  },
+  "ev_fork_boxes_n": {
+   "drawnBy": "forklift-kit + rig 13",
+   "what": "a forklift and driver with a pallet of iced boxes, heading north",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      236,
+      297
+     ],
+     "w": 36,
+     "h": 96,
+     "pivotPx": [
+      18,
+      75
+     ],
+     "pivotUnity": [
+      0.5,
+      0.219
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1,
+      297
+     ],
+     "w": 36,
+     "h": 96,
+     "pivotPx": [
+      18,
+      75
+     ],
+     "pivotUnity": [
+      0.5,
+      0.219
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1540,
+      297
+     ],
+     "w": 32,
+     "h": 40,
+     "pivotPx": [
+      16,
+      37
+     ],
+     "pivotUnity": [
+      0.5,
+      0.075
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": 0.406,
+     "upPx": 35
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -0.469,
+     "upPx": -2
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 0.438,
+     "upPx": -2
+    }
+   ]
+  },
+  "ev_fork_tub_e": {
+   "drawnBy": "forklift-kit + rig 13",
+   "what": "a forklift and driver with a tub of cod, heading east",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      886,
+      297
+     ],
+     "w": 112,
+     "h": 74,
+     "pivotPx": [
+      38,
+      63
+     ],
+     "pivotUnity": [
+      0.339,
+      0.149
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      981,
+      297
+     ],
+     "w": 112,
+     "h": 74,
+     "pivotPx": [
+      38,
+      63
+     ],
+     "pivotUnity": [
+      0.339,
+      0.149
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1581,
+      297
+     ],
+     "w": 3,
+     "h": 4,
+     "pivotPx": [
+      29,
+      46
+     ],
+     "pivotUnity": [
+      9.667,
+      -10.5
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -0.875,
+     "upPx": 44
+    }
+   ]
+  },
+  "ev_fork_tub_w": {
+   "drawnBy": "forklift-kit + rig 13",
+   "what": "a forklift and driver with a tub of cod, heading west",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      660,
+      297
+     ],
+     "w": 112,
+     "h": 75,
+     "pivotPx": [
+      74,
+      64
+     ],
+     "pivotUnity": [
+      0.661,
+      0.147
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      755,
+      297
+     ],
+     "w": 112,
+     "h": 75,
+     "pivotPx": [
+      74,
+      64
+     ],
+     "pivotUnity": [
+      0.661,
+      0.147
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1573,
+      297
+     ],
+     "w": 3,
+     "h": 5,
+     "pivotPx": [
+      -26,
+      64
+     ],
+     "pivotUnity": [
+      -8.667,
+      -11.8
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": 0.844,
+     "upPx": 62
+    }
+   ]
+  },
+  "ev_reefer_blue_n": {
+   "drawnBy": "road-fleet-kit-2/fish",
+   "what": "landings fish truck, blue, nose north, its doors to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      256,
+      1
+     ],
+     "w": 86,
+     "h": 201,
+     "pivotPx": [
+      43,
+      110
+     ],
+     "pivotUnity": [
+      0.5,
+      0.453
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      418,
+      1
+     ],
+     "w": 86,
+     "h": 201,
+     "pivotPx": [
+      43,
+      110
+     ],
+     "pivotUnity": [
+      0.5,
+      0.453
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      851,
+      1
+     ],
+     "w": 80,
+     "h": 179,
+     "pivotPx": [
+      40,
+      95
+     ],
+     "pivotUnity": [
+      0.5,
+      0.469
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 94
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 94
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 19
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 2
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.25,
+     "upPx": -7
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1.219,
+     "upPx": -7
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.094,
+     "upPx": -10
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1.094,
+     "upPx": -10
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -15
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -32
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -32
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -48
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -48
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -65
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -65
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -0.75,
+     "upPx": -82
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.594,
+     "upPx": -82
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.563,
+     "upPx": -82
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 0.75,
+     "upPx": -82
+    }
+   ]
+  },
+  "ev_reefer_blue_s": {
+   "drawnBy": "road-fleet-kit-2/fish",
+   "what": "landings fish truck, blue, nose to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      82,
+      1
+     ],
+     "w": 86,
+     "h": 248,
+     "pivotPx": [
+      43,
+      183
+     ],
+     "pivotUnity": [
+      0.5,
+      0.262
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      82,
+      1
+     ],
+     "w": 86,
+     "h": 248,
+     "pivotPx": [
+      43,
+      183
+     ],
+     "pivotUnity": [
+      0.5,
+      0.262
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      256,
+      1
+     ],
+     "w": 80,
+     "h": 226,
+     "pivotPx": [
+      40,
+      183
+     ],
+     "pivotUnity": [
+      0.5,
+      0.19
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "tail lamp",
+     "eastM": -1.25,
+     "upPx": 180
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1.219,
+     "upPx": 180
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 118
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 101
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 85
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 79
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 79
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 68
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 51
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.813,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.281,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.25,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.781,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.125,
+     "upPx": -40
+    },
+    {
+     "type": "headlamp",
+     "eastM": -0.875,
+     "upPx": -40
+    },
+    {
+     "type": "headlamp",
+     "eastM": 0.844,
+     "upPx": -40
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.125,
+     "upPx": -40
+    }
+   ]
+  },
+  "ev_reefer_n": {
+   "drawnBy": "road-fleet-kit-2/fish",
+   "what": "fish truck with a cooling unit, white, nose north, its doors to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      343,
+      1
+     ],
+     "w": 86,
+     "h": 201,
+     "pivotPx": [
+      43,
+      110
+     ],
+     "pivotUnity": [
+      0.5,
+      0.453
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      505,
+      1
+     ],
+     "w": 86,
+     "h": 201,
+     "pivotPx": [
+      43,
+      110
+     ],
+     "pivotUnity": [
+      0.5,
+      0.453
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      932,
+      1
+     ],
+     "w": 80,
+     "h": 179,
+     "pivotPx": [
+      40,
+      95
+     ],
+     "pivotUnity": [
+      0.5,
+      0.469
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 94
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 94
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 19
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 2
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.25,
+     "upPx": -7
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1.219,
+     "upPx": -7
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.094,
+     "upPx": -10
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1.094,
+     "upPx": -10
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -15
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -32
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -32
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -48
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -48
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": -65
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": -65
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -0.75,
+     "upPx": -82
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.594,
+     "upPx": -82
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.563,
+     "upPx": -82
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 0.75,
+     "upPx": -82
+    }
+   ]
+  },
+  "ev_reefer_s": {
+   "drawnBy": "road-fleet-kit-2/fish",
+   "what": "fish truck with a cooling unit, white, nose to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      169,
+      1
+     ],
+     "w": 86,
+     "h": 248,
+     "pivotPx": [
+      43,
+      183
+     ],
+     "pivotUnity": [
+      0.5,
+      0.262
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      169,
+      1
+     ],
+     "w": 86,
+     "h": 248,
+     "pivotPx": [
+      43,
+      183
+     ],
+     "pivotUnity": [
+      0.5,
+      0.262
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      337,
+      1
+     ],
+     "w": 80,
+     "h": 226,
+     "pivotPx": [
+      40,
+      183
+     ],
+     "pivotUnity": [
+      0.5,
+      0.19
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "tail lamp",
+     "eastM": -1.25,
+     "upPx": 180
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1.219,
+     "upPx": 180
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 118
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 101
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 85
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.25,
+     "upPx": 79
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 79
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 68
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 51
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.813,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.281,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.25,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.781,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.219,
+     "upPx": 34
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.125,
+     "upPx": -40
+    },
+    {
+     "type": "headlamp",
+     "eastM": -0.875,
+     "upPx": -40
+    },
+    {
+     "type": "headlamp",
+     "eastM": 0.844,
+     "upPx": -40
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.125,
+     "upPx": -40
+    }
+   ]
+  },
+  "ev_semi_e": {
+   "drawnBy": "road-fleet-kit-2 tractor + trailer-kit-2 reefer",
+   "what": "tractor and 36 ft cold trailer, nose east",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      689,
+      1
+     ],
+     "w": 543,
+     "h": 145,
+     "pivotPx": [
+      271,
+      123
+     ],
+     "pivotUnity": [
+      0.499,
+      0.152
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1175,
+      1
+     ],
+     "w": 543,
+     "h": 145,
+     "pivotPx": [
+      271,
+      123
+     ],
+     "pivotUnity": [
+      0.499,
+      0.152
+     ]
+    }
+   }
+  },
+  "ev_trailer_s": {
+   "drawnBy": "trailer-kit-2/reefer",
+   "what": "a 36 ft cold trailer on its legs, white, nose to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 80,
+     "h": 295,
+     "pivotPx": [
+      40,
+      211
+     ],
+     "pivotUnity": [
+      0.5,
+      0.285
+     ]
+    },
+    "winter": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 80,
+     "h": 295,
+     "pivotPx": [
+      40,
+      211
+     ],
+     "pivotUnity": [
+      0.5,
+      0.285
+     ]
+    }
+   }
+  },
+  "v_oil_truck_e": {
+   "drawnBy": "road-fleet-kit-2/oil",
+   "what": "oil delivery truck, nose east",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      1,
+      297
+     ],
+     "w": 234,
+     "h": 105,
+     "pivotPx": [
+      126,
+      84
+     ],
+     "pivotUnity": [
+      0.538,
+      0.2
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      524,
+      297
+     ],
+     "w": 230,
+     "h": 87,
+     "pivotPx": [
+      125,
+      83
+     ],
+     "pivotUnity": [
+      0.543,
+      0.046
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": 1.406,
+     "upPx": 81
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.406,
+     "upPx": 70
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.406,
+     "upPx": 65
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.406,
+     "upPx": 59
+    },
+    {
+     "type": "headlamp",
+     "eastM": 3.25,
+     "upPx": 55
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.406,
+     "upPx": 48
+    },
+    {
+     "type": "headlamp",
+     "eastM": 3.25,
+     "upPx": 15
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -3.906,
+     "upPx": 19
+    },
+    {
+     "type": "amber marker",
+     "eastM": -3.281,
+     "upPx": 3
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.031,
+     "upPx": 3
+    }
+   ]
+  },
+  "v_pickup_red_w": {
+   "drawnBy": "modern2500-kit/modern2500.rig.js",
+   "what": "pickup (modern 2500), crimson, nose west",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      447,
+      297
+     ],
+     "w": 212,
+     "h": 90,
+     "pivotPx": [
+      105,
+      69
+     ],
+     "pivotUnity": [
+      0.495,
+      0.233
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1339,
+      297
+     ],
+     "w": 200,
+     "h": 51,
+     "pivotPx": [
+      102,
+      53
+     ],
+     "pivotUnity": [
+      0.51,
+      -0.039
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "tail lamp",
+     "eastM": 0.813,
+     "upPx": 49
+    },
+    {
+     "type": "headlamp",
+     "eastM": -3.063,
+     "upPx": 16
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 3,
+     "upPx": 10
+    }
+   ]
+  },
+  "v_pickup_traps_e": {
+   "drawnBy": "road-fleet-kit-2/pickup",
+   "what": "old work pickup, grey, lobster crates in the bed, nose east",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      273,
+      297
+     ],
+     "w": 173,
+     "h": 92,
+     "pivotPx": [
+      65,
+      71
+     ],
+     "pivotUnity": [
+      0.376,
+      0.228
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1094,
+      297
+     ],
+     "w": 169,
+     "h": 71,
+     "pivotPx": [
+      63,
+      67
+     ],
+     "pivotUnity": [
+      0.373,
+      0.056
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": 1.594,
+     "upPx": 65
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.594,
+     "upPx": 54
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.906,
+     "upPx": 54
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.594,
+     "upPx": 49
+    },
+    {
+     "type": "amber marker",
+     "eastM": 3.281,
+     "upPx": 46
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.594,
+     "upPx": 43
+    },
+    {
+     "type": "headlamp",
+     "eastM": 3.281,
+     "upPx": 42
+    },
+    {
+     "type": "amber marker",
+     "eastM": 1.594,
+     "upPx": 32
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.969,
+     "upPx": 27
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.906,
+     "upPx": 9
+    },
+    {
+     "type": "headlamp",
+     "eastM": 3.281,
+     "upPx": 11
+    },
+    {
+     "type": "amber marker",
+     "eastM": 3.281,
+     "upPx": 5
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.969,
+     "upPx": 4
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -1.969,
+     "upPx": -1
+    }
+   ]
+  },
+  "v_pickup_work_s": {
+   "drawnBy": "road-fleet-kit-2/pickup",
+   "what": "old work pickup, white, nose south",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      1233,
+      1
+     ],
+     "w": 86,
+     "h": 134,
+     "pivotPx": [
+      43,
+      75
+     ],
+     "pivotUnity": [
+      0.5,
+      0.44
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1719,
+      1
+     ],
+     "w": 66,
+     "h": 119,
+     "pivotPx": [
+      33,
+      73
+     ],
+     "pivotUnity": [
+      0.5,
+      0.387
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "tail lamp",
+     "eastM": -1.031,
+     "upPx": 68
+    },
+    {
+     "type": "tail lamp",
+     "eastM": -0.938,
+     "upPx": 71
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 0.906,
+     "upPx": 71
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 1,
+     "upPx": 68
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.813,
+     "upPx": 16
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.281,
+     "upPx": 16
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0,
+     "upPx": 16
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.25,
+     "upPx": 16
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.781,
+     "upPx": 16
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.938,
+     "upPx": -43
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.938,
+     "upPx": -43
+    },
+    {
+     "type": "headlamp",
+     "eastM": -0.781,
+     "upPx": -43
+    },
+    {
+     "type": "headlamp",
+     "eastM": 0.75,
+     "upPx": -43
+    }
+   ]
+  },
+  "v_sedan_cream_w": {
+   "drawnBy": "sedan-kit/sedanIsoRig.js",
+   "what": "sedan, beige, nose west",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      999,
+      297
+     ],
+     "w": 146,
+     "h": 65,
+     "pivotPx": [
+      72,
+      48
+     ],
+     "pivotUnity": [
+      0.493,
+      0.262
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1585,
+      297
+     ],
+     "w": 3,
+     "h": 3,
+     "pivotPx": [
+      68,
+      0
+     ],
+     "pivotUnity": [
+      22.667,
+      1
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -2.094,
+     "upPx": -1
+    }
+   ]
+  },
+  "v_sedan_maroon_s": {
+   "drawnBy": "sedan-kit/sedanIsoRig.js",
+   "what": "sedan, maroon, nose south (to the camera)",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      1814,
+      1
+     ],
+     "w": 62,
+     "h": 107,
+     "pivotPx": [
+      31,
+      66
+     ],
+     "pivotUnity": [
+      0.5,
+      0.383
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      1589,
+      297
+     ],
+     "w": 54,
+     "h": 3,
+     "pivotPx": [
+      27,
+      -27
+     ],
+     "pivotUnity": [
+      0.5,
+      10
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -0.813,
+     "upPx": -28
+    },
+    {
+     "type": "headlamp",
+     "eastM": -0.594,
+     "upPx": -28
+    },
+    {
+     "type": "headlamp",
+     "eastM": 0.594,
+     "upPx": -28
+    },
+    {
+     "type": "amber marker",
+     "eastM": 0.813,
+     "upPx": -28
+    }
+   ]
+  },
+  "v_stake_truck_w": {
+   "drawnBy": "road-fleet-kit-2/stake",
+   "what": "stake truck loaded with lobster crates and fish trays, nose west",
+   "layers": {
+    "day": {
+     "file": "kits/vehicles_day.png",
+     "at": [
+      1567,
+      1
+     ],
+     "w": 246,
+     "h": 116,
+     "pivotPx": [
+      112,
+      95
+     ],
+     "pivotUnity": [
+      0.455,
+      0.181
+     ]
+    },
+    "glow": {
+     "file": "kits/vehicles_over.png",
+     "at": [
+      281,
+      297
+     ],
+     "w": 242,
+     "h": 88,
+     "pivotPx": [
+      110,
+      84
+     ],
+     "pivotUnity": [
+      0.455,
+      0.045
+     ]
+    }
+   },
+   "lamps": [
+    {
+     "type": "amber marker",
+     "eastM": -1.594,
+     "upPx": 83
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.594,
+     "upPx": 72
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.594,
+     "upPx": 67
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.594,
+     "upPx": 61
+    },
+    {
+     "type": "headlamp",
+     "eastM": -3.438,
+     "upPx": 54
+    },
+    {
+     "type": "amber marker",
+     "eastM": -1.594,
+     "upPx": 50
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 4.094,
+     "upPx": 31
+    },
+    {
+     "type": "amber marker",
+     "eastM": 4.094,
+     "upPx": 27
+    },
+    {
+     "type": "headlamp",
+     "eastM": -3.438,
+     "upPx": 15
+    },
+    {
+     "type": "amber marker",
+     "eastM": -3.438,
+     "upPx": 7
+    },
+    {
+     "type": "amber marker",
+     "eastM": 4.094,
+     "upPx": 4
+    },
+    {
+     "type": "amber marker",
+     "eastM": -0.406,
+     "upPx": 1
+    },
+    {
+     "type": "amber marker",
+     "eastM": 3.875,
+     "upPx": 1
+    },
+    {
+     "type": "tail lamp",
+     "eastM": 4.094,
+     "upPx": -1
+    }
+   ]
+  },
+  "b_ep_black_sw": {
+   "drawnBy": "birds-2",
+   "what": "a great black-backed gull stands, south-west",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      709,
+      1
+     ],
+     "w": 14,
+     "h": 15,
+     "pivotPx": [
+      6,
+      13
+     ],
+     "pivotUnity": [
+      0.429,
+      0.133
+     ]
+    }
+   }
+  },
+  "b_ep_corm_dry_s": {
+   "drawnBy": "birds-2",
+   "what": "a cormorant dries its wings, facing the camera",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      724,
+      1
+     ],
+     "w": 32,
+     "h": 15,
+     "pivotPx": [
+      16,
+      14
+     ],
+     "pivotUnity": [
+      0.5,
+      0.067
+     ]
+    }
+   }
+  },
+  "b_ep_eider_pair": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "two eiders on the water",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      757,
+      1
+     ],
+     "w": 43,
+     "h": 15,
+     "pivotPx": [
+      21,
+      9
+     ],
+     "pivotUnity": [
+      0.488,
+      0.4
+     ]
+    }
+   }
+  },
+  "b_ep_flock_float": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "five gulls on the water",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      498,
+      1
+     ],
+     "w": 96,
+     "h": 34,
+     "pivotPx": [
+      48,
+      22
+     ],
+     "pivotUnity": [
+      0.5,
+      0.353
+     ]
+    }
+   }
+  },
+  "b_ep_flock_fly": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "eleven gulls wheel over a boat that lands fish; pivot on the water under them",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 233,
+     "h": 149,
+     "pivotPx": [
+      110,
+      205
+     ],
+     "pivotUnity": [
+      0.472,
+      -0.376
+     ]
+    }
+   }
+  },
+  "b_ep_flock_ground": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "nine gulls squabble over scraps on the quay",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      338,
+      1
+     ],
+     "w": 107,
+     "h": 44,
+     "pivotPx": [
+      49,
+      32
+     ],
+     "pivotUnity": [
+      0.458,
+      0.273
+     ]
+    }
+   }
+  },
+  "b_ep_flock_rest": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "six gulls rest on the ground, heads to the wind",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      595,
+      1
+     ],
+     "w": 84,
+     "h": 29,
+     "pivotPx": [
+      37,
+      22
+     ],
+     "pivotUnity": [
+      0.44,
+      0.241
+     ]
+    }
+   }
+  },
+  "b_ep_gull_call": {
+   "drawnBy": "birds-2",
+   "what": "a gull calls, head up",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      848,
+      1
+     ],
+     "w": 14,
+     "h": 11,
+     "pivotPx": [
+      7,
+      9
+     ],
+     "pivotUnity": [
+      0.5,
+      0.182
+     ]
+    }
+   }
+  },
+  "b_ep_gull_e": {
+   "drawnBy": "birds-2",
+   "what": "a herring gull stands, facing E",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      863,
+      1
+     ],
+     "w": 20,
+     "h": 11,
+     "pivotPx": [
+      10,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.091
+     ]
+    }
+   }
+  },
+  "b_ep_gull_float": {
+   "drawnBy": "birds-2",
+   "what": "a gull on the water",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      905,
+      1
+     ],
+     "w": 20,
+     "h": 7,
+     "pivotPx": [
+      10,
+      5
+     ],
+     "pivotUnity": [
+      0.5,
+      0.286
+     ]
+    }
+   }
+  },
+  "b_ep_gull_peck": {
+   "drawnBy": "birds-2",
+   "what": "a gull pecks at the ground",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      801,
+      1
+     ],
+     "w": 14,
+     "h": 14,
+     "pivotPx": [
+      7,
+      11
+     ],
+     "pivotUnity": [
+      0.5,
+      0.214
+     ]
+    }
+   }
+  },
+  "b_ep_gull_se": {
+   "drawnBy": "birds-2",
+   "what": "a herring gull stands, facing SE",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      816,
+      1
+     ],
+     "w": 15,
+     "h": 12,
+     "pivotPx": [
+      7,
+      10
+     ],
+     "pivotUnity": [
+      0.467,
+      0.167
+     ]
+    }
+   }
+  },
+  "b_ep_gull_sw": {
+   "drawnBy": "birds-2",
+   "what": "a herring gull stands, facing SW",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      832,
+      1
+     ],
+     "w": 15,
+     "h": 12,
+     "pivotPx": [
+      8,
+      10
+     ],
+     "pivotUnity": [
+      0.533,
+      0.167
+     ]
+    }
+   }
+  },
+  "b_ep_gull_walk": {
+   "drawnBy": "birds-2",
+   "what": "a gull walks west",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      884,
+      1
+     ],
+     "w": 20,
+     "h": 11,
+     "pivotPx": [
+      10,
+      10
+     ],
+     "pivotUnity": [
+      0.5,
+      0.091
+     ]
+    }
+   }
+  },
+  "em_seal_banana": {
+   "drawnBy": "sea-mammals-1 greySealRig.js",
+   "what": "a grey seal on a ledge, head and tail lifted",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      446,
+      1
+     ],
+     "w": 51,
+     "h": 43,
+     "pivotPx": [
+      26,
+      34
+     ],
+     "pivotUnity": [
+      0.51,
+      0.209
+     ]
+    }
+   }
+  },
+  "em_seal_head_e": {
+   "drawnBy": "sea-mammals-1 greySealRig.js",
+   "what": "a grey seal in the water, only its head out, looking E",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      680,
+      1
+     ],
+     "w": 28,
+     "h": 18,
+     "pivotPx": [
+      12,
+      8
+     ],
+     "pivotUnity": [
+      0.429,
+      0.556
+     ]
+    }
+   }
+  },
+  "em_seal_two": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "two grey seals on a ledge",
+   "layers": {
+    "day": {
+     "file": "kits/animals_day.png",
+     "at": [
+      235,
+      1
+     ],
+     "w": 102,
+     "h": 50,
+     "pivotPx": [
+      45,
+      37
+     ],
+     "pivotUnity": [
+      0.441,
+      0.26
+     ]
+    }
+   }
+  },
+  "y_ep_apple_yard": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "an old apple tree, for a dooryard",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      807,
+      1
+     ],
+     "w": 114,
+     "h": 88,
+     "pivotPx": [
+      52,
+      84
+     ],
+     "pivotUnity": [
+      0.456,
+      0.045
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      779,
+      1
+     ],
+     "w": 105,
+     "h": 87,
+     "pivotPx": [
+      49,
+      83
+     ],
+     "pivotUnity": [
+      0.467,
+      0.046
+     ]
+    }
+   }
+  },
+  "y_ep_ash_yard": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "a small mountain ash with berries, for a dooryard",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      500,
+      1
+     ],
+     "w": 82,
+     "h": 110,
+     "pivotPx": [
+      42,
+      107
+     ],
+     "pivotUnity": [
+      0.512,
+      0.027
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      487,
+      1
+     ],
+     "w": 74,
+     "h": 107,
+     "pivotPx": [
+      40,
+      104
+     ],
+     "pivotUnity": [
+      0.541,
+      0.028
+     ]
+    }
+   }
+  },
+  "y_ep_birch_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white birch, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      225,
+      1
+     ],
+     "w": 113,
+     "h": 112,
+     "pivotPx": [
+      14,
+      109
+     ],
+     "pivotUnity": [
+      0.124,
+      0.027
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      386,
+      1
+     ],
+     "w": 100,
+     "h": 110,
+     "pivotPx": [
+      6,
+      107
+     ],
+     "pivotUnity": [
+      0.06,
+      0.027
+     ]
+    }
+   }
+  },
+  "y_ep_birch_low_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white birch, dwarfed, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      1093,
+      1
+     ],
+     "w": 68,
+     "h": 71,
+     "pivotPx": [
+      11,
+      69
+     ],
+     "pivotUnity": [
+      0.162,
+      0.028
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      1056,
+      1
+     ],
+     "w": 68,
+     "h": 70,
+     "pivotPx": [
+      11,
+      68
+     ],
+     "pivotUnity": [
+      0.162,
+      0.029
+     ]
+    }
+   }
+  },
+  "y_ep_bspruce_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept black spruce, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      993,
+      1
+     ],
+     "w": 55,
+     "h": 79,
+     "pivotPx": [
+      8,
+      76
+     ],
+     "pivotUnity": [
+      0.145,
+      0.038
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      956,
+      1
+     ],
+     "w": 55,
+     "h": 79,
+     "pivotPx": [
+      8,
+      76
+     ],
+     "pivotUnity": [
+      0.145,
+      0.038
+     ]
+    }
+   }
+  },
+  "y_ep_bspruce_low_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept black spruce, dwarfed, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      1246,
+      1
+     ],
+     "w": 33,
+     "h": 47,
+     "pivotPx": [
+      8,
+      45
+     ],
+     "pivotUnity": [
+      0.242,
+      0.043
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      1209,
+      1
+     ],
+     "w": 33,
+     "h": 47,
+     "pivotPx": [
+      8,
+      45
+     ],
+     "pivotUnity": [
+      0.242,
+      0.043
+     ]
+    }
+   }
+  },
+  "y_ep_clump": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a tight clump of windswept spruce and fir, low to windward and higher to lee",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      339,
+      1
+     ],
+     "w": 160,
+     "h": 112,
+     "pivotPx": [
+      59,
+      103
+     ],
+     "pivotUnity": [
+      0.369,
+      0.08
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      225,
+      1
+     ],
+     "w": 160,
+     "h": 112,
+     "pivotPx": [
+      59,
+      103
+     ],
+     "pivotUnity": [
+      0.369,
+      0.08
+     ]
+    }
+   }
+  },
+  "y_ep_dead_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "a dead spruce, silver, for a headland",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 40,
+     "h": 136,
+     "pivotPx": [
+      24,
+      133
+     ],
+     "pivotUnity": [
+      0.6,
+      0.022
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 40,
+     "h": 136,
+     "pivotPx": [
+      24,
+      133
+     ],
+     "pivotUnity": [
+      0.6,
+      0.022
+     ]
+    }
+   }
+  },
+  "y_ep_dead_b": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "a dead spruce, silver, for a headland",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      191,
+      1
+     ],
+     "w": 33,
+     "h": 117,
+     "pivotPx": [
+      18,
+      114
+     ],
+     "pivotUnity": [
+      0.545,
+      0.026
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      191,
+      1
+     ],
+     "w": 33,
+     "h": 117,
+     "pivotPx": [
+      18,
+      114
+     ],
+     "pivotUnity": [
+      0.545,
+      0.026
+     ]
+    }
+   }
+  },
+  "y_ep_fir_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept balsam fir, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      659,
+      1
+     ],
+     "w": 65,
+     "h": 101,
+     "pivotPx": [
+      17,
+      98
+     ],
+     "pivotUnity": [
+      0.262,
+      0.03
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      631,
+      1
+     ],
+     "w": 65,
+     "h": 101,
+     "pivotPx": [
+      17,
+      98
+     ],
+     "pivotUnity": [
+      0.262,
+      0.03
+     ]
+    }
+   }
+  },
+  "y_ep_fir_b": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept balsam fir, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      922,
+      1
+     ],
+     "w": 70,
+     "h": 80,
+     "pivotPx": [
+      11,
+      77
+     ],
+     "pivotUnity": [
+      0.157,
+      0.037
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      885,
+      1
+     ],
+     "w": 70,
+     "h": 80,
+     "pivotPx": [
+      11,
+      77
+     ],
+     "pivotUnity": [
+      0.157,
+      0.037
+     ]
+    }
+   }
+  },
+  "y_ep_fir_low_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept balsam fir, dwarfed, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      1162,
+      1
+     ],
+     "w": 34,
+     "h": 61,
+     "pivotPx": [
+      6,
+      59
+     ],
+     "pivotUnity": [
+      0.176,
+      0.033
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      1125,
+      1
+     ],
+     "w": 34,
+     "h": 61,
+     "pivotPx": [
+      6,
+      59
+     ],
+     "pivotUnity": [
+      0.176,
+      0.033
+     ]
+    }
+   }
+  },
+  "y_ep_tamarack_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept tamarack, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      583,
+      1
+     ],
+     "w": 75,
+     "h": 107,
+     "pivotPx": [
+      11,
+      103
+     ],
+     "pivotUnity": [
+      0.147,
+      0.037
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      562,
+      1
+     ],
+     "w": 68,
+     "h": 105,
+     "pivotPx": [
+      11,
+      101
+     ],
+     "pivotUnity": [
+      0.162,
+      0.038
+     ]
+    }
+   }
+  },
+  "y_ep_wspruce_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white spruce, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      110,
+      1
+     ],
+     "w": 80,
+     "h": 118,
+     "pivotPx": [
+      15,
+      115
+     ],
+     "pivotUnity": [
+      0.188,
+      0.025
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      110,
+      1
+     ],
+     "w": 80,
+     "h": 118,
+     "pivotPx": [
+      15,
+      115
+     ],
+     "pivotUnity": [
+      0.188,
+      0.025
+     ]
+    }
+   }
+  },
+  "y_ep_wspruce_b": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white spruce, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      725,
+      1
+     ],
+     "w": 81,
+     "h": 97,
+     "pivotPx": [
+      11,
+      93
+     ],
+     "pivotUnity": [
+      0.136,
+      0.041
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      697,
+      1
+     ],
+     "w": 81,
+     "h": 97,
+     "pivotPx": [
+      11,
+      93
+     ],
+     "pivotUnity": [
+      0.136,
+      0.041
+     ]
+    }
+   }
+  },
+  "y_ep_wspruce_c": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white spruce, three quarters grown, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      42,
+      1
+     ],
+     "w": 67,
+     "h": 133,
+     "pivotPx": [
+      5,
+      129
+     ],
+     "pivotUnity": [
+      0.075,
+      0.03
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      42,
+      1
+     ],
+     "w": 67,
+     "h": 133,
+     "pivotPx": [
+      5,
+      129
+     ],
+     "pivotUnity": [
+      0.075,
+      0.03
+     ]
+    }
+   }
+  },
+  "y_ep_wspruce_low_a": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white spruce, dwarfed, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      1049,
+      1
+     ],
+     "w": 43,
+     "h": 73,
+     "pivotPx": [
+      13,
+      71
+     ],
+     "pivotUnity": [
+      0.302,
+      0.027
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      1012,
+      1
+     ],
+     "w": 43,
+     "h": 73,
+     "pivotPx": [
+      13,
+      71
+     ],
+     "pivotUnity": [
+      0.302,
+      0.027
+     ]
+    }
+   }
+  },
+  "y_ep_wspruce_low_b": {
+   "drawnBy": "treeIsoRig7.js",
+   "what": "windswept white spruce, dwarfed, leaning east",
+   "layers": {
+    "day": {
+     "file": "kits/trees_day.png",
+     "at": [
+      1197,
+      1
+     ],
+     "w": 48,
+     "h": 58,
+     "pivotPx": [
+      9,
+      56
+     ],
+     "pivotUnity": [
+      0.188,
+      0.034
+     ]
+    },
+    "winter": {
+     "file": "kits/trees_over.png",
+     "at": [
+      1160,
+      1
+     ],
+     "w": 48,
+     "h": 58,
+     "pivotPx": [
+      9,
+      56
+     ],
+     "pivotUnity": [
+      0.188,
+      0.034
+     ]
+    }
+   }
+  },
+  "l_ep_bayberry_bush_a": {
+   "drawnBy": "plants-land-6",
+   "what": "one bayberry bush",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      88,
+      1
+     ],
+     "w": 82,
+     "h": 69,
+     "pivotPx": [
+      41,
+      54
+     ],
+     "pivotUnity": [
+      0.5,
+      0.217
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 82,
+     "h": 69,
+     "pivotPx": [
+      41,
+      54
+     ],
+     "pivotUnity": [
+      0.5,
+      0.217
+     ]
+    }
+   }
+  },
+  "l_ep_bayberry_bush_b": {
+   "drawnBy": "plants-land-6",
+   "what": "one bayberry bush",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 86,
+     "h": 70,
+     "pivotPx": [
+      42,
+      54
+     ],
+     "pivotUnity": [
+      0.488,
+      0.229
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      84,
+      1
+     ],
+     "w": 84,
+     "h": 68,
+     "pivotPx": [
+      40,
+      54
+     ],
+     "pivotUnity": [
+      0.476,
+      0.206
+     ]
+    }
+   }
+  },
+  "l_ep_beachpea_a": {
+   "drawnBy": "plants-shore-6",
+   "what": "beach pea, a 3 m mat",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      600,
+      1
+     ],
+     "w": 77,
+     "h": 48,
+     "pivotPx": [
+      31,
+      29
+     ],
+     "pivotUnity": [
+      0.403,
+      0.396
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      235,
+      1
+     ],
+     "w": 77,
+     "h": 50,
+     "pivotPx": [
+      32,
+      31
+     ],
+     "pivotUnity": [
+      0.416,
+      0.38
+     ]
+    }
+   }
+  },
+  "l_ep_blueberry_a": {
+   "drawnBy": "plants-land-6",
+   "what": "lowbush blueberry, a mat",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1668,
+      1
+     ],
+     "w": 56,
+     "h": 25,
+     "pivotPx": [
+      26,
+      25
+     ],
+     "pivotUnity": [
+      0.464,
+      0
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1371,
+      1
+     ],
+     "w": 46,
+     "h": 20,
+     "pivotPx": [
+      22,
+      23
+     ],
+     "pivotUnity": [
+      0.478,
+      -0.15
+     ]
+    }
+   }
+  },
+  "l_ep_blueberry_b": {
+   "drawnBy": "plants-land-6",
+   "what": "lowbush blueberry, a mat",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1515,
+      1
+     ],
+     "w": 89,
+     "h": 27,
+     "pivotPx": [
+      45,
+      22
+     ],
+     "pivotUnity": [
+      0.506,
+      0.185
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1472,
+      1
+     ],
+     "w": 81,
+     "h": 19,
+     "pivotPx": [
+      41,
+      19
+     ],
+     "pivotUnity": [
+      0.506,
+      0
+     ]
+    }
+   }
+  },
+  "l_ep_goldenrod_a": {
+   "drawnBy": "plants-land-6",
+   "what": "goldenrod, a drift",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      799,
+      1
+     ],
+     "w": 62,
+     "h": 44,
+     "pivotPx": [
+      27,
+      46
+     ],
+     "pivotUnity": [
+      0.435,
+      -0.045
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      685,
+      1
+     ],
+     "w": 50,
+     "h": 39,
+     "pivotPx": [
+      21,
+      45
+     ],
+     "pivotUnity": [
+      0.42,
+      -0.154
+     ]
+    }
+   }
+  },
+  "l_ep_goldenrod_b": {
+   "drawnBy": "plants-land-6",
+   "what": "goldenrod, a drift",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      426,
+      1
+     ],
+     "w": 96,
+     "h": 50,
+     "pivotPx": [
+      62,
+      49
+     ],
+     "pivotUnity": [
+      0.646,
+      0.02
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      526,
+      1
+     ],
+     "w": 89,
+     "h": 43,
+     "pivotPx": [
+      56,
+      49
+     ],
+     "pivotUnity": [
+      0.629,
+      -0.14
+     ]
+    }
+   }
+  },
+  "l_ep_juniper_a": {
+   "drawnBy": "plants-land-6",
+   "what": "low juniper mat",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1323,
+      1
+     ],
+     "w": 52,
+     "h": 29,
+     "pivotPx": [
+      28,
+      29
+     ],
+     "pivotUnity": [
+      0.538,
+      0
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1090,
+      1
+     ],
+     "w": 51,
+     "h": 26,
+     "pivotPx": [
+      27,
+      29
+     ],
+     "pivotUnity": [
+      0.529,
+      -0.115
+     ]
+    }
+   }
+  },
+  "l_ep_juniper_b": {
+   "drawnBy": "plants-land-6",
+   "what": "low juniper mat",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1376,
+      1
+     ],
+     "w": 91,
+     "h": 29,
+     "pivotPx": [
+      45,
+      24
+     ],
+     "pivotUnity": [
+      0.495,
+      0.172
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1142,
+      1
+     ],
+     "w": 90,
+     "h": 25,
+     "pivotPx": [
+      44,
+      24
+     ],
+     "pivotUnity": [
+      0.489,
+      0.04
+     ]
+    }
+   }
+  },
+  "l_ep_juniper_c": {
+   "drawnBy": "plants-land-6",
+   "what": "low juniper mat",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1250,
+      1
+     ],
+     "w": 72,
+     "h": 30,
+     "pivotPx": [
+      26,
+      28
+     ],
+     "pivotUnity": [
+      0.361,
+      0.067
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1018,
+      1
+     ],
+     "w": 71,
+     "h": 27,
+     "pivotPx": [
+      26,
+      28
+     ],
+     "pivotUnity": [
+      0.366,
+      -0.037
+     ]
+    }
+   }
+  },
+  "l_ep_lace_a": {
+   "drawnBy": "plants-land-6",
+   "what": "wild carrot, a drift",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      737,
+      1
+     ],
+     "w": 61,
+     "h": 46,
+     "pivotPx": [
+      39,
+      44
+     ],
+     "pivotUnity": [
+      0.639,
+      0.043
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      475,
+      1
+     ],
+     "w": 50,
+     "h": 45,
+     "pivotPx": [
+      33,
+      47
+     ],
+     "pivotUnity": [
+      0.66,
+      -0.044
+     ]
+    }
+   }
+  },
+  "l_ep_lupin_a": {
+   "drawnBy": "plants-land-6",
+   "what": "lupins, a drift",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      678,
+      1
+     ],
+     "w": 58,
+     "h": 48,
+     "pivotPx": [
+      23,
+      49
+     ],
+     "pivotUnity": [
+      0.397,
+      -0.021
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      736,
+      1
+     ],
+     "w": 47,
+     "h": 39,
+     "pivotPx": [
+      17,
+      45
+     ],
+     "pivotUnity": [
+      0.362,
+      -0.154
+     ]
+    }
+   }
+  },
+  "l_ep_marram_a": {
+   "drawnBy": "plants-shore-6",
+   "what": "marram grass, a 3 m stand",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      337,
+      1
+     ],
+     "w": 88,
+     "h": 53,
+     "pivotPx": [
+      41,
+      39
+     ],
+     "pivotUnity": [
+      0.466,
+      0.264
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      313,
+      1
+     ],
+     "w": 79,
+     "h": 48,
+     "pivotPx": [
+      37,
+      33
+     ],
+     "pivotUnity": [
+      0.468,
+      0.313
+     ]
+    }
+   }
+  },
+  "l_ep_marram_b": {
+   "drawnBy": "plants-shore-6",
+   "what": "marram grass, a 3 m stand",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      171,
+      1
+     ],
+     "w": 75,
+     "h": 62,
+     "pivotPx": [
+      39,
+      35
+     ],
+     "pivotUnity": [
+      0.52,
+      0.435
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      169,
+      1
+     ],
+     "w": 65,
+     "h": 56,
+     "pivotPx": [
+      33,
+      29
+     ],
+     "pivotUnity": [
+      0.508,
+      0.482
+     ]
+    }
+   }
+  },
+  "l_ep_marram_line_a": {
+   "drawnBy": "plants-shore-6",
+   "what": "marram grass, a 3 m line of tufts",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1104,
+      1
+     ],
+     "w": 97,
+     "h": 34,
+     "pivotPx": [
+      58,
+      26
+     ],
+     "pivotUnity": [
+      0.598,
+      0.235
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      831,
+      1
+     ],
+     "w": 88,
+     "h": 32,
+     "pivotPx": [
+      54,
+      20
+     ],
+     "pivotUnity": [
+      0.614,
+      0.375
+     ]
+    }
+   }
+  },
+  "l_ep_marram_small_a": {
+   "drawnBy": "plants-shore-6",
+   "what": "marram grass, a 1.5 m stand",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1725,
+      1
+     ],
+     "w": 60,
+     "h": 23,
+     "pivotPx": [
+      22,
+      22
+     ],
+     "pivotUnity": [
+      0.367,
+      0.043
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1418,
+      1
+     ],
+     "w": 53,
+     "h": 20,
+     "pivotPx": [
+      19,
+      17
+     ],
+     "pivotUnity": [
+      0.358,
+      0.15
+     ]
+    }
+   }
+  },
+  "l_ep_marram_small_b": {
+   "drawnBy": "plants-shore-6",
+   "what": "marram grass, a 1.5 m stand",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1041,
+      1
+     ],
+     "w": 62,
+     "h": 36,
+     "pivotPx": [
+      33,
+      27
+     ],
+     "pivotUnity": [
+      0.532,
+      0.25
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      920,
+      1
+     ],
+     "w": 56,
+     "h": 31,
+     "pivotPx": [
+      30,
+      22
+     ],
+     "pivotUnity": [
+      0.536,
+      0.29
+     ]
+    }
+   }
+  },
+  "l_ep_marram_small_c": {
+   "drawnBy": "plants-shore-6",
+   "what": "marram grass, a 1.5 m stand",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1605,
+      1
+     ],
+     "w": 62,
+     "h": 27,
+     "pivotPx": [
+      27,
+      26
+     ],
+     "pivotUnity": [
+      0.435,
+      0.037
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1313,
+      1
+     ],
+     "w": 57,
+     "h": 21,
+     "pivotPx": [
+      23,
+      20
+     ],
+     "pivotUnity": [
+      0.404,
+      0.048
+     ]
+    }
+   }
+  },
+  "l_ep_marram_tuft_a": {
+   "drawnBy": "plants-shore-6",
+   "what": "one tuft of marram",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1202,
+      1
+     ],
+     "w": 47,
+     "h": 32,
+     "pivotPx": [
+      23,
+      28
+     ],
+     "pivotUnity": [
+      0.489,
+      0.125
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      977,
+      1
+     ],
+     "w": 40,
+     "h": 29,
+     "pivotPx": [
+      21,
+      22
+     ],
+     "pivotUnity": [
+      0.525,
+      0.241
+     ]
+    }
+   }
+  },
+  "l_ep_marram_tuft_b": {
+   "drawnBy": "plants-shore-6",
+   "what": "one tuft of marram",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      1468,
+      1
+     ],
+     "w": 46,
+     "h": 28,
+     "pivotPx": [
+      23,
+      26
+     ],
+     "pivotUnity": [
+      0.5,
+      0.071
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1272,
+      1
+     ],
+     "w": 40,
+     "h": 22,
+     "pivotPx": [
+      20,
+      19
+     ],
+     "pivotUnity": [
+      0.5,
+      0.136
+     ]
+    }
+   }
+  },
+  "l_ep_rose_a": {
+   "drawnBy": "plants-land-6",
+   "what": "wild rose in flower, a thicket",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      523,
+      1
+     ],
+     "w": 76,
+     "h": 49,
+     "pivotPx": [
+      35,
+      45
+     ],
+     "pivotUnity": [
+      0.461,
+      0.082
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      616,
+      1
+     ],
+     "w": 68,
+     "h": 41,
+     "pivotPx": [
+      31,
+      42
+     ],
+     "pivotUnity": [
+      0.456,
+      -0.024
+     ]
+    }
+   }
+  },
+  "l_ep_rose_bush_a": {
+   "drawnBy": "plants-land-6",
+   "what": "one wild rose bush",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      862,
+      1
+     ],
+     "w": 56,
+     "h": 40,
+     "pivotPx": [
+      27,
+      34
+     ],
+     "pivotUnity": [
+      0.482,
+      0.15
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      784,
+      1
+     ],
+     "w": 46,
+     "h": 35,
+     "pivotPx": [
+      23,
+      32
+     ],
+     "pivotUnity": [
+      0.5,
+      0.086
+     ]
+    }
+   }
+  },
+  "l_ep_rose_c": {
+   "drawnBy": "plants-land-6",
+   "what": "wild rose in flower, a thicket",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      247,
+      1
+     ],
+     "w": 89,
+     "h": 55,
+     "pivotPx": [
+      52,
+      50
+     ],
+     "pivotUnity": [
+      0.584,
+      0.091
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      393,
+      1
+     ],
+     "w": 81,
+     "h": 47,
+     "pivotPx": [
+      48,
+      48
+     ],
+     "pivotUnity": [
+      0.593,
+      -0.021
+     ]
+    }
+   }
+  },
+  "l_ep_timothy_a": {
+   "drawnBy": "plants-land-6",
+   "what": "tall timothy grass",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      919,
+      1
+     ],
+     "w": 44,
+     "h": 38,
+     "pivotPx": [
+      21,
+      29
+     ],
+     "pivotUnity": [
+      0.477,
+      0.237
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1233,
+      1
+     ],
+     "w": 38,
+     "h": 24,
+     "pivotPx": [
+      19,
+      27
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.125
+     ]
+    }
+   }
+  },
+  "l_ep_timothy_b": {
+   "drawnBy": "plants-land-6",
+   "what": "tall timothy grass",
+   "layers": {
+    "day": {
+     "file": "kits/plants_day.png",
+     "at": [
+      964,
+      1
+     ],
+     "w": 76,
+     "h": 38,
+     "pivotPx": [
+      36,
+      27
+     ],
+     "pivotUnity": [
+      0.474,
+      0.289
+     ]
+    },
+    "winter": {
+     "file": "kits/plants_over.png",
+     "at": [
+      1554,
+      1
+     ],
+     "w": 54,
+     "h": 14,
+     "pivotPx": [
+      24,
+      17
+     ],
+     "pivotUnity": [
+      0.444,
+      -0.214
+     ]
+    }
+   }
+  },
+  "wh_float_12": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "timber float 12 by 3 m, long side to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1562,
+      368
+     ],
+     "w": 384,
+     "h": 70,
+     "pivotPx": [
+      192,
+      43
+     ],
+     "pivotUnity": [
+      0.5,
+      0.386
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1562,
+      368
+     ],
+     "w": 384,
+     "h": 70,
+     "pivotPx": [
+      192,
+      43
+     ],
+     "pivotUnity": [
+      0.5,
+      0.386
+     ]
+    }
+   }
+  },
+  "wh_float_ns_12": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "timber float 12 by 3 m, end to the camera",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1096,
+      368
+     ],
+     "w": 100,
+     "h": 261,
+     "pivotPx": [
+      50,
+      134
+     ],
+     "pivotUnity": [
+      0.5,
+      0.487
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1096,
+      368
+     ],
+     "w": 100,
+     "h": 261,
+     "pivotPx": [
+      50,
+      134
+     ],
+     "pivotUnity": [
+      0.5,
+      0.487
+     ]
+    }
+   }
+  },
+  "wh_gangway_000": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide 0",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1461,
+      1
+     ],
+     "w": 364,
+     "h": 312,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.92
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1461,
+      1
+     ],
+     "w": 364,
+     "h": 312,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.92
+     ]
+    }
+   }
+  },
+  "wh_gangway_m06": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide -0.55",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1096,
+      1
+     ],
+     "w": 364,
+     "h": 326,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.923
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1096,
+      1
+     ],
+     "w": 364,
+     "h": 326,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.923
+     ]
+    }
+   }
+  },
+  "wh_gangway_m11": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide -1.1",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      731,
+      1
+     ],
+     "w": 364,
+     "h": 339,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.926
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      731,
+      1
+     ],
+     "w": 364,
+     "h": 339,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.926
+     ]
+    }
+   }
+  },
+  "wh_gangway_m17": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide -1.65",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      366,
+      1
+     ],
+     "w": 364,
+     "h": 353,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.929
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      366,
+      1
+     ],
+     "w": 364,
+     "h": 353,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.929
+     ]
+    }
+   }
+  },
+  "wh_gangway_m22": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide -2.2",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 364,
+     "h": 366,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.932
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 364,
+     "h": 366,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.932
+     ]
+    }
+   }
+  },
+  "wh_gangway_p06": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide 0.55",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1,
+      368
+     ],
+     "w": 364,
+     "h": 299,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.916
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1,
+      368
+     ],
+     "w": 364,
+     "h": 299,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.916
+     ]
+    }
+   }
+  },
+  "wh_gangway_p11": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide 1.1",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      366,
+      368
+     ],
+     "w": 364,
+     "h": 285,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.912
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      366,
+      368
+     ],
+     "w": 364,
+     "h": 285,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.912
+     ]
+    }
+   }
+  },
+  "wh_gangway_p17": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide 1.65",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      731,
+      368
+     ],
+     "w": 364,
+     "h": 273,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.908
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      731,
+      368
+     ],
+     "w": 364,
+     "h": 273,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.908
+     ]
+    }
+   }
+  },
+  "wh_gangway_p22": {
+   "drawnBy": "wharf-rig-kit-v2",
+   "what": "a 10.2 m gangway from the deck lip down to a float, and the two piles that hold the float; tide 2.2",
+   "layers": {
+    "day": {
+     "file": "kits/floats_day.png",
+     "at": [
+      1197,
+      368
+     ],
+     "w": 364,
+     "h": 261,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.904
+     ]
+    },
+    "winter": {
+     "file": "kits/floats_over.png",
+     "at": [
+      1197,
+      368
+     ],
+     "w": 364,
+     "h": 261,
+     "pivotPx": [
+      182,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.904
+     ]
+    }
+   }
+  }
+ },
+ "pictures": {
+  "kits/people_day.png": {
+   "w": 2043,
+   "h": 173,
+   "bytes": 77947,
+   "memory": 1413756,
+   "rgbaSha256": "f2271866bbf44820be74452ac7d0ecd756223901a59ba9867a9bf0a6299ff8de"
+  },
+  "kits/people_over.png": {
+   "w": 2039,
+   "h": 177,
+   "bytes": 83913,
+   "memory": 1443612,
+   "rgbaSha256": "e9de2bcf4398f42a346ae605334c8f683f72e156f2c51efde98dc7cd372eb3e8"
+  },
+  "kits/goods_day.png": {
+   "w": 1247,
+   "h": 188,
+   "bytes": 10862,
+   "memory": 937744,
+   "rgbaSha256": "b256aa9832469d3dd525ab21cb5b121b9e7e509563d86ab3e627722c1b2839f1"
+  },
+  "kits/goods_over.png": {
+   "w": 1110,
+   "h": 106,
+   "bytes": 8675,
+   "memory": 470640,
+   "rgbaSha256": "62b36a78eb619bf168ea4c29817b900d4b95395174c7c821b5e110676d22ca45"
+  },
+  "kits/vehicles_day.png": {
+   "w": 1877,
+   "h": 403,
+   "bytes": 45659,
+   "memory": 3025724,
+   "rgbaSha256": "f12831e79297b76dd71038f33d9f8fea797a3ea1b277861318c81a711aec0f55"
+  },
+  "kits/vehicles_over.png": {
+   "w": 2033,
+   "h": 394,
+   "bytes": 32964,
+   "memory": 3204008,
+   "rgbaSha256": "c67f5d711146e8304d43aa53c4a5cc887d944c89868227acff1fb5c0b5a0c55b"
+  },
+  "kits/animals_day.png": {
+   "w": 926,
+   "h": 151,
+   "bytes": 9225,
+   "memory": 559304,
+   "rgbaSha256": "28d820571a5a4e4b433e28640c5035d5a4f6e35b0a5f743531b50c5d1879e061"
+  },
+  "kits/trees_day.png": {
+   "w": 1280,
+   "h": 138,
+   "bytes": 42577,
+   "memory": 706560,
+   "rgbaSha256": "d0701e3592e18ee042f40d6d26ac33375407e552a3117b7b443d4ab1cd19174b"
+  },
+  "kits/trees_over.png": {
+   "w": 1243,
+   "h": 138,
+   "bytes": 35553,
+   "memory": 686136,
+   "rgbaSha256": "1bfa2f03e9b584fead5f43dc062d99cedb725c3a3069f470cf698186b221f69f"
+  },
+  "kits/plants_day.png": {
+   "w": 1786,
+   "h": 72,
+   "bytes": 46536,
+   "memory": 514368,
+   "rgbaSha256": "01f27edad508d5c600fb9b25ca11bc18d67f11c96f164213504be20e29683940"
+  },
+  "kits/plants_over.png": {
+   "w": 1609,
+   "h": 71,
+   "bytes": 27044,
+   "memory": 456956,
+   "rgbaSha256": "25ea90a9d90c40f98e237e4a7ca32ddc0b9118d54121fe84b264324c94a53aa3"
+  },
+  "kits/floats_day.png": {
+   "w": 1947,
+   "h": 668,
+   "bytes": 21907,
+   "memory": 5202384,
+   "rgbaSha256": "9b81963f129ec7c1783641d2e490ac7e4807291fe7b15a12080bce6cb26b75ed"
+  },
+  "kits/floats_over.png": {
+   "w": 1947,
+   "h": 668,
+   "bytes": 23402,
+   "memory": 5202384,
+   "rgbaSha256": "b4546dd17069ee58888fef5f3de4ac44964c3484e997da22bb49c5460727bc64"
+  }
+ }
+}

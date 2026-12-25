@@ -9,7 +9,8 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 | Coast, roads, lots, berths, doors, depths, scene boxes | `ground/plan.json` |
 | What each edge must meet | `ground/seams.json` |
 | The low cliffs, lip and foot metre by metre | `ground/cliffs.json` |
-| The new pictures and where each lies | `bake/east-point.json` and the two folders beside it |
+| The new pictures and where each lies | `bake/east-point.json`, with `bake/buildings/` and `bake/pieces/` |
+| The reused pieces, as they stand here | `bake/kits.json`, with `bake/kits/`: people, goods, lorries, birds, trees, plants, floats. Colour, winter and glow; no normals and no heights, because their kits' painters give none |
 | Where everything goes, and when it is there | `lists/placements.json` |
 | Every light | `lists/lamps.json` |
 | People by job, with hours | `lists/people.json` |
@@ -33,8 +34,10 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 | Snow on the roofs | `FoliageSnowBridge.cs` knows sheets by the start of their name; a new start needs one line there. East Point's snow comes as whole-tone overlays, the way the outskirts' does |
 | The overlays | the outskirts' importer reads this form of overlay (`NmcOutskirtsLayer`, `bake/outskirts.json`). `bake/east-point.json` has the same names for the same things, `file, w, h, pivotPx, pivotUnity`; what is new is `at`, the corner on a shared sheet, `normal` and `height` |
 | The slip | the cradle comes in two halves, `cradle_ew_back` before the boat and `cradle_ew_front` after her. The boat stands with her keel 1.2 m up. Order: the cradle's back, `hull_stern_gear` (her rudder, propeller and skeg), the boat, the cradle's front. When no boat is up, use `cradle_empty` |
-| Floats and gangway | six float pieces ride the tide with the boats beside them. The gangway hangs from the quay's lip at (106, 30) and changes its slope: `byTide` names four pictures, for tides of -2.2, 0, 1.1 and 2.2 m; use the nearest |
-| Lamps by the sun | every lamp says `dusk to dawn`; the season decides the hour. The four sea lights burn in fog by day as well |
+| Floats and gangway | six float pieces ride the tide with the boats beside them. The gangway is a piece of its own: it hangs from the quay's lip at (106, 30) and changes its slope. `byTide` names nine pictures, one for every 0.55 m of tide as `GangwayVisual.cs` steps; use the nearest |
+| The low cliffs | nine lines in `ground/cliffs.json`. `red` wears the Sandstone face and `soil` the Till face of `docs/art/coast-11-intake.md`, under its TurfLip; until that is in, today's faces of the same names |
+| Eight paints | the game has the hulls, but the scallop dragger only in fundy blue and the seiner only in spruce green. Ten boats here wear eight others: the dragger in oxide red, black and buff, spruce green, tar black; the seiner in fundy blue, tar black, oxide red, black and buff. The fleet kit draws all of them. Each boat's row names its `asset` and `paint`, and says `paintInGame: false` where it is missing |
+| Lamps by the sun | the lamps say `dusk to dawn, and all day in a storm or a fog`; the season decides the hour. The fires in a drum have hours of their own. A lamp on a thing that is not always there carries that thing's `when` |
 | Colliders | every lot has a footprint and a door in `plan.json`; loose pieces have `metres`, across, deep and high. The breakwater's top is walked on; its sides are not |
 | Rooms | none is drawn |
 
@@ -42,9 +45,11 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 
 - **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up. Land height does not lift the ground: a drop shows by its face and by nothing else.
 - **Walls.** A wall's face hangs below its lip: the steel of the landing quay starts at y 30 and hangs south over the water. The pieces are listed under `walls`, each with the middle it is laid at; the last piece of a run is cut, and says where.
-- **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down with the tide by that rule. Floats, and boats beside floats, do the same. On the south sides she hides the foot of the wall. **On the north side of the fleet wharf the deck hides her near side**: draw her first, then the deck, sorted at its north edge, y -28.
+- **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down with the tide by that rule. Floats (`ridesWall`), and boats beside floats, do the same. What lies on open water (`onWater`: buoys, foam, the raft, birds) is drawn just where its row says. On the south sides she hides the foot of the wall. **On the north side of the fleet wharf the deck hides her near side**: draw her first, then the deck, sorted at its north edge, y -28.
+- **What the tide covers.** A pixel stands at its row's `z` (for a wall, its lip, 3.4) plus the metres in its height picture. Below the tide it is under water. The scenes let a third of it go at 0.1 m down, two thirds at 0.3, most at 0.6, and then all.
 - **Way of lying.** On the south sides bows point east, port side to the wall, because the gear hangs over the starboard rail. On the north side bows point west.
-- **Order on the ground:** splat, concrete and planks, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
+- **Order on the ground:** splat, concrete and the boardwalk, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is. The fleet wharf's planks are the one floor that is sorted, at y -28.01.
+- **When is it there.** A storm is asked first, then winter, then the hours: `storm` and `winter` say yes or no for the whole of such a day.
 - **In winter** the ground is white except where people and wheels go. The scenes use this rule: on every road and lane two wheel ruts, 0.95 m each side of the middle and about 0.8 m wide; on every path a trodden line up to 1.6 m wide; on the quay and the fleet wharf narrow tracks, 1.2 m, from door to hoist to boat. All with a ragged edge. They are the lists `RUTS`, `TRODDEN` and `TRACKS` in `lib/land.cjs`.
 - **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. The pools, the glints on wet planks, the fog, the rain and the wakes in the ten scenes are stand-ins for the game's own.
 - **`night` is lit glass and lamp heads only**, unlit by the scene, from dusk. `sign` is the one box lit from inside. `fest` and `festNight` as the outskirts have them; the bulbs are `stringLights` for the game to hang.
@@ -54,13 +59,13 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 1. **Ground, water, doors, the light and the breakwater.** A place to sail to: ledges, bell, gap, still water behind it.
 2. **The landing quay**: auction hall, ice house, plant, fuel, harbour office, and rank 0 at the fleet wharf. Sell to the plant's buyer.
 3. **The street and the stairs**: cafe, rooms, outfitter. Somewhere to sleep.
-4. **People, by the hour.** 111 in all, at most 58 of them out at once, at a quarter to four in summer; or the 36 of the sale first.
+4. **People, by the hour.** 111 in all, at most 58 of them out at once, at a quarter to four in summer; or first the 28 who are at the hall's quay at five in the morning, one of them aboard.
 5. **The yard and its slip.** 6. **The net loft and the drying field.** 7. **The hill, the row, the farm, the beach.**
 8. **The auction.** 9. **The strait, and the fleet that comes and goes.**
 
 ## Memory
 
-New pictures only, RGBA with nothing compressed. The kits' own pieces are already counted where they live.
+RGBA with nothing compressed. The first five rows are the new pictures; the reused pieces have a row of their own.
 
 | | MB |
 |---|---|
@@ -69,6 +74,7 @@ New pictures only, RGBA with nothing compressed. The kits' own pieces are alread
 | A summer night, everything on | 201 |
 | A winter night, everything on | 238 |
 | The ground maps | 53 |
+| The reused pieces, colour only | 12, with their winter 23 |
 
 That is a lot for one region. Three ways down:
 
@@ -76,7 +82,7 @@ That is a lot for one region. Three ways down:
 - **Heights in one channel of two bytes**: 59 to 30 MB, saves 30, and nothing is lost.
 - **Sheets split by quarter**, so that the farm and the row wait until you walk up the hill.
 
-The first two together make a summer day 104 MB instead of 178. On disk it is 2.6 MB.
+The first two together make a summer day 104 MB instead of 178. On disk it is 2.6 MB, and half a megabyte for the reused pieces.
 
 ## What is a stand-in
 
@@ -84,7 +90,7 @@ The first two together make a summer day 104 MB instead of 178. On disk it is 2.
 - **The boat on the slip** is an ordinary side dragger. Her half-painted bottom, new red forward and old coat aft, is painted by `lib/hulls.cjs` for the scenes; it is not in the fleet kit nor in `bake/`. Until the game has it, show her with her plain bottom.
 - **The boats** wear their kits' present finish. Hull names are the kits' unreadable marks.
 - **Moving water, fog, rain, wakes, lamp light and the light's beam** are painted for the scenes only.
-- **People** are cells of the character rig in poses that exist. The auctioneer's picture shows a bell and no speaking pose; the call is in the sound list.
+- **People** are cells of the character rig in poses that exist. The faces are this place's own; no villager of another place is used. The auctioneer's picture shows a bell and no speaking pose; the call is in the sound list.
 
 ## Where the brief, the repository and this differ
 
@@ -99,6 +105,6 @@ The first two together make a summer day 104 MB instead of 178. On disk it is 2.
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to fail when its subject is spoilt: seams to the centimetre; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; no two boats, buildings or things in one another; nothing standing in a road, a lane or a path; doors reached dry-shod from your berth; whole lorry trips with no bend under 11 m; traffic on the right and off the boardwalk; nobody in two places at once, behind a post, or aboard a boat that is out; the same ship never at two berths; no boat coming or going in a storm; every mooring line on a bollard, a cleat or a neighbour's rail; the ships' lane clear and within reach of light and horn; no light without a lamp; no half-clear pixel; every picture the same bytes twice; no outline shared with Nine Mile Creek. That East Point cannot be taken for New Scotland or the city was judged by eye, on sheet 10.
+Checked by code, and each check but the last shown to fail when its subject is spoilt: seams to the centimetre; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; no two boats, buildings or things in one another; nothing standing in a road, a lane or a path; doors reached dry-shod from your berth; whole lorry trips with no bend under 11 m; traffic on the right and off the boardwalk; nobody in two places at once, a third hidden behind something, or aboard a boat that is out; the same ship never at two berths; no boat coming or going in a storm; every mooring line on a bollard, a cleat or a neighbour's rail; the ships' lane clear and within reach of light and horn; no light without a lamp; no half-clear pixel; every reused piece has its picture; no outline shared with Nine Mile Creek; and last, everything drawn a second time and the same to the byte. That East Point cannot be taken for New Scotland or the city was judged by eye, on sheet 10.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, colliders, real light on the normals, the tide moving the boats, how loud, how crowded, how long it takes to walk.

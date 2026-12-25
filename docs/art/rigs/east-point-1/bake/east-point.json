@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 312,
-  "bytesOnDisk": 2582672,
-  "bytesInMemory": 250838764
+  "bytesOnDisk": 2585756,
+  "bytesInMemory": 250935484
  },
  "pieces": {
   "auction_hall": {
@@ -11901,7 +11901,7 @@
     16,
     0
    ],
-   "lies": "on the ground, before everything that stands"
+   "lies": "the wharf's floor, sorted at y -28.01: after the boats on its north side, before all that stands on it"
   },
   "deck_plank_b": {
    "drawnBy": "pieces/quays.cjs",
@@ -11964,7 +11964,7 @@
     16,
     0
    ],
-   "lies": "on the ground, before everything that stands"
+   "lies": "the wharf's floor, sorted at y -28.01: after the boats on its north side, before all that stands on it"
   },
   "deck_wet_a": {
    "drawnBy": "pieces/quays.cjs",
@@ -12027,7 +12027,7 @@
     16,
     0
    ],
-   "lies": "on the ground, before everything that stands"
+   "lies": "the wharf's floor, sorted at y -28.01: after the boats on its north side, before all that stands on it"
   },
   "deck_wet_b": {
    "drawnBy": "pieces/quays.cjs",
@@ -12090,7 +12090,7 @@
     16,
     0
    ],
-   "lies": "on the ground, before everything that stands"
+   "lies": "the wharf's floor, sorted at y -28.01: after the boats on its north side, before all that stands on it"
   },
   "walk_plank_a": {
    "drawnBy": "pieces/quays.cjs",
@@ -13380,8 +13380,8 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1952,
-      366
+      1,
+      425
      ],
      "w": 60,
      "h": 20,
@@ -13397,8 +13397,8 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1952,
-      366
+      1,
+      425
      ],
      "w": 60,
      "h": 20,
@@ -13414,8 +13414,8 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1952,
-      366
+      1,
+      425
      ],
      "w": 60,
      "h": 20,
@@ -13876,6 +13876,130 @@
     0.95,
     0.8,
     0.95
+   ]
+  },
+  "flower_tins": {
+   "drawnBy": "pieces/shore.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/shore_day.png",
+     "at": [
+      1867,
+      366
+     ],
+     "w": 60,
+     "h": 28,
+     "pivotPx": [
+      29,
+      26
+     ],
+     "pivotUnity": [
+      0.483,
+      0.071
+     ]
+    },
+    "normal": {
+     "file": "pieces/shore_normal.png",
+     "at": [
+      1867,
+      366
+     ],
+     "w": 60,
+     "h": 28,
+     "pivotPx": [
+      29,
+      26
+     ],
+     "pivotUnity": [
+      0.483,
+      0.071
+     ]
+    },
+    "height": {
+     "file": "pieces/shore_height.png",
+     "at": [
+      1867,
+      366
+     ],
+     "w": 60,
+     "h": 28,
+     "pivotPx": [
+      29,
+      26
+     ],
+     "pivotUnity": [
+      0.483,
+      0.071
+     ]
+    }
+   },
+   "what": "three tins of flowers by a doorstep, summer only",
+   "metres": [
+    1.8,
+    0.4,
+    0.75
+   ]
+  },
+  "flower_tin": {
+   "drawnBy": "pieces/shore.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/shore_day.png",
+     "at": [
+      1928,
+      366
+     ],
+     "w": 18,
+     "h": 26,
+     "pivotPx": [
+      9,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.038
+     ]
+    },
+    "normal": {
+     "file": "pieces/shore_normal.png",
+     "at": [
+      1928,
+      366
+     ],
+     "w": 18,
+     "h": 26,
+     "pivotPx": [
+      9,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.038
+     ]
+    },
+    "height": {
+     "file": "pieces/shore_height.png",
+     "at": [
+      1928,
+      366
+     ],
+     "w": 18,
+     "h": 26,
+     "pivotPx": [
+      9,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.038
+     ]
+    }
+   },
+   "what": "one tin of flowers by a doorstep, summer only",
+   "metres": [
+    0.6,
+    0.4,
+    0.75
    ]
   },
   "slate_board": {
@@ -15033,7 +15157,7 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1867,
+      1947,
       366
      ],
      "w": 84,
@@ -15050,7 +15174,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1867,
+      1947,
       366
      ],
      "w": 84,
@@ -15067,7 +15191,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1867,
+      1947,
       366
      ],
      "w": 84,
@@ -15112,7 +15236,7 @@
     "day": {
      "file": "pieces/shore_day.png",
      "at": [
-      1,
+      62,
       425
      ],
      "w": 40,
@@ -15129,7 +15253,7 @@
     "normal": {
      "file": "pieces/shore_normal.png",
      "at": [
-      1,
+      62,
       425
      ],
      "w": 40,
@@ -15146,7 +15270,7 @@
     "height": {
      "file": "pieces/shore_height.png",
      "at": [
-      1,
+      62,
       425
      ],
      "w": 40,
@@ -20587,7 +20711,7 @@
      ]
     }
    },
-   "what": "a drum with holes punched in it, a fire in the cold months, wood beside it",
+   "what": "a drum with holes punched in it, a fire, wood beside it",
    "metres": [
     1.6,
     0.8,
@@ -20603,7 +20727,7 @@
      ],
      "eastM": -0.344,
      "heightM": 1,
-     "what": "a fire in a drum, in the cold months"
+     "what": "a fire in a drum"
     }
    ]
   },
@@ -23470,16 +23594,16 @@
   "buildings/row_house_6_day.png": {
    "w": 307,
    "h": 383,
-   "bytes": 15242,
+   "bytes": 14590,
    "memory": 470324,
-   "rgbaSha256": "2f507bad4cc555660a17e7cf2902b4991adf02e115be5ffa55c7397879b68a4d"
+   "rgbaSha256": "404851f2880004038336dd364025ee230e689a87f2b9c1a7dba3776015ed410d"
   },
   "buildings/row_house_6_height.png": {
    "w": 307,
    "h": 383,
-   "bytes": 5591,
+   "bytes": 5535,
    "memory": 470324,
-   "rgbaSha256": "21f8e0bc3466b2e1a57f9cd098baf78b663adff603ec17212747d12de79e6ab2"
+   "rgbaSha256": "e0ab86bd47be15360aac7fbdf8aaa03b75d311441c2502bcd91d71f160aedf3f"
   },
   "buildings/row_house_6_night.png": {
    "w": 292,
@@ -23491,23 +23615,23 @@
   "buildings/row_house_6_normal.png": {
    "w": 307,
    "h": 383,
-   "bytes": 2590,
+   "bytes": 2567,
    "memory": 470324,
-   "rgbaSha256": "81221ff2d8b8fbca11bdacb5e2e52492ae0aca639a39dc303ff0609273e9b0ad"
+   "rgbaSha256": "10825a95459db0b5fdfe669b8ebd6285c0dc459a83de83dd3f37acc7645757e1"
   },
   "buildings/row_house_6_snow.png": {
    "w": 305,
    "h": 378,
-   "bytes": 3998,
+   "bytes": 3977,
    "memory": 461160,
-   "rgbaSha256": "f70399e88bda77f035840ce7bdd8b46a88ae9dbef750a3cb28e459e09021e140"
+   "rgbaSha256": "f448ec719687afa4a9ebb0541944cb98f29df90e9da79d94c57be99c2dd38619"
   },
   "buildings/row_house_7_day.png": {
    "w": 261,
    "h": 383,
-   "bytes": 10435,
+   "bytes": 10173,
    "memory": 399852,
-   "rgbaSha256": "760ac36612354dc04d014af41243d74f8eea31d14cbd0104bab3811d701b0ac0"
+   "rgbaSha256": "84bd504ebfa11df211933f74afca3e90aa74fc2acacb594c8db13940f79c954a"
   },
   "buildings/row_house_7_fest.png": {
    "w": 14,
@@ -23519,9 +23643,9 @@
   "buildings/row_house_7_height.png": {
    "w": 261,
    "h": 383,
-   "bytes": 5016,
+   "bytes": 4897,
    "memory": 399852,
-   "rgbaSha256": "d55d833227d01fe06297a49ef11f80ac14e590a2fb131904914082a8a0b1910e"
+   "rgbaSha256": "8322d98203bef8bb6c458a696b0906d53e19b0a59feb882b172503a0229d1863"
   },
   "buildings/row_house_7_night.png": {
    "w": 47,
@@ -23533,16 +23657,16 @@
   "buildings/row_house_7_normal.png": {
    "w": 261,
    "h": 383,
-   "bytes": 2201,
+   "bytes": 2186,
    "memory": 399852,
-   "rgbaSha256": "a3a4f8d0c274e44fc14c44cf979776ba57aa8768733fc1ba802fcb05be1eefbc"
+   "rgbaSha256": "7995f723e2827b573892d27bfb59c3b29070ac6e34c06246283c8dd1d8a1b4f8"
   },
   "buildings/row_house_7_snow.png": {
    "w": 260,
    "h": 377,
-   "bytes": 3716,
+   "bytes": 3707,
    "memory": 392080,
-   "rgbaSha256": "8364605559fb66e9536f6945e4f294ce4f1ece6fba669d70b3030bb0047629ea"
+   "rgbaSha256": "ecd135308dcfe570a18c98200fb80d855c742a7e0ee8dc024264c61a601845a7"
   },
   "buildings/school_day.png": {
    "w": 436,
@@ -23881,25 +24005,25 @@
    "rgbaSha256": "d5364ebfaf1110f342e3cd2ff01b0459cae9b4b4aa57999679df97100f5963a0"
   },
   "pieces/shore_day.png": {
-   "w": 2023,
-   "h": 444,
-   "bytes": 104149,
-   "memory": 3592848,
-   "rgbaSha256": "1e88660fd472eb4b6b946f9cd2ecb3b6d72399227d0f5ffe5ac516f0dc2b8dd8"
+   "w": 2032,
+   "h": 446,
+   "bytes": 106041,
+   "memory": 3625088,
+   "rgbaSha256": "9345c5893e3d51b036f162b6a6a3048e8f21ed00e9e5ddb97098d21bdff21df8"
   },
   "pieces/shore_height.png": {
-   "w": 2023,
-   "h": 444,
-   "bytes": 113336,
-   "memory": 3592848,
-   "rgbaSha256": "0d2569832597a536f2a56d88ee54d9129156b891dcb06e82c848486edeb40a25"
+   "w": 2032,
+   "h": 446,
+   "bytes": 114806,
+   "memory": 3625088,
+   "rgbaSha256": "fdce39016dc3f9825da5b2108c5aa014bb7f9925bdf3491fedd7430bf31ba040"
   },
   "pieces/shore_normal.png": {
-   "w": 2023,
-   "h": 444,
-   "bytes": 63179,
-   "memory": 3592848,
-   "rgbaSha256": "1cec80fdc4e04eb52a81550ffb8fcec1dd550c0992e9dd704a89be8a793c8c05"
+   "w": 2032,
+   "h": 446,
+   "bytes": 64058,
+   "memory": 3625088,
+   "rgbaSha256": "5ede6b9a1b9efea9ad57cac2c4d66b64ee859165e6df4f66f3921c20fa68c147"
   },
   "pieces/shore_over.png": {
    "w": 2044,

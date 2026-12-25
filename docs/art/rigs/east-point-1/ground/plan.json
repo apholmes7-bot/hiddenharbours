@@ -1690,7 +1690,7 @@
      -60
     ],
     "y": -28,
-    "heading": "E",
+    "heading": "W",
     "abreast": 2,
     "maxLength": 15,
     "maxDraught": 1.45,
@@ -1720,7 +1720,7 @@
      -38
     ],
     "y": -28,
-    "heading": "E",
+    "heading": "W",
     "abreast": 2,
     "maxLength": 15,
     "maxDraught": 1.45,
@@ -1750,7 +1750,7 @@
      -18
     ],
     "y": -28,
-    "heading": "E",
+    "heading": "W",
     "abreast": 2,
     "maxLength": 15,
     "maxDraught": 1.45,
@@ -1780,7 +1780,7 @@
      2
     ],
     "y": -28,
-    "heading": "E",
+    "heading": "W",
     "abreast": 2,
     "maxLength": 15,
     "maxDraught": 1.45,
@@ -1810,7 +1810,7 @@
      36
     ],
     "y": -28,
-    "heading": "E",
+    "heading": "W",
     "abreast": 1,
     "maxLength": 28,
     "maxDraught": 3.05,
@@ -1840,7 +1840,7 @@
      57
     ],
     "y": -28,
-    "heading": "E",
+    "heading": "W",
     "abreast": 1,
     "maxLength": 15,
     "maxDraught": 1.45,
@@ -5668,7 +5668,7 @@
  },
  "ids": {
   "prefix": "epw",
-  "rule": "type.epw_snake_case; proposed, append-only once taken in"
+  "rule": "type.epw_snake_case, roads road.epw.<name>; proposed, append-only once taken in"
  },
  "soundings": [
   {
