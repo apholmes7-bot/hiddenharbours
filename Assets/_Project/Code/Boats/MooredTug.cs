@@ -41,7 +41,7 @@ namespace HiddenHarbours.Boats
         private double _seconds, _lookAt;   // her own running time: it stops when the game does
         private float _weight;
         private Vector2 _way;
-        private Vector3 _written, _offset;
+        private Vector3 _written, _rest, _offset;
         private int _seed;
         private static bool s_aboard;       // he is on deck or at the wheel; for a neighbour's boat, she says it herself
 
@@ -185,13 +185,14 @@ namespace HiddenHarbours.Boats
 
         private void Place(Vector2 offset, float yaw)
         {
-            Vector3 p = _visual.position;
             // The wave motion puts her back on her line on most paths; on the ones where it writes nothing the last
-            // step is still in the transform and comes off first.
-            if (_offset != Vector3.zero && (p - _written).sqrMagnitude < 1e-10f) p -= _offset;
+            // step is still in the transform and comes off first. Known by her place in her own hull, never in the
+            // world: she may have moved on her line since.
+            if (_offset != Vector3.zero && (_visual.localPosition - _written).sqrMagnitude < 1e-10f) _visual.localPosition = _rest;
+            _rest = _visual.localPosition;
             _offset = new Vector3(offset.x, offset.y, 0f);
-            _written = p + _offset;
-            _visual.position = _written;
+            _visual.position += _offset;
+            _written = _visual.localPosition;
             YawDegrees = yaw;
             if (_mesh != null || TryGetComponent(out _mesh)) _mesh.DrawnYawDegrees = yaw;
         }

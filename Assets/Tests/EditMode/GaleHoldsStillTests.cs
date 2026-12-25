@@ -119,6 +119,25 @@ namespace HiddenHarbours.Tests.EditMode
             for (float t = 0f; t < seconds; t += 1f / 30f) { tug.Tick(1f / 30f); each(); }
         }
 
+        /// <summary>At the one level where the sea lifts her by nothing, nobody puts her picture back between two steps:
+        /// moving and turning on her line, she must not leave it behind.</summary>
+        [Test]
+        public void MovingOnHerLine_WithNobodyPuttingHerPictureBack_ItStaysOnHer([Values(true, false)] bool neighbours)
+        {
+            MooredTug tug = Lay(4.5f, 0.8f, Vector2.zero, 30f, neighbours);
+            Transform root = tug.transform, picture = root.GetChild(0);
+            float worst = 0f, most = 0f, turn = 0f;
+            Blowing(tug, 30f, () =>
+            {
+                worst = Mathf.Max(worst, ((Vector2)(picture.position - root.position) - tug.Offset).magnitude);
+                most = Mathf.Max(most, tug.Offset.magnitude);
+                turn += 0.7f;
+                root.SetPositionAndRotation(root.position + new Vector3(0.02f, 0.013f, 0f), Quaternion.Euler(0f, 0f, turn));
+            });
+            Assert.Greater(most, 0.02f, "she never stirred");
+            Assert.Less(worst, 1e-3f, "her picture ran away from her");
+        }
+
         [Test]
         public void InAPause_ABoatHoldsWhereSheWas_AndGoesOnFromThere()
         {
