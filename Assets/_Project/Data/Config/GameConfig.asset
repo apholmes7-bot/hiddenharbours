@@ -93,7 +93,7 @@ MonoBehaviour:
       Fog: -0.08
       MustBlow: 1
     ComeInOverHours: 24
-    FirstMonthStorm: 0.13
+    FirstMonthStorm: 0.1
     FirstMonthStormFromDay: 10
     FirstMonthToDay: 28
     FirstMonthEaseHours: 24

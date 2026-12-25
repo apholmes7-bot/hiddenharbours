@@ -42,7 +42,7 @@ namespace HiddenHarbours.Core
 
         [Header("The first month of a game")]
         [Tooltip("Added to the storms from this day of the first year ...")]
-        [Range(0f, 2f)] public float FirstMonthStorm = 0.13f;
+        [Range(0f, 2f)] public float FirstMonthStorm = 0.10f;
         [Min(1)] public int FirstMonthStormFromDay = 10;
         [Tooltip("... to the end of this one. The first month's rule on gales ends with it too.")]
         [Min(1)] public int FirstMonthToDay = 28;
