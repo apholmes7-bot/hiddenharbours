@@ -2051,7 +2051,7 @@
    "kind": "along",
    "width": 1.7,
    "at": [
-    126,
+    126.2,
     196
    ],
    "z": [
@@ -2315,7 +2315,7 @@
    "kind": "along",
    "width": 1.7,
    "at": [
-    296,
+    295.6,
     182.6
    ],
    "z": [
@@ -2330,7 +2330,7 @@
    "kind": "along",
    "width": 1.7,
    "at": [
-    -38,
+    -38.25,
     232
    ],
    "z": [
@@ -2397,16 +2397,16 @@
      212
     ],
     [
-     150,
-     209
+     148,
+     209.6
     ],
     [
-     172,
-     213
+     157,
+     206.6
     ],
     [
-     186,
-     209
+     160.4,
+     202.8
     ]
    ]
   },
@@ -2644,8 +2644,8 @@
   "rule": "at: the middle of the front wall's foot; every front looks south, to the player. doors: front doors under one roof",
   "count": {
    "today": 46,
-   "new": 76,
-   "all": 122
+   "new": 77,
+   "all": 123
   },
   "today": "../../new-scotland-1/ground/plan.json, all kept in place",
   "list": [
@@ -4024,6 +4024,47 @@
     "door": [
      7.5,
      240.4
+    ],
+    "group": "rows"
+   },
+   {
+    "id": "lot.nsc_garden_a",
+    "what": "three houses at the garden's corner",
+    "at": [
+     177,
+     206
+    ],
+    "size": [
+     24,
+     9
+    ],
+    "z": 14,
+    "h": 12.6,
+    "faces": "S",
+    "doors": 3,
+    "row": 1,
+    "region": "harbour",
+    "footprint": [
+     [
+      165,
+      206
+     ],
+     [
+      189,
+      206
+     ],
+     [
+      189,
+      211.787
+     ],
+     [
+      165,
+      211.787
+     ]
+    ],
+    "door": [
+     177,
+     205.4
     ],
     "group": "rows"
    },
@@ -5776,9 +5817,9 @@
     202.4,
     217
    ],
-   "y": 133,
-   "h": 5,
-   "what": "from the tram street over Rope Walk, a sunk lane here, into the third floor of the warehouse"
+   "y": 150.2,
+   "h": 2.9,
+   "what": "from the tram's Office Street landing, level, over the cart way into the loft of the rope works"
   }
  ],
  "givesWay": {
@@ -6041,15 +6082,11 @@
      204
     ],
     [
-     170,
+     161.6,
      204
     ],
     [
-     188,
-     204
-    ],
-    [
-     188,
+     161.6,
      223
     ],
     [
@@ -6630,11 +6667,7 @@
     ],
     [
      150,
-     210.6
-    ],
-    [
-     172,
-     214.6
+     211
     ]
    ]
   },
@@ -10182,7 +10215,7 @@
    "paintM2": {
     "Silt": 280122.5,
     "Grass": 75362.25,
-    "Dirt": 73275.25,
+    "Dirt": 73773.75,
     "Woodsfloor": 35656,
     "Shelf": 24223,
     "Heath": 20556.75,
@@ -10191,9 +10224,9 @@
     "Mud": 3934,
     "Tilled": 2648,
     "Rockweed": 2625.5,
-    "Lawn": 2275.5,
     "Ledge": 2088.25,
-    "Path": 595.5,
+    "Lawn": 1772,
+    "Path": 600.5,
     "Shingle": 578.25
    }
   },
@@ -10266,7 +10299,7 @@
     1920,
     1120
    ],
-   "fileSha256": "840c2853fe5fce3bb8ba35b65f17ed4a7207582c189cec1ef8f06506b4c60a34",
+   "fileSha256": "f7bd94362be6f06a8b116ff5dc5fc5190ca7923396e38269728ed0525a600ec4",
    "kinds": [
     "Ripple",
     "Shelf",
@@ -10311,7 +10344,7 @@
     1920,
     1120
    ],
-   "fileSha256": "983d5811ed746f73b14f1a47835e69ce3eb55f7dc6fee48c05f4ceafa09e7b24",
+   "fileSha256": "db40839fc6faa098c205a41530e6808a73a4d43423680280573200664531e9bd",
    "kinds": [
     "Eelgrass",
     "Irishmoss",
@@ -10326,7 +10359,7 @@
     1920,
     1120
    ],
-   "fileSha256": "9294636aaa74915c625b998ef103412f74428307d2ef493bab9f84bef861ecf9",
+   "fileSha256": "23275501d2279390727f82adff974b4f8f8e1a54f0e3c47f7c2fc3bac5bcbe05",
    "kinds": [
     "Path",
     "Woodsfloor",

@@ -1,0 +1,637 @@
+{
+ "schema": "new-scotland-2/people@1",
+ "note": "who, how many, from and to in hours, where they stand, what they do. Launch day, Saturday and the seasons say so",
+ "whistle": {
+  "at": [
+   387,
+   53
+  ],
+  "blows": [
+   [
+    7,
+    "start"
+   ],
+   [
+    12,
+    "noon, with the ball"
+   ],
+   [
+    13,
+    "back"
+   ],
+   [
+    17,
+    "home"
+   ]
+  ]
+ },
+ "timeBall": {
+  "at": [
+   187,
+   157
+  ],
+  "up": 11.917,
+  "drops": 12,
+  "top": 28
+ },
+ "day": [
+  {
+   "who": "yard gangs",
+   "n": 14,
+   "h": [
+    6.5,
+    7
+   ],
+   "at": [
+    57,
+    272
+   ],
+   "does": "come down the Long Stair and the closes, lunch tins in hand"
+  },
+  {
+   "who": "yard gangs",
+   "n": 14,
+   "h": [
+    7,
+    12
+   ],
+   "at": [
+    388,
+    -66
+   ],
+   "does": "at the ribs and the plates, in gangs of three and four"
+  },
+  {
+   "who": "yard gangs",
+   "n": 14,
+   "h": [
+    12,
+    13
+   ],
+   "at": [
+    366,
+    18
+   ],
+   "does": "sit along the joiners' wall with their tins"
+  },
+  {
+   "who": "yard gangs",
+   "n": 14,
+   "h": [
+    13,
+    17
+   ],
+   "at": [
+    388,
+    -66
+   ],
+   "does": "back at the hull"
+  },
+  {
+   "who": "yard gangs",
+   "n": 10,
+   "h": [
+    17,
+    18
+   ],
+   "at": [
+    196,
+    200
+   ],
+   "does": "climb home, or ride if it is Friday"
+  },
+  {
+   "who": "riveters",
+   "n": 4,
+   "h": [
+    7,
+    17
+   ],
+   "at": [
+    372,
+    -76
+   ],
+   "does": "one heats, one throws, one holds, one strikes"
+  },
+  {
+   "who": "the crane's driver",
+   "n": 1,
+   "h": [
+    7,
+    17
+   ],
+   "at": [
+    437,
+    -50.5
+   ],
+   "does": "in the cab, high over the yard"
+  },
+  {
+   "who": "mould loft crew",
+   "n": 3,
+   "h": [
+    8,
+    17
+   ],
+   "at": [
+    421,
+    51.6
+   ],
+   "does": "chalk a frame full size; carry the pattern out"
+  },
+  {
+   "who": "joiners",
+   "n": 3,
+   "h": [
+    7,
+    17
+   ],
+   "at": [
+    351,
+    23
+   ],
+   "does": "plane a hatch board at the open door"
+  },
+  {
+   "who": "foundry hands",
+   "n": 3,
+   "h": [
+    6,
+    15
+   ],
+   "at": [
+    387,
+    51.4
+   ],
+   "does": "tap at ten; the door is red inside"
+  },
+  {
+   "who": "the gate man",
+   "n": 1,
+   "h": [
+    6,
+    18
+   ],
+   "at": [
+    357,
+    82.6
+   ],
+   "does": "knows everybody, blows nobody in late"
+  },
+  {
+   "who": "warehouse hands",
+   "n": 6,
+   "h": [
+    7.5,
+    16.5
+   ],
+   "at": [
+    245,
+    105.6
+   ],
+   "does": "roll barrels, hook on bales, call up to the loft door"
+  },
+  {
+   "who": "a tally clerk",
+   "n": 1,
+   "h": [
+    8,
+    16
+   ],
+   "at": [
+    230,
+    105
+   ],
+   "does": "counts with a pencil behind the ear"
+  },
+  {
+   "who": "carter with the stone lorry",
+   "n": 1,
+   "h": [
+    8,
+    15
+   ],
+   "at": [
+    402,
+    310
+   ],
+   "does": "quarry to quay and back, four times"
+  },
+  {
+   "who": "clerks",
+   "n": 6,
+   "h": [
+    8.5,
+    9
+   ],
+   "at": [
+    170,
+    152.6
+   ],
+   "does": "off the tram and along Office Street"
+  },
+  {
+   "who": "clerks",
+   "n": 4,
+   "h": [
+    12,
+    13
+   ],
+   "at": [
+    150,
+    206
+   ],
+   "does": "eat on the garden's benches, facing the water"
+  },
+  {
+   "who": "clerks",
+   "n": 6,
+   "h": [
+    17,
+    17.5
+   ],
+   "at": [
+    184,
+    152
+   ],
+   "does": "wait for the tram"
+  },
+  {
+   "who": "one late clerk",
+   "n": 1,
+   "h": [
+    17.5,
+    22
+   ],
+   "at": [
+    132,
+    156
+   ],
+   "does": "a lit window on the second floor"
+  },
+  {
+   "who": "customs officer",
+   "n": 2,
+   "h": [
+    8,
+    17
+   ],
+   "at": [
+    114.5,
+    155.4
+   ],
+   "does": "one at the door, one walks down to the quay when a ship is in"
+  },
+  {
+   "who": "the time ball's keeper",
+   "n": 1,
+   "h": [
+    11.75,
+    12.1
+   ],
+   "at": [
+    187,
+    155.6
+   ],
+   "does": "winds the ball up at five to, lets it fall at noon"
+  },
+  {
+   "who": "captains and mates",
+   "n": 3,
+   "h": [
+    11.75,
+    12.1
+   ],
+   "at": [
+    160,
+    148.2
+   ],
+   "does": "watches out, eyes on the ball"
+  },
+  {
+   "who": "tram crew",
+   "n": 4,
+   "h": [
+    6,
+    22
+   ],
+   "at": [
+    196,
+    260.5
+   ],
+   "does": "a driver and a conductor to each car; they wave as they pass"
+  },
+  {
+   "who": "the engine man",
+   "n": 1,
+   "h": [
+    5.5,
+    22
+   ],
+   "at": [
+    196,
+    401
+   ],
+   "does": "oil can and rag beside the great wheel"
+  },
+  {
+   "who": "the tea room's two",
+   "n": 2,
+   "h": [
+    9,
+    18
+   ],
+   "at": [
+    177.5,
+    258
+   ],
+   "does": "one pours, one carries"
+  },
+  {
+   "who": "tea room guests",
+   "n": 5,
+   "h": [
+    10,
+    17.5
+   ],
+   "at": [
+    176,
+    254
+   ],
+   "does": "in the lee of the wall, watching the cars pass"
+  },
+  {
+   "who": "market holders",
+   "n": 8,
+   "h": [
+    7,
+    14
+   ],
+   "at": [
+    130,
+    114
+   ],
+   "does": "Saturday fills the hall and the pavement"
+  },
+  {
+   "who": "shoppers",
+   "n": 6,
+   "h": [
+    9,
+    16
+   ],
+   "at": [
+    250,
+    295.4
+   ],
+   "does": "High Street, both sides"
+  },
+  {
+   "who": "pupils",
+   "n": 12,
+   "h": [
+    8.5,
+    8.9
+   ],
+   "at": [
+    -20,
+    324
+   ],
+   "does": "up from every stair at once"
+  },
+  {
+   "who": "pupils",
+   "n": 12,
+   "h": [
+    10.5,
+    10.8
+   ],
+   "at": [
+    -34,
+    327.6
+   ],
+   "does": "in the yard"
+  },
+  {
+   "who": "pupils",
+   "n": 8,
+   "h": [
+    15.5,
+    16.5
+   ],
+   "at": [
+    115,
+    309
+   ],
+   "does": "the park, a ball, somebody's cap in a tree"
+  },
+  {
+   "who": "pensioners",
+   "n": 3,
+   "h": [
+    10,
+    12
+   ],
+   "at": [
+    147,
+    248.6
+   ],
+   "does": "the bench on the hill; they know every ship"
+  },
+  {
+   "who": "pensioners",
+   "n": 3,
+   "h": [
+    14,
+    16.5
+   ],
+   "at": [
+    168,
+    401.6
+   ],
+   "does": "the look-out at the top of the tram"
+  },
+  {
+   "who": "nurses",
+   "n": 2,
+   "h": [
+    10,
+    16
+   ],
+   "at": [
+    -94,
+    309.4
+   ],
+   "does": "wheel two chairs out to the sun"
+  },
+  {
+   "who": "the librarian",
+   "n": 1,
+   "h": [
+    9,
+    18
+   ],
+   "at": [
+    91.5,
+    296.6
+   ],
+   "does": "puts the board out"
+  },
+  {
+   "who": "the band",
+   "n": 5,
+   "h": [
+    19,
+    21
+   ],
+   "at": [
+    71,
+    297
+   ],
+   "does": "carry their cases in on a Thursday"
+  },
+  {
+   "who": "allotment keepers",
+   "n": 4,
+   "h": [
+    16,
+    20
+   ],
+   "at": [
+    150,
+    446
+   ],
+   "does": "after work, till dark"
+  },
+  {
+   "who": "quarrymen",
+   "n": 5,
+   "h": [
+    7,
+    16
+   ],
+   "at": [
+    412,
+    330
+   ],
+   "does": "drill, wedge, lift"
+  },
+  {
+   "who": "stone cutters",
+   "n": 2,
+   "h": [
+    7,
+    16
+   ],
+   "at": [
+    390,
+    101
+   ],
+   "does": "square a block in the open shed"
+  },
+  {
+   "who": "the smith",
+   "n": 1,
+   "h": [
+    7,
+    17
+   ],
+   "at": [
+    355,
+    107.4
+   ],
+   "does": "shoes no horses now: rings, hooks, gate hinges"
+  },
+  {
+   "who": "coopers",
+   "n": 2,
+   "h": [
+    7,
+    16
+   ],
+   "at": [
+    370,
+    106.6
+   ],
+   "does": "hoops and staves"
+  },
+  {
+   "who": "laundry workers",
+   "n": 2,
+   "h": [
+    7,
+    15
+   ],
+   "at": [
+    412,
+    95.8
+   ],
+   "does": "steam at the door, sheets on the line behind"
+  },
+  {
+   "who": "neighbours",
+   "n": 5,
+   "h": [
+    9,
+    11
+   ],
+   "at": [
+    310,
+    198
+   ],
+   "does": "peg washing on the drying green"
+  },
+  {
+   "who": "somebody's cat",
+   "n": 1,
+   "h": [
+    8,
+    20
+   ],
+   "at": [
+    216,
+    240
+   ],
+   "does": "on the wall of Long Row, in the sun till three, then a sill"
+  },
+  {
+   "who": "the lamp man",
+   "n": 1,
+   "h": [
+    18.5,
+    20
+   ],
+   "at": [
+    196,
+    300
+   ],
+   "does": "follows the lamps up the hill, a street at a time"
+  },
+  {
+   "who": "ferry people",
+   "n": 9,
+   "h": [
+    16.4,
+    17.2
+   ],
+   "at": [
+    150,
+    104
+   ],
+   "does": "off the ferry and up: some to the tram, some to the stairs"
+  },
+  {
+   "who": "a lone fiddler",
+   "n": 1,
+   "h": [
+    18,
+    20
+   ],
+   "at": [
+    186,
+    256
+   ],
+   "does": "practises at Halfway"
+  }
+ ]
+}

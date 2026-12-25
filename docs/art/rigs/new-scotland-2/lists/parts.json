@@ -1,0 +1,116 @@
+{
+ "schema": "new-scotland-2/parts@1",
+ "note": "in the order in which they can be built; a piece is counted in the first part that needs it; memory as whole RGBA pictures, day only",
+ "parts": [
+  {
+   "id": "harbour",
+   "name": "today's harbour, as it is",
+   "what": "the finished region; nothing of this kit in it",
+   "buildings": 0,
+   "lots": 0,
+   "things": 0,
+   "newPieces": 0,
+   "newPicturesMB": 0
+  },
+  {
+   "id": "warehouses",
+   "name": "the warehouse row",
+   "what": "seven warehouses, the lane behind, four bridges, the tram's lower station with its doors shut",
+   "buildings": 7,
+   "lots": 7,
+   "things": 98,
+   "newPieces": 27,
+   "newPicturesMB": 11.07
+  },
+  {
+   "id": "offices",
+   "name": "Office Street and the garden",
+   "what": "one wall, seven houses, the time ball; its stair starts at the market",
+   "buildings": 9,
+   "lots": 7,
+   "things": 103,
+   "newPieces": 39,
+   "newPicturesMB": 7.21
+  },
+  {
+   "id": "yard",
+   "name": "the great yard",
+   "what": "the slip and its ship, four shops, the big crane, the wall moved out",
+   "buildings": 5,
+   "lots": 5,
+   "things": 74,
+   "newPieces": 39,
+   "newPicturesMB": 0
+  },
+  {
+   "id": "works",
+   "name": "the works by the brook",
+   "what": "five small sheds and their yards",
+   "buildings": 5,
+   "lots": 5,
+   "things": 42,
+   "newPieces": 26,
+   "newPicturesMB": 0
+  },
+  {
+   "id": "rows",
+   "name": "the rows east of the tram, and the gaps in today's streets",
+   "what": "Rope Row, Middle Row, Long Row, Back Row; stairs and closes",
+   "buildings": 47,
+   "lots": 19,
+   "things": 335,
+   "newPieces": 96,
+   "newPicturesMB": 19.77
+  },
+  {
+   "id": "tram",
+   "name": "the tram, Halfway and the top",
+   "what": "the street, both cars, the tea room, the engine house, the look-out. It opens the upper region: until the next parts are built, one walks between walls and heath",
+   "buildings": 4,
+   "lots": 4,
+   "things": 139,
+   "newPieces": 40,
+   "newPicturesMB": 3.26
+  },
+  {
+   "id": "high_street",
+   "name": "High Street and the crescent",
+   "what": "shops, library, concert hall, hospital, the park; Quarry Road makes it a street for lorries",
+   "buildings": 35,
+   "lots": 12,
+   "things": 150,
+   "newPieces": 47,
+   "newPicturesMB": 0
+  },
+  {
+   "id": "church_street",
+   "name": "Church Street",
+   "what": "the school, two churches, five rows",
+   "buildings": 17,
+   "lots": 8,
+   "things": 85,
+   "newPieces": 34,
+   "newPicturesMB": 0.26
+  },
+  {
+   "id": "top",
+   "name": "Upper Row, Top Row and the allotments",
+   "what": "the last rows under the wood",
+   "buildings": 23,
+   "lots": 8,
+   "things": 188,
+   "newPieces": 15,
+   "newPicturesMB": 0
+  },
+  {
+   "id": "quarry",
+   "name": "the quarry",
+   "what": "office, saw shed, derrick; the road is there already",
+   "buildings": 2,
+   "lots": 2,
+   "things": 39,
+   "newPieces": 18,
+   "newPicturesMB": 0
+  }
+ ]
+}

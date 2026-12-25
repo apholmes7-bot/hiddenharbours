@@ -52,7 +52,7 @@ if not NIGHT:
         c = cell(i['c'])
         if 'sh' not in c: c['sh'] = load(f'{cells}/{i["c"]}-shadow.png')[..., 3]
         k = clip(x - j['px'], y - j['py'], j['w'], j['h']); v = c['sh'][k[2], k[3]]; m = shade[k[0], k[1]]; np.maximum(m, np.where(v >= 200, 3, np.where(v > 0, 2, 0)).astype(np.uint8), out=m)
-img = base[0].copy(); glow = np.zeros((H, W, 4), np.uint8); dark = None
+img = base[0].copy(); drawn = np.zeros((H, W), bool); glow = np.zeros((H, W, 4), np.uint8); dark = None
 if not NIGHT:
     np.copyto(img, base[3], where=(shade == 3)[..., None]); m = shade == 2; img[m] = (base[0][m] * LEAF + base[3][m] * (1 - LEAF)).astype(np.uint8); dark = np.array([.60, .64, .70])
 # the granite that stands: cliffs and bluffs, in the shade that falls on them
@@ -88,11 +88,35 @@ def draw(i, x, y):
         for lo, hi, t in ((1, 2, .34), (3, 5, .62), (6, 9, .84)): m = b & (d >= lo) & (d <= hi); dst[m] = (s[..., :3][m] * (1 - t) + dst[m] * t).astype(np.uint8)
         r, q = np.nonzero(b & (d <= 1)); lace(r + k[0].start, q + k[1].start); on = on & ~b
     dst[on] = s[..., :3][on]; g[on] = 0
+    if not i.get('flat'): drawn[k[0], k[1]][on] = True
     if i.get('flat') and dark is not None: lv = shade[k[0], k[1]]; m = on & (lv == 3); dst[m] = (dst[m] * dark).astype(np.uint8)
     if c['glow'] is not None and not i.get('out'): e = c['glow'][k[2], k[3]]; m = (e[..., 3] > 0) & on; g[m] = e[m]
 for i, x, y, _ in items: draw(i, x, y)
 for l in scene.get('lines', []):
     if l['on'] in place: rope(l)
 if NIGHT: m = glow[..., 3] > 0; img[m] = glow[..., :3][m]
+# weather, laid over the finished picture in flat steps. WET=<y of a front line>: wet stone in front of it gives back what stands there, in broken bands. RAIN=1: slant strokes. FOG=<0..1>: three flat veils, thicker to the north
+if os.environ.get('WET'):
+    F = round((280 - float(os.environ['WET'])) * M) - OY; src = img.copy(); lit = glow[..., 3] > 0; cov = drawn
+    for r in range(max(F, 0), H):
+        s0 = 2 * F - r - 1
+        if s0 < 0: break
+        off = int((hsh(r // 3, 11) - .5) * 5); q = np.arange(W); from_ = np.clip(q + off, 0, W - 1); a = src[s0][from_]; l = lit[s0][from_]; n = np.array([hsh((c + OX) // 9, (r + OY) // 3 + 5) for c in range(0, W, 9)]).repeat(9)[:W]; m = ~cov[r] & (n > .38)
+        t = np.where(l, .5, .2)[:, None] * max(.25, 1 - (r - F) / (7 * M)); img[r] = np.where(m[:, None], img[r] * (1 - t) + a * t, img[r]).astype(np.uint8)
+if os.environ.get('RAIN'):
+    img = (img * np.array([.93, .96, .99])).astype(np.uint8); c = np.array([0x9f, 0xb0, 0xbc])
+    for gy in range(OY // 40 - 1, (OY + H) // 40 + 1):
+        for gx in range(OX // 26 - 1, (OX + W) // 26 + 1):
+            h = hsh(gx, gy)
+            if h < .42: continue
+            x, y, n = gx * 26 + int(hsh(gx + 91, gy) * 26) - OX, gy * 40 + int(hsh(gx, gy + 57) * 40) - OY, 8 + int(h * 10)
+            for k in range(n):
+                X, Y = x - k // 4, y + k
+                if 0 <= X < W and 0 <= Y < H: img[Y, X] = (img[Y, X] * .62 + c * .38).astype(np.uint8)
+if os.environ.get('FOG'):
+    d = float(os.environ['FOG']); c = np.array([0x4d, 0x55, 0x66] if NIGHT else [0xb4, 0xbd, 0xc0]); keep = glow[..., 3] > 0; f = img * 1.0
+    for k in range(3):
+        b = np.array([int(H * (1 - (k + 1) / 4) + (hsh((x + OX) // 96, k) - .5) * 60) for x in range(W)]); m = np.arange(H)[:, None] < b[None, :]; f = np.where((m & ~keep)[..., None], f * (1 - d / 3) + c * d / 3, f)
+    img = f.astype(np.uint8)
 if outf == '-': sys.exit()
 os.makedirs(os.path.dirname(outf) or '.', exist_ok=True); Image.fromarray(img[PAD:-PAD, PAD:-PAD]).save(outf, optimize=False, compress_level=6); print(os.path.basename(outf), W - 2 * PAD, H - 2 * PAD)
