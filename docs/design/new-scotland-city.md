@@ -57,7 +57,7 @@ Beside each other in black, and in one screen each: [sheet 6](../art/rigs/new-sc
 2. **A second region on the hill, joined along its whole edge.** Today's harbour keeps its size, its middle and every number that is written down
    about it. It can be built first and loaded alone. It needs only 280 m of depth, half of what was allowed.
 
-**I recommend the second.** The price is one seam that has to be invisible. It runs along the back gardens below High Street, where no house stands across it, only streets, stairs, three narrow paths, the tram and the brook, and
+**The second was chosen.** The price is one seam that has to be invisible. It runs along the back gardens below High Street, where no house stands across it, only streets, stairs, three narrow paths, the tram and the brook, and
 the ground, the heights and the streets are made from one drawing and cut afterwards. [Sheet 11](../art/rigs/new-scotland-2/review/11-joins.png) shows it from close by.
 
 ## Coming in
@@ -147,9 +147,10 @@ a ship of 92 m into, and the slip has to lie next to the shops that feed it. The
 stone, one light mast and some five hundred of today's trees, with the bushes between them, give way to houses, walls and streets, and a parked car, an oil lorry, a trailer, a dockhand and a few loose goods to a lorry's way or a new door. So do twelve street lamps, where the tram station, the lane behind the warehouses, the yard gate and Quarry Road
 now stand; the new streets have their own. Three corners of today's roads get a wedge of paving, at the ferry landing, the cargo quay and the yard gate: a long trailer cuts inside the line its lorry takes. The brook keeps its bed; its last ten metres run on to the new shore.
 
-## Settled here, until somebody says otherwise
+## What is settled
 
-The brief left these open. I took my own recommendation on each, and everything is drawn that way.
+Points 1, 3 and 4 were decided by the person who directs the game, on 25 December 2026, and so was this: the questions under "With care" are asked before the first part is built. Who asks them is still to be named.
+Points 2, 5 and 6 were left open by the brief. They follow my own recommendation until somebody says otherwise. Everything is drawn this way.
 
 1. **Two regions, not one bigger one.** The numbers of today's harbour stay.
 2. **The rest of the new rectangle stays wild**: spruce to the north, heath and cliff to the west. It keeps the city on its hill and costs no new picture. There is room for more streets later.
@@ -166,7 +167,7 @@ The brief left these open. I took my own recommendation on each, and everything 
 
 - People of many families live and work here side by side. The pictures show it by who does what today, never by costume. The signs carry trade words only.
 - This coast has been home to First Nations for thousands of years, the Mi'kmaq among them. Nothing in the pictures shows or names a community, a boat, clothing or a custom of theirs, and nothing was
-  invented to fill that gap. **A Mi'kmaw reader, and any other First Nations reader they name, should be asked before any of this is built:**
+  invented to fill that gap. **A Mi'kmaw reader, and any other First Nations reader they name, should be asked before the first part is built:**
   1. Is it right that a city on this shore says nothing at all, or should somebody in it say something, and who should write that?
   2. Does a quarry, a dug-out slip or a brook led under a street touch anything that should be treated differently, or not be drawn?
   3. Is there a word for this harbour, this hill or this water that belongs on the chart, and may it be used?
