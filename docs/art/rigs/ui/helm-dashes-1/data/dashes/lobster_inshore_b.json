@@ -2,7 +2,7 @@
  "schema": "hh.helm-dash/1",
  "id": "helm_dash.lobster_inshore_b",
  "no": 3.06,
- "name": "Lobster boat, bright varnish and brass, a wooden wheel on brass spokes",
+ "name": "Lobster boat, bright varnish, a wooden wheel on brass spokes, three small lights, a green mug and a tide card",
  "kind": "band",
  "hulls": [
   "boat.lobster_inshore_hardtop_fundy"
@@ -15,7 +15,7 @@
   "spokesFrom": "her own",
   "lever": "right"
  },
- "tells": "bright varnish and brass, a wooden wheel on brass spokes",
+ "tells": "bright varnish, a wooden wheel on brass spokes, three small lights, a green mug and a tide card",
  "paint": "oxblood",
  "panel": {
   "sheet": "sheets/dashes/03_lobster_inshore_b_panel.png",
@@ -40,8 +40,8 @@
  },
  "ledge": {
   "sheet": "sheets/dashes/03_lobster_inshore_b_ledge.png",
-  "cell": [236, 34],
-  "at": [523, 26],
+  "cell": [220, 38],
+  "at": [534, 22],
   "states": [
    "day",
    "night"
