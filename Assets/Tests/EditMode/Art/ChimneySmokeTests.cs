@@ -77,15 +77,19 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.AreEqual(0, lastBody, name + " ends in its body, not in the paler step");
                 Assert.LessOrEqual(last, Mathf.Max(PixelPuffs.Narrowest, most / 2), name);
             }
-            int half = 0, late = 0;
-            for (int salt = 0; salt < 200; salt++)
+            int body = 0, end = 0, apart = 0;
+            for (int n = 0, last = 0; n < 200; n++)
             {
-                float share = ChimneySmoke.ShareOfLife(AmbientParticleMath.Hash01(salt, 29));
-                if (share > 0.75f) half++;
-                if (share > 0.9f) late++;
+                float share = ChimneySmoke.ShareOfLife(n);
+                if (share >= 0.75f) body++;
+                if (share < 1f) continue;
+                end++;
+                apart = Mathf.Max(apart, n - last);
+                last = n;
             }
-            Assert.Greater(half, 190);
-            Assert.That(late, Is.InRange(40, 120), "as many puffs at the end as at the start");
+            Assert.AreEqual(200, body);
+            Assert.That(end, Is.InRange(80, 120), "as many puffs at the end as at the start");
+            Assert.LessOrEqual(apart, 3, "a puff left by itself at the end");
         }
     }
 }

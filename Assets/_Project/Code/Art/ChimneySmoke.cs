@@ -140,8 +140,9 @@ namespace HiddenHarbours.Art
             return width;
         }
 
-        /// <summary>The share of the longest life one puff gets: all of them reach well along the plume, few the end.</summary>
-        public static float ShareOfLife(float hash01) => Mathf.Lerp(0.75f, 1f, hash01);
+        /// <summary>The share of the longest life the n-th puff gets: all of them reach well along the plume, every other
+        /// one its end. They drop out evenly, so none is left to fly far off by itself.</summary>
+        public static float ShareOfLife(int n) => Mathf.Min(1f, 0.75f + 0.5f * Mathf.Repeat(n % 1000 * 0.618034f, 1f));
 
         private void Update()
         {
@@ -242,7 +243,7 @@ namespace HiddenHarbours.Art
                 Alive = true,
                 Origin = origin,
                 Age = 0f,
-                Lifetime = Mathf.Max(0.1f, _config.Lifetime * ShareOfLife(AmbientParticleMath.Hash01(salt, 29))),
+                Lifetime = Mathf.Max(0.1f, _config.Lifetime * ShareOfLife(salt)),
                 SizeJit = 1f + (hj - 0.5f) * 2f * _config.SizeJitter,
                 Seed = hseed,
             };

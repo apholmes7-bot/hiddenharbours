@@ -55,7 +55,6 @@ namespace HiddenHarbours.Art
         private const float ShareAtOnce = 0.4f;   // of the places a sea reaches, about how many it is striking at one moment
         // How hard it hits: along the edge, square on to it, and how much more at a corner that stands out.
         private const float Glancing = 0.6f, SquareOn = 1.15f, AtACorner = 1.7f, CornerMetres = 1.1f;
-        private const float LeastFacing = 0.1f;   // of the wind that comes square at an edge, or it only blows along it
         private const int GustSeed = 71;
         private const float DepthOffset = 0.01f;   // nearer the camera than any lamp's quad, for the tie in order
         // The runs, drawn once: every way a streak can lie, in a few lengths (shares of the longest).
@@ -243,7 +242,7 @@ namespace HiddenHarbours.Art
 
         /// <summary>Known, on screen, and still on the side the wind blows at: it veers while a place is remembered.</summary>
         private bool InSight(int i, Vector2 centre, Vector2 half, float seconds) =>
-            _places[i].Until > seconds && _places[i].Along.y * _windWay.x - _places[i].Along.x * _windWay.y > LeastFacing && Mathf.Abs(_places[i].At.x - centre.x) <= half.x + 1f
+            _places[i].Until > seconds && _places[i].Along.y * _windWay.x - _places[i].Along.x * _windWay.y > 0f && Mathf.Abs(_places[i].At.x - centre.x) <= half.x + 1f
                                        && Mathf.Abs(_places[i].At.y - centre.y) <= half.y + 1f;
 
         /// <summary>A hard puff brings a sea: it runs along the edge from the end that lies up the wind, a stretch at a
