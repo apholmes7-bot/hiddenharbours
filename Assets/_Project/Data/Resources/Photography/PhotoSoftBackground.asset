@@ -25,6 +25,8 @@ MonoBehaviour:
   - wildlife.humpback_whale
   - wildlife.long_finned_pilot_whale
   - wildlife.minke_whale
+  - bird.common_eider
+  - bird.american_crow
   FocusWithinMetres: 26
   KeepMarginMetres: 0.6
   EdgeMetres: 1.5

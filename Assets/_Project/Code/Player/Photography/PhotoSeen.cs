@@ -19,6 +19,8 @@ namespace HiddenHarbours.Player
         private const int Most = 64;
         /// <summary>At least so long between two looks while he aims, however many come into the frame.</summary>
         private const float Apart = 0.25f;
+        /// <summary>One that was hidden is looked up again when it has moved so far, metres.</summary>
+        private const float OutAgain = 0.5f;
 
         private struct Animal
         {
@@ -26,6 +28,7 @@ namespace HiddenHarbours.Player
             public int Key;
             public bool Seen;
             public RectInt At;
+            public Vector2 Stood;
         }
 
         private static readonly Renderer[] Pictures = new Renderer[Most * 4];
@@ -57,7 +60,7 @@ namespace HiddenHarbours.Player
         {
             if (_waiting && _request.done) Answered();
             bool strange = false;
-            for (int i = 0; i < count && !strange; i++) strange = Judged(def, frame, sightings[i]) && Index(sightings[i]) < 0;
+            for (int i = 0; i < count && !strange; i++) strange = Judged(def, frame, sightings[i]) && Strange(sightings[i]);
             // Nothing can tell: all of it counts.
             if (!_waiting && ((strange && now >= _soonest) || now >= _again || now < _again - def.LookAgainSeconds))
             {
@@ -72,6 +75,13 @@ namespace HiddenHarbours.Player
                 if (!Judged(def, frame, s) || Seen(s, PhotoFocus.Knows(s.SubjectId, s.Key))) sightings[kept++] = s;
             }
             return kept;
+        }
+
+        /// <summary>Not looked up yet, or hidden when it was and since then moved: it may have come out.</summary>
+        private static bool Strange(in WildlifeSighting s)
+        {
+            int at = Index(s);
+            return at < 0 || (!Known[at].Seen && (Known[at].Stood - s.WorldPosition).sqrMagnitude > OutAgain * OutAgain);
         }
 
         private static bool Judged(PhotoCameraDef def, Rect frame, in WildlifeSighting s)
@@ -105,7 +115,7 @@ namespace HiddenHarbours.Player
                 if (!Judged(def, frame, s)) continue;
                 int from = pictures;
                 pictures = WildlifePresences.CopyPictures(s.SubjectId, s.Key, Pictures, pictures);
-                var a = new Animal { SubjectId = s.SubjectId, Key = s.Key, Seen = pictures == from };
+                var a = new Animal { SubjectId = s.SubjectId, Key = s.Key, Stood = s.WorldPosition, Seen = pictures == from };
                 Bounds all = default;
                 for (int p = from; p < pictures; p++)
                     if (p == from) all = Pictures[p].bounds; else all.Encapsulate(Pictures[p].bounds);

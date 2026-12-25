@@ -173,7 +173,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 Rect print = kinds > 0 ? PhotoThumbnailCapture.AlbumFrame(_photo, frame, results[0]) : frame;
                 string kept = PhotoThumbnailCapture.Take(_photo, print);
                 Color32[] px = PhotoThumbnail.Decode(kept, out int w, out int h);
-                if (kind == PhotoSoftLook.Off) plain = px;
+                if (kind == PhotoSoftLook.Off)
+                {
+                    plain = px;
+                    PhotoFocus.Clear();
+                    // A hull on the water does not come out the same twice in one frame: a pixel of its edge.
+                    string again = PhotoThumbnailCapture.Take(_photo, print);
+                    if (name != "boat-sea") Assert.AreEqual(kept, again, $"{name}: with the look off the print is the plain one, to the pixel");
+                }
                 else
                 {
                     int changed = 0;
@@ -358,6 +365,8 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (bool before in new[] { false, true })
             {
                 bird.sortingOrder = wall.sortingOrder + (before ? 1 : -1);
+                // Out from behind the wall while the camera stays up: known at once, not at the next look.
+                if (before) go.transform.position = at + new Vector2(0.8f, 0f);
                 PhotoFocus.Clear();
                 for (int i = 0; i < 40; i++)
                 {
