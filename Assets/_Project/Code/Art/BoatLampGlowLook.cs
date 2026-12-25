@@ -48,7 +48,7 @@ namespace HiddenHarbours.Art
         [Tooltip("The deck light's colour (a warm work flood).")]
         [SerializeField] private Color _deckLightColor = new Color(1f, 0.86f, 0.62f, 1f);
 
-        [Tooltip("A dory's lantern: a small warm glow over her forward thwart and whoever sits by it.")]
+        [Tooltip("A dory's lantern: a small warm glow over the thwart it stands on and whoever sits by it.")]
         [SerializeField] private Glow _lantern = new Glow(1.6f, 0.6f);
         [Tooltip("The lantern's colour (a wick's warm flame).")]
         [SerializeField] private Color _lanternColor = new Color(1f, 0.78f, 0.48f, 1f);
