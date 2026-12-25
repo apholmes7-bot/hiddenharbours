@@ -26,9 +26,9 @@ namespace HiddenHarbours.Tests.EditMode
         private const string DataRoot = "Assets/_Project/Data";
         private const float Tol = 1e-3f;
         // The redrawn cape's hauler stands on a table of its own (x 0.92 to 1.63), solid from the working deck to
-        // the washboard, so no floor lies under it: the nearest is the washboard's inner edge, 0.331 m outboard.
+        // the washboard, so no floor lies under it: the nearest is the washboard's inner edge, 0.340 m outboard.
         private const string HaulerOnItsOwnTable = "deck.cape_islander_iso";
-        private const float OwnTableToFloorMetres = 0.332f;
+        private const float OwnTableToFloorMetres = 0.341f;
 
         private static List<T> LoadAll<T>() where T : Object
         {

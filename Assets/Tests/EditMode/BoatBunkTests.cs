@@ -531,7 +531,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var defs = AssetDatabase.FindAssets("t:BoatInteriorDef", new[] { "Assets/_Project/Data/Boats/Interiors" })
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<BoatInteriorDef>)
-                .Where(d => d != null && d.Anchors != null && d.Anchors.Any(a => a != null && a.Action == BoatBunk.SleepAction))
+                // The Go Fast lists a berth but no cabin was ever measured for her (HasInterior): nobody can go below.
+                .Where(d => d != null && d.HasInterior() && d.Anchors != null && d.Anchors.Any(a => a != null && a.Action == BoatBunk.SleepAction))
                 .OrderBy(d => d.Id, System.StringComparer.Ordinal)
                 .ToArray();
             Assert.GreaterOrEqual(defs.Length, 22, "premise: at least the 22 hulls first fitted with berths sleep");
@@ -542,11 +543,7 @@ namespace HiddenHarbours.Tests.EditMode
                 BoatInteriorInstaller installer = BuildInstallerFor(def, "Installer." + def.Id);
                 if (installer == null) { faults.Add($"{def.Id}: no committed hull wears it"); continue; }
                 IReadOnlyList<BoatBunk> bunks = installer.Bunks;
-                if (bunks.Count < 2)
-                {
-                    if (def.Id != OneBerthOnly) faults.Add($"{def.Id}: {bunks.Count} bunk(s), every boat one can sleep on has two or more");
-                    continue;
-                }
+                if (bunks.Count < 2) { faults.Add($"{def.Id}: {bunks.Count} bunk(s), every boat one can sleep on has two or more"); continue; }
                 if (bunks.Select(b => b.Id).Distinct(System.StringComparer.Ordinal).Count() != bunks.Count)
                     faults.Add($"{def.Id}: two bunks share an id");
 
@@ -695,10 +692,6 @@ namespace HiddenHarbours.Tests.EditMode
                     $"'{bunk.Id}' is drawn through the presenter the host publishes now, not the one it was built against");
             }
         }
-
-        /// <summary>The Go Fast has had one berth in her cuddy since she came in, the only hull that does. She is
-        /// owed a second one; take this out when she has it.</summary>
-        const string OneBerthOnly = "interior.go_fast_iso";
 
         /// <summary>The eight headings a sprite hull's art is drawn at; a mesh hull's are a subset of the
         /// continuum, so these are a fair sample of both.</summary>

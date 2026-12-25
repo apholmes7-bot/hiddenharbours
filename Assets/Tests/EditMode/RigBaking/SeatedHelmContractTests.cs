@@ -13,7 +13,8 @@ namespace HiddenHarbours.Tests.RigBaking
 {
     public class SeatedHelmContractTests
     {
-        [Serializable] class WalkPins { public AnchorPins anchors; }
+        [Serializable] class WalkPins { public AnchorPins anchors; public Use[] interact; }
+        [Serializable] class Use { public string id; public Vector3 reach; }
         [Serializable] class AnchorPins { public Vector3 helm, helmSeat, pilot, wheel; public SidePin[] feet, grips; }
         [Serializable] class SidePin { public string id; public float x, y, z; public Vector3 V => new Vector3(x, y, z); }
         static Vector3 Side(SidePin[] pins, string id) => pins.Single(p => p.id == id).V;
@@ -133,8 +134,9 @@ namespace HiddenHarbours.Tests.RigBaking
             }.Concat(redrawn.Select(v => (v.AssetName, "lobsterBoatVariantsIsoRig." + v.HullId))))
             {
                 var boat = AssetDatabase.LoadAssetAtPath<BoatVisualDef>($"Assets/_Project/Data/Boats/Visuals/{visual}.asset");
-                var pins = JsonUtility.FromJson<WalkPins>(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot,
-                    $"docs/art/rigs/gameplay/{walk}.walk.json"))).anchors;
+                var sheet = JsonUtility.FromJson<WalkPins>(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot,
+                    $"docs/art/rigs/gameplay/{walk}.walk.json")));
+                var pins = sheet.anchors;
                 Assert.AreEqual(row.state, boat.SeatedHelmState);
                 // The carrier's pilot pin locates the feet ahead of the chair.
                 // Place the clip origin by its seated contact, at sole height.
@@ -143,7 +145,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.AreEqual(pins.pilot.z, origin.z);
                 Assert.Less(Vector3.Distance(pins.helmSeat - origin, row.seat - row.floorOrigin), .00001f);
                 Assert.Less(Vector3.Distance(pins.wheel - origin, row.wheel - row.floorOrigin), .00001f);
-                Assert.AreEqual(pins.helm, boat.Interior.Anchors.Single(a => a.Id == "helm").ReachPoint);
+                Assert.AreEqual(sheet.interact.Single(i => i.id == "helm").reach, boat.Interior.Anchors.Single(a => a.Id == "helm").ReachPoint);
                 Assert.IsTrue(boat.HelmUsesRoomDepth);
             }
             Assert.AreEqual(rows.Length + 3 + redrawn.Length, enrolled);
