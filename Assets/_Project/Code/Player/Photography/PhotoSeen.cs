@@ -208,9 +208,9 @@ namespace HiddenHarbours.Player
             if (_settling) return Left(sightings, count, def, frame);   // the photograph first
             // Making the targets is the share of the first two frames.
             if (Make(ref _one, frame, 1, 24) || Make(ref _both, frame, 2, 0)) return Left(sightings, count, def, frame);
+            if (_waiting && (now > _askedWhen + LongestWait || now < _askedWhen)) GiveUp();
             bool gathered = Gather(def, standingAt, now, false);
             if (gathered) for (int i = Mathf.Min(ReadAgain, Near.Count); i > 0; i--) Read(_read = (_read + 1) % Near.Count);
-            if (_waiting && (now > _askedWhen + LongestWait || now < _askedWhen)) GiveUp();
             if (gathered && !_waiting && count > 0)
             {
                 bool strange = false;
@@ -271,12 +271,13 @@ namespace HiddenHarbours.Player
         /// <summary>The things near him that can stand before an animal. True when they are gathered.</summary>
         private static bool Gather(PhotoCameraDef def, Vector2 standingAt, float now, bool atOnce, int shares = 1)
         {
+            bool here = (standingAt - _gatheredAt).sqrMagnitude < GatherAfterMetres * GatherAfterMetres;
+            if (!here) _gathering = false;   // what was begun elsewhere is of no use here
             if (!_gathering)
             {
-                bool fresh = (standingAt - _gatheredAt).sqrMagnitude < GatherAfterMetres * GatherAfterMetres
-                             && now >= _gatheredWhen && now < _gatheredWhen + GatherAfterSeconds;
+                bool fresh = here && now >= _gatheredWhen && now < _gatheredWhen + GatherAfterSeconds;
                 if (fresh) return true;
-                if (_waiting && !atOnce) return true;   // one thing at a time
+                if (_waiting && !atOnce) return false;   // one thing at a time; and what was gathered is of another place
                 Roots.Clear();
                 Under.Clear();
                 Near.Clear();

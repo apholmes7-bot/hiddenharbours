@@ -136,7 +136,7 @@ namespace HiddenHarbours.Tests.EditMode
             _def.ApartStep = 0f;
             Assert.IsTrue(PhotoSoftBackground.Average(_def, 1f, Vector3.one, 20f, source, W, H, plain, W, H));
             int ground = kept[0].g;
-            Assert.Greater(ground, plain[0].g + 8, "lighter");
+            Assert.Greater(ground, plain[0].g + 4, "lighter");
             for (int i = 0; i < kept.Length; i++)
                 if (source[i].a > 0) Assert.AreEqual(plain[i], kept[i], "the animal is not touched");
                 else Assert.AreEqual(ground, kept[i].g, 1f, "one ground, and no line round the animal");

@@ -28,6 +28,7 @@ namespace HiddenHarbours.Player
         private IControlIntentSource<CameraIntents> _source;
         private bool _claimedMove;
         private PhotoThumbnailCapture.Held _held;
+        private float _now;   // of the last frame
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Install()
@@ -104,6 +105,7 @@ namespace HiddenHarbours.Player
         {
             if (_model == null || _model.Def == null) return;
             PhotoCameraDef def = _model.Def;
+            float now = _now = Time.unscaledTime;
             Settle(false);
 
             bool present = InteractActorProbe.Has;
@@ -117,7 +119,6 @@ namespace HiddenHarbours.Player
 
             IControlIntentSource<CameraIntents> source = _source ?? CameraInput.Device;
             CameraIntents intents = source != null ? source.Read() : CameraIntents.None;
-            float now = Time.unscaledTime;
 
             if (!_model.IsUp)
             {
@@ -176,12 +177,11 @@ namespace HiddenHarbours.Player
         {
             if (_model == null || !_model.IsLooking) return;
             PhotoCameraDef def = _model.Def;
-            float now = Time.unscaledTime;
-            PhotoShotOutcome outcome = _model.Settle(now, atOnce);
+            PhotoShotOutcome outcome = _model.Settle(_now, atOnce);
             if (outcome == PhotoShotOutcome.Looking) return;
             PhotoThumbnailCapture.Held held = _held;
             _held = null;
-            PhotoViewfinder.Say(_model.LineFor(outcome), now + def.ResultShowSeconds);
+            PhotoViewfinder.Say(_model.LineFor(outcome), _now + def.ResultShowSeconds);
             if (outcome != PhotoShotOutcome.Kept || _model.LastKept == null) return;
             int number = _model.LastKept.Number;
             SaveData save = _model.PressedSave;
