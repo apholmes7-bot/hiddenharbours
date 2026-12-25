@@ -167,5 +167,9 @@ P.doors = [
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.epw_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
+/* in winter: the tracks people wear across the quay and the fleet wharf, from door to hoist to boat. 1.2 m wide. The first row crosses the ice house's yard */
+P.tracks = [[[32.6, 40], [31, 36.4], [28.6, 33], [28, 30]], [[49, 36.5], [44, 34], [36, 32.6], [30, 32]], [[-20, 48], [-20, 36.5], [-14.8, 31]], [[-36, 48], [-36, 31]], [[4, 48], [9, 31]], [[-76, 50], [-76, 36.5]], [[-52, 36.5], [-60, 31.4]], [[88, 57], [86, 44], [85, 31]], [[106, 38], [106, 30]], [[-60, -28.6], [-58, -36], [-57, -43.4]], [[-28, -43.4], [-26, -36], [-27, -28.6]], [[2, -43.4], [3, -36]], [[33, -43.4], [35, -36], [47, -28.6]], [[62, -32.4], [62, -43.4]], [[92, -43.4], [94, -36]]];
 P.scenes = [S(1, 'landfall', 'landfall in fog', -242, 114.2, 'fog'), S(2, 'gap', 'the gap in the breakwater', -233, -31.5, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 45.4, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 181.5, -87.4, 'day'),
   S(6, 'street', 'the street in summer', -68, 102, 'day'), S(7, 'net_field', 'nets in the field', 250, 20, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 46, -51, 'storm'), S(9, 'night', 'night, lamps on wet planks', 43, -36.6, 'night'), S(10, 'winter', 'a winter morning', 34, 35, 'winter')];
+/* the clock, the weather and the season of each, as the lists have them; the tide is that of all the pictures */
+[[5.8, 'fog', 'summer'], [10, 'day', 'summer'], [5, 'dawn', 'summer'], [15.5, 'day', 'summer'], [13.5, 'day', 'summer'], [14.5, 'day', 'summer'], [15, 'day', 'summer'], [13, 'storm', 'autumn'], [21.5, 'night', 'summer'], [8.5, 'day', 'winter']].forEach(([clock, weather, season], i) => Object.assign(P.scenes[i], { clock, weather, season, tide: P.PICTURE_TIDE }));

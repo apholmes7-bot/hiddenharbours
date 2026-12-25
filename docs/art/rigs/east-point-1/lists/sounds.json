@@ -13,7 +13,7 @@
   {"id":"sound.epw_hoists","what":"an electric winch, a hook, a box set down","at":[[-58,31],[9,31]],"reach":40,"hours":[[4,9],[15,19]],"when":"!storm"},
   {"id":"sound.epw_hoists_fleet","what":"the same, at the fleet wharf","at":[[-66,-43],[122,-43]],"reach":40,"hours":[[14.5,18]],"when":"!storm"},
   {"id":"sound.epw_auction_bell","what":"the hand bell that opens the sale and closes each lot","at":[-22.4,42.3],"reach":80,"hours":[[4.9,7.2]],"every":"to open, then at each lot","when":"!storm"},
-  {"id":"sound.epw_auction_call","what":"the clerk's call, running; a word back","at":[-21.2,42.9],"reach":35,"hours":[[4.9,7.2]],"when":"!storm"},
+  {"id":"sound.epw_auction_call","what":"the auctioneer's call, running; a word back","at":[-21.2,42.9],"reach":35,"hours":[[4.9,7.2]],"when":"!storm"},
   {"id":"sound.epw_auction_floor","what":"boots, boxes sliding on wet concrete, low talk","at":[-20,45],"reach":40,"hours":[[3.8,8.2]],"loop":true,"when":"!storm"},
   {"id":"sound.epw_hall_clock","what":"the hall's clock on the hour","at":[-20,48],"reach":120,"every":"on the hour"},
   {"id":"sound.epw_forklifts","what":"a forklift: a whine, a clank, a horn at the corner","at":[[-90,36.5],[120,36.5]],"reach":45,"hours":[[4.2,19]],"when":"!storm"},

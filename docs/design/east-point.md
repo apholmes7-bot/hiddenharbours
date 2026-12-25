@@ -9,7 +9,7 @@ The numbers live in `docs/art/rigs/east-point-1/ground/plan.json`; this page say
 
 You come round the point at dawn into the noise of a working fleet: the light turning over your head, a long wall of great blocks, and behind it more masts than you have ever seen in one place. This is where fishing is done for a living.
 
-It is the same red country as home, with the wind on it. The grass is short, the trees are few and lean one way, the shingles have gone silver and the iron has run. Nothing here is a ruin and nothing here is new.
+It is the same red country as home, with the wind on it. The grass is short, the trees are few and small and lean one way, the shingles have gone silver and the iron has run. Nothing here is a ruin and nothing here is new.
 
 ## Why it is not Nine Mile Creek again
 
@@ -23,7 +23,7 @@ You already know how to use it, and it does not look like the place you learned 
 | Sale | a buyer who pays you | a hall, a clock and a bell |
 | Tallest thing | a gable roof | the church spire on the hill; by the water the light, the ice tower and the draggers' gallows |
 | Street | gables to the street, painted | one side only, mostly long fronts in bare grey shingle, along a rail over the roofs of the harbour |
-| Trees | spruce behind the houses | none to speak of |
+| Trees | spruce behind the houses | two small stands of bent spruce, one past the row and one by the farm, and a few low ones by themselves |
 | Colour | painted boards | grey shingle and tar, and bright only where people work: nets, oilskins, twine |
 
 The city is brick and does every trade. New Scotland is grey granite and moves cargo. East Point is timber, tar and red sandstone, and moves fish.
@@ -63,7 +63,7 @@ The last three stand where the world chart of 25 December puts them. That chart 
 The East Water is 4 m deep and stays so. At the lowest tide that leaves 1.8 m.
 
 - **A lobster boat, a Cape Islander or a skiff** crosses it on any tide and comes straight at the point from the west.
-- **A side dragger (2.9 m)** can cross only for a bit more than half of a big tide, **a stern trawler (4.3 m)** for well under half of it.
+- **A side dragger (2.9 m)** can cross only for a bit more than half of a big tide, **a stern trawler (4.2 m)** for well under half of it.
 - So the fleet goes by the **dug way**: from the strait, along the north shore, round the light and in at the gap. 40 m wide, bed -7.5. It is the only road a trawler has on every tide, and it is why the town is on this corner and not on a kinder one.
 
 Off the point lie the **ledges**, awash at half tide, with seals on them at low water. **From the west**, steer for the red light on the end of the breakwater, not for the big one, and leave the bell to port. **From the north**, keep outside the bell, round the ledges, and then in. The two heads stand 70 m apart, wider than one screen: you find the red one, round it, and the water goes flat.
@@ -85,8 +85,8 @@ Off the point lie the **ledges**, awash at half tide, with seals on them at low 
 | Place | Height or bed | Water at the lowest tide |
 |---|---|---|
 | Dug way, gap and outer basin | -7.5 | 5.3 m |
-| Fleet wharf, south side; the landing quay | -7.2 | 5.0 m |
-| Inner basin, and the fleet wharf's north side | -5.8 | 3.6 m |
+| Fleet wharf, south side; the landing quay from the fuel to the ice | -7.2 | 5.0 m |
+| Inner basin, the plant's own berth, and the fleet wharf's north side | -5.8 | 3.6 m |
 | The small boats' corner | -4.2 | 2.0 m |
 | Quays and the fleet wharf | +3.4 | dry by 1.2 m at the highest tide |
 | Breakwater | +4.6 | |
@@ -99,9 +99,9 @@ Walls, by their faces: the **landing quay** is rusted steel sheet pile under a c
 
 ## How deep, and who may lie here
 
-**Proposal: deep enough that every working motor boat of the fleet floats at the lowest tide, and no deeper.** The deepest is the stern trawler at 4.3 m. With 0.45 m kept under her she needs -6.95; the fleet's water is -7.2. Draughts are the ones the game itself grounds a boat on. The kits' only true longliner is a sailing schooner, 40 m and 4.5 m deep; she has no berth here, and the Cape Islanders do that work.
+**Proposal: deep enough that every working motor boat of the fleet floats at the lowest tide, and no deeper.** The game has two stern trawlers. The one that lies here draws 4.2 m, her newer sister 4.3, and the berths are dug for the sister: with 0.45 m kept under her she needs -6.95, and the fleet's water is -7.2. Draughts are the ones the game itself grounds a boat on. The kits' only true longliner is a sailing schooner, 40 m and 4.5 m deep; she has no berth here, and the Cape Islanders do that work.
 
-| Berth | Boats | Longest | Deepest | Under the keel at the lowest tide |
+| Berth | Boats | Longest | Deepest it takes | Then under the keel at the lowest tide |
 |---|---|---|---|---|
 | The hall's quay, two berths | 1 each | 39 m | 4.3 m | 0.7 m |
 | Under the ice chute | 1 | 28 m | 3.05 m | 1.95 m |
@@ -154,7 +154,7 @@ Checked by code: every door reached dry-shod from your berth, whole lorry trips 
 | 21:30 | Lamps on the wharf, a fire in a drum, a few who talk, the rooming house lit, the light turning |
 
 **A storm day.** Nobody sails, nobody sells. The whole fleet lies in, three abreast, every line doubled, spray over the breakwater. There is no sale: the auction hall stands open and empty with its lamps lit, and people wait it out at the door of the fishermen's hall.
-**Winter.** The berths stay open. Ten boats that would sail in summer stay in. White roofs and a white hill, and every way people use trodden dark.
+**Winter.** The berths stay open. Ten boats that would sail in summer stay in. White roofs, white quays and a white hill, and every way people use trodden dark.
 
 The lamps burn from dusk to dawn, whatever the season makes of that, and all day in a storm or a fog. Who stands where at each hour, and every lamp, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
 

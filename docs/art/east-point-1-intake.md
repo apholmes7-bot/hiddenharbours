@@ -7,6 +7,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 |---|---|
 | Heights, still water, six splats, 1920 x 1040 at half a metre | `ground/EastPointSeabed_HeightTex_plan.png`, `..._StillTex_plan.png`, `EastPointSplatA` to `F` |
 | Coast, roads, lots, berths, doors, depths, scene boxes | `ground/plan.json` |
+| Where the snow is trodden away in winter, 3840 x 2080 at a quarter of a metre | `ground/EastPointTrodden_plan.png` |
 | What each edge must meet | `ground/seams.json` |
 | The low cliffs, lip and foot metre by metre | `ground/cliffs.json` |
 | The new pictures and where each lies | `bake/east-point.json`, with `bake/buildings/` and `bake/pieces/` |
@@ -31,13 +32,14 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 | Doors | the whole west wall (East Water) and the west 380 m of the north wall (Harbour Mouth) open; the other 580 m of the north wall, the south wall and the road shut. The shut north wall holds the player only: the working boats use it. The great ships' lane passes 77 to 119 m north of that wall, on the strait's side |
 | Boats two and three abreast | the game lies one boat to a berth today, save Rice Point's one raft. Without rafting, use rank 0 of every berth: the wharf still looks worked |
 | The auction | a sale at an hour, lots, bids. No such system exists. The buyer at the plant is the ordinary one and can stand alone at first. Nine Mile Creek's trade seal is the proposed key |
+| Snow on the ground and on the floors | see "In winter" below: the ground's own snow, `floor_snow` over concrete, planks and boards, and the trodden picture that takes both away |
 | Snow on the roofs | `FoliageSnowBridge.cs` knows sheets by the start of their name; a new start needs one line there. East Point's snow comes as whole-tone overlays, the way the outskirts' does |
 | The overlays | the outskirts' importer reads this form of overlay (`NmcOutskirtsLayer`, `bake/outskirts.json`). `bake/east-point.json` has the same names for the same things, `file, w, h, pivotPx, pivotUnity`; what is new is `at`, the corner on a shared sheet, `normal` and `height` |
 | The slip | the cradle comes in two halves, `cradle_ew_back` before the boat and `cradle_ew_front` after her. The boat stands with her keel 1.2 m up. Order: the cradle's back, `hull_stern_gear` (her rudder, propeller and skeg), the boat, the cradle's front. When no boat is up, use `cradle_empty` |
-| Floats and gangway | six float pieces ride the tide with the boats beside them. The gangway is a piece of its own: it hangs from the quay's lip at (106, 30) and changes its slope. `byTide` names nine pictures, one for every 0.55 m of tide as `GangwayVisual.cs` steps; use the nearest |
+| Floats and gangway | six float pieces ride the tide with the boats beside them. The gangway is a piece of its own: it hangs from the quay's lip at (106, 30) and changes its slope. `byTide` names nine pictures, one for every 0.55 m of tide. Between two, take the lower tide's, which is the steeper gangway: `GangwayVisual.cs` rounds the same way |
 | The low cliffs | nine lines in `ground/cliffs.json`. `red` wears the Sandstone face and `soil` the Till face of `docs/art/coast-11-intake.md`, under its TurfLip; until that is in, today's faces of the same names |
-| Eight paints | the game has the hulls, but the scallop dragger only in fundy blue and the seiner only in spruce green. Ten boats here wear eight others: the dragger in oxide red, black and buff, spruce green, tar black; the seiner in fundy blue, tar black, oxide red, black and buff. The fleet kit draws all of them. Each boat's row names its `asset` and `paint`, and says `paintInGame: false` where it is missing |
-| Lamps by the sun | the lamps say `dusk to dawn, and all day in a storm or a fog`; the season decides the hour. The fires in a drum have hours of their own. A lamp on a thing that is not always there carries that thing's `when` |
+| Eight paints | the game has the hulls, but the scallop dragger only in fundy blue and the seiner only in spruce green. Eight boats here, in ten rows of the list, wear eight others: the dragger in oxide red, black and buff, spruce green, tar black; the seiner in fundy blue, tar black, oxide red, black and buff. The fleet kit draws all of them. Each boat's row names its `asset` and `paint`, and says `paintInGame: false` where it is missing |
+| Lamps by the sun | the lamps say `dusk to dawn, and all day in a storm or a fog`; the season decides the hour. The two fires in a drum have hours of their own, and are not lit in a storm. A lamp on a thing that is not always there carries that thing's `when` |
 | Colliders | every lot has a footprint and a door in `plan.json`; loose pieces have `metres`, across, deep and high. The breakwater's top is walked on; its sides are not |
 | Rooms | none is drawn |
 
@@ -45,12 +47,15 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 
 - **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up. Land height does not lift the ground: a drop shows by its face and by nothing else.
 - **Walls.** A wall's face hangs below its lip: the steel of the landing quay starts at y 30 and hangs south over the water. The pieces are listed under `walls`, each with the middle it is laid at; the last piece of a run is cut, and says where.
-- **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down with the tide by that rule. Floats (`ridesWall`), and boats beside floats, do the same. What lies on open water (`onWater`: buoys, foam, the raft, birds) is drawn just where its row says. On the south sides she hides the foot of the wall. **On the north side of the fleet wharf the deck hides her near side**: draw her first, then the deck, sorted at its north edge, y -28.
+- **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down with the tide by that rule. Floats (`ridesWall`), and boats beside floats, do the same. A boat lying outside another counts from the wall as well: every row's `at` is her own place. What lies on open water (`onWater`: buoys, foam, the raft, birds) is drawn just where its row says. On the south sides she hides the foot of the wall. **On the north side of the fleet wharf the deck hides her near side**: draw her first, then the deck, sorted at its north edge, y -28.
 - **What the tide covers.** A pixel stands at its row's `z` (for a wall, its lip, 3.4) plus the metres in its height picture. Below the tide it is under water. The scenes let a third of it go at 0.1 m down, two thirds at 0.3, most at 0.6, and then all.
 - **Way of lying.** On the south sides bows point east, port side to the wall, because the gear hangs over the starboard rail. On the north side bows point west.
-- **Order on the ground:** splat, concrete and the boardwalk, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is. The fleet wharf's planks are the one floor that is sorted, at y -28.01.
-- **When is it there.** A storm is asked first, then winter, then the hours: `storm` and `winter` say yes or no for the whole of such a day.
-- **In winter** the ground is white except where people and wheels go. The scenes use this rule: on every road and lane two wheel ruts, 0.95 m each side of the middle and about 0.8 m wide; on every path a trodden line up to 1.6 m wide; on the quay and the fleet wharf narrow tracks, 1.2 m, from door to hoist to boat. All with a ragged edge. They are the lists `RUTS`, `TRODDEN` and `TRACKS` in `lib/land.cjs`.
+- **Mooring lines.** Each boat's row has `ties`: where a line leaves her, and the bollard, float or boat it goes to. They hang a little. On a storm day every line is doubled.
+- **People aboard.** Who works on a boat has a place on her instead of a place on the map: `aboard`, in metres of the hull, with the height of the deck. The note in `lists/people.json` says how that becomes a place on the screen; they are drawn just after her, and only while she is in.
+- **Order on the ground:** splat, concrete and the boardwalk (each floor's `laid` says which piece lies where), the snow on them in winter, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is. The fleet wharf's planks are the one floor that is sorted, at y -28.01.
+- **When is it there.** `season`, `weather` and `tide` are asked first, and a no there is final. Then a storm, then winter, then the hours: `storm` and `winter` say yes or no for the whole of such a day. So on a storm day in winter it is `storm` that rules. `tide: low` is there only while the water stands below -1.4 m.
+- **In winter** everything level is white except where people and wheels go, and where the tide comes. `ground/EastPointTrodden_plan.png` says where that is: white is bare, black is snow. Off the quays the ground's own snow does it. Over the concrete, the wharf's planks and the boardwalk lay `floor_snow`, 24 x 16 m, which repeats both ways, and leave it out where the picture is white. It lies under everything that stands. The scenes roughen the edge by a quarter of a metre and put a rim of grey, broken snow along it, two to five pixels; that rim is not in the pictures.
+  The rule behind it: on the quays and the fleet wharf two wheel ruts on every road, 0.95 m each side of the middle and 0.8 m wide, paths up to 1.6 m wide, and tracks, 1.2 m, from door to hoist to boat (`winter.tracks` in `ground/plan.json`). Elsewhere one band, the middle two thirds of a road, and the whole width of a lane or a path. And a strip before every door.
 - **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. The pools, the glints on wet planks, the fog, the rain and the wakes in the ten scenes are stand-ins for the game's own.
 - **`night` is lit glass and lamp heads only**, unlit by the scene, from dusk. `sign` is the one box lit from inside. `fest` and `festNight` as the outskirts have them; the bulbs are `stringLights` for the game to hang.
 
@@ -69,27 +74,28 @@ RGBA with nothing compressed. The first five rows are the new pictures; the reus
 
 | | MB |
 |---|---|
-| A summer day, colour only | 59 |
-| With normals and heights | 178 |
-| A summer night, everything on | 201 |
-| A winter night, everything on | 238 |
-| The ground maps | 53 |
+| A summer day, colour only | 61 |
+| With normals and heights | 182 |
+| A summer night, everything on | 206 |
+| A winter night, everything on | 242 |
+| The ground maps | 53, and in winter 8 for the trodden picture |
 | The reused pieces, colour only | 12, with their winter 23 |
 
 That is a lot for one region. Three ways down:
 
-- **Normals at half size**: 59 to 15 MB, saves 44. The light on shingles and planks gets a little coarser, so look at it in the game first.
-- **Heights in one channel of two bytes**: 59 to 30 MB, saves 30, and nothing is lost.
+- **Normals at half size**: 61 to 15 MB, saves 46. The light on shingles and planks gets a little coarser, so look at it in the game first.
+- **Heights in one channel of two bytes**: 61 to 30 MB, saves 30, and nothing is lost.
 - **Sheets split by quarter**, so that the farm and the row wait until you walk up the hill.
 
-The first two together make a summer day 104 MB instead of 178. On disk it is 2.6 MB, and half a megabyte for the reused pieces.
+The first two together make a summer day 106 MB instead of 182. On disk it is 2.6 MB, and half a megabyte for the reused pieces.
 
 ## What is a stand-in
 
 - **Longliners.** The only longline hull in the kits is a sailing banks schooner, 40 m and an 11 m bowsprit, drawing 4.5 m; she has no berth. Cape Islanders and the largest lobster boats lie at the line berths, with line tubs and dan buoys beside them.
 - **The boat on the slip** is an ordinary side dragger. Her half-painted bottom, new red forward and old coat aft, is painted by `lib/hulls.cjs` for the scenes; it is not in the fleet kit nor in `bake/`. Until the game has it, show her with her plain bottom.
 - **The boats** wear their kits' present finish. Hull names are the kits' unreadable marks.
-- **Moving water, fog, rain, wakes, lamp light and the light's beam** are painted for the scenes only.
+- **Moving water, fog, rain, wakes, lamp light and the light's beam** are painted for the scenes only. So are a few passers-by that are in no list: in scene 1 a lobster boat under way, a gull and a cormorant; in scene 2 another lobster boat, three lines of foam and a flock on the wing.
+- **Seven of the vehicles** (`v_...`: three pickups, two cars, the stake truck, the oil truck) have no winter picture, because their kit has none. They stand there without snow.
 - **People** are cells of the character rig in poses that exist. The faces are this place's own; no villager of another place is used. The auctioneer's picture shows a bell and no speaking pose; the call is in the sound list.
 
 ## Where the brief, the repository and this differ

@@ -234,7 +234,7 @@
   {"id":"lamp.epw_hoist_gallows_13","type":"incandescent","at":[57.34,30.72],"heightM":4.2,"reachM":7.5,"colour":"#ffcd80","on":"place.epw_hoist_gallows_13","what":"a warm bulb under the head of the hoist","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_hoist_gallows_14","type":"incandescent","at":[84.34,30.72],"heightM":4.2,"reachM":7.5,"colour":"#ffcd80","on":"place.epw_hoist_gallows_14","what":"a warm bulb under the head of the hoist","lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_sale_desk_1","type":"incandescent","at":[-22.71,42.65],"heightM":1.42,"reachM":7.5,"colour":"#ffcd80","on":"place.epw_sale_desk_1","what":"the clerk writes by it","when":{"hours":[[3.6,8.2]],"weather":"!storm"},"lit":"dusk to dawn, and all day in a storm or a fog"},
-  {"id":"lamp.epw_fire_barrel_1","type":"fire","at":[197.66,-83.01],"heightM":1,"reachM":5,"colour":"#ff9646","on":"place.epw_fire_barrel_1","what":"a fire in a drum","when":{"season":"winter"},"lit":"dusk to dawn, and all day in a storm or a fog"},
+  {"id":"lamp.epw_fire_barrel_1","type":"fire","at":[197.66,-83.01],"heightM":1,"reachM":5,"colour":"#ff9646","on":"place.epw_fire_barrel_1","what":"a fire in a drum","when":{"weather":"!storm","season":"winter"},"lit":{"hours":[[8,12],[13,17]]}},
   {"id":"lamp.epw_fire_barrel_2","type":"fire","at":[45.06,-32.76],"heightM":1,"reachM":5,"colour":"#ff9646","on":"place.epw_fire_barrel_2","what":"a fire in a drum","when":{"weather":"!storm"},"lit":{"hours":[[19.5,24],[0,0.8]]}},
   {"id":"lamp.epw_road_bar_1","type":"incandescent","at":[471.85,86.5],"heightM":1.4,"reachM":7.5,"colour":"#ffb040","on":"place.epw_road_bar_1","what":"the road-works lamp","lit":"dusk to dawn, and all day in a storm or a fog"}
  ]

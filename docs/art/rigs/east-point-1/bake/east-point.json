@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 312,
-  "bytesOnDisk": 2585756,
-  "bytesInMemory": 250935484
+  "bytesOnDisk": 2610748,
+  "bytesInMemory": 255234316
  },
  "pieces": {
   "auction_hall": {
@@ -11288,8 +11288,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1156,
-      514
+      386,
+      1027
      ],
      "w": 384,
      "h": 165,
@@ -11305,8 +11305,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1156,
-      514
+      386,
+      1027
      ],
      "w": 384,
      "h": 165,
@@ -11322,8 +11322,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1156,
-      514
+      386,
+      1027
      ],
      "w": 384,
      "h": 165,
@@ -11368,8 +11368,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1,
-      899
+      1156,
+      1027
      ],
      "w": 384,
      "h": 151,
@@ -11385,8 +11385,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1,
-      899
+      1156,
+      1027
      ],
      "w": 384,
      "h": 151,
@@ -11402,8 +11402,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1,
-      899
+      1156,
+      1027
      ],
      "w": 384,
      "h": 151,
@@ -11448,8 +11448,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      771,
-      514
+      1,
+      1027
      ],
      "w": 384,
      "h": 165,
@@ -11465,8 +11465,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      771,
-      514
+      1,
+      1027
      ],
      "w": 384,
      "h": 165,
@@ -11482,8 +11482,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      771,
-      514
+      1,
+      1027
      ],
      "w": 384,
      "h": 165,
@@ -11528,8 +11528,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1541,
-      514
+      771,
+      1027
      ],
      "w": 384,
      "h": 164,
@@ -11545,8 +11545,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1541,
-      514
+      771,
+      1027
      ],
      "w": 384,
      "h": 164,
@@ -11562,8 +11562,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1541,
-      514
+      771,
+      1027
      ],
      "w": 384,
      "h": 164,
@@ -11608,8 +11608,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1,
-      1051
+      1156,
+      1193
      ],
      "w": 699,
      "h": 72,
@@ -11625,8 +11625,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1,
-      1051
+      1156,
+      1193
      ],
      "w": 699,
      "h": 72,
@@ -11642,8 +11642,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1,
-      1051
+      1156,
+      1193
      ],
      "w": 699,
      "h": 72,
@@ -11688,8 +11688,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      386,
-      899
+      1541,
+      1027
      ],
      "w": 384,
      "h": 116,
@@ -11705,8 +11705,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      386,
-      899
+      1541,
+      1027
      ],
      "w": 384,
      "h": 116,
@@ -11722,8 +11722,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      386,
-      899
+      1541,
+      1027
      ],
      "w": 384,
      "h": 116,
@@ -11767,8 +11767,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      771,
-      899
+      1,
+      1193
      ],
      "w": 384,
      "h": 116,
@@ -11784,8 +11784,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      771,
-      899
+      1,
+      1193
      ],
      "w": 384,
      "h": 116,
@@ -11801,8 +11801,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      771,
-      899
+      1,
+      1193
      ],
      "w": 384,
      "h": 116,
@@ -12092,14 +12092,77 @@
    ],
    "lies": "the wharf's floor, sorted at y -28.01: after the boats on its north side, before all that stands on it"
   },
+  "floor_snow": {
+   "drawnBy": "pieces/quays.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/quays_day.png",
+     "at": [
+      1,
+      514
+     ],
+     "w": 768,
+     "h": 512,
+     "pivotPx": [
+      384,
+      512
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/quays_normal.png",
+     "at": [
+      1,
+      514
+     ],
+     "w": 768,
+     "h": 512,
+     "pivotPx": [
+      384,
+      512
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/quays_height.png",
+     "at": [
+      1,
+      514
+     ],
+     "w": 768,
+     "h": 512,
+     "pivotPx": [
+      384,
+      512
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    }
+   },
+   "what": "snow for the quay, the wharf and the boardwalk: 24 x 16 m, repeats both ways",
+   "metres": [
+    24,
+    16,
+    0
+   ],
+   "lies": "in winter over the floors, where ground/EastPointTrodden_plan.png is black; under everything that stands"
+  },
   "walk_plank_a": {
    "drawnBy": "pieces/quays.cjs",
    "layers": {
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1156,
-      899
+      386,
+      1193
      ],
      "w": 384,
      "h": 96,
@@ -12115,8 +12178,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1156,
-      899
+      386,
+      1193
      ],
      "w": 384,
      "h": 96,
@@ -12132,8 +12195,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1156,
-      899
+      386,
+      1193
      ],
      "w": 384,
      "h": 96,
@@ -12161,8 +12224,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1541,
-      899
+      771,
+      1193
      ],
      "w": 384,
      "h": 96,
@@ -12178,8 +12241,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1541,
-      899
+      771,
+      1193
      ],
      "w": 384,
      "h": 96,
@@ -12195,8 +12258,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1541,
-      899
+      771,
+      1193
      ],
      "w": 384,
      "h": 96,
@@ -12224,8 +12287,8 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1541,
-      1
+      770,
+      514
      ],
      "w": 384,
      "h": 384,
@@ -12241,8 +12304,8 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1541,
-      1
+      770,
+      514
      ],
      "w": 384,
      "h": 384,
@@ -12258,8 +12321,8 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1541,
-      1
+      770,
+      514
      ],
      "w": 384,
      "h": 384,
@@ -12287,7 +12350,7 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      1,
+      1155,
       514
      ],
      "w": 384,
@@ -12304,7 +12367,7 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      1,
+      1155,
       514
      ],
      "w": 384,
@@ -12321,7 +12384,7 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      1,
+      1155,
       514
      ],
      "w": 384,
@@ -12350,7 +12413,7 @@
     "day": {
      "file": "pieces/quays_day.png",
      "at": [
-      386,
+      1540,
       514
      ],
      "w": 384,
@@ -12367,7 +12430,7 @@
     "normal": {
      "file": "pieces/quays_normal.png",
      "at": [
-      386,
+      1540,
       514
      ],
      "w": 384,
@@ -12384,7 +12447,7 @@
     "height": {
      "file": "pieces/quays_height.png",
      "at": [
-      386,
+      1540,
       514
      ],
      "w": 384,
@@ -23978,24 +24041,24 @@
   },
   "pieces/quays_day.png": {
    "w": 1926,
-   "h": 1124,
-   "bytes": 55621,
-   "memory": 8659296,
-   "rgbaSha256": "9b6e7d91c313976600394fa5e4ec96f0289e4229135aae6306ee6dcb30536af9"
+   "h": 1310,
+   "bytes": 77617,
+   "memory": 10092240,
+   "rgbaSha256": "b3c2fefabbf8cd5a170439bd9898c8f07e73047a2cc3f288e1534abd33966376"
   },
   "pieces/quays_height.png": {
    "w": 1926,
-   "h": 1124,
-   "bytes": 16500,
-   "memory": 8659296,
-   "rgbaSha256": "024cd501ff6fb7e28d46249f818f249813d62c58dac5fd762c6ca5bb236a74cb"
+   "h": 1310,
+   "bytes": 17620,
+   "memory": 10092240,
+   "rgbaSha256": "56dc8669a83586faa991b094abd559f6b257f7129af3db6bb7b7928f0c391879"
   },
   "pieces/quays_normal.png": {
    "w": 1926,
-   "h": 1124,
-   "bytes": 11808,
-   "memory": 8659296,
-   "rgbaSha256": "9be15a5dac1fdf436a0d5130bbbc7c095397dee255015ee3897984d5e3681c9d"
+   "h": 1310,
+   "bytes": 13684,
+   "memory": 10092240,
+   "rgbaSha256": "45725636556ed6b49a72d1bac3d825d860a6fc4ac81c73ae72a35fa1e2dffe60"
   },
   "pieces/quays_over.png": {
    "w": 1918,

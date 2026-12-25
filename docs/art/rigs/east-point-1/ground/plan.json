@@ -5541,8 +5541,199 @@
    "note": "to the rest of the island"
   }
  ],
+ "winter": {
+  "rule": "where snow does not lie: EastPointTrodden_plan.png, written by ground/winter.cjs, 3840 x 2080, four texels a metre, white where feet and wheels keep the ground bare. On the quays and the fleet wharf: two ruts on a road, 0.95 m each side of the middle and 0.8 m wide; a lane or a path trodden up to 1.6 m wide; the tracks here, 1.2 m. Elsewhere: one band, two thirds of a road's width, the whole width of a lane or a path. And a strip before every door",
+  "tracks": [
+   [
+    [
+     32.6,
+     40
+    ],
+    [
+     31,
+     36.4
+    ],
+    [
+     28.6,
+     33
+    ],
+    [
+     28,
+     30
+    ]
+   ],
+   [
+    [
+     49,
+     36.5
+    ],
+    [
+     44,
+     34
+    ],
+    [
+     36,
+     32.6
+    ],
+    [
+     30,
+     32
+    ]
+   ],
+   [
+    [
+     -20,
+     48
+    ],
+    [
+     -20,
+     36.5
+    ],
+    [
+     -14.8,
+     31
+    ]
+   ],
+   [
+    [
+     -36,
+     48
+    ],
+    [
+     -36,
+     31
+    ]
+   ],
+   [
+    [
+     4,
+     48
+    ],
+    [
+     9,
+     31
+    ]
+   ],
+   [
+    [
+     -76,
+     50
+    ],
+    [
+     -76,
+     36.5
+    ]
+   ],
+   [
+    [
+     -52,
+     36.5
+    ],
+    [
+     -60,
+     31.4
+    ]
+   ],
+   [
+    [
+     88,
+     57
+    ],
+    [
+     86,
+     44
+    ],
+    [
+     85,
+     31
+    ]
+   ],
+   [
+    [
+     106,
+     38
+    ],
+    [
+     106,
+     30
+    ]
+   ],
+   [
+    [
+     -60,
+     -28.6
+    ],
+    [
+     -58,
+     -36
+    ],
+    [
+     -57,
+     -43.4
+    ]
+   ],
+   [
+    [
+     -28,
+     -43.4
+    ],
+    [
+     -26,
+     -36
+    ],
+    [
+     -27,
+     -28.6
+    ]
+   ],
+   [
+    [
+     2,
+     -43.4
+    ],
+    [
+     3,
+     -36
+    ]
+   ],
+   [
+    [
+     33,
+     -43.4
+    ],
+    [
+     35,
+     -36
+    ],
+    [
+     47,
+     -28.6
+    ]
+   ],
+   [
+    [
+     62,
+     -32.4
+    ],
+    [
+     62,
+     -43.4
+    ]
+   ],
+   [
+    [
+     92,
+     -43.4
+    ],
+    [
+     94,
+     -36
+    ]
+   ]
+  ]
+ },
  "keyscenes": {
-  "rule": "25 x 14 m, 800 x 448 px; box [x0, x1, y0, y1]",
+  "rule": "25 x 14 m, 800 x 448 px; box [x0, x1, y0, y1]; clock, weather, season and tide are those of the picture",
   "list": [
    {
     "n": 1,
@@ -5554,7 +5745,11 @@
      107.2,
      121.2
     ],
-    "hour": "fog"
+    "hour": "fog",
+    "clock": 5.8,
+    "weather": "fog",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 2,
@@ -5566,7 +5761,11 @@
      -38.5,
      -24.5
     ],
-    "hour": "day"
+    "hour": "day",
+    "clock": 10,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 3,
@@ -5578,7 +5777,11 @@
      38.4,
      52.4
     ],
-    "hour": "dawn"
+    "hour": "dawn",
+    "clock": 5,
+    "weather": "dawn",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 4,
@@ -5590,7 +5793,11 @@
      -52.5,
      -38.5
     ],
-    "hour": "day"
+    "hour": "day",
+    "clock": 15.5,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 5,
@@ -5602,7 +5809,11 @@
      -94.4,
      -80.4
     ],
-    "hour": "day"
+    "hour": "day",
+    "clock": 13.5,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 6,
@@ -5614,7 +5825,11 @@
      95,
      109
     ],
-    "hour": "day"
+    "hour": "day",
+    "clock": 14.5,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 7,
@@ -5626,7 +5841,11 @@
      13,
      27
     ],
-    "hour": "day"
+    "hour": "day",
+    "clock": 15,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 8,
@@ -5638,7 +5857,11 @@
      -58,
      -44
     ],
-    "hour": "storm"
+    "hour": "storm",
+    "clock": 13,
+    "weather": "storm",
+    "season": "autumn",
+    "tide": 1.1
    },
    {
     "n": 9,
@@ -5650,7 +5873,11 @@
      -43.6,
      -29.6
     ],
-    "hour": "night"
+    "hour": "night",
+    "clock": 21.5,
+    "weather": "night",
+    "season": "summer",
+    "tide": 1.1
    },
    {
     "n": 10,
@@ -5662,7 +5889,11 @@
      28,
      42
     ],
-    "hour": "winter"
+    "hour": "winter",
+    "clock": 8.5,
+    "weather": "day",
+    "season": "winter",
+    "tide": 1.1
    }
   ]
  },
