@@ -2233,6 +2233,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 102,
+     "w": 30,
+     "foot": 294
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -2328,6 +2336,14 @@
       42
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "side",
+     "x": 206,
+     "w": 30,
+     "foot": 297
     }
    ],
    "lamps": [
@@ -2427,6 +2443,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 141,
+     "w": 30,
+     "foot": 316
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -2522,6 +2546,14 @@
       51
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 39,
+     "w": 30,
+     "foot": 392
     }
    ],
    "lamps": [
@@ -2628,6 +2660,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 97,
+     "w": 30,
+     "foot": 280
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -2723,6 +2763,14 @@
       3
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 153,
+     "w": 30,
+     "foot": 301
     }
    ],
    "lamps": [
@@ -2822,6 +2870,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 165,
+     "w": 30,
+     "foot": 279
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -2917,6 +2973,20 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 144,
+     "w": 30,
+     "foot": 318
+    },
+    {
+     "id": "other",
+     "x": 229,
+     "w": 30,
+     "foot": 318
     }
    ],
    "lamps": [
@@ -3027,6 +3097,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 48,
+     "w": 30,
+     "foot": 292
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -3124,6 +3202,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 94,
+     "w": 30,
+     "foot": 278
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -3219,6 +3305,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 141,
+     "w": 30,
+     "foot": 287
     }
    ],
    "lamps": [
@@ -3325,6 +3419,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "ell",
+     "x": 222,
+     "w": 30,
+     "foot": 296
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -3420,6 +3522,14 @@
       15
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 146,
+     "w": 30,
+     "foot": 273
     }
    ],
    "lamps": [
@@ -3519,6 +3629,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 162,
+     "w": 30,
+     "foot": 265
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -3614,6 +3732,20 @@
       34
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 42,
+     "w": 30,
+     "foot": 357
+    },
+    {
+     "id": "shed",
+     "x": 231,
+     "w": 30,
+     "foot": 349
     }
    ],
    "lamps": [
@@ -3724,6 +3856,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 104,
+     "w": 30,
+     "foot": 298
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -3832,6 +3972,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 125,
+     "w": 30,
+     "foot": 287
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -3936,6 +4084,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 164,
+     "w": 30,
+     "foot": 256
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -4031,6 +4187,14 @@
       51
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 113,
+     "w": 30,
+     "foot": 366
     }
    ],
    "lamps": [
@@ -4130,6 +4294,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 132,
+     "w": 30,
+     "foot": 298
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -4225,6 +4397,14 @@
       38
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 142,
+     "w": 30,
+     "foot": 368
     }
    ],
    "lamps": [
@@ -4324,6 +4504,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 125,
+     "w": 30,
+     "foot": 312
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -4419,6 +4607,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 96,
+     "w": 30,
+     "foot": 312
     }
    ],
    "lamps": [
@@ -4523,6 +4719,20 @@
       24
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 150,
+     "w": 30,
+     "foot": 341
+    },
+    {
+     "id": "other",
+     "x": 235,
+     "w": 30,
+     "foot": 341
     }
    ],
    "lamps": [
@@ -4633,6 +4843,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 100,
+     "w": 30,
+     "foot": 338
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -4728,6 +4946,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 172,
+     "w": 30,
+     "foot": 287
     }
    ],
    "lamps": [
@@ -4827,6 +5053,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 148,
+     "w": 30,
+     "foot": 255
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -4922,6 +5156,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 42,
+     "w": 30,
+     "foot": 331
     }
    ],
    "lamps": [
@@ -5021,6 +5263,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 185,
+     "w": 30,
+     "foot": 244
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -5116,6 +5366,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 125,
+     "w": 30,
+     "foot": 287
     }
    ],
    "lamps": [
@@ -5215,6 +5473,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 112,
+     "w": 30,
+     "foot": 293
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -5312,6 +5578,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 163,
+     "w": 30,
+     "foot": 376
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -5407,6 +5681,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 146,
+     "w": 30,
+     "foot": 252
     }
    ],
    "lamps": [
@@ -5511,6 +5793,20 @@
       1
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 165,
+     "w": 30,
+     "foot": 272
+    },
+    {
+     "id": "front",
+     "x": 226,
+     "w": 30,
+     "foot": 272
     }
    ],
    "lamps": [
@@ -5621,6 +5917,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 96,
+     "w": 30,
+     "foot": 277
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -5725,6 +6029,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 176,
+     "w": 30,
+     "foot": 284
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -5820,6 +6132,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 110,
+     "w": 30,
+     "foot": 298
     }
    ],
    "lamps": [
@@ -5919,6 +6239,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 135,
+     "w": 30,
+     "foot": 278
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -6014,6 +6342,14 @@
       22
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 201,
+     "w": 30,
+     "foot": 259
     }
    ],
    "lamps": [
@@ -6113,6 +6449,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 132,
+     "w": 30,
+     "foot": 273
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -6208,6 +6552,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 52,
+     "w": 30,
+     "foot": 272
     }
    ],
    "lamps": [
@@ -6312,6 +6664,20 @@
       77
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 130,
+     "w": 30,
+     "foot": 272
+    },
+    {
+     "id": "wash",
+     "x": 231,
+     "w": 30,
+     "foot": 262
     }
    ],
    "lamps": [
@@ -6422,6 +6788,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 126,
+     "w": 30,
+     "foot": 359
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -6519,6 +6893,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 162,
+     "w": 30,
+     "foot": 264
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -6614,6 +6996,20 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 43,
+     "w": 30,
+     "foot": 291
+    },
+    {
+     "id": "front",
+     "x": 233,
+     "w": 30,
+     "foot": 291
     }
    ],
    "lamps": [
@@ -6724,6 +7120,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 210,
+     "w": 30,
+     "foot": 257
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -6819,6 +7223,14 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 173,
+     "w": 30,
+     "foot": 277
     }
    ],
    "lamps": [
@@ -6923,6 +7335,20 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 161,
+     "w": 30,
+     "foot": 292
+    },
+    {
+     "id": "front",
+     "x": 161,
+     "w": 30,
+     "foot": 304
     }
    ],
    "lamps": [
@@ -7033,6 +7459,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 225,
+     "w": 30,
+     "foot": 313
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -7130,6 +7564,14 @@
      "kind": "chimney"
     }
    ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 113,
+     "w": 30,
+     "foot": 309
+    }
+   ],
    "lamps": [
     {
      "id": "lamp_0",
@@ -7225,6 +7667,20 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 260,
+     "w": 30,
+     "foot": 346
+    },
+    {
+     "id": "gable",
+     "x": 260,
+     "w": 30,
+     "foot": 350
     }
    ],
    "lamps": [
@@ -7333,6 +7789,26 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 120,
+     "w": 30,
+     "foot": 293
+    },
+    {
+     "id": "front",
+     "x": 337,
+     "w": 30,
+     "foot": 293
+    },
+    {
+     "id": "front",
+     "x": 553,
+     "w": 30,
+     "foot": 293
     }
    ],
    "lamps": [
@@ -7459,6 +7935,20 @@
       2
      ],
      "kind": "chimney"
+    }
+   ],
+   "doors": [
+    {
+     "id": "front",
+     "x": 210,
+     "w": 30,
+     "foot": 266
+    },
+    {
+     "id": "kitchen",
+     "x": 495,
+     "w": 30,
+     "foot": 246
     }
    ],
    "lamps": [

@@ -19753,11 +19753,11 @@
    "door": true,
    "pts": [
     [
-     -183,
+     -184,
      -148.8
     ],
     [
-     -183,
+     -184,
      -155.4
     ]
    ]
@@ -19929,11 +19929,11 @@
    "door": true,
    "pts": [
     [
-     -172,
+     -169.6,
      -174.8
     ],
     [
-     -172,
+     -169.6,
      -160.6
     ]
    ]
@@ -19945,11 +19945,11 @@
    "door": true,
    "pts": [
     [
-     -136,
+     -135.2,
      -175.6
     ],
     [
-     -136,
+     -135.2,
      -160.6
     ]
    ]
@@ -19961,11 +19961,11 @@
    "door": true,
    "pts": [
     [
-     -72,
+     -71.1,
      -175.2
     ],
     [
-     -72,
+     -71.1,
      -160.6
     ]
    ]
@@ -19977,11 +19977,11 @@
    "door": true,
    "pts": [
     [
-     -46,
+     -48.8,
      -174.8
     ],
     [
-     -46,
+     -48.8,
      -160.6
     ]
    ]
@@ -19993,12 +19993,12 @@
    "door": true,
    "pts": [
     [
-     38,
+     37,
      -175.8
     ],
     [
-     38.6,
-     -161.6
+     37.6,
+     -161.5
     ]
    ]
   },
@@ -23239,7 +23239,7 @@
     "group": "homes",
     "faces": "S",
     "door": [
-     -183,
+     -184,
      -148.8
     ],
     "footprint": [
@@ -23658,7 +23658,7 @@
     "faces": "S",
     "back": true,
     "door": [
-     -172,
+     -169.6,
      -174.8
     ],
     "footprint": [
@@ -23697,7 +23697,7 @@
     "faces": "S",
     "back": true,
     "door": [
-     -136,
+     -135.2,
      -175.6
     ],
     "footprint": [
@@ -23736,7 +23736,7 @@
     "faces": "S",
     "back": true,
     "door": [
-     -72,
+     -71.1,
      -175.2
     ],
     "footprint": [
@@ -23775,7 +23775,7 @@
     "faces": "S",
     "back": true,
     "door": [
-     -46,
+     -48.8,
      -174.8
     ],
     "footprint": [
@@ -23814,7 +23814,7 @@
     "faces": "S",
     "back": true,
     "door": [
-     38,
+     37,
      -175.8
     ],
     "footprint": [
@@ -26816,13 +26816,13 @@
   "buildings": 119,
   "paintM2": {
    "Woodsfloor": 193289.5,
-   "Grass": 190537,
+   "Grass": 190535.5,
    "Silt": 138898.75,
-   "Dirt": 95432.5,
+   "Dirt": 95431.75,
    "Path": 51050.75,
    "Lawn": 16092,
    "Shingle": 14207.25,
-   "Heath": 5673.75,
+   "Heath": 5676,
    "Sedge": 2524.5,
    "Marram": 2353,
    "Mud": 1800.25,
@@ -26854,17 +26854,17 @@
    "file": "KingsbridgeSplatA.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 167695,
-   "fileSha256": "705e706e09096117d90121b806d2fb16777ef92d05b9688d8809aadcb4328ee0",
-   "pixelsSha256": "0ea1253a75425e6c21794c14871f478412fe00aa0215ba0b9b10557a7b3e2ada"
+   "fileBytes": 167755,
+   "fileSha256": "9bd4bdf034b05df331b5f71581368e052ab82212b07a91a77b1929022bf96578",
+   "pixelsSha256": "2b9258cdefbada47e45d9a88abdca542ee8636c9ddbc82c1586ea91064e2ea6f"
   },
   "splatB": {
    "file": "KingsbridgeSplatB.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 76705,
-   "fileSha256": "0119d61120f6003e56462cd7f170b2d28a7ee9239c8f3c095d7c60ce2834d352",
-   "pixelsSha256": "128078b65fc035063e5d054dd3ed29becd83743f6d1f1a9f34e92c009f860d3e"
+   "fileBytes": 76750,
+   "fileSha256": "42b6a52864b9aacf415ca96bf1c5b84f42a015a50a242cdd02b967c9779a893c",
+   "pixelsSha256": "e7ea4dd16c08bf3ad4e77aaad3dbb1f542ee67c2f0ff0d8ab91a740764f89c7b"
   },
   "splatC": {
    "file": "KingsbridgeSplatC.png",
@@ -26894,9 +26894,9 @@
    "file": "KingsbridgeSplatF.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 116894,
-   "fileSha256": "0e520d1dc8a41faa417ed4d72e5e76ec5520df96bf116355e6bb25eebc30691c",
-   "pixelsSha256": "ff95f570458c293a75b1e4b03b2a013cdbe205dd94991491371143fb7a6f674d"
+   "fileBytes": 116911,
+   "fileSha256": "49dff8bfa6fbf3b06ab38950c7457ed98f66790d632dcb4f7718bcb7d8cd081a",
+   "pixelsSha256": "2f3f55b8b2619fa4d7fa6f31d222750408a6f2269b3251600b0bbf8eba5efa23"
   }
  }
 }

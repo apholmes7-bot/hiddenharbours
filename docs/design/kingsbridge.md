@@ -34,7 +34,7 @@ the town off from its own harbour.
 | North edge | y -160, flush with Port St. Aubin's south edge |
 | Buildings | 119. Finnigan's Landing has 162, so 27 percent fewer |
 | Ground | 716,800 m2 against 921,600 m2: 22 percent less |
-| Track | 8.4 km, 25 tracks, smallest curve 70 m |
+| Track | 8.3 km, 25 tracks, smallest curve 70 m |
 | Water | a fifth of the region |
 
 The free ground was 1,280 x 820 m and we used less on purpose. The forest closes the west and the south, and nobody misses the rest.
@@ -50,12 +50,12 @@ between them, a tug takes her in the turning circle, 220 m across, and she is la
 | The lay-by, north side of the grain pier | 92 m, draws 5.9 | -10.4 | 8.2 | 2.3 |
 | The freight berth | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
 | The freight pier's outer berth | 52 m, draws 4.2 | -10.4 | 8.2 | 4.0 |
-| Oil, coal and salt, freight pier north | 110 m, draws 5.9 | -8.7 | 6.5 | 0.6 |
-| The paper berth | 92 m, draws 5.9 | -8.8 | 6.6 | 0.7 |
-| The lumber berth | 62 m, draws 5.0 | -8.7 | 6.5 | 1.5 |
+| Oil, coal and salt, freight pier north | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
+| The paper berth | 92 m, draws 5.9 | -10.5 | 8.3 | 2.4 |
+| The lumber berth | 62 m, draws 5.0 | -10.4 | 8.2 | 3.2 |
 | The town quay: your own boat | 44 m, draws 3.2 | -7.6 | 5.4 | 2.2 |
-| The tug basin, two abreast | 30 m, draws 2.6 | -5.7 | 3.5 | 0.9 |
-| The fish quay | 24 m, draws 1.9 | -4.8 | 2.6 | 0.7 |
+| The tug basin, two abreast | 30 m, draws 4.3 | -7.0 | 4.8 | 0.5 |
+| The fish quay | 24 m, draws 2.95 | -5.8 | 3.6 | 0.6 |
 
 The bed is the highest spot found anywhere under the ship, read from the ground file. The biggest ship and a 92 m ship can lie here at once, with room left.
 The turning circle and the way in have their bed at -10.5 m, and never above -10.2.
@@ -133,7 +133,7 @@ he told you last time. On Sundays she is washed at the roundhouse by whoever wan
 | Season | What happens |
 |---|---|
 | Spring | Rafts of logs come down to the pond. The mill needs a boat to help with the boom |
-| Summer | Market days on Main Street. Farmers come in by the morning train, and will buy anything with a shell on it |
+| Summer | Market days on Main Street. Farmers drive in for the day, and will buy anything with a shell on it |
 | Autumn | The harvest. Trains day and night, ships waiting in the bay, the best freights of the year for whoever has a big hold |
 | Winter | Steam and ice. The trains carry frozen fish inland, the rink is full, and any ship that gets in is news |
 
