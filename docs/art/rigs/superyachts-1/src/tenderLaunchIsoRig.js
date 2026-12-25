@@ -19,7 +19,7 @@
     'white-seaglass':{ name:'White and Sea Glass', hull:'#dfe5e0', boot:'#2f7f80', line:'#5fa8a2', shell:PEARL, accent:'#5fa8a2', crown:PEARL, teak:TEAKS, cush:'#e2ddd0', cush2:'#5fa8a2', padg:'#4a6268', note:'white and sea glass' },
   };
   const EXTRA_MATS={}, ROCK_={ frames:8, rollA:3.0, pitchA:1.6, heaveA:1.4, period:2.8 };
-  const META={ rig:'tenderLaunchIsoRig', sym:'TenderLaunchIso', hull:'tender_launch_88', label:'Covered launch, 8.8 m', kind:'open', sole:0.52, spawn:[0,-3.0,0.52], helm:{ x:0.52, y:0.62, z:1.03 }, rock:ROCK_,
+  const META={ rig:'tenderLaunchIsoRig', sym:'TenderLaunchIso', hull:'tender_launch_88', label:'Covered launch, 8.9 m', kind:'open', sole:0.52, spawn:[0,-3.0,0.52], helm:{ x:0.52, y:0.62, z:1.03 }, rock:ROCK_,
     spec:{ loa:8.8, beam:2.76, draught:0.50, heightRaised:2.89, heightStowed:1.97, seats:12, belongsTo:'superyacht_78' },
     cuts:[['cockpit','the open well aft',[]],['deck','the foredeck',[]],['cabin','under the roof: it lifts off',['top']]],
     craft:{ stow:{ roof:1 }, height:{ up:2.89, stowed:1.97 }, floatsAt:0.50 } };
