@@ -104,6 +104,7 @@ namespace HiddenHarbours.Art
 
         private void Update()
         {
+            if (AmbientGlobals.GameHeld) return;   // it hangs still in a pause and goes on from there
             _tickTimer -= Time.deltaTime;
             if (_tickTimer > 0f) return;
             float step = _tickHz > 0f ? 1f / _tickHz : 0.05f;

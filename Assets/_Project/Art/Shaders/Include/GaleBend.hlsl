@@ -5,6 +5,8 @@
 // below it this is exactly nothing. The beats never change speed with the wind (that would jump), only size.
 // _GaleBend (GrassWindBridge): plant lean, plant shake, tree lean, tree shake.
 float4 _GaleBend;
+// The plants' own time, seconds (GrassWindBridge): it runs like _Time.y and stands still in a pause.
+float _SwaySeconds;
 
 float2 GaleBend(float2 root, float phase, float4 windWorld, float2 leanShake)
 {
@@ -12,8 +14,8 @@ float2 GaleBend(float2 root, float phase, float4 windWorld, float2 leanShake)
     float len = length(windWorld.xy);
     float2 dir = len > 1e-4 ? windWorld.xy / len : float2(0.0, 0.0);
     float travel = dot(root, dir);
-    float press = 0.7 + 0.3 * sin(_Time.y * 2.1 - travel * 0.45);
-    float shake = sin(_Time.y * 13.0 - travel * 1.7 + phase) * 0.6 + sin(_Time.y * 19.0 + phase * 1.7) * 0.4;
+    float press = 0.7 + 0.3 * sin(_SwaySeconds * 2.1 - travel * 0.45);
+    float shake = sin(_SwaySeconds * 13.0 - travel * 1.7 + phase) * 0.6 + sin(_SwaySeconds * 19.0 + phase * 1.7) * 0.4;
     return dir * (gale * (leanShake.x * press + leanShake.y * shake));
 }
 

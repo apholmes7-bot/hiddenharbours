@@ -251,8 +251,8 @@ Shader "HiddenHarbours/FlowerWind"
                 // Per flower smooth phase + the travelling gust, both off the ROOT so one flower is one phase.
                 float phase  = ValueNoise(root * max(_PhaseScale, 1e-3)) * TAU;
                 float travel = dot(root, wdir) * _GustScale;
-                float gust = sin(_Time.y * _SwaySpeed - travel + phase) * 0.6
-                           + sin(_Time.y * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
+                float gust = sin(_SwaySeconds * _SwaySpeed - travel + phase) * 0.6
+                           + sin(_SwaySeconds * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
 
                 float  swayMag = _IdleSway + windStr * _SwayAmount;
                 float  lean    = windStr * _WindLean;
@@ -316,7 +316,7 @@ Shader "HiddenHarbours/FlowerWind"
                 // a flower's drawn pose and its wind lean agree instead of fighting. floor() of a 0..1 fraction
                 // scaled by _Cols gives an integer 0.._Cols-1 that is IDENTICAL at all four vertices.
                 float poseRate  = _PoseIdleSpeed + windStr * _PoseWindSpeed;
-                float posePhase = _Time.y * poseRate - travel + phase;
+                float posePhase = _SwaySeconds * poseRate - travel + phase;
                 float k = floor(frac(posePhase / TAU) * max(_Cols, 1.0));
                 // Cells are exactly 1/_Cols apart in UV, so adding k/_Cols lands on pose c+k OF THE SAME ROW.
                 // uv.y is untouched, so the bloom stage never changes.

@@ -52,6 +52,10 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>The game is paused in play: what the wind moves stands still with the sea. Behind the title's own
+        /// picture the clock is stopped too, and there it goes on.</summary>
+        public static bool GameHeld => GameServices.Clock != null && GameServices.Clock.IsPaused && !ShellFlow.AtTitle;
+
         /// <summary>The current day/night brightness 0..1 (luminance of the tint) — convenience.</summary>
         public static float Brightness => AmbientParticleMath.DayNightBrightness(DayNightTint);
 

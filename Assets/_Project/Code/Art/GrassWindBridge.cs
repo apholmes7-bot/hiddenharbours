@@ -46,6 +46,8 @@ namespace HiddenHarbours.Art
         [Min(0.5f)] [SerializeField] private float _refreshHz = 8f;
 
         private float _timer;
+        private static readonly int IdSwaySeconds = Shader.PropertyToID("_SwaySeconds");
+        private float _swaySeconds;   // the plants' own running time: it stops when the game does
 
         /// <summary>
         /// Spawn the single self-installing host before the first scene. Guarded so it never double-installs
@@ -71,6 +73,9 @@ namespace HiddenHarbours.Art
 
         private void Update()
         {
+            // Every frame, so nothing jumps: in a pause it stands, and afterwards goes on from the same moment.
+            if (!AmbientGlobals.GameHeld) Shader.SetGlobalFloat(IdSwaySeconds, _swaySeconds += Time.deltaTime);
+
             _timer -= Time.deltaTime;
             if (_timer > 0f) return;
             _timer = _refreshHz > 0f ? 1f / _refreshHz : 0.2f;

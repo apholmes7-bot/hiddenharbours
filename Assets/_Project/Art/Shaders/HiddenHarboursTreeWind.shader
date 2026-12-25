@@ -321,8 +321,8 @@ Shader "HiddenHarbours/TreeWind"
 
                     // travelling gust rolls downwind; two beats slightly out of phase read organic.
                     float travel = dot(wp.xy, wdir) * _GustScale;
-                    float gust = sin(_Time.y * _SwaySpeed - travel + phase) * 0.6
-                               + sin(_Time.y * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
+                    float gust = sin(_SwaySeconds * _SwaySpeed - travel + phase) * 0.6
+                               + sin(_SwaySeconds * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
 
                     // steady lean holds the crown over in a real wind; the gust ripples around it.
                     float  swayMag = _IdleSway + windStr * _SwayAmount;
@@ -365,7 +365,7 @@ Shader "HiddenHarbours/TreeWind"
                     // ONE phase per tree, from where it stands (_SpriteRootWS; TreeTrunkAnchor only raises
                     // _TreeMaps where it published one): a per-pixel phase would tear the stamps apart.
                     float noise = ValueNoise(IN.rootWS * max(_PhaseScale, 1e-3));
-                    float loopPos = TreeWindLoopPos(_Time.y, IN.rootWS, _WindWorld.xy, _TreeLoopSeconds,
+                    float loopPos = TreeWindLoopPos(_SwaySeconds, IN.rootWS, _WindWorld.xy, _TreeLoopSeconds,
                                                     _TreeWaveScale, noise, _TreePhaseJitter);
                     TreeWindFrame fr = TreeWindFrameOf(_WindWorld.xy, TreeWindF16(loopPos), treeParams);
 

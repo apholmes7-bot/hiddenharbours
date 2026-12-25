@@ -469,6 +469,7 @@ namespace HiddenHarbours.Tests.EditMode
                 string source = File.ReadAllText(dir + "HiddenHarbours" + s + ".shader");
                 StringAssert.Contains("Include/GaleBend.hlsl", source, s);
                 StringAssert.IsMatch(@"Gale(Tree)?Bend\(", source, s);
+                StringAssert.DoesNotContain("_Time.y", source, s + " sways on through a pause");
                 Assert.IsFalse(ShaderUtil.ShaderHasError(AssetDatabase.LoadAssetAtPath<Shader>(dir + "HiddenHarbours" + s + ".shader")), s);
             }
             foreach (string s in new[] { "Water", "TerrainSplat" })

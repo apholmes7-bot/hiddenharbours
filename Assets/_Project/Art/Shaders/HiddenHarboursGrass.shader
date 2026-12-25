@@ -203,8 +203,8 @@ Shader "HiddenHarbours/GrassWind"
                 // travelling gust: rolls DOWNWIND (projection along wind advances with time) so one gust crosses
                 // the whole patch — the cohesion with the water swell. Two beats slightly out of phase read organic.
                 float travel = dot(wp.xy, wdir) * _GustScale;
-                float gust = sin(_Time.y * _SwaySpeed - travel + phase) * 0.6
-                           + sin(_Time.y * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
+                float gust = sin(_SwaySeconds * _SwaySpeed - travel + phase) * 0.6
+                           + sin(_SwaySeconds * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
 
                 // steady lean holds the blades over in a real wind; the gust ripples around it. Amplitude grows
                 // with wind strength, plus the wind-independent idle baseline.
