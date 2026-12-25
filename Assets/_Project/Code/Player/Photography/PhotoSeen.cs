@@ -532,6 +532,19 @@ namespace HiddenHarbours.Player
             return false;
         }
 
+        private static void Came(Scene scene, LoadSceneMode mode) => Forget();
+        private static void Went(Scene scene) => Forget();
+
+        /// <summary>The things about him are others when a scene comes or goes: gather and look again.</summary>
+        private static void Forget()
+        {
+            _gathering = false;
+            Roots.Clear();
+            Under.Clear();
+            Near.Clear();
+            _gatheredWhen = _knownWhen = float.NegativeInfinity;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetForPlay()
         {
@@ -541,11 +554,11 @@ namespace HiddenHarbours.Player
             _again = _soonest = 0f;
             RenderPipelineManager.beginCameraRendering -= WithTheView;
             _hooked = false;
-            _gathering = false;
-            Roots.Clear();
-            Under.Clear();
-            _gatheredWhen = _knownWhen = float.NegativeInfinity;
-            Near.Clear();
+            Forget();
+            SceneManager.sceneLoaded -= Came;
+            SceneManager.sceneLoaded += Came;
+            SceneManager.sceneUnloaded -= Went;
+            SceneManager.sceneUnloaded += Went;
             // Made ready now, not in the frame he first lifts the camera in.
             foreach (System.Reflection.MethodInfo m in typeof(PhotoSeen).GetMethods(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.DeclaredOnly))
                 System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(m.MethodHandle);
