@@ -90,7 +90,7 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 |---|---|
 | Early spring | The herring run. Boats in at first light, the smokehouses all burning, everyone on the wharf. Potatoes are wanted: the clamps are empty. The best time to see the place, and the ice has just moved the bar |
 | Early summer | Terns, swallows, lambs. The channel is dug and at its best. Boats go up the beach for paint |
-| High summer | Hay. Roofs come up their poles as the barracks fill; whoever lends a hand gets supper |
+| Late summer | Hay. Roofs come up their poles as the barracks fill; whoever lends a hand gets supper |
 | Autumn | Gales. The bar shifts east. The wreck shows. The station's crew walks the beach at night; lamb is sold, and lumber and firewood are wanted before the ice |
 | Winter | Ice round the islands, and no boat gets in. The mail comes over it, hauled in a boat that can be rowed if the ice opens. The one time of the year one may walk where one sails |
 

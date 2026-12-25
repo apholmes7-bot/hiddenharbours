@@ -19,7 +19,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/martin-islands-1
 ## Decide first
 
 1. **The number on the chart.** The brief says box 23. The world chart's own table gives Martin Islands number 22, and 23 to Hollett's Harbour. Size, place and neighbours all fit number 22, and that is what was built. Put one of the two right.
-2. **The strait and Gannet Head are not drawn yet.** Until one of them is, no boat can sail here; the islands can be opened by a door of the game's ordinary kind. When they are drawn, their beds must meet `ground/seams.json`. Both edges here already follow the chart's soundings to the half centimetre.
+2. **Neither neighbour is in the game yet.** The strait has been drawn on a branch of its own, and its northern edge meets this southern one: 4 cm apart on the average, 12 cm at most, where the water is 23 m deep. Gannet Head is not drawn. Until one of them is in, no boat can sail here; the islands can be opened by a door of the game's ordinary kind. Whoever draws it must meet `ground/seams.json`. Both edges here already follow the chart's soundings to the half centimetre.
 3. **One place for the bar, or three.** Ship it with the first. The other two are finished and can wait.
 4. **Winter.** As planned no boat gets in while the ice lies. Start without the ice: snow on the ground and an open channel. Shut the way in only when the ice crossing is there, so that nobody finds a closed door and nothing behind it.
 
@@ -43,7 +43,7 @@ Smallest first version in the right-hand column.
 | **The packet's call** | she comes on the tide when it stands at -0.35 m or higher, stays four hours, leaves | she lies there at set hours. She floats in her pocket at any tide |
 | **Lighters to the Roads** | the ship lies off, two lighters go out and back | the ship at anchor, the lighter at the wharf |
 | **Things there only at low tide** | the ledges, their pools, the arches' floor, the seals. The pools hold their water when the tide has gone: their level is in the still-water map, their outlines in `plan.json` under `land.pools` | nothing to build where the ground follows the tide; the pools dry until the still water is read |
-| **The herring run ends** | seasons finer than four: `early summer` and `high summer` part the summer at the end of the run. The same people have other work in each | read `early summer` as summer and leave `high summer` out |
+| **The herring run ends** | seasons finer than four: `early summer` and `late summer` part the summer at the end of the run. The same people have other work in each | read `early summer` as summer and leave `late summer` out |
 | **The wreck** | two pictures: bare from the first gale of autumn until spring, buried but for the tips of her ribs in spring and summer. Both carry their heights: the sea and the ice go over them | by season, as listed |
 | **Blown sand** | a weather: a haze a hand high over the bars in a gale | none |
 | **A boat to school** | three calls at the town's small berth and the hill stages, as listed; two children come over in the morning and go back at half past three | they stand on the stage at those hours |
