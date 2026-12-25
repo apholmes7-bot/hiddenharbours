@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceSwitchesBare
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HelmPieceDef
+  Id: helm_piece.switches_bare
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: 95ebda8ba9f2cbd49a844d963fce4a61, type: 3}
+  Overlay: {fileID: 2800000, guid: 710b6847be074aaba7a3509e0622c307, type: 3}
+  Screen:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  Parts:
+  - Name: rocker
+    Sheet: {fileID: 2800000, guid: 2c9a59af728f446593bc542450962342, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 42, y: 22}
+    Frames: 25
+    Columns: 25
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+    PivotEach: []
+    FrameNames:
+    - anchor:off
+    - anchor:on
+    - spot:off
+    - spot:on
+    - nav:off
+    - nav:on
+    - inst:off
+    - inst:on
+    - deck:off
+    - deck:on
+    - cabin:off
+    - cabin:on
+    - bilge:off
+    - bilge:on
+    - horn:off
+    - horn:on
+    - wipe:off
+    - wipe:on
+    - vhf:off
+    - vhf:on
+    - hauler:off
+    - hauler:on
+    - glow:off
+    - glow:on
+    - cap
+    Sockets:
+    - {x: 11, y: 17}
+    - {x: 59, y: 17}
+    - {x: 11, y: 46}
+    - {x: 59, y: 46}
+    - {x: 11, y: 75}
+    - {x: 59, y: 75}
+    - {x: 11, y: 104}
+    - {x: 59, y: 104}
+    Tones: []

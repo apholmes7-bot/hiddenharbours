@@ -29,10 +29,13 @@ namespace HiddenHarbours.UI
         /// painter still checks it can be read (<see cref="HelmPieceBlit.TryPrepare"/>).</summary>
         public readonly HelmPieceDef Art;
 
+        /// <summary>The drive's own lever (null = the lever the rig draws).</summary>
+        public readonly HelmPieceDef Lever;
+
         public HelmBandPiece(HelmBandPieceKind kind, HelmBandSide side, int w, int cropX = 0, int cropY = 0,
-                             HelmPieceDef art = null)
+                             HelmPieceDef art = null, HelmPieceDef lever = null)
         {
-            Kind = kind; Side = side; W = w; CropX = cropX; CropY = cropY; Art = art;
+            Kind = kind; Side = side; W = w; CropX = cropX; CropY = cropY; Art = art; Lever = lever;
         }
 
         /// <summary>True for the pieces cut out of the dash chrome raster.</summary>
@@ -272,12 +275,16 @@ namespace HiddenHarbours.UI
             switch (slot.Kind)
             {
                 case HelmBandPieceKind.Drive:
+                    if (slot.Lever != null)
+                        return slot.Lever.Size.x + (slot.Art != null ? slot.Art.Size.x : 0) <= slot.Width;
                     return slot.Width >= DriveW;
                 case HelmBandPieceKind.Compass:
                     return slot.Width >= FlushX + FlushW;
                 case HelmBandPieceKind.Switches:
                 case HelmBandPieceKind.Tach:
                 case HelmBandPieceKind.Fuel:
+                    // Art that fits its place needs no cut from the rig's dash.
+                    if (slot.Art != null && slot.Art.Size.x <= slot.Width) return true;
                     CropOf(rig, slot.Kind, slot.Width, out int cx, out int cy);
                     int top = cy + HelmDashGeometry.Toppad(rig);
                     return cx >= 0 && top >= 0 && cx + slot.Width <= HelmDashGeometry.CanvasW(rig)
@@ -305,7 +312,7 @@ namespace HiddenHarbours.UI
         private static HelmBandPiece Make(ConsoleRigKind rig, in HelmBandSlot slot, HelmBandSide side)
         {
             CropOf(rig, slot.Kind, slot.Width, out int cx, out int cy);
-            return new HelmBandPiece(slot.Kind, side, slot.Width, cx, cy, slot.Art);
+            return new HelmBandPiece(slot.Kind, side, slot.Width, cx, cy, slot.Art, slot.Lever);
         }
 
         // ---- the rig-keyed reads (the band a helm with no layout of its own draws) --------------------

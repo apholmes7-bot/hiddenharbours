@@ -2320,6 +2320,19 @@ namespace HiddenHarbours.Core
                  "drive across its FULL range (up = ahead). Smaller = twitchier.")]
         [Min(1f)] public float TillerDragFullDrivePx;
 
+        [Tooltip("How often a boat's own drawn sounder, radar and chart are read, times a second. Higher = " +
+                 "a smoother radar sweep, for more work each second.")]
+        [Min(0.5f)] public float DashScreenHz;
+
+        [Tooltip("How many points of the seabed the strip's chart and radar together ask for in one frame while " +
+                 "either is drawn up. The chart is 7,680 points, the radar's coast up to 4,608: higher = they " +
+                 "are up sooner, for more work in each of those frames.")]
+        [Min(96)] public int DashChartSamplesPerFrame;
+
+        [Tooltip("How much of the throttle the rev counter still shows with a dry tank, 0 to 1. 0.1 = the " +
+                 "engine only ticks over however far the lever is pushed, as she crawls home.")]
+        [Range(0f, 1f)] public float DryTankRevShare;
+
         /// <summary>Native-size card CENTRED AT THE BOTTOM (the owner's 2026-08-03 placement
         /// ruling).</summary>
         public static HelmOverlaySettings Default => new HelmOverlaySettings
@@ -2329,6 +2342,9 @@ namespace HiddenHarbours.Core
             MarginY = 16f,
             GrabRadiusPx = 30f,
             TillerDragFullDrivePx = 140f,
+            DashScreenHz = 6f,
+            DashChartSamplesPerFrame = 480,
+            DryTankRevShare = 0.1f,
         };
     }
 

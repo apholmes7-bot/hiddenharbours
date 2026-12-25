@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a98cc2a532ae93f489981260824563b0, type: 3}
+  m_Name: HelmDashLeaseScow
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HelmDashDef
+  Id: helm_dash.lease_scow
+  HullIds:
+  - boat.lease_scow
+  CardSize: {x: 384, y: 256}
+  Clamp: {x: 192, y: 218}
+  Tiller: {fileID: 11400000, guid: 98a9cd58212d38e4faafc6da64bc84ca, type: 2}
+  Stern:
+    Sheet: {fileID: 2800000, guid: a450903894ac43147a765c56da196ae7, type: 3}
+    At: {x: 0, y: 160}
+    Cell: {x: 384, y: 96}
+  SternTrim:
+    Sheet: {fileID: 2800000, guid: 124dc1ba11870574c941e16f9e09cf03, type: 3}
+    At: {x: 112, y: 234}
+    Cell: {x: 158, y: 8}
+  Gear: {fileID: 11400000, guid: 864bd8ab1989453ca7f0539fe0897e81, type: 2}
+  GearAt: {x: 356, y: 112}
+  FuelTank: {fileID: 11400000, guid: 64fb373dbda84fe0895b43074f03077e, type: 2}
+  FuelTankAt: {x: 4, y: 112}
+  Strips: []
+  Wheel: {fileID: 0}
+  Tile:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  Caps:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  PlateSheet: {fileID: 0}
+  Plates: []
