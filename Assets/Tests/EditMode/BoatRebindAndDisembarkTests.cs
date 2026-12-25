@@ -274,6 +274,39 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(ControlMode.OnDeck, sw.Mode, "still safely on the deck — no stranding mid-sea");
         }
 
+        /// <summary>His boat's helm is made ready while he is still on the wharf: named when he comes near her, kept
+        /// while he walks to and fro, let go when he has gone, and never while he is aboard or behind a wheel.</summary>
+        [Test]
+        public void HisBoatIsNamedWhenHeComesNearHer_AndLetGoWhenHeHasGone()
+        {
+            var cfg = ScriptableObject.CreateInstance<GameConfig>();
+            _spawned.Add(cfg);
+            GameServices.Config = cfg;
+            Assert.Greater(cfg.HelmReadyMetres, cfg.BoardReachMetres, "she is named before he can board her");
+            Assert.Greater(cfg.HelmLetGoMetres, cfg.HelmReadyMetres);
+            var (sw, walk, boat, _, _) = Build(new Vector3(50f, 50f, 0f), new Vector3(51f, 50f, 0f),
+                                               Hull("boat.dory", PropulsionType.Oars));
+            var look = typeof(ControlSwitcher).GetMethod("PublishBoatAtHand",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            object At(float metres)
+            {
+                walk.transform.position = boat.transform.position + Vector3.left * metres;
+                look.Invoke(sw, null);
+                return GameServices.Helm.BoatAtHand;
+            }
+            float between = cfg.HelmLetGoMetres - 0.5f;   // from her middle, so a little less from her rail
+            Assert.IsNull(At(cfg.HelmLetGoMetres + 5f), "premise: he starts far from her");
+            Assert.IsNull(At(between), "not near yet");
+            Assert.AreSame(boat, At(cfg.HelmReadyMetres - 1f), "near her berth");
+            Assert.AreSame(boat, At(between), "a few steps off, and she is kept");
+            Assert.IsNull(At(cfg.HelmLetGoMetres + 5f), "gone");
+
+            Assert.AreSame(boat, At(1f));
+            Assert.IsTrue(HiddenHarbours.Tests.Support.TimedBoarding.Interact(sw), "premise: aboard");
+            Assert.IsNull(GameServices.Helm.BoatAtHand, "aboard she is his, not merely at hand");
+            Assert.AreSame(boat, GameServices.Helm.PlayersBoat);
+        }
+
         [Test]
         public void Board_FromAnywhereWithinReach_Succeeds_EvenAwayFromTheDock()
         {

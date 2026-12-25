@@ -285,7 +285,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|Economy/FuelPump.cs|FuelPump.TargetVessel|GameServices.ActiveBoatFuel` (1) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
 - `service-use|Economy/StallReach.cs|StallReach.Enable|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|Fishing/FishingController.cs|FishingController.OnLanded|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
-- `service-use|Player/ControlSwitcher.cs|ControlSwitcher.OnDestroy|GameServices.Helm` (4) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `service-use|Player/ControlSwitcher.cs|ControlSwitcher.OnDestroy|GameServices.Helm` (6) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `service-use|Player/ControlSwitcher.cs|ControlSwitcher.PublishBoatAtHand|GameServices.Helm` (1) -- PER PLAYER -- Name the boat each player stands near to his own helm view.
 - `service-use|Player/ControlSwitcher.cs|ControlSwitcher.PublishBoatOwnership|GameServices.Helm` (2) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.BuildState|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.

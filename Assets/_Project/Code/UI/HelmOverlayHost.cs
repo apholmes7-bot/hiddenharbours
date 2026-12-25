@@ -123,6 +123,8 @@ namespace HiddenHarbours.UI
 
         /// <summary>The dash of the hull at whose helm the player is, or was last (null when she has none).</summary>
         public HelmDashDef Dash => _dash;
+        /// <summary>True when the helm of the boat he is by or aboard can be drawn whole in the next frame.</summary>
+        public bool HelmReady { get; private set; }
 
         /// <summary>The hull's own tiller card (test seam: the lean, the lit steps and the lamps).</summary>
         public HelmTillerCard TillerCard => _tillerCard;
@@ -258,18 +260,15 @@ namespace HiddenHarbours.UI
         }
 
         // A disabled host draws nothing, so it covers nothing.
-        private void OnEnable() => EventBus.Subscribe<ControlModeChanged>(OnControlMode);
-
         private void OnDisable()
         {
-            EventBus.Unsubscribe<ControlModeChanged>(OnControlMode);
             if (_instance == this) _bandUp = false;
             PublishFootprint(HelmFootprintArea.None);
         }
 
         // Load the boat's dash behind the scenes and make room for it a picture a frame, so that no frame waits for
-        // it: from the moment she is boarded, and at the wheel too where he went straight to it. True once she can be
-        // drawn. No boat at all (ashore, or back at the title): nothing is held.
+        // it: from the moment he comes near her berth, and at the wheel too where he went straight to it. True once
+        // she can be drawn. No boat (gone from her berth, driving, back at the title): nothing is held.
         private bool GetReady(string hullId)
         {
             if (string.IsNullOrEmpty(hullId)) { LeaveDash(); return true; }
@@ -304,13 +303,6 @@ namespace HiddenHarbours.UI
             _ownStrip.Bind(_dash, hullId);
         }
 
-        // Stepping back onto her deck keeps her dash; going ashore, or behind a road wheel, lets it go. This word may
-        // never come (the way back to the title sends none), so GetReady asks each frame whether there is a boat.
-        private void OnControlMode(ControlModeChanged e)
-        {
-            if (e.Mode == ControlMode.OnFoot || e.Mode == ControlMode.Driving) LeaveDash();
-        }
-
         // She is left: free her dash, and the pixel copies of what only she uses. What the shared strips
         // draw from stays, so the next helm is up at once.
         private void LeaveDash()
@@ -328,6 +320,20 @@ namespace HiddenHarbours.UI
             _ownArt.Clear();
             HelmDashLibrary.Unload(_dash);
             _dash = null;
+        }
+
+        // Nothing half drawn at the wheel: no card, but the strip's room on screen is hers already.
+        private void NotYetUp(IHelmControl helm, HelmControlStyle style)
+        {
+            if (_dragging) { helm.EndDrag(); _dragging = false; }
+            _bandCtl.Deactivate(helm);
+            _shownStyle = HelmControlStyle.None;
+            CardKind = HelmCardKind.None;
+            if (_cardGo.activeSelf) _cardGo.SetActive(false);
+            if (_bandGo.activeSelf) _bandGo.SetActive(false);
+            _tillerCard.Hide();
+            PublishFootprint(style == HelmControlStyle.Lever
+                ? FootprintOf(HelmCardKind.Band, default, HudScreen.Height) : HelmFootprintArea.None);
         }
 
         private void Update()
@@ -355,24 +361,17 @@ namespace HiddenHarbours.UI
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 if (_bandGo.activeSelf) _bandGo.SetActive(false);
                 _tillerCard.Hide();
-                GetReady(seat != null ? seat.HullId : slot.PlayersBoatId);
+                HelmReady = GetReady(seat != null ? seat.HullId : slot.BoatToMakeReadyId) && _dashHull != null;
                 return;
             }
 
             HelmOverlaySettings cfg = GameServices.HelmOverlay;
-            if (!GetReady(seat != null ? seat.HullId : ""))
+            HelmReady = GetReady(seat != null ? seat.HullId : "");
+            if (!HelmReady)
             {
                 // He went straight to the wheel: she steers at once, and her dash comes up when it is all there. The
                 // strip's room on screen is hers already, so the camera does not move twice.
-                if (_dragging) { helm.EndDrag(); _dragging = false; }
-                _bandCtl.Deactivate(helm);
-                _shownStyle = HelmControlStyle.None;
-                CardKind = HelmCardKind.None;
-                if (_cardGo.activeSelf) _cardGo.SetActive(false);
-                if (_bandGo.activeSelf) _bandGo.SetActive(false);
-                _tillerCard.Hide();
-                PublishFootprint(style == HelmControlStyle.Lever
-                    ? FootprintOf(HelmCardKind.Band, default, HudScreen.Height) : HelmFootprintArea.None);
+                NotYetUp(helm, style);
                 return;
             }
 
@@ -400,11 +399,6 @@ namespace HiddenHarbours.UI
 
             if (band)
             {
-                CardKind = HelmCardKind.Band;
-                if (_cardGo.activeSelf) _cardGo.SetActive(false);
-                _tillerCard.Hide();
-                if (!_bandGo.activeSelf) _bandGo.SetActive(true);
-
                 int sw = HudScreen.Width, sh = HudScreen.Height;
                 _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
                 if (!ReferenceEquals(_bandCtl.Band, _appliedBand)) _bandCtl.KeepOnlyItsArt();
@@ -417,7 +411,13 @@ namespace HiddenHarbours.UI
                 if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
                 _helmSeconds += Time.deltaTime;
                 if (own) _bandCtl.ReadScreens(seat, in fit, heading, _helmSeconds, in cfg);
+                _bandCtl.MostSentAFrame = own ? cfg.PicturesSentAFrame : 0;
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
+                if (!_bandCtl.Whole) { NotYetUp(helm, style); return; }      // up in a frame or two, and then whole
+                CardKind = HelmCardKind.Band;
+                if (_cardGo.activeSelf) _cardGo.SetActive(false);
+                _tillerCard.Hide();
+                if (!_bandGo.activeSelf) _bandGo.SetActive(true);
                 ApplyBand(sw, sh, own);
                 if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown, seat);
                 else _ownStrip.Show(false);

@@ -47,6 +47,24 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheBoatToMakeReady_IsTheOneAtHand_UntilHeIsAboardAnother()
+        {
+            _slot.Register(_playersDory, _dorysRelay, _dorysRelay);
+            _slot.Register(_skippersBoat, _skippersRelay, _skippersRelay);
+            Assert.AreEqual("", _slot.BoatToMakeReadyId, "by no boat");
+            _slot.SetBoatAtHand(_playersDory);
+            Assert.AreEqual("boat.dory", _slot.BoatToMakeReadyId);
+            Assert.AreEqual("", _slot.PlayersBoatId, "near her is not aboard her");
+            Assert.IsFalse(_slot.IsPlayersBoat(_playersDory), "and she is not his to work");
+            Assert.IsNull(_slot.Control);
+            _slot.SetPlayersBoat(_skippersBoat);
+            Assert.AreEqual("boat.skipper", _slot.BoatToMakeReadyId, "the boat under his feet comes first");
+            _slot.SetPlayersBoat(null);
+            _slot.SetBoatAtHand(null);
+            Assert.AreEqual("", _slot.BoatToMakeReadyId);
+        }
+
+        [Test]
         public void OccupiedHullIdNeverDereferencesADestroyedHullOrRelay()
         {
             var hull = ScriptableObject.CreateInstance<HelmSlotTestHull>();

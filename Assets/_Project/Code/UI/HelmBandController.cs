@@ -278,6 +278,16 @@ namespace HiddenHarbours.UI
         /// <summary>Texture uploads since construction (test seam: rule 7's "only on a change").</summary>
         public int UploadCount { get; private set; }
 
+        /// <summary>While a strip comes up, the most pictures sent to the graphics card in one frame (0 = all at once).
+        /// Sending is nearly all that a new strip costs, and on a busy machine it alone takes a frame.</summary>
+        public int MostSentAFrame { get; set; }
+
+        /// <summary>Has every piece of this strip been sent once? Until then the host does not show it.</summary>
+        public bool Whole => !_comingUp;
+
+        private bool _comingUp;
+        private readonly bool[] _toSend = new bool[Max], _sent = new bool[Max];
+
         /// <summary>The wheel angle currently rendered (test seam).</summary>
         public double WheelDeg => _spin.Deg;
 
@@ -722,6 +732,12 @@ namespace HiddenHarbours.UI
 
             int uploadsBefore = UploadCount;
             bool all = _rig != _shownRig;
+            if (all)
+            {
+                _comingUp = MostSentAFrame > 0;
+                System.Array.Clear(_toSend, 0, Max);
+                System.Array.Clear(_sent, 0, Max);
+            }
 
             // ---- the three chrome cuts: one raster, then only the cuts whose own state moved ----
             // A piece drawn from imported art is not cut from the chrome, so its own state moving costs
@@ -841,7 +857,23 @@ namespace HiddenHarbours.UI
             }
 
             _shownRig = _rig;
+            SendWaiting();
             return UploadCount != uploadsBefore;
+        }
+
+        // The pieces painted while the strip comes up, a few a frame and each once. One that moved on after it was
+        // sent waits for the frame after the last, so a turning needle never holds the others up.
+        private void SendWaiting()
+        {
+            bool comingUp = _comingUp, more = false;
+            int left = MostSentAFrame;
+            for (int i = 0; i < _count; i++)
+            {
+                if (!_toSend[i] || (comingUp && _sent[i])) continue;
+                if (comingUp && left-- <= 0) { more = true; break; }
+                Send(i);
+            }
+            _comingUp = more;
         }
 
         private void RenderChrome(in HelmFit fit, bool running, float drive, float rpm01, float fuel01,
@@ -1189,6 +1221,14 @@ namespace HiddenHarbours.UI
 
         private void Upload(int i)
         {
+            if (_comingUp) _toSend[i] = true;
+            else Send(i);
+        }
+
+        private void Send(int i)
+        {
+            _toSend[i] = false;
+            _sent[i] = true;
             DrawSurface s = _surfaces[i];
             Texture2D t = _textures[i];
             if (t != null && (t.width != s.Width || t.height != s.Height))
