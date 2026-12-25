@@ -80,10 +80,12 @@ function height(x, y) {
   /* the hard, a true ramp */
   { const H = P.hard; if (near(x, y, H.pts, 14)) { const [q, v] = zline(x, y, H.pts, H.z), hw = H.width / 2; if (q < hw) z = v; else if (q < hw + 9) z = lerp(v, z, sm(hw, hw + 9, q)); } }
   /* ways: a level bed, its sides let down into the ground */
-  for (const r of HILLWAYS) { if (!near(x, y, r.pts, 14)) continue; const [q, v] = zline(x, y, r.pts, r.z), hw = r.width / 2 + .6; if (made && r.id !== 'road.phg.street' && y < 103) continue; if (q < hw) z = v; else if (q < hw + 9 && !(made && y < 104) && !r.onMade && !(r.id === 'lane.phg_marsh' && z < 5)) { const g = (q - hw) / 2.2; z = clamp(z, v - g, v + g); } }
+  for (const r of HILLWAYS) { if (!near(x, y, r.pts, 14)) continue; const [q, v] = zline(x, y, r.pts, r.z), hw = r.width / 2 + .6; if (made && r.id !== 'road.phg_street' && y < 103) continue; if (q < hw) z = v; else if (q < hw + 9 && !(made && y < 104) && !r.onMade && !(r.id === 'lane.phg_marsh' && z < 5)) { const g = (q - hw) / 2.2; z = clamp(z, v - g, v + g); } }
   /* the dyke stands over marsh and meadow; the road's bank carries it on to the bridge */
   if (near(x, y, P.dyke.pts, 8)) { const [q, , s] = zline(x, y, P.dyke.pts, 0), end = sm(0, 3, s), t = P.dyke.crest + (vn(x / 7, y / 7, 61) - .5) * .22 - Math.max(0, q - P.dyke.half) / P.dyke.side; if (q < 6) z = Math.max(z, Math.min(P.dyke.crest + .1, lerp(z, t, end))); }
   if (x > -400 && lined(x, y, [[-272, 102], [-272, 78]]) < 2.1) z = Math.min(z, 6.7);
+  /* before the stone bank by the store the mud runs right up to the wall's foot */
+  if (!made && x > -110.01 && x < -59.99 && y > 82 && y <= 100.01) z = Math.min(z, lerp(-1.78, .7, sm(68, 96, y)) + (vn(x / 5, y / 4, 66) - .5) * .12);
   /* the creek goes through the bank, under the bridge, and past the made ground. Its sides there are laid stone */
   if (y > 99 && y < 124 && x > -170 && x < -138) { const mid = lerp(-151, -154, sm(99, 108, y)), hw = lerp(7.6, 6.6, sm(99, 108, y)), q = Math.abs(x - mid); if (q < hw) z = Math.min(z, lerp(.5, 2.2, sm(2.2, hw, q)) + (y - 108) * .02); }
   /* the threads of water that never leave */

@@ -20,10 +20,10 @@
   {"id":"lamp.phg_store_door","type":"incandescent","at":[-94.53,96.81],"heightM":2,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_store","what":"the lantern lit beside the door","lit":"dusk to dawn"},
   {"id":"lamp.phg_yard_shed_1","type":"incandescent","at":[90.34,92.25],"heightM":3.1,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_yard_shed","what":"the bulb over the boat","lit":"dusk to dawn"},
   {"id":"lamp.phg_tar_1","type":"incandescent","at":[68.09,90.75],"heightM":2,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_tar","what":"the bulb among the tins","lit":"dusk to dawn"},
-  {"id":"lamp.phg_tar_fire","type":"fire","at":[71.22,90.43],"heightM":0.3,"reachM":5,"colour":"#ff9646","on":"building.phg_tar","what":"the fire under the tar kettle","lit":"dusk to dawn"},
+  {"id":"lamp.phg_tar_fire","type":"fire","at":[71.22,90.43],"heightM":0.3,"reachM":5,"colour":"#ff9646","on":"building.phg_tar","what":"the fire under the tar kettle","lit":"while somebody works at it: 7 to 18 o'clock; banked at night"},
   {"id":"lamp.phg_dulse_1","type":"incandescent","at":[159.94,145.58],"heightM":1.9,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_dulse","what":"the lantern over the packing table","lit":"dusk to dawn"},
   {"id":"lamp.phg_bridge_house_1","type":"incandescent","at":[-126,119.64],"heightM":1.6,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_bridge_house","what":"the supper lamp of the house by the bridge","lit":"dusk to dawn"},
-  {"id":"lamp.phg_forge_1","type":"fire","at":[-43.47,95.58],"heightM":1,"reachM":5,"colour":"#ff9a3c","on":"building.phg_forge","what":"the fire in the hearth","lit":"dusk to dawn"},
+  {"id":"lamp.phg_forge_1","type":"fire","at":[-43.47,95.58],"heightM":1,"reachM":5,"colour":"#ff9a3c","on":"building.phg_forge","what":"the fire in the hearth","lit":"while somebody works at it: 7 to 18 o'clock; banked at night"},
   {"id":"lamp.phg_forge_2","type":"incandescent","at":[-40.75,94.39],"heightM":2.3,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_forge","what":"the lantern at the side of the wide mouth","lit":"dusk to dawn"},
   {"id":"lamp.phg_house_a_1","type":"incandescent","at":[-97.91,121],"heightM":3.8,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_house_a","what":"a lamp up under the high side of the roof","lit":"dusk to dawn"},
   {"id":"lamp.phg_post_1","type":"incandescent","at":[-81.13,118.73],"heightM":1.6,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_post","what":"the lamp over the sorting shelves","lit":"dusk to dawn"},
@@ -63,7 +63,7 @@
   {"id":"lamp.phg_church_door","type":"incandescent","at":[99.38,160.35],"heightM":2.6,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_church","what":"the lamp by the church door","lit":"dusk to dawn"},
   {"id":"lamp.phg_cooper_loft","type":"incandescent","at":[-186.72,122.11],"heightM":5.2,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_cooper","what":"a lamp behind the first of the roof lights","lit":"dusk to dawn"},
   {"id":"lamp.phg_cooper","type":"incandescent","at":[-187.19,120.01],"heightM":1.9,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_cooper","what":"the lantern over the shaving horse","lit":"dusk to dawn"},
-  {"id":"lamp.phg_cooper_fire","type":"fire","at":[-180.19,120.04],"heightM":0.8,"reachM":5,"colour":"#ff9a3c","on":"building.phg_cooper","what":"the fire under the steam box","lit":"dusk to dawn"},
+  {"id":"lamp.phg_cooper_fire","type":"fire","at":[-180.19,120.04],"heightM":0.8,"reachM":5,"colour":"#ff9a3c","on":"building.phg_cooper","what":"the fire under the steam box","lit":"while somebody works at it: 7 to 18 o'clock; banked at night"},
   {"id":"lamp.phg_cider","type":"incandescent","at":[-207.06,120.59],"heightM":1.8,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_cider","what":"the lantern by the great press","lit":"dusk to dawn"},
   {"id":"lamp.phg_farmhouse_1","type":"incandescent","at":[-228.94,121.95],"heightM":2.8,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_farmhouse","what":"the kitchen, where somebody is always up","lit":"dusk to dawn"},
   {"id":"lamp.phg_farmhouse_2","type":"incandescent","at":[-222.5,122.03],"heightM":3.8,"reachM":7.5,"colour":"#ffcd80","on":"building.phg_farmhouse","what":"a bedroom lamp","lit":"dusk to dawn"},
@@ -94,7 +94,7 @@
   {"id":"lamp.phg_street_10","type":"incandescent","at":[45.47,114.98],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_street_10","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
   {"id":"lamp.phg_street_11","type":"incandescent","at":[64.47,114.98],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_street_11","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
   {"id":"lamp.phg_street_12","type":"incandescent","at":[82.47,115.28],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_street_12","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
-  {"id":"lamp.phg_street_13","type":"incandescent","at":[100.47,115.18],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_street_13","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
+  {"id":"lamp.phg_street_13","type":"incandescent","at":[100.47,115.58],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_street_13","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
   {"id":"lamp.phg_street_14","type":"incandescent","at":[124.47,117.98],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_street_14","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
   {"id":"lamp.phg_bridge_w","type":"incandescent","at":[-167.59,109.58],"heightM":1.7,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_bridge_w","what":"the lantern by the bridge","lit":"dusk to dawn"},
   {"id":"lamp.phg_farm_1","type":"incandescent","at":[-195.53,110.48],"heightM":3.5,"reachM":7.5,"colour":"#ffcd80","on":"lamp.phg_farm_1","what":"the street's lamp, one warm bulb","lit":"dusk to dawn"},
@@ -112,6 +112,6 @@
   {"id":"lamp.phg_ladder_c","type":"incandescent","at":[-5.73,69.86],"heightM":1.25,"reachM":4.2,"colour":"#ffcd80","on":"lamp.phg_ladder_c","what":"one small bulb","lit":"dusk to dawn"},
   {"id":"lamp.phg_ladder_d","type":"incandescent","at":[11.27,69.86],"heightM":1.25,"reachM":4.2,"colour":"#ffcd80","on":"lamp.phg_ladder_d","what":"one small bulb","lit":"dusk to dawn"},
   {"id":"lamp.phg_ladder_e","type":"incandescent","at":[52.07,69.86],"heightM":1.25,"reachM":4.2,"colour":"#ffcd80","on":"lamp.phg_ladder_e","what":"one small bulb","lit":"dusk to dawn"},
-  {"id":"lamp.phg_barrel_making","type":"fire","at":[-179.6,117.7],"heightM":0.5,"reachM":5,"colour":"#ff9a3c","on":"place.phg_barrel_making_1","what":"the fire basket inside a barrel being bent","lit":"dusk to dawn"}
+  {"id":"lamp.phg_barrel_making","type":"fire","at":[-179.6,117.7],"heightM":0.5,"reachM":5,"colour":"#ff9a3c","on":"place.phg_barrel_making_220_398","what":"the fire basket inside a barrel being bent","lit":"while somebody works at it: 7 to 18 o'clock; banked at night"}
  ]
 }

@@ -6,4 +6,6 @@ for (const [k, d, x, y] of [['stand', 'E', -12, 60.9], ['peck', 'SW', -9.6, 62.2
 W('b_ep_gull_e', -34, 71.4, { w: [-1.6, 9] }); W('b_ep_gull_sw', 43.4, 71.6); W('b_ep_gull_w', -8.2, 73.4, { w: [-1.6, 9] }); W('b_ep_post_gull', -55, 71, { off: 1 }); W('b_ep_gull_float', -20, 58, { w: [-.6, 9] }); W('b_ep_gull_float_w', 52, 57.4, { w: [-.6, 9] }); W('b_ep_black_sw', 87, 62, LOW);
 for (const [x, y, a, d] of [[-316, 30, 'stand', 'SE'], [-313.4, 27.6, 'walk', 'W'], [-309, 25.4, 'stand', 'E'], [-120, 70, 'stand', 'SE'], [-117, 68.4, 'walk', 'E'], [-114.6, 70.6, 'stand', 'W']]) W(`bi:blackduck:${a}:0:${d}`, x, y, { w: [-9, 2.6] }); W('bi:crow:peck:1:E', -21.4, 170.8, { season: 'autumn' }); W('bi:crow:walk:2:W', -266, 127); W('bi:crow:peck:1:E', -304, 40.6, { season: 'autumn' });
 W('em_seal_banana', 322, 32, LOW); W('em_seal_rest', 330, 34.6, LOW); W('em_seal_head_w', 250, -6, { w: [-1, 9] }); W('em_seal_head_s', 178, -5, { w: [-1.4, 9] }); W('bi:eagle:perch:0:SE', 204, -262, { season: 'spring|summer' });
+/* two porpoises off the bar when there is water: a back, a fin, gone again */
+W('em_porpoise_e', 292, -21, { w: [0, 9], winter: false, wx: '!storm' }); W('em_porpoise_e_back', 287.4, -22.6, { w: [0, 9], winter: false, wx: '!storm' });
 module.exports = { list };

@@ -14,7 +14,7 @@ function kindAt(x, y, z, slope) {
   for (const r of P.rocks) if (Math.hypot(x - r.at[0], (y - r.at[1]) * 1.3) < r.r + n * 4) return z < 1.6 + n ? ['Rockweed', 230] : ['Ledge', 230];
   if (z < -4.6) return n2 > .62 ? ['Shelf', 200] : ['Silt', 255];
   if (near(x, y, P.berth_bed.poly, 1) && sdf(x, y, P.berth_bed.poly) < .8) return ['Shingle', 90];
-  if (near(x, y, P.hard.pts, 6) && z < 5.6 && lined(x, y, P.hard.pts) < P.hard.width / 2 + 1 + n * 3) return ['Shingle', z > 2 ? 200 : 120];
+  if (near(x, y, P.hard.pts, 6) && z < 6.9 && y < 115.6 && lined(x, y, P.hard.pts) < P.hard.width / 2 + 1 + n * 3) return ['Shingle', z > 2 ? 200 : 120];
   const creek = near(x, y, P.creek.pts, 10) ? zline(x, y, P.creek.pts, P.creek.half) : [99, 0];
   if (creek[0] < creek[1] + 1.2 + n * 2 && z > -1.6 && z < 9) return y > 150 ? (n3 > .5 ? ['Shingle', 255] : ['Shingle', 170]) : n3 > .56 ? ['Shingle', 160] : ['Mud', 240];
   /* open mud: rippled where the tide runs over it, soft and smooth where it lies, mussels in a few beds */

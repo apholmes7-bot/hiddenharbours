@@ -1,23 +1,36 @@
 # Port Harding, 1
 
-A harbour with no water in it, twice a day. The plan of the ground, the art, the scenes and the lists for a whole region, drawn with JavaScript in Node. Nothing here is read by the game yet.
+A harbour with no water in it, twice a day. The ground, the art, the scenes and the lists for a whole region, drawn with JavaScript in Node. Nothing here is read by the game yet.
 
 **One number for the tide: ten metres** from the lowest low to the highest high (five either way of the mean), four and a half on the weakest tides.
 
 - What the place is and what a player does there: `docs/design/port-harding.md`
 - How it goes into the game: `docs/art/port-harding-1-intake.md`
+- What it looks like: `review/`, twelve sheets, 01 to 12
 
 | Folder | What |
 |---|---|
-| `ground/` | the plan as data (`places.cjs`), the heights (`field.cjs`), the ground kinds (`kinds.cjs`), the tide (`tide.cjs`), and what `build.cjs` makes of them: height and still-water pictures, six ground pictures, `plan.json`, `seams.json` |
+| `ground/` | the plan as data (`places.cjs`), the heights (`field.cjs`), the ground kinds (`kinds.cjs`), the tide (`tide.cjs`), and what `build.cjs` makes of them: height and still-water pictures, six ground pictures, `plan.json`, `seams.json`; the banks (`banks.json`) |
+| `buildings/`, `pieces/` | what draws the thirty-seven buildings and the loose pieces |
+| `bake/` | the finished pictures, day, snow, night and signs, with normals and heights, and `port-harding.json`, which says where each one lies |
+| `place/` | where everything stands, set out by hand: things, works, boats, people by the water, lamps, birds, sounds, what grows |
+| `lists/` | the same as data for the game side, made from `place/` and `ground/` |
+| `scenes/` | the ten key scenes, 25 x 14 m in the game's camera, and what composes them |
 | `checks/` | checks by code; `--prove` spoils each one on purpose |
 | `review/` | the numbered sheets, 1600 px wide |
-| `lib/` | tools: painter, solid bodies, ground, stage. Carried over from the East Point region's folder, which is not in main yet, and fitted to this tide |
+| `lib/` | tools: painter, solid bodies, ground, stage, and the adapters that read the kits. Carried over from the East Point region's folder, which is not in main yet, and fitted to this tide |
 
 ```
-node ground/build.cjs            # the ground files, about 30 s
-node checks/ground.cjs --prove   # 21 checks, each spoiled once
-node checks/ground.cjs --same    # builds twice, compares the bytes
-node chart.cjs                   # sheets 1 to 3
+node ground/build.cjs && node ground/banks.cjs   # the ground files
+node bake.cjs                                    # every picture, about 20 s
+node lists/build.cjs                             # the lists
+node scenes/scenes.cjs all                       # the ten scenes
+node chart.cjs && node review.cjs                # the sheets
+
+node checks/ground.cjs --prove                   # the ground and the plan; --same builds twice and compares
+node checks/pieces.cjs --prove                   # every piece as its painter gives it
+node checks/art.cjs --prove                      # the baked pictures and the lists; draws everything a second time
 ```
-Kits are read from the rest of `docs/art/rigs/`; run `git lfs pull` for the folders you use. The sheets need the `playwright` package and a browser; nothing else is needed.
+Rows that say `waiting: true`, in `place/` and in `lists/`, belong to the weir and to the shad in the brook. They wait for a reader's answer; see `With care` in the design page.
+
+The lists need the bake, the last check needs both. Kits are read from the rest of `docs/art/rigs/`; run `git lfs pull` for the folders you use, and for `Assets/_Project/Art/Sprites/Buildings/NineMileCreek`, against which outlines are compared. The sheets need the `playwright` package and a browser; nothing else is needed. The first drawing of trees, boats and people is slow; they are kept in `lib/cache/`, which is not committed.

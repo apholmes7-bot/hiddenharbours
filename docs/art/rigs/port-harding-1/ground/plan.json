@@ -20,6 +20,8 @@
    "neap": 4.5
   },
   "period_h": 12.421,
+  "phase_h": 1,
+  "says": "level(hour) = amplitude x sin(2 pi (hour + phase_h) / period_h): the first high water of the count comes at hour 2.1, the next 12.42 hours later. amplitude goes from springs to neaps and back in 14 days",
   "waters": [
    {
     "id": "full",
@@ -43,7 +45,7 @@
     "id": "last",
     "name": "The last of it",
     "z": -1.3,
-    "say": "ankle deep at the wharf; the boats have sat down"
+    "say": "knee deep at the wharf; the boats have sat down"
    },
    {
     "id": "empty",
@@ -103,9 +105,9 @@
    ],
    "cobbs_flats": [
     -3220,
-    -2100,
-    -2460,
-    -1000
+    -1980,
+    -2020,
+    -980
    ],
    "home": "Fraser's Passage and Cobb's Flats lie between this port and home"
   }
@@ -4905,8 +4907,8 @@
     "id": "mark.phg_withy_3",
     "what": "withy",
     "at": [
-     232,
-     6
+     222,
+     9
     ],
     "colour": "red",
     "keep": "to starboard"
@@ -5055,6 +5057,7 @@
      40
     ],
     "takes": "the weir boats",
+    "waiting": true,
     "dries": true
    },
    {
@@ -5064,6 +5067,7 @@
      34
     ],
     "takes": "the weir boats",
+    "waiting": true,
     "dries": true
    }
   ],
@@ -5333,7 +5337,7 @@
  },
  "stages": [
   {
-   "id": "stage.phg_own",
+   "id": "stage.phg_visitors",
    "name": "the visitors' stage",
    "at": [
     -83,
@@ -5351,7 +5355,7 @@
    ],
    "poleTop": 7.4,
    "rests": -1.8,
-   "what": "yours when you come: it goes up and down with the water and sits on the mud between"
+   "what": "for visitors who want no ladder: it goes up and down with the water and sits on the mud between"
   },
   {
    "id": "stage.phg_small",
@@ -5383,7 +5387,7 @@
   ],
   "length": 19.7,
   "width": 1.3,
-  "lands": "stage.phg_own",
+  "lands": "stage.phg_visitors",
   "what": "a stair on wheels: nearly level at the top of the tide, as steep as a roof at the bottom"
  },
  "stairs": [
@@ -5602,8 +5606,8 @@
   "rule": "length and draught are the game's own boat files (the cargo fleet's from its page). highest and lowest are the bed's own texels under her. dries: true means she comes in on the flood, sits down upright on the ebb and floats off on the flood; tide gives the hours of one 12.42 h turn. Only the Hole keeps a ship afloat on every tide",
   "list": [
    {
-    "id": "berth.phg_own",
-    "name": "the visitors' stage: yours",
+    "id": "berth.phg_stage",
+    "name": "the visitors' stage",
     "x": [
      -92,
      -74
@@ -5613,7 +5617,7 @@
     "maxDraught": 1.45,
     "dries": true,
     "bed": -1.8,
-    "at": "stage.phg_own",
+    "at": "stage.phg_visitors",
     "beam": 5,
     "water_box": [
      -92,
@@ -5658,7 +5662,7 @@
    },
    {
     "id": "berth.phg_wharf_1",
-    "name": "the fishermen's berth, west",
+    "name": "your berth: the long wharf, west end",
     "x": [
      -58,
      -34
@@ -5669,6 +5673,7 @@
     "dries": true,
     "bed": -1.8,
     "side": "S",
+    "yours": true,
     "gear": "ladder, pole fenders, a hand hoist on the fish house",
     "beam": 7,
     "water_box": [
@@ -6040,7 +6045,7 @@
  },
  "roads": [
   {
-   "id": "road.phg.street",
+   "id": "road.phg_street",
    "name": "the street along the dyke",
    "cls": "route",
    "surface": "gravel",
@@ -6076,7 +6081,7 @@
    ]
   },
   {
-   "id": "road.phg.west",
+   "id": "road.phg_west",
    "name": "the farm road, over the bridge and west",
    "cls": "route",
    "surface": "gravel",
@@ -6123,7 +6128,7 @@
    "end": "shut at the west edge"
   },
   {
-   "id": "road.phg.shore",
+   "id": "road.phg_shore",
    "name": "the shore road",
    "cls": "route",
    "surface": "gravel",
@@ -6175,7 +6180,7 @@
    "end": "shut at the north edge"
   },
   {
-   "id": "road.phg.hill",
+   "id": "road.phg_hill",
    "name": "the hill road",
    "cls": "route",
    "surface": "gravel",
@@ -6457,14 +6462,19 @@
      127
     ],
     [
-     -206,
-     144
+     -207.4,
+     142
+    ],
+    [
+     -204.4,
+     147.4
     ]
    ],
    "z": [
     6.9,
     7.8,
-    10.2
+    9.9,
+    10.6
    ]
   },
   {
@@ -6726,6 +6736,25 @@
     ]
    ],
    "tide": "dry below -1.9; you must be back before the water is"
+  },
+  {
+   "id": "path.phg_weir_store",
+   "name": "from the weir men's store to the hard",
+   "width": 1.4,
+   "pts": [
+    [
+     120.3,
+     104.3
+    ],
+    [
+     129,
+     104.4
+    ],
+    [
+     141.4,
+     107.6
+    ]
+   ]
   },
   {
    "id": "path.phg_south_farm",
@@ -7121,6 +7150,86 @@
     ]
    ],
    "door": "lot.phg_house_k"
+  },
+  {
+   "id": "path.phg_door_cooper",
+   "name": "to the door of the barrel works",
+   "width": 2.8,
+   "pts": [
+    [
+     -187.25,
+     119.9
+    ],
+    [
+     -187.57,
+     117.51
+    ],
+    [
+     -188.3,
+     115.12
+    ]
+   ],
+   "door": "lot.phg_cooper"
+  },
+  {
+   "id": "path.phg_door_cider",
+   "name": "to the door of the cider press",
+   "width": 1.8,
+   "pts": [
+    [
+     -206.06,
+     120.9
+    ],
+    [
+     -205.73,
+     118.34
+    ],
+    [
+     -204.96,
+     115.79
+    ]
+   ],
+   "door": "lot.phg_cider"
+  },
+  {
+   "id": "path.phg_door_farmhouse",
+   "name": "to the door of the farmhouse",
+   "width": 1.2,
+   "pts": [
+    [
+     -224.59,
+     121.9
+    ],
+    [
+     -224.92,
+     119.17
+    ],
+    [
+     -225.69,
+     116.45
+    ]
+   ],
+   "door": "lot.phg_farmhouse"
+  },
+  {
+   "id": "path.phg_door_barn",
+   "name": "to the door of the great barn, weathered grey",
+   "width": 2.8,
+   "pts": [
+    [
+     -251.08,
+     125.9
+    ],
+    [
+     -251.41,
+     122.07
+    ],
+    [
+     -252.18,
+     118.24
+    ]
+   ],
+   "door": "lot.phg_barn"
   }
  ],
  "lots": {
@@ -7141,6 +7250,10 @@
     "z": 5.8,
     "group": "wharf",
     "sign": "SALT",
+    "door": [
+     -46.37,
+     74.2
+    ],
     "footprint": [
      [
       -51.25,
@@ -7158,10 +7271,6 @@
       -51.25,
       78.701
      ]
-    ],
-    "door": [
-     -47,
-     73.4
     ]
    },
    {
@@ -7179,6 +7288,10 @@
     "z": 5.8,
     "group": "wharf",
     "sign": "TWINE",
+    "door": [
+     -31.53,
+     74.2
+    ],
     "footprint": [
      [
       -38.5,
@@ -7196,10 +7309,6 @@
       -38.5,
       78.379
      ]
-    ],
-    "door": [
-     -31,
-     73.4
     ]
    },
    {
@@ -7217,6 +7326,10 @@
     "z": 5.8,
     "group": "wharf",
     "sign": "FISH",
+    "door": [
+     -10.45,
+     74.2
+    ],
     "footprint": [
      [
       -18.75,
@@ -7234,10 +7347,6 @@
       -18.75,
       78.701
      ]
-    ],
-    "door": [
-     -14,
-     73.4
     ]
    },
    {
@@ -7255,6 +7364,10 @@
     "z": 5.8,
     "group": "wharf",
     "sign": "FREIGHT",
+    "door": [
+     41.08,
+     76.6
+    ],
     "footprint": [
      [
       22,
@@ -7272,10 +7385,6 @@
       22,
       81.744
      ]
-    ],
-    "door": [
-     32,
-     75.8
     ]
    },
    {
@@ -7293,6 +7402,10 @@
     "z": 5.8,
     "group": "wharf",
     "sign": "TIDES",
+    "door": [
+     7.78,
+     76.4
+    ],
     "footprint": [
      [
       3.5,
@@ -7310,10 +7423,6 @@
       3.5,
       79.293
      ]
-    ],
-    "door": [
-     6,
-     75.6
     ]
    },
    {
@@ -7333,6 +7442,10 @@
     "sign": "STORE",
     "posts": 0.6,
     "art": "a gallery along its front, a hoist at one end",
+    "door": [
+     -93.59,
+     97
+    ],
     "footprint": [
      [
       -98.5,
@@ -7350,10 +7463,6 @@
       -98.5,
       102.787
      ]
-    ],
-    "door": [
-     -92,
-     96.2
     ]
    },
    {
@@ -7371,6 +7480,11 @@
     "z": 5.8,
     "group": "yard",
     "sign": "BOAT YARD",
+    "open_front": true,
+    "door": [
+     90,
+     92
+    ],
     "footprint": [
      [
       83.5,
@@ -7388,10 +7502,6 @@
       83.5,
       97.144
      ]
-    ],
-    "door": [
-     90,
-     91.2
     ]
    },
    {
@@ -7408,6 +7518,10 @@
     "h": 2.6,
     "z": 5.8,
     "group": "yard",
+    "door": [
+     68.28,
+     91
+    ],
     "footprint": [
      [
       67,
@@ -7425,10 +7539,6 @@
       67,
       94.215
      ]
-    ],
-    "door": [
-     70,
-     90.2
     ]
    },
    {
@@ -7445,6 +7555,10 @@
     "h": 2.8,
     "z": 6,
     "group": "shore",
+    "door": [
+     120.34,
+     104.4
+    ],
     "footprint": [
      [
       115.5,
@@ -7462,10 +7576,6 @@
       115.5,
       108.258
      ]
-    ],
-    "door": [
-     120,
-     103.6
     ]
    },
    {
@@ -8318,6 +8428,10 @@
     "z": 7,
     "group": "farm",
     "sign": "BARRELS",
+    "door": [
+     -187.25,
+     120
+    ],
     "footprint": [
      [
       -191,
@@ -8335,10 +8449,6 @@
       -191,
       125.787
      ]
-    ],
-    "door": [
-     -184,
-     119.2
     ]
    },
    {
@@ -8356,6 +8466,10 @@
     "z": 7.1,
     "group": "farm",
     "sign": "CIDER",
+    "door": [
+     -206.06,
+     121
+    ],
     "footprint": [
      [
       -210.5,
@@ -8373,10 +8487,6 @@
       -210.5,
       126.144
      ]
-    ],
-    "door": [
-     -205,
-     120.2
     ]
    },
    {
@@ -8394,6 +8504,10 @@
     "z": 7.2,
     "group": "farm",
     "kind": "house",
+    "door": [
+     -224.59,
+     122
+    ],
     "footprint": [
      [
       -230.75,
@@ -8411,10 +8525,6 @@
       -230.75,
       127.144
      ]
-    ],
-    "door": [
-     -226,
-     121.2
     ]
    },
    {
@@ -8431,6 +8541,10 @@
     "h": 5.6,
     "z": 7.5,
     "group": "farm",
+    "door": [
+     -251.08,
+     126
+    ],
     "footprint": [
      [
       -257.5,
@@ -8448,10 +8562,6 @@
       -257.5,
       138.86
      ]
-    ],
-    "door": [
-     -250,
-     125.2
     ]
    },
    {
@@ -8469,6 +8579,10 @@
     "z": 10.6,
     "group": "farm",
     "sign": "APPLES",
+    "door": [
+     -204,
+     150
+    ],
     "footprint": [
      [
       -209,
@@ -8486,10 +8600,6 @@
       -209,
       154.501
      ]
-    ],
-    "door": [
-     -204,
-     149.2
     ]
    },
    {
@@ -8507,6 +8617,11 @@
     "z": 6.9,
     "group": "south",
     "note": "its front looks away from the water, so from the harbour only the roof is seen",
+    "open_front": true,
+    "door": [
+     -36,
+     -236
+    ],
     "footprint": [
      [
       -42,
@@ -8524,10 +8639,6 @@
       -42,
       -230.856
      ]
-    ],
-    "door": [
-     -36,
-     -236.8
     ]
    }
   ]
@@ -9654,7 +9765,7 @@
    "c": "street",
    "at": [
     100,
-    115.2
+    115.6
    ]
   },
   {
@@ -9756,323 +9867,2558 @@
  ],
  "stations": [
   {
-   "id": "station.phg_1",
-   "place": "flats",
+   "id": "station.phg_digger_a_1",
+   "who": "worker.phg_digger_a",
    "at": [
-    40,
-    38
+    40.9,
+    41
    ],
-   "who": 3,
-   "when": "low",
-   "what": "digging clams, a bucket each"
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; carries fish"
   },
   {
-   "id": "station.phg_2",
-   "place": "flats",
+   "id": "station.phg_digger_a_2",
+   "who": "worker.phg_digger_a",
    "at": [
-    -18,
-    46
-   ],
-   "who": 2,
-   "when": "low",
-   "what": "raking the drain clear, turning a mooring chain"
-  },
-  {
-   "id": "station.phg_3",
-   "place": "flats",
-   "at": [
-    200,
-    40
-   ],
-   "who": 4,
-   "when": "low",
-   "what": "the weir: two inside with a dip net, two at the cart"
-  },
-  {
-   "id": "station.phg_4",
-   "place": "flats",
-   "at": [
-    176,
-    48
-   ],
-   "who": 1,
-   "when": "low",
-   "what": "leading the horse and cart home"
-  },
-  {
-   "id": "station.phg_5",
-   "place": "flats",
-   "at": [
-    306,
-    40
-   ],
-   "who": 3,
-   "when": "low",
-   "what": "picking dulse on the ledge"
-  },
-  {
-   "id": "station.phg_6",
-   "place": "flats",
-   "at": [
-    76,
-    63
-   ],
-   "who": 3,
-   "when": "low",
-   "what": "scraping and tarring a hull on the timbers"
-  },
-  {
-   "id": "station.phg_7",
-   "place": "flats",
-   "at": [
-    30,
-    61
-   ],
-   "who": 2,
-   "when": "low",
-   "what": "raking the tide berth's bed level"
-  },
-  {
-   "id": "station.phg_8",
-   "place": "flats",
-   "at": [
-    -44,
-    62.6
-   ],
-   "who": 2,
-   "when": "low",
-   "what": "under a boat with a lamp and a brush"
-  },
-  {
-   "id": "station.phg_9",
-   "place": "flats",
-   "at": [
-    -120,
-    82
-   ],
-   "who": 1,
-   "when": "low",
-   "what": "clearing the sluice"
-  },
-  {
-   "id": "station.phg_10",
-   "place": "flats",
-   "at": [
-    120,
-    60
-   ],
-   "who": 2,
-   "when": "low",
-   "what": "baiting set lines on their stakes"
-  },
-  {
-   "id": "station.phg_11",
-   "place": "wharf",
-   "at": [
-    -22,
-    72.4
-   ],
-   "who": 2,
-   "when": "high",
-   "what": "at the hoist, fish coming up in baskets"
-  },
-  {
-   "id": "station.phg_12",
-   "place": "wharf",
-   "at": [
-    28,
-    73
-   ],
-   "who": 4,
-   "when": "high",
-   "what": "unloading the cargo boat"
-  },
-  {
-   "id": "station.phg_13",
-   "place": "wharf",
-   "at": [
-    -46,
+    -17,
     72.2
    ],
-   "who": 2,
-   "when": "high",
-   "what": "taking lines, and handing down a coil"
-  },
-  {
-   "id": "station.phg_14",
-   "place": "wharf",
-   "at": [
-    6,
-    74.4
+   "water": [
+    1.2,
+    9
    ],
-   "who": 1,
-   "when": "high",
-   "what": "chalking the next tide on the board"
-  },
-  {
-   "id": "station.phg_15",
-   "place": "wharf",
-   "at": [
-    -83,
-    63.2
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
    ],
-   "who": 2,
-   "when": "high",
-   "what": "loading traps and bait from the stage"
+   "what": "digs clams; carries fish"
   },
   {
-   "id": "station.phg_16",
-   "place": "wharf",
+   "id": "station.phg_digger_a_3",
+   "who": "worker.phg_digger_a",
    "at": [
-    -122,
-    90
+    -64.6,
+    101.2
    ],
-   "who": 2,
-   "when": "high",
-   "what": "pitching hay on to a scow"
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; carries fish"
   },
   {
-   "id": "station.phg_17",
-   "place": "wharf",
+   "id": "station.phg_digger_b_1",
+   "who": "worker.phg_digger_b",
    "at": [
-    80,
-    84
+    42.8,
+    37.8
    ],
-   "who": 2,
-   "when": "high",
-   "what": "floating a finished boat off, planing a plank"
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; packs fish in salt"
   },
   {
-   "id": "station.phg_18",
-   "place": "wharf",
+   "id": "station.phg_digger_b_2",
+   "who": "worker.phg_digger_b",
+   "at": [
+    -46.4,
+    73.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; packs fish in salt"
+  },
+  {
+   "id": "station.phg_digger_b_3",
+   "who": "worker.phg_digger_b",
+   "at": [
+    -64.6,
+    103.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; packs fish in salt"
+  },
+  {
+   "id": "station.phg_digger_c_1",
+   "who": "worker.phg_digger_c",
+   "at": [
+    45.8,
+    36.2
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; rolls barrels"
+  },
+  {
+   "id": "station.phg_digger_c_2",
+   "who": "worker.phg_digger_c",
+   "at": [
+    35.4,
+    72
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; rolls barrels"
+  },
+  {
+   "id": "station.phg_digger_c_3",
+   "who": "worker.phg_digger_c",
    "at": [
     34,
-    75.6
+    74.4
    ],
-   "who": 2,
-   "when": "high",
-   "what": "rolling barrels"
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "digs clams; rolls barrels"
   },
   {
-   "id": "station.phg_19",
-   "place": "street",
+   "id": "station.phg_digger_d_1",
+   "who": "worker.phg_digger_d",
    "at": [
-    -92,
-    98.6
+    -15.4,
+    60.7
    ],
-   "who": 2,
-   "when": "day",
-   "what": "on the store's gallery"
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the drain clear; at the hoist, down in the boat"
   },
   {
-   "id": "station.phg_20",
-   "place": "street",
+   "id": "station.phg_digger_d_4",
+   "who": "worker.phg_digger_d",
    "at": [
-    -43,
-    93.2
+    -10.4,
+    72
    ],
-   "who": 1,
-   "when": "day",
-   "what": "at the forge"
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the drain clear; at the hoist, down in the boat"
   },
   {
-   "id": "station.phg_21",
-   "place": "street",
+   "id": "station.phg_weir_a_1",
+   "who": "worker.phg_weir_a",
    "at": [
-    -30,
-    116.4
+    201.3,
+    35.3
    ],
-   "who": 2,
-   "when": "day",
-   "what": "in and out of the eating house"
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tends the weir; brings the weir boat up on the flood"
   },
   {
-   "id": "station.phg_22",
-   "place": "street",
+   "id": "station.phg_weir_a_3",
+   "who": "worker.phg_weir_a",
    "at": [
-    -28,
-    144.6
+    133,
+    103.4
    ],
-   "who": 4,
-   "when": "day",
-   "what": "children, before school and after"
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tends the weir; brings the weir boat up on the flood"
   },
   {
-   "id": "station.phg_23",
-   "place": "farm",
+   "id": "station.phg_weir_b_1",
+   "who": "worker.phg_weir_b",
    "at": [
-    -184,
-    118
+    199.6,
+    38.8
    ],
-   "who": 2,
-   "when": "day",
-   "what": "raising a barrel round a fire"
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tends the weir; hands baskets up"
   },
   {
-   "id": "station.phg_24",
-   "place": "farm",
+   "id": "station.phg_weir_b_2",
+   "who": "worker.phg_weir_b",
    "at": [
-    -205,
-    118.6
+    -14.4,
+    70.9
    ],
-   "who": 2,
-   "when": "autumn",
-   "what": "at the press"
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tends the weir; hands baskets up"
   },
   {
-   "id": "station.phg_25",
-   "place": "farm",
+   "id": "station.phg_weir_b_3",
+   "who": "worker.phg_weir_b",
+   "at": [
+    140.6,
+    101.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tends the weir; hands baskets up"
+  },
+  {
+   "id": "station.phg_weir_c_1",
+   "who": "worker.phg_weir_c",
+   "at": [
+    198.3,
+    33.7
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "mends the weir's brush; salts herring"
+  },
+  {
+   "id": "station.phg_weir_c_2",
+   "who": "worker.phg_weir_c",
+   "at": [
+    -39.4,
+    73.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "mends the weir's brush; salts herring"
+  },
+  {
+   "id": "station.phg_weir_c_3",
+   "who": "worker.phg_weir_c",
+   "at": [
+    128,
+    104.8
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "mends the weir's brush; salts herring"
+  },
+  {
+   "id": "station.phg_weir_d_1",
+   "who": "worker.phg_weir_d",
+   "at": [
+    188.6,
+    40.1
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "drives the tractor out to the weir and home"
+  },
+  {
+   "id": "station.phg_weir_d_2",
+   "who": "worker.phg_weir_d",
+   "at": [
+    124.4,
+    107.6
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "drives the tractor out to the weir and home"
+  },
+  {
+   "id": "station.phg_dulse_a_1",
+   "who": "worker.phg_dulse_a",
+   "at": [
+    305,
+    40.2
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer|autumn",
+   "what": "picks dulse on the ledge; turns it on the racks"
+  },
+  {
+   "id": "station.phg_dulse_a_2",
+   "who": "worker.phg_dulse_a",
+   "at": [
+    152.8,
+    139
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer|autumn",
+   "what": "picks dulse on the ledge; turns it on the racks"
+  },
+  {
+   "id": "station.phg_dulse_a_3",
+   "who": "worker.phg_dulse_a",
+   "at": [
+    150.8,
+    136.4
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "winter",
+   "what": "picks dulse on the ledge; turns it on the racks"
+  },
+  {
+   "id": "station.phg_dulse_b_1",
+   "who": "worker.phg_dulse_b",
+   "at": [
+    308.4,
+    38.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer|autumn",
+   "what": "picks dulse on the ledge; turns it on the racks"
+  },
+  {
+   "id": "station.phg_dulse_b_2",
+   "who": "worker.phg_dulse_b",
+   "at": [
+    172.4,
+    138.6
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer|autumn",
+   "what": "picks dulse on the ledge; turns it on the racks"
+  },
+  {
+   "id": "station.phg_dulse_c_1",
+   "who": "worker.phg_dulse_c",
+   "at": [
+    301.8,
+    43
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer|autumn",
+   "what": "carries dulse; learns the trade"
+  },
+  {
+   "id": "station.phg_dulse_c_2",
+   "who": "worker.phg_dulse_c",
+   "at": [
+    163,
+    137.8
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer|autumn",
+   "what": "carries dulse; learns the trade"
+  },
+  {
+   "id": "station.phg_yard_a_1",
+   "who": "worker.phg_yard_a",
+   "at": [
+    73.4,
+    67.3
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "scrapes hulls while the tide is out; floats them off when it is in"
+  },
+  {
+   "id": "station.phg_yard_a_2",
+   "who": "worker.phg_yard_a",
+   "at": [
+    74.4,
+    84.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "winter",
+   "what": "scrapes hulls while the tide is out; floats them off when it is in"
+  },
+  {
+   "id": "station.phg_yard_a_3",
+   "who": "worker.phg_yard_a",
+   "at": [
+    70.2,
+    77.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "scrapes hulls while the tide is out; floats them off when it is in"
+  },
+  {
+   "id": "station.phg_yard_a_4",
+   "who": "worker.phg_yard_a",
+   "at": [
+    79.4,
+    86.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "scrapes hulls while the tide is out; floats them off when it is in"
+  },
+  {
+   "id": "station.phg_yard_b_1",
+   "who": "worker.phg_yard_b",
+   "at": [
+    70.2,
+    67
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "the boat yard's oldest hand"
+  },
+  {
+   "id": "station.phg_yard_b_2",
+   "who": "worker.phg_yard_b",
+   "at": [
+    66,
+    87
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "winter",
+   "what": "the boat yard's oldest hand"
+  },
+  {
+   "id": "station.phg_yard_b_3",
+   "who": "worker.phg_yard_b",
+   "at": [
+    85.6,
+    84.8
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "the boat yard's oldest hand"
+  },
+  {
+   "id": "station.phg_yard_b_4",
+   "who": "worker.phg_yard_b",
+   "at": [
+    63.4,
+    87
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "the boat yard's oldest hand"
+  },
+  {
+   "id": "station.phg_yard_c_1",
+   "who": "worker.phg_yard_c",
+   "at": [
+    80.6,
+    67.2
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "tars and paints; planes planks"
+  },
+  {
+   "id": "station.phg_yard_c_2",
+   "who": "worker.phg_yard_c",
+   "at": [
+    90.4,
+    82.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "winter",
+   "what": "tars and paints; planes planks"
+  },
+  {
+   "id": "station.phg_yard_c_3",
+   "who": "worker.phg_yard_c",
+   "at": [
+    80,
+    80.6
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tars and paints; planes planks"
+  },
+  {
+   "id": "station.phg_yard_c_4",
+   "who": "worker.phg_yard_c",
+   "at": [
+    92.4,
+    82.6
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "tars and paints; planes planks"
+  },
+  {
+   "id": "station.phg_bed_a_1",
+   "who": "worker.phg_bed_a",
+   "at": [
+    7.4,
+    59.8
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the tide berth's bed level; takes lines"
+  },
+  {
+   "id": "station.phg_bed_a_2",
+   "who": "worker.phg_bed_a",
+   "at": [
+    12.8,
+    71.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the tide berth's bed level; takes lines"
+  },
+  {
+   "id": "station.phg_bed_a_3",
+   "who": "worker.phg_bed_a",
+   "at": [
+    9.6,
+    72.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the tide berth's bed level; takes lines"
+  },
+  {
+   "id": "station.phg_bed_b_1",
+   "who": "worker.phg_bed_b",
+   "at": [
+    54,
+    59.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the tide berth's bed level; takes lines"
+  },
+  {
+   "id": "station.phg_bed_b_2",
+   "who": "worker.phg_bed_b",
+   "at": [
+    50.8,
+    71.6
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the tide berth's bed level; takes lines"
+  },
+  {
+   "id": "station.phg_bed_b_3",
+   "who": "worker.phg_bed_b",
+   "at": [
+    11.4,
+    72.6
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "rakes the tide berth's bed level; takes lines"
+  },
+  {
+   "id": "station.phg_boat_a_1",
+   "who": "worker.phg_boat_a",
+   "at": [
+    -53.6,
+    32.2
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "works on his boat's bottom; goes out when she floats"
+  },
+  {
+   "id": "station.phg_boat_a_3",
+   "who": "worker.phg_boat_a",
+   "at": [
+    -52.4,
+    69.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "on": "a ladder, on its way to the deck",
+   "what": "works on his boat's bottom; goes out when she floats"
+  },
+  {
+   "id": "station.phg_boat_b_1",
+   "who": "worker.phg_boat_b",
+   "at": [
+    -26.2,
+    60.9
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "works on her boat's bottom; goes out when she floats"
+  },
+  {
+   "id": "station.phg_boat_b_4",
+   "who": "worker.phg_boat_b",
+   "at": [
+    -28.2,
+    71.8
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "works on her boat's bottom; goes out when she floats"
+  },
+  {
+   "id": "station.phg_boat_c_1",
+   "who": "worker.phg_boat_c",
+   "at": [
+    -31.8,
+    60.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "sees to his mooring chain; mends a trap"
+  },
+  {
+   "id": "station.phg_boat_c_2",
+   "who": "worker.phg_boat_c",
+   "at": [
+    -11.8,
+    91.8
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "sees to his mooring chain; mends a trap"
+  },
+  {
+   "id": "station.phg_sluice_1",
+   "who": "worker.phg_sluice",
+   "at": [
+    -122.4,
+    81.8
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "keeps the dykes and the sluice"
+  },
+  {
+   "id": "station.phg_sluice_2",
+   "who": "worker.phg_sluice",
+   "at": [
+    -146,
+    110.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "on": "the bridge",
+   "what": "keeps the dykes and the sluice"
+  },
+  {
+   "id": "station.phg_sluice_3",
+   "who": "worker.phg_sluice",
+   "at": [
+    -127.6,
+    108.2
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "keeps the dykes and the sluice"
+  },
+  {
+   "id": "station.phg_wharfinger_1",
+   "who": "worker.phg_wharfinger",
+   "at": [
+    2.8,
+    71
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "chalks the next tide on the board; gives every boat her place"
+  },
+  {
+   "id": "station.phg_wharfinger_2",
+   "who": "worker.phg_wharfinger",
+   "at": [
+    5,
+    72.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "chalks the next tide on the board; gives every boat her place"
+  },
+  {
+   "id": "station.phg_wharfinger_3",
+   "who": "worker.phg_wharfinger",
+   "at": [
+    -9.6,
+    95.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "chalks the next tide on the board; gives every boat her place"
+  },
+  {
+   "id": "station.phg_wharfinger_4",
+   "who": "worker.phg_wharfinger",
+   "at": [
+    16.6,
+    72.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     20.8,
+     24
+    ],
+    [
+     0,
+     5.5
+    ]
+   ],
+   "what": "chalks the next tide on the board; gives every boat her place"
+  },
+  {
+   "id": "station.phg_hoist_1",
+   "who": "worker.phg_hoist",
+   "at": [
+    -23,
+    71.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "works the hoist"
+  },
+  {
+   "id": "station.phg_hoist_2",
+   "who": "worker.phg_hoist",
+   "at": [
+    -25,
+    92.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "works the hoist"
+  },
+  {
+   "id": "station.phg_hoist_3",
+   "who": "worker.phg_hoist",
    "at": [
     -20,
-    176
+    91
    ],
-   "who": 4,
-   "when": "autumn",
-   "what": "picking apples"
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "works the hoist"
   },
   {
-   "id": "station.phg_26",
-   "place": "farm",
+   "id": "station.phg_hoist_4",
+   "who": "worker.phg_hoist",
    "at": [
-    -300,
-    44
+    -23,
+    71.4
    ],
-   "who": 4,
-   "when": "late summer, neap tides",
-   "what": "cutting and stacking salt hay"
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     20.8,
+     24
+    ],
+    [
+     0,
+     5.5
+    ]
+   ],
+   "what": "works the hoist"
   },
   {
-   "id": "station.phg_27",
-   "place": "farm",
+   "id": "station.phg_porter_a_1",
+   "who": "worker.phg_porter_a",
    "at": [
-    -154,
+    -28.4,
+    72
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "carries"
+  },
+  {
+   "id": "station.phg_porter_a_2",
+   "who": "worker.phg_porter_a",
+   "at": [
+    -40.6,
+    92.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "carries"
+  },
+  {
+   "id": "station.phg_porter_a_3",
+   "who": "worker.phg_porter_a",
+   "at": [
+    -2,
+    95
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "carries"
+  },
+  {
+   "id": "station.phg_porter_a_4",
+   "who": "worker.phg_porter_a",
+   "at": [
+    -28.4,
+    72
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     20.8,
+     24
+    ],
+    [
+     0,
+     5.5
+    ]
+   ],
+   "what": "carries"
+  },
+  {
+   "id": "station.phg_porter_b_1",
+   "who": "worker.phg_porter_b",
+   "at": [
+    -48.6,
+    72
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "carries; sweeps the deck when the water is gone"
+  },
+  {
+   "id": "station.phg_porter_b_2",
+   "who": "worker.phg_porter_b",
+   "at": [
+    -31.4,
+    72.2
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "carries; sweeps the deck when the water is gone"
+  },
+  {
+   "id": "station.phg_porter_b_3",
+   "who": "worker.phg_porter_b",
+   "at": [
+    -13,
+    72.6
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "carries; sweeps the deck when the water is gone"
+  },
+  {
+   "id": "station.phg_cargo_a_2",
+   "who": "worker.phg_cargo_a",
+   "at": [
+    29,
+    58.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "a deckhand off the cargo boat"
+  },
+  {
+   "id": "station.phg_cargo_a_3",
+   "who": "worker.phg_cargo_a",
+   "at": [
+    24.6,
+    72.6
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "a deckhand off the cargo boat"
+  },
+  {
+   "id": "station.phg_cargo_b_1",
+   "who": "worker.phg_cargo_b",
+   "at": [
+    22.4,
+    72
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "the cargo boat's mate: counts what goes ashore"
+  },
+  {
+   "id": "station.phg_cargo_b_2",
+   "who": "worker.phg_cargo_b",
+   "at": [
+    25.6,
+    58.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "the cargo boat's mate: counts what goes ashore"
+  },
+  {
+   "id": "station.phg_cargo_b_3",
+   "who": "worker.phg_cargo_b",
+   "at": [
+    38.4,
+    74
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "!winter",
+   "what": "the cargo boat's mate: counts what goes ashore"
+  },
+  {
+   "id": "station.phg_salter_1",
+   "who": "worker.phg_salter",
+   "at": [
+    -53.4,
+    73.6
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "salts and packs herring"
+  },
+  {
+   "id": "station.phg_salter_2",
+   "who": "worker.phg_salter",
+   "at": [
+    -46,
+    92.2
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "salts and packs herring"
+  },
+  {
+   "id": "station.phg_salter_3",
+   "who": "worker.phg_salter",
+   "at": [
+    -44.4,
+    90.8
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "salts and packs herring"
+  },
+  {
+   "id": "station.phg_mender_1",
+   "who": "worker.phg_mender",
+   "at": [
+    -3.4,
+    90.8
+   ],
+   "hours": [
+    [
+     8,
+     12
+    ],
+    [
+     13,
+     18
+    ]
+   ],
+   "season": "!winter",
+   "what": "mends nets"
+  },
+  {
+   "id": "station.phg_mender_2",
+   "who": "worker.phg_mender",
+   "at": [
+    -45.8,
+    93.2
+   ],
+   "hours": [
+    [
+     8,
+     12
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "season": "winter",
+   "what": "mends nets"
+  },
+  {
+   "id": "station.phg_stage_hand_3",
+   "who": "worker.phg_stage_hand",
+   "at": [
+    -56.2,
+    71.4
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "what": "takes the lines of whoever comes in; keeps the visitors' stage clear"
+  },
+  {
+   "id": "station.phg_watchman_1",
+   "who": "worker.phg_watchman",
+   "at": [
+    32.6,
+    71.8
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     20.8,
+     24
+    ],
+    [
+     0,
+     5.5
+    ]
+   ],
+   "what": "walks the wharf at night"
+  },
+  {
+   "id": "station.phg_watchman_2",
+   "who": "worker.phg_watchman",
+   "at": [
+    8,
+    73.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     20.8,
+     24
+    ],
+    [
+     0,
+     5.5
+    ]
+   ],
+   "what": "walks the wharf at night"
+  },
+  {
+   "id": "station.phg_watchman_3",
+   "who": "worker.phg_watchman",
+   "at": [
+    -30,
+    73.6
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     20.8,
+     24
+    ],
+    [
+     0,
+     5.5
+    ]
+   ],
+   "what": "walks the wharf at night"
+  },
+  {
+   "id": "station.phg_brook_a_1",
+   "who": "worker.phg_brook_a",
+   "at": [
+    -154.8,
+    179.4
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring",
+   "what": "dips for shad in spring"
+  },
+  {
+   "id": "station.phg_brook_b_1",
+   "who": "worker.phg_brook_b",
+   "at": [
+    -160.2,
+    181.6
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring",
+   "what": "dips for shad in spring"
+  },
+  {
+   "id": "station.phg_brook_b_2",
+   "who": "worker.phg_brook_b",
+   "at": [
+    -152.6,
+    172
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring",
+   "what": "dips for shad in spring"
+  },
+  {
+   "id": "station.phg_storekeeper_1",
+   "who": "worker.phg_storekeeper",
+   "at": [
+    -92.6,
+    96.5
+   ],
+   "hours": [
+    [
+     8,
+     9
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "on": "the store's gallery",
+   "what": "keeps the store"
+  },
+  {
+   "id": "station.phg_storekeeper_2",
+   "who": "worker.phg_storekeeper",
+   "at": [
+    -92.6,
+    96.5
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     20.8,
+     23
+    ]
+   ],
+   "on": "the store's gallery",
+   "what": "keeps the store"
+  },
+  {
+   "id": "station.phg_smith_1",
+   "who": "worker.phg_smith",
+   "at": [
+    -43,
+    94.6
+   ],
+   "hours": [
+    [
+     7,
+     12
+    ],
+    [
+     13,
+     18
+    ]
+   ],
+   "what": "at the forge: anchors, hinges, barrel hoops"
+  },
+  {
+   "id": "station.phg_cook_1",
+   "who": "worker.phg_cook",
+   "at": [
+    -31.4,
+    117.4
+   ],
+   "hours": [
+    [
+     14,
+     16
+    ]
+   ],
+   "what": "cooks at the eating house"
+  },
+  {
+   "id": "station.phg_cook_2",
+   "who": "worker.phg_cook",
+   "at": [
+    -26.8,
+    119
+   ],
+   "hours": [
+    [
+     6,
+     8
+    ]
+   ],
+   "what": "cooks at the eating house"
+  },
+  {
+   "id": "station.phg_postwoman_1",
+   "who": "worker.phg_postwoman",
+   "at": [
+    -58.6,
+    115.6
+   ],
+   "hours": [
+    [
+     9,
+     12
+    ]
+   ],
+   "what": "carries the post"
+  },
+  {
+   "id": "station.phg_postwoman_2",
+   "who": "worker.phg_postwoman",
+   "at": [
+    -90.6,
+    96.5
+   ],
+   "hours": [
+    [
+     13,
+     15
+    ]
+   ],
+   "on": "the store's gallery",
+   "what": "carries the post"
+  },
+  {
+   "id": "station.phg_teacher_1",
+   "who": "worker.phg_teacher",
+   "at": [
+    -31.6,
+    146
+   ],
+   "hours": [
+    [
+     8,
+     9
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   "what": "keeps the school"
+  },
+  {
+   "id": "station.phg_teacher_2",
+   "who": "worker.phg_teacher",
+   "at": [
+    -33.6,
+    145.4
+   ],
+   "hours": [
+    [
+     12,
+     13
+    ]
+   ],
+   "what": "keeps the school"
+  },
+  {
+   "id": "station.phg_child_a_1",
+   "who": "worker.phg_child_a",
+   "at": [
+    -25,
+    144.4
+   ],
+   "hours": [
+    [
+     8,
+     9
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     15,
+     17
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_a_2",
+   "who": "worker.phg_child_a",
+   "at": [
+    -139.4,
+    110
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     10,
+     12
+    ],
+    [
+     17,
+     19.5
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_b_2",
+   "who": "worker.phg_child_b",
+   "at": [
+    -18.6,
+    145.4
+   ],
+   "hours": [
+    [
+     8,
+     9
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_b_3",
+   "who": "worker.phg_child_b",
+   "at": [
+    -10.6,
+    60.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     9.5,
+     12
+    ],
+    [
+     15,
+     19
+    ]
+   ],
+   "season": "!winter",
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_b_4",
+   "who": "worker.phg_child_b",
+   "at": [
+    -80.4,
+    57.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     9.5,
+     12
+    ],
+    [
+     15,
+     17
+    ]
+   ],
+   "season": "winter",
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_b_5",
+   "who": "worker.phg_child_b",
+   "at": [
+    -36.6,
+    70.05
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     9.5,
+     12
+    ],
+    [
+     15,
+     19.5
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_c_2",
+   "who": "worker.phg_child_c",
+   "at": [
+    -13,
+    144
+   ],
+   "hours": [
+    [
+     8,
+     9
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_c_3",
+   "who": "worker.phg_child_c",
+   "at": [
+    -13.2,
+    60.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     9.5,
+     12
+    ],
+    [
+     15,
+     19
+    ]
+   ],
+   "season": "!winter",
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_c_4",
+   "who": "worker.phg_child_c",
+   "at": [
+    -75.2,
+    57.6
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     9.5,
+     12
+    ],
+    [
+     15,
+     17
+    ]
+   ],
+   "season": "winter",
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_c_5",
+   "who": "worker.phg_child_c",
+   "at": [
+    -35.4,
+    70.05
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     9.5,
+     12
+    ],
+    [
+     15,
+     19.5
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_d_1",
+   "who": "worker.phg_child_d",
+   "at": [
+    -21.4,
+    146.6
+   ],
+   "hours": [
+    [
+     8,
+     9
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_child_d_2",
+   "who": "worker.phg_child_d",
+   "at": [
+    -158.6,
+    111.8
+   ],
+   "water": [
+    -1.8,
+    9
+   ],
+   "hours": [
+    [
+     15,
+     18
+    ]
+   ],
+   "on": "the bridge",
+   "what": "a child"
+  },
+  {
+   "id": "station.phg_elder_a_1",
+   "who": "worker.phg_elder_a",
+   "at": [
+    -10,
+    90.6
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     9,
+     18
+    ]
+   ],
+   "what": "counts the boats"
+  },
+  {
+   "id": "station.phg_elder_a_2",
+   "who": "worker.phg_elder_a",
+   "at": [
+    13.4,
+    75.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     9,
+     18
+    ]
+   ],
+   "what": "counts the boats"
+  },
+  {
+   "id": "station.phg_elder_b_1",
+   "who": "worker.phg_elder_b",
+   "at": [
+    -80.6,
     116
    ],
-   "who": 1,
-   "when": "day",
-   "what": "leading a wagon over the bridge"
+   "hours": [
+    [
+     10,
+     12
+    ]
+   ],
+   "what": "on her way to the store, every day"
   },
   {
-   "id": "station.phg_28",
-   "place": "farm",
+   "id": "station.phg_elder_b_2",
+   "who": "worker.phg_elder_b",
+   "at": [
+    -61.6,
+    118.4
+   ],
+   "hours": [
+    [
+     14,
+     17
+    ]
+   ],
+   "what": "on her way to the store, every day"
+  },
+  {
+   "id": "station.phg_visitor_2",
+   "who": "worker.phg_visitor",
+   "at": [
+    -58,
+    72.4
+   ],
+   "water": [
+    -9,
+    -1.8
+   ],
+   "hours": [
+    [
+     9,
+     20.8
+    ]
+   ],
+   "what": "came by boat, and is waiting for the water"
+  },
+  {
+   "id": "station.phg_visitor_3",
+   "who": "worker.phg_visitor",
+   "at": [
+    -57,
+    73.2
+   ],
+   "water": [
+    -1.8,
+    1.2
+   ],
+   "hours": [
+    [
+     9,
+     20.8
+    ]
+   ],
+   "what": "came by boat, and is waiting for the water"
+  },
+  {
+   "id": "station.phg_farmer_a_1",
+   "who": "worker.phg_farmer_a",
+   "at": [
+    -295.7,
+    45
+   ],
+   "water": [
+    -9,
+    4
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "takes the wagon over the bridge; pitches salt hay"
+  },
+  {
+   "id": "station.phg_farmer_a_2",
+   "who": "worker.phg_farmer_a",
+   "at": [
+    -141.05,
+    111.7
+   ],
+   "hours": [
+    [
+     7,
+     12
+    ]
+   ],
+   "season": "!autumn",
+   "what": "takes the wagon over the bridge; pitches salt hay"
+  },
+  {
+   "id": "station.phg_farmer_a_3",
+   "who": "worker.phg_farmer_a",
+   "at": [
+    -125,
+    89.4
+   ],
+   "water": [
+    1.2,
+    9
+   ],
+   "hours": [
+    [
+     13,
+     19
+    ]
+   ],
+   "season": "summer",
+   "what": "takes the wagon over the bridge; pitches salt hay"
+  },
+  {
+   "id": "station.phg_farmer_b_1",
+   "who": "worker.phg_farmer_b",
+   "at": [
+    -302,
+    44.9
+   ],
+   "water": [
+    -9,
+    4
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "rakes hay; milks"
+  },
+  {
+   "id": "station.phg_farmer_b_2",
+   "who": "worker.phg_farmer_b",
+   "at": [
+    -226,
+    118.4
+   ],
+   "hours": [
+    [
+     5.5,
+     9
+    ],
+    [
+     16,
+     18.5
+    ]
+   ],
+   "season": "!autumn",
+   "what": "rakes hay; milks"
+  },
+  {
+   "id": "station.phg_farmer_c_1",
+   "who": "worker.phg_farmer_c",
+   "at": [
+    -286.6,
+    38.9
+   ],
+   "water": [
+    -9,
+    4
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "builds the stack"
+  },
+  {
+   "id": "station.phg_farmer_c_2",
+   "who": "worker.phg_farmer_c",
+   "at": [
+    -214.6,
+    118.6
+   ],
+   "hours": [
+    [
+     9,
+     17
+    ]
+   ],
+   "season": "!autumn",
+   "what": "builds the stack"
+  },
+  {
+   "id": "station.phg_farmer_d_1",
+   "who": "worker.phg_farmer_d",
+   "at": [
+    -309.6,
+    43.7
+   ],
+   "water": [
+    -9,
+    4
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "rakes hay; keeps the hens"
+  },
+  {
+   "id": "station.phg_farmer_d_2",
+   "who": "worker.phg_farmer_d",
+   "at": [
+    -229.4,
+    118.6
+   ],
+   "hours": [
+    [
+     7,
+     11
+    ]
+   ],
+   "season": "!autumn",
+   "what": "rakes hay; keeps the hens"
+  },
+  {
+   "id": "station.phg_picker_a_1",
+   "who": "worker.phg_picker_a",
+   "at": [
+    -27.4,
+    175.55
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "picks apples; prunes in winter"
+  },
+  {
+   "id": "station.phg_picker_a_2",
+   "who": "worker.phg_picker_a",
    "at": [
     -44,
     210
    ],
-   "who": 1,
-   "when": "winter",
-   "what": "pruning"
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "winter",
+   "what": "picks apples; prunes in winter"
   },
   {
-   "id": "station.phg_29",
-   "place": "street",
+   "id": "station.phg_picker_a_3",
+   "who": "worker.phg_picker_a",
    "at": [
-    160,
-    143
+    -8,
+    183.2
    ],
-   "who": 2,
-   "when": "summer",
-   "what": "turning dulse on the racks"
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "summer",
+   "what": "picks apples; prunes in winter"
+  },
+  {
+   "id": "station.phg_picker_b_1",
+   "who": "worker.phg_picker_b",
+   "at": [
+    -18.8,
+    173.2
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "picks apples; keeps the bees"
+  },
+  {
+   "id": "station.phg_picker_b_2",
+   "who": "worker.phg_picker_b",
+   "at": [
+    -10.4,
+    184
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "spring|summer",
+   "what": "picks apples; keeps the bees"
+  },
+  {
+   "id": "station.phg_picker_c_1",
+   "who": "worker.phg_picker_c",
+   "at": [
+    -21.9,
+    175.9
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "picks apples"
+  },
+  {
+   "id": "station.phg_picker_d_1",
+   "who": "worker.phg_picker_d",
+   "at": [
+    -29,
+    173.6
+   ],
+   "hours": [
+    [
+     5.5,
+     20.8
+    ]
+   ],
+   "season": "autumn",
+   "what": "picks apples, and eats some"
+  },
+  {
+   "id": "station.phg_cooper_a_1",
+   "who": "worker.phg_cooper_a",
+   "at": [
+    -178.2,
+    117.4
+   ],
+   "hours": [
+    [
+     7,
+     12
+    ],
+    [
+     13,
+     18
+    ]
+   ],
+   "what": "raises barrels round a fire"
+  },
+  {
+   "id": "station.phg_cooper_b_1",
+   "who": "worker.phg_cooper_b",
+   "at": [
+    -210,
+    119
+   ],
+   "hours": [
+    [
+     8,
+     18
+    ]
+   ],
+   "season": "autumn",
+   "what": "learns the trade; turns the press in autumn"
+  },
+  {
+   "id": "station.phg_cooper_b_2",
+   "who": "worker.phg_cooper_b",
+   "at": [
+    -186.2,
+    117
+   ],
+   "hours": [
+    [
+     7,
+     18
+    ]
+   ],
+   "season": "!autumn",
+   "what": "learns the trade; turns the press in autumn"
   }
  ],
  "doors": [
@@ -10167,13 +12513,13 @@
     "name": "The weir at dusk",
     "at": [
      198.4,
-     35
+     35.6
     ],
     "box": [
      185.9,
      210.9,
-     28,
-     42
+     28.6,
+     42.6
     ],
     "tide": -5,
     "hour": "dusk",
@@ -10203,13 +12549,13 @@
     "name": "Fog coming up the channel",
     "at": [
      177.5,
-     -2.5
+     0
     ],
     "box": [
      165,
      190,
-     -9.5,
-     4.5
+     -7,
+     7
     ],
     "tide": -2,
     "hour": "fog",
@@ -10618,7 +12964,7 @@
  ],
  "checkpoints": [
   {
-   "id": "edge.phg_channel",
+   "id": "check.phg_edge_channel",
    "at": [
     399.75,
     -20
@@ -10629,7 +12975,7 @@
    "what": "the channel at the east edge, as Cobb's Flats has it"
   },
   {
-   "id": "edge.phg_north_flat",
+   "id": "check.phg_edge_north_flat",
    "at": [
     399.75,
     240
@@ -10640,7 +12986,7 @@
    "what": "the flat at the east edge, north"
   },
   {
-   "id": "edge.phg_south_flat",
+   "id": "check.phg_edge_south_flat",
    "at": [
     399.75,
     -200
@@ -10651,7 +12997,7 @@
    "what": "the flat at the east edge, south"
   },
   {
-   "id": "hole.phg_mid",
+   "id": "check.phg_hole_mid",
    "at": [
     306,
     -22
@@ -10662,7 +13008,7 @@
    "what": "the middle of the Hole"
   },
   {
-   "id": "mud.phg_wharf",
+   "id": "check.phg_mud_wharf",
    "at": [
     -20,
     63
@@ -10673,7 +13019,7 @@
    "what": "the mud before the long wharf"
   },
   {
-   "id": "bed.phg_tide_berth",
+   "id": "check.phg_bed_tide_berth",
    "at": [
     30,
     60.5
@@ -10684,7 +13030,7 @@
    "what": "the tide berth's bed"
   },
   {
-   "id": "deck.phg_wharf",
+   "id": "check.phg_deck_wharf",
    "at": [
     10,
     73
@@ -10695,7 +13041,7 @@
    "what": "the long wharf's deck"
   },
   {
-   "id": "deck.phg_creek",
+   "id": "check.phg_deck_creek",
    "at": [
     -122,
     89
@@ -10706,7 +13052,7 @@
    "what": "the creek wharf's deck"
   },
   {
-   "id": "street.phg",
+   "id": "check.street.phg",
    "at": [
     0,
     112
@@ -10717,7 +13063,7 @@
    "what": "the street"
   },
   {
-   "id": "bridge.phg_under",
+   "id": "check.phg_bridge_under",
    "at": [
     -154,
     111
@@ -10728,7 +13074,7 @@
    "what": "the creek's bed under the bridge"
   },
   {
-   "id": "dyke.phg_crest",
+   "id": "check.phg_dyke_crest",
    "at": [
     -343,
     16
@@ -10739,7 +13085,7 @@
    "what": "the dyke's crest"
   },
   {
-   "id": "marsh.phg_head",
+   "id": "check.phg_marsh_head",
    "at": [
     -320,
     -14
@@ -10750,7 +13096,7 @@
    "what": "the head marsh"
   },
   {
-   "id": "meadow.phg_west",
+   "id": "check.phg_meadow_west",
    "at": [
     -380,
     20
@@ -10761,7 +13107,7 @@
    "what": "the west meadow"
   },
   {
-   "id": "hard.phg_top",
+   "id": "check.phg_hard_top",
    "at": [
     141,
     111
@@ -10772,7 +13118,7 @@
    "what": "the hard"
   },
   {
-   "id": "church.phg",
+   "id": "check.church.phg",
    "at": [
     100,
     162
@@ -10790,21 +13136,21 @@
    19.396
   ],
   "waterShare": {
-   "full": 0.538,
-   "falling": 0.456,
+   "full": 0.539,
+   "falling": 0.457,
    "half": 0.396,
    "last": 0.258,
    "empty": 0.036
   },
   "paintM2": {
-   "Grass": 117766,
-   "Ripple": 89808.5,
+   "Grass": 117669,
+   "Ripple": 89824.25,
    "Woodsfloor": 71312,
-   "Silt": 57070.25,
-   "Mud": 37927.25,
-   "Marsh": 37063.75,
-   "Shingle": 8942.25,
-   "Dirt": 6921.25,
+   "Silt": 57089.75,
+   "Mud": 37868.5,
+   "Marsh": 36888,
+   "Shingle": 9267,
+   "Dirt": 6892.75,
    "Shelf": 4895.75,
    "Heath": 3335.25,
    "Ledge": 3131.5,
@@ -10823,9 +13169,9 @@
    "file": "PortHardingSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2737932,
-   "fileSha256": "a5cdbcfcdd62b033e5bd1d5b25c8290bb652ad90df8b6f6b2b075b8a32e0d6af",
-   "pixelsSha256": "d89dda4390caef49b33d921b50692cc8075d3efa1fdb3fc6d527bcd1bbd10554"
+   "fileBytes": 2739109,
+   "fileSha256": "027a9e087790fc9be741521cd35b70dd72508cc76be4dcad2d82a1f67887b72f",
+   "pixelsSha256": "9a7c0810be88e85130eefeed7ebe307721d3f07402b06aafdd4ca93a03023043"
   },
   "still": {
    "file": "PortHardingSeabed_StillTex_plan.png",
@@ -10839,25 +13185,25 @@
    "file": "PortHardingSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 94590,
-   "fileSha256": "93fc4bd92c64639bb966b54386c99193afd8d33f541f2ad187614caec851bdfd",
-   "pixelsSha256": "5c79b4b53418ffc840b81742e794c63d2f17823c900ba1d4818242f5b441b7ad"
+   "fileBytes": 94511,
+   "fileSha256": "5c1385d4ca6d07da6c5fb6ff2f3e880e4dc68d441206c34139cecad913d27924",
+   "pixelsSha256": "70c26e78df5ac08230e8b5ba9e62e77655e532d5ada6169f076150b2162c9bd0"
   },
   "splatB": {
    "file": "PortHardingSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 143508,
-   "fileSha256": "5c5156aee5127694d42da390d36cb26143aa838a0fc37ef6bafc6ee501982335",
-   "pixelsSha256": "5e23b1ade5a192d6b83ed91aa617d50d5cbfcf3795256a629bd59fe3f2f69543"
+   "fileBytes": 143591,
+   "fileSha256": "0b14f482b5103bf54f54c35f75841b0e8ac88816f13967c1d93165c0c6d3998b",
+   "pixelsSha256": "07f9924b204655cec9161df7a41a10df456f5a554657efe46374e9995ea5d6e8"
   },
   "splatC": {
    "file": "PortHardingSplatC.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 38914,
-   "fileSha256": "0b01a3e73da3b5d9cec0f96da57ce25232c9f6e4d1eeb642d2a090d812ac3a7c",
-   "pixelsSha256": "adb998924e3b6311cf314c95c4d77d1b222803f5382f38829bbb5533133c6325"
+   "fileBytes": 38819,
+   "fileSha256": "755bb29f5ec59a8bd5e9a85f3a86a4b4435825a76fb966c2d328284bdf9d0d4e",
+   "pixelsSha256": "dafea3843fb4717c4b372d6e3211519c99126f2e1093a145320095e4df87f588"
   },
   "splatD": {
    "file": "PortHardingSplatD.png",
@@ -10871,9 +13217,9 @@
    "file": "PortHardingSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 65026,
-   "fileSha256": "64060df8cfdc82595399d9b6b1439be7345bbc92ba6cfab7f56600cd5fff9209",
-   "pixelsSha256": "dcc98793f1f74bfe031394feaef7a7c1125ef41f750992063e7c4a32c848b1b6"
+   "fileBytes": 64918,
+   "fileSha256": "ccd66103f167da0815fa78d269dfcd400b99d29fec5c1dfa468848f0b5abd652",
+   "pixelsSha256": "121fe17b8bff387598afa445eb2098820f39f0ea34e973310436fe96cdad1117"
   },
   "splatF": {
    "file": "PortHardingSplatF.png",

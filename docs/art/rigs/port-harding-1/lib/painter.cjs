@@ -31,6 +31,7 @@ const MORE = {
   mud: ['2f281d', '3f3526', '5a4c37', '75654c', '90806a', 'ab9d86', 'bdb8a9'], // brown mud, wet at the bottom of the ramp
   hay: ['5f4f24', '7d6a33', '9a8543', 'b49e55', 'cbb76d', 'ddcd8b'], // salt hay and marsh grass, cut
   straw: ['6b5d3b', '8a7a50', 'a79667', 'c1b183', 'd8caa1', 'ebe1c2'], // stubble, staves, new baskets
+  sea: ['4a544e', '5a645d', '656f67', '707a71', '7d867c', '8f968a'], // the harbour's own water over three metres and more, for water that is part of a piece
   slate: ['2f3a42', '3e4c55', '4f5f69', '64757e', '7d8d94', '9aa7ab'], // a blue-grey paint, this port's own trim
   bottle: ['15261f', '1f362b', '2b483a', '3a5c4a', '4f7460', '6e907c'], // bottle green paint, doors
   butter: ['7a6838', '98834a', 'b79f60', 'd0ba7c', 'e2d19c', 'f0e5c0'], // buttermilk paint, faded

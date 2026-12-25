@@ -83,7 +83,7 @@ const schemeOf = (kind, s) => { const L = schemes(kind); if (s == null) return L
 const WALK = new Map(); function walkOf(k, v) { const f = path.join(RIGS, typeof k.walk === 'function' ? k.walk(v) : k.walk); if (!WALK.has(f)) WALK.set(f, JSON.parse(fs.readFileSync(f, 'utf8'))); return WALK.get(f); }
 
 /* two draughts: the game grounds a boat on DraughtMeters of her asset; the sea crosses her planking at the smaller drawn draft */
-const deep = (k, v) => { const b = typeof k.boat === 'function' ? k.boat(v) : k.boat, f = b && path.join(RIGS, '../../../Assets/_Project/Data/Boats', b + '.asset'); return f && fs.existsSync(f) ? +fs.readFileSync(f, 'utf8').match(/DraughtMeters: ([\d.]+)/)[1] : k.draft; };
+const deep = (k, v) => { if (k.deep) return k.deep; const b = typeof k.boat === 'function' ? k.boat(v) : k.boat, f = b && path.join(RIGS, '../../../Assets/_Project/Data/Boats', b + '.asset'); return f && fs.existsSync(f) ? +fs.readFileSync(f, 'utf8').match(/DraughtMeters: ([\d.]+)/)[1] : k.draft; };
 
 // ---- lamps -----------------------------------------------------------------------------------------------------------------
 /* state: which lamps burn. dark: nothing. moored: wheelhouse and cabin glass. working: glass and deck lights (04:30 at the wall).

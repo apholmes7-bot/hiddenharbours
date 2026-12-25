@@ -9,7 +9,7 @@ The numbers live in `docs/art/rigs/port-harding-1/ground/plan.json`; this page s
 
 You tie up beside a deck, sleep, and wake at the foot of a wall as high as a house, sitting on the mud with the whole town looking down at you.
 
-It is a harbour that has no water in it, twice a day. Brown mud with a wet shine, grey shingle, gold salt marsh, and one thread of brook where the channel was. The boats lean on their fenders and people walk about between them in rubber boots. Six hours later you step from your rail straight on to the wharf, and the same people are up there, rolling barrels.
+It is a harbour that has no water in it, twice a day. Brown mud with a wet shine, grey shingle, gold salt marsh, and one thread of brook where the channel was. The boats lean on their fenders and people walk about between them in rubber boots. Six hours later, on the big tides, you step from your rail straight on to the wharf, and the same people are up there, rolling barrels.
 
 About two hundred people live here. They are farmers who fish and fishers who farm.
 
@@ -19,10 +19,10 @@ About two hundred people live here. They are farmers who fish and fishers who fa
 
 | The water | Height | What you see |
 |---|---|---|
-| Full | +5 | Boats ride level with the wharf; only the tips of the marsh grass stand out |
+| Full | +5 | On the big tides boats ride level with the wharf; only the tips of the marsh grass stand out |
 | Falling | +3 | The marsh is out, the ladders begin to show |
 | Half | 0 | The high flats are bare; there is still water at the wharf |
-| The last of it | -1.3 | Ankle deep at the wharf; the boats have sat down |
+| The last of it | -1.3 | Knee deep at the wharf; the boats have sat down |
 | Empty | -5 | Nothing but mud, and the brook |
 
 The foot of the wharf stands at -1.8, so **the harbour dries at every low water of the year**: for 4.8 hours of every turn on the biggest tides, for 2.5 on the smallest. At the top of a big tide 54 percent of the map is water. At the bottom it is 4 percent.
@@ -58,29 +58,32 @@ Every berth but one goes dry. That is the port. So each berth promises two thing
 
 | Berth | Longest | Deepest | Afloat, each turn | On the mud |
 |---|---|---|---|---|
-| The visitors' stage: **yours** | 14 m | 1.45 m | 6.5 hours | she sits on mud, beside a stage that sits with her |
-| The fishermen's berths, two | 21 and 26 m | 2.9 m | 4 to 5 hours | leaning on pole fenders |
+| The long wharf, west end: **yours** | 21 m | 2.9 m | a boat like your first proper one 6.6 hours, the deepest 4 to 5 | at the foot of the wall, on pole fenders, a ladder beside her |
+| The long wharf, middle: the fishermen's | 26 m | 2.9 m | 4 to 5 hours | the same |
+| The visitors' stage | 14 m | 1.45 m | 6.5 hours | beside a stage that sits down with her; no ladder |
 | **The tide berth, for cargo boats** | 46 m | 3.4 m | 3 to 5 hours | upright on a prepared bed of raked gravel over brush and timber |
 | The yard's timbers | 20 m | 2.9 m | 3 to 5 hours | upright on timbers, a hand over the mud |
 | The creek wharf | 12 m | 0.8 m | 6 hours | hay scows, flat on the mud |
-| The small boats' stage | 7 m | 0.55 m | 7 hours | skiffs and the weir boat |
+| The small boats' stage | 7 m | 0.55 m | 7 hours | skiffs and punts |
 | **The Hole, the ships' anchorage** | 75 m | 5.0 m | always | never: 5.7 m of water or more at the lowest tide, over half a metre under the deepest keel |
 
 **Cargo boats call here on their rounds.** The island coaster (36 m) and the fuel coaster (42 m) come to the tide berth on any tide, sit down, work their cargo while the water is away, and leave on a later one. The gear on the wharf is a five-tonne derrick on the edge, hand trucks and the freight shed; she uses her own gear too. The coastal packet (60 m) and the refrigerated ship (74 m) are too deep for it: they lie in the Hole between two buoys, always afloat, and the port's scow brings the goods up on the flood. No ship over 110 m comes here at all.
 
 ## The place, from the water in
 
-- **Twelve withies**, cut saplings with a rag of colour, mark the channel. At high water they are twigs in a wide brown lake. At low water they stand on dry ground beside the brook.
+- **Twelve withies**, cut saplings with a rag of colour, mark the channel. At high water they are twigs in a wide brown lake, their rags still clear of it. At low water you walk past most of them on dry ground, and they are as high as a house.
 - **The Hole** is the one deep place left, with Dulse Ledge along its north side.
 - **The weir** stands on the flats to the east: stakes, brush and net, with a long fence to the shore. A cart goes out to it when the water is gone. *It waits for a reader's answer; see below.*
 - **The long wharf**, 120 m, on 41 rows of piles, weed to the high mark. On it the salt house, the twine shed, the fish house, the tide office and the freight shed. Under it, at low water, a place to walk.
 - **The yard** east of it, with its timbers bedded in the mud and a shed open to the harbour.
-- **The store**, on posts over the mud, west of the wharf. Your stage lies below it, and a stair on wheels goes up from there.
+- **The store**, on posts over the mud, west of the wharf. The visitors' stage floats below it, and the brow, a stair on wheels, goes up from there.
 - **The street** runs along the top of the dyke: rooms, meals, post, hall, feed, boots, and houses in between, no two alike.
-- **The covered bridge** carries the farm road over the creek, with the sluice beside it that lets the meadows drain and shuts the sea out.
+- **The hard**, a ramp of packed shingle where carts go down to the flats.
+- **The covered bridge** carries the farm road over the creek, with the sluice beside it that lets the meadows drain and keeps storm water out.
 - **The upper lane** has the school, more houses and, on a knoll, the dark shingled church with its tower at one corner: the first thing you see from outside.
 - **The farm** at the west end: the great grey barn, the barrel works, the cider press, the apple store dug into its bank.
-- **The head marsh and the dyke**: a walk of three quarters of a kilometre round the head of the harbour, with hay on staddles on one side and drained meadow on the other.
+- **The head marsh and the dyke**: a walk of three quarters of a kilometre round the head of the harbour, with hay on staddles, short posts that keep it off the wet, on one side and drained meadow on the other.
+- **Behind the town**: three old apple orchards on the hill, spruce to the west and east, maple and birch to the north, and the brook coming down between them.
 - **The south side** has one hay barn and nobody. It is there to be quiet.
 
 37 buildings.
@@ -94,17 +97,17 @@ Every berth but one goes dry. That is the port. So each berth promises two thing
 | Going out | Lines are slacked, fenders set, the last boat away | The first boots on the marsh edge |
 | Gone | Quiet. Nets are mended, the forge works, somebody sleeps | Clams dug, the weir emptied into the cart, hulls scraped, the brook cleared, the cargo berth raked level |
 
-School, meals and the church keep to the clock. So does nothing else.
+The forge, the shops, the school and the church keep to the clock. Nothing else does: when it is full at midnight, the lamps are lit and the hoist goes.
 
 # What a player does there
 
 **Getting in.** It is a real voyage, close to five kilometres from home, and for a proper boat: the way is through the race at Fraser's Passage, and the water turns brown long before you see land. You come up Cobb's Flats on the flood, count the withies in, and have an hour or two of grace. Be late and you wait in the Hole for the next one, with a kettle on. The first time, someone on the wharf calls down how long you have. After that you read the tide board yourself.
 
-**The first morning.** Your berth is the visitors' stage. It costs you nothing to learn what it does: you wake with a list of a degree or two, the light is wrong, and there is a wall outside. Climb the brow, which was nearly level last night and is now a stair. Or put your boots on and step over the side.
+**The first morning.** Your berth is the west end of the long wharf, beside a ladder. Last night you stepped down to your boat from the deck. You wake with a list of a degree or two, the light is wrong, and there is a wall outside. Climb the ladder, twenty-odd rungs of it wet, and the town says good morning from the top. Or put your boots on and step over the side. Who does not care for ladders asks for the visitors' stage, which goes up and down with the water and has the brow for a stair.
 
 **On the mud.** With the water away you can walk where you sailed. Dig clams. Go in among the piles under the wharf, where things fall between the planks and are never looked for. Go out to the ledge for dulse, and be back in time: the water comes over the flats faster than you think, and the path home is the lowest part. It never drowns you. It takes your boots, your basket and your dignity, and someone comes for you in a skiff.
 
-**The yard.** There is no slip and no crane. You bring her in at high water, lay her on the timbers, and wait. Then you have one low tide, four or five hours, to scrape her, tar her, change a plank or a propeller. Do it yourself or pay hands to do it with you. If you are not done, she floats with half a clean bottom and you go again tomorrow. Up to twenty metres.
+**The yard.** There is no slip and no crane. You bring her in at high water, lay her on the timbers, and wait. Then you have one low tide, three and a half to five hours, to scrape her, tar her, change a plank or a propeller. Do it yourself or pay hands to do it with you. If you are not done, she floats with half a clean bottom and you go again tomorrow. Up to twenty metres.
 
 **What is sold here.** Weir herring and shad, clams, dulse, apples, cider, salt hay, barrels.
 **What is wanted.** Salt, twine, coal, machine parts, tar, rubber boots, window glass, and in winter anything fresh from the deep water, for nobody here can go every day.
@@ -113,20 +116,20 @@ School, meals and the church keep to the clock. So does nothing else.
 
 **Things to find.**
 - the ribs of an old boat, and the stumps of the first wharf, both under water most of the day
-- a drowned wood: stumps far older than the port, still rooted, only when it is lowest
-- the anchor nobody came back for
+- a drowned wood: stumps far older than the port, still rooted, out at every low water
+- the anchor nobody came back for, out only on the biggest tides
 - the highest tide there ever was, cut as a line in the bridge's stone. It is above your head
-- the path to the hay barn, and what lives in it
+- the path to the hay barn on the south side, where nobody goes
 
-**Things to photograph.** The same wharf twice. Your own boat, from underneath. Herons in the brook at dusk, geese on the marsh in the fall, porpoises following the flood up the channel and seals on the last bar: watched and photographed, never more. A raft of ice as big as a cart, standing on dry ground. Fog coming up the channel with only the withies in it.
+**Things to photograph.** The same wharf twice. Your own boat, from underneath. Herons in the brook at dusk, porpoises following the flood in from Cobb's Flats and seals on the last bar: watched and photographed, never more. A raft of ice as big as a cart, standing on dry ground. Fog coming up the channel with only the withies in it.
 
 **A reason to come in each season.**
 
 | Season | What brings you |
 |---|---|
 | Spring | Shad run up the brook, and everyone has a net out; the orchards flower; every hull in the port wants scraping |
-| Summer | Dulse on the racks, long evenings on the flats, hay on the marsh in the small tides of August |
-| Autumn | The best of it: apples, cider, geese, gold marsh, and all the barrels in the port going out full |
+| Summer | Dulse on the racks, long evenings on the flats, last year's hay going out by scow from the creek wharf |
+| Autumn | The best of it: apples, cider, a gold marsh and the salt hay cut on it in the small tides, and all the barrels in the port going out full |
 | Winter | Ice cakes on the mud. The harbour shuts and opens by the day. Few come, so whoever does is fed |
 
 **Which pillars it serves.** P1: the tide is the whole place. P2: one day your own cargo boat sits in the tide berth. P3: a port that works by the water, whether you are there or not. P5: a warm window seven metres over your head.
@@ -135,14 +138,14 @@ School, meals and the church keep to the clock. So does nothing else.
 
 ## With care
 
-People have lived on such a shore for thousands of years: this is home to the Mi'kmaq and the Wolastoqiyik. A weir of stakes and brush is far older than any port here. **Nothing in these pictures shows or names a community, clothing, boat or custom of theirs, and nothing was made up to fill the gap.** The weir is drawn as plainly as it can be, a working fence, and it is marked in the plan as *waiting*. It can be left out: nothing else leans on it.
+People have lived on such a shore for thousands of years: this is home to the Mi'kmaq and the Wolastoqiyik. A weir of stakes and brush is far older than any port here. **Nothing in these pictures shows or names a community, clothing, boat or custom of theirs, and nothing was made up to fill the gap.** The weir is drawn as plainly as it can be, a working fence, and it is marked *waiting* in the lists, with everything that goes with it: its store on the shore, one boat, four people's work, one of the ten scenes, and some of the herring. Leave those rows out and the flats are whole; the port has its living without them. Two people with nets at the brook, where the shad run, wait for the same answer.
 
 What a Mi'kmaw reader and a Wolastoqey reader should be asked, before any of this goes into the game:
 
 1. May a weir be shown here at all, and if so how? Who built it, who works it, and who should the player see at it?
 2. If it is worked by people of either nation, what must be right, and who should write and draw it?
 3. Is a player working at the weir for a day welcome, or is it to be watched only?
-4. The same three questions for shad in the brook, eels, clams, dulse and sweetgrass on the marsh: is any of it better left out, or better told by someone else?
+4. The same three questions for shad in the brook, clams and dulse: is any of it better left out, or better told by someone else? (No eel gear is drawn.)
 5. A drowned wood, a first wharf and old things in the mud can be found here. Is there anything of that kind a game should not let a player find or take?
 6. Whose name does this water have already, and should the port's people know it and say so?
 7. Is there anyone missing from this port who would be there?

@@ -6,7 +6,7 @@
 const P = module.exports = {};
 P.SIZE = [800, 560]; P.X0 = -400; P.Y1 = 280; P.PER = 2; P.RANGE = [-24, 24]; P.DEPTH = 0.643; P.UP = 0.766;
 P.ORIGIN = [-3620, -1540];
-P.frame = { rect: [-4020, -1820, -3220, -1260], cobbs_flats: [-3220, -2100, -2460, -1000], home: 'Fraser\'s Passage and Cobb\'s Flats lie between this port and home' };
+P.frame = { rect: [-4020, -1820, -3220, -1260], cobbs_flats: [-3220, -1980, -2020, -980], home: 'Fraser\'s Passage and Cobb\'s Flats lie between this port and home' };
 
 /* ---- the tide: ten metres from the lowest low to the highest high. One number, kept to everywhere ---- */
 P.TIDE = 5.0; P.NEAP = 2.25;
@@ -14,7 +14,7 @@ P.WATERS = [ // the five waters every shore piece and wharf is drawn for
   { id: 'full', name: 'Full', z: 5.0, say: 'the top of a big tide: boats ride level with the wharf' },
   { id: 'falling', name: 'Falling', z: 3.0, say: 'the marsh has come out; the ladders begin to show' },
   { id: 'half', name: 'Half', z: 0, say: 'the high flats are bare; there is still water at the wharf' },
-  { id: 'last', name: 'The last of it', z: -1.3, say: 'ankle deep at the wharf; the boats have sat down' },
+  { id: 'last', name: 'The last of it', z: -1.3, say: 'knee deep at the wharf; the boats have sat down' },
   { id: 'empty', name: 'Empty', z: -5.0, say: 'nothing but mud, and the brook' }];
 
 /* ---- the mud's edge: the foot of the banks, at about +2. The harbour lies inside this line and opens to the east ---- */
@@ -87,9 +87,9 @@ P.crib = { id: 'wharf.phg_creek', deck: [[-136, 86], [-110, 86], [-110, 96], [-1
 
 /* ---- floating stages, on poles; and the brow, a long stair on wheels, from the wharf down to them ---- */
 P.stages = [
-  { id: 'stage.phg_own', name: 'the visitors\' stage', at: [-83, 63.2], size: [18, 3.4], deck: .55, poles: [-91, -83, -75], poleTop: 7.4, rests: -1.8, what: 'yours when you come: it goes up and down with the water and sits on the mud between' },
+  { id: 'stage.phg_visitors', name: 'the visitors\' stage', at: [-83, 63.2], size: [18, 3.4], deck: .55, poles: [-91, -83, -75], poleTop: 7.4, rests: -1.8, what: 'for visitors who want no ladder: it goes up and down with the water and sits on the mud between' },
   { id: 'stage.phg_small', name: 'the small boats\' stage', at: [-104, 66.4], size: [12, 3], deck: .5, poles: [-109, -99], poleTop: 7.2, rests: -1.5, what: 'skiffs and the weir boat' }];
-P.brow = { id: 'brow.phg', hinge: [-60, 74.5, 5.8], length: 19.7, width: 1.3, lands: 'stage.phg_own', what: 'a stair on wheels: nearly level at the top of the tide, as steep as a roof at the bottom' };
+P.brow = { id: 'brow.phg', hinge: [-60, 74.5, 5.8], length: 19.7, width: 1.3, lands: 'stage.phg_visitors', what: 'a stair on wheels: nearly level at the top of the tide, as steep as a roof at the bottom' };
 
 /* ---- the yard: she sits on timbers and you work until the water is back ---- */
 P.yard = { id: 'yard.phg', name: 'the yard', what: 'timbers bedded in the mud under the yard\'s face, and posts to lean on', bed: [[63, 65], [89, 65], [89, 70.2], [63, 70.2]], top: -1.4, longest: 20, draught: 2.9, work: 'from the time her keel is dry until the water is back on it' };
@@ -127,17 +127,17 @@ L('hay_barn', 'the hay barn on the south side', -36, -236, 12, 8, 3.8, 6.9, { gr
 
 /* ---- ways ---- */
 P.roads = [
-  { id: 'road.phg.street', name: 'the street along the dyke', cls: 'route', surface: 'gravel', width: 5, pts: [[-143, 112], [-120, 112], [60, 112], [112, 113], [139, 117]], z: [6.9, 6.7, 6.7, 6.7, 6.7] },
-  { id: 'road.phg.west', name: 'the farm road, over the bridge and west', cls: 'route', surface: 'gravel', width: 4.4, pts: [[-165, 112], [-184, 113], [-226, 114.5], [-262, 117], [-306, 128], [-352, 130], [-400, 126]], z: [6.9, 6.8, 6.9, 7.1, 7.3, 7.1, 7], end: 'shut at the west edge' },
-  { id: 'road.phg.shore', name: 'the shore road', cls: 'route', surface: 'gravel', width: 4.4, pts: [[139, 117], [152, 127], [172, 137], [196, 168], [226, 203], [258, 236], [280, 262], [288, 282]], z: [6.7, 6.7, 6.8, 7.2, 7.8, 8.8, 10, 11], end: 'shut at the north edge' },
-  { id: 'road.phg.hill', name: 'the hill road', cls: 'route', surface: 'gravel', width: 4.4, pts: [[23, 112], [23, 126], [23, 142], [30, 164], [44, 190], [52, 224], [50, 282]], z: [6.7, 7.8, 9.7, 12, 14.2, 16.6, 18.6], end: 'shut at the north edge' }];
+  { id: 'road.phg_street', name: 'the street along the dyke', cls: 'route', surface: 'gravel', width: 5, pts: [[-143, 112], [-120, 112], [60, 112], [112, 113], [139, 117]], z: [6.9, 6.7, 6.7, 6.7, 6.7] },
+  { id: 'road.phg_west', name: 'the farm road, over the bridge and west', cls: 'route', surface: 'gravel', width: 4.4, pts: [[-165, 112], [-184, 113], [-226, 114.5], [-262, 117], [-306, 128], [-352, 130], [-400, 126]], z: [6.9, 6.8, 6.9, 7.1, 7.3, 7.1, 7], end: 'shut at the west edge' },
+  { id: 'road.phg_shore', name: 'the shore road', cls: 'route', surface: 'gravel', width: 4.4, pts: [[139, 117], [152, 127], [172, 137], [196, 168], [226, 203], [258, 236], [280, 262], [288, 282]], z: [6.7, 6.7, 6.8, 7.2, 7.8, 8.8, 10, 11], end: 'shut at the north edge' },
+  { id: 'road.phg_hill', name: 'the hill road', cls: 'route', surface: 'gravel', width: 4.4, pts: [[23, 112], [23, 126], [23, 142], [30, 164], [44, 190], [52, 224], [50, 282]], z: [6.7, 7.8, 9.7, 12, 14.2, 16.6, 18.6], end: 'shut at the north edge' }];
 P.lanes = [
   { id: 'lane.phg_upper', name: 'the upper lane', surface: 'gravel', width: 3.2, pts: [[-114, 141], [-60, 142], [23, 142], [62, 143.6], [84, 148], [100, 154]], z: [9.4, 9.6, 9.7, 10.2, 12, 13.8] },
   { id: 'lane.phg_wharf_w', onMade: true, name: 'the way to the wharf', surface: 'gravel', width: 4.4, pts: [[-22, 112], [-22, 104], [-22, 87]], z: [6.7, 6, 5.8] }, { id: 'lane.phg_wharf_e', onMade: true, name: 'the carters\' way', surface: 'gravel', width: 4.4, pts: [[50, 112], [50, 104], [50, 87]], z: [6.7, 6, 5.8] },
   { id: 'lane.phg_creek_wharf', onMade: true, name: 'to the creek wharf', surface: 'gravel', width: 3.4, pts: [[-122, 112], [-122, 104], [-122, 90]], z: [6.7, 5.9, 5.6] }, { id: 'lane.phg_yard', onMade: true, name: 'to the yard', surface: 'gravel', width: 3.6, pts: [[79, 112], [79, 102], [79, 82]], z: [6.7, 5.9, 5.8] },
   { id: 'lane.phg_marsh', name: 'the hay road', surface: 'earth', width: 3, pts: [[-268, 117.4], [-272, 100], [-272, 84], [-276, 70], [-284, 54]], z: [7.1, 6, 6.6, 4.5, 4.25] },
   { id: 'lane.phg_orchard', name: 'the orchard lane', surface: 'earth', width: 2.8, pts: [[44, 190], [6, 192], [-40, 190], [-84, 184], [-104, 168], [-114, 141]], z: [14.2, 13.8, 13.4, 13, 11.8, 9.4] },
-  { id: 'lane.phg_farm', name: 'the farm yard', surface: 'earth', width: 3.4, pts: [[-215.5, 114], [-215.5, 127], [-206, 144]], z: [6.9, 7.8, 10.2] },
+  { id: 'lane.phg_farm', name: 'the farm yard', surface: 'earth', width: 3.4, pts: [[-215.5, 114], [-215.5, 127], [-207.4, 142], [-204.4, 147.4]], z: [6.9, 7.8, 9.9, 10.6] },
   { id: 'lane.phg_south', name: 'the south track', surface: 'earth', width: 2.8, pts: [[-400, -170], [-330, -180], [-250, -198], [-160, -214], [-90, -230], [-36, -242], [30, -248], [90, -252], [150, -268], [170, -282]], z: [7.4, 7.2, 7, 6.8, 6.8, 6.8, 7, 7.4, 8.4, 9], end: 'shut at both edges' }];
 P.paths = [
   { id: 'path.phg_dyke', name: 'the walk on the dyke', width: 1.2, pts: P.dyke.pts, z: 6.7 },
@@ -145,12 +145,14 @@ P.paths = [
   { id: 'path.phg_school', name: 'the short cut to the school', width: 1.4, pts: [[-22, 116], [-22, 128], [-22, 142]] },
   { id: 'path.phg_church', name: 'the church path', width: 1.6, pts: [[100, 154], [100, 160]], z: [13.8, 14] }, { id: 'path.phg_church_down', name: 'from the church down to the shore road', width: 1.4, pts: [[100.6, 156.8], [106, 155.4], [120, 146], [134, 128], [139, 119]] },
   { id: 'path.phg_dulse', name: 'over the flats to Dulse Ledge', width: 1.6, pts: [[160, 62], [186, 66], [222, 58], [252, 46], [280, 42]], tide: 'dry below -1.9; you must be back before the water is' },
+  { id: 'path.phg_weir_store', name: 'from the weir men\'s store to the hard', width: 1.4, pts: [[120.3, 104.3], [129, 104.4], [141.4, 107.6]] },
   { id: 'path.phg_south_farm', name: 'to the hay barn', width: 1.6, pts: [[-36, -242], [-36, -237]] }];
 /* a trodden way from every door to its road. The door's place along the front is the picture's own, metres from the lot's middle */
-P.DOOR_AT = { bridge_house: -2.28, house_a: 1.03, post: 0, rooms: -.16, meals: .72, hall: 0, feed: -3.98, house_b: -.5, house_c: 0, house_d: -2.63, house_e: .14, house_f: -2.55, house_g: -1.56, house_h: -.94, school: -3.06, house_i: 1.19, house_j: 0, house_k: 0, church: 1, forge: .2, sail_loft: 3.59, dulse: 0 };
+P.DOOR_AT = { bridge_house: -2.28, house_a: 1.03, post: 0, rooms: -.16, meals: .72, hall: 0, feed: -3.98, house_b: -.5, house_c: 0, house_d: -2.63, house_e: .14, house_f: -2.55, house_g: -1.56, house_h: -.94, school: -3.06, house_i: 1.19, house_j: 0, house_k: 0, church: 1, forge: .2, salt: .63, twine: -.53, fish: 3.55, freight: 9.08, tide_office: 1.78, store: -1.59, tar: -1.72, weir_store: .34, apple_store: 0, yard_shed: 0, hay_barn: 0, sail_loft: 3.59, dulse: 0, cooper: -3.25, cider: -1.06, farmhouse: 1.41, barn: -1.08 };
+/* no door leaf: the front stands open */ for (const l of P.lots) if (/yard_shed|hay_barn/.test(l.id)) l.open_front = true;
 for (const l of P.lots) { const k = l.id.slice(8), dx = P.DOOR_AT[k]; if (dx == null) continue; l.door = [+(l.at[0] + dx).toFixed(2), l.at[1]]; const x = l.door[0], y1 = l.at[1] - .1; let to = null;
-  if (l.group === 'street') to = [x, 114.2]; else if (l.group === 'lane') { if (k === 'church') continue; const r = P.lanes[0].pts; for (let i = 1; i < r.length; i++) if (x >= r[i - 1][0] && x <= r[i][0]) to = [x, r[i - 1][1] + (r[i][1] - r[i - 1][1]) * (x - r[i - 1][0]) / (r[i][0] - r[i - 1][0]) + 1]; } else if (k === 'dulse') to = [x + 9, 134.6]; if (!to) continue;
-  /* feet cut the corner a little, each house to its own side */ const s = (Math.round(l.at[0]) % 2 ? 1 : -1) * Math.min(1.1, (y1 - to[1]) * .22), m = (y1 + to[1]) / 2; P.paths.push({ id: 'path.phg_door_' + k, name: 'to the door of ' + l.what, width: k === 'school' || k === 'hall' ? 1.8 : 1.2, pts: [[x, y1], [+(x + s * .3).toFixed(2), +m.toFixed(2)], [+(to[0] + s).toFixed(2), +to[1].toFixed(2)]], door: l.id }); }
+  if (l.group === 'street') to = [x, 114.2]; else if (l.group === 'lane') { if (k === 'church') continue; const r = P.lanes[0].pts; for (let i = 1; i < r.length; i++) if (x >= r[i - 1][0] && x <= r[i][0]) to = [x, r[i - 1][1] + (r[i][1] - r[i - 1][1]) * (x - r[i - 1][0]) / (r[i][0] - r[i - 1][0]) + 1]; } else if (l.group === 'farm') { if (k === 'apple_store') continue; const r = P.roads.find(q => q.id === 'road.phg_west').pts; for (let i = 1; i < r.length; i++) if (x <= r[i - 1][0] && x >= r[i][0]) to = [x, r[i - 1][1] + (r[i][1] - r[i - 1][1]) * (x - r[i - 1][0]) / (r[i][0] - r[i - 1][0]) + 2]; } else if (k === 'dulse') to = [x + 9, 134.6]; if (!to) continue;
+  /* feet cut the corner a little, each house to its own side */ const s = (Math.round(l.at[0]) % 2 ? 1 : -1) * Math.min(1.1, (y1 - to[1]) * .22), m = (y1 + to[1]) / 2; P.paths.push({ id: 'path.phg_door_' + k, name: 'to the door of ' + l.what, width: k === 'barn' || k === 'cooper' ? 2.8 : k === 'school' || k === 'hall' || k === 'cider' ? 1.8 : 1.2, pts: [[x, y1], [+(x + s * .3).toFixed(2), +m.toFixed(2)], [+(to[0] + s).toFixed(2), +to[1].toFixed(2)]], door: l.id }); }
 P.stairs = [{ id: 'stair.phg_bank', name: 'the stone stair by the store', at: [-64, 100], down: 'from the made ground to the mud', width: 2, z: [5.8, .6] }];
 
 /* the grass between the ways on the made ground: boats are hauled up on it, nets dried */
@@ -172,31 +174,31 @@ P.finds = [
   { id: 'find.phg_mark', what: 'the highest tide, cut in the bridge\'s stone', at: [-143.6, 107.4], when: 'always; best at a spring high water' }, { id: 'find.phg_anchor', what: 'an anchor nobody came back for', at: [232, -58], when: 'below -2.2' }, { id: 'find.phg_eagle', what: 'an eagle\'s tree over the south marsh', at: [204, -262], when: 'spring and summer' }];
 
 /* ---- marks up the channel: withies, poles with brush left on; coming in, red boards to starboard, green to port ---- */
-P.marks = [[384, 26], [384, -66], [232, 6], [226, -60], [176, 0], [168, -66], [116, -2], [110, -66], [60, -8], [36, -38], [32, 20], [4, 14]].map(([x, y], i) => ({ id: 'mark.phg_withy_' + (i + 1), what: 'withy', at: [x, y], colour: i % 2 ? 'green' : 'red', keep: i % 2 ? 'to port' : 'to starboard' }));
+P.marks = [[384, 26], [384, -66], [222, 9], [226, -60], [176, 0], [168, -66], [116, -2], [110, -66], [60, -8], [36, -38], [32, 20], [4, 14]].map(([x, y], i) => ({ id: 'mark.phg_withy_' + (i + 1), what: 'withy', at: [x, y], colour: i % 2 ? 'green' : 'red', keep: i % 2 ? 'to port' : 'to starboard' }));
 
 /* ---- berths. bed: what she sits on, or what lies under her. dries: she takes the ground there ---- */
 P.berths = []; const B = (id, name, x, y, len, draught, o) => P.berths.push(Object.assign({ id: 'berth.phg_' + id, name, x, y, maxLength: len, maxDraught: draught }, o));
-B('own', 'the visitors\' stage: yours', [-92, -74], 61.3, 14, 1.45, { dries: true, bed: -1.8, at: 'stage.phg_own' });
-B('wharf_1', 'the fishermen\'s berth, west', [-58, -34], 70, 21, 2.9, { dries: true, bed: -1.8, side: 'S', gear: 'ladder, pole fenders, a hand hoist on the fish house' }); B('wharf_2', 'the fishermen\'s berth, middle', [-32, -3], 70, 26, 2.9, { dries: true, bed: -1.8, side: 'S', gear: 'ladder, pole fenders, the wharf hoist' });
+B('stage', 'the visitors\' stage', [-92, -74], 61.3, 14, 1.45, { dries: true, bed: -1.8, at: 'stage.phg_visitors' });
+B('wharf_1', 'your berth: the long wharf, west end', [-58, -34], 70, 21, 2.9, { dries: true, bed: -1.8, side: 'S', yours: true, gear: 'ladder, pole fenders, a hand hoist on the fish house' }); B('wharf_2', 'the fishermen\'s berth, middle', [-32, -3], 70, 26, 2.9, { dries: true, bed: -1.8, side: 'S', gear: 'ladder, pole fenders, the wharf hoist' });
 B('tide', 'the tide berth, for cargo boats', [2, 58], 70, 46, 3.4, { dries: true, bed: -1.75, side: 'S', cargo: true, gear: 'a five-tonne derrick on the wharf\'s edge, a hand truck, the freight shed behind; she uses her own gear as well', ships: 'the island coaster (36 m, 2.9) on every tide; the fuel coaster (42 m, 3.2) on every tide' });
 B('grid', 'the yard\'s timbers', [64, 88], 76, 20, 2.9, { dries: true, bed: -1.4, side: 'S', gear: 'posts to lean on, staging, the tar house' }); B('creek', 'the creek wharf: scows and hay boats', [-134, -112], 86, 12, .8, { dries: true, bed: -.9, side: 'S', gear: 'a gin pole' });
 B('small', 'the small boats\' stage', [-110, -98], 64.7, 7, .55, { dries: true, bed: -1.5, at: 'stage.phg_small' });
 B('hole', 'the Hole: the ships\' anchorage', [262, 350], -22, 75, 5.0, { dries: false, bed: -11.2, swing: 'moored fore and aft between two buoys', cargo: true, gear: 'her own derricks into the port\'s scow, which goes up to the tide berth on the flood', ships: 'the coastal packet (60 m, 5.0) and the refrigerated ship (74 m, 4.9)' });
-P.moorings = [[-52, 34], [-30, 26], [-4, 32], [20, 24], [-74, 36], [96, 40], [118, 34]].map((at, i) => ({ id: 'mooring.phg_' + (i + 1), at, takes: i < 5 ? 'boats to 13 m' : 'the weir boats', dries: true }));
+P.moorings = [[-52, 34], [-30, 26], [-4, 32], [20, 24], [-74, 36], [96, 40], [118, 34]].map((at, i) => ({ id: 'mooring.phg_' + (i + 1), at, takes: i < 5 ? 'boats to 13 m' : 'the weir boats', waiting: i > 4 || undefined, dries: true }));
 P.hole_buoys = [[262, -22], [350, -22]];
 P.WATER_RULE = { afloat: 'only the Hole keeps a ship afloat on every tide. Everywhere else a boat floats in, sits down upright on the ebb and floats off on the flood', under_keel: .45 };
 
 /* ---- lamp posts ---- */
 P.lamps = []; { const l = (c, x, y, n) => P.lamps.push({ id: 'lamp.phg_' + n, c, at: [x, y] });
   [-57, -38.6, -26.6, -3, 14, 45, 57].forEach((x, i) => l('wharf', x, 71.2, 'wharf_' + (i + 1))); [63, 103].forEach((x, i) => l('wharf', x, 77.2, 'yard_' + (i + 1))); l('wharf', -134, 87.4, 'creek_1'); l('wharf', -111.4, 87.4, 'creek_2');
-  [[-138], [-114], [-98], [-80], [-62], [-42], [-24.6], [0], [19.8], [45], [64], [82, 115.3], [100, 115.2], [124, 118]].forEach(([x, y = 115], i) => l('street', x, y, 'street_' + (i + 1))); l('street', -168, 109.6, 'bridge_w'); l('street', -196, 110.5, 'farm_1'); l('street', -237, 112, 'farm_2');
+  [[-138], [-114], [-98], [-80], [-62], [-42], [-24.6], [0], [19.8], [45], [64], [82, 115.3], [100, 115.6], [124, 118]].forEach(([x, y = 115], i) => l('street', x, y, 'street_' + (i + 1))); l('street', -168, 109.6, 'bridge_w'); l('street', -196, 110.5, 'farm_1'); l('street', -237, 112, 'farm_2');
   l('street', 26.4, 130, 'hill_1'); l('street', 26.6, 145, 'hill_2'); l('street', -40, 144.6, 'lane_1'); l('street', -88, 144.4, 'lane_2'); l('street', 92, 153.4, 'church'); l('street', 137, 113.6, 'hard'); l('street', 162, 135.6, 'dulse'); l('wharf', -66, 101.6, 'stair'); }
 
 /* ---- where people stand and work. The tide decides, not the clock: when gives the water, not the hour ---- */
 P.stations = []; const S = (place, x, y, who, when, what) => P.stations.push({ id: 'station.phg_' + (P.stations.length + 1), place, at: [x, y], who, when, what });
 S('flats', 40, 38, 3, 'low', 'digging clams, a bucket each'); S('flats', -18, 46, 2, 'low', 'raking the drain clear, turning a mooring chain'); S('flats', 200, 40, 4, 'low', 'the weir: two inside with a dip net, two at the cart'); S('flats', 176, 48, 1, 'low', 'leading the horse and cart home'); S('flats', 306, 40, 3, 'low', 'picking dulse on the ledge'); S('flats', 76, 63, 3, 'low', 'scraping and tarring a hull on the timbers'); S('flats', 30, 61, 2, 'low', 'raking the tide berth\'s bed level'); S('flats', -44, 62.6, 2, 'low', 'under a boat with a lamp and a brush'); S('flats', -120, 82, 1, 'low', 'clearing the sluice'); S('flats', 120, 60, 2, 'low', 'baiting set lines on their stakes');
 S('wharf', -22, 72.4, 2, 'high', 'at the hoist, fish coming up in baskets'); S('wharf', 28, 73, 4, 'high', 'unloading the cargo boat'); S('wharf', -46, 72.2, 2, 'high', 'taking lines, and handing down a coil'); S('wharf', 6, 74.4, 1, 'high', 'chalking the next tide on the board'); S('wharf', -83, 63.2, 2, 'high', 'loading traps and bait from the stage'); S('wharf', -122, 90, 2, 'high', 'pitching hay on to a scow'); S('wharf', 80, 84, 2, 'high', 'floating a finished boat off, planing a plank'); S('wharf', 34, 75.6, 2, 'high', 'rolling barrels');
-S('street', -92, 98.6, 2, 'day', 'on the store\'s gallery'); S('street', -43, 93.2, 1, 'day', 'at the forge'); S('street', -30, 116.4, 2, 'day', 'in and out of the eating house'); S('street', -28, 144.6, 4, 'day', 'children, before school and after'); S('farm', -184, 118, 2, 'day', 'raising a barrel round a fire'); S('farm', -205, 118.6, 2, 'autumn', 'at the press'); S('farm', -20, 176, 4, 'autumn', 'picking apples'); S('farm', -300, 44, 4, 'late summer, neap tides', 'cutting and stacking salt hay'); S('farm', -154, 116, 1, 'day', 'leading a wagon over the bridge'); S('farm', -44, 210, 1, 'winter', 'pruning'); S('street', 160, 143, 2, 'summer', 'turning dulse on the racks');
+S('street', -92, 98.6, 2, 'day', 'on the store\'s gallery'); S('street', -43, 93.2, 1, 'day', 'at the forge'); S('street', -30, 116.4, 2, 'day', 'in and out of the eating house'); S('street', -28, 144.6, 4, 'day', 'children, before school and after'); S('farm', -184, 118, 2, 'day', 'raising a barrel round a fire'); S('farm', -205, 118.6, 2, 'autumn', 'at the press'); S('farm', -20, 176, 4, 'autumn', 'picking apples'); S('farm', -300, 44, 4, 'autumn, neap tides', 'cutting and stacking salt hay'); S('farm', -154, 116, 1, 'day', 'leading a wagon over the bridge'); S('farm', -44, 210, 1, 'winter', 'pruning'); S('street', 160, 143, 2, 'summer', 'turning dulse on the racks');
 
 /* ---- doors out ---- */
 P.doors = [{ id: 'door.phg_cobbs_flats', to: 'Cobb\'s Flats', by: 'water', edge: 'east', at: [400, -20], stretch: [-280, 280], open: 'all of it when the flats are covered; at low water only the channel, .4 m deep at the very lowest', world: [-3220, -1560] },
@@ -205,5 +207,5 @@ P.arrive = { at: [372, -20], heading: 'west', then: 'up the channel between the 
 
 /* ---- the ten scenes: 25 x 14 m each. at: the middle ---- */
 P.scenes = []; const C = (n, id, name, x, y, tide, hour, season) => P.scenes.push({ n, id: 'scene.phg_' + id, name, at: [x, y], box: [x - 12.5, x + 12.5, y - 7, y + 7], tide, hour, season });
-C('1a', 'wharf_high', 'The wharf, high water', -22, 67, 5, 'day', 'summer'); C('1b', 'wharf_low', 'The same wharf, low water', -22, 67, -5, 'day', 'summer'); C('2', 'weir', 'The weir at dusk', 198.4, 35, -5, 'dusk', 'summer'); C('3', 'under', 'Under the wharf, among the piles', -36, 71, -5, 'day', 'summer'); C('4', 'fog', 'Fog coming up the channel', 177.5, -2.5, -2, 'fog', 'summer'); C('5', 'orchard', 'The low orchard in October', -22, 176, -1.3, 'day', 'autumn');
+C('1a', 'wharf_high', 'The wharf, high water', -22, 67, 5, 'day', 'summer'); C('1b', 'wharf_low', 'The same wharf, low water', -22, 67, -5, 'day', 'summer'); C('2', 'weir', 'The weir at dusk', 198.4, 35.6, -5, 'dusk', 'summer'); C('3', 'under', 'Under the wharf, among the piles', -36, 71, -5, 'day', 'summer'); C('4', 'fog', 'Fog coming up the channel', 177.5, 0, -2, 'fog', 'summer'); C('5', 'orchard', 'The low orchard in October', -22, 176, -1.3, 'day', 'autumn');
 C('6', 'hay', 'Hay on the marsh', -298, 42, 3, 'day', 'autumn'); C('7', 'bridge', 'The covered bridge', -150, 110.5, -1.3, 'day', 'summer'); C('8', 'yard', 'A hull scraped before the tide is back', 77, 70, -5, 'day', 'summer'); C('9', 'ice', 'Ice cakes on the mud', -84, 63.5, -5, 'winter', 'winter'); C('10', 'night', 'A night flood, lamps on black water', -91, 95.5, 3, 'night', 'summer');
