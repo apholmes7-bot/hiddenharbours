@@ -54,7 +54,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 | Snow | whole-tone overlays, as the outskirts have them. The boards are swept on the wharf and trodden elsewhere. By night the snow is the lightest thing there is, on a roof as on the ground: the pictures lift it by a third |
 | Bog pools | small ones lie in the wet hollows of the pictures only (`lib/ground.cjs`). The splats ask for wet sedge there and hold no pool |
 | Colliders | every lot has a footprint and a door in `plan.json`; loose pieces have `metres`: across, deep, high |
-| Rooms | none is drawn. The shop's counter and scales are seen through its open front |
+| Rooms | none is drawn. The shop's counter and scales are seen through its window; the scales for fish stand in the open lean-to beside it |
 
 ## How it lies on the screen
 
@@ -113,8 +113,8 @@ New pictures only, four bytes a pixel, nothing compressed; `lists/memory.json` h
 ## Where the brief, the repository and this differ
 
 1. **The canon and the older pages still say "Northern Outport" and "Ironbound".** Here it is Hollett's Harbour and Gannet Head throughout. The old names need changing in the pages outside these folders; that was not touched.
-2. **The chart's gap is 50 m wide and straight.** This one is 15.5 m at its narrowest, lies between three pairs of rocks and has a corner behind it, so that it is deep and not a hole in a wall. The packet, 60 m long and 10.4 m wide, has 2.5 m on each side between the first pair, and at least 1.5 m where her stern swings. That is a tight fit on purpose; if the game steers her by a wider path, widen `P.coast` between y -44 and 24.
-3. **The chart put the harbour's head at y 100.** The bowl here reaches y 174.5 and opens to the west, because the village needed five levels of rock.
+2. **The chart's gap is 50 m wide and straight.** This one is 15.5 m at its narrowest, lies between three pairs of rocks and has a corner behind it, so that it is deep and not a hole in a wall. The packet, 60 m long and 10.4 m wide, has 1.7 m to spare at the tightest, on the course the plan gives. That is a tight fit on purpose; if the game steers her by a wider path, widen `P.coast` between y -44 and 24.
+3. **The chart put the harbour's head at y 100.** The bowl here reaches y 174.5 and opens to the west, because the village needed four levels of rock.
 4. **Height range -64 to 64.** No region has it yet.
 5. **The brief asks for the player's boat to come in through ice.** The main lane is 15 m at its narrowest, so the packet (10.4 m) can creep in. The two others that lead through are 9 m: a dragger (7 m) fits and has nothing to spare. Five lanes are dead ends on purpose.
 

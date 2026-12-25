@@ -2151,27 +2151,27 @@
      -120
     ],
     [
-     60.8,
+     61.2,
      -40
     ],
     [
-     60.7,
+     60.8,
      -12
     ],
     [
-     60.5,
+     59.6,
      0.4
     ],
     [
-     58.8,
+     58,
      14.6
     ],
     [
-     53.4,
+     52.8,
      27.9
     ],
     [
-     44.7,
+     44.4,
      39.3
     ],
     [
@@ -2754,7 +2754,7 @@
     ],
     "top": 1.9,
     "foot": -24,
-    "what": "always above water but in a storm; the swell goes white on it"
+    "what": "dry but at the highest tides and in a storm; the swell goes white on it"
    },
    {
     "id": "rock.hol_sister",
@@ -2782,7 +2782,7 @@
      9,
      6
     ],
-    "top": -1.7,
+    "top": -2.7,
     "foot": -22,
     "what": "never dry; it breaks in any swell and says where it is"
    }
@@ -3075,7 +3075,7 @@
     "beam": 5,
     "own": true,
     "not_when": "packet",
-    "note": "on the packet's day you lie at the lighter's mooring, or outside her",
+    "note": "on the packet's day you lie at the second visitors' mooring, mooring.hol_6, or outside her",
     "boats": 1,
     "water_box": [
      27,
@@ -6617,7 +6617,7 @@
   "rule": "at: the foot; z: the ground there",
   "list": [
    {
-    "id": "lamp.hol_stage_1",
+    "id": "lamp.hol_stair_foot",
     "at": [
      -134.6,
      124.3
@@ -6907,7 +6907,7 @@
   ]
  },
  "stands": {
-  "rule": "at: their feet; hours in the game's 24; seasons: sp su au wi or all",
+  "rule": "at: their feet; hours in the game's 24; seasons: sp su au wi or all. The place and roughly when; who is there to the minute is in lists/people.json, and that is the timetable",
   "list": [
    {
     "id": "stand.hol_stage_1_table",
@@ -7420,21 +7420,6 @@
     "z": 3.399
    },
    {
-    "id": "stand.hol_wharf_wait_c",
-    "job": "child",
-    "at": [
-     9.8,
-     170.2
-    ],
-    "hours": [
-     10,
-     14
-    ],
-    "seasons": "all",
-    "what": "waiting for whatever there is, nearest the edge",
-    "z": 3.399
-   },
-   {
     "id": "stand.hol_wharf_mail",
     "job": "mail carrier",
     "at": [
@@ -7853,21 +7838,6 @@
     "seasons": "all",
     "what": "out for air while there is a dance",
     "z": 8.021
-   },
-   {
-    "id": "stand.hol_hall_b",
-    "job": "neighbour",
-    "at": [
-     3.4,
-     193.9
-    ],
-    "hours": [
-     19,
-     23
-    ],
-    "seasons": "wi au",
-    "what": "the same",
-    "z": 7.997
    }
   ]
  },
@@ -8368,18 +8338,18 @@
    26.013
   ],
   "waterShare": {
-   "spring_low": 0.526,
+   "spring_low": 0.527,
    "mean": 0.531,
    "spring_high": 0.536
   },
   "paintM2": {
-   "Silt": 221588.25,
+   "Silt": 221634,
    "Ledge": 102013.25,
    "Heath": 98250.25,
-   "Shelf": 8828.75,
-   "Irishmoss": 6271.25,
+   "Shelf": 8836,
+   "Irishmoss": 6254,
    "Woodsfloor": 4312,
-   "Rockweed": 2510.5,
+   "Rockweed": 2474.75,
    "Grass": 1936,
    "Sedge": 1397.75,
    "Dirt": 398,
@@ -8392,9 +8362,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2740442,
-   "fileSha256": "b7843ed4601c7c687795c7c7690cc1e19ee9ae7079a9e8cfba1896035fc8910f",
-   "pixelsSha256": "a02b3ba1d342d333bf40600290d6e5e94db9b36195dbab0a0933e2ea97da1339"
+   "fileBytes": 2740398,
+   "fileSha256": "fdbcc598bce273f2c33d3ad9740c862ebd87e707969ed58395b56efe1a9cc4a8",
+   "pixelsSha256": "5bdae11f434bf82cf84f9a6fb6667cfd4b2cafe4cd184f39980b21e17c09a7a3"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -8416,9 +8386,9 @@
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19614,
-   "fileSha256": "4908d134e25f305cd37ea6cb3e84451a34d25723bb6250694442fd77da6eb96a",
-   "pixelsSha256": "b804dbdef6d269986b8d4ee7f984673d353fdf2307dfdf153b64162ac2b05183"
+   "fileBytes": 19589,
+   "fileSha256": "9d06856fbccea77f1cdfaa7d9bccb8e126ee2273972639510ad3f972d49df0c0",
+   "pixelsSha256": "a520ee39ea1afc36ca4ca207f7cd43f85a6586af0afed77d786c98e621648a24"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -8432,17 +8402,17 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79486,
-   "fileSha256": "b92b32ea87a4e605e778f9d6d813831c6cae1d219fd1a109dd1a764cb2cd6ef2",
-   "pixelsSha256": "3da4d8420ce08aa8364685db2d62b234c319e044232addd27dabc274db2a173f"
+   "fileBytes": 79422,
+   "fileSha256": "185734c11147a0da39b0cac3295f55d8f196a2ed3b3ce3f47cdab6a92734c653",
+   "pixelsSha256": "668bb81dabce97e7b190bf860b6143bf159ed847f99f2d97c53ea3b8e691bdbd"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17620,
-   "fileSha256": "28baba4af54297fa6e24c4c78e7d88387779b33a986ab469b70d5e7b3f637018",
-   "pixelsSha256": "f2cb62968643d841058ea24448d815e04d7a5e63e2dd4b4691e6a4d0822ec70b"
+   "fileBytes": 17565,
+   "fileSha256": "013a833d42524bc8ec5489fe721e8b2a9180b7a74150d94860c97cf7179fd46e",
+   "pixelsSha256": "d3eea9ffb013dc26248f8e5109211d2ff3cca201aa15621300c27b96ddfce98b"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",

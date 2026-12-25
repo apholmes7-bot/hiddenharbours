@@ -28,15 +28,15 @@ From the light to the wharf is about 230 metres of steering. With the camera clo
 | Rock | red sandstone, or grey granite | black-brown, bare, in steps |
 | Street | a road with cars or lorries | boardwalks and nine stairs. Goods go by barrow, by boat and on people's backs |
 | Houses | in a row | wherever the rock allows one, seven of them out on posts |
-| Trees | spruce | none by the houses; knee-high fir in the hollows behind |
+| Trees | spruce | none by the houses; stunted fir, waist to head high, in the hollows behind |
 | Fish | iced and sold the same day | split, salted and dried in the wind, and sold weeks later |
-| In black outline | roofs in a line | small roofs on five levels, poles under them, one light on a nose of rock |
+| In black outline | roofs in a line | small roofs on four levels, poles under them, one light on a nose of rock |
 
 ## What a player does here
 
-**The voyage.** It is the longest one there is. You need a boat with fuel for both ways, or a plan for fuel at the wharf. Fog, swell and ice are told at home by the old hands and on the wireless; whoever does not ask finds out. Turning back at Gannet Head is a good decision and the game should say so.
+**The voyage.** It is the longest one there is. You need a boat that carries fuel for both ways. Fog, swell and ice are told at home by the old hands and on the wireless; whoever does not ask finds out. Turning back at Gannet Head is a good decision and the game should say so.
 
-**The ice.** Early spring only. You steer along the lanes. A small pan can be pushed aside, a middle one stops you, a big one hurts the boat. Three lanes lead through: the middle one is 15 m wide and is the packet's road; one past the sunker and one past the seal rock are 9 m. Five more look as good and go nowhere. The lanes shift with the wind, so the way that was open in the morning may be shut at noon. On the lookout an old hand is always watching, and can tell you which is good today.
+**The ice.** Early spring only. You steer along the lanes. A small pan can be pushed aside, a middle one stops you, a big one hurts the boat. Three lanes lead through: the middle one is 15 m wide and is the packet's road; one past the sunker and one past the seal rock are 9 m. Five more look as good and go nowhere. The lanes shift with the wind, so the way that was open in the morning may be shut at noon. On the lookout one of the old hands is watching from six to six, and can tell you which is good today.
 
 **Dry fish.** This is the one port that wants your cod for salt and not for ice. Land it at a stage and it is split, salted and laid on the flakes. It takes days. It must be turned at noon, taken up before the dew and covered when it rains. You can do that work yourself, or leave a share to the family that does it. Dry salt cod keeps for ever and weighs a quarter: it is the best cargo home.
 
@@ -51,19 +51,19 @@ From the light to the wharf is about 230 metres of steering. With the camera clo
 
 A full hold of flour in November makes you a friend for life.
 
-**A berth.** Yours is the middle of the wharf, 20 m long, with more than 6 m of water at the lowest tide: enough for any boat you can own. On the packet's day the packet needs the whole wharf, and you lie at a mooring or outside her.
+**A berth.** Yours is the middle of the wharf: 20 m of it, for boats up to 15 m, with more than 6 m of water at the lowest tide. A dragger takes the east end, a trawler the packet's face on any day but hers, and anything longer lies at the outer buoy. On the packet's day the packet needs the whole wharf, and you lie at the visitors' mooring or outside her.
 
 **The yard.** One shed on the rock, one slip, and nothing over ten metres. The builder mends open boats and small decked ones, and will teach you to do the simple jobs. The paint left over from your boat is what the houses are painted with; if yours is a new colour, look at the houses next year.
 
 **The packet's day.** Once a week, if the ice lets her. Everybody is on the wharf. Barrels, sacks, a stove, the mail. The shop does a week's trade in a day. A player who carries cargo can take what is left over to the coves.
 
-**Ships that do not fit.** They lie to a big buoy outside, east of the gap, in 21 m of water, and never less than 9 m as they swing. The lighter goes out to them and brings the goods in. That is work for a player too, on a quiet day; in a southerly gale nobody lies there.
+**Ships that do not fit.** They lie to a big buoy outside, east of the gap, in 21 m of water, and never less than 8.7 m as they swing. The lighter goes out to them and brings the goods in. That is work for a player too, on a quiet day; in a southerly gale nobody lies there.
 
 **Berries.** On the barrens behind the houses, from the last week of High Summer into The Turn: cloudberries first, crowberries after. Everybody goes, and everybody knows a better place than yours.
 
 **The fiddle.** Saturday evenings in the hall. The fiddler fishes all week. They know one tune more each time you come.
 
-**Things to photograph.** The gap from inside with the light behind it. Seals on a pan. The grounded iceberg. The colours from the lookout. Fish drying in rows. The church window lit in snow. The white mark on the Black Wall, from the one place where it shows. Seals, whales and porpoise are watched and photographed here and nothing else.
+**Things to photograph.** The gap from inside with the light behind it. Seals on a pan. The grounded iceberg. The ice from the lookout. The colours of the whole village from the wind flakes, across the bowl. Fish drying in rows. The church window lit in snow. The white mark on the Black Wall, from the one place where it shows. Seals, whales and porpoise are watched and photographed here and nothing else.
 
 ## A reason to come in every season
 
@@ -81,13 +81,13 @@ A full hold of flour in November makes you a friend for life.
 | 3.30 to 5 | lamps on the stage heads, gear handed down, six skiffs out through the gap |
 | 7 to 9 | fish spread on the flakes, water fetched, hens fed, the shop opened |
 | 8.30 | the skiffs home, low in the water |
-| 9 to 12.30 | the splitting tables, all six |
-| 10 to 12, 13.30 to 16.30 | the old hands on the wharf bench; in spring they are up at the lookout, watching the ice |
+| 9 to 12.30 | the splitting tables, all six; the sixth crew starts at half past nine |
+| 10 to 12, 13.30 to 16.30 | the old hands on the wharf bench; in spring one of them is up at the lookout, by turns, watching the ice |
 | 12 to 14 | fish turned; children out of school |
 | 13 to 17 | nets, the yard, fish weighed at the shop's side door |
 | 16 to 18 | fish taken up and covered |
 | dusk to 23 | windows, 24 lamp posts, lanterns on the boards, the hall on a Saturday |
-| all night | the light, the wharf's lamps, the midwife's door, and one lamp in the church window for whoever is still out |
+| all night | the light, the wharf's lamps, the midwife's door, the window where there is a new child, and one lamp in the church window for whoever is still out |
 
 On a wet or foggy day the flakes are covered and nobody is at them. In a gale nobody goes out: the lines on the wharf are doubled, and those who are not needed are at the windows.
 
@@ -97,18 +97,19 @@ Depths are at the lowest tide.
 
 | Place | Water | For |
 |---|---|---|
-| Outside, on the line to the gap | 24 to 30 m | |
+| Outside, on the line to the gap | 30 to 35 m, shoaling to 13 m just before the gap | |
 | The gap | 12 m deep, 15 m wide where it is narrowest | everything up to the packet, one at a time |
 | The way in behind it | 11 m, then 6.5 m or more | the same |
-| The turning place | 6.5 m, 64 m across | the packet turns here on her lines |
+| The turning place | 6.5 m, 5.6 m at its edge; 64 m across | the packet turns here on her lines |
 | The wharf, packet's face | 6.3 m, 72 m long | the packet draws 5.0 |
-| Your berth | 6.4 m | any boat you can own |
+| Your berth | 6.4 m, 20 m long | boats up to 15 m |
+| The wharf, east end | 6.3 m, 27 m long | a dragger, 25 m; a trawler of 38 m takes the packet's face |
 | The lighter's berth, west end | 6.3 m | the lighter draws 0.9 |
 | Stage heads | 2.4 m at the shallowest | skiffs and dories, up to 0.8 |
 | The small moorings | 2.3 m by the stages, 4.8 m by the wharf | boats up to 10 m |
-| The outer buoy | 21 m at the buoy, 9 m at the least in the 118 m a ship swings | ships up to 110 m |
+| The outer buoy | 21 m at the buoy, 8.7 m at the least in the 118 m a ship swings | ships up to 110 m |
 
-The packet is 60 m long and 10.4 m wide, so she has two and a half metres on each side between the first rocks, and no more than that again where her stern swings. She comes in at slack water, slowly, and everybody watches.
+The packet is 60 m long and 10.4 m wide, so where it is tightest she has not quite two metres to spare on a side. She comes in at slack water, slowly, and everybody watches.
 
 ## Names, only proposed
 
@@ -150,6 +151,6 @@ The kit has one winter cut: a padded knee-length coat, a scarf, a bobble hat, mi
 ## Changed from the concept
 
 - The gap is narrower (15 m), lies between three pairs of rocks instead of one, and has a corner behind it. The concept's was straight, and you saw the houses from the sea.
-- The village stands on five levels of rock, the houses on three of them. The concept had them in one row over the water.
+- The village stands on four levels of rock, the houses on three of them. The concept had them in one row over the water.
 - The church and the school are up on the hill and not among the houses.
 - Added: the lookout, the wind flakes on the open side, the lighter, the outer buoy, the root cellars, the goats.

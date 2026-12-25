@@ -1,6 +1,6 @@
 {
  "schema": "holletts-harbour/placements@1",
- "note": "at: region metres, x east, y north, 32 px both ways: the thing's foot. z: metres above mean water. sortY: the line it is sorted at where that is not its own y. floor: something to walk on, drawn before all who stand on it. flat: laid on the ground before everything that stands. cut: [x0, x1, y0, y1], what shows of it. when: hours as pairs, 0 to 24, over midnight allowed; season and weather, a|b, ! means not; day: packet, only on her day, or !packet. Weather is one of day, dawn, fog, storm; rain counts as storm here; ! covers the whole list after it. A building's piece has the name of its lot. Ids are proposals.",
+ "note": "at: region metres, x east, y north, 32 px both ways: the thing's foot. z: metres above mean water. sortY: the line it is sorted at where that is not its own y. floor: something to walk on, drawn before all who stand on it. flat: laid on the ground before everything that stands. cut: [x0, x1, y0, y1], what shows of it. when: hours as pairs, 0 to 24, over midnight allowed; season and weather, a|b, ! means not; day: packet, only on her day, or !packet. A flake's four states share its id: one of them is there at a time. Weather is one of day, dawn, fog, storm; rain counts as storm here; ! covers the whole list after it. A building's piece has the name of its lot. Ids are proposals. buildings: size is across and deep on the plan, door the place before it. boats: at is the middle of the hull at the waterline, on the map; berth or mooring says what she lies to; dry: hauled up. A boat beside a deck is drawn (deck - tide) x 0.766 m further south.",
  "offset": "shared frame = region + (4040, 2480)",
  "kits": {
   "b_ep_black_e": {"reuse":"lib/life2.cjs","rig":"birds-2","what":"a great black-backed gull stands, east","metres":[1.6,0.7]},
@@ -4421,7 +4421,7 @@
   {"id":"place.hol_goods_boot_boxes_1","piece":"goods_boot_boxes","at":[15.4,174],"z":3.4,"when":{"season":"summer"}},
   {"id":"place.hol_goods_fish_bundles_1","piece":"goods_fish_bundles","at":[27.6,174],"z":3.4,"when":{"season":"summer|autumn"}},
   {"id":"place.hol_goods_empties_2","piece":"goods_empties","at":[27.6,174],"z":3.4,"when":{"season":"winter"}},
-  {"id":"place.hol_goods_crates_1","piece":"goods_crates","at":[31.4,174],"z":3.4,"when":{"day":"plain"}},
+  {"id":"place.hol_goods_crates_1","piece":"goods_crates","at":[31.4,174],"z":3.4,"when":{"day":"!packet"}},
   {"id":"place.hol_goods_rope_1","piece":"goods_rope","at":[34.6,174],"z":3.4},
   {"id":"place.hol_goods_lumber_1","piece":"goods_lumber","at":[50.2,174],"z":3.4,"when":{"season":"!winter"}},
   {"id":"place.hol_goods_coal_sacks_1","piece":"goods_coal_sacks","at":[49.6,174],"z":3.4,"when":{"season":"winter"}},
@@ -4856,7 +4856,7 @@
   {"id":"flake.hol_7","piece":"flake_7_fish","at":[18.4,102.6],"z":7.97,"when":{"hours":[[8,16]],"weather":"!storm|fog","season":"summer|autumn"}},
   {"id":"flake.hol_7","piece":"flake_7_piled","at":[18.4,102.6],"z":7.97,"when":{"hours":[[16,8]],"weather":"!storm|fog","season":"summer|autumn"}},
   {"id":"flake.hol_7","piece":"flake_7_covered","at":[18.4,102.6],"z":7.97,"when":{"weather":"storm|fog","season":"summer|autumn"}},
-  {"id":"lamp.hol_stage_1","piece":"lamp_post","at":[-134.6,124.3],"z":3.39},
+  {"id":"lamp.hol_stair_foot","piece":"lamp_post","at":[-134.6,124.3],"z":3.39},
   {"id":"lamp.hol_turn_1","piece":"lamp_post_b","at":[-124.5,137.4],"z":3.4},
   {"id":"lamp.hol_stair_b","piece":"lamp_post","at":[-111,141.5],"z":3.38},
   {"id":"lamp.hol_loft","piece":"lamp_post_b","at":[-98.2,157.2],"z":3.37},
@@ -5066,6 +5066,6 @@
   {"id":"boat.hol_skiff_6_w","picture":"trap_skiff_w_c_dry","what":"the trap skiff of stage 6, hauled up and shored","dry":true,"at":[-158,113.6],"length":8.2,"beam":2.5,"draught":0.8,"when":{"season":"winter"}},
   {"id":"boat.hol_skiff_6_s","picture":"trap_skiff_w_c_dry","what":"the trap skiff of stage 6, hauled up and shored","dry":true,"at":[-158,113.6],"length":8.2,"beam":2.5,"draught":0.8,"when":{"weather":"storm","season":"spring|summer|autumn"}},
   {"id":"boat.hol_cradle","picture":"hull:lobster_inshore:E:ochre:dark:dry:bottom=old:lift=0.46","what":"on the slip's cradle, being caulked: 8.6 m, near the most the yard takes","dry":true,"at":[-160,107],"length":8.6,"beam":3.456,"draught":1.15},
-  {"id":"boat.hol_ship","picture":"hull:side_dragger:W:moss-green:moored","what":"a dragger lying to the outer buoy, waiting for her fish","at":[281,-161],"length":25,"beam":7,"draught":2.9,"when":{"weather":"day","season":"summer|autumn","day":"!packet"}}
+  {"id":"boat.hol_ship","picture":"hull:side_dragger:W:moss-green:moored","what":"a dragger lying to the outer buoy, waiting for her fish","mooring":"mooring.hol_outer","at":[281,-161],"length":25,"beam":7,"draught":2.9,"when":{"weather":"day","season":"summer|autumn","day":"!packet"}}
  ]
 }

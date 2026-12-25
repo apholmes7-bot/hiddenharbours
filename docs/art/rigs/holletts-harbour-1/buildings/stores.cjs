@@ -77,7 +77,7 @@ function room(L, x, y, w, h, o, fn) { const p = pen(L, { lit: o.lit }), foot = y
   fn(p, x, foot, w, h); L.day.shadeRect(x, y, w, 4, -1); L.day.shadeRect(x, y, 3, h, -1); L.clip(was); }
 /* a lantern on a hook: iron, a globe, a wire. (x, y): the hook */
 function lantern(L, x, y, id, o = {}) { const d = L.day, n = L.night; const r = (X, Y, w, h, v, u) => { d.rect(X, Y, w, h, v); n.rect(X, Y, w, h, u == null ? c('warm', 0) : u); }; r(x, y, 1, 4, c('char', 4)); r(x - 3, y + 4, 7, 2, c('rust', 3)); r(x - 2, y + 3, 5, 1, c('rust', 4)); r(x - 3, y + 6, 7, 6, c('hcr', 5), c('warm', 6)); r(x - 3, y + 6, 1, 6, c('rust', 2), c('warm', 4)); r(x + 3, y + 6, 1, 6, c('rust', 2), c('warm', 4)); r(x - 3, y + 12, 7, 3, c('rust', 2), c('warm', 1)); L.hold(x - 4, y, 9, 16); L.lamp(id, [x, y + 9], Object.assign({ heightM: 1.7, what: 'a lantern on its hook' }, o)); }
-/* a bulb under a tin shade over a door, on an iron arm */
+/* a lantern under a tin shade over a door, on an iron arm */
 const goose = (L, x, y, out = 11) => F.gooseneck(L, x, y, out);
 /* a boarded leaf. back: its ledges and brace show, it stands folded open; else its strap hinges. hinge: 'l' or 'r' */
 function leaf(L, x, y, w, h, rampName, s, o = {}) { const d = L.day, R = rng('leaf' + x + ',' + y + (o.key || '')), q = o.plank || 8; d.rect(x, y, w, h, c(rampName, s)); for (let i = x, k = 0; i < x + w; i += q, k++) { if (R.ok(.3)) d.rect(i, y, Math.min(q, x + w - i), h, c(rampName, s + (R.ok(.6) ? -1 : 1))); if (k) d.shadeRect(i, y, 1, h, -1); }

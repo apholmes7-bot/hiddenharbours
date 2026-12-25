@@ -6543,7 +6543,7 @@
      "eastM": -0.313,
      "heightM": 2.3,
      "reachM": 6,
-     "what": "the bulb over the shed's door"
+     "what": "the lantern over the shed's door"
     }
    ]
   },
@@ -6646,7 +6646,7 @@
      "eastM": -0.625,
      "heightM": 1.6,
      "reachM": 5.4,
-     "what": "the bulb inside the third stage's open door"
+     "what": "the lantern inside the third stage's open door"
     }
    ]
   },
@@ -6931,7 +6931,7 @@
      "eastM": 0.063,
      "heightM": 2.25,
      "reachM": 6,
-     "what": "the bulb over the shed's door"
+     "what": "the lantern over the shed's door"
     }
    ]
   },

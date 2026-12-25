@@ -12,7 +12,7 @@ put('goods_empties', 13, 174, { season: 'spring|summer' }); put('goods_herring_b
 put('goods_coal_bin', 20.3, 174, { season: 'autumn|winter' }); put('goods_salt_sacks', 20.4, 174, { season: 'spring|summer' });
 put('goods_mitts', 15.4, 174.1, { season: 'winter|spring' }); put('goods_berries', 15.4, 174, { season: 'autumn' }); put('goods_boot_boxes', 15.4, 174, { season: 'summer' });
 put('goods_fish_bundles', 27.6, 174, { season: 'summer|autumn' }); put('goods_empties', 27.6, 174, { season: 'winter' });
-put('goods_crates', 31.4, 174, { when: 'plain' }); put('goods_rope', 34.6, 174);
+put('goods_crates', 31.4, 174, { when: '!packet' }); put('goods_rope', 34.6, 174);
 
 /* ---- the back row, before the store */
 put('goods_lumber', 50.2, 174, { season: '!winter' }); put('goods_coal_sacks', 49.6, 174, { season: 'winter' });

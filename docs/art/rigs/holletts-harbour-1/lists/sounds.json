@@ -1,13 +1,13 @@
 {
  "schema": "holletts-harbour/sounds@1",
- "note": "sounds the region expects. at: a point or a line, region metres, or a word for what moves; reach: metres at which it is gone. No file exists for any of them.",
+ "note": "sounds the region expects. at: a point or a line, region metres, or a word for what moves; reach: metres at which it is gone, none where it is everywhere. hours: pairs, 0 to 24; lit: with the light; season: a|b, ! means not; when: weather, or packet for her day, in the same words; day: a day of the week. loop: it goes on as long as it is true; every: how often else; louder: what brings it up; note: anything more. No file exists for any of them.",
  "sounds": [
   {"id":"sound.hol_swell_heads","what":"long swell on the open side of the black heads: a heave, then water falling back out of the cracks","at":[[-130,-8],[20,-26],[48,-40],[86,-42],[250,-34]],"reach":110,"loop":true,"louder":"with the sea; a boom in a gale"},
   {"id":"sound.hol_sunker","what":"the sunker breaking: one hiss, long after the wave has passed you","at":[-52,-70],"reach":90,"every":"by the sea: 6 to 20 s","louder":"at low water"},
   {"id":"sound.hol_gap_in","what":"the swell shut out behind you: every sound of your own boat comes back off the rock","at":[[61,-40],[59,22]],"reach":40,"loop":true,"note":"a change of room, not a sound: outside, an open one; in the gap, a hard short echo; in the bowl, a wide soft one"},
   {"id":"sound.hol_gap_drip","what":"water running down the Black Wall","at":[60,65.6],"reach":34,"loop":true},
   {"id":"sound.hol_fog_horn","what":"a hand horn at the light: two short, one long","at":[50,-25.8],"reach":700,"when":"fog","every":"60 s"},
-  {"id":"sound.hol_light_clockwork","what":"the light's clockwork, only at its foot","at":[50,-25.8],"reach":7,"loop":true,"hours":"dusk to dawn"},
+  {"id":"sound.hol_light_clockwork","what":"the light's clockwork, only at its foot","at":[50,-25.8],"reach":7,"loop":true,"lit":"dusk to dawn"},
   {"id":"sound.hol_outer_buoy","what":"the big buoy: a chain taking up, a slap","at":[262,-160],"reach":60,"loop":true},
   {"id":"sound.hol_ice_grind","what":"pans working on one another: a low groan with a squeak in it, near and far","at":[[-300,-200],[300,-200]],"reach":160,"loop":true,"season":"spring","louder":"with the swell"},
   {"id":"sound.hol_ice_brash","what":"brash along the hull, like gravel in a pail","at":"your boat","reach":20,"season":"spring","loop":true},
@@ -38,7 +38,7 @@
   {"id":"sound.hol_boards","what":"feet on the boards: hollow over a gap, dull on the rock","at":[[-140,134],[-46,176]],"reach":12,"hours":[[6,22]],"every":"with each walker"},
   {"id":"sound.hol_hens","what":"hens, content","at":[-88.3,173.2],"reach":24,"hours":[[6,19]],"when":"!storm"},
   {"id":"sound.hol_wash","what":"washing cracking in the wind","at":[-163.6,145.2],"reach":24,"hours":[[9,17]],"season":"spring|summer|autumn","when":"day"},
-  {"id":"sound.hol_axe","what":"an axe, a split, a stick thrown on the pile","at":[-152,158.8],"reach":60,"hours":[[14,15.5]],"when":"!storm"},
+  {"id":"sound.hol_axe","what":"an axe, a split, a stick thrown on the pile","at":[-152,158.8],"reach":60,"hours":[[15,17]],"season":"autumn|winter","when":"!storm"},
   {"id":"sound.hol_doors","what":"a storm door, a latch, a word called after somebody","at":[[-150,140],[-20,196]],"reach":20,"hours":[[6,22]],"every":"now and then"},
   {"id":"sound.hol_stove_pipes","what":"wind over the stovepipes","at":[[-160,150],[-20,200]],"reach":30,"loop":true,"louder":"with the wind"},
   {"id":"sound.hol_knitting","what":"needles, and talk that does not need them watched","at":[-77,180],"reach":7,"hours":[[15,17]],"season":"!winter","when":"day"},
@@ -52,8 +52,8 @@
   {"id":"sound.hol_pickers","what":"berries in the bottom of an empty tin","at":[-197,208],"reach":12,"hours":[[10,16]],"season":"autumn","when":"!storm"},
   {"id":"sound.hol_pond","what":"a pond's small waves; a gull washing","at":[-66,236],"reach":20,"loop":true,"season":"spring|summer|autumn"},
   {"id":"sound.hol_pond_ice","what":"the pond's ice singing in the frost","at":[-66,236],"reach":90,"season":"winter","hours":[[17,24],[0,8]]},
-  {"id":"sound.hol_gale","what":"the whole bowl in a gale: a roar over the top of the hill, and gusts that come down and hit the water","at":"everywhere","reach":0,"when":"storm","loop":true},
-  {"id":"sound.hol_rain","what":"rain on felt, on shingle, on a tarpaulin","at":"everywhere","reach":0,"when":"storm","loop":true},
-  {"id":"sound.hol_snow","what":"snow: the boards go quiet, and the sea is the only thing left","at":"everywhere","reach":0,"season":"winter","loop":true}
+  {"id":"sound.hol_gale","what":"the whole bowl in a gale: a roar over the top of the hill, and gusts that come down and hit the water","at":"everywhere","when":"storm","loop":true},
+  {"id":"sound.hol_rain","what":"rain on felt, on shingle, on a tarpaulin","at":"everywhere","when":"storm","loop":true},
+  {"id":"sound.hol_snow","what":"snow: the boards go quiet, and the sea is the only thing left","at":"everywhere","season":"winter","loop":true}
  ]
 }
