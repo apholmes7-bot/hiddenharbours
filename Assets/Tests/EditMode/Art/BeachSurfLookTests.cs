@@ -1238,6 +1238,80 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(pattern < closed && closed < IndexOf(src, "float gaps = patches < opened ? 1.0"), "the pattern closes before it is cut");
         }
 
+        // ---- the next crest's leading edge spares the old foam ----------------------------------------------------
+
+        /// <summary>The twin of the raft block's end: x = the share kept of the foam already on the water, y = the crest's own
+        /// share. <paramref name="gaps"/> is the opening there (<see cref="RaftOpening"/>), <paramref name="spare"/> the dial
+        /// _SurfShoreLip.w: 0 = the crest's leading bites cut everything, 1 = the crest alone.</summary>
+        static Vector2 LeadingBite(Vector4 rafts, float gaps, float lip, float behind, float drain, float afloat, float spare)
+        {
+            float crest = 1f;
+            if (lip > 0f && behind < 0.5f * rafts.z && drain >= 1f - 0.5f * afloat)
+            {
+                spare = Mathf.Clamp01(spare);
+                crest = 1f - spare * Mathf.Clamp01(rafts.w);
+                gaps = Mathf.Max(gaps, 1f - spare);
+            }
+            return new Vector2(1f - gaps * Mathf.Clamp01(rafts.w), crest);
+        }
+
+        /// <summary>
+        /// Once a beat, about a second before each breaker, the heart of the last wave's foam went out for a tenth of a second
+        /// in a band one march step wide, ending on a ruled line, and came back under the new crest. The crest's leading edge
+        /// takes small bites, and it took them from all the foam, before any of its own white was drawn.
+        /// </summary>
+        [Test]
+        public void TheNextCrestsLeadingEdge_NeverPutsOutTheOldFoam_AndKeepsItsOwnBites()
+        {
+            string src = Src(), mat = Mat();
+            Vector4 rafts = MatVector("_SurfRafts"), travel = MatVector("_SurfLipTravel");
+            float width = MatValue(mat, "_SurfLipWidth"), thrown = MatValue(mat, "_SurfLipThrow"), floor = MatValue(mat, "_ShoreSlopeFloor");
+            // The shader in hand: without the crest's own cut a bite is taken from everything, whatever the dial says.
+            bool cured = src.Contains("lip *= crestKeep;") && src.Contains("gaps = max(gaps, 1.0 - spare);");
+            float spare = cured ? MatVector("_SurfShoreLip").w : 0f, bite = Mathf.Clamp01(rafts.w);
+            Assert.Greater(bite, 0.5f, "the bites are worth seeing");
+            // The flat shore of the films: a five second beat, breaking inside 0.375 m of water, one march step across.
+            const float beat = 5.06f, gravity = 9.81f, step = 2f, outer = 0.375f, breaking = 0.78f;
+            float Smooth(float to, float v) { float s = Mathf.Clamp01(v / to); return s * s * (3f - 2f * s); }
+            int bites = 0;
+            foreach (float depth in new[] { 0.28f, 0.30f, 0.32f, 0.34f })
+            for (float t = -1.6f; t < -0.6f; t += 1f / 60f)                  // seconds to the crest, at sixty frames a second
+            {
+                float pulse = Mathf.Pow(0.5f + 0.5f * Mathf.Cos(2f * Mathf.PI * t / beat), 2.6f), throwM = breaking * depth * pulse * thrown;
+                float age = WaterSurface.ShoreSurfLipAgeM(-t * Mathf.Sqrt(gravity * depth), throwM, depth, depth, outer, floor, 0f, step, 1f, 1f, travel);
+                float behind = WaterSurface.ShoreSurfLipBehind01(age, throwM, width), lip = pulse * (1f - Smooth(width, Mathf.Abs(age - throwM)));
+                for (float drain = 0f; drain <= 1.0001f; drain += 0.05f)
+                    foreach (float gaps in new[] { 0f, 0.5f, 1f })           // whole foam, an opening's rim, an opening
+                    {
+                        Vector2 keep = LeadingBite(rafts, gaps, lip, behind, drain, 1f, spare), old = LeadingBite(rafts, gaps, lip, behind, drain, 1f, 0f);
+                        Assert.AreEqual(1f - gaps * bite, keep.x, 1e-6f, $"the old foam (drain field {drain:F2}) goes out in {depth:F2} m of water "
+                            + $"{-t:F2} s before the crest, under a crest of only {lip:F4}");
+                        Assert.AreEqual(1f, old.y, "the dial at 0 leaves the crest to the shared cut");
+                        if (gaps > 0f || old.x > 0.999f) continue;
+                        bites++;
+                        Assert.AreEqual(1f - bite, old.x, 1e-6f, "the dial at 0 is the shared cut as it was");
+                        Assert.AreEqual(old.x * old.y, keep.x * keep.y, 1e-6f, "and the crest's own bite is as deep as it was");
+                    }
+            }
+            Assert.Greater(bites, 50, "the leading edge does pass over the old foam here");
+
+            int opening = IndexOf(src, "float gaps = patches < opened ? 1.0");
+            int rule = IndexOf(src, "if (surfLip > 0.0 && surfShore > 0.0 && surfLipBehind < 0.5 * _SurfRafts.z && drainField >= 1.0 - 0.5 * afloat)");
+            int dial = IndexOf(src, "float spare = saturate(_SurfShoreLip.w);");
+            int own = IndexOf(src, "crestKeep = 1.0 - spare * saturate(_SurfRafts.w);");
+            int shared = IndexOf(src, "gaps = max(gaps, 1.0 - spare);");
+            int all = IndexOf(src, "raftKeep -= gaps * saturate(_SurfRafts.w);");
+            int broken = IndexOf(src, "lip *= brokenCover;");
+            int cut = IndexOf(src, "lip *= crestKeep;");
+            int laid = IndexOf(src, "float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);");
+            int joined = IndexOf(src, "surfJoinLip = lip * _SurfLipColor.a");
+            int deposit = IndexOf(src, "if (joinResidue || drainRim) wakeFoam *= raftKeep;");
+            Assert.That(opening < rule && rule < dial && dial < own && own < shared && shared < all, "the bite is split before the openings are taken");
+            Assert.That(all < broken && broken < cut && cut < laid && laid < joined && joined < deposit,
+                "the crest is cut before it is laid, so the old foam fills its bites");
+            Assert.AreEqual(1, Regex.Matches(src, @"\*= crestKeep;").Count, "nothing but the crest takes the bite");
+        }
+
         // ---- the wash's edge and its lip stand in lobes ---------------------------------------------------------
 
         static Vector2 LobeShift(double x, double y)
