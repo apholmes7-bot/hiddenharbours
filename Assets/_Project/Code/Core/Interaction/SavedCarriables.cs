@@ -83,6 +83,35 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>Forget everything (teardown, tests; and on entering play mode with domain reload off).</summary>
+        /// <summary>Put <paramref name="item"/> into the nearest container within <paramref name="reach"/> metres of
+        /// <paramref name="at"/> that takes it: in his hands, on the deck or on the ground. Ties go by id. False
+        /// when none does. Event time only.</summary>
+        public static bool TryStowNear(CatchItem item, UnityEngine.Vector2 at, float reach)
+        {
+            _refused.Clear();
+            while (true)
+            {
+                ISavedCarriable best = null;
+                float bestSqr = reach * reach;
+                foreach (KeyValuePair<string, ISavedCarriable> pair in _live)
+                {
+                    ISavedCarriable c = pair.Value;
+                    if (!Alive(c) || !(c is IHold) || c.Transform == null || !c.Transform.gameObject.activeInHierarchy
+                        || _refused.Contains(c)) continue;
+                    float sqr = ((UnityEngine.Vector2)c.Transform.position - at).sqrMagnitude;
+                    if (sqr > bestSqr || (sqr == bestSqr && best != null
+                        && string.CompareOrdinal(c.SaveInstanceId, best.SaveInstanceId) > 0)) continue;
+                    best = c;
+                    bestSqr = sqr;
+                }
+                if (best == null) return false;
+                if (((IHold)best).TryAdd(item)) return true;
+                _refused.Add(best);
+            }
+        }
+
+        private static readonly List<ISavedCarriable> _refused = new List<ISavedCarriable>();
+
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Reset() => _live.Clear();
 

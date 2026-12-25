@@ -121,7 +121,6 @@ namespace HiddenHarbours.Fishing
         private const string NoticePotSet = "Pot set";
         private const string NoticeTooShallow = "Too shallow here";
         private const string NoticeTooDeep = "Too deep for this pot";
-        private const string NoticeNoBait = "No bait aboard";
         private const string NoticeNotWired = "No trap gear aboard";
         // Pots-are-owned: a fresh set needs a SPARE owned pot — the cozy refusal names the fix.
         private const string NoticeNoPots = "No spare pots aboard — the boat yard sells them";
@@ -163,7 +162,7 @@ namespace HiddenHarbours.Fishing
                 PlacedTrapService.PlaceResult.Placed => NoticePotSet,
                 PlacedTrapService.PlaceResult.TooShallow => NoticeTooShallow,
                 PlacedTrapService.PlaceResult.TooDeep => NoticeTooDeep,
-                PlacedTrapService.PlaceResult.NoBait => NoticeNoBait,
+                PlacedTrapService.PlaceResult.NoBait => FishingStrings.NoBaitFor(_service.BaitWord(trap), trap.DisplayName),
                 PlacedTrapService.PlaceResult.NoPotStock => NoticeNoPots,
                 _ => NoticeNotWired,
             }));
@@ -185,7 +184,8 @@ namespace HiddenHarbours.Fishing
                     EventBus.Publish(new DevNotice(NoticeDeckUnbanded));
                     return PlacedTrapService.PlaceResult.PotNotReady;
                 case PotDeckWorkController.DeckSetState.Unbaited:
-                    EventBus.Publish(new DevNotice(NoticeDeckUnbaited));
+                    EventBus.Publish(new DevNotice(_service.HasBaitFor(deck.Pot.Trap)
+                        ? NoticeDeckUnbaited : FishingStrings.NoBaitForDeckPot(_service.BaitWord(deck.Pot.Trap))));
                     return PlacedTrapService.PlaceResult.PotNotReady;
             }
 

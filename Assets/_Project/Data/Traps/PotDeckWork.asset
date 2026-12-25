@@ -18,18 +18,28 @@ MonoBehaviour:
   PotSpriteDry: {fileID: 0}
   WorkReachMeters: 1.2
   QuickGrabSeconds: 0.15
-  FullGrabSeconds: 0.9
+  FullGrabSeconds: 0.65
   NipChanceRushed01: 0.55
   NipChanceCareful01: 0.06
-  NipRecoilSeconds: 0.8
+  NipRecoilSeconds: 0.5
   GrabLiftMeters: 0.35
-  BandSeconds: 0.7
-  BaitSeconds: 1
+  BandSeconds: 0.55
+  BaitSeconds: 0.8
   SplashOutSeconds: 0.7
   SplashOutDistanceMeters: 1.6
+  SplashArcHeightMeters: 0.35
+  LightHandling01: 0.6
+  RhythmStep01: 0.1
+  RhythmFloor01: 0.7
+  RhythmWindowSeconds: 1.2
+  SetDownSeconds: 0.2
+  StowSeconds: 0.18
+  StowPotSeconds: 0.6
+  LetGoSeconds: 1
   PotDeckOffset: {x: 0, y: 0.55}
   KeeperRowOffset: {x: 0.45, y: -0.25}
   KeeperSpacingMeters: 0.3
+  KeeperLengthMeters: 0.55
   SpeciesRules:
   - SpeciesId: fish.lobster
     MinKeepSizeMm: 83
@@ -38,17 +48,91 @@ MonoBehaviour:
     CanBeBerried: 1
     BerriedChance01: 0.15
     Shape: 0
-    AnimalSprite: {fileID: -4280876885085530330, guid: f39b9348109705340060053c1546da73, type: 3}
+    AnimalSprite: {fileID: -4280876885085530330, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
     CrawlFrames:
-    - {fileID: -4280876885085530330, guid: f39b9348109705340060053c1546da73, type: 3}
-    - {fileID: -547175732954413048, guid: f39b9348109705340060053c1546da73, type: 3}
-    - {fileID: -2759606815526473755, guid: f39b9348109705340060053c1546da73, type: 3}
-    - {fileID: -9137216014045997752, guid: f39b9348109705340060053c1546da73, type: 3}
-    - {fileID: 8396967145299811873, guid: f39b9348109705340060053c1546da73, type: 3}
-    - {fileID: 8127585584009961185, guid: f39b9348109705340060053c1546da73, type: 3}
+    - {fileID: -4280876885085530330, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    - {fileID: -547175732954413048, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    - {fileID: -2759606815526473755, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    - {fileID: -9137216014045997752, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    - {fileID: 8396967145299811873, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    - {fileID: 8127585584009961185, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
     CrawlFps: 8
-    RearSprite: {fileID: 7832157052086797378, guid: f39b9348109705340060053c1546da73, type: 3}
-    DefendSprite: {fileID: -6570287229520662744, guid: f39b9348109705340060053c1546da73, type: 3}
+    RearSprite: {fileID: 7832157052086797378, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    DefendSprite: {fileID: -6570287229520662744, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    HandlingScale: 1
+    Sizes:
+    - FromSizeMm: 0
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      - {fileID: -547175732954413048, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      - {fileID: -2759606815526473755, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      - {fileID: -9137216014045997752, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      - {fileID: 8396967145299811873, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      - {fileID: 8127585584009961185, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: 61bef363e6946ecdc82ffde99af9f31f, type: 3}
+    - FromSizeMm: 0
+      Berried: 1
+      Still: {fileID: -4280876885085530330, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      - {fileID: -547175732954413048, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      - {fileID: -2759606815526473755, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      - {fileID: -9137216014045997752, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      - {fileID: 8396967145299811873, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      - {fileID: 8127585584009961185, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: 4bdd72c6aed3a438569cd8579352cb6f, type: 3}
+    - FromSizeMm: 83
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      - {fileID: -547175732954413048, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      - {fileID: -2759606815526473755, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      - {fileID: -9137216014045997752, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      - {fileID: 8396967145299811873, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      - {fileID: 8127585584009961185, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: 583451cb2d0e1daf5b58768e5439dcbc, type: 3}
+    - FromSizeMm: 83
+      Berried: 1
+      Still: {fileID: -4280876885085530330, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      - {fileID: -547175732954413048, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      - {fileID: -2759606815526473755, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      - {fileID: -9137216014045997752, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      - {fileID: 8396967145299811873, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      - {fileID: 8127585584009961185, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: 0d0bdf49e048ccf24359c19af1e42c1b, type: 3}
+    - FromSizeMm: 94
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      - {fileID: -547175732954413048, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      - {fileID: -2759606815526473755, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      - {fileID: -9137216014045997752, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      - {fileID: 8396967145299811873, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      - {fileID: 8127585584009961185, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: e41b4b6d6db76357c45c0b4c6b37c893, type: 3}
+    - FromSizeMm: 94
+      Berried: 1
+      Still: {fileID: -4280876885085530330, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      - {fileID: -547175732954413048, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      - {fileID: -2759606815526473755, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      - {fileID: -9137216014045997752, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      - {fileID: 8396967145299811873, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      - {fileID: 8127585584009961185, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
   - SpeciesId: fish.rock_crab
     MinKeepSizeMm: 102
     SizeMinMm: 70
@@ -56,17 +140,55 @@ MonoBehaviour:
     CanBeBerried: 0
     BerriedChance01: 0
     Shape: 1
-    AnimalSprite: {fileID: 1523059436520814979, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
+    AnimalSprite: {fileID: -4280876885085530330, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
     CrawlFrames:
-    - {fileID: 1523059436520814979, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
-    - {fileID: 6296961827655795346, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
-    - {fileID: 885980829398931710, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
-    - {fileID: 3246202016240231304, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
-    - {fileID: -2435556665039615672, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
-    - {fileID: -8200094991845692985, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
+    - {fileID: -4280876885085530330, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    - {fileID: -547175732954413048, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    - {fileID: -2759606815526473755, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    - {fileID: -9137216014045997752, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    - {fileID: 8396967145299811873, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    - {fileID: 8127585584009961185, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
     CrawlFps: 8
-    RearSprite: {fileID: -4082586718090169636, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
-    DefendSprite: {fileID: 8224166611285054158, guid: 13f0c02469227bcb81a79ccca9f8941e, type: 3}
+    RearSprite: {fileID: 7832157052086797378, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    DefendSprite: {fileID: -6570287229520662744, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    HandlingScale: 0.8
+    Sizes:
+    - FromSizeMm: 0
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      - {fileID: -547175732954413048, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      - {fileID: -2759606815526473755, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      - {fileID: -9137216014045997752, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      - {fileID: 8396967145299811873, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      - {fileID: 8127585584009961185, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: f6af19db8889aaf426cfca86de901068, type: 3}
+    - FromSizeMm: 102
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      - {fileID: -547175732954413048, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      - {fileID: -2759606815526473755, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      - {fileID: -9137216014045997752, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      - {fileID: 8396967145299811873, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      - {fileID: 8127585584009961185, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: 3ab1f6ed9323fd745f0f108ac88e9c3e, type: 3}
+    - FromSizeMm: 116
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      - {fileID: -547175732954413048, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      - {fileID: -2759606815526473755, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      - {fileID: -9137216014045997752, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      - {fileID: 8396967145299811873, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      - {fileID: 8127585584009961185, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: fe0c66f8440eb0a1f0d5446f28738fb6, type: 3}
   - SpeciesId: fish.green_crab
     MinKeepSizeMm: 36
     SizeMinMm: 35
@@ -74,17 +196,31 @@ MonoBehaviour:
     CanBeBerried: 0
     BerriedChance01: 0
     Shape: 1
-    AnimalSprite: {fileID: 1523059436520814979, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
+    AnimalSprite: {fileID: -4280876885085530330, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
     CrawlFrames:
-    - {fileID: 1523059436520814979, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
-    - {fileID: 6296961827655795346, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
-    - {fileID: 885980829398931710, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
-    - {fileID: 3246202016240231304, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
-    - {fileID: -2435556665039615672, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
-    - {fileID: -8200094991845692985, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
+    - {fileID: -4280876885085530330, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    - {fileID: -547175732954413048, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    - {fileID: -2759606815526473755, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    - {fileID: -9137216014045997752, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    - {fileID: 8396967145299811873, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    - {fileID: 8127585584009961185, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
     CrawlFps: 8
-    RearSprite: {fileID: -4082586718090169636, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
-    DefendSprite: {fileID: 8224166611285054158, guid: 939d0ad2a1bf4266bd79b5e254b2346e, type: 3}
+    RearSprite: {fileID: 7832157052086797378, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    DefendSprite: {fileID: -6570287229520662744, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+    HandlingScale: 0.6
+    Sizes:
+    - FromSizeMm: 0
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      - {fileID: -547175732954413048, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      - {fileID: -2759606815526473755, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      - {fileID: -9137216014045997752, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      - {fileID: 8396967145299811873, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      - {fileID: 8127585584009961185, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: ffa3681583b68af3c296615ae9558ae3, type: 3}
   Seasons:
   - {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   - {fileID: 11400000, guid: 0e3b43cc7a4c4f26a986c2a88cab8bab, type: 2}

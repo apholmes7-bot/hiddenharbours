@@ -40,6 +40,17 @@ namespace HiddenHarbours.Tests.EditMode
             new SheetSpec { File = "RockCrabDeck.png", CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 24f) },
             // The coast species kit's green crab, in the rock crab sheet's layout so the pot-deck rule keeps its slots.
             new SheetSpec { File = "GreenCrabDeck.png", CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 24f) },
+            // The pot deck's animals by size (sea-life-2): the eight cells of the old sheets, on the deck pivot.
+            new SheetSpec { File = "LobsterDeck2x_62.png",     CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "LobsterDeck2x_62hen.png",  CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "LobsterDeck2x_83.png",     CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "LobsterDeck2x_83hen.png",  CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "LobsterDeck2x_105.png",    CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "LobsterDeck2x_105hen.png", CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "RockCrabDeck2x_70.png",    CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "RockCrabDeck2x_102.png",   CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "RockCrabDeck2x_130.png",   CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
+            new SheetSpec { File = "GreenCrabDeck2x_80.png",   CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 23f) },
             new SheetSpec { File = "SplashBurst.png",  CellW = 48, CellH = 48, Count = 8, PivotPx = new Vector2(24f, 14f) },
             new SheetSpec { File = "LobsterBuoys.png", CellW = 24, CellH = 48, Count = 8, PivotPx = new Vector2(12f, 2f) },
             new SheetSpec { File = "RopeProps.png",    CellW = 40, CellH = 32, Count = 3, PivotPx = new Vector2(20f, 2f) },
