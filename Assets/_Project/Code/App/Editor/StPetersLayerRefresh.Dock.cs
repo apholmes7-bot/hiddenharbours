@@ -118,7 +118,7 @@ namespace HiddenHarbours.App.Editor
         static void DockLamps(SceneYaml scene, LayerPatch patch, Doc rootTr)
         {
             long lampsGo = DockId("lamps"), lampsTr = DockId("lamps/transform");
-            var sites = StPetersWharf.LampPostSites().Concat(StPetersWharf.ExtensionLampPostSites()).ToList();
+            var sites = StPetersWharf.AllLampPostSites();
             var children = new List<long>();
             string sheet = "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png";
             string meta = File.ReadAllText(sheet + ".meta").Replace("\r\n", "\n");

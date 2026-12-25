@@ -253,6 +253,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.LotDef", new[] { "lot" } },
             { "HiddenHarbours.World.NeighbourDeedDef", new[] { "neighbour_deed" } },
             { "HiddenHarbours.World.NeighbourTalkDef", new[] { "neighbour_talk" } },
+            { "HiddenHarbours.World.NightLightRuleDef", new[] { "rule" } },
+            { "HiddenHarbours.World.NightWalkDef", new[] { "night_walk" } },
             { "HiddenHarbours.World.NotebookAnimalDef", new[] { "notebook_animal" } },
             { "HiddenHarbours.World.NotebookGearPageDef", new[] { "notebook_page" } },
             { "HiddenHarbours.World.NotebookHowToDef", new[] { "notebook_howto" } },
