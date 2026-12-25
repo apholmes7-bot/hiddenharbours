@@ -76,6 +76,10 @@ namespace HiddenHarbours.Fishing
         {
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
             EventBus.Unsubscribe<RegionReported>(OnRegionReported);
+            // The buoys outlive this scene, so they are taken up with it: on the way back to the title, last
+            // game's floats would otherwise ride on in the next one.
+            foreach (string id in _marked) EventBus.Publish(new TrapRemoved(id));
+            _marked.Clear();
         }
 
         // The pots whose buoys are shown. Each region has its own water over the same coordinates, so a pot is
