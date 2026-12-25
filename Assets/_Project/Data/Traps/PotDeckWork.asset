@@ -133,6 +133,30 @@ MonoBehaviour:
       - {fileID: 8127585584009961185, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
       Rear: {fileID: 7832157052086797378, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
       Defend: {fileID: -6570287229520662744, guid: 5a1521d338aab0399fb2c1c2038f8bb7, type: 3}
+    - FromSizeMm: 122
+      Berried: 0
+      Still: {fileID: -4280876885085530330, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      - {fileID: -547175732954413048, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      - {fileID: -2759606815526473755, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      - {fileID: -9137216014045997752, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      - {fileID: 8396967145299811873, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      - {fileID: 8127585584009961185, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d, type: 3}
+    - FromSizeMm: 122
+      Berried: 1
+      Still: {fileID: -4280876885085530330, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      Crawl:
+      - {fileID: -4280876885085530330, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      - {fileID: -547175732954413048, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      - {fileID: -2759606815526473755, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      - {fileID: -9137216014045997752, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      - {fileID: 8396967145299811873, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      - {fileID: 8127585584009961185, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      Rear: {fileID: 7832157052086797378, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
+      Defend: {fileID: -6570287229520662744, guid: d686ae0544e646398296f09c1d2275ab, type: 3}
   - SpeciesId: fish.rock_crab
     MinKeepSizeMm: 102
     SizeMinMm: 70

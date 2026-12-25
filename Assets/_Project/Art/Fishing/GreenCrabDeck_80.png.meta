@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: 0d0bdf49e048ccf24359c19af1e42c1b
+guid: ffa3681583b68af3c296615ae9558ae3
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4280876885085530330
-    second: LobsterDeck2x_83hen_0
+    second: GreenCrabDeck_80_0
   - first:
       213: -547175732954413048
-    second: LobsterDeck2x_83hen_1
+    second: GreenCrabDeck_80_1
   - first:
       213: -2759606815526473755
-    second: LobsterDeck2x_83hen_2
+    second: GreenCrabDeck_80_2
   - first:
       213: -9137216014045997752
-    second: LobsterDeck2x_83hen_3
+    second: GreenCrabDeck_80_3
   - first:
       213: 8396967145299811873
-    second: LobsterDeck2x_83hen_4
+    second: GreenCrabDeck_80_4
   - first:
       213: 8127585584009961185
-    second: LobsterDeck2x_83hen_5
+    second: GreenCrabDeck_80_5
   - first:
       213: 7832157052086797378
-    second: LobsterDeck2x_83hen_6
+    second: GreenCrabDeck_80_6
   - first:
       213: -6570287229520662744
-    second: LobsterDeck2x_83hen_7
+    second: GreenCrabDeck_80_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,7 +134,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_0
+      name: GreenCrabDeck_80_0
       rect:
         serializedVersion: 2
         x: 0
@@ -149,14 +149,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 095ff1a5a7eb2583d447298021e9f46c
+      spriteID: b34c74a179c573f1d913d2f5d4a7393c
       internalID: -4280876885085530330
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_1
+      name: GreenCrabDeck_80_1
       rect:
         serializedVersion: 2
         x: 48
@@ -171,14 +171,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 21bf799d598b200c772397d90ed33fcc
+      spriteID: d466c19ab35bbf9c43e59a5592218a2a
       internalID: -547175732954413048
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_2
+      name: GreenCrabDeck_80_2
       rect:
         serializedVersion: 2
         x: 96
@@ -193,14 +193,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 93eb5fbe2ba1740a0e33337278492b12
+      spriteID: 3d6ba665635846f7653ded0ab4dbde7a
       internalID: -2759606815526473755
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_3
+      name: GreenCrabDeck_80_3
       rect:
         serializedVersion: 2
         x: 144
@@ -215,14 +215,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ed88fb63c7a3d6921d86f71a674305d
+      spriteID: bf69ade4f42a9784fbd8b2be10142fd8
       internalID: -9137216014045997752
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_4
+      name: GreenCrabDeck_80_4
       rect:
         serializedVersion: 2
         x: 192
@@ -237,14 +237,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3d57b63dd376a886fdd7ca93198d9084
+      spriteID: 5be9b59e36a8b78d6e30e6e4c9afdaf2
       internalID: 8396967145299811873
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_5
+      name: GreenCrabDeck_80_5
       rect:
         serializedVersion: 2
         x: 240
@@ -259,14 +259,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0b393a668748e0efc658239899e9a3fe
+      spriteID: 27e890664f67af78b85b962cf5d1056f
       internalID: 8127585584009961185
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_6
+      name: GreenCrabDeck_80_6
       rect:
         serializedVersion: 2
         x: 288
@@ -281,14 +281,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c8596d56b04f74624cc20e70407b0203
+      spriteID: 0116f19049cbab45d0d9101d6ef6ea65
       internalID: 7832157052086797378
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_83hen_7
+      name: GreenCrabDeck_80_7
       rect:
         serializedVersion: 2
         x: 336
@@ -303,7 +303,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b019c10448f711ee432da568b1ae12e4
+      spriteID: 6fb7973ec51fb2ddd515033d7a340091
       internalID: -6570287229520662744
       vertices: []
       indices:
@@ -323,14 +323,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable: 
-      LobsterDeck2x_83hen_0: -4280876885085530330
-      LobsterDeck2x_83hen_1: -547175732954413048
-      LobsterDeck2x_83hen_2: -2759606815526473755
-      LobsterDeck2x_83hen_3: -9137216014045997752
-      LobsterDeck2x_83hen_4: 8396967145299811873
-      LobsterDeck2x_83hen_5: 8127585584009961185
-      LobsterDeck2x_83hen_6: 7832157052086797378
-      LobsterDeck2x_83hen_7: -6570287229520662744
+      GreenCrabDeck_80_0: -4280876885085530330
+      GreenCrabDeck_80_1: -547175732954413048
+      GreenCrabDeck_80_2: -2759606815526473755
+      GreenCrabDeck_80_3: -9137216014045997752
+      GreenCrabDeck_80_4: 8396967145299811873
+      GreenCrabDeck_80_5: 8127585584009961185
+      GreenCrabDeck_80_6: 7832157052086797378
+      GreenCrabDeck_80_7: -6570287229520662744
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: fe0c66f8440eb0a1f0d5446f28738fb6
+guid: f8abe39fa4c14c04a3d1dfcfaadb6a4d
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4280876885085530330
-    second: RockCrabDeck2x_130_0
+    second: LobsterDeck_140_0
   - first:
       213: -547175732954413048
-    second: RockCrabDeck2x_130_1
+    second: LobsterDeck_140_1
   - first:
       213: -2759606815526473755
-    second: RockCrabDeck2x_130_2
+    second: LobsterDeck_140_2
   - first:
       213: -9137216014045997752
-    second: RockCrabDeck2x_130_3
+    second: LobsterDeck_140_3
   - first:
       213: 8396967145299811873
-    second: RockCrabDeck2x_130_4
+    second: LobsterDeck_140_4
   - first:
       213: 8127585584009961185
-    second: RockCrabDeck2x_130_5
+    second: LobsterDeck_140_5
   - first:
       213: 7832157052086797378
-    second: RockCrabDeck2x_130_6
+    second: LobsterDeck_140_6
   - first:
       213: -6570287229520662744
-    second: RockCrabDeck2x_130_7
+    second: LobsterDeck_140_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,7 +134,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_0
+      name: LobsterDeck_140_0
       rect:
         serializedVersion: 2
         x: 0
@@ -149,14 +149,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 922803fc2e18b8d60eab293d85d5d276
+      spriteID: ef8ae2d84b6c449c8b7bb94f26182c9c
       internalID: -4280876885085530330
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_1
+      name: LobsterDeck_140_1
       rect:
         serializedVersion: 2
         x: 48
@@ -171,14 +171,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0fcdefbc9cca3d68b809246d72db0341
+      spriteID: bad46bd5a44a2d987140bffd0d88624e
       internalID: -547175732954413048
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_2
+      name: LobsterDeck_140_2
       rect:
         serializedVersion: 2
         x: 96
@@ -193,14 +193,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b1aa8c7a261f3ac44005d187e5c99815
+      spriteID: 2edfc54a1f38e5e2585eaa8577dd26bc
       internalID: -2759606815526473755
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_3
+      name: LobsterDeck_140_3
       rect:
         serializedVersion: 2
         x: 144
@@ -215,14 +215,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9e42aeec9098202952e131c34930ec21
+      spriteID: 63bc8fdd8f2dafc18db0f31f1af45ab2
       internalID: -9137216014045997752
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_4
+      name: LobsterDeck_140_4
       rect:
         serializedVersion: 2
         x: 192
@@ -237,14 +237,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f2dea3b7b260a32f1d23ecfaeb0802a3
+      spriteID: 115152f81ca44f2ef8ea4335c976fa3a
       internalID: 8396967145299811873
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_5
+      name: LobsterDeck_140_5
       rect:
         serializedVersion: 2
         x: 240
@@ -259,14 +259,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 87255dea50cab0eb391308e0d07852de
+      spriteID: c50a7283c7e43638975c7bfe3e5096aa
       internalID: 8127585584009961185
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_6
+      name: LobsterDeck_140_6
       rect:
         serializedVersion: 2
         x: 288
@@ -281,14 +281,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5842440b963f531c9888df1a25b16460
+      spriteID: a48cc66bac6c00d9eb20e6b86f55923b
       internalID: 7832157052086797378
       vertices: []
       indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RockCrabDeck2x_130_7
+      name: LobsterDeck_140_7
       rect:
         serializedVersion: 2
         x: 336
@@ -303,7 +303,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ced9a6e2b25b6ce7ee291b044b8972ef
+      spriteID: f811304a3fef90dddef8ba86612a5a97
       internalID: -6570287229520662744
       vertices: []
       indices:
@@ -323,14 +323,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable: 
-      RockCrabDeck2x_130_0: -4280876885085530330
-      RockCrabDeck2x_130_1: -547175732954413048
-      RockCrabDeck2x_130_2: -2759606815526473755
-      RockCrabDeck2x_130_3: -9137216014045997752
-      RockCrabDeck2x_130_4: 8396967145299811873
-      RockCrabDeck2x_130_5: 8127585584009961185
-      RockCrabDeck2x_130_6: 7832157052086797378
-      RockCrabDeck2x_130_7: -6570287229520662744
+      LobsterDeck_140_0: -4280876885085530330
+      LobsterDeck_140_1: -547175732954413048
+      LobsterDeck_140_2: -2759606815526473755
+      LobsterDeck_140_3: -9137216014045997752
+      LobsterDeck_140_4: 8396967145299811873
+      LobsterDeck_140_5: 8127585584009961185
+      LobsterDeck_140_6: 7832157052086797378
+      LobsterDeck_140_7: -6570287229520662744
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

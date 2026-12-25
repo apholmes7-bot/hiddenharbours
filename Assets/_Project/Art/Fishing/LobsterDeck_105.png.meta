@@ -4,28 +4,28 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4280876885085530330
-    second: LobsterDeck2x_105_0
+    second: LobsterDeck_105_0
   - first:
       213: -547175732954413048
-    second: LobsterDeck2x_105_1
+    second: LobsterDeck_105_1
   - first:
       213: -2759606815526473755
-    second: LobsterDeck2x_105_2
+    second: LobsterDeck_105_2
   - first:
       213: -9137216014045997752
-    second: LobsterDeck2x_105_3
+    second: LobsterDeck_105_3
   - first:
       213: 8396967145299811873
-    second: LobsterDeck2x_105_4
+    second: LobsterDeck_105_4
   - first:
       213: 8127585584009961185
-    second: LobsterDeck2x_105_5
+    second: LobsterDeck_105_5
   - first:
       213: 7832157052086797378
-    second: LobsterDeck2x_105_6
+    second: LobsterDeck_105_6
   - first:
       213: -6570287229520662744
-    second: LobsterDeck2x_105_7
+    second: LobsterDeck_105_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,7 +134,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LobsterDeck2x_105_0
+      name: LobsterDeck_105_0
       rect:
         serializedVersion: 2
         x: 0
@@ -156,7 +156,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_1
+      name: LobsterDeck_105_1
       rect:
         serializedVersion: 2
         x: 48
@@ -178,7 +178,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_2
+      name: LobsterDeck_105_2
       rect:
         serializedVersion: 2
         x: 96
@@ -200,7 +200,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_3
+      name: LobsterDeck_105_3
       rect:
         serializedVersion: 2
         x: 144
@@ -222,7 +222,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_4
+      name: LobsterDeck_105_4
       rect:
         serializedVersion: 2
         x: 192
@@ -244,7 +244,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_5
+      name: LobsterDeck_105_5
       rect:
         serializedVersion: 2
         x: 240
@@ -266,7 +266,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_6
+      name: LobsterDeck_105_6
       rect:
         serializedVersion: 2
         x: 288
@@ -288,7 +288,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LobsterDeck2x_105_7
+      name: LobsterDeck_105_7
       rect:
         serializedVersion: 2
         x: 336
@@ -323,14 +323,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable: 
-      LobsterDeck2x_105_0: -4280876885085530330
-      LobsterDeck2x_105_1: -547175732954413048
-      LobsterDeck2x_105_2: -2759606815526473755
-      LobsterDeck2x_105_3: -9137216014045997752
-      LobsterDeck2x_105_4: 8396967145299811873
-      LobsterDeck2x_105_5: 8127585584009961185
-      LobsterDeck2x_105_6: 7832157052086797378
-      LobsterDeck2x_105_7: -6570287229520662744
+      LobsterDeck_105_0: -4280876885085530330
+      LobsterDeck_105_1: -547175732954413048
+      LobsterDeck_105_2: -2759606815526473755
+      LobsterDeck_105_3: -9137216014045997752
+      LobsterDeck_105_4: 8396967145299811873
+      LobsterDeck_105_5: 8127585584009961185
+      LobsterDeck_105_6: 7832157052086797378
+      LobsterDeck_105_7: -6570287229520662744
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:
