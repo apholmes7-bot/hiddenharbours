@@ -223,11 +223,12 @@ namespace HiddenHarbours.Boats
                 _tickWaterLevel = env != null ? env.WaterLevelAt(time) : 0f;
             }
 
+            var sea = GameServices.Environment;   // a scene on its way out can lose this before the clock
             for (int i = 0; i < _fleets.Count; i++)
             {
                 var fleet = _fleets[i];
                 if (!fleet.Active) continue;
-                if (clock.DayIndex != fleet.PlannedDayIndex || GameServices.Environment.WorldSeed != fleet.PlannedSeed)
+                if (clock.DayIndex != fleet.PlannedDayIndex || (sea != null && sea.WorldSeed != fleet.PlannedSeed))
                     PlanFleetDay(fleet);   // fishers shift grounds daily, and a new game is another sea
                 UpdateFleet(fleet, clock, dt, slowTick);
             }
