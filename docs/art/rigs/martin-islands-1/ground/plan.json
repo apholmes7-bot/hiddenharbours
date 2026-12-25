@@ -2534,35 +2534,35 @@
    "id": "path.mis_four_a",
    "width": 1,
    "pts": [
-    [-399.3, 54],
-    [-398, 51.4],
-    [-394, 50.8]
+    [-397.2, 54],
+    [-396.4, 51.6],
+    [-393, 50.8]
    ]
   },
   {
    "id": "path.mis_four_b",
    "width": 1,
    "pts": [
-    [-391.6, 59],
-    [-392.4, 54],
-    [-392, 50.8]
+    [-391.2, 60],
+    [-391.8, 55.4],
+    [-391.2, 50.8]
    ]
   },
   {
    "id": "path.mis_four_c",
    "width": 1,
    "pts": [
-    [-383.6, 54.4],
-    [-382, 50]
+    [-384.9, 54.6],
+    [-383.4, 50]
    ]
   },
   {
    "id": "path.mis_four_d",
    "width": 1,
    "pts": [
-    [-377, 60.4],
-    [-374, 55],
-    [-366, 52]
+    [-378.7, 61],
+    [-377, 56],
+    [-369, 51]
    ]
   },
   {
@@ -3338,7 +3338,7 @@
    {
     "id": "lot.mis_four_a",
     "what": "house: bell roof, violet, the eldest's",
-    "at": [-399.3, 55],
+    "at": [-397.2, 55],
     "size": [6, 5, 6.8],
     "z": 13.6,
     "house": [
@@ -3346,17 +3346,17 @@
      "violet"
     ],
     "footprint": [
-     [-402.3, 55],
-     [-396.3, 55],
-     [-396.3, 58.215],
-     [-402.3, 58.215]
+     [-400.2, 55],
+     [-394.2, 55],
+     [-394.2, 58.215],
+     [-400.2, 58.215]
     ],
-    "door": [-399.3, 54.2]
+    "door": [-397.2, 54.2]
    },
    {
     "id": "lot.mis_four_b",
     "what": "house: gable, white, the smallest",
-    "at": [-391.6, 60],
+    "at": [-391.2, 61],
     "size": [4.8, 4.2, 5.2],
     "z": 13.6,
     "house": [
@@ -3364,17 +3364,17 @@
      "white"
     ],
     "footprint": [
-     [-394, 60],
-     [-389.2, 60],
-     [-389.2, 62.701],
-     [-394, 62.701]
+     [-393.6, 61],
+     [-388.8, 61],
+     [-388.8, 63.701],
+     [-393.6, 63.701]
     ],
-    "door": [-391.6, 59.2]
+    "door": [-391.2, 60.2]
    },
    {
     "id": "lot.mis_four_c",
     "what": "house: hipped roof, yellow",
-    "at": [-383.6, 55.6],
+    "at": [-384.9, 55.8],
     "size": [5.6, 4.8, 6.4],
     "z": 13.6,
     "house": [
@@ -3382,17 +3382,17 @@
      "yellow"
     ],
     "footprint": [
-     [-386.4, 55.6],
-     [-380.8, 55.6],
-     [-380.8, 58.686],
-     [-386.4, 58.686]
+     [-387.7, 55.8],
+     [-382.1, 55.8],
+     [-382.1, 58.886],
+     [-387.7, 58.886]
     ],
-    "door": [-383.6, 54.8]
+    "door": [-384.9, 55]
    },
    {
     "id": "lot.mis_four_d",
     "what": "house: gable, turquoise",
-    "at": [-377, 61.4],
+    "at": [-378.7, 62],
     "size": [4.8, 4.2, 5.2],
     "z": 13.6,
     "house": [
@@ -3400,12 +3400,12 @@
      "turquoise"
     ],
     "footprint": [
-     [-379.4, 61.4],
-     [-374.6, 61.4],
-     [-374.6, 64.101],
-     [-379.4, 64.101]
+     [-381.1, 62],
+     [-376.3, 62],
+     [-376.3, 64.701],
+     [-381.1, 64.701]
     ],
-    "door": [-377, 60.6]
+    "door": [-378.7, 61.2]
    },
    {
     "id": "lot.mis_w5",
@@ -5063,7 +5063,7 @@
   "paintM2": {
    "Silt": 623768,
    "Ripple": 385172.5,
-   "Grass": 84699.5,
+   "Grass": 84700,
    "Eelgrass": 54705.75,
    "Sand": 38319,
    "Marram": 26582.75,
@@ -5071,7 +5071,7 @@
    "Ledge": 5988,
    "Path": 3164.5,
    "Heath": 2389.75,
-   "Dirt": 1960.75,
+   "Dirt": 1960.25,
    "Rockweed": 1549.25,
    "Musselbed": 1293.5,
    "Shingle": 1084.5,
@@ -5088,9 +5088,9 @@
    "file": "MartinIslandsSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2080 x 2400",
    "decode": "height = -28 + 56 x code / 65535",
-   "fileBytes": 8023716,
-   "fileSha256": "e16eca1fb9e2317c25462568fb6bbd1ea6bacc11a2ee5964620ebf16c073cc1b",
-   "pixelsSha256": "c832f14b53aea75c7907412a7973244bcfa7ef364d6f647fcbad0129370badbe"
+   "fileBytes": 8023699,
+   "fileSha256": "3fada337f2c3eb10345279c0d3e699eab0766d863628eea9baf051602209b13b",
+   "pixelsSha256": "9863f4baf7fbd7b868ded194a91be7195c564464e9505d41e0f35ad385881182"
   },
   "bar_b": {
    "file": "MartinIslandsBarB_HeightTex_plan.png",
@@ -5112,17 +5112,17 @@
    "file": "MartinIslandsSplatA.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 170500,
-   "fileSha256": "c645775c10e022d2c84bc6cd795f83f6ba126ac0f85b470d211a7fcbefcd5031",
-   "pixelsSha256": "3adbcab5f918efa5245af166cf81ebed88ed0c0b6accf4ff358b2d0747eea016"
+   "fileBytes": 170451,
+   "fileSha256": "91bb3ec4c461d23cab58a0fc88d02bc20e546c3fd65599d199285b0da2c56ee0",
+   "pixelsSha256": "6f82daccf1afa24a4ccde282c37d64b45af2ed4ed0a9400628e23abe67baad22"
   },
   "splatB": {
    "file": "MartinIslandsSplatB.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 161309,
-   "fileSha256": "35f785ba626adcdee50a4aabe07d4c848e00701982b6688410be11a20a732997",
-   "pixelsSha256": "0c8d52bcdc5e2abb11f45c9974fc47c81cb3cded06272436829f015999ff5361"
+   "fileBytes": 161299,
+   "fileSha256": "c5c4bf62996aa69686787430dc24b5d4876c50684e5dcb340f3c99f23db2e960",
+   "pixelsSha256": "df905acb17e3eef81181a01f1a4ac570d1ac579329fd86d15653d3360979c772"
   },
   "splatC": {
    "file": "MartinIslandsSplatC.png",
