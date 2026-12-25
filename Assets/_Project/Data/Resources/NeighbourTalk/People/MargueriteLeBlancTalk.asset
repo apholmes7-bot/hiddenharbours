@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: MargueriteLeBlancTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.marguerite_leblanc
+  Npc: {fileID: 11400000, guid: 5b26b6a8c5154f86b2ea4b17e2511e1f, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: marguerite.monday
+    Text: 'I had you on the list before you had your bag down. One more for bread.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 7.75
+      ToHour: 12.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: marguerite.tuesday
+    Text: 'Nobody comes up this path today that I can''t hear first. That''s the one good thing about it.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13.3333
+      ToHour: 14.25
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.post_office_door
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: marguerite.wednesday
+    Text: 'Last call for the boat. I''ve a pencil, I''ve a list, and I''ve till half past five.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 14.8333
+      ToHour: 16.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: marguerite.thursday
+    Text: 'It all came but the lamp glass. There''s always one thing, and it''s always the lamp glass.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 14.8333
+      ToHour: 16.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: marguerite.friday
+    Text: 'I''ll be sold out of line by noon on a day like this. Take yours now.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 7.75
+      ToHour: 11.5
+      Tide: 0
+      Sky: 2
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: marguerite.sunday
+    Text: 'I open Sundays because somebody always runs out. Nobody ever says of what.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 14.8333
+      ToHour: 16.75
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_counter
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: marguerite.store_purchase
+    Text: 'You''re in the book now, with a line of your own. I spelled you right.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 033a92dd29da09581b86bb8f8867294f, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: marguerite.licence_fee_fronted
+    Text: 'Ginny stood for your licence. I''d have taken her word without the fee, but don''t tell her.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 65faab1c3bccad63306314b81aeb08c5, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: marguerite.shellfish_sold
+    Text: 'I gave you a fair count on that first bucket. I''d have given Ned the same, and argued longer.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    - {fileID: 11400000, guid: 0f0c71bd6fce3751d53481e240c39622, type: 2}
+    AgainAfterDays: 0
+  - Id: marguerite.dory_bought
+    Text: 'You''ve bought the dory. We''ll see which one of you needs mending first.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: marguerite.dory_mended
+    Text: 'I heard she''s mended. I hear most things, but I was glad of that one.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: marguerite.met_fernand
+    Text: 'You''ve met Fernand. If he undercharged you, say nothing and come back.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: c0316ba663f56dc49fb8a001be0627c1, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: marguerite.pots_set
+    Text: 'Pots in the water already? You''ll be up before me, and I''ll hear about it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 69f4cc73e56efee3add0f10d0d1b559b, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: marguerite.gave_them_today
+    Text: 'You''ve given me one thing today already. I''ve a till, you know.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 2d3fa01cef84fe4ffbcbbd78f3c2985c, type: 2}
+    Unless: []
+    AgainAfterDays: 7

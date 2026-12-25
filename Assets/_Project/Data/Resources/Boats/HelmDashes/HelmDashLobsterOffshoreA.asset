@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a98cc2a532ae93f489981260824563b0, type: 3}
+  m_Name: HelmDashLobsterOffshoreA
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HelmDashDef
+  Id: helm_dash.lobster_offshore_a
+  HullIds:
+  - boat.lobster_offshore_hardtop_northumberland
+  - boat.lobster_offshore_open_northumberland
+  CardSize: {x: 0, y: 0}
+  Clamp: {x: 0, y: 0}
+  Tiller: {fileID: 0}
+  Stern:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  SternTrim:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  Gear: {fileID: 0}
+  GearAt: {x: 0, y: 0}
+  FuelTank: {fileID: 0}
+  FuelTankAt: {x: 0, y: 0}
+  Strips:
+  - HullIds:
+    - boat.lobster_offshore_hardtop_northumberland
+    - boat.lobster_offshore_open_northumberland
+    Panel:
+      Sheet: {fileID: 2800000, guid: 4329e2ded946601408ce92c10a61538e, type: 3}
+      At: {x: 0, y: 0}
+      Cell: {x: 1280, y: 144}
+    Sill:
+      Sheet: {fileID: 2800000, guid: 6d395886c5b48074bb9543ebfbe6827b, type: 3}
+      At: {x: 0, y: 0}
+      Cell: {x: 1280, y: 8}
+    Trim:
+      Sheet: {fileID: 2800000, guid: e2b88b81b19fa6045ad693608e92bef0, type: 3}
+      At: {x: 12, y: 13}
+      Cell: {x: 1254, y: 117}
+    LeftOfWheel:
+    - Kind: 0
+      Width: 16
+      Piece: {fileID: 0}
+      Plate: 0
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 1
+      Width: 112
+      Piece: {fileID: 11400000, guid: 370b56e7db819964c98f93e8c4d87322, type: 2}
+      Plate: 112
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches:
+      - anchor
+      - spot
+      - nav
+      - inst
+      - deck
+      - cabin
+      - bilge
+      - horn
+    - Kind: 2
+      Width: 112
+      Piece: {fileID: 11400000, guid: 8e7e4eec5d71b2545afcaa40e63d8d85, type: 2}
+      Plate: 112
+      Seat: 1
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 3
+      Width: 112
+      Piece: {fileID: 11400000, guid: 89344190ecc9b6b4ea1f528e4bfdda29, type: 2}
+      Plate: 112
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 4
+      Width: 112
+      Piece: {fileID: 11400000, guid: d29145c6f4c21d5438021cb3290bc9bc, type: 2}
+      Plate: 112
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    RightOfWheel:
+    - Kind: 6
+      Width: 112
+      Piece: {fileID: 11400000, guid: 8a9279d6a1610444bb778991ad828de5, type: 2}
+      Plate: 112
+      Seat: 1
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 7
+      Width: 120
+      Piece: {fileID: 11400000, guid: 6543891534efb9b418458da677061770, type: 2}
+      Plate: 120
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 8
+      Width: 88
+      Piece: {fileID: 11400000, guid: 7b8847f50974ca84ca31632d6010139e, type: 2}
+      Plate: 88
+      Seat: 1
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 9
+      Width: 120
+      Piece: {fileID: 11400000, guid: f0109049556f625458f4852831f3e69c, type: 2}
+      Plate: 120
+      Seat: 0
+      Gear: {fileID: 11400000, guid: 9c61b503242710940adcb98c46eeb846, type: 2}
+      Switches: []
+    - Kind: 0
+      Width: 16
+      Piece: {fileID: 0}
+      Plate: 0
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+  Wheel: {fileID: 11400000, guid: e827a4cd40dab404cb0fabf7164f0271, type: 2}
+  Tile:
+    Sheet: {fileID: 2800000, guid: a831fa3e3cc7c894ab80e4aee1252862, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 64, y: 144}
+  Caps:
+    Sheet: {fileID: 2800000, guid: 4201754bacaaf584b951f5e8366b7bbf, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 16, y: 144}
+  PlateSheet: {fileID: 2800000, guid: 7ef039f7d720cc049902110df8cefa82, type: 3}
+  Plates:
+  - Width: 64
+    BlankX: 0
+    SeatX: 384
+  - Width: 88
+    BlankX: 64
+    SeatX: 448
+  - Width: 112
+    BlankX: 152
+    SeatX: 536
+  - Width: 120
+    BlankX: 264
+    SeatX: 648

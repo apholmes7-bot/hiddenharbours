@@ -414,8 +414,11 @@
     tube(out,[xc-w/2,yc,r],[xc+w/2,yc,r], r, 14, 'rubber', -0.05, true, ph);
     const xf=xc+sxOut*(w/2+0.008);
     tube(out,[xc+sxOut*(w/2-0.02),yc,r],[xf,yc,r], r*0.58, 14, 'alloy', 0.30, true, ph);
-    for(let k=0;k<5;k++){ const th=ph+k*Math.PI*2/5, py=yc+Math.cos(th)*0.12, pz=r+Math.sin(th)*0.12;
-      tube(out,[xf,py,pz],[xf+sxOut*0.008,py,pz],0.035,5,'shade',-0.6,true,ph); }
+    // Four broad vents in the pressed cover. Keep the cap and rolled lip clear.
+    for(let k=0;k<4;k++){
+      const th=ph+Math.PI/8+k*Math.PI/2, py=yc+Math.cos(th)*0.132, pz=r+Math.sin(th)*0.132;
+      tube(out,[xf,py,pz],[xf+sxOut*0.008,py,pz],0.061,8,'shade',-0.6,true,ph);
+    }
     tube(out,[xf,yc,r],[xf+sxOut*0.02,yc,r],0.06,10,'alloy',0.45,true,ph);       // centre cap
   }
   function buildWheels(out,s){

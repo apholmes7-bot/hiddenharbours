@@ -271,6 +271,7 @@ namespace HiddenHarbours.World
 
             float hour = clock.HourOfDay;
             int day = clock.DayIndex;
+            var moment = new TalkMoment(clock, env, GameServices.SecondsPerDay, NeighbourTalk.Settings);
 
             for (int i = 0; i < _conversations.Count; i++)
             {
@@ -287,6 +288,7 @@ namespace HiddenHarbours.World
                 float start = ConversationSchedule.StartHourFor(env.WorldSeed, day, def.Id,
                                                                 def.EarliestHour, def.LatestHour);
                 if (!ConversationSchedule.IsDue(hour, start, def.LatestHour)) continue;
+                if (!moment.Fits(def.When)) { LastRefusalReason = NotItsMoment; continue; }
 
                 if (!TryFindStation(def.StationId, out RoutineStationEntry station))
                 { Refuse(def, $"no station '{def.StationId}' in this region"); continue; }
@@ -308,6 +310,10 @@ namespace HiddenHarbours.World
                 return;
             }
         }
+
+        /// <summary>The refusal when the day, tide or weather is not what the talk asks for. One string, as
+        /// it may be given on every tick of a window.</summary>
+        public const string NotItsMoment = "the day, the tide or the weather is not what they talk about";
 
         /// <summary>Record why a due exchange did not start. Overwrites: the newest answer is the one
         /// worth having, and a list would be a log nobody reads.</summary>

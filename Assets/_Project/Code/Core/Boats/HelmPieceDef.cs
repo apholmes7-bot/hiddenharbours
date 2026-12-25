@@ -58,6 +58,10 @@ namespace HiddenHarbours.Core
                  "y down; empty = the part has no sockets.")]
         public Vector2Int[] Sockets;
 
+        [Tooltip("Colours the painter lays down itself beside this part, day's then night's (the chart's four, " +
+                 "the radar's land returns); empty = none.")]
+        public Color32[] Tones;
+
         /// <summary>The frame named <paramref name="name"/>, or −1 (ordinal compare, no allocation: call
         /// it on a layout change, not per frame).</summary>
         public int FrameNamed(string name)
@@ -122,6 +126,9 @@ namespace HiddenHarbours.Core
 
         [Tooltip("Drawn over the parts (glass glint, or the damage): one cell per state, left to right.")]
         public Texture2D Overlay;
+
+        [Tooltip("The glass of a drawn screen in the piece, px, y down (empty = no screen).")]
+        public RectInt Screen;
 
         [Tooltip("The moving parts, drawn in this order between the body and the overlay.")]
         public HelmPiecePart[] Parts = Array.Empty<HelmPiecePart>();

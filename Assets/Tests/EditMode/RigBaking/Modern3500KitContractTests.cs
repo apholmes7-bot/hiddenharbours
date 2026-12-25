@@ -52,7 +52,7 @@ namespace HiddenHarbours.Tests.RigBaking
         /// converts a real disagreement into a silent one. Same law as
         /// <c>VehicleRigFleet.SidecarHashRefused</c>.</para>
         /// </summary>
-        const string RigSha = "0601bc98435533aa024804532725c491d3cdc31b86b506706cd4cff79d3ced27";
+        const string RigSha = "23ed1a5edbdf27970bd7ab0824f27fd15fd4cbcb5ddab0229447d58a768ca574";
 
         /// <summary>Her def and her id, by the owner's ruling of 2026-09-18. The def is the baker's
         /// to create at this path; the id is append-only from the day it ships.</summary>

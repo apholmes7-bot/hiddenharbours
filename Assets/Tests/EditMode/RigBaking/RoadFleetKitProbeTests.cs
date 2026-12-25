@@ -83,8 +83,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Global = "VanIso", Sidecar = "vanIsoRig.hightopVan.gameplay.json",
                 Variant = "hightopVan", Label = "Hightop Van",
                 AzAft = "hitch", AzFore = "hoodLatch",
-                Faces = 3320, RollFront = 137, RollRear = 137, RollMaster = 548,
-                SteerMoved = 498, SteerKnuckle = 224,
+                Faces = 2936, RollFront = 41, RollRear = 41, RollMaster = 164,
+                SteerMoved = 306, SteerKnuckle = 224,
                 MaxInnerDeg = 24, MaxOuterDeg = 20.6, OuterAtFullLock = 20.601977,
                 UsedAtBakePose = 16, UsedAcrossAllBuilds = 17,
             },
@@ -96,8 +96,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 // ⚠️ NOT hoodLatch. A cabover's cab sits over the engine and TILTS; her fore
                 // centreline anchor is `tiltLatch`, and asking for a hood would be inadmissible.
                 AzAft = "rollup", AzFore = "tiltLatch",
-                Faces = 2555, RollFront = 137, RollRear = 137, RollMaster = 548,
-                SteerMoved = 498, SteerKnuckle = 224,
+                Faces = 2171, RollFront = 41, RollRear = 41, RollMaster = 164,
+                SteerMoved = 306, SteerKnuckle = 224,
                 MaxInnerDeg = 33, MaxOuterDeg = 27.53, OuterAtFullLock = 27.530283,
                 UsedAtBakePose = 16, UsedAcrossAllBuilds = 17,
             },
@@ -107,8 +107,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Global = "ConvBoxIso", Sidecar = "convBoxIsoRig.convBox.gameplay.json",
                 Variant = "convBox", Label = "Conventional Box Truck",
                 AzAft = "rollup", AzFore = "hoodLatch",
-                Faces = 3796, RollFront = 153, RollRear = 153, RollMaster = 612,
-                SteerMoved = 530, SteerKnuckle = 224,
+                Faces = 3348, RollFront = 41, RollRear = 41, RollMaster = 164,
+                SteerMoved = 306, SteerKnuckle = 224,
                 MaxInnerDeg = 35, MaxOuterDeg = 30.32, OuterAtFullLock = 30.317214,
                 UsedAtBakePose = 16, UsedAcrossAllBuilds = 17,
             },
@@ -118,8 +118,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Global = "AeroSemiIso", Sidecar = "aeroSemiIsoRig.aeroSemi.gameplay.json",
                 Variant = "aeroSemi", Label = "Aero Sleeper Semi",
                 AzAft = "fifthWheel", AzFore = "hoodLatch",
-                Faces = 5110, RollFront = 169, RollRear = 338, RollMaster = 1014,
-                SteerMoved = 562, SteerKnuckle = 224,
+                Faces = 4342, RollFront = 41, RollRear = 82, RollMaster = 246,
+                SteerMoved = 306, SteerKnuckle = 224,
                 MaxInnerDeg = 32, MaxOuterDeg = 27.51, OuterAtFullLock = 27.507913,
                 UsedAtBakePose = 16, UsedAcrossAllBuilds = 17,
                 TandemStations = new[] { -2.90, -1.70 },
@@ -130,8 +130,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Global = "ClassicSemiIso", Sidecar = "classicSemiIsoRig.classicSemi.gameplay.json",
                 Variant = "classicSemi", Label = "Classic Long-Nose Semi",
                 AzAft = "fifthWheel", AzFore = "hoodLatch",
-                Faces = 5306, RollFront = 169, RollRear = 338, RollMaster = 1014,
-                SteerMoved = 562, SteerKnuckle = 224,
+                Faces = 4538, RollFront = 41, RollRear = 82, RollMaster = 246,
+                SteerMoved = 306, SteerKnuckle = 224,
                 MaxInnerDeg = 30, MaxOuterDeg = 26.23, OuterAtFullLock = 26.232117,
                 UsedAtBakePose = 16, UsedAcrossAllBuilds = 17,
                 TandemStations = new[] { -2.80, -1.60 },
@@ -341,7 +341,7 @@ namespace HiddenHarbours.Tests.RigBaking
         /// ⭐⭐ <b>Four roll groups, perfectly disjoint, and their union is EXACTLY the master axis.</b>
         ///
         /// <para>Asserted as index SETS rather than counts, because counts cannot tell two disjoint
-        /// 137-face groups from two identical ones — and "identical" is what a rig that ignored the
+        /// 41-face groups from two identical ones — and "identical" is what a rig that ignored the
         /// per-wheel key would produce.</para>
         ///
         /// <para>⚠️ <b>The axis is CYCLIC with period 1</b>, which is what makes it measurable and
@@ -862,8 +862,8 @@ namespace HiddenHarbours.Tests.RigBaking
               for (var i = 0; i < A.length; i++) if (__differs(A[i].v, B[i].v)) n++;
               return n;
             }
-            // The INDEX SET, so overlap is measured rather than inferred: two disjoint 137-face
-            // groups and two identical ones both read as ""137, 137"".
+            // The INDEX SET, so overlap is measured rather than inferred: two disjoint 41-face
+            // groups and two identical ones both read as ""41, 41"".
             function __movedSet(a, b){
               var A = __faces(a), B = __faces(b), out = [];
               for (var i = 0; i < A.length; i++) if (__differs(A[i].v, B[i].v)) out.push(i);

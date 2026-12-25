@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a98cc2a532ae93f489981260824563b0, type: 3}
+  m_Name: HelmDashSportSkiffTwin
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HelmDashDef
+  Id: helm_dash.sport_skiff_twin
+  HullIds:
+  - boat.sport_skiff_twin
+  CardSize: {x: 0, y: 0}
+  Clamp: {x: 0, y: 0}
+  Tiller: {fileID: 0}
+  Stern:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  SternTrim:
+    Sheet: {fileID: 0}
+    At: {x: 0, y: 0}
+    Cell: {x: 0, y: 0}
+  Gear: {fileID: 0}
+  GearAt: {x: 0, y: 0}
+  FuelTank: {fileID: 0}
+  FuelTankAt: {x: 0, y: 0}
+  Strips:
+  - HullIds:
+    - boat.sport_skiff_twin
+    Panel:
+      Sheet: {fileID: 2800000, guid: 9aebece28d8ad064d9533153c0d9bdcc, type: 3}
+      At: {x: 0, y: 0}
+      Cell: {x: 1280, y: 144}
+    Sill:
+      Sheet: {fileID: 0}
+      At: {x: 0, y: 0}
+      Cell: {x: 0, y: 0}
+    Trim:
+      Sheet: {fileID: 2800000, guid: 974bd165435c67e47948710c77342931, type: 3}
+      At: {x: 198, y: 20}
+      Cell: {x: 916, y: 4}
+    LeftOfWheel:
+    - Kind: 0
+      Width: 16
+      Piece: {fileID: 0}
+      Plate: 0
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 1
+      Width: 112
+      Piece: {fileID: 11400000, guid: 370b56e7db819964c98f93e8c4d87322, type: 2}
+      Plate: 112
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches:
+      - anchor
+      - nav
+      - bilge
+      - horn
+      - cap
+      - cap
+      - cap
+      - cap
+    - Kind: 8
+      Width: 88
+      Piece: {fileID: 11400000, guid: 7b8847f50974ca84ca31632d6010139e, type: 2}
+      Plate: 88
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 2
+      Width: 88
+      Piece: {fileID: 11400000, guid: 48aec190d4a0fa64fb999446b8b52571, type: 2}
+      Plate: 88
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    RightOfWheel:
+    - Kind: 3
+      Width: 112
+      Piece: {fileID: 11400000, guid: 89344190ecc9b6b4ea1f528e4bfdda29, type: 2}
+      Plate: 112
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 6
+      Width: 112
+      Piece: {fileID: 11400000, guid: e116b4ff50d3c0448a5bd391219ecff9, type: 2}
+      Plate: 112
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 9
+      Width: 120
+      Piece: {fileID: 11400000, guid: 072cc3c9bc33fcf4f812852f327a6416, type: 2}
+      Plate: 120
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+    - Kind: 0
+      Width: 16
+      Piece: {fileID: 0}
+      Plate: 0
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
+  Wheel: {fileID: 11400000, guid: fb20dfb804fd00e4d9dcc663342ba3f5, type: 2}
+  Tile:
+    Sheet: {fileID: 2800000, guid: 539247b06e654ce46abf5056fc5a3c06, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 64, y: 144}
+  Caps:
+    Sheet: {fileID: 2800000, guid: 114725b3c48ff0543adea4e0cfd98e7b, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 16, y: 144}
+  PlateSheet: {fileID: 2800000, guid: 941dbd63d00f3b349b5447707cb60350, type: 3}
+  Plates:
+  - Width: 64
+    BlankX: 0
+    SeatX: 384
+  - Width: 88
+    BlankX: 64
+    SeatX: 448
+  - Width: 112
+    BlankX: 152
+    SeatX: 536
+  - Width: 120
+    BlankX: 264
+    SeatX: 648
