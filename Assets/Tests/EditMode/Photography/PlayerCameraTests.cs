@@ -813,7 +813,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ShippedLandAnimalsHaveTheirOwnWordsAndKeepTheWidePrint()
+        public void ShippedLandAnimalsHaveTheirOwnWordsAndANearPrint()
         {
             var camera = PhotoCameraDef.Load();
             const string fox = "wildlife.red_fox", hare = "wildlife.snowshoe_hare";
@@ -821,8 +821,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("bounding", camera.PoseWord(hare, WildlifePose.Sliding));
             foreach (var id in new[] { fox, hare })
             {
-                Assert.AreEqual(0, camera.Subject(id).CropWidthMetres);
-                Assert.AreEqual(0, camera.Subject(id).CropHeightMetres);
+                Assert.AreEqual(3f, camera.Subject(id).CropWidthMetres, "an art pixel to a pixel of the print");
+                Assert.AreEqual(2.125f, camera.Subject(id).CropHeightMetres);
             }
             Assert.AreEqual("moment.fox_pounce", camera.Subject(fox).Moments.Single().Id);
             Assert.AreEqual(1, camera.Subject(fox).Moments.Single().Quality);

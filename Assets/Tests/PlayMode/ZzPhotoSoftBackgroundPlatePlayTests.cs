@@ -335,26 +335,81 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>A gull behind the widest building of the island, where it does not show past.</summary>
+        SpriteRenderer Gull(out SpriteRenderer wall)
+        {
+            wall = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+                .Where(r => r.enabled && r.sprite != null && r.color.a >= 1f && r.sprite.name.IndexOf("cannery", StringComparison.OrdinalIgnoreCase) >= 0
+                            && r.bounds.size.x > 5f && r.bounds.size.y > 3f)
+                .OrderByDescending(r => r.bounds.size.x * r.bounds.size.y).First();
+            var go = new GameObject("StandInBird");
+            _made.Add(go);
+            go.transform.position = (Vector2)wall.bounds.center;
+            var bird = go.AddComponent<SpriteRenderer>();
+            bird.sprite = Resources.Load<SeagullVisualDef>(SeagullVisualDef.ResourcesPath).Cell(2, SeagullStates.Stand, 0);
+            bird.sortingLayerID = wall.sortingLayerID;
+            bird.sortingOrder = wall.sortingOrder - 1;
+            WildlifePresences.Register(new StandIn { Pictures = new Renderer[] { bird } });
+            return bird;
+        }
+
+        /// <summary>The quick look against the picture itself: a gull set down behind and beside the things of the
+        /// island, and the same patch drawn by the camera with it and without it.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator TheLookAgreesWithThePicture()
+        {
+            yield return Island();
+            SpriteRenderer bird = Gull(out _);
+            var things = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
+                .Where(r => r.enabled && r != bird && (r is SpriteRenderer || r is MeshRenderer) && r.sortingOrder > SortingBands.DecorFloor && r.sortingOrder < SortingBands.WorldTint
+                            && r.bounds.size.x > .8f && r.bounds.size.y > .8f && r.bounds.size.x < 30f)
+                .OrderBy(r => r.bounds.center.x * 7919f % 1f).ThenBy(r => r.bounds.center.y).Take(150).ToArray();
+            int both = 0, neither = 0, only = 0, missed = 0;
+            foreach (Renderer thing in things)
+            {
+                Bounds b = thing.bounds;
+                Vector2 at = new Vector2(b.center.x, b.min.y + b.size.y * .35f);
+                bird.transform.position = at;
+                bird.sortingOrder = SwimmerPicture.Order(at.y);
+                Look(at);
+                yield return null;
+                yield return null;
+                PhotoFocus.Clear();
+                var patch = new Rect(at.x - 1.5f, at.y - .8f, 3f, 2.125f);
+                Color32[] with = PhotoThumbnail.Decode(PhotoThumbnailCapture.Take(_photo, patch), out _, out _);
+                bird.forceRenderingOff = true;
+                Color32[] without = PhotoThumbnail.Decode(PhotoThumbnailCapture.Take(_photo, patch), out _, out _);
+                bird.forceRenderingOff = false;
+                int differ = 0;
+                for (int i = 0; i < with.Length; i++) if (!with[i].Equals(without[i])) differ++;
+                bool really = differ >= _photo.LeastSeenPixels;
+                Rect frame = FrameOn(at);
+                int n = WildlifePresences.CopyInFrame(frame, _scratch, _seen);
+                int left = PhotoSeen.AtThePress(_photo, at, frame, _seen, n);
+                bool told = _seen.Take(left).Any(s => s.Key == 777);
+                if (really && told) both++;
+                else if (!really && !told) neither++;
+                else
+                {
+                    if (told) only++; else missed++;
+                    Debug.Log($"[seen agree] {thing.GetType().Name} {thing.name} {thing.sharedMaterial.shader.name} at {at}: {differ} pixels in the picture, told {told}");
+                }
+            }
+            Debug.Log($"[seen agree] {things.Length} places: seen by both {both}, hidden to both {neither}, told seen but hidden {only}, told hidden but seen {missed}");
+            Assert.Greater(both, 10);
+            Assert.Greater(neither, 5);
+            Assert.LessOrEqual(missed, things.Length / 25, "it must not lose an animal he sees");
+            Assert.LessOrEqual(only, things.Length / 10);
+        }
+
         /// <summary>One behind a wall stands in the frame, and is not in the picture.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator APictureHoldsOnlyWhatCanBeSeen()
         {
             yield return Island();
-            // The widest building of the island, for a wall no gull shows past.
-            SpriteRenderer wall = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
-                .Where(r => r.enabled && r.sprite != null && r.color.a >= 1f && r.sprite.name.IndexOf("cannery", StringComparison.OrdinalIgnoreCase) >= 0
-                            && r.bounds.size.x > 5f && r.bounds.size.y > 3f)
-                .OrderByDescending(r => r.bounds.size.x * r.bounds.size.y).First();
-            Debug.Log($"[seen] wall {wall.name} {wall.sprite.name} {wall.bounds} order {wall.sortingOrder}");
-            Vector2 at = wall.bounds.center;
-            var go = new GameObject("StandInBird");
-            _made.Add(go);
-            go.transform.position = at;
-            var bird = go.AddComponent<SpriteRenderer>();
-            bird.sprite = Resources.Load<SeagullVisualDef>(SeagullVisualDef.ResourcesPath).Cell(2, SeagullStates.Stand, 0);
-            bird.sortingLayerID = wall.sortingLayerID;
-            var stand = new StandIn { Pictures = new Renderer[] { bird } };
-            WildlifePresences.Register(stand);
+            SpriteRenderer bird = Gull(out SpriteRenderer wall);
+            GameObject go = bird.gameObject;
+            Vector2 at = go.transform.position;
             Look(at);
             yield return new WaitForSecondsRealtime(1f);
 
@@ -376,12 +431,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.AreEqual(before, PhotoFocus.Holds(Seal, 777), before ? "in focus before the wall" : "no hold on one behind the wall");
                 int n = WildlifePresences.CopyInFrame(model.FrameFor(him), _scratch, _seen);
                 var clock = System.Diagnostics.Stopwatch.StartNew();
-                int left = PhotoSeen.AtThePress(_photo, model.FrameFor(him), _seen, n);
+                int left = PhotoSeen.AtThePress(_photo, him, model.FrameFor(him), _seen, n);
                 Debug.Log($"[seen] before the wall {before}: {left} of {n}, {clock.Elapsed.TotalMilliseconds:0.0} ms at the press");
                 Assert.AreEqual(before, _seen.Take(left).Any(s => s.Key == 777), "counted only when it is seen");
-                Assert.IsFalse(bird.forceRenderingOff, "and it is drawn again");
             }
-            WildlifePresences.Unregister(stand);
         }
 
         /// <summary>A porpoise at the top of a roll, off the island, in a day with enough of them to find one.</summary>
@@ -596,29 +649,39 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             foreach (ProfilingSampler timer in PhotoSoftBackgroundFeature.Timers) timer.enableRecording = false;
 
-            // Which animals can be seen: every frame of three seconds of aiming, and ten presses.
-            var aiming = new List<double>();
-            var press = new List<double>();
-            var clock = new System.Diagnostics.Stopwatch();
-            Rect about = FrameOn(seal);
-            PhotoFocus.Clear();
-            for (int f = 0; f < 200; f++)
+            // Which animals can be seen: twenty seconds of aiming at the seals and at a gull behind the cannery, and presses.
+            var bird = Gull(out SpriteRenderer wall);
+            foreach (Vector2 at in new[] { seal, (Vector2)bird.transform.position })
             {
-                int m = WildlifePresences.CopyInFrame(about, _scratch, _seen, true);
-                clock.Restart();
-                PhotoSeen.WhileAiming(_photo, about, _seen, m, f * .015f);
-                aiming.Add(clock.Elapsed.TotalMilliseconds);
-                if (f % 20 == 10)
+                Look(at);
+                yield return new WaitForSecondsRealtime(1f);
+                PhotoFocus.Clear();
+                var aiming = new List<double>();
+                var press = new List<double>();
+                var clock = new System.Diagnostics.Stopwatch();
+                Rect about = FrameOn(at);
+                double until = Time.realtimeSinceStartupAsDouble + 20d;
+                int presses = 0;
+                while (Time.realtimeSinceStartupAsDouble < until)
                 {
+                    int m = WildlifePresences.CopyInFrame(about, _scratch, _seen, true);
                     clock.Restart();
-                    PhotoSeen.AtThePress(_photo, about, _seen, m);
-                    press.Add(clock.Elapsed.TotalMilliseconds);
+                    PhotoSeen.WhileAiming(_photo, at, about, _seen, m, Time.unscaledTime);
+                    aiming.Add(clock.Elapsed.TotalMilliseconds);
+                    if (Time.realtimeSinceStartupAsDouble > until - 18d + presses * 1.7d)
+                    {
+                        presses++;
+                        m = WildlifePresences.CopyInFrame(about, _scratch, _seen, true);
+                        clock.Restart();
+                        PhotoSeen.AtThePress(_photo, at, about, _seen, m);
+                        press.Add(clock.Elapsed.TotalMilliseconds);
+                    }
+                    yield return null;
                 }
-                yield return null;
+                aiming.Sort();
+                press.Sort();
+                Debug.Log($"[seen cost] at {(at == seal ? "the seals" : "the wall")}: aiming, {aiming.Count} frames: middle {aiming[aiming.Count / 2]:0.000} ms, the ten longest {string.Join(" ", aiming.Skip(aiming.Count - 10).Select(v => v.ToString("0.00")))} ms; {press.Count} presses: middle {press[press.Count / 2]:0.0}, longest {press[press.Count - 1]:0.0} ms");
             }
-            aiming.Sort();
-            press.Sort();
-            Debug.Log($"[seen cost] aiming: middle {aiming[100]:0.000} ms, the ten longest {string.Join(" ", aiming.Skip(190).Select(v => v.ToString("0.0")))} ms; press: middle {press[5]:0.0}, longest {press[9]:0.0} ms");
         }
     }
 }

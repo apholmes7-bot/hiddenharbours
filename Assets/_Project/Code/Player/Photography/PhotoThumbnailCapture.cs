@@ -82,7 +82,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>The frame drawn at the art grid, in a temporary target the caller releases; null with nothing
         /// to draw it with.</summary>
-        internal static RenderTexture Draw(PhotoCameraDef def, Rect frame, bool focus = true)
+        private static RenderTexture Draw(PhotoCameraDef def, Rect frame)
         {
             if (def == null || frame.width <= 0f || frame.height <= 0f) return null;
             Camera main = Camera.main;
@@ -113,7 +113,7 @@ namespace HiddenHarbours.Player
             try
             {
                 cam.targetTexture = target;
-                if (focus) PhotoFocus.Print = cam;   // what is in focus comes out in the alpha
+                PhotoFocus.Print = cam;   // what is in focus comes out in the alpha
                 cam.Render();
                 return target;
             }

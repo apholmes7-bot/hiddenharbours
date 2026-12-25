@@ -126,7 +126,7 @@ namespace HiddenHarbours.Core
         [Tooltip("Fewer art pixels of an animal than this to be seen in the frame, past what stands before it, and it is not in the picture. 0: whatever stands in the frame counts.")]
         [Min(0)] public int LeastSeenPixels = 12;
 
-        [Tooltip("While he aims, how often it is looked up again which animals can be seen, seconds; one that comes into the frame is looked up at once. Each look draws the frame twice.")]
+        [Tooltip("While he aims, how often it is looked up again which animals can be seen, seconds; one that comes into the frame is looked up at once.")]
         [Min(0.05f)] public float LookAgainSeconds = 3f;
 
         [Header("Scoring")]

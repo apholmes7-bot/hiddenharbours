@@ -191,6 +191,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 Rect print = PhotoThumbnailCapture.AlbumFrame(def, camera.Model.FrameFor(InteractActorProbe.Current.Position), camera.Model.LastResults[0]);
                 string soft = PhotoThumbnailCapture.Take(def, print);
                 PhotoSoftBackgroundDef look = PhotoSoftBackgroundDef.Load();
+                foreach ((int steps, float blur) in new[] { (48, .12f), (64, .12f), (0, .12f), (32, .2f), (20, .12f), (16, .2f) })
+                {
+                    (int s0, float b0) = (look.LightSteps, look.BlurMetres);
+                    (look.LightSteps, look.BlurMetres) = (steps, blur);
+                    try { Print(PhotoThumbnailCapture.Take(def, print), $"{name}-try-{steps}-{blur:0.00}.png"); }
+                    finally { (look.LightSteps, look.BlurMetres) = (s0, b0); }
+                }
                 PhotoSoftLook before = look.Look;
                 look.Look = PhotoSoftLook.Off;
                 string plain;
