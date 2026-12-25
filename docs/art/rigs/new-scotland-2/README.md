@@ -12,7 +12,7 @@ needs to take it in is [`docs/art/new-scotland-2-intake.md`](../../new-scotland-
 |---|---|
 | [12, the whole city](review/12-the-whole-city.png) | both regions, by day; the city closer, at dusk |
 | [5, the first picture](review/05-first-picture.png) | from the quay to the upper terraces, beside a piece of Finnigan's Landing |
-| [9](review/09-key-scenes-day.png) and [10](review/10-key-scenes-evening.png), key scenes | fourteen windows of 25 x 14 m, the player's own view, at true size |
+| [9](review/09-key-scenes-day.png) and [10](review/10-key-scenes-evening.png), key scenes | thirteen windows of 25 x 14 m, the player's own view, at true size, and the ferry through the telescope, wider and smaller |
 | [8, the ship](review/08-the-ship.png) | one hull through one year, and afloat |
 | [7, new pieces](review/07-new-pieces.png) | a choice of the new buildings and machines |
 | [6, in black](review/06-in-black.png) | the two cities told apart by shape alone, and one screen of each |
@@ -23,15 +23,15 @@ The sheets show the game's own view with the pieces' own shadow masks laid over 
 
 ## New here
 
-488 pieces, each by day and at dusk, with its light, shadow, normals and heights, and with snow on them, but for the cats, the washing and other small things that need none. `bake/` holds them, one or more sheets for each part of the city, with `bake/manifest.json`.
+501 pieces, each by day and at dusk, with its light, shadow, normals and heights, and with snow on them, but for the cats, the washing and other small things that need none. `bake/` holds them, one or more sheets for each part of the city, with `bake/manifest.json`.
 
 - **The great yard**: the slip, one hull of 92 m in four stages and the same hull afloat, cradle, staging, shores, a hammerhead crane 34 m high at any heading, plate shop, foundry, mould loft, joiners' shed.
-- **The quay and Office Street**: seven warehouses with hoists and iron bridges; customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball.
+- **The quay and Office Street**: seven warehouses with hoists and iron bridges; an oil store of two tanks and a pump house on the cargo quay; customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball.
 - **The tram**: two cars, full and empty, both stations, stops, rails and rope, the engine house, the tea room at Halfway.
 - **The rows**: twenty-nine terraces of two to four stone houses and a crescent of seven, no two alike; seven rows of shops with flats on High Street.
 - **The hill**: library, concert hall, hospital, school, a church with a spire and a round one, the look-out, allotments.
 - **The works and the quarry**: smithy, cooperage, stone shed, laundry, small boat shed; derrick, drill, saw shed; the cut faces themselves.
-- **Walls, stairs and small things**: terrace walls in runs of 9 to 19 m with cellar doors, spouts and railings; closes; the brook's culvert and fall; lamps, washing, pots, cats, goods, benches, leaves, ice.
+- **Walls, stairs and small things**: terrace walls in runs of 7 to 19 m, with short pieces of 3 m, with cellar doors, spouts and railings; closes; the brook's culvert and fall; lamps, washing, pots, cats, goods, benches, leaves, ice; eleven small bronze plates with arrows, a trail to follow.
 - **People at work**: gangs, riveters, crowds, a band, pupils, gardeners, made from the kits' own bodies and clothes.
 
 ## Reused, loaded and not edited
@@ -43,22 +43,22 @@ trees, shore and land plants, people, vehicles, boats, marks, street furniture a
 
 ## Stand-ins
 
-- **Clothes and movements the people's kit lacks.** No hard hats, badge caps, leather aprons or winter coats; nobody can kneel or swing a hammer. The list is in the intake page.
+- **Clothes and movements the people's kit lacks.** No hard hats, badge caps or leather aprons; nobody can kneel or swing a hammer. The list is in the intake page.
 - **Snow** lies on the new pieces only. Vehicles, goods and market stalls from other kits have no winter picture, as today.
-- **The ferry through the telescope** is a wider window, 60 x 34 m, shown at half size. The game has no such view yet.
+- **The ferry through the telescope** is a wider window, 60 x 34 m, shown at about two fifths of true size. The game has no such view yet.
 - **The slip shows one hull.** Later orders would want others.
 - **The sounds** are a list of words.
 
 ## What still reads wrong
 
-- **Today's cargo quay** is a wide, plain field between the ships and the new row. The city makes it look emptier than it did. It was left as it is, because its places stay.
+- **Today's cargo quay** has wide, plain stretches between the ships and the new row, though the oil store now fills one of them. The city makes them look emptier than they did. They were left, because the quay's places stay.
 - **Dusk is blue and rather dark**, as in all of today's pictures. The yard needs its lamps in the game to come alive.
 - **The look-out** cannot show what one looks at: the camera faces north and the sea lies south.
 - **Water is one flat colour** in these pictures: harbour, ponds and brook. The game's own water is not in them.
 - **The streets run very level and very straight**, each on its wall, so from above the hill looks combed. The crescent, the closes and the tram break it, but only here and there.
 - **Many lamp masts** stand before the hull on the slip, and the fore cradle looks a little like a fence.
 - In snow the roofs of the crescent's outer houses are very smooth.
-- Small goods on the setts read as colour before they read as things.
+- Small goods on the paving stones read as colour before they read as things.
 
 ## Checks
 
@@ -66,7 +66,7 @@ trees, shore and land plants, people, vehicles, boats, marks, street furniture a
     node checks/joins2.cjs --prove
     node checks/art2.cjs <cells> --prove
 
-`--prove` spoils each subject once on purpose; every one was noticed. What each looks at is listed in the intake page.
+`--prove` puts one mistake into each check on purpose; each time it was caught. What each looks at is listed in the intake page.
 
 ## Make it again
 

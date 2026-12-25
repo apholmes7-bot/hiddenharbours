@@ -24,7 +24,7 @@ def ship(d, out):
     for n, t in (('keel', 'Winter: a new keel'), ('spring', 'Spring: her ribs'), ('summer', 'Summer: plates, from the stern forward'), ('autumn', 'Early autumn: red lead and paint'), ('launch', 'Launch day, on the big tide'), ('afloat', 'And afloat at the quay')): s.words(t); im = fit(rgb('%s/%s.png' % (d, n)), W); k = 44 if n == 'afloat' else 0; s.pic(im.crop((0, k, W, k + 585)))
     s.save(out)
 def scenes(d, out, *what):
-    title, what = what[0], what[1:]; s = Sheet().words(title, 54).words('The player\'s own window, 25 x 14 m, at true size', 32, 0, 1)
+    title, what = what[0], what[1:]; s = Sheet().words(title, 54).words('The player\'s own window, 25 x 14 m, at true size' + ('; the telescope shows more, and smaller' if 'glass' in ' '.join(what) else ''), 32, 0, 1)
     rows = [what[i:i + 2] for i in range(0, len(what), 2)]; w = W // 2
     for r in rows:
         y0 = s.y
@@ -70,7 +70,7 @@ def joins(d, out):   # true size; the marks at both ends show where the two pict
         for v in fmt: q.line([(X, Y(v)), (W - GAP, Y(v))], fill=(204, 200, 188), width=2); q.text((X - 12, Y(v)), '%d m' % v, fill=SOFT, font=F(26, 0), anchor='rm')
         for v, c, w in lines: q.line([(X + WW * i / (len(v) - 1), Y(z)) for i, z in enumerate(v)], fill=c, width=w, joint='curve')
         return im
-    a, b = up[-1], lo[0]; s.words('Height along the whole join, west to east', 36).words('Wide: the city\'s last row. Thin: the harbour\'s first. Biggest step %d cm in half a metre.' % round(100 * np.abs(a - b)[260:].max()), 28, 0, 1); s.pic(chart(300, (-24, 30), [(a, (226, 178, 74), 13), (b, INK, 4)], (-20, 0, 20)))
+    a, b = up[-1], lo[0]; s.words('Height along the whole join, west to east', 36).words('Wide: the city\'s last row. Thin: the harbour\'s first. The two rows, half a metre apart, differ by at most %d cm.' % round(100 * np.abs(a - b)[260:].max()), 28, 0, 1); s.pic(chart(300, (-24, 30), [(a, (226, 178, 74), 13), (b, INK, 4)], (-20, 0, 20)))
     e = plan['strait']['edge']; w = np.arange(-652, -372, .5) + .25; want = np.interp(w, [p[0] for p in e], [p[1] for p in e]); mine = up[::-1, 0]
     s.words('Depth along the strait, south to north', 36).words('Wide: the strait\'s own bed. Thin: the new ground. Nowhere more than %d mm apart.' % max(1, round(1000 * np.abs(want - mine).max())), 28, 0, 1); s.pic(chart(260, (-38, -14), [(want, (120, 160, 172), 13), (mine, INK, 4)], (-20, -30)))
     s.words('The shore road today, and the same stretch grown', 36); s.pic(rgb(d + '/was.png')); s.pic(rgb(d + '/now.png')); s.save(out)

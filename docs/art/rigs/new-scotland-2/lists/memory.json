@@ -2,85 +2,85 @@
  "schema": "new-scotland-2/memory@2",
  "unit": "MiB, RGBA32, no mips; whole = every piece as its own picture; tiles = each different 8 px tile once; light = one channel",
  "parts": {
+  "hill": {
+   "pieces": 158,
+   "whole": 27.33,
+   "tiles": 7.26,
+   "light": 0.29
+  },
   "warehouses": {
-   "pieces": 32,
-   "whole": 12.24,
-   "tiles": 4.9,
-   "light": 0.31
+   "pieces": 22,
+   "whole": 11.87,
+   "tiles": 4.43,
+   "light": 0.3
   },
   "offices": {
-   "pieces": 42,
-   "whole": 8.54,
-   "tiles": 3.63,
-   "light": 0.25
-  },
-  "yard": {
-   "pieces": 43,
-   "whole": 33.15,
-   "tiles": 6.61,
-   "light": 0.75
-  },
-  "works": {
    "pieces": 26,
-   "whole": 3.76,
-   "tiles": 1.49,
-   "light": 0.2
+   "whole": 6.56,
+   "tiles": 2.92,
+   "light": 0.24
   },
   "rows": {
-   "pieces": 102,
-   "whole": 35.44,
-   "tiles": 10.64,
-   "light": 0.93
+   "pieces": 43,
+   "whole": 23.97,
+   "tiles": 7.95,
+   "light": 0.88
   },
-  "tram": {
-   "pieces": 34,
-   "whole": 3.85,
-   "tiles": 1.43,
-   "light": 0.22
+  "works": {
+   "pieces": 25,
+   "whole": 3.79,
+   "tiles": 1.5,
+   "light": 0.21
+  },
+  "yard": {
+   "pieces": 41,
+   "whole": 33.01,
+   "tiles": 6.43,
+   "light": 0.74
   },
   "high_street": {
-   "pieces": 52,
-   "whole": 29.88,
-   "tiles": 11.1,
+   "pieces": 38,
+   "whole": 26.75,
+   "tiles": 10.44,
    "light": 1.12
   },
   "church_street": {
-   "pieces": 36,
-   "whole": 18.07,
-   "tiles": 6.04,
+   "pieces": 24,
+   "whole": 14.48,
+   "tiles": 5.24,
    "light": 0.43
   },
   "top": {
-   "pieces": 16,
-   "whole": 13.67,
-   "tiles": 3.7,
+   "pieces": 14,
+   "whole": 13.0,
+   "tiles": 3.64,
    "light": 0.31
   },
   "quarry": {
-   "pieces": 19,
-   "whole": 3.86,
-   "tiles": 1.15,
+   "pieces": 17,
+   "whole": 3.39,
+   "tiles": 1.1,
    "light": 0.01
   },
   "only for a season or a scene": {
-   "pieces": 80,
-   "whole": 13.01,
-   "tiles": 2.49,
+   "pieces": 87,
+   "whole": 13.65,
+   "tiles": 2.59,
    "light": 0.1
   }
  },
  "allNewArt": {
-  "pieces": 482,
-  "whole": 175.48,
-  "tiles": 53.19,
+  "pieces": 495,
+  "whole": 177.8,
+  "tiles": 53.49,
   "light": 4.63
  },
  "eachRegionAlone": {
   "harbour": {
    "new": {
-    "pieces": 252,
-    "whole": 90.68,
-    "tiles": 27.22,
+    "pieces": 256,
+    "whole": 92.36,
+    "tiles": 27.55,
     "light": 2.6
    },
    "from the kits other towns use, and today's harbour": {
@@ -92,15 +92,15 @@
   },
   "upper": {
    "new": {
-    "pieces": 198,
-    "whole": 72.82,
-    "tiles": 26.36,
+    "pieces": 204,
+    "whole": 72.91,
+    "tiles": 26.29,
     "light": 1.95
    },
    "from the kits other towns use, and today's harbour": {
-    "pieces": 75,
-    "whole": 2.32,
-    "tiles": 1.07,
+    "pieces": 74,
+    "whole": 2.28,
+    "tiles": 1.05,
     "light": 0.03
    }
   }
@@ -144,8 +144,8 @@
   }
  },
  "colours": {
-  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 482,
-  "of": 488
+  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 495,
+  "of": 501
  },
  "finnigansLanding": {
   "ownNewArt": 34.1,

@@ -6,7 +6,9 @@ import numpy as np
 from PIL import Image
 CELLS = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(HERE, '../lists/'); MB = 1024 * 1024
 scene = json.load(open(sys.argv[2]))['items']; part = {}
-for i in json.load(open(L + 'placements.json'))['items']: part.setdefault(i['piece'], i['part'])
+BUILT = [q['id'] for q in json.load(open(L + 'parts.json'))['parts']]   # a piece belongs to the first part, in the order of building, that uses it
+for i in sorted(json.load(open(L + 'placements.json'))['items'], key=lambda i: BUILT.index(i['part'])): part.setdefault(i['piece'], i['part'])
+for k in json.load(open(L + 'wild.json'))['kinds']: part.setdefault(k, 'hill')   # what lies along the new brook comes with the ground
 where = {r: {i['c'] for i in scene if (i['y'] >= 280) == (r == 'upper')} for r in ('harbour', 'upper')}
 STAGE = {'n2_ship_1': 'spring', 'n2_ship_2': 'summer', 'n2_ship_3': 'autumn', 'n2_ship_4': 'launch day', 'n2_ship_afloat': 'afloat', 'n2_slip_keel': 'winter, the keel'}
 hull = lambda n: next((v for k, v in STAGE.items() if n.startswith(k)), None)

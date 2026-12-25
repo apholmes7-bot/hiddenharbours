@@ -9,7 +9,9 @@ from PIL import Image
 CELLS, OUT = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__)); LISTS = os.path.join(HERE, '../lists/'); MAXW = 4096; PAD = 2; LAYERS = ('day', 'dusk', 'winter', 'glow', 'normal', 'height')
 os.makedirs(OUT, exist_ok=True)
 part = {}
-for i in json.load(open(LISTS + 'placements.json'))['items']: part.setdefault(i['piece'], i['part'])
+BUILT = [q['id'] for q in json.load(open(LISTS + 'parts.json'))['parts']]   # a piece belongs to the first part, in the order of building, that uses it
+for i in sorted(json.load(open(LISTS + 'placements.json'))['items'], key=lambda i: BUILT.index(i['part'])): part.setdefault(i['piece'], i['part'])
+for k in json.load(open(LISTS + 'wild.json'))['kinds']: part.setdefault(k, 'hill')   # what lies along the new brook comes with the ground
 names = sorted(os.path.basename(f)[:-5] for f in glob.glob(CELLS + '/n2_*.json')); cells = {n: json.load(open('%s/%s.json' % (CELLS, n))) for n in names}
 def pack(sizes):   # shelves, the tallest first; the width that gives the squarest sheet
     best = None; order = sorted(sizes, key=lambda n: (-sizes[n][1], -sizes[n][0], n)); widest = max(s[0] for s in sizes.values()) + PAD; area = sum((w + PAD) * (h + PAD) for w, h in sizes.values())

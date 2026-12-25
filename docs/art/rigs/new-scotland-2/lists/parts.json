@@ -1,6 +1,10 @@
 {
  "schema": "new-scotland-2/parts@1",
- "note": "in the order in which they can be built; a piece is counted in the first part that needs it; memory as whole RGBA pictures, day only",
+ "note": "in the order in which they can be built; givesWay: how many things of today go with it; a piece is counted in the first part that needs it; memory as whole RGBA pictures, day only",
+ "ground": {
+  "hill": "both height files, both files of still water and all the paint, but for the yard's piece",
+  "yard": "the harbour's files south of y 61 and east of x 230. Along that line nothing of today's ground is changed, so either piece can lie beside today's"
+ },
  "parts": [
   {
    "id": "harbour",
@@ -10,37 +14,57 @@
    "frontDoors": 0,
    "things": 0,
    "newPieces": 0,
+   "givesWay": 0,
+   "paving": 0,
    "newPicturesMB": 0
+  },
+  {
+   "id": "hill",
+   "name": "the hill and its tram",
+   "what": "the ground of both regions, but for the yard's, with all terrace walls, streets, stairs and the brook; the tram with its two stations and both cars, the tea room at Halfway, the look-out. Today's houses stand among the new walls; today's spruce grows on the plots until their houses come",
+   "buildings": 3,
+   "frontDoors": 3,
+   "things": 385,
+   "newPieces": 153,
+   "givesWay": 399,
+   "paving": 97,
+   "newPicturesMB": 27.23
   },
   {
    "id": "warehouses",
    "name": "the warehouse row",
-   "what": "seven warehouses, the lane behind, the iron bridges",
+   "what": "seven warehouses, the lane behind, the iron bridges; the oil store on the quay",
    "buildings": 7,
    "frontDoors": 15,
-   "things": 123,
-   "newPieces": 33,
-   "newPicturesMB": 12.25
+   "things": 105,
+   "newPieces": 22,
+   "givesWay": 42,
+   "paving": 7,
+   "newPicturesMB": 11.87
   },
   {
    "id": "offices",
    "name": "Office Street and the garden",
-   "what": "one wall, seven houses, the time ball; its stair starts at the market",
+   "what": "seven houses, the time ball, the garden over them",
    "buildings": 8,
    "frontDoors": 10,
-   "things": 113,
-   "newPieces": 41,
-   "newPicturesMB": 8.53
+   "things": 112,
+   "newPieces": 26,
+   "givesWay": 52,
+   "paving": 12,
+   "newPicturesMB": 6.56
   },
   {
-   "id": "yard",
-   "name": "the great yard",
-   "what": "the slip and its ship, four shops, the big crane, the wall moved out",
-   "buildings": 5,
-   "frontDoors": 5,
-   "things": 91,
-   "newPieces": 44,
-   "newPicturesMB": 46.79
+   "id": "rows",
+   "name": "the rows east of the tram, and the gaps in today's streets",
+   "what": "Rope Row, Middle Row, Long Row, Back Row, with their lamps, gardens and washing",
+   "buildings": 19,
+   "frontDoors": 47,
+   "things": 196,
+   "newPieces": 43,
+   "givesWay": 338,
+   "paving": 0,
+   "newPicturesMB": 23.97
   },
   {
    "id": "works",
@@ -48,39 +72,35 @@
    "what": "five small sheds and their yards",
    "buildings": 5,
    "frontDoors": 5,
-   "things": 42,
-   "newPieces": 26,
-   "newPicturesMB": 3.76
+   "things": 37,
+   "newPieces": 25,
+   "givesWay": 11,
+   "paving": 1,
+   "newPicturesMB": 3.79
   },
   {
-   "id": "rows",
-   "name": "the rows east of the tram, and the gaps in today's streets",
-   "what": "Rope Row, Middle Row, Long Row, Back Row; stairs and closes",
-   "buildings": 19,
-   "frontDoors": 47,
-   "things": 361,
-   "newPieces": 107,
-   "newPicturesMB": 35.61
-  },
-  {
-   "id": "tram",
-   "name": "the tram, Halfway and the top",
-   "what": "the street, its two stations, both cars, the tea room, the engine house, the look-out. It opens the upper region: until the next parts are built, one walks between walls and heath",
-   "buildings": 3,
-   "frontDoors": 3,
-   "things": 182,
-   "newPieces": 33,
-   "newPicturesMB": 3.95
+   "id": "yard",
+   "name": "the great yard",
+   "what": "the yard's own piece of ground with its wall moved out; the slip and its ship, four shops, the big crane",
+   "buildings": 5,
+   "frontDoors": 5,
+   "things": 84,
+   "newPieces": 42,
+   "givesWay": 21,
+   "paving": 3,
+   "newPicturesMB": 46.65
   },
   {
    "id": "high_street",
    "name": "High Street and the crescent",
-   "what": "shops, library, concert hall, hospital, the park; Quarry Road makes it a street for lorries",
+   "what": "shops, library, concert hall, hospital, the park; the lamps of Quarry Road, which makes it a street for lorries",
    "buildings": 12,
    "frontDoors": 35,
-   "things": 150,
-   "newPieces": 49,
-   "newPicturesMB": 29.83
+   "things": 155,
+   "newPieces": 38,
+   "givesWay": 0,
+   "paving": 8,
+   "newPicturesMB": 26.75
   },
   {
    "id": "church_street",
@@ -88,9 +108,11 @@
    "what": "the school, two churches, five rows",
    "buildings": 8,
    "frontDoors": 17,
-   "things": 94,
-   "newPieces": 36,
-   "newPicturesMB": 18.07
+   "things": 70,
+   "newPieces": 24,
+   "givesWay": 0,
+   "paving": 2,
+   "newPicturesMB": 14.48
   },
   {
    "id": "top",
@@ -98,9 +120,11 @@
    "what": "the last rows under the wood",
    "buildings": 8,
    "frontDoors": 23,
-   "things": 196,
-   "newPieces": 16,
-   "newPicturesMB": 13.67
+   "things": 178,
+   "newPieces": 14,
+   "givesWay": 0,
+   "paving": 0,
+   "newPicturesMB": 13
   },
   {
    "id": "quarry",
@@ -108,9 +132,11 @@
    "what": "office, saw shed, derrick; the road is there already",
    "buildings": 2,
    "frontDoors": 2,
-   "things": 39,
-   "newPieces": 18,
-   "newPicturesMB": 3.65
+   "things": 33,
+   "newPieces": 17,
+   "givesWay": 0,
+   "paving": 4,
+   "newPicturesMB": 3.39
   }
  ]
 }

@@ -21,7 +21,7 @@
 {"id":"quarry_drill","at":[402,331],"far":260,"what":"a rock drill in the morning; a horn, a silence and one dull shot at four on Thursdays"},
 {"id":"smithy","at":[355,108],"far":70,"what":"hammer and anvil, never in time with the yard"},
 {"id":"brook","at":[396,236],"far":40,"what":"the small fall"},
-{"id":"fog","at":[-300,-190],"far":1500,"what":"today's fog signal; in fog the tram rings at every crossing"},
+{"id":"fog","at":[-348,116],"far":1500,"what":"today's fog signal; in fog the tram rings at every crossing"},
 {"id":"ice","at":[58,270],"far":20,"what":"sand under boots, a shovel on stone"},
 {"id":"launch","at":[393,-69],"far":900,"what":"mauls on the shores, a silence, the chains, then every whistle in the harbour"}
 ]}
