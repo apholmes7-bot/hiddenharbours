@@ -1,0 +1,250 @@
+{
+ "what": "planned heights in metres about mean sea; row 0 is the north edge, a dot stands at its middle",
+ "perMetre": 0.5,
+ "range": [
+  -200,
+  12
+ ],
+ "regions": [
+  {
+   "id": "COV",
+   "name": "Coddle Cove",
+   "rect": [
+    -2020,
+    -280,
+    -1140,
+    80
+   ],
+   "texels": [
+    440,
+    180
+   ],
+   "lowest": -20,
+   "highest": 6
+  },
+  {
+   "id": "STW",
+   "name": "Strait West",
+   "rect": [
+    2280,
+    -742,
+    3320,
+    498
+   ],
+   "texels": [
+    520,
+    620
+   ],
+   "lowest": -48.1,
+   "highest": -4
+  },
+  {
+   "id": "STE",
+   "name": "Strait East",
+   "rect": [
+    3320,
+    -1212,
+    4360,
+    28
+   ],
+   "texels": [
+    520,
+    620
+   ],
+   "lowest": -55.8,
+   "highest": -18.9
+  },
+  {
+   "id": "SNK",
+   "name": "The Sunkers",
+   "rect": [
+    380,
+    -1480,
+    1900,
+    -460
+   ],
+   "texels": [
+    760,
+    510
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "SMO",
+   "name": "The Smother",
+   "rect": [
+    1900,
+    -1480,
+    3320,
+    -742
+   ],
+   "texels": [
+    710,
+    369
+   ],
+   "lowest": -62.3,
+   "highest": -9
+  },
+  {
+   "id": "BNK",
+   "name": "The Banks",
+   "rect": [
+    3320,
+    28,
+    5120,
+    1148
+   ],
+   "texels": [
+    900,
+    560
+   ],
+   "lowest": -200.3,
+   "highest": -13.6
+  },
+  {
+   "id": "IRB",
+   "name": "Ironbound",
+   "rect": [
+    3320,
+    1148,
+    4720,
+    2248
+   ],
+   "texels": [
+    700,
+    550
+   ],
+   "lowest": -108.3,
+   "highest": 5.8
+  },
+  {
+   "id": "DRL",
+   "name": "The Drownded Lands",
+   "rect": [
+    -3220,
+    -1980,
+    -2020,
+    -980
+   ],
+   "texels": [
+    600,
+    500
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "RIP",
+   "name": "The Rips",
+   "rect": [
+    -2020,
+    -2280,
+    -1020,
+    -1480
+   ],
+   "texels": [
+    500,
+    400
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "FRE",
+   "name": "The Freshet",
+   "rect": [
+    -3060,
+    -980,
+    -2020,
+    260
+   ],
+   "texels": [
+    520,
+    620
+   ],
+   "lowest": -70,
+   "highest": 2.7
+  },
+  {
+   "id": "SSH",
+   "name": "The South Shore",
+   "rect": [
+    380,
+    -2000,
+    2280,
+    -1480
+   ],
+   "texels": [
+    950,
+    260
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "SAN",
+   "name": "The Sand Islands",
+   "rect": [
+    2280,
+    498,
+    3320,
+    1698
+   ],
+   "texels": [
+    520,
+    600
+   ],
+   "lowest": -21.4,
+   "highest": 6
+  },
+  {
+   "id": "OUT",
+   "name": "The Northern Outport",
+   "rect": [
+    3640,
+    2248,
+    4440,
+    2808
+   ],
+   "texels": [
+    400,
+    280
+   ],
+   "lowest": -40.1,
+   "highest": 6
+  },
+  {
+   "id": "GTD",
+   "name": "The Great Tides",
+   "rect": [
+    -4020,
+    -1820,
+    -3220,
+    -1260
+   ],
+   "texels": [
+    400,
+    280
+   ],
+   "lowest": -5.4,
+   "highest": 6
+  },
+  {
+   "id": "RIV",
+   "name": "The River Port",
+   "rect": [
+    -4020,
+    -160,
+    -3060,
+    400
+   ],
+   "texels": [
+    480,
+    280
+   ],
+   "lowest": -8.2,
+   "highest": 6
+  }
+ ]
+}
