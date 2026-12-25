@@ -566,6 +566,7 @@
    {
     "id": "brow.mis_row",
     "drop": 2.2,
+    "up": 1,
     "pts": [
      [-156, 313],
      [-130, 306],
@@ -2210,10 +2211,11 @@
     [-270, 230],
     [-298, 203],
     [-316, 175],
-    [-323, 152],
-    [-330, 136],
-    [-337, 119],
-    [-350, 98],
+    [-321, 155],
+    [-326, 138],
+    [-334, 122.5],
+    [-343, 109],
+    [-352, 94],
     [-360, 74],
     [-366, 48],
     [-368, 22],
@@ -2495,7 +2497,7 @@
    "pts": [
     [-322, 115],
     [-328, 115],
-    [-339, 116]
+    [-338, 116.5]
    ]
   },
   {
@@ -2503,8 +2505,8 @@
    "width": 1,
    "pts": [
     [-376, 131],
-    [-362, 126],
-    [-350, 98]
+    [-362, 122],
+    [-344.5, 106.5]
    ]
   },
   {
@@ -5056,25 +5058,25 @@
   "waterShare": {
    "spring_low": 0.688,
    "mean": 0.851,
-   "spring_high": 0.885
+   "spring_high": 0.884
   },
   "paintM2": {
    "Silt": 623768,
-   "Ripple": 385223.75,
-   "Grass": 82851.5,
+   "Ripple": 385172.5,
+   "Grass": 84699.5,
    "Eelgrass": 54705.75,
-   "Sand": 34298.25,
-   "Marram": 27382,
+   "Sand": 38319,
+   "Marram": 26582.75,
    "Mud": 15145.25,
-   "Dirt": 8581.25,
-   "Ledge": 5988.75,
-   "Heath": 3380.75,
+   "Ledge": 5988,
+   "Path": 3164.5,
+   "Heath": 2389.75,
+   "Dirt": 1960.75,
    "Rockweed": 1549.25,
    "Musselbed": 1293.5,
-   "Shingle": 1083.5,
+   "Shingle": 1084.5,
    "Irishmoss": 694,
    "Lawn": 644,
-   "Path": 571.5,
    "Tilled": 497,
    "Talus": 253.5,
    "Marsh": 82.75,
@@ -5086,9 +5088,9 @@
    "file": "MartinIslandsSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2080 x 2400",
    "decode": "height = -28 + 56 x code / 65535",
-   "fileBytes": 8030022,
-   "fileSha256": "8a91dae3a814f996dd6deb91f640ade073722ee3e6187dff9568998d5819aa66",
-   "pixelsSha256": "f30e284484ae9bb7cb5c07405c98dc6111c690de52f388dd6fa8454f1e987e16"
+   "fileBytes": 8023716,
+   "fileSha256": "e16eca1fb9e2317c25462568fb6bbd1ea6bacc11a2ee5964620ebf16c073cc1b",
+   "pixelsSha256": "c832f14b53aea75c7907412a7973244bcfa7ef364d6f647fcbad0129370badbe"
   },
   "bar_b": {
    "file": "MartinIslandsBarB_HeightTex_plan.png",
@@ -5110,17 +5112,17 @@
    "file": "MartinIslandsSplatA.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 147535,
-   "fileSha256": "421f99d026fe4af395a224eacf759c9afaa9bd99d89cbbf775e5e58dc518c670",
-   "pixelsSha256": "c68f18d826f301ea78dbd3c7c70cba45e2e72c76547a8692a8763974727f07a6"
+   "fileBytes": 170500,
+   "fileSha256": "c645775c10e022d2c84bc6cd795f83f6ba126ac0f85b470d211a7fcbefcd5031",
+   "pixelsSha256": "3adbcab5f918efa5245af166cf81ebed88ed0c0b6accf4ff358b2d0747eea016"
   },
   "splatB": {
    "file": "MartinIslandsSplatB.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 164915,
-   "fileSha256": "9af8a956dc01cebddef6065e1165bc047b84981c68af90f336fa93e713213be5",
-   "pixelsSha256": "11dff7e0e6cc0a1cd8abe7f4c692963d013f8ac2a9b689b50fb76496644d6dd7"
+   "fileBytes": 161309,
+   "fileSha256": "35f785ba626adcdee50a4aabe07d4c848e00701982b6688410be11a20a732997",
+   "pixelsSha256": "0c8d52bcdc5e2abb11f45c9974fc47c81cb3cded06272436829f015999ff5361"
   },
   "splatC": {
    "file": "MartinIslandsSplatC.png",
@@ -5134,9 +5136,9 @@
    "file": "MartinIslandsSplatD.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 34395,
-   "fileSha256": "22d98b4ae14f391bd395022871910f15affdeb3ff781d113fe69022bf79a801d",
-   "pixelsSha256": "5f0c637114c930e6a47da7e05f1434778013a2a37fba395da93822d24e0aa182"
+   "fileBytes": 34391,
+   "fileSha256": "2d8de9fd2b14f82df9790bac11d5f471200a5a96d614aa4deaf4630f8ef744c0",
+   "pixelsSha256": "36dfe9343bae55f62129a43d9453a7f3f3eff92a30931ddb6458c4f309f709d2"
   },
   "splatE": {
    "file": "MartinIslandsSplatE.png",
@@ -5150,9 +5152,9 @@
    "file": "MartinIslandsSplatF.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 29392,
-   "fileSha256": "34ffe8029b6d5bc7e0dffc99f8e0fc771282187e4aba861457b801012f8a8112",
-   "pixelsSha256": "1dd76c9530e04f3ea8f5e98604dd57f4e8d71d3fb3d69ba90c4422bd51471a76"
+   "fileBytes": 37019,
+   "fileSha256": "0d32236d28f2a0e3cb71aa1679b534d066a5c9f8928a6b8cb5f4ddcd6034adaa",
+   "pixelsSha256": "4373f7358a8fd83d9d1aaa6d641580732b043b7a4de05e3c3765f8597714124d"
   }
  }
 }
