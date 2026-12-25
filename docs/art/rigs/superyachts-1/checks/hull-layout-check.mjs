@@ -386,7 +386,7 @@ function checkHull(boat, C, flot) {
       if (z === r) bad.push(t + 'z xor ramp');
       if (z && !fin(a.z)) bad.push(t + 'z');
       if (r && !((a.ramp.axis === 'x' || a.ramp.axis === 'y') && ['a0', 'a1', 'z0', 'z1'].every((k) => fin(a.ramp[k])) && a.ramp.a0 !== a.ramp.a1)) bad.push(t + 'ramp');
-      if (ccw(a.poly) && !a.when && !a.poly.every((p) => p[0] >= bx0 - 1e-9 && p[0] <= bx1 + 1e-9 && p[1] >= by0 - 1e-9 && p[1] <= by1 + 1e-9)) bad.push(t + 'outside the hull\'s plan');
+      if (w.kind !== 'aircraft' /* one gets into her from the ground beside her */ && ccw(a.poly) && !a.when && !a.poly.every((p) => p[0] >= bx0 - 1e-9 && p[0] <= bx1 + 1e-9 && p[1] >= by0 - 1e-9 && p[1] <= by1 + 1e-9)) bad.push(t + 'outside the hull\'s plan');
       if (xid.has(a.id)) bad.push(t + 'also in _excluded');
     }
     const nz = areas.filter((a) => a.z != null).length;
