@@ -125,7 +125,7 @@ On a common day the wharf is half full. On a storm day all of it is, 16 big boat
 - **The small boats' corner** is a little red beach with two floats. Your berth is the first one you come to.
 - **The yard** has a slip that runs east and west, so the boat on the cradle lies side on to you, one big shed, a winch house, an engine shop. No travel lift; that is the city's.
 - **The net loft and the gear stores** stand in one long low line east of the basin, 115 m of silver shingle, with the drying field before them.
-- **The street** runs along the top of a red wall, 7 m up, one side only. The other side is a rail, a gravel walk, and the whole harbour under it. Two stairs go down.
+- **The street** runs along the top of a red wall, 7 m up, one side only. The other side is a rail, a gravel walk, and the whole harbour under it. Two stairs go down. Behind the shops a lane runs past sheds, washing, woodpiles and pots.
 - **The hill** has a church and a small school, and the **row**: seven company houses built alike that have grown apart.
 - **The point** has the light, its keeper's house and the fog signal, and on the lip of the cliff over the gap a **memorial** to those lost at sea: a plain red stone, a flat place for flowers, a bench. No names.
 - **Round it**: hay, a potato field, pasture, wire and no hedges; low red cliffs; the old ice pond; tide pools; and a beach with two hulls gone to ribs.
@@ -145,17 +145,20 @@ Checked by code: every door reached dry from your berth, no bend for a lorry und
 | Hour | What you see and hear |
 |---|---|
 | 04:30 | Lights come on down the wharf one after another, then the first engine. The cafe opens |
-| 05:00 | Boxes in rows down the hall. Buyers walk the rows with lamps |
-| 05:40 | The bell. The sale runs down the rows, west to east |
+| 05:00 | Boxes in rows down the hall and out on the quay. The bell: the sale runs down the rows till seven, by lamp and then by daylight |
 | 07:00 | Reefer lorries leave up the hill. The fleet is away, the wharf half empty |
 | 09:00 to 12:00 | Quiet, and gulls. Nets mended in the field, a hammer in the yard, school out at ten |
 | 12:00 | The street: dinner at the cafe, the bank, twine and boots at the outfitter |
-| 15:00 | First boats back. Hoists, ice down the chute, the plant's belts running |
+| 15:00 | First boats back, and the quay fills a second time. Hoists, ice down the chute, the plant's belts running |
 | 18:00 | Evening on the wharf: hoses, wet planks, men and women sitting on boxes |
 | 21:00 | Lamps on the wharf, the hall dark, the rooming house lit, the light turning |
 
 **A storm day.** Nobody sails. The whole fleet is in, three abreast, every line doubled, spray over the breakwater. The hall is shut and the fishermen's hall is full.
 **Winter.** The berths stay open. White roofs and a white hill, and every way people use trodden dark.
+
+Who stands where at each hour, and every lamp post, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
+
+![Who is where](../art/rigs/east-point-1/review/02-people-boats-lamps.png)
 
 # What a player does here
 

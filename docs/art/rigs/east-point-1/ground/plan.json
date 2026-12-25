@@ -2996,7 +2996,7 @@
     "z": 3.4,
     "faces": "S",
     "group": "quay",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       -115,
@@ -3465,7 +3465,7 @@
     "z": 3.4,
     "faces": "S",
     "group": "gear",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       184,
@@ -3504,7 +3504,7 @@
     "z": 3.4,
     "faces": "S",
     "group": "gear",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       184,
@@ -3660,7 +3660,7 @@
     "z": 3.7,
     "faces": "S",
     "group": "yard",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       152,
@@ -3855,7 +3855,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       -18.3,
@@ -3933,7 +3933,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       37,
@@ -3972,7 +3972,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       51.5,
@@ -4011,7 +4011,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       67.2,
@@ -4050,7 +4050,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       80.8,
@@ -4089,7 +4089,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       95,
@@ -4128,7 +4128,7 @@
     "z": 7,
     "faces": "S",
     "group": "street",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       114,
@@ -4557,7 +4557,7 @@
     "z": 8.6,
     "faces": "S",
     "group": "point",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       -196.5,
@@ -4635,7 +4635,7 @@
     "z": 9.2,
     "faces": "S",
     "group": "fields",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       317.5,
@@ -4674,7 +4674,7 @@
     "z": 9.4,
     "faces": "S",
     "group": "fields",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       343,
@@ -4713,7 +4713,7 @@
     "z": 7.8,
     "faces": "S",
     "group": "fields",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       399.7,
@@ -4752,7 +4752,7 @@
     "z": 8.4,
     "faces": "S",
     "group": "fields",
-    "art": "reuse",
+    "art": "new",
     "footprint": [
      [
       429.5,
