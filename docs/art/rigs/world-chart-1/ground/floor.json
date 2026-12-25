@@ -27,32 +27,32 @@
    "name": "Strait West",
    "rect": [
     2280,
-    -742,
-    3320,
-    498
+    60,
+    3520,
+    1100
    ],
    "texels": [
-    520,
-    620
+    620,
+    520
    ],
-   "lowest": -48.1,
-   "highest": -4
+   "lowest": -32.6,
+   "highest": 0.2
   },
   {
    "id": "STE",
    "name": "Strait East",
    "rect": [
     3320,
-    -1212,
+    -1180,
     4360,
-    28
+    60
    ],
    "texels": [
     520,
     620
    ],
-   "lowest": -55.8,
-   "highest": -18.9
+   "lowest": -55.7,
+   "highest": -5.7
   },
   {
    "id": "SNK",
@@ -77,29 +77,29 @@
     1900,
     -1480,
     3320,
-    -742
+    -460
    ],
    "texels": [
     710,
-    369
+    510
    ],
    "lowest": -62.3,
-   "highest": -9
+   "highest": -4
   },
   {
    "id": "BNK",
    "name": "The Banks",
    "rect": [
-    3320,
-    28,
-    5120,
-    1148
+    3520,
+    60,
+    5460,
+    1100
    ],
    "texels": [
-    900,
-    560
+    970,
+    520
    ],
-   "lowest": -200.3,
+   "lowest": -197.3,
    "highest": -13.6
   },
   {
@@ -107,15 +107,15 @@
    "name": "Ironbound",
    "rect": [
     3320,
-    1148,
+    1100,
     4720,
-    2248
+    2200
    ],
    "texels": [
     700,
     550
    ],
-   "lowest": -108.3,
+   "lowest": -97.8,
    "highest": 5.8
   },
   {
@@ -187,15 +187,15 @@
    "name": "The Sand Islands",
    "rect": [
     2280,
-    498,
+    1100,
     3320,
-    1698
+    2300
    ],
    "texels": [
     520,
     600
    ],
-   "lowest": -21.4,
+   "lowest": -24.6,
    "highest": 6
   },
   {
@@ -203,15 +203,15 @@
    "name": "The Northern Outport",
    "rect": [
     3640,
-    2248,
+    2200,
     4440,
-    2808
+    2760
    ],
    "texels": [
     400,
     280
    ],
-   "lowest": -40.1,
+   "lowest": -40.2,
    "highest": 6
   },
   {

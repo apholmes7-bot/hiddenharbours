@@ -17,6 +17,8 @@ const SHELF = [[0, 600, 1200, 120, -20, 320], [-500, -150, 160, 90, -35, 150], [
 function south(x, y) { const u = x + 820, v = y + 880; let z = -70; for (const [cx, cy, hx, hy, top, fall] of SHELF) { const d = Math.hypot(Math.max(0, Math.abs(u - cx) - hx), Math.max(0, Math.abs(v - cy) - hy)); z = Math.max(z, top + (-70 - top) * ss(0, fall, d)); } return z; }
 const within = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
 const cityZ = (x, y) => Object.values(CITY).some(P => within(P, x, y)) ? 4 : -7;
+/* East Point is drawn on a branch of its own: its artist's planned heights, one figure to four metres, copied here until that branch is on main */
+let EP = null; function east(x, y) { if (!EP) { const j = require('./eastpoint.json'); EP = { ...j, v: new Int16Array(new Uint8Array(Buffer.from(j.centimetres, 'base64')).buffer) }; } const r = R.EPT.rect, c = Math.max(0, Math.min(EP.w - 1, Math.floor((x - r[0]) / EP.step))), q = Math.max(0, Math.min(EP.h - 1, Math.floor((r[3] - y) / EP.step))); return EP.v[q * EP.w + c] / 100; }
 /** the height of a region that stands or is drawn, or null for one that has none */
-function known(id, x, y) { if (FILES[id]) return pic(id, x, y); if (id === 'SOW') return south(x, y); if (id === 'EAW') return -4; if (id === 'CTY') return cityZ(x, y); return null; }
-module.exports = { known, FILES, ROOT, within, has: id => !!FILES[id] || id === 'SOW' || id === 'EAW' || id === 'CTY' };
+function known(id, x, y) { if (FILES[id]) return pic(id, x, y); if (id === 'SOW') return south(x, y); if (id === 'EAW') return -4; if (id === 'CTY') return cityZ(x, y); if (id === 'EPT') return east(x, y); return null; }
+module.exports = { known, FILES, ROOT, within, has: id => !!FILES[id] || id === 'SOW' || id === 'EAW' || id === 'CTY' || id === 'EPT' };
