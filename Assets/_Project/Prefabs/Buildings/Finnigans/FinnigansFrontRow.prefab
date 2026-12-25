@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &242891089135253227
+--- !u!1 &112932623828796140
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,38 +8,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6634842010528519211}
-  - component: {fileID: 3328051149161485091}
-  - component: {fileID: 7910222613702067537}
+  - component: {fileID: 5415551984555262274}
+  - component: {fileID: 5058082038984477144}
+  - component: {fileID: 4474711159004022407}
   m_Layer: 0
-  m_Name: WindowPool
+  m_Name: Lamp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6634842010528519211
+--- !u!4 &5415551984555262274
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242891089135253227}
+  m_GameObject: {fileID: 112932623828796140}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.02, y: 0, z: 0}
+  m_LocalPosition: {x: -12.44, y: -0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8216251068681471441}
+  m_Father: {fileID: 7823912324343115459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3328051149161485091
+--- !u!114 &5058082038984477144
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242891089135253227}
+  m_GameObject: {fileID: 112932623828796140}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -47,9 +47,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 3.4
+  _range: 0.36
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.76475
+  _intensity: 0.95
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -67,139 +67,33 @@ MonoBehaviour:
   _poolFlickers: 0
   _sortingOrder: 32767
   _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.9175
+  _castsShadows: 1
+  _lampHeightMeters: 4.67
+  _bloomLiftMetres: 3.5774276
+  _reachMetres: 7
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &7910222613702067537
+--- !u!114 &4474711159004022407
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242891089135253227}
+  m_GameObject: {fileID: 112932623828796140}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 0.805
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.9175
+  _intensityScale: 1
+  _fittingWidthMetres: 0.36
+  _reachOverrideMetres: 7
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &396232644498176720
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7479534552075320095}
-  - component: {fileID: 371858749309312320}
-  - component: {fileID: 8202702885929675446}
-  m_Layer: 0
-  m_Name: Glass
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7479534552075320095
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 396232644498176720}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4937377121640373438}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &371858749309312320
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 396232644498176720}
-  m_Enabled: 0
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 32767
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: af54acaa9b3a2327e53e458ec787862c, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 9.34375, y: 4.40625}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!114 &8202702885929675446
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 396232644498176720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
-  _glass: {fileID: 371858749309312320}
+  _poolOnly: 0
 --- !u!1 &399162397283004111
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,14 +126,14 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8184319508980981268}
-  - {fileID: 4146905340444261435}
-  - {fileID: 6634842010528519211}
-  - {fileID: 8939706088368780876}
-  - {fileID: 3964969652019917768}
-  - {fileID: 440218868667316491}
-  - {fileID: 2646205135485167292}
-  - {fileID: 4186227356847878577}
+  - {fileID: 6058201064049578989}
+  - {fileID: 5339205928363419046}
+  - {fileID: 1603020340691499937}
+  - {fileID: 3370443179991756513}
+  - {fileID: 2497550721720853789}
+  - {fileID: 3811641577269697419}
+  - {fileID: 2821977678135873764}
+  - {fileID: 7385548118928663409}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7714961612280467022
@@ -375,7 +269,7 @@ PolygonCollider2D:
       - {x: 3.97, y: 0}
       - {x: -4, y: 0}
   m_UseDelaunayMesh: 1
---- !u!1 &470995892240264483
+--- !u!1 &900942483659622603
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -383,9 +277,103 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5856866722922296668}
-  - component: {fileID: 2905264839856254438}
-  - component: {fileID: 5265501406361412042}
+  - component: {fileID: 5339205928363419046}
+  - component: {fileID: 7826042903728176262}
+  - component: {fileID: 460707024141482023}
+  m_Layer: 0
+  m_Name: WindowPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5339205928363419046
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900942483659622603}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.52, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8216251068681471441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7826042903728176262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900942483659622603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.7099999
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 5.5
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &460707024141482023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900942483659622603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.8
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 5.5
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
+--- !u!1 &998032585745291846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1800752590522951251}
+  - component: {fileID: 8516116354566514909}
+  - component: {fileID: 4011128755311575617}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -393,28 +381,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5856866722922296668
+--- !u!4 &1800752590522951251
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 470995892240264483}
+  m_GameObject: {fileID: 998032585745291846}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.53, y: -1.2, z: 0}
+  m_LocalPosition: {x: 3.16, y: -0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8877790327496348664}
+  m_Father: {fileID: 7823912324343115459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2905264839856254438
+--- !u!114 &8516116354566514909
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 470995892240264483}
+  m_GameObject: {fileID: 998032585745291846}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -443,20 +431,20 @@ MonoBehaviour:
   _sortingOrder: 32767
   _cameraDepthOffset: 0.1
   _castsShadows: 1
-  _lampHeightMeters: 11.8
-  _bloomLiftMetres: 9.039325
+  _lampHeightMeters: 4.67
+  _bloomLiftMetres: 3.5774276
   _reachMetres: 7
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &5265501406361412042
+--- !u!114 &4011128755311575617
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 470995892240264483}
+  m_GameObject: {fileID: 998032585745291846}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -469,7 +457,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &984647777023779842
+--- !u!1 &1128511204074421079
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -477,9 +465,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8507715388588537045}
-  - component: {fileID: 3375461353612393626}
-  - component: {fileID: 7646018827871083287}
+  - component: {fileID: 3811641577269697419}
+  - component: {fileID: 1521769736216221108}
+  - component: {fileID: 3799077543741019322}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -487,28 +475,122 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8507715388588537045
+--- !u!4 &3811641577269697419
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984647777023779842}
+  m_GameObject: {fileID: 1128511204074421079}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2, y: -0.36, z: 0}
+  m_LocalPosition: {x: 6, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 675652115677799312}
+  m_Father: {fileID: 8216251068681471441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3375461353612393626
+--- !u!114 &1521769736216221108
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984647777023779842}
+  m_GameObject: {fileID: 1128511204074421079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 0.3
+  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
+  _intensity: 1.3
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 1
+  _lampHeightMeters: 0
+  _bloomLiftMetres: 1.9151111
+  _reachMetres: 4
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.2}
+  _refreshHz: 20
+--- !u!114 &3799077543741019322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128511204074421079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 1
+  _intensityScale: 1
+  _fittingWidthMetres: 0.3
+  _reachOverrideMetres: 4
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 0
+--- !u!1 &1229800969969161449
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7043540706743842980}
+  - component: {fileID: 4826433855747596975}
+  - component: {fileID: 3717125201326051875}
+  m_Layer: 0
+  m_Name: Lamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7043540706743842980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229800969969161449}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.5, y: -0.36, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4937377121640373438}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4826433855747596975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229800969969161449}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -544,13 +626,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &7646018827871083287
+--- !u!114 &3717125201326051875
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984647777023779842}
+  m_GameObject: {fileID: 1229800969969161449}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -563,7 +645,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &1261078578487880449
+--- !u!1 &1244476429929155542
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -571,9 +653,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7812006218989208720}
-  - component: {fileID: 2481211742252116033}
-  - component: {fileID: 6894516631971691320}
+  - component: {fileID: 3787628511653910691}
+  - component: {fileID: 8187040374175795337}
+  - component: {fileID: 5098420392627102446}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -581,28 +663,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7812006218989208720
+--- !u!4 &3787628511653910691
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1261078578487880449}
+  m_GameObject: {fileID: 1244476429929155542}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.34, y: -0.23, z: 0}
+  m_LocalPosition: {x: 2.16, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1049995180520849348}
+  m_Father: {fileID: 3044468224306272755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2481211742252116033
+--- !u!114 &8187040374175795337
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1261078578487880449}
+  m_GameObject: {fileID: 1244476429929155542}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -632,19 +714,19 @@ MonoBehaviour:
   _cameraDepthOffset: 0.1
   _castsShadows: 1
   _lampHeightMeters: 0
-  _bloomLiftMetres: 2.1066222
+  _bloomLiftMetres: 1.9534132
   _reachMetres: 4
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &6894516631971691320
+--- !u!114 &5098420392627102446
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1261078578487880449}
+  m_GameObject: {fileID: 1244476429929155542}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -657,7 +739,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &1289494613298555874
+--- !u!1 &1270048057032848956
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -665,104 +747,92 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 144812129323517445}
-  - component: {fileID: 9189132672325243091}
-  - component: {fileID: 2755247921980829327}
+  - component: {fileID: 4588950260177399851}
+  - component: {fileID: 6093909768191642077}
+  - component: {fileID: 8394242195184299585}
   m_Layer: 0
-  m_Name: Glass
+  m_Name: Lamp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &144812129323517445
+--- !u!4 &4588950260177399851
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1289494613298555874}
+  m_GameObject: {fileID: 1270048057032848956}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -2.5, y: -0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 781283198181664032}
+  m_Father: {fileID: 4937377121640373438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9189132672325243091
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1289494613298555874}
-  m_Enabled: 0
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 32767
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ad5fc8a5ef6a431476fabe19238f73c7, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 8.375, y: 6.625}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!114 &2755247921980829327
+--- !u!114 &6093909768191642077
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1289494613298555874}
+  m_GameObject: {fileID: 1270048057032848956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
-  _glass: {fileID: 9189132672325243091}
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 0.3
+  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
+  _intensity: 1.3
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 1
+  _lampHeightMeters: 0
+  _bloomLiftMetres: 3.3016515
+  _reachMetres: 4
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.2}
+  _refreshHz: 20
+--- !u!114 &8394242195184299585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270048057032848956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 1
+  _intensityScale: 1
+  _fittingWidthMetres: 0.3
+  _reachOverrideMetres: 4
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 0
 --- !u!1 &1362583359751983454
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,11 +865,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1246534155490249393}
-  - {fileID: 2367287144212163137}
-  - {fileID: 3216945435526532281}
-  - {fileID: 3169331558127001033}
-  - {fileID: 1212112404351457259}
+  - {fileID: 5415551984555262274}
+  - {fileID: 543440814442611586}
+  - {fileID: 6631348009182801799}
+  - {fileID: 1800752590522951251}
+  - {fileID: 7827111803086854895}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &723849519972690867
@@ -935,100 +1005,6 @@ PolygonCollider2D:
       - {x: 12.66, y: 0}
       - {x: -14.97, y: 0}
   m_UseDelaunayMesh: 1
---- !u!1 &1400498096250350873
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2367287144212163137}
-  - component: {fileID: 8039418475076979788}
-  - component: {fileID: 6151117777147596431}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2367287144212163137
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1400498096250350873}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.25, y: -0.51, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7823912324343115459}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8039418475076979788
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1400498096250350873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.36
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.95
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 4.67
-  _bloomLiftMetres: 3.5774276
-  _reachMetres: 7
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &6151117777147596431
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1400498096250350873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 1
-  _fittingWidthMetres: 0.36
-  _reachOverrideMetres: 7
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
 --- !u!1 &1442936111338654154
 GameObject:
   m_ObjectHideFlags: 0
@@ -1135,7 +1111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
   _glass: {fileID: 1207944117926499277}
---- !u!1 &1519118932576460909
+--- !u!1 &1821496184067825945
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1143,9 +1119,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4186227356847878577}
-  - component: {fileID: 5413960205071521822}
-  - component: {fileID: 4232973893855332491}
+  - component: {fileID: 543440814442611586}
+  - component: {fileID: 4512641231208148718}
+  - component: {fileID: 2462781364786288718}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -1153,216 +1129,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4186227356847878577
+--- !u!4 &543440814442611586
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519118932576460909}
+  m_GameObject: {fileID: 1821496184067825945}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9, y: -0.23, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8216251068681471441}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5413960205071521822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519118932576460909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.3
-  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
-  _intensity: 1.3
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 1
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 0
-  _bloomLiftMetres: 1.9151111
-  _reachMetres: 4
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.2}
-  _refreshHz: 20
---- !u!114 &4232973893855332491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519118932576460909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 1
-  _intensityScale: 1
-  _fittingWidthMetres: 0.3
-  _reachOverrideMetres: 4
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
---- !u!1 &1803446695136940202
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7305777031970408938}
-  - component: {fileID: 2189665948383001330}
-  - component: {fileID: 6454683988127757474}
-  m_Layer: 0
-  m_Name: WindowPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7305777031970408938
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803446695136940202}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 675652115677799312}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2189665948383001330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803446695136940202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 3.4
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.95
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 4.6
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &6454683988127757474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803446695136940202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 1
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 4.6
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &1929857528440774460
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1212112404351457259}
-  - component: {fileID: 1368008332321596296}
-  - component: {fileID: 816030383629355009}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1212112404351457259
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929857528440774460}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.34, y: -0.51, z: 0}
+  m_LocalPosition: {x: -7.25, y: -0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7823912324343115459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1368008332321596296
+--- !u!114 &4512641231208148718
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929857528440774460}
+  m_GameObject: {fileID: 1821496184067825945}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -1398,13 +1186,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &816030383629355009
+--- !u!114 &2462781364786288718
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929857528440774460}
+  m_GameObject: {fileID: 1821496184067825945}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -1417,6 +1205,112 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
+--- !u!1 &1980515459393883938
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 200203821567111618}
+  - component: {fileID: 6452118169270431174}
+  - component: {fileID: 8135758587941898858}
+  m_Layer: 0
+  m_Name: Glass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &200203821567111618
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980515459393883938}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3044468224306272755}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &6452118169270431174
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980515459393883938}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 32767
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 1a9bf6fa930c65ca2db68b4c0608551c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 17.625, y: 12.78125}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!114 &8135758587941898858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980515459393883938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
+  _glass: {fileID: 6452118169270431174}
 --- !u!1 &2001915537351091980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1449,10 +1343,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 144812129323517445}
-  - {fileID: 3397797725010480378}
-  - {fileID: 7704270626909908538}
-  - {fileID: 4882559067004167614}
+  - {fileID: 407627063875994683}
+  - {fileID: 6758292347437708104}
+  - {fileID: 6079256302561047193}
+  - {fileID: 2147545080038516689}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3627595636754158466
@@ -1584,6 +1478,100 @@ PolygonCollider2D:
       - {x: 4.5, y: 5.79}
       - {x: -4.5, y: 5.79}
   m_UseDelaunayMesh: 1
+--- !u!1 &2223912901722983454
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2163830455125594091}
+  - component: {fileID: 7359873530920754845}
+  - component: {fileID: 5743433483092281816}
+  m_Layer: 0
+  m_Name: WindowPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2163830455125594091
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2223912901722983454}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.78, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3044468224306272755}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7359873530920754845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2223912901722983454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.4534999
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 5.05
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &5743433483092281816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2223912901722983454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.53
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 5.05
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
 --- !u!1 &2253025750908699237
 GameObject:
   m_ObjectHideFlags: 0
@@ -1616,11 +1604,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8148701697300060614}
-  - {fileID: 7115282538434172304}
-  - {fileID: 4970089156185417527}
-  - {fileID: 9215812690888453317}
-  - {fileID: 7812006218989208720}
+  - {fileID: 797409823136102527}
+  - {fileID: 2423289860768673188}
+  - {fileID: 5938410849887100184}
+  - {fileID: 2769448850273351717}
+  - {fileID: 3869651757482083645}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &864471668768127191
@@ -1756,7 +1744,7 @@ PolygonCollider2D:
       - {x: 7.31, y: 0}
       - {x: -7.34, y: 0}
   m_UseDelaunayMesh: 1
---- !u!1 &2359243941476017332
+--- !u!1 &2286297500306131581
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1764,9 +1752,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5493962796762068381}
-  - component: {fileID: 7167668856314767878}
-  - component: {fileID: 8004097249465851496}
+  - component: {fileID: 1895464823775250024}
+  - component: {fileID: 4239477189548760207}
+  - component: {fileID: 2743089713856780067}
   m_Layer: 0
   m_Name: WindowPool
   m_TagString: Untagged
@@ -1774,28 +1762,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5493962796762068381
+--- !u!4 &1895464823775250024
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2359243941476017332}
+  m_GameObject: {fileID: 2286297500306131581}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.02, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3044468224306272755}
+  m_Father: {fileID: 675652115677799312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7167668856314767878
+--- !u!114 &4239477189548760207
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2359243941476017332}
+  m_GameObject: {fileID: 2286297500306131581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -1805,7 +1793,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 3.4
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.58045
+  _intensity: 1.7099999
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -1826,31 +1814,31 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 1.5
   _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.2385
+  _reachMetres: 5.5
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &8004097249465851496
+--- !u!114 &2743089713856780067
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2359243941476017332}
+  m_GameObject: {fileID: 2286297500306131581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 0.611
+  _intensityScale: 1.8
   _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.2385
+  _reachOverrideMetres: 5.5
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 1
---- !u!1 &2645098173470606200
+--- !u!1 &2321740199551441375
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1858,9 +1846,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7704270626909908538}
-  - component: {fileID: 9006361172360233696}
-  - component: {fileID: 1131781802189446015}
+  - component: {fileID: 3869651757482083645}
+  - component: {fileID: 767671610054573353}
+  - component: {fileID: 4499722378584081719}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -1868,28 +1856,122 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7704270626909908538
+--- !u!4 &3869651757482083645
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645098173470606200}
+  m_GameObject: {fileID: 2321740199551441375}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.25, y: -0.36, z: 0}
+  m_LocalPosition: {x: 3.34, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 781283198181664032}
+  m_Father: {fileID: 1049995180520849348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9006361172360233696
+--- !u!114 &767671610054573353
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645098173470606200}
+  m_GameObject: {fileID: 2321740199551441375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 0.3
+  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
+  _intensity: 1.3
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 1
+  _lampHeightMeters: 0
+  _bloomLiftMetres: 2.1066222
+  _reachMetres: 4
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.2}
+  _refreshHz: 20
+--- !u!114 &4499722378584081719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2321740199551441375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 1
+  _intensityScale: 1
+  _fittingWidthMetres: 0.3
+  _reachOverrideMetres: 4
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 0
+--- !u!1 &2526237682132099390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5274946029337825297}
+  - component: {fileID: 1490022346996348308}
+  - component: {fileID: 8590720227312898345}
+  m_Layer: 0
+  m_Name: Lamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5274946029337825297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526237682132099390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2, y: -0.36, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 675652115677799312}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1490022346996348308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526237682132099390}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -1925,13 +2007,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &1131781802189446015
+--- !u!114 &8590720227312898345
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645098173470606200}
+  m_GameObject: {fileID: 2526237682132099390}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -1976,10 +2058,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1692499921053830112}
-  - {fileID: 7305777031970408938}
-  - {fileID: 8507715388588537045}
-  - {fileID: 7443161446089783547}
+  - {fileID: 965584511057754352}
+  - {fileID: 1895464823775250024}
+  - {fileID: 4455859382785450774}
+  - {fileID: 5274946029337825297}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1857872120468012848
@@ -2111,7 +2193,7 @@ PolygonCollider2D:
       - {x: 4, y: 5.79}
       - {x: -4, y: 5.79}
   m_UseDelaunayMesh: 1
---- !u!1 &2946201038106551546
+--- !u!1 &2999741931822217867
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2119,9 +2201,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4146905340444261435}
-  - component: {fileID: 2745997506832503715}
-  - component: {fileID: 2570464583517980609}
+  - component: {fileID: 8712499875056504340}
+  - component: {fileID: 2173737398187742409}
+  - component: {fileID: 4434994235789556233}
   m_Layer: 0
   m_Name: WindowPool
   m_TagString: Untagged
@@ -2129,28 +2211,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4146905340444261435
+--- !u!4 &8712499875056504340
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2946201038106551546}
+  m_GameObject: {fileID: 2999741931822217867}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.52, y: 0, z: 0}
+  m_LocalPosition: {x: -6.82, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8216251068681471441}
+  m_Father: {fileID: 3044468224306272755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2745997506832503715
+--- !u!114 &2173737398187742409
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2946201038106551546}
+  m_GameObject: {fileID: 2999741931822217867}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -2160,7 +2242,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 3.4
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.95
+  _intensity: 1.4534999
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -2181,31 +2263,31 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 1.5
   _bloomLiftMetres: 1.1490667
-  _reachMetres: 4.6
+  _reachMetres: 5.05
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &2570464583517980609
+--- !u!114 &4434994235789556233
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2946201038106551546}
+  m_GameObject: {fileID: 2999741931822217867}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 1
+  _intensityScale: 1.53
   _fittingWidthMetres: 0
-  _reachOverrideMetres: 4.6
+  _reachOverrideMetres: 5.05
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 1
---- !u!1 &3025315005820665361
+--- !u!1 &3057080840760289311
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2213,9 +2295,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 440218868667316491}
-  - component: {fileID: 4898887709232320498}
-  - component: {fileID: 6797666361921576426}
+  - component: {fileID: 2821977678135873764}
+  - component: {fileID: 6920266720877891172}
+  - component: {fileID: 778071131345026015}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -2223,28 +2305,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &440218868667316491
+--- !u!4 &2821977678135873764
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3025315005820665361}
+  m_GameObject: {fileID: 3057080840760289311}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6, y: -0.23, z: 0}
+  m_LocalPosition: {x: -9, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8216251068681471441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4898887709232320498
+--- !u!114 &6920266720877891172
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3025315005820665361}
+  m_GameObject: {fileID: 3057080840760289311}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -2280,13 +2362,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &6797666361921576426
+--- !u!114 &778071131345026015
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3025315005820665361}
+  m_GameObject: {fileID: 3057080840760289311}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -2299,7 +2381,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &3186441957671179970
+--- !u!1 &3360500716456949876
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2307,9 +2389,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8184319508980981268}
-  - component: {fileID: 5578938185278718929}
-  - component: {fileID: 4647168450632160752}
+  - component: {fileID: 965584511057754352}
+  - component: {fileID: 1081098706317853447}
+  - component: {fileID: 2009370518186077347}
   m_Layer: 0
   m_Name: Glass
   m_TagString: Untagged
@@ -2317,13 +2399,119 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8184319508980981268
+--- !u!4 &965584511057754352
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3186441957671179970}
+  m_GameObject: {fileID: 3360500716456949876}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 675652115677799312}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1081098706317853447
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3360500716456949876}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 32767
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: db89640d30ef80723db07b29e59d3e44, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 7.34375, y: 4.125}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!114 &2009370518186077347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3360500716456949876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
+  _glass: {fileID: 1081098706317853447}
+--- !u!1 &3366426701072486659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6058201064049578989}
+  - component: {fileID: 3543966544561124644}
+  - component: {fileID: 7232350857511866708}
+  m_Layer: 0
+  m_Name: Glass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6058201064049578989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3366426701072486659}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -2332,14 +2520,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8216251068681471441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &5578938185278718929
+--- !u!212 &3543966544561124644
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3186441957671179970}
+  m_GameObject: {fileID: 3366426701072486659}
   m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -2392,20 +2580,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &4647168450632160752
+--- !u!114 &7232350857511866708
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3186441957671179970}
+  m_GameObject: {fileID: 3366426701072486659}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
-  _glass: {fileID: 5578938185278718929}
---- !u!1 &4303210155656094686
+  _glass: {fileID: 3543966544561124644}
+--- !u!1 &3703234734021818045
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2413,9 +2601,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5949256853940655836}
-  - component: {fileID: 7738671519269074143}
-  - component: {fileID: 700594062979834699}
+  - component: {fileID: 6079256302561047193}
+  - component: {fileID: 5442027481888114490}
+  - component: {fileID: 6478074947343220488}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -2423,28 +2611,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5949256853940655836
+--- !u!4 &6079256302561047193
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4303210155656094686}
+  m_GameObject: {fileID: 3703234734021818045}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.16, y: -0.23, z: 0}
+  m_LocalPosition: {x: -2.25, y: -0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3044468224306272755}
+  m_Father: {fileID: 781283198181664032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7738671519269074143
+--- !u!114 &5442027481888114490
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4303210155656094686}
+  m_GameObject: {fileID: 3703234734021818045}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -2474,19 +2662,113 @@ MonoBehaviour:
   _cameraDepthOffset: 0.1
   _castsShadows: 1
   _lampHeightMeters: 0
-  _bloomLiftMetres: 1.9534132
+  _bloomLiftMetres: 3.3016515
   _reachMetres: 4
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &700594062979834699
+--- !u!114 &6478074947343220488
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4303210155656094686}
+  m_GameObject: {fileID: 3703234734021818045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 1
+  _intensityScale: 1
+  _fittingWidthMetres: 0.3
+  _reachOverrideMetres: 4
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 0
+--- !u!1 &4216514328433928714
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4455859382785450774}
+  - component: {fileID: 4220209295419419356}
+  - component: {fileID: 1529587044360332018}
+  m_Layer: 0
+  m_Name: Lamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4455859382785450774
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216514328433928714}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2, y: -0.36, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 675652115677799312}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4220209295419419356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216514328433928714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 0.3
+  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
+  _intensity: 1.3
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 1
+  _lampHeightMeters: 0
+  _bloomLiftMetres: 3.3016515
+  _reachMetres: 4
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.2}
+  _refreshHz: 20
+--- !u!114 &1529587044360332018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216514328433928714}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -2531,11 +2813,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7479534552075320095}
-  - {fileID: 6789238864409253101}
-  - {fileID: 8346682649687780153}
-  - {fileID: 3611031237811274048}
-  - {fileID: 2739941358887276252}
+  - {fileID: 8573341985164975413}
+  - {fileID: 791828404411293025}
+  - {fileID: 5463975882722564342}
+  - {fileID: 4588950260177399851}
+  - {fileID: 7043540706743842980}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8424240585296466062
@@ -2667,7 +2949,7 @@ PolygonCollider2D:
       - {x: 5, y: 6.43}
       - {x: -5, y: 6.43}
   m_UseDelaunayMesh: 1
---- !u!1 &4544632499033052199
+--- !u!1 &4540227225390305875
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2675,92 +2957,210 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9215812690888453317}
-  - component: {fileID: 3272138743310548991}
-  - component: {fileID: 7837406643922194888}
+  - component: {fileID: 8573341985164975413}
+  - component: {fileID: 368088046065753114}
+  - component: {fileID: 900925247424500973}
   m_Layer: 0
-  m_Name: Lamp
+  m_Name: Glass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9215812690888453317
+--- !u!4 &8573341985164975413
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4544632499033052199}
+  m_GameObject: {fileID: 4540227225390305875}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.34, y: -0.23, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1049995180520849348}
+  m_Father: {fileID: 4937377121640373438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3272138743310548991
+--- !u!212 &368088046065753114
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4540227225390305875}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 32767
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: af54acaa9b3a2327e53e458ec787862c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 9.34375, y: 4.40625}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!114 &900925247424500973
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4544632499033052199}
+  m_GameObject: {fileID: 4540227225390305875}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.3
-  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
-  _intensity: 1.3
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 1
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 0
-  _bloomLiftMetres: 2.1066222
-  _reachMetres: 4
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.2}
-  _refreshHz: 20
---- !u!114 &7837406643922194888
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
+  _glass: {fileID: 368088046065753114}
+--- !u!1 &4602315602800688294
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 407627063875994683}
+  - component: {fileID: 7895820061450067611}
+  - component: {fileID: 5889467576647895646}
+  m_Layer: 0
+  m_Name: Glass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &407627063875994683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4602315602800688294}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 781283198181664032}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &7895820061450067611
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4602315602800688294}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 32767
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: ad5fc8a5ef6a431476fabe19238f73c7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 8.375, y: 6.625}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!114 &5889467576647895646
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4544632499033052199}
+  m_GameObject: {fileID: 4602315602800688294}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 1
-  _intensityScale: 1
-  _fittingWidthMetres: 0.3
-  _reachOverrideMetres: 4
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
+  _glass: {fileID: 7895820061450067611}
 --- !u!1 &4666759422070142337
 GameObject:
   m_ObjectHideFlags: 0
@@ -2793,12 +3193,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2512404905876264232}
-  - {fileID: 1206399656907893104}
-  - {fileID: 5493962796762068381}
-  - {fileID: 6971020509531237593}
-  - {fileID: 5949256853940655836}
-  - {fileID: 9049885427899724123}
+  - {fileID: 200203821567111618}
+  - {fileID: 8712499875056504340}
+  - {fileID: 3328825481807191710}
+  - {fileID: 2163830455125594091}
+  - {fileID: 8735245523557767027}
+  - {fileID: 3787628511653910691}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7089988066205179364
@@ -2934,7 +3334,7 @@ PolygonCollider2D:
       - {x: 4.56, y: 0}
       - {x: -4.59, y: 0}
   m_UseDelaunayMesh: 1
---- !u!1 &4785961870425870102
+--- !u!1 &4929023258846663720
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2942,9 +3342,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2646205135485167292}
-  - component: {fileID: 8408133857046590541}
-  - component: {fileID: 3515674353532138001}
+  - component: {fileID: 2147545080038516689}
+  - component: {fileID: 4434194202487959407}
+  - component: {fileID: 3548388836964592321}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -2952,216 +3352,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2646205135485167292
+--- !u!4 &2147545080038516689
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4785961870425870102}
+  m_GameObject: {fileID: 4929023258846663720}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9, y: -0.23, z: 0}
+  m_LocalPosition: {x: 2.25, y: -0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8216251068681471441}
+  m_Father: {fileID: 781283198181664032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8408133857046590541
+--- !u!114 &4434194202487959407
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4785961870425870102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.3
-  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
-  _intensity: 1.3
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 1
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 0
-  _bloomLiftMetres: 1.9151111
-  _reachMetres: 4
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.2}
-  _refreshHz: 20
---- !u!114 &3515674353532138001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4785961870425870102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 1
-  _intensityScale: 1
-  _fittingWidthMetres: 0.3
-  _reachOverrideMetres: 4
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
---- !u!1 &5035899361242994845
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8939706088368780876}
-  - component: {fileID: 9006720852579231319}
-  - component: {fileID: 3225036381394689538}
-  m_Layer: 0
-  m_Name: WindowPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8939706088368780876
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5035899361242994845}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.48, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8216251068681471441}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9006720852579231319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5035899361242994845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 3.4
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.95
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 4.6
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &3225036381394689538
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5035899361242994845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 1
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 4.6
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &5206541453553264330
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2739941358887276252}
-  - component: {fileID: 7759057346587052805}
-  - component: {fileID: 3527465088897248355}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2739941358887276252
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5206541453553264330}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.5, y: -0.36, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4937377121640373438}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7759057346587052805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5206541453553264330}
+  m_GameObject: {fileID: 4929023258846663720}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -3197,13 +3409,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &3527465088897248355
+--- !u!114 &3548388836964592321
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5206541453553264330}
+  m_GameObject: {fileID: 4929023258846663720}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -3216,7 +3428,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &5814052662635085726
+--- !u!1 &5103767528466773718
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3224,9 +3436,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6971020509531237593}
-  - component: {fileID: 414477186308726823}
-  - component: {fileID: 112669124296906679}
+  - component: {fileID: 1603020340691499937}
+  - component: {fileID: 5862416755758950849}
+  - component: {fileID: 8253633375943188304}
   m_Layer: 0
   m_Name: WindowPool
   m_TagString: Untagged
@@ -3234,28 +3446,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6971020509531237593
+--- !u!4 &1603020340691499937
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5814052662635085726}
+  m_GameObject: {fileID: 5103767528466773718}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.78, y: 0, z: 0}
+  m_LocalPosition: {x: -0.02, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3044468224306272755}
+  m_Father: {fileID: 8216251068681471441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &414477186308726823
+--- !u!114 &5862416755758950849
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5814052662635085726}
+  m_GameObject: {fileID: 5103767528466773718}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -3265,7 +3477,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 3.4
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.779
+  _intensity: 1.432125
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -3286,31 +3498,31 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 1.5
   _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.97
+  _reachMetres: 5.0125
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &112669124296906679
+--- !u!114 &8253633375943188304
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5814052662635085726}
+  m_GameObject: {fileID: 5103767528466773718}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 0.82
+  _intensityScale: 1.5074999
   _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.97
+  _reachOverrideMetres: 5.0125
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 1
---- !u!1 &6078798775009283671
+--- !u!1 &5322113474308079267
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3318,103 +3530,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3397797725010480378}
-  - component: {fileID: 7229055315430312425}
-  - component: {fileID: 996644113053503830}
-  m_Layer: 0
-  m_Name: WindowPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3397797725010480378
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6078798775009283671}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.03, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 781283198181664032}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7229055315430312425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6078798775009283671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 3.4
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.68305004
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.6165001
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &996644113053503830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6078798775009283671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 0.71900004
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.6165001
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &6488108428631517902
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2512404905876264232}
-  - component: {fileID: 5987177054391624633}
-  - component: {fileID: 8261761999386508013}
+  - component: {fileID: 797409823136102527}
+  - component: {fileID: 8553045468932340506}
+  - component: {fileID: 4009844825528512212}
   m_Layer: 0
   m_Name: Glass
   m_TagString: Untagged
@@ -3422,29 +3540,29 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2512404905876264232
+--- !u!4 &797409823136102527
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6488108428631517902}
+  m_GameObject: {fileID: 5322113474308079267}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3044468224306272755}
+  m_Father: {fileID: 1049995180520849348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &5987177054391624633
+--- !u!212 &8553045468932340506
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6488108428631517902}
+  m_GameObject: {fileID: 5322113474308079267}
   m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -3486,31 +3604,31 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 32767
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1a9bf6fa930c65ca2db68b4c0608551c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a34d6037ea7de91f0cd735a733c7e7c1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 17.625, y: 12.78125}
+  m_Size: {x: 11.25, y: 8.625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &8261761999386508013
+--- !u!114 &4009844825528512212
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6488108428631517902}
+  m_GameObject: {fileID: 5322113474308079267}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
-  _glass: {fileID: 5987177054391624633}
---- !u!1 &6531975702777503452
+  _glass: {fileID: 8553045468932340506}
+--- !u!1 &5543060683361975294
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3518,9 +3636,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7115282538434172304}
-  - component: {fileID: 6399538942832357624}
-  - component: {fileID: 3718657330412786901}
+  - component: {fileID: 2423289860768673188}
+  - component: {fileID: 2443760060501623707}
+  - component: {fileID: 8789939672258621465}
   m_Layer: 0
   m_Name: WindowPool
   m_TagString: Untagged
@@ -3528,13 +3646,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7115282538434172304
+--- !u!4 &2423289860768673188
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6531975702777503452}
+  m_GameObject: {fileID: 5543060683361975294}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.17, y: 0, z: 0}
@@ -3543,13 +3661,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1049995180520849348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6399538942832357624
+--- !u!114 &2443760060501623707
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6531975702777503452}
+  m_GameObject: {fileID: 5543060683361975294}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -3559,7 +3677,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 3.4
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.60135
+  _intensity: 1.1870251
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -3580,31 +3698,31 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 1.5
   _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.3155
+  _reachMetres: 4.5825
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &3718657330412786901
+--- !u!114 &8789939672258621465
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6531975702777503452}
+  m_GameObject: {fileID: 5543060683361975294}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 0.633
+  _intensityScale: 1.2495
   _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.3155
+  _reachOverrideMetres: 4.5825
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 1
---- !u!1 &6829894346297028210
+--- !u!1 &5661261721222746765
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3612,9 +3730,291 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9049885427899724123}
-  - component: {fileID: 3523101293479309733}
-  - component: {fileID: 1255488498315339772}
+  - component: {fileID: 3328825481807191710}
+  - component: {fileID: 4793629765802196472}
+  - component: {fileID: 8288728273254206626}
+  m_Layer: 0
+  m_Name: WindowPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3328825481807191710
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661261721222746765}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.02, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3044468224306272755}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4793629765802196472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661261721222746765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.155675
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 4.5275
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &8288728273254206626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661261721222746765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.2165
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 4.5275
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
+--- !u!1 &5893102807777345033
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 791828404411293025}
+  - component: {fileID: 1922091324111952394}
+  - component: {fileID: 4940085459363261608}
+  m_Layer: 0
+  m_Name: WindowPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &791828404411293025
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5893102807777345033}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.36, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4937377121640373438}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1922091324111952394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5893102807777345033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.2112501
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 4.625
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &4940085459363261608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5893102807777345033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.2750001
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 4.625
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
+--- !u!1 &6310096799361183092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6758292347437708104}
+  - component: {fileID: 1852942989073632411}
+  - component: {fileID: 4879026739293104757}
+  m_Layer: 0
+  m_Name: WindowPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6758292347437708104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6310096799361183092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.03, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 781283198181664032}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1852942989073632411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6310096799361183092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.309575
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 4.7975
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &4879026739293104757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6310096799361183092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.3785
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 4.7975
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
+--- !u!1 &6645778851447574923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8735245523557767027}
+  - component: {fileID: 3579424159934332600}
+  - component: {fileID: 2757437640929671576}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -3622,28 +4022,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9049885427899724123
+--- !u!4 &8735245523557767027
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6829894346297028210}
+  m_GameObject: {fileID: 6645778851447574923}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.16, y: -0.23, z: 0}
+  m_LocalPosition: {x: -2.16, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3044468224306272755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3523101293479309733
+--- !u!114 &3579424159934332600
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6829894346297028210}
+  m_GameObject: {fileID: 6645778851447574923}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -3679,13 +4079,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &1255488498315339772
+--- !u!114 &2757437640929671576
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6829894346297028210}
+  m_GameObject: {fileID: 6645778851447574923}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -3695,100 +4095,6 @@ MonoBehaviour:
   _intensityScale: 1
   _fittingWidthMetres: 0.3
   _reachOverrideMetres: 4
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
---- !u!1 &6885243045781824707
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3216945435526532281}
-  - component: {fileID: 8036592429162523891}
-  - component: {fileID: 2011594452903588863}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3216945435526532281
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6885243045781824707}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.06, y: -0.51, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7823912324343115459}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8036592429162523891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6885243045781824707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.36
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.95
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 4.67
-  _bloomLiftMetres: 3.5774276
-  _reachMetres: 7
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &2011594452903588863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6885243045781824707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 1
-  _fittingWidthMetres: 0.36
-  _reachOverrideMetres: 7
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
@@ -3825,7 +4131,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 53534646550814989}
-  - {fileID: 5856866722922296668}
+  - {fileID: 238470252808202986}
   m_Father: {fileID: 44125663828658635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2603033946782413177
@@ -3969,7 +4275,7 @@ PolygonCollider2D:
       - {x: 5.5, y: 3.12}
       - {x: 4.3, y: 3.12}
   m_UseDelaunayMesh: 1
---- !u!1 &7031446273506021659
+--- !u!1 &7320900015609605795
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3977,9 +4283,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4970089156185417527}
-  - component: {fileID: 295686882719543030}
-  - component: {fileID: 4009465177164572873}
+  - component: {fileID: 5463975882722564342}
+  - component: {fileID: 229707565141264867}
+  - component: {fileID: 7671965704509003000}
   m_Layer: 0
   m_Name: WindowPool
   m_TagString: Untagged
@@ -3987,201 +4293,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4970089156185417527
+--- !u!4 &5463975882722564342
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7031446273506021659}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.14, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1049995180520849348}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &295686882719543030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7031446273506021659}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 3.4
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.60135
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.3155
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &4009465177164572873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7031446273506021659}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 0.633
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.3155
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &7034853292616534730
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3611031237811274048}
-  - component: {fileID: 4457742773573204740}
-  - component: {fileID: 7170367026939183459}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3611031237811274048
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7034853292616534730}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: -0.36, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4937377121640373438}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4457742773573204740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7034853292616534730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.3
-  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
-  _intensity: 1.3
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 1
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 0
-  _bloomLiftMetres: 3.3016515
-  _reachMetres: 4
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.2}
-  _refreshHz: 20
---- !u!114 &7170367026939183459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7034853292616534730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 1
-  _intensityScale: 1
-  _fittingWidthMetres: 0.3
-  _reachOverrideMetres: 4
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
---- !u!1 &7198785936085348935
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8346682649687780153}
-  - component: {fileID: 7601573156781036064}
-  - component: {fileID: 4171830725256028758}
-  m_Layer: 0
-  m_Name: WindowPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8346682649687780153
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198785936085348935}
+  m_GameObject: {fileID: 7320900015609605795}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.3, y: 0, z: 0}
@@ -4190,13 +4308,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4937377121640373438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7601573156781036064
+--- !u!114 &229707565141264867
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198785936085348935}
+  m_GameObject: {fileID: 7320900015609605795}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -4206,7 +4324,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 3.4
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.6175
+  _intensity: 1.2112501
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -4227,31 +4345,31 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 1.5
   _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.375
+  _reachMetres: 4.625
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &4171830725256028758
+--- !u!114 &7671965704509003000
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198785936085348935}
+  m_GameObject: {fileID: 7320900015609605795}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 0.65000004
+  _intensityScale: 1.2750001
   _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.375
+  _reachOverrideMetres: 4.625
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 1
---- !u!1 &7587557365932239914
+--- !u!1 &7632976547599635063
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4259,209 +4377,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1692499921053830112}
-  - component: {fileID: 780808712580934511}
-  - component: {fileID: 7952000433367350563}
-  m_Layer: 0
-  m_Name: Glass
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1692499921053830112
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7587557365932239914}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 675652115677799312}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &780808712580934511
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7587557365932239914}
-  m_Enabled: 0
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 32767
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: db89640d30ef80723db07b29e59d3e44, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 7.34375, y: 4.125}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!114 &7952000433367350563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7587557365932239914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
-  _glass: {fileID: 780808712580934511}
---- !u!1 &7840881742866309472
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6789238864409253101}
-  - component: {fileID: 6277737326669071412}
-  - component: {fileID: 7652737613640603975}
-  m_Layer: 0
-  m_Name: WindowPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6789238864409253101
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7840881742866309472}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.36, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4937377121640373438}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6277737326669071412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7840881742866309472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 3.4
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.6175
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.375
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &7652737613640603975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7840881742866309472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 0.65000004
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.375
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &7928343906766446052
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4882559067004167614}
-  - component: {fileID: 7557991931184614427}
-  - component: {fileID: 4663729427054915592}
+  - component: {fileID: 6631348009182801799}
+  - component: {fileID: 4792499057732976973}
+  - component: {fileID: 3805538050982691896}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -4469,216 +4387,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4882559067004167614
+--- !u!4 &6631348009182801799
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7928343906766446052}
+  m_GameObject: {fileID: 7632976547599635063}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.25, y: -0.36, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 781283198181664032}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7557991931184614427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7928343906766446052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 0.3
-  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
-  _intensity: 1.3
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 1
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 1
-  _lampHeightMeters: 0
-  _bloomLiftMetres: 3.3016515
-  _reachMetres: 4
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.2}
-  _refreshHz: 20
---- !u!114 &4663729427054915592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7928343906766446052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 1
-  _intensityScale: 1
-  _fittingWidthMetres: 0.3
-  _reachOverrideMetres: 4
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 0
---- !u!1 &7998079488807385254
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1206399656907893104}
-  - component: {fileID: 456457604124727073}
-  - component: {fileID: 4310855904926706936}
-  m_Layer: 0
-  m_Name: WindowPool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1206399656907893104
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7998079488807385254}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.82, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3044468224306272755}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &456457604124727073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7998079488807385254}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
-  _shape: 1
-  _coneHalfAngle: 30
-  _range: 3.4
-  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 0.779
-  _edgeSoftness: 0.88
-  _angularSoftness: 0.4
-  _coreBoost: 1
-  _coreRadiusMetres: 0
-  _haloStrength: 0
-  _bandSteps: 0
-  _coreWhiten: 0
-  _pixelsPerMetre: 0
-  _drawsBloom: 0
-  _gateThreshold: 0.12
-  _gateSoftness: 0.35
-  _gateFallback: 1
-  _flickerAmount: 0
-  _flickerSpeed: 1
-  _poolFlickers: 0
-  _sortingOrder: 32767
-  _cameraDepthOffset: 0.1
-  _castsShadows: 0
-  _lampHeightMeters: 1.5
-  _bloomLiftMetres: 1.1490667
-  _reachMetres: 3.97
-  _indoor: 0
-  _poolMaxGain: 0
-  _originOffset: {x: 0, y: -0.35}
-  _refreshHz: 20
---- !u!114 &4310855904926706936
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7998079488807385254}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
-  _preset: 0
-  _intensityScale: 0.82
-  _fittingWidthMetres: 0
-  _reachOverrideMetres: 3.97
-  _lampType: 0
-  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
-  _poolOnly: 1
---- !u!1 &8003622472742984158
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3169331558127001033}
-  - component: {fileID: 6543930978777790240}
-  - component: {fileID: 2767161663776065999}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3169331558127001033
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8003622472742984158}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.16, y: -0.51, z: 0}
+  m_LocalPosition: {x: -2.06, y: -0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7823912324343115459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6543930978777790240
+--- !u!114 &4792499057732976973
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8003622472742984158}
+  m_GameObject: {fileID: 7632976547599635063}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -4714,13 +4444,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &2767161663776065999
+--- !u!114 &3805538050982691896
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8003622472742984158}
+  m_GameObject: {fileID: 7632976547599635063}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -4733,7 +4463,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &8080676348584789767
+--- !u!1 &7819891698799167836
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4741,9 +4471,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1246534155490249393}
-  - component: {fileID: 1168429437885436252}
-  - component: {fileID: 7196051393570110101}
+  - component: {fileID: 7827111803086854895}
+  - component: {fileID: 5923697682607384859}
+  - component: {fileID: 6301555657839751768}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -4751,28 +4481,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1246534155490249393
+--- !u!4 &7827111803086854895
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8080676348584789767}
+  m_GameObject: {fileID: 7819891698799167836}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.44, y: -0.51, z: 0}
+  m_LocalPosition: {x: 8.34, y: -0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7823912324343115459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1168429437885436252
+--- !u!114 &5923697682607384859
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8080676348584789767}
+  m_GameObject: {fileID: 7819891698799167836}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -4808,13 +4538,13 @@ MonoBehaviour:
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
   _refreshHz: 20
---- !u!114 &7196051393570110101
+--- !u!114 &6301555657839751768
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8080676348584789767}
+  m_GameObject: {fileID: 7819891698799167836}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -4827,7 +4557,7 @@ MonoBehaviour:
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0
---- !u!1 &8220303643867030314
+--- !u!1 &7877011158240509664
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4835,144 +4565,132 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8148701697300060614}
-  - component: {fileID: 8169775869813141675}
-  - component: {fileID: 511738409116469523}
+  - component: {fileID: 3370443179991756513}
+  - component: {fileID: 1454431203113418914}
+  - component: {fileID: 3767624365564610280}
   m_Layer: 0
-  m_Name: Glass
+  m_Name: WindowPool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8148701697300060614
+--- !u!4 &3370443179991756513
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8220303643867030314}
+  m_GameObject: {fileID: 7877011158240509664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1049995180520849348}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &8169775869813141675
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8220303643867030314}
-  m_Enabled: 0
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 32767
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a34d6037ea7de91f0cd735a733c7e7c1, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 11.25, y: 8.625}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!114 &511738409116469523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8220303643867030314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d55178dba9a54b36b9350dce60e45347, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NightGlass
-  _glass: {fileID: 8169775869813141675}
---- !u!1 &8226436136288524312
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3964969652019917768}
-  - component: {fileID: 481940048743023613}
-  - component: {fileID: 4965689543853625522}
-  m_Layer: 0
-  m_Name: Lamp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3964969652019917768
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8226436136288524312}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6, y: -0.23, z: 0}
+  m_LocalPosition: {x: 7.48, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8216251068681471441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &481940048743023613
+--- !u!114 &1454431203113418914
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8226436136288524312}
+  m_GameObject: {fileID: 7877011158240509664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.7099999
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 5.5
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &3767624365564610280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7877011158240509664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.8
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 5.5
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
+--- !u!1 &8374788499715555285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2769448850273351717}
+  - component: {fileID: 6729181575894235731}
+  - component: {fileID: 5372232137443832014}
+  m_Layer: 0
+  m_Name: Lamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2769448850273351717
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8374788499715555285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.34, y: -0.23, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1049995180520849348}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6729181575894235731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8374788499715555285}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -5002,19 +4720,19 @@ MonoBehaviour:
   _cameraDepthOffset: 0.1
   _castsShadows: 1
   _lampHeightMeters: 0
-  _bloomLiftMetres: 1.9151111
+  _bloomLiftMetres: 2.1066222
   _reachMetres: 4
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &4965689543853625522
+--- !u!114 &5372232137443832014
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8226436136288524312}
+  m_GameObject: {fileID: 8374788499715555285}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -5066,7 +4784,7 @@ Transform:
   - {fileID: 3044468224306272755}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &8891042664916542248
+--- !u!1 &8735969417257385651
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5074,9 +4792,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7443161446089783547}
-  - component: {fileID: 3545304940920269090}
-  - component: {fileID: 7734136726852027985}
+  - component: {fileID: 2497550721720853789}
+  - component: {fileID: 196012928073678522}
+  - component: {fileID: 6907709423760003636}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -5084,28 +4802,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7443161446089783547
+--- !u!4 &2497550721720853789
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8891042664916542248}
+  m_GameObject: {fileID: 8735969417257385651}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: -0.36, z: 0}
+  m_LocalPosition: {x: -6, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 675652115677799312}
+  m_Father: {fileID: 8216251068681471441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3545304940920269090
+--- !u!114 &196012928073678522
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8891042664916542248}
+  m_GameObject: {fileID: 8735969417257385651}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
@@ -5135,19 +4853,19 @@ MonoBehaviour:
   _cameraDepthOffset: 0.1
   _castsShadows: 1
   _lampHeightMeters: 0
-  _bloomLiftMetres: 3.3016515
+  _bloomLiftMetres: 1.9151111
   _reachMetres: 4
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.2}
   _refreshHz: 20
---- !u!114 &7734136726852027985
+--- !u!114 &6907709423760003636
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8891042664916542248}
+  m_GameObject: {fileID: 8735969417257385651}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
@@ -5157,6 +4875,288 @@ MonoBehaviour:
   _intensityScale: 1
   _fittingWidthMetres: 0.3
   _reachOverrideMetres: 4
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 0
+--- !u!1 &8945660574868876907
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7385548118928663409}
+  - component: {fileID: 1353489380589063855}
+  - component: {fileID: 4200854362521507162}
+  m_Layer: 0
+  m_Name: Lamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7385548118928663409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8945660574868876907}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9, y: -0.23, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8216251068681471441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1353489380589063855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8945660574868876907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 0.3
+  _color: {r: 1, g: 0.5557707, b: 0.1062989, a: 1}
+  _intensity: 1.3
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 1
+  _lampHeightMeters: 0
+  _bloomLiftMetres: 1.9151111
+  _reachMetres: 4
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.2}
+  _refreshHz: 20
+--- !u!114 &4200854362521507162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8945660574868876907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 1
+  _intensityScale: 1
+  _fittingWidthMetres: 0.3
+  _reachOverrideMetres: 4
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 0
+--- !u!1 &8991436562806983602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5938410849887100184}
+  - component: {fileID: 3936995889212265947}
+  - component: {fileID: 7715495620174381636}
+  m_Layer: 0
+  m_Name: WindowPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5938410849887100184
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8991436562806983602}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.14, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1049995180520849348}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3936995889212265947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8991436562806983602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.4
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 1.1870251
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.5
+  _bloomLiftMetres: 1.1490667
+  _reachMetres: 4.5825
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &7715495620174381636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8991436562806983602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1.2495
+  _fittingWidthMetres: 0
+  _reachOverrideMetres: 4.5825
+  _lampType: 0
+  _fittingColour: {r: 0, g: 0, b: 0, a: 0}
+  _poolOnly: 1
+--- !u!1 &9181721358919765112
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 238470252808202986}
+  - component: {fileID: 7774710410315588773}
+  - component: {fileID: 8388752828635776029}
+  m_Layer: 0
+  m_Name: Lamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &238470252808202986
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9181721358919765112}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.53, y: -1.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8877790327496348664}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7774710410315588773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9181721358919765112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 0.36
+  _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
+  _intensity: 0.95
+  _edgeSoftness: 0.88
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _coreRadiusMetres: 0
+  _haloStrength: 0
+  _bandSteps: 0
+  _coreWhiten: 0
+  _pixelsPerMetre: 0
+  _drawsBloom: 0
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0
+  _flickerSpeed: 1
+  _poolFlickers: 0
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 1
+  _lampHeightMeters: 11.8
+  _bloomLiftMetres: 9.039325
+  _reachMetres: 7
+  _indoor: 0
+  _poolMaxGain: 0
+  _originOffset: {x: 0, y: -0.35}
+  _refreshHz: 20
+--- !u!114 &8388752828635776029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9181721358919765112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfb0ec4da1944f3a570fed23f0be49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
+  _preset: 0
+  _intensityScale: 1
+  _fittingWidthMetres: 0.36
+  _reachOverrideMetres: 7
   _lampType: 0
   _fittingColour: {r: 0, g: 0, b: 0, a: 0}
   _poolOnly: 0

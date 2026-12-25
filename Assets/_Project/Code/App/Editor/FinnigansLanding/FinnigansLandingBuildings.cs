@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using HiddenHarbours.Art;
+using HiddenHarbours.Art.Editor;
 using HiddenHarbours.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -13,21 +14,23 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.App.Editor
 {
     /// <summary>
-    /// The city's buildings, a prefab to a row of the street. What stands where, what is solid, which glass is lit and where it
+    /// The city's buildings and what stands in its streets, a prefab to a row or a group. What stands where, what is solid, which glass is lit and where it
     /// lights the pavement are read from the buildings' own record (tools/finnigans-landing/buildings.cjs); nothing is typed in here.
     /// </summary>
     public static class FinnigansLandingBuildings
     {
         public const string Root = "FinnigansBuildings";
         public const string Art = FinnigansLandingWays.Art + "Buildings/";
-        public const string RecordPath = Art + "FinnigansBuildings.json";
-        public const string PrefabFolder = "Assets/_Project/Prefabs/Buildings/Finnigans/";
+        public const string RecordPath = Art + "FinnigansBuildings.json", StreetPath = Art + "FinnigansStreet.json", StreetRoot = "FinnigansStreet";
+        public const string PrefabFolder = "Assets/_Project/Prefabs/Buildings/Finnigans/", TreesName = "FinnigansTrees";
         const float PixelsPerMetre = 32f;
 
         // A window's pool reaches across the walk to the kerb, and a wide shop front lights it more than one pane does.
-        const float PaneReachMetres = 3.2f, ShopReachMetres = 4.6f, PaneStrength = 0.6f, ShopStrength = 1f, PaneGlass = 1f, ShopGlass = 5f, SillMetres = 1.5f;
+        const float PaneReachMetres = 4.5f, ShopReachMetres = 5.5f, PaneStrength = 1.2f, ShopStrength = 1.8f, PaneGlass = 1f, ShopGlass = 5f, SillMetres = 1.5f;
         // The lamp by a door, the shed's over its platform, the crane's over the apron.
         const float DoorReachMetres = 4f, YardReachMetres = 7f, HighMetres = 4.5f, SignGlowMetres = 0.3f, DoorGlowMetres = 0.36f;
+        // The street's posts stand nine to eleven metres apart: their pools meet and do not add up. The mast lights the freight apron.
+        const float PostReachMetres = 6.4f, PostStrength = 0.85f, MastReachMetres = 12f;
 
         [MenuItem("Hidden Harbours/Regions/Finnigan's Landing/Apply Buildings")]
         public static void Apply()
@@ -36,12 +39,18 @@ namespace HiddenHarbours.App.Editor
             var scene = SceneManager.GetActiveScene();
             if (scene.path != path) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             var record = Json.Parse(File.ReadAllText(RecordPath), RecordPath);
-            var prefabs = record.Get("rows").Items.Select(row => Build(row, record.Get("pictures"))).ToArray();
-            foreach (var old in scene.GetRootGameObjects().Where(g => g.name == Root)) Object.DestroyImmediate(old);
-            var root = new GameObject(Root);
-            foreach (var prefab in prefabs) PrefabUtility.InstantiatePrefab(prefab, root.transform);
+            Stand(scene, Root, record.Get("rows").Items.Select(row => Build(row, record.Get("pictures"))).ToArray());
+            var street = Json.Parse(File.ReadAllText(StreetPath), StreetPath);
+            Stand(scene, StreetRoot, street.Get("rows").Items.Select(row => Build(row, street.Get("pictures"))).Append(Trees(street.Get("trees"))).ToArray());
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene)) throw new IOException(scene.path);
+        }
+
+        static void Stand(Scene scene, string name, GameObject[] prefabs)
+        {
+            foreach (var old in scene.GetRootGameObjects().Where(g => g.name == name)) Object.DestroyImmediate(old);
+            var root = new GameObject(name);
+            foreach (var prefab in prefabs) PrefabUtility.InstantiatePrefab(prefab, root.transform);
         }
 
         /// <summary>What the saved scene holds, or a throw at the first building that did not take.</summary>
@@ -55,6 +64,16 @@ namespace HiddenHarbours.App.Editor
             var lights = root.GetComponentsInChildren<PreconfiguredLight>(true);
             return buildings.Length + " buildings in " + root.transform.childCount + " rows, " + root.GetComponentsInChildren<NightGlass>(true).Length
                 + " with lit glass, " + lights.Count(l => l.PoolOnly) + " window pools, " + lights.Count(l => !l.PoolOnly) + " building lamps";
+        }
+
+        public static string CheckStreet(Scene scene)
+        {
+            var root = scene.GetRootGameObjects().Single(g => g.name == StreetRoot).transform;
+            var trees = root.GetComponentsInChildren<TreeStateRenderer>(true);
+            var pieces = root.Cast<Transform>().Where(g => g.name != TreesName).SelectMany(g => g.Cast<Transform>()).ToArray();
+            if (pieces.Any(p => p.GetComponent<SpriteRenderer>().sprite == null) || trees.Any(t => t.GetComponent<SpriteRenderer>().sprite == null))
+                throw new InvalidOperationException("A street piece or a tree did not take.");
+            return pieces.Length + " street pieces, " + trees.Length + " trees, " + root.GetComponentsInChildren<PreconfiguredLight>(true).Length + " street lamps";
         }
 
         static float Number(Json v) => v.Float("the city's buildings");
@@ -71,15 +90,34 @@ namespace HiddenHarbours.App.Editor
             return go;
         }
 
+        static GameObject Trees(Json rows)
+        {
+            var defs = TreeKit6Catalog.LoadDefs().ToDictionary(d => d.SpeciesKey);
+            var go = new GameObject(TreesName);
+            try
+            {
+                foreach (var row in rows.Items)
+                    TreeKit6Plant.Configure(Child(go.transform, row.Get("species").Text, Point(row.Get("at"))), defs[row.Get("species").Text],
+                        (int)Number(row.Get("variant")), row.Get("stage").Text);
+                return Save(go);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        static GameObject Save(GameObject go)
+        {
+            Directory.CreateDirectory(PrefabFolder);
+            string path = PrefabFolder + go.name + ".prefab";
+            return PrefabUtility.SaveAsPrefabAsset(go, path) ?? throw new IOException(path + " did not save.");
+        }
+
         static GameObject Build(Json row, Json pictures)
         {
             var go = new GameObject(row.Get("prefab").Text);
             try
             {
                 foreach (var building in row.Get("buildings").Items) Building(go.transform, building, pictures);
-                Directory.CreateDirectory(PrefabFolder);
-                string path = PrefabFolder + go.name + ".prefab";
-                return PrefabUtility.SaveAsPrefabAsset(go, path) ?? throw new IOException(path + " did not save.");
+                return Save(go);
             }
             finally { Object.DestroyImmediate(go); }
         }
@@ -92,9 +130,9 @@ namespace HiddenHarbours.App.Editor
             drawn.sortingOrder = SortingBands.DecorFloor;
             go.AddComponent<YSortSprite>().SortPivotYOffset = row.Has("sort") ? Number(row.Get("sort")) : 0f;
 
-            var solid = go.AddComponent<PolygonCollider2D>();
             var boxes = row.Get("solid").Items.Select(b => b.Items.Select(Number).ToArray()).ToArray();
-            solid.pathCount = boxes.Length;
+            var solid = boxes.Length > 0 ? go.AddComponent<PolygonCollider2D>() : null;
+            if (solid != null) solid.pathCount = boxes.Length;
             for (int i = 0; i < boxes.Length; i++)
             {
                 float[] b = boxes[i];
@@ -134,15 +172,18 @@ namespace HiddenHarbours.App.Editor
         static void Lamp(Transform building, Json lamp)
         {
             float height = Number(lamp.Get("z"));
-            bool ground = lamp.Get("ground").Text == "true";
+            bool ground = lamp.Get("ground").Text == "true", post = lamp.Get("kind").Text == "post", mast = lamp.Get("kind").Text == "mast";
             var go = Child(building, "Lamp", new Vector2(Number(lamp.Get("x")), Number(lamp.Get("y"))));
             var source = go.AddComponent<SceneLight>();
             source.LampHeightMeters = ground ? height : 0f;   // a lamp with no height throws no light on the ground
             source.BloomLiftMetres = height * IsoGround.HeightScale;
             var preset = go.AddComponent<PreconfiguredLight>();
-            preset.Preset = ground ? LightPresets.Kind.WindowGlow : LightPresets.Kind.Lightpost;
-            preset.ReachOverrideMetres = height > HighMetres ? YardReachMetres : DoorReachMetres;
+            preset.Preset = mast ? LightPresets.Kind.Floodlight : ground && !post ? LightPresets.Kind.WindowGlow : LightPresets.Kind.Lightpost;
+            preset.ReachOverrideMetres = mast ? MastReachMetres : post ? PostReachMetres : height > HighMetres ? YardReachMetres : DoorReachMetres;
             preset.FittingWidthMetres = ground ? DoorGlowMetres : SignGlowMetres;
+            if (!post) return;
+            preset.IntensityScale = PostStrength;
+            preset.FittingColour = FinnigansLandingWays.StreetColour;
         }
     }
 }

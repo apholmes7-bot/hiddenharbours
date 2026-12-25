@@ -87,7 +87,7 @@ namespace HiddenHarbours.App.Editor
                     throw new InvalidOperationException(what + " did not save and register its scene.");
                 var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 Debug.Log("[finnigans] " + what + " OK: " + LandSceneTemplate.CheckWiring(LoadPlan(), scene)
-                    + "; " + FinnigansLandingWays.Check(scene) + "; " + FinnigansLandingBuildings.Check(scene));
+                    + "; " + FinnigansLandingWays.Check(scene) + "; " + FinnigansLandingBuildings.Check(scene) + "; " + FinnigansLandingBuildings.CheckStreet(scene));
             }
             catch (Exception exception)
             {

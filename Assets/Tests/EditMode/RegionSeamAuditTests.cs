@@ -479,6 +479,8 @@ namespace HiddenHarbours.Tests.EditMode
             // sprites, their lamps and four edge colliders, no nested prefab and no travel component (58).
             // Its buildings stand a prefab to a street row: per building a sprite, a YSortSprite, a footprint collider, its lit
             // glass, window pools and lamps, no nested prefab and no travel component (61).
+            // What stands in its streets is five more: lamps, market, square and waterside pieces (as the buildings), and its
+            // trees (as the old apple). No nested prefab and no travel component (66).
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -487,7 +489,12 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Bridges/Route91RiverBridge.prefab",
                 "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansBackRow.prefab",
                 "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansFrontRow.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansLamps.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansMarket.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansSquare.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansTrees.prefab",
                 "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansUpperStreet.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansWaterside.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcChandlery.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab",

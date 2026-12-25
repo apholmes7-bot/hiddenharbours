@@ -188,7 +188,7 @@ namespace HiddenHarbours.App.Editor
         // both sides of a 9 m road, the quay's 9 m apart in one row on pale stone. Any further and the light is brightest, and orange,
         // midway between two posts. A step less red than Nine Mile Creek's street posts, so the brick stays brick.
         const float BridgeStrength = 1f, BridgeReachMetres = 9.3f, QuayStrength = 0.8f, QuayReachMetres = 6.2f, StreetGlowMetres = 0.6f;
-        static readonly Color StreetColour = new Color(1f, 0.8f, 0.54f);
+        internal static readonly Color StreetColour = new Color(1f, 0.8f, 0.54f);
 
         static void Lamp(Transform parent, Vector2 head, float height, bool quay, bool lightsGround)
         {

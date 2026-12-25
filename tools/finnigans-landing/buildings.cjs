@@ -1,9 +1,9 @@
 'use strict';
-/* The city's buildings, out of the kit's own rigs and its own plan:   node tools/finnigans-landing/buildings.cjs <workDir>
+/* The city's buildings, and the pieces that stand in its streets, out of the kit's own rigs and its own plan:   node tools/finnigans-landing/buildings.cjs <workDir>
    Draws each building once, letters the invented names over with plain trade words, takes away the lit glass another building stands in
    front of (the game draws lit glass over everything), and works out what is solid and where a street-level window throws its light.
-   Writes the pictures into Art/Sprites/FinnigansLanding/Buildings and FinnigansBuildings.json beside them. */
-const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '../..'), KIT = path.join(ROOT, 'docs/art/rigs/main-port-city-kit'), OUT = path.join(ROOT, 'Assets/_Project/Art/Sprites/FinnigansLanding/Buildings');
+   Writes the pictures into Art/Sprites/FinnigansLanding/Buildings, and FinnigansBuildings.json and FinnigansStreet.json beside them. */
+const fs = require('fs'), path = require('path'), ROOT = process.env.HH_ROOT || path.resolve(__dirname, '../..'), KIT = path.join(ROOT, 'docs/art/rigs/main-port-city-kit'), OUT = process.argv[3] ? path.resolve(process.argv[3]) : path.join(ROOT, 'Assets/_Project/Art/Sprites/FinnigansLanding/Buildings');
 const P = require(path.join(ROOT, 'docs/art/rigs/harbour-mouth-1/lib/png.cjs')), work = path.resolve(process.argv[2]);
 const M = 32, UP = 32 * Math.cos(40 * Math.PI / 180), DEPTH = Math.sin(40 * Math.PI / 180), at = (x, y) => [+(x - 420).toFixed(3), +(98 - y).toFixed(3)];
 fs.mkdirSync(work, { recursive: true }); fs.mkdirSync(OUT, { recursive: true });
@@ -24,11 +24,17 @@ const drawnBy = (c) => { try { return scene.home(c).n; } catch { return ''; } };
 const placed = plan.items.filter(i => i.x >= BLOCK[0] && i.x <= BLOCK[1] && i.y > 0 && i.y < 66 && !/^._/.test(i.c) && /^(front|town)$/.test(drawnBy(i.c)))
   .map(i => ({ c: i.c, x: i.x, y: i.y, row: ROWS.find(r => i.y >= r.y[0] && i.y <= r.y[1]) }));
 for (const b of placed) if (!b.row) throw new Error(b.c + ' stands in no row');
+/* the street: its lamps, its square and gardens, its market, its waterside */
+const GROUPS = [['FinnigansLamps', /^s_(lamp|power)|^floodmast/], ['FinnigansMarket', /^m_|^s_(bunting|string_lights)/], ['FinnigansWaterside', /^c_|^piece_bollard|^s_(anchor|life_ring|bollards)/], ['FinnigansSquare', /^[sg]_/]];
+const inBlock = plan.items.filter(i => i.x >= 262 && i.x <= 420 && i.y > -2 && i.y < 82), stood = inBlock.map(i => ({ c: i.c, x: i.x, y: i.y, group: (GROUPS.find(g => g[1].test(i.c)) || [])[0] })).filter(b => b.group);
+/* the game's own trees, which have their seasons: the nearest of them in shape to the one the plan draws, at the size a street tree is kept */
+const TREES = { redmaple: ['RedMaple', 'pole'], sugarmaple: ['RedMaple', 'pole'], ash_a: ['RedMaple', 'pole'], ash_b: ['RedOak', 'pole'], oak: ['RedOak', 'pole'], birch: ['WhiteBirch', 'pole'], cedar: ['WhiteCedar', 'mature'], spruce: ['RedSpruce', 'mature'], apple: ['AppleTree', 'mature'] };
+const trees = inBlock.filter(i => /^y_/.test(i.c)).map((i, n) => { const k = Object.keys(TREES).find(q => i.c.startsWith('y_' + q)); if (!k) throw new Error('no tree for ' + i.c); return { species: TREES[k][0], stage: TREES[k][1], variant: (n * 7 + 3) % 4, at: at(i.x, i.y) }; });
 
-const cells = {}; for (const c of new Set(placed.map(b => b.c))) { const f = path.join(work, c); if (!fs.existsSync(f + '.json')) write(work, scene.draw(c));
-  const j = JSON.parse(read(f + '.json', 'utf8')); cells[c] = { ...j, front: c === 'crane' ? j.py : j.front ?? j.py, im: P.read(f + '.png'), lit: j.glow ? P.read(f + '-glow.png') : null }; }
+const cells = {}; for (const c of new Set([...placed, ...stood].map(b => b.c))) { const f = path.join(work, c); if (!fs.existsSync(f + '.json')) write(work, scene.draw(c));
+  const j = JSON.parse(read(f + '.json', 'utf8')); cells[c] = { ...j, front: c === 'crane' || stood.some(b => b.c === c) ? j.py : j.front ?? j.py, im: P.read(f + '.png'), lit: j.glow ? P.read(f + '-glow.png') : null }; }
 /* the pixel of the whole picture a building's own pixel lies on: its foot is its place */
-for (const b of placed) { const k = cells[b.c]; b.k = k; b.x0 = Math.round(b.x * M) - k.px; b.y0 = Math.round(b.y * M) - k.front; }
+for (const b of [...placed, ...stood]) { const k = cells[b.c]; b.k = k; b.x0 = Math.round(b.x * M) - k.px; b.y0 = Math.round(b.y * M) - k.front; }
 
 /* a leg, a wall, and whatever stands more than a step out before the wall, metres from the foot of the front */
 function solid(c, k) { const w = k.metres.w, d = k.metres.d * DEPTH;
@@ -48,6 +54,9 @@ const SHOP = 3.4, JOIN = 1.4 * M, STEP = 5 * M;
 function spills(k, lit) { const top = k.front - Math.round(SHOP * UP), col = new Int32Array(k.w); for (let y = Math.max(0, top); y < Math.min(k.h, k.front + 8); y++) for (let x = 0; x < k.w; x++) if (lit[(y * k.w + x) * 4 + 3]) col[x]++;
   const runs = []; for (let x = 0; x < k.w; x++) if (col[x] > 2) { const q = runs[runs.length - 1]; if (q && x - q[1] <= JOIN) { q[1] = x; q[2] += col[x]; } else runs.push([x, x, col[x]]); }
   return runs.filter(r => r[2] > 180).flatMap(([a, b, n]) => { const m = Math.max(1, Math.round((b - a) / STEP)); return Array.from({ length: m }, (_, i) => ({ x: +((a + (b - a) * (i + .5) / m - k.px) / M).toFixed(2), glass: +(n / m / M / M).toFixed(2) })); }); }
+
+/* a piece in the street stands on the middle of its foot; what hangs overhead and what lies flat stops nobody */
+function streetSolid(c, k) { if (/^s_(bunting|string_lights)|^g_bed|^c_rope/.test(c)) return []; const m = k.metres || [.5, .5], [w, d] = /^(s_lamp|s_power|floodmast)/.test(c) ? [.5, .5] : [m.w ?? m[0], m.d ?? m[1]], h = /edge_/.test(c) ? d : d * DEPTH; return [[-w / 2, -h / 2, w / 2, h / 2].map(v => +v.toFixed(2))]; }
 
 const put = (name, im) => { P.write(path.join(OUT, name + '.png'), im); return name + '.png'; }, cut = (im, b) => { const d = new Uint8ClampedArray(b.w * b.h * 4); for (let y = 0; y < b.h; y++) d.set(im.d.subarray(((y + b.y) * im.w + b.x) * 4, ((y + b.y) * im.w + b.x + b.w) * 4), y * b.w * 4); return { w: b.w, h: b.h, d }; };
 const box = (im) => { let x0 = im.w, x1 = -1, y0 = im.h, y1 = -1; for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) if (im.d[(y * im.w + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; };
@@ -73,4 +82,18 @@ const APART = 4.2; for (const r of rows) { const all = r.buildings.flatMap(b => 
 /* a sign's lamp lights its sign. A lamp by a door, on the shed or on the crane lights the ground too, unless a window already does there */
 for (const b of rows.flatMap(r => r.buildings)) for (const l of b.lamps) l.ground = (l.kind !== 'gooseneck' || b.picture === 'FreightShed') && l.z < 14 && !(l.kind === 'wall lamp' && l.z > 4) && !(b.spills || []).some(s => Math.abs(s.x - l.x) < 3.2);
 fs.writeFileSync(path.join(OUT, 'FinnigansBuildings.json'), JSON.stringify({ schema: 'hidden-harbours/finnigans-buildings@1', source: 'tools/finnigans-landing/buildings.cjs', note: 'at: the foot of the front wall in the region\'s metres. px, py: that foot in the picture, from the top left. solid, spills, lamps: metres from that foot, x east, y north, z up', pictures, rows }, null, 1) + '\n');
+/* ---- the street's own record ---- */
+const spics = {}, groups = GROUPS.map(g => ({ prefab: g[0], buildings: [] })), nth = {}, SIGN = { s_lamp_acorn: 'post', s_lamp_post: 'post', s_lamp_basket: 'post', floodmast: 'mast' }; let sbytes = 0;
+const named = (c) => c.replace(/^(s|g|c|m|piece)_/, '').split('_').map(w => w[0].toUpperCase() + w.slice(1)).join('');
+for (const b of stood.sort((p, q) => q.y - p.y || p.x - q.x)) { const k = b.k, name = named(b.c), n = nth[name] = (nth[name] || 0) + 1, over = [...placed, ...stood].filter(o => o !== b && o.y > b.y + .5);
+  if (!spics[name]) { spics[name] = { file: put('Finnigans' + name, k.im), w: k.w, h: k.h, px: k.px, py: k.py, metres: k.metres, rig: k.rig }; sbytes += k.w * k.h * 4; if (k.lit) { const c = box(k.lit); spics[name].glass = { file: put('Finnigans' + name + 'Glass', cut(k.lit, c)), w: c.w, h: c.h, px: k.px - c.x, py: k.py - c.y }; sbytes += c.w * c.h * 4; } }
+  const hid = (x, y) => over.some(o => { const u = Math.round((b.x + x) * M) - o.x0, v = Math.round((b.y - y) * M) - o.y0; return u >= 0 && v >= 0 && u < o.k.w && v < o.k.h && o.k.im.d[(v * o.k.w + u) * 4 + 3]; });
+  const row = { id: 'street.finnigans_' + name.replace(/(?<!^)([A-Z])/g, '_$1').toLowerCase() + '_' + n, picture: name, at: at(b.x, b.y), solid: streetSolid(b.c, k) };
+  if (/ew_|_ew|bunting|string/.test(b.c) === false && /_ns$/.test(b.c)) row.solid = [[-(k.metres.w ?? k.metres[0]) / 2, -(k.metres.d ?? k.metres[1]) * DEPTH / 2, (k.metres.w ?? k.metres[0]) / 2, (k.metres.d ?? k.metres[1]) * DEPTH / 2].map(v => +v.toFixed(2))];
+  row.lamps = (k.lamps || []).filter(l => !/bus|fountain/.test(b.c)).map(l => { const z = l.z ?? (k.py - l.y) / UP; return { kind: SIGN[b.c] || l.kind, x: +((l.x - k.px) / M).toFixed(2), y: +((k.py - l.y - z * UP) / M).toFixed(2), z: +z.toFixed(2) }; }).filter(l => !hid(l.x, l.y + l.z * UP / M));
+  /* one light on the ground to a stall, a string or a mast, however many bulbs hang there */
+  const mid = row.lamps[Math.floor(row.lamps.length / 2)]; for (const l of row.lamps) l.ground = l === mid;
+  if (k.lit && row.lamps.length) row.glass = spics[name].glass; groups.find(g => g.prefab === b.group).buildings.push(row); }
+fs.writeFileSync(path.join(OUT, 'FinnigansStreet.json'), JSON.stringify({ schema: 'hidden-harbours/finnigans-buildings@1', source: 'tools/finnigans-landing/buildings.cjs', note: 'as FinnigansBuildings.json, but at is the middle of a piece\'s foot. trees: the game\'s own, by species, stage and variant', pictures: spics, rows: groups, trees }, null, 1) + '\n');
+console.log(stood.length + ' street pieces, ' + Object.keys(spics).length + ' pictures, ' + (sbytes / 1048576).toFixed(1) + ' MiB, ' + trees.length + ' trees, ' + groups.map(g => g.buildings.length + ' in ' + g.prefab).join(', ') + ', ' + groups.flatMap(g => g.buildings).reduce((s, b) => s + b.lamps.length, 0) + ' lamps');
 console.log(placed.length + ' buildings, ' + Object.keys(pictures).length + ' pictures, ' + (bytes / 1048576).toFixed(1) + ' MiB, ' + hidden + ' lit pixels behind other buildings, ' + rows.map(r => r.buildings.length + ' in ' + r.prefab).join(', ') + ', ' + rows.flatMap(r => r.buildings).reduce((s, b) => s + (b.spills || []).length, 0) + ' window pools, ' + rows.flatMap(r => r.buildings).reduce((s, b) => s + b.lamps.length, 0) + ' lamps');
