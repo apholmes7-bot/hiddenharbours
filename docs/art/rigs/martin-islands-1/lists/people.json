@@ -1,7 +1,7 @@
 {
  "schema": "martin-islands/people@1",
  "note": "by job; no names: names are the owner's to give. day: hours, the picture that shows the work, and where they stand (region metres). A place aboard is [boat, metres forward, metres to starboard]. In winter an mi_ picture has a twin that begins mw_, the same body in winter clothes. Many here have two trades, a morning one and an afternoon one: that is meant. About three hundred live on the hills; these are the ones to be seen at work or out of doors.",
- "count": 58,
+ "count": 59,
  "to be seen, a day in the herring run": {"02:00":0,"05:30":10,"07:00":17,"09:30":21,"11:00":15,"13:30":11,"15:30":20,"18:00":5,"20:30":4,"22:30":0},
  "a summer day": {"02:00":0,"05:30":10,"07:00":17,"09:30":27,"11:00":22,"13:30":17,"15:30":28,"18:00":5,"20:30":4,"22:30":0},
  "an autumn day": {"02:00":0,"05:30":10,"07:00":17,"09:30":22,"11:00":16,"13:30":11,"15:30":21,"18:00":5,"20:30":4,"22:30":0},
@@ -56,6 +56,7 @@
   {"id":"worker.mis_kid_d","job":"a kite when there is wind","figure":"mi_kid_kite","season":"summer","weather":"!storm","day":[{"from":14,"to":17,"picture":"mi_kid_kite","at":[172.6,268.4]}]},
   {"id":"worker.mis_kid_e","job":"skims stones","figure":"mi_kid_throw","season":"summer","weather":"!storm","day":[{"from":10,"to":12,"picture":"mi_kid_throw","at":[156.4,259.2]},{"from":15.4,"to":17,"picture":"mi_kid_throw","at":[156.4,259.2]}]},
   {"id":"worker.mis_watch","job":"the life saving station's watch, day and night by turns","figure":"mi_watch","day":[{"from":6,"to":18,"picture":"mi_watch","at":[384.4,288.4]}]},
+  {"id":"worker.mis_dulse","job":"gathers dulse on the ledges at low water","figure":"mi_dulse","season":"!winter","weather":"!storm","tide":"low","day":[{"from":12,"to":15,"picture":"mi_dulse","at":[-398.6,-61.8]}]},
   {"id":"worker.mis_patrol","job":"walks the long beach","figure":"mi_patrol","day":[{"from":5,"to":6.5,"picture":"mi_patrol","at":[422,440]},{"from":20,"to":22,"picture":"mi_patrol","at":[422,440]}]},
   {"id":"worker.mis_comber","job":"after a gale: looks what the sea brought","figure":"mi_beachcomb","season":"autumn|spring","weather":"!storm","tide":"half","day":[{"from":8,"to":12,"picture":"mi_beachcomb","at":[436.4,407.4]},{"from":14,"to":17,"picture":"mi_beachcomb","at":[436.4,407.4]}]},
   {"id":"worker.mis_lamplighter","job":"the range lamps and the wharf lamps","figure":"mi_lamplight","day":[{"from":19.5,"to":20.5,"picture":"mi_lamplight","at":[20,251.6]},{"from":5.4,"to":6.2,"picture":"mi_lamplight","at":[-56,252]}]},
