@@ -155,7 +155,7 @@ namespace HiddenHarbours.Tests.EditMode
                 for (int v = 0; v < lanes.ViaCount[n]; v++) { Vector2 next = lanes.Via[lanes.ViaStart[n] + v]; Walk(at, next, lanes.NodeNames[n]); at = next; }
                 Walk(at, lanes.NodePositions[parent], lanes.NodeNames[n]);
             }
-            foreach (var station in stations.Where(s => !s.OutOfSight)) Walk(lanes.NodePositions[lanes.IndexOfNode(station.LaneNodeName)], station.Position, station.Id);
+            foreach (var station in stations) Walk(lanes.NodePositions[lanes.IndexOfNode(station.LaneNodeName)], station.Position, station.Id);
             Assert.That(hit, Is.Empty);
         }
 
