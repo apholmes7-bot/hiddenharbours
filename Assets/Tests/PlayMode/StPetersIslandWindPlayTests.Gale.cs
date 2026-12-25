@@ -10,6 +10,7 @@ using HiddenHarbours.App;
 using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.Environment;
 using Is = UnityEngine.TestTools.Constraints.Is;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -43,7 +44,20 @@ namespace HiddenHarbours.Tests.PlayMode
             GaleSpray spray = Resources.FindObjectsOfTypeAll<GaleSpray>().FirstOrDefault();
             Assert.IsNotNull(spray, "the blown wet installs itself");
             var log = new StringBuilder("[IslandWind] the look\n");
-            foreach ((double hour, bool gale) in new[] { (4 * 24 + 23.0, false), (5 * 24 + 23.0, true), (3 * 24 + 21.0, false) })
+            const double Saturday = 5 * 24 + 23.0;
+            // A game of its own: after the written week, its winter's gale on some dark evening, with the tide in.
+            var weather = (EnvironmentService)GameServices.Environment;
+            typeof(EnvironmentService).GetField("_worldSeed", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .SetValue(weather, weather.FairSeed(777));
+            double winter = 0; float hardest = 0f;
+            for (int day = 56; day < 84; day++)
+                for (double h = day * 24 + 20; h < day * 24 + 24; h += 0.1)
+                    if (GameServices.Environment.WaterLevelAt(SecondsAt(h)) > 0f && WindAt(h) > hardest) { hardest = WindAt(h); winter = h; }
+            Assert.Greater(GameServices.GaleLook.Strength01(hardest), 0.4f, $"control: the winter's evenings blow no more than {hardest:0.0} m/s");
+            Component sound = Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude).First(m => m.GetType().Name == "AudioDirector");
+            var warning = sound.GetType().GetField("_tell01", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var warnsAt = sound.GetType().Assembly.GetTypes().First(t => t.Name == "AudioDirectorLogic").GetMethod("WindTell01");
+            foreach ((double hour, bool gale) in new[] { (4 * 24 + 23.0, false), (Saturday, true), (3 * 24 + 21.0, false), (winter, true) })
             {
                 GameServices.Clock.SeekTo(SecondsAt(hour));
                 GameServices.Clock.TimeScale = 1f;
@@ -88,12 +102,15 @@ namespace HiddenHarbours.Tests.PlayMode
                 Debug.Log(log.ToString());
                 if (gale)
                 {
-                    Assert.AreEqual(1f, shown, 1e-3f);
-                    Assert.Greater(most.Max(), 0.12f, "no boat stirs at her line");
+                    Assert.AreEqual(hour == Saturday ? 1f : GameServices.GaleLook.Strength01(wind), shown, hour == Saturday ? 1e-3f : 0.03f);
+                    // The same law of the wind alone, Saturday or winter; it is read a little behind the live puff.
+                    Assert.AreEqual((float)warnsAt.Invoke(null, new object[] { wind }), (float)warning.GetValue(sound), 0.1f, "the rising wind is not heard as it blows");
+                    Assert.Greater((float)warning.GetValue(sound), 0.5f);
+                    Assert.Greater(most.Max(), 0.12f * shown, "no boat stirs at her line");
                     Assert.Greater(alive, 8, "no spray flies");
                     Assert.LessOrEqual(alive, GameServices.Config.GaleLook.StreakCount);
                     Assert.Greater(lamps, 0, "no lamp stands by the water");
-                    Assert.Greater(dim - bright, 0.15f, "their light holds steady");
+                    Assert.Greater(dim - bright, 0.15f * shown, "their light holds steady");
                     for (int i = 0; i < tugs.Length; i++) Assert.LessOrEqual(most[i], GameServices.Config.GaleLook.BoatSurgeMetres + 1e-3f);
                     IEnvironmentService sea = GameServices.Environment;
                     ITidalTerrain ground = GameServices.TidalTerrain;

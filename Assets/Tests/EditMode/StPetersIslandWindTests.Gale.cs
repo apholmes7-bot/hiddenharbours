@@ -88,7 +88,10 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine("  ten weeks of evenings: " + string.Join(", ", told.OrderBy(b => (int)b)));
         }
 
-        /// <summary>He is asked at every hour of five weeks in seven worlds, and what he says is held against the wind
+        /// <summary>The first five weeks, from the written one on, and the whole of the hard winter.</summary>
+        private static readonly int[] DaysAsked = Enumerable.Range(0, 35).Concat(Enumerable.Range(56, 28)).ToArray();
+
+        /// <summary>He is asked at every hour of five weeks and a winter in seven worlds, and what he says is held against the wind
         /// before, at and after that hour, read here minute by minute.</summary>
         [TestCase(12345)]
         [TestCase(1)]
@@ -106,7 +109,7 @@ namespace HiddenHarbours.Tests.EditMode
             float spd = Config().SecondsPerDay;
             const float slack = 0.3f;
             var wrong = new List<string>();
-            for (int day = 0; day < 35; day++)
+            foreach (int day in DaysAsked)
                 for (double hour = 0.25; hour < 24; hour += 1.0)
                 {
                     string line = WeatherRead.LineAt(basil, service, seed, At(day, hour), spd);
@@ -142,7 +145,7 @@ namespace HiddenHarbours.Tests.EditMode
                         }
                 }
             foreach (string w in wrong.Take(12)) TestContext.WriteLine("  " + w);
-            Assert.IsEmpty(wrong, $"{wrong.Count} of 840 hours");
+            Assert.IsEmpty(wrong, $"{wrong.Count} of {DaysAsked.Length * 24} hours");
         }
 
         /// <summary>Every line that tells him to leave her where she lies for a wind that is here or due.</summary>
@@ -304,7 +307,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Set(service, "_worldSeed", seed);
                 service.StandIn(Island);
                 Func<double, float> wind = NpcPotDay.WindOver(def, service);
-                NpcPotDay[] days = Enumerable.Range(0, 42).Select(day => NpcPotDay.Build(def, service.WeatherSeeds, day, spd, wind)).ToArray();
+                NpcPotDay[] days = Enumerable.Range(0, 84).Select(day => NpcPotDay.Build(def, service.WeatherSeeds, day, spd, wind)).ToArray();
                 held = days.Skip(7).Count(p => p.StaysIn || p.WaitedSeconds > 0.0 || p.LeavesTheAfternoon);
                 return days;
             }
@@ -341,7 +344,7 @@ namespace HiddenHarbours.Tests.EditMode
             double hour = Config().SecondsPerHour;
             Func<double, float> wind = NpcPotDay.WindOver(def, service);
             int sailed = 0, stayed = 0, waited = 0, hard = 0;
-            for (int day = 0; day < 35; day++)
+            foreach (int day in DaysAsked)
             {
                 NpcPotDay plan = NpcPotDay.Build(def, service.WeatherSeeds, day, spd, wind);
                 if (plan.StaysIn) stayed++;
@@ -358,9 +361,38 @@ namespace HiddenHarbours.Tests.EditMode
                 bool keepsIn = Hard(basil).Any(l => Fits(l, line));
                 night = Mathf.Max(Puff(service, day, 19, 24), Puff(service, day + 1, 0, basil.NightEndHour));
                 if (night >= basil.TooMuchFrom + 0.25f) { hard++; Assert.IsTrue(keepsIn, $"seed {seed}, day {day + 1}, {night:0.0} m/s: {line}"); }
+                night = Mathf.Max(night, Around(service, day, 19, 0.25));   // what blew ten minutes ago is still here to him
                 if (night < basil.TooMuchFrom - 0.25f) Assert.IsFalse(keepsIn, $"seed {seed}, day {day + 1}, {night:0.0} m/s: {line}");
             }
-            TestContext.WriteLine($"  seed {seed}, five weeks: she sails {sailed} days ({waited} after waiting), stays in {stayed}; hard nights {hard}");
+            TestContext.WriteLine($"  seed {seed}, five weeks and a winter: she sails {sailed} days ({waited} after waiting), stays in {stayed}; hard nights {hard}");
+        }
+
+        /// <summary>A winter's gale in a game of its own is the same gale: the same strength in everything that is seen, and
+        /// Basil warns of it before it comes.</summary>
+        [TestCase(1)]
+        [TestCase(777)]
+        [TestCase(20251224)]
+        public void AWinterGale_IsSeenAndForetoldAsSaturdaysIs(int drawn)
+        {
+            const int Saturday = 5;
+            EnvironmentService service = SceneService();
+            service.StandIn(Island);
+            int seed = service.FairSeed(drawn);
+            Set(service, "_worldSeed", seed);
+            WeatherReadDef basil = Basil();
+            GaleLookSettings look = Config().GaleLook;
+            float spd = Config().SecondsPerDay;
+            Assert.AreEqual(Season.HardWinter, GameCalendar.AtDay(56, Config().DaysPerSeason, Config().StartDayOfYear).Season);
+            Assert.AreEqual(1f, look.Strength01(Puff(service, Saturday, 22, 24)), 1e-3f, "control: Saturday's is a full one");
+            int gale = Enumerable.Range(56, 28).OrderByDescending(day => Puff(service, day, 0, 24)).First();
+            float most = Puff(service, gale, 0, 24);
+            TestContext.WriteLine($"  seed {seed}: winter's hardest is day {gale + 1}, {most:0.0} m/s, seen at {look.Strength01(most):0.00}");
+            Assert.GreaterOrEqual(most, Config().WorldSeed.GaleAt, "a winter without a gale");
+            Assert.Greater(look.Strength01(most), 0.4f);
+            double comes = FirstReach(service, gale, 0, basil.TooMuchFrom) / spd * 24.0 - gale * 24.0;
+            double asked = comes > basil.MorningFromHour + 1.0 ? comes - 1.0 : -4.0;   // the hour before, or the evening before
+            string line = WeatherRead.LineAt(basil, service, seed, At(gale, asked), spd);
+            Assert.IsTrue(Hard(basil).Any(l => Fits(l, line)) || OpensWith(basil, line, WindBand.TooMuch, WindBand.Gale), $"it comes at {comes:0.0} h, asked at {asked:0.0} h: {line}");
         }
 
         [Test]
