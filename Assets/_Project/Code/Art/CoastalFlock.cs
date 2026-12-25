@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using HiddenHarbours.Core;
 using UnityEngine;
 using static System.Math;
