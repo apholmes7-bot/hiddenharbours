@@ -24,9 +24,9 @@
   const EXTRA_MATS={}, ROCK_={ frames:8, rollA:2.8, pitchA:1.5, heaveA:1.4, period:2.9 };
   const OPEN_DEG=26, SOLE_=0.52;
   const META={ rig:'tenderSaloonIsoRig', sym:'TenderSaloonIso', hull:'tender_saloon_96', label:'Saloon launch, 9.6 m', kind:'open', sole:SOLE_, spawn:[0.2,-3.0,SOLE_], helm:{ x:0, y:0.10, z:SOLE_+0.51 }, rock:ROCK_,
-    spec:{ loa:9.6, beam:2.80, draught:0.50, height:2.09, heightRoofOpen:3.31, seats:13, belongsTo:'superyacht_104' },
+    spec:{ loa:9.6, beam:2.80, draught:0.50, height:2.09, heightRoofOpen:3.48, seats:13, belongsTo:'superyacht_104' },
     cuts:[['cockpit','the open cockpit aft',[]],['deck','the foredeck',[]],['cabin','under the roof: it lifts off',['top']]],
-    craft:{ stow:{ roof:0 }, height:{ up:2.09, stowed:2.09, roofOpen:3.31 }, floatsAt:0.50 } };
+    craft:{ stow:{ roof:0 }, height:{ up:2.09, stowed:2.09, roofOpen:3.48 }, floatsAt:0.50 } };
   // >>>> boat core
   // ==== YARD CORE, part 1: numbers, solids, plans. The same text in every rig of this kit (checks/build.mjs copies it in) ====
   const DEG=Math.PI/180, DEFAULT_ELEV=40, GAIN=3.0, BIAS=2.7;
@@ -400,14 +400,19 @@
   const _sheer=curve(sheerTab), S2=[-1,1], SOLE=META.sole, ZD=(y)=>SHEER(y)+0.05, Y_STEP=-4.27;      // the deck lies flush with the gunwale; aft of Y_STEP it is the bathing step
   const uniq=(a)=>a.sort((p,q)=>p-q).filter((v,i,b)=>!i||v-b[i-1]>0.003);
   // ==== the pebble: an egg in plan, its after end round, its fore end long. A column i runs from the deck up to the crown ====
-  const YC=-0.95, YA=-0.55, CW=1.10, NC=32, ZTOP=2.03, DG=NC/180;
+  const YC=-0.95, YA=-0.55, CW=1.10, NC=32, ZTOP=2.085, DG=NC/180;
   const EGG=(d)=>Array.from({ length:NC+1 },(_,i)=>{ const f=i/NC*Math.PI, c=Math.cos(f), s=Math.sin(f), p=c>0?2.35:2.15; return [i===0||i===NC?0:(CW+d)*Math.pow(s,2/p),YC-Math.sign(c)*Math.pow(Math.abs(c),2/p)*((c>0?1.55:2.50)+d)]; });
   const HE=EGG(0), eggW=hwOf(HE), z0=(i)=>ZD(HE[i][1])+0.05;
-  const prof=(i)=>{ const f=Math.cos(i/NC*Math.PI), w=sm(0,1,Math.abs(f)); return f<0?[lerp(2.5,1.9,w),lerp(2.3,1.5,w)]:[lerp(2.5,2.2,w),lerp(2.3,2.0,w)]; };
+  // full shoulders, so that whoever sits by the wall has room over the head; the screen ahead keeps its long rake
+  const prof=(i)=>{ const f=Math.cos(i/NC*Math.PI), w=sm(0,1,Math.abs(f)); return f<0?[lerp(3.6,2.3,w),lerp(2.9,1.6,w)]:[lerp(3.4,3.0,w),lerp(2.9,2.6,w)]; };
   const dome=(i,q,o)=>{ const [a,b]=prof(i), s=Math.pow(1-Math.pow(clamp01(q),a),1/b), z=lerp(z0(i),ZTOP,q), k=1-(o||0)*0.9; return [HE[i][0]*s*k,YA+(HE[i][1]-YA)*s*k,z-(o||0)]; };
-  const rimAt=curve([[0,0.05],[34,0.09],[50,0.25],[68,0.42],[90,0.47],[110,0.52],[130,0.60],[150,0.68],[180,0.72]].map(([d,q])=>[d*DG,q]));        // how high the roof's edge runs, by the angle from right aft; 1 is the crown
-  const qRim=(i)=>rimAt(i), qk=(i,q)=>Math.max(qRim(i)+0.07,q);
-  const domeRing=(q,o)=>{ const H_=HE.map((_,i)=>dome(i,typeof q==='function'?q(i):q,o)), r=H_.slice(); for(let i=NC-1;i>0;i--) r.push([-H_[i][0],H_[i][1],H_[i][2]]); return r; };
+  const rimAt=curve([[0,0.05],[34,0.09],[50,0.25],[68,0.42],[90,0.47],[110,0.52],[130,0.61],[150,0.72],[180,0.78]].map(([d,q])=>[d*DG,q]));        // how high the roof's edge runs, by the angle from right aft; 1 is the crown
+  const qRim=(i)=>rimAt(i);
+  // the roof itself is one round shoulder, a gentle band inside it and a flat crown, all parallel to its edge: u is how far out, 1 the edge, 0 the middle.
+  // One shoulder, not two: two would change their tone at different places and the step would look ragged
+  const CROWN=0.42, SHO=0.82, SHZ=0.76, sRim=(i)=>{ const [a,b]=prof(i); return Math.pow(1-Math.pow(qRim(i),a),1/b); }, band=(i,u,o)=>{ const [a,b]=prof(i); if(u>CROWN) return dome(i,Math.pow(1-Math.pow(sRim(i)*u,b),1/a),o); const s=sRim(i)*u*(1-(o||0)*0.9); return [HE[i][0]*s,YA+(HE[i][1]-YA)*s,ZTOP-(o||0)]; };
+  const both=(H_)=>{ const r=H_.slice(); for(let i=NC-1;i>0;i--) r.push([-H_[i][0],H_[i][1],H_[i][2]]); return r; };
+  const domeRing=(q,o)=>both(HE.map((_,i)=>dome(i,typeof q==='function'?q(i):q,o))), bandRing=(u,o)=>both(HE.map((_,i)=>band(i,u,o))), shoulder=(o)=>both(HE.map((_,i)=>{ const p=band(i,SHO,o), q=band(i,SHZ,o); return [p[0],p[1],q[2]]; }));      // the shoulder's upper edge, set a little further out than the pebble itself, for the heads by the wall
   // ==== the hull ====
   buildHull({ sternTop:0.63, floor:ZD, cap:'hull', capB:0.7, capW:0.08, noCap:(y)=>y<Y_STEP-0.02, lines:[], butts:[] });
   for(const s of S2) for(let k=0;k<3;k++) add(onSkin(s,-4.25,-2.9,(y)=>lerp(0.60,SHEER(y),k/3),(y)=>lerp(0.60,SHEER(y),(k+1)/3),-0.02,'hull',HB,-0.03,{ step:0.14 }));   // a second skin behind the turn of the quarters
@@ -454,30 +459,39 @@
   { const SA=ARC.slice(1), Z=SOLE; at('hull','fit'); add(sweep(SA,[[0.53,Z],[0.50,Z+0.30,'shell',-0.5],[0.56,Z+0.30,'cush',-0.6],[0.56,Z+0.40,'cush',-0.3],[0.54,Z+0.43,'cush',0.4,1],[0.24,Z+0.43,'cush',0.2,1],[0.20,zc(-0.05),'cush2',0],[0.17,zc(0.03),'cush2',0.4],[0.09,zc(0.03),'cush2',0.7,1]])); }
   { const P1=inn(ARC,0.25), P2=inn(ARC,0.545); at('hull','fit'); for(const k of [4,8,12]) if(k<ARC.length-1){ const w=[(P1[k+1][0]-P1[k][0]),(P1[k+1][1]-P1[k][1])], m=0.012/Math.hypot(...w), q=(p,z,e)=>[p[0]+w[0]*m*e,p[1]+w[1]*m*e,z]; add(fc([],[q(P1[k],SOLE+0.435,-1),q(P1[k],SOLE+0.435,1),q(P2[k],SOLE+0.435,1),q(P2[k],SOLE+0.435,-1)],'cush',-1.2,0.02,[0,0,1])); }
     for(const [i,k] of [[0,2],[1,6],[2,10],[3,14]].filter(([,k])=>k<ARC.length-1)){ const p=inn(ARC,0.40)[k], a=ARC[k-1], b=ARC[k+1], n=[-(b[1]-a[1]),b[0]-a[0]]; SEATS.push({ id:'cockpit_'+(i+1), x:p[0], y:p[1], z:SOLE+0.43, face:Math.round((Math.atan2(n[0],n[1])/DEG+360)%360), label:'Cockpit seat' }); } }
+  // a pale desk with one dark strip of screens, and a wheel drawn plain and thick, so that the helm can be read at true size
+  const helmDash=(x0,x1,y,z)=>{ const h=0.80, d=0.24, zl=z+h-0.16, yb=y+d*0.7, f=[]; pY(f,-1,y,x0,x1,z,zl,'shell',-0.5); fc(f,[[x0,y,zl],[x1,y,zl],[x1,yb,z+h],[x0,yb,z+h]],'shell',0,0,[0,-1,1]); pZ(f,1,z+h,x0,x1,yb,y+d,'shell',0.5); pY(f,1,y+d,x0,x1,z,z+h,'shell',-0.3); for(const [x,s] of [[x0,-1],[x1,1]]) fc(f,[[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,yb,z+h],[x,y,zl]],'shell',-0.2,0,[s,0,0]); const L_=(x,t)=>[x,lerp(y,yb,t),lerp(zl,z+h,t)+0.006]; fc(f,[L_(x0+0.08,0.30),L_(x1-0.08,0.30),L_(x1-0.08,0.92),L_(x0+0.08,0.92)],'glas',-0.4,0.03,[0,-1,1]); add(f); };
+  const thickWheel=(w)=>{ const G=WHEEL_GEO, r=G.rake*DEG, v=[0,Math.sin(-r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], P=(a,b,d)=>[w.x+a,w.y+b*v[1]+d*n[1],w.z+b*v[2]+d*n[2]], N=14, o=[], ri=G.rad-0.060; META.wheel=w;
+    for(let k=0;k<N;k++){ const a=2*Math.PI*k/N, b=2*Math.PI*(k+1)/N, Q=(t,rr,d)=>P(Math.cos(t)*rr,Math.sin(t)*rr,d); fc(o,[Q(a,ri,0.02),Q(a,G.rad,0.02),Q(b,G.rad,0.02),Q(b,ri,0.02)],'iron',0.6,0.03,n); fc(o,[Q(a,G.rad,0.02),Q(b,G.rad,0.02),Q(b,G.rad,-0.03),Q(a,G.rad,-0.03)],'iron',0.6,0.03,[Math.cos(a),0,Math.sin(a)]); }
+    for(const s of G.spokes){ const C=Math.cos(s*DEG), S=Math.sin(s*DEG), k=0.024; fc(o,[P(-S*k,C*k,0.016),P(C*ri-S*k,S*ri+C*k,0.016),P(C*ri+S*k,S*ri-C*k,0.016),P(S*k,-C*k,0.016)],'iron',0.6,0.03,n); } fc(o,ngon(8,0.055,(a,b)=>P(a,b,0.024)),'iron',0.6,0.035,n); o.push(...tube(P(0,0,0),P(0,0,-0.30),0.03,'iron',0.6));
+    _wheel=o; stamp(o,'hull','fit',false,1); for(const f of o) F.push(f); };
   // ==== the saloon: eight tub chairs that follow the curve of the wall, the wheel ahead on the centreline ====
-  const lounge=(id,x,y,deg)=>{ const f=[], z=SOLE, U=[[-0.25,0.17],[-0.265,-0.06],[-0.20,-0.21],[-0.07,-0.265],[0.07,-0.265],[0.20,-0.21],[0.265,-0.06],[0.25,0.17]], h=[0.60,0.68,0.84,0.90,0.90,0.84,0.68,0.60], V=U.map(p=>[p[0]*0.68,p[1]*0.62+0.02]);
-    f.push(...cbox(-0.19,0.19,-0.17,0.20,0,0.24,0.05,'iron',{ bs:0.8 })); f.push(...cbox(-0.21,0.21,-0.17,0.25,0.24,0.42,0.06,'cush2',{ bs:-0.2, bt:0.6 }));
-    for(let i=0;i+1<U.length;i++){ const j=i+1, q=(P,k,zz)=>[P[k][0],P[k][1],zz], w=[U[j][1]-U[i][1],U[i][0]-U[j][0],0]; fc(f,[q(U,i,0.22),q(U,j,0.22),q(U,j,h[j]-0.03),q(U,i,h[i]-0.03)],'cush',-0.3,0,[-w[0],-w[1],0].map(v=>-v)); fc(f,[q(U,i,h[i]-0.03),q(U,j,h[j]-0.03),q(V,j,h[j]),q(V,i,h[i])],'cush',0.8,0,[0,0,1]); fc(f,[q(V,i,0.40),q(V,j,0.40),q(V,j,h[j]),q(V,i,h[i])],'cush',-0.5,0,[-w[0],-w[1],0]); }
-    for(const i of [0,7]) fc(f,[[U[i][0],U[i][1],0.22],[V[i][0],V[i][1],0.22],[V[i][0],V[i][1],h[i]],[U[i][0],U[i][1],h[i]-0.03]],'cush',0,0,[0,1,0]);
-    const T=turnZ([0,0],deg*DEG), v=T([0,1,0]), face=Math.round((Math.atan2(v[0],v[1])/DEG+360)%360); SEATS.push({ id, x, y, z:z+0.42, face, label:'Lounge chair' }); return moved(f,(p)=>{ const q=T(p); return [q[0]+x,q[1]+y,q[2]+z]; }); };
-  at('hull','fit'); [[-0.20,0.755,0],[-0.73,0.765,0],[-1.26,0.75,4],[-1.77,0.65,15]].forEach(([y,x,k],i)=>{ add(lounge('port_'+(i+1),-x,y,-90+k)); add(lounge('star_'+(i+1),x,y,90-k)); });
-  add(chair({ id:'helm', x:0, y:0.10, z:SOLE, w:0.50, d:0.46, c:'cush', bh:0.44 })); add(dash({ x0:-0.52, x1:0.52, y:0.57, z:SOLE, d:0.24, h:0.80, lean:0.16, n:2, m:'shell' })); setWheel({ x:0, y:0.52, z:SOLE+0.80 });
+  const LC=0.34;                                                                               // low seats: a head needs 0.95 m over the cushion, under a roof that must pass the garage door
+  const lounge=(id,x,y,deg)=>{ const f=[], z=SOLE, U=[[-0.25,0.17],[-0.265,-0.06],[-0.20,-0.21],[-0.07,-0.265],[0.07,-0.265],[0.20,-0.21],[0.265,-0.06],[0.25,0.17]], h=[0.50,0.58,0.74,0.80,0.80,0.74,0.58,0.50], V=U.map(p=>[p[0]*0.68,p[1]*0.62+0.02]);
+    f.push(...cbox(-0.19,0.19,-0.17,0.20,0,0.18,0.05,'iron',{ bs:0.8 })); f.push(...cbox(-0.21,0.21,-0.17,0.25,0.18,LC,0.06,'cush2',{ bs:-0.2, bt:0.6 }));
+    for(let i=0;i+1<U.length;i++){ const j=i+1, q=(P,k,zz)=>[P[k][0],P[k][1],zz], w=[U[j][1]-U[i][1],U[i][0]-U[j][0],0]; fc(f,[q(U,i,0.16),q(U,j,0.16),q(U,j,h[j]-0.03),q(U,i,h[i]-0.03)],'cush',-0.3,0,[-w[0],-w[1],0].map(v=>-v)); fc(f,[q(U,i,h[i]-0.03),q(U,j,h[j]-0.03),q(V,j,h[j]),q(V,i,h[i])],'cush',0.8,0,[0,0,1]); fc(f,[q(V,i,LC-0.02),q(V,j,LC-0.02),q(V,j,h[j]),q(V,i,h[i])],'cush',-0.5,0,[-w[0],-w[1],0]); }
+    for(const i of [0,7]) fc(f,[[U[i][0],U[i][1],0.16],[V[i][0],V[i][1],0.16],[V[i][0],V[i][1],h[i]],[U[i][0],U[i][1],h[i]-0.03]],'cush',0,0,[0,1,0]);
+    const T=turnZ([0,0],deg*DEG), v=T([0,1,0]), face=Math.round((Math.atan2(v[0],v[1])/DEG+360)%360); SEATS.push({ id, x, y, z:z+LC, face, label:'Lounge chair' }); return moved(f,(p)=>{ const q=T(p); return [q[0]+x,q[1]+y,q[2]+z]; }); };
+  at('hull','fit'); [[-0.18,0.64,0],[-0.70,0.65,0],[-1.22,0.63,4],[-1.70,0.56,12]].forEach(([y,x,k],i)=>{ add(lounge('port_'+(i+1),-x,y,-90+k)); add(lounge('star_'+(i+1),x,y,90-k)); });
+  add(chair({ id:'helm', x:0, y:0.10, z:SOLE, w:0.50, d:0.46, c:'cush', bh:0.44 })); helmDash(-0.52,0.52,0.57,SOLE); thickWheel({ x:0, y:0.52, z:SOLE+0.80 });
   { const P=HE.filter(p=>p[1]>0.80), w=eggW(0.80); at('hull','fit'); add(fc([],ringOf([[0,0.80],[w,0.80]].concat(P),ZD(0.8)-0.03).map(p=>[p[0]*0.99,p[1]-0.01,p[2]]),'shell',-0.2,0,[0,0,1])); add(pY([],-1,0.80,-w,w,SOLE,ZD(0.8)-0.03,'shell',-0.6)); { const z=ZD(0.8)-0.028; add(pZ([],1,z,-0.62,0.62,1.02,1.06,'iron',0.6,0.01)); add(cyl([0,0.92,z],[0,0.92,z+0.07],0.07,0.05,8,'iron',0.8)); } }
   // ==== the roof: it hinges at the foot of the screen and its after end lifts ====
   at('hull','trim'); { const R0=HE.map((p,i)=>[p[0],p[1],i]).filter(p=>p[0]>DOOR||p[1]>YC); for(const s of S2) for(let i=0;i+1<R0.length;i++){ const a=R0[i], b=R0[i+1], q=(p,z,d)=>{ const v=offs(HE,d)[p[2]]; return [s*v[0],v[1],z]; }, za=ZD(a[1]), zb=ZD(b[1]), w=[s*(b[1]-a[1]),a[0]-b[0],0]; add(fc([],[q(a,za,0.03),q(b,zb,0.03),q(b,zb+0.05,0.03),q(a,za+0.05,0.03)],'shell',-0.9,0.005,w)); add(fc([],[q(a,za+0.05,0.03),q(b,zb+0.05,0.03),q(b,zb+0.05,-0.05),q(a,za+0.05,-0.05)],'shell',0.2,0.005,[0,0,1])); } }
-  const S0=12, S1=20, TINT=-2.22;                                                                           // the open slot runs from column S0 to column S1
-  const HINGE=[HE[NC][1]-0.02,z0(NC)];
+  const S0=12, S1=20, TINT=-2.22, RIMT=-1.25;                                                                           // the open slot runs from column S0 to column S1
+  const HINGE=[HE[NC][1]-0.02,z0(NC)], NAVM=dome(NC,qRim(NC)), SLAMP=[-0.35,-1.25];
   part({ id:'roof', lv:'top', ro:'roof', pivot:[0,HINGE[0],HINGE[1]], axis:[1,0,0], range:[0,-OPEN_DEG], note:'the roof with its screen: 0 shut and flush, as she runs and as she lies in the garage; 1 open like a shell, its after end up, so that one can walk to the wheel', build:(t)=>{ let f=[];
-      const base=domeRing(0), rim=domeRing(qRim), n=base.length, open=(hi)=>hi>=S0&&hi<S1, S=[0,0.30,0.44,0.56,0.66,0.75,0.82,0.88,0.93,0.965,0.99];
+      const base=domeRing(0), rim=domeRing(qRim), n=base.length, open=(hi)=>hi>=S0&&hi<S1;
       // glass under the roof's edge: the screen ahead, a slim tail aft, an open slot between
-      f.push(...loft([base,rim],[(hi)=>open(hi)?null:hi<6?['crown',-3.2]:hi>=S1?['glas',-1.3]:['win',-1.0]]));
-      const rings=[rim].concat(S.map(u=>domeRing((i)=>qk(i,u)))); f.push(...loft(rings,[['crown',-3.2],['crown',TINT]])); fc(f,rings[rings.length-1],'crown',TINT,0,[0,0,1]);
+      f.push(...loft([base,rim],[(hi)=>open(hi)?null:hi<6?['crown',-0.99]:['glas',-1.3]]));
+      const rings=[rim,shoulder(),bandRing(CROWN)]; f.push(...loft(rings,[['crown',RIMT],['crown',TINT]])); fc(f,rings[rings.length-1],'crown',TINT,0,[0,0,1]);
       // the lining
-      const inR=[domeRing(qRim,0.04)].concat([0.6,0.88].map(u=>domeRing((i)=>qk(i,u),0.04))); f.push(...loft(inR,[['shell',-1.6]]).map(q=>Object.assign(q,{ v:q.v.slice().reverse() }))); fc(f,inR[inR.length-1],'shell',-1.6,0,[0,0,-1]);
+      const inR=[domeRing(qRim,0.04),shoulder(0.04),bandRing(CROWN,0.04)]; f.push(...loft(inR,[['shell',-1.6]]).map(q=>Object.assign(q,{ v:q.v.slice().reverse() }))); fc(f,inR[inR.length-1],'shell',-1.6,0,[0,0,-1]);
       // the edge of the roof, its posts, the pillars of the screen
       for(let i=0;i<n;i++){ const j=(i+1)%n, hi=i<n/2?i:n-1-i; f.push(...tube(rim[i],rim[j],0.022,'steel',hi>=S0&&hi<=S1?0.6:0.2,0.02)); }
       for(const i of [S0,S1,S1+6]) for(const k of [i,n-i]) f.push(...tube(base[k],rim[k],i>S1?0.013:0.022,'steel',0.4,0.03));
-      { f.push(...cbox(-0.06,0.06,-1.31,-1.19,1.99,2.035,0.02,'iron',{ bs:0.6, bt:1 })); f.push(...cbox(-0.045,0.045,-1.295,-1.205,2.035,2.085,0.015,'glow',{ bs:1, bt:0.5 })); }
+      // her white lamp sits in the lip over the screen, so that the crown stays bare; two warm ones in the lining over the aisle
+      { const [,y,z]=NAVM; f.push(...cbox(-0.105,0.105,y-0.07,y+0.02,z-0.02,z+0.035,0.03,'steel',{ bs:0.2, bt:0.6, db:0.03 })); f.push(...cbox(-0.065,0.065,y-0.035,y+0.045,z-0.02,z+0.055,0.02,'glow',{ bs:1, bt:0.6, db:0.04 })); }
+      for(const y of SLAMP){ f.push(...box(-0.09,0.09,y-0.09,y+0.09,ZTOP-0.075,ZTOP-0.035,'steel',{ bot:1, bs:-1 })); pZ(f,-1,ZTOP-0.079,-0.06,0.06,y-0.06,y+0.06,'glow',1,0.02); }
       if(t<0.02) return f; const T=turnX(HINGE[0],HINGE[1],-OPEN_DEG*DEG*t); f=moved(f,T); for(const k of [S1-2,n-S1+2]){ const a=base[S1], s=k<n/2?1:-1; f.push(...tube([s*(Math.abs(a[0])-0.03),a[1]-0.10,a[2]],T(rim[k]),0.022,'steel',0.5,0.01)); } return f; } });
   // ==== on her sides and deck: a thin coloured line under the gunwale, air slots in the quarters, a hatch, cleats, lamps ====
   at('hull','trim'); for(const s of S2){ add(onSkin(s,-3.35,4.15,(y)=>SHEER(y)-0.14,(y)=>SHEER(y)-0.075,0.02,'line',0.3,-0.015,{ step:0.4 })); add(onSkin(s,-3.05,-2.15,0.88,0.96,0.02,'iron',0.8,-0.015,{ step:0.3, slant:0.07 })); add(onSkin(s,-3.09,-2.11,0.845,0.88,0.022,'steel',0.6,-0.015,{ step:0.3 })); }
@@ -485,12 +499,17 @@
   cleat('bow',0,4.08,ZD(4.08)+0.01); for(const s of S2){ const q=s<0?'port':'star'; cleat('spring_'+q,s*1.245,0.35,ZD(0.35)); cleat('quarter_'+q,s*1.13,-3.62,ZD(-3.62)); }
   for(const s of S2){ const y=2.0, x=s*(wDeck(y)-0.085), z=ZD(y), k=s<0?'port':'star', c=s*9; at('hull','trim'); add(cbox(x-0.055,x+0.055,y-0.12,y+0.10,z,z+0.05,0.03,'steel',{ bs:-0.4, bt:0.5 })); add(cbox(x-0.045,x+0.045,y-0.03,y+0.08,z+0.05,z+0.11,0.02,'glowN',{ bs:c, bt:c })); LAMPS.push({ id:'nav_'+k, kind:k, x, y:y+0.03, z:z+0.08, dir:[s,0.4,0], lv:'hull', colour:LAMP_COL[k], reach:LAMP_R[k] }); }
   { const x=-0.30, y=-4.075, z=1.17; at('hull','trim'); add(cbox(x-0.075,x+0.075,y,y+0.06,z-0.05,z+0.05,0.02,'steel',{ bs:-0.6, bt:0.4 })); add(cbox(x-0.045,x+0.045,y-0.03,y+0.02,z-0.03,z+0.03,0.01,'glow',{ bs:1, bt:0.6 })); LAMPS.push({ id:'nav_stern', kind:'stern', x, y:y-0.03, z, dir:[0,-1,0], lv:'hull', colour:LAMP_COL.stern, reach:LAMP_R.stern }); }
-  LAMPS.push({ id:'nav_mast', kind:'mast', x:0, y:-1.25, z:2.05, dir:[0,1,0], lv:'top', colour:LAMP_COL.mast, reach:LAMP_R.mast, part:'roof' });
+  LAMPS.push({ id:'nav_mast', kind:'mast', x:0, y:NAVM[1]+0.03, z:NAVM[2]+0.02, dir:[0,1,0], lv:'top', colour:LAMP_COL.mast, reach:LAMP_R.mast, part:'roof' });
   { const k=ARC.findIndex(p=>p[1]<-3.05), p=inn(ARC,0.52)[k], a=ARC[k-1], b=ARC[k+1], m=Math.hypot(b[0]-a[0],b[1]-a[1]), n=[-(b[1]-a[1])/m,(b[0]-a[0])/m,0]; lamp('foot_seat','step',[p[0]+n[0]*0.02,p[1]+n[1]*0.02,SOLE+0.17],{ lv:'hull', n, dir:[n[0],n[1],-0.4], reach:1.1 }); } lamp('foot_way','step',[PASS[1]-0.01,-3.75,SOLE+0.17],{ lv:'hull', n:[-1,0,0], dir:[-1,0,-0.4], reach:1.0 });
   for(const s of S2) lamp('foot_saloon_'+(s<0?'port':'star'),'step',[s*DOOR,(DPOST[0]+DPOST[1])/2,SOLE+0.17],{ lv:'hull', n:[-s,0,0], dir:[-s,0,-0.4], reach:1.0 });
+  SLAMP.forEach((y,i)=>LAMPS.push({ id:'saloon_'+(i?'aft':'fore'), kind:'down', x:0, y, z:ZTOP-0.08, dir:[0,0,-1], lv:'hull', colour:'warm', reach:1.2, part:'roof' }));   // on the hull's level: they light the chairs also while the roof is lifted off the picture
+  // ==== somebody's things: a towel over the port coaming, a sun hat and a book left on the seat ====
+  at('hull','fit'); { const x=-CX, zt=ZC+0.012, zi=SOLE+0.62, ys=[-2.80,-2.74,-2.48,-2.42], m=['line','cush','line'], b=[0.6,0.5,0.6]; for(let i=0;i<3;i++){ const a=ys[i], c=ys[i+1]; add(pX([],-1,x-0.060,a,c,ZD(-2.6)+0.01,zt,m[i],b[i]-0.4,0.02)); add(pZ([],1,zt,x-0.060,x+0.105,a,c,m[i],b[i],0.03)); add(fc([],[[x+0.105,a,zt],[x+0.105,c,zt],[x+0.215,c,zi],[x+0.215,a,zi]],m[i],b[i]-0.4,0.03,[1,0,0.2])); } }
+  { const p=inn(ARC,0.38)[8], z=SOLE+0.436; add(fc([],ngon(10,0.17,(a,b)=>[p[0]+a,p[1]+b,z+0.012]),'teak',0.3,0.03,[0,0,1])); add(cyl([p[0],p[1],z+0.01],[p[0],p[1],z+0.045],0.092,0.088,8,'line',0.2,{ db:0.03 })); add(cyl([p[0],p[1],z+0.045],[p[0],p[1],z+0.10],0.088,0.066,8,'teak',0.3,{ bc:1.0, db:0.03 })); }
+  { const k=12, p=inn(ARC,0.38)[k], a=ARC[k-1], b=ARC[k+1], m=Math.hypot(b[0]-a[0],b[1]-a[1]), T=turnZ([p[0],p[1]],Math.atan2(b[1]-a[1],b[0]-a[0])+0.3), z=SOLE+0.435; add(moved(box(p[0]-0.12,p[0]+0.12,p[1]-0.085,p[1]+0.085,z,z+0.035,'crown',{ bs:0.2, bt:0.6, db:0.03 }),T)); }
   // ==== where one walks ====
   AREAS.push({ id:'cockpit', cut:'cockpit', z:SOLE, poly:[[-0.15,-3.17],[0.33,-3.17],[0.47,-3.30],[0.55,-3.52],[0.735,-3.52],[0.735,-2.82],[0.67,-2.77],[0.50,-2.84],[0.36,-2.90],[-0.16,-2.90]], note:'the crescent of floor between the roof and the curved seat' },
-    { id:'saloon', cut:'cabin', z:SOLE, headroom:2.4, poly:[[-0.10,-3.00],[0.10,-3.00],[0.10,-2.00],[0.14,-1.65],[0.22,-1.30],[0.22,-0.42],[-0.22,-0.42],[-0.22,-1.30],[-0.14,-1.65],[-0.10,-2.00]], when:{ state:'roof', min:0.98 }, note:'under the roof, only while it stands open: in between the chairs and up to the wheel' },
+    { id:'saloon', cut:'cabin', z:SOLE, headroom:2.4, poly:[[-0.10,-3.00],[0.10,-3.00],[0.08,-2.10],[0.06,-1.65],[0.14,-1.30],[0.15,-0.42],[-0.15,-0.42],[-0.14,-1.30],[-0.06,-1.65],[-0.08,-2.10]], when:{ state:'roof', min:0.98 }, note:'under the roof, only while it stands open: in between the chairs and up to the wheel' },
     { id:'step', cut:'cockpit', z:0.686, poly:rect(-0.74,-4.55,0.74,-4.40), note:'the bathing step at the stern' },
     { id:'step_way', cut:'cockpit', kind:'stair', ramp:{ axis:'y', a0:-4.02, a1:-4.32, z0:SOLE, z1:0.686 }, zMid:0.603, cutLo:'cockpit', cutHi:'cockpit', poly:[[0.68,-4.50],[0.79,-4.50],[0.74,-3.85],[0.735,-3.45],[0.60,-3.45],[0.68,-3.95]], note:'the way through the starboard quarter, down from the step to the cockpit' },
     { id:'foredeck', cut:'deck', z:q3(ZD(2.6)), poly:[[-0.62,1.95],[0.62,1.95],[0.50,2.7],[0.24,3.5],[-0.24,3.5],[-0.50,2.7]], note:'the foredeck: reached from a wharf or a yacht’s deck, not from the cockpit' });

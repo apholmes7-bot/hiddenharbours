@@ -5,14 +5,14 @@
  "hull": "sail_dinghy_42",
  "label": "Sailing dinghy, 4.2 m",
  "kind": "open",
- "derivedFromRigSha256": "994d7df5891efd4bc4d591280e50dc9cc943bb3940d1c11b4e22179f17fe653e",
+ "derivedFromRigSha256": "3625f7e2863ef9cc7fa196319348384e15b703b8207e67b1c55d6cbcc2498910",
  "authoring": "Written by the rig: SailDinghyIso.byId('sail_dinghy_42').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 4.2,
  "beam_m": 1.6,
  "DWL": 0.18,
- "cockpitZ": 0.24,
+ "cockpitZ": 0.22,
  "cell": {
   "W": 232,
   "H": 272,
@@ -83,7 +83,7 @@
     "holes": [],
     "id": "cockpit",
     "cut": "cockpit",
-    "z": 0.24,
+    "z": 0.22,
     "poly": [
      [
       -0.16,
@@ -108,30 +108,42 @@
  },
  "anchors": {
   "helm": {
-   "x": 0.5,
-   "y": -0.98,
-   "z": 0.45
+   "x": 0.53,
+   "y": -1.02,
+   "z": 0.555
   },
   "wheel": null,
   "pilot": {
-   "x": 0.5,
-   "y": -0.68,
-   "z": 0.24
+   "x": 0.53,
+   "y": -0.72,
+   "z": 0.22
   },
   "seats": [
    {
     "id": "helm",
-    "x": 0.5,
-    "y": -0.98,
-    "z": 0.45,
-    "face": 0
+    "x": 0.53,
+    "y": -1.02,
+    "z": 0.555,
+    "face": 270,
+    "pose": "legs_out",
+    "feet": {
+     "x": 0.17,
+     "y": -1.02,
+     "z": 0.234
+    }
    },
    {
     "id": "crew",
-    "x": -0.42,
-    "y": -0.62,
-    "z": 0.45,
-    "face": 0
+    "x": -0.54,
+    "y": -0.6,
+    "z": 0.555,
+    "face": 90,
+    "pose": "legs_out",
+    "feet": {
+     "x": -0.18,
+     "y": -0.6,
+     "z": 0.234
+    }
    }
   ],
   "lamps": [
@@ -189,7 +201,7 @@
     "lv": "hull",
     "x": 0,
     "y": -0.12,
-    "z": 0.35,
+    "z": 0.33,
     "dir": [
      0,
      0,
@@ -225,20 +237,20 @@
    "label": "Helm",
    "prompt": "Take the tiller",
    "at": {
-    "x": 0.5,
-    "y": -0.98,
-    "z": 0.45
+    "x": 0.53,
+    "y": -1.02,
+    "z": 0.555
    },
    "reach": {
-    "x": 0.125,
-    "y": -0.92,
-    "z": 0.24
+    "x": 0.157,
+    "y": -1.174,
+    "z": 0.22
    },
    "area": "cockpit",
    "seat": {
-    "x": 0.5,
-    "y": -0.98,
-    "z": 0.45
+    "x": 0.53,
+    "y": -1.02,
+    "z": 0.555
    }
   },
   {
@@ -247,14 +259,14 @@
    "label": "Crew",
    "prompt": "Ride",
    "at": {
-    "x": -0.42,
-    "y": -0.62,
-    "z": 0.45
+    "x": -0.54,
+    "y": -0.6,
+    "z": 0.555
    },
    "reach": {
     "x": -0.157,
     "y": -0.626,
-    "z": 0.24
+    "z": 0.22
    },
    "area": "cockpit"
   },
@@ -271,7 +283,7 @@
    "reach": {
     "x": 0.157,
     "y": -0.626,
-    "z": 0.24
+    "z": 0.22
    },
    "area": "cockpit"
   },
@@ -288,7 +300,7 @@
    "reach": {
     "x": -0.157,
     "y": -0.626,
-    "z": 0.24
+    "z": 0.22
    },
    "area": "cockpit"
   },
@@ -305,7 +317,7 @@
    "reach": {
     "x": 0.157,
     "y": -0.626,
-    "z": 0.24
+    "z": 0.22
    },
    "area": "cockpit",
    "state": "sails"
