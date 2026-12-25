@@ -10,6 +10,14 @@ the ideas; draw every ground and building anew.
   the metre, row 0 the north edge, a dot standing at its middle. They meet each other and the standing regions at the seams.
 - `marks.cjs`: where each buoy, light and wreck stands, in the shared frame.
 
+- `ports/*.cjs`: the plan of each far port as numbers (houses, ways, quays, depths of its harbour), in metres of the shared frame.
+
+## What is only a concept
+
+- Every house, boat, tree, person and ground in `ports/`, `south/`, `waters/` and `edges/`. They were drawn to choose from, not to ship: no
+  footprints, no pivots to rely on, no snow or night layers, one facing each. `lib/hull.cjs` makes a boat from one side only.
+- The pictures of light, fog, rain, snow, moon and lamps: the game has its own light and should make them itself.
+
 ## What must change outside this folder (written down, not done)
 
 - `docs/architecture/world-frame.md` needs a row for every rectangle the director accepts.

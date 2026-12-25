@@ -356,3 +356,134 @@ the next. A thing to see stands inside the tanker's own view (160 m of sea, top 
 | The coast behind the home island | nothing to do there that the bay does not do better |
 | The sea east of New Scotland | the weather keeps it; it is the world's far wall |
 <!-- end table: cut -->
+
+## 4. The south shore
+
+**Chosen: the dark forest shore.** Pictures: [`review/04-the-dark-shore.png`](../art/rigs/world-chart-1/review/04-the-dark-shore.png), and the
+same cove in the four seasons in [`review/05-the-dark-shore-in-four-seasons.png`](../art/rigs/world-chart-1/review/05-the-dark-shore-in-four-seasons.png).
+The two that were not chosen, a long dune behind miles of surf and high bare headlands over a tide race, stay in
+[`south/not-chosen/`](../art/rigs/world-chart-1/south/not-chosen/) for the record.
+
+### 4.1 The dark shore
+
+It is 1,900 m of forest facing north across the Sunkers and the Smother, with one cove in it, no harbour, no road and one lamp. Because the
+game's camera looks north, the land lies along the bottom of the screen and the tree tops stand up in front of your boat. That is the
+strongest thing about it, and no other shore in the world does it.
+
+- **From the sea by day:** three bands of tree tops, the far ones grey, the near ones almost black, over a thin line of grey ledge. One gap.
+- **In fog:** the engine sounds closer, because the trees send it back. Then there are pale tree tops round your boat.
+- **At night:** nothing at all, for 1,900 m, but one yellow lamp low down in the gap.
+- **What grows there:** red and black spruce, balsam fir, white birch among them, tamarack that turns gold and drops its needles, old man's
+  beard on the dead limbs; bunchberry, fern, sheep laurel and bog moss on the floor; grey ledges, driftwood, weed on the rocks. Behind it a
+  bog, with cranberry, sedge, pitcher plants and small old trees that never grew.
+- **What lives there:** ravens, loons, an osprey on a dead spruce, ducks in the spring ice, moose at the edge at dusk. All only watched.
+- **What a curious player may find:** a pole slip, a one-room cabin of squared logs with a stove and stacked firewood, a canoe and a dory, and
+  the one who keeps the lamp. They will not say who asked them to. Later: the path to the bog, and what the lamp is for.
+- **Through the year:** ice going out and ducks in early spring; fog most mornings in early summer; gold tamarack and birch at the Turn; snow
+  down to the tide line in hard winter, when the lamp matters most.
+
+**How it turns you back, gently.** It never does by force. There is nowhere to tie up but the slip, the holding ground is poor, the last hour
+of the ebb leaves the ledges bare, and the keeper tells you when it is time to go. Behind the shore the woods get thick, then wet, and your
+boots fill. Nobody meets a line.
+
+**Its two ends.** To the **east** the brown earth gives way to grey granite, the birches stop, and the first cut stone and the first road
+belong to New Scotland: the same coast, so the world closes there. To the **west** the trees stop on a bare head over the Rips, with an old
+tide mill on it; past that is only the race.
+
+### 4.2 The other edges
+
+Sheet: [`review/06-the-other-edges.png`](../art/rigs/world-chart-1/review/06-the-other-edges.png). On every side the same four warnings come
+in the same order: the swell grows and the birds leave you; fog comes and the Loran numbers fade; a voice on the radio asks if you are lost;
+then weather your boat cannot stand, and your own skipper puts the wheel over. You are never stopped by a line and never moved.
+
+**North.** Past Ironbound and the Northern Outport the leads in the ice close one by one. In summer it is not ice but cold fog and a swell
+with bergs in it. It is the slowest and quietest of the four: you see the way shut, long before it shuts.
+
+**East.** Past the Banks and New Scotland is open ocean, and it needs no trick. Each kilometre the swell is longer and higher, until a tanker
+would think about it. The last thing you hear is a weather ship you never see, reading the forecast.
+
+**West.** Past the river and the great tides the coast goes on, woods and stones, with no smoke and no light. Fog, shoals, and then nothing
+new for so long that you turn round by yourself. If you do not, the ebb and a head wind do it for you.
+
+## 5. The four far ports
+
+Each has a plan, the way in from the sea, three scenes in the game's camera, one building and one boat of its own at true size:
+[outport](../art/rigs/world-chart-1/review/08-the-northern-outport.png),
+[sand islands](../art/rigs/world-chart-1/review/09-the-sand-islands.png),
+[great tides](../art/rigs/world-chart-1/review/10-the-great-tides.png),
+[river port](../art/rigs/world-chart-1/review/11-the-river-port.png). Sheet 7 sets all of them, home and New Scotland side by side
+[in black](../art/rigs/world-chart-1/review/07-told-apart-in-black.png). The names on the sheets say what each port is; section 8 offers proper ones.
+
+<!-- table: ports -->
+<!-- end table: ports -->
+
+**The land and the light of each.**
+
+- **The Northern Outport:** bare dark rock with a skin of moss and crowberry, no soil, stunted fir in the
+  hollows. Hard, clean, low light; long blue shadows in the snow; fog that lifts like a blind. Ice in the bay until late spring.
+- **The Sand Islands:** low red sandstone, soft enough to dig, under round grey-green hills with grass to the top; pale bars, marram, a warm
+  green lagoon. No trees at all, so the light is wide and the wind never stops. Thin cloud goes over fast.
+- **The Great Tides:** red-brown mud with a wet shine, salt grass, dyked meadow, then birch, maple, spruce and old apple trees. Soft rain and
+  steam off the flats; twice a day the whole harbour changes colour.
+- **The River Port:** grey bedded stone, a steep hill of maple, birch and fir, long narrow fields to the water. Still air, deep shade under
+  the hill in the morning, red maples at the Turn, dry cold and real ice in winter.
+
+**Where to ask a reader.** All four lie on coasts like coasts that have been someone's home for thousands of years. Nothing here shows or
+names a First Nation or an Inuit community, and nothing should be invented to fill that gap. Before a name, a person or a story is settled,
+please ask:
+
+- *the outport:* an Inuit reader and an Innu reader, about the name, the ice and who already travels on it;
+- *the sand islands and the dark shore:* a Mi'kmaw reader, about names, the canoe, and what is picked and dug there;
+- *the great tides:* Mi'kmaw and Wolastoqey readers, about the weir above all. A weir of stakes and brush is older than any port here, and a
+  reader should say how it may be shown and who works it;
+- *the river port:* a reader from a nation of such a river, about the river mouth, the woods and the winter road.
+
+## 6. What to build first
+
+| Order | Build | Why now | What it needs from the game side |
+|---|---|---|---|
+| 1 | **The strait**: Strait West and Strait East, with the light vessel | New Scotland cannot be reached without it. It is open water, so it is almost all behaviour and hardly any painting | two water regions in the frame, joined over whole edges; the lane's buoys and lights as data; the light vessel as a mark with a crew to call on; two ferries on one timetable; new Loran masters for this frame; the director's word on the bend (section 2.2) |
+| 2 | **The dark shore**, with the edge warnings | It closes the world, and it is small: one cove. Built once, the warnings serve all four sides | swell, fog and Loran strength that depend on where you are as well as on the hour, worked out from the seed and the time and never saved; a radio call; a skipper who puts the wheel over; landing at a slip with no wharf; one keeper with a day of their own |
+| 3 | **The Sand Islands** | The nearest far port: it opens straight off Strait West, 18 minutes from the mouth by tanker, and needs no other new water | new goods both ways in the market; a dug channel that is too shallow beside it; blown sand as a weather; smoke that follows the wind; its own houses, smokehouse, hay barrack and lagoon boat drawn as finished pieces |
+
+After those: the Drownded Lands and the **Great Tides** together (they need boats that sit on the mud, a wharf you climb down from, and mud you
+walk on), then the Freshet and the **River Port** (current that carries you, a pilot, river ice you can cross), then Ironbound and the **Northern
+Outport** (floes that move and open leads), which is the longest road and the hardest sea, so it should come last.
+
+Nothing in this list has been tried in the game. It is what the pictures ask for, for the game side to answer.
+
+## 7. What it costs in memory
+
+Counted, not measured. A painted ground is counted as Harbour Mouth's is made today: two heights and six pictures, 112 bytes for each square
+metre. Open water has only its floor: half a byte. Houses, boats and people come on top and are shared between places. Only the region you are
+in and those next to it are loaded, so the sum is what the whole world would take on disk in that form, not what the game would hold at once.
+
+<!-- table: memory -->
+<!-- end table: memory -->
+
+## 8. Names
+
+Three for each new place. We looked for each on the open web and found no place that carries it, but a web search is not a gazetteer: before
+one is painted on a sign, someone should look it up in the official list of place names. The director decides.
+
+| Place | First | Second | Third |
+|---|---|---|---|
+| The south shore | The Last Shore | Hindmost Shore | Lanternwood |
+| The northern outport | Lamp Tickle | Hollow Tickle | Nan's Bight |
+| The sand islands | Windrow Islands | Sandlark Islands | The Long Bars |
+| The great tides | Twicedry | Hollowtide | Mudlark Landing |
+| The river port | Port-aux-Billes ("port of logs") | Belle-Étrave ("fair stem") | Silverspire |
+| The brown water off the river | The Freshet | Brownwater | The Booms |
+| The tide race | The Rips | The Milling | Slackwater Gate |
+
+Two warnings. **"The Dark Shore"** is only our word for the look: a well-known game already has a zone called almost that, so it should not go
+on the chart. And **"Ironbound"** comes from the canon and is used here as it stands, but there are real islands of that name on this coast; the
+director may want another.
+
+## 9. What reads wrong, and what could not be checked
+
+- The camera looks north, so a shore that faces north shows only the tops of its trees and roofs, never its cliffs. That is why the dark shore
+  works and the bare headlands did not, and it holds for every south-shore scene that follows.
+- The raven is drawn with the crow's picture, only for the mood. A raven is bigger and should have its own.
+- The four ports are single windows of a plan. Between those windows the plan is only a plan: no street has been walked.
+- Depths, crossing times and memory are worked out from the data here. Nothing was opened in the game, and no game test was run.

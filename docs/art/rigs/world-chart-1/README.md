@@ -13,8 +13,19 @@ Nothing here is a finished region and nothing is wired into the game. The words 
 | `lib/land.cjs`, `lib/bed.cjs` | the coasts, and one sea floor for the whole world, bent to the edges of the regions that already have heights |
 | `chart.cjs` | draws `chart/world-chart.png` (the paper chart), `chart/world-plan.png` (the plain one) and review sheets 1 and 2 |
 | `floor.cjs` | writes `ground/<ID>.png`: planned heights of each new region, sixteen bits, half a dot to the metre, -200 to 12 m |
+| `between.cjs` | one picture for every water between the places (`waters/`) and for the other edges (`edges/`) |
+| `cove.cjs` | the dark shore, the south shore the director chose: by day, in fog, at night, the bog behind it, and one cove in four seasons (`south/`) |
+| `south.cjs` | the two south shores that were not chosen, kept for the record (`south/not-chosen/`) |
+| `ports/outport.cjs`, `sands.cjs`, `tides.cjs`, `river.cjs` | the four far ports: each file holds its houses, its boat, its ground, its plan, its scenes and its words; pictures in the folder of the same name |
+| `ports/page.cjs`, `sheets.cjs` | lay the pictures out as review sheets 3 to 11 |
+| `lib/stage.cjs` | paints one window of ground in the game's camera and stands the pieces on it; the only place where light, fog, rain or snow is added |
+| `lib/pieces.cjs`, `lib/hull.cjs`, `lib/wild.cjs`, `lib/leaf.cjs`, `lib/plan.cjs` | houses and small things; boats; trees, plants and animals; a sheet of pictures; a port's plan |
 | `tables.cjs` | writes the tables of the design page from the same data |
 | `checks/world.cjs` | what can be proved without a game; `--prove` breaks each rule once to see that it notices |
 
-Everything is Node alone: `node chart.cjs`, `node floor.cjs`, `node tables.cjs`, `node checks/world.cjs --prove`. Same seed, same picture.
+**The pieces carry no light and no shadow.** The mood pictures add them, and say so on the sheet. Every piece is a concept: the artist who builds a
+port draws it again, properly, from here.
+
+Everything is Node alone: `node chart.cjs`, `node floor.cjs`, `node between.cjs`, `node cove.cjs`, `node south.cjs`,
+`node ports/outport.cjs` (and the other three), `node sheets.cjs`, `node tables.cjs`, `node checks/world.cjs --prove`. Same seed, same picture.
 It reads, and never writes, the height pictures of the standing regions and the kits beside this folder, so run `git lfs pull` for them first.
