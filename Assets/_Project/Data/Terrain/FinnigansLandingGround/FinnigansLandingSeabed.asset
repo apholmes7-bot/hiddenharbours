@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ce9948c7f6446149c00cb386a205b56, type: 3}
+  m_Name: FinnigansLandingSeabed
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PaintedHeightMap
+  _heightTexture: {fileID: 2800000, guid: 17e3ae3656d10f90e104247bdebd77f7, type: 3}
+  _worldCenter: {x: 0, y: 0}
+  _worldSize: {x: 1280, y: 720}
+  _minElevation: -13
+  _maxElevation: 12
+  _stillLevelTexture: {fileID: 2800000, guid: d042bda614992f9df383c88d1d2f7cb3, type: 3}

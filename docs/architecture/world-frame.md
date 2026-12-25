@@ -30,6 +30,7 @@ All regions have `WorldCenter = (0, 0)`, so local x/y range is ±size/2. World r
 | East Water | `region.east_water` | (1520, -160) | 760 x 520 | 1140 .. 1900 | -420 .. 100 |
 | Cumberland | `region.cumberland` | (0, 560) | 760 x 560 | -380 .. 380 | 280 .. 840 |
 | South Water | `region.south_water` | (-820, -880) | 2400 x 1200 | -2020 .. 380 | -1480 .. -280 |
+| Finnigan's Landing | `region.finnigans_landing` | (1020, 858) | 1280 x 720 | 380 .. 1660 | 498 .. 1218 |
 
 Off the map (legacy keyed behaviour where anything still reaches them): `region.coddle_cove` (the M0
 greybox) and `region.west_water` (unbuilt).
@@ -45,11 +46,14 @@ greybox) and `region.west_water` (unbuilt).
 | Rice Point / South Water | y = -280 | x -1140 .. -380 | 760 m |
 | St Peters / East Water | x = 1140 | y -420 .. 60 | 480 m |
 | St Peters / South Water | x = 380 | y -460 .. -280 | 180 m |
+| Cumberland / Finnigan's Landing | x = 380 | y 498 .. 840 | 342 m |
 
 ### Boundaries (edges facing nothing: the mover is held at the edge, outward speed removed)
 
 - Nine Mile Creek east, y 60 .. 280 (above St Peters).
-- Rice Point west and north; Cumberland west, east and north.
+- Rice Point west and north; Cumberland west and north, and east below y 498.
+- Finnigan's Landing north, east and south, and west above y 840. Its south edge at y 498 is drawn to meet
+  Harbour Mouth, which is not on the map yet; Harbour Mouth's x runs 730 m west of the city's chart x.
 - St Peters south, x 380 .. 1140 (South Water ends at x 380; see the follow-up below).
 - St Peters north, East Water west y 60 .. 100, East Water east, north and south.
 - South Water west and south.
