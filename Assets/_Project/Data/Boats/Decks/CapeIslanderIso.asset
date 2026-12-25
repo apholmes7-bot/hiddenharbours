@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.cape_islander_iso
   SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
   SourceRig: docs/art/rigs/capeIslanderIsoRig.js
-  DerivedFromRigSha256: 0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66
+  DerivedFromRigSha256: cdd4719da79603eebd9ed8e2e20463178c39c04975aeae1d072c52aa3a5e971e
   LoaMeters: 12.8
   Areas:
   - Id: cockpit

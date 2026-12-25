@@ -269,8 +269,14 @@ namespace HiddenHarbours.Player
         public static Vector2 StepOnInteriorLevel(Vector2 local, Vector2 moveInput, float speed, float dt,
                                                   float drawnHeadingDeg, float bakeElevationDegrees,
                                                   BoatInteriorLevel level)
-            => BoatCabinWalkMath.ClampToSole(level,
-                   StepInHullFrame(local, moveInput, speed, dt, drawnHeadingDeg, bakeElevationDegrees), local);
+        {
+            // A long frame in short pieces, or it carries her through the furniture (LongestStrideMetres).
+            int strides = BoatCabinWalkMath.StridesIn(Mathf.Min(1f, moveInput.magnitude) * speed * dt);
+            for (int i = 0; i < strides; i++)
+                local = BoatCabinWalkMath.ClampToSole(level,
+                    StepInHullFrame(local, moveInput, speed, dt / strides, drawnHeadingDeg, bakeElevationDegrees), local);
+            return local;
+        }
 
         /// <summary>
         /// Put her on <paramref name="level"/> as near <paramref name="wanted"/> as the room allows — the

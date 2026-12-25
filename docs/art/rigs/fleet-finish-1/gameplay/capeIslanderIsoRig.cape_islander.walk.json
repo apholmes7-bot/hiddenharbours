@@ -5,7 +5,7 @@
  "hull": "cape_islander",
  "label": "Cape boat",
  "kind": "cabin",
- "derivedFromRigSha256": "0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66",
+ "derivedFromRigSha256": "cdd4719da79603eebd9ed8e2e20463178c39c04975aeae1d072c52aa3a5e971e",
  "authoring": "Written by the rig: CapeIslanderIso.byId('cape_islander').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1142,6 +1142,42 @@
      [
       [
        -0.28,
+       1.45
+      ],
+      [
+       0.28,
+       1.45
+      ],
+      [
+       0.28,
+       1.48
+      ],
+      [
+       -0.28,
+       1.48
+      ]
+     ],
+     [
+      [
+       -0.73,
+       2.06
+      ],
+      [
+       1.27,
+       2.06
+      ],
+      [
+       1.27,
+       2.564
+      ],
+      [
+       -0.73,
+       2.564
+      ]
+     ],
+     [
+      [
+       -0.28,
        0.9
       ],
       [
@@ -1230,19 +1266,19 @@
     },
     "poly": [
      [
-      -0.07,
+      -0.97,
       2.314
      ],
      [
-      0.07,
+      -0.83,
       2.314
      ],
      [
-      0.07,
+      -0.83,
       2.9
      ],
      [
-      -0.07,
+      -0.97,
       2.9
      ]
     ],
@@ -1640,8 +1676,8 @@
     "z": 1.51
    },
    "reach": {
-    "x": 0,
-    "y": 1.46,
+    "x": 0.28,
+    "y": 1.34,
     "z": 0.72
    },
    "area": "house",

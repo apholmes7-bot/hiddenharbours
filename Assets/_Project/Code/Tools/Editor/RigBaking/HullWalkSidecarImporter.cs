@@ -223,9 +223,18 @@ namespace HiddenHarbours.Tools.RigBaking
                     anchor.FurnitureLevel = floor.Id;
                     anchor.FurnitureObstruction = anchor.Id + "_furniture";
                     anchor.FurniturePoint = HullLayoutJson.Point(i["at"], "interact.at");
+                    Vector2[] seat = HullLayoutJson.Polygon(piece, "interact.furniture", false);
+                    // A chair that stands against the console is part of the floor's edge, and an edge is only slid along.
+                    // Its hole stays a thing of its own, so the doorway still carries her round it (StepRound).
+                    Vector2 middle = BoatCabinWalkMath.CentroidOf(seat);
+                    Vector2[] post = walk.Areas.Single(w => w.Id == HullLayoutJson.Text(i, "area")).Holes
+                        .FirstOrDefault(h => DeckAreaMath.Contains(h, middle));
+                    if (post != null && !floor.Obstructions.Any(o => DeckAreaMath.Contains(o.Footprint, middle)))
+                        floor.Obstructions = floor.Obstructions.Append(new BoatInteriorObstruction
+                            { Id = anchor.Id + "_hole", Footprint = post.ToArray(), Treatment = "wall" }).ToArray();
                     floor.Obstructions = floor.Obstructions.Append(new BoatInteriorObstruction
                     {
-                        Id = anchor.FurnitureObstruction, Footprint = HullLayoutJson.Polygon(piece, "interact.furniture", false),
+                        Id = anchor.FurnitureObstruction, Footprint = seat,
                         Treatment = "step_over", HeightAboveSoleMeters = anchor.FurniturePoint.z - floor.SoleZMeters
                     }).ToArray();
                 }

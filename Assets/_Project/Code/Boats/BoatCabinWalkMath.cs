@@ -63,6 +63,19 @@ namespace HiddenHarbours.Boats
         /// this size.</summary>
         public const double WalkGridCellMetres = 0.02;
 
+        /// <summary>The longest piece of a step taken at once, metres. A slow frame's step is longer than her furniture is
+        /// deep: taken whole it ends beyond a console, or inside one, and the clamp puts her out at its far side, on
+        /// floor she never walked to. In pieces, every frame length walks her the way short frames do. Longer than any
+        /// step at 60 frames a second, so those are taken whole.</summary>
+        public const float LongestStrideMetres = 0.05f;
+
+        /// <summary>How many equal pieces a step this long is taken in; never under one.</summary>
+        public static int StridesIn(float stepMetres)
+            => Mathf.Clamp(Mathf.CeilToInt(stepMetres / LongestStrideMetres), 1, MostStrides);
+
+        /// <summary>The most pieces one step is taken in: a tick that long is a stall, not a walk.</summary>
+        private const int MostStrides = 64;
+
         // ---- the frame -------------------------------------------------------------------------------
 
         /// <summary>
@@ -271,9 +284,10 @@ namespace HiddenHarbours.Boats
         public static Vector2 StepHeld(BoatInteriorLevel level, Vector2 cabinLocal, Vector2 heldHullLocal,
                                        float speedMetresPerSecond, float deltaSeconds)
         {
-            Vector2 wanted = cabinLocal + heldHullLocal * (Mathf.Max(0f, speedMetresPerSecond) *
-                                                           Mathf.Max(0f, deltaSeconds));
-            return ClampTheStep(level, cabinLocal, wanted);
+            Vector2 step = heldHullLocal * (Mathf.Max(0f, speedMetresPerSecond) * Mathf.Max(0f, deltaSeconds));
+            int strides = StridesIn(step.magnitude);
+            for (int i = 0; i < strides; i++) cabinLocal = ClampTheStep(level, cabinLocal, cabinLocal + step / strides);
+            return cabinLocal;
         }
 
         /// <summary>
@@ -296,7 +310,14 @@ namespace HiddenHarbours.Boats
             if (level == null || !level.IsUsable() || step <= 0f)
                 return StepHeld(level, cabinLocal, heldHullLocal, speedMetresPerSecond, deltaSeconds);
 
-            Vector2 direction = heldHullLocal.normalized;
+            int strides = StridesIn(step);
+            for (int i = 0; i < strides; i++)
+                cabinLocal = StrideRound(level, cabinLocal, heldHullLocal.normalized, step / strides);
+            return cabinLocal;
+        }
+
+        private static Vector2 StrideRound(BoatInteriorLevel level, Vector2 cabinLocal, Vector2 direction, float step)
+        {
             Vector2 wanted = cabinLocal + direction * step;
             int blocking = IndexOfBlockingObstruction(level, wanted);
             if (blocking >= 0)

@@ -18,22 +18,20 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
   SourceInteriorRig: docs/art/rigs/capeIslanderIsoRig.js
   SourceHullRig: docs/art/rigs/capeIslanderIsoRig.js
-  InteriorRigSha256: 0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66
-  HullRigSha256: 0bface72c0e9f7ee1e10ce2cb8677bc795522521addb5d5a8a241e97aa0dbe66
+  InteriorRigSha256: cdd4719da79603eebd9ed8e2e20463178c39c04975aeae1d072c52aa3a5e971e
+  HullRigSha256: cdd4719da79603eebd9ed8e2e20463178c39c04975aeae1d072c52aa3a5e971e
   PixelsPerMetre: 32
   CellPixels: {x: 456, y: 420}
   PivotPixels: {x: 228, y: 258}
   FootprintOutline:
-  - {x: 1.04, y: 2.25}
-  - {x: 1.04, y: 2.334}
-  - {x: 0.06999999, y: 2.334}
-  - {x: 0.07, y: 2.9}
+  - {x: -0.73, y: 2.334}
+  - {x: -0.83, y: 2.334}
+  - {x: -0.83, y: 2.9}
   - {x: 0.97, y: 2.9}
   - {x: 0.881, y: 3.17}
   - {x: -0.881, y: 3.17}
   - {x: -0.97, y: 2.9}
-  - {x: -0.06999999, y: 2.9}
-  - {x: -0.07, y: 2.334}
+  - {x: -0.97, y: 2.334}
   - {x: -1.04, y: 2.334}
   - {x: -1.04, y: 2.14}
   - {x: -1.04, y: 1.946}
@@ -44,16 +42,22 @@ MonoBehaviour:
   - {x: -0.628, y: 0.78}
   - {x: 0.628, y: 0.78}
   - {x: 0.628, y: 1.47}
+  - {x: 0.27999997, y: 1.47}
+  - {x: 0.28, y: 1.46}
+  - {x: 0.28, y: 1.45}
+  - {x: 0.28, y: 0.9}
+  - {x: -0.28, y: 0.9}
+  - {x: -0.28, y: 1.45}
+  - {x: -0.28, y: 1.46}
+  - {x: -0.28, y: 1.47}
   - {x: -0.73, y: 1.47}
+  - {x: -0.73, y: 2.06}
   - {x: -0.73, y: 2.29}
-  - {x: 0.73, y: 2.29}
-  - {x: 0.73, y: 2.25}
   Levels:
   - Id: house_sole
     SoleZMeters: 0.72
     Outline:
-    - {x: 1.04, y: 2.25}
-    - {x: 1.04, y: 2.334}
+    - {x: -0.73, y: 2.334}
     - {x: -1.04, y: 2.334}
     - {x: -1.04, y: 2.14}
     - {x: -1.04, y: 1.946}
@@ -64,17 +68,24 @@ MonoBehaviour:
     - {x: -0.628, y: 0.78}
     - {x: 0.628, y: 0.78}
     - {x: 0.628, y: 1.47}
+    - {x: 0.27999997, y: 1.47}
+    - {x: 0.28, y: 1.46}
+    - {x: 0.28, y: 1.45}
+    - {x: 0.28, y: 0.9}
+    - {x: -0.28, y: 0.9}
+    - {x: -0.28, y: 1.45}
+    - {x: -0.28, y: 1.46}
+    - {x: -0.28, y: 1.47}
     - {x: -0.73, y: 1.47}
+    - {x: -0.73, y: 2.06}
     - {x: -0.73, y: 2.29}
-    - {x: 0.73, y: 2.29}
-    - {x: 0.73, y: 2.25}
     Obstructions:
-    - Id: house_sole_hole_0
+    - Id: seat_hole
       Footprint:
-      - {x: 0.28, y: 0.9}
       - {x: -0.28, y: 0.9}
-      - {x: -0.28, y: 1.46}
+      - {x: 0.28, y: 0.9}
       - {x: 0.28, y: 1.46}
+      - {x: -0.28, y: 1.46}
       HeightAboveSoleMeters: 0
       Treatment: wall
     - Id: seat_furniture
@@ -147,7 +158,7 @@ MonoBehaviour:
   Anchors:
   - Id: helm
     Action: enter_helm
-    ReachPoint: {x: 0, y: 1.46, z: 0.72}
+    ReachPoint: {x: 0.28, y: 1.34, z: 0.72}
     ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
@@ -364,8 +375,8 @@ MonoBehaviour:
     Exterior: 0
     TotalRiseMeters: -0.42000002
     Placed: 1
-    FromPoint: {x: 0, y: 2.314, z: 0.72}
-    ToPoint: {x: 0, y: 2.9, z: 0.3}
+    FromPoint: {x: -0.9, y: 2.314, z: 0.72}
+    ToPoint: {x: -0.9, y: 2.9, z: 0.3}
     FromReach:
       RadiusMetres: 0
       OffsetMetres: {x: 0, y: 0}
