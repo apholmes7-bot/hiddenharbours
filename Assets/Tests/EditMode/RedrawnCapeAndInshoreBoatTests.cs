@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Linq;
+using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
@@ -88,6 +89,23 @@ namespace HiddenHarbours.Tests.EditMode
             const int roof = 7, rigging = 5;   // the level tags of the hull layout
             var cut = Load<HullMeshDef>($"HullMeshes/{b.Stem}HullMesh.asset").CutawayForDeck("house_sole");
             Assert.AreEqual(1 << roof | 1 << rigging, cut.LiftLevels & (1 << roof | 1 << rigging));
+        }
+
+        /// <summary>A lit window of a wall that is taken away is not drawn: it hung in the air over the man at the wheel.</summary>
+        [Test]
+        public void TheWindowsOfTheOpenedHouseAreNotLit([ValueSource(nameof(Boats))] Boat b)
+        {
+            var def = Load<HullMeshDef>($"HullMeshes/{b.Stem}HullMesh.asset");
+            var host = new GameObject(b.Stem);
+            try
+            {
+                var hull = (IsoFacetHullRenderer)new IsoFacetHullPresentationService().Install(host, def);
+                Assert.Greater(def.Panes.Length, 3);
+                for (int i = 0; i < def.Panes.Length; i++) Assert.IsFalse(hull.PaneLifted(i), "closed, every window is drawn");
+                hull.ShowCutaway(def.CutawayForDeck("house_sole"));
+                for (int i = 0; i < def.Panes.Length; i++) Assert.IsTrue(hull.PaneLifted(i), $"pane {i} at {def.Panes[i].CentreMetres}");
+            }
+            finally { Object.DestroyImmediate(host); }
         }
 
         [Test]

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using HiddenHarbours.Core;
 using UnityEditor;
 using UnityEngine;
@@ -128,7 +129,8 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>The hulls whose mast lights lift with the roof while their sidelights and stern light stand on the hull and stay.</summary>
         public static readonly string[] HullLightsStayOn =
-            { "hullmesh.cape_islander_iso", "hullmesh.lobster_inshore_hardtop_northumberland_iso" };
+            new[] { "hullmesh.cape_islander_iso" }
+                .Concat(LobsterVariantFleet.All.Where(v => v.Redrawn).Select(v => v.MeshId)).ToArray();
 
         public static BoatLampFittingSet.MountChoice[] FirstMountChoices() =>
             Array.ConvertAll(FirstMountTable, c => new BoatLampFittingSet.MountChoice
@@ -231,6 +233,15 @@ namespace HiddenHarbours.Tools.RigBaking
             BackHalfSizeMetres = new Vector2(ReadNumber($"backHalfLength('{kind}')"), ReadNumber($"backHalfHeight('{kind}')")),
         };
 
+        /// <summary>The way a sidelight shines when her own rig draws its box: the middle of its arc, which runs from
+        /// dead ahead to 22.5 degrees abaft the beam (112.5 degrees). The far side's light is hidden by it.</summary>
+        public static Vector3 SectorMiddle(HullLampKind kind)
+        {
+            const float arc = 112.5f;
+            float a = arc * .5f * Mathf.Deg2Rad;
+            return new Vector3((kind == HullLampKind.PortSidelight ? -1f : 1f) * Mathf.Sin(a), Mathf.Cos(a), 0f);
+        }
+
         /// <summary>
         /// For every lamped hull, every sidelight: where its flush housing is bolted on the structure her
         /// choice names (<see cref="SidelightMountProbe"/>), measured against her own mesh. A Rig choice adds
@@ -255,7 +266,8 @@ namespace HiddenHarbours.Tools.RigBaking
                     if (drawnBeam || choice == BoatLampFittingSet.SidelightMount.Rig)
                     {
                         mounts.Add(new BoatLampFittingSet.FlushMount { HullId = hull.Id, Row = i, Mount = BoatLampFittingSet.SidelightMount.Rig,
-                            SurfaceMetres = lamp.RigLocalMetres, LensMetres = lamp.RigLocalMetres, NormalMetres = Vector3.zero });
+                            SurfaceMetres = lamp.RigLocalMetres, LensMetres = lamp.RigLocalMetres,
+                            NormalMetres = drawnBeam ? Vector3.zero : SectorMiddle(lamp.Kind) });
                         Debug.Log($"[boat-lamp-fittings] {hull.Id} row {i} {lamp.Kind}: Rig (her own box), lens at {lamp.RigLocalMetres:F3}");
                         continue;
                     }

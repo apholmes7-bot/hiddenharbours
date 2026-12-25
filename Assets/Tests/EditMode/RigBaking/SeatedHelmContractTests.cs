@@ -120,15 +120,17 @@ namespace HiddenHarbours.Tests.RigBaking
                 var v = AssetDatabase.LoadAssetAtPath<BoatVisualDef>(file.Replace('\\', '/'));
                 if (v != null && !string.IsNullOrEmpty(v.SeatedHelmState)) enrolled++;
             }
-            // Two additional wheelhouses use the same chair and wheel offsets. Prove
+            // The other wheelhouses use the same chair and wheel offsets. Prove
             // those contacts against the source pins before counting it as covered.
             var rows = CharacterSkinAssetBaker.ReadSeatedHelmContract().rows;
             var row = rows.Single(r => r.state == "drive_helm_express_cruiser");
+            var redrawn = LobsterVariantFleet.All.Where(v => v.Redrawn).ToArray();
             foreach (var (visual, walk) in new[]
             {
                 ("MusselBoatIso", "musselBoatIsoRig.mussel_boat"),
-                ("LobsterCarrierIso", "lobsterCarrierIsoRig.lobster_carrier")
-            })
+                ("LobsterCarrierIso", "lobsterCarrierIsoRig.lobster_carrier"),
+                ("CapeIslanderIso", "capeIslanderIsoRig.cape_islander"),
+            }.Concat(redrawn.Select(v => (v.AssetName, "lobsterBoatVariantsIsoRig." + v.HullId))))
             {
                 var boat = AssetDatabase.LoadAssetAtPath<BoatVisualDef>($"Assets/_Project/Data/Boats/Visuals/{visual}.asset");
                 var pins = JsonUtility.FromJson<WalkPins>(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot,
@@ -144,7 +146,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.AreEqual(pins.helm, boat.Interior.Anchors.Single(a => a.Id == "helm").ReachPoint);
                 Assert.IsTrue(boat.HelmUsesRoomDepth);
             }
-            Assert.AreEqual(rows.Length + 2, enrolled);
+            Assert.AreEqual(rows.Length + 3 + redrawn.Length, enrolled);
             var ski = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/JetSkiIso.asset");
             Assert.AreEqual("astride_helm_jet_ski", ski.SeatedHelmState);
             var gf = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/GoFastIso.asset");

@@ -26,11 +26,11 @@ namespace HiddenHarbours.Tests.RigBaking
     /// </summary>
     public class BoatLampFittingTests
     {
+        static readonly string[] RedrawnKits = new[] { "hullmesh.cape_islander_iso" }
+            .Concat(LobsterVariantFleet.All.Where(v => v.Redrawn).Select(v => v.MeshId)).ToArray();
+
         static readonly string[] RoofKits =
-        {
-            "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso",
-            "hullmesh.cape_islander_iso", "hullmesh.lobster_inshore_hardtop_northumberland_iso",
-        };
+            RedrawnKits.Concat(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" }).ToArray();
 
         /// <summary>A redrawn boat's mast goes up with her roof; her stern light stands on the taffrail and stays, body and all.</summary>
         [Test]
@@ -38,7 +38,7 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             var set = Set();
             var stay = LampedHulls().Where(h => set.HullLightsStay(h.Id)).ToArray();
-            CollectionAssert.AreEquivalent(new[] { "hullmesh.cape_islander_iso", "hullmesh.lobster_inshore_hardtop_northumberland_iso" },
+            CollectionAssert.AreEquivalent(RedrawnKits,
                 stay.Select(h => h.Id));
             CollectionAssert.AreEquivalent(stay.Select(h => h.Id),
                 BoatLampFittingBaker.FirstMountChoices().Where(c => c.HullLightsStay).Select(c => c.HullId));
@@ -491,6 +491,9 @@ namespace HiddenHarbours.Tests.RigBaking
                     if (!set.TryMount(hull.Id, i, out var m)) { bad.Add($"{tag}: no measured mount ({set.MountFor(hull.Id)} asked)"); continue; }
                     if (m.Mount != set.MountFor(hull.Id)) bad.Add($"{tag}: measured as {m.Mount} but her choice is {set.MountFor(hull.Id)}");
                     checkedCount++;
+                    // Whoever draws the box, the light has a side it shines to, or it would show through her.
+                    if ((lamp.Kind == HullLampKind.PortSidelight ? -1f : 1f) * m.NormalMetres.normalized.x < SidelightMountProbe.SideFacingMin)
+                        bad.Add($"{tag}: shines {m.NormalMetres:F2}, not outboard to its own side");
                     if (m.Mount == BoatLampFittingSet.SidelightMount.Rig)
                     {
                         if (places.Any(p => p.Row == i)) bad.Add($"{tag}: her rig draws the box, yet a fitting was added (two sets)");

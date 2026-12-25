@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
   SourceInteriorRig: docs/art/rigs/capeIslanderIsoRig.js
   SourceHullRig: docs/art/rigs/capeIslanderIsoRig.js
-  InteriorRigSha256: 03a0d501c4da8f0cd755bcf4e6d90472be42a208b133277cd97e9f554ac38e55
-  HullRigSha256: 03a0d501c4da8f0cd755bcf4e6d90472be42a208b133277cd97e9f554ac38e55
+  InteriorRigSha256: e4495d644cf501f829468b03bafd3fa7a0410a021e4dbbbb3d8483f364cc86a4
+  HullRigSha256: e4495d644cf501f829468b03bafd3fa7a0410a021e4dbbbb3d8483f364cc86a4
   PixelsPerMetre: 32
   CellPixels: {x: 456, y: 420}
   PivotPixels: {x: 228, y: 258}
@@ -148,6 +148,7 @@ MonoBehaviour:
   - Id: helm
     Action: enter_helm
     ReachPoint: {x: 0, y: 1.46, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -160,6 +161,7 @@ MonoBehaviour:
   - Id: wheelhouse_door
     Action: open_close
     ReachPoint: {x: 0.4, y: -0.1, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -172,6 +174,7 @@ MonoBehaviour:
   - Id: hauler
     Action: haul
     ReachPoint: {x: 0.9, y: -2.56, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -184,6 +187,7 @@ MonoBehaviour:
   - Id: pot_table
     Action: work_pot
     ReachPoint: {x: 0.9, y: -3.2, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -196,6 +200,7 @@ MonoBehaviour:
   - Id: bait
     Action: bait
     ReachPoint: {x: -1.06, y: -4.3, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -208,6 +213,7 @@ MonoBehaviour:
   - Id: stowed_pots
     Action: stow
     ReachPoint: {x: 0.44, y: -5.9, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -220,6 +226,7 @@ MonoBehaviour:
   - Id: stove
     Action: cook
     ReachPoint: {x: -0.62, y: 0.94, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -232,6 +239,7 @@ MonoBehaviour:
   - Id: prep
     Action: prep
     ReachPoint: {x: -0.62, y: 1.12, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -244,6 +252,7 @@ MonoBehaviour:
   - Id: pantry_locker
     Action: food_storage
     ReachPoint: {x: -0.62, y: 0.78, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -256,6 +265,7 @@ MonoBehaviour:
   - Id: locker
     Action: storage
     ReachPoint: {x: 0.62, y: 1.08, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -268,6 +278,7 @@ MonoBehaviour:
   - Id: cooler
     Action: food_storage
     ReachPoint: {x: 0.62, y: 1.46, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -280,6 +291,7 @@ MonoBehaviour:
   - Id: seat
     Action: sit
     ReachPoint: {x: -0.5, y: 1.28, z: 0.72}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -292,6 +304,7 @@ MonoBehaviour:
   - Id: anchor
     Action: anchor
     ReachPoint: {x: 0, y: 3.8, z: 2.271}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
     BunkObstruction: 
@@ -304,6 +317,7 @@ MonoBehaviour:
   - Id: bunk
     Action: sleep
     ReachPoint: {x: -0.3, y: 3.16, z: 0.3}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: cuddy_sole
     BunkObstruction: bunk_mattress
@@ -316,6 +330,7 @@ MonoBehaviour:
   - Id: bunk_starboard
     Action: sleep
     ReachPoint: {x: 0.3, y: 3.16, z: 0.3}
+    ReachMetres: 0
     VisibleFacings: []
     BunkLevel: cuddy_sole
     BunkObstruction: bunk_starboard_mattress

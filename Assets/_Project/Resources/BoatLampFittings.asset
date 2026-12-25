@@ -277,13 +277,13 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -0.3024, y: 5.752, z: 3.224}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -0.3024, y: 5.752, z: 3.224}
   - HullId: hullmesh.cape_islander_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 0.3024, y: 5.752, z: 3.224}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 0.3024, y: 5.752, z: 3.224}
   - HullId: hullmesh.cape_islander_iso
     Row: 5
@@ -331,13 +331,13 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -3, y: 6.25, z: 1.96}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -3, y: 6.25, z: 1.96}
   - HullId: hullmesh.deck_barge_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 3, y: 6.25, z: 1.96}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 3, y: 6.25, z: 1.96}
   - HullId: hullmesh.expedition_yacht120_iso
     Row: 0
@@ -415,13 +415,13 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -1.72, y: 1.6, z: 3.73}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -1.72, y: 1.6, z: 3.73}
   - HullId: hullmesh.lobster_carrier_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 1.72, y: 1.6, z: 3.73}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 1.72, y: 1.6, z: 3.73}
   - HullId: hullmesh.lobster_carrier_iso
     Row: 6
@@ -457,13 +457,13 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -0.3416, y: 3.8124, z: 2.4114}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -0.3416, y: 3.8124, z: 2.4114}
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 0.3416, y: 3.8124, z: 2.4114}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 0.3416, y: 3.8124, z: 2.4114}
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Row: 5
@@ -667,13 +667,13 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -1.16, y: 2.2, z: 2.72}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -1.16, y: 2.2, z: 2.72}
   - HullId: hullmesh.mussel_boat_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 1.16, y: 2.2, z: 2.72}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 1.16, y: 2.2, z: 2.72}
   - HullId: hullmesh.oyster_skiff_iso
     Row: 0
@@ -835,13 +835,13 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -8.5, y: -34.5, z: 21.15}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -8.5, y: -34.5, z: 21.15}
   - HullId: hullmesh.tanker_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 8.5, y: -34.5, z: 21.15}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 8.5, y: -34.5, z: 21.15}
   - HullId: hullmesh.yacht_tender_iso
     Row: 0
@@ -859,25 +859,25 @@ MonoBehaviour:
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -0.34402853, y: 0.856, z: 1.12}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -0.34402853, y: 0.856, z: 1.12}
   - HullId: hullmesh.zodiac_frc_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 0.34402853, y: 0.856, z: 1.12}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 0.34402853, y: 0.856, z: 1.12}
   - HullId: hullmesh.zodiac_hurricane_iso
     Row: 0
     Mount: 3
     SurfaceMetres: {x: -0.3441818, y: 0.925, z: 1.12}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: -0.3441818, y: 0.925, z: 1.12}
   - HullId: hullmesh.zodiac_hurricane_iso
     Row: 1
     Mount: 3
     SurfaceMetres: {x: 0.3441818, y: 0.925, z: 1.12}
-    NormalMetres: {x: 0, y: 0, z: 0}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
     LensMetres: {x: 0.3441818, y: 0.925, z: 1.12}
   WorkLightChoices:
   - HullId: hullmesh.lobster_carrier_iso

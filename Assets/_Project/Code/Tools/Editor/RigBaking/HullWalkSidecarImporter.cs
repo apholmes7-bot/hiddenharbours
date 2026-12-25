@@ -214,6 +214,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 var i = HullLayoutJson.Object(raw, "interact");
                 var anchor = new BoatInteriorAnchor { Id = HullLayoutJson.Text(i, "id"), Action = HullLayoutJson.Text(i, "action"),
                     ReachPoint = HullLayoutJson.Point(i["reach"], "interact.reach") };
+                if (i.TryGetValue("reach_m", out _)) anchor.ReachMetres = HullLayoutJson.Number(i, "reach_m");
                 // A food store names the kitchen store it opens; a seat names the piece she sits on.
                 if (i.TryGetValue("kitchen_storage", out _)) anchor.KitchenStorageId = HullLayoutJson.Text(i, "kitchen_storage");
                 if (i.TryGetValue("furniture", out object piece))

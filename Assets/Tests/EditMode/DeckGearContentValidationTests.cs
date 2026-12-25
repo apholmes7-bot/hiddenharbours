@@ -25,7 +25,10 @@ namespace HiddenHarbours.Tests.EditMode
     {
         private const string DataRoot = "Assets/_Project/Data";
         private const float Tol = 1e-3f;
-        private const float HaulerTableMetres = 0.35f;   // the hauler table's own depth, coaming to post
+        // The redrawn cape's hauler stands on a table of its own (x 0.92 to 1.63), solid from the working deck to
+        // the washboard, so no floor lies under it: the nearest is the washboard's inner edge, 0.331 m outboard.
+        private const string HaulerOnItsOwnTable = "deck.cape_islander_iso";
+        private const float OwnTableToFloorMetres = 0.332f;
 
         private static List<T> LoadAll<T>() where T : Object
         {
@@ -226,10 +229,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // The hauler is BOLTED TO THE WASHBOARD (it is a section of washboard, by the kit's own
                 // description), so it is the one mount checked with the side decks open.
                 bool washboard = m.Kind == DeckGearKind.HaulerStation;
-                // The redrawn cape's hauler stands on its own table inside the washboard, over the working deck.
-                bool ownTable = washboard && deck.SourceSidecar.EndsWith(".walk.json", System.StringComparison.Ordinal);
+                bool ownTable = washboard && deckId == HaulerOnItsOwnTable;
                 AssertOnDeck(deck, m.MountLocalMeters, washboard,
-                             $"{gearId}: the {m.Kind} mount", ownTable ? HaulerTableMetres : Tol);
+                             $"{gearId}: the {m.Kind} mount", ownTable ? OwnTableToFloorMetres : Tol);
             }
 
             foreach (var b in gear.StackBases)

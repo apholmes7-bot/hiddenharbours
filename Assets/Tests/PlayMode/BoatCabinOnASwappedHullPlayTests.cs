@@ -1288,13 +1288,13 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>
         /// <b>Where the wheelhouse is walked on the deck itself, the held key still walks her out of it.</b>
-        /// On these lobster boats the wheel stands right in front of the door and nothing stops her
+        /// On the cape and the lobster boats the wheel stands right in front of the door and nothing stops her
         /// feet at the sill, so the door may not wait for a new key there: she would stand in the cockpit with
         /// her cabin still counting her inside.
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithWalksHerOut_AndHerCabinLetsHerGo(
-            [Values("LobsterStandardHardtopNorthumberland")] string subjectName)
+            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterStandardHardtopNorthumberland")] string subjectName)
         {
             Rig rig = NewDoryRig();
             BoatHullDef subject = LoadHull(subjectName);
@@ -1983,13 +1983,7 @@ namespace HiddenHarbours.Tests.PlayMode
                            $", not '{OpenTheDoor}' on her door");
                     yield break;
                 }
-                bool pressed = w.Rig.Switcher.BeginInteract();
-                // In a small cabin the lockers are in reach too, and E lists them with her door already
-                // chosen: the second E takes it. Any other first row is a failure.
-                InteractChoiceList rows = InteractChooser.Rows;
-                if (InteractChooser.IsOpen && ReferenceEquals(rows[rows.Selected].Candidate, door))
-                    InteractChooser.Confirm();
-                if (!pressed || (!door.IsCueing && !door.IsOpen))
+                if (!w.Rig.Switcher.BeginInteract() || (!door.IsCueing && !door.IsOpen))
                 {
                     w.Fail($"E under the offer '{offer.Label}' did not move the leaf of {door.Id} " +
                            $"(she is {w.Rig.Switcher.Mode}, {w.Where}, " +

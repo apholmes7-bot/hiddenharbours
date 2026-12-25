@@ -227,6 +227,48 @@ namespace HiddenHarbours.Art
         /// <c>RigMeshBuilder.LevelUvChannel</c>, which is editor-only and cannot be referenced here.</summary>
         private const int LevelUvChannel = 1;
 
+        // Each window pane's cutaway tag, read off the mesh the first time she is opened.
+        private Vector4[] _paneTags;
+
+        /// <summary>
+        /// Is the wall this window pane is in taken away by the cutaway shown now? The same question the shader
+        /// asks of every face (HullLevelGate.hlsl), asked of the hull vertex at the pane's corner.
+        /// </summary>
+        public bool PaneLifted(int pane)
+        {
+            if (!_cutaway.Opens || _setup == null || _setup.Panes == null || pane < 0 || pane >= _setup.Panes.Length) return false;
+            _paneTags ??= PaneTagsOf(_setup.Mesh, _setup.Panes);
+            Vector4 tag = _paneTags[pane];
+            int level = Mathf.RoundToInt(tag.x), role = Mathf.RoundToInt(tag.z) - 1;
+            if (level < 0 || level > 30 || tag.y > 0.5f) return false;
+            if ((_cutaway.LiftLevels & (1 << level)) != 0) return true;
+            int more = _cutaway.RoleMasks != null && level < _cutaway.RoleMasks.Length ? _cutaway.RoleMasks[level] : 0;
+            if (more != 0 && (role < 0 || (more & (1 << role)) != 0)) return true;
+            return _cutaway.Level > 0 && level == _cutaway.Level && (role < 0 || (_cutaway.ShownRoles & (1 << role)) != 0);
+        }
+
+        private static Vector4[] PaneTagsOf(Mesh mesh, HiddenHarbours.Core.HullPane[] panes)
+        {
+            var at = new List<Vector3>(mesh.vertexCount);
+            var tags = new List<Vector4>(mesh.vertexCount);
+            mesh.GetVertices(at);
+            mesh.GetUVs(LevelUvChannel, tags);
+            var result = new Vector4[panes.Length];
+            for (int p = 0; p < panes.Length; p++)
+            {
+                Vector3 corner = panes[p].Corner(-1f, -1f);
+                float best = float.MaxValue;
+                for (int i = 0; i < tags.Count; i++)
+                {
+                    float d = (at[i] - corner).sqrMagnitude;
+                    if (d >= best || tags[i].y > 0.5f) continue;   // y: a room's own face, not her wall
+                    best = d;
+                    result[p] = tags[i];
+                }
+            }
+            return result;
+        }
+
         /// <summary>
         /// True when any face of <paramref name="mesh"/> is flagged interior (UV0.w). Allocates
         /// once per Configure — never per frame (rule 7) — and is deliberately a POSITIVE test:
@@ -705,6 +747,7 @@ namespace HiddenHarbours.Art
 
             ReleaseOwned();
             _setup = setup;
+            _paneTags = null;
             _snowVessel = setup.SnowAtBerth ? GetComponentInParent<IVesselWay>() : null;
             _causticVertices = setup.ReceivesWaterCaustics ? setup.Mesh.vertices : null;
             _footprintRadiusMeters = DisplacedWaterMath.FootprintRadiusMeters(

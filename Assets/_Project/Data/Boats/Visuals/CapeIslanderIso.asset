@@ -334,7 +334,7 @@ MonoBehaviour:
   PilotStance: 0
   OarsPilotDeckBearingDegrees: 180
   SeatedHelmState: drive_helm_express_cruiser
-  SeatedHelmFloorOrigin: {x: 0, y: 1.2, z: 0.72}
+  SeatedHelmFloorOrigin: {x: 0, y: 1.1999999, z: 0.72}
   HelmUsesRoomDepth: 1
   WalkUsesRoomDepth: 1
   BunkMounts: {fileID: 11400000, guid: c442507ac2ced2646b2dc01c4b2e27f7, type: 2}

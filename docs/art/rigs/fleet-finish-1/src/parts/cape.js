@@ -47,6 +47,7 @@
     pen.face([[-0.016,-2.01,DECK+0.453],[0.016,-2.01,DECK+0.453],[0.016,-0.49,DECK+0.453],[-0.016,-0.49,DECK+0.453]],'wood',-1,0.01,[0,0,1]);
     for(const y of [-1.65,-0.85]) pen.block([-0.67,y,DECK+0.41],[0.02,0.06,0.03],'iron',1.2,0.01);
     pen.face([[-0.40,-1.975,DECK+0.12],[0.40,-1.975,DECK+0.12],[0.40,-1.975,DECK+0.28],[-0.40,-1.975,DECK+0.28]],'iron',0.2,0.01,[0,-1,0]);    // its louvre
+    pen.at('rigging','rig');                                                               // the exhaust: it stands before the open house, so it lifts with the mast
     pen.prism([0.86,0.32,DECK],[0.86,0.32,2.40],0.085,8,'steel',-1.0,0); pen.prism([0.86,0.32,1.0],[0.86,0.32,1.9],0.115,8,'iron',0.8,0); pen.block([0.86,0.32,2.44],[0.11,0.11,0.03],'iron',1.0,0); tube([0.86,0.32,1.6],[0.86,0.50,1.6],0.02,'iron',0);
     pen.at('house','fit');                                                                 // the life ring on its bracket
     for(let i=0;i<LIFERING.n;i++){ const a0=2*Math.PI*i/16, a1=2*Math.PI*(i+1)/16, R=LIFERING, y=HY0-0.075, P=(r,a,yy)=>[R.x+r*Math.cos(a),yy,R.z+r*Math.sin(a)], m=(i%4===1)?'cream':'safe', am=(a0+a1)/2;

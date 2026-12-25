@@ -150,7 +150,7 @@ family is one section with per-variant numbers.
 ### 3.1 Cape Islander (`boat.cape_islander`, 12.9 m, crew slots 3) — 10 owed
 
 **Has today**
-- Interior `Data/Boats/Interiors/CapeIslanderIso.asset` (source `boat-interiors-kit/capeIslanderIsoRig.interior.json`): levels `house_sole`, `cuddy_sole`; obstructions `helm_console`, `helm_seat`, `stove_counter`, `locker`, `v_berth`.
+- Interior `Data/Boats/Interiors/CapeIslanderIso.asset` (source `gameplay/capeIslanderIsoRig.cape_islander.walk.json`, the redrawn hull of `fleet-finish-1`; the old interior sidecar is retired): levels `house_sole`, `cuddy_sole`; the console, chair, stove counter and locker are holes in the house floor, the two berths obstructions.
 - Berths: 2, `bunk` (-0.314, 2.9, 0.3) and `bunk_starboard` (0.314, 2.9, 0.3), split V-berth. Galley: `stove` (cook) and `prep` on `stove_counter`; `locker` (storage). No washroom, no seat anchor, no table.
 - Helm: `helm.cape_islander` (`Data/Boats/Helms/CapeIslanderHelm.asset`): ships a depth sounder only (`DefaultCompass: 0`), supports finder, both compasses, radar, GPS, `MaxWind: 2`. Deck helm station (0, 1.35, 0.74) (`Decks/CapeIslanderIso.asset`).
 - Deck gear `Data/Boats/DeckGear/CapeIslanderDeckGear.asset`: hauler (1.3, -2.56, 1.592), banding table (-0.95, -3.2), chop board (0.45, -4.1), bait bin (-1.05, -5.0); stacks: deck (-0.25, -5.9) x3, washboard (-1.47, -5.45) x2.
@@ -232,6 +232,7 @@ Same rig file and `LAYOUT.lobvar` as 3.3.
 | Newfoundland | (0, 3.034, 0.07) | (0.93, 2.76, 0.44) | (-0.29, 1.294) / (-0.29, 1.472) | 2.90 |
 | Northumberland | (0, 3.163, 0.07) | (0.84, 2.6, 0.44) | (0.068, 0.989) / (0.068, 0.99) | 2.78 |
 
+- The Northumberland hardtop is redrawn (`fleet-finish-1`, `gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json`) and has no forward cabin: `bunk` lies across the house under the windscreen (reach (-0.44, 1.58)), `bunk_bench` is the bench to starboard (reach (0.28, 1.2)); stove (-0.44, 0.94), prep (-0.44, 1.2).
 - Berths 2 = crew slots 2: **no berth owed**. Helm `helm.novi`. No `BoatDeckGearDef`. Lamps kinds 0-6.
 
 **Owed**
