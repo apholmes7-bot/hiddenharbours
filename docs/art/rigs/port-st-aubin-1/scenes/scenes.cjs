@@ -1,0 +1,13 @@
+'use strict';
+/* node scenes/scenes.cjs <n|all> [out.png] [x0 x1 y0 y1]    the key scenes, 800 x 448: the region as the lists have it at that hour, and what only that moment has (a boat under way, rain, a load on the crane) */
+const path = require('path'), St = require('../lib/stage.cjs'), P = require('../ground/places.cjs'), W = require('./world.cjs'), C = require('../lib/cells.cjs'), SEA = require('../lib/sea.cjs'), FX = {}, MORE = {};
+const under = (s, name, L, B, head, x, y, o = {}) => { s.put(SEA.wake({ L, B, heading: head, speed: o.speed || .6 }), x, y, { flat: true, shadow: false }); const c = W.get(name); if (c) s.put(c, x, y, { dy: o.dy || 0 }); };
+/* the boats that move in the pictures: they are in no list. The check asks for deep water under each */
+const PASSING = { 1: [{ c: 'coaster_river_deals', L: 18, B: 5.6, head: 'E', at: [282.6, -17.2], speed: .5 }] };
+/* lamps that stand on wet or icy stone, for it to give back */
+const heads = () => { const L = []; for (const l of require('../place/lamps.cjs').list) { const c = W.get(l.c); if (!c) continue; for (const q of c.lamps) L.push([l.x + (q.px[0] - c.px) / 32, l.y, q.heightM]); } return L; };
+const WX = { storm: (v) => { SEA.shine(v, heads(v)); SEA.rain(v, {}); } }; FX[8] = WX.storm;
+const NOW = { 1: { t: 9.4, wx: 'day', season: 'autumn' }, 2: { t: 10.4, wx: 'day', season: 'summer' }, 3: { t: 9.2, wx: 'day', season: 'summer' }, 4: { t: 5.7, wx: 'dawn', season: 'summer' }, 5: { t: 10, wx: 'day', season: 'autumn', day: 'market' }, 6: { t: 14.6, wx: 'day', season: 'autumn' }, 7: { t: 14, wx: 'day', season: 'winter', part: 'sap', melt: .5 }, 8: { t: 16.4, wx: 'storm', season: 'summer' }, 9: { t: 9.2, wx: 'day', season: 'winter' }, 10: { t: 18, wx: 'night', season: 'winter' } };
+function scene(n, box) { const q = P.scenes[n - 1], now = NOW[n], s = St.open(box || q.box, now.wx === 'day' && now.season === 'winter' ? 'winter' : now.wx, { season: now.season, tide: now.tide, melt: now.melt }); W.all(s, now); for (const b of PASSING[n] || []) under(s, b.c, b.L, b.B, b.head, ...b.at, b); if (MORE[n]) MORE[n](s, now); return s.finish(FX[n] && ((v) => FX[n](v, s))); }
+module.exports = { scene, NOW, MORE, FX, WX, PASSING };
+if (require.main === module) { const [, , n, out, ...b] = process.argv; for (const k of n === 'all' ? Object.keys(NOW) : [n]) { const t = Date.now(), r = scene(+k, b.length === 4 ? b.map(Number) : null), f = out && out !== '-' ? out : path.join(__dirname, `scene-${String(k).padStart(2, '0')}-${P.scenes[k - 1].id.slice(13)}.png`); St.save(f, r); console.log(k, r.w, r.h, 'lamps ' + r.lamps, ((Date.now() - t) / 1000).toFixed(1) + ' s', f); } }

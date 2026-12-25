@@ -25,10 +25,10 @@ function kindAt(x, y, z, slope) {
   if (reed && z < 1.9 + n && z > -1.5) return z < -.9 + n * .8 ? ['Mud', 220] : z < .7 + n ? ['Marsh', n3 > .5 ? 240 : 120] : ['Sedge', n3 > .5 ? 230 : 140];
   if (z < -1 + n) return n2 > .62 ? ['Mud', 210] : ['Silt', 230]; if (z < 1.2 + n * .8) return n2 > .64 ? ['Shingle', 200] : ['Mud', 200]; if (shore && z < 2.3 + n * .7) return n2 > .55 ? ['Sedge', 180] : ['Shingle', 160];
   if (slope > 1.5) return ['Ledge', 255];
-  if (F.onApron(x, y)) { if (inn(P.kept, x, y)) return ['Lawn', 200]; return x < -176 ? trodden(x, y, n, n2, n3) : ['Grass', n3 > .5 ? 150 : 90]; }
+  if (F.onApron(x, y)) { if (inn(P.kept, x, y)) return ['Lawn', 200]; return x < -176 || x > 112 ? trodden(x, y, n, n2, n3) : ['Grass', n3 > .5 ? 150 : 90]; }
   if (inn(P.kept, x, y)) return ['Lawn', 200]; if (inn(P.gardens, x, y)) return ['Tilled', 210];
   const f = inn(P.fields, x, y); if (f) return f.kind === 'potato' ? ['Tilled', 130] : f.kind === 'oats' ? ['Grass', 245] : f.kind === 'stubble' ? ['Tilled', 30] : f.kind === 'hay' ? ['Grass', 170] : n3 > .84 ? ['Heath', 150] : ['Grass', 70];
-  if (inn(P.yards, x, y)) { if (n3 > .8 && y > 88) return ['Grass', 60]; return trodden(x, y, n, n2, n3); }
+  if (inn(P.yards, x + (vn(x / 5, y / 4, 95) - .5) * 4.4, y + (vn(x / 6, y / 4, 96) - .5) * 3.4)) { if (n3 > .8 && y > 88) return ['Grass', 60]; return trodden(x, y, n, n2, n3); }
   { const p = P.sugar.poly; if (near(x, y, p, 3) && sdf(x, y, p) < n * 5) return ['Woodsfloor', 120]; } { const e = (vn(x / 7, y / 6, 93) - .5) * 13 + (vn(x / 21, y / 17, 95) - .5) * 16, w = inn(P.woods, Math.max(-479.9, Math.min(479.9, x + e)), Math.max(-279.9, Math.min(279.9, y + e * .7))); if (w) return ['Woodsfloor', n2 > .66 ? 230 : n2 < .22 ? 60 : 150]; }
   { const l = P.lots.reduce((m, l) => { const a = Math.max(0, Math.abs(x - l.at[0]) - l.size[0] / 2), b = Math.max(0, l.at[1] - y, y - l.at[1] - l.size[1] * .643); return Math.min(m, Math.hypot(a, b * 1.3)); }, 99); if (l < 3 && n3 > .32 + l * .13) return ['Dirt', 60]; if (l < 7) return ['Grass', n3 > .5 ? 60 : 118]; }
   return n3 > .86 ? ['Heath', 180] : ['Grass', n2 > .62 ? 60 : n2 < .28 ? 200 : 118]; }

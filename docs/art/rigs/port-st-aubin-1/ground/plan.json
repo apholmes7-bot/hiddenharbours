@@ -936,8 +936,8 @@
    {
     "id": "float.psa_pilot",
     "at": [
-     290,
-     -19
+     297.5,
+     -14.2
     ],
     "along": "x",
     "length": 10,
@@ -2048,11 +2048,34 @@
     "what": "a flagged way over the setts, from the great stair to the quay"
    },
    {
+    "id": "paving.psa_lower",
+    "surface": "setts",
+    "poly": [
+     [
+      -56,
+      73.6
+     ],
+     [
+      98.6,
+      73.6
+     ],
+     [
+      98.6,
+      79.5
+     ],
+     [
+      -56,
+      79.5
+     ]
+    ],
+    "what": "the lower street, from the square to the ramp"
+   },
+   {
     "id": "paving.psa_front",
     "surface": "flags",
     "poly": [
      [
-      -55.6,
+      -55.9,
       79.5
      ],
      [
@@ -2061,11 +2084,11 @@
      ],
      [
       97,
-      80.9
+      81.3
      ],
      [
-      -55.6,
-      80.9
+      -55.9,
+      81.3
      ]
     ],
     "what": "the footway before the shops of the lower street"
@@ -2079,16 +2102,16 @@
       79.3
      ],
      [
-      -106,
+      -104,
       79.3
      ],
      [
-      -106,
-      80.7
+      -104,
+      81.1
      ],
      [
       -157,
-      80.7
+      81.1
      ]
     ],
     "what": "the same before the inn"
@@ -2099,19 +2122,19 @@
     "poly": [
      [
       -155,
-      105.3
+      104.9
      ],
      [
       84,
-      105.3
+      104.9
      ],
      [
       84,
-      106.3
+      106.5
      ],
      [
       -155,
-      106.3
+      106.5
      ]
     ],
     "what": "the footway of the upper street"
@@ -2886,10 +2909,10 @@
     "id": "berth.psa_pilot",
     "what": "the pilots' boat",
     "x": [
-     283,
-     297
+     290.5,
+     304.5
     ],
-    "y": -21,
+    "y": -16.2,
     "heading": "W",
     "abreast": 1,
     "beam": 4,
@@ -2898,19 +2921,19 @@
     "float": "float.psa_pilot",
     "gear": "cleats",
     "water_box": [
-     283,
-     297,
-     -24.372,
-     -21.5
+     290.5,
+     304.5,
+     -19.572,
+     -16.7
     ],
-    "bed": -6.212,
+    "bed": -5.401,
     "water": {
-     "spring_low": 4.012,
-     "neap_low": 5.222,
-     "mean": 6.212,
-     "spring_high": 8.412
+     "spring_low": 3.201,
+     "neap_low": 4.411,
+     "mean": 5.401,
+     "spring_high": 7.601
     },
-    "under_keel_at_lowest": 2.712
+    "under_keel_at_lowest": 1.901
    }
   ]
  },
@@ -3877,6 +3900,52 @@
     [
      -177,
      85
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_pilot_boat",
+   "name": "to the pilots' boat house",
+   "width": 1.4,
+   "pts": [
+    [
+     288,
+     12.2
+    ],
+    [
+     283.4,
+     10
+    ],
+    [
+     283.2,
+     4
+    ],
+    [
+     288,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_pilot_float",
+   "name": "from the station down the rock to the float",
+   "width": 1.2,
+   "pts": [
+    [
+     300,
+     10.6
+    ],
+    [
+     297,
+     6
+    ],
+    [
+     297.6,
+     -2
+    ],
+    [
+     297.4,
+     -8.4
     ]
    ]
   },
@@ -6692,15 +6761,31 @@
     ],
     [
      -40,
-     176
+     174.5
     ],
     [
-     36,
-     178
+     20,
+     171.6
     ],
     [
-     96,
-     166
+     58,
+     171.4
+    ],
+    [
+     76,
+     171
+    ],
+    [
+     79,
+     165
+    ],
+    [
+     87,
+     157
+    ],
+    [
+     104,
+     149
     ],
     [
      118,
@@ -7468,10 +7553,10 @@
     "id": "keyscene.psa_bend",
     "name": "the bend",
     "box": [
-     283.5,
-     308.5,
-     7,
-     21
+     274.1,
+     299.1,
+     -19.7,
+     -5.7
     ],
     "hour": "day",
     "season": "autumn"
@@ -7483,8 +7568,8 @@
     "box": [
      -113,
      -88,
-     50,
-     64
+     53.5,
+     67.5
     ],
     "hour": "day"
    },
@@ -7493,10 +7578,10 @@
     "id": "keyscene.psa_yard",
     "name": "the yard, a hull in frame",
     "box": [
-     184.5,
-     209.5,
-     59,
-     73
+     184.9,
+     209.9,
+     56.8,
+     70.8
     ],
     "hour": "day"
    },
@@ -7517,10 +7602,10 @@
     "id": "keyscene.psa_market",
     "name": "market day",
     "box": [
-     -92.5,
-     -67.5,
-     79,
-     93
+     -91,
+     -66,
+     78.4,
+     92.4
     ],
     "hour": "day"
    },
@@ -7529,10 +7614,10 @@
     "id": "keyscene.psa_red_hill",
     "name": "the hill in red autumn",
     "box": [
-     27.5,
-     52.5,
-     139,
-     153
+     73,
+     98,
+     155.4,
+     169.4
     ],
     "hour": "day",
     "season": "autumn"
@@ -7557,8 +7642,8 @@
     "box": [
      -68.5,
      -43.5,
-     104,
-     118
+     103.2,
+     117.2
     ],
     "hour": "storm"
    },
@@ -7567,10 +7652,10 @@
     "id": "keyscene.psa_ice_road",
     "name": "the ice road",
     "box": [
-     95.5,
-     120.5,
-     43,
-     57
+     93.3,
+     118.3,
+     33.4,
+     47.4
     ],
     "hour": "winter",
     "season": "winter"
@@ -7580,10 +7665,10 @@
     "id": "keyscene.psa_winter_night",
     "name": "a winter night, lamps on snow",
     "box": [
-     -90.5,
-     -65.5,
-     96.4,
-     110.4
+     -158.9,
+     -133.9,
+     77.2,
+     91.2
     ],
     "hour": "night",
     "season": "winter"
@@ -8088,16 +8173,16 @@
   },
   "paintM2": {
    "Silt": 246558.25,
-   "Woodsfloor": 110651,
-   "Grass": 92163.5,
+   "Woodsfloor": 111461.25,
+   "Grass": 91287,
    "Mud": 24420.25,
    "Marsh": 13869,
-   "Dirt": 12631,
+   "Dirt": 12424,
    "Shingle": 10460,
-   "Path": 8681.25,
+   "Path": 8977.5,
    "Sedge": 6006.5,
    "Tilled": 5340,
-   "Heath": 2949,
+   "Heath": 2926,
    "Ledge": 1913.75,
    "Lawn": 1212,
    "Shelf": 634,
@@ -8109,9 +8194,9 @@
    "file": "PortStAubinSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2771182,
-   "fileSha256": "6c066cbb1985bdd8109b12035e4ebefb0f58f69011673f4aa8e9bbc6297da0df",
-   "pixelsSha256": "b8cfae14a3bbd04ec7c57491d032a54061da5c0ca34be02bd854fa37c1309a06"
+   "fileBytes": 2771370,
+   "fileSha256": "2a5c77fa4591ddad9cd7edad741e0e40d96442c79965cc8c97911201933e86d2",
+   "pixelsSha256": "6be8e2b9ebcf0a78661124d03deae3298f574f130ae087a425014d48588f948a"
   },
   "still": {
    "file": "PortStAubinSeabed_StillTex_plan.png",
@@ -8125,17 +8210,17 @@
    "file": "PortStAubinSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 79216,
-   "fileSha256": "9b566d85d84ffc9282fea91a99b294b86c69fab69346a8f03f844341ea8d41e2",
-   "pixelsSha256": "0d6820766723b05a2cdb57262f4c3b18d13c445227e5d36a2f89dc3d17a1dfc7"
+   "fileBytes": 79438,
+   "fileSha256": "c86b120344ae1bec062b0b83619b3cdee334b4d39627cecc83b56d2fbe0452c7",
+   "pixelsSha256": "036507985b05ac7ce26c6969d1024a7261b01a9a22597d6f4d7df3ffd1df001d"
   },
   "splatB": {
    "file": "PortStAubinSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 79066,
-   "fileSha256": "d869197dda5d4d0d0a50dc1aa9f4d452087c559f12b106f724b20ac3968c4521",
-   "pixelsSha256": "994dc93fe63f0dd790106a99241f29e9da5113cdbdbf96efac20b979a8dabff6"
+   "fileBytes": 79727,
+   "fileSha256": "6f5522c4bdf32c2a131dc2540cbc4717b5585eed5ff9e7e483cf1bf3cb33b446",
+   "pixelsSha256": "89c72826dda7ec12d2f18d8130b820ddbcde3c6a47f7140f02d37905be19d07d"
   },
   "splatC": {
    "file": "PortStAubinSplatC.png",
@@ -8165,9 +8250,9 @@
    "file": "PortStAubinSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 62747,
-   "fileSha256": "398d82f438190b1c02963c5c62d3ee54cd9124ae1669b2f98697312dd6ddd27e",
-   "pixelsSha256": "396be286e70192ed2cd3a84e82717fe737045a576949bb3950e6ffa5d64689c5"
+   "fileBytes": 63003,
+   "fileSha256": "a5e60e578efbd0e5ded5dadf614c4a23f0e4a96723eb8a0ea78eee9e6d2afb85",
+   "pixelsSha256": "0b1ed79791952a051bdd7a6b645b86dda901b2961284ed0982ace0e05c1d78bf"
   }
  }
 }

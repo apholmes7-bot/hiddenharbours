@@ -42,7 +42,7 @@ function material(kind, step, v, season, own) { kind = named(kind); const n = KI
   Object.assign(o, { t: b.tile, relief: b.relief, wrap: b.wrap, live: b.tile.live, pud: POOL[kind] == null ? 1 : POOL[kind], id: 1 + (n * 9 + step * 3 + v) }); mem.set(id, o); return o; }
 
 /* ---- winter: snow lies on what is open, ways are trodden dark, the tide keeps the shore bare */
-const SNOW = ['#8ea3b5', '#aec0ce', '#cbd7e0', '#e0e8ed', '#eef3f5'].map(h2r), SLUSH = ['#5f6a72', '#7b8890', '#97a5ad', '#b3c0c7', '#cad5da'].map(h2r), STRAW = ['#4d473b', '#6d634c', '#8d7f5e', '#a99b74', '#c2b68f'].map(h2r), TROD = ['#322e2b', '#433d38', '#574f47', '#696056', '#80766a'].map(h2r);
+const SNOW = ['#8ea3b5', '#aec0ce', '#cbd7e0', '#e0e8ed', '#eef3f5'].map(h2r), SLUSH = ['#5f6a72', '#7b8890', '#97a5ad', '#b3c0c7', '#cad5da'].map(h2r), STRAW = ['#4d473b', '#6d634c', '#8d7f5e', '#a99b74', '#c2b68f'].map(h2r), TROD = ['#4a433b', '#5f564b', '#766b5d', '#8b7f70', '#a09483'].map(h2r);
 /* ---- the sea's bodies, shoal to deep: [down to metres, colour, how much of it lies over the bottom] */
 const BODY = [[.22, '#9b8b69', .34], [.6, '#857758', .52], [1.2, '#72674d', .7], [2.2, '#655c46', .86], [4, '#5a523f', 1], [1e9, '#524b3b', 1]];   /* strong tea with a little sky in it: past two metres nobody sees the bottom */
 const hx = (r) => '#' + r.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');

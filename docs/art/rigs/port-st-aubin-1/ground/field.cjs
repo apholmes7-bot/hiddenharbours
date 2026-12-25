@@ -61,7 +61,7 @@ function height(x, y) {
   }
   /* planes that run down into the river: the stone ramp, the launching ways, the mending slip */
   { const R = P.ramp, v = Math.abs(x - R.x); if (v < R.half + 8 && y > R.foot.y - 10 && y < R.head.y + 2) { const t = clamp((y - R.foot.y) / (R.head.y - R.foot.y), 0, 1), r = lerp(R.foot.z, R.head.z, t); if (v <= R.half) z = y < R.foot.y ? Math.min(z, R.foot.z) : r; else if (!land || y < 62) z = Math.min(z, Math.max(r - .6, -4.4) + (v - R.half) * .5); } }
-  { const R = P.ways, v = Math.max(0, R.x[0] - x, x - R.x[1]); if (v < 9 && y > R.foot.y - 10 && y < R.head.y + 2) { const t = clamp((y - R.foot.y) / (R.head.y - R.foot.y), 0, 1), r = lerp(R.foot.z, R.head.z, t); if (v <= 0) z = y < R.foot.y ? Math.min(z, R.foot.z) : r; else z = lerp(Math.min(z, r + v * .4), z, sm(3, 9, v)); } }
+  { const R = P.ways, v = Math.max(0, R.x[0] - x, x - R.x[1]); if (v < 9 && y > R.foot.y - 10 && y < R.head.y + 9) { const t = clamp((y - R.foot.y) / (R.head.y - R.foot.y), 0, 1), r = lerp(R.foot.z, R.head.z, t) + Math.max(0, y - R.head.y) * .09; if (v <= 0) z = y < R.foot.y ? Math.min(z, R.foot.z) : y > R.head.y ? Math.min(z, r) : r; else z = lerp(Math.min(z, r + v * .4), z, sm(3, 9, v)); } }
   { const R = P.slip, v = Math.abs(x - R.x); if (v < R.half + 7 && y > R.foot.y - 8 && y < R.head.y + 2) { const t = clamp((y - R.foot.y) / (R.head.y - R.foot.y), 0, 1), r = lerp(R.foot.z, R.head.z, t); if (v <= R.half) z = y < R.foot.y ? Math.min(z, R.foot.z) : r; else z = lerp(Math.min(z, r + (v - R.half) * .5), z, sm(R.half + 2, R.half + 7, v)); } }
   /* the edge meets Timber Bay as the chart planned it */
   if (x > 430) z = lerp(z, seamZ(y), sm(430, 478, x));
