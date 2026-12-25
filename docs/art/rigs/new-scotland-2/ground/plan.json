@@ -2032,99 +2032,225 @@
    "id": "corner.nsc_landing",
    "pts": [
     [
-     66,
-     86
+     64.8,
+     78
+    ],
+    [
+     65.6,
+     85
+    ],
+    [
+     66.8,
+     91.4
+    ],
+    [
+     70.3,
+     96.3
+    ],
+    [
+     76.4,
+     98.6
+    ],
+    [
+     86,
+     99.8
+    ]
+   ],
+   "inner": [
+    [
+     64.6,
+     88
     ],
     [
      67,
-     92
-    ],
-    [
-     71.2,
      96.4
     ],
     [
-     82,
-     98
+     76,
+     100
     ]
    ],
-   "width": 5.1,
+   "width": 5,
    "surface": "asphalt",
-   "what": "out of the ferry landing, eastward"
+   "edge": "kerb",
+   "within": [
+    -60,
+    78.5,
+    34,
+    102
+   ],
+   "what": "out of the ferry landing, eastward; the pavement ends either side of it"
   },
   {
    "id": "corner.nsc_quay",
    "pts": [
     [
+     205.4,
+     74
+    ],
+    [
      206.8,
-     80
+     82
     ],
     [
-     207.8,
-     88
+     209.6,
+     89
     ],
     [
-     210.4,
-     93.4
+     214.4,
+     94.2
     ],
     [
-     216.6,
-     96.4
+     221,
+     97.4
     ],
     [
      230,
-     97.6
+     99.2
+    ],
+    [
+     242,
+     100.4
     ]
    ],
-   "width": 8.8,
+   "inner": [
+    [
+     204,
+     84
+    ],
+    [
+     207,
+     94.2
+    ],
+    [
+     218,
+     99.6
+    ]
+   ],
+   "width": 6.6,
    "surface": "asphalt",
-   "what": "between the quay road and the shore road; the kerb is let down"
+   "edge": "kerb",
+   "within": [
+    200,
+    226,
+    60,
+    102.6
+   ],
+   "what": "between the quay road and the shore road; the pavement ends either side of it"
   },
   {
    "id": "corner.nsc_gate",
    "pts": [
     [
-     363.6,
-     82
+     361.6,
+     80
     ],
     [
-     365.2,
-     89.8
+     362.4,
+     86
     ],
     [
-     369,
-     94.6
+     365.4,
+     91.4
+    ],
+    [
+     371.4,
+     94.8
     ],
     [
      380,
-     95.4
+     95.7
+    ],
+    [
+     392,
+     94
+    ],
+    [
+     402,
+     91.1
     ]
    ],
-   "width": 6.6,
+   "inner": [
+    [
+     362,
+     87
+    ],
+    [
+     364,
+     95.6
+    ],
+    [
+     376,
+     97.4
+    ]
+   ],
+   "width": 5.8,
    "surface": "asphalt",
    "what": "out of the yard's gate, eastward"
+  },
+  {
+   "id": "corner.nsc_gate_mouth",
+   "pts": [
+    [
+     362,
+     90
+    ],
+    [
+     362,
+     100
+    ]
+   ],
+   "width": 5,
+   "surface": "asphalt",
+   "what": "the yard road's last metres, into the shore road"
   },
   {
    "id": "corner.nsc_foot_w",
    "pts": [
     [
-     466,
-     92
+     466.4,
+     100
     ],
     [
-     464.8,
-     83
+     465.9,
+     90
     ],
     [
-     462.8,
+     463.8,
+     82
+    ],
+    [
+     459,
      77.2
     ],
     [
-     447,
-     75.9
+     452,
+     75.4
+    ],
+    [
+     444,
+     77
+    ],
+    [
+     434,
+     81
     ]
    ],
-   "width": 6.2,
+   "inner": [
+    [
+     467,
+     88
+    ],
+    [
+     465.6,
+     76.6
+    ],
+    [
+     452,
+     73.8
+    ]
+   ],
+   "width": 5.4,
    "surface": "asphalt",
    "what": "Quarry Road's foot, toward the city"
   },
@@ -2132,23 +2258,45 @@
    "id": "corner.nsc_foot_e",
    "pts": [
     [
+     466.3,
+     100
+    ],
+    [
+     468,
+     89
+    ],
+    [
+     471,
+     80.6
+    ],
+    [
+     475.8,
+     75.4
+    ],
+    [
+     482.4,
+     71.6
+    ],
+    [
+     490,
+     69.4
+    ]
+   ],
+   "inner": [
+    [
+     467.6,
+     86
+    ],
+    [
      470,
-     90
-    ],
-    [
-     470.4,
-     81
-    ],
-    [
-     472.8,
      76
     ],
     [
-     479.4,
-     72.4
+     478,
+     71
     ]
    ],
-   "width": 4.6,
+   "width": 5.6,
    "surface": "asphalt",
    "what": "Quarry Road's foot, toward the road out"
   },
@@ -2156,8 +2304,16 @@
    "id": "corner.nsc_bend",
    "pts": [
     [
-     456.6,
-     236
+     460,
+     206
+    ],
+    [
+     459.4,
+     222
+    ],
+    [
+     457.2,
+     238
     ],
     [
      453,
@@ -2176,8 +2332,16 @@
      284.8
     ],
     [
-     414,
-     288
+     416,
+     289.4
+    ],
+    [
+     404,
+     291.4
+    ],
+    [
+     396,
+     291.5
     ]
    ],
    "width": 5.8,
@@ -2188,25 +2352,69 @@
    "id": "corner.nsc_round",
    "pts": [
     [
-     -88,
-     293.6
+     -78,
+     291.4
     ],
     [
-     -98,
-     294.6
+     -87,
+     292
     ],
     [
-     -107,
-     299
+     -97,
+     294
     ],
     [
-     -118,
-     308.4
+     -106,
+     297.8
+    ],
+    [
+     -113,
+     302.4
+    ],
+    [
+     -119,
+     307.4
+    ],
+    [
+     -125,
+     311
     ]
    ],
    "width": 6,
    "surface": "asphalt",
-   "what": "off High Street into the round; the kerb is let down"
+   "within": [
+    -130,
+    -94,
+    280,
+    320
+   ],
+   "what": "off High Street into the round; the pavement ends before it"
+  },
+  {
+   "id": "corner.nsc_round_mouth",
+   "pts": [
+    [
+     -86,
+     291.5
+    ],
+    [
+     -101,
+     291.3
+    ],
+    [
+     -110,
+     291
+    ]
+   ],
+   "width": 8.6,
+   "surface": "asphalt",
+   "within": [
+    -110,
+    -94,
+    280,
+    300
+   ],
+   "what": "where High Street and the round are one"
   },
   {
    "id": "corner.nsc_loading",
@@ -5430,6 +5638,22 @@
  "ends": [
   {
    "at": [
+    36.8,
+    282.8
+   ],
+   "of": "path.nsc_blue_door",
+   "what": "the blue door in the wall, and a bench beside it"
+  },
+  {
+   "at": [
+    89,
+    282.8
+   ],
+   "of": "path.nsc_red_door",
+   "what": "the red door in the wall, and coal for it"
+  },
+  {
+   "at": [
     -52,
     323
    ],
@@ -5590,7 +5814,9 @@
     430
    ],
    "of": "path.nsc_allotments",
-   "what": "the last plot's gate"
+   "out": -1,
+   "fray": 1,
+   "what": "the last plot, and a bench: the lane runs out into the grass"
   },
   {
    "at": [
@@ -5598,7 +5824,9 @@
     428
    ],
    "of": "path.nsc_allotments_e",
-   "what": "the last plot's gate"
+   "out": 1,
+   "fray": 1,
+   "what": "the last plot, and its water butt: the lane runs out into the grass"
   }
  ],
  "culverts": [
@@ -6666,7 +6894,7 @@
    "surface": "slab",
    "pts": [
     [
-     352.4,
+     348.8,
      80.9
     ],
     [
@@ -6674,6 +6902,23 @@
      80.9
     ]
    ]
+  },
+  {
+   "id": "path.nsc_spire_church",
+   "name": "before the church with the spire",
+   "width": 4,
+   "surface": "slab",
+   "pts": [
+    [
+     12,
+     326.6
+    ],
+    [
+     12,
+     330.2
+    ]
+   ],
+   "upper": 1
   },
   {
    "id": "path.nsc_round_church",
@@ -6954,6 +7199,231 @@
     ]
    ],
    "upper": 1
+  },
+  {
+   "id": "path.nsc_goods_way",
+   "name": "the carts' way from Office Street up to the goods lane",
+   "width": 3,
+   "pts": [
+    [
+     107,
+     189.4
+    ],
+    [
+     102.6,
+     188.8
+    ],
+    [
+     100.2,
+     185.4
+    ],
+    [
+     99.8,
+     176
+    ],
+    [
+     99.8,
+     162
+    ],
+    [
+     100,
+     152.2
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_ware_link",
+   "name": "from the warehouse lane to the stair up to Office Street",
+   "width": 1.8,
+   "surface": "slab",
+   "pts": [
+    [
+     156.4,
+     137.4
+    ],
+    [
+     150.4,
+     137.4
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_ware_end",
+   "name": "round the end of the last warehouse",
+   "width": 1.6,
+   "pts": [
+    [
+     312.8,
+     137.4
+    ],
+    [
+     318.4,
+     134.4
+    ],
+    [
+     321.4,
+     127
+    ],
+    [
+     321.2,
+     115
+    ],
+    [
+     318,
+     107.6
+    ],
+    [
+     312.6,
+     106.2
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_rope_ramp",
+   "name": "the rope yard's way down to the lane",
+   "width": 3.4,
+   "pts": [
+    [
+     288.6,
+     145.8
+    ],
+    [
+     296,
+     145.6
+    ],
+    [
+     301.6,
+     143.8
+    ],
+    [
+     305.2,
+     140.2
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_brook",
+   "name": "from the laundry's green over the brook to Quarry Road",
+   "width": 1.2,
+   "pts": [
+    [
+     419.4,
+     93.6
+    ],
+    [
+     429.4,
+     96
+    ],
+    [
+     431.6,
+     103
+    ],
+    [
+     431.4,
+     109.6
+    ],
+    [
+     434,
+     113.3
+    ],
+    [
+     439.4,
+     113.4
+    ],
+    [
+     447,
+     114.4
+    ],
+    [
+     455,
+     116.6
+    ],
+    [
+     462,
+     117.6
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_blue_door",
+   "name": "from the Long Stair to the blue door in the wall",
+   "width": 1.1,
+   "pts": [
+    [
+     56.4,
+     254.4
+    ],
+    [
+     50,
+     258.6
+    ],
+    [
+     43,
+     268
+    ],
+    [
+     38.4,
+     277
+    ],
+    [
+     36.8,
+     282.8
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_hill_walk",
+   "name": "over the hill from the Long Stair to the stair by the park",
+   "width": 1.2,
+   "pts": [
+    [
+     57.8,
+     254.4
+    ],
+    [
+     65,
+     259.6
+    ],
+    [
+     75,
+     270
+    ],
+    [
+     84,
+     276.4
+    ],
+    [
+     100,
+     278.4
+    ],
+    [
+     120,
+     276.4
+    ],
+    [
+     139.6,
+     273.4
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_red_door",
+   "name": "to the door in the wall",
+   "width": 1.1,
+   "pts": [
+    [
+     84,
+     276.2
+    ],
+    [
+     87.8,
+     279
+    ],
+    [
+     89,
+     282.8
+    ]
+   ]
   },
   {
    "id": "path.nsc_quarry",
@@ -10545,11 +11015,11 @@
    "poly": [
     [
      106,
-     204
+     203.4
     ],
     [
      161.6,
-     204
+     203.4
     ],
     [
      161.6,
@@ -10636,11 +11106,11 @@
      268
     ],
     [
-     330,
+     328,
      268
     ],
     [
-     330,
+     328,
      280
     ],
     [
@@ -10651,6 +11121,14 @@
   },
   {
    "id": "garden.nsc_back_row",
+   "grass": [
+    "0,0",
+    "1,0",
+    "3,0",
+    "5,0",
+    "4,1",
+    "5,1"
+   ],
    "poly": [
     [
      -50,
@@ -10662,11 +11140,11 @@
     ],
     [
      14,
-     276
+     274.8
     ],
     [
      -50,
-     276
+     274.8
     ]
    ]
   }
@@ -11104,7 +11582,11 @@
      135
     ],
     [
-     238,
+     232,
+     135
+    ],
+    [
+     244,
      135
     ],
     [
@@ -11112,7 +11594,11 @@
      135
     ],
     [
-     273,
+     268,
+     135
+    ],
+    [
+     280,
      135
     ],
     [
@@ -11126,6 +11612,22 @@
     [
      172.5,
      106.2
+    ],
+    [
+     150.6,
+     125.4
+    ],
+    [
+     153.4,
+     135.6
+    ],
+    [
+     321.9,
+     129.4
+    ],
+    [
+     322.8,
+     116.6
     ]
    ]
   },
@@ -11133,6 +11635,10 @@
    "street": "Tram Street",
    "on": 0,
    "at": [
+    [
+     202.8,
+     122.4
+    ],
     [
      189.2,
      124
@@ -11147,11 +11653,23 @@
     ],
     [
      202.8,
+     144.6
+    ],
+    [
+     202.8,
      156
     ],
     [
      189.2,
+     155.8
+    ],
+    [
+     202.8,
      166
+    ],
+    [
+     189.2,
+     173
     ],
     [
      202.8,
@@ -11162,12 +11680,24 @@
      183.6
     ],
     [
+     189.2,
+     196.8
+    ],
+    [
      202.8,
      197
     ],
     [
      189.2,
      209
+    ],
+    [
+     202.8,
+     210.6
+    ],
+    [
+     189.2,
+     219.6
     ],
     [
      202.8,
@@ -11191,11 +11721,23 @@
     ],
     [
      189.2,
+     257.6
+    ],
+    [
+     202.8,
+     263
+    ],
+    [
+     189.2,
      268
     ],
     [
      202.8,
      272
+    ],
+    [
+     189.2,
+     281
     ]
    ]
   },
@@ -11238,6 +11780,28 @@
     [
      150,
      211
+    ]
+   ]
+  },
+  {
+   "street": "the paths under the hill",
+   "on": 1,
+   "at": [
+    [
+     101.8,
+     166
+    ],
+    [
+     102,
+     182.6
+    ],
+    [
+     114.6,
+     211.2
+    ],
+    [
+     139.2,
+     212.7
     ]
    ]
   },
@@ -11406,6 +11970,10 @@
     [
      11,
      233.4
+    ],
+    [
+     -54.8,
+     217
     ]
    ]
   },
@@ -11420,6 +11988,22 @@
     [
      283.8,
      274
+    ],
+    [
+     229.1,
+     200.6
+    ],
+    [
+     256.1,
+     228.6
+    ],
+    [
+     307.1,
+     165.2
+    ],
+    [
+     296.9,
+     151.8
     ]
    ]
   },
@@ -11431,6 +12015,26 @@
     [
      59.3,
      338.6
+    ],
+    [
+     231.1,
+     305.6
+    ],
+    [
+     258.1,
+     337.2
+    ],
+    [
+     231.1,
+     369.2
+    ],
+    [
+     1.9,
+     305.6
+    ],
+    [
+     107.4,
+     369.2
     ]
    ]
   },
@@ -11445,6 +12049,14 @@
     [
      180,
      253.6
+    ],
+    [
+     155.8,
+     254.9
+    ],
+    [
+     140.3,
+     263.6
     ]
    ]
   },
@@ -11471,6 +12083,14 @@
     [
      58.9,
      307
+    ],
+    [
+     58.7,
+     245.8
+    ],
+    [
+     43.4,
+     266
     ]
    ]
   },
@@ -11481,7 +12101,7 @@
    "at": [
     [
      -88,
-     287.6
+     286.4
     ],
     [
      -72,
@@ -11636,6 +12256,26 @@
      284.8
     ],
     [
+     -99.6,
+     285.8
+    ],
+    [
+     -108.6,
+     303.4
+    ],
+    [
+     -157,
+     310.4
+    ],
+    [
+     -91.6,
+     306.4
+    ],
+    [
+     202.8,
+     287.6
+    ],
+    [
      111,
      296
     ],
@@ -11689,6 +12329,18 @@
     [
      152.4,
      308.4
+    ],
+    [
+     102.6,
+     310
+    ],
+    [
+     175.4,
+     310.4
+    ],
+    [
+     142.6,
+     307.8
     ]
    ]
   },
@@ -11699,7 +12351,7 @@
    "at": [
     [
      189.2,
-     299
+     298
     ],
     [
      202.8,
@@ -11708,6 +12360,14 @@
     [
      189.2,
      314
+    ],
+    [
+     202.8,
+     319.8
+    ],
+    [
+     189.2,
+     326.4
     ],
     [
      202.8,
@@ -11723,6 +12383,14 @@
     ],
     [
      189.2,
+     345.4
+    ],
+    [
+     202.8,
+     357
+    ],
+    [
+     189.2,
      361
     ],
     [
@@ -11735,11 +12403,15 @@
     ],
     [
      202.8,
+     378.6
+    ],
+    [
+     202.8,
      393
     ],
     [
      189.2,
-     396
+     393.4
     ]
    ]
   },
@@ -11831,6 +12503,14 @@
     [
      326,
      320.4
+    ],
+    [
+     297.5,
+     330.8
+    ],
+    [
+     316.5,
+     330.8
     ]
    ]
   },
@@ -12054,6 +12734,30 @@
     [
      421,
      90.4
+    ],
+    [
+     391.8,
+     98.6
+    ],
+    [
+     429.4,
+     100
+    ],
+    [
+     434.6,
+     114.6
+    ],
+    [
+     449.4,
+     116.6
+    ],
+    [
+     447.4,
+     69.6
+    ],
+    [
+     461.9,
+     65.8
     ]
    ]
   },
@@ -12061,6 +12765,14 @@
    "street": "Quarry Road",
    "on": 2,
    "at": [
+    [
+     422.6,
+     293.8
+    ],
+    [
+     475.9,
+     79.8
+    ],
     [
      474.4,
      88
@@ -12128,6 +12840,92 @@
    ]
   },
   {
+   "street": "today's streets",
+   "on": 0,
+   "kind": "post",
+   "at": [
+    [
+     -53.4,
+     65
+    ],
+    [
+     -41,
+     64.8
+    ],
+    [
+     36,
+     95.2
+    ],
+    [
+     1,
+     94.9
+    ],
+    [
+     195.4,
+     96.7
+    ],
+    [
+     -203.2,
+     140.8
+    ],
+    [
+     40,
+     237.4
+    ],
+    [
+     95.6,
+     198.2
+    ],
+    [
+     226,
+     142.7
+    ],
+    [
+     -52,
+     95.8
+    ],
+    [
+     -39,
+     95.8
+    ],
+    [
+     472.8,
+     67.6
+    ],
+    [
+     -344,
+     -8.4
+    ],
+    [
+     -279,
+     152.6
+    ],
+    [
+     -222.5,
+     157.4
+    ]
+   ]
+  },
+  {
+   "street": "the cargo quay",
+   "on": 0,
+   "kind": "yard mast",
+   "at": [
+    [
+     150,
+     24
+    ],
+    [
+     194,
+     24
+    ],
+    [
+     262,
+     24
+    ]
+   ]
+  },
+  {
    "street": "the quarry",
    "on": 2,
    "upper": 1,
@@ -12148,6 +12946,193 @@
    ]
   }
  ],
+ "keptEmpty": [
+  {
+   "id": "plot.nsc_waterside",
+   "letter": "A",
+   "name": "by the water",
+   "box": [
+    175.5,
+    199.5,
+    43,
+    59
+   ],
+   "road": "the quay road, along its east side",
+   "loading": "on its south side, 6 m of open yard before the quay's cranes",
+   "cars": "six on its north side, between it and the timber"
+  },
+  {
+   "id": "plot.nsc_shore",
+   "letter": "B",
+   "name": "on the shore road",
+   "box": [
+    97,
+    129,
+    71,
+    95
+   ],
+   "road": "the shore road, along its north side",
+   "loading": "on its south side, from the quay yard",
+   "cars": "eight on its east side, as far as the birches",
+   "now": "rock, heath and a few of today's spruce; half a metre to level"
+  },
+  {
+   "id": "plot.nsc_west_heath",
+   "letter": "C",
+   "name": "on the west heath",
+   "box": [
+    -112,
+    -64,
+    170,
+    202
+   ],
+   "road": "Lower Street's west end, 25 m away: a gravel lane from (-50, 150.6) to (-62, 166) is wanted, and not drawn",
+   "loading": "on its east side, where the lane comes in",
+   "cars": "ten along its south side",
+   "now": "heath, rock and today's spruce; it falls 1.3 m from end to end"
+  }
+ ],
+ "airfield": {
+  "id": "room.nsc_airfield",
+  "status": "room only: nothing is drawn, and the ground north of y -372 is not made; its shore must lie west of x 4690 there, so that the runway's west end stands on rock",
+  "region": {
+   "x": [
+    4360,
+    5640
+   ],
+   "y": [
+    -372,
+    -92
+   ]
+  },
+  "ground": 52,
+  "runway": {
+   "x": [
+    4725,
+    5615
+   ],
+   "y": [
+    -292,
+    -262
+   ],
+   "length": 890,
+   "width": 30,
+   "surface": "paved"
+  },
+  "apron": {
+   "x": [
+    5060,
+    5190
+   ],
+   "y": [
+    -352,
+    -302
+   ]
+  },
+  "terminal": {
+   "x": [
+    5076,
+    5104
+   ],
+   "y": [
+    -366,
+    -355
+   ]
+  },
+  "freightShed": {
+   "x": [
+    5112,
+    5144
+   ],
+   "y": [
+    -366,
+    -355
+   ]
+  },
+  "hangars": [
+   {
+    "x": [
+     5200,
+     5236
+    ],
+    "y": [
+     -350,
+     -326
+    ]
+   },
+   {
+    "x": [
+     5244,
+     5280
+    ],
+    "y": [
+     -350,
+     -326
+    ]
+   }
+  ],
+  "cars": {
+   "x": [
+    5020,
+    5056
+   ],
+   "y": [
+    -364,
+    -350
+   ]
+  },
+  "road": {
+   "from": "Quarry Road, beside the loading lane",
+   "pts": [
+    [
+     5300,
+     -668
+    ],
+    [
+     5306,
+     -632
+    ],
+    [
+     5311,
+     -600
+    ],
+    [
+     5311,
+     -570
+    ],
+    [
+     5309,
+     -530
+    ],
+    [
+     5308,
+     -480
+    ],
+    [
+     5306,
+     -432
+    ],
+    [
+     5302,
+     -392
+    ],
+    [
+     5290,
+     -368
+    ],
+    [
+     5200,
+     -368
+    ],
+    [
+     5060,
+     -368
+    ]
+   ],
+   "rise": "30 m in 300, 1 in 10 if the slope is cut evenly"
+  },
+  "approach": "from the west over the strait, from the east over forest; the church's spire (71 m over the sea), the crane and every mast at the quay stand 230 m and more south of the runway's line"
+ },
  "day": [
   {
    "who": "yard gangs",
@@ -12965,8 +13950,8 @@
    "id": "scene.nsc_quarry",
    "name": "The quarry",
    "at": [
-    400,
-    330.2
+    408.2,
+    328.5
    ]
   },
   {
@@ -16867,19 +17852,19 @@
    "waterShare": 0.549,
    "paintM2": {
     "Silt": 279670.25,
-    "Grass": 75092,
-    "Dirt": 74256.25,
+    "Grass": 74763.75,
+    "Dirt": 74201.5,
     "Woodsfloor": 35656,
-    "Shelf": 24259,
-    "Heath": 20472.25,
-    "Talus": 9639.75,
+    "Shelf": 24239.25,
+    "Heath": 20453.5,
+    "Talus": 9629,
     "Irishmoss": 4182.25,
     "Mud": 3813.5,
-    "Tilled": 2648,
     "Rockweed": 2626,
-    "Ledge": 2097.5,
-    "Lawn": 1772,
-    "Path": 845,
+    "Tilled": 2560,
+    "Ledge": 2099.5,
+    "Lawn": 1799.75,
+    "Path": 1335.5,
     "Shingle": 570.25
    }
   },
@@ -16892,13 +17877,13 @@
    "paintM2": {
     "Woodsfloor": 85476.5,
     "Silt": 56618.25,
-    "Dirt": 40468.25,
-    "Grass": 34842.75,
+    "Dirt": 40461.75,
+    "Grass": 34835.25,
     "Heath": 21601.25,
     "Shelf": 17215.75,
     "Tilled": 6093,
     "Lawn": 3672.75,
-    "Path": 1420,
+    "Path": 1434,
     "Ledge": 794.75,
     "Talus": 302,
     "Irishmoss": 177.75,
@@ -16915,9 +17900,9 @@
     1920,
     1120
    ],
-   "fileSha256": "11286b9635ec13abb384a1cc61881f9c45c4f04e6dca14471551296e44fd791e",
+   "fileSha256": "302ed3de77e4bdb404409dd5c648b9a7b421f41bb14e207925790b675772ad29",
    "decode": "height = -24 + 48 x code / 65535",
-   "pixelsSha256": "c354b4913cdb6d4aa6038576702c0e88e2773fdbe942aa2db65b9468a3a057b7"
+   "pixelsSha256": "7a28d79d81384c5e8e84918c12de15f298748005e4f4a86c52a826459a741e48"
   },
   "harbour.still": {
    "file": "NewScotland_StillTex_plan.png",
@@ -16937,7 +17922,7 @@
     1920,
     1120
    ],
-   "fileSha256": "48c28bf5595f19367328dafeb70377ecb0b2d221cd361c904b46f4f3e10a8e83",
+   "fileSha256": "d853faadf33fd98051e067fb510e3c35f4fb3c5dc984f2487312c7ef3ca45eda",
    "kinds": [
     "Grass",
     "Marram",
@@ -16952,7 +17937,7 @@
     1920,
     1120
    ],
-   "fileSha256": "4e7a2575f1986c02899294786c3ff37a38d09a7494bf0062a15ad077c5b842c4",
+   "fileSha256": "cfb1c0cec487168c4154cb4ae6f1b6c259dbe81bf2194896518de728f391b141",
    "kinds": [
     "Ripple",
     "Shelf",
@@ -16967,7 +17952,7 @@
     1920,
     1120
    ],
-   "fileSha256": "3c4f8c69ebc9f228bda4e841bd8aa71639a4030d202e2eabd15f154fe5150e09",
+   "fileSha256": "446e5b376d47ea03d1ac2a09d8b6976ec18eb51884d84db8d0345fd68fc70bf3",
    "kinds": [
     "Marsh",
     "Sedge",
@@ -16982,7 +17967,7 @@
     1920,
     1120
    ],
-   "fileSha256": "22ffe26240e0d2c6b8af93ec06e9e4f981a21d921b823876fafb38573609f2ad",
+   "fileSha256": "d7f7549a8c7f45d3576a25d427fd64a788aff306703f8208dfbb027bc4778ff5",
    "kinds": [
     "Ledge",
     "Rockweed",
@@ -16997,7 +17982,7 @@
     1920,
     1120
    ],
-   "fileSha256": "0be13ce070e7094cf1722ead3a626091c860c40315b0c4cb03755ef04d101f00",
+   "fileSha256": "9de7f1d46f4b9e0eabb454bf4fc744d72a677b928f2fef12cd016e30b347cb60",
    "kinds": [
     "Eelgrass",
     "Irishmoss",
@@ -17012,7 +17997,7 @@
     1920,
     1120
    ],
-   "fileSha256": "48b82a311fd74cbf112c89ac1733cd667f3fbe8d7c323a6792b6ecff1b9cc229",
+   "fileSha256": "097f1d75ef02280f8803ef113f84c9d93119794b2aefd9ec3b4b9dd56ff241fb",
    "kinds": [
     "Path",
     "Woodsfloor",
@@ -17049,7 +18034,7 @@
     1920,
     560
    ],
-   "fileSha256": "137d9dd53d126fe71496aa6eac307826c56c740fc62e774a16fcc3bada15be93",
+   "fileSha256": "21c0fd08f0c88c618421e55e0e292263aedba332dede6645106a4756d90d3e76",
    "kinds": [
     "Grass",
     "Marram",
@@ -17064,7 +18049,7 @@
     1920,
     560
    ],
-   "fileSha256": "0e61cd3419e03aca573c55b58065463ab7d860ad5169455f90107ab6253f583b",
+   "fileSha256": "667a15bc0fe8d530cfcdcf11e77b6e35a0b1fcf8ab486c2e97bff5d09573543f",
    "kinds": [
     "Ripple",
     "Shelf",
@@ -17124,7 +18109,7 @@
     1920,
     560
    ],
-   "fileSha256": "f4d3cac536d79eebbb4e3f1fa130a91212f82188e04450df57897de596ea92a3",
+   "fileSha256": "93622ae99a42c0997eccb73c0d52b98ca8dd6fb23c3e003aa7c7494d815fcc70",
    "kinds": [
     "Path",
     "Woodsfloor",

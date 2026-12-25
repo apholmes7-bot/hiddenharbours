@@ -13,7 +13,7 @@
 | New Scotland, the harbour (today's) | 4360 to 5320 | -1212 to -652 | 960 x 560 m | (4840, -932) |
 | **New Scotland, the upper city (new)** | **4360 to 5320** | **-652 to -372** | **960 x 280 m** | **(4840, -512)** |
 
-The chart keeps 1,280 x 560 m free for this (its region 26). This plan needs 960 x 280 m of it and gives the rest back.
+The chart keeps 1,280 x 560 m free for this (its region 26). This plan needs 960 x 280 m of it. The rest is not needed for the city; its north strip, 1,280 x 280 m, is where an airfield would fit.
 The west edge lies on the strait's east edge, x 4360, and takes over the strait's own depths there, point by point: 20 m at y -652, 19 at y -572,
 33 at y -372. The sea door on the chart, the stretch of edge a boat may cross, becomes 280 m long, not 560. The road door to the harbour, where one walks and drives across, stays 960 m.
 
@@ -116,7 +116,8 @@ The yard's whistle and the ferry are its clock. It blows at seven, at noon, at o
 - **Before seven** the crews come down the Long Stair with their lunch tins. The first tram goes up empty and comes down full.
 - **Five to twelve** the keeper winds the red ball up its mast on Office Street. The captains have their watches out. At noon it falls, and the whistle blows with it.
 - **At five** the yard is out, and a quarter of an hour later the ferry is in. Everybody is on the hill at once, half of them going up.
-- **At dusk** the lamps come on a street at a time, from the quay to the top, and the lamp man walks just behind them.
+- **At dusk** the lamps come on a street at a time, from the quay to the top, and the lamp man walks just behind them. At eleven at night you still find your way: on every street, stair and quay the next lamp is never more than
+  about eight metres of black away. The sea walk, the allotments, the quarry's track and the open hill stay dark.
 
 ## The place
 
@@ -143,7 +144,7 @@ the whole west side, which is heath and spruce down to deep water, and the wood 
 
 One piece of today's harbour: **the south wall of the yard**. It goes out 11 to 35 m, round the slip. No other water beside the dock is deep enough to launch
 a ship of 92 m into, and the slip has to lie next to the shops that feed it. The dry dock, the cranes, the quay, the lane and the depths stay as they are. Eight knobs of bare rock, some seventy loose stones, some stacks of logs and
-stone, one light mast and the trees in the gaps give way to houses, and a parked car, an oil lorry, a dockhand and a few loose goods to a lorry's way or a new door. So do eleven street lamps, where the tram station, the lane behind the warehouses, the yard gate and Quarry Road
+stone, one light mast and the trees in the gaps give way to houses, and a parked car, an oil lorry, a trailer, a dockhand and a few loose goods to a lorry's way or a new door. So do twelve street lamps, where the tram station, the lane behind the warehouses, the yard gate and Quarry Road
 now stand; the new streets have their own. Three corners of today's roads get a wedge of paving, at the ferry landing, the cargo quay and the yard gate: a long trailer cuts inside the line its lorry takes. The brook keeps its bed; its last ten metres run on to the new shore.
 
 ## Settled here, until somebody says otherwise
@@ -152,6 +153,8 @@ The brief left these open. I took my own recommendation on each, and everything 
 
 1. **Two regions, not one bigger one.** The numbers of today's harbour stay.
 2. **The rest of the new rectangle stays wild**: spruce to the north, heath and cliff to the west. It keeps the city on its hill and costs no new picture. There is room for more streets later.
+   Three plots on a road are kept empty on purpose, one of them by the water ([sheet 2](../art/rigs/new-scotland-2/review/02-map.png), in gold). An airfield does not fit on this hill; there is room for one
+   right behind it, on level tops, with a runway of 890 m ([sheet 1](../art/rigs/new-scotland-2/review/01-two-ways.png)). The corners are in the intake page.
 3. **The yard's wall moves out.** It is the only part of today's harbour that moves.
 4. **The hull changes with the calendar at first**, one stage a season. Later, the player's own order decides how far she has grown.
 5. **The road up is Quarry Road**, one in ten at its steepest, so that a long lorry reaches High Street. It loads under the quarry's derrick, turns in one go

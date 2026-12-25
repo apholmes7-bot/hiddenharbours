@@ -20,7 +20,7 @@ class Sheet:
 rgb = lambda p: Image.open(p).convert('RGB')
 fit = lambda im, w: im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
 def ship(d, out):
-    s = Sheet().words('One hull, one year', 54).words('112 m of the great yard, shown at less than half size', 32, 0, 1)
+    s = Sheet().words('One hull, one year', 54).words('112 m of the great yard, less than half size. The ground is drawn as in summer', 32, 0, 1)
     for n, t in (('keel', 'Winter: a new keel'), ('spring', 'Spring: her ribs'), ('summer', 'Summer: plates, from the stern forward'), ('autumn', 'Early autumn: red lead and paint'), ('launch', 'Launch day, on the big tide'), ('afloat', 'And afloat at the quay')): s.words(t); im = fit(rgb('%s/%s.png' % (d, n)), W); k = 44 if n == 'afloat' else 0; s.pic(im.crop((0, k, W, k + 585)))
     s.save(out)
 def scenes(d, out, *what):

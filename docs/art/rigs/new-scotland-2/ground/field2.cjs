@@ -42,7 +42,7 @@ function height(x, y) {
   if (!land) return z;
   for (const b of P2.bluffs) { const l = b.line, x0 = l[0][0], x1 = l[l.length - 1][0]; if (x < x0 - 10 || x > x1 + 10) continue; const ly = lineAt(l, x), e = Math.min(sm(x0 - 10, x0 + 1, x), sm(x1 + 10, x1 - 1, x)); if (y < ly && y > ly - 18) z = lerp(z, Math.min(z, b.foot), e * sm(ly - 18, ly - 7, y)); if (y >= ly && y < ly + 24) z = lerp(z, lerp(b.top, z, sm(ly + 5, ly + 24, y)), e); }
   /* the warehouse yards: level with the shore road's back edge */
-  if (y > 103 && y < 141.6 && x > 154 && x < 318 && !(x > 206 && x < 216.4 && y > 126)) z = lerp(z, 4.2, sm(154, 158, x) * sm(318, 312, x) * sm(103, 105, y) * (x > 206 && x < 212 ? 0 : 1));
+  if (y > 103 && y < 141.6 && x > 154 && x < 318 && !(x > 206 && x < 209.4 && y > 126)) z = lerp(z, 4.2, sm(154, 158, x) * sm(318, 312, x) * sm(103, 105, y) * (x > 206 && x < 209.4 ? 0 : 1));
   for (const p of P2.pads) { const s = sdf(x, y, p.poly); if (s <= 0) z = p.z; else if (s < p.edge) z = lerp(p.z, z, sm(0, p.edge, s)); }
   /* the quarry's three steps */
   { const Q = P2.quarry, f = Q.faces, x0 = 366, x1 = 456; if (x > x0 - 14 && x < x1 + 10 && y > 299 && y < 412) { const e = Math.min(sm(x0 - 14, x0 + 3, x), sm(x1 + 10, x1 - 2, x)), l = f.map(a => lineAt(a.line, clamp(x, a.line[0][0], a.line[a.line.length - 1][0]))); let v = null; if (y >= l[2]) v = lerp(f[2].top, z, sm(l[2] + 8, l[2] + 38, y)); else if (y >= l[1]) v = f[1].top; else if (y >= l[0]) v = f[0].top; else if (y > 318) v = Q.floor; if (v != null) z = lerp(z, v, e); }

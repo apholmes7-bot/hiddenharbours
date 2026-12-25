@@ -24,11 +24,11 @@
    "what": "the ground of both regions, but for the yard's, with all terrace walls, streets, stairs and the brook; the tram with its two stations and both cars, the tea room at Halfway, the look-out. Today's houses stand among the new walls; today's spruce grows on the plots until their houses come",
    "buildings": 3,
    "frontDoors": 3,
-   "things": 385,
-   "newPieces": 153,
-   "givesWay": 399,
-   "paving": 97,
-   "newPicturesMB": 27.23
+   "things": 434,
+   "newPieces": 168,
+   "givesWay": 406,
+   "paving": 120,
+   "newPicturesMB": 30.23
   },
   {
    "id": "warehouses",
@@ -36,10 +36,10 @@
    "what": "seven warehouses, the lane behind, the iron bridges; the oil store on the quay",
    "buildings": 7,
    "frontDoors": 15,
-   "things": 105,
+   "things": 146,
    "newPieces": 22,
    "givesWay": 42,
-   "paving": 7,
+   "paving": 10,
    "newPicturesMB": 11.87
   },
   {
@@ -48,11 +48,11 @@
    "what": "seven houses, the time ball, the garden over them",
    "buildings": 8,
    "frontDoors": 10,
-   "things": 112,
-   "newPieces": 26,
+   "things": 109,
+   "newPieces": 25,
    "givesWay": 52,
    "paving": 12,
-   "newPicturesMB": 6.56
+   "newPicturesMB": 6.57
   },
   {
    "id": "rows",
@@ -60,11 +60,11 @@
    "what": "Rope Row, Middle Row, Long Row, Back Row, with their lamps, gardens and washing",
    "buildings": 19,
    "frontDoors": 47,
-   "things": 196,
-   "newPieces": 43,
-   "givesWay": 338,
+   "things": 251,
+   "newPieces": 50,
+   "givesWay": 335,
    "paving": 0,
-   "newPicturesMB": 23.97
+   "newPicturesMB": 24.13
   },
   {
    "id": "works",
@@ -72,11 +72,11 @@
    "what": "five small sheds and their yards",
    "buildings": 5,
    "frontDoors": 5,
-   "things": 37,
+   "things": 42,
    "newPieces": 25,
    "givesWay": 11,
    "paving": 1,
-   "newPicturesMB": 3.79
+   "newPicturesMB": 3.83
   },
   {
    "id": "yard",
@@ -88,7 +88,7 @@
    "newPieces": 42,
    "givesWay": 21,
    "paving": 3,
-   "newPicturesMB": 46.65
+   "newPicturesMB": 46.56
   },
   {
    "id": "high_street",
@@ -96,11 +96,11 @@
    "what": "shops, library, concert hall, hospital, the park; the lamps of Quarry Road, which makes it a street for lorries",
    "buildings": 12,
    "frontDoors": 35,
-   "things": 155,
-   "newPieces": 38,
+   "things": 164,
+   "newPieces": 36,
    "givesWay": 0,
    "paving": 8,
-   "newPicturesMB": 26.75
+   "newPicturesMB": 26.71
   },
   {
    "id": "church_street",
@@ -108,11 +108,11 @@
    "what": "the school, two churches, five rows",
    "buildings": 8,
    "frontDoors": 17,
-   "things": 70,
-   "newPieces": 24,
+   "things": 73,
+   "newPieces": 25,
    "givesWay": 0,
    "paving": 2,
-   "newPicturesMB": 14.48
+   "newPicturesMB": 14.27
   },
   {
    "id": "top",
@@ -120,11 +120,11 @@
    "what": "the last rows under the wood",
    "buildings": 8,
    "frontDoors": 23,
-   "things": 178,
+   "things": 191,
    "newPieces": 14,
    "givesWay": 0,
    "paving": 0,
-   "newPicturesMB": 13
+   "newPicturesMB": 12.99
   },
   {
    "id": "quarry",

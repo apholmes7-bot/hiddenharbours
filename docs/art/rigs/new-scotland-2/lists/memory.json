@@ -3,10 +3,10 @@
  "unit": "MiB, RGBA32, no mips; whole = every piece as its own picture; tiles = each different 8 px tile once; light = one channel",
  "parts": {
   "hill": {
-   "pieces": 158,
-   "whole": 27.33,
-   "tiles": 7.26,
-   "light": 0.29
+   "pieces": 173,
+   "whole": 30.34,
+   "tiles": 7.63,
+   "light": 0.3
   },
   "warehouses": {
    "pieces": 22,
@@ -15,44 +15,44 @@
    "light": 0.3
   },
   "offices": {
-   "pieces": 26,
-   "whole": 6.56,
-   "tiles": 2.92,
+   "pieces": 25,
+   "whole": 6.57,
+   "tiles": 2.91,
    "light": 0.24
   },
   "rows": {
-   "pieces": 43,
-   "whole": 23.97,
-   "tiles": 7.95,
+   "pieces": 50,
+   "whole": 24.13,
+   "tiles": 8.09,
    "light": 0.88
   },
   "works": {
    "pieces": 25,
-   "whole": 3.79,
-   "tiles": 1.5,
+   "whole": 3.83,
+   "tiles": 1.54,
    "light": 0.21
   },
   "yard": {
    "pieces": 41,
-   "whole": 33.01,
-   "tiles": 6.43,
+   "whole": 32.91,
+   "tiles": 6.41,
    "light": 0.74
   },
   "high_street": {
-   "pieces": 38,
-   "whole": 26.75,
-   "tiles": 10.44,
+   "pieces": 36,
+   "whole": 26.71,
+   "tiles": 10.42,
    "light": 1.12
   },
   "church_street": {
-   "pieces": 24,
-   "whole": 14.48,
-   "tiles": 5.24,
-   "light": 0.43
+   "pieces": 25,
+   "whole": 14.27,
+   "tiles": 5.17,
+   "light": 0.42
   },
   "top": {
    "pieces": 14,
-   "whole": 13.0,
+   "whole": 12.99,
    "tiles": 3.64,
    "light": 0.31
   },
@@ -63,44 +63,44 @@
    "light": 0.01
   },
   "only for a season or a scene": {
-   "pieces": 87,
-   "whole": 13.65,
-   "tiles": 2.59,
-   "light": 0.1
+   "pieces": 95,
+   "whole": 15.03,
+   "tiles": 2.89,
+   "light": 0.12
   }
  },
  "allNewArt": {
-  "pieces": 495,
-  "whole": 177.8,
-  "tiles": 53.49,
-  "light": 4.63
+  "pieces": 523,
+  "whole": 182.04,
+  "tiles": 54.25,
+  "light": 4.66
  },
  "eachRegionAlone": {
   "harbour": {
    "new": {
-    "pieces": 256,
-    "whole": 92.36,
-    "tiles": 27.55,
-    "light": 2.6
+    "pieces": 261,
+    "whole": 92.37,
+    "tiles": 27.59,
+    "light": 2.58
    },
    "from the kits other towns use, and today's harbour": {
-    "pieces": 411,
+    "pieces": 412,
     "whole": 90.14,
-    "tiles": 16.78,
+    "tiles": 16.79,
     "light": 1.46
    }
   },
   "upper": {
    "new": {
-    "pieces": 204,
-    "whole": 72.91,
-    "tiles": 26.29,
-    "light": 1.95
+    "pieces": 222,
+    "whole": 75.9,
+    "tiles": 26.86,
+    "light": 1.97
    },
    "from the kits other towns use, and today's harbour": {
-    "pieces": 74,
-    "whole": 2.28,
-    "tiles": 1.05,
+    "pieces": 75,
+    "whole": 2.37,
+    "tiles": 1.11,
     "light": 0.03
    }
   }
@@ -144,8 +144,8 @@
   }
  },
  "colours": {
-  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 495,
-  "of": 501
+  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 523,
+  "of": 529
  },
  "finnigansLanding": {
   "ownNewArt": 34.1,

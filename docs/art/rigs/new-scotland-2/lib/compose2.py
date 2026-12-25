@@ -37,6 +37,8 @@ def full(n):
         b = load(f'{cells}/{n}-below.png')[..., 3] > 0; e = np.zeros(b.shape, np.int32); q = np.zeros(b.shape[1], np.int32)
         for r in range(b.shape[0]): q = np.where(b[r], q + 1, 0); e[r] = q
         c['depth'] = e
+        if 'under' in c['j']:   # what lies on a slope under the water: how deep each pixel lies, from its own height
+            hh = load(f'{cells}/{n}-height.png').astype(np.int32); z = (hh[..., 0] * 256 + hh[..., 1]) / 1000 - 10; c['depth'] = np.where(b, np.floor((c['j']['under'] - z) * 24.5).astype(np.int32) + 1, 0)
     return c
 place = {}; items = []
 for i in scene['items']:

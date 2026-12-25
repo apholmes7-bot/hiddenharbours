@@ -23,7 +23,7 @@ The sheets show the game's own view with the pieces' own shadow masks laid over 
 
 ## New here
 
-501 pieces, each by day and at dusk, with its light, shadow, normals and heights, and with snow on them, but for the cats, the washing and other small things that need none. `bake/` holds them, one or more sheets for each part of the city, with `bake/manifest.json`.
+529 pieces, each by day and at dusk, with its light, shadow, normals and heights, and with snow on them, but for the cats, the washing and other small things that need none. `bake/` holds them, one or more sheets for each part of the city, with `bake/manifest.json`.
 
 - **The great yard**: the slip, one hull of 92 m in four stages and the same hull afloat, cradle, staging, shores, a hammerhead crane 34 m high at any heading, plate shop, foundry, mould loft, joiners' shed.
 - **The quay and Office Street**: seven warehouses with hoists and iron bridges; an oil store of two tanks and a pump house on the cargo quay; customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball.
@@ -45,13 +45,14 @@ trees, shore and land plants, people, vehicles, boats, marks, street furniture a
 
 - **Clothes and movements the people's kit lacks.** No hard hats, badge caps or leather aprons; nobody can kneel or swing a hammer. The list is in the intake page.
 - **Snow** lies on the new pieces only. Vehicles, goods and market stalls from other kits have no winter picture, as today.
-- **The ferry through the telescope** is a wider window, 60 x 34 m, shown at about two fifths of true size. The game has no such view yet.
+- **The ferry through the telescope** is a wider window, 66 x 37 m, shown at a little over a third of true size. The game has no such view yet.
 - **The slip shows one hull.** Later orders would want others.
 - **The sounds** are a list of words.
+- **The airfield** is only room on the plan (sheet 1): its ground is not made and nothing of it is drawn.
 
 ## What still reads wrong
 
-- **Today's cargo quay** has wide, plain stretches between the ships and the new row, though the oil store now fills one of them. The city makes them look emptier than they did. They were left, because the quay's places stay.
+- **Today's cargo quay** still has wide, plain stretches between the ships and the new row. The oil store, birches and flower beds along the shore road, a stall, hauled-out boats and staff cars help; one plot by the water is empty on purpose.
 - **Dusk is blue and rather dark**, as in all of today's pictures. The yard needs its lamps in the game to come alive.
 - **The look-out** cannot show what one looks at: the camera faces north and the sea lies south.
 - **Water is one flat colour** in these pictures: harbour, ponds and brook. The game's own water is not in them.

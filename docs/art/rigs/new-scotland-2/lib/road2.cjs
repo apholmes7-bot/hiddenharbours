@@ -10,6 +10,10 @@ put('const M = PPM, k = q.k;', `const M = PPM, k = ${NUM};`); put('hash2(c, q.k,
 put('hi(Math.floor(s / 300), q.k, 12)', `hi(Math.floor(s / 300), ${NUM}, 12)`); put('q.k + 13)', `${NUM} + 13)`, 2); put('hi(j, q.k, 14)', `hi(j, ${NUM}, 14)`); put('q.k, q.seed + 61)', `${NUM}, q.seed + 61)`, 2); put('q.k, q.seed + 62)', `${NUM}, q.seed + 62)`);
 put('const q = net.routes[rid[i]], x = i % W, y = (i / W) | 0, s = S[i]', 'const q = net.routes[rid[i]], x = i % W + ORG[0], y = ((i / W) | 0) + ORG[1], s = S[i]'); put('hash2(x, y, 491)', 'hash2(x + ORG[0], y + ORG[1], 491)'); put('hash2(x, y, 492)', 'hash2(x + ORG[0], y + ORG[1], 492)'); put('hash2(x, fy, 481)', 'hash2(x + ORG[0], fy, 481)');
 put('const x = new Float32Array(nS), y = new Float32Array(nS), s = new Float32Array(nS)', 'const x = new Float64Array(nS), y = new Float64Array(nS), s = new Float64Array(nS)');
+/* three wishes a way may bring: `within` [x0, x1, y0, y1] in metres of the region cuts it off square, `prc` is its rank against another carriage, `plain` leaves out the wheel tracks of a gravel yard */
+put('if (best > cut) continue;', 'if (best > cut) continue; if (q.within) { const X = (x + ORG[0] + .5) / PPM - 480, Y = 280 - (y + ORG[1] + .5) / PPM, w = q.within; if (X < w[0] || X >= w[1] || Y < w[2] || Y >= w[3]) continue; }');
+put('if (st > ws || (st === ws && q.pri > wp)) {', 'const rank = (r, foe) => foe === 1 && r.prc != null ? r.prc : r.pri; if (st > ws || (st === ws && rank(q, wr) > rank(wq, _b.role))) {');
+put('if (!sh) for (const tq of', 'if (!sh && !q.plain) for (const tq of');
 /* the blur: each place summed by itself, not carried along from the picture's edge */
 put('T[o + x] = s * k; s += A[o + Math.min(W - 1, x + r + 1)] - A[o + Math.max(0, x - r)]; }', 's = 0; for (let d = -r; d <= r; d++) s += A[o + clamp(x + d, 0, W - 1)]; T[o + x] = s * k; }');
 put('B[y * W + x] = s * k; s += T[Math.min(H - 1, y + r + 1) * W + x] - T[Math.max(0, y - r) * W + x]; }', 's = 0; for (let d = -r; d <= r; d++) s += T[clamp(y + d, 0, H - 1) * W + x]; B[y * W + x] = s * k; }');
