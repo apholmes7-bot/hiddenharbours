@@ -129,15 +129,31 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(hit, Is.Empty);
         }
 
+        /// <summary>Every straight piece of ground a passer-by walks: along the lanes, and from a lane's node to each station and door.</summary>
+        List<(Vector2 from, Vector2 to, string what)> Legs()
+        {
+            var lanes = _life.GetComponentInChildren<RoutineLanes>(true);
+            var legs = new List<(Vector2, Vector2, string)>();
+            for (int n = 0; n < lanes.NodeCount; n++)
+            {
+                int parent = lanes.NodeParents[n];
+                if (parent < 0) continue;
+                Vector2 at = lanes.NodePositions[n];
+                for (int v = 0; v < lanes.ViaCount[n]; v++) { Vector2 next = lanes.Via[lanes.ViaStart[n] + v]; legs.Add((at, next, lanes.NodeNames[n])); at = next; }
+                legs.Add((at, lanes.NodePositions[parent], lanes.NodeNames[n]));
+            }
+            foreach (var station in _life.GetComponentInChildren<RoutineStations>(true).Stations)
+                legs.Add((lanes.NodePositions[lanes.IndexOfNode(station.LaneNodeName)], station.Position, station.Id));
+            return legs;
+        }
+
         [Test]
         public void PassersBy_WalkClearOfEverythingSolid()
         {
             var solids = Solids();
             solids.AddRange(_life.GetComponentsInChildren<ParkedVehicle>(true).Select(v => (v.name, Box(v))));
-            var lanes = _life.GetComponentInChildren<RoutineLanes>(true);
-            var stations = _life.GetComponentInChildren<RoutineStations>(true).Stations;
             var hit = new SortedSet<string>(StringComparer.Ordinal);
-            void Walk(Vector2 a, Vector2 b, string what)
+            foreach (var (a, b, what) in Legs())
             {
                 int steps = Mathf.CeilToInt(Vector2.Distance(a, b) / 0.1f);
                 for (int i = 0; i <= steps; i++)
@@ -147,16 +163,42 @@ namespace HiddenHarbours.Tests.EditMode
                         if (p.x > box.xMin - Shoulder && p.x < box.xMax + Shoulder && p.y > box.yMin - Shoulder * 0.5f && p.y < box.yMax + Shoulder * 0.5f) hit.Add(what + " meets " + name);
                 }
             }
-            for (int n = 0; n < lanes.NodeCount; n++)
-            {
-                int parent = lanes.NodeParents[n];
-                if (parent < 0) continue;
-                Vector2 at = lanes.NodePositions[n];
-                for (int v = 0; v < lanes.ViaCount[n]; v++) { Vector2 next = lanes.Via[lanes.ViaStart[n] + v]; Walk(at, next, lanes.NodeNames[n]); at = next; }
-                Walk(at, lanes.NodePositions[parent], lanes.NodeNames[n]);
-            }
-            foreach (var station in stations) Walk(lanes.NodePositions[lanes.IndexOfNode(station.LaneNodeName)], station.Position, station.Id);
             Assert.That(hit, Is.Empty);
+        }
+
+        /// <summary>
+        /// A street's roadway is crossed where stripes are painted and nowhere else; a lane's where a street's pavement runs on over it.
+        /// The stripes are the ones the road floor was baked with (RoadFloorManifestTests holds the bake to this network).
+        /// </summary>
+        [Test]
+        public void PassersBy_AreOnARoadwayOnlyAtACrossing_AndNeverOverWater()
+        {
+            const float Pavement = 5.5f;   // from the middle of a street to the back of its walk
+            const string path = "Assets/_Project/Data/Terrain/FinnigansLandingRoads/FinnigansLandingRoadNetwork.json";
+            var network = Json.Parse(File.ReadAllText(path), path);
+            var crossings = network.Get("crossings").Items.Select(c => (route: c.Get("route").Text, box: c.Get("box").Items.Select(v => v.Float("a crossing")).ToArray())).ToArray();
+            var ways = network.Get("routes").Items.Where(r => r.Get("cls").Text is "town" or "lane").Select(r => (id: r.Get("id").Text, town: r.Get("cls").Text == "town",
+                half: (r.Has("w") ? r.Get("w").Float("a street") : DefaultStreet) / 2f, points: r.Get("pts").Items.Select(p => new Vector2(p.Items[0].Float("x"), p.Items[1].Float("y"))).ToArray())).ToArray();
+            static float Away(Vector2 p, Vector2[] line) => Enumerable.Range(0, line.Length - 1).Min(i => HandleUtility.DistancePointLine(p, line[i], line[i + 1]));
+            var plan = FinnigansLandingBuilder.LoadPlan();
+            float highest = plan.Region.TideMeanLevel + plan.Region.TideAmplitude;
+            var used = new HashSet<int>();
+            var wrong = new SortedSet<string>(StringComparer.Ordinal);
+            foreach (var (from, to, what) in Legs())
+                for (int i = 0, steps = Mathf.CeilToInt(Vector2.Distance(from, to) / 0.1f); i <= steps; i++)
+                {
+                    Vector2 p = Vector2.Lerp(from, to, steps == 0 ? 0f : i / (float)steps);
+                    if (plan.Ground.Field.ElevationAt(p) <= highest) wrong.Add(what + " walks over water");
+                    foreach (var way in ways)
+                    {
+                        if (Away(p, way.points) >= way.half) continue;
+                        if (!way.town && ways.Any(w => w.town && Away(p, w.points) < Pavement)) continue;
+                        int at = Array.FindIndex(crossings, c => c.route == way.id && p.x >= c.box[0] - 0.1f && p.x <= c.box[2] + 0.1f && p.y >= c.box[1] - 0.1f && p.y <= c.box[3] + 0.1f);
+                        if (at < 0) wrong.Add(what + " is on " + way.id + " with no crossing"); else used.Add(at);
+                    }
+                }
+            Assert.That(wrong, Is.Empty);
+            Assert.That(used.Count, Is.EqualTo(5), "the crossings they use");
         }
 
         [Test]
