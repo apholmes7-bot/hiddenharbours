@@ -76,7 +76,8 @@ namespace HiddenHarbours.Environment
         }
 
         /// <summary>The first seed, from <paramref name="drawn"/> on, whose weather will do for a new game
-        /// (<see cref="SeedWeather"/>): judged on this scene's own wind, the one the game begins in.</summary>
+        /// (<see cref="SeedWeather"/>): judged on this scene's own wind, the one the game begins in. When none of
+        /// <see cref="WorldSeedSettings.MostTries"/> will do, the authored seed, unjudged.</summary>
         public int FairSeed(int drawn)
         {
             if (_config == null) return drawn;

@@ -423,8 +423,9 @@ namespace HiddenHarbours.Tests.EditMode
                 .Select(x => x.ToString(format, System.Globalization.CultureInfo.InvariantCulture)));
         }
 
-        /// <summary>Drawn without the judgement, about one game in twenty has a season with no gale or keeps a dory
-        /// in too long. With it none does, and the table below is what a year holds.</summary>
+        /// <summary>The judgement turns away about one drawn number in six: an autumn or winter with no gale, a dory kept
+        /// in too long, or gales too close together in the first month. With it none has these, and the table below is
+        /// what a year holds.</summary>
         [Test]
         public void FiveHundredGames_AYearOfEach_IsFairToPlay()
         {
@@ -539,11 +540,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             EnvironmentService world = World();
             WorldSeedSettings s = Config().WorldSeed;
-            Assert.IsTrue(SeedWeather.WillDo(WorldSeeds.Authored, IslandWind().Profile, in s, GameConfig.DefaultDaysPerSeason),
-                "the seed it falls back on is fit itself");
             var watch = new Stopwatch();
             double worst = 0, sum = 0;
-            int drawn = 77, turned = 0;
+            int drawn = 77, turned = 0, longest = 0;
             for (int i = 0; i < Games; i++)
             {
                 drawn = WorldSeeds.After(drawn);
@@ -553,10 +552,36 @@ namespace HiddenHarbours.Tests.EditMode
                 worst = Math.Max(worst, watch.Elapsed.TotalMilliseconds);
                 sum += watch.Elapsed.TotalMilliseconds;
                 if (fair != drawn) turned++;
+                int tries = 1;
+                for (int n = drawn; n != fair && tries <= s.MostTries; n = WorldSeeds.After(n)) tries++;
+                longest = Math.Max(longest, tries);
                 Assert.AreEqual(fair, world.FairSeed(drawn), "the same number, the same game");
             }
-            TestContext.WriteLine($"  judging a draw: {sum / Games:0.00} ms on average, {worst:0.0} ms at worst; {turned} of {Games} drawn again");
+            TestContext.WriteLine($"  judging a draw: {sum / Games:0.00} ms on average, {worst:0.0} ms at worst; {turned} of {Games} drawn again; {longest} tries at most, of {s.MostTries}");
             Assert.Less(sum / Games, 16.0, "under a frame");
+            Assert.Less(longest, s.MostTries / 2, "no draw comes near the end of the walk, where the authored seed waits");
+        }
+
+        /// <summary>The seed a draw would end on if every try failed is the authored one. It is NOT one the judgement finds
+        /// fit: its first month's gales come closer together than a new game's may. It is the weather of the games older
+        /// than the draw, so it stays as it is. A dory is still never kept in longer than a new game allows.</summary>
+        [Test]
+        public void TheAuthoredSeed_IsTheLastResort_AndNotOneTheGameWouldChoose()
+        {
+            EnvironmentService world = World();
+            WorldSeedSettings s = Config().WorldSeed;
+            WindProfile law = IslandWind().Profile;
+            WeatherSeeds authored = WeatherOf(WorldSeeds.Authored);
+            Assert.IsFalse(SeedWeather.GalesComeApart(s.GaleAt, in authored, in law));
+            Assert.AreNotEqual(WorldSeeds.Authored, world.FairSeed(WorldSeeds.Authored));
+            int running = 0, most = 0;
+            for (int day = 0; day < 5 * Year; day++)
+            {
+                running = SeedWeather.DoryWorks(day, in authored, in law, in s) ? 0 : running + 1;
+                most = Mathf.Max(most, running);
+            }
+            TestContext.WriteLine($"  most days running a dory stays in, five years: {most}");
+            Assert.LessOrEqual(most, s.MostDaysIn);
         }
 
         [Test]
