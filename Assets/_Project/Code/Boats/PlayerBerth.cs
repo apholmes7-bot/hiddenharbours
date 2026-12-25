@@ -21,15 +21,72 @@ namespace HiddenHarbours.Boats
         [Tooltip("Water already allocated to the local fleet.")]
         public Rect Working;
 
+        [Tooltip("A quay face drawn below its lip: metres above chart datum of that lip. The hull then lies with " +
+                 "her drawn side at the drawn foot of the wall, at every tide. 0 = lie on the plan line (Face, Gap).")]
+        public float LipElevation;
+        [Tooltip("Which way that lip is drawn to run, in degrees clockwise from north, water to starboard.")]
+        public float WallBearing = 90f;
+
+        public bool HasDrawnWall => LipElevation > 0f;
+
+        // Out from the wall, over the water.
+        private Vector2 Seaward
+        {
+            get
+            {
+                float b = WallBearing * Mathf.Deg2Rad;
+                return new Vector2(Mathf.Cos(b), -Mathf.Sin(b));
+            }
+        }
+
+        // A hull is drawn in the three-quarter view: her depth is squashed, the wharf plan is not.
+        private float DrawnReachToWall(in HullFootprint hull, bool drawn)
+        {
+            float squash = drawn ? IsoGround.GroundDepthScale : 1f, reach = float.NegativeInfinity;
+            Vector2 seaward = Seaward;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 arm = hull.Corner(i) - hull.Center;
+                arm.y *= squash;
+                reach = Mathf.Max(reach, -Vector2.Dot(arm, seaward));
+            }
+            return reach;
+        }
+
+        // Straight down the screen from the lip to the sea, less what the same sea lifts the hull: the water
+        // level cancels, so one line serves every tide.
+        private float DrawnFootOffLip => -TidalRide.ScreenRise(LipElevation, 0f) * Seaward.y;
+
+        /// <summary>Metres of drawn water between her drawn side and the drawn foot of the wall. Negative when
+        /// she is drawn over the wall.</summary>
+        public float DrawnClearance(in HullFootprint hull) =>
+            Vector2.Dot(hull.Center - Face, Seaward) - DrawnFootOffLip - DrawnReachToWall(hull, true);
+
+        /// <summary>From where she is drawn against the wall to where she lies against it by plan. Everything
+        /// that measures a reach between ship and shore measures from there: only the picture stands off.
+        /// Whole while she lies as near the wall as the shift is long, gone at twice that.</summary>
+        public Vector2 PlanSide(in HullFootprint hull)
+        {
+            if (!HasDrawnWall) return Vector2.zero;
+            float apart = DrawnFootOffLip + DrawnReachToWall(hull, true) - Gap - DrawnReachToWall(hull, false);
+            return -Seaward * Mathf.Clamp(2f * apart - Mathf.Abs(DrawnClearance(hull)), 0f, Mathf.Max(0f, apart));
+        }
+
         public bool Fits(BoatHullDef hull) => hull != null && hull.LengthMeters <= Length
             && HullPresence.HalfBeamOf(hull) <= HalfBeam && hull.DraughtMeters <= Draught;
 
-        public Vector2 Centre(BoatHullDef hull)
+        public Vector2 Centre(BoatHullDef hull) => Centre(hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+
+        /// <summary>Where a hull of this size lies against this wall. The neighbours' berths along it take
+        /// their distance off the wall from here too, so two boats beside each other meet it alike.</summary>
+        public Vector2 Centre(float lengthMetres, float halfBeamMetres)
         {
-            float side = Gap + HullPresence.HalfBeamOf(hull);
+            if (HasDrawnWall)
+                return Face + Seaward * (DrawnFootOffLip + DrawnReachToWall(HullFootprint.FromHeading(
+                    Vector2.zero, Heading, lengthMetres, halfBeamMetres), true));
             return NorthHead
-                ? Face + Vector2.right * (Gap + hull.LengthMeters * .5f)
-                : Face + Vector2.down * side;
+                ? Face + Vector2.right * (Gap + lengthMetres * .5f)
+                : Face + Vector2.down * (Gap + halfBeamMetres);
         }
 
         /// <summary>From this berth's own wall out over the water, a unit step.</summary>
@@ -63,6 +120,7 @@ namespace HiddenHarbours.Boats
         // without cancelling drift along the wall or changing the water simulation.
         public Vector2 FenderOffset(in HullFootprint footprint)
         {
+            if (HasDrawnWall) return Seaward * Mathf.Max(0f, -DrawnClearance(footprint));
             float minX = float.PositiveInfinity, maxY = float.NegativeInfinity;
             for (int i = 0; i < 4; i++)
             {
@@ -96,6 +154,16 @@ namespace HiddenHarbours.Boats
             foreach (var slot in Slots)
                 if (slot.RegionId == region && slot.Approach.Contains(position)) return slot;
             return null;
+        }
+
+        /// <summary><see cref="PlayerBerth.PlanSide"/> at the berth she is in, or zero.</summary>
+        public Vector2 PlanSide(string region, Transform boat, BoatHullDef hull)
+        {
+            if (hull == null) return Vector2.zero;
+            var slot = At(region, boat.position);
+            if (slot == null || !slot.HasDrawnWall || !slot.Fits(hull)) return Vector2.zero;
+            return slot.PlanSide(HullFootprint.FromBowDirection(boat.position, boat.up, hull.LengthMeters,
+                HullPresence.HalfBeamOf(hull)));
         }
 
         /// <summary>
@@ -144,7 +212,10 @@ namespace HiddenHarbours.Boats
             const float tolerance = 1e-4f;
             foreach (var slot in Slots)
             {
-                if (slot.RegionId != region || slot.Deck.width <= 0) continue;
+                if (slot.RegionId != region) continue;
+                if (slot.HasDrawnWall && slot.Approach.Contains(outline.Center) &&
+                    slot.DrawnClearance(outline) < -tolerance) return true;
+                if (slot.Deck.width <= 0) continue;
                 if (slot.Working.width > 0)
                 {
                     var reserved = HullFootprint.FromHeading(slot.Working.center, 90f,
@@ -155,6 +226,16 @@ namespace HiddenHarbours.Boats
                 if (outline.SignedGapTo(deck) < slot.Gap - tolerance) return true;
             }
             return false;
+        }
+
+        /// <summary>A saved boat is laid clear of the drawn wall where she lay along it: a hand's breadth off the
+        /// planks, never the length of the berth away to its mark.</summary>
+        public void LayOffTheWall(Transform boat, BoatHullDef hull, string region)
+        {
+            var slot = hull != null ? At(region, boat.position) : null;
+            if (slot == null || !slot.HasDrawnWall || !slot.Fits(hull)) return;
+            boat.position += (Vector3)slot.FenderOffset(HullFootprint.FromBowDirection(boat.position, boat.up,
+                hull.LengthMeters, HullPresence.HalfBeamOf(hull)));
         }
 
         public bool FitAtMark(Transform boat, BoatHullDef hull, bool canDecline, string region)

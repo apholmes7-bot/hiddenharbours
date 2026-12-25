@@ -514,6 +514,8 @@ namespace HiddenHarbours.UI
         private void ReadPointer(IHelmInstruments instruments, SaveData save, in RadarPrefs prefs,
                                  in RadarSettings cfg, in RadarRigState st, Rect card)
         {
+            if (HelmPointer.StandsDown) return;
+
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {

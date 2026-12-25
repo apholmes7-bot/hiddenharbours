@@ -106,12 +106,20 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
+        /// <summary>The player's own berth on that face: the record that knows the wall as it is drawn.</summary>
+        public const string WallBerthRecordPath = "Assets/_Project/Data/Resources/PlayerBerths/NineMileCreekApron.asset";
+
         /// <summary>A wall berth on the G3 north face: the centre of the slot the wharf's register gives that
-        /// berth, on the builder's fender line for that hull moved with the face. The analytic plan keeps its own
-        /// packed line; the scene's wall boats lie where the register says, and this is the one place that reads it.</summary>
-        public static Vector2 WallBerth(int index, float halfBeamMetres) =>
-            new Vector2(NineMileCreekWharfWaterSide.WallCentres()[index],
-                        NineMileCreekMainland.BerthPos(index, halfBeamMetres).y + G.WallBerthShiftMetres);
+        /// berth, as far off the wall as the player's berth lays a hull of that beam, so her drawn side meets the
+        /// wall's drawn foot. The analytic plan keeps its own packed line; the scene's wall boats lie where the
+        /// register says, and this is the one place that reads it. An unknown beam is taken as the widest.</summary>
+        public static Vector2 WallBerth(int index, float halfBeamMetres)
+        {
+            var wall = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.PlayerBerth>(WallBerthRecordPath)
+                       ?? throw new Refusal("No berth record at " + WallBerthRecordPath);
+            float halfBeam = halfBeamMetres > 0f ? halfBeamMetres : NineMileCreekMainland.WidestResidentBeamMetres * 0.5f;
+            return new Vector2(NineMileCreekWharfWaterSide.WallCentres()[index], wall.Centre(0f, halfBeam).y);
+        }
 
         /// <summary>One road tile on disk: its asset, its sprite and its flags.</summary>
         public sealed class RoadTile
