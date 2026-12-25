@@ -1,3 +1,4 @@
+using System;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Environment
@@ -11,7 +12,8 @@ namespace HiddenHarbours.Environment
     {
         /// <summary>Looks per in-game hour. The gusts turn over in 0.4 h.</summary>
         public const int LooksPerHour = 2;
-        /// <summary>The same where the space between two gales counts, so that no short one is missed.</summary>
+        /// <summary>Finer where the space between two gales counts. A puff that reaches a gale between two looks, a
+        /// quarter of an hour apart, still goes unseen.</summary>
         public const int FirstMonthLooksPerHour = 4;
 
         /// <summary>Will this weather do for a new game? Stops at the first fault.</summary>
@@ -23,7 +25,7 @@ namespace HiddenHarbours.Environment
             for (int day = 0; day < days; day++)
             {
                 inRunning = DoryWorks(day, in seeds, in law, in s) ? 0 : inRunning + 1;
-                if (inRunning > s.MostDaysIn) return false;
+                if (inRunning > (day < s.MostDaysInEarlyToDay ? Math.Min(s.MostDaysInEarly, s.MostDaysIn) : s.MostDaysIn)) return false;
                 gale = gale || Blows(day, s.GaleAt, in seeds, in law);
                 if ((day + 1) % daysPerSeason != 0) continue;
                 if (!gale && seeds.Year.MustBlow(day)) return false;

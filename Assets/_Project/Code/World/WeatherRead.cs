@@ -11,8 +11,9 @@ namespace HiddenHarbours.World
     ///
     /// <para><b>Always true, never saved.</b> The wind is a pure function of <c>(worldSeed, gameTime)</c>,
     /// so the reading is recomputed every time he is asked and comes out the same (rule 5). The line he
-    /// picks from each pool is chosen by a hash of <c>(worldSeed, day)</c>: no new randomness, and the same
-    /// day always gets the same words.</para>
+    /// picks from each pool is chosen by a hash of <c>(worldSeed, day)</c>: no new randomness. The day's wind
+    /// always gets the same words in the same air; when the air thickens or clears (<see cref="AirNow"/>) the
+    /// outlook half changes with it.</para>
     ///
     /// <para>The REAL sim wind, not the shaded look: a storm band at the island's edge is presentation
     /// (Core's <c>LocalWeather</c>), and a man reading the harbour reads the weather the HUD and the boats
@@ -50,7 +51,7 @@ namespace HiddenHarbours.World
 
         /// <summary>
         /// Today's line for <paramref name="def"/>, from the live services: the environment's wind law,
-        /// the world seed and the clock's day. Null when any of them is missing (pre-boot, a test scene
+        /// the world seed, the clock's day and the air at this moment. Null when any of them is missing (pre-boot, a test scene
         /// without an environment): a missing read is better than an untrue one.
         /// </summary>
         public static string TodayLine(WeatherReadDef def)
@@ -59,7 +60,7 @@ namespace HiddenHarbours.World
             IEnvironmentService env = GameServices.Environment;
             IGameClock clock = GameServices.Clock;
             if (!(env is IWaveWindSource wind) || clock == null) return null;
-            return LineAt(def, wind, env.WorldSeed, clock.TotalSeconds, GameServices.SecondsPerDay);
+            return LineAt(def, wind, env.WorldSeed, clock.TotalSeconds, GameServices.SecondsPerDay, AirNow(def, env, clock));
         }
 
         /// <summary>
@@ -68,7 +69,7 @@ namespace HiddenHarbours.World
         /// he has no words.
         /// </summary>
         public static string LineAt(WeatherReadDef def, IWaveWindSource wind, int worldSeed, double totalSeconds,
-                                    float secondsPerDay)
+                                    float secondsPerDay, WeatherAir air = WeatherAir.Usual)
         {
             if (def == null || wind == null || !(secondsPerDay > 0f)) return null;
             int day = (int)System.Math.Floor(totalSeconds / secondsPerDay);
@@ -117,7 +118,7 @@ namespace HiddenHarbours.World
             if (!evening) return DayLine();
             return now == WindBand.Fresh ? Say(def.BlowingLines(now), nowWind) : Say(def.NightLines(ahead), aheadWind);
 
-            string DayLine() => LineFor(def, wind, worldSeed, day, secondsPerDay);
+            string DayLine() => LineFor(def, wind, worldSeed, day, secondsPerDay, air);
 
             string Say(string[] pool, Vector2 from) => pool.Length == 0
                 ? DayLine()
@@ -154,14 +155,23 @@ namespace HiddenHarbours.World
                            def.NightLookStepHours * perHour, out hardest);
         }
 
+        /// <summary>What the air does to a fair wind at the moment he is asked: a short view comes before the
+        /// winter's cold. Usual before <see cref="WeatherReadDef.AirFromDay"/>.</summary>
+        public static WeatherAir AirNow(WeatherReadDef def, IEnvironmentService env, IGameClock clock)
+        {
+            if (clock.DayIndex + 1 < def.AirFromDay) return WeatherAir.Usual;
+            if (env is IVisibilitySource sky && sky.VisibilityAt(clock.TotalSeconds) < def.ThickBelow) return WeatherAir.Thick;
+            return clock.Season == Season.HardWinter ? WeatherAir.Winter : WeatherAir.Usual;
+        }
+
         /// <summary>The line for a given day, from any wind source. Null when the asset has no words for
         /// the reading it got (the content tests forbid that).</summary>
         public static string LineFor(WeatherReadDef def, IWaveWindSource wind, int worldSeed, int day,
-                                     float secondsPerDay)
+                                     float secondsPerDay, WeatherAir air = WeatherAir.Usual)
         {
             if (def == null || wind == null) return null;
             Reading reading = Read(def, wind, day, secondsPerDay);
-            return Compose(def, in reading, worldSeed, day);
+            return Compose(def, in reading, worldSeed, day, air);
         }
 
         /// <summary>Read the day's wind: the morning look, the later look, and the outlook between them.</summary>
@@ -224,11 +234,12 @@ namespace HiddenHarbours.World
             return Mathf.FloorToInt((bearing + 22.5f) / 45f) % 8;
         }
 
-        /// <summary>The words for a reading: one now line and one outlook line, each picked by (seed, day).</summary>
-        public static string Compose(WeatherReadDef def, in Reading reading, int worldSeed, int day)
+        /// <summary>The words for a reading in this air: one now line and one outlook line, each picked by (seed, day).</summary>
+        public static string Compose(WeatherReadDef def, in Reading reading, int worldSeed, int day,
+                                     WeatherAir air = WeatherAir.Usual)
         {
             string[] nowPool = def.NowLines(reading.NowBand);
-            string[] outlookPool = def.OutlookLines(reading.Outlook);
+            string[] outlookPool = def.OutlookLines(reading.Outlook, air);
             if (nowPool.Length == 0 || outlookPool.Length == 0) return null;
 
             string now = nowPool[Pick(worldSeed, day, NowSalt, nowPool.Length)];

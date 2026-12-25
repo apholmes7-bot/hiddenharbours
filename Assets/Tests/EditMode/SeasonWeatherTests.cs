@@ -357,6 +357,43 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- what is said of it ------------------------------------------------------------------------
 
+        /// <summary>Asked at any hour of a day whose wind is fair, in fog he says he can't see far and to leave the dory,
+        /// in winter he speaks of the cold, and of a wind that is coming he always warns. On a clear day of the other
+        /// seasons, and all the first week, he says what he always said. The last two games had him send a man out in
+        /// fog under a rising wind.</summary>
+        [Test]
+        public void Basil_CallsNoThickAirAndNoWinterDayFair_AndTheFirstWeekKeepsItsWords([Values(1, 42, 2026, 900001, 7654321, 3749156, 339929)] int drawn)
+        {
+            string[] fair = { "Fair for", "good day to row", "enjoy it", "lovely row", "fit for rowing" };
+            var save = new NeighbourTalkFakes.Save();
+            EnvironmentService world = World(save);
+            save.Data.WorldSeed = world.FairSeed(drawn);
+            var clock = new NeighbourTalkFakes.Clock { Config = Config() };
+            GameServices.Clock = clock;
+            var basil = Load<WeatherReadDef>("NPCs/Dialogue/BasilWeatherRead.asset");
+            int thick = 0, winter = 0, usual = 0;
+            var inFog = new HashSet<WeatherOutlook>();
+            for (clock.Day = 0; clock.Day < Year; clock.Day++)
+                for (clock.Hour = 5f; clock.Hour <= 21f; clock.Hour += 1f)
+                {
+                    string said = WeatherRead.TodayLine(basil);
+                    string always = WeatherRead.LineFor(basil, world, world.WorldSeed, clock.Day, Config().SecondsPerDay);
+                    string where = $"seed {world.WorldSeed} day {clock.Day + 1} hour {clock.Hour}: '{said}'";
+                    bool fog = world.VisibilityAt(clock.TotalSeconds) < FogBelow, cold = clock.Season == Season.HardWinter;
+                    if (clock.Day < 7 || (!fog && !cold)) { usual++; Assert.AreEqual(always, said, where); continue; }
+                    if (fog) thick++; else winter++;
+                    WeatherOutlook outlook = WeatherRead.Read(basil, world, clock.Day, Config().SecondsPerDay).Outlook;
+                    if (fog) inFog.Add(outlook);
+                    Assert.IsNull(WeatherReadTests.LeavesOut(said, outlook, fog ? WeatherAir.Thick : WeatherAir.Winter), where);
+                    foreach (string word in fair) StringAssert.DoesNotContain(word, said, where);
+                }
+            Assert.Greater(thick, 200);
+            if (drawn == 3749156) CollectionAssert.Contains(inFog, WeatherOutlook.Building);
+            if (drawn == 339929) CollectionAssert.Contains(inFog, WeatherOutlook.HomeEarly);
+            Assert.Greater(winter, 100);
+            Assert.Greater(usual, 200);
+        }
+
         /// <summary>Basil names the wind of the hour he speaks for and how the day turns: every morning of two years,
         /// in other games than the authored, against the world as it stands at those hours.</summary>
         [Test]

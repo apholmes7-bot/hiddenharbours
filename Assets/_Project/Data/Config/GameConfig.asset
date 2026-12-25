@@ -69,7 +69,9 @@ MonoBehaviour:
     WorkToHour: 20
     WorkHoursTogether: 3
     MostDaysIn: 3
-    SeasonsJudged: 8
+    MostDaysInEarly: 2
+    MostDaysInEarlyToDay: 28
+    SeasonsJudged: 20
     MostTries: 32
   SeasonWeather:
     EarlySpring:
