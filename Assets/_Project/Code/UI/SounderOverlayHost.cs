@@ -257,6 +257,8 @@ namespace HiddenHarbours.UI
         private void ReadPointer(IHelmInstruments instruments, in SounderPrefs prefs,
                                  in DepthSounderSettings cfg, Rect card)
         {
+            if (HelmPointer.StandsDown) return;
+
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {

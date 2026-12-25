@@ -11,12 +11,10 @@ namespace HiddenHarbours.Tests.World.EditMode
     /// <summary>
     /// Two pins from the owner's 2026-08-20 eyeball pass on the rendered proofs.
     ///
-    /// <para><b>The chip is TabChipWidth, not TabCol.</b> The kit's chip is "the tab column plus the
-    /// 9 px it stands proud of the fore-edge" — and those 9 px are exactly the difference between a
-    /// five-character label fitting its lane (ChipChars × CellWidth = 25 px) and TASKS overflowing
-    /// its own chip art (TabCol − 2 × TabPad = 22 px), which is what the proofs showed. The test
-    /// stands on the BUILT hierarchy rather than on the constant the presenter happens to name, so a
-    /// regression to any wrong width goes red, not only a regression to the old one.</para>
+    /// <para><b>A five-letter label stays on its stub.</b> The proofs showed TASKS running over the end of
+    /// its own chip. The stubs now stand out past the cover, one tab column wide with the letters two
+    /// pixels in, and the test stands on the BUILT hierarchy, so any width or place that lets a label run
+    /// off its stub goes red.</para>
     ///
     /// <para><b>N is the book's key.</b> The owner's ruling; the tide table moved to Tab for it. The
     /// pin here holds the constant; the tide table's side is pinned beside its own class (UI tests),
@@ -43,7 +41,7 @@ namespace HiddenHarbours.Tests.World.EditMode
         }
 
         [Test]
-        public void EveryDrawnChipIsTheKitsChipWidth()
+        public void EveryLabelStaysOnItsStub()
         {
             var host = new GameObject("[NotebookChipTest]");
             NotebookPresenter p = host.AddComponent<NotebookPresenter>();
@@ -61,9 +59,13 @@ namespace HiddenHarbours.Tests.World.EditMode
 
                 foreach (RectTransform chip in chips)
                 {
-                    Assert.AreEqual(NotebookKit.TabChipWidth, (int)chip.sizeDelta.x,
-                        "a chip drawn at any other width either clips its label (TabCol did, " +
-                        "measured on the 2026-08-20 proofs) or stops matching the kit's fore-edge");
+                    var label = chip.GetComponentInChildren<UnityEngine.UI.Text>();
+                    int end = (int)label.rectTransform.anchoredPosition.x +
+                              NotebookKit.ChipChars * NotebookKit.CellWidth - NotebookKit.Slack;
+                    Assert.LessOrEqual(end, NotebookKit.TabCol, "five letters fit on the stub");
+                    Assert.GreaterOrEqual((int)chip.sizeDelta.x, NotebookKit.TabCol, "a stub is a tab column wide");
+                    Assert.GreaterOrEqual(chip.anchoredPosition.x, NotebookKit.SpreadWidthFor(p.Fit.Cols) - NotebookKit.TabCol,
+                                          "and stands clear of the cover");
                 }
             }
             finally
