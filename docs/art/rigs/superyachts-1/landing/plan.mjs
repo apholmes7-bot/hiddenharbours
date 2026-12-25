@@ -6,7 +6,7 @@ export const LIMITS = [                                   // how high a thing ma
   { fromM: 0, toM: CLEAR, heightM: 0.5, why: 'the clear circle: the largest rotor, 5.6 m, and 1.0 m round it' },
   { fromM: CLEAR, toM: TAIL, heightM: 0.5, why: 'the largest helicopter\'s tail ends 7.0 m from the middle and swings low' },
   { fromM: TAIL, toM: 8, heightM: 1.8, why: 'fence, gate, board, bench, buckets or reel' },
-  { fromM: 8, toM: 11.4, heightM: 4.6, why: 'the corners: the wind sock, its cloth counted at full stretch' },
+  { fromM: 8, toM: 12.2, heightM: 4.6, why: 'the wind sock, beside the circle and within the player\'s window, its cloth counted at full stretch' },
 ];
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const ring = (n, r, from) => Array.from({ length: n }, (_, k) => { const a = (from + k * 360 / n) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; });
@@ -22,18 +22,18 @@ const thing = (id, piece, x, y, dir) => ({ id, piece, at: [x, y], ...(dir == nul
 export const PLACES = {
   field: {
     id: 'landing.field', name: 'a mown field', on: 'grass', gateSide: 'S', seasons: true,
-    what: 'A circle cut in longer grass, the mark laid in flush limed stones, a worn way in from the south.',
-    things: [...rings(), ...lights(), thing('sock', 'sock', 7.3, 7.2), ...fence('picket', false, -7.7, 3, 2, 'S'), thing('board', 'board', 2.25, -7.95, 4), thing('bench', 'bench', -5.9, 6.1, 3), thing('fire', 'buckets', 2.6, 7.5, 4)],
+    what: 'A circle cut in longer grass, the ring and the H laid in flush limed stones, a worn way in from the south.',
+    things: [...rings(), ...lights(), thing('sock', 'sock', 9.9, 1.4), ...fence('picket', false, -7.7, 3, 2, 'S'), thing('board', 'board', 2.25, -7.95, 4), thing('bench', 'bench', -5.9, 6.1, 3), thing('fire', 'buckets', 2.6, 7.5, 4)],
   },
   gravel: {
-    id: 'landing.gravel', name: 'raked gravel', on: 'grass', gateSide: 'W', seasons: true,
-    what: 'Raked gravel inside flush timber boards, the mark in white shell between laths, a trodden way in from the west.',
-    things: [...rings(), ...lights(), thing('sock', 'sock', -7.2, 7.3), ...fence('rail', true, -7.75, 2, 2, 'W'), thing('board', 'board', -7.5, -5.6, 5), thing('bench', 'bench', 5.9, 6.1, 5), thing('fire', 'buckets', -2.4, 7.6, 4)],
+    id: 'landing.gravel', name: 'raked gravel', on: 'grass', gateSide: 'N', seasons: true,
+    what: 'Raked gravel inside flush timber boards, the ring and the H in crushed white shell, a trodden way in from the north.',
+    things: [...rings(), ...lights(), thing('sock', 'sock', -9.9, 1.4), ...fence('rail', false, 7.75, 2, 2, 'N'), thing('board', 'board', -5.9, -6.1, 4), thing('bench', 'bench', 6.1, 6.3, 5), thing('fire', 'buckets', -6.1, 6.3, 3)],
   },
   quay: {
     id: 'landing.quay', name: 'the corner of a quay', on: 'paving', gateSide: 'N', seasons: false, corners: ['se', 'sw', 'inland'],
-    what: 'Stone flags with a timber cap along the water, the mark in old paint, the gate on the land side to the north.',
-    things: [...rings(), ...lights(), thing('sock', 'sock', 7.15, 7.15), ...fence('quay', false, 7.7, 3, 3, 'N'), thing('board', 'board', -7.45, 5.2, 5), thing('bench', 'bench', -7.4, 2.2, 2), thing('fire', 'reel', -7.2, -4.7, 3)],
+    what: 'Stone flags with a timber cap along the water, the ring and the H in old paint, the gate on the land side to the north.',
+    things: [...rings(), ...lights(), thing('sock', 'sock', -9.9, 1.4), ...fence('quay', false, 7.7, 3, 3, 'N'), thing('board', 'board', -7.45, 4.3, 5), thing('bench', 'bench', -4.7, 6.72, 4), thing('fire', 'reel', -7.2, -4.7, 3)],
   },
 };
 // the quay the other way round, water to the south and the west: every place mirrored; the fence is the same both ways

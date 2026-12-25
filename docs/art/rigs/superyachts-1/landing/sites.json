@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/landing-sites@1",
  "status": "proposals: one spot for each region; the director may move any of them",
  "note": "atM is the middle of the circle in the region's own metres, x east, y north, (0, 0) the middle of the region. kind is a place in landing-places.json. Every distance is from the middle to the nearest edge of the thing, or to its own point where it has no drawn outline. readFrom says which files the numbers came from.",
- "rule": "A spot is safe when 16 x 16 m lies level and open: not on a road, a house, a crop or a nest, with nothing tall within 11.4 m of the middle.",
+ "rule": "A spot is safe when 16 x 16 m lies level and open: not on a road, a house, a crop or a nest, with nothing tall within 12.2 m of the middle.",
  "sites": [
   {
    "region": "region.cumberland",
@@ -195,20 +195,29 @@
    "name": "New Scotland",
    "sizeM": [960, 560],
    "kind": "landing.gravel",
-   "atM": [405, 50],
-   "where": "On the made ground east of the dock road, north of the dry dock's shop.",
+   "atM": [-153, 147],
+   "where": "On the west heath, the open shelf above the shore road, west of the terraces. Gravel, because a town will use it in every weather.",
    "why": [
-    "Level: 3.40 m at every point of the 16 m square.",
-    "The shore road and the dock road are 35 m and more from the middle, the yard's shop 37 m, the brook 40 m."
+    "Near level: 8.04 to 8.39 m over the clear circle, 7.98 to 8.46 m over the whole square.",
+    "The shore road is 44 m from the middle, below the rise; the nearest house 66 m, the nearest thing the key scenes have set down, a fern, 35 m.",
+    "Free in the city's proposed plan too: no house, street, lamp or changed ground of it comes nearer than 47 m, and that is the plot it keeps empty on this same heath."
    ],
-   "height": "3.40 to 3.40 m, worked out by the drawing's own height function.",
+   "height": "7.98 to 8.46 m, worked out by the drawing's own height function every half metre. The rake has half a metre to take off.",
    "readFrom": [
     "docs/art/rigs/new-scotland-1/ground/plan.json",
     "docs/art/rigs/new-scotland-1/ground/field.cjs",
-    "docs/art/rigs/new-scotland-1/ground/places.cjs"
+    "docs/art/rigs/new-scotland-1/ground/places.cjs",
+    "docs/art/rigs/new-scotland-1/scenes/nsc-key-scenes.json"
    ],
    "stillToCheck": [
-    "That the yard does not stack its goods here."
+    "A way on foot: 46 m from the bend of the shore road at (-207, 141), rising 3.4 m. None is drawn yet.",
+    "The spot given before, (405, 50), lies inside the shipyard of the city's plan and is given up."
+   ],
+   "alsoReadFrom": [
+    {
+     "file": "docs/art/rigs/new-scotland-2/ground/plan.json",
+     "where": "the plan of the city, an open proposal (pull request 2021): not in this repository until it is taken in"
+    }
    ]
   },
   {

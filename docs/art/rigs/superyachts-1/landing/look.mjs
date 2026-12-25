@@ -21,7 +21,7 @@ export function scene(kind, o) {
   const big = o.heli && o.heli[0] === 'heliTwinIsoRig' ? 'heli_twin' : 'heli_shroud';
   for (const t of things) { if (t.onlyFor && !t.onlyFor.includes(big)) continue; const f = () => { lay(t.piece, at(t.at), ...cell(t)); if (o.snow && P[t.piece + '_snow']) lay(t.piece + '_snow', at(t.at), ...cell(t)); }; if (!t.blocks) f(); else T.push([t.sortY, f]); }
   const stand = (s, x, y) => T.push([y, () => { const [X, Y] = at([x, y]); S.blit(s.im, X - s.pivot[0], Y - s.pivot[1]); }]);
-  for (const [x, y, dir, b] of o.people || [[1.7, -5.9, 4], [-3.4, 6.3, 3, 'harbourmaster']]) stand(person(dir, b), x, y);
+  for (const [x, y, dir, b] of o.people || [[1.7, -5.9, 4], [-3.0, 6.1, 3, 'harbourmaster']]) stand(person(dir, b), x, y);
   if (o.heli) { const [stem, dir] = o.heli, q = heli(stem, dir, o.night); stand(q, 0, 0); if (q.spawn && !o.empty) { const [x, y] = PLAN.pilotSpot(dir, q.spawn); stand(person(4, 'coastguard'), x, y); } }
   T.sort((a, b) => b[0] - a[0]).forEach(([, f]) => f());
   if (o.night) { const G = [0.27, 0.33, 0.47], lit = new Float32Array(W * H); for (const L of lamps) { const [x, y] = at(L.atM), r = L.reachM * M; for (let Y = Math.max(0, y - r | 0); Y < Math.min(H, y + r); Y++) for (let X = Math.max(0, x - r | 0); X < Math.min(W, x + r); X++) { const d = Math.hypot(X - x, Y - y) / r, v = d < 0.36 ? 1 : d < 0.68 ? 0.62 : d < 1 ? 0.3 : 0; lit[Y * W + X] = Math.max(lit[Y * W + X], v * L.strength); } } const c = [255, 211, 154]; for (let j = 0; j < W * H; j++) for (let q = 0; q < 3; q++) { const v = S.d[j * 4 + q]; S.d[j * 4 + q] = Math.min(255, v * (G[q] + lit[j] * 1.15 * c[q] / 255)); } for (const t of things) if (P[t.piece + '_lit']) lay(t.piece + '_lit', at(t.at)); }

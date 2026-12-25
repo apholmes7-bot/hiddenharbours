@@ -11,11 +11,11 @@
 (function (root) {
   'use strict';
   const M = 32, HALF = 8, KINDS = ['field', 'gravel', 'quay'], SEASONS = ['spring', 'summer', 'autumn', 'winter'], CORNERS = ['se', 'sw', 'inland'], FRAMES = 6;
-  // the mark, in metres from the middle, the same on every kind: one ring and three short bars that point at the middle.
-  // One of the bars always lies due north. No letter, no number, no cross.
-  const MARK = { ringIn: 5.18, ringOut: 5.62, barIn: 3.45, barOut: 4.75, barWidth: 0.52, bars: 3 };
+  // the mark, in metres from the middle, the same on every kind: the ring and the H the yachts carry on their own pads,
+  // and outside the ring one short bar that lies due north. stem: from the middle out to the inner and the outer side of each upright.
+  const MARK = { ringIn: 5.18, ringOut: 5.62, stemIn: 0.80, stemOut: 1.28, halfHigh: 1.72, crossHalf: 0.24, northIn: 5.70, northOut: 6.62, northWidth: 0.56 };
   const CLEAR = 6.6, CUT = 7.05;                         // the clear circle; where the mowing, the rake or the paving's own field ends
-  const GATE = { field: -90, gravel: 180, quay: 90 };    // the way from the middle to the gate, in degrees, 0 east, 90 north
+  const GATE = { field: -90, gravel: 90, quay: 90 };    // the way from the middle to the gate, in degrees, 0 east, 90 north
 
   // ---- colours. Five tones from dark to light, each list as the game's own ground has it ------------------------------------
   // grass: ground pass 10's season rows (Lawn_Hi cutA..C, Lawn_Lo letC, Grass_Hi rankA..D and straw, Grass_Lo thinA..B)
@@ -35,7 +35,7 @@
   const C = {
     conc: '#565c5b #777a74 #9c9c92 #a59e8e #b2a791', conc2: '#4f5655 #6c706c #8e8f87 #989384 #a89d89', granite: '#434b4d #646867 #8b8b87 #989083 #ac9d89', granite2: '#3c4448 #595e60 #7b7c7c #8a837a #a09381',
     fines: '#4f5049 #716b5c #978a74 #a18f73 #b09b7c', gravel: '#444846 #66635c #8e8477 #9a8a75 #ae997e', shell: '#817f72 #a59e8c #c4b9a0 #cdc2a8 #d8cfb8', stone: '#3a4243 #585b5a #7d7b76 #8c8374 #a4947e', gravel2: '#585952 #807b6e #b0a38e #b7a589 #c4ad8e', plank: '#414442 #5d5b54 #7e776b #8c7e6b #a18f75', plank3: '#4d493e #70614d #9a8061 #a48662 #b4956f', pile: '#282a28 #39322d #4d3e33 #624e3a #826a51',
-    limed: '#6e716a #92938a #b7b5a8 #c8c5b7 #d6d3c5', paint: '#8c928e #a9aca4 #c3c4ba #cfcec3 #d9d6c9', iron: '#0e1114 #171b21 #232a32 #333c46 #4a555f', snow: '#8fa3b0 #b3c4cd #d3dfe3 #e6eef0 #f5f9f8', spray: '#7f979c #a3b8ba #c4d3d2 #dbe5e2 #eff4f0', wet: '#3a4446 #4f5a5b #6a7373 #7f8683 #97998f',
+    bed: '#5c605d #777872 #8f8c82 #9a968b #aaa598', limed: '#6e716a #92938a #b7b5a8 #c8c5b7 #d6d3c5', paint: '#8c928e #a9aca4 #c3c4ba #cfcec3 #d9d6c9', iron: '#0e1114 #171b21 #232a32 #333c46 #4a555f', snow: '#8fa3b0 #b3c4cd #d3dfe3 #e6eef0 #f5f9f8', spray: '#7f979c #a3b8ba #c4d3d2 #dbe5e2 #eff4f0', wet: '#3a4446 #4f5a5b #6a7373 #7f8683 #97998f',
   };
   const hexInt = (h) => { const n = parseInt(h.slice(1), 16); return (0xff000000 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0; };
   const ramp = (s) => s.split(' ').map(hexInt), RC = {}; for (const k in C) RC[k] = ramp(C[k]);
@@ -67,8 +67,8 @@
   function slabAt(cx, cy, hl, hw, a, seed, wear) { const c = Math.min(hl, hw) * 0.34 * (wear == null ? 1 : wear), ca = Math.cos(a), sa = Math.sin(a), j = (k) => (hash(k, seed, 5) - 0.5) * 0.05 * (wear == null ? 1 : wear), P = [[-hl + c, -hw], [hl - c, -hw], [hl, -hw + c], [hl, hw - c], [hl - c, hw], [-hl + c, hw], [-hl, hw - c], [-hl, -hw + c]]; return P.map(([u, v], k) => { u += j(k); v += j(k + 9); return [cx + u * ca - v * sa, cy + u * sa + v * ca]; }); }
 
   // ---- the mark's own shape: how far outside it a place lies, 0 or less inside --------------------------------------------------
-  const BARS = [90, 210, 330].map((a) => a * R8);
-  function markAt(x, y) { const r = Math.hypot(x, y); let d = Math.max(MARK.ringIn - r, r - MARK.ringOut), id = 0; BARS.forEach((a, k) => { const u = x * Math.cos(a) + y * Math.sin(a), v = -x * Math.sin(a) + y * Math.cos(a), e = Math.max(MARK.barIn - u, u - MARK.barOut, Math.abs(v) - MARK.barWidth / 2); if (e < d) { d = e; id = k + 1; } }); return [d, id]; }
+  // and which part of it is nearest: 0 the ring, 1 the H, 2 the bar to the north
+  function markAt(x, y) { const r = Math.hypot(x, y), ax = Math.abs(x), ay = Math.abs(y), ring = Math.max(MARK.ringIn - r, r - MARK.ringOut), h = Math.min(Math.max(MARK.stemIn - ax, ax - MARK.stemOut, ay - MARK.halfHigh), Math.max(ax - MARK.stemIn, ay - MARK.crossHalf)), n = Math.max(MARK.northIn - y, y - MARK.northOut, ax - MARK.northWidth / 2), d = Math.min(ring, h, n); return [d, d === ring ? 0 : d === h ? 1 : 2]; }
 
   // ---- grass ----------------------------------------------------------------------------------------------------------------------
   // short turf: two mowings that lie the other way, a tone apart, and clumps a few blades wide
@@ -92,31 +92,33 @@
     const tones = [[RC.limed[1], RC.limed[2], RC.limed[3]], [RC.limed[1], RC.limed[3], RC.limed[4]], [RC.conc[1], RC.limed[2], RC.limed[3]], [RC.limed[1], RC.conc[4], RC.limed[3]]];
     const mid = (MARK.ringIn + MARK.ringOut) / 2, hw = (MARK.ringOut - MARK.ringIn) / 2;
     let a = 0.02, k = 0; const N = []; while (a < Math.PI * 2 - 0.05) { const l = 0.40 + hash(k, 7, 62) * 0.34; N.push([a, l]); a += (l + 0.07) / mid; k++; } const slack = (Math.PI * 2 - a + 0.02) / N.length; N.forEach(([q, l], i) => { const at = q + i * slack + l / 2 / mid; stone(S, slabAt(Math.cos(at) * mid, Math.sin(at) * mid, l / 2, hw * (0.92 + hash(i, 8, 62) * 0.16), at + Math.PI / 2, i + 100), tones[Math.floor(hash(i, 9, 62) * 4)], 61); });
-    BARS.forEach((b, i) => { let u = MARK.barIn, j = 0; while (u < MARK.barOut - 0.1) { const l = Math.min(MARK.barOut - u, 0.36 + hash(i, j, 63) * 0.16), ll = MARK.barOut - u - l < 0.2 ? MARK.barOut - u : l, c = u + ll / 2; stone(S, slabAt(Math.cos(b) * c, Math.sin(b) * c, ll / 2 - 0.03, MARK.barWidth / 2, b, i * 10 + j + 300), tones[Math.floor(hash(i, j, 64) * 4)], 61); u += ll; j++; } });
+    // a course of stones from one place to another, as wide as told
+    const course = (x0, y0, x1, y1, w, i) => { const L = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0), n = Math.max(1, Math.round(L / 0.62)), cut = [0]; for (let j = 1; j < n; j++) cut.push((j + (hash(i, j, 63) - 0.5) * 0.36) / n); cut.push(1); for (let j = 0; j < n; j++) { const c = (cut[j] + cut[j + 1]) / 2, l = (cut[j + 1] - cut[j]) * L; stone(S, slabAt(lerp(x0, x1, c), lerp(y0, y1, c), l / 2 - 0.03, w / 2, a, i * 10 + j + 300), tones[Math.floor(hash(i, j, 64) * 4)], 61); } };
+    const sm = (MARK.stemIn + MARK.stemOut) / 2, sw = MARK.stemOut - MARK.stemIn; for (const s of [-1, 1]) course(s * sm, -MARK.halfHigh, s * sm, MARK.halfHigh, sw, s + 2); course(-MARK.stemIn + 0.03, 0, MARK.stemIn - 0.03, 0, MARK.crossHalf * 2, 5); course(0, MARK.northIn, 0, MARK.northOut, MARK.northWidth, 6);
     rim(S, P, { n: 430, r0: 7.10, r1: 7.80, big: 12, small: 6, seed: 70, p: 1.1, keep: (q, r) => Math.abs(Math.atan2(Math.sin(q - g), Math.cos(q - g))) * r > 0.62 });
   }
 
   // ==== 2. gravel, raked, with a flush timber edge ==================================================================================
-  function bed(x, y, X, Y) { const n = vn(X / 11, Y / 8, 81), m = vn(X / 5, Y / 3.6, 82); return m > 0.80 ? RC.gravel2[1] : m < 0.17 ? RC.stone[2] : n > 0.62 ? RC.fines[2] : RC.gravel[2]; }
+  // the stones' own colour, in broad quiet patches
+  function bed(x, y, X, Y) { const m = vn(X / 9, Y / 6.4, 82); return m > 0.82 ? RC.bed[3] : RC.bed[2]; }
   function gravel(S, P) {
-    const E = 7.06, W = 0.24, n = 16, corner = (k, r) => { const a = (k + 0.5) / n * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r]; }, poly = (r) => Array.from({ length: n }, (_, k) => corner(k, r)), ci = 1 / Math.cos(Math.PI / n), inP = poly(E * ci), outP = poly((E + W) * ci);
-    // a little gravel that has walked over the edge, then the bed itself
-    S.each((x, y, X, Y) => { const a = Math.atan2(y, x), m = Math.PI * 2 / n, q = ((a % m) + m) % m - m / 2, flat = Math.hypot(x, y) * Math.cos(q), over = flat - E - W; if (over < 0) return bed(x, y, X, Y); return over < Math.pow(Math.max(0, vn(a * 7 + 40, 5, 83) - 0.42), 1.2) * 0.85 + (vn(X / 5, Y / 4, 84) - 0.62) * 0.3 ? (vn(X / 6, Y / 4, 85) > 0.6 ? RC.stone[2] : RC.gravel[2]) : undefined; });
-    S.calm(6);
-    // the rake: straight pulls side by side, five teeth to a pull, each line broken where the rake was lifted
-    const T = -0.30, ca = Math.cos(T), sa = Math.sin(T); for (let v = -7.4, row = 0; v < 7.4; v += 0.17, row++) { const pull = Math.floor(row / 5); if (row % 5 === 4) continue; let u = -7.6 + hash(pull, 0, 86) * 1.4, k = 0; while (u < 7.6) { const l = 1.0 + hash(row, k, 87) * 2.6, gap = 0.12 + hash(pull, k, 88) * 0.7, c = hash(row, k, 89); for (let q = u; q < u + l; q += 0.7 / M) { const w = v + Math.sin(q * 1.3 + pull * 2.1) * 0.05, x = q * ca - w * sa, y = q * sa + w * ca; if (!inside(inP, x, y)) continue; const X = Math.floor(S.px + x * M), Y = Math.floor(S.py - y * M); S.put(X, Y, c > 0.30 ? RC.gravel2[1] : RC.gravel[3]); if (c > 0.75) S.put(X, Y - 1, RC.fines[3]); } u += l + gap; k++; } }
-    // stones big enough to see one by one
-    for (let k = 0; k < 900; k++) { const a = hash(k, 1, 90) * Math.PI * 2, r = Math.sqrt(hash(k, 2, 90)) * 7.0, X = Math.round(S.px + Math.cos(a) * r * M), Y = Math.round(S.py - Math.sin(a) * r * M), w = 3 + Math.floor(hash(k, 3, 90) * 2), t = hash(k, 4, 90), K = t > 0.6 ? RC.gravel2 : t > 0.25 ? RC.conc2 : RC.stone; for (let i = 0; i < w; i++) { S.put(X + i, Y, K[3]); S.put(X + i, Y + 1, K[2]); if (i > 0) S.put(X + i, Y + 2, K[0 + 1]); } }
-    // the mark in white shell between flush laths
-    const L = 0.075;
-    S.each((x, y, X, Y, was) => { if (!was) return undefined; const [d, id] = markAt(x, y), e = d + (vn(X / 5, Y / 4, 91) - 0.5) * 0.03; if (d > L) return undefined; if (e > 0) { const r = Math.hypot(x, y), a = id ? 0 : Math.atan2(y, x) * r / 1.35, cut = !id && a - Math.floor(a) < 0.035; return cut ? RC.pile[1] : d > L * 0.5 ? RC.pile[3] : RC.plank3[1]; } const m = vn(X / 3.2, Y / 2.6, 92), q = vn(X / 9, Y / 8, 93); return m > 0.80 ? RC.shell[4] : m < 0.16 ? RC.shell[1] : q > 0.55 ? RC.shell[3] : RC.shell[2]; });
-    // where feet go, the shell is trodden thin and the rake's lines are lost
-    S.each((x, y, X, Y, was) => { if (!was) return undefined; const n0 = (vn(X / 7, Y / 6, 94) - 0.5) * 0.7 + (vn(X / 3, Y / 2.4, 95) - 0.5) * 0.3, way = x < -1.7 && x > -7.05 ? Math.abs(y + Math.sin(x * 1.2) * 0.12) - 0.27 + n0 * 0.7 : 9, mid = Math.hypot(x, y * 1.1) - 1.25 + (vn(X / 15, Y / 11, 98) - 0.5) * 2.3 + n0 * 0.5; if (Math.min(way, mid) > 0) return undefined; const [d] = markAt(x, y); if (d <= 0) return vn(X / 6, Y / 4, 96) > 0.55 ? RC.shell[1] : undefined; if (d <= L) return undefined; return vn(X / 8, Y / 5, 97) > 0.66 ? RC.fines[1] : RC.gravel2[1]; }); S.calm(4);
-    // the edge: boards let in flush, a peg inside each joint
-    for (let k = 0; k < n; k++) { const a = inP[k], b = inP[(k + 1) % n], c = outP[(k + 1) % n], d = outP[k], K = hash(k, 1, 98) > 0.42 ? RC.plank3 : RC.plank, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(...m), nx = m[0] / l, ny = m[1] / l, tx = -ny, ty = nx, up = ny - nx > 0;
-      shape(S, [a, b, c, d], (x, y, X, Y) => { const v = x * nx + y * ny - E, u = x * tx + y * ty; if (Math.abs(u) > Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 - 0.03) return RC.pile[0]; if (up ? v < 0.035 : v > W - 0.035) return RC.pile[1]; if (up ? v > W - 0.045 : v < 0.045) return K[3]; return vn(u * 2.4 + k * 9, v * 11, 99) > 0.68 ? K[1] : K[2]; });
-      for (const s of [-1, 1]) { const q = [m[0] * (1 - 0.05 / l) + tx * s * 1.12, m[1] * (1 - 0.05 / l) + ty * s * 1.12]; const X = Math.floor(S.px + (q[0] + nx * 0.17) * M), Y = Math.floor(S.py - (q[1] + ny * 0.17) * M); S.put(X, Y, RC.iron[2]); S.put(X + 1, Y, RC.iron[3]); S.put(X, Y + 1, RC.iron[1]); S.put(X + 1, Y + 1, RC.iron[2]); } }
-    rim(S, P, { n: 300, r0: 7.40, r1: 7.80, big: 9, small: 6, seed: 170, p: 1.2, keep: (q, r, k) => vn(q * 3.2 + 30, 1, 171) > 0.32 && Math.abs(Math.atan2(Math.sin(q - Math.PI), Math.cos(q - Math.PI))) * r > 0.7 });
+    const E = 7.06, W = 0.24, n = 16, corner = (k, r) => { const a = (k + 0.5) / n * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r]; }, poly = (r) => Array.from({ length: n }, (_, k) => corner(k, r)), ci = 1 / Math.cos(Math.PI / n), inP = poly(E * ci), outP = poly((E + W) * ci), g = GATE.gravel * R8, wx = Math.cos(g), wy = Math.sin(g), dropped = ((Math.round(g / (Math.PI * 2 / n)) - 1) % n + n) % n;
+    // a little gravel that has walked over the edge, more of it on the way to the gate, then the bed itself
+    const wayAt = (x, y, X, Y) => { const u = x * wx + y * wy, v = -x * wy + y * wx, k = (vn(X / 7, Y / 6, 94) - 0.5) * 0.7 + (vn(X / 3, Y / 2.4, 95) - 0.5) * 0.3; return [u, Math.abs(v) + k * 0.5, k]; };
+    S.each((x, y, X, Y) => { const a = Math.atan2(y, x), m = Math.PI * 2 / n, q = ((a % m) + m) % m - m / 2, flat = Math.hypot(x, y) * Math.cos(q), over = flat - E - W; if (over < 0) return bed(x, y, X, Y); const [u, v] = wayAt(x, y, X, Y); if (u > 6 && v < 0.66) return bed(x, y, X, Y); return over < Math.pow(Math.max(0, vn(a * 7 + 40, 5, 83) - 0.42), 1.2) * 0.85 + (vn(X / 5, Y / 4, 84) - 0.62) * 0.3 ? RC.bed[vn(X / 6, Y / 4, 85) > 0.6 ? 1 : 2] : undefined; });
+    // the rake: broad pulls that go round with the ring, every other one a tone paler, each broken off where the rake was lifted
+    S.each((x, y, X, Y, was) => { if (!was || !inside(inP, x, y)) return undefined; const r = Math.hypot(x, y) + (vn(X / 24, Y / 18, 86) - 0.5) * 0.16, k = Math.floor((r - 0.12) / 0.36); if (k < 4 || k % 2) return undefined; const n_ = Math.max(2, Math.round(k * 0.5)), a = (Math.atan2(y, x) / (Math.PI * 2) + 1 + hash(k, 1, 87)) * n_, f = a - Math.floor(a), l = 0.62 + hash(k, Math.floor(a) % n_, 88) * 0.30; return f < l ? RC.bed[3] : undefined; });
+    S.calm(14);
+    // stones big enough to see one by one, a few, and none on the mark
+    for (let k = 0; k < 70; k++) { const a = hash(k, 1, 90) * Math.PI * 2, r = Math.sqrt(hash(k, 2, 90)) * 6.9, x = Math.cos(a) * r, y = Math.sin(a) * r; if (markAt(x, y)[0] < 0.16) continue; const X = Math.round(S.px + x * M), Y = Math.round(S.py - y * M), w = 4 + Math.floor(hash(k, 3, 90) * 2); for (let i = 0; i < w; i++) { S.put(X + i, Y, RC.bed[4]); S.put(X + i, Y + 1, i ? RC.bed[3] : RC.bed[4]); if (i > 0) S.put(X + i, Y + 2, RC.bed[1]); } }
+    // the mark in crushed white shell, raked into the stones: it meets them in an uneven line
+    S.each((x, y, X, Y, was) => { if (!was) return undefined; const d = markAt(x, y)[0] + (vn(X / 5.5, Y / 4.6, 91) - 0.5) * 0.11 + (vn(X / 2.4, Y / 2.2, 89) - 0.5) * 0.04; if (d > 0) return undefined; const m = vn(X / 5, Y / 3.6, 92), q = vn(X / 13, Y / 11, 93); return m < 0.15 ? RC.shell[2] : q > 0.55 ? RC.shell[4] : RC.shell[3]; });
+    // where feet go, the rake's bands are lost and the shell is trodden thin
+    S.each((x, y, X, Y, was) => { if (!was) return undefined; const [u, v, k] = wayAt(x, y, X, Y), way = u > 1.9 ? v - 0.40 : 9, mid = Math.hypot(x, y * 1.1) - 1.0 + (vn(X / 15, Y / 11, 98) - 0.5) * 2.0 + k * 0.5; if (Math.min(way, mid) > 0) return undefined; if (markAt(x, y)[0] <= 0.05) return vn(X / 8, Y / 6, 96) > 0.70 && RC.shell.includes(was) ? RC.shell[1] : undefined; return vn(X / 10, Y / 7, 97) > 0.70 ? RC.bed[3] : RC.bed[2]; }); S.calm(8);
+    // the edge: boards let in flush, none where the way goes out to the gate
+    for (let k = 0; k < n; k++) { if (k === dropped) continue; const a = inP[k], b = inP[(k + 1) % n], c = outP[(k + 1) % n], d = outP[k], K = hash(k, 1, 98) > 0.42 ? RC.plank3 : RC.plank, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(...m), nx = m[0] / l, ny = m[1] / l, tx = -ny, ty = nx, up = ny - nx > 0;
+      shape(S, [a, b, c, d], (x, y, X, Y) => { const v = x * nx + y * ny - E, u = x * tx + y * ty; if (Math.abs(u) > Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 - 0.03) return RC.pile[1]; if (up ? v < 0.035 : v > W - 0.035) return RC.pile[2]; if (up ? v > W - 0.045 : v < 0.045) return K[3]; return vn(u * 2.4 + k * 9, v * 11, 99) > 0.68 ? K[1] : K[2]; }); }
+    rim(S, P, { n: 300, r0: 7.40, r1: 7.80, big: 9, small: 6, seed: 170, p: 1.2, keep: (q, r, k) => vn(q * 3.2 + 30, 1, 171) > 0.32 && Math.abs(Math.atan2(Math.sin(q - g), Math.cos(q - g))) * r > 0.86 });
   }
 
   // ==== 3. the corner of a quay: stone flags, a timber cap where the water is, a painted ring worn quiet =================================
@@ -124,14 +126,14 @@
     const wx = corner === 'se' ? 1 : corner === 'sw' ? -1 : 0, south = corner !== 'inland', CAP = 0.36, rows = 14, rh = 16 / rows;
     // courses of flags, each course broken at other places; landward the last flags stand in and out
     for (let r = 0; r < rows; r++) { const y0 = -HALF + r * rh, y1 = y0 + rh; let x = wx === -1 ? -HALF - hash(r, 0, 111) * 0.9 : -HALF + ((r * 0.53 + hash(r, 0, 111) * 0.45) % 1) * 1.5, k = 0; while (x < (wx === 1 ? HALF : HALF - 0.7)) { let l = 1.12 + hash(r, k, 112) * 0.86; if (wx !== 1 && x + l > HALF) l = HALF - x; const x0 = x, x1 = x + l, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, q = hash(r, k, 113);
-        const nn = HALF - y1, dw = cx + HALF, de = HALF - cx, ds = cy + HALF, land = Math.min(nn + 0.5, wx === -1 ? 9 : dw, wx === 1 ? 9 : de, south ? 9 : ds), out = (r === rows - 1 && q > 0.52) || (land < 1.0 && r < rows - 1 && q > 0.60) || (!south && r === 0 && q < 0.48);
+        const nn = HALF - y1, dw = cx + HALF, de = HALF - cx, ds = cy + HALF, land = Math.min(nn + 0.5, wx === -1 ? 9 : dw, wx === 1 ? 9 : de, south ? 9 : ds), out = (r === rows - 1 && q > 0.52 && Math.min(Math.abs(x0), Math.abs(x1)) > 1.1 && x0 * x1 > 0) || (land < 1.0 && r < rows - 1 && q > 0.60) || (!south && r === 0 && q < 0.48);
         const byCap = wx === 1 ? x1 > HALF - 1.2 : wx === -1 ? x0 < 1.2 - HALF : false;
         if (!out || byCap) { const t = hash(r, k, 114), K = t < 0.44 ? RC.conc2 : t < 0.70 ? RC.granite : t < 0.90 ? RC.conc : RC.granite2, g = 0.5 / M; S.box(x0 + g, y0 + g, x1 - g, y1 - g, (px, py, X, Y) => { const e = 1.1 / M, hx = px - x0 < x1 - px ? 0 : 1, hy = py - y0 < y1 - py ? 0 : 1, ch = hash(r * 4 + hx, k * 4 + hy, 116), chip = Math.min(px - x0, x1 - px) + Math.min(py - y0, y1 - py) < (ch > 0.86 ? 0.22 : ch > 0.5 ? 0.09 : 0.05); if (chip) return RC.granite2[1]; if (px + e > x1 - g || py - e < y0 + g) return K[1]; if (px - e < x0 + g || py + e > y1 - g) return K[3]; const m = vn(X / 27 + k * 3, Y / 15 + r * 5, 115); return m > 0.84 ? K[3] : m < 0.11 ? RC.granite2[2] : K[2]; });
           S.box(x0, y0, x1, y1, (px, py, X, Y, was) => was ? undefined : RC.granite2[0]); }
         x = x1; k++; } }
-    // the ring: a broad coat of old paint, gone at the joints and where wheels and feet have been
+    // the mark: a broad coat of old paint, gone at the joints and where wheels and feet have been
     const g = GATE.quay * R8;
-    S.each((x, y, X, Y, was) => { if (!was || was === RC.granite2[0]) return undefined; const [d] = markAt(x, y); if (d + (vn(X / 4, Y / 3.4, 121) - 0.5) * 0.05 > 0) return undefined; const joint = was === RC.conc2[1] || was === RC.granite[1] || was === RC.conc[1] || was === RC.granite2[1], a = Math.atan2(y, x), foot = Math.max(0, 1 - Math.abs(Math.atan2(Math.sin(a - g), Math.cos(a - g))) * 3.2), wear = vn(X / 11, Y / 8, 122) * 0.62 + vn(X / 4.2, Y / 3.2, 123) * 0.38 + foot * 0.10; if (wear > (joint ? 0.44 : 0.63)) return undefined; const m = vn(X / 13, Y / 9, 124); return joint ? RC.paint[1] : wear > 0.55 ? RC.paint[1] : m > 0.55 ? RC.paint[3] : RC.paint[2]; });
+    S.each((x, y, X, Y, was) => { if (!was || was === RC.granite2[0]) return undefined; const [d, id] = markAt(x, y); if (d + (vn(X / 4, Y / 3.4, 121) - 0.5) * 0.05 > 0) return undefined; const joint = was === RC.conc2[1] || was === RC.granite[1] || was === RC.conc[1] || was === RC.granite2[1], a = Math.atan2(y, x), foot = Math.max(0, 1 - Math.abs(Math.atan2(Math.sin(a - g), Math.cos(a - g))) * 3.2), wear = vn(X / 11, Y / 8, 122) * 0.62 + vn(X / 4.2, Y / 3.2, 123) * 0.38 + foot * 0.10 - (id ? 0.13 : 0); if (wear > (joint ? 0.44 : 0.63)) return undefined; const m = vn(X / 13, Y / 9, 124); return joint ? RC.paint[1] : wear > 0.55 ? RC.paint[1] : m > 0.55 ? RC.paint[3] : RC.paint[2]; });
     S.calm(5);
     // two drains let in the stone, clear of the ring
     for (const [dx, dy] of [[-2.1, 6.35], [wx === -1 ? 6.35 : -6.35, -2.1]]) { S.box(dx - 0.28, dy - 0.28, dx + 0.28, dy + 0.28, (x, y) => { const u = Math.max(Math.abs(x - dx), Math.abs(y - dy)); return u > 0.235 ? RC.granite[1] : u > 0.19 ? RC.iron[3] : Math.floor((x - dx + 0.2) * M / 3) % 2 ? RC.iron[1] : RC.iron[4]; }); }
@@ -154,29 +156,20 @@
     S.each((x, y, X, Y, was) => was && markAt(x, y)[0] < 0.03 ? 0 : undefined);
     if (f > 0 && f < 5) { const n = 210, R = REACH[f][1]; for (let i = 0; i < n; i++) { const a = (i + hash(i, 5, 203) * 0.9) / n * Math.PI * 2, r = 7.0 + hash(i, 6, 203) * 0.45, l = 0.42 + hash((i + f * 5) % n, 7, 203) * 0.36; if (r + l > R + 0.2) continue; const K = P[['rankA', 'rankB', 'rankD', 'straw'][i & 3]]; streak(S, a, r - 0.12, r + l, 0.15, K[2], K[3]); } }
   }
-  // a bank of dust rolling outward: lobes side by side along the circle, flat tones, the light ones to the upper left
-  function bank(S, a, r, size, wide, K, seed) { const n = 3 + Math.round(wide / 0.34), L = []; for (let k = 0; k < n; k++) { const t = n > 1 ? k / (n - 1) * 2 - 1 : 0, q = a + t * wide / 2 / r, e = size * (1 - 0.62 * t * t) * (0.78 + hash(k, seed, 211) * 0.5), w = r + (hash(k, seed, 212) - 0.5) * size * 0.9 - t * t * size * 0.8; L.push([Math.cos(q) * w, Math.sin(q) * w, e]); }
-    const b = L.reduce((o, p) => [Math.min(o[0], p[0] - p[2]), Math.min(o[1], p[1] - p[2]), Math.max(o[2], p[0] + p[2]), Math.max(o[3], p[1] + p[2])], [99, 99, -99, -99]), hit = (px, py, k) => L.some(([u, v, q]) => { const c = u - px, d = v - py; return c * c + d * d < q * q * k * k; });
-    S.box(b[0], b[1], b[2], b[3], (px, py) => !hit(px, py, 1) ? undefined : hit(px + size * 0.34, py - size * 0.40, 0.72) ? K[2] : hit(px + size * 0.12, py - size * 0.16, 0.96) ? K[1] : K[0]); }
-  function blownGravel(S, P, f) {
-    gust(f, 221, 44, 0.70, (a, r0, r1, s) => streak(S, a, r0, r1 - 0.22, 0.075 + s * 0.035, s > 0.6 ? RC.shell[1] : RC.fines[3]));
-    const dust = [[RC.gravel2[1], RC.fines[3], RC.gravel2[2]], [RC.fines[2], RC.gravel2[2], RC.gravel2[4]]], n = 15, T = []; const [, R] = REACH[f], ph = (f % 3) / 3;
-    for (let i = 0; i < n; i++) { if (hash(i, 5, 223) > THICK[f] * 0.86) continue; const a = (i + hash(i, 1, 222) * 0.6) / n * Math.PI * 2; for (let j = 0; j < 3; j++) { const u = (hash(i, 2, 222) + ph + j) / 3 % 1, r = lerp(R * 0.44, R - 0.35, u), life = Math.sin(Math.PI * clamp(u * 0.90 + 0.05, 0, 1)), q = a + swirl(r) * 1.6, size = (0.09 + 0.27 * life) * (f === 0 ? 0.62 : f === 5 ? 0.74 : 1); if (size < 0.12) continue; T.push([Math.cos(q) * r, Math.sin(q) * r, size, i, q, r, (0.6 + hash(i, 4, 224) * 1.5) * (0.4 + 0.7 * life) * (f === 0 ? 0.6 : 1)]); } }
-    T.sort((a, b) => b[1] - a[1] || a[0] - b[0]); for (const [, , z, s, q, r, w] of T) bank(S, q, r, z, w, dust[s & 1], s);
-  }
-  // the same stone, wet: every tone one step down
-  const WET = new Map(); for (const k of ['conc', 'conc2', 'granite', 'granite2', 'paint', 'pile', 'plank']) RC[k].forEach((c, i) => { if (i && !WET.has(c)) WET.set(c, RC[k][i - 1]); });
-  function blownQuay(S, P, f, dry) {
-    // fronts of wet driven outward over the stone. Behind each the flags are dark in fingers; along each a thin torn lip of spray; before it a few thrown drops
-    const [r0, R] = REACH[f], ph = (f % 3) / 3, n = 15, off = S.px - dry.px, stoneAt = (X, Y) => { const u = X - off, v = Y - off; return u >= 0 && v >= 0 && u < dry.w && v < dry.h ? dry.d[v * dry.w + u] : 0; }, T = [];
-    // one ray's fronts are all of one shape, so that each takes the next one's place when the loop comes round
-    for (let i = 0; i < n; i++) { if (hash(i, 6, 236) > THICK[f] * 0.90) continue; for (let j = 0; j < 4; j++) { if ((f === 0 || f === 5) && j & 1) continue; const u = (hash(i, 1, 232) + ph + j) / 4 % 1, r = lerp(Math.max(1.9, r0), R - 0.25, u), life = Math.sin(Math.PI * clamp(u, 0.06, 0.94)); T.push({ i, j: 0, r, a: (i + hash(i, 2, 233) * 0.8) / n * Math.PI * 2 + swirl(r) * 1.6, len: (0.9 + hash(i, 3, 234) * 1.3) * (0.40 + 0.80 * life), deep: (0.50 + hash(i, 4, 237) * 0.60) * (0.40 + 0.70 * life) }); } }
-    const lip = (q, t) => q.r - t * t * 0.10 * q.len + (vn(t * 3.2 + q.i * 9, q.j * 5, 235) - 0.5) * 0.17, W = (q, x, y) => { const e = Math.atan2(y, x) - q.a, t = Math.atan2(Math.sin(e), Math.cos(e)) * q.r * 2 / q.len; return Math.abs(t) > 1 ? null : [t, lip(q, t) - Math.hypot(x, y)]; };
-    for (const q of T) { const m = q.len / 2 + q.deep + 0.3, cx = Math.cos(q.a) * q.r, cy = Math.sin(q.a) * q.r; S.box(cx - m, cy - m, cx + m, cy + m, (x, y, X, Y) => { const g = W(q, x, y); if (!g) return undefined; const [t, d] = g, full = Math.sqrt(1 - t * t), back = q.deep * full * (0.45 + 1.1 * vn(t * q.len * 3.4 + q.i * 5, q.j * 3 + 20, 242)); return d > 0 && d < back ? WET.get(stoneAt(X, Y)) : undefined; }); }
-    S.calm(5);
-    for (const q of T) { const m = q.len / 2 + 0.4, cx = Math.cos(q.a) * q.r, cy = Math.sin(q.a) * q.r; S.box(cx - m, cy - m, cx + m, cy + m, (x, y) => { const g = W(q, x, y); if (!g) return undefined; const [t, d] = g, w = 0.115 * (1 - t * t) * (0.35 + 1.0 * vn(t * q.len * 2.2 + q.i * 3, q.j * 7 + 2, 243)); return d > -w * 0.5 && d < w ? (d < w * 0.35 ? RC.spray[3] : RC.spray[1]) : undefined; });
-      for (let k = 0; k < 3; k++) { if (hash(q.i * 9 + q.j, k, 238) > 0.60) continue; const a = q.a + (hash(q.i * 9 + q.j, k, 241) - 0.5) * q.len * 0.8 / q.r, o = q.r + 0.12 + hash(q.i * 9 + q.j, k, 239) * 0.26, l = 0.10 + hash(q.i * 9 + q.j, k, 240) * 0.10; streak(S, a - swirl(o), o, o + l, 0.10, RC.spray[2]); } }
-    S.calm(4);
+  // one long smooth stroke that goes round with the wind: fine at its tail, fullest near its head, its own paler half on the inner side
+  function sweep(S, a, r, len, w, out, c, c2) { const n = 26, A = [], B = [], C = []; for (let k = 0; k <= n; k++) { const u = k / n, q = a + u * len / r, e = r + u * out, h = w * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.72)), 0.65) / 2, p = (o) => [Math.cos(q) * (e + o), Math.sin(q) * (e + o)]; A.push(p(-h)); B.push(p(h)); C.push(p(h * 0.05)); } shape(S, A.concat(B.reverse()), c); if (c2) shape(S, A.concat(C.reverse()), c2); }
+  // rounds of strokes, evenly spread in each round and all going one way. A round moves on by a third of its spacing each frame, so 2, 3 and 4 run on into each other
+  const ROUNDS = [[2.00, 2, 2.5, 0.22], [2.85, 3, 2.7, 0.28], [3.80, 3, 3.9, 0.34], [4.70, 4, 3.3, 0.30], [6.10, 4, 4.8, 0.38], [7.00, 5, 3.9, 0.32]];
+  function dust(S, f, seed, c, c2) { const R = REACH[f][1], r0 = f === 5 ? 3.4 : 0, ph = (f % 3) / 3, thin = f === 0 ? 0.8 : f === 5 ? 0.62 : 1; ROUNDS.forEach(([r, n, len, w], k) => { if (r + 0.3 > R || r < r0) return; for (let i = 0; i < n; i++) sweep(S, (i + ph + hash(k, 1, seed)) / n * Math.PI * 2, r, len * (f === 0 || f === 5 ? 0.7 : 1), w * thin, 0.34, c, c2); }); }
+  const blownGravel = (S, P, f) => dust(S, f, 221, RC.bed[4], RC.shell[3]);        // the same wind, carrying the dust of the stones
+  function blownQuay(S, P, f, corner) {
+    // pale dust running round over the stone, never a dark patch; past the timber cap the wind ruffles the water in the same round
+    const ph = (f % 3) / 3, wx = corner === 'se' ? 1 : corner === 'sw' ? -1 : 0, sea = (x, y) => corner !== 'inland' && (y < -HALF || wx * x > HALF), overStone = (x, y) => corner === 'inland' ? Math.max(Math.abs(x), Math.abs(y)) < HALF : y > -HALF && wx * x < HALF && wx * x > -HALF && y < HALF;
+    dust(S, f, 251, RC.shell[1], RC.shell[3]);
+    S.each((x, y, X, Y, was) => was && !overStone(x, y) ? 0 : undefined);
+    if (corner === 'inland' || f === 0) return;
+    const W = sheet(HALFB); [[8.32, 9, 0.16], [8.78, 11, 0.18], [9.30, 10, 0.17], [9.95, 12, 0.18], [10.6, 12, 0.18], [11.2, 13, 0.18]].forEach(([r, n, w], k) => { for (let i = 0; i < n; i++) sweep(W, (i + ph + hash(k, 2, 252)) / n * Math.PI * 2, r, Math.PI * 2 * r / n * (f === 1 || f === 5 ? 0.42 : 0.66), w, 0.05, RC.spray[k & 1 ? 1 : 2], 0); });
+    S.each((x, y, X, Y, was) => sea(x, y) && Math.hypot(x, y) < (f === 1 ? 9.2 : 11.6) ? W.at(X, Y) || undefined : undefined);
   }
 
   // ==== snow: swept off the circle, thrown up round it. Whole tones, the ring always bare ===================================================
@@ -186,7 +179,7 @@
   const check = (kind) => { if (!KINDS.includes(kind)) throw new Error('no such landing place: ' + kind); };
   const cornerOf = (o) => o && CORNERS.includes(o.corner) ? o.corner : 'se', seasonOf = (o) => o && SEASONS.includes(o.season) ? o.season : 'summer';
   function ground(kind, o) { check(kind); const season = kind === 'quay' ? 'summer' : seasonOf(o), corner = kind === 'quay' ? cornerOf(o) : ''; return memo(['g', kind, season, corner].join(), () => { const S = sheet(HALF), P = pals(season); if (kind === 'field') field(S, P); else if (kind === 'gravel') gravel(S, P); else quay(S, P, corner); return S.done(); }); }
-  function blown(kind, f, o) { check(kind); f = ((f | 0) % FRAMES + FRAMES) % FRAMES; const season = kind === 'field' ? seasonOf(o) : 'summer', corner = kind === 'quay' ? cornerOf(o) : ''; return memo(['b', kind, season, corner, f].join(), () => { const S = sheet(HALFB), P = pals(season); if (kind === 'field') blownField(S, P, f); else if (kind === 'gravel') blownGravel(S, P, f); else { const g = ground('quay', { corner }); blownQuay(S, P, f, { w: g.w, h: g.h, px: g.px, d: new Uint32Array(g.rgba.buffer) }); } return S.done(); }); }
+  function blown(kind, f, o) { check(kind); f = ((f | 0) % FRAMES + FRAMES) % FRAMES; const season = kind === 'field' ? seasonOf(o) : 'summer', corner = kind === 'quay' ? cornerOf(o) : ''; return memo(['b', kind, season, corner, f].join(), () => { const S = sheet(HALFB), P = pals(season); if (kind === 'field') blownField(S, P, f); else if (kind === 'gravel') blownGravel(S, P, f); else blownQuay(S, P, f, corner); return S.done(); }); }
   function snow(kind, o) { check(kind); const corner = kind === 'quay' ? cornerOf(o) : ''; return memo(['s', kind, corner].join(), () => { const S = sheet(HALF), b = kind === 'quay' ? ground('quay', { corner }) : null; snowOn(S, kind, corner, (X, Y) => b && b.rgba[(Y * b.w + X) * 4 + 3]); S.calm(8); return S.done(); }); }
   root.LandingGround = { M, KINDS, SEASONS, CORNERS, FRAMES, MARK, CLEAR, CUT, GATE, markAt, ground, blown, snow };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

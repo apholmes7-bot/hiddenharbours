@@ -2,12 +2,13 @@
 
      LandingThings.IDS                                the pieces
      LandingThings.piece(id)                          -> { id, what, height, foot: [x0, x1, y0, y1], turns, states, lamp }
-     LandingThings.faces(id, { t, frame, wind, strength })  -> flat faces { v, mat, b, db }, metres, +y the way it looks, +z up, foot on the ground at the origin
+     LandingThings.faces(id, { t, side, way, strength, frame })  -> flat faces { v, mat, b, db }, metres, +y the way it looks, +z up, foot on the ground at the origin
      LandingThings.matsFor({ night })                 -> { MATS } for the kit's painter: the same ramps by day and at night but for the lamps' own glass
 
    Turned by the kit's painter. Mind the way it counts: its `dir` 1 turns a thing to the north-WEST on the screen, so a heading k (N, NE, E ..)
    is its dir (8 - k) % 8. The sheets made by build.mjs are in the compass's own order. The wind sock is turned the same way: its heading is
-   where the wind blows TO, as the game's wind has it, and the pole stays where it is.
+   where the wind blows TO, as the game's wind has it, and the pole stays where it is. Blown straight up or straight down the screen the cloth would
+   lie on its own pole and be read for a limp one, so for N and S (way 0 and 4) it is drawn 24 degrees toward the east of the true line.
    Runs that go north to south (ids ending in NS) are drawn at the map's length, not the picture's: their places along y are stretched. */
 (function (root) {
   'use strict';
@@ -107,17 +108,19 @@
   function matsFor(o) { const MATS = {}; for (const k in RAMPS) MATS[k] = { ramp: ((o && o.night && NIGHT[k]) || RAMPS[k]).split(' '), off: 0 }; return { MATS }; }
 
   // ---- the wind sock ------------------------------------------------------------------------------------------------------------
-  // how the cloth hangs: where its first length points (degrees under level), how much more it drops by the tail, how far it swings and ripples, how full it is
-  const WINDS = { limp: { a: 74, more: 12, yaw: 5, wave: 2, full: 0.60 }, light: { a: 44, more: 24, yaw: 11, wave: 6, full: 0.82 }, fresh: { a: 17, more: 14, yaw: 8, wave: 9, full: 1 }, strong: { a: 3, more: 4, yaw: 5, wave: 7, full: 1 } };
-  const STRENGTHS = Object.keys(WINDS), SOCK_FRAMES = 4, SOCK = { pole: 4.30, hoop: 4.02, length: 1.70, mouth: 0.25, tail: 0.13, bands: 5 };
+  // how the cloth hangs: where its first length points (degrees under level), how much more it drops by the tail, how far it swings and ripples, how full it is,
+  // and how much of its length shows: with no wind it hangs folded against the pole, clearly shorter than when it flies
+  const WINDS = { limp: { a: 84, more: 5, yaw: 4, wave: 1.5, full: 0.62, long: 0.62 }, light: { a: 34, more: 22, yaw: 11, wave: 6, full: 0.84 }, fresh: { a: 17, more: 14, yaw: 8, wave: 9, full: 1 }, strong: { a: 3, more: 4, yaw: 5, wave: 7, full: 1 } };
+  const STRENGTHS = Object.keys(WINDS), SOCK_FRAMES = 4, SOCK = { pole: 4.30, hoop: 4.02, length: 1.70, mouth: 0.25, tail: 0.13, bands: 5, aside: 24 };
   function cloth(strength, frame) {
     const w = WINDS[strength] || WINDS.fresh, ph = frame / SOCK_FRAMES * 2 * Math.PI, n = 10, S = 8, f = [], R = []; let p = [0, 0.16, SOCK.hoop];
     for (let i = 0; i <= n; i++) { const s = i / n, k = Math.sin(ph - s * 4.4), down = (w.a + w.more * s + k * w.wave * (0.25 + s)) * DEG, yaw = Math.sin(ph + 1.2 - s * 3.2) * w.yaw * (0.25 + s) * DEG, d = [Math.sin(yaw) * Math.cos(down), Math.cos(yaw) * Math.cos(down), -Math.sin(down)];
-      const r = lerp(SOCK.mouth, SOCK.tail, s), fat = i === 0 ? 1 : lerp(1, w.full, Math.min(1, s * 3)), e = vn([d[1], -d[0], 0]), u = vx(e, d); R.push(Array.from({ length: S }, (_, q) => { const a = 2 * Math.PI * (q + 0.5) / S; return va(p, va(vm(e, Math.cos(a) * r * fat), vm(u, Math.sin(a) * r * (i === 0 ? 1 : lerp(1, 0.55 + 0.45 * w.full, Math.min(1, s * 3)))))); })); if (i < n) p = va(p, vm(d, SOCK.length / n)); }
+      const r = lerp(SOCK.mouth, SOCK.tail, s), fat = i === 0 ? 1 : lerp(1, w.full, Math.min(1, s * 3)), e = vn([d[1], -d[0], 0]), u = vx(e, d); R.push(Array.from({ length: S }, (_, q) => { const a = 2 * Math.PI * (q + 0.5) / S; return va(p, va(vm(e, Math.cos(a) * r * fat), vm(u, Math.sin(a) * r * (i === 0 ? 1 : lerp(1, 0.55 + 0.45 * w.full, Math.min(1, s * 3)))))); })); if (i < n) p = va(p, vm(d, SOCK.length * (w.long || 1) / n)); }
     for (let i = 0; i < n; i++) { const c = R[i].reduce((o, q) => va(o, vm(q, 1 / S)), [0, 0, 0]), m = Math.floor(i / n * SOCK.bands) % 2 ? 'bone' : 'rust'; for (let q = 0; q < S; q++) { const j = (q + 1) % S, v = [R[i][q], R[i][j], R[i + 1][j], R[i + 1][q]], mid = vm(va(va(v[0], v[1]), va(v[2], v[3])), 0.25); fc(f, v, m, 0, 0, vs(mid, c)); if (i < 2) fc(f, v, m, -1.6, -0.01, vs(c, mid)); } }
     for (let q = 0; q < S; q++) f.push(...tube(R[0][q], R[0][(q + 1) % S], 0.014, 'iron', 0.8)); return f; }
   function sock(o) { const f = [], st = o.strength || 'fresh'; f.push(...cbox(-0.17, 0.17, -0.17, 0.17, 0, 0.10, 0.05, 'wood', { bt: 0.2 })); f.push(...cyl([0, 0, 0.10], [0, 0, 1.30], 0.062, 0.056, 6, 'white', 0)); f.push(...cyl([0, 0, 1.30], [0, 0, SOCK.pole], 0.056, 0.042, 6, 'white', 0)); f.push(...cyl([0, 0, 0.10], [0, 0, 0.42], 0.068, 0.066, 6, 'rust', 0));
-    f.push(...tube([0, 0, SOCK.hoop], [0, 0.16, SOCK.hoop], 0.02, 'iron', 0.6)); f.push(...cyl([0, 0, SOCK.hoop - 0.09], [0, 0, SOCK.hoop + 0.09], 0.07, 0.07, 6, 'iron', 0.8)); f.push(...cloth(st, o.frame | 0)); f.push(...lampHead(SOCK.pole)); return f; }
+    const a = o.way === 0 ? SOCK.aside * DEG : o.way === 4 ? -SOCK.aside * DEG : 0, c = Math.cos(a), s = Math.sin(a), turn = (l) => a ? l.map((q) => Object.assign({}, q, { v: q.v.map((p) => [p[0] * c + p[1] * s, p[1] * c - p[0] * s, p[2]]) })) : l;
+    f.push(...turn(tube([0, 0, SOCK.hoop], [0, 0.16, SOCK.hoop], 0.02, 'iron', 0.6))); f.push(...cyl([0, 0, SOCK.hoop - 0.09], [0, 0, SOCK.hoop + 0.09], 0.07, 0.07, 6, 'iron', 0.8)); f.push(...turn(cloth(st, o.frame | 0))); f.push(...lampHead(SOCK.pole)); return f; }
   // the lamp over it: a small shade on the mast's head, its glass just under the brim
   const lampHead = (z) => [...cyl([0, 0, z], [0, 0, z + 0.10], 0.03, 0.03, 5, 'iron', 0.5), ...cyl([0, 0, z + 0.08], [0, 0, z + 0.17], 0.125, 0.125, 8, 'lens', 0.4), ...cyl([0, 0, z + 0.17], [0, 0, z + 0.27], 0.17, 0.05, 8, 'iron', 1.0)];
 
@@ -148,16 +151,17 @@
     else { for (const z of [z0 + 0.12, H - 0.18]) bar(L(0, z), L(w, z), 0.045, 0.095, m, 0.1); bar(L(0.03, z0 + 0.14, 0.03), L(w - 0.03, H - 0.20, 0.03), 0.03, 0.07, m, -0.4); const n = d === 'picket' ? 7 : 5; for (let k = 0; k < n; k++) { const u = lerp(0.05, w - 0.05, k / (n - 1)), h = H - 0.05 + (d === 'picket' ? 0.05 * Math.cos((k / (n - 1) - 0.5) * 3) : 0); bar(L(u, z0, -0.03), L(u, h, -0.03), 0.075, 0.03, m, 0.2); } }
     for (const z of [0.30, H - 0.24]) bar(L(-0.07, z, -0.02), L(0.10, z, -0.02), 0.03, 0.05, 'iron', 1); bar(L(w - 0.08, H - 0.30, -0.05), L(w + 0.05, H - 0.30, -0.05), 0.04, 0.06, 'iron', 1.2); return f; }
 
-  // ---- a bench, slats on two iron ends ------------------------------------------------------------------------------------------------
+  // ---- a bench, broad boards on two iron ends ------------------------------------------------------------------------------------------------
   function bench() { const f = [], W = 0.82; for (const s of [-1, 1]) { const x = s * (W - 0.12); f.push(...beam([x, 0.22, 0], [x, 0.18, 0.42], 0.05, 0.06, 'iron', 0.7), ...beam([x, -0.24, 0], [x, -0.17, 0.42], 0.05, 0.06, 'iron', 0.7), ...beam([x, -0.17, 0.42], [x, -0.29, 0.86], 0.05, 0.05, 'iron', 0.7), ...beam([x, -0.20, 0.41], [x, 0.23, 0.41], 0.05, 0.05, 'iron', 0.7), ...beam([x, -0.22, 0.64], [x, 0.20, 0.62], 0.05, 0.045, 'iron', 1.2), ...beam([x, 0.20, 0.62], [x, 0.20, 0.42], 0.045, 0.045, 'iron', 0.7)); }
-    for (let k = 0; k < 4; k++) { const y = -0.15 + k * 0.115; f.push(...box(-W, W, y - 0.047, y + 0.047, 0.435, 0.47, 'oak', { bt: k % 2 ? 0.1 : 0.6 })); } for (let k = 0; k < 3; k++) { const z = 0.55 + k * 0.125, y = -0.205 - (z - 0.42) * 0.27; f.push(...box(-W, W, y - 0.018, y + 0.018, z - 0.05, z + 0.05, 'oak', { bs: k % 2 ? -0.2 : 0.3, bt: 0.8 })); } return f; }
+    f.push(...box(-W, W, -0.20, 0.24, 0.42, 0.47, 'oak', { bt: 0.5, bs: 0 })); fc(f, [[-W, 0.045, 0.471], [W, 0.045, 0.471], [W, 0.115, 0.471], [-W, 0.115, 0.471]], 'oak', -1.4, 0.01, [0, 0, 1]);
+    const B = (z, o) => (x) => [x, -0.205 - (z - 0.42) * 0.27 + o, z], lay_ = (p, q, t, d, w) => fc(f, [p(-W), p(W), q(W), q(-W)], 'oak', t, d, w); for (const [o, s] of [[0.02, 1], [-0.02, -1]]) { lay_(B(0.52, o), B(0.84, o), 0.3, 0, [0, s, 0.3]); lay_(B(0.645, o), B(0.725, o), -1.4, 0.01, [0, s, 0.3]); } lay_(B(0.84, -0.02), B(0.84, 0.02), 0.9, 0, [0, 0, 1]); lay_(B(0.52, -0.02), B(0.52, 0.02), -1, 0, [0, 0, -1]); for (const s of [-1, 1]) fc(f, [B(0.52, -0.02)(s * W), B(0.52, 0.02)(s * W), B(0.84, 0.02)(s * W), B(0.84, -0.02)(s * W)], 'oak', 0, 0, [s, 0, 0]); return f; }
 
-  // ---- the board: the mark and nothing else ----------------------------------------------------------------------------------------------
-  function board() { const f = [], y = 0.05, zc = 1.16; for (const s of [-1, 1]) f.push(...box(s * 0.47 - 0.045, s * 0.47 + 0.045, -0.045, 0.045, 0, 1.60, 'wood')); f.push(...box(-0.43, 0.43, -0.02, y, 0.76, 1.56, 'slate', { bs: 0.4 })); for (const z of [0.76, 1.53]) f.push(...box(-0.43, 0.43, -0.03, y + 0.02, z - 0.02, z + 0.03, 'wood', { bs: 0.2 }));
+  // ---- the board: the ring and the H and nothing else ----------------------------------------------------------------------------------------------
+  function board() { const f = [], y = 0.05, zc = 1.16; for (const s of [-1, 1]) f.push(...box(s * 0.47 - 0.045, s * 0.47 + 0.045, -0.045, 0.045, 0, 1.60, 'wood')); f.push(...box(-0.43, 0.43, -0.02, y, 0.76, 1.56, 'slate', { bs: 0.4 })); for (const [q, s] of [[y + 0.004, 1], [-0.024, -1]]) fc(f, [[-0.43, q, 0.76], [0.43, q, 0.76], [0.43, q, 0.82], [-0.43, q, 0.82]], 'wood', 0.2, 0.02, [0, s, 0]);
     f.push(...fc([], [[-0.62, -0.17, 1.60], [0.62, -0.17, 1.60], [0.62, 0, 1.74], [-0.62, 0, 1.74]], 'shingle', 0.3, 0, [0, -1, 1]), ...fc([], [[-0.62, 0.20, 1.60], [0.62, 0.20, 1.60], [0.62, 0, 1.74], [-0.62, 0, 1.74]], 'shingle', 0.5, 0, [0, 1, 1]), ...fc([], [[-0.62, 0.20, 1.60], [0.62, 0.20, 1.60], [0.62, 0.20, 1.56], [-0.62, 0.20, 1.56]], 'shingle', -0.5, 0, [0, 1, 0]), ...fc([], [[-0.62, -0.17, 1.60], [0.62, -0.17, 1.60], [0.62, -0.17, 1.56], [-0.62, -0.17, 1.56]], 'shingle', -0.5, 0, [0, -1, 0])); for (const s of [-1, 1]) fc(f, [[s * 0.62, -0.17, 1.57], [s * 0.62, 0.20, 1.57], [s * 0.62, 0, 1.74]], 'wood', 0.2, 0, [s, 0, 0]);
-    // the ring and its three bars, one of them on top. Drawn a little tall, so that it looks round on the screen
-    const n = 20, Q = (r, a) => [Math.cos(a) * r, y + 0.006, zc + Math.sin(a) * r * 1.18], R = 0.300, w = 0.060; for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI, b = (k + 1) / n * 2 * Math.PI; fc(f, [Q(R, a), Q(R, b), Q(R - w, b), Q(R - w, a)], 'bone', 1.4, 0.02, [0, 1, 0]); }
-    for (let k = 0; k < 3; k++) { const a = Math.PI / 2 + k * 2 * Math.PI / 3, d = 0.034, c = Math.cos(a), s = Math.sin(a), P = (r, e) => [c * r - s * e, y + 0.006, zc + (s * r + c * e) * 1.18]; fc(f, [P(0.200, -d), P(0.200, d), P(0.078, d), P(0.078, -d)], 'bone', 1.4, 0.02, [0, 1, 0]); } return f; }
+    // drawn a little tall, so that the ring looks round on the screen
+    const n = 20, Q = (r, a) => [Math.cos(a) * r, y + 0.006, zc + Math.sin(a) * r * 1.18], R = 0.285, w = 0.060; for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI, b = (k + 1) / n * 2 * Math.PI; fc(f, [Q(R, a), Q(R, b), Q(R - w, b), Q(R - w, a)], 'bone', 1.4, 0.02, [0, 1, 0]); }
+    for (const [x0, x1, h] of [[-0.128, -0.062, 0.150], [0.062, 0.128, 0.150], [-0.062, 0.062, 0.036]]) fc(f, [[x0, y + 0.006, zc - h], [x1, y + 0.006, zc - h], [x1, y + 0.006, zc + h], [x0, y + 0.006, zc + h]], 'bone', 1.4, 0.02, [0, 1, 0]); return f; }
 
   // ---- fire: buckets of sand on a stand, or a reel of hose for the quay ---------------------------------------------------------------------
   function buckets() { const f = [], W = 0.78; for (const s of [-1, 1]) { f.push(...box(s * W - 0.05, s * W + 0.05, -0.05, 0.05, 0, 1.16, 'wood')); f.push(...beam([s * W, -0.05, 0.05], [s * W, -0.24, 0.02], 0.07, 0.07, 'wood', 0)); f.push(...box(s * W - 0.06, s * W + 0.06, -0.24, 0.24, 0, 0.07, 'wood', { bt: 0.4 })); } f.push(...box(-W, W, -0.03, 0.03, 0.88, 0.98, 'wood', { bt: 0.4 })); f.push(...box(-W, W, -0.13, 0.17, 0.26, 0.30, 'wood', { bt: 0.5, bs: -0.2 }));
@@ -177,8 +181,8 @@
   for (const d of DRESS) { const say = { picket: 'white pickets', rail: 'grey split rails', quay: 'iron posts and two bars' }[d], D = d[0].toUpperCase() + d.slice(1);
     for (const ns of [0, 1]) { const E_ = ns ? 'NS' : 'EW'; def('fence' + D + E_, { what: say + ', a 2 m length running ' + (ns ? 'north' : 'east') + ' from its post', height: top(run(d, ns, 2)), foot: ns ? [-0.08, 0.08, 0, 2] : [0, 2, -0.08, 0.08], ns: !!ns, build: () => run(d, ns, 2) }); def('gate' + D + E_, { what: say + ', a gate 1.3 m wide in a run going ' + (ns ? 'north' : 'east'), height: top(gate(d, ns, 0, 1)), foot: ns ? [-0.08, 0.08, 0, GAP] : [0, GAP, -0.08, 0.08], ns: !!ns, states: ['shut', 'half', 'open', 'halfBack', 'openBack'], build: (o) => gate(d, ns, o.t, o.side) }); }
     def('post' + D, { what: say + ', the post that ends a run', height: top(post(d, 0, 0)), foot: [-0.08, 0.08, -0.08, 0.08], build: () => post(d, 0, 0) }); }
-  def('bench', { what: 'bench for two, oak slats on iron ends', height: 0.88, foot: [-0.82, 0.82, -0.30, 0.24], turns: 8, build: bench });
-  def('board', { what: 'board under a small roof: the ring and its three bars, no words', height: 1.74, foot: [-0.52, 0.52, -0.05, 0.05], turns: 8, build: board });
+  def('bench', { what: 'bench for two, broad oak boards on iron ends', height: 0.88, foot: [-0.82, 0.82, -0.30, 0.24], turns: 8, build: bench });
+  def('board', { what: 'board under a small roof: the ring and the H, no words', height: 1.74, foot: [-0.52, 0.52, -0.05, 0.05], turns: 8, build: board });
   def('buckets', { what: 'three red buckets of sand on a roofed stand', height: 1.33, foot: [-0.84, 0.84, -0.24, 0.26], turns: 8, build: buckets });
   def('reel', { what: 'hose on a red reel, brass nozzle', height: 0.94, foot: [-0.38, 0.54, -0.36, 0.44], turns: 8, build: reel });
   def('tieRing', { what: 'iron ring in a flush plate, to lash her down by', height: 0.06, foot: [-0.17, 0.17, -0.13, 0.13], flat: true, build: tieRing });

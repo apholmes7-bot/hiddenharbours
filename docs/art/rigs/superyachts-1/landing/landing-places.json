@@ -12,7 +12,7 @@
   "field": {
    "id": "landing.field",
    "name": "a mown field",
-   "what": "A circle cut in longer grass, the mark laid in flush limed stones, a worn way in from the south.",
+   "what": "A circle cut in longer grass, the ring and the H laid in flush limed stones, a worn way in from the south.",
    "liesOn": "grass",
    "sizeM": [16, 16],
    "pivot": "the middle of the circle",
@@ -24,7 +24,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "26c51d0f67c40facaae41d7181a20fdb3f1a05a8e941c56fa2b839307ddb7968"
+     "rgbaSha256": "b99deb9552417dbd659753a29c0049a6e3fa9a9349b7b2161cc9b67e8c7f67ee"
     },
     "summer": {
      "file": "png/ground/field_summer.png",
@@ -33,7 +33,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "70840e2d479190333d3fc361bc88ff715d2ece693f2405167de903b4d5b323e3"
+     "rgbaSha256": "8d348ddbcc42a92e1afd941c8e0a0e0b8f65d614c9190604b4f34daa4c5e9a00"
     },
     "autumn": {
      "file": "png/ground/field_autumn.png",
@@ -42,7 +42,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "5e6e1db30ad45d314ea27a69c21e76485006ad5fd8ee95ee3900f935a8d6a743"
+     "rgbaSha256": "98d76dab482e9f58c61abefe7bd8a7cfd20d216456ec5ac44108f569007df2a4"
     },
     "winter": {
      "file": "png/ground/field_winter.png",
@@ -51,7 +51,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "3039b5d6f1d2183ef064cbd7b2e51aaa13dcdb6331a608dc4d00a2c9566d4bbb"
+     "rgbaSha256": "f33e2434a9ee5809e6bc3799342cece2fe15ec0f5792d390a71d1af7dbc13dd0"
     }
    },
    "snow": {
@@ -61,7 +61,7 @@
     "pivotPx": [256, 256],
     "pivot01": [0.5, 0.5],
     "bytes": 1048576,
-    "rgbaSha256": "ddf38e636cb00a1c99688c5e26f7e908c335d0a2e227cc0ce8a20b1ac2bdc41f"
+    "rgbaSha256": "1ffc534e52c39e082373da5c7ae6488405e554f9229d3f86c9875ad8f0145fc8"
    },
    "blown": {
     "spring": {
@@ -74,7 +74,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "a30e552b87e3bde36c485b2b9c66064828a2f5c0def4bbeb84052b0c3f63ff15"
+     "rgbaSha256": "f951f09c8e5d478399054212e33fbf47c895b01adce4f94915f6d05db2d2e78e"
     },
     "summer": {
      "file": "png/ground/field_blown_summer.png",
@@ -86,7 +86,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "30c7607200e9de4575b08e5a4aad426e2ac549610116915b2670b99eca9a04ba"
+     "rgbaSha256": "3197acd4eb49d998124cabcad13b81dd1beb52e1a1cb9581c9ee5f9f79ca563d"
     },
     "autumn": {
      "file": "png/ground/field_blown_autumn.png",
@@ -98,7 +98,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "296cad87bb639fdedf0a491f4bbd0707f59b0c6608bb59616cc5fff0dc913972"
+     "rgbaSha256": "71b0f89b3bb54dde3ecbc1e48790c4241db5c174510e03f06b97998a41db6650"
     },
     "winter": {
      "file": "png/ground/field_blown_winter.png",
@@ -110,7 +110,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "8d032dfa1bc4591616efe32a8878cf1769931f10cbd34ad105fee0892f62b225"
+     "rgbaSha256": "dc4cb1a4518def1b460b852ea1cfdb46b47bd70cfa073b09490a7bf2412f111d"
     },
     "frames": 6,
     "fps": 9,
@@ -148,17 +148,21 @@
     },
     {
      "fromM": 8,
-     "toM": 11.4,
+     "toM": 12.2,
      "heightM": 4.6,
-     "why": "the corners: the wind sock, its cloth counted at full stretch"
+     "why": "the wind sock, beside the circle and within the player's window, its cloth counted at full stretch"
     }
    ],
    "mark": {
+    "what": "the ring and the H of the yachts' own pads, and a short bar outside the ring that lies due north",
     "ringM": [5.18, 5.62],
-    "bars": 3,
-    "barM": [3.45, 4.75],
-    "barWidthM": 0.52,
-    "north": "one bar lies due north"
+    "letter": {
+     "uprightsM": [0.8, 1.28],
+     "halfHighM": 1.72,
+     "crossHalfM": 0.24
+    },
+    "northBarM": [5.7, 6.62],
+    "northBarWidthM": 0.56
    },
    "helicopter": {
     "middle": [0, 0],
@@ -459,12 +463,12 @@
     {
      "id": "sock",
      "piece": "sock",
-     "at": [7.3, 7.2],
+     "at": [9.9, 1.4],
      "heightM": 4.57,
-     "sortY": 7.2,
-     "nearestM": 10.056,
+     "sortY": 1.4,
+     "nearestM": 9.815,
      "blocks": true,
-     "feet": [[7.13, 7.091], [7.47, 7.091], [7.47, 7.309], [7.13, 7.309]]
+     "feet": [[9.73, 1.291], [10.07, 1.291], [10.07, 1.509], [9.73, 1.509]]
     },
     {
      "id": "fence_a1",
@@ -672,7 +676,7 @@
      "id": "lamp.landing_field_sock",
      "on": "sock",
      "fitting": "sock",
-     "atM": [7.3, 7.2],
+     "atM": [9.9, 1.4],
      "heightM": 4.42,
      "colour": "#ffd39a",
      "reachM": 3.4,
@@ -685,7 +689,7 @@
   "gravel": {
    "id": "landing.gravel",
    "name": "raked gravel",
-   "what": "Raked gravel inside flush timber boards, the mark in white shell between laths, a trodden way in from the west.",
+   "what": "Raked gravel inside flush timber boards, the ring and the H in crushed white shell, a trodden way in from the north.",
    "liesOn": "grass",
    "sizeM": [16, 16],
    "pivot": "the middle of the circle",
@@ -697,7 +701,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "691fd3fbf5e9a455882b39a3f3ea8420a19af1db3685a808776bca5b8b1ff145"
+     "rgbaSha256": "47468c1a8782f2c984bab934841383868d300bce57831614097a0b039439d3db"
     },
     "summer": {
      "file": "png/ground/gravel_summer.png",
@@ -706,7 +710,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "a3c41157bde23ba6b0cec88bab08d1ab0f8293c6e731d0996fea58d7124b750f"
+     "rgbaSha256": "fe89856284cebc29ff9234e9f2869712ae0a79449b082aa0d9c1c8211078b803"
     },
     "autumn": {
      "file": "png/ground/gravel_autumn.png",
@@ -715,7 +719,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "2d168d004d9a3c8197c6b73aec597609c7e5a91d0a0b6b3e88acbd4e0f85b87a"
+     "rgbaSha256": "f63b9be0e11f48ee0da8af966404c69658a87d51914f91a239d8a08707c106e8"
     },
     "winter": {
      "file": "png/ground/gravel_winter.png",
@@ -724,7 +728,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "c12ddc3fe4aa1460cfa72120f7a93614073e613857051db46e0df1bd79a44f1b"
+     "rgbaSha256": "c0ca8c93a896508900adba35be11236df7c274af0044a44d2524b53c0048a958"
     }
    },
    "snow": {
@@ -734,7 +738,7 @@
     "pivotPx": [256, 256],
     "pivot01": [0.5, 0.5],
     "bytes": 1048576,
-    "rgbaSha256": "51cdd6720bd90d56f83ed4f60a4ef81fb7e56338043bfb53517b5a9c89b6d327"
+    "rgbaSha256": "d0f66a33f58938c85c277ffe3b237a6dbc899ebab7722163b9380a76bbd7a6cf"
    },
    "blown": {
     "all": {
@@ -747,7 +751,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "8650a3e1d2391d62d255c8a9931054002f8bfada3144eb40ff8a264587adb8e6"
+     "rgbaSha256": "5c14fbc22b601afea04f58a2abb2236505c43800661b87719e0cbc728e34697d"
     },
     "frames": 6,
     "fps": 9,
@@ -785,17 +789,21 @@
     },
     {
      "fromM": 8,
-     "toM": 11.4,
+     "toM": 12.2,
      "heightM": 4.6,
-     "why": "the corners: the wind sock, its cloth counted at full stretch"
+     "why": "the wind sock, beside the circle and within the player's window, its cloth counted at full stretch"
     }
    ],
    "mark": {
+    "what": "the ring and the H of the yachts' own pads, and a short bar outside the ring that lies due north",
     "ringM": [5.18, 5.62],
-    "bars": 3,
-    "barM": [3.45, 4.75],
-    "barWidthM": 0.52,
-    "north": "one bar lies due north"
+    "letter": {
+     "uprightsM": [0.8, 1.28],
+     "halfHighM": 1.72,
+     "crossHalfM": 0.24
+    },
+    "northBarM": [5.7, 6.62],
+    "northBarWidthM": 0.56
    },
    "helicopter": {
     "middle": [0, 0],
@@ -825,14 +833,14 @@
     }
    },
    "gate": {
-    "atM": [-7.75, 0],
-    "side": "W",
+    "atM": [0, 7.75],
+    "side": "N",
     "wideM": 1.3,
-    "opens": "W",
+    "opens": "N",
     "rule": "outward only: swung in, it would stand in the clear circle"
    },
    "seat": {
-    "atM": [5.9, 6.1],
+    "atM": [6.1, 6.3],
     "faces": "SW",
     "heightM": 0.47
    },
@@ -1096,114 +1104,114 @@
     {
      "id": "sock",
      "piece": "sock",
-     "at": [-7.2, 7.3],
+     "at": [-9.9, 1.4],
      "heightM": 4.57,
-     "sortY": 7.3,
-     "nearestM": 10.056,
+     "sortY": 1.4,
+     "nearestM": 9.815,
      "blocks": true,
-     "feet": [[-7.37, 7.191], [-7.03, 7.191], [-7.03, 7.409], [-7.37, 7.409]]
+     "feet": [[-10.07, 1.291], [-9.73, 1.291], [-9.73, 1.509], [-10.07, 1.509]]
     },
     {
      "id": "fence_a1",
-     "piece": "fenceRailNS",
-     "at": [-7.75, -4.65],
+     "piece": "fenceRailEW",
+     "at": [-4.65, 7.75],
      "heightM": 1,
-     "sortY": -4.65,
-     "nearestM": 8.115,
+     "sortY": 7.75,
+     "nearestM": 8.142,
      "blocks": true,
-     "feet": [[-7.83, -4.65], [-7.67, -4.65], [-7.67, -2.65], [-7.83, -2.65]]
+     "feet": [[-4.65, 7.699], [-2.65, 7.699], [-2.65, 7.801], [-4.65, 7.801]]
     },
     {
      "id": "fence_a2",
-     "piece": "fenceRailNS",
-     "at": [-7.75, -2.65],
+     "piece": "fenceRailEW",
+     "at": [-2.65, 7.75],
      "heightM": 1,
-     "sortY": -2.65,
-     "nearestM": 7.697,
+     "sortY": 7.75,
+     "nearestM": 7.726,
      "blocks": true,
-     "feet": [[-7.83, -2.65], [-7.67, -2.65], [-7.67, -0.65], [-7.83, -0.65]]
+     "feet": [[-2.65, 7.699], [-0.65, 7.699], [-0.65, 7.801], [-2.65, 7.801]]
     },
     {
      "id": "gate",
-     "piece": "gateRailNS",
-     "at": [-7.75, -0.65],
-     "opens": "W",
+     "piece": "gateRailEW",
+     "at": [-0.65, 7.75],
+     "opens": "N",
      "column": {
       "shut": 0,
-      "half": 1,
-      "open": 2
+      "half": 3,
+      "open": 4
      },
      "heightM": 1.18,
-     "sortY": -0.65,
-     "nearestM": 7.67,
+     "sortY": 7.75,
+     "nearestM": 7.699,
      "blocks": true,
-     "feet": [[-7.83, -0.65], [-7.67, -0.65], [-7.67, 0.65], [-7.83, 0.65]]
+     "feet": [[-0.65, 7.699], [0.65, 7.699], [0.65, 7.801], [-0.65, 7.801]]
     },
     {
      "id": "fence_b1",
-     "piece": "fenceRailNS",
-     "at": [-7.75, 0.65],
+     "piece": "fenceRailEW",
+     "at": [0.65, 7.75],
      "heightM": 1,
-     "sortY": 0.65,
-     "nearestM": 7.697,
+     "sortY": 7.75,
+     "nearestM": 7.726,
      "blocks": true,
-     "feet": [[-7.83, 0.65], [-7.67, 0.65], [-7.67, 2.65], [-7.83, 2.65]]
+     "feet": [[0.65, 7.699], [2.65, 7.699], [2.65, 7.801], [0.65, 7.801]]
     },
     {
      "id": "fence_b2",
-     "piece": "fenceRailNS",
-     "at": [-7.75, 2.65],
+     "piece": "fenceRailEW",
+     "at": [2.65, 7.75],
      "heightM": 1,
-     "sortY": 2.65,
-     "nearestM": 8.115,
+     "sortY": 7.75,
+     "nearestM": 8.142,
      "blocks": true,
-     "feet": [[-7.83, 2.65], [-7.67, 2.65], [-7.67, 4.65], [-7.83, 4.65]]
+     "feet": [[2.65, 7.699], [4.65, 7.699], [4.65, 7.801], [2.65, 7.801]]
     },
     {
      "id": "fence_end",
      "piece": "postRail",
-     "at": [-7.75, 4.65],
+     "at": [4.65, 7.75],
      "heightM": 1,
-     "sortY": 4.65,
-     "nearestM": 8.943,
+     "sortY": 7.75,
+     "nearestM": 8.953,
      "blocks": true,
-     "feet": [[-7.83, 4.599], [-7.67, 4.599], [-7.67, 4.701], [-7.83, 4.701]]
+     "feet": [[4.57, 7.699], [4.73, 7.699], [4.73, 7.801], [4.57, 7.801]]
     },
     {
      "id": "board",
      "piece": "board",
-     "at": [-7.5, -5.6],
-     "dir": 5,
-     "faces": "SW",
+     "at": [-5.9, -6.1],
+     "dir": 4,
+     "faces": "S",
      "heightM": 1.74,
-     "sortY": -5.6,
-     "nearestM": 9.174,
+     "sortY": -6.1,
+     "nearestM": 8.11,
      "blocks": true,
-     "feet": [[-7.097, -5.814], [-7.832, -5.341], [-7.903, -5.386], [-7.168, -5.859]]
+     "feet": [[-5.38, -6.068], [-6.42, -6.068], [-6.42, -6.132], [-5.38, -6.132]]
     },
     {
      "id": "bench",
      "piece": "bench",
-     "at": [5.9, 6.1],
+     "at": [6.1, 6.3],
      "dir": 5,
      "faces": "SW",
      "heightM": 0.88,
-     "sortY": 6.1,
-     "nearestM": 8.187,
+     "sortY": 6.3,
+     "nearestM": 8.468,
      "blocks": true,
-     "feet": [[6.692, 5.864], [5.532, 6.609], [5.15, 6.364], [6.31, 5.618]]
+     "feet": [[6.892, 6.064], [5.732, 6.809], [5.35, 6.564], [6.51, 5.818]]
     },
     {
      "id": "fire",
      "piece": "buckets",
-     "at": [-2.4, 7.6],
-     "dir": 4,
-     "faces": "S",
+     "at": [-6.1, 6.3],
+     "dir": 3,
+     "faces": "SE",
      "heightM": 1.33,
-     "sortY": 7.6,
-     "nearestM": 7.595,
+     "sortY": 6.3,
+     "nearestM": 8.45,
      "blocks": true,
-     "feet": [[-1.56, 7.754], [-3.24, 7.754], [-3.24, 7.433], [-1.56, 7.433]]
+     "feet": [[-5.676, 6.791], [-6.864, 6.027], [-6.51, 5.8], [-5.322, 6.564]]
     }
    ],
    "lamps": [
@@ -1299,7 +1307,7 @@
      "id": "lamp.landing_gravel_sock",
      "on": "sock",
      "fitting": "sock",
-     "atM": [-7.2, 7.3],
+     "atM": [-9.9, 1.4],
      "heightM": 4.42,
      "colour": "#ffd39a",
      "reachM": 3.4,
@@ -1312,7 +1320,7 @@
   "quay": {
    "id": "landing.quay",
    "name": "the corner of a quay",
-   "what": "Stone flags with a timber cap along the water, the mark in old paint, the gate on the land side to the north.",
+   "what": "Stone flags with a timber cap along the water, the ring and the H in old paint, the gate on the land side to the north.",
    "liesOn": "paving",
    "sizeM": [16, 16],
    "pivot": "the middle of the circle",
@@ -1324,7 +1332,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "ad2164600364f7a6bb8f74e57167e385136a07e21295342ecb713ea93210d7aa"
+     "rgbaSha256": "2c9ec5a3e8354156f49fa09a54e532d4f853caac48d589390c2caf514f30939e"
     },
     "sw": {
      "file": "png/ground/quay_sw.png",
@@ -1333,7 +1341,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "bdedad19d8ac3edb8f13ddd864c2ce607d72239a6ba454cb85f8b7977f82d613"
+     "rgbaSha256": "fbc03d0a0a6a80b6f8d38fbd8972d3acbf7feb9986a556c915709533564c4927"
     },
     "inland": {
      "file": "png/ground/quay_inland.png",
@@ -1342,7 +1350,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "6aadced0cbadd8e8aa919ac42ca79a1efa29386ba10b8bc092ad5dcf18367bcd"
+     "rgbaSha256": "124cc6c6223173e689defb380ccb11b2c1c6f98e8465aeac00ba0c5ed455d590"
     }
    },
    "corners": {
@@ -1358,7 +1366,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "46bdf7ef0e340fa44b13013d3942b9e3ce9b34e6f98696ec14787986f1907259"
+     "rgbaSha256": "dd51122217c5fe86d8940a486f7e52f93e3503f98a75d1ea9d1739dcb16a867d"
     },
     "sw": {
      "file": "png/ground/quay_sw_snow.png",
@@ -1367,7 +1375,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "9dbe2c7f2783f0d9b41b8882ab1af1a5dd0dc1435625eeae5b29bc2dfbec6f7a"
+     "rgbaSha256": "6d408eef12485e4d1f64b916eb9b6cb34afbeb2373baeb55aa9882760550f201"
     },
     "inland": {
      "file": "png/ground/quay_inland_snow.png",
@@ -1376,7 +1384,7 @@
      "pivotPx": [256, 256],
      "pivot01": [0.5, 0.5],
      "bytes": 1048576,
-     "rgbaSha256": "363f700fbd60f336b23e20dd9fd70930faab8ae9ed42bbaf70a198db950b9b95"
+     "rgbaSha256": "62357f34e98b7d5c50c9a71d0a97cc4151d6ed84f98f1b5e91125c839eabe9d2"
     }
    },
    "blown": {
@@ -1390,7 +1398,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "aa30f70c950b64c871b124ea1621d9d593150e68ac5fe11431bc13d1115efdc3"
+     "rgbaSha256": "7347fad6d8fb5a652d0c87a97b7a9f259ad65b2ad6465221b1bf173a1c0fd7f6"
     },
     "sw": {
      "file": "png/ground/quay_blown_sw.png",
@@ -1402,7 +1410,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "6ff09d9e1d1f051a369e4ed312641cafe250f0202b12087a5922aa7b5ad88c85"
+     "rgbaSha256": "4dcb13ea47c68de84eccbb264352cb4592a46d796aeedc0080b91f7f56b23caa"
     },
     "inland": {
      "file": "png/ground/quay_blown_inland.png",
@@ -1414,7 +1422,7 @@
      "pivotPx": [288, 288],
      "pivot01": [0.5, 0.5],
      "bytes": 7962624,
-     "rgbaSha256": "fd38602be7bcf817492d036378a0ac4ece4a2299de727891418cf0f733e5a788"
+     "rgbaSha256": "742d821029c0de94eda9221e56f1f98067e0d3f09053d5a30cfaf12168582ff0"
     },
     "frames": 6,
     "fps": 9,
@@ -1452,17 +1460,21 @@
     },
     {
      "fromM": 8,
-     "toM": 11.4,
+     "toM": 12.2,
      "heightM": 4.6,
-     "why": "the corners: the wind sock, its cloth counted at full stretch"
+     "why": "the wind sock, beside the circle and within the player's window, its cloth counted at full stretch"
     }
    ],
    "mark": {
+    "what": "the ring and the H of the yachts' own pads, and a short bar outside the ring that lies due north",
     "ringM": [5.18, 5.62],
-    "bars": 3,
-    "barM": [3.45, 4.75],
-    "barWidthM": 0.52,
-    "north": "one bar lies due north"
+    "letter": {
+     "uprightsM": [0.8, 1.28],
+     "halfHighM": 1.72,
+     "crossHalfM": 0.24
+    },
+    "northBarM": [5.7, 6.62],
+    "northBarWidthM": 0.56
    },
    "helicopter": {
     "middle": [0, 0],
@@ -1499,8 +1511,8 @@
     "rule": "outward only: swung in, it would stand in the clear circle"
    },
    "seat": {
-    "atM": [-7.4, 2.2],
-    "faces": "E",
+    "atM": [-4.7, 6.72],
+    "faces": "S",
     "heightM": 0.47
    },
    "things": [
@@ -1763,12 +1775,12 @@
     {
      "id": "sock",
      "piece": "sock",
-     "at": [7.15, 7.15],
+     "at": [-9.9, 1.4],
      "heightM": 4.57,
-     "sortY": 7.15,
-     "nearestM": 9.914,
+     "sortY": 1.4,
+     "nearestM": 9.815,
      "blocks": true,
-     "feet": [[6.98, 7.041], [7.32, 7.041], [7.32, 7.259], [6.98, 7.259]]
+     "feet": [[-10.07, 1.291], [-9.73, 1.291], [-9.73, 1.509], [-10.07, 1.509]]
     },
     {
      "id": "fence_a1",
@@ -1859,26 +1871,26 @@
     {
      "id": "board",
      "piece": "board",
-     "at": [-7.45, 5.2],
+     "at": [-7.45, 4.3],
      "dir": 5,
      "faces": "SW",
      "heightM": 1.74,
-     "sortY": 5.2,
-     "nearestM": 8.633,
+     "sortY": 4.3,
+     "nearestM": 8.146,
      "blocks": true,
-     "feet": [[-7.047, 4.986], [-7.782, 5.459], [-7.853, 5.414], [-7.118, 4.941]]
+     "feet": [[-7.047, 4.086], [-7.782, 4.559], [-7.853, 4.514], [-7.118, 4.041]]
     },
     {
      "id": "bench",
      "piece": "bench",
-     "at": [-7.4, 2.2],
-     "dir": 2,
-     "faces": "E",
+     "at": [-4.7, 6.72],
+     "dir": 4,
+     "faces": "S",
      "heightM": 0.88,
-     "sortY": 2.2,
-     "nearestM": 7.353,
+     "sortY": 6.72,
+     "nearestM": 7.627,
      "blocks": true,
-     "feet": [[-7.7, 2.727], [-7.7, 1.673], [-7.16, 1.673], [-7.16, 2.727]]
+     "feet": [[-3.88, 6.913], [-5.52, 6.913], [-5.52, 6.566], [-3.88, 6.566]]
     },
     {
      "id": "fire",
@@ -1986,7 +1998,7 @@
      "id": "lamp.landing_quay_sock",
      "on": "sock",
      "fitting": "sock",
-     "atM": [7.15, 7.15],
+     "atM": [-9.9, 1.4],
      "heightM": 4.42,
      "colour": "#ffd39a",
      "reachM": 3.4,
@@ -2255,12 +2267,12 @@
     {
      "id": "sock",
      "piece": "sock",
-     "at": [-7.15, 7.15],
+     "at": [9.9, 1.4],
      "heightM": 4.57,
-     "sortY": 7.15,
-     "nearestM": 9.914,
+     "sortY": 1.4,
+     "nearestM": 9.815,
      "blocks": true,
-     "feet": [[-7.32, 7.041], [-6.98, 7.041], [-6.98, 7.259], [-7.32, 7.259]]
+     "feet": [[9.73, 1.291], [10.07, 1.291], [10.07, 1.509], [9.73, 1.509]]
     },
     {
      "id": "fence_a1",
@@ -2351,26 +2363,26 @@
     {
      "id": "board",
      "piece": "board",
-     "at": [7.45, 5.2],
+     "at": [7.45, 4.3],
      "dir": 3,
      "faces": "SE",
      "heightM": 1.74,
-     "sortY": 5.2,
-     "nearestM": 8.633,
+     "sortY": 4.3,
+     "nearestM": 8.146,
      "blocks": true,
-     "feet": [[7.782, 5.459], [7.047, 4.986], [7.118, 4.941], [7.853, 5.414]]
+     "feet": [[7.782, 4.559], [7.047, 4.086], [7.118, 4.041], [7.853, 4.514]]
     },
     {
      "id": "bench",
      "piece": "bench",
-     "at": [7.4, 2.2],
-     "dir": 6,
-     "faces": "W",
+     "at": [4.7, 6.72],
+     "dir": 4,
+     "faces": "S",
      "heightM": 0.88,
-     "sortY": 2.2,
-     "nearestM": 7.353,
+     "sortY": 6.72,
+     "nearestM": 7.627,
      "blocks": true,
-     "feet": [[7.7, 1.673], [7.7, 2.727], [7.16, 2.727], [7.16, 1.673]]
+     "feet": [[5.52, 6.913], [3.88, 6.913], [3.88, 6.566], [5.52, 6.566]]
     },
     {
      "id": "fire",
@@ -2478,7 +2490,7 @@
      "id": "lamp.landing_quay_sock",
      "on": "sock",
      "fitting": "sock",
-     "atM": [-7.15, 7.15],
+     "atM": [9.9, 1.4],
      "heightM": 4.42,
      "colour": "#ffd39a",
      "reachM": 3.4,
@@ -2501,7 +2513,7 @@
     "fresh": 6,
     "strong": 9
    },
-   "rows": "four rows to a strength, limp light fresh strong, one row a frame; eight columns, the way the wind blows TO, N NE E SE S SW W NW",
+   "rows": "four rows to a strength, limp light fresh strong, one row a frame; eight columns, the way the wind blows TO, N NE E SE S SW W NW. In the N and S columns the cloth is drawn a little to the east of the true line, so that it is seen beside its pole",
    "windFromMs": {
     "limp": 0,
     "light": 1.5,
@@ -2518,14 +2530,14 @@
    "day": {
     "file": "png/things/sock.png",
     "w": 960,
-    "h": 2272,
-    "cell": [120, 142],
+    "h": 2224,
+    "cell": [120, 139],
     "cols": 8,
     "rows": 16,
-    "pivotPx": [60, 138],
-    "pivot01": [0.5, 0.028],
-    "bytes": 8724480,
-    "rgbaSha256": "fd2a49bfb955bdce2a522ef1889f6e2ad745716963786500bbe63a12cce65e65"
+    "pivotPx": [60, 135],
+    "pivot01": [0.5, 0.029],
+    "bytes": 8540160,
+    "rgbaSha256": "2a974af94bdca53dc021e11d47afc7a5200c6d9ce9e0a5268694706cc128aa75"
    },
    "lit": {
     "file": "png/things/sock_lit.png",
@@ -3017,37 +3029,37 @@
    }
   },
   "bench": {
-   "what": "bench for two, oak slats on iron ends",
+   "what": "bench for two, broad oak boards on iron ends",
    "heightM": 0.88,
    "footM": [-0.82, 0.82, -0.3, 0.24],
    "columns": "the way it faces, N NE E SE S SW W NW",
    "day": {
     "file": "png/things/bench.png",
     "w": 416,
-    "h": 53,
-    "cell": [52, 53],
+    "h": 52,
+    "cell": [52, 52],
     "cols": 8,
     "rows": 1,
-    "pivotPx": [26, 38],
-    "pivot01": [0.5, 0.283],
-    "bytes": 88192,
-    "rgbaSha256": "70416984337beb43ff8c5e943c0b4010749b4b4cef78bf8be779a642ddf548fa"
+    "pivotPx": [26, 37],
+    "pivot01": [0.5, 0.288],
+    "bytes": 86528,
+    "rgbaSha256": "dfea1b6431ed04f43453eb8bca9ae47971893678c59ecb08092aee7d8447f515"
    },
    "snow": {
     "file": "png/things/bench_snow.png",
     "w": 416,
-    "h": 43,
-    "cell": [52, 43],
+    "h": 42,
+    "cell": [52, 42],
     "cols": 8,
     "rows": 1,
-    "pivotPx": [26, 38],
-    "pivot01": [0.5, 0.116],
-    "bytes": 71552,
-    "rgbaSha256": "5b134d1e32e93e4a06ba64544f3baf1eb634b95b080c22ea99db3e52b9d8cc10"
+    "pivotPx": [26, 37],
+    "pivot01": [0.5, 0.119],
+    "bytes": 69888,
+    "rgbaSha256": "4d7314a34e1904e1cd73773bb9b8cc2a97c4efdecd347d45b473836f74891bac"
    }
   },
   "board": {
-   "what": "board under a small roof: the ring and its three bars, no words",
+   "what": "board under a small roof: the ring and the H, no words",
    "heightM": 1.74,
    "footM": [-0.52, 0.52, -0.05, 0.05],
    "columns": "the way it faces, N NE E SE S SW W NW",
@@ -3061,19 +3073,19 @@
     "pivotPx": [20, 55],
     "pivot01": [0.5, 0.167],
     "bytes": 84480,
-    "rgbaSha256": "34affe3b31600f0dffd1b4b3be8ae3daf9a3fbc56fe8c62826c4364502c3a9cc"
+    "rgbaSha256": "48dbfcd6524e3f7ac375d520353de63ee63377b61c82c92a67c291d7f6eab728"
    },
    "snow": {
     "file": "png/things/board_snow.png",
     "w": 320,
-    "h": 42,
-    "cell": [40, 42],
+    "h": 28,
+    "cell": [40, 28],
     "cols": 8,
     "rows": 1,
     "pivotPx": [20, 55],
-    "pivot01": [0.5, -0.31],
-    "bytes": 53760,
-    "rgbaSha256": "f10ac1dff1e840afcebb2e180e90274467b702c907504b05b700b198597a1de9"
+    "pivot01": [0.5, -0.964],
+    "bytes": 35840,
+    "rgbaSha256": "03942277c5c598f59f6ab618f51688afed15f1614a16dd3ede63b25d82b68935"
    }
   },
   "buckets": {
@@ -3157,16 +3169,16 @@
  "rigs": {
   "landingGroundRig": {
    "file": "rigs/landingGroundRig.js",
-   "sha256": "f8525665c1d135315d769b28e7e2bdacf08a9c66366ee52049d24ce559f7fd53"
+   "sha256": "45bd3d78e619eaf3206a580c9565d11f3f7e623d1523a30505c4cd2825a5b11c"
   },
   "landingThingsRig": {
    "file": "rigs/landingThingsRig.js",
-   "sha256": "6b55b771776b363a4790da13ee42a33c9c0383ffaee05b098fbe038107f8e4f8"
+   "sha256": "4ced27038c9426f36d5dacc03cd205a0b2f468ba8245a4797fbd10fbd903d786"
   }
  },
  "memoryMB": {
   "ground": 16,
   "blown": 60.75,
-  "things": 9.975
+  "things": 9.779
  }
 }
