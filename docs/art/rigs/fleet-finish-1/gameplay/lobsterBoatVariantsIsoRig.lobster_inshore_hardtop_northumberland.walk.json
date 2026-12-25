@@ -5,7 +5,7 @@
  "hull": "lobster_inshore_hardtop_northumberland",
  "label": "Inshore lobster boat, hardtop, the Strait",
  "kind": "cabin",
- "derivedFromRigSha256": "754a30afc45f52018c649dca658d955ea2fb5e6419b6d231755dded6f8a13a9e",
+ "derivedFromRigSha256": "b4c97efd7a339250f4bc782aba72a1f934f57621034127030cdb7d525b664a6f",
  "authoring": "Written by the rig: LobsterBoatVariantsIso.byId('lobster_inshore_hardtop_northumberland').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1066,11 +1066,11 @@
       ],
       [
        0.28,
-       1.58
+       1.62
       ],
       [
        -0.28,
-       1.58
+       1.62
       ]
      ],
      [
@@ -1640,7 +1640,7 @@
     "z": 0.87
    },
    "reach": {
-    "x": 0.16,
+    "x": -0.3,
     "y": 1.6,
     "z": 0.44
    },

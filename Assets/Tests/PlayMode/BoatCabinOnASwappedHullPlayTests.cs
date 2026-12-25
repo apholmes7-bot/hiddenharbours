@@ -1061,6 +1061,68 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(there(), $"{what}: from {from:F3} holding {alongHull:F0} she is at {room.At:F3}, {room.Fps} fps");
         }
 
+        /// <summary>
+        /// <b>Down to the Cape's bow bunks and back up, on the keys a player holds</b> (2026-12-25). Between her stove and
+        /// her console the way forward has six centimetres to spare, so it is walked in the game, fast and slow frames
+        /// alike: on one key, and on plain keys one after the other. From the starboard side she goes around behind the chair,
+        /// which stands against the console. The step up out of the bow cabin is at its port side.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator CapeIslander_DownToTheBowBunks_AndBackUp_WithoutASnag([Values(5, 60)] int fps)
+        {
+            Rig rig = NewDoryRig();
+            BoatHullDef hull = LoadHull("CapeIslander");
+            PinTime();
+            Time.captureDeltaTime = 1f / fps;
+            yield return null;
+            yield return Board(rig);
+            rig.Picker.Show(hull);
+            yield return null;
+            var room = new CarrierRooms { Rig = rig, Fps = fps, Deck = rig.Player.GetComponent<DeckWalkController>(), Held = new HeldDeckIntents() };
+            BoatCabinDoor door = SwappedCabinDoor(rig, hull);
+            yield return WalkToTheDoor(rig, door);
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "open the wheelhouse door");
+            yield return WaitForCue(door);
+            room.Cabin = rig.Installer.Interior;
+            room.Deck.ConfigureDeckInput(room.Held);
+            yield return HoldKey(room, Vector2.up, () => room.Cabin.IsInside, 3f);
+            Assert.IsTrue(room.Cabin.IsInside, $"in by her door, at {room.At:F3}");
+            room.Bridge = room.Cabin.Level;
+            room.Below = System.Array.FindIndex(room.Cabin.Def.Levels, l => l.Id == "cuddy_sole");
+            Assert.AreNotEqual(room.Bridge, room.Below);
+
+            Vector2 ahead = Vector2.up, aft = Vector2.down, port = Vector2.left, starboard = Vector2.right;
+            Vector2[] oneUp = { aft + port }, oneHome = { aft + starboard }, plainUp = { aft, port }, plainHome = { aft, starboard, aft };
+            foreach (var (name, across, down, up, home) in new[]
+                     {
+                         ("one key from port", -.45f, new[] { ahead + port }, oneUp, oneHome),
+                         ("plain keys from port", -.45f, new[] { ahead, port, ahead }, plainUp, plainHome),
+                         ("one key from behind the chair", 0f, new[] { ahead + port }, oneUp, oneHome),
+                         ("plain keys from starboard", .45f, new[] { port, ahead, port, ahead }, plainUp, plainHome),
+                     })
+            {
+                yield return WalkTo(room, new Vector2(-.45f, .84f));
+                yield return WalkTo(room, new Vector2(across, .84f));
+                Vector2 from = room.At;
+                foreach (Vector2 key in down) yield return HoldKey(room, key, () => room.IsBelow, 2f);
+                Assert.IsTrue(room.IsBelow, $"{name} at {fps} fps, down from {from:F2}: held at {room.At:F3}");
+                // The floor below is hardly deeper than a step, and to turn straight about on it must take her up.
+                yield return HoldKey(room, ahead, () => false, .5f);
+                Vector2 bunks = room.At;
+                foreach (Vector2 key in up) yield return HoldKey(room, key, () => room.IsUp, 2f);
+                Assert.IsTrue(room.IsUp, $"{name} at {fps} fps, up from {bunks:F2}: held at {room.At:F3}");
+                foreach (Vector2 key in home) yield return HoldKey(room, key, () => room.At.y < 1.25f, 2f);
+                Assert.IsTrue(room.IsUp && room.At.y < 1.25f, $"{name} at {fps} fps, back past the stove: held at {room.At:F3}");
+            }
+        }
+
+        /// <summary>One held direction until <paramref name="there"/>, for so many seconds at most, through any stair.</summary>
+        private static IEnumerator HoldKey(CarrierRooms room, Vector2 alongHull, Func<bool> there, float seconds)
+        {
+            for (int f = 0; f < Mathf.CeilToInt(seconds * room.Fps) && !there(); f++) { room.Hold(alongHull.normalized); yield return null; }
+            room.Held.Release();
+        }
+
         private static IEnumerator DownTheCarriersStairs(CarrierRooms room)
         {
             yield return WalkTo(room, new Vector2(1f, .78f));

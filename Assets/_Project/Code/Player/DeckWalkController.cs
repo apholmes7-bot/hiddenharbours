@@ -269,21 +269,25 @@ namespace HiddenHarbours.Player
         public static Vector2 StepOnInteriorLevel(Vector2 local, Vector2 moveInput, float speed, float dt,
                                                   float drawnHeadingDeg, float bakeElevationDegrees,
                                                   BoatInteriorLevel level)
-            => BoatCabinWalkMath.ClampToSole(level,
-                   StepInHullFrame(local, moveInput, speed, dt, drawnHeadingDeg, bakeElevationDegrees), local);
+        {
+            // A long frame in short pieces, or it carries her through the furniture (LongestStrideMetres).
+            int strides = BoatCabinWalkMath.StridesIn(Mathf.Min(1f, moveInput.magnitude) * speed * dt);
+            for (int i = 0; i < strides; i++)
+                local = BoatCabinWalkMath.ClampToSole(level,
+                    StepInHullFrame(local, moveInput, speed, dt / strides, drawnHeadingDeg, bakeElevationDegrees), local);
+            return local;
+        }
 
         /// <summary>
         /// Put her on <paramref name="level"/> as near <paramref name="wanted"/> as the room allows — the
-        /// seat for a walker arriving on a level (through her door, off a stair, out of a helm). Falls back
-        /// to the level's centroid when that is standable, the same rule as the arrival's own start point,
+        /// seat for a walker arriving on a level (through her door, off a stair, out of a helm). Beside
+        /// the furniture where that holds the place, else in the middle of the floor (<see cref="BoatCabinWalkMath.ClampToSole"/>),
         /// so a seat can never leave her wedged in a locker.
         /// </summary>
         public static Vector2 SeatOnLevel(BoatInteriorLevel level, Vector2 wanted)
         {
             if (level == null || !level.IsUsable()) return wanted;
-            Vector2 centre = BoatCabinWalkMath.CentroidOf(level.Outline);
-            return BoatCabinWalkMath.ClampToSole(level, wanted,
-                                                 BoatCabinWalkMath.IsStandable(level, centre) ? centre : wanted);
+            return BoatCabinWalkMath.ClampToSole(level, wanted, wanted);
         }
 
         /// <summary>

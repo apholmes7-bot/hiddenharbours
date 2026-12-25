@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.lobster_inshore_hardtop_northumberland_iso
   SourceSidecar: docs/art/rigs/gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json
   SourceRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
-  DerivedFromRigSha256: 754a30afc45f52018c649dca658d955ea2fb5e6419b6d231755dded6f8a13a9e
+  DerivedFromRigSha256: b4c97efd7a339250f4bc782aba72a1f934f57621034127030cdb7d525b664a6f
   LoaMeters: 8.6
   Areas:
   - Id: cockpit

@@ -163,6 +163,9 @@ namespace HiddenHarbours.Tools.RigBaking
             var levels = new List<BoatInteriorLevel>();
             var levelForArea = new Dictionary<string, string>(StringComparer.Ordinal);
             var indoor = walk.Areas.Where(a => !a.IsClimb && cuts[a.Cut].Level > 0).ToArray();
+            var seats = HullLayoutJson.Array(walk.Fields, "interact").Select(raw => HullLayoutJson.Object(raw, "interact"))
+                .Where(i => i.ContainsKey("furniture")).Select(i => (Area: HullLayoutJson.Text(i, "area"),
+                    Middle: BoatCabinWalkMath.CentroidOf(HullLayoutJson.Polygon(i["furniture"], "interact.furniture", false)))).ToArray();
             foreach (var group in indoor.GroupBy(a => (a.Cut, a.Z)))
             {
                 if (group.Any(a => a.Ramp != null)) throw new FormatException(walk.Hull + ": indoor ramp requires a climb kind");
@@ -170,7 +173,17 @@ namespace HiddenHarbours.Tools.RigBaking
                 RigLevelRecord declared = rig.Levels.First(l => l.Tag == set.Level);
                 string id = Math.Abs(group.Key.Z - declared.SoleZ) < 0.0001 ? declared.DeckId : group.First().Id;
                 Vector2[][] rings = HullWalkPolygonUnion.Union(group);
-                var holes = rings.Skip(1).ToArray();
+                // A chair with its back to the console would be cut out of the floor's edge, and the wheel stands on that
+                // floor. It stays a hole of its own, in a floor that runs under it.
+                var chairs = group.ToDictionary(a => a, a => a.Holes.Where(h => seats.Any(s => s.Area == a.Id
+                    && DeckAreaMath.Contains(h, s.Middle) && !rings.Skip(1).Any(r => DeckAreaMath.Contains(r, s.Middle)))).ToArray());
+                if (chairs.Values.Any(c => c.Length > 0))
+                {
+                    foreach (var c in chairs) c.Key.Holes = c.Key.Holes.Except(c.Value).ToArray();
+                    rings = HullWalkPolygonUnion.Union(group);
+                    foreach (var c in chairs) c.Key.Holes = c.Key.Holes.Concat(c.Value).ToArray();
+                }
+                var holes = rings.Skip(1).Concat(chairs.Values.SelectMany(c => c)).ToArray();
                 levels.Add(new BoatInteriorLevel { Id = id, SoleZMeters = group.Key.Z, Outline = rings[0],
                     Obstructions = holes.Select((h, i) => new BoatInteriorObstruction { Id = id + "_hole_" + i,
                         Footprint = h, Treatment = "wall" }).ToArray() });

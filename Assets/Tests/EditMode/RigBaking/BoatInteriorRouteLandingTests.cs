@@ -22,9 +22,9 @@ namespace HiddenHarbours.Tests.RigBaking
         const float Tolerance = 0.1f;
 
         [Test]
-        public void OnlyTheCarrierCompanionOverridesTheHullReach()
+        public void OnlyTheCarriersStairsAndTheCapesStepOverrideTheHullReach()
         {
-            int overrides = 0;
+            var overrides = new System.Collections.Generic.List<string>();
             foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:BoatInteriorDef"))
             {
                 var def = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(
@@ -33,14 +33,33 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     if (route.FromReach.Equals(default(BoatInteriorRoute.EndReach))
                         && route.ToReach.Equals(default(BoatInteriorRoute.EndReach))) continue;
-                    Assert.AreEqual("interior.lobster_carrier_iso", def.Id);
-                    Assert.AreEqual("companion", route.Id);
                     Assert.Greater(route.FromReach.RadiusMetres, def.RouteEndReach);
                     Assert.Greater(route.ToReach.RadiusMetres, def.RouteEndReach);
-                    overrides++;
+                    overrides.Add(def.Id + " " + route.Id);
                 }
             }
-            Assert.AreEqual(1, overrides);
+            CollectionAssert.AreEquivalent(new[] { "interior.lobster_carrier_iso companion",
+                                                   "interior.cape_islander_iso companionway" }, overrides);
+        }
+
+        /// <summary>The Cape's bow cabin has a floor hardly deeper than a step. The foot of its step must take her across
+        /// its whole width, and come alive again from the far edge of that floor straight ahead: or she who goes down and
+        /// turns about is held below.</summary>
+        [Test]
+        public void TheCapesStepTakesHerBackUp_WhenSheTurnsAboutOnTheBowCabinsFloor()
+        {
+            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatInteriorDef>(
+                "Assets/_Project/Data/Boats/Interiors/CapeIslanderIso.asset");
+            BoatInteriorRoute step = System.Array.Find(def.Routes, r => r.Id == "companionway");
+            var (centre, radius) = step.CatchAt(false, def);
+            var cuddy = System.Array.Find(def.Levels, l => l.Id == "cuddy_sole");
+            float back = float.PositiveInfinity, front = float.NegativeInfinity;
+            foreach (Vector2 p in cuddy.Outline) { back = Mathf.Min(back, p.y); front = Mathf.Max(front, p.y); }
+            foreach (float aside in new[] { -0.069f, 0f, 0.07f, 0.2f })
+                Assert.LessOrEqual(Vector2.Distance(new Vector2(step.ToPoint.x + aside, back), centre), radius, $"{aside} m aside of the step");
+            Assert.Greater(Vector2.Distance(new Vector2(step.ToPoint.x, front), centre), radius + def.RouteEndReach, "straight ahead of the step");
+            foreach (string id in new[] { "bunk", "bunk_starboard" })
+                Assert.Greater(Vector2.Distance(System.Array.Find(def.Anchors, a => a.Id == id).ReachPoint, centre), radius + def.RouteEndReach, id);
         }
 
         /// <summary>The foot of the carrier's stairs has two bounds, and little room between them. It must span

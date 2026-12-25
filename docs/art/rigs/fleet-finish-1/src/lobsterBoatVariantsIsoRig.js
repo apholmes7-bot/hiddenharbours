@@ -1046,7 +1046,7 @@
           const poly=r.map((y)=>[q3(side*inn(y)),q3(y)]), o2=r.slice().reverse().map((y)=>[q3(side*out(y,zb)),q3(y)]), ring=poly.concat(o2); const ym=(b0+b1)/2-(O.single?0:0.2), xm=(inn(ym)+out(ym,zb))/2; berths.push({ side, poly: side<0?ring:ring.reverse(), corners:(side>0?[[inn(b0),b0],[out(b0,zb),b0],[out(b1,zb),b1],[inn(b1),b1]]:[[-out(b0,zb),b0],[-inn(b0),b0],[-inn(b1),b1],[-out(b1,zb),b1]]).map((p)=>p.map(q3)), at:[O.single?0:side*xm,ym,zb+0.08] }); }
         if(O.single) berths.length=1;
         pen.at('house','fit'); const rz=(DECK-zf)/2;                                       // the companionway's steps: one tread between the soles
-        pen.at('below','floor'); { const w=Math.min(O.x1-0.02,hw(Math.min(ye,ya+0.30),zf)-0.01); pen.span(-w,w,ya+0.02,Math.min(ye,ya+0.30),zf,zf+rz,'joinery',0.6,0); }
+        pen.at('below','floor'); { const w=hw(Math.min(ye,ya+0.30),zf)-0.01; pen.span(Math.max(O.x0+0.02,-w),Math.min(O.x1-0.02,w),ya+0.02,Math.min(ye,ya+0.30),zf,zf+rz,'joinery',0.6,0); }
         CUD={ ya, ye, hw, zf, zb:zb+0.08, berths, top:zf+rz, b0, headroom:q3(top(ya)-zf) }; }
       back();
     })();
@@ -1136,8 +1136,12 @@
       // the wheelhouse
       const hy0=q3(HYaft+LIN+R), hw=(y)=>mm(Math.min(inner(y,DECK+0.45)-R, half(y,DECK)-TH-0.03)), hyFwd=q3(yIn(DECK+0.3)-R), hyCon=U.console.y1+R,
         hy1=(hyCon<hyFwd && hw(hyCon)<=Math.min(-U.console.x0,U.console.x1)+R)?q3(hyCon-0.05):hyFwd, /* no floor ahead of a console nobody can pass */ hr=rowsOf(hy0,hy1,8).map(q3);
-      const D=door, D0=q3(D.x0+R), D1=q3(D.x1-R), lim=hw(hy0), g=(o)=>grow(o.x0,o.y0,o.x1,o.y1), sG=grow(V.seat[0]-0.05,V.seat[1]-0.05,V.seat[0]+0.05,V.seat[1]+0.05);
-      const house={ id:'house', cut:'house', z:DECK, headroom:q3(CEIL-DECK), poly:hr.map((y)=>[hw(y),y]).concat(hr.slice().reverse().map((y)=>[-hw(y),y])), holes:[g(U.console)].concat(V.jumpSeat?[]:[sG],[g(U.stove),g(U.locker),g(U.cooler)]).concat(U.bunk?[g(U.bunk)]:[],U.berth?[grow(-HX,U.berth.y0,HX,U.berth.y1)]:[]),
+      const D=door, D0=q3(D.x0+R), D1=q3(D.x1-R), lim=hw(hy0), g=(o)=>grow(o.x0,o.y0,o.x1,o.y1), sG=grow(V.seat[0]-0.05,V.seat[1]-0.05,V.seat[0]+0.05,V.seat[1]+0.05), cG=g(U.console), wall=hy1+R, ahead=[];
+      // a crack between the chair and the console is no floor: nobody stands in it, and a long step could leave him there
+      if(!V.jumpSeat && cG[0][1]>sG[2][1] && cG[0][1]-sG[2][1]<0.10) sG[2][1]=sG[3][1]=q3(cG[0][1]+0.01);
+      // nor is what is left before the console, where the way below does not start from there
+      if(CUD && V.cuddy.x1-R<=cG[0][0]) ahead.push(rect(cG[0][0],U.console.y1,hw(hy1)+R,wall));
+      const house={ id:'house', cut:'house', z:DECK, headroom:q3(CEIL-DECK), poly:hr.map((y)=>[hw(y),y]).concat(hr.slice().reverse().map((y)=>[-hw(y),y])), holes:[g(U.console)].concat(ahead,V.jumpSeat?[]:[sG],[g(U.stove),g(U.locker),g(U.cooler)]).concat(U.bunk?[g(U.bunk)]:[],U.berth?[grow(-HX,U.berth.y0,HX,U.berth.y1)]:[]),
         note:'the wheelhouse sole, '+q3(CEIL-DECK)+' m under the roof. Holes: the console, '+(V.jumpSeat?'(no hole for the chair: it is carried on an arm from the counter and folds up against it)':'the post of the chair (it swings aside as he squeezes past)')+', the stove counter, the locker, the cooler'+(U.bunk?', the bunk'+(U.berth?', the berth across the house.':'.'):'.') };
       // the floor between the jambs; a man of radius R rounds a jamb's corner, so its mouths are cut back to the corner's tangent (0.586 R),
       // no wider than the door's own band, a circle of half its width about the sill, or he slides past the jamb without ever having come in

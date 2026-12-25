@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_open_northumberland.walk.json
   SourceInteriorRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
   SourceHullRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
-  InteriorRigSha256: 754a30afc45f52018c649dca658d955ea2fb5e6419b6d231755dded6f8a13a9e
-  HullRigSha256: 754a30afc45f52018c649dca658d955ea2fb5e6419b6d231755dded6f8a13a9e
+  InteriorRigSha256: b4c97efd7a339250f4bc782aba72a1f934f57621034127030cdb7d525b664a6f
+  HullRigSha256: b4c97efd7a339250f4bc782aba72a1f934f57621034127030cdb7d525b664a6f
   PixelsPerMetre: 32
   CellPixels: {x: 480, y: 420}
   PivotPixels: {x: 240, y: 232}
@@ -31,10 +31,8 @@ MonoBehaviour:
   - {x: -0.44, y: 1.58}
   - {x: -0.44, y: 0.45200002}
   - {x: 0.194, y: 0.452}
-  - {x: 0.194, y: 1.02}
-  - {x: -0.28, y: 1.02}
-  - {x: -0.28, y: 1.58}
-  - {x: 0.174, y: 1.58}
+  - {x: 0.194, y: 1.252}
+  - {x: 0.174, y: 1.252}
   - {x: 0.174, y: 1.61}
   - {x: -0.62, y: 1.61}
   - {x: -0.62, y: 2.13}
@@ -49,14 +47,20 @@ MonoBehaviour:
     - {x: -0.44, y: 1.58}
     - {x: -0.44, y: 0.452}
     - {x: 0.194, y: 0.452}
-    - {x: 0.194, y: 1.02}
-    - {x: -0.28, y: 1.02}
-    - {x: -0.28, y: 1.58}
-    - {x: 0.174, y: 1.58}
+    - {x: 0.194, y: 1.252}
+    - {x: 0.174, y: 1.252}
     - {x: 0.174, y: 1.61}
     - {x: -0.62, y: 1.61}
     - {x: -0.62, y: 2.13}
     Obstructions:
+    - Id: house_sole_hole_0
+      Footprint:
+      - {x: -0.28, y: 1.02}
+      - {x: 0.28, y: 1.02}
+      - {x: 0.28, y: 1.62}
+      - {x: -0.28, y: 1.62}
+      HeightAboveSoleMeters: 0
+      Treatment: wall
     - Id: seat_furniture
       Footprint:
       - {x: -0.17, y: 1.13}
@@ -233,7 +237,7 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: cooler
     Action: food_storage
-    ReachPoint: {x: 0.16, y: 1.6, z: 0.44}
+    ReachPoint: {x: -0.3, y: 1.6, z: 0.44}
     ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
