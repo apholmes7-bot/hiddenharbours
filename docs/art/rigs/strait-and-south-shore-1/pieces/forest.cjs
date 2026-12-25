@@ -1,12 +1,12 @@
 'use strict';
 /* forest.cjs: the trees of the dark wall on Burnt Point Shore, out of the tree kit, each with its year in one frame, and the mist that lies between them.
    Which tree stands where is data: lib/wall.cjs. Pivot: the foot of the trunk. `coast` trees are bent by years of wind and stream to the east: never mirror them. */
-const t = require('../lib/trees.cjs'), C = require('../lib/crag.cjs'), NEEDS = ['lib/trees.cjs'];
+const t = require('../lib/trees.cjs'), C = require('../lib/crag.cjs');
 /* [name, species, habit, drawings, what] */
 const KINDS = [['black_low', 'BlackSpruce', 'coast', [0, 1], 'wind-cropped black spruce'], ['white_low', 'WhiteSpruce', 'coast', [0, 1, 2], 'wind-cropped white spruce'], ['fir_low', 'BalsamFir', 'coast', [0, 1], 'wind-cropped fir'], ['larch_low', 'Tamarack', 'coast', [0], 'wind-cropped tamarack'], ['birch_low', 'WhiteBirch', 'coast', [1], 'wind-cropped birch'],
   ['black', 'BlackSpruce', 'mature', [0, 1, 2, 3], 'black spruce'], ['red', 'RedSpruce', 'mature', [0, 1, 2, 3], 'red spruce'], ['fir', 'BalsamFir', 'mature', [0, 1, 2], 'balsam fir'], ['white', 'WhiteSpruce', 'mature', [0, 2], 'white spruce'], ['larch', 'Tamarack', 'mature', [0, 2], 'tamarack: gold for three weeks in the Turn, then bare'], ['birch', 'WhiteBirch', 'mature', [0, 2], 'white birch'], ['dead', 'DeadSpruce', 'dead', [0, 1], 'a dead spruce, grey'], ['broken', 'BrokenTrunk', 'dead', [0], 'a broken trunk']];
 const YEAR = { Tamarack: 1, WhiteBirch: 1 };
-const list = KINDS.flatMap(([n, key, habit, vs, what]) => vs.map((v, i) => ({ name: `wf_${n}_${'abcd'[i]}`, needs: NEEDS, key, habit, v, low: habit === 'coast', draw: () => { const by = {}; for (const s of YEAR[key] ? t.SEASONS : ['summer', 'winter']) by[s] = t.tree(key, { habit, variant: v, season: s, beard: habit === 'dead' && i === 0 ? 7 : 0 }); return t.same(`wf_${n}_${'abcd'[i]}`, by, { maps: !!YEAR[key], add: { what } }); } })));
+const list = KINDS.flatMap(([n, key, habit, vs, what]) => vs.map((v, i) => ({ name: `wf_${n}_${'abcd'[i]}`, key, habit, v, low: habit === 'coast', draw: () => { const by = {}; for (const s of YEAR[key] ? t.SEASONS : ['summer', 'winter']) by[s] = t.tree(key, { habit, variant: v, season: s, beard: habit === 'dead' && i === 0 ? 7 : 0 }); return t.same(`wf_${n}_${'abcd'[i]}`, by, { maps: !!YEAR[key], add: { what } }); } })));
 /* mist: a flat bank of level runs, three pale tones, open at both edges so that the trees show through. Solid pixels, no run under four */
 const MIST = [[150, 166, 172], [172, 187, 191], [194, 206, 208], [212, 221, 221]];
 function mist(name, W, H, seed, thick) { const w = Math.round(W * 32), h = Math.round(H * 24.51), N = w * h, day = Buffer.alloc(N * 4), normal = Buffer.alloc(N * 4), height = Buffer.alloc(N * 4); for (let y = 0; y < h; y++) { const v = (y + .5) / h; let x = 0; for (let i = 0; i < w; i++) normal.set([128, 128, 255, 0], (y * w + i) * 4);
