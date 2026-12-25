@@ -570,8 +570,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             mat.SetFloat("_SunGlitterStrength", 0f);
 
             // MOON DOWN (published state: below the horizon — a real pre-moonrise dusk).
+            // Its bar was measured at cloud strength 0.5, like the control below: at today's fainter clouds the
+            // old veil would pass under it, so this one frame is judged at the strength the bar belongs to.
+            float shippedClouds = mat.GetFloat("_CloudStrength");
+            mat.SetFloat("_CloudStrength", 0.5f);
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 0f, 0f));
             float moonDown = CloudImprint(scene, mat, c, "moon_down");
+            mat.SetFloat("_CloudStrength", shippedClouds);
 
             // MOON UP + FULL: the faint moonlit share must survive.
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 1f, 1f));
