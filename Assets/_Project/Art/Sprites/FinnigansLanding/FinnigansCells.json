@@ -1,0 +1,779 @@
+{
+ "schema": "hidden-harbours/finnigans-cells@1",
+ "source": "tools/finnigans-landing/cells.cjs",
+ "note": "px, py: the pivot from the top left, on the drawn water, 56 px under the street a piece stands on",
+ "cells": {
+  "FinnigansQuayConcrete": {
+   "cell": "quay_concrete",
+   "file": "FinnigansQuayConcrete.png",
+   "glow": false,
+   "w": 576,
+   "h": 229,
+   "px": 288,
+   "py": 194,
+   "metres": {
+    "L": 18,
+    "W": 4,
+    "H": 5.4
+   },
+   "lamps": [],
+   "rig": "wharf-rig-kit-v2/wharfRig2 concreteQuay",
+   "lipPx": 110
+  },
+  "FinnigansQuayConcretePlain": {
+   "cell": "quay_concrete_plain",
+   "file": "FinnigansQuayConcretePlain.png",
+   "glow": false,
+   "w": 576,
+   "h": 229,
+   "px": 288,
+   "py": 194,
+   "metres": {
+    "L": 18,
+    "W": 4,
+    "H": 5.4
+   },
+   "lamps": [],
+   "rig": "wharf-rig-kit-v2/wharfRig2 concreteQuay",
+   "lipPx": 110
+  },
+  "FinnigansQuayConcreteLamps": {
+   "cell": "quay_concrete_lamps",
+   "file": "FinnigansQuayConcreteLamps.png",
+   "glow": "FinnigansQuayConcreteLampsGlow.png",
+   "w": 576,
+   "h": 308,
+   "px": 288,
+   "py": 273,
+   "metres": {
+    "L": 18,
+    "W": 4,
+    "H": 5.4
+   },
+   "lamps": [
+    {
+     "x": 192,
+     "y": 9,
+     "kind": "lampPost",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 480,
+     "y": 9,
+     "kind": "lampPost",
+     "lit": true,
+     "colour": "#ffe7ad"
+    }
+   ],
+   "rig": "wharf-rig-kit-v2/wharfRig2 concreteQuay",
+   "lipPx": 110
+  },
+  "FinnigansQuayBlock": {
+   "cell": "quay_block",
+   "file": "FinnigansQuayBlock.png",
+   "glow": false,
+   "w": 480,
+   "h": 227,
+   "px": 240,
+   "py": 194,
+   "metres": {
+    "L": 15,
+    "W": 4,
+    "H": 5.4
+   },
+   "lamps": [],
+   "rig": "wharf-rig-kit-v2/wharfRig2 blockQuay",
+   "lipPx": 110
+  },
+  "FinnigansQuayBlockPlain": {
+   "cell": "quay_block_plain",
+   "file": "FinnigansQuayBlockPlain.png",
+   "glow": false,
+   "w": 480,
+   "h": 229,
+   "px": 240,
+   "py": 194,
+   "metres": {
+    "L": 15,
+    "W": 4,
+    "H": 5.4
+   },
+   "lamps": [],
+   "rig": "wharf-rig-kit-v2/wharfRig2 blockQuay",
+   "lipPx": 110
+  },
+  "FinnigansQuaySteel": {
+   "cell": "quay_steel",
+   "file": "FinnigansQuaySteel.png",
+   "glow": false,
+   "w": 576,
+   "h": 229,
+   "px": 288,
+   "py": 194,
+   "metres": {
+    "L": 18,
+    "W": 4,
+    "H": 5.4
+   },
+   "lamps": [],
+   "rig": "wharf-rig-kit-v2/wharfRig2 torbayQuay",
+   "lipPx": 110
+  },
+  "FinnigansWallGranite": {
+   "cell": "wall_granite",
+   "file": "FinnigansWallGranite.png",
+   "glow": false,
+   "w": 256,
+   "h": 185,
+   "px": 128,
+   "py": 88,
+   "metres": {
+    "L": 8,
+    "W": 0.9,
+    "H": 3.2
+   },
+   "lamps": [],
+   "rig": "NmcSetPieces.riverWall",
+   "lipPx": 56
+  },
+  "FinnigansWallGraniteNorail": {
+   "cell": "wall_granite_norail",
+   "file": "FinnigansWallGraniteNorail.png",
+   "glow": false,
+   "w": 256,
+   "h": 173,
+   "px": 128,
+   "py": 76,
+   "metres": {
+    "L": 8,
+    "W": 0.9,
+    "H": 3.2
+   },
+   "lamps": [],
+   "rig": "NmcSetPieces.riverWall",
+   "lipPx": 56
+  },
+  "FinnigansRoadBridgeDeck": {
+   "cell": "bridge",
+   "pieces": [
+    {
+     "file": "FinnigansRoadBridgeDeck1.png",
+     "w": 1794,
+     "h": 640,
+     "px": 2690,
+     "py": 414
+    },
+    {
+     "file": "FinnigansRoadBridgeDeck2.png",
+     "w": 1794,
+     "h": 692,
+     "px": 896,
+     "py": 466
+    },
+    {
+     "file": "FinnigansRoadBridgeDeck3.png",
+     "w": 1792,
+     "h": 640,
+     "px": -898,
+     "py": 414
+    }
+   ],
+   "glows": [
+    {
+     "file": "FinnigansRoadBridgeDeckGlow1.png",
+     "w": 1546,
+     "h": 149,
+     "px": 2677,
+     "py": 397
+    },
+    {
+     "file": "FinnigansRoadBridgeDeckGlow2.png",
+     "w": 1578,
+     "h": 36,
+     "px": 789,
+     "py": 449
+    },
+    {
+     "file": "FinnigansRoadBridgeDeckGlow3.png",
+     "w": 1546,
+     "h": 149,
+     "px": -1131,
+     "py": 397
+    }
+   ],
+   "w": 5380,
+   "h": 692,
+   "px": 2690,
+   "py": 466,
+   "metres": {
+    "L": 168,
+    "W": 9.57,
+    "H": 9.03
+   },
+   "lamps": [
+    {
+     "x": 18,
+     "y": 212,
+     "kind": "newel lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 368,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 403,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 752,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 787,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1136,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1171,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1520,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1555,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1904,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1939,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2288,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2323,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2672,
+     "y": 21,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2707,
+     "y": 21,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3056,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3091,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3440,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3475,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3824,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3859,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4208,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4243,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4592,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4627,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4976,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 5011,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 5362,
+     "y": 212,
+     "kind": "newel lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    }
+   ],
+   "rig": "nmc-set-pieces-kit NmcSetPieces.routeBridge dir 6, lifted to a crown"
+  },
+  "FinnigansRoadBridgeNear": {
+   "cell": "bridge_near",
+   "pieces": [
+    {
+     "file": "FinnigansRoadBridgeNear1.png",
+     "w": 1794,
+     "h": 219,
+     "px": 2690,
+     "py": 117
+    },
+    {
+     "file": "FinnigansRoadBridgeNear2.png",
+     "w": 1794,
+     "h": 159,
+     "px": 896,
+     "py": 169
+    },
+    {
+     "file": "FinnigansRoadBridgeNear3.png",
+     "w": 1792,
+     "h": 219,
+     "px": -898,
+     "py": 117
+    }
+   ],
+   "glows": [
+    {
+     "file": "FinnigansRoadBridgeNearGlow1.png",
+     "w": 1546,
+     "h": 148,
+     "px": 2677,
+     "py": 100
+    },
+    {
+     "file": "FinnigansRoadBridgeNearGlow2.png",
+     "w": 1578,
+     "h": 123,
+     "px": 789,
+     "py": 152
+    },
+    {
+     "file": "FinnigansRoadBridgeNearGlow3.png",
+     "w": 1546,
+     "h": 148,
+     "px": -1131,
+     "py": 100
+    }
+   ],
+   "w": 5380,
+   "h": 271,
+   "px": 2690,
+   "py": 169,
+   "metres": {
+    "L": 168,
+    "W": 9.57,
+    "H": 9.03
+   },
+   "lamps": [
+    {
+     "x": 18,
+     "y": 211,
+     "kind": "newel lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 368,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 403,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 752,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 787,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1136,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1171,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1520,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1555,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1904,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 1939,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2288,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2323,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2351,
+     "y": 137,
+     "kind": "navigation green",
+     "lit": true,
+     "colour": "#2ee05a"
+    },
+    {
+     "x": 2672,
+     "y": 21,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 2690,
+     "y": 133,
+     "kind": "navigation white",
+     "lit": true,
+     "colour": "#ffffff"
+    },
+    {
+     "x": 2707,
+     "y": 21,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3029,
+     "y": 137,
+     "kind": "navigation red",
+     "lit": true,
+     "colour": "#ff3a2a"
+    },
+    {
+     "x": 3056,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3091,
+     "y": 26,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3440,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3475,
+     "y": 49,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3824,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 3859,
+     "y": 73,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4208,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4243,
+     "y": 97,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4592,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4627,
+     "y": 121,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 4976,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 5011,
+     "y": 145,
+     "kind": "bridge lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    },
+    {
+     "x": 5362,
+     "y": 211,
+     "kind": "newel lantern",
+     "lit": true,
+     "colour": "#ffe7ad"
+    }
+   ],
+   "rig": "nmc-set-pieces-kit NmcSetPieces.routeBridge dir 6, lifted to a crown"
+  },
+  "FinnigansCrossingDockNorth": {
+   "cell": "river_dock_n",
+   "file": "FinnigansCrossingDockNorth.png",
+   "glow": false,
+   "w": 53,
+   "h": 304,
+   "px": 27,
+   "py": 216,
+   "metres": {
+    "L": 14,
+    "W": 1.5,
+    "H": 2.3,
+    "ground": 9
+   },
+   "lamps": [],
+   "rig": "nmc-set-pieces-kit creekDock"
+  },
+  "FinnigansCrossingDockSouth": {
+   "cell": "river_dock_s",
+   "file": "FinnigansCrossingDockSouth.png",
+   "glow": false,
+   "w": 53,
+   "h": 354,
+   "px": 26,
+   "py": 201,
+   "metres": {
+    "L": 14,
+    "W": 1.5,
+    "H": 2.3,
+    "ground": 9
+   },
+   "lamps": [],
+   "rig": "nmc-set-pieces-kit creekDock"
+  },
+  "FinnigansWorksTrestle": {
+   "cell": "works_trestle",
+   "file": "FinnigansWorksTrestle.png",
+   "w": 48,
+   "h": 30,
+   "px": 24,
+   "py": 27,
+   "metres": {
+    "W": 1.5
+   },
+   "lamps": [],
+   "rig": "tools/finnigans-landing/cells.cjs"
+  },
+  "FinnigansWorksSign": {
+   "cell": "works_sign",
+   "file": "FinnigansWorksSign.png",
+   "w": 92,
+   "h": 71,
+   "px": 46,
+   "py": 68,
+   "metres": {
+    "W": 2.875
+   },
+   "lamps": [],
+   "rig": "tools/finnigans-landing/cells.cjs"
+  },
+  "FinnigansWorksCone": {
+   "cell": "works_cone",
+   "file": "FinnigansWorksCone.png",
+   "w": 14,
+   "h": 21,
+   "px": 7,
+   "py": 19,
+   "metres": {
+    "W": 0.4375
+   },
+   "lamps": [],
+   "rig": "tools/finnigans-landing/cells.cjs"
+  },
+  "FinnigansWorksGravel": {
+   "cell": "works_gravel",
+   "file": "FinnigansWorksGravel.png",
+   "w": 58,
+   "h": 27,
+   "px": 28,
+   "py": 22,
+   "metres": {
+    "W": 1.8125
+   },
+   "lamps": [],
+   "rig": "tools/finnigans-landing/cells.cjs"
+  }
+ }
+}

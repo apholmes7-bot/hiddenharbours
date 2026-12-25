@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: 4a3341c0421d3944692496a8ab973322
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2572563595896919779
+    second: RedMaple_pole_fall_form_0
+  - first:
+      213: 413742521027677725
+    second: RedMaple_pole_fall_form_1
+  - first:
+      213: 754836088015261204
+    second: RedMaple_pole_fall_form_2
+  - first:
+      213: -3581809374655977638
+    second: RedMaple_pole_fall_form_3
+  - first:
+      213: -1228654124541865838
+    second: RedMaple_pole_fall_form_4
+  - first:
+      213: -2178623748601764347
+    second: RedMaple_pole_fall_form_5
+  - first:
+      213: -2558267920653712448
+    second: RedMaple_pole_fall_form_6
+  - first:
+      213: 8633328046871107169
+    second: RedMaple_pole_fall_form_7
+  - first:
+      213: 7063574059040026677
+    second: RedMaple_pole_fall_form_8
+  - first:
+      213: -606201293232757022
+    second: RedMaple_pole_fall_form_9
+  - first:
+      213: 8183121399377054804
+    second: RedMaple_pole_fall_form_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 109
+        width: 68
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6998fd5f493b320800000000000000
+      internalID: 2572563595896919779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 88
+        width: 56
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e445a71a8edb500800000000000000
+      internalID: 413742521027677725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_2
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 132
+        width: 37
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e8bc93c67b97a00800000000000000
+      internalID: 754836088015261204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_3
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 91
+        width: 56
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57677ad95bda4ec0800000000000000
+      internalID: -3581809374655977638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_4
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 82
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2901dda5591f2fee0800000000000000
+      internalID: -1228654124541865838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_5
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 67
+        width: 44
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506ac555e39f3c1e0800000000000000
+      internalID: -2178623748601764347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_6
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 77
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3882561e43f7cd0800000000000000
+      internalID: -2558267920653712448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_7
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 78
+        width: 39
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1665b270e1ebfc770800000000000000
+      internalID: 8633328046871107169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_8
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 90
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530beb9ae2bd60260800000000000000
+      internalID: 7063574059040026677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_9
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 81
+        width: 42
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6aa76b2275697f0800000000000000
+      internalID: -606201293232757022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedMaple_pole_fall_form_10
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 72
+        width: 41
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c44c38e89409170800000000000000
+      internalID: 8183121399377054804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RedMaple_pole_fall_form_0: 2572563595896919779
+      RedMaple_pole_fall_form_1: 413742521027677725
+      RedMaple_pole_fall_form_10: 8183121399377054804
+      RedMaple_pole_fall_form_2: 754836088015261204
+      RedMaple_pole_fall_form_3: -3581809374655977638
+      RedMaple_pole_fall_form_4: -1228654124541865838
+      RedMaple_pole_fall_form_5: -2178623748601764347
+      RedMaple_pole_fall_form_6: -2558267920653712448
+      RedMaple_pole_fall_form_7: 8633328046871107169
+      RedMaple_pole_fall_form_8: 7063574059040026677
+      RedMaple_pole_fall_form_9: -606201293232757022
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
