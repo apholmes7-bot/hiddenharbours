@@ -33,6 +33,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [TestCase(1921, 1080, 5.625f, 32f, 1)]
         [TestCase(1920, 1080, 5.6f, 32f, 1)]
         [TestCase(1920, 1080, 5.625f, 0f, 1)]
+        [TestCase(1680, 1050, 8.203125f, 32f, 1)]   // 525 cells down: an odd count puts the samples on cell edges
+        [TestCase(1600, 900, 3.515625f, 32f, 1)]    // 225 cells down
+        [TestCase(1366, 768, 6f, 32f, 1)]           // 683 cells across
+        [TestCase(2560, 1440, 5.625f, 32f, 4)]
         public void ShadingSharesOnlyWholeArtCells(int w, int h, float ortho, float ppu, int stride)
         {
             Assert.AreEqual(stride, WaterArtCell.RenderStride(w, h, ortho, ppu));

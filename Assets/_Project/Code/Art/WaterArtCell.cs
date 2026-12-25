@@ -13,13 +13,15 @@ namespace HiddenHarbours.Art
     {
         // A colour sample may serve several display pixels only at an integral zoom.
         // At fractional zoom the centres drift through the art grid, so use the native path.
+        // The view's middle must also fall between two cells: with an odd number of cells across or down it falls on a
+        // cell's middle, the replayed sample lands exactly on a cell edge, and rounding sends rows of it one cell off.
         public static int RenderStride(int width, int height, float orthoSize, float ppu)
         {
             if (ppu <= 0 || orthoSize <= 0 || width <= 0 || height <= 0) return 1;
             float scale = height / (2f * orthoSize * ppu);
             int stride = Mathf.RoundToInt(scale);
             return stride >= 2 && Mathf.Approximately(scale, stride)
-                && width % stride == 0 && height % stride == 0 ? stride : 1;
+                && width % (2 * stride) == 0 && height % (2 * stride) == 0 ? stride : 1;
         }
 
         /// <summary>
