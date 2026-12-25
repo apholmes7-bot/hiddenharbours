@@ -218,6 +218,20 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void APostOffHerQuarter_IsNeverTouched([Values(0, 1, 2, 3)] int corner, [Values(4.5f, 12.9f)] float length)
+        {
+            // Out past one corner on the slant, where neither her side nor her end looks straight at it.
+            MooredTug tug = Lay(length, length * 0.16f, Vector2.zero, 90f);
+            HullFootprint rest = Drawn(tug);
+            Vector2 c = rest.Corner(corner), post = c + new Vector2(Mathf.Sign(c.x), Mathf.Sign(c.y)) * 0.12f;
+            _quay.Stone = p => Vector2.Distance(p, post) < 0.08f;
+            _blow.Wind = (post - Vector2.zero).normalized * 15f;
+            float near = rest.DistanceTo(post), nearest = float.MaxValue, most = 0f;
+            Blowing(tug, 60f, () => { nearest = Mathf.Min(nearest, Drawn(tug).DistanceTo(post)); most = Mathf.Max(most, tug.Offset.magnitude); });
+            Assert.GreaterOrEqual(nearest, near - 0.02f, $"she is thrown onto the post: {nearest:0.00} m from it");
+        }
+
+        [Test]
         public void WhenHeStepsAboard_SheComesToRestQuickly_WithoutAJump()
         {
             MooredTug tug = Lay(5f, 0.8f, Vector2.zero, 90f, false);

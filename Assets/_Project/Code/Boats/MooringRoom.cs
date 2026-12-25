@@ -14,8 +14,8 @@ namespace HiddenHarbours.Boats
     /// </summary>
     public sealed class MooringRoom
     {
-        private const int MostSides = 12;
-        private const float SampleMetres = 0.75f, OutStepMetres = 0.25f;
+        private const int MostSides = 16;
+        private const float SampleMetres = 0.75f, OutStepMetres = 0.25f, CornerStepMetres = 0.1f;
         private const float DryAboveWaterMetres = 0.1f;
         private const float SlackMetres = 1e-3f;
 
@@ -30,10 +30,16 @@ namespace HiddenHarbours.Boats
         {
             _lies = lies;
             Sides = 0;
-            LookOut(lies.BowDirection, lies.HalfLength, lies.StarboardDirection, lies.HalfBeam, reach, waterLevel);
-            LookOut(-lies.BowDirection, lies.HalfLength, lies.StarboardDirection, lies.HalfBeam, reach, waterLevel);
-            LookOut(lies.StarboardDirection, lies.HalfBeam, lies.BowDirection, lies.HalfLength, reach, waterLevel);
-            LookOut(-lies.StarboardDirection, lies.HalfBeam, lies.BowDirection, lies.HalfLength, reach, waterLevel);
+            Vector2 bow = lies.BowDirection, beam = lies.StarboardDirection;
+            bool ahead = LookOut(bow, lies.HalfLength, beam, lies.HalfBeam, reach, waterLevel);
+            bool astern = LookOut(-bow, lies.HalfLength, beam, lies.HalfBeam, reach, waterLevel);
+            bool starboard = LookOut(beam, lies.HalfBeam, bow, lies.HalfLength, reach, waterLevel);
+            bool port = LookOut(-beam, lies.HalfBeam, bow, lies.HalfLength, reach, waterLevel);
+            // Off a corner of her there is only something to hit if neither side beside it holds her already.
+            if (!ahead && !starboard) LookOffTheCorner(lies.Corner(0), bow, beam, reach, waterLevel);
+            if (!astern && !starboard) LookOffTheCorner(lies.Corner(1), -bow, beam, reach, waterLevel);
+            if (!astern && !port) LookOffTheCorner(lies.Corner(2), -bow, -beam, reach, waterLevel);
+            if (!ahead && !port) LookOffTheCorner(lies.Corner(3), bow, -beam, reach, waterLevel);
 
             var hulls = HullPresences.Active;
             for (int i = 0; i < hulls.Count; i++)
@@ -102,7 +108,7 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>Does anything stand dry within reach of one of her four sides?</summary>
-        private void LookOut(Vector2 outward, float toTheSide, Vector2 along, float half, float reach, float waterLevel)
+        private bool LookOut(Vector2 outward, float toTheSide, Vector2 along, float half, float reach, float waterLevel)
         {
             int n = Mathf.Max(1, Mathf.CeilToInt(2f * half / SampleMetres));
             for (int i = 0; i <= n; i++)
@@ -111,8 +117,27 @@ namespace HiddenHarbours.Boats
                     Vector2 p = _lies.Center + outward * (toTheSide + d) + along * Mathf.Lerp(-half, half, i / (float)n);
                     if (!Dry(p, waterLevel)) continue;
                     KeepOff(-outward);
-                    return;
+                    return true;
                 }
+            return false;
+        }
+
+        /// <summary>The nearest dry thing out past one corner, a post off her quarter: she comes no nearer to it on
+        /// the slant either.</summary>
+        private void LookOffTheCorner(Vector2 corner, Vector2 endways, Vector2 sideways, float reach, float waterLevel)
+        {
+            float nearest = reach * reach;
+            Vector2 off = Vector2.zero;
+            for (float a = 0f; a <= reach; a += CornerStepMetres)
+                for (float b = 0f; b <= reach; b += CornerStepMetres)
+                {
+                    Vector2 d = endways * a + sideways * b;
+                    float far = d.sqrMagnitude;
+                    if (far > nearest || (far == nearest && off != Vector2.zero) || !Dry(corner + d, waterLevel)) continue;
+                    nearest = far;
+                    off = -d;
+                }
+            KeepOff(off);
         }
 
         private static bool Dry(Vector2 p, float waterLevel)
