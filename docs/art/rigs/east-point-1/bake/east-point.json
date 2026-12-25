@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 316,
-  "bytesOnDisk": 3326544,
-  "bytesInMemory": 256595238
+  "bytesOnDisk": 3331148,
+  "bytesInMemory": 256760590
  },
  "pieces": {
   "auction_hall": {
@@ -11845,7 +11845,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       315,
-      920
+      942
      ],
      "w": 36,
      "h": 34,
@@ -11925,7 +11925,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       1378,
-      920
+      942
      ],
      "w": 36,
      "h": 26,
@@ -12193,7 +12193,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      297,
+      562,
       761
      ],
      "w": 116,
@@ -12211,7 +12211,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       1415,
-      920
+      942
      ],
      "w": 8,
      "h": 8,
@@ -12304,7 +12304,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      414,
+      679,
       761
      ],
      "w": 116,
@@ -12322,7 +12322,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       1424,
-      920
+      942
      ],
      "w": 8,
      "h": 8,
@@ -12593,7 +12593,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       1433,
-      920
+      942
      ],
      "w": 7,
      "h": 6,
@@ -12703,7 +12703,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       1441,
-      920
+      942
      ],
      "w": 7,
      "h": 6,
@@ -13065,7 +13065,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       274,
-      920
+      942
      ],
      "w": 40,
      "h": 45,
@@ -13093,69 +13093,69 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      1120,
+      1086,
       764
      ],
      "w": 265,
-     "h": 122,
+     "h": 144,
      "pivotPx": [
       1,
-      112
+      134
      ],
      "pivotUnity": [
       0.004,
-      0.082
+      0.069
      ]
     },
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      1120,
+      1086,
       764
      ],
      "w": 265,
-     "h": 122,
+     "h": 144,
      "pivotPx": [
       1,
-      112
+      134
      ],
      "pivotUnity": [
       0.004,
-      0.082
+      0.069
      ]
     },
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      1120,
+      1086,
       764
      ],
      "w": 265,
-     "h": 122,
+     "h": 144,
      "pivotPx": [
       1,
-      112
+      134
      ],
      "pivotUnity": [
       0.004,
-      0.082
+      0.069
      ]
     },
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      531,
+      266,
       761
      ],
      "w": 264,
-     "h": 118,
+     "h": 141,
      "pivotPx": [
       0,
-      113
+      135
      ],
      "pivotUnity": [
       0,
-      0.042
+      0.043
      ]
     }
    },
@@ -13163,7 +13163,7 @@
    "metres": [
     8,
     2.6,
-    6
+    7
    ],
    "pivotIs": "under its upper end, on the deck, 2.3 m south of the gate it hangs in"
   },
@@ -13177,14 +13177,14 @@
       764
      ],
      "w": 265,
-     "h": 161,
+     "h": 183,
      "pivotPx": [
       1,
-      151
+      173
      ],
      "pivotUnity": [
       0.004,
-      0.062
+      0.055
      ]
     },
     "normal": {
@@ -13194,14 +13194,14 @@
       764
      ],
      "w": 265,
-     "h": 161,
+     "h": 183,
      "pivotPx": [
       1,
-      151
+      173
      ],
      "pivotUnity": [
       0.004,
-      0.062
+      0.055
      ]
     },
     "height": {
@@ -13211,14 +13211,14 @@
       764
      ],
      "w": 265,
-     "h": 161,
+     "h": 183,
      "pivotPx": [
       1,
-      151
+      173
      ],
      "pivotUnity": [
       0.004,
-      0.062
+      0.055
      ]
     },
     "snow": {
@@ -13228,14 +13228,14 @@
       761
      ],
      "w": 264,
-     "h": 158,
+     "h": 180,
      "pivotPx": [
       0,
-      152
+      174
      ],
      "pivotUnity": [
       0,
-      0.038
+      0.033
      ]
     }
    },
@@ -13243,7 +13243,7 @@
    "metres": [
     8,
     2.6,
-    6
+    7
    ],
    "pivotIs": "under its upper end, on the deck, 2.3 m south of the gate it hangs in"
   },
@@ -13257,14 +13257,14 @@
       764
      ],
      "w": 265,
-     "h": 200,
+     "h": 222,
      "pivotPx": [
       1,
-      190
+      212
      ],
      "pivotUnity": [
       0.004,
-      0.05
+      0.045
      ]
     },
     "normal": {
@@ -13274,14 +13274,14 @@
       764
      ],
      "w": 265,
-     "h": 200,
+     "h": 222,
      "pivotPx": [
       1,
-      190
+      212
      ],
      "pivotUnity": [
       0.004,
-      0.05
+      0.045
      ]
     },
     "height": {
@@ -13291,14 +13291,14 @@
       764
      ],
      "w": 265,
-     "h": 200,
+     "h": 222,
      "pivotPx": [
       1,
-      190
+      212
      ],
      "pivotUnity": [
       0.004,
-      0.05
+      0.045
      ]
     },
     "snow": {
@@ -13308,14 +13308,14 @@
       1
      ],
      "w": 264,
-     "h": 196,
+     "h": 219,
      "pivotPx": [
       0,
-      191
+      213
      ],
      "pivotUnity": [
       0,
-      0.026
+      0.027
      ]
     }
    },
@@ -13323,7 +13323,7 @@
    "metres": [
     8,
     2.6,
-    6
+    7
    ],
    "pivotIs": "under its upper end, on the deck, 2.3 m south of the gate it hangs in"
   },
@@ -13493,7 +13493,7 @@
     "day": {
      "file": "pieces/pier_day.png",
      "at": [
-      1086,
+      1352,
       764
      ],
      "w": 33,
@@ -13510,7 +13510,7 @@
     "normal": {
      "file": "pieces/pier_normal.png",
      "at": [
-      1086,
+      1352,
       764
      ],
      "w": 33,
@@ -13527,7 +13527,7 @@
     "height": {
      "file": "pieces/pier_height.png",
      "at": [
-      1086,
+      1352,
       764
      ],
      "w": 33,
@@ -13544,7 +13544,7 @@
     "snow": {
      "file": "pieces/pier_over.png",
      "at": [
-      266,
+      531,
       761
      ],
      "w": 30,
@@ -13625,7 +13625,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       1,
-      920
+      942
      ],
      "w": 272,
      "h": 47,
@@ -13705,7 +13705,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       897,
-      920
+      942
      ],
      "w": 480,
      "h": 28,
@@ -13785,7 +13785,7 @@
      "file": "pieces/pier_over.png",
      "at": [
       352,
-      920
+      942
      ],
      "w": 544,
      "h": 28,
@@ -26860,30 +26860,30 @@
   "pieces/pier_day.png": {
    "w": 2031,
    "h": 1158,
-   "bytes": 79661,
+   "bytes": 83009,
    "memory": 9407592,
-   "rgbaSha256": "931860e764c795a18e0148ee70f0e359fb97f828625b7b79f8a39c17fe3d3a52"
+   "rgbaSha256": "84452c866bacdf9e900eacb6f72d2fc017e8706d3649b8b6bb1db42fd81d6a94"
   },
   "pieces/pier_height.png": {
    "w": 2031,
    "h": 1158,
-   "bytes": 302905,
+   "bytes": 303866,
    "memory": 4703796,
-   "codesSha256": "0da56a66f334224e06972b7092693c20ae6a7862b24eceffc1c15f08ccaeadb2"
+   "codesSha256": "f04cafae7eb7c8103f230f1c69c31cd7b2ba41f09114b74b29d3bfb1df56e8e4"
   },
   "pieces/pier_normal.png": {
    "w": 2031,
    "h": 1158,
-   "bytes": 95027,
+   "bytes": 93979,
    "memory": 9407592,
-   "rgbaSha256": "49d0afa9a5f89b12b6aa848164be81c30157e4dc5430b12e095a6d1e2298d792"
+   "rgbaSha256": "8147c406898a1f825f91750e33127bf212d12e9e805dafcbe4bf818b34d7d7e9"
   },
   "pieces/pier_over.png": {
    "w": 1879,
-   "h": 968,
-   "bytes": 38565,
-   "memory": 7275488,
-   "rgbaSha256": "1944ff941345c54b23fbe77e7a44efa3e674c738038ff45c77f05415c8f4272e"
+   "h": 990,
+   "bytes": 39908,
+   "memory": 7440840,
+   "rgbaSha256": "aa828ca441054fbc651d074fb856235f476222df4a511c40dea7f36b9512795e"
   },
   "pieces/quays_day.png": {
    "w": 1967,

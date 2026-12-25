@@ -39,7 +39,7 @@ node cargo-pier/pictures.cjs     the cargo pier's plan and its picture, a minute
 | `scenes/` | the world put together, the ten scenes |
 | `bake/` | the delivery: 316 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 203 reused pieces |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 27 checks of the plan, 49 of the pictures and lists, 14 of the cargo pier |
+| `checks/` | 28 checks of the plan, 49 of the pictures and lists, 14 of the cargo pier |
 | `cargo-pier/` | two sheets that show the cargo pier: its plan and its picture |
 
 ## How the pictures are made
