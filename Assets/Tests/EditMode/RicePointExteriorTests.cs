@@ -4,6 +4,7 @@ using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Art;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEditor;
@@ -63,6 +64,26 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(hanger.GetComponent<TidalFaceWaterline>().HangsFromItsLip, Is.True, hanger.name);
                     Assert.That(hanger.GetComponent<Collider2D>(), Is.Null, hanger.name);
                 }
+            }
+        }
+
+        [Test]
+        public void TheRoadsAreMarkedByAMooringBuoyBesideTheHullLyingThere()
+        {
+            var plan = RicePointBuilder.LoadPlan();
+            var scene = EditorSceneManager.OpenScene(plan.ScenePath);
+            var land = scene.GetRootGameObjects().Single(g => g.name == "LandRegion").transform;
+            var berth = AssetDatabase.LoadAssetAtPath<PlayerBerth>("Assets/_Project/Data/Resources/PlayerBerths/RicePointEnd.asset");
+            var buoy = land.Find(RicePointLayer.RoadsRoot).GetComponentsInChildren<NavBuoyVisual>().Single();
+            Vector2 at = buoy.transform.position;
+            Assert.That(Vector2.Distance(at, RicePointLayer.RoadsMarkAt(berth)), Is.LessThan(.01f));
+            Assert.That(plan.Region.TideMeanLevel - plan.Region.TideAmplitude - plan.Ground.Field.ElevationAt(at), Is.GreaterThan(2f), "afloat");
+            foreach (string id in AssetDatabase.FindAssets("t:BoatHullDef", new[] { "Assets/_Project/Data/Boats" }))
+            {
+                var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(id));
+                if (berth.Fits(hull) || hull.LengthMeters > 45f) continue;
+                var her = HullFootprint.FromHeading(berth.Roads, berth.Heading, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+                Assert.That(her.SignedGapTo(HullFootprint.FromHeading(at, 0f, 2f, 1f)), Is.GreaterThan(1f), hull.Id);
             }
         }
 

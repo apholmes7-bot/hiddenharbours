@@ -258,7 +258,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(ids.Distinct().Count(), Is.EqualTo(ids.Length));
             foreach (var d in p.Doors) Assert.That(ids, Does.Contain(d.Target.Id));
             Assert.That(p.Ground.Field.ElevationAt(p.PlayerStart), Is.GreaterThan(p.Region.TideMeanLevel + p.Region.TideAmplitude));
-            Assert.That(p.Ground.Field.ElevationAt(p.BoatStart), Is.EqualTo(-7).Within(0.001), "the boat starts in the dredged basin off the wharf face");
+            Assert.That(p.Region.TideMeanLevel - p.Region.TideAmplitude - p.Ground.Field.ElevationAt(p.BoatStart), Is.GreaterThan(2f),
+                "the boat starts afloat at the wharf's end, at the lowest tide of the year");
             Assert.That(Vector2.Distance(p.PlayerStart, p.BoatStart), Is.LessThan(3.5));
             foreach (var t in new[] { p.Ground.HeightTexture, p.Ground.StillLevelTexture })
             {
