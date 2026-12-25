@@ -67,6 +67,7 @@ MonoBehaviour:
   RequireBoatRepairsBeforeBoarding: 0
   BoardReachMetres: 3.5
   StepAshoreReachMetres: 1.5
+  StepAshoreInsideEdgeMetres: 0.5
   StepAshoreFacingArcDegrees: 120
   WashboardWidthMetres: 0.45
   WashboardSlowFactor: 0.5
