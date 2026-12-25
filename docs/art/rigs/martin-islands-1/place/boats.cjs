@@ -11,7 +11,7 @@ module.exports = { FACTS, list: [
   B('herring_2', 0, 'herring_c_e_full', { t: [[5.5, 9]], ...OPEN, id: 'boat_c', dx: .3 }), B('herring_2', 0, 'herring_c_e_empty', { t: [[9, 21.2]], ...OPEN, id: 'boat_c', dx: .3 }),
   /* what comes from away */
   H('packet', 0, 'coastal_packet', 'slate-ochre', { t: [[9, 13]], ...OPEN, id: 'packet', tide: 'high', what: 'the coastal packet, twice a week: in and out on the top half of the tide' }),
-  B('lighter', 0, 'lighter_e_empty', { t: [[16, 24], [0, 8]], ...OPEN, id: 'lighter' }), B('lighter', 0, 'lighter_e_salt', { t: [[10.5, 16]], season: 'summer', id: 'lighter', what: 'salt out of a ship in the Roads' }), B('lighter', 0, 'lighter_e_lumber', { t: [[10.5, 16]], season: 'spring|early summer|autumn', id: 'lighter', what: 'sawn lumber: there is no tree here to saw' }),
+  B('lighter', 0, 'lighter_e_empty', { t: [[16, 24], [0, 8]], ...OPEN, id: 'lighter' }), B('lighter', 0, 'lighter_e_salt', { t: [[10.5, 16]], season: 'summer', id: 'lighter', what: 'salt out of a ship in the Roads' }), B('lighter', 0, 'lighter_e_lumber', { t: [[10.5, 16]], season: 'spring|autumn', id: 'lighter', what: 'sawn lumber: there is no tree here to saw' }),
   H('dragger', 0, 'side_dragger', 'moss-green', { t: [[11, 18]], ...OPEN, id: 'dragger', what: 'in for salt, any day of the summer' }),
   H('own', 0, 'cape_islander', 'sage-green', { t: ALL, id: 'own', own: true, what: 'the player\'s boat, whichever it is' }),
   H('small', 0, 'punt', 'cranberry', { t: ALL, ...OPEN, id: 'punt', what: 'the storekeeper\'s punt' }),

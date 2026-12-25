@@ -1,0 +1,6 @@
+{
+ "schema": "martin-islands/memory@1",
+ "note": "RGBA, four bytes a pixel, nothing compressed; new pictures only, people and kit boats not counted. Ground maps are counted as the splat surface holds them.",
+ "layers": {"buildings day":{"pictures":53,"onDisk":358013,"inMemory":12501684},"buildings height":{"pictures":53,"onDisk":248521,"inMemory":12501684},"buildings night":{"pictures":53,"onDisk":20353,"inMemory":997076},"buildings normal":{"pictures":53,"onDisk":105276,"inMemory":12501684},"buildings snow":{"pictures":53,"onDisk":141322,"inMemory":11958456},"pieces day":{"pictures":10,"onDisk":640170,"inMemory":23772012},"pieces height":{"pictures":10,"onDisk":980758,"inMemory":23772012},"pieces normal":{"pictures":10,"onDisk":564010,"inMemory":23772012},"pieces over":{"pictures":9,"onDisk":167593,"inMemory":16870292}},
+ "megabytes": {"a summer day: colour alone":34.6,"normals":34.6,"heights":34.6,"colour, normals and heights":103.8,"the same with normals at half size and heights in two bytes":60.5,"a summer night, all of it":120.8,"everything":132.2,"ground: height, still water, six splats at 2080 x 2400":133.3,"the bar's two other places: two height patches of 1120 x 940":4}
+}

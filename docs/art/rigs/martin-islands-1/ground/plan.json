@@ -3911,20 +3911,20 @@
    "id": "field.mis_potato_4",
    "kind": "potato",
    "poly": [
-    [276, 200],
-    [290, 206],
-    [286, 214],
-    [274, 207]
+    [270, 200],
+    [284, 204],
+    [280, 213],
+    [268, 208]
    ]
   },
   {
    "id": "field.mis_potato_5",
    "kind": "potato",
    "poly": [
-    [340, 116],
-    [352, 116],
-    [352, 123],
-    [341, 124]
+    [350, 117],
+    [362, 117],
+    [362, 124],
+    [351, 125]
    ]
   }
  ],
@@ -3954,7 +3954,7 @@
  },
  "wreck": {
   "id": "wreck.mis",
-  "at": [430, 412],
+  "at": [434, 412],
   "length": 22,
   "what": "the ribs and keel of a wooden schooner, nameless; buried to its rail most of the year, bare to the floor after an autumn gale"
  },
@@ -4015,11 +4015,11 @@
    },
    {
     "id": "lamp.mis_west_stage",
-    "at": [-297, 41.4]
+    "at": [-268.9, 40.2]
    },
    {
     "id": "lamp.mis_east_stage",
-    "at": [249, 138.6]
+    "at": [220.9, 137.4]
    }
   ]
  },
@@ -4632,7 +4632,7 @@
     "n": 1,
     "id": "keyscene.mis_range",
     "name": "the range marks lined up",
-    "box": [21, 46, -100.6, -86.6],
+    "box": [17.1, 42.1, -99.6, -85.6],
     "hour": "day",
     "season": "summer",
     "tide": 1.1
@@ -4641,7 +4641,7 @@
     "n": 2,
     "id": "keyscene.mis_surf",
     "name": "the surf and the channel",
-    "box": [5, 30, -316, -302],
+    "box": [3.5, 28.5, -321.2, -307.2],
     "hour": "day",
     "season": "summer",
     "tide": -0.4
@@ -4650,7 +4650,7 @@
     "n": 3,
     "id": "keyscene.mis_row",
     "name": "the smokehouse row",
-    "box": [-104, -79, 284, 298],
+    "box": [-99.1, -74.1, 286.2, 300.2],
     "hour": "day",
     "season": "spring",
     "tide": 1.1
@@ -4668,7 +4668,7 @@
     "n": 5,
     "id": "keyscene.mis_four",
     "name": "a hill with four houses, evening",
-    "box": [-401.5, -376.5, 51.5, 65.5],
+    "box": [-401, -376, 51.4, 65.4],
     "hour": "dusk",
     "season": "summer",
     "tide": 1.1
@@ -4677,7 +4677,7 @@
     "n": 6,
     "id": "keyscene.mis_hay",
     "name": "hay in the barracks",
-    "box": [331, 356, 189, 203],
+    "box": [332, 357, 188.4, 202.4],
     "hour": "day",
     "season": "summer",
     "tide": 1.1
@@ -4695,7 +4695,7 @@
     "n": 8,
     "id": "keyscene.mis_wreck",
     "name": "the wreck after a gale",
-    "box": [417.5, 442.5, 406, 420],
+    "box": [419.9, 444.9, 406, 420],
     "hour": "day",
     "season": "autumn",
     "tide": -0.6
@@ -4704,16 +4704,16 @@
     "n": 9,
     "id": "keyscene.mis_fog",
     "name": "fog on the lagoon",
-    "box": [-283.5, -258.5, 31, 45],
+    "box": [-284.5, -259.5, 30, 44],
     "hour": "fog",
-    "season": "summer",
+    "season": "autumn",
     "tide": 0.4
    },
    {
     "n": 10,
     "id": "keyscene.mis_ice",
     "name": "a winter morning with ice",
-    "box": [114.5, 139.5, 259, 273],
+    "box": [113, 138, 248.4, 262.4],
     "hour": "winter",
     "season": "winter",
     "tide": 0.4
@@ -5063,7 +5063,7 @@
   "paintM2": {
    "Silt": 623768,
    "Ripple": 385172.5,
-   "Grass": 84700,
+   "Grass": 84706.5,
    "Eelgrass": 54705.75,
    "Sand": 38319,
    "Marram": 26582.75,
@@ -5077,7 +5077,7 @@
    "Shingle": 1084.5,
    "Irishmoss": 694,
    "Lawn": 644,
-   "Tilled": 497,
+   "Tilled": 490.5,
    "Talus": 253.5,
    "Marsh": 82.75,
    "Sedge": 5.75
@@ -5112,9 +5112,9 @@
    "file": "MartinIslandsSplatA.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 170451,
-   "fileSha256": "91bb3ec4c461d23cab58a0fc88d02bc20e546c3fd65599d199285b0da2c56ee0",
-   "pixelsSha256": "6f82daccf1afa24a4ccde282c37d64b45af2ed4ed0a9400628e23abe67baad22"
+   "fileBytes": 170376,
+   "fileSha256": "dca4baff87ccbf42b6be33db3198cadcd0658bcabdc1865f67ae1272fd94c477",
+   "pixelsSha256": "25af929451f303b0547d6509fbd66cc46d4b06498767fbc8fdb70aea99335ef6"
   },
   "splatB": {
    "file": "MartinIslandsSplatB.png",
@@ -5152,9 +5152,9 @@
    "file": "MartinIslandsSplatF.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 37019,
-   "fileSha256": "0d32236d28f2a0e3cb71aa1679b534d066a5c9f8928a6b8cb5f4ddcd6034adaa",
-   "pixelsSha256": "4373f7358a8fd83d9d1aaa6d641580732b043b7a4de05e3c3765f8597714124d"
+   "fileBytes": 37014,
+   "fileSha256": "a26aa48470d4d9b043e5fe93e3808b5d44bf1d488df2a9bc6b7b062551d5642a",
+   "pixelsSha256": "b1160f2a211607f4622da957477cf308dcf7664dd1e7fbd1efc7b225aafbfa7e"
   }
  }
 }
