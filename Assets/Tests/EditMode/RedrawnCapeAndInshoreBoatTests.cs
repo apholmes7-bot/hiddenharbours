@@ -2,6 +2,8 @@
 using System.Linq;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.Player;
+using HiddenHarbours.Tests.Support;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -61,6 +63,31 @@ namespace HiddenHarbours.Tests.EditMode
             StringAssert.EndsWith(".walk.json", Deck(b).SourceSidecar);
             Assert.AreSame(Interior(b), Visual(b).Interior);
             Assert.AreSame(Deck(b), Visual(b).Deck);
+        }
+
+        /// <summary>Her house has a floor of its own, drawn apart from the deck. Stepping back from the wheel must stand her on
+        /// it: a stair on the deck outside (the washboard steps) once made the inshore boat's house count as a room with no
+        /// way out, and she was left on the strip between the door posts.</summary>
+        [Test]
+        public void SteppingBackFromTheWheelStandsHerOnTheHouseFloor([ValueSource(nameof(Boats))] Boat b)
+        {
+            BoatDeckDef deck = Deck(b);
+            BoatInteriorDef cabin = Interior(b);
+            var floors = new FrozenFloors(cabin, cabin.Levels.Select(_ => true).ToArray());
+            int room = DeckWalkController.ChooseTheFloorNearest(deck, floors, deck.HelmStationLocalMeters, false,
+                                                                out Vector2 seat, out _, out _, out _, out _);
+            Assert.GreaterOrEqual(room, 0, "she is stood on the deck, not in the house");
+            Assert.AreEqual("house_sole", cabin.Levels[room].Id);
+            Assert.Less(Vector2.Distance(seat, deck.HelmStationLocalMeters), 0.15f);
+        }
+
+        /// <summary>Nothing hangs in the air over the opened house: the mast and the gear on the roof lift with it.</summary>
+        [Test]
+        public void TheMastLiftsWithTheRoofItStandsOn([ValueSource(nameof(Boats))] Boat b)
+        {
+            const int roof = 7, rigging = 5;   // the level tags of the hull layout
+            var cut = Load<HullMeshDef>($"HullMeshes/{b.Stem}HullMesh.asset").CutawayForDeck("house_sole");
+            Assert.AreEqual(1 << roof | 1 << rigging, cut.LiftLevels & (1 << roof | 1 << rigging));
         }
 
         [Test]

@@ -1288,13 +1288,13 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>
         /// <b>Where the wheelhouse is walked on the deck itself, the held key still walks her out of it.</b>
-        /// On the cape and the lobster boats the wheel stands right in front of the door and nothing stops her
+        /// On these lobster boats the wheel stands right in front of the door and nothing stops her
         /// feet at the sill, so the door may not wait for a new key there: she would stand in the cockpit with
         /// her cabin still counting her inside.
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithWalksHerOut_AndHerCabinLetsHerGo(
-            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterStandardHardtopNorthumberland")] string subjectName)
+            [Values("LobsterStandardHardtopNorthumberland")] string subjectName)
         {
             Rig rig = NewDoryRig();
             BoatHullDef subject = LoadHull(subjectName);
@@ -1986,7 +1986,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!w.Rig.Switcher.BeginInteract() || (!door.IsCueing && !door.IsOpen))
                 {
                     w.Fail($"E under the offer '{offer.Label}' did not move the leaf of {door.Id} " +
-                           $"(she is {w.Rig.Switcher.Mode})");
+                           $"(she is {w.Rig.Switcher.Mode}, {w.Where}, " +
+                           $"{(InteractChooser.IsOpen ? "a list of choices opened" : "no list opened")})");
                     yield break;
                 }
                 w.Report.AppendLine($"    E: '{offer.Label}' on {door.Id}");
