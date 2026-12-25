@@ -51,6 +51,7 @@ export const BOATS = [
   { rig: 'capeIslanderIsoRig.js', sym: 'CapeIslanderIso', hull: 'cape_islander' },
   // the redrawn lobster boats are read where they were drawn, one hull at a time, until the whole family has moved
   { rig: 'lobsterBoatVariantsIsoRig.js', dir: 'fleet-finish-1/src', sym: 'LobsterBoatVariantsIso', hull: 'lobster_inshore_hardtop_northumberland' },
+  { rig: 'lobsterBoatVariantsIsoRig.js', dir: 'fleet-finish-1/src', sym: 'LobsterBoatVariantsIso', hull: 'lobster_inshore_open_northumberland' },
   { rig: 'lobsterCarrierIsoRig.js', sym: 'LobsterCarrierIso', hull: 'lobster_carrier' },
   { rig: 'purseSeinerIsoRig.js', sym: 'PurseSeinerIso', hull: 'purse_seiner' },
   { rig: 'scallopDraggerIsoRig.js', sym: 'ScallopDraggerIso', hull: 'scallop_dragger' },

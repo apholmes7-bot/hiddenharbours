@@ -49,7 +49,7 @@
       "main_lf_sha256": "ff8414f844f19d3a1ae0cceb30dadb98ea98e06109393eb6419aa1b22048c8a0",
       "drift": "none possible - one version across the entire history",
       "evidence": "Hashing every blob of this rig across all 588 commits and every ref yields exactly ONE distinct version, which is main's current. Main cannot have drifted out from under the measurement. The bundled revision keeps the paint kit intact and adds doorFaces(V,t) - purely additive. AXIS A NOW PASSES: the re-export re-stamped every sidecar to the renderer that shipped (34bb7813), verified computationally. The bundled hull rig is byte-identical to drop 1, so the Axis B finding above is unchanged.",
-      "inherits_to": "the 17 lobsterBoatVariants sidecars still on this rig",
+      "inherits_to": "the 16 lobsterBoatVariants sidecars still on this rig",
       "upstream_ask": "Nothing. Axis A and Axis B both pass against the re-export.",
       "_superseded_verdict": "REFUSED-PIN in drop 1 — cleared by the re-export.",
       "_batch2_note": "2026-08-27, CUTAWAY BATCH 2: this hull's exterior rig MOVED, and the fields above are the drop-1 adjudication, kept as written. Read them as historical. Root canon went ff8414f8… -> ce7d45ff… (pass 5), and the kit copy the interior sidecars actually pinned went f5fa0429… -> the SAME ce7d45ff…, so docs/art/rigs/ and boat-interiors-kit/hull-rigs/ hold identical bytes for this hull for the first time. 'drift: none possible - one version across the entire history' was true when written and is now false; there are two. The verdict is unchanged and was not re-earned - see _corrections, 2026-08-27."
@@ -225,6 +225,8 @@
     "  @1 sidecar. The kit's hull-rigs copy of her old rig is kept as the record.",
     "2026-12-24, lobsterBoatVariantsIsoRig: the row stands for the seventeen boats still on that rig. The",
     "  eighteenth, inshore_hardtop_northumberland, is redrawn (fleet-finish-1) and on the hull layout, so her",
-    "  two kit files left. Four families remain (20 sidecars). This supersedes the counts above."
+    "  two kit files left. Four families remain (20 sidecars). This supersedes the counts above.",
+    "2026-12-25, lobsterBoatVariantsIsoRig: inshore_open_northumberland followed her sister to the redrawn rig",
+    "  and the hull layout; her two kit files left. Four families remain (19 sidecars, sixteen of them these)."
   ]
 }

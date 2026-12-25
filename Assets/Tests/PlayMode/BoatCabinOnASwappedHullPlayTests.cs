@@ -367,7 +367,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn(
-            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterInshoreOpenNorthumberland", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
         {
             if (DoorWaits.TryGetValue((nameof(SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn), subjectName), out string wait))
                 Assert.Ignore(wait);
@@ -1306,9 +1306,72 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithLeavesHerInARedrawnHouse_AndHerCabinKnowsIt(
-            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland")] string subjectName)
+            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             yield return HoldTheSteeringKeyFromTheWheel(subjectName, walksOut: false);
+        }
+
+        /// <summary>
+        /// <b>The cape's two narrow ways are walked on one held stick.</b> Beside the hauler's table her centre has
+        /// 3 cm between it and the engine box, and 4 cm before the bulkhead on the way to the bow cabin. The stick
+        /// is held in one direction, steep, square on the diagonal and flat, there and back: it may not stick.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TheCapesNarrowWays_AreWalkedOnOneHeldStick(
+            [Values(30f, 45f, 60f)] float stickDegrees, [Values(false, true)] bool toTheBowCabin)
+        {
+            Rig rig = NewDoryRig();
+            BoatHullDef subject = LoadHull("CapeIslander");
+            PinTime();
+            yield return null;
+            yield return Board(rig);
+            var deck = rig.Player.GetComponent<DeckWalkController>();
+            var held = new HeldDeckIntents();
+            deck.ConfigureDeckInput(held);
+            rig.Picker.Show(subject);
+            yield return null;
+            const float sole = 0.72f;
+            Transform boat = rig.Boat.transform;
+            float heading = DeckWalkController.DrawnHeadingDegreesOf(boat), elevation = DeckWalkController.BakeElevationDegreesOf(boat);
+            float a = stickDegrees * Mathf.Deg2Rad;
+            var stick = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+
+            IEnumerator Hold(Vector2 direction)
+            {
+                held.Walk(direction);
+                for (int f = 0; f < 150; f++) yield return null;
+                held.Release();
+                yield return null;
+            }
+
+            if (!toTheBowCabin)
+            {
+                deck.SnapToFloorAtHeight(DeckAreaMath.DeckToWorld(new Vector2(0.3f, -3.2f), sole, heading, elevation), sole);
+                yield return null;
+                Assert.Less(deck.DeckLocalPosition.y, -3f, "premise: she stands aft of the engine box");
+                yield return Hold(stick);
+                Assert.Greater(deck.DeckLocalPosition.y, -0.5f, $"she sticks at {deck.DeckLocalPosition:F3} on the way forward past the hauler");
+                yield return Hold(-stick);
+                Assert.Less(deck.DeckLocalPosition.y, -2.6f, $"she sticks at {deck.DeckLocalPosition:F3} on the way aft past the hauler");
+                yield break;
+            }
+
+            BoatCabinDoor door = SwappedCabinDoor(rig, subject);
+            yield return WalkToTheDoor(rig, door);
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "open the door");
+            yield return WaitForCue(door);
+            rig.Player.transform.position = rig.Switcher.HelmWorldPosition;
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            yield return null;
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            Assert.IsTrue(rig.Installer.Interior.IsInside, "premise: she steps back from the wheel in her wheelhouse");
+            deck.SnapToFloorAtHeight(DeckAreaMath.DeckToWorld(new Vector2(-0.9f, 1.55f), sole, heading, elevation), sole);
+            yield return null;
+            Assert.Less(deck.DeckLocalPosition.x, -0.7f, "premise: she stands to port of the console");
+            yield return Hold(stick);
+            Assert.Greater(deck.DeckLocalPosition.y, 2.85f, $"she sticks at {deck.DeckLocalPosition:F3} on the way to the bow cabin");
+            yield return Hold(-stick);
+            Assert.Less(deck.DeckLocalPosition.y, 1.8f, $"she sticks at {deck.DeckLocalPosition:F3} on the way back from the bow cabin");
         }
 
         private IEnumerator HoldTheSteeringKeyFromTheWheel(string subjectName, bool walksOut)

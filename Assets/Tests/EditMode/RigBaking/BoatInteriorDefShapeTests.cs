@@ -612,7 +612,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 NormaliseLf(File.ReadAllBytes(Path.Combine(kit, "boatInteriorRig.js"))));
 
             string[] sidecars = Directory.GetFiles(kit, "*.interior.json", SearchOption.AllDirectories);
-            Assert.AreEqual(20, sidecars.Length, "27 kit sidecars minus the hulls rebuilt to the hull layout: both sport fishers, both stern trawlers, the side dragger, the Cape Islander and the inshore Northumberland hardtop");
+            Assert.AreEqual(19, sidecars.Length, "27 kit sidecars minus the hulls rebuilt to the hull layout: both sport fishers, both stern trawlers, the side dragger, the Cape Islander and both inshore Northumberland boats");
             foreach (string path in sidecars)
             {
                 object root = DeckSidecarJson.Parse(File.ReadAllText(path));
@@ -692,7 +692,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     stamped++;
                 }
             }
-            Assert.AreEqual(20, stamped, "20 remaining sidecars, each with its own rig-stem pin");
+            Assert.AreEqual(19, stamped, "19 remaining sidecars, each with its own rig-stem pin");
             Assert.AreEqual(0, variantKeyed, "the two retired sport fishers carried the variant pins");
         }
 
@@ -752,8 +752,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.IsTrue(r.Ok, $"{hullStem}: {r.Error}");
                 ids.Add(BoatInteriorHullResolver.DefId(r.HullFileStem));
             }
-            Assert.AreEqual(20, ids.Count);
-            Assert.AreEqual(20, new HashSet<string>(ids).Count, "two hulls resolved to one def id");
+            Assert.AreEqual(19, ids.Count);
+            Assert.AreEqual(19, new HashSet<string>(ids).Count, "two hulls resolved to one def id");
         }
 
         static byte[] NormaliseLf(byte[] bytes)

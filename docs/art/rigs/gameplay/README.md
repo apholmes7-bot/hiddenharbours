@@ -148,7 +148,7 @@ stay known:
 - coastalPacket, sternTrawlerMk2 and tanker apply `flareExp` inside their deck-width
   functions; sternTrawler (mk1) and sideDragger do not.
 
-## Current set (5 single-hull rigs + the lobster generator's 17)
+## Current set (5 single-hull rigs + the lobster generator's 16)
 
 | hull | LOA | DECK | WASHBOARD | CLEATS |
 |---|---|---|---|---|
@@ -160,7 +160,8 @@ stay known:
 
 ### The lobster generator's eighteen (2026-08-15, ADR 0022 phase 8)
 
-Seventeen of these sidecars remain: `inshore/hardtop/northumberland` is redrawn and has a walk.
+Sixteen of these sidecars remain: `inshore/hardtop/northumberland` and `inshore/open/northumberland` are
+redrawn and have walks.
 
 `lobsterBoatVariantsIsoRig.js` → **3 sizes × 2 styles × 3 regions**, one sidecar each, all
 generated. Every cell has the same section shape — cockpit (flat, 24 pts) + foredeck (3d, 14

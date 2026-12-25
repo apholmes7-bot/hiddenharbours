@@ -5,7 +5,7 @@
  "hull": "lobster_standard_open_fundy",
  "label": "Standard lobster boat, open boat, Fundy",
  "kind": "cabin",
- "derivedFromRigSha256": "24ed70288e262e75d8750cf097a4187638dc988078b28edf929c916993018428",
+ "derivedFromRigSha256": "754a30afc45f52018c649dca658d955ea2fb5e6419b6d231755dded6f8a13a9e",
  "authoring": "Written by the rig: LobsterBoatVariantsIso.byId('lobster_standard_open_fundy').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

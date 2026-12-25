@@ -189,7 +189,7 @@ namespace HiddenHarbours.Tests.RigBaking
                         "lobsterBoatVariantsIsoRig",
                         "tankerIsoRig" },
                 byVerdict[BoatInteriorS0Verdict.Clean],
-                "four remaining families clear — 20 sidecars once the seventeen " +
+                "four remaining families clear — 19 sidecars once the sixteen " +
                 "lobster variants still on the kit are counted");
         }
 

@@ -140,7 +140,7 @@ namespace HiddenHarbours.Tests
                 Assert.AreEqual(index, room);
                 AssertLegacyLine(row.Key, room.Value, entryPoint, entryNormal);
             }
-            Assert.AreEqual(25, Legacy.Count);
+            Assert.AreEqual(24, Legacy.Count);
         }
 
         internal static void AssertLegacyLine(string name, int index, Vector2 point, Vector2 normal)
@@ -160,7 +160,6 @@ namespace HiddenHarbours.Tests
             { "LobsterInshoreHardtopNewfoundlandIso", new[] { 0, -1127965824, 1059128869, -2147483648, -1082130432 } },
             { "LobsterInshoreOpenFundyIso", new[] { 0, -1130113248, 1066930274, -2147483648, -1082130432 } },
             { "LobsterInshoreOpenNewfoundlandIso", new[] { 0, -1127965824, 1059128869, -2147483648, -1082130432 } },
-            { "LobsterInshoreOpenNorthumberlandIso", new[] { 0, -1129576416, 1048039129, -2147483648, -1082130432 } },
             { "LobsterOffshoreHardtopFundyIso", new[] { 0, -1125818368, 1073473389, -2147483648, -1082130432 } },
             { "LobsterOffshoreHardtopNewfoundlandIso", new[] { 0, -1123066848, 1065512600, -2147483648, -1082130432 } },
             { "LobsterOffshoreHardtopNorthumberlandIso", new[] { 0, -1124207680, 1052334096, -2147483648, -1082130432 } },

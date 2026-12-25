@@ -90,10 +90,6 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>The variant descriptor as the rig's own <c>resolve()</c> takes it.</summary>
         public string JsDescriptor => $"{{size:'{Size}',style:'{Style}',region:'{Region}'}}";
 
-        /// <summary>
-        /// How the extractor reaches THIS cell's face list: the per-file <c>variantFaces</c> shim
-        /// (<see cref="RigMeshSymbols.Reconstructions"/>) called with this cell's descriptor.
-        /// </summary>
         /// <summary>Has this boat moved to the redrawn rig and the hull layout? The family moves one
         /// boat at a time: her row names her here, her walk sidecar is written, and she is baked.</summary>
         public bool Redrawn => Array.IndexOf(LobsterVariantFleet.Redrawn, Variant) >= 0;
@@ -104,6 +100,11 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>The rig file this boat is baked from.</summary>
         public string ScriptPath => Redrawn ? LobsterVariantFleet.RedrawnScriptPath : LobsterVariantFleet.ScriptPath;
 
+        /// <summary>
+        /// How the extractor reaches THIS cell's face list. A redrawn boat: her own scope
+        /// in the redrawn rig. The others: the per-file <c>variantFaces</c> shim
+        /// (<see cref="RigMeshSymbols.Reconstructions"/>) called with this cell's descriptor.
+        /// </summary>
         public RigHullExtraction Extraction => Redrawn
             ? new RigHullExtraction { HullScope = $"byId('{HullId}')" }
             : new RigHullExtraction
@@ -158,7 +159,7 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>The boats that have moved to it, by <see cref="LobsterVariant.Variant"/>. Delete the
         /// list and the older path when all eighteen are here.</summary>
-        public static readonly string[] Redrawn = { "inshore/hardtop/northumberland" };
+        public static readonly string[] Redrawn = { "inshore/hardtop/northumberland", "inshore/open/northumberland" };
 
         /// <summary>The name <see cref="RigMeshSymbols.Reconstructions"/> binds the generator's
         /// private face builder to. Deliberately not a name any rig already uses.</summary>

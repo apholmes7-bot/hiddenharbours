@@ -19,6 +19,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest] public IEnumerator CapeIslanderAtBerth_2230()=>Check("CapeIslander",22.5f,false);
         [UnityTest] public IEnumerator InshoreHardtopAtBerth_0800()=>Check("LobsterInshoreHardtopNorthumberland",8,true);
         [UnityTest] public IEnumerator InshoreHardtopAtBerth_1700()=>Check("LobsterInshoreHardtopNorthumberland",17,true);
+        [UnityTest] public IEnumerator InshoreOpenAtBerth_0800()=>Check("LobsterInshoreOpenNorthumberland",8,true);
+        [UnityTest] public IEnumerator InshoreOpenAtBerth_1700()=>Check("LobsterInshoreOpenNorthumberland",17,true);
         [UnityTest] public IEnumerator DoryAtSea_CastsNoDeckShadow()=>Check("Dory",8,false);
         static IEnumerator Check(string name,float hour,bool casts)
         {

@@ -5,7 +5,7 @@
  "hull": "lobster_inshore_open_northumberland",
  "label": "Inshore lobster boat, open boat, the Strait",
  "kind": "cabin",
- "derivedFromRigSha256": "24ed70288e262e75d8750cf097a4187638dc988078b28edf929c916993018428",
+ "derivedFromRigSha256": "754a30afc45f52018c649dca658d955ea2fb5e6419b6d231755dded6f8a13a9e",
  "authoring": "Written by the rig: LobsterBoatVariantsIso.byId('lobster_inshore_open_northumberland').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1277,7 +1277,7 @@
  "anchors": {
   "helm": {
    "x": 0,
-   "y": 0.633,
+   "y": 0.98,
    "z": 0.46
   },
   "helmSeat": {
@@ -1287,7 +1287,7 @@
   },
   "helmStand": {
    "x": 0,
-   "y": 0.633,
+   "y": 0.98,
    "z": 0.44
   },
   "wheel": {
@@ -1297,7 +1297,7 @@
   },
   "pilot": {
    "x": 0,
-   "y": 0.633,
+   "y": 0.98,
    "z": 0.44
   },
   "hauler": {
@@ -1460,7 +1460,7 @@
    },
    "reach": {
     "x": 0,
-    "y": 0.64,
+    "y": 0.98,
     "z": 0.44
    },
    "area": "house",
@@ -2021,13 +2021,13 @@
      "clip": "helm_idle",
      "pivot": [
       0,
-      0.633,
+      0.98,
       0.44
      ],
-     "worst_grip_miss_m": 0.739,
-     "worst_hands_to_hub_m": 0.775,
+     "worst_grip_miss_m": 0.405,
+     "worst_hands_to_hub_m": 0.511,
      "hub_over_floor_m": 0.79,
-     "hub_ahead_of_pilot_m": 1.087,
+     "hub_ahead_of_pilot_m": 0.74,
      "grip_by_build": {
       "over_floor_m": [
        0.784,
@@ -2041,7 +2041,7 @@
      "waitsOn": [
       "helm_idle.wheelOpts"
      ],
-     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.79 m), and its seat is 0.42 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (1.087 m behind the hub) the hands’ midpoint misses the hub by up to 0.775 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
+     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.79 m), and its seat is 0.42 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.74 m behind the hub) the hands’ midpoint misses the hub by up to 0.511 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
      "builds_ok": 0,
      "of": 30
     },

@@ -84,7 +84,7 @@
     if (V.size.hatches>=3) V.hatches.push({ x:-1.02*bK, y:V.cy(0.52), w:0.24*bK, l:0.30*lK });
     // where the skipper stands to take the wheel, given to a boat when she comes into play: just abaft the chair. Halfway to the
     // door, where it was, the wheel was the nearer thing to work from every spot at the shut door and she could not be let out.
-    const STEP_OFF={ lobster_inshore_hardtop_northumberland:0.98 };
+    const STEP_OFF={ lobster_inshore_hardtop_northumberland:0.98, lobster_inshore_open_northumberland:0.98 };
     const S=0.79, seatY=(D.helm_seat[2]+D.helm_seat[3])/2; V.seat=[0,seatY,DECK+0.51]; V.hub=[0,seatY+0.42,DECK+S]; V.seatHalf=V.size.id==='inshore'?0.17:0.21;
     V.P = { bow:[0,V.fy(0.93),V.fz(0.93)+0.09], stern:[[-(s0.ws-0.22*bK),s0.y+0.28*lK,s0.kz+s0.dep+0.03],[s0.ws-0.22*bK,s0.y+0.28*lK,s0.kz+s0.dep+0.03]], nav:{ port:D.port, stern:D.stern, mast:D.mast }, search:[0,D.search[1],V.roof.top+0.08],
       hauler:[0.60*sh.ws,yh,sh.kz+sh.dep+0.14], glow:D.glow, cabin:[0,D.glow[1],V.HZ1-0.26], helm:[0,STEP_OFF[id]||V.hy(0.16),DECK], tubs:[[-0.38,0.450],[0.38,0.450],[-0.38,0.649],[0.38,0.649],[0,0.847]].map(([a,b])=>{ const y=V.cy(b); return [a*st(y).ws,y,DECK]; }),

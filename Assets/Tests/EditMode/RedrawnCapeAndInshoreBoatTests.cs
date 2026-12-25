@@ -12,7 +12,7 @@ using UnityEngine;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// The Cape Islander and the inshore Northumberland hardtop on their redrawn hulls: what the new drawing
+    /// The Cape Islander and the redrawn lobster boats: what the new drawing
     /// must give the people aboard, and what it may not change about playing them.
     /// </summary>
     public class RedrawnCapeAndInshoreBoatTests
@@ -41,6 +41,13 @@ namespace HiddenHarbours.Tests.EditMode
             new Boat
             {
                 Stem = "LobsterInshoreHardtopNorthumberlandIso", Def = "LobsterInshoreHardtopNorthumberland",
+                Sole = 0.44f, HouseFront = 3.13f, Pots = 20,
+                OldStations = new[] { -4.3f, -3.632f, -2.963f, -2.295f, -1.626f, -0.958f, -0.289f, 0.379f, 1.048f, 1.716f, 2.385f, 3.053f },
+                OldHalf = new[] { 1.186f, 1.282f, 1.355f, 1.388f, 1.385f, 1.364f, 1.312f, 1.218f, 1.091f, 0.901f, 0.686f, 0.436f },
+            },
+            new Boat
+            {
+                Stem = "LobsterInshoreOpenNorthumberlandIso", Def = "LobsterInshoreOpenNorthumberland",
                 Sole = 0.44f, HouseFront = 3.13f, Pots = 20,
                 OldStations = new[] { -4.3f, -3.632f, -2.963f, -2.295f, -1.626f, -0.958f, -0.289f, 0.379f, 1.048f, 1.716f, 2.385f, 3.053f },
                 OldHalf = new[] { 1.186f, 1.282f, 1.355f, 1.388f, 1.385f, 1.364f, 1.312f, 1.218f, 1.091f, 0.901f, 0.686f, 0.436f },
@@ -154,9 +161,9 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheInshoreBoatHasNoForwardCabin()
+        public void ALobsterBoatHasNoForwardCabin([ValueSource(nameof(Boats))] Boat b)
         {
-            Boat b = Boats[1];
+            if (b.Def == "CapeIslander") return;   // hers is drawn
             foreach (var level in Interior(b).Levels)
                 foreach (Vector2 p in level.Outline)
                     Assert.Less(p.y, b.HouseFront, $"'{level.Id}' reaches forward of her house at {p}");

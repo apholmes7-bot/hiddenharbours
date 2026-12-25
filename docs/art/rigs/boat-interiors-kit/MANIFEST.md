@@ -13,20 +13,20 @@ it was measured against) are the only provenance you need to check.
     README.md                              program readme (brief §1–§7)
     MANIFEST.md                            this file
     <hullStem>.interior.json          ×3   per-hull interior sidecars
-    lobsterBoatVariants/*.interior.json ×17 per-variant interior sidecars
+    lobsterBoatVariants/*.interior.json ×16 per-variant interior sidecars
     hull-rigs/*.js                    ×8   exterior rigs (published HOUSE/loft/DOOR live here)
                                            ⚠ capeIslanderIsoRig.js is OUR branch — do NOT adopt it;
                                              see README Corrections 3 (two divergent pass-2 branches)
     gameplay/*.gameplay.json          ×3   hull gameplay sidecars, interiors merged in
-    gameplay/lobsterBoatVariants/     ×17  variant gameplay sidecars, interiors merged in
+    gameplay/lobsterBoatVariants/     ×16  variant gameplay sidecars, interiors merged in
 
-## Hull coverage (4 remaining families, 20 hull instances)
+## Hull coverage (4 remaining families, 19 hull instances)
 | hull | door | interior levels | routes up |
 |---|---|---|---|
 | Lobster 12 m | slide, aft | house + cuddy | — (washboards) |
 | Coastal packet 60 m | hinge 110°, fwd | bridge/house/below | boat-deck ladder |
 | Tanker 110 m (16 px/m) | hinge 110°, aft (poop) | bridge/house/below | 2 break ladders + boat deck |
-| Lobster variants ×17 | slide, aft | house + cuddy | — |
+| Lobster variants ×16 | slide, aft | house + cuddy | — |
 
 ## Consuming the sidecars
 Sections are additive against the hull's existing gameplay file: DECK entries replace by `id`,

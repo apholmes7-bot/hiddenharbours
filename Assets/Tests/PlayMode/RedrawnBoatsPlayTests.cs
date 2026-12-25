@@ -23,6 +23,11 @@ namespace HiddenHarbours.Tests.PlayMode
         protected override string Subject => "LobsterInshoreHardtopNorthumberland";
     }
 
+    public class RedrawnInshoreOpenLobsterBoatPlayTests : RedrawnBoatStage
+    {
+        protected override string Subject => "LobsterInshoreOpenNorthumberland";
+    }
+
     /// <summary>
     /// Opt-in pictures of a boat before and after she is redrawn: the same calls, the same places, the same
     /// light. Set HH_REDRAWN_PHOTOS to a folder; nothing here reads which layout she is on.

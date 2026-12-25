@@ -132,9 +132,10 @@ namespace HiddenHarbours.Tests.RigBaking
             HullMeshFleet.Hulls.Where(h => Pass3Keys.Contains(h.Key));
 
         // These delivered walks use role gates instead of the legacy ceiling.lid contract.
-        private static readonly HashSet<string> WalkLidExclusions = new HashSet<string>
+        private static readonly HashSet<string> WalkLidExclusions = new HashSet<string>(
+            LobsterVariantFleet.All.Where(v => v.Redrawn).Select(v => v.Key))
             { "sportFisherConvertible", "sportFisherSkybridge", "sternTrawler", "sternTrawlerMk2", "sideDragger",
-              "capeIslander", "lobsterInshoreHardtopNorthumberland" };
+              "capeIslander" };
 
         private static IEnumerable<FleetHull> UntaggedHulls =>
             HullMeshFleet.Hulls.Where(h => !Pass3Keys.Contains(h.Key)
@@ -791,11 +792,11 @@ namespace HiddenHarbours.Tests.RigBaking
                 }
             }
 
-            Assert.AreEqual(20, lids,
+            Assert.AreEqual(21 - LobsterVariantFleet.Redrawn.Length, lids,
                 "Batch 1 declares three lids (lobster cuddy, both ships' below), batch 2 declares " +
                 "twenty-one (three ships' below — the TANKER's onto poop_deck, not main_deck — and " +
                 "the eighteen variants' cuddy), pass 4 adds the CAPE's cuddy onto her whaleback " +
-                "foredeck. The sport fishers, both stern trawlers, the side dragger, the cape and the redrawn inshore hardtop now use walk role gates. A different count means every property above was " +
+                "foredeck. The sport fishers, both stern trawlers, the side dragger, the cape and the redrawn lobster boats now use walk role gates. A different count means every property above was " +
                 "checked against a different set of rigs than the one this fixture was written for.");
         }
 

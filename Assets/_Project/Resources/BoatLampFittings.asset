@@ -113,11 +113,11 @@ MonoBehaviour:
     HullLightsStay: 0
     Reason: 'An open boat with no arch: on the bow topsides.'
   - HullId: hullmesh.lobster_inshore_open_northumberland_iso
-    Mount: 2
-    LiftWithRoof: 0
-    HullLightsStay: 0
-    Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
-      a pole at the game lens.'
+    Mount: 3
+    LiftWithRoof: 1
+    HullLightsStay: 1
+    Reason: Hooded sidelights are drawn on chocks at the bow, bolted to the covering
+      boards.
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Mount: 0
     LiftWithRoof: 0
@@ -497,16 +497,22 @@ MonoBehaviour:
     LensMetres: {x: 0.6438038, y: 3.7673717, z: 2.0832827}
   - HullId: hullmesh.lobster_inshore_open_northumberland_iso
     Row: 0
-    Mount: 2
-    SurfaceMetres: {x: -0.8320348, y: 2.9623992, z: 2.4213583}
-    NormalMetres: {x: -0.97198325, y: 0.23505013, z: -0}
-    LensMetres: {x: -0.87091416, y: 2.9718013, z: 2.4213583}
+    Mount: 3
+    SurfaceMetres: {x: -0.3416, y: 3.8124, z: 2.4114}
+    NormalMetres: {x: -0.8314696, y: 0.55557024, z: 0}
+    LensMetres: {x: -0.3416, y: 3.8124, z: 2.4114}
   - HullId: hullmesh.lobster_inshore_open_northumberland_iso
     Row: 1
-    Mount: 2
-    SurfaceMetres: {x: 0.8320348, y: 2.9623992, z: 2.4213583}
-    NormalMetres: {x: 0.97198325, y: 0.23505013, z: -0}
-    LensMetres: {x: 0.87091416, y: 2.9718013, z: 2.4213583}
+    Mount: 3
+    SurfaceMetres: {x: 0.3416, y: 3.8124, z: 2.4114}
+    NormalMetres: {x: 0.8314696, y: 0.55557024, z: 0}
+    LensMetres: {x: 0.3416, y: 3.8124, z: 2.4114}
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Row: 5
+    Mount: 3
+    SurfaceMetres: {x: 0, y: 2.913, z: 3.0602}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 0, y: 2.913, z: 3.0602}
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Row: 0
     Mount: 0
@@ -982,9 +988,8 @@ MonoBehaviour:
     ReachMetres: 0
     StationShare: 0
   - HullId: hullmesh.lobster_inshore_open_northumberland_iso
-    Kind: 2
-    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
-      stands on a pole aft of her helm over the trap deck.'
+    Kind: 3
+    Reason: Her flood is drawn under the house roof's after edge, over the trap deck.
     ReachMetres: 0
     StationShare: 0
   - HullId: hullmesh.lobster_offshore_open_fundy_iso
@@ -1075,9 +1080,9 @@ MonoBehaviour:
     MountMetres: {x: 1.0999994, y: 0.4199999, z: 0.44000006}
     LensMetres: {x: 1.0999994, y: 0.4199999, z: 2.74}
   - HullId: hullmesh.lobster_inshore_open_northumberland_iso
-    Kind: 2
-    MountMetres: {x: 0.95999956, y: 0.05999991, z: 0.4460001}
-    LensMetres: {x: 0.95999956, y: 0.05999991, z: 2.746}
+    Kind: 3
+    MountMetres: {x: 0, y: 0.022, z: 2.8052}
+    LensMetres: {x: 0, y: 0.022, z: 2.8052}
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.55000275, z: 3.58268}
