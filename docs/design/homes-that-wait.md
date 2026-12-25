@@ -1,6 +1,6 @@
 # Homes that wait, and buildings that go up
 
-> - **Status:** proposal for the director. Pictures, plans and lists only: no code, no scene, nothing in the game yet.
+> - **Status:** direction agreed on 25 December 2026, see "What is decided". Pictures, plans and lists only: no code, no scene, nothing in the game yet.
 > - **Pillars:** P2 Dory to Dynasty (your growth stands on the street), P3 Living Working Coast (a house has a reason to be empty and a
 >   reason to fill), P4 Earn It Then Automate It (people come because you gave them work).
 > - **Pictures:** `docs/art/rigs/homes-that-wait-1/review/`, ten numbered sheets. For the game side: `docs/art/homes-that-wait-1-intake.md`.
@@ -15,6 +15,15 @@ first boards are off. That evening one window is lit, where it was dark every ni
 washing or a row of hives, and somebody has begun a garden. Some months on, the garden has grown.
 
 On a lot you have bought, the same happens with your own building: strings, a stone footing, a frame, half a wall of boards, a shed.
+
+## What is decided
+
+The director settled these on 25 December 2026.
+
+1. **The shore path cape goes first, alone, with one household.** It shows whether one new light makes people stop and look.
+2. **The eight houses in the other three villages may stand dark from the start of a new game,** but only after the St Peters house has proved itself.
+   They are houses that look lived in today, so this changes how those villages feel on the first day.
+3. **Snow comes before any winter is played with a waiting house in it.** The pictures are done, see "In winter".
 
 ## Five steps
 
@@ -31,6 +40,21 @@ looking, overnight.
 
 **When a family leaves,** go back to step 3, then to step 1 after a while. Do not go from 5 to 1 in one night: that would read as a loss, and
 the pictures are drawn to be a promise.
+
+## In winter
+
+Snow tells the same story without a word. The house that waits is white from the ridge to the door: snow on the lid of the chimney, snow on every step, dead
+grass standing through it, and no way trodden to the door. Where somebody lives, the chimney is bare because it is warm, and the way to the door is swept.
+The beds sleep under snow with last year's stubble, the window boxes hold evergreen and berries, the climbing rose is bare canes, and firewood stands
+where the bikes were.
+
+Two rules go with it:
+
+- **Nobody moves in while snow lies.** Moving day and the first bare days are drawn for the warm months. They wear snow correctly if a late fall
+  catches them, but the grass round them is green.
+- **The footpath to a sleeping house stays under snow.** It is trodden clear from the day somebody lives there.
+
+Sheet 8 shows both winters side by side.
 
 ## Who comes
 
@@ -120,7 +144,7 @@ a way in that can lie on any of the four sides. The grass is the game's own grou
 
 ## The smallest first version
 
-One house, the shore path cape, all its steps. One change overnight, one villager who gets the house. If that evening light makes people stop and
+One house, the shore path cape, all its steps with one household, winter included. One change overnight, one villager who gets the house. If that evening light makes people stop and
 look, the rest is more of the same.
 
 ## What the older pass can still do
