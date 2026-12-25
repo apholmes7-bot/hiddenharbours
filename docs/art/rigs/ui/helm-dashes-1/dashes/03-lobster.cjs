@@ -21,7 +21,7 @@ const listsOf = (b) => { const [l, r] = b.order.split('|'), mk = (s) => [...s].m
 // ---- what a panel is made of ------------------------------------------------------------------------------------
 const STUFF = {
   gel: { r: G, b: 4 }, cream: { r: M.CREAMH, b: 4 }, grey: { r: M.WORKG, b: 3, steel: 1 }, pale: { r: M.WORKG, b: 5, steel: 1 }, black: { r: M.BLACKG, b: 2 }, alloy: { r: M.ALLOY, b: 3, brushed: 1 }, green: { r: M.SAGE, b: 3, steel: 1 },
-  varnish: { r: M.VARN, b: 3, wood: 1, ph: 34 }, oak: { r: M.OAK, b: 3, wood: 1, ph: 27 }, plank: { r: M.PLANK, b: 3, wood: 1, ph: 22, butt: 190 }, dark: { r: M.MAHOG, b: 3, wood: 1, ph: 34 }, cork: { r: P.CORK, b: 3, cork: 1 }, blue: { r: M.STEELG, b: 3, steel: 1 }, teak: { r: M.TEAK, b: 3, wood: 1, ph: 17 }, ply: { r: M.PLY, b: 4, sheets: 1 },
+  varnish: { r: M.VARN, b: 3, wood: 1, ph: 34 }, oak: { r: M.OAK, b: 3, wood: 1, ph: 27 }, plank: { r: M.PLANK, b: 3, wood: 1, ph: 22, butt: 190 }, dark: { r: M.MAHOG, b: 3, wood: 1, ph: 34 }, cork: { r: P.CORK, b: 3 }, blue: { r: M.STEELG, b: 3, steel: 1 }, teak: { r: M.TEAK, b: 3, wood: 1, ph: 17 }, ply: { r: M.PLY, b: 4, sheets: 1 },
 };
 function stuff(c, b, p, x, y, w, h, seed) {
   const s = b.stuff === 'own' ? { r: p.top, b: 3 } : STUFF[b.stuff]; c.clip(x, y, w, h, () => {
@@ -29,7 +29,6 @@ function stuff(c, b, p, x, y, w, h, seed) {
     if (s.steel) for (let q = 96; q < 1280; q += 206) { c.rect(q, y, 2, h, at(s.r, s.b + 1)); c.rect(q + 2, y, 2, h, at(s.r, s.b - 1)); }
     if (s.brushed) for (let q = y + 5; q < y + h; q += 9) c.rect(x, q, w, 1, at(s.r, s.b + ((q / 9 | 0) & 1 ? 1 : -1)));
     if (s.sheets) { for (let q = 88; q < 1280; q += 214) { c.rect(q, y, 2, h, at(s.r, s.b - 2)); for (const e of [q - 7, q + 7]) for (let v = y + 14; v < y + h; v += 38) c.rect(e, v, 2, 2, at(s.r, s.b - 2)); } for (let q = 0; q < w; q += 61) { const gx = x + q + ((q * 11) % 23), gy = y + 13 + ((q * 29) % Math.max(11, h - 24)); c.rect(gx, gy, 30, 1, at(s.r, s.b - 1)); c.rect(gx + 9, gy + 3, 34, 1, at(s.r, s.b - 1)); } }
-    if (s.cork) for (let q = 0; q < w; q += 23) m.blob(c, x + q + ((q * 7) % 11), y + 8 + ((q * 13) % Math.max(9, h - 20)), 11, 5, at(s.r, q % 2 ? 2 : 4), q + 3);
   }); return s; }
 
 // ---- one of her two pods, at either hand of the bay ----------------------------------------------------------------
@@ -78,10 +77,12 @@ function bay(c, b, p) { const y = b.ly;
     if (b.bay === 'rack') { c.rect(BL - 2, y - 8, BR - BL + 4, 3, M.VARN[4]); c.rect(BL - 2, y - 8, BR - BL + 4, 1, M.VARN[6]); } }); }
 // the things on it, or her owner's; the rack's rail runs before them
 function onLedge(c, b, owner) { const y = b.ly, q = owner ? b : Object.assign({}, b, b.plain); c.as('none', () => { things(c, q, y); if (b.bay === 'rack') c.rect(BL - 2, y - 8, BR - BL + 4, 3, null); }); }
-// the thin line in her hull's stripe: along the top of both pods and under the ledge's lip
+// the thin line in her hull's stripe: along the top of both pods and under the ledge's lip. It runs to the window's
+// post at either hand and never over it; under a cap it ends with the cap
 function hullLine(c, b, x0, x1) { const y = b.y || 8, cut = b.cut || 0, r = b.round || 0, W = P.WHT, i = cut ? cut - 3 : r ? r - Math.floor(Math.sqrt(r * r - (r - 3) * (r - 3))) : 0;
   const run4 = (x, v, w) => { c.rect(x, v, w, 4, W[4]); c.rect(x, v, w, 1, W[5]); c.rect(x, v + 3, w, 1, W[2]); };
-  c.as('none', () => { for (const [a, z] of [[x0, BL], [BR, x1]]) { run4(a + i + 2, y + (b.dress === 'cap' ? 10 : b.dress === 'frame' ? 9 : 3), z - a - 2 * i - 4); if (b.dress === 'twin') { run4(a + 4, 124, z - a - 8); c.rect(a + 4, 131, z - a - 8, 2, W[4]); } } run4(BL - 6, b.ly + 8, BR - BL + 12); if (b.dress === 'twin') { run4(BL - 6, 124, BR - BL + 12); c.rect(BL - 6, 131, BR - BL + 12, 2, W[4]); } }); }
+  c.as('none', () => { const post = b.open ? 0 : b.dress === 'frame' ? 10 : 6, inn = b.dress === 'cap' ? Math.max(i + 2, post) : post;
+    for (const [a, z, l, e] of [[x0, BL, i + 2, inn], [BR, x1, inn, i + 2]]) { run4(a + l, y + (b.dress === 'cap' ? 10 : b.dress === 'frame' ? 9 : 3), z - a - l - e); if (b.dress === 'twin') { run4(a + 4, 124, z - a - 8); c.rect(a + 4, 131, z - a - 8, 2, W[4]); } } run4(BL - 6, b.ly + 8, BR - BL + 12); if (b.dress === 'twin') { run4(BL - 6, 124, BR - BL + 12); c.rect(BL - 6, 131, BR - BL + 12, 2, W[4]); } }); }
 
 // ---- the covers of empty mounts, and the seats under the gauges ----------------------------------------------------------
 function plateOf(b, p) { return (c, w, t) => {

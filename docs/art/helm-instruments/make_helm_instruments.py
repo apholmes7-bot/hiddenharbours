@@ -664,7 +664,7 @@ def rocker(sym, on, night, capped=False):
             # at night the fleet's amber backlight; red is kept for the warning lamps' alarms
             lens_c, sym_c = (AMB[6], AMB[1]) if night else (WHT[1], GRAPH[1])
         else:
-            lens_c, sym_c = (AMB[2], AMB[5]) if night else (RUBBER[2], CHR[2])
+            lens_c, sym_c = (AMB[2], AMB[5]) if night else (RUBBER[2], CHR[3])
         c.rrect(lx, ly, ls, ls, 2, lens_c)
         icon(c, sym, lx + ls // 2, ly + ls // 2, sym_c, centre=True)
     # paddle (right): two halves, the pressed half dark
