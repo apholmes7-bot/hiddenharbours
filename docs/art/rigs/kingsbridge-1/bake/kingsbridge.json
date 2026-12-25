@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 688,
-  "bytesOnDisk": 9044150,
-  "bytesInMemory": 915096608
+  "bytesOnDisk": 9044215,
+  "bytesInMemory": 915043104
  },
  "pieces": {
   "church_brick": {
@@ -17533,7 +17533,7 @@
      "file": "pieces/gallery_over.png",
      "at": [
       1506,
-      810
+      824
      ],
      "w": 496,
      "h": 168,
@@ -17668,7 +17668,7 @@
      "file": "pieces/gallery_over.png",
      "at": [
       1506,
-      979
+      993
      ],
      "w": 496,
      "h": 168,
@@ -17937,8 +17937,8 @@
     "night": {
      "file": "pieces/gallery_over.png",
      "at": [
-      391,
-      641
+      1767,
+      593
      ],
      "w": 120,
      "h": 184,
@@ -18250,18 +18250,18 @@
     "night": {
      "file": "pieces/gallery_over.png",
      "at": [
-      2005,
-      1
+      1894,
+      517
      ],
-     "w": 16,
-     "h": 3,
+     "w": 32,
+     "h": 306,
      "pivotPx": [
-      8,
+      24,
       157
      ],
      "pivotUnity": [
-      0.5,
-      -51.333
+      0.75,
+      0.487
      ]
     }
    },
@@ -18282,6 +18282,17 @@
      "eastM": 0,
      "heightM": 17.5,
      "reachM": 20
+    },
+    {
+     "id": "spout_down_hand",
+     "type": "incandescent",
+     "px": [
+      43,
+      628
+     ],
+     "eastM": -0.625,
+     "heightM": 5.709,
+     "reachM": 9
     }
    ]
   },
@@ -18359,8 +18370,8 @@
     "night": {
      "file": "pieces/gallery_over.png",
      "at": [
-      2005,
-      5
+      707,
+      612
      ],
      "w": 16,
      "h": 3,
@@ -18716,8 +18727,8 @@
     "snow": {
      "file": "pieces/gallery_over.png",
      "at": [
-      1767,
-      593
+      576,
+      612
      ],
      "w": 130,
      "h": 208,
@@ -18795,8 +18806,8 @@
     "snow": {
      "file": "pieces/gallery_over.png",
      "at": [
-      576,
-      612
+      391,
+      641
      ],
      "w": 130,
      "h": 208,
@@ -18874,7 +18885,7 @@
     "snow": {
      "file": "pieces/gallery_over.png",
      "at": [
-      1898,
+      1927,
       517
      ],
      "w": 83,
@@ -47152,32 +47163,32 @@
   "pieces/gallery_day.png": {
    "w": 625,
    "h": 3684,
-   "bytes": 93670,
+   "bytes": 93726,
    "memory": 9210000,
    "colours": 69,
-   "rgbaSha256": "e8b3eec3b610e839bad9e192e7fe1e514dca7c79d8b75fb315e0bd1882ef02a9"
+   "rgbaSha256": "c02a845719993cab6d7c8f75f152fa9eedb8d7ba2387ddd778559b4b70cc437b"
   },
   "pieces/gallery_height.png": {
    "w": 625,
    "h": 3684,
-   "bytes": 176208,
+   "bytes": 176260,
    "memory": 9210000,
-   "rgbaSha256": "447f6f85b0b4e910465c2f65bb0fa6c722e9e646d46a9dfe24e87044d87b2eea"
+   "rgbaSha256": "80f9c9a2976867af0e5b63a1be8d1766f5eade77862363cb56779529896676d4"
   },
   "pieces/gallery_normal.png": {
    "w": 625,
    "h": 3684,
-   "bytes": 66130,
+   "bytes": 66157,
    "memory": 9210000,
-   "rgbaSha256": "de8caef1747c5db9df12746a0b2c213237bf6120f82007fce4b8d110b0952148"
+   "rgbaSha256": "5f5a9e637c778afc98b930158edee1bf6db895af2b0aee1bb0104479e7b6bfc1"
   },
   "pieces/gallery_over.png": {
-   "w": 2022,
+   "w": 2011,
    "h": 1216,
-   "bytes": 40913,
-   "memory": 9835008,
+   "bytes": 40843,
+   "memory": 9781504,
    "colours": 8,
-   "rgbaSha256": "33410123ce53768b9f1791888f3f2991edd41a06fbf225786500bd99c1bd765e"
+   "rgbaSha256": "cac8d19c492087000cf00a98827ea12f6ac84bef0116324d64cf43d6d96e2afe"
   },
   "pieces/home_day.png": {
    "w": 995,

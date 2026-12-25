@@ -1,8 +1,8 @@
 {
  "schema": "kingsbridge/lamps@1",
  "note": "every light of the night comes from one of these fittings. at: where the lamp hangs, in region metres on the map; heightM above the ground there; reachM, colour and power (1 where none is given) as the pictures use them, for the game side to tune. on: the thing it hangs on. there: when that thing is there. lit: from dusk (the sun sets at 21:30 all the year) to dawn, or never, or the hours of its house or its fire, in pairs. The headlamps, cab lamps and tail lamps of engines ride with them: see lamps in bake/kingsbridge.json. At eleven at night no way that is lived in has more than 8 m of black between two lit spots, and no view of 25 x 14 m holds twenty lamps (checks/night.cjs). The yard tracks, the moles, the fields and the forest edge have few or none: the dark there is meant.",
- "count": 1184,
- "kinds": {"incandescent":1117,"navigation":61,"fire":5,"headlight":1},
+ "count": 1185,
+ "kinds": {"incandescent":1118,"navigation":61,"fire":5,"headlight":1},
  "lamps": [
   {"id":"light.kbr_elevator","type":"incandescent","at":[28.47,-14.1],"heightM":4.24,"reachM":6.5,"colour":"#ffcd80","on":"building.kbr_elevator","step":1,"lit":"dusk to dawn"},
   {"id":"light.kbr_elevator_2","type":"incandescent","at":[102.19,-14.1],"heightM":3.02,"reachM":6.5,"colour":"#ffcd80","on":"building.kbr_elevator","step":1,"lit":"dusk to dawn"},
@@ -1022,6 +1022,7 @@
   {"id":"light.kbr_gallery_end_1","type":"incandescent","at":[250.19,-32.5],"heightM":18.93,"reachM":7,"colour":"#ffcd80","on":"place.kbr_gallery_end_1","step":1,"lit":"dusk to dawn"},
   {"id":"light.kbr_gallery_end_1_2","type":"incandescent","at":[253.06,-32.61],"heightM":12.5,"reachM":20,"colour":"#ffcd80","on":"place.kbr_gallery_end_1","step":1,"lit":"dusk to dawn"},
   {"id":"light.kbr_spout_down_1","type":"incandescent","at":[146.3,-40.84],"heightM":17.5,"reachM":20,"colour":"#ffcd80","on":"place.kbr_spout_down_1","step":1,"there":{"with":"boat.kbr_grain_ship"},"lit":"dusk to dawn"},
+  {"id":"light.kbr_spout_down_1_2","type":"incandescent","at":[145.68,-41.28],"heightM":5.71,"reachM":9,"colour":"#ffcd80","on":"place.kbr_spout_down_1","step":1,"there":{"with":"boat.kbr_grain_ship"},"lit":"dusk to dawn"},
   {"id":"light.kbr_spout_down_b_1","type":"incandescent","at":[168.11,-39.71],"heightM":17.7,"reachM":20,"colour":"#ffcd80","on":"place.kbr_spout_down_b_1","step":1,"there":{"with":"boat.kbr_grain_ship"},"lit":"dusk to dawn"},
   {"id":"light.kbr_switch_stand_1","type":"navigation","at":[95.43,-26.25],"heightM":1.7,"reachM":2.4,"power":0.6,"colour":"#4be08a","on":"place.kbr_switch_stand_1","step":1,"lit":"dusk to dawn"},
   {"id":"light.kbr_canopy_a_1","type":"incandescent","at":[-322.59,-27.65],"heightM":2.75,"reachM":6.5,"colour":"#ffcd80","on":"place.kbr_canopy_a_1","step":2,"lit":"dusk to dawn"},
