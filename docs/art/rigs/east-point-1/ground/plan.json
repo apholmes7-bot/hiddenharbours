@@ -5890,26 +5890,26 @@
    13.6
   ],
   "waterShare": {
-   "spring_low": 0.544,
+   "spring_low": 0.545,
    "mean": 0.579,
    "spring_high": 0.596
   },
   "paintM2": {
-   "Silt": 173853.5,
+   "Silt": 174179.75,
    "Grass": 123497.5,
-   "Shelf": 54942.75,
+   "Shelf": 55039,
    "Dirt": 32060.25,
    "Heath": 28566.25,
-   "Eelgrass": 28340.25,
-   "Ripple": 14550.25,
+   "Eelgrass": 28455.75,
+   "Ripple": 14230.25,
    "Talus": 10889,
-   "Rockweed": 5194.25,
    "Ledge": 5153.75,
-   "Irishmoss": 4942,
+   "Rockweed": 5102.75,
+   "Irishmoss": 4849,
    "Path": 3001.5,
    "Shingle": 2897.25,
    "Lawn": 2513.5,
-   "Foreshore": 2277.5,
+   "Foreshore": 2244,
    "Sand": 2042.25,
    "Marram": 1931.75,
    "Woodsfloor": 1656.5,
@@ -5921,9 +5921,9 @@
    "file": "EastPointSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1040",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2302381,
-   "fileSha256": "cbebad3807badb7e2ae5ac484b72dc5eb8a199bcd55b3d418103731ef801639f",
-   "pixelsSha256": "4ac399ea540a0b0828e3134da1aae561323fd1e3b30d9ce8d9fb08a99942ae15"
+   "fileBytes": 2301099,
+   "fileSha256": "04690e11862f42eb6c5c4a941645287c58078695343bd2b74932f52c4196adf0",
+   "pixelsSha256": "3b1d1e6ce580128257f2f07e7dffa18bace04a90e00f20e111909356577b8cfc"
   },
   "still": {
    "file": "EastPointSeabed_StillTex_plan.png",
@@ -5945,33 +5945,33 @@
    "file": "EastPointSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 134944,
-   "fileSha256": "1858bbc1106eedfc432f727b601aa8bfdf2bbae97dfc5da913acf5aa68fc7bc0",
-   "pixelsSha256": "9ea6dc702da87ddec67c2d914bd34712238fa8501abda1b62206e2c3e93d4bec"
+   "fileBytes": 135041,
+   "fileSha256": "d76e5a0a3c6caf3db513f755628ecf764fbe2983f9194fd504acf65aae220c9f",
+   "pixelsSha256": "b4b25ba227c9f939b1becce9b69e9eb7fcf09dd160645ae6ddc074a99296485e"
   },
   "splatC": {
    "file": "EastPointSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 15352,
-   "fileSha256": "bd40a97d307d1552bc4eb4aadd5e8485d5e70fd76dd759bed0e81be5fd14870a",
-   "pixelsSha256": "6cd4715f35d74f82b6a61197d1130850599975452d463ea7ce5fb8925ca3ecc1"
+   "fileBytes": 15327,
+   "fileSha256": "d1c803d7cdec2ec313ccbb236b85948ef6d8fcc28d71207f8cb3dc4fe6b01578",
+   "pixelsSha256": "edaf91ea5ceb70bd5eb2d147b5339792bff8e76b32c49f5ef341f9a689da460c"
   },
   "splatD": {
    "file": "EastPointSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 22201,
-   "fileSha256": "c7fb2fab47978cba8b58a70ac4692d1d9bf9952141f23fa6e1fd1f3f418624fe",
-   "pixelsSha256": "dd69e8116a9f205b91bc1b868affd573d35daca870baf56f26e070ef9cfb70b8"
+   "fileBytes": 22164,
+   "fileSha256": "159b1c05703bb9731e52c2d1403223e4257be9e324ca2de12fd75be8babaf0ec",
+   "pixelsSha256": "015f76c263a8da6a90c31542ecafa732bf3179b05be682a23325aa12a15307ed"
   },
   "splatE": {
    "file": "EastPointSplatE.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 52608,
-   "fileSha256": "90f29a75c1c296948a5f873acc71e5842fe0b457e64cc242a58a6d11e1270cd9",
-   "pixelsSha256": "eb911d4bf03521c2b7fa100703c279f75574297e34755d3fe462193ebaee7d86"
+   "fileBytes": 52637,
+   "fileSha256": "d0bd68e94db66ea05aef30da8344253889a5028fa6cbd83b5fa7c01f7ac347a6",
+   "pixelsSha256": "30e8ebe774009af6438f3a92b73264c441fa7916cd9f4739289b49e86418cb93"
   },
   "splatF": {
    "file": "EastPointSplatF.png",

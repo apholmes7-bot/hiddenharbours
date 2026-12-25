@@ -2,13 +2,17 @@
 /* node chart.cjs   the plan as a map, north up: review/01-plan-map.png. The ground is read from the ground files, the marks from plan.json; the words are set by the browser. */
 const fs = require('fs'), path = require('path'), png = require('./lib/png.cjs'), F = require('./ground/field.cjs'), Q = require('./ground/kinds.cjs'), sheet = require('./lib/sheet.cjs');
 const G = path.join(__dirname, 'ground'), plan = JSON.parse(fs.readFileSync(G + '/plan.json')), hi = png.read(G + '/EastPointSeabed_HeightTex_plan.png'), sp = 'ABCDEF'.split('').map(c => png.read(`${G}/EastPointSplat${c}.png`)), still = png.read(G + '/EastPointSeabed_StillTex_plan.png');
-const W = 1600, S = W / 960, H = Math.round(520 * S), px = new Uint8ClampedArray(W * H * 4), dec = (c) => -24 + 48 * c / 65535;
+const W = 1600, S = W / 960, H = Math.round(520 * S), dec = (c) => -24 + 48 * c / 65535;
 const SEA = [[-9, [35, 66, 92]], [-7, [42, 78, 105]], [-6.2, [50, 90, 116]], [-4.6, [66, 108, 130]], [-3.2, [86, 128, 144]], [-2.2, [112, 150, 158]], [0, [146, 172, 168]]];
 const LAND = { Grass: [143, 160, 98], Marram: [170, 170, 112], Sand: [222, 190, 150], Shingle: [178, 142, 118], Ripple: [190, 160, 130], Shelf: [150, 110, 92], Silt: [120, 130, 130], Dirt: [188, 176, 160], Foreshore: [176, 116, 92], Talus: [150, 112, 98], Ledge: [178, 92, 68], Rockweed: [122, 98, 62], Irishmoss: [112, 74, 70], Lawn: [122, 158, 84], Path: [196, 170, 140], Woodsfloor: [70, 96, 66], Heath: [140, 128, 92], Tilled: [160, 92, 66], Eelgrass: [90, 130, 110] };
-for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = -480 + (i + .5) / S, y = 260 - (j + .5) / S, a = Math.min(1919, Math.floor((x + 480) * 2)), b = Math.min(1039, Math.floor((260 - y) * 2)), k = b * 1920 + a, z = dec(hi.codes[k]); let c;
+/* the ground of a box as a map, S pixels a metre */
+function base([x0, x1, y0, y1], S) { const W = Math.round((x1 - x0) * S), H = Math.round((y1 - y0) * S), px = new Uint8ClampedArray(W * H * 4); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = x0 + (i + .5) / S, y = y1 - (j + .5) / S, a = Math.min(1919, Math.floor((x + 480) * 2)), b = Math.min(1039, Math.floor((260 - y) * 2)), k = b * 1920 + a, z = dec(hi.codes[k]); let c;
   if (still.codes[k]) c = [96, 140, 160]; else if (z < 0) { c = SEA[SEA.length - 1][1]; for (const [d, q] of SEA) if (z < d) { c = q; break; } }
   else { let best = 0, n = 'Grass'; for (let m = 0; m < 24; m++) { const v = sp[m >> 2].px[k * 4 + (m & 3)]; if (v > best) { best = v; n = Q.NAMES[m]; } } c = LAND[n] || [200, 0, 200]; const zs = dec(hi.codes[Math.min(1039, b + 2) * 1920 + a]); if (z - zs > 1.6) c = z > 6 ? [150, 66, 48] : [104, 92, 84]; }
-  const o = (j * W + i) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; }
+  const o = (j * W + i) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; } return { W, H, px }; }
+module.exports = { base };
+if (require.main === module) {
+const { px } = base([-480, 480, -260, 260], S);
 const X = (x) => (x + 480) * S, Y = (y) => (260 - y) * S, L = (p) => p.map(([x, y]) => X(x).toFixed(1) + ',' + Y(y).toFixed(1)).join(' '), out = [];
 for (const r of plan.roads) out.push(`<polyline points="${L(r.pts)}" fill="none" stroke="#3b3a40" stroke-width="${r.width * S}" stroke-linejoin="round"/>`); for (const r of plan.lanes) out.push(`<polyline points="${L(r.pts)}" fill="none" stroke="#8a5f45" stroke-width="${r.width * S}" stroke-linejoin="round"/>`);
 for (const r of plan.paths) out.push(`<polyline points="${L(r.pts)}" fill="none" stroke="#f1e4c4" stroke-width="2.4" stroke-dasharray="5 3"/>`);
@@ -23,4 +27,4 @@ const sw = (c, t) => `<span class="sw"><i style="background:${c}"></i>${t}</span
 const html = `<h1>EAST POINT, the plan</h1><p>960 by 520 metres, north up. ${Math.round(plan.stats.waterShare.mean * 100)} parts in a hundred are water. ${plan.lots.list.length} buildings.</p>
 <div style="position:relative;width:${W}px;height:${H}px;margin-left:-40px"><img src="data:image/png;base64,${png.rgba(W, H, px, { opaque: true }).toString('base64')}" width="${W}" height="${H}"><svg style="position:absolute;left:0;top:0" width="${W}" height="${H}">${out.join('')}</svg></div>
 <ol class="key">${KEY.map(([t]) => `<li>${t}</li>`).join('')}</ol><p>${sw('#2a4e69', '7 m and deeper')} ${sw('#426c82', 'about 5 m')} ${sw('#568090', 'shoal')} ${sw('#b25c44', 'red rock and cliff')} ${sw('#fff', 'dashes: the dug way')}</p>`;
-sheet.write(path.join(__dirname, 'review/01-plan-map.png'), html);
+sheet.write(path.join(__dirname, 'review/01-plan-map.png'), html); }

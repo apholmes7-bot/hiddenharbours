@@ -42,6 +42,8 @@ function height(x, y) {
   if (!land) {
     z = prof(P.steepTo, Math.max(0, d)) + (vn(x / 15, y / 13, 21) - .5) * .9 * sm(6, 24, d);
     const strait = sm(196, 252, y) * sm(-96, -10, x) + sm(210, 256, y) * 0; z = lerp(z, Math.min(z, -10), clamp(strait, 0, 1));
+    /* off the light the rock goes straight down: a boat may pass close under it */
+    { const e = sm(-236, -242, x) * sm(92, 100, y) * sm(136, 126, y); if (e > 0) z = lerp(z, Math.min(z, prof([[0, -.7], [1.2, -2.4], [3, -4.2], [8, -5.2], [40, -5.4]], Math.max(0, d))), e); }
     /* the tide pools: a shelf of ledge */
     { const s = sdf(x, y, P.pools.poly); if (s < 10) { const pit = vn(x / 3.4, y / 2.6, 81), t = -.9 + (vn(x / 8, y / 6, 83) - .5) * 1.1 - (pit > .7 ? (pit - .7) * 2.4 : 0); z = Math.max(z, lerp(t, -5, sm(0, 10, s))); } }
     { const s = sdf(x, y, P.beach.poly); if (s < 16) { const t = -clamp(-d0 * -1, 0, 40) * .085 - .1; z = Math.max(z, lerp(Math.max(-3.4, t), -5.4, sm(0, 16, s))); } }
