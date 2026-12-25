@@ -37,6 +37,9 @@ namespace HiddenHarbours.Art
         [Tooltip("How often (Hz) the smoke ticks. A slow plume reads fine at a handful of Hz.")]
         [Min(2f)] [SerializeField] private float _tickHz = 20f;
 
+        private const float Solid = 0.85f;            // one flat strength for every pixel of smoke
+        private const float PuffPixelsPerSize = 20f;  // game pixels across for a puff of size 1
+
         private struct Puff
         {
             public bool Alive;
@@ -49,7 +52,6 @@ namespace HiddenHarbours.Art
 
         private Puff[] _pool;
         private SpriteRenderer[] _renderers;
-        private Sprite _sprite;
         private SpriteRenderer _reference;   // the building the plume rises from (may be null)
         private int _appliedOrder = int.MinValue;
         private float _tickTimer;
@@ -64,7 +66,6 @@ namespace HiddenHarbours.Art
             // cottage's bare chimney pivot resolves to the cottage. The pooled puffs are CHILDREN, so
             // they can never be picked up as our own reference.
             _reference = GetComponentInParent<SpriteRenderer>();
-            _sprite = AmbientGlobals.BuildSoftPuff("ChimneySmoke.Puff", 24, 32, softness: 0.7f);
             BuildPool();
         }
 
@@ -87,7 +88,10 @@ namespace HiddenHarbours.Art
 
         private void BuildPool()
         {
-            int n = Mathf.Max(1, _config.MaxPuffs);
+            // Enough for the close-following puffs of a full gale as well as an ordinary day's.
+            GaleLookSettings look = GameServices.GaleLook;
+            float most = _config.EmitPerSecond * (1f + look.SmokeCrowd) * _config.Lifetime / (1f + look.SmokeHurry);
+            int n = Mathf.Max(1, Mathf.Max(_config.MaxPuffs, Mathf.CeilToInt(most) + 1));
             _pool = new Puff[n];
             _renderers = new SpriteRenderer[n];
             for (int i = 0; i < n; i++)
@@ -95,7 +99,6 @@ namespace HiddenHarbours.Art
                 var go = new GameObject("puff");
                 go.transform.SetParent(transform, false);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = _sprite;
                 go.SetActive(false);
                 _renderers[i] = sr;
             }
@@ -139,7 +142,7 @@ namespace HiddenHarbours.Art
             tint = Color.Lerp(tint, Color.white, gale);
 
             // --- emit (steady rate, integrated carry; recycle round-robin) ---
-            _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * hurry * dt;
+            _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * (1f + gale * GameServices.GaleLook.SmokeCrowd) * dt;
             int toEmit = Mathf.FloorToInt(_emitCarry);
             if (toEmit > 0) _emitCarry -= toEmit;
             for (int k = 0; k < toEmit; k++) Emit(flue);
@@ -164,15 +167,20 @@ namespace HiddenHarbours.Art
                 float life = AmbientParticleMath.Life01(p.Age * hurry, p.Lifetime);
                 float env01 = AmbientParticleMath.LifeEnvelope(life, _config.FadeIn, _config.FadeOut);
                 float size = _config.StartSize * p.SizeJit * Mathf.Lerp(1f, Mathf.Max(1f, _config.Spread), life);
-                float alpha = Mathf.Clamp01(_config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * env01 * dayOpacity);
+                float thick = Mathf.Clamp01(_config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * env01 * dayOpacity);
 
-                var t = sr.transform;
-                t.position = new Vector3(pos.x, pos.y, 0f);
-                t.localScale = new Vector3(size, size, 1f);
+                // It thins by its pixels, in steps, not by fading: puffs that cross stay one plume of one tone.
+                int cover = Mathf.Min(PixelPuffs.Whole, Mathf.CeilToInt(thick / Solid * PixelPuffs.Whole - 0.25f));
+                bool drawn = shows && cover > 0;
+                if (sr.gameObject.activeSelf != drawn) sr.gameObject.SetActive(drawn);
+                if (!drawn) continue;
+                Sprite puff = PixelPuffs.Of(size * PuffPixelsPerSize, i, cover);
+                if (!ReferenceEquals(sr.sprite, puff)) sr.sprite = puff;
+                Vector2 low = PixelPuffs.Snap(pos, puff);
+                sr.transform.position = new Vector3(low.x, low.y, p.Age * 0.001f);   // the young in front of the old
                 Color col = _config.Color * tint;
-                col.a = alpha;
+                col.a = Solid;
                 sr.color = col;
-                if (sr.gameObject.activeSelf != shows) sr.gameObject.SetActive(shows);
             }
         }
 

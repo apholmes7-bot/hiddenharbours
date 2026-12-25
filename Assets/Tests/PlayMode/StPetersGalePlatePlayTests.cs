@@ -12,11 +12,11 @@ using UnityEngine.TestTools;
 namespace HiddenHarbours.Tests.PlayMode
 {
     // Saturday's gale at eleven at night beside Friday's calm at the same hour, from the play camera, and the pier
-    // from half past seven to half past eleven for a film. Local evidence only, as the older pictures of the blow.
+    // at nine and at eleven for a film. Local evidence only, as the older pictures of the blow.
     public partial class WharfBuildingPass2PlatePlayTests
     {
-        // The film: half past seven to half past eleven in twenty seconds, then two looks at real speed.
-        const float GaleLapseSeconds = 20f, GaleCutSeconds = 8f;
+        // The film: two looks, as it blows up and at its height, both at the speed it is played.
+        const float GaleCutSeconds = 12f;
         static readonly float[] GaleCuts = { 21f, 23f };
 
         static readonly (string Name, float Hours)[] GaleTimes =
@@ -65,30 +65,21 @@ namespace HiddenHarbours.Tests.PlayMode
                         yield return FrameOn(station.At, tall);
                         yield return ShadersReady();
                         yield return RunFor(3.4f);
-                        for (int k = 0; k < 3; k++)   // three moments, so a gust and a lull are both looked at
+                        // From the moment a puff strikes, where one does, then the air behind it.
+                        for (float t = Time.time; Time.time < t + 6f && LampShadowSystem.LiveLights.Count > 0 && GameServices.GaleLook.Strength01(GameServices.Environment.Sample().WindVector.magnitude) > 0f && spray.Alive < 60;) yield return null;
+                        if (spray.Alive > 0) yield return RunFor(0.18f);
+                        for (int k = 0; k < 3; k++)
                         {
                             WriteWindFrame(Path.Combine(dir, $"{station.Name}_{time.Name}_{k}.png"));
-                            yield return RunFor(0.7f);
+                            yield return RunFor(k == 0 ? 0.2f : 0.7f);
                         }
-                        Debug.Log($"[GalePlates] {station.Name} {time.Name}: {GameServices.Environment.Sample().WindVector.magnitude:0.0} m/s, streaks {spray.Alive}, lamps {spray.LampCount}");
+                        Debug.Log($"[GalePlates] {station.Name} {time.Name}: {GameServices.Environment.Sample().WindVector:0.0} m/s, places {spray.PlaceCount}, lamps {spray.LampCount}");
                         GameServices.Clock.TimeScale = 0f;
                     }
 
                 string film = Path.Combine(dir, "film");
                 Directory.CreateDirectory(film);
                 int frame = 0;
-                float hour = GameServices.Config.SecondsPerDay / 24f;
-                yield return PinTheHour(4 * 24 + 19.5f, 6f);
-                yield return FrameOn(stations[0].At, tall);
-                yield return RunFor(2f);
-                Time.captureFramerate = FilmFramesPerSecond;
-                // The evening goes by; the boats and the wet keep their own pace, or they would only flicker.
-                GameServices.Clock.TimeScale = 4f * hour / GaleLapseSeconds;
-                for (int f = 0; f < FilmFramesPerSecond * GaleLapseSeconds; f++)
-                {
-                    yield return null;
-                    WriteWindFrame(Path.Combine(film, $"{frame++:00000}.png"));
-                }
                 foreach (float at in GaleCuts)
                 {
                     Time.captureFramerate = 0;
