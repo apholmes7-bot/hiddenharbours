@@ -430,7 +430,9 @@ is the logic and one example; no scene changed.
 - **The air** (from day 8, `AirFromDay`): on a day whose wind is fair, a short view when he is asked (fog, or rain
   or snow as thick) or a day of Hard Winter gives other outlook lines. So the same day can get another line when fog
   comes in or lifts. In thick air each says he can't see far and to leave the dory, in winter each speaks of the
-  cold, and a wind that will be too much for a dory is always said outright. Tests ask this of every line.
+  cold, and a wind that will be too much for a dory is always said outright. Of the night, of a wind that is here or of
+  one that is past he says the same as in clear air, whole, and adds in thick air that he can't see far. Tests ask this
+  of every line.
 - **Data**: one `WeatherReadDef` per speaker (`weather_read.basil_samson`, next to his dialogue): the
   hours, the band edges in m/s (light air, breeze, fresh, too much for a dory, gale), the compass words
   and a handful of now and outlook lines per band. A `DialogueDef` opts in through its `WeatherRead`

@@ -201,7 +201,7 @@ namespace HiddenHarbours.Audio
         private float _engineThrottle01; // 0..1 from the active boat's speed over ground (4 Hz poll)
         private bool _tellActive;
         private float _tell01;
-        private float _peakTellThisTrip; // 0..1 high-water mark of the wind tell since boarding — gates the home-exhale
+        private float _peakWindThisTrip; // the hardest wind (m/s) since boarding — gates the home-exhale
         private float _duck;          // 0..1, set by a cue, decays per frame
         private float _envTimer;
         private bool _subscribed;
@@ -750,10 +750,10 @@ namespace HiddenHarbours.Audio
             }
             else _hasFogClockSample = false;
 
-            // High-water mark of the tell while ON THE BOAT (deck or helm — Build 5) — it's how worrying
+            // The hardest wind while ON THE BOAT (deck or helm — Build 5) — it's how worrying
             // the sea got this trip, which decides whether coming ashore earns the home-exhale.
-            if (AudioDirectorLogic.IsOnBoat(_mode) && _tell01 > _peakTellThisTrip)
-                _peakTellThisTrip = _tell01;
+            if (AudioDirectorLogic.IsOnBoat(_mode) && wind > _peakWindThisTrip)
+                _peakWindThisTrip = wind;
         }
 
         // The engine bed is speed-reactive: read the active boat's course-over-ground speed through the
@@ -1346,7 +1346,7 @@ namespace HiddenHarbours.Audio
             if (onBoat)
             {
                 // Boarding starts a fresh trip — the home-exhale is judged on THIS trip's worst sea.
-                if (!wasOnBoat) _peakTellThisTrip = 0f;
+                if (!wasOnBoat) _peakWindThisTrip = 0f;
                 // ...and marks the wharf the region theme measures "under way" from.
                 if (!wasOnBoat) _boardedAt = ListenerPosition(_boardedAt);
                 // ...and starts the trip the home stinger is earned by.
@@ -1366,9 +1366,9 @@ namespace HiddenHarbours.Audio
                 if (home) PlayStinger(StingerMoment.Home);
                 // Coming ashore = "made it home" — but only EARNED if the sea had become a worry this
                 // trip (a flat-calm hop ends quietly; charter guardrail "warmth is earned, not constant").
-                else if (AudioDirectorLogic.HomeWarmthOnAshore(_peakTellThisTrip))
+                else if (AudioDirectorLogic.HomeWarmthOnAshore(_peakWindThisTrip))
                     PlayCue(AudioDirectorLogic.CueFor(AudioMoment.CameAshore));
-                _peakTellThisTrip = 0f;
+                _peakWindThisTrip = 0f;
             }
         }
 

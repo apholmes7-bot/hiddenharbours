@@ -85,6 +85,16 @@ namespace HiddenHarbours.Fishing
                  "first). She never leaves before her morning landing is done.")]
         [Range(0f, 24f)] public float SecondTripDepartHour = 0f;
 
+        [Header("Wind")]
+        [Tooltip("She does not sail a trip that would meet a puff this hard (metres per second, in her own region, " +
+                 "CatchRegionId) between casting off and coming home. Her skipper's own limit, not what the hull " +
+                 "can stand. 0 = she never looks at the wind.")]
+        [Min(0f)] public float StaysInFromWind = 0f;
+
+        [Tooltip("Hours of the game day she will wait on her mooring for the wind to settle before the day's first " +
+                 "trip. Not settled by then: she stays in for the day. The afternoon trip never waits, it is left.")]
+        [Range(0f, 12f)] public float WaitsForWindHours = 0f;
+
         [Header("Passage")]
         [Tooltip("The way out, berth to ground, world metres. The berth itself is not listed. The last point " +
                  "should lie on the line she works the string along.")]

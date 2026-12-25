@@ -328,6 +328,7 @@ namespace HiddenHarbours.Boats
             {
                 wave = root.GetComponent<BoatWaveMotion>();
                 if (wave == null) wave = root.AddComponent<BoatWaveMotion>();
+                MooredTug.Ensure(root, child);   // before the wave motion reads her resting line
                 wave.Configure(child, presenter);
                 EnsureTideRide(root);
             }
@@ -492,6 +493,7 @@ namespace HiddenHarbours.Boats
             {
                 wave = root.GetComponent<BoatWaveMotion>();
                 if (wave == null) wave = root.AddComponent<BoatWaveMotion>();
+                MooredTug.Ensure(root, child);   // before the wave motion reads her resting line
                 wave.Configure(child, presenter);
                 EnsureTideRide(root);
             }

@@ -19,7 +19,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// week holds one blow, on Saturday night, and a gentle first day; and the wind stays behind when the player
     /// sails to another region.
     /// </summary>
-    public class StPetersIslandWindTests
+    public partial class StPetersIslandWindTests
     {
         private const string BasilPath = "Assets/_Project/Data/NPCs/Dialogue/BasilWeatherRead.asset";
         private const string ConfigPath = "Assets/_Project/Data/Config/GameConfig.asset";
@@ -246,10 +246,10 @@ namespace HiddenHarbours.Tests.EditMode
             double top = FirstReach(service, Saturday, 12, 15.4f);
             double hour = Config().SecondsPerHour;
             string Clock(double t) { double h = t / hour - Saturday * 24; return $"{(int)h % 24:00}:{(int)(h * 60 % 60):00}"; }
-            TestContext.WriteLine($"  6 m/s {Clock(care)}, the warning (8) {Clock(tell)}, 11 m/s {Clock(gale)}, 14 m/s {Clock(storm)}, 15.4 m/s {Clock(top)}; " +
+            TestContext.WriteLine($"  6 m/s {Clock(care)}, the warning {Clock(tell)}, 11 m/s {Clock(gale)}, 14 m/s {Clock(storm)}, 15.4 m/s {Clock(top)}; " +
                 $"minutes of play from the warning: {(gale - tell) / 60:0.0} to 11, {(storm - tell) / 60:0.0} to 14, {(top - tell) / 60:0.0} to the top; " +
-                $"6 to 8: {(tell - care) / 60:0.0}");
-            Assert.AreEqual(8f, WarningWind("TellOnsetMs"), "the warning starts no later than it did");
+                $"the warning to 8 m/s: {(FirstReach(service, Saturday, 12, 8f) - tell) / 60:0.0}");
+            Assert.AreEqual(6f, WarningWind("TellOnsetMs"), "the warning starts with the first fresh puff");
             Assert.AreEqual(16f, WarningWind("TellFullMs"), "and is at full voice no later");
             Assert.GreaterOrEqual(gale - care, 90.0, "a minute and a half of play between the first fresh puff and the first at gale strength");
             Assert.GreaterOrEqual(storm - tell, 120.0, "two minutes or more before it is at its worst");
@@ -280,13 +280,13 @@ namespace HiddenHarbours.Tests.EditMode
             double hour = Config().SecondsPerHour;
             for (int day = 0; day < 7; day++)
             {
-                NpcPotDay plan = NpcPotDay.Build(def, service.WorldSeed, day, spd);
+                NpcPotDay plan = NpcPotDay.Build(def, service.WeatherSeeds, day, spd, NpcPotDay.WindOver(def, service));
                 for (int i = 0; i < plan.TripDepartSeconds.Length; i++)
                 {
                     double from = plan.TripDepartSeconds[i] / hour - day * 24, to = plan.TripReturnSeconds[i] / hour - day * 24;
                     float puff = Puff(service, day, from, to);
                     TestContext.WriteLine($"  day {day + 1}: out {from:00.00}, home {to:00.00}, strongest puff {puff:0.0} m/s");
-                    Assert.Less(puff, StayHome, $"day {day + 1}: a neighbour is out hauling pots in a blow");
+                    Assert.Less(puff, def.StaysInFromWind, $"day {day + 1}: a neighbour is out hauling pots in a blow");
                 }
             }
         }

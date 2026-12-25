@@ -40,6 +40,7 @@ Shader "HiddenHarbours/PlantShadow"
             float _ShadowLen, _EdgeSoftness, _Sway;
             CBUFFER_END
             float4 _ShadowUVPerUnit, _WindWorld;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             float4 _SnowGround;
             float _FoliageSnow;
             struct Input { float3 vertex : POSITION; float2 uv : TEXCOORD0; float4 root : TEXCOORD1; float4 cell : TEXCOORD2; };
@@ -50,7 +51,9 @@ Shader "HiddenHarbours/PlantShadow"
                 o.height = TransformObjectToWorld(v.vertex).y - v.root.y;
                 float3 wp = TransformObjectToWorld(v.vertex);
                 float bend = v.root.z * v.root.z;
-                wp.xy += PlantWindOffset(v.root.xy, _Time.y, _WindWorld.xy, _Sway) * bend * (1 - saturate(_FoliageSnow) * 0.8);
+                wp.xy += PlantWindOffset(v.root.xy, _SwaySeconds, _WindWorld.xy, _Sway) * bend * (1 - saturate(_FoliageSnow) * 0.8);
+                wp.xy += GaleBend(v.root.xy, dot(v.root.xy, float2(12.9, 7.8)), _WindWorld, _GaleBend.xy)
+                       * (min(bend * 2.0, 1.5) * (1 - saturate(_FoliageSnow) * 0.8));
                 float2 shear = _ShadowDir.xy * (_ShadowLen * (wp.y - v.root.y));
                 wp.xy += shear;
                 o.vertex = TransformWorldToHClip(wp); o.uv = v.uv;
