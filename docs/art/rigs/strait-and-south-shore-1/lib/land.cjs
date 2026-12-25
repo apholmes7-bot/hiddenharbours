@@ -4,7 +4,9 @@
 const P = require('../ground/places.cjs'), F = require('../ground/field.cjs'), KD = require('../ground/kinds.cjs'), GR = require('./ground.cjs'), { vn, sm, lined, clamp } = F, C = P.cove;
 P.X0 = 380; P.Y1 = 1100; P.PICTURE_TIDE = P.TIDE.pictures;          // one origin for all four regions, so that every picture joins every other to the pixel
 /* the height, asked for four to eight times a pixel: kept on a grid of a quarter metre and read between its corners */
-const GRID = new Map(), corner = (i, j) => { const k = (i + 32768) * 65536 + j + 32768; let v = GRID.get(k); if (v === undefined) GRID.set(k, v = F.world(i / 4, j / 4)); return v; };
+/* the bird rock is a piece that stands on the bed (pieces/birdrock.cjs): under it the ground is painted as the kelp shelf it rises from */
+const sunk = (x, y, z) => z > -4.5 && Math.hypot((x - P.birdrock.at[0]) / 1.5, y - P.birdrock.at[1]) < 26 ? Math.min(z, -2.7 + (z < -2.7 ? 0 : -.02 * z)) : z;
+const GRID = new Map(), corner = (i, j) => { const k = (i + 32768) * 65536 + j + 32768; let v = GRID.get(k); if (v === undefined) GRID.set(k, v = sunk(i / 4, j / 4, F.world(i / 4, j / 4))); return v; };
 const height = (x, y) => { const X = x * 4, Y = y * 4, i = Math.floor(X), j = Math.floor(Y), a = corner(i, j), b = corner(i + 1, j), c = corner(i, j + 1), d = corner(i + 1, j + 1), u = X - i, v = Y - j; return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v; };
 const kind = (x, y, z) => { const k = KD.kindAt(x, y, z); return [k[2], k[3]]; };
 const routes = [...KD.ways.map(r => ({ id: r.id, cls: 'footpath', w: r.w, pts: r.pts })), { id: KD.road.id, cls: 'lane', w: KD.road.w, pts: KD.road.pts }];
