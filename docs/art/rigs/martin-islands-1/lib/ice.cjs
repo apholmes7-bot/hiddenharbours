@@ -27,5 +27,5 @@ function sheet(box, tide = .4) { const [x0, x1, y0, y1] = box, w = Math.round((x
     lay(v, u, t, c > .85 ? 3 : 5); }
   const set = (i, c) => { day[i * 4] = c[0]; day[i * 4 + 1] = c[1]; day[i * 4 + 2] = c[2]; day[i * 4 + 3] = 255; };
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, t = top[i]; if (t >= 0) set(i, t > 3 ? GREY[t - 4] : SNOW[t]); else { /* the side of the plate above it, towards the player; then what lies on the water between */ let k = 0; for (let q = 1; q <= 5; q++) if (y - q >= 0 && top[i - q * w] >= 0) { k = q; break; } if (k && k <= th[i - k * w]) set(i, EDGE[k === 1 ? 2 : k < 4 ? 1 : 0]); else if (t === -2) set(i, WET[k ? 1 : 2]); } }
-  return { name: 'ice_sheet', w, h, px: w / 2, py: h / 2, day, lamps: [] }; }
+  return { name: 'ice_sheet', w, h, px: Math.round(w / 2), py: Math.round(h / 2), day, lamps: [] }; }
 module.exports = { cover, sheet, plate };

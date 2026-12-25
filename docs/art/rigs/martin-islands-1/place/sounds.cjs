@@ -3,10 +3,10 @@
 const list = [], S = (id, what, at, reach, o) => list.push(Object.assign({ id: 'sound.mis_' + id, what, at, reach }, o)), FAIR = { when: '!storm' };
 /* coming in: heard long before it is seen */
 S('bar_surf', 'the surf on the bar: long, low, never quite the same; from outside one hears it before one sees it', [[-260, -300], [-120, -306], [16, -304], [80, -300], [200, -292]], 320, { loop: true, louder: 'with the sea, and at low water', louderBy: 'a roar with a note in it in a gale' });
-S('bar_bell', 'the bell on the outer buoy: never the same gap twice', 'mark bell.mis_bar', 240, { every: 'by the sea: 4 to 14 s' });
+S('bar_bell', 'the bell on the outer buoy: never the same gap twice', 'buoy.mis_bell', 240, { every: 'by the sea: 4 to 14 s' });
 S('stakes', 'water parting round a brush stake, twigs clicking', 'each stake of the channel', 12, { loop: true });
 S('channel_hush', 'the surf drops behind and the water goes quiet', [[40, -250], [34, -100]], 60, { loop: true, how: 'no sound of its own: the surf falls by half over sixty metres' });
-S('seals', 'seals talking on the west spit, a long moan and an answer', [-96, -178], 130, { when: 'low tide', loop: true });
+S('seals', 'seals talking on the west spit, a long moan and an answer', [-106, -189], 130, { when: 'below half tide', loop: true });
 S('terns', 'a cloud of terns goes up, scolding, when one walks too near', [-180, 13], 70, { season: 'early summer|summer', hours: [[4, 21]] });
 S('foghorn', 'a hand-pumped horn from the wharf\'s end, answered by whoever is feeling the way in', [-112, 249], 380, { when: 'fog', every: '60 s, two short pulls' });
 /* the wharf */
@@ -17,7 +17,7 @@ S('herring_pour', 'a tub of herring tipped into boxes: a wet slither', [2, 251],
 S('packet', 'the packet\'s whistle, one long; then her engine astern', [-60, 244], 420, { hours: [[8.9, 9.2], [12.7, 13]], season: '!winter', when: 'on her days, high water', every: 'once each way' });
 S('packet_cargo', 'boxes on planks, a hand cart\'s iron wheels over the deck', [[-80, 252], [-60, 252]], 50, { hours: [[9.2, 12.6]], season: '!winter', when: 'on her days' });
 S('lines', 'mooring lines taking up and easing', [[-110, 247], [62, 247]], 16, { loop: true, louder: 'with the wind' });
-S('net_shed', 'a wooden needle against a wooden mesh board', [104, 287], 9, { hours: [[9, 12], [13, 17]] });
+S('net_shed', 'a wooden needle against a wooden mesh board', [83, 284.2], 9, { hours: [[9, 12], [14, 18]], season: '!winter', ...FAIR });
 /* the smokehouse row */
 S('fires', 'slow fire behind boards: a tick, a settling', [[-120, 289], [-63, 289]], 8, { loop: true, season: 'spring|early summer|autumn' });
 S('rods', 'rods of herring set on their rails: wood on wood, all the way up into the dark', [[-120, 289], [-76, 289]], 20, { hours: [[6, 12], [13, 17]], season: 'spring|early summer', ...FAIR });
@@ -25,13 +25,13 @@ S('split', 'an axe on drift wood, two strokes and a rest', [-70.4, 287], 90, { h
 S('row_talk', 'women and men at the stringing table, talk and a laugh, no words made out', [-86, 288.8], 24, { hours: [[6, 12], [13, 17]], season: 'spring|early summer', ...FAIR });
 S('vents', 'a roof flap propped open with a pole', [-76.4, 290], 28, { hours: [[15, 16]], every: 'once a house' });
 /* the beach yard */
-S('capstan', 'the capstan: pawls falling one by one, a boat\'s keel over greased rollers', [128, 276], 90, { hours: [[8, 11.5], [13, 16.5]], every: 'when a boat is hauled', season: '!winter', ...FAIR });
+S('capstan', 'the capstan: pawls falling one by one, a boat\'s keel over greased rollers', [128, 276], 90, { hours: [[10, 11], [16, 17]], every: 'when a boat is hauled', season: '!winter', ...FAIR });
 S('caulking', 'a mallet on a caulking iron: two notes, an even beat', [112, 268.6], 110, { hours: [[8, 12], [13, 17]], season: '!winter', ...FAIR });
 /* the hills */
 S('wind_pump', 'the wind pump: a turn, a creak at the same place each time, water falling into a trough', [-384, 94], 80, { loop: true, louder: 'with the wind; it stands still in a calm' });
 S('grass_wind', 'wind over grass with no tree to stop it', [[-430, 60], [-330, 60], [-60, 400], [60, 390], [300, 160], [380, 180]], 90, { loop: true, louder: 'with the wind' });
 S('larks', 'one small bird going straight up, singing', [[-160, 380], [340, 170]], 80, { season: 'spring|summer', hours: [[4.5, 11]], ...FAIR });
-S('scythe', 'a scythe through grass, then the stone along its edge', [[-89, 341], [352, 190]], 40, { season: 'summer', hours: [[7, 12], [14, 18]], ...FAIR });
+S('scythe', 'a scythe through grass, then the stone along its edge', [[357, 190]], 40, { season: 'summer', hours: [[9, 12]], ...FAIR });
 S('barrack_roof', 'a barrack\'s roof let down one pin at a time: a wooden knock at each corner', [337, 196], 60, { season: 'summer|autumn', every: 'when hay goes in or out' });
 S('sheep', 'sheep on the salt grass, and a bell on one of them', 'wherever the flock is', 90, { season: '!winter', hours: [[5, 21]] });
 S('hens', 'hens behind a house', [[-104, 322], [28, 344]], 18, { hours: [[6, 19]], season: '!winter' });

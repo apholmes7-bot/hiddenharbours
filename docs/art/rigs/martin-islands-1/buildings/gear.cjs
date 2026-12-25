@@ -44,7 +44,7 @@ const gear = { name: 'gear', lot: 'lot.mis_gear', draw() { const m = mesh(), T =
   L.clip(null); L.doors.push([x, y, w, h]); L.front(0);
   leaf(L, DX - .14 - 1.13, 1.13, 1.94, 'htur', 3, 'gl1', false); leaf(L, DX + DW + .13, 1.13, 1.94, 'htur', 3, 'gl2', true);
   /* chips on the ground before the door */ L.flat(.02); { const R = rng('gchips'); for (let i = 0; i < 9; i++) { const [a, b] = L.at(DX + R.r(.2, 2.1), R.r(-.62, -.4), 0); d.rect(a, b, R.i(4, 7), 2, c('wood', R.pick([5, 6]))); } } L.front(0);
-  B.snowOn(L, { drift: 1, steep: .72, min: 4, bare: (a, n, z) => z > 2.6 && Math.abs(a - PXX) < .3 && n > PY - 1.1 && n < PY + .3 }); const e0 = L.at(X0 - OV, ya, roofAt(X0 - OV)); for (const [a, g] of [[-3.42, 8], [-3.34, 5], [2.5, 7]]) { const [X, Y] = L.at(a, ya, roofAt(a) - .16); L.snow.rect(X, Y, 2, g, c('snow', 3)); L.snow.rect(X, Y, 1, g, c('snow', 5)); }
+  B.snowOn(L, { drift: 1, steep: .72, min: 4 }); /* the roof: the blanket every roof of the place carries */ require('../lib/house.cjs').snowOnSolid(L, (x, y, n) => n[2] > .6 && (n[2] < .97 || Math.abs(x - L.at(XR)[0]) < 6 && L.heightAt(x, y) > 4) && Math.abs(L.heightAt(x, y) - roofAt((x + .5 - L.px) / PX)) < .16).forEach((s, i) => { if (s >= 0) L.snow.d[i] = s ? c('snow', s) : 0; }); const e0 = L.at(X0 - OV, ya, roofAt(X0 - OV)); for (const [a, g] of [[-3.42, 8], [-3.34, 5], [2.5, 7]]) { const [X, Y] = L.at(a, ya, roofAt(a) - .16); L.snow.rect(X, Y, 2, g, c('snow', 3)); L.snow.rect(X, Y, 1, g, c('snow', 5)); }
   const v = L.at(PXX, PY, 5.05); L.info.vents = [[v[0] - L.px, v[1] - L.py, 5.05]]; return L; } };
 
 module.exports = { list: [gear] };

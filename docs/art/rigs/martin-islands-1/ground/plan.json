@@ -560,7 +560,137 @@
     [430, 192],
     [416, 196]
    ],
-   "top": -0.4
+   "top": -0.4,
+   "list": [
+    [
+     434.4,
+     126.6,
+     2.4,
+     1.4,
+     0.3,
+     0.5
+    ],
+    [
+     431.8,
+     134.6,
+     3.1,
+     1.8,
+     -0.2,
+     0.6
+    ],
+    [
+     436.8,
+     141.6,
+     1.8,
+     1.2,
+     0.4,
+     0.45
+    ],
+    [
+     432.2,
+     148.4,
+     2,
+     1.3,
+     0.1,
+     0.5
+    ],
+    [
+     437.4,
+     154.6,
+     2.8,
+     1.7,
+     0.5,
+     0.6
+    ],
+    [
+     432.6,
+     162,
+     1.7,
+     1.2,
+     0,
+     0.45
+    ],
+    [
+     436.6,
+     168.6,
+     3.2,
+     1.8,
+     -0.3,
+     0.7
+    ],
+    [
+     431.4,
+     175.6,
+     2,
+     1.3,
+     0.2,
+     0.5
+    ],
+    [
+     434.8,
+     183,
+     2.5,
+     1.4,
+     -0.2,
+     0.55
+    ],
+    [
+     -404,
+     -71.2,
+     2.3,
+     1.2,
+     0.1,
+     0.5
+    ],
+    [
+     -393.4,
+     -66,
+     2.7,
+     1.4,
+     -0.15,
+     0.6
+    ],
+    [
+     -383.8,
+     -72.6,
+     1.8,
+     1.1,
+     0.3,
+     0.45
+    ],
+    [
+     -364.6,
+     -65.6,
+     2,
+     1.2,
+     0.1,
+     0.5
+    ],
+    [
+     334.6,
+     40.8,
+     2.2,
+     1.2,
+     0.1,
+     0.5
+    ],
+    [
+     346,
+     41,
+     1.6,
+     1,
+     -0.2,
+     0.45
+    ],
+    [
+     360.4,
+     42.6,
+     2.4,
+     1.3,
+     0.15,
+     0.55
+    ]
+   ]
   },
   "brows": [
    {
@@ -601,7 +731,7 @@
    },
    {
     "id": "brow.mis_crown",
-    "drop": 1.6,
+    "drop": 1.8,
     "pts": [
      [4, 402],
      [26, 395],
@@ -621,7 +751,7 @@
    },
    {
     "id": "brow.mis_four",
-    "drop": 1.6,
+    "drop": 1.8,
     "pts": [
      [-424, 78],
      [-408, 72],
@@ -641,7 +771,7 @@
    },
    {
     "id": "brow.mis_west_south",
-    "drop": 1.5,
+    "drop": 1.8,
     "pts": [
      [-436, 26],
      [-420, 19],
@@ -682,7 +812,7 @@
    },
    {
     "id": "brow.mis_east_south",
-    "drop": 1.6,
+    "drop": 2,
     "pts": [
      [326, 104],
      [344, 98],
@@ -692,7 +822,7 @@
    },
    {
     "id": "brow.mis_east_back",
-    "drop": 1.6,
+    "drop": 1.8,
     "pts": [
      [296, 224],
      [314, 218],
@@ -783,6 +913,25 @@
      [210, 134],
      [226, 132.4]
     ]
+   },
+   {
+    "id": "creek.mis_seals",
+    "what": "the gut that keeps the watching bank and the seals apart: wet at any tide",
+    "bed": -3.1,
+    "half": 0.9,
+    "wild": 1,
+    "pts": [
+     [-114.6, -203.4],
+     [-117.4, -200.6],
+     [-120.6, -196],
+     [-121.8, -189],
+     [-119.4, -181],
+     [-122.8, -172],
+     [-120.6, -162],
+     [-127, -151],
+     [-133, -146],
+     [-138, -134]
+    ]
    }
   ],
   "dredges": [
@@ -825,9 +974,9 @@
    {
     "id": "shoal.mis_west_flat",
     "what": "the seals' flat",
-    "at": [-96, -168],
-    "r": [46, 24],
-    "top": 0.1
+    "at": [-103, -188],
+    "r": [21, 15],
+    "top": 0.8
    },
    {
     "id": "shoal.mis_east_flat",
@@ -1297,12 +1446,12 @@
       {
        "id": "stake.mis_p_11",
        "keep": "port",
-       "at": [12, -113]
+       "at": [7.2, -111.56]
       },
       {
        "id": "stake.mis_p_12",
        "keep": "port",
-       "at": [-39, -92]
+       "at": [-31.8, -94.88]
       },
       {
        "id": "stake.mis_p_13",
@@ -1617,7 +1766,7 @@
       {
        "id": "stake.mis_p_12",
        "keep": "port",
-       "at": [-39, -92]
+       "at": [-45.6, -89.36]
       },
       {
        "id": "stake.mis_p_13",
@@ -2396,9 +2545,11 @@
    "width": 1,
    "pts": [
     [16, 421],
-    [2, 414],
-    [-6, 402],
-    [-18, 397]
+    [4, 414.6],
+    [-4.6, 406],
+    [-6.6, 399.4],
+    [-9, 397.4],
+    [-18, 396.4]
    ]
   },
   {
@@ -2562,7 +2713,8 @@
    "pts": [
     [-378.7, 61],
     [-377, 56],
-    [-369, 51]
+    [-370, 51.4],
+    [-365.8, 50]
    ]
   },
   {
@@ -2618,10 +2770,21 @@
    "id": "path.mis_seals",
    "width": 1,
    "pts": [
-    [-331, -46],
-    [-322, -72],
-    [-311, -112],
-    [-296, -142]
+    [-340, -40],
+    [-328, -40],
+    [-318, -52],
+    [-314, -80],
+    [-309, -112],
+    [-296, -142],
+    [-282, -161],
+    [-262, -181],
+    [-238, -200],
+    [-210, -213],
+    [-180, -221],
+    [-154, -220],
+    [-140, -213],
+    [-132, -204],
+    [-128, -200.6]
    ]
   },
   {
@@ -2747,9 +2910,9 @@
    "id": "path.mis_north_shore",
    "width": 1,
    "pts": [
-    [-20, 403],
-    [-28, 399.6],
-    [-37, 403],
+    [-20, 397.4],
+    [-33.4, 397.6],
+    [-36.8, 402.6],
     [-43, 417],
     [-42, 436],
     [-40, 452]
@@ -2970,7 +3133,7 @@
     "what": "the life saving station, with its lookout",
     "at": [378, 290],
     "size": [10, 7, 9.6],
-    "z": 5.2,
+    "z": 4.4,
     "footprint": [
      [373, 290],
      [383, 290],
@@ -3034,7 +3197,7 @@
     "what": "house: gable, yellow",
     "at": [-104, 326],
     "size": [5.2, 4.6, 5.8],
-    "z": 9.4,
+    "z": 8.2,
     "house": [
      "gable",
      "yellow"
@@ -3070,7 +3233,7 @@
     "what": "house: gable, turquoise",
     "at": [-160, 378],
     "size": [5.2, 4.6, 5.8],
-    "z": 10.4,
+    "z": 9.2,
     "house": [
      "gable",
      "turquoise"
@@ -3088,7 +3251,7 @@
     "what": "house: long, white",
     "at": [-114, 402],
     "size": [7.8, 4.8, 5.8],
-    "z": 16,
+    "z": 14.4,
     "house": [
      "long",
      "white"
@@ -3106,7 +3269,7 @@
     "what": "house: bell roof, yellow",
     "at": [-76, 402],
     "size": [6, 5, 6.8],
-    "z": 17,
+    "z": 15.8,
     "house": [
      "bell",
      "yellow"
@@ -3124,7 +3287,7 @@
     "what": "house: saltbox, rust",
     "at": [-96, 424],
     "size": [6.2, 5.4, 6],
-    "z": 12.2,
+    "z": 8.4,
     "house": [
      "saltbox",
      "rust"
@@ -3142,7 +3305,7 @@
     "what": "house: gable, sky",
     "at": [16, 422],
     "size": [5.2, 4.6, 5.8],
-    "z": 17.4,
+    "z": 14.4,
     "house": [
      "gable",
      "sky"
@@ -3160,7 +3323,7 @@
     "what": "house: hipped roof, orange",
     "at": [56, 412],
     "size": [5.6, 4.8, 6.4],
-    "z": 14,
+    "z": 12.8,
     "house": [
      "hip",
      "orange"
@@ -3250,7 +3413,7 @@
     "what": "house: hipped roof, turquoise",
     "at": [62, 310],
     "size": [5.6, 4.8, 6.4],
-    "z": 6.4,
+    "z": 5.6,
     "house": [
      "hip",
      "turquoise"
@@ -3286,7 +3449,7 @@
     "what": "house: bell roof, turquoise",
     "at": [-376, 132],
     "size": [6, 5, 6.8],
-    "z": 13,
+    "z": 11.4,
     "house": [
      "bell",
      "turquoise"
@@ -3322,7 +3485,7 @@
     "what": "house: long, sea green",
     "at": [-438, 71],
     "size": [7.8, 4.8, 5.8],
-    "z": 8,
+    "z": 7.2,
     "house": [
      "long",
      "sea"
@@ -3448,7 +3611,7 @@
     "what": "house: bell roof, sky",
     "at": [272, 184],
     "size": [6, 5, 6.8],
-    "z": 7.2,
+    "z": 6.2,
     "house": [
      "bell",
      "sky"
@@ -3484,7 +3647,7 @@
     "what": "house: gable, orange",
     "at": [362, 210],
     "size": [5.2, 4.6, 5.8],
-    "z": 15.2,
+    "z": 14.4,
     "house": [
      "gable",
      "orange"
@@ -3574,7 +3737,7 @@
     "what": "house: gable, violet",
     "at": [318, 85],
     "size": [5.2, 4.6, 5.8],
-    "z": 9.2,
+    "z": 6.8,
     "house": [
      "gable",
      "violet"
@@ -3592,7 +3755,7 @@
     "what": "byre",
     "at": [-128, 335],
     "size": [6, 4.4, 4.4],
-    "z": 10,
+    "z": 8.6,
     "byre": 1,
     "footprint": [
      [-131, 335],
@@ -3607,7 +3770,7 @@
     "what": "byre",
     "at": [70, 418],
     "size": [6, 4.4, 4.4],
-    "z": 12.4,
+    "z": 10,
     "byre": 1,
     "footprint": [
      [67, 418],
@@ -3835,12 +3998,13 @@
    "id": "field.mis_salt_west",
    "kind": "salt",
    "poly": [
-    [-300, 178],
-    [-288, 190],
-    [-262, 222],
-    [-232, 252],
-    [-200, 272],
-    [-170, 274],
+    [-311, 172],
+    [-298, 193],
+    [-283, 212],
+    [-249, 249],
+    [-222, 272],
+    [-200, 282],
+    [-170, 276],
     [-178, 262],
     [-206, 246],
     [-236, 214],
@@ -3853,11 +4017,11 @@
    "id": "field.mis_salt_east",
    "kind": "salt",
    "poly": [
-    [208, 292],
-    [226, 276],
-    [242, 256],
-    [252, 236],
-    [240, 224],
+    [206, 298],
+    [230, 281],
+    [250, 259],
+    [262, 238],
+    [246, 222],
     [226, 244],
     [210, 264],
     [204, 280]
@@ -3867,10 +4031,10 @@
    "id": "field.mis_salt_spit",
    "kind": "salt",
    "poly": [
-    [-304, 26],
-    [-300, -10],
-    [-298, -60],
-    [-290, -100],
+    [-309, 24],
+    [-308, -10],
+    [-307, -60],
+    [-297, -102],
     [-276, -104],
     [-282, -60],
     [-286, -10],
@@ -3892,8 +4056,8 @@
    "kind": "potato",
    "poly": [
     [40, 312],
-    [50, 311],
-    [50, 319],
+    [52.8, 311],
+    [52.8, 319],
     [40, 320]
    ]
   },
@@ -3901,20 +4065,20 @@
    "id": "field.mis_potato_3",
    "kind": "potato",
    "poly": [
-    [-352, 52],
-    [-341, 52],
-    [-341, 60],
-    [-352, 60]
+    [-353.4, 52],
+    [-340.4, 52],
+    [-340.4, 60],
+    [-353.4, 60]
    ]
   },
   {
    "id": "field.mis_potato_4",
    "kind": "potato",
    "poly": [
-    [270, 200],
-    [284, 204],
-    [280, 213],
-    [268, 208]
+    [273, 200],
+    [286, 204],
+    [284, 213],
+    [272.6, 209]
    ]
   },
   {
@@ -3956,14 +4120,14 @@
   "id": "wreck.mis",
   "at": [434, 412],
   "length": 22,
-  "what": "the ribs and keel of a wooden schooner, nameless; buried to its rail most of the year, bare to the floor after an autumn gale"
+  "what": "the ribs and keel of a wooden schooner, nameless; buried but for the tips of the ribs most of the year, bare to the floor after an autumn gale"
  },
  "seals": {
   "id": "seals.mis",
-  "at": [-96, -178],
-  "watch": [-296, -142],
-  "keep": 40,
-  "what": "grey seals on the west spit's inner flat. The path ends at a bank of marram; from a boat they are best left 40 m off"
+  "at": [-106, -189],
+  "watch": [-128, -200.6],
+  "keep": 9,
+  "what": "grey seals on the west spit's inner flat, below half tide. The path ends on a bank of marram, with a gut of deep water between; keep: come nearer than this, on foot or in a boat, and they are gone into the water"
  },
  "terns": {
   "id": "terns.mis",
@@ -4011,7 +4175,7 @@
    },
    {
     "id": "lamp.mis_church",
-    "at": [-14, 397]
+    "at": [-14.6, 398.5]
    },
    {
     "id": "lamp.mis_west_stage",
@@ -4381,16 +4545,16 @@
      [
       9,
       12,
-      "at the tide's edge by the yard",
+      "on the beach by the yard",
       160,
-      261
+      268.6
      ],
      [
       13,
       17,
-      "at the tide's edge by the yard",
+      "on the beach by the yard",
       160,
-      261
+      268.6
      ]
     ],
     "season": "summer"
@@ -4518,14 +4682,14 @@
       5,
       6.5,
       "on the beach",
-      422,
+      414,
       440
      ],
      [
       20,
       22,
       "on the beach",
-      422,
+      414,
       440
      ]
     ]
@@ -5054,33 +5218,33 @@
  ],
  "stats": {
   "texels": 4992000,
-  "heightRange": [-24.649, 21.872],
+  "heightRange": [-24.649, 21.806],
   "waterShare": {
-   "spring_low": 0.688,
-   "mean": 0.851,
-   "spring_high": 0.884
+   "spring_low": 0.689,
+   "mean": 0.845,
+   "spring_high": 0.88
   },
   "paintM2": {
-   "Silt": 623768,
-   "Ripple": 385172.5,
-   "Grass": 84706.5,
-   "Eelgrass": 54705.75,
-   "Sand": 38319,
-   "Marram": 26582.75,
-   "Mud": 15145.25,
-   "Ledge": 5988,
-   "Path": 3164.5,
-   "Heath": 2389.75,
-   "Dirt": 1960.25,
+   "Silt": 624988.75,
+   "Ripple": 375390.25,
+   "Grass": 89969.5,
+   "Eelgrass": 54860,
+   "Sand": 37449.5,
+   "Marram": 25458.75,
+   "Mud": 16226.25,
+   "Ledge": 5988.75,
+   "Path": 3362,
+   "Marsh": 3064,
+   "Heath": 2397,
+   "Dirt": 1985.5,
    "Rockweed": 1549.25,
    "Musselbed": 1293.5,
-   "Shingle": 1084.5,
+   "Shingle": 1085,
+   "Sedge": 804,
    "Irishmoss": 694,
    "Lawn": 644,
-   "Tilled": 490.5,
-   "Talus": 253.5,
-   "Marsh": 82.75,
-   "Sedge": 5.75
+   "Tilled": 536.5,
+   "Talus": 253.5
   }
  },
  "textures": {
@@ -5088,73 +5252,73 @@
    "file": "MartinIslandsSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2080 x 2400",
    "decode": "height = -28 + 56 x code / 65535",
-   "fileBytes": 8023699,
-   "fileSha256": "3fada337f2c3eb10345279c0d3e699eab0766d863628eea9baf051602209b13b",
-   "pixelsSha256": "9863f4baf7fbd7b868ded194a91be7195c564464e9505d41e0f35ad385881182"
+   "fileBytes": 8037343,
+   "fileSha256": "4e6d65d751ca48f24b04ad5d1dd6041e4b6f4c757d6e177c843cb782b0b05cbf",
+   "pixelsSha256": "599970dea39c9ed5e39d8527ec1c81508cf5c67732fc7a6097ca2902a258f74c"
   },
   "bar_b": {
    "file": "MartinIslandsBarB_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1120 x 940",
    "decode": "height = -28 + 56 x code / 65535",
-   "fileBytes": 1505374,
-   "fileSha256": "d103dd47728abf770ada86f4148832ee914177b722e5e03f6fccfe66da742653",
-   "pixelsSha256": "c3a68bb9c802d9c3b7f314f6dce424b7a4b2fb509c52ea38008824f1b8a5ac72"
+   "fileBytes": 1518665,
+   "fileSha256": "8b93591ae64fc18e83a896938bfc3d9fe1a3e1f3821a5cd1a17cbe74d8fda6c4",
+   "pixelsSha256": "09516ba1d2cc46865405768ea49e0c80a8f04b58562e5bca5d7061a11b102fa7"
   },
   "bar_c": {
    "file": "MartinIslandsBarC_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1120 x 940",
    "decode": "height = -28 + 56 x code / 65535",
-   "fileBytes": 1514350,
-   "fileSha256": "b07e3f6c4dfaac9c11669e6c26ec310dbcac049d48be80e3a51257db19b0c314",
-   "pixelsSha256": "5dfb63dbf906764f3016f8daf97c7d7236b6ec2bd2217af69f8cc3d4ab8a31a0"
+   "fileBytes": 1522491,
+   "fileSha256": "5aa6d4bcb5ddc19c55c9cf9d0217326f0cad4d31908c97ce308e4e8762093698",
+   "pixelsSha256": "d24fce82ee1b63b611a58c4074e8b1a1c2434d1bda4aa67f7446ff904f02d021"
   },
   "splatA": {
    "file": "MartinIslandsSplatA.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 170376,
-   "fileSha256": "dca4baff87ccbf42b6be33db3198cadcd0658bcabdc1865f67ae1272fd94c477",
-   "pixelsSha256": "25af929451f303b0547d6509fbd66cc46d4b06498767fbc8fdb70aea99335ef6"
+   "fileBytes": 177548,
+   "fileSha256": "7e58a110dd136eaad7cf8eb0f906088c1b436c2c89e71bf52f285eaa1abe2a6b",
+   "pixelsSha256": "641748f963da38d1b90f7b0112fda0b599642a623cda1389097c3bd8110fc62f"
   },
   "splatB": {
    "file": "MartinIslandsSplatB.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 161299,
-   "fileSha256": "c5c4bf62996aa69686787430dc24b5d4876c50684e5dcb340f3c99f23db2e960",
-   "pixelsSha256": "df905acb17e3eef81181a01f1a4ac570d1ac579329fd86d15653d3360979c772"
+   "fileBytes": 164149,
+   "fileSha256": "0412b0d3cff9a49d438ae045c82fe54848f1bfd6d3aa1e7faf9ef4384e471be0",
+   "pixelsSha256": "6f831e81374c052daba8965a0a0fad4fb30ae88cd54b355948faf30eb4dddd40"
   },
   "splatC": {
    "file": "MartinIslandsSplatC.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 26234,
-   "fileSha256": "cf831276b4e234bba3524557e48f56db40e26f23214ffe5ad01bf50b6f7f2ecf",
-   "pixelsSha256": "81872ad28d67dd9d3d473411713328d8388dbf68dd633ba11c50c2b1e890c452"
+   "fileBytes": 35030,
+   "fileSha256": "f31fc9f6bd24e9c9deb9d8326948e1f4d49fd050e122443e025590ab698e95e5",
+   "pixelsSha256": "51daa9c8b524c09f4726aa783792162dde644002cc0e025326eff56ff9a116f6"
   },
   "splatD": {
    "file": "MartinIslandsSplatD.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 34391,
-   "fileSha256": "2d8de9fd2b14f82df9790bac11d5f471200a5a96d614aa4deaf4630f8ef744c0",
-   "pixelsSha256": "36dfe9343bae55f62129a43d9453a7f3f3eff92a30931ddb6458c4f309f709d2"
+   "fileBytes": 34395,
+   "fileSha256": "22d98b4ae14f391bd395022871910f15affdeb3ff781d113fe69022bf79a801d",
+   "pixelsSha256": "5f0c637114c930e6a47da7e05f1434778013a2a37fba395da93822d24e0aa182"
   },
   "splatE": {
    "file": "MartinIslandsSplatE.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 113558,
-   "fileSha256": "6e76932c5199b3e4c91952c2e154986dbec2da46165ab590842dd94bfe15a28c",
-   "pixelsSha256": "fdd2ffec8a5ecde981041aa0995b7da3a12b8db2376ee951da5866fa11a68094"
+   "fileBytes": 119885,
+   "fileSha256": "21cac8103bd0a8c0132ac215d549b29ad3351c91a4a5c0d553a1e54296cf1e22",
+   "pixelsSha256": "5eed4f60e13b1505cb9fe3374471ba9e52a58617bfa332198b26530b9050f42b"
   },
   "splatF": {
    "file": "MartinIslandsSplatF.png",
    "format": "8-bit RGBA, straight, 2080 x 2400",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 37014,
-   "fileSha256": "a26aa48470d4d9b043e5fe93e3808b5d44bf1d488df2a9bc6b7b062551d5642a",
-   "pixelsSha256": "b1160f2a211607f4622da957477cf308dcf7664dd1e7fbd1efc7b225aafbfa7e"
+   "fileBytes": 37741,
+   "fileSha256": "65cddc7877b67891c3340fa676915590a06369a4c1289c6a4e12c817d855a9f1",
+   "pixelsSha256": "eb82b0c667ea1f560639e5ea57a822d3cdb7444e6a58c01b190b0f4ecc193cff"
   }
  }
 }

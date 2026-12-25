@@ -108,7 +108,7 @@
   {"id":"lamp.mis_landing","type":"incandescent","at":[-9.41,284.03],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_landing","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
   {"id":"lamp.mis_store","type":"incandescent","at":[38.59,291.43],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_store","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
   {"id":"lamp.mis_yard","type":"incandescent","at":[122.59,285.03],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_yard","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
-  {"id":"lamp.mis_church","type":"incandescent","at":[-13.41,397.03],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_church","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
+  {"id":"lamp.mis_church","type":"incandescent","at":[-14.01,398.53],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_church","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
   {"id":"lamp.mis_west_stage","type":"incandescent","at":[-268.31,40.23],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_west_stage","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
   {"id":"lamp.mis_east_stage","type":"incandescent","at":[221.49,137.43],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_east_stage","what":"a warm bulb under a tin shade","lit":"dusk to dawn"},
   {"id":"lamp.mis_bell","type":"incandescent","at":[39.34,-436.09],"heightM":3.34,"reachM":4,"colour":"#ffcd80","on":"buoy.mis_bell","what":"the light on the bar bell: one long white flash","lit":"dusk to dawn, and in fog"},

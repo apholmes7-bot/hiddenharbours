@@ -1,0 +1,105 @@
+# Martin Islands 1: intake
+
+For whoever puts it into the game. Art and plan: `docs/art/rigs/martin-islands-1/`. What the place is: `docs/design/martin-islands.md`.
+**Status: proposed. None of this has been run in the game.** It was drawn and checked in Node on a machine with no editor and no graphics card. Nothing under `Assets/` or `tools/` was changed. What follows are notes; none of it is built.
+
+| You need | It is in |
+|---|---|
+| Heights and six splats, 2080 x 2400 at half a metre | `ground/MartinIslandsSeabed_HeightTex_plan.png`, `MartinIslandsSplatA` to `F` |
+| The bar's two other places | `ground/MartinIslandsBarB_HeightTex_plan.png`, `..BarC..`, 1120 x 940 each; where they lie is in `plan.json` |
+| Coast, channel, lots, berths, depths, doors, scene boxes | `ground/plan.json` |
+| What each edge must meet | `ground/seams.json`, and the neighbours' own soundings in `ground/neighbours.json` |
+| The red cliffs and the soft banks, lip and foot metre by metre | `ground/cliffs.json` |
+| The new pictures and where each lies | `bake/martin-islands.json` and the two folders beside it |
+| Where everything goes, and when it is there | `lists/placements.json` |
+| Every light | `lists/lamps.json` |
+| People by job, with hours | `lists/people.json` |
+| Sounds | `lists/sounds.json` (none of the files exists) |
+
+## Decide first
+
+1. **The number on the chart.** The brief says box 23. The world chart's own table gives Martin Islands number 22, and 23 to Hollett's Harbour. Size, place and neighbours all fit number 22, and that is what was built. Put one of the two right.
+2. **The strait and Gannet Head are not drawn yet.** Until one of them is, no boat can sail here; the islands can be opened by a door of the game's ordinary kind. When they are drawn, their beds must meet `ground/seams.json`. Both edges here already follow the chart's soundings to the half centimetre.
+3. **One place for the bar, or three.** Ship it with the first. The other two are finished and can wait.
+4. **Winter.** As planned no boat gets in while the ice lies. Start without the ice: snow on the ground and an open channel. Shut the way in only when the ice crossing is there, so that nobody finds a closed door and nothing behind it.
+
+## What has to be built
+
+Smallest first version in the right-hand column.
+
+| What | Full wish | First version |
+|---|---|---|
+| Region and scene records | `region.martin_islands`, one scene, loaded additively. Shared frame x 2280 to 3320, y 1100 to 2300; own + (2800, 1700) = shared | the same |
+| A ground reader for the range | heights run -28 to 28: `height = -28 + 56 x code / 65535`, 16 bits | the same reader New Scotland needs, with other numbers |
+| **The bar moves** | three states in the save: one number. The height patch is swapped, and the marks go to their `atByBar` places | state a, always. Second step: change the state only while the player is in another region |
+| **A channel too shallow beside it** | the bed under the keel stops a boat, and the depth sounder tells it | the game's own grounding rule on these heights; nothing new |
+| **Range marks** | from the boat they are 70 to 340 m off, more than any small boat's screen shows, and in this camera two boards due north always stand one over the other. So the game has to say when they do: a card at the top of the screen while the boat is on the outer leg (y -470 to -168), with both boards on it, the back one pushed sideways by the boat's distance from `channelX`, so much that five metres can be read | the card with two plain boards. **Without it the way in is a guess** |
+| **Smoke that leans with the wind** | three pictures each for a west and an east wind, and three for a calm, at every vent in `placements.json` | the calm ones, always |
+| **Barracks' roofs** | the roof stands higher as the hay comes in: pictures at 2.6, 3.3 and 3.9 m, called by the season | one picture for each barrack, as placed for summer |
+| **Mown hay on the ground** | a state of a field: standing, lying in rows, stubble. `lib/hay.cjs` draws the rows for the scenes only | the field's plain grass, with the haycocks on it |
+| **Ice** | ice as a ground that is there in one season and can be walked on. `lib/ice.cjs` draws it for the scenes only | none: see above |
+| **The mail over the ice** | a boat that is hauled and rowed | the boat lies on the beach in winter |
+| **Goods that are not in the game** | smoked herring and lamb out; lumber, firewood, potatoes, salt and paint in | smoked herring as one new good; lumber if it is there already |
+| **The packet's call** | she comes on the tide when it stands at -0.35 m or higher, stays four hours, leaves | she lies there at set hours. She floats in her pocket at any tide |
+| **Lighters to the Roads** | the ship lies off, two lighters go out and back | the ship at anchor, the lighter at the wharf |
+| **Things there only at low tide** | the ledges, their pools, the arches' floor, the seals. The pools hold their water when the tide has gone: their level is in the still-water map, their outlines in `plan.json` under `land.pools` | nothing to build where the ground follows the tide; the pools dry until the still water is read |
+| **The herring run ends** | seasons finer than four: `early summer` and `high summer` part the summer at the end of the run. The same people have other work in each | read `early summer` as summer and leave `high summer` out |
+| **The wreck** | two pictures: bare from the first gale of autumn until spring, buried but for the tips of her ribs in spring and summer. Both carry their heights: the sea and the ice go over them | by season, as listed |
+| **Blown sand** | a weather: a haze a hand high over the bars in a gale | none |
+| **A boat to school** | three calls at the town's small berth and the hill stages, as listed; two children come over in the morning and go back at half past three | they stand on the stage at those hours |
+
+## How it lies on the screen
+
+- **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up. Land height does not lift the ground: a drop shows by its face and by nothing else.
+- **Walls.** The wharf's face hangs from its lip at y 248. The pieces are listed under `walls`; the last piece of a run is cut.
+- **Boats beside a wall.** The sea is lower than the deck, so a boat is drawn `(3 - tide) x 0.766` m south of her place on the chart, and rides up and down by that rule. At the two hill stages the deck is 2.8 m.
+- **Marks and piles that stand in the water** are placed by their foot at mean sea level (`z` 0). Their lower part is drawn wet and dark to the sea floor; the game's water covers it to the tide.
+- **What hangs on a cliff**, swallow holes, turf lips, undercuts, is placed on the lip or on the foot line of `ground/cliffs.json`, with that height in `z`.
+- **Arches, stacks and ribs** stand on the ledge at -0.6 m. A player may walk through the larger openings; the holes are open in the picture.
+- **Order on the ground:** splat, planks, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
+- **In winter** the ground is white except where people and wheels go. The scenes use the lists `RUTS`, `TRODDEN` and `BEFORE` in `lib/land.cjs`.
+- **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. `night` is lit glass and lamp heads only, from dusk. The dark between the houses is meant.
+- **Sheep, hens and gulls** are placed still. The game's own flock may walk instead of them.
+
+## An order that is whole at each step
+
+1. **Ground, water, the channel with its marks and the bell.** A place to find your way into.
+2. **The wharf**, the freight shed, the store, your berth. Something to sell to.
+3. **The smokehouse row** and the smell of the place: smoke, racks, the stringers.
+4. **The middle hill**: church, school, hall, fifteen houses, paths.
+5. **The west and the east hill**, their stages, barracks, sheep, fields.
+6. **The cliffs, the dunes, the long beach, the station, the wreck.**
+7. **People by the hour**, the herring boats, the packet.
+8. **The yard on the beach.** 9. **Winter, and the ice. The bar's other two places.**
+
+## Memory
+
+New pictures only, RGBA with nothing compressed. The kits' own pieces are already counted where they live.
+
+| | MB |
+|---|---|
+@MEM@
+
+Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make @CNH@ MB into @HALF@. On disk the pictures are @DISK@ MB.
+
+## What is a stand-in
+
+- **The ice sheet and the mown hay** are drawn by code for the scenes. Neither is in `bake/`.
+- **Moving water, surf, fog, wakes, smoke that drifts and lamp light** are painted for the scenes only. The surf follows the bar in long lines; the lines are in `lib/land.cjs` as offsets from the bar's crest, if the game wants the same.
+- **The player's boat** in scene 1 and the ships in the Roads wear their kits' present finish.
+- **Clothes.** The kits lack these, and none was drawn: rolled-up sleeves and braces for the hay; a leather apron for the smokehouse; ice creepers, and a fur cap with ear flaps, for the ice crossing; a uniform cap and jacket for the life saving crew; a minister's collar; a sun bonnet; children's bathing things. Until then people wear what the kit has.
+- **Poses.** Nobody in the kit pulls on a rope over the shoulder, strings a fish on a rod or treads hay. The nearest pose was used and the thing they hold was made here.
+
+## Where the brief, the repository and this differ
+
+1. **Number 22, not 23.** See above.
+2. **"Tide of 2.2 m"** is taken as the other regions take it: 2.2 m up and 2.2 m down from mean water.
+3. **Thirty-three houses**, where the brief says some thirty.
+4. **A wind pump** and no windmill: the brief leaves the choice. It stands on the west hill and fills a tank for the houses and the sheep there.
+5. **The world chart these edges follow is on its own branch**, not on main.
+
+## Checked, and not checked
+
+Checked by code, and each check shown to fail when its subject is spoilt: both seams against the neighbours' soundings; the least water in every berth, pocket and metre of the channel at the lowest tide, for all three places of the bar; the marks on the channel's line and the stakes at its edges, each time; no two boats, buildings or things in one another; nothing standing on a path or a track; doors reached on dry ground; nobody inside a thing, in another person, or aboard a boat that is out; no light without a lamp; no half-clear pixel; no house like another; every picture the same bytes twice. That the islands cannot be taken for another port was judged by eye, on sheet 11.
+
+**Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, colliders, real light on the normals, how the channel feels in a sea, whether the marks can be found in fog, how long it takes to walk.

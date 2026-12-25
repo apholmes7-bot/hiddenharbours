@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 304,
-  "bytesOnDisk": 3226016,
-  "bytesInMemory": 138646912
+  "bytesOnDisk": 3317889,
+  "bytesInMemory": 142032592
  },
  "pieces": {
   "church": {
@@ -401,14 +401,14 @@
     "snow": {
      "file": "buildings/byre_1_snow.png",
      "w": 203,
-     "h": 162,
+     "h": 164,
      "pivotPx": [
       102,
       156
      ],
      "pivotUnity": [
       0.502,
-      0.037
+      0.049
      ]
     },
     "night": {
@@ -618,15 +618,15 @@
     },
     "snow": {
      "file": "buildings/byre_3_snow.png",
-     "w": 167,
-     "h": 166,
+     "w": 196,
+     "h": 169,
      "pivotPx": [
-      91,
+      98,
       161
      ],
      "pivotUnity": [
-      0.545,
-      0.03
+      0.5,
+      0.047
      ]
     },
     "night": {
@@ -941,10 +941,10 @@
     "snow": {
      "file": "buildings/freight_snow.png",
      "w": 328,
-     "h": 193,
+     "h": 195,
      "pivotPx": [
       166,
-      191
+      193
      ],
      "pivotUnity": [
       0.506,
@@ -1165,14 +1165,14 @@
     "snow": {
      "file": "buildings/house_n3_snow.png",
      "w": 186,
-     "h": 265,
+     "h": 269,
      "pivotPx": [
       94,
-      238
+      242
      ],
      "pivotUnity": [
       0.505,
-      0.102
+      0.1
      ]
     },
     "night": {
@@ -1263,14 +1263,14 @@
     "snow": {
      "file": "buildings/house_n5_snow.png",
      "w": 184,
-     "h": 267,
+     "h": 269,
      "pivotPx": [
       92,
-      240
+      242
      ],
      "pivotUnity": [
       0.5,
-      0.101
+      0.1
      ]
     },
     "night": {
@@ -1459,14 +1459,14 @@
     "snow": {
      "file": "buildings/house_w1_snow.png",
      "w": 184,
-     "h": 267,
+     "h": 269,
      "pivotPx": [
       92,
-      240
+      242
      ],
      "pivotUnity": [
       0.5,
-      0.101
+      0.1
      ]
     },
     "night": {
@@ -1568,14 +1568,14 @@
     "snow": {
      "file": "buildings/house_e3_snow.png",
      "w": 184,
-     "h": 267,
+     "h": 269,
      "pivotPx": [
       92,
-      240
+      242
      ],
      "pivotUnity": [
       0.5,
-      0.101
+      0.1
      ]
     },
     "night": {
@@ -1666,14 +1666,14 @@
     "snow": {
      "file": "buildings/house_e8_snow.png",
      "w": 203,
-     "h": 266,
+     "h": 268,
      "pivotPx": [
       96,
-      240
+      242
      ],
      "pivotUnity": [
       0.473,
-      0.098
+      0.097
      ]
     },
     "night": {
@@ -1775,10 +1775,10 @@
     "snow": {
      "file": "buildings/house_four_b_snow.png",
      "w": 172,
-     "h": 241,
+     "h": 243,
      "pivotPx": [
       86,
-      218
+      220
      ],
      "pivotUnity": [
       0.5,
@@ -1884,10 +1884,10 @@
     "snow": {
      "file": "buildings/house_four_d_snow.png",
      "w": 172,
-     "h": 222,
+     "h": 224,
      "pivotPx": [
       86,
-      218
+      220
      ],
      "pivotUnity": [
       0.5,
@@ -2102,10 +2102,10 @@
     "snow": {
      "file": "buildings/house_n14_snow.png",
      "w": 216,
-     "h": 288,
+     "h": 290,
      "pivotPx": [
       108,
-      262
+      264
      ],
      "pivotUnity": [
       0.5,
@@ -2211,10 +2211,10 @@
     "snow": {
      "file": "buildings/house_w5_snow.png",
      "w": 217,
-     "h": 288,
+     "h": 290,
      "pivotPx": [
       109,
-      262
+      264
      ],
      "pivotUnity": [
       0.502,
@@ -4642,10 +4642,10 @@
     "snow": {
      "file": "buildings/smoke_1_snow.png",
      "w": 152,
-     "h": 267,
+     "h": 268,
      "pivotPx": [
       76,
-      261
+      262
      ],
      "pivotUnity": [
       0.5,
@@ -4942,27 +4942,27 @@
     "snow": {
      "file": "buildings/smoke_4_snow.png",
      "w": 252,
-     "h": 105,
+     "h": 163,
      "pivotPx": [
       126,
       157
      ],
      "pivotUnity": [
       0.5,
-      -0.495
+      0.037
      ]
     },
     "night": {
      "file": "buildings/smoke_4_night.png",
      "w": 221,
-     "h": 54,
+     "h": 51,
      "pivotPx": [
       111,
       54
      ],
      "pivotUnity": [
       0.502,
-      0
+      -0.059
      ]
     }
    },
@@ -5138,14 +5138,14 @@
     "snow": {
      "file": "buildings/smoke_6_snow.png",
      "w": 230,
-     "h": 221,
+     "h": 223,
      "pivotPx": [
       115,
-      214
+      216
      ],
      "pivotUnity": [
       0.5,
-      0.032
+      0.031
      ]
     },
     "night": {
@@ -5333,14 +5333,14 @@
     },
     "snow": {
      "file": "buildings/salt_2_snow.png",
-     "w": 233,
-     "h": 230,
+     "w": 238,
+     "h": 232,
      "pivotPx": [
       120,
-      223
+      225
      ],
      "pivotUnity": [
-      0.515,
+      0.504,
       0.03
      ]
     },
@@ -5659,15 +5659,15 @@
       1,
       1
      ],
-     "w": 754,
-     "h": 270,
+     "w": 702,
+     "h": 258,
      "pivotPx": [
-      383,
+      363,
       262
      ],
      "pivotUnity": [
-      0.508,
-      0.03
+      0.517,
+      -0.016
      ]
     },
     "normal": {
@@ -5676,15 +5676,15 @@
       1,
       1
      ],
-     "w": 754,
-     "h": 270,
+     "w": 702,
+     "h": 258,
      "pivotPx": [
-      383,
+      363,
       262
      ],
      "pivotUnity": [
-      0.508,
-      0.03
+      0.517,
+      -0.016
      ]
     },
     "height": {
@@ -5693,32 +5693,32 @@
       1,
       1
      ],
-     "w": 754,
-     "h": 270,
+     "w": 702,
+     "h": 258,
      "pivotPx": [
-      383,
+      363,
       262
      ],
      "pivotUnity": [
-      0.508,
-      0.03
+      0.517,
+      -0.016
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      74,
+      1,
       1
      ],
      "w": 701,
-     "h": 210,
+     "h": 258,
      "pivotPx": [
       362,
       262
      ],
      "pivotUnity": [
       0.516,
-      -0.248
+      -0.016
      ]
     }
    },
@@ -5727,7 +5727,8 @@
     23.6,
     11,
     4.2
-   ]
+   ],
+   "slope": "the heights follow the strand she lies on: height over the sand and the fall of the ground from the pivot, 2.4 m up at the stem, 1.1 m down at the sternpost"
   },
   "wreck_buried": {
    "drawnBy": "pieces/beach.cjs",
@@ -5735,52 +5736,52 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1055,
+      1003,
       1
      ],
-     "w": 714,
-     "h": 146,
+     "w": 701,
+     "h": 144,
      "pivotPx": [
       363,
       212
      ],
      "pivotUnity": [
-      0.508,
-      -0.452
+      0.518,
+      -0.472
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1055,
+      1003,
       1
      ],
-     "w": 714,
-     "h": 146,
+     "w": 701,
+     "h": 144,
      "pivotPx": [
       363,
       212
      ],
      "pivotUnity": [
-      0.508,
-      -0.452
+      0.518,
+      -0.472
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1055,
+      1003,
       1
      ],
-     "w": 714,
-     "h": 146,
+     "w": 701,
+     "h": 144,
      "pivotPx": [
       363,
       212
      ],
      "pivotUnity": [
-      0.508,
-      -0.452
+      0.518,
+      -0.472
      ]
     },
     "snow": {
@@ -5806,7 +5807,8 @@
     22,
     8.6,
     1.7
-   ]
+   ],
+   "slope": "the heights follow the strand she lies on: height over the sand and the fall of the ground from the pivot, 2.4 m up at the stem, 1.1 m down at the sternpost"
   },
   "drift_log_a": {
    "drawnBy": "pieces/beach.cjs",
@@ -5814,69 +5816,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      475,
-      272
+      753,
+      260
      ],
      "w": 167,
-     "h": 36,
+     "h": 35,
      "pivotPx": [
       82,
       36
      ],
      "pivotUnity": [
       0.491,
-      0
+      -0.029
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      475,
-      272
+      753,
+      260
      ],
      "w": 167,
-     "h": 36,
+     "h": 35,
      "pivotPx": [
       82,
       36
      ],
      "pivotUnity": [
       0.491,
-      0
+      -0.029
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      475,
-      272
+      753,
+      260
      ],
      "w": 167,
-     "h": 36,
+     "h": 35,
      "pivotPx": [
       82,
       36
      ],
      "pivotUnity": [
       0.491,
-      0
+      -0.029
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      255,
-      213
+      352,
+      260
      ],
-     "w": 166,
-     "h": 36,
+     "w": 167,
+     "h": 35,
      "pivotPx": [
       82,
       36
      ],
      "pivotUnity": [
-      0.494,
-      0
+      0.491,
+      -0.029
      ]
     }
    },
@@ -5893,8 +5895,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      643,
-      272
+      631,
+      260
      ],
      "w": 121,
      "h": 36,
@@ -5910,8 +5912,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      643,
-      272
+      631,
+      260
      ],
      "w": 121,
      "h": 36,
@@ -5927,8 +5929,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      643,
-      272
+      631,
+      260
      ],
      "w": 121,
      "h": 36,
@@ -5944,17 +5946,17 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      422,
-      213
+      232,
+      260
      ],
-     "w": 118,
+     "w": 119,
      "h": 36,
      "pivotPx": [
-      58,
+      59,
       39
      ],
      "pivotUnity": [
-      0.492,
+      0.496,
       -0.083
      ]
     }
@@ -5972,69 +5974,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1264,
-      272
+      1568,
+      260
      ],
-     "w": 84,
-     "h": 22,
+     "w": 87,
+     "h": 19,
      "pivotPx": [
       38,
       22
      ],
      "pivotUnity": [
-      0.452,
-      0
+      0.437,
+      -0.158
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1264,
-      272
+      1568,
+      260
      ],
-     "w": 84,
-     "h": 22,
+     "w": 87,
+     "h": 19,
      "pivotPx": [
       38,
       22
      ],
      "pivotUnity": [
-      0.452,
-      0
+      0.437,
+      -0.158
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1264,
-      272
+      1568,
+      260
      ],
-     "w": 84,
-     "h": 22,
+     "w": 87,
+     "h": 19,
      "pivotPx": [
       38,
       22
      ],
      "pivotUnity": [
-      0.452,
-      0
+      0.437,
+      -0.158
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      592,
-      213
+      635,
+      260
      ],
-     "w": 83,
-     "h": 23,
+     "w": 86,
+     "h": 20,
      "pivotPx": [
       37,
       23
      ],
      "pivotUnity": [
-      0.446,
-      0
+      0.43,
+      -0.15
      ]
     }
    },
@@ -6051,69 +6053,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1851,
-      1
+      1,
+      260
      ],
      "w": 155,
-     "h": 59,
+     "h": 58,
      "pivotPx": [
       78,
       60
      ],
      "pivotUnity": [
       0.503,
-      -0.017
+      -0.034
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1851,
-      1
+      1,
+      260
      ],
      "w": 155,
-     "h": 59,
+     "h": 58,
      "pivotPx": [
       78,
       60
      ],
      "pivotUnity": [
       0.503,
-      -0.017
+      -0.034
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1851,
-      1
+      1,
+      260
      ],
      "w": 155,
-     "h": 59,
+     "h": 58,
      "pivotPx": [
       78,
       60
      ],
      "pivotUnity": [
       0.503,
-      -0.017
+      -0.034
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      1715,
+      1707,
       1
      ],
      "w": 154,
-     "h": 60,
+     "h": 59,
      "pivotPx": [
       77,
       61
      ],
      "pivotUnity": [
       0.5,
-      -0.017
+      -0.034
      ]
     }
    },
@@ -6130,69 +6132,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1559,
-      272
+      1718,
+      260
      ],
-     "w": 91,
-     "h": 16,
+     "w": 88,
+     "h": 15,
      "pivotPx": [
       43,
       18
      ],
      "pivotUnity": [
-      0.473,
-      -0.125
+      0.489,
+      -0.2
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1559,
-      272
+      1718,
+      260
      ],
-     "w": 91,
-     "h": 16,
+     "w": 88,
+     "h": 15,
      "pivotPx": [
       43,
       18
      ],
      "pivotUnity": [
-      0.473,
-      -0.125
+      0.489,
+      -0.2
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1559,
-      272
+      1718,
+      260
      ],
-     "w": 91,
-     "h": 16,
+     "w": 88,
+     "h": 15,
      "pivotPx": [
       43,
       18
      ],
      "pivotUnity": [
-      0.473,
-      -0.125
+      0.489,
+      -0.2
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      689,
-      213
+      722,
+      260
      ],
-     "w": 91,
-     "h": 17,
+     "w": 88,
+     "h": 15,
      "pivotPx": [
       43,
-      19
+      18
      ],
      "pivotUnity": [
-      0.473,
-      -0.118
+      0.489,
+      -0.2
      ]
     }
    },
@@ -6209,69 +6211,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      988,
-      272
+      1142,
+      260
      ],
-     "w": 51,
+     "w": 53,
      "h": 31,
      "pivotPx": [
-      26,
+      28,
       30
      ],
      "pivotUnity": [
-      0.51,
+      0.528,
       0.032
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      988,
-      272
+      1142,
+      260
      ],
-     "w": 51,
+     "w": 53,
      "h": 31,
      "pivotPx": [
-      26,
+      28,
       30
      ],
      "pivotUnity": [
-      0.51,
+      0.528,
       0.032
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      988,
-      272
+      1142,
+      260
      ],
-     "w": 51,
+     "w": 53,
      "h": 31,
      "pivotPx": [
-      26,
+      28,
       30
      ],
      "pivotUnity": [
-      0.51,
+      0.528,
       0.032
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      781,
-      213
+      569,
+      260
      ],
-     "w": 50,
-     "h": 17,
+     "w": 52,
+     "h": 23,
      "pivotPx": [
-      26,
-      16
+      28,
+      22
      ],
      "pivotUnity": [
-      0.52,
-      0.059
+      0.538,
+      0.043
      ]
     }
    },
@@ -6288,8 +6290,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1208,
-      272
+      1364,
+      260
      ],
      "w": 55,
      "h": 23,
@@ -6305,8 +6307,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1208,
-      272
+      1364,
+      260
      ],
      "w": 55,
      "h": 23,
@@ -6322,8 +6324,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1208,
-      272
+      1364,
+      260
      ],
      "w": 55,
      "h": 23,
@@ -6351,8 +6353,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1651,
-      272
+      1807,
+      260
      ],
      "w": 18,
      "h": 14,
@@ -6368,8 +6370,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1651,
-      272
+      1807,
+      260
      ],
      "w": 18,
      "h": 14,
@@ -6385,8 +6387,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1651,
-      272
+      1807,
+      260
      ],
      "w": 18,
      "h": 14,
@@ -6402,8 +6404,8 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      843,
-      213
+      822,
+      260
      ],
      "w": 6,
      "h": 2,
@@ -6430,69 +6432,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      765,
-      272
+      921,
+      260
      ],
-     "w": 54,
+     "w": 52,
      "h": 35,
      "pivotPx": [
       25,
       34
      ],
      "pivotUnity": [
-      0.463,
+      0.481,
       0.029
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      765,
-      272
+      921,
+      260
      ],
-     "w": 54,
+     "w": 52,
      "h": 35,
      "pivotPx": [
       25,
       34
      ],
      "pivotUnity": [
-      0.463,
+      0.481,
       0.029
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      765,
-      272
+      921,
+      260
      ],
-     "w": 54,
+     "w": 52,
      "h": 35,
      "pivotPx": [
       25,
       34
      ],
      "pivotUnity": [
-      0.463,
+      0.481,
       0.029
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      541,
-      213
+      520,
+      260
      ],
-     "w": 50,
-     "h": 33,
+     "w": 48,
+     "h": 32,
      "pivotPx": [
       21,
       35
      ],
      "pivotUnity": [
-      0.42,
-      -0.061
+      0.438,
+      -0.094
      ]
     }
    },
@@ -6509,8 +6511,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1040,
-      272
+      1196,
+      260
      ],
      "w": 167,
      "h": 30,
@@ -6526,8 +6528,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1040,
-      272
+      1196,
+      260
      ],
      "w": 167,
      "h": 30,
@@ -6543,8 +6545,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1040,
-      272
+      1196,
+      260
      ],
      "w": 167,
      "h": 30,
@@ -6572,8 +6574,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      820,
-      272
+      974,
+      260
      ],
      "w": 167,
      "h": 32,
@@ -6589,8 +6591,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      820,
-      272
+      974,
+      260
      ],
      "w": 167,
      "h": 32,
@@ -6606,8 +6608,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      820,
-      272
+      974,
+      260
      ],
      "w": 167,
      "h": 32,
@@ -6629,14 +6631,266 @@
    ],
    "lies": "on the ground, before everything that stands"
   },
+  "wrack_shell_ns_a": {
+   "drawnBy": "pieces/beach.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/beach_day.png",
+     "at": [
+      1808,
+      1
+     ],
+     "w": 28,
+     "h": 98,
+     "pivotPx": [
+      12,
+      108
+     ],
+     "pivotUnity": [
+      0.429,
+      -0.102
+     ]
+    },
+    "normal": {
+     "file": "pieces/beach_normal.png",
+     "at": [
+      1808,
+      1
+     ],
+     "w": 28,
+     "h": 98,
+     "pivotPx": [
+      12,
+      108
+     ],
+     "pivotUnity": [
+      0.429,
+      -0.102
+     ]
+    },
+    "height": {
+     "file": "pieces/beach_height.png",
+     "at": [
+      1808,
+      1
+     ],
+     "w": 28,
+     "h": 98,
+     "pivotPx": [
+      12,
+      108
+     ],
+     "pivotUnity": [
+      0.429,
+      -0.102
+     ]
+    }
+   },
+   "what": "the tide's line on the sand: weed, eelgrass and shells; it runs from south to north, for the bars' long sides",
+   "metres": [
+    0.9,
+    5.2,
+    0.05
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
+  "wrack_shell_ns_b": {
+   "drawnBy": "pieces/beach.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/beach_day.png",
+     "at": [
+      1780,
+      1
+     ],
+     "w": 27,
+     "h": 101,
+     "pivotPx": [
+      13,
+      107
+     ],
+     "pivotUnity": [
+      0.481,
+      -0.059
+     ]
+    },
+    "normal": {
+     "file": "pieces/beach_normal.png",
+     "at": [
+      1780,
+      1
+     ],
+     "w": 27,
+     "h": 101,
+     "pivotPx": [
+      13,
+      107
+     ],
+     "pivotUnity": [
+      0.481,
+      -0.059
+     ]
+    },
+    "height": {
+     "file": "pieces/beach_height.png",
+     "at": [
+      1780,
+      1
+     ],
+     "w": 27,
+     "h": 101,
+     "pivotPx": [
+      13,
+      107
+     ],
+     "pivotUnity": [
+      0.481,
+      -0.059
+     ]
+    }
+   },
+   "what": "the tide's line on the sand: weed, eelgrass and shells; from south to north, another length of it",
+   "metres": [
+    0.9,
+    5.2,
+    0.05
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
+  "wrack_shell_sl_a": {
+   "drawnBy": "pieces/beach.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/beach_day.png",
+     "at": [
+      1837,
+      1
+     ],
+     "w": 84,
+     "h": 88,
+     "pivotPx": [
+      44,
+      98
+     ],
+     "pivotUnity": [
+      0.524,
+      -0.114
+     ]
+    },
+    "normal": {
+     "file": "pieces/beach_normal.png",
+     "at": [
+      1837,
+      1
+     ],
+     "w": 84,
+     "h": 88,
+     "pivotPx": [
+      44,
+      98
+     ],
+     "pivotUnity": [
+      0.524,
+      -0.114
+     ]
+    },
+    "height": {
+     "file": "pieces/beach_height.png",
+     "at": [
+      1837,
+      1
+     ],
+     "w": 84,
+     "h": 88,
+     "pivotPx": [
+      44,
+      98
+     ],
+     "pivotUnity": [
+      0.524,
+      -0.114
+     ]
+    }
+   },
+   "what": "the tide's line on the sand: weed, eelgrass and shells; aslant, from the south-west to the north-east",
+   "metres": [
+    2.9,
+    4.4,
+    0.05
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
+  "wrack_shell_sl_b": {
+   "drawnBy": "pieces/beach.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/beach_day.png",
+     "at": [
+      1922,
+      1
+     ],
+     "w": 91,
+     "h": 84,
+     "pivotPx": [
+      40,
+      96
+     ],
+     "pivotUnity": [
+      0.44,
+      -0.143
+     ]
+    },
+    "normal": {
+     "file": "pieces/beach_normal.png",
+     "at": [
+      1922,
+      1
+     ],
+     "w": 91,
+     "h": 84,
+     "pivotPx": [
+      40,
+      96
+     ],
+     "pivotUnity": [
+      0.44,
+      -0.143
+     ]
+    },
+    "height": {
+     "file": "pieces/beach_height.png",
+     "at": [
+      1922,
+      1
+     ],
+     "w": 91,
+     "h": 84,
+     "pivotPx": [
+      40,
+      96
+     ],
+     "pivotUnity": [
+      0.44,
+      -0.143
+     ]
+    }
+   },
+   "what": "the tide's line on the sand: weed, eelgrass and shells; aslant, from the north-west to the south-east",
+   "metres": [
+    2.9,
+    4.4,
+    0.05
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
   "pool_life_a": {
    "drawnBy": "pieces/beach.cjs",
    "layers": {
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1438,
-      272
+      1509,
+      260
      ],
      "w": 58,
      "h": 20,
@@ -6652,8 +6906,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1438,
-      272
+      1509,
+      260
      ],
      "w": 58,
      "h": 20,
@@ -6669,8 +6923,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1438,
-      272
+      1509,
+      260
      ],
      "w": 58,
      "h": 20,
@@ -6698,8 +6952,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1349,
-      272
+      1420,
+      260
      ],
      "w": 54,
      "h": 22,
@@ -6715,8 +6969,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1349,
-      272
+      1420,
+      260
      ],
      "w": 54,
      "h": 22,
@@ -6732,8 +6986,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1349,
-      272
+      1420,
+      260
      ],
      "w": 54,
      "h": 22,
@@ -6761,8 +7015,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1497,
-      272
+      1656,
+      260
      ],
      "w": 61,
      "h": 19,
@@ -6778,8 +7032,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1497,
-      272
+      1656,
+      260
      ],
      "w": 61,
      "h": 19,
@@ -6795,8 +7049,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1497,
-      272
+      1656,
+      260
      ],
      "w": 61,
      "h": 19,
@@ -6824,8 +7078,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1670,
-      272
+      1826,
+      260
      ],
      "w": 27,
      "h": 14,
@@ -6841,8 +7095,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1670,
-      272
+      1826,
+      260
      ],
      "w": 27,
      "h": 14,
@@ -6858,8 +7112,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1670,
-      272
+      1826,
+      260
      ],
      "w": 27,
      "h": 14,
@@ -6887,8 +7141,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1698,
-      272
+      1854,
+      260
      ],
      "w": 15,
      "h": 10,
@@ -6904,8 +7158,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1698,
-      272
+      1854,
+      260
      ],
      "w": 15,
      "h": 10,
@@ -6921,8 +7175,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1698,
-      272
+      1854,
+      260
      ],
      "w": 15,
      "h": 10,
@@ -6949,8 +7203,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      414,
-      272
+      570,
+      260
      ],
      "w": 60,
      "h": 44,
@@ -6966,8 +7220,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      414,
-      272
+      570,
+      260
      ],
      "w": 60,
      "h": 44,
@@ -6983,8 +7237,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      414,
-      272
+      570,
+      260
      ],
      "w": 60,
      "h": 44,
@@ -7000,8 +7254,8 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      194,
-      213
+      171,
+      260
      ],
      "w": 60,
      "h": 39,
@@ -7028,8 +7282,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1404,
-      272
+      1475,
+      260
      ],
      "w": 33,
      "h": 20,
@@ -7045,8 +7299,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1404,
-      272
+      1475,
+      260
      ],
      "w": 33,
      "h": 20,
@@ -7062,8 +7316,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1404,
-      272
+      1475,
+      260
      ],
      "w": 33,
      "h": 20,
@@ -7079,8 +7333,8 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      832,
-      213
+      811,
+      260
      ],
      "w": 10,
      "h": 3,
@@ -7107,7 +7361,7 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      905,
+      853,
       1
      ],
      "w": 74,
@@ -7124,7 +7378,7 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      905,
+      853,
       1
      ],
      "w": 74,
@@ -7141,7 +7395,7 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      905,
+      853,
       1
      ],
      "w": 74,
@@ -7158,7 +7412,7 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      1,
+      703,
       1
      ],
      "w": 72,
@@ -7186,7 +7440,7 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      980,
+      928,
       1
      ],
      "w": 74,
@@ -7203,7 +7457,7 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      980,
+      928,
       1
      ],
      "w": 74,
@@ -7220,7 +7474,7 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      980,
+      928,
       1
      ],
      "w": 74,
@@ -7265,8 +7519,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1,
-      272
+      157,
+      260
      ],
      "w": 102,
      "h": 53,
@@ -7282,8 +7536,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1,
-      272
+      157,
+      260
      ],
      "w": 102,
      "h": 53,
@@ -7299,8 +7553,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1,
-      272
+      157,
+      260
      ],
      "w": 102,
      "h": 53,
@@ -7316,7 +7570,7 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      1870,
+      1862,
       1
      ],
      "w": 80,
@@ -7344,7 +7598,7 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      756,
+      704,
       1
      ],
      "w": 148,
@@ -7361,7 +7615,7 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      756,
+      704,
       1
      ],
      "w": 148,
@@ -7378,7 +7632,7 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      756,
+      704,
       1
      ],
      "w": 148,
@@ -7423,8 +7677,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      298,
-      272
+      260,
+      260
      ],
      "w": 21,
      "h": 50,
@@ -7440,8 +7694,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      298,
-      272
+      260,
+      260
      ],
      "w": 21,
      "h": 50,
@@ -7457,8 +7711,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      298,
-      272
+      260,
+      260
      ],
      "w": 21,
      "h": 50,
@@ -7474,8 +7728,8 @@
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
-      676,
-      213
+      622,
+      260
      ],
      "w": 12,
      "h": 22,
@@ -7502,69 +7756,69 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      104,
-      272
+      376,
+      260
      ],
      "w": 193,
-     "h": 51,
+     "h": 44,
      "pivotPx": [
       96,
       52
      ],
      "pivotUnity": [
       0.497,
-      -0.02
+      -0.182
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      104,
-      272
+      376,
+      260
      ],
      "w": 193,
-     "h": 51,
+     "h": 44,
      "pivotPx": [
       96,
       52
      ],
      "pivotUnity": [
       0.497,
-      -0.02
+      -0.182
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      104,
-      272
+      376,
+      260
      ],
      "w": 193,
-     "h": 51,
+     "h": 44,
      "pivotPx": [
       96,
       52
      ],
      "pivotUnity": [
       0.497,
-      -0.02
+      -0.182
      ]
     },
     "snow": {
      "file": "pieces/beach_over.png",
      "at": [
       1,
-      213
+      260
      ],
-     "w": 192,
-     "h": 49,
+     "w": 169,
+     "h": 42,
      "pivotPx": [
-      96,
+      83,
       50
      ],
      "pivotUnity": [
-      0.5,
-      -0.02
+      0.491,
+      -0.19
      ]
     }
    },
@@ -7582,51 +7836,51 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      1770,
+      1705,
       1
      ],
-     "w": 80,
+     "w": 74,
      "h": 117,
      "pivotPx": [
-      36,
+      31,
       117
      ],
      "pivotUnity": [
-      0.45,
+      0.419,
       0
      ]
     },
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      1770,
+      1705,
       1
      ],
-     "w": 80,
+     "w": 74,
      "h": 117,
      "pivotPx": [
-      36,
+      31,
       117
      ],
      "pivotUnity": [
-      0.45,
+      0.419,
       0
      ]
     },
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      1770,
+      1705,
       1
      ],
-     "w": 80,
+     "w": 74,
      "h": 117,
      "pivotPx": [
-      36,
+      31,
       117
      ],
      "pivotUnity": [
-      0.45,
+      0.419,
       0
      ]
     },
@@ -7636,14 +7890,14 @@
       1634,
       1
      ],
-     "w": 80,
+     "w": 72,
      "h": 101,
      "pivotPx": [
-      36,
+      31,
       102
      ],
      "pivotUnity": [
-      0.45,
+      0.431,
       -0.01
      ]
     }
@@ -7661,8 +7915,8 @@
     "day": {
      "file": "pieces/beach_day.png",
      "at": [
-      320,
-      272
+      282,
+      260
      ],
      "w": 93,
      "h": 44,
@@ -7678,8 +7932,8 @@
     "normal": {
      "file": "pieces/beach_normal.png",
      "at": [
-      320,
-      272
+      282,
+      260
      ],
      "w": 93,
      "h": 44,
@@ -7695,8 +7949,8 @@
     "height": {
      "file": "pieces/beach_height.png",
      "at": [
-      320,
-      272
+      282,
+      260
      ],
      "w": 93,
      "h": 44,
@@ -9477,14 +9731,14 @@
       1,
       1
      ],
-     "w": 382,
+     "w": 381,
      "h": 293,
      "pivotPx": [
       188,
       292
      ],
      "pivotUnity": [
-      0.492,
+      0.493,
       0.003
      ]
     },
@@ -9494,14 +9748,14 @@
       1,
       1
      ],
-     "w": 382,
+     "w": 381,
      "h": 293,
      "pivotPx": [
       188,
       292
      ],
      "pivotUnity": [
-      0.492,
+      0.493,
       0.003
      ]
     },
@@ -9511,14 +9765,14 @@
       1,
       1
      ],
-     "w": 382,
+     "w": 381,
      "h": 293,
      "pivotPx": [
       188,
       292
      ],
      "pivotUnity": [
-      0.492,
+      0.493,
       0.003
      ]
     },
@@ -9528,15 +9782,15 @@
       1,
       1
      ],
-     "w": 376,
-     "h": 202,
+     "w": 377,
+     "h": 207,
      "pivotPx": [
-      184,
-      286
+      185,
+      292
      ],
      "pivotUnity": [
-      0.489,
-      -0.416
+      0.491,
+      -0.411
      ]
     }
    },
@@ -9553,69 +9807,69 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1065,
+      1064,
       1
      ],
-     "w": 226,
+     "w": 225,
      "h": 144,
      "pivotPx": [
-      113,
+      112,
       141
      ],
      "pivotUnity": [
-      0.5,
+      0.498,
       0.021
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1065,
+      1064,
       1
      ],
-     "w": 226,
+     "w": 225,
      "h": 144,
      "pivotPx": [
-      113,
+      112,
       141
      ],
      "pivotUnity": [
-      0.5,
+      0.498,
       0.021
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1065,
+      1064,
       1
      ],
-     "w": 226,
+     "w": 225,
      "h": 144,
      "pivotPx": [
-      113,
+      112,
       141
      ],
      "pivotUnity": [
-      0.5,
+      0.498,
       0.021
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1664,
-      1
+      1,
+      209
      ],
-     "w": 202,
-     "h": 64,
+     "w": 204,
+     "h": 67,
      "pivotPx": [
-      101,
+      102,
       142
      ],
      "pivotUnity": [
       0.5,
-      -1.219
+      -1.119
      ]
     }
    },
@@ -9632,7 +9886,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      384,
+      383,
       1
      ],
      "w": 314,
@@ -9649,7 +9903,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      384,
+      383,
       1
      ],
      "w": 314,
@@ -9666,7 +9920,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      384,
+      383,
       1
      ],
      "w": 314,
@@ -9683,18 +9937,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      378,
+      379,
       1
      ],
-     "w": 311,
-     "h": 191,
+     "w": 306,
+     "h": 195,
      "pivotPx": [
-      154,
-      266
+      149,
+      272
      ],
      "pivotUnity": [
-      0.495,
-      -0.393
+      0.487,
+      -0.395
      ]
     }
    },
@@ -9711,7 +9965,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      699,
+      698,
       1
      ],
      "w": 133,
@@ -9728,7 +9982,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      699,
+      698,
       1
      ],
      "w": 133,
@@ -9745,7 +9999,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      699,
+      698,
       1
      ],
      "w": 133,
@@ -9762,18 +10016,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      690,
+      686,
       1
      ],
-     "w": 123,
-     "h": 129,
+     "w": 119,
+     "h": 136,
      "pivotPx": [
       66,
-      229
+      236
      ],
      "pivotUnity": [
-      0.537,
-      -0.775
+      0.555,
+      -0.735
      ]
     }
    },
@@ -9790,69 +10044,69 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1292,
+      1290,
       1
      ],
-     "w": 88,
-     "h": 131,
+     "w": 92,
+     "h": 132,
      "pivotPx": [
-      44,
+      46,
       131
      ],
      "pivotUnity": [
       0.5,
-      0
+      0.008
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1292,
+      1290,
       1
      ],
-     "w": 88,
-     "h": 131,
+     "w": 92,
+     "h": 132,
      "pivotPx": [
-      44,
+      46,
       131
      ],
      "pivotUnity": [
       0.5,
-      0
+      0.008
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1292,
+      1290,
       1
      ],
-     "w": 88,
-     "h": 131,
+     "w": 92,
+     "h": 132,
      "pivotPx": [
-      44,
+      46,
       131
      ],
      "pivotUnity": [
       0.5,
-      0
+      0.008
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      141,
-      204
+      697,
+      209
      ],
-     "w": 61,
-     "h": 54,
+     "w": 69,
+     "h": 57,
      "pivotPx": [
-      36,
+      44,
       132
      ],
      "pivotUnity": [
-      0.59,
-      -1.444
+      0.638,
+      -1.316
      ]
     }
    },
@@ -9869,69 +10123,69 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      944,
+      943,
       1
      ],
      "w": 120,
      "h": 209,
      "pivotPx": [
-      57,
+      60,
       207
      ],
      "pivotUnity": [
-      0.475,
+      0.5,
       0.01
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      944,
+      943,
       1
      ],
      "w": 120,
      "h": 209,
      "pivotPx": [
-      57,
+      60,
       207
      ],
      "pivotUnity": [
-      0.475,
+      0.5,
       0.01
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      944,
+      943,
       1
      ],
      "w": 120,
      "h": 209,
      "pivotPx": [
-      57,
+      60,
       207
      ],
      "pivotUnity": [
-      0.475,
+      0.5,
       0.01
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1169,
+      1777,
       1
      ],
-     "w": 97,
-     "h": 89,
+     "w": 102,
+     "h": 68,
      "pivotPx": [
-      37,
-      201
+      42,
+      207
      ],
      "pivotUnity": [
-      0.381,
-      -1.258
+      0.412,
+      -2.044
      ]
     }
    },
@@ -9948,7 +10202,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      833,
+      832,
       1
      ],
      "w": 110,
@@ -9965,7 +10219,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      833,
+      832,
       1
      ],
      "w": 110,
@@ -9982,7 +10236,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      833,
+      832,
       1
      ],
      "w": 110,
@@ -9999,18 +10253,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      814,
+      1094,
       1
      ],
-     "w": 83,
-     "h": 109,
+     "w": 84,
+     "h": 115,
      "pivotPx": [
-      44,
-      197
+      45,
+      203
      ],
      "pivotUnity": [
-      0.53,
-      -0.807
+      0.536,
+      -0.765
      ]
     }
    },
@@ -10027,7 +10281,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      195,
+      517,
       295
      ],
      "w": 197,
@@ -10044,7 +10298,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      195,
+      517,
       295
      ],
      "w": 197,
@@ -10061,7 +10315,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      195,
+      517,
       295
      ],
      "w": 197,
@@ -10078,18 +10332,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1867,
+      1599,
       1
      ],
-     "w": 172,
-     "h": 64,
+     "w": 177,
+     "h": 69,
      "pivotPx": [
-      85,
-      81
+      90,
+      82
      ],
      "pivotUnity": [
-      0.494,
-      -0.266
+      0.508,
+      -0.188
      ]
     }
    },
@@ -10106,7 +10360,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      528,
+      1172,
       295
      ],
      "w": 141,
@@ -10123,7 +10377,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      528,
+      1172,
       295
      ],
      "w": 141,
@@ -10140,7 +10394,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      528,
+      1172,
       295
      ],
      "w": 141,
@@ -10157,8 +10411,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1,
-      204
+      928,
+      209
      ],
      "w": 139,
      "h": 54,
@@ -10185,7 +10439,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1040,
+      1845,
       295
      ],
      "w": 101,
@@ -10202,7 +10456,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1040,
+      1845,
       295
      ],
      "w": 101,
@@ -10219,7 +10473,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1040,
+      1845,
       295
      ],
      "w": 101,
@@ -10236,17 +10490,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      287,
-      204
+      1152,
+      209
      ],
-     "w": 83,
+     "w": 85,
      "h": 43,
      "pivotPx": [
-      42,
+      44,
       57
      ],
      "pivotUnity": [
-      0.506,
+      0.518,
       -0.326
      ]
     }
@@ -10264,7 +10518,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      968,
+      1773,
       295
      ],
      "w": 71,
@@ -10281,7 +10535,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      968,
+      1773,
       295
      ],
      "w": 71,
@@ -10298,7 +10552,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      968,
+      1773,
       295
      ],
      "w": 71,
@@ -10315,8 +10569,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      634,
-      204
+      1560,
+      209
      ],
      "w": 62,
      "h": 38,
@@ -10343,8 +10597,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1625,
-      295
+      484,
+      386
      ],
      "w": 54,
      "h": 45,
@@ -10360,8 +10614,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1625,
-      295
+      484,
+      386
      ],
      "w": 54,
      "h": 45,
@@ -10377,8 +10631,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1625,
-      295
+      484,
+      386
      ],
      "w": 54,
      "h": 45,
@@ -10394,18 +10648,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1141,
-      204
+      1,
+      277
      ],
-     "w": 44,
-     "h": 26,
+     "w": 49,
+     "h": 31,
      "pivotPx": [
       24,
       43
      ],
      "pivotUnity": [
-      0.545,
-      -0.654
+      0.49,
+      -0.387
      ]
     }
    },
@@ -10422,8 +10676,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      467,
-      388
+      1310,
+      386
      ],
      "w": 57,
      "h": 36,
@@ -10439,8 +10693,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      467,
-      388
+      1310,
+      386
      ],
      "w": 57,
      "h": 36,
@@ -10456,8 +10710,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      467,
-      388
+      1310,
+      386
      ],
      "w": 57,
      "h": 36,
@@ -10473,8 +10727,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1590,
-      204
+      812,
+      277
      ],
      "w": 52,
      "h": 23,
@@ -10501,59 +10755,59 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      749,
-      388
+      1592,
+      386
      ],
-     "w": 32,
+     "w": 33,
      "h": 31,
      "pivotPx": [
-      16,
+      17,
       30
      ],
      "pivotUnity": [
-      0.5,
+      0.515,
       0.032
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      749,
-      388
+      1592,
+      386
      ],
-     "w": 32,
+     "w": 33,
      "h": 31,
      "pivotPx": [
-      16,
+      17,
       30
      ],
      "pivotUnity": [
-      0.5,
+      0.515,
       0.032
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      749,
-      388
+      1592,
+      386
      ],
-     "w": 32,
+     "w": 33,
      "h": 31,
      "pivotPx": [
-      16,
+      17,
       30
      ],
      "pivotUnity": [
-      0.5,
+      0.515,
       0.032
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1867,
-      204
+      865,
+      277
      ],
      "w": 26,
      "h": 20,
@@ -10580,8 +10834,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1464,
-      295
+      323,
+      386
      ],
      "w": 160,
      "h": 49,
@@ -10597,8 +10851,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1464,
-      295
+      323,
+      386
      ],
      "w": 160,
      "h": 49,
@@ -10614,8 +10868,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1464,
-      295
+      323,
+      386
      ],
      "w": 160,
      "h": 49,
@@ -10631,8 +10885,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      221,
-      259
+      1315,
+      277
      ],
      "w": 61,
      "h": 10,
@@ -10659,8 +10913,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1,
-      388
+      844,
+      386
      ],
      "w": 160,
      "h": 38,
@@ -10676,8 +10930,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1,
-      388
+      844,
+      386
      ],
      "w": 160,
      "h": 38,
@@ -10693,8 +10947,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1,
-      388
+      844,
+      386
      ],
      "w": 160,
      "h": 38,
@@ -10710,8 +10964,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      158,
-      259
+      1150,
+      277
      ],
      "w": 62,
      "h": 14,
@@ -10738,8 +10992,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1142,
-      295
+      1,
+      386
      ],
      "w": 160,
      "h": 53,
@@ -10755,8 +11009,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1142,
-      295
+      1,
+      386
      ],
      "w": 160,
      "h": 53,
@@ -10772,8 +11026,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1142,
-      295
+      1,
+      386
      ],
      "w": 160,
      "h": 53,
@@ -10789,18 +11043,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1,
-      259
+      1878,
+      209
      ],
-     "w": 156,
-     "h": 19,
+     "w": 160,
+     "h": 32,
      "pivotPx": [
-      78,
-      5
+      80,
+      18
      ],
      "pivotUnity": [
       0.5,
-      0.737
+      0.438
      ]
     }
    },
@@ -10817,8 +11071,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1303,
-      295
+      162,
+      386
      ],
      "w": 160,
      "h": 53,
@@ -10834,8 +11088,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1303,
-      295
+      162,
+      386
      ],
      "w": 160,
      "h": 53,
@@ -10851,8 +11105,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1303,
-      295
+      162,
+      386
      ],
      "w": 160,
      "h": 53,
@@ -10868,18 +11122,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1186,
-      204
+      1327,
+      209
      ],
-     "w": 156,
-     "h": 25,
+     "w": 160,
+     "h": 41,
      "pivotPx": [
-      78,
-      6
+      80,
+      16
      ],
      "pivotUnity": [
       0.5,
-      0.76
+      0.61
      ]
     }
    },
@@ -10890,14 +11144,409 @@
     1.4
    ]
   },
+  "turf_lip_e_a": {
+   "drawnBy": "pieces/cliffs.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/cliffs_day.png",
+     "at": [
+      195,
+      295
+     ],
+     "w": 160,
+     "h": 85,
+     "pivotPx": [
+      80,
+      31
+     ],
+     "pivotUnity": [
+      0.5,
+      0.635
+     ]
+    },
+    "normal": {
+     "file": "pieces/cliffs_normal.png",
+     "at": [
+      195,
+      295
+     ],
+     "w": 160,
+     "h": 85,
+     "pivotPx": [
+      80,
+      31
+     ],
+     "pivotUnity": [
+      0.5,
+      0.635
+     ]
+    },
+    "height": {
+     "file": "pieces/cliffs_height.png",
+     "at": [
+      195,
+      295
+     ],
+     "w": 160,
+     "h": 85,
+     "pivotPx": [
+      80,
+      31
+     ],
+     "pivotUnity": [
+      0.5,
+      0.635
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      206,
+      209
+     ],
+     "w": 160,
+     "h": 63,
+     "pivotPx": [
+      80,
+      31
+     ],
+     "pivotUnity": [
+      0.5,
+      0.508
+     ]
+    }
+   },
+   "what": "turf hanging over a cliff's edge that runs aslant, 5 m: the lip falls 1.5 m of map (48 px) from west to east; pivot the middle of the lip",
+   "metres": [
+    5,
+    0.3,
+    1.4
+   ]
+  },
+  "turf_lip_e_b": {
+   "drawnBy": "pieces/cliffs.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/cliffs_day.png",
+     "at": [
+      1314,
+      295
+     ],
+     "w": 160,
+     "h": 63,
+     "pivotPx": [
+      80,
+      27
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571
+     ]
+    },
+    "normal": {
+     "file": "pieces/cliffs_normal.png",
+     "at": [
+      1314,
+      295
+     ],
+     "w": 160,
+     "h": 63,
+     "pivotPx": [
+      80,
+      27
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571
+     ]
+    },
+    "height": {
+     "file": "pieces/cliffs_height.png",
+     "at": [
+      1314,
+      295
+     ],
+     "w": 160,
+     "h": 63,
+     "pivotPx": [
+      80,
+      27
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      767,
+      209
+     ],
+     "w": 160,
+     "h": 57,
+     "pivotPx": [
+      80,
+      27
+     ],
+     "pivotUnity": [
+      0.5,
+      0.526
+     ]
+    }
+   },
+   "what": "turf hanging over a cliff's edge that runs aslant, 5 m: the lip falls 1.5 m of map (48 px) from west to east; a sod slipped; pivot the middle of the lip",
+   "metres": [
+    5,
+    0.3,
+    1.4
+   ]
+  },
+  "turf_lip_w_a": {
+   "drawnBy": "pieces/cliffs.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/cliffs_day.png",
+     "at": [
+      715,
+      295
+     ],
+     "w": 160,
+     "h": 70,
+     "pivotPx": [
+      80,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.586
+     ]
+    },
+    "normal": {
+     "file": "pieces/cliffs_normal.png",
+     "at": [
+      715,
+      295
+     ],
+     "w": 160,
+     "h": 70,
+     "pivotPx": [
+      80,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.586
+     ]
+    },
+    "height": {
+     "file": "pieces/cliffs_height.png",
+     "at": [
+      715,
+      295
+     ],
+     "w": 160,
+     "h": 70,
+     "pivotPx": [
+      80,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.586
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      367,
+      209
+     ],
+     "w": 160,
+     "h": 63,
+     "pivotPx": [
+      80,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      0.54
+     ]
+    }
+   },
+   "what": "turf hanging over a cliff's edge that runs aslant, 5 m: the lip rises 1.5 m of map (48 px) from west to east; pivot the middle of the lip",
+   "metres": [
+    5,
+    0.3,
+    1.4
+   ]
+  },
+  "undercut_e_a": {
+   "drawnBy": "pieces/cliffs.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/cliffs_day.png",
+     "at": [
+      356,
+      295
+     ],
+     "w": 160,
+     "h": 85,
+     "pivotPx": [
+      80,
+      53
+     ],
+     "pivotUnity": [
+      0.5,
+      0.376
+     ]
+    },
+    "normal": {
+     "file": "pieces/cliffs_normal.png",
+     "at": [
+      356,
+      295
+     ],
+     "w": 160,
+     "h": 85,
+     "pivotPx": [
+      80,
+      53
+     ],
+     "pivotUnity": [
+      0.5,
+      0.376
+     ]
+    },
+    "height": {
+     "file": "pieces/cliffs_height.png",
+     "at": [
+      356,
+      295
+     ],
+     "w": 160,
+     "h": 85,
+     "pivotPx": [
+      80,
+      53
+     ],
+     "pivotUnity": [
+      0.5,
+      0.376
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      148,
+      277
+     ],
+     "w": 61,
+     "h": 31,
+     "pivotPx": [
+      31,
+      43
+     ],
+     "pivotUnity": [
+      0.508,
+      -0.387
+     ]
+    }
+   },
+   "what": "a dark notch along the foot of a face that runs aslant: the foot falls 1.5 m of map (48 px) from west to east; pivot the middle of the foot",
+   "metres": [
+    5,
+    0.5,
+    1.5
+   ]
+  },
+  "undercut_w_a": {
+   "drawnBy": "pieces/cliffs.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/cliffs_day.png",
+     "at": [
+      1011,
+      295
+     ],
+     "w": 160,
+     "h": 66,
+     "pivotPx": [
+      80,
+      40
+     ],
+     "pivotUnity": [
+      0.5,
+      0.394
+     ]
+    },
+    "normal": {
+     "file": "pieces/cliffs_normal.png",
+     "at": [
+      1011,
+      295
+     ],
+     "w": 160,
+     "h": 66,
+     "pivotPx": [
+      80,
+      40
+     ],
+     "pivotUnity": [
+      0.5,
+      0.394
+     ]
+    },
+    "height": {
+     "file": "pieces/cliffs_height.png",
+     "at": [
+      1011,
+      295
+     ],
+     "w": 160,
+     "h": 66,
+     "pivotPx": [
+      80,
+      40
+     ],
+     "pivotUnity": [
+      0.5,
+      0.394
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      892,
+      277
+     ],
+     "w": 61,
+     "h": 20,
+     "pivotPx": [
+      32,
+      39
+     ],
+     "pivotUnity": [
+      0.525,
+      -0.95
+     ]
+    }
+   },
+   "what": "a dark notch along the foot of a face that runs aslant: the foot rises 1.5 m of map (48 px) from west to east; pivot the middle of the foot",
+   "metres": [
+    5,
+    0.5,
+    1.5
+   ]
+  },
   "swallow_holes_a": {
    "drawnBy": "pieces/cliffs.cjs",
    "layers": {
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      611,
-      388
+      1454,
+      386
      ],
      "w": 100,
      "h": 33,
@@ -10913,8 +11562,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      611,
-      388
+      1454,
+      386
      ],
      "w": 100,
      "h": 33,
@@ -10930,8 +11579,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      611,
-      388
+      1454,
+      386
      ],
      "w": 100,
      "h": 33,
@@ -10942,6 +11591,23 @@
      "pivotUnity": [
       0.52,
       1.455
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      1464,
+      277
+     ],
+     "w": 6,
+     "h": 6,
+     "pivotPx": [
+      -26,
+      -18
+     ],
+     "pivotUnity": [
+      -4.333,
+      4
      ]
     }
    },
@@ -10958,8 +11624,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      326,
-      388
+      1169,
+      386
      ],
      "w": 140,
      "h": 37,
@@ -10975,8 +11641,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      326,
-      388
+      1169,
+      386
      ],
      "w": 140,
      "h": 37,
@@ -10992,8 +11658,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      326,
-      388
+      1169,
+      386
      ],
      "w": 140,
      "h": 37,
@@ -11004,6 +11670,23 @@
      "pivotUnity": [
       0.507,
       1.405
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      1213,
+      277
+     ],
+     "w": 101,
+     "h": 13,
+     "pivotPx": [
+      42,
+      -21
+     ],
+     "pivotUnity": [
+      0.416,
+      2.615
      ]
     }
    },
@@ -11020,8 +11703,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1196,
-      388
+      1,
+      440
      ],
      "w": 84,
      "h": 26,
@@ -11037,8 +11720,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1196,
-      388
+      1,
+      440
      ],
      "w": 84,
      "h": 26,
@@ -11054,8 +11737,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1196,
-      388
+      1,
+      440
      ],
      "w": 84,
      "h": 26,
@@ -11066,6 +11749,23 @@
      "pivotUnity": [
       0.512,
       1.615
+     ]
+    },
+    "snow": {
+     "file": "pieces/cliffs_over.png",
+     "at": [
+      1471,
+      277
+     ],
+     "w": 6,
+     "h": 6,
+     "pivotPx": [
+      27,
+      -20
+     ],
+     "pivotUnity": [
+      4.5,
+      4.333
      ]
     }
    },
@@ -11082,7 +11782,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      393,
+      876,
       295
      ],
      "w": 134,
@@ -11099,7 +11799,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      393,
+      876,
       295
      ],
      "w": 134,
@@ -11116,7 +11816,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      393,
+      876,
       295
      ],
      "w": 134,
@@ -11144,7 +11844,7 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      841,
+      1646,
       295
      ],
      "w": 126,
@@ -11161,7 +11861,7 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      841,
+      1646,
       295
      ],
      "w": 126,
@@ -11178,7 +11878,7 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      841,
+      1646,
       295
      ],
      "w": 126,
@@ -11206,8 +11906,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      525,
-      388
+      1368,
+      386
      ],
      "w": 85,
      "h": 36,
@@ -11223,8 +11923,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      525,
-      388
+      1368,
+      386
      ],
      "w": 85,
      "h": 36,
@@ -11240,8 +11940,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      525,
-      388
+      1368,
+      386
      ],
      "w": 85,
      "h": 36,
@@ -11257,8 +11957,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      283,
-      259
+      1377,
+      277
      ],
      "w": 86,
      "h": 7,
@@ -11289,14 +11989,14 @@
       1
      ],
      "w": 228,
-     "h": 105,
+     "h": 104,
      "pivotPx": [
       112,
       105
      ],
      "pivotUnity": [
       0.491,
-      0
+      -0.01
      ]
     },
     "normal": {
@@ -11306,14 +12006,14 @@
       1
      ],
      "w": 228,
-     "h": 105,
+     "h": 104,
      "pivotPx": [
       112,
       105
      ],
      "pivotUnity": [
       0.491,
-      0
+      -0.01
      ]
     },
     "height": {
@@ -11323,31 +12023,31 @@
       1
      ],
      "w": 228,
-     "h": 105,
+     "h": 104,
      "pivotPx": [
       112,
       105
      ],
      "pivotUnity": [
       0.491,
-      0
+      -0.01
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1267,
+      1179,
       1
      ],
-     "w": 217,
-     "h": 86,
+     "w": 228,
+     "h": 104,
      "pivotPx": [
-      111,
-      86
+      112,
+      105
      ],
      "pivotUnity": [
-      0.512,
-      0
+      0.491,
+      -0.01
      ]
     }
    },
@@ -11364,69 +12064,69 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1381,
+      1383,
       1
      ],
-     "w": 288,
-     "h": 122,
+     "w": 286,
+     "h": 121,
      "pivotPx": [
       144,
       122
      ],
      "pivotUnity": [
-      0.5,
-      0
+      0.503,
+      -0.008
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1381,
+      1383,
       1
      ],
-     "w": 288,
-     "h": 122,
+     "w": 286,
+     "h": 121,
      "pivotPx": [
       144,
       122
      ],
      "pivotUnity": [
-      0.5,
-      0
+      0.503,
+      -0.008
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1381,
+      1383,
       1
      ],
-     "w": 288,
-     "h": 122,
+     "w": 286,
+     "h": 121,
      "pivotPx": [
       144,
       122
      ],
      "pivotUnity": [
-      0.5,
-      0
+      0.503,
+      -0.008
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      898,
+      806,
       1
      ],
-     "w": 270,
-     "h": 100,
+     "w": 287,
+     "h": 120,
      "pivotPx": [
-      142,
-      100
+      144,
+      122
      ],
      "pivotUnity": [
-      0.526,
-      0
+      0.502,
+      -0.017
      ]
     }
    },
@@ -11447,14 +12147,14 @@
       295
      ],
      "w": 193,
-     "h": 92,
+     "h": 90,
      "pivotPx": [
       97,
       92
      ],
      "pivotUnity": [
       0.503,
-      0
+      -0.022
      ]
     },
     "normal": {
@@ -11464,14 +12164,14 @@
       295
      ],
      "w": 193,
-     "h": 92,
+     "h": 90,
      "pivotPx": [
       97,
       92
      ],
      "pivotUnity": [
       0.503,
-      0
+      -0.022
      ]
     },
     "height": {
@@ -11481,31 +12181,31 @@
       295
      ],
      "w": 193,
-     "h": 92,
+     "h": 90,
      "pivotPx": [
       97,
       92
      ],
      "pivotUnity": [
       0.503,
-      0
+      -0.022
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1485,
+      1408,
       1
      ],
-     "w": 178,
-     "h": 72,
+     "w": 190,
+     "h": 90,
      "pivotPx": [
-      95,
-      72
+      97,
+      92
      ],
      "pivotUnity": [
-      0.534,
-      0
+      0.511,
+      -0.022
      ]
     }
    },
@@ -11522,69 +12222,69 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      670,
+      1475,
       295
      ],
      "w": 170,
-     "h": 62,
+     "h": 61,
      "pivotPx": [
       80,
       62
      ],
      "pivotUnity": [
       0.471,
-      0
+      -0.016
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      670,
+      1475,
       295
      ],
      "w": 170,
-     "h": 62,
+     "h": 61,
      "pivotPx": [
       80,
       62
      ],
      "pivotUnity": [
       0.471,
-      0
+      -0.016
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      670,
+      1475,
       295
      ],
      "w": 170,
-     "h": 62,
+     "h": 61,
      "pivotPx": [
       80,
       62
      ],
      "pivotUnity": [
       0.471,
-      0
+      -0.016
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      456,
-      204
+      528,
+      209
      ],
-     "w": 120,
-     "h": 41,
+     "w": 168,
+     "h": 60,
      "pivotPx": [
-      54,
-      41
+      78,
+      62
      ],
      "pivotUnity": [
-      0.45,
-      0
+      0.464,
+      -0.033
      ]
     }
    },
@@ -11601,8 +12301,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1680,
-      295
+      539,
+      386
      ],
      "w": 82,
      "h": 44,
@@ -11618,8 +12318,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1680,
-      295
+      539,
+      386
      ],
      "w": 82,
      "h": 44,
@@ -11635,8 +12335,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1680,
-      295
+      539,
+      386
      ],
      "w": 82,
      "h": 44,
@@ -11652,8 +12352,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      203,
-      204
+      1068,
+      209
      ],
      "w": 83,
      "h": 44,
@@ -11680,8 +12380,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1763,
-      295
+      622,
+      386
      ],
      "w": 50,
      "h": 44,
@@ -11697,8 +12397,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1763,
-      295
+      622,
+      386
      ],
      "w": 50,
      "h": 44,
@@ -11714,8 +12414,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1763,
-      295
+      622,
+      386
      ],
      "w": 50,
      "h": 44,
@@ -11731,17 +12431,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      847,
-      204
+      1784,
+      209
      ],
-     "w": 55,
+     "w": 56,
      "h": 35,
      "pivotPx": [
       23,
       34
      ],
      "pivotUnity": [
-      0.418,
+      0.411,
       0.029
      ]
     }
@@ -11759,8 +12459,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1814,
-      295
+      673,
+      386
      ],
      "w": 94,
      "h": 42,
@@ -11776,8 +12476,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1814,
-      295
+      673,
+      386
      ],
      "w": 94,
      "h": 42,
@@ -11793,8 +12493,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1814,
-      295
+      673,
+      386
      ],
      "w": 94,
      "h": 42,
@@ -11810,17 +12510,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      371,
-      204
+      1238,
+      209
      ],
-     "w": 84,
+     "w": 88,
      "h": 42,
      "pivotPx": [
-      39,
+      40,
       41
      ],
      "pivotUnity": [
-      0.464,
+      0.455,
       0.024
      ]
     }
@@ -11838,69 +12538,69 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1533,
-      388
+      152,
+      440
      ],
-     "w": 39,
-     "h": 20,
+     "w": 42,
+     "h": 23,
      "pivotPx": [
       13,
-      21
+      24
      ],
      "pivotUnity": [
-      0.333,
-      -0.05
+      0.31,
+      -0.043
      ]
     },
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1533,
-      388
+      152,
+      440
      ],
-     "w": 39,
-     "h": 20,
+     "w": 42,
+     "h": 23,
      "pivotPx": [
       13,
-      21
+      24
      ],
      "pivotUnity": [
-      0.333,
-      -0.05
+      0.31,
+      -0.043
      ]
     },
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1533,
-      388
+      152,
+      440
      ],
-     "w": 39,
-     "h": 20,
+     "w": 42,
+     "h": 23,
      "pivotPx": [
       13,
-      21
+      24
      ],
      "pivotUnity": [
-      0.333,
-      -0.05
+      0.31,
+      -0.043
      ]
     },
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1643,
-      204
+      513,
+      277
      ],
-     "w": 37,
-     "h": 23,
+     "w": 47,
+     "h": 26,
      "pivotPx": [
       18,
-      22
+      25
      ],
      "pivotUnity": [
-      0.486,
-      0.043
+      0.383,
+      0.038
      ]
     }
    },
@@ -11917,8 +12617,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      162,
-      388
+      1005,
+      386
      ],
      "w": 71,
      "h": 37,
@@ -11934,8 +12634,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      162,
-      388
+      1005,
+      386
      ],
      "w": 71,
      "h": 37,
@@ -11951,8 +12651,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      162,
-      388
+      1005,
+      386
      ],
      "w": 71,
      "h": 37,
@@ -11968,17 +12668,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      577,
-      204
+      1488,
+      209
      ],
-     "w": 56,
+     "w": 71,
      "h": 39,
      "pivotPx": [
-      26,
+      30,
       38
      ],
      "pivotUnity": [
-      0.464,
+      0.423,
       0.026
      ]
     }
@@ -11996,8 +12696,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      234,
-      388
+      1077,
+      386
      ],
      "w": 91,
      "h": 37,
@@ -12013,8 +12713,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      234,
-      388
+      1077,
+      386
      ],
      "w": 91,
      "h": 37,
@@ -12030,8 +12730,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      234,
-      388
+      1077,
+      386
      ],
      "w": 91,
      "h": 37,
@@ -12047,17 +12747,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      766,
-      204
+      1692,
+      209
      ],
-     "w": 80,
+     "w": 91,
      "h": 37,
      "pivotPx": [
-      39,
+      40,
       36
      ],
      "pivotUnity": [
-      0.487,
+      0.44,
       0.027
      ]
     }
@@ -12075,8 +12775,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      879,
-      388
+      1723,
+      386
      ],
      "w": 188,
      "h": 31,
@@ -12092,8 +12792,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      879,
-      388
+      1723,
+      386
      ],
      "w": 188,
      "h": 31,
@@ -12109,8 +12809,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      879,
-      388
+      1723,
+      386
      ],
      "w": 188,
      "h": 31,
@@ -12126,14 +12826,14 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1401,
-      204
+      293,
+      277
      ],
      "w": 188,
-     "h": 24,
+     "h": 27,
      "pivotPx": [
       91,
-      24
+      27
      ],
      "pivotUnity": [
       0.484,
@@ -12154,8 +12854,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1347,
-      388
+      195,
+      440
      ],
      "w": 185,
      "h": 23,
@@ -12171,8 +12871,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1347,
-      388
+      195,
+      440
      ],
      "w": 185,
      "h": 23,
@@ -12188,8 +12888,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1347,
-      388
+      195,
+      440
      ],
      "w": 185,
      "h": 23,
@@ -12205,14 +12905,14 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1681,
-      204
+      561,
+      277
      ],
      "w": 185,
-     "h": 23,
+     "h": 25,
      "pivotPx": [
       92,
-      23
+      25
      ],
      "pivotUnity": [
       0.497,
@@ -12233,8 +12933,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1909,
-      295
+      768,
+      386
      ],
      "w": 75,
      "h": 38,
@@ -12250,8 +12950,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1909,
-      295
+      768,
+      386
      ],
      "w": 75,
      "h": 38,
@@ -12267,8 +12967,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1909,
-      295
+      768,
+      386
      ],
      "w": 75,
      "h": 38,
@@ -12284,8 +12984,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      697,
-      204
+      1623,
+      209
      ],
      "w": 68,
      "h": 38,
@@ -12312,8 +13012,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1151,
-      388
+      1995,
+      386
      ],
      "w": 44,
      "h": 29,
@@ -12329,8 +13029,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1151,
-      388
+      1995,
+      386
      ],
      "w": 44,
      "h": 29,
@@ -12346,8 +13046,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1151,
-      388
+      1995,
+      386
      ],
      "w": 44,
      "h": 29,
@@ -12363,17 +13063,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1114,
-      204
+      482,
+      277
      ],
-     "w": 26,
+     "w": 30,
      "h": 27,
      "pivotPx": [
-      6,
+      10,
       26
      ],
      "pivotUnity": [
-      0.231,
+      0.333,
       0.037
      ]
     }
@@ -12391,8 +13091,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      782,
-      388
+      1626,
+      386
      ],
      "w": 96,
      "h": 31,
@@ -12408,8 +13108,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      782,
-      388
+      1626,
+      386
      ],
      "w": 96,
      "h": 31,
@@ -12425,8 +13125,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      782,
-      388
+      1626,
+      386
      ],
      "w": 96,
      "h": 31,
@@ -12442,17 +13142,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      935,
-      204
+      51,
+      277
      ],
-     "w": 95,
+     "w": 96,
      "h": 31,
      "pivotPx": [
-      47,
+      48,
       31
      ],
      "pivotUnity": [
-      0.495,
+      0.5,
       0
      ]
     }
@@ -12471,8 +13171,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1281,
-      388
+      86,
+      440
      ],
      "w": 65,
      "h": 25,
@@ -12488,8 +13188,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1281,
-      388
+      86,
+      440
      ],
      "w": 65,
      "h": 25,
@@ -12505,8 +13205,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1281,
-      388
+      86,
+      440
      ],
      "w": 65,
      "h": 25,
@@ -12522,17 +13222,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1343,
-      204
+      747,
+      277
      ],
-     "w": 57,
+     "w": 64,
      "h": 24,
      "pivotPx": [
-      24,
+      32,
       24
      ],
      "pivotUnity": [
-      0.421,
+      0.5,
       0
      ]
     }
@@ -12551,8 +13251,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1664,
-      388
+      472,
+      440
      ],
      "w": 65,
      "h": 17,
@@ -12568,8 +13268,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1664,
-      388
+      472,
+      440
      ],
      "w": 65,
      "h": 17,
@@ -12585,8 +13285,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1664,
-      388
+      472,
+      440
      ],
      "w": 65,
      "h": 17,
@@ -12602,18 +13302,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      370,
-      259
+      1045,
+      277
      ],
-     "w": 44,
-     "h": 6,
+     "w": 65,
+     "h": 17,
      "pivotPx": [
-      11,
+      30,
       18
      ],
      "pivotUnity": [
-      0.25,
-      -2
+      0.462,
+      -0.059
      ]
     }
    },
@@ -12630,8 +13330,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1730,
-      388
+      538,
+      440
      ],
      "w": 37,
      "h": 15,
@@ -12647,8 +13347,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1730,
-      388
+      538,
+      440
      ],
      "w": 37,
      "h": 15,
@@ -12664,8 +13364,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1730,
-      388
+      538,
+      440
      ],
      "w": 37,
      "h": 15,
@@ -12681,18 +13381,18 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      415,
-      259
+      1111,
+      277
      ],
-     "w": 20,
-     "h": 6,
+     "w": 38,
+     "h": 16,
      "pivotPx": [
       20,
-      5
+      15
      ],
      "pivotUnity": [
-      1,
-      0.167
+      0.526,
+      0.063
      ]
     }
    },
@@ -12709,8 +13409,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1573,
-      388
+      381,
+      440
      ],
      "w": 90,
      "h": 19,
@@ -12726,8 +13426,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1573,
-      388
+      381,
+      440
      ],
      "w": 90,
      "h": 19,
@@ -12743,8 +13443,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1573,
-      388
+      381,
+      440
      ],
      "w": 90,
      "h": 19,
@@ -12760,17 +13460,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1894,
-      204
+      954,
+      277
      ],
-     "w": 89,
+     "w": 90,
      "h": 19,
      "pivotPx": [
-      42,
+      43,
       18
      ],
      "pivotUnity": [
-      0.472,
+      0.478,
       0.053
      ]
     }
@@ -12788,8 +13488,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      712,
-      388
+      1555,
+      386
      ],
      "w": 36,
      "h": 32,
@@ -12805,8 +13505,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      712,
-      388
+      1555,
+      386
      ],
      "w": 36,
      "h": 32,
@@ -12822,8 +13522,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      712,
-      388
+      1555,
+      386
      ],
      "w": 36,
      "h": 32,
@@ -12839,17 +13539,17 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      903,
-      204
+      1841,
+      209
      ],
-     "w": 31,
+     "w": 36,
      "h": 33,
      "pivotPx": [
-      15,
+      19,
       32
      ],
      "pivotUnity": [
-      0.484,
+      0.528,
       0.03
      ]
     }
@@ -12867,8 +13567,8 @@
     "day": {
      "file": "pieces/cliffs_day.png",
      "at": [
-      1068,
-      388
+      1912,
+      386
      ],
      "w": 82,
      "h": 30,
@@ -12884,8 +13584,8 @@
     "normal": {
      "file": "pieces/cliffs_normal.png",
      "at": [
-      1068,
-      388
+      1912,
+      386
      ],
      "w": 82,
      "h": 30,
@@ -12901,8 +13601,8 @@
     "height": {
      "file": "pieces/cliffs_height.png",
      "at": [
-      1068,
-      388
+      1912,
+      386
      ],
      "w": 82,
      "h": 30,
@@ -12918,8 +13618,8 @@
     "snow": {
      "file": "pieces/cliffs_over.png",
      "at": [
-      1031,
-      204
+      210,
+      277
      ],
      "w": 82,
      "h": 30,
@@ -12947,7 +13647,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1340,
+      1676,
       1
      ],
      "w": 191,
@@ -12964,7 +13664,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1340,
+      1676,
       1
      ],
      "w": 191,
@@ -12981,7 +13681,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1340,
+      1676,
       1
      ],
      "w": 191,
@@ -12998,7 +13698,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1144,
+      1509,
       1
      ],
      "w": 188,
@@ -13021,6 +13721,89 @@
    ],
    "repeatsM": [
     6,
+    0
+   ]
+  },
+  "yard_fence_2": {
+   "drawnBy": "pieces/crown.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/crown_day.png",
+     "at": [
+      1612,
+      1
+     ],
+     "w": 63,
+     "h": 27,
+     "pivotPx": [
+      31,
+      27
+     ],
+     "pivotUnity": [
+      0.492,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/crown_normal.png",
+     "at": [
+      1612,
+      1
+     ],
+     "w": 63,
+     "h": 27,
+     "pivotPx": [
+      31,
+      27
+     ],
+     "pivotUnity": [
+      0.492,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/crown_height.png",
+     "at": [
+      1612,
+      1
+     ],
+     "w": 63,
+     "h": 27,
+     "pivotPx": [
+      31,
+      27
+     ],
+     "pivotUnity": [
+      0.492,
+      0
+     ]
+    },
+    "snow": {
+     "file": "pieces/crown_over.png",
+     "at": [
+      1448,
+      1
+     ],
+     "w": 60,
+     "h": 11,
+     "pivotPx": [
+      30,
+      29
+     ],
+     "pivotUnity": [
+      0.5,
+      -1.636
+     ]
+    }
+   },
+   "what": "two metres of the same fence; repeats",
+   "metres": [
+    2,
+    0.15,
+    1.05
+   ],
+   "repeatsM": [
+    2,
     0
    ]
   },
@@ -13081,7 +13864,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      100,
+      214,
       1
      ],
      "w": 9,
@@ -13113,7 +13896,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1044,
+      1316,
       1
      ],
      "w": 55,
@@ -13130,7 +13913,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1044,
+      1316,
       1
      ],
      "w": 55,
@@ -13147,7 +13930,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1044,
+      1316,
       1
      ],
      "w": 55,
@@ -13164,7 +13947,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      974,
+      1288,
       1
      ],
      "w": 56,
@@ -13192,7 +13975,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1228,
+      1500,
       1
      ],
      "w": 21,
@@ -13209,7 +13992,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1228,
+      1500,
       1
      ],
      "w": 21,
@@ -13226,7 +14009,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1228,
+      1500,
       1
      ],
      "w": 21,
@@ -13243,18 +14026,18 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1086,
+      852,
       1
      ],
-     "w": 20,
-     "h": 14,
+     "w": 21,
+     "h": 31,
      "pivotPx": [
-      8,
+      9,
       30
      ],
      "pivotUnity": [
-      0.4,
-      -1.143
+      0.429,
+      0.032
      ]
     }
    },
@@ -13271,7 +14054,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1569,
+      1905,
       1
      ],
      "w": 26,
@@ -13288,7 +14071,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1569,
+      1905,
       1
      ],
      "w": 26,
@@ -13305,7 +14088,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1569,
+      1905,
       1
      ],
      "w": 26,
@@ -13317,6 +14100,23 @@
      "pivotUnity": [
       0.5,
       0.042
+     ]
+    },
+    "snow": {
+     "file": "pieces/crown_over.png",
+     "at": [
+      1824,
+      1
+     ],
+     "w": 27,
+     "h": 6,
+     "pivotPx": [
+      13,
+      5
+     ],
+     "pivotUnity": [
+      0.481,
+      0.167
      ]
     }
    },
@@ -13333,7 +14133,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1250,
+      1522,
       1
      ],
      "w": 29,
@@ -13350,7 +14150,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1250,
+      1522,
       1
      ],
      "w": 29,
@@ -13367,7 +14167,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1250,
+      1522,
       1
      ],
      "w": 29,
@@ -13384,18 +14184,18 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1392,
+      1757,
       1
      ],
-     "w": 22,
-     "h": 8,
+     "w": 31,
+     "h": 10,
      "pivotPx": [
-      11,
+      15,
       9
      ],
      "pivotUnity": [
-      0.5,
-      -0.125
+      0.484,
+      0.1
      ]
     }
    },
@@ -13412,7 +14212,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1596,
+      1932,
       1
      ],
      "w": 33,
@@ -13429,7 +14229,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1596,
+      1932,
       1
      ],
      "w": 33,
@@ -13446,7 +14246,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1596,
+      1932,
       1
      ],
      "w": 33,
@@ -13463,18 +14263,18 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1415,
+      1789,
       1
      ],
-     "w": 24,
-     "h": 8,
+     "w": 34,
+     "h": 10,
      "pivotPx": [
-      12,
+      17,
       9
      ],
      "pivotUnity": [
       0.5,
-      -0.125
+      0.1
      ]
     }
    },
@@ -13491,7 +14291,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1630,
+      1966,
       1
      ],
      "w": 27,
@@ -13508,7 +14308,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1630,
+      1966,
       1
      ],
      "w": 27,
@@ -13525,7 +14325,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1630,
+      1966,
       1
      ],
      "w": 27,
@@ -13542,18 +14342,18 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1107,
+      1400,
       1
      ],
-     "w": 16,
-     "h": 13,
+     "w": 27,
+     "h": 14,
      "pivotPx": [
-      8,
+      13,
       13
      ],
      "pivotUnity": [
-      0.5,
-      0
+      0.481,
+      0.071
      ]
     }
    },
@@ -13570,7 +14370,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      219,
+      333,
       1
      ],
      "w": 40,
@@ -13587,7 +14387,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      219,
+      333,
       1
      ],
      "w": 40,
@@ -13604,7 +14404,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      219,
+      333,
       1
      ],
      "w": 40,
@@ -13621,7 +14421,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      341,
+      613,
       1
      ],
      "w": 40,
@@ -13649,7 +14449,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1280,
+      1552,
       1
      ],
      "w": 59,
@@ -13666,7 +14466,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1280,
+      1552,
       1
      ],
      "w": 59,
@@ -13683,7 +14483,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1280,
+      1552,
       1
      ],
      "w": 59,
@@ -13700,18 +14500,18 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      679,
+      783,
       1
      ],
-     "w": 51,
-     "h": 23,
+     "w": 68,
+     "h": 31,
      "pivotPx": [
-      24,
-      26
+      34,
+      31
      ],
      "pivotUnity": [
-      0.471,
-      -0.13
+      0.5,
+      0
      ]
     }
    },
@@ -13728,7 +14528,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      382,
+      496,
       1
      ],
      "w": 21,
@@ -13745,7 +14545,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      382,
+      496,
       1
      ],
      "w": 21,
@@ -13762,7 +14562,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      382,
+      496,
       1
      ],
      "w": 21,
@@ -13779,7 +14579,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1124,
+      1428,
       1
      ],
      "w": 19,
@@ -13807,7 +14607,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      110,
+      224,
       1
      ],
      "w": 108,
@@ -13824,7 +14624,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      110,
+      224,
       1
      ],
      "w": 108,
@@ -13841,7 +14641,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      110,
+      224,
       1
      ],
      "w": 108,
@@ -13858,7 +14658,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      145,
+      417,
       1
      ],
      "w": 108,
@@ -13886,7 +14686,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      295,
+      409,
       1
      ],
      "w": 86,
@@ -13903,7 +14703,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      295,
+      409,
       1
      ],
      "w": 86,
@@ -13920,7 +14720,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      295,
+      409,
       1
      ],
      "w": 86,
@@ -13937,7 +14737,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      254,
+      526,
       1
      ],
      "w": 86,
@@ -13965,7 +14765,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      404,
+      676,
       1
      ],
      "w": 112,
@@ -13982,7 +14782,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      404,
+      676,
       1
      ],
      "w": 112,
@@ -13999,7 +14799,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      404,
+      676,
       1
      ],
      "w": 112,
@@ -14027,7 +14827,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      260,
+      374,
       1
      ],
      "w": 34,
@@ -14044,7 +14844,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      260,
+      374,
       1
      ],
      "w": 34,
@@ -14061,7 +14861,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      260,
+      374,
       1
      ],
      "w": 34,
@@ -14078,7 +14878,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      110,
+      224,
       1
      ],
      "w": 34,
@@ -14097,6 +14897,166 @@
    "metres": [
     1.6,
     3.6,
+    0.02
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
+  "trodden_yard_a": {
+   "drawnBy": "pieces/crown.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/crown_day.png",
+     "at": [
+      518,
+      1
+     ],
+     "w": 157,
+     "h": 61,
+     "pivotPx": [
+      79,
+      56
+     ],
+     "pivotUnity": [
+      0.503,
+      0.082
+     ]
+    },
+    "normal": {
+     "file": "pieces/crown_normal.png",
+     "at": [
+      518,
+      1
+     ],
+     "w": 157,
+     "h": 61,
+     "pivotPx": [
+      79,
+      56
+     ],
+     "pivotUnity": [
+      0.503,
+      0.082
+     ]
+    },
+    "height": {
+     "file": "pieces/crown_height.png",
+     "at": [
+      518,
+      1
+     ],
+     "w": 157,
+     "h": 61,
+     "pivotPx": [
+      79,
+      56
+     ],
+     "pivotUnity": [
+      0.503,
+      0.082
+     ]
+    },
+    "snow": {
+     "file": "pieces/crown_over.png",
+     "at": [
+      259,
+      1
+     ],
+     "w": 157,
+     "h": 61,
+     "pivotPx": [
+      79,
+      56
+     ],
+     "pivotUnity": [
+      0.503,
+      0.082
+     ]
+    }
+   },
+   "what": "bare trodden earth in the grass, its edge running out into it",
+   "metres": [
+    4.4,
+    2.6,
+    0.02
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
+  "trodden_yard_b": {
+   "drawnBy": "pieces/crown.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/crown_day.png",
+     "at": [
+      110,
+      1
+     ],
+     "w": 113,
+     "h": 100,
+     "pivotPx": [
+      57,
+      93
+     ],
+     "pivotUnity": [
+      0.504,
+      0.07
+     ]
+    },
+    "normal": {
+     "file": "pieces/crown_normal.png",
+     "at": [
+      110,
+      1
+     ],
+     "w": 113,
+     "h": 100,
+     "pivotPx": [
+      57,
+      93
+     ],
+     "pivotUnity": [
+      0.504,
+      0.07
+     ]
+    },
+    "height": {
+     "file": "pieces/crown_height.png",
+     "at": [
+      110,
+      1
+     ],
+     "w": 113,
+     "h": 100,
+     "pivotPx": [
+      57,
+      93
+     ],
+     "pivotUnity": [
+      0.504,
+      0.07
+     ]
+    },
+    "snow": {
+     "file": "pieces/crown_over.png",
+     "at": [
+      100,
+      1
+     ],
+     "w": 113,
+     "h": 100,
+     "pivotPx": [
+      57,
+      93
+     ],
+     "pivotUnity": [
+      0.504,
+      0.07
+     ]
+    }
+   },
+   "what": "the same, longer than wide: the ground under the hopscotch",
+   "metres": [
+    3,
+    4.6,
     0.02
    ],
    "lies": "on the ground, before everything that stands"
@@ -14186,7 +15146,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      517,
+      789,
       1
      ],
      "w": 56,
@@ -14203,7 +15163,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      517,
+      789,
       1
      ],
      "w": 56,
@@ -14220,7 +15180,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      517,
+      789,
       1
      ],
      "w": 56,
@@ -14237,7 +15197,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      832,
+      1207,
       1
      ],
      "w": 56,
@@ -14265,7 +15225,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      762,
+      1034,
       1
      ],
      "w": 23,
@@ -14282,7 +15242,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      762,
+      1034,
       1
      ],
      "w": 23,
@@ -14299,7 +15259,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      762,
+      1034,
       1
      ],
      "w": 23,
@@ -14316,7 +15276,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      889,
+      1264,
       1
      ],
      "w": 23,
@@ -14344,7 +15304,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1100,
+      1372,
       1
      ],
      "w": 62,
@@ -14361,7 +15321,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1100,
+      1372,
       1
      ],
      "w": 62,
@@ -14378,7 +15338,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1100,
+      1372,
       1
      ],
      "w": 62,
@@ -14395,18 +15355,18 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      913,
+      1006,
       1
      ],
-     "w": 60,
-     "h": 16,
+     "w": 63,
+     "h": 24,
      "pivotPx": [
-      30,
+      31,
       25
      ],
      "pivotUnity": [
-      0.5,
-      -0.563
+      0.492,
+      -0.042
      ]
     }
    },
@@ -14423,7 +15383,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      786,
+      1058,
       1
      ],
      "w": 56,
@@ -14440,7 +15400,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      786,
+      1058,
       1
      ],
      "w": 56,
@@ -14457,7 +15417,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      786,
+      1058,
       1
      ],
      "w": 56,
@@ -14474,7 +15434,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      382,
+      654,
       1
      ],
      "w": 54,
@@ -14502,7 +15462,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      843,
+      1115,
       1
      ],
      "w": 53,
@@ -14519,7 +15479,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      843,
+      1115,
       1
      ],
      "w": 53,
@@ -14536,7 +15496,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      843,
+      1115,
       1
      ],
      "w": 53,
@@ -14553,7 +15513,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      457,
+      729,
       1
      ],
      "w": 53,
@@ -14581,7 +15541,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      953,
+      1225,
       1
      ],
      "w": 67,
@@ -14598,7 +15558,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      953,
+      1225,
       1
      ],
      "w": 67,
@@ -14615,7 +15575,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      953,
+      1225,
       1
      ],
      "w": 67,
@@ -14632,7 +15592,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      784,
+      1159,
       1
      ],
      "w": 47,
@@ -14660,7 +15620,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1163,
+      1435,
       1
      ],
      "w": 64,
@@ -14677,7 +15637,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1163,
+      1435,
       1
      ],
      "w": 64,
@@ -14694,7 +15654,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1163,
+      1435,
       1
      ],
      "w": 64,
@@ -14711,7 +15671,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1333,
+      1698,
       1
      ],
      "w": 58,
@@ -14739,7 +15699,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      574,
+      846,
       1
      ],
      "w": 131,
@@ -14756,7 +15716,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      574,
+      846,
       1
      ],
      "w": 131,
@@ -14773,7 +15733,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      574,
+      846,
       1
      ],
      "w": 131,
@@ -14790,7 +15750,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      511,
+      874,
       1
      ],
      "w": 131,
@@ -14818,7 +15778,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1532,
+      1868,
       1
      ],
      "w": 36,
@@ -14835,7 +15795,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1532,
+      1868,
       1
      ],
      "w": 36,
@@ -14852,7 +15812,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1532,
+      1868,
       1
      ],
      "w": 36,
@@ -14869,7 +15829,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      643,
+      1070,
       1
      ],
      "w": 35,
@@ -14897,7 +15857,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      706,
+      978,
       1
      ],
      "w": 55,
@@ -14914,7 +15874,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      706,
+      978,
       1
      ],
      "w": 55,
@@ -14931,7 +15891,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      706,
+      978,
       1
      ],
      "w": 55,
@@ -14948,7 +15908,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      1031,
+      1345,
       1
      ],
      "w": 54,
@@ -14976,7 +15936,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      1021,
+      1293,
       1
      ],
      "w": 22,
@@ -14993,7 +15953,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      1021,
+      1293,
       1
      ],
      "w": 22,
@@ -15010,7 +15970,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      1021,
+      1293,
       1
      ],
      "w": 22,
@@ -15027,7 +15987,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      437,
+      709,
       1
      ],
      "w": 19,
@@ -15055,7 +16015,7 @@
     "day": {
      "file": "pieces/crown_day.png",
      "at": [
-      897,
+      1169,
       1
      ],
      "w": 55,
@@ -15072,7 +16032,7 @@
     "normal": {
      "file": "pieces/crown_normal.png",
      "at": [
-      897,
+      1169,
       1
      ],
      "w": 55,
@@ -15089,7 +16049,7 @@
     "height": {
      "file": "pieces/crown_height.png",
      "at": [
-      897,
+      1169,
       1
      ],
      "w": 55,
@@ -15106,7 +16066,7 @@
     "snow": {
      "file": "pieces/crown_over.png",
      "at": [
-      731,
+      1106,
       1
      ],
      "w": 52,
@@ -15189,14 +16149,14 @@
       1
      ],
      "w": 160,
-     "h": 250,
+     "h": 251,
      "pivotPx": [
       80,
       242
      ],
      "pivotUnity": [
       0.5,
-      0.032
+      0.036
      ]
     }
    },
@@ -15268,14 +16228,14 @@
       1
      ],
      "w": 160,
-     "h": 227,
+     "h": 228,
      "pivotPx": [
       80,
       242
      ],
      "pivotUnity": [
       0.5,
-      -0.066
+      -0.061
      ]
     }
    },
@@ -15347,14 +16307,14 @@
       1
      ],
      "w": 160,
-     "h": 161,
+     "h": 177,
      "pivotPx": [
       80,
       242
      ],
      "pivotUnity": [
       0.5,
-      -0.503
+      -0.367
      ]
     }
    },
@@ -15426,14 +16386,14 @@
       1
      ],
      "w": 160,
-     "h": 201,
+     "h": 202,
      "pivotPx": [
       80,
       242
      ],
      "pivotUnity": [
       0.5,
-      -0.204
+      -0.198
      ]
     }
    },
@@ -15505,14 +16465,14 @@
       1
      ],
      "w": 160,
-     "h": 191,
+     "h": 192,
      "pivotPx": [
       80,
       242
      ],
      "pivotUnity": [
       0.5,
-      -0.267
+      -0.26
      ]
     }
    },
@@ -15584,14 +16544,14 @@
       1
      ],
      "w": 160,
-     "h": 242,
+     "h": 244,
      "pivotPx": [
       80,
       242
      ],
      "pivotUnity": [
       0.5,
-      0
+      0.008
      ]
     }
    },
@@ -15659,8 +16619,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      544,
-      252
+      984,
+      253
      ],
      "w": 21,
      "h": 18,
@@ -15738,8 +16698,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      104,
-      252
+      158,
+      253
      ],
      "w": 40,
      "h": 29,
@@ -15817,7 +16777,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1656,
+      1678,
       1
      ],
      "w": 55,
@@ -15845,7 +16805,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1809,
+      1808,
       1
      ],
      "w": 123,
@@ -15862,7 +16822,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1809,
+      1808,
       1
      ],
      "w": 123,
@@ -15879,7 +16839,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1809,
+      1808,
       1
      ],
      "w": 123,
@@ -15899,14 +16859,14 @@
       1376,
       1
      ],
-     "w": 117,
+     "w": 122,
      "h": 68,
      "pivotPx": [
       34,
       69
      ],
      "pivotUnity": [
-      0.291,
+      0.279,
       -0.015
      ]
     }
@@ -16054,7 +17014,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1712,
+      1734,
       1
      ],
      "w": 34,
@@ -16133,8 +17093,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      989,
-      252
+      1429,
+      253
      ],
      "w": 64,
      "h": 5,
@@ -16212,8 +17172,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      338,
-      252
+      778,
+      253
      ],
      "w": 12,
      "h": 21,
@@ -16240,7 +17200,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      197,
+      218,
       322
      ],
      "w": 45,
@@ -16257,7 +17217,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      197,
+      218,
       322
      ],
      "w": 45,
@@ -16274,7 +17234,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      197,
+      218,
       322
      ],
      "w": 45,
@@ -16302,7 +17262,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      243,
+      264,
       322
      ],
      "w": 45,
@@ -16319,7 +17279,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      243,
+      264,
       322
      ],
      "w": 45,
@@ -16336,7 +17296,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      243,
+      264,
       322
      ],
      "w": 45,
@@ -16364,7 +17324,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      289,
+      310,
       322
      ],
      "w": 42,
@@ -16381,7 +17341,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      289,
+      310,
       322
      ],
      "w": 42,
@@ -16398,7 +17358,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      289,
+      310,
       322
      ],
      "w": 42,
@@ -16612,7 +17572,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      571,
+      785,
       322
      ],
      "w": 42,
@@ -16629,7 +17589,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      571,
+      785,
       322
      ],
      "w": 42,
@@ -16646,7 +17606,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      571,
+      785,
       322
      ],
      "w": 42,
@@ -16674,7 +17634,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      525,
+      739,
       322
      ],
      "w": 45,
@@ -16691,7 +17651,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      525,
+      739,
       322
      ],
      "w": 45,
@@ -16708,7 +17668,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      525,
+      739,
       322
      ],
      "w": 45,
@@ -16736,7 +17696,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      642,
+      856,
       322
      ],
      "w": 23,
@@ -16753,7 +17713,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      642,
+      856,
       322
      ],
      "w": 23,
@@ -16770,7 +17730,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      642,
+      856,
       322
      ],
      "w": 23,
@@ -16798,7 +17758,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      693,
+      907,
       322
      ],
      "w": 25,
@@ -16815,7 +17775,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      693,
+      907,
       322
      ],
      "w": 25,
@@ -16832,7 +17792,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      693,
+      907,
       322
      ],
      "w": 25,
@@ -16984,7 +17944,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      666,
+      880,
       322
      ],
      "w": 13,
@@ -17001,7 +17961,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      666,
+      880,
       322
      ],
      "w": 13,
@@ -17018,7 +17978,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      666,
+      880,
       322
      ],
      "w": 13,
@@ -17046,7 +18006,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      680,
+      894,
       322
      ],
      "w": 12,
@@ -17063,7 +18023,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      680,
+      894,
       322
      ],
      "w": 12,
@@ -17080,7 +18040,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      680,
+      894,
       322
      ],
      "w": 12,
@@ -17249,8 +18209,8 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1834,
-      259
+      1,
+      322
      ],
      "w": 20,
      "h": 25,
@@ -17266,8 +18226,8 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1834,
-      259
+      1,
+      322
      ],
      "w": 20,
      "h": 25,
@@ -17283,8 +18243,8 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1834,
-      259
+      1,
+      322
      ],
      "w": 20,
      "h": 25,
@@ -17300,8 +18260,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      566,
-      252
+      1006,
+      253
      ],
      "w": 20,
      "h": 14,
@@ -17379,8 +18339,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      795,
-      252
+      1235,
+      253
      ],
      "w": 193,
      "h": 10,
@@ -17539,8 +18499,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1,
-      252
+      55,
+      253
      ],
      "w": 102,
      "h": 30,
@@ -17646,7 +18606,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1,
+      22,
       322
      ],
      "w": 195,
@@ -17663,7 +18623,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1,
+      22,
       322
      ],
      "w": 195,
@@ -17680,7 +18640,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1,
+      22,
       322
      ],
      "w": 195,
@@ -17697,8 +18657,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      145,
-      252
+      392,
+      253
      ],
      "w": 192,
      "h": 24,
@@ -17720,13 +18680,93 @@
    ],
    "repeatsM": 6
   },
+  "potato_row_6_b": {
+   "drawnBy": "pieces/farm.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/farm_day.png",
+     "at": [
+      1834,
+      259
+     ],
+     "w": 194,
+     "h": 25,
+     "pivotPx": [
+      97,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.04
+     ]
+    },
+    "normal": {
+     "file": "pieces/farm_normal.png",
+     "at": [
+      1834,
+      259
+     ],
+     "w": 194,
+     "h": 25,
+     "pivotPx": [
+      97,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.04
+     ]
+    },
+    "height": {
+     "file": "pieces/farm_height.png",
+     "at": [
+      1834,
+      259
+     ],
+     "w": 194,
+     "h": 25,
+     "pivotPx": [
+      97,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.04
+     ]
+    },
+    "snow": {
+     "file": "pieces/farm_over.png",
+     "at": [
+      199,
+      253
+     ],
+     "w": 192,
+     "h": 26,
+     "pivotPx": [
+      96,
+      25
+     ],
+     "pivotUnity": [
+      0.5,
+      0.038
+     ]
+    }
+   },
+   "what": "the next ridge: another sort, violet in flower, two plants that never came up and a slow one; repeats",
+   "metres": [
+    6,
+    0.8,
+    0.6
+   ],
+   "repeatsM": 6
+  },
   "potato_row_bare_6": {
    "drawnBy": "pieces/farm.cjs",
    "layers": {
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      332,
+      353,
       322
      ],
      "w": 192,
@@ -17743,7 +18783,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      332,
+      353,
       322
      ],
      "w": 192,
@@ -17760,7 +18800,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      332,
+      353,
       322
      ],
      "w": 192,
@@ -17777,8 +18817,89 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      351,
-      252
+      585,
+      253
+     ],
+     "w": 192,
+     "h": 21,
+     "pivotPx": [
+      96,
+      18
+     ],
+     "pivotUnity": [
+      0.5,
+      0.143
+     ]
+    }
+   },
+   "what": "the same ridge bare, banked and not yet up; repeats",
+   "metres": [
+    6,
+    0.8,
+    0.25
+   ],
+   "lies": "on the ground, before everything that stands",
+   "repeatsM": 6
+  },
+  "potato_row_bare_6_b": {
+   "drawnBy": "pieces/farm.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/farm_day.png",
+     "at": [
+      546,
+      322
+     ],
+     "w": 192,
+     "h": 19,
+     "pivotPx": [
+      96,
+      17
+     ],
+     "pivotUnity": [
+      0.5,
+      0.105
+     ]
+    },
+    "normal": {
+     "file": "pieces/farm_normal.png",
+     "at": [
+      546,
+      322
+     ],
+     "w": 192,
+     "h": 19,
+     "pivotPx": [
+      96,
+      17
+     ],
+     "pivotUnity": [
+      0.5,
+      0.105
+     ]
+    },
+    "height": {
+     "file": "pieces/farm_height.png",
+     "at": [
+      546,
+      322
+     ],
+     "w": 192,
+     "h": 19,
+     "pivotPx": [
+      96,
+      17
+     ],
+     "pivotUnity": [
+      0.5,
+      0.105
+     ]
+    },
+    "snow": {
+     "file": "pieces/farm_over.png",
+     "at": [
+      791,
+      253
      ],
      "w": 192,
      "h": 20,
@@ -17792,7 +18913,7 @@
      ]
     }
    },
-   "what": "the same ridge bare, banked and not yet up; repeats",
+   "what": "the next ridge bare; repeats",
    "metres": [
     6,
     0.8,
@@ -17858,7 +18979,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1747,
+      1769,
       1
      ],
      "w": 82,
@@ -17937,8 +19058,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1983,
-      1
+      1,
+      253
      ],
      "w": 53,
      "h": 36,
@@ -17965,7 +19086,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      614,
+      828,
       322
      ],
      "w": 27,
@@ -17982,7 +19103,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      614,
+      828,
       322
      ],
      "w": 27,
@@ -17999,7 +19120,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      614,
+      828,
       322
      ],
      "w": 27,
@@ -18078,7 +19199,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1830,
+      1852,
       1
      ],
      "w": 99,
@@ -18157,8 +19278,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1054,
-      252
+      1494,
+      253
      ],
      "w": 207,
      "h": 5,
@@ -18236,8 +19357,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1262,
-      252
+      1702,
+      253
      ],
      "w": 207,
      "h": 5,
@@ -18315,8 +19436,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      587,
-      252
+      1027,
+      253
      ],
      "w": 207,
      "h": 14,
@@ -18394,7 +19515,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1930,
+      1952,
       1
      ],
      "w": 52,
@@ -18473,7 +19594,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1494,
+      1611,
       1
      ],
      "w": 66,
@@ -18583,15 +19704,15 @@
       1696,
       1
      ],
-     "w": 112,
-     "h": 68,
+     "w": 111,
+     "h": 74,
      "pivotPx": [
-      54,
-      69
+      53,
+      74
      ],
      "pivotUnity": [
-      0.482,
-      -0.015
+      0.477,
+      0
      ]
     },
     "normal": {
@@ -18600,15 +19721,15 @@
       1696,
       1
      ],
-     "w": 112,
-     "h": 68,
+     "w": 111,
+     "h": 74,
      "pivotPx": [
-      54,
-      69
+      53,
+      74
      ],
      "pivotUnity": [
-      0.482,
-      -0.015
+      0.477,
+      0
      ]
     },
     "height": {
@@ -18617,36 +19738,36 @@
       1696,
       1
      ],
-     "w": 112,
-     "h": 68,
+     "w": 111,
+     "h": 74,
      "pivotPx": [
-      54,
-      69
+      53,
+      74
      ],
      "pivotUnity": [
-      0.482,
-      -0.015
+      0.477,
+      0
      ]
     },
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1561,
+      1499,
       1
      ],
-     "w": 94,
-     "h": 58,
+     "w": 111,
+     "h": 66,
      "pivotPx": [
-      36,
-      67
+      53,
+      74
      ],
      "pivotUnity": [
-      0.383,
-      -0.155
+      0.477,
+      -0.121
      ]
     }
    },
-   "what": "driftwood drying: long poles set up on end, sawn lengths stacked beside them",
+   "what": "driftwood drying: long poles leaning in a row on a rail, sawn lengths stacked beside them",
    "metres": [
     3.2,
     1.6,
@@ -18722,7 +19843,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1933,
+      1932,
       1
      ],
      "w": 73,
@@ -18739,7 +19860,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1933,
+      1932,
       1
      ],
      "w": 73,
@@ -18756,7 +19877,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1933,
+      1932,
       1
      ],
      "w": 73,
@@ -18911,7 +20032,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      288,
+      310,
       114
      ],
      "w": 64,
@@ -18928,7 +20049,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      288,
+      310,
       114
      ],
      "w": 64,
@@ -18945,7 +20066,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      288,
+      310,
       114
      ],
      "w": 64,
@@ -19976,14 +21097,14 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      353,
+      196,
       114
      ],
      "w": 21,
-     "h": 37,
+     "h": 44,
      "pivotPx": [
       10,
-      37
+      44
      ],
      "pivotUnity": [
       0.476,
@@ -19993,14 +21114,14 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      353,
+      196,
       114
      ],
      "w": 21,
-     "h": 37,
+     "h": 44,
      "pivotPx": [
       10,
-      37
+      44
      ],
      "pivotUnity": [
       0.476,
@@ -20010,14 +21131,14 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      353,
+      196,
       114
      ],
      "w": 21,
-     "h": 37,
+     "h": 44,
      "pivotPx": [
       10,
-      37
+      44
      ],
      "pivotUnity": [
       0.476,
@@ -20025,11 +21146,11 @@
      ]
     }
    },
-   "what": "a small bush frozen into the ice: one of the row that marks the mail's way over to the next shore",
+   "what": "a driftwood stake with a bunch of bare brush and a red rag, frozen into the ice: one of the row that marks the mail's way over",
    "metres": [
     0.7,
     0.6,
-    1.25
+    1.5
    ]
   },
   "ice_skirt_pile": {
@@ -20226,7 +21347,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      196,
+      218,
       114
      ],
      "w": 91,
@@ -20243,7 +21364,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      196,
+      218,
       114
      ],
      "w": 91,
@@ -20260,7 +21381,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      196,
+      218,
       114
      ],
      "w": 91,
@@ -22309,15 +23430,15 @@
       133,
       120
      ],
-     "w": 34,
-     "h": 27,
+     "w": 32,
+     "h": 29,
      "pivotPx": [
       13,
       28
      ],
      "pivotUnity": [
-      0.382,
-      -0.037
+      0.406,
+      0.034
      ]
     },
     "normal": {
@@ -22326,15 +23447,15 @@
       133,
       120
      ],
-     "w": 34,
-     "h": 27,
+     "w": 32,
+     "h": 29,
      "pivotPx": [
       13,
       28
      ],
      "pivotUnity": [
-      0.382,
-      -0.037
+      0.406,
+      0.034
      ]
     },
     "height": {
@@ -22343,15 +23464,15 @@
       133,
       120
      ],
-     "w": 34,
-     "h": 27,
+     "w": 32,
+     "h": 29,
      "pivotPx": [
       13,
       28
      ],
      "pivotUnity": [
-      0.382,
-      -0.037
+      0.406,
+      0.034
      ]
     },
     "snow": {
@@ -22515,7 +23636,7 @@
     "snow": {
      "file": "pieces/smoke_over.png",
      "at": [
-      854,
+      853,
       1
      ],
      "w": 7,
@@ -22780,7 +23901,7 @@
     "day": {
      "file": "pieces/smoke_day.png",
      "at": [
-      346,
+      344,
       120
      ],
      "w": 42,
@@ -22797,7 +23918,7 @@
     "normal": {
      "file": "pieces/smoke_normal.png",
      "at": [
-      346,
+      344,
       120
      ],
      "w": 42,
@@ -22814,7 +23935,7 @@
     "height": {
      "file": "pieces/smoke_height.png",
      "at": [
-      346,
+      344,
       120
      ],
      "w": 42,
@@ -23096,7 +24217,7 @@
     "day": {
      "file": "pieces/smoke_day.png",
      "at": [
-      168,
+      166,
       120
      ],
      "w": 39,
@@ -23113,7 +24234,7 @@
     "normal": {
      "file": "pieces/smoke_normal.png",
      "at": [
-      168,
+      166,
       120
      ],
      "w": 39,
@@ -23130,7 +24251,7 @@
     "height": {
      "file": "pieces/smoke_height.png",
      "at": [
-      168,
+      166,
       120
      ],
      "w": 39,
@@ -23175,7 +24296,7 @@
     "day": {
      "file": "pieces/smoke_day.png",
      "at": [
-      389,
+      387,
       120
      ],
      "w": 32,
@@ -23192,7 +24313,7 @@
     "normal": {
      "file": "pieces/smoke_normal.png",
      "at": [
-      389,
+      387,
       120
      ],
      "w": 32,
@@ -23209,7 +24330,7 @@
     "height": {
      "file": "pieces/smoke_height.png",
      "at": [
-      389,
+      387,
       120
      ],
      "w": 32,
@@ -23229,14 +24350,14 @@
       828,
       1
      ],
-     "w": 25,
+     "w": 24,
      "h": 15,
      "pivotPx": [
-      11,
+      10,
       18
      ],
      "pivotUnity": [
-      0.44,
+      0.417,
       -0.2
      ]
     }
@@ -23812,7 +24933,7 @@
     "day": {
      "file": "pieces/smoke_day.png",
      "at": [
-      208,
+      206,
       120
      ],
      "w": 68,
@@ -23829,7 +24950,7 @@
     "normal": {
      "file": "pieces/smoke_normal.png",
      "at": [
-      208,
+      206,
       120
      ],
      "w": 68,
@@ -23846,7 +24967,7 @@
     "height": {
      "file": "pieces/smoke_height.png",
      "at": [
-      208,
+      206,
       120
      ],
      "w": 68,
@@ -23998,7 +25119,7 @@
     "day": {
      "file": "pieces/smoke_day.png",
      "at": [
-      277,
+      275,
       120
      ],
      "w": 68,
@@ -24015,7 +25136,7 @@
     "normal": {
      "file": "pieces/smoke_normal.png",
      "at": [
-      277,
+      275,
       120
      ],
      "w": 68,
@@ -24032,7 +25153,7 @@
     "height": {
      "file": "pieces/smoke_height.png",
      "at": [
-      277,
+      275,
       120
      ],
      "w": 68,
@@ -24475,7 +25596,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1841,
+      1842,
       1
      ],
      "w": 192,
@@ -25665,7 +26786,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1689,
+      1793,
       1
      ],
      "w": 48,
@@ -26043,18 +27164,18 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1738,
+      1689,
       1
      ],
-     "w": 102,
-     "h": 103,
+     "w": 103,
+     "h": 116,
      "pivotPx": [
       10,
       95
      ],
      "pivotUnity": [
-      0.098,
-      0.078
+      0.097,
+      0.181
      ]
     }
    },
@@ -26551,7 +27672,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      380,
+      306,
       504
      ],
      "w": 48,
@@ -26568,7 +27689,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      380,
+      306,
       504
      ],
      "w": 48,
@@ -26585,7 +27706,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      380,
+      306,
       504
      ],
      "w": 48,
@@ -26788,52 +27909,52 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      224,
+      355,
       504
      ],
      "w": 73,
-     "h": 38,
+     "h": 36,
      "pivotPx": [
       40,
       36
      ],
      "pivotUnity": [
       0.548,
-      0.053
+      0
      ]
     },
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      224,
+      355,
       504
      ],
      "w": 73,
-     "h": 38,
+     "h": 36,
      "pivotPx": [
       40,
       36
      ],
      "pivotUnity": [
       0.548,
-      0.053
+      0
      ]
     },
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      224,
+      355,
       504
      ],
      "w": 73,
-     "h": 38,
+     "h": 36,
      "pivotPx": [
       40,
       36
      ],
      "pivotUnity": [
       0.548,
-      0.053
+      0
      ]
     },
     "snow": {
@@ -26843,14 +27964,14 @@
       345
      ],
      "w": 70,
-     "h": 39,
+     "h": 37,
      "pivotPx": [
       37,
       35
      ],
      "pivotUnity": [
       0.529,
-      0.103
+      0.054
      ]
     }
    },
@@ -26867,7 +27988,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      298,
+      224,
       504
      ],
      "w": 56,
@@ -26884,7 +28005,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      298,
+      224,
       504
      ],
      "w": 56,
@@ -26901,7 +28022,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      298,
+      224,
       504
      ],
      "w": 56,
@@ -27578,7 +28699,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      355,
+      281,
       504
      ],
      "w": 24,
@@ -27595,7 +28716,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      355,
+      281,
       504
      ],
      "w": 24,
@@ -27612,7 +28733,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      355,
+      281,
       504
      ],
      "w": 24,
@@ -28928,73 +30049,73 @@
     "day": {
      "file": "pieces/yard_day.png",
      "at": [
-      89,
+      1,
       216
      ],
-     "w": 94,
-     "h": 36,
+     "w": 90,
+     "h": 42,
      "pivotPx": [
       37,
       38
      ],
      "pivotUnity": [
-      0.394,
-      -0.056
+      0.411,
+      0.095
      ]
     },
     "normal": {
      "file": "pieces/yard_normal.png",
      "at": [
-      89,
+      1,
       216
      ],
-     "w": 94,
-     "h": 36,
+     "w": 90,
+     "h": 42,
      "pivotPx": [
       37,
       38
      ],
      "pivotUnity": [
-      0.394,
-      -0.056
+      0.411,
+      0.095
      ]
     },
     "height": {
      "file": "pieces/yard_height.png",
      "at": [
-      89,
+      1,
       216
      ],
-     "w": 94,
-     "h": 36,
+     "w": 90,
+     "h": 42,
      "pivotPx": [
       37,
       38
      ],
      "pivotUnity": [
-      0.394,
-      -0.056
+      0.411,
+      0.095
      ]
     },
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1680,
+      1634,
       1
      ],
-     "w": 83,
-     "h": 30,
+     "w": 80,
+     "h": 41,
      "pivotPx": [
       27,
       38
      ],
      "pivotUnity": [
-      0.325,
-      -0.267
+      0.338,
+      0.073
      ]
     }
    },
-   "what": "a big iron-bound block chained to a post, for turning the hauling rope",
+   "what": "a snatch block of elm chained to a post, the hauling rope over its iron wheel, a hook at the end of it",
    "metres": [
     2.9,
     0.9,
@@ -29154,7 +30275,7 @@
     "night": {
      "file": "pieces/yard_over.png",
      "at": [
-      275,
+      261,
       208
      ],
      "w": 15,
@@ -29246,18 +30367,18 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1,
-      208
+      1375,
+      1
      ],
      "w": 134,
-     "h": 18,
+     "h": 44,
      "pivotPx": [
       67,
       38
      ],
      "pivotUnity": [
       0.5,
-      -1.111
+      0.136
      ]
     }
    },
@@ -29274,7 +30395,7 @@
     "day": {
      "file": "pieces/yard_day.png",
      "at": [
-      184,
+      180,
       216
      ],
      "w": 120,
@@ -29291,7 +30412,7 @@
     "normal": {
      "file": "pieces/yard_normal.png",
      "at": [
-      184,
+      180,
       216
      ],
      "w": 120,
@@ -29308,7 +30429,7 @@
     "height": {
      "file": "pieces/yard_height.png",
      "at": [
-      184,
+      180,
       216
      ],
      "w": 120,
@@ -29325,8 +30446,8 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1862,
-      1
+      1,
+      208
      ],
      "w": 120,
      "h": 23,
@@ -29404,7 +30525,7 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1375,
+      1510,
       1
      ],
      "w": 123,
@@ -29483,7 +30604,7 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1499,
+      1803,
       1
      ],
      "w": 20,
@@ -29500,7 +30621,7 @@
     "night": {
      "file": "pieces/yard_over.png",
      "at": [
-      291,
+      277,
       208
      ],
      "w": 13,
@@ -29592,7 +30713,7 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1520,
+      1824,
       1
      ],
      "w": 82,
@@ -29750,7 +30871,7 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      136,
+      122,
       208
      ],
      "w": 138,
@@ -29857,7 +30978,7 @@
     "day": {
      "file": "pieces/yard_day.png",
      "at": [
-      305,
+      301,
       216
      ],
      "w": 105,
@@ -29874,7 +30995,7 @@
     "normal": {
      "file": "pieces/yard_normal.png",
      "at": [
-      305,
+      301,
       216
      ],
      "w": 105,
@@ -29891,7 +31012,7 @@
     "height": {
      "file": "pieces/yard_height.png",
      "at": [
-      305,
+      301,
       216
      ],
      "w": 105,
@@ -29908,7 +31029,7 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1764,
+      1907,
       1
      ],
      "w": 97,
@@ -29987,7 +31108,7 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      305,
+      291,
       208
      ],
      "w": 14,
@@ -30015,7 +31136,7 @@
     "day": {
      "file": "pieces/yard_day.png",
      "at": [
-      1,
+      92,
       216
      ],
      "w": 87,
@@ -30032,7 +31153,7 @@
     "normal": {
      "file": "pieces/yard_normal.png",
      "at": [
-      1,
+      92,
       216
      ],
      "w": 87,
@@ -30049,7 +31170,7 @@
     "height": {
      "file": "pieces/yard_height.png",
      "at": [
-      1,
+      92,
       216
      ],
      "w": 87,
@@ -30066,18 +31187,18 @@
     "snow": {
      "file": "pieces/yard_over.png",
      "at": [
-      1603,
+      1715,
       1
      ],
-     "w": 76,
-     "h": 31,
+     "w": 87,
+     "h": 40,
      "pivotPx": [
-      36,
-      39
+      41,
+      43
      ],
      "pivotUnity": [
-      0.474,
-      -0.258
+      0.471,
+      -0.075
      ]
     }
    },
@@ -30121,10 +31242,10 @@
   },
   "buildings/byre_1_snow.png": {
    "w": 203,
-   "h": 162,
-   "bytes": 2146,
-   "memory": 131544,
-   "rgbaSha256": "b0cfde9d633076cbc5ea44a31fe30d66a3a8834e296d3a773a03d81b61c5de18"
+   "h": 164,
+   "bytes": 1590,
+   "memory": 133168,
+   "rgbaSha256": "6a475a99617a8abe5c7c5716f2de0c3930d13fc4cb5d7249ebd97a9544e0caed"
   },
   "buildings/byre_2_day.png": {
    "w": 194,
@@ -30157,9 +31278,9 @@
   "buildings/byre_2_snow.png": {
    "w": 194,
    "h": 209,
-   "bytes": 2293,
+   "bytes": 1660,
    "memory": 162184,
-   "rgbaSha256": "5ec4ebce37257676b3ac13e404c2fe6befc36b48e16049bc3278bdbb33dece52"
+   "rgbaSha256": "d1c35fe41591478523bdd2912445bf376507707eb49b5b8bbb1e7927247b4b48"
   },
   "buildings/byre_3_day.png": {
    "w": 196,
@@ -30190,11 +31311,11 @@
    "rgbaSha256": "6465bc63ceb01bfa22fc82af7b59d2d46a7139fc0eae45f302df37b3ccb34d10"
   },
   "buildings/byre_3_snow.png": {
-   "w": 167,
-   "h": 166,
-   "bytes": 2270,
-   "memory": 110888,
-   "rgbaSha256": "86d2d9932c7dad38d69a746a6e996acb3a6bcfc74b99125468ab436e3b89a14e"
+   "w": 196,
+   "h": 169,
+   "bytes": 2015,
+   "memory": 132496,
+   "rgbaSha256": "010c188b8cfd2cb2233681c4ac6007210b64d23234bab66ba9934e1e43048110"
   },
   "buildings/byre_4_day.png": {
    "w": 200,
@@ -30227,9 +31348,9 @@
   "buildings/byre_4_snow.png": {
    "w": 200,
    "h": 186,
-   "bytes": 2107,
+   "bytes": 1746,
    "memory": 148800,
-   "rgbaSha256": "7665fe3d1c5b29d2ea2ca2fd654d1571c15d90c5da990bf14972239fb6167232"
+   "rgbaSha256": "a2472700e20a70bec705dc01f41de42616a218d0d716994cd4e3b128f870bb3a"
   },
   "buildings/church_day.png": {
    "w": 302,
@@ -30262,9 +31383,9 @@
   "buildings/church_snow.png": {
    "w": 302,
    "h": 503,
-   "bytes": 5527,
+   "bytes": 4280,
    "memory": 607624,
-   "rgbaSha256": "6a591ce77630ca2cbaef8d7533d57d116ad8f11092292d63b9afe69129770406"
+   "rgbaSha256": "4adb8e749740abac8320582fd45eabc3bb5a31d4aa58c138a66f80a2bff88ec3"
   },
   "buildings/freight_day.png": {
    "w": 328,
@@ -30296,10 +31417,10 @@
   },
   "buildings/freight_snow.png": {
    "w": 328,
-   "h": 193,
-   "bytes": 1801,
-   "memory": 253216,
-   "rgbaSha256": "8076aa82073f9cb90edd7cd622a32dba98c9c2942f3bb929d788817ab18dfa69"
+   "h": 195,
+   "bytes": 1638,
+   "memory": 255840,
+   "rgbaSha256": "aa5353f36e4af2442d37ac4ac461f914597cf52f27b08119b4d701639c0244ce"
   },
   "buildings/gear_day.png": {
    "w": 238,
@@ -30332,9 +31453,9 @@
   "buildings/gear_snow.png": {
    "w": 215,
    "h": 217,
-   "bytes": 2224,
+   "bytes": 1671,
    "memory": 186620,
-   "rgbaSha256": "c31f2085108860065ca435d40fdc8c3aa8bd90bb0d349d8772793a2d497b52b9"
+   "rgbaSha256": "4839b7bd7e02cd062c8408eb19cc40e3778530d73e69aa9cfb2a6ba6676ac790"
   },
   "buildings/hall_day.png": {
    "w": 343,
@@ -30367,9 +31488,9 @@
   "buildings/hall_snow.png": {
    "w": 345,
    "h": 248,
-   "bytes": 2594,
+   "bytes": 2224,
    "memory": 342240,
-   "rgbaSha256": "b9cdb823116ddbd5cd7d4b371953c3300732939cfd30e7c81566803dfe69380e"
+   "rgbaSha256": "dcfdf8f8503fad3ebe14b34c931e4bb6d9adc404b2461a4f7f9a5f9afb3fd85f"
   },
   "buildings/house_e1_day.png": {
    "w": 220,
@@ -30402,9 +31523,9 @@
   "buildings/house_e1_snow.png": {
    "w": 220,
    "h": 258,
-   "bytes": 3540,
+   "bytes": 2981,
    "memory": 227040,
-   "rgbaSha256": "4268aaaafa0f7bc690edbe4076f79188f286599d6872b7c392c9370ebf05e074"
+   "rgbaSha256": "76ce4f41b83dafc92f4add35a8d5e6f3823e778eefca448c5fc923bbe352af53"
   },
   "buildings/house_e2_day.png": {
    "w": 196,
@@ -30437,9 +31558,9 @@
   "buildings/house_e2_snow.png": {
    "w": 196,
    "h": 237,
-   "bytes": 2675,
+   "bytes": 2277,
    "memory": 185808,
-   "rgbaSha256": "1ca0bf592321f87dc9bc7ae0308d69f09cffc89b960577c0f29b070719739ad4"
+   "rgbaSha256": "9217fe3b0f59b0d1349d4dd9060f3257dfedbdef990a4f9098a7c499ba90cc4e"
   },
   "buildings/house_e3_day.png": {
    "w": 184,
@@ -30471,24 +31592,24 @@
   },
   "buildings/house_e3_snow.png": {
    "w": 184,
-   "h": 267,
-   "bytes": 2427,
-   "memory": 196512,
-   "rgbaSha256": "f3a62d0a95c95a28aac06fbf5377f5543ac82fe2e295cb2b86f33cd08fe439f8"
+   "h": 269,
+   "bytes": 2110,
+   "memory": 197984,
+   "rgbaSha256": "3bb63e5ee236296348f4f8c3518c23fdefaed413111440ed1041795a5c591a84"
   },
   "buildings/house_e4_day.png": {
    "w": 266,
    "h": 262,
-   "bytes": 5735,
+   "bytes": 5489,
    "memory": 278768,
-   "rgbaSha256": "9cbde0a97ce7b9e90a0bba7209a3275dbfc2512e13013646cd51df2046082965"
+   "rgbaSha256": "9a3fa97989454ea58959d972ef0cebe78d21aff38766d34bddf69a472bd9ab41"
   },
   "buildings/house_e4_height.png": {
    "w": 266,
    "h": 262,
-   "bytes": 2114,
+   "bytes": 1878,
    "memory": 278768,
-   "rgbaSha256": "2bbc998ba6f2e90274bc3e76c3585e7df73af236fad080b0c8ce364f71e01b2a"
+   "rgbaSha256": "8c66901931031c482e7d2acfa977f669c2e5ed68951133705da7245679d4b6b9"
   },
   "buildings/house_e4_night.png": {
    "w": 195,
@@ -30500,16 +31621,16 @@
   "buildings/house_e4_normal.png": {
    "w": 266,
    "h": 262,
-   "bytes": 1024,
+   "bytes": 905,
    "memory": 278768,
-   "rgbaSha256": "a91a5805ec0270a00886081d81a918dbcc357c808de55d846a03210b75a3c0b1"
+   "rgbaSha256": "0b0f8c80688e0fb44ac7c4fa7645a88728d73133d939be5c10ea9ee4631c4ac0"
   },
   "buildings/house_e4_snow.png": {
    "w": 266,
    "h": 252,
-   "bytes": 1772,
+   "bytes": 1811,
    "memory": 268128,
-   "rgbaSha256": "6efcb246b6d4ae841e23238ee4dd28a02605dfa8ffdb80a53bdf68c803813b0b"
+   "rgbaSha256": "85abd11c765e3f9aef2a06abad83e7ae40a3d77d47d18f358c19dc21eb231d8c"
   },
   "buildings/house_e5_day.png": {
    "w": 214,
@@ -30542,9 +31663,9 @@
   "buildings/house_e5_snow.png": {
    "w": 214,
    "h": 242,
-   "bytes": 1968,
+   "bytes": 2033,
    "memory": 207152,
-   "rgbaSha256": "de72477aade92abb3e6813865153f95fdc3ff83a49a397f24cff4f9e00382889"
+   "rgbaSha256": "f8ce39f722468e12e1dbe43e917e006cb13c7b1b1f64e0c98da0d695cadd254a"
   },
   "buildings/house_e6_day.png": {
    "w": 196,
@@ -30577,9 +31698,9 @@
   "buildings/house_e6_snow.png": {
    "w": 196,
    "h": 233,
-   "bytes": 2698,
+   "bytes": 2119,
    "memory": 182672,
-   "rgbaSha256": "f017b585bbff55a80115a109235336b3dec75f51087b1ff062b5c257ffe330d7"
+   "rgbaSha256": "1ddcf649d0ecb14ae3000d04a7db9a6ea2068210a9781288a265f0fc0be114ef"
   },
   "buildings/house_e7_day.png": {
    "w": 220,
@@ -30612,9 +31733,9 @@
   "buildings/house_e7_snow.png": {
    "w": 220,
    "h": 257,
-   "bytes": 3535,
+   "bytes": 2841,
    "memory": 226160,
-   "rgbaSha256": "03ca5f876b6c49bd5ca0cf1b4563359357e7d385c56154244978d05e6a985ddb"
+   "rgbaSha256": "a4c5b22e86c8d827b7a0b906cdc28add84910c5f432ec056d6536b729ac003fd"
   },
   "buildings/house_e8_day.png": {
    "w": 204,
@@ -30646,10 +31767,10 @@
   },
   "buildings/house_e8_snow.png": {
    "w": 203,
-   "h": 266,
-   "bytes": 2219,
-   "memory": 215992,
-   "rgbaSha256": "e9ad81f9a373fd11217f0ba1fc0d596db411710eb2ce55311e40b3516520f7ce"
+   "h": 268,
+   "bytes": 2005,
+   "memory": 217616,
+   "rgbaSha256": "ba4eba31c9beedbdd365efd204064a651905aeb6e4a81cf82cb6538bde8e04b9"
   },
   "buildings/house_four_a_day.png": {
    "w": 220,
@@ -30682,9 +31803,9 @@
   "buildings/house_four_a_snow.png": {
    "w": 220,
    "h": 277,
-   "bytes": 3980,
+   "bytes": 3351,
    "memory": 243760,
-   "rgbaSha256": "d4b76867d083287ab35a7652fd1b526450ea9153ccff8b3b831c1ee98b933de8"
+   "rgbaSha256": "5960bc8243f414365aeeb368a7b9a47427d5930108dd98d03fcbef236bd6ee53"
   },
   "buildings/house_four_b_day.png": {
    "w": 172,
@@ -30716,10 +31837,10 @@
   },
   "buildings/house_four_b_snow.png": {
    "w": 172,
-   "h": 241,
-   "bytes": 2200,
-   "memory": 165808,
-   "rgbaSha256": "784a516f15abe5c6363893f04f06b22c0a61f77daf2e0ad4378347207edf6549"
+   "h": 243,
+   "bytes": 1922,
+   "memory": 167184,
+   "rgbaSha256": "26f2d576bfd2ba74929d8634616118fe695eac369b962f806770c1f2ce88b51e"
   },
   "buildings/house_four_c_day.png": {
    "w": 196,
@@ -30752,9 +31873,9 @@
   "buildings/house_four_c_snow.png": {
    "w": 196,
    "h": 236,
-   "bytes": 2966,
+   "bytes": 2571,
    "memory": 185024,
-   "rgbaSha256": "6ad8b804a1b0dddaf3e4b96ed61b008753b41bac23a0d94492e467f6359f0313"
+   "rgbaSha256": "82c1665bae57b841bbf3d38f840e545bf7b997249b28967c07b64641ec18cf32"
   },
   "buildings/house_four_d_day.png": {
    "w": 172,
@@ -30786,10 +31907,10 @@
   },
   "buildings/house_four_d_snow.png": {
    "w": 172,
-   "h": 222,
-   "bytes": 1906,
-   "memory": 152736,
-   "rgbaSha256": "8d401cfa7dc525279616ee6da5c3a925e36f8397f27f7d8c8db433a05f87c21d"
+   "h": 224,
+   "bytes": 1799,
+   "memory": 154112,
+   "rgbaSha256": "bdb03957c2bc028e90a7a0348e539b9cef3d7e456daf3ceb42625003d1c794fd"
   },
   "buildings/house_n10_day.png": {
    "w": 196,
@@ -30822,9 +31943,9 @@
   "buildings/house_n10_snow.png": {
    "w": 196,
    "h": 235,
-   "bytes": 2913,
+   "bytes": 2454,
    "memory": 184240,
-   "rgbaSha256": "af9c1e77bd9475de1558b1cb73f0894e3c99461404e4bbe5b75462d251e6c4ff"
+   "rgbaSha256": "569256371dfa3ef10919249b3ed9c16569dda7d78549aa8cf4122399174870b0"
   },
   "buildings/house_n11_day.png": {
    "w": 220,
@@ -30857,9 +31978,9 @@
   "buildings/house_n11_snow.png": {
    "w": 220,
    "h": 257,
-   "bytes": 3688,
+   "bytes": 2949,
    "memory": 226160,
-   "rgbaSha256": "bf61ad750efac8c41e4959c59b0a8a499e526ca297f5da2f5a195f5cb7e1941c"
+   "rgbaSha256": "55205c86c49a8b87bbb7d82a9bd7c0e2cd2f93d4289bb7e4c1518617d43bfd73"
   },
   "buildings/house_n12_day.png": {
    "w": 220,
@@ -30892,9 +32013,9 @@
   "buildings/house_n12_snow.png": {
    "w": 220,
    "h": 257,
-   "bytes": 3639,
+   "bytes": 2897,
    "memory": 226160,
-   "rgbaSha256": "313138e35e8bd26d4ca5f9a5011184e23ac62f05b35d4e8a88aae2881e32cfc4"
+   "rgbaSha256": "d1c3360966d59d116e42d20447b1d078be3b58def24c5fb46e5ca37814e65f36"
   },
   "buildings/house_n13_day.png": {
    "w": 266,
@@ -30927,23 +32048,23 @@
   "buildings/house_n13_snow.png": {
    "w": 266,
    "h": 253,
-   "bytes": 2104,
+   "bytes": 2264,
    "memory": 269192,
-   "rgbaSha256": "b64f5beb0f4fcf167a1236403b1eaae9c7ca5f6ed10039032b3481cd34686ca5"
+   "rgbaSha256": "908e1b1cf73feee4fb3923751c50938f8e4698add3c7197d6566734c21d4eddd"
   },
   "buildings/house_n14_day.png": {
    "w": 216,
    "h": 294,
-   "bytes": 7555,
+   "bytes": 7320,
    "memory": 254016,
-   "rgbaSha256": "09eea06dd7027a060b56aa9f61b1d5e37841604f99e8a9f69ac3a26292f2322f"
+   "rgbaSha256": "ead769d995b72f115ba907ca3aad25ea8e3fe65bbd24993ab4182ded32f06476"
   },
   "buildings/house_n14_height.png": {
    "w": 216,
    "h": 294,
-   "bytes": 4547,
+   "bytes": 4322,
    "memory": 254016,
-   "rgbaSha256": "bf195a6fe61d3ccc71e956c1f3e700aaff64fdc93c3af37b2e175beac79fa4d0"
+   "rgbaSha256": "112390356c3980b1712e1f8dce619ddca742f3138f5672b8a9e13b5b4febfb2b"
   },
   "buildings/house_n14_night.png": {
    "w": 72,
@@ -30955,16 +32076,16 @@
   "buildings/house_n14_normal.png": {
    "w": 216,
    "h": 294,
-   "bytes": 1860,
+   "bytes": 1768,
    "memory": 254016,
-   "rgbaSha256": "200bc6d1a7d0aea853c70f7063f354475457b1d63422301ec98cfe9a43e0173c"
+   "rgbaSha256": "3b2b39a7476d6dbf4b64a308ccb53c358293388484d504e91741313c1b70f746"
   },
   "buildings/house_n14_snow.png": {
    "w": 216,
-   "h": 288,
-   "bytes": 2624,
-   "memory": 248832,
-   "rgbaSha256": "714ba2935c14a7c2bd7e5be8a6db3e934c8b617405cf3e69e291f1ebd69b15f9"
+   "h": 290,
+   "bytes": 2184,
+   "memory": 250560,
+   "rgbaSha256": "033f9e104e540371a6ed6b6f2dac8699ce5b88a73d2381667284190479c6f6a9"
   },
   "buildings/house_n15_day.png": {
    "w": 196,
@@ -30997,9 +32118,9 @@
   "buildings/house_n15_snow.png": {
    "w": 196,
    "h": 239,
-   "bytes": 2519,
+   "bytes": 2046,
    "memory": 187376,
-   "rgbaSha256": "6159c347ea119f1d80a495c6b604db2b56424b06078e35ece22e08fa67d2626c"
+   "rgbaSha256": "72e45163aefb24956b4908b387314c7076a8c782e95a4a2ce7b0eb65446315cf"
   },
   "buildings/house_n1_day.png": {
    "w": 196,
@@ -31032,9 +32153,9 @@
   "buildings/house_n1_snow.png": {
    "w": 196,
    "h": 235,
-   "bytes": 2926,
+   "bytes": 2559,
    "memory": 184240,
-   "rgbaSha256": "beb82cde93c2d5e856c252b17899de7c0e581c3dbb39b45f8ea3615d393b5ae1"
+   "rgbaSha256": "1076ed87d9a4e266f2b67aaaf1fe6cde2e0911562a397bd1167e3c0c0e92998c"
   },
   "buildings/house_n2_day.png": {
    "w": 220,
@@ -31067,9 +32188,9 @@
   "buildings/house_n2_snow.png": {
    "w": 220,
    "h": 257,
-   "bytes": 3560,
+   "bytes": 3005,
    "memory": 226160,
-   "rgbaSha256": "37e8fed88d8fbe78f4b863a117ee8bd24e2fedc83416388447dacd1c8342182e"
+   "rgbaSha256": "d3cf78a9e6e37f7aef73c3f02f125fa3e9652c4dbb367a3d42ae3285befe38b0"
   },
   "buildings/house_n3_day.png": {
    "w": 187,
@@ -31101,10 +32222,10 @@
   },
   "buildings/house_n3_snow.png": {
    "w": 186,
-   "h": 265,
-   "bytes": 2425,
-   "memory": 197160,
-   "rgbaSha256": "296642a9fb4e6735d14711447c28c483820104982e385089b98191cf608d96b1"
+   "h": 269,
+   "bytes": 2015,
+   "memory": 200136,
+   "rgbaSha256": "0818ec79ffa6f3bbf1e57288ea98381240dc0d07d28f1d04a4c487b03df6061b"
   },
   "buildings/house_n4_day.png": {
    "w": 196,
@@ -31137,23 +32258,23 @@
   "buildings/house_n4_snow.png": {
    "w": 196,
    "h": 242,
-   "bytes": 2626,
+   "bytes": 2060,
    "memory": 189728,
-   "rgbaSha256": "bba5044a0f6990cd793672cabd1db2c39afdceefbdbdebc6129f372f7f29e1d5"
+   "rgbaSha256": "9cdbc2426d8b05436f88b1061538ba4b9cf1520992b5887dcc1d3a2e663d3d6b"
   },
   "buildings/house_n5_day.png": {
    "w": 184,
    "h": 272,
-   "bytes": 6949,
+   "bytes": 6723,
    "memory": 200192,
-   "rgbaSha256": "81931835e1781b8741bee772859508dfb031985e60a6b3572bfb81083e6f4e6e"
+   "rgbaSha256": "bcdba0d05e1ac70973f1f09a310ff20753963022231afd0812083ebe625a71aa"
   },
   "buildings/house_n5_height.png": {
    "w": 184,
    "h": 272,
-   "bytes": 3836,
+   "bytes": 3600,
    "memory": 200192,
-   "rgbaSha256": "2eea7bedf85cb98819a66260401bfcbcafa412c89f5220deb1642b6c309b2068"
+   "rgbaSha256": "64658ed7e3579ee5336eef25a4a6fb9587520616e30c2ac9b94a739ecfd734f7"
   },
   "buildings/house_n5_night.png": {
    "w": 20,
@@ -31165,16 +32286,16 @@
   "buildings/house_n5_normal.png": {
    "w": 184,
    "h": 272,
-   "bytes": 1698,
+   "bytes": 1567,
    "memory": 200192,
-   "rgbaSha256": "b2455e0462d5def16e198a8d7328948b500a34e60bb964f825a4801598e67927"
+   "rgbaSha256": "dda474e235c705b96f1be0f1b6be9ffa5565016d1e53a2230e6558a59676dba1"
   },
   "buildings/house_n5_snow.png": {
    "w": 184,
-   "h": 267,
-   "bytes": 2460,
-   "memory": 196512,
-   "rgbaSha256": "5be69a9187f0ce83f964ede4b3d42efc633918c6adef22119db8ce43932ac304"
+   "h": 269,
+   "bytes": 2171,
+   "memory": 197984,
+   "rgbaSha256": "b7ca060222ab9982f026c897930c6b17d7b351a20b6a17d28c89762e1256a32c"
   },
   "buildings/house_n6_day.png": {
    "w": 266,
@@ -31207,9 +32328,9 @@
   "buildings/house_n6_snow.png": {
    "w": 266,
    "h": 251,
-   "bytes": 2150,
+   "bytes": 2082,
    "memory": 267064,
-   "rgbaSha256": "87ce5047eebfe065d66d59ee6f9df0b63f39563dd375d869dc15462c6102494a"
+   "rgbaSha256": "15550f1ac4d691a44ad56967c64f0238d550f813bfb8fc9b3372b9fe1d3e6b49"
   },
   "buildings/house_n7_day.png": {
    "w": 220,
@@ -31242,9 +32363,9 @@
   "buildings/house_n7_snow.png": {
    "w": 220,
    "h": 257,
-   "bytes": 3572,
+   "bytes": 2874,
    "memory": 226160,
-   "rgbaSha256": "11e875282f21bc781d2313a586fe7f550ff9642710ddd688a8bd1408ffacf680"
+   "rgbaSha256": "387cf0193be2e74cf7f487de4a64c23352f6291e051e54dfb894ba1391ac2433"
   },
   "buildings/house_n8_day.png": {
    "w": 213,
@@ -31277,9 +32398,9 @@
   "buildings/house_n8_snow.png": {
    "w": 213,
    "h": 245,
-   "bytes": 1657,
+   "bytes": 1634,
    "memory": 208740,
-   "rgbaSha256": "33c16c179fea2ecbffd568cff2f93d00055a73fdefc95911c823e82e28cefd3c"
+   "rgbaSha256": "4a34ff273bb4c9509ffbce36c3b700052dfd66ee21e8f4fa66f2cf48f1f5d9aa"
   },
   "buildings/house_n9_day.png": {
    "w": 216,
@@ -31312,9 +32433,9 @@
   "buildings/house_n9_snow.png": {
    "w": 216,
    "h": 264,
-   "bytes": 2513,
+   "bytes": 2071,
    "memory": 228096,
-   "rgbaSha256": "ddfa47a7053f006d7b253164650037d50fcacc13e5b9788dfce170ada6f151b8"
+   "rgbaSha256": "240d09cbc06a32e78872c98c6e89489af53e4f14884ea06738defb1f064457d2"
   },
   "buildings/house_w1_day.png": {
    "w": 184,
@@ -31346,10 +32467,10 @@
   },
   "buildings/house_w1_snow.png": {
    "w": 184,
-   "h": 267,
-   "bytes": 2409,
-   "memory": 196512,
-   "rgbaSha256": "73218bef39e9b70cf9e49fccadc7857fa60559cfd54507689c5c52b36ffbd1a3"
+   "h": 269,
+   "bytes": 2097,
+   "memory": 197984,
+   "rgbaSha256": "f0a8eb05d82196a212af976cf60b631a22641f41c13530b78242d5301880dbfb"
   },
   "buildings/house_w2_day.png": {
    "w": 220,
@@ -31382,9 +32503,9 @@
   "buildings/house_w2_snow.png": {
    "w": 220,
    "h": 260,
-   "bytes": 3522,
+   "bytes": 2781,
    "memory": 228800,
-   "rgbaSha256": "76de2b513df34e3c62e664da6d80c35bd186a76bd1b93d78d6d5d641d98ecea3"
+   "rgbaSha256": "0b9783df946f5e52787e567d1287e1aae182b28181bb4304e68fb692e6197fc7"
   },
   "buildings/house_w3_day.png": {
    "w": 196,
@@ -31417,9 +32538,9 @@
   "buildings/house_w3_snow.png": {
    "w": 196,
    "h": 234,
-   "bytes": 2715,
+   "bytes": 2407,
    "memory": 183456,
-   "rgbaSha256": "33478b302b393877db4f4e8e41996c7f0e4a36b8b5ad97acf96ff5bb96bf375a"
+   "rgbaSha256": "7789d162c72ed0c480def10f1a29b08967af66ffb65184f7d443ba234ed30db3"
   },
   "buildings/house_w4_day.png": {
    "w": 266,
@@ -31452,9 +32573,9 @@
   "buildings/house_w4_snow.png": {
    "w": 266,
    "h": 253,
-   "bytes": 2634,
+   "bytes": 2648,
    "memory": 269192,
-   "rgbaSha256": "b8f77e6a6bf1166aafd561f35e06f7f8dfc1348156c6e95b458631f2d083628b"
+   "rgbaSha256": "7b5f623fdcaeeaec2e4fee13c4fb5c8e7e56ec8021d58435ef291de236ea8f79"
   },
   "buildings/house_w5_day.png": {
    "w": 217,
@@ -31486,10 +32607,10 @@
   },
   "buildings/house_w5_snow.png": {
    "w": 217,
-   "h": 288,
-   "bytes": 2380,
-   "memory": 249984,
-   "rgbaSha256": "d06cd8de8d832a6e3f977856dae4c701a3bf7622cc04ecdb4292f5dff8e06454"
+   "h": 290,
+   "bytes": 2045,
+   "memory": 251720,
+   "rgbaSha256": "e5ddc941d40b61e182c72ac82e2a71e2a7e86fb7e0c6a91e4834f0a6cd1d5f23"
   },
   "buildings/house_w6_day.png": {
    "w": 196,
@@ -31522,9 +32643,9 @@
   "buildings/house_w6_snow.png": {
    "w": 196,
    "h": 242,
-   "bytes": 2490,
+   "bytes": 1869,
    "memory": 189728,
-   "rgbaSha256": "6bc74f2f654391187971eb96743c19a94a4df1f599842c4884fc48b28555ee4d"
+   "rgbaSha256": "af23606867d6a51d07a9bc04baab6f561f6984bb6d6e1989af06f6576f80f658"
   },
   "buildings/pump_day.png": {
    "w": 102,
@@ -31550,16 +32671,16 @@
   "buildings/pump_normal.png": {
    "w": 102,
    "h": 315,
-   "bytes": 6439,
+   "bytes": 6436,
    "memory": 128520,
-   "rgbaSha256": "dbfea80836b3936f824f188b4a134a22133318a30f1f1028e1c330acd9899778"
+   "rgbaSha256": "a0b44ad3ef46977701b8818c43a69f915304502641e19cb74661b64ca3042730"
   },
   "buildings/pump_snow.png": {
    "w": 92,
    "h": 274,
-   "bytes": 1810,
+   "bytes": 1847,
    "memory": 100832,
-   "rgbaSha256": "9e69677e8fce6ab163ac95b8e7c8b37990414acc37c2854f5c51db44c43e35cb"
+   "rgbaSha256": "f1737727df5deb7adf95e927f0a94a7787e700ec6e032d278d3d5d8a5e005b8c"
   },
   "buildings/salt_1_day.png": {
    "w": 274,
@@ -31592,9 +32713,9 @@
   "buildings/salt_1_snow.png": {
    "w": 272,
    "h": 207,
-   "bytes": 1258,
+   "bytes": 1250,
    "memory": 225216,
-   "rgbaSha256": "a96c70896e68c2eabadebbbc7492a90040e13450f003a6c6a30a7dfcc46d3d05"
+   "rgbaSha256": "1e4aa275d7d3792f5b1aa43a01de39f76d483195a831b7f10c825bb9a4abf1cf"
   },
   "buildings/salt_2_day.png": {
    "w": 237,
@@ -31625,11 +32746,11 @@
    "rgbaSha256": "cd13451c2352bced13a6d73ae858a1ae6dde6a1367c79b7c7d18b07639bce378"
   },
   "buildings/salt_2_snow.png": {
-   "w": 233,
-   "h": 230,
-   "bytes": 2025,
-   "memory": 214360,
-   "rgbaSha256": "3cd18257e097c8780bbd8dab7536d638daebbadddea8dc44a9ccbc58a1289aef"
+   "w": 238,
+   "h": 232,
+   "bytes": 1725,
+   "memory": 220864,
+   "rgbaSha256": "1f59e17df36d119aa919e5f59fcf76f6f443e016f99adc169f495bc8984c13b9"
   },
   "buildings/school_day.png": {
    "w": 345,
@@ -31662,9 +32783,9 @@
   "buildings/school_snow.png": {
    "w": 344,
    "h": 345,
-   "bytes": 4824,
+   "bytes": 3716,
    "memory": 474720,
-   "rgbaSha256": "2a9e92e2f9d465a1d7dcf1d994c2dde1ec84bd6955f840a592a4121b9077e459"
+   "rgbaSha256": "553da7a5c494ed648fdb1dfa71a8456a60ed3ccce3786b950cff0b41a681416b"
   },
   "buildings/smoke_1_day.png": {
    "w": 153,
@@ -31696,10 +32817,10 @@
   },
   "buildings/smoke_1_snow.png": {
    "w": 152,
-   "h": 267,
-   "bytes": 2105,
-   "memory": 162336,
-   "rgbaSha256": "cbb2b7eddb52639c4fdf02d150f7fead9079aeb4e67cf09d412e1c61544c1d0e"
+   "h": 268,
+   "bytes": 1965,
+   "memory": 162944,
+   "rgbaSha256": "e0f53ca2d3ebd0a7a065fc322193c27b94730025f75d0dc7d1936ac12b6300d4"
   },
   "buildings/smoke_2_day.png": {
    "w": 304,
@@ -31732,9 +32853,9 @@
   "buildings/smoke_2_snow.png": {
    "w": 304,
    "h": 230,
-   "bytes": 2045,
+   "bytes": 2097,
    "memory": 279680,
-   "rgbaSha256": "82aaa23cc83ee8bcbff76df9c4b9b3ba5aae548bd6deaf9ef9267227647795c3"
+   "rgbaSha256": "059d4b0b47a4e456ffbd91d63588141197f29d031053faaa03776d0bdafc6c9f"
   },
   "buildings/smoke_3_day.png": {
    "w": 159,
@@ -31767,16 +32888,16 @@
   "buildings/smoke_3_snow.png": {
    "w": 158,
    "h": 300,
-   "bytes": 2044,
+   "bytes": 2100,
    "memory": 189600,
-   "rgbaSha256": "ab38546104c84970b00f324137297f62c30b384e3f6c2a10a748df7397f845fc"
+   "rgbaSha256": "225e883c361fe89f9b0bc3066aea619e4126531d7a1feb4ecf3d49e9a1206ca5"
   },
   "buildings/smoke_4_day.png": {
    "w": 252,
    "h": 157,
-   "bytes": 4449,
+   "bytes": 4677,
    "memory": 158256,
-   "rgbaSha256": "46e312829096f00e573610a39b6724603715853e24337d5a3052a68d8fc90923"
+   "rgbaSha256": "f73f5aa364ffb57bf4d7b15cd4fdbf6632e8958ee42b8d2ae8e837f943ab8740"
   },
   "buildings/smoke_4_height.png": {
    "w": 252,
@@ -31787,10 +32908,10 @@
   },
   "buildings/smoke_4_night.png": {
    "w": 221,
-   "h": 54,
-   "bytes": 2200,
-   "memory": 47736,
-   "rgbaSha256": "198416bfc27ce47e6f4eac08ce8bb262fa45505e55aa0bd5d0edc29f91717df6"
+   "h": 51,
+   "bytes": 1494,
+   "memory": 45084,
+   "rgbaSha256": "ba2d3f07bf314ba714d67dd72c50075165cd8b03dde81d1caffdfac3d1e6d619"
   },
   "buildings/smoke_4_normal.png": {
    "w": 252,
@@ -31801,10 +32922,10 @@
   },
   "buildings/smoke_4_snow.png": {
    "w": 252,
-   "h": 105,
-   "bytes": 885,
-   "memory": 105840,
-   "rgbaSha256": "55ee566bfbcd900885013b49e6f831fa0a377802d436ca2a407aa486300e898b"
+   "h": 163,
+   "bytes": 3248,
+   "memory": 164304,
+   "rgbaSha256": "7974e35f049e4713b3c5a83f6b2c8d7d9c80309fa8370b4df0bed51523c0a25e"
   },
   "buildings/smoke_5_day.png": {
    "w": 179,
@@ -31837,44 +32958,44 @@
   "buildings/smoke_5_snow.png": {
    "w": 178,
    "h": 303,
-   "bytes": 2494,
+   "bytes": 2160,
    "memory": 215736,
-   "rgbaSha256": "2987634fb3e1a5a8d86e5dfd22c484df0da87fc384d3dd0b32609f4b80809dda"
+   "rgbaSha256": "11509a0b7c74f369bdf7efb2223d91d64ce3e3c2b9ffa261b1493399f4a7ce23"
   },
   "buildings/smoke_6_day.png": {
    "w": 231,
    "h": 225,
-   "bytes": 6812,
+   "bytes": 6818,
    "memory": 207900,
-   "rgbaSha256": "9a1150b1560afe0bbca2869834baa1d095c945e0cd499c07332e3b081290c20b"
+   "rgbaSha256": "60171ff0348e2f74e95adf5e62515d9362f13682ef9a36af172a7e20172c74db"
   },
   "buildings/smoke_6_height.png": {
    "w": 231,
    "h": 225,
-   "bytes": 3147,
+   "bytes": 3117,
    "memory": 207900,
-   "rgbaSha256": "9ab55401a31f21c3806be56f38838cf17ce427c187673113760797b2a3325d40"
+   "rgbaSha256": "05edf7f48ceb20a2774c1cd2bcabc5e4e01303354e849789f6451f0806db8f65"
   },
   "buildings/smoke_6_night.png": {
    "w": 158,
    "h": 51,
-   "bytes": 904,
+   "bytes": 893,
    "memory": 32232,
-   "rgbaSha256": "2000df4c0ddad57588953ee00eab2cd1311420282b067530de0f0648d7546ad6"
+   "rgbaSha256": "886a92c49a11205d3fd40eb2bb76a7c41b2f2b944ec57c24cf76372cd3e2577d"
   },
   "buildings/smoke_6_normal.png": {
    "w": 231,
    "h": 225,
-   "bytes": 1179,
+   "bytes": 1178,
    "memory": 207900,
-   "rgbaSha256": "d764e909c79936c30c2f8030f67bd22d53807cf8f6b604021d13925b39f4520a"
+   "rgbaSha256": "5336c7fbf922213ff108be7f26a595b2e473421b4f308dee69b0fb64365d40c3"
   },
   "buildings/smoke_6_snow.png": {
    "w": 230,
-   "h": 221,
-   "bytes": 1907,
-   "memory": 203320,
-   "rgbaSha256": "cd7d8081dd9a764cca1395a02fbb37869403dcc65a3adcdc4c06cf40d8f22ca3"
+   "h": 223,
+   "bytes": 1546,
+   "memory": 205160,
+   "rgbaSha256": "c8bf3e263e1f470b7a19d39ab0f60ed28209fdffc25834b809ac1e65f27362b8"
   },
   "buildings/station_day.png": {
    "w": 331,
@@ -31907,9 +33028,9 @@
   "buildings/station_snow.png": {
    "w": 330,
    "h": 337,
-   "bytes": 6392,
+   "bytes": 5068,
    "memory": 444840,
-   "rgbaSha256": "51030ccb90cc04b5fe5518550aeb547c80a51e97cf34f469c11ded7a42cfc496"
+   "rgbaSha256": "afc545cb61060edd20765b9ca4721f4c21baee917fa177d25c819db49ecc7e3a"
   },
   "buildings/store_day.png": {
    "w": 292,
@@ -31942,58 +33063,58 @@
   "buildings/store_snow.png": {
    "w": 292,
    "h": 307,
-   "bytes": 3159,
+   "bytes": 2552,
    "memory": 358576,
-   "rgbaSha256": "4c8d425393d39c1fec16ba8c46e6dd2f1a1af662db5cbf984b8c0ba76c4313ad"
+   "rgbaSha256": "50bfbbb5acca9f2065fd764755ba9e9b75c48e68e048edc7428d2fd6490ba4a5"
   },
   "pieces/beach_day.png": {
-   "w": 2007,
-   "h": 326,
-   "bytes": 63725,
-   "memory": 2617128,
-   "rgbaSha256": "846228aba3cbeef7805e1b06dfbf9341fd0b0fc5ad7c79cc6dbe3e7ca4c6095f"
+   "w": 2014,
+   "h": 319,
+   "bytes": 66739,
+   "memory": 2569864,
+   "rgbaSha256": "fe4c2a936770f69114d2df00c06060e8a76df02d1060c8d2aef44a14561b04df"
   },
   "pieces/beach_height.png": {
-   "w": 2007,
-   "h": 326,
-   "bytes": 116381,
-   "memory": 2617128,
-   "rgbaSha256": "00b78f97af0e2990b84a192a855127cd61ddd0b9dba4dd539b8bcd552c673bd4"
+   "w": 2014,
+   "h": 319,
+   "bytes": 130645,
+   "memory": 2569864,
+   "rgbaSha256": "f809266f2953a20732a86310b840d7140f4f9a60d1e00c77fc1d2b7ba4082f18"
   },
   "pieces/beach_normal.png": {
-   "w": 2007,
-   "h": 326,
-   "bytes": 61689,
-   "memory": 2617128,
-   "rgbaSha256": "64fca4d0c7ee328cedee2da6797dbbe7d2f90f2175fc7fef594137d221188723"
+   "w": 2014,
+   "h": 319,
+   "bytes": 59158,
+   "memory": 2569864,
+   "rgbaSha256": "29127dfbda7614f9a40f61bc073a65408f5d9f94bb72d2b3638ab55191ec65d9"
   },
   "pieces/beach_over.png": {
-   "w": 1951,
-   "h": 263,
-   "bytes": 16868,
-   "memory": 2052452,
-   "rgbaSha256": "a613fa45867ea17a5f3aa745ec1868f1cdcde041e1c69caa91e86296ba3afac7"
+   "w": 1943,
+   "h": 303,
+   "bytes": 28428,
+   "memory": 2354916,
+   "rgbaSha256": "eb7200a91d3f7934440dc304d1731443ef2194ff7b74bdfb3a150e995719ba21"
   },
   "pieces/boats_day.png": {
    "w": 2042,
    "h": 423,
-   "bytes": 84173,
+   "bytes": 84515,
    "memory": 3455064,
-   "rgbaSha256": "6050a1283f2fda0445ce1a79bcfc7485253e91d2511c65731d4132d1ccba19b5"
+   "rgbaSha256": "6a457745ab12ba29eb06d76a0885c55f064be275d7c771cbda96bc49fcb24e67"
   },
   "pieces/boats_height.png": {
    "w": 2042,
    "h": 423,
-   "bytes": 174882,
+   "bytes": 166302,
    "memory": 3455064,
-   "rgbaSha256": "955c6b36c48ce0a7cc91c807cc7e9bd8d3783e2c31ce38a8616f05e6df3f742f"
+   "rgbaSha256": "e4c41b0f821d1f818717a66d393027bcf9c32faed8cff17e132c8c0e19406f06"
   },
   "pieces/boats_normal.png": {
    "w": 2042,
    "h": 423,
-   "bytes": 127148,
+   "bytes": 121589,
    "memory": 3455064,
-   "rgbaSha256": "60f99ea4a1e6c8983b7872f7f9b28e6448064d6bc9d4a80ea3b66324c64271eb"
+   "rgbaSha256": "ad22fa23b9a0406fc33b60d14509e953fd12c1c4475e5cc68848f84f3ff32df9"
   },
   "pieces/boats_over.png": {
    "w": 2042,
@@ -32003,130 +33124,130 @@
    "rgbaSha256": "30ca31bfb770d0d2a8f98414d496a113f9a99da577f70147226e5d32f790da80"
   },
   "pieces/cliffs_day.png": {
-   "w": 1985,
-   "h": 427,
-   "bytes": 136958,
-   "memory": 3390380,
-   "rgbaSha256": "e52341db237728d664ce7a1e8866e5eede9b75ac7af345793697c7e46c576ff1"
+   "w": 2040,
+   "h": 467,
+   "bytes": 155396,
+   "memory": 3810720,
+   "rgbaSha256": "f5dd93a7ca68912bd2c24ecd7e33bff301c6ca715f7da84a89e3f867e10309cc"
   },
   "pieces/cliffs_height.png": {
-   "w": 1985,
-   "h": 427,
-   "bytes": 205423,
-   "memory": 3390380,
-   "rgbaSha256": "d99708d3da07f762038b9016c9b3a15696c7d592ef1172aec02be5c3c80440d0"
+   "w": 2040,
+   "h": 467,
+   "bytes": 216762,
+   "memory": 3810720,
+   "rgbaSha256": "aea77201ebeb7eb013c4ecbc9343598ba6e7aea519c98960a0be553c8a079d34"
   },
   "pieces/cliffs_normal.png": {
-   "w": 1985,
-   "h": 427,
-   "bytes": 82738,
-   "memory": 3390380,
-   "rgbaSha256": "20df7eb9ec292d0acc7e52653c820e1e9d9c1ee5db88a5de297f8f446993e949"
+   "w": 2040,
+   "h": 467,
+   "bytes": 88161,
+   "memory": 3810720,
+   "rgbaSha256": "9d11dcddc912cb9680bc43371c1e56fdf742136818b7c994d764c085a733a78f"
   },
   "pieces/cliffs_over.png": {
-   "w": 2040,
-   "h": 279,
-   "bytes": 36795,
-   "memory": 2276640,
-   "rgbaSha256": "a5c9b571533ee2aa1414bd0f161a0d927ae17d2dc0feee06df54f45a3ba40907"
+   "w": 2039,
+   "h": 309,
+   "bytes": 70231,
+   "memory": 2520204,
+   "rgbaSha256": "b457a37de637f7910ac5c4f30b42854b7d8ccc041de82fc72b016ab2aa013cdb"
   },
   "pieces/crown_day.png": {
-   "w": 1658,
+   "w": 1994,
    "h": 241,
-   "bytes": 20999,
-   "memory": 1598312,
-   "rgbaSha256": "8cfd717f7df10894cd6c11baf04bfe83248a1cd923221e9aa390516d5c128459"
+   "bytes": 28595,
+   "memory": 1922216,
+   "rgbaSha256": "1e637d9bcec61b45ee30745d31230f00e990e48b48eedc2bd248934717c98d70"
   },
   "pieces/crown_height.png": {
-   "w": 1658,
+   "w": 1994,
    "h": 241,
-   "bytes": 27659,
-   "memory": 1598312,
-   "rgbaSha256": "c566366771badfca1d9fe086eadc05a3d6e3b4a66d653c29b59347dc13fbadea"
+   "bytes": 30549,
+   "memory": 1922216,
+   "rgbaSha256": "9b18715ffd277a20e7f1051fd71b3a1b218a85105b54ab6e4200a6f193551368"
   },
   "pieces/crown_normal.png": {
-   "w": 1658,
+   "w": 1994,
    "h": 241,
-   "bytes": 13348,
-   "memory": 1598312,
-   "rgbaSha256": "7946e3eb12a6f2066636feb0a2c9cdd909cd3773305940fe41c3acc5da321c85"
+   "bytes": 15984,
+   "memory": 1922216,
+   "rgbaSha256": "4e52779edc227a8ea98595bb7a07ffa4775d162a22846ea5095f6acac2866f7b"
   },
   "pieces/crown_over.png": {
-   "w": 1440,
+   "w": 1852,
    "h": 242,
-   "bytes": 7076,
-   "memory": 1393920,
-   "rgbaSha256": "07d3ec9bc5078cec3a1296cb24a92bf124deec863a9cef8d5f910ba9ae6c12e8"
+   "bytes": 12197,
+   "memory": 1792736,
+   "rgbaSha256": "6827e57ccd246f346427f0eb80ebddf6dcbc1cd22b7389154cef7ebc8d3eb4aa"
   },
   "pieces/farm_day.png": {
-   "w": 2007,
-   "h": 347,
-   "bytes": 82232,
-   "memory": 2785716,
-   "rgbaSha256": "e4a8be7a7a8ea1627f1313b60cec59f2e5aa1af3a48e972aab9e1acc61c7f2de"
+   "w": 2029,
+   "h": 348,
+   "bytes": 84639,
+   "memory": 2824368,
+   "rgbaSha256": "98c26fb083504435eb52683a3b576e4099113dcf05b4d60e3644efba3de16b10"
   },
   "pieces/farm_height.png": {
-   "w": 2007,
-   "h": 347,
-   "bytes": 147942,
-   "memory": 2785716,
-   "rgbaSha256": "17eb7afa8adb77fa6376ce919e138fdba2d17cf2067ff2454d2683ac53dfdc8b"
+   "w": 2029,
+   "h": 348,
+   "bytes": 155025,
+   "memory": 2824368,
+   "rgbaSha256": "50a28130eee09f4a7d69045fa29bc11f3f3173542b9370063fb1a19f35600346"
   },
   "pieces/farm_normal.png": {
-   "w": 2007,
-   "h": 347,
-   "bytes": 85406,
-   "memory": 2785716,
-   "rgbaSha256": "174ddfe349e513314aed6e89b7ca90ddeaf6367c8ce8aa1d240d08c6f9c938af"
+   "w": 2029,
+   "h": 348,
+   "bytes": 91104,
+   "memory": 2824368,
+   "rgbaSha256": "5b430cdf0d5c73f76b3a4439a83548e551f7614c255fc68ee70cd901316ba7fa"
   },
   "pieces/farm_over.png": {
-   "w": 2037,
-   "h": 283,
-   "bytes": 28615,
-   "memory": 2305884,
-   "rgbaSha256": "6c3629a8de37232a12dc7807c4cb293166f2b6267601baf29fa1f34e20e44ac7"
+   "w": 2005,
+   "h": 290,
+   "bytes": 25401,
+   "memory": 2325800,
+   "rgbaSha256": "f441d00bf49b09d26ce5c48671c51de8a16be0e406c3a7739a20f2dc9e23739c"
   },
   "pieces/ice_day.png": {
    "w": 2024,
    "h": 160,
-   "bytes": 38556,
+   "bytes": 38223,
    "memory": 1295360,
-   "rgbaSha256": "7d2962340a7158bfb7a3c49c756cc46e12b0d9c57bd09e67ced68a124acc366a"
+   "rgbaSha256": "2cbb4d985a57e985c3747144044fa7722ed12561f04c0069adc31d81c1967033"
   },
   "pieces/ice_height.png": {
    "w": 2024,
    "h": 160,
-   "bytes": 59295,
+   "bytes": 59177,
    "memory": 1295360,
-   "rgbaSha256": "745e777fec79b457f8154c57fbd2c2672021c5e525a7c17f45a2a65b98bcbba9"
+   "rgbaSha256": "723bba17e5cfb6a0098392bc4d4d9649b35a5cd474d3f0bb3b3f6e25d95e815d"
   },
   "pieces/ice_normal.png": {
    "w": 2024,
    "h": 160,
-   "bytes": 35205,
+   "bytes": 35043,
    "memory": 1295360,
-   "rgbaSha256": "707ccb45ba3bf4a1e9de173a688b5b38db67e06a973be53d1281738306de5940"
+   "rgbaSha256": "508ea8e47b11499f4f7b78d0925f2c4a0af85b0ac773f00a5968f89ffa576a46"
   },
   "pieces/marks_day.png": {
    "w": 1104,
    "h": 237,
-   "bytes": 35137,
+   "bytes": 35152,
    "memory": 1046592,
-   "rgbaSha256": "87c738bfe19047dd2611e00fee109f72a100ec823d47ac98760dc0146b071b97"
+   "rgbaSha256": "408b4939e588d68ff72238b2f1cd101220a3be4ddde7ec0b84e3bea404ddee57"
   },
   "pieces/marks_height.png": {
    "w": 1104,
    "h": 237,
-   "bytes": 61508,
+   "bytes": 61513,
    "memory": 1046592,
-   "rgbaSha256": "e81d062a5c26aa62181754640ba0dcddaa43e762129f828ec05698c16c8b5b9c"
+   "rgbaSha256": "46ae190c114e186fdc7902b6bcbf00c2040c6d573545cf1c01eebd9ef3665600"
   },
   "pieces/marks_normal.png": {
    "w": 1104,
    "h": 237,
-   "bytes": 28943,
+   "bytes": 28973,
    "memory": 1046592,
-   "rgbaSha256": "3769234ab6477946b3af648127a59f1150e15bbb21a1e2928e8728d89376745c"
+   "rgbaSha256": "5e92f4cbe948ed2e8f2ba203c22d2bbebed47fa8fca1eb48d211b8109a246136"
   },
   "pieces/marks_over.png": {
    "w": 830,
@@ -32138,86 +33259,86 @@
   "pieces/smoke_day.png": {
    "w": 2034,
    "h": 150,
-   "bytes": 27708,
+   "bytes": 27923,
    "memory": 1220400,
-   "rgbaSha256": "8a4f8ce5d2a9f7179c7a1a11078e3592c4f6f997ca869b43c6917b34c6944a57"
+   "rgbaSha256": "79010e90f6789eae3bd7d893d6f549dbc5d37ea83a0ef37f2ad24ca486ca4281"
   },
   "pieces/smoke_height.png": {
    "w": 2034,
    "h": 150,
-   "bytes": 25626,
+   "bytes": 25632,
    "memory": 1220400,
-   "rgbaSha256": "017eca8be0ab5e1b1e77b0e4d883b007f5c9ecf23f6c6e382fd3a13bcc74e9cf"
+   "rgbaSha256": "28716d9e18f0d4a2be3ea869c68fb709c22ab167aa3c6d685ccaa6575f7816ab"
   },
   "pieces/smoke_normal.png": {
    "w": 2034,
    "h": 150,
-   "bytes": 17468,
+   "bytes": 17476,
    "memory": 1220400,
-   "rgbaSha256": "113245af1fe3ff837bdbba918aff6636d0b42b9d914e6fb0e63a40085eb5e8c7"
+   "rgbaSha256": "2af570fab6aec4ea5eecd35f7949d3e4524a05bd51037fd9d387754655ef9ae3"
   },
   "pieces/smoke_over.png": {
-   "w": 862,
+   "w": 861,
    "h": 36,
-   "bytes": 3267,
-   "memory": 124128,
-   "rgbaSha256": "a842331f0326446f7a12cc51dbdd19473edddd7c0700c16e2f81d2861d38ea8c"
+   "bytes": 3259,
+   "memory": 123984,
+   "rgbaSha256": "35296c2263df8bc70f2e8a321ddaba3c5c7af79e0c2e70970bb20f532e5cef9c"
   },
   "pieces/wharf_day.png": {
    "w": 1971,
    "h": 545,
-   "bytes": 110228,
+   "bytes": 110520,
    "memory": 4296780,
-   "rgbaSha256": "69d380f091c1c69054e05420aa984fc45cfa2e08c3d13bd2c152eb5c05c6b2a3"
+   "rgbaSha256": "99d002e4e25bddda0e7041a1b10df453f9c947aa57c8dbcd261698bd75901740"
   },
   "pieces/wharf_height.png": {
    "w": 1971,
    "h": 545,
-   "bytes": 74850,
+   "bytes": 74976,
    "memory": 4296780,
-   "rgbaSha256": "31d6f743d861da35f23bc147113ff2f0e2e914c144d9c4e7ce5bd51d4a3747fa"
+   "rgbaSha256": "ba345a73be08c69af5f8a18fff9a26d219a1ab52d65ea9f72d1fa4107d3e918c"
   },
   "pieces/wharf_normal.png": {
    "w": 1971,
    "h": 545,
-   "bytes": 45491,
+   "bytes": 45617,
    "memory": 4296780,
-   "rgbaSha256": "1ae54d9e824498772128bf6ecd00342d307db6219883ce61e65d8f1aa226bd41"
+   "rgbaSha256": "ae244d16494bdac3a4dab228a8276ab62248e36b427a4b429fea33b4131019eb"
   },
   "pieces/wharf_over.png": {
    "w": 2041,
    "h": 416,
-   "bytes": 22276,
+   "bytes": 22455,
    "memory": 3396224,
-   "rgbaSha256": "84fd14000958186c8a9543c978bd2f9b535bfbc26909ec9e8b75d83aca702ab2"
+   "rgbaSha256": "30794094cb21a737a89bc17133775b717c83c3a57e28e7b5a0d9b489f37ff605"
   },
   "pieces/yard_day.png": {
    "w": 2010,
-   "h": 257,
-   "bytes": 40454,
-   "memory": 2066280,
-   "rgbaSha256": "f56432b8116d7a0aefbc18bd1a88677718b7d8b03a85add039a77d4e3a658687"
+   "h": 259,
+   "bytes": 40478,
+   "memory": 2082360,
+   "rgbaSha256": "1cbdbbb86cbac7d95965dfeb3a9b4b5ccfcabce0579c80799dbd5c67b1c4f767"
   },
   "pieces/yard_height.png": {
    "w": 2010,
-   "h": 257,
-   "bytes": 87192,
-   "memory": 2066280,
-   "rgbaSha256": "90e3014601223a5db52acd09094cf57d65f46b44ba26ec0bbbc55c24d3be4027"
+   "h": 259,
+   "bytes": 87094,
+   "memory": 2082360,
+   "rgbaSha256": "203394d9818c3b497b2a5dec2d43beb0af3a6d280c749c900ea32657940bb00f"
   },
   "pieces/yard_normal.png": {
    "w": 2010,
-   "h": 257,
-   "bytes": 66574,
-   "memory": 2066280,
-   "rgbaSha256": "fd1f1281bbdd86dacd1e9d7eb3a279a278ec954ce101257b0e1c71e76422b23f"
+   "h": 259,
+   "bytes": 66445,
+   "memory": 2082360,
+   "rgbaSha256": "db233c106c9669db2e586669389087e203fdcc4ec232cbc05b0795350db1738c"
   },
   "pieces/yard_over.png": {
-   "w": 1983,
-   "h": 227,
-   "bytes": 15564,
-   "memory": 1800564,
-   "rgbaSha256": "59111398cdb1ff02be2ffe97906f09077631ec6b9bc7577f4834439de4ee7d24"
+   "w": 2005,
+   "h": 232,
+   "bytes": 16451,
+   "memory": 1860640,
+   "rgbaSha256": "eb228a8bc8fa83553050ea7ae561b0f527f9f47898399be2f56c260ff07d9113"
   }
  }
 }
