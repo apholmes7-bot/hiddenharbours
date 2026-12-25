@@ -8,7 +8,7 @@ const cell = (x, y) => { const i = Math.floor((x - X0) / STEP), j = Math.floor((
 const height = (x, y) => { const c = cell(x, y); return c < 0 ? 200 : (map()[c] - 2000) / 10; };
 /** half the tide of the place, in metres: five at Port Harding, over Cobb's Flats and forty metres beyond, two and a fifth from seven hundred metres on, a straight slope between.
     That is Port Harding's artist's rule for the waters beside it (COBBS-FLATS.md on that artist's branch). Kingsbridge and Port St. Aubin are drawn for the common tide, so they keep it here,
-    though by distance alone the rule would reach into Kingsbridge's harbour: the two artists have to settle that */
+    though by distance alone the rule would reach into Kingsbridge's harbour: the director has settled that it does not */
 const OWN = [[-4180, -800, -3060, -160], [-4020, -160, -3060, 400]], FAR = [[-4020, -1820, -3220, -1260], [-3220, -1980, -2020, -980]], off = (r, x, y) => Math.hypot(Math.max(0, r[0] - x, x - r[2]), Math.max(0, r[1] - y, y - r[3]));
 const rise = (x, y) => { if (OWN.some(r => off(r, x, y) === 0)) return TIDE.high; const d = Math.min(off(FAR[0], x, y), off(FAR[1], x, y)); return d <= 40 ? 5 : d >= 700 ? TIDE.high : 5 - (5 - TIDE.high) * (d - 40) / 660; };
 const lowest = (x, y) => -rise(x, y);

@@ -100,7 +100,7 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 - **Kingsbridge** needs no new ground: its artist keeps a field for 900 x 30 m free along the plan's south edge (`plan.json`, `reserved.airfield`, on that artist's branch). The runway's clear side
   reaches 40 m beyond the plan, so whoever draws the country south of it keeps the trees low there.
 - **New Scotland's** artist keeps a second place in mind, on the tops north of the city (`plan.json`, `airfield`, on that artist's branch). This chart's coast would have to move some 200 m north for it.
-- **A fourth, small piece at Port Harding:** the first 90 m of the grass strip lie west of the plan, a corner of 120 x 90 m. The port's artist has level meadow right up to that edge. This chart's own
+- **A fourth, small piece at Port Harding.** The director wants this strip, for private planes only, once the port's artist agrees: the first 90 m of the grass strip lie west of the plan, a corner of 120 x 90 m. The port's artist has level meadow right up to that edge. This chart's own
   ground still shows the low end of an old inlet just outside it, so the corner must be drawn from the port's plan, not from this chart. The port's west edge is shut today: it would open along
   the corner, y -1670 to -1580, and the corner's own three outer sides are shut instead. The strip lies so far west to keep clear of the
   tidal creek, whose head lies 30 m beyond its east end.
@@ -108,12 +108,12 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
   Port Harding's artist comes first: their page keeps the south side empty on purpose.
 - **New to the game, as far as the papers show:** a plane, a flight, a ticket and a wind sock. At 24 m a second a plane crosses a piece of a thousand metres in 42 seconds, not quite twice as fast as the
   fastest car, so the pieces ahead must load that much sooner. A plane at height h stands 0.766 h higher in the picture than its shadow, so the view has to follow the plane, or it leaves the picture.
-- **The canon** has no word on flying. If the director takes this, the canon and the roadmap need a line; it is not in today's phase.
+- **The canon** has no word on flying. It needs a line, and so does the roadmap, with the rule the director has settled: a ticket can only be bought to a place the player has already reached by sea. It is not in today's phase.
 
 ### For the marinas (section 13 of the design page)
 
-- **A proposal only.** Nothing is drawn, nothing is on the player's chart, no region's rectangle moves. The places are in `marinas.cjs`, `checks/marinas.cjs` tests them, `chart/world-of-marinas.png` shows them.
-- **Three things to draw**, if the director says yes. At Kingsbridge a pier of 120 x 8 m with its yacht on the north side (berth middle -3334, -612) and 15 berths of 12 m in one row along its south side (middle -3355, -636), with a gate, a lamp,
+- **Chosen by the director on 25 December 2026, not drawn yet.** Nothing is on the player's chart, no region's rectangle moves. The places are in `marinas.cjs`, `checks/marinas.cjs` tests them, `chart/world-of-marinas.png` shows them.
+- **Three things to draw**, each by the artist of the place. At Kingsbridge a pier of 120 x 8 m with its yacht on the north side (berth middle -3334, -612) and 15 berths of 12 m in one row along its south side (middle -3355, -636), with a gate, a lamp,
   a pump and a way ashore. The draggers' way from the fish quay runs through that water today; it goes round the pier's west end instead. Between quay and pier lie 30 m, and a lane 12 m broad keeps the 3.4 m a dragger wants at the lowest tide. At East Point a working float along the inner end of the fleet wharf's north side (2492, -219.5), 56 x 16 m, with 2.0 m under it at the lowest tide, so nothing is dug. Five buoys: two at Martin Islands (2826, 1910
   and 2852, 1906), two at Port St. Aubin (-3390, 25 and -3335, 22), one in Fraser's Passage (-1928, -1964). And four small ones for the stern lines: two at Harbour Mouth, two at Martin Islands.
 - **New Scotland's yacht quay and marina are its own artist's** (`plan.json`, `yachts`, on that artist's branch). This page only counts them in.
@@ -124,7 +124,7 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 ### Found while measuring, for the artists concerned
 
 - **Timber Bay, the inner waiting place** (table of section 10.4): it has 7 m at home's lowest tide. Port Harding's artist has since settled how the great tide there runs out into Timber Bay. By that rule 5.2 m are left,
-  and the coastal packet draws 5. One of the two has to give: the place moves east, or the tide slopes off sooner. The same rule, taken by distance alone, would reach into Kingsbridge's harbour, which is drawn for home's tide.
+  and the coastal packet draws 5. One of the two has to give: the place moves east, or the tide slopes off sooner. The same rule, taken by distance alone, would reach into Kingsbridge's harbour, which is drawn for home's tide. The director has settled that it does not: Kingsbridge keeps home's tide.
 - **Two places to wait in the strait.** This chart has the strait roads at 2850, 575; the strait's artist put a waiting ground at 3120, 316. At Martin Islands it is 3225, 1120 here and 3040, 1248 in the islands' plan. One of each should go.
 - **Finnigan's Landing**: two green buoys and a lit one stand inside the circle where ships turn (1194, 698; 1206, 760; 1268, 804).
 - **Fraser's Passage**: this chart had a gap 45 m deep north of Keating's Island, so a boat could go round the tide race. It is closed now, in `lib/bed.cjs` and `ground/RIP.png`; whoever took that picture before should take it again.

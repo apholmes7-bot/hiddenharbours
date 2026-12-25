@@ -23,7 +23,7 @@ function mini(P, X, Y, r) { const near = r.id === 'weekend' || r.id === 'charter
   for (const t of q.trips) for (const l of t.legs) for (const e of [l.from, l.to]) { const id = e.place || e.road || e.name; if (seen.has(id)) continue; seen.add(id); const [x, y] = at(e.at); if (e.place) disc(P, x, y, M.PLACES[e.place].n, COL(M.PLACES[e.place])); else if (e.road) tag(P, x, y, M.ROADS[e.road].n, LIGHT); else { P.disc(x, y, 5, HUE[r.id]); P.disc(x, y, 2, LIGHT); } }
   P.frame(X, Y, SMALL, h, INK); return h; }
 function draw() { const w = 800, mw = Math.round((BOX.x1 - BOX.x0) / K), mh = Math.round((BOX.y1 - BOX.y0) / K), row = 43, hs = Math.round(SMALL / 2), h = MT + mh + 74 + list.length * row + 34 + rooms.length * 22 + 40 + 2 * (hs + 54) + 8, P = new Sheet(w, h, PAGE);
-  P.text('MARINAS: A PROPOSAL', 12, 10, INK, 3); P.text('Where people cruise, and where large yachts can lie.', 12, 38, INK, 2);
+  P.text('MARINAS: THE PLAN', 12, 10, INK, 3); P.text('Where people cruise, and where large yachts can lie.', 12, 38, INK, 2);
   ground(P, mw, mh, high); for (const r of F.list) { const q = box(r.rect); P.frame(...q, EDGE); }
   const links = Q.LINKS.map(Q.link); for (const l of links) { const m = F.long(l.line), n = Math.round(m / K / 9); for (let i = 0; i < n; i++) P.line(...dot(...F.along(l.line, m * i / n)), ...dot(...F.along(l.line, m * (i + .55) / n)), WAY, { w: 2 }); }
   for (const [t, x, y] of NAMES) { const [X, Y] = dot(x, y), n = textW(t, 2), c = high(x, y) > TIDE.high ? (F.where(x, y) ? DRAWN : LAND) : high(x, y) < -12 ? DEEP : SEA; P.fill(Math.round(X - n / 2) - 2, Math.round(Y - 8) - 1, n + 4, 18, c); P.text(t, X, Y - 8, INK, 2, { align: 'c' }); }

@@ -1,6 +1,6 @@
 'use strict';
-/* marinas.cjs: a proposal, as data: where people of the region could lie with their own boats, where large private yachts could, and four rounds they would make over a season.
-   Nothing here is drawn by this chart. Berths marked `drawn` stand in the plan of the artist who draws that place; `kept` means that artist keeps the room and has drawn nothing; `new` is only this chart's proposal.
+/* marinas.cjs: the plan the director chose, as data: where people of the region could lie with their own boats, where large private yachts could, and four rounds they would make over a season.
+   Nothing here is drawn by this chart. Berths marked `drawn` stand in the plan of the artist who draws that place; `kept` means that artist keeps the room and has drawn nothing; `new` is in this plan only and not drawn yet.
    Places are metres in the shared frame. A box is a middle, a length along the heading, a breadth. lib/others.cjs sounds every box in the artists' own height pictures (lib/soundings.json);
    lib/water.cjs works out shelter, swinging room and the ways; the map is marinamap.cjs, the proof checks/marinas.cjs, the words docs/design/world-chart.md section 13. */
 

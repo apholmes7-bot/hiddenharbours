@@ -15,8 +15,8 @@
 The pictures: [`review/01-the-world.png`](../art/rigs/world-chart-1/review/01-the-world.png) first, on a phone. The full paper chart, five
 metres to a dot, is [`chart/world-chart.png`](../art/rigs/world-chart-1/chart/world-chart.png); the plain one with numbers, sizes and doors
 is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png). The three big cities are in section 2.5, the voyages of the cargo ships in
-section 10, what we settled by our own recommendation in section 11, a proposal for airports and small runways in section 12, and one
-for marinas and four cruising rounds in section 13.
+section 10, what we settled by our own recommendation in section 11, a proposal for airports and small runways in section 12, and the
+plan for marinas and four cruising rounds in section 13.
 
 ## 1. The world in ten sentences
 
@@ -654,9 +654,11 @@ hamlets somewhere, which is how such names work. The canon has carried them sinc
 These stand as they were: St Peters, Nine Mile Creek, Rice Point, Cumberland, East Point, Finnigan's Landing, New Scotland.
 
 **Keating's Island** is the long flat rock with a light at the west end of Fraser's Passage, named for the people who kept the light. It was our own offer, and
-the director took it. A web search found no such island on this coast. **Kingsbridge** is the director's. It is also the name of a real town in the south
-of England and of a small farming place in Ontario, so it is worth a second look before it is painted on a board. The official list could not be reached
-from here for either.
+the director took it. **Kingsbridge** is the director's, and it stays. It is also the name of a
+real town in the south of England.
+
+Both were looked up on 25 December 2026 in Canada's official list of place names. The only Kingsbridge in it is a small farming place in Ontario. There is no Keating's Island;
+two islands called Keating Island lie in lakes in Ontario. Neither name stands anywhere in the Atlantic provinces.
 
 ## 9. What reads wrong, and what could not be checked
 
@@ -939,12 +941,21 @@ The director asked us to take our own advice on what was still open. This is wha
 10. **East Water moves 40 m south**, as the Harbour Mouth papers ask; the chart already shows it there.
 11. **The order of building** is that of section 6: the strait, Burnt Point Shore, the Martin Islands, then the rest.
 
+**Settled by the director on 25 December 2026**, on our recommendation:
+
+1. **Marinas.** Section 13 is the plan: a pier with a small marina at Kingsbridge, a plain float at East Point, and five buoys. The digging at Kingsbridge waits until a yacht of 104 m is drawn.
+2. **The great tide stays out of Kingsbridge's harbour.** Port Harding keeps its five metres up and down; Kingsbridge keeps the tide we have at home.
+3. **Port Harding gets a grass strip**, for private planes only, once its artist agrees. Freight comes by sea.
+4. **A ticket** can only be bought to a place the player has already reached by sea.
+5. **Kingsbridge keeps its name.** On the official list of place names in Canada there is only one, a small farming place in Ontario (section 8).
+
 Not settled, and not ours to settle: everything section 5 keeps for a Mi'kmaw, Wolastoqey, Inuit or Innu reader, and every change to other people's files.
 
 ## 12. By air: where runways could go
 
 The director's word: the game will get airports at the major hubs and small runways at a few remote places, for tickets, freight and private planes.
-This section says where we would put them. It is a proposal. Nothing of it is on the player's sea chart, and no airport is drawn.
+This section says where we would put them. Two points are settled: the grass strip at Port Harding and the rule for tickets (section 11). The rest is a proposal.
+Nothing of it is on the player's sea chart, and no airport is drawn.
 
 ![The world plan with the runways and the minutes by air and by sea](../art/rigs/world-chart-1/chart/world-by-air.png)
 
@@ -972,7 +983,7 @@ land would first have to grow some 200 m north. We stay with the low woods acros
 **Hollett's Harbour needs its strip most.** In Hard Winter no cargo ship calls, and a small boat gets in only in mild spells. In Early Spring a small boat can
 follow the open lanes through the ice. That voyage is what the place is for, and the plane must not take it away: the ticket rule in 12.2 sees to that.
 
-**Port Harding asks for a choice.** A strip there costs the land very little, but its artist keeps that side of the harbour empty on purpose, and from the
+**Port Harding gets a strip too, once its artist agrees.** That is the director's choice. A strip there costs the land very little, but its artist keeps that side of the harbour empty on purpose, and from the
 strip there is only a footpath to the town. It also lies less than a kilometre from Kingsbridge's runway.
 
 | | A grass strip on the south meadows | No strip, a road from Kingsbridge instead |
@@ -981,8 +992,7 @@ strip there is only a footpath to the town. It also lies less than a kilometre f
 | What it is good for | private planes, the mail bag, visitors on foot | freight and tickets too: the road comes down the hill into the town street |
 | What it costs the place | the quiet of the south side on the days a plane comes, and a second way in for the few who fly | the port is no longer a place you reach only by water: anybody can come, at any state of the tide |
 
-We would take the strip, for private planes only, with no building and no more than a wind sock, and leave the freight to the ships. If only one strip is
-built, it should be Hollett's Harbour.
+So it is for private planes only, with no building and no more than a wind sock, and the freight stays with the ships. If only one strip can be built at first, it should be Hollett's Harbour.
 
 ### 12.2 By air and by sea
 
@@ -1010,8 +1020,7 @@ from quay to quay. Between New Scotland and Kingsbridge the runways lie farther 
 **The player has shorter ways.** The player's own packet starts off Rice Point (section 11), and from there Kingsbridge is 17 minutes. A small boat with
 an engine needs 22 or 23 from the home wharf (section 2.4). The nearest runway to that wharf is the city's, so a flight west begins with the trip to the city.
 
-**A flight of less than five minutes takes the place of a voyage of eighty.** So we suggest one rule: a ticket can only be bought to a place the player has already
-reached by sea. First you earn the way, then you may skip it.
+**A flight of less than five minutes takes the place of a voyage of eighty.** So the director has settled one rule: a ticket can only be bought to a place the player has already reached by sea. First you earn the way, then you may skip it.
 
 ### 12.3 What the land needs
 
@@ -1047,7 +1056,7 @@ A piece of new ground is only in memory while the player is near it.
 ## 13. Marinas, and people in their own boats
 
 The director's word: more marinas, some large enough for private yachts of 58, 78 and 104 m, and people of the region cruising from one to the next in their own boats.
-This is a proposal. Nothing new is built or drawn for it, and nothing of it is on the player's sea chart.
+The director chose this plan on 25 December 2026. Nothing new is built or drawn for it yet, and nothing of it is on the player's sea chart.
 Nobody has been asked yet: not the artists, and not the readers named in 13.3.
 
 ![The world plan with the marinas, the guest moorings, the anchorages and four rounds](../art/rigs/world-chart-1/chart/world-of-marinas.png)
@@ -1249,7 +1258,7 @@ south wall of today's landing takes a yacht of 78 m without any digging, once th
 
 At Port Harding a yacht of 58 m lies afloat at every tide. But the way over the flats is deep enough for her only while the tide stands higher than about a metre below its middle, some seven hours in twelve.
 
-Kingsbridge's depths are for the tide we have at home, for which its artist draws it. If Port Harding's greater tide were let run in by distance, the pier and the small berths would lose about 1.4 m, too much for both. The two artists have to settle that first.
+Kingsbridge's depths are for the tide we have at home, for which its artist draws it. The director has settled that Port Harding's greater tide stays out of that harbour: it would take about 1.4 m from the pier and the small berths, too much for both. How it slopes off across Timber Bay is for the two artists to work out.
 
 Where she cannot lie, she anchors, and her tender takes people ashore. The room she wants is her own length and four times the depth at the highest tide.
 
