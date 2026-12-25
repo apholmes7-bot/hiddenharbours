@@ -1,5 +1,5 @@
 'use strict';
-/* stage.cjs: puts a picture of East Point together the way the game does: ground and sea, then everything that stands, back to front by the row its foot is on.
+/* stage.cjs: puts a picture of Port St. Aubin together the way the game does: ground and sea, then everything that stands, back to front by the row its foot is on.
      const St = require('./stage.cjs'); const s = St.open([x0, x1, y0, y1], 'night', { season, tide });      region metres
      s.put(cell, X, Y, { key, clip: [x0, x1, y0, y1], flat, lift, out, tint, shadow: false })   s.rope([x, y, z], [x, y, z], sag)   s.lamp([x, y, z], { colour, reach, power })
      s.finish() -> { w, h, px }
@@ -16,7 +16,7 @@ function shadowOf(c) { if (c.shade !== undefined) return c.shade; if (c.shadow) 
 /* what the light cannot reach from outside belongs to the shadow: small gaps inside it are filled, big ones (an arch, a gallows) stay */
 function fill(b, w, h) { const seen = new Uint8Array(w * h), st = []; for (let i = 0; i < w * h; i++) { if (b[i] || seen[i]) continue; const at = []; let edge = false; seen[i] = 1; st.push(i); while (st.length) { const k = st.pop(), x = k % w, y = (k / w) | 0; at.push(k); if (!x || !y || x === w - 1 || y === h - 1) { edge = true; } for (const q of [x && k - 1, x < w - 1 && k + 1, y && k - w, y < h - 1 && k + w]) if (q && !b[q] && !seen[q]) { seen[q] = 1; st.push(q); } } if (!edge && at.length < 420) for (const k of at) b[k] = 255; } }
 function open(box, hour, o = {}) { const [bx0, bx1, by0, by1] = box, season = hour === 'winter' ? 'winter' : o.season || 'summer', H0 = HOURS[hour], light = H0.light || hour, tide = o.tide == null ? P.PICTURE_TIDE : o.tide, X0 = Math.round((bx0 - P.X0) * M) - PAD, Y0 = Math.round((P.Y1 - by1) * M) - PAD, W = Math.round((bx1 - bx0) * M) + 2 * PAD, H = Math.round((by1 - by0) * M) + 2 * PAD, N = W * H, rb = [X0 / M + P.X0, P.Y1 - (Y0 + H) / M, (X0 + W) / M + P.X0, P.Y1 - Y0 / M];
-  const f = G.block(rb, season), base = G.light(f, light, 0, tide), dark = H0.sun ? G.light(f, light, 3, tide) : null, alb = light === 'day' ? base : G.light(f, 'day', 0, tide);
+  const f = G.block(rb, season, { melt: o.melt }), base = G.light(f, light, 0, tide), dark = H0.sun ? G.light(f, light, 3, tide) : null, alb = light === 'day' ? base : G.light(f, 'day', 0, tide);
   const items = [], ropes = [], lamps = [], put = (c, X, Y, q = {}) => { if (!c) throw Error('nothing to put at ' + X + ',' + Y); items.push({ c, x: Math.round((X - P.X0) * M) - X0, y: Math.round((P.Y1 - Y) * M) - Y0, X, Y, key: q.key == null ? Y : q.key, q, n: items.length }); return items[items.length - 1]; };
   /* a lamp of a placed piece, or a free one: [x, y (map), height over the ground there] */
   const lamp = (at, q = {}) => { const k = LAMP[q.type] || LAMP.lamp; lamps.push({ X: at[0], Y: at[1], Z: at[2], c: q.colour || k.c, r: q.reach || k.r, p: q.power || k.p }); };

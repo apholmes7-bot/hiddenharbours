@@ -1,32 +1,47 @@
 'use strict';
-/* painter.cjs: the hand that paints East Point's buildings and pieces. It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
-     1. more colours of this place: silver shingle, tarred boards, red sandstone, salt planks, sheet pile, oilskin, twine;
+/* painter.cjs: the hand that paints Port St. Aubin's buildings and pieces. It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
+     1. more colours of this place: silver tin, grey field stone and lime wash, new deals and squared timber, bread, syrup, October maple;
      2. room for them (that painter counts its colours in one byte; this one in two);
      3. for every pixel, which surface it belongs to, so that a normal and a height can be written beside the picture.
    const A = require('./painter.cjs'); const L = A.piece('auction_hall', 1840, 720, { px: 900, py: 700 });
    Screen: 32 px a metre across, 20.57 px a metre north, 24.51 px a metre up. (px, py) is the foot of the front wall, its middle: north 0, height 0. */
 const fs = require('fs'), path = require('path'), Module = require('module'), zlib = require('zlib');
 const RIG = path.join(__dirname, '../../nmc-outskirts-1/lib/');
-/* colours, dark to light. Each is one worn material of this shore */
+/* colours, dark to light. Each is one worn material of this town. No brick anywhere: what is built is grey stone, lime and board */
 const MORE = {
-  cedar: ['45484a', '585b5b', '6b6d6a', '7e7f79', '908f86', '9f9d92', 'aeab9e', 'bfbbad'],      // shingle gone silver
-  tarred: ['1f2022', '2a2a2b', '353433', '413e3b', '4e4a45', '5d5750'],                          // boards tarred against the wet
-  plank: ['4f4840', '665d51', '7c7263', '918676', 'a39887', 'b3a896', 'c3b9a7', 'd1c8b8'],        // decks bleached by salt
-  wet: ['2e2c2b', '3c3936', '4b4742', '5b564f', '6d675e', '807a70'],                              // the same planks wet
-  stone: ['562f27', '6b4034', '815244', '946553', 'a67965', 'b78d78', 'c8a28c', 'd6b7a2'],                  // red sandstone, cut
-  block: ['553931', '6b493d', '825b4a', '966c58', 'a87f69', 'b9947d', 'c9aa94', 'd6bfab'],                  // breakwater blocks, salted and bleached
-  pile: ['3b2723', '52332b', '6c4334', '86563f', '9b6a4e', 'ad8062'],                             // sheet pile between the tides
+  /* roofs: tin laid new and gone soft silver, and the same metal old */
+  tin: ['4f5a61', '626e75', '76838a', '8a979d', '9daaae', 'b0bbbd', 'c2cbcb', 'd6dcd9'],
+  tinold: ['4a4f52', '5d6365', '707676', '838886', '969a96', 'a9aca6', 'bcbeb6'],
+  /* walls: the grey bedded stone of the hill as it comes, the same cut square, and lime wash over it */
+  stone: ['3f4447', '51575a', '64696b', '777c7c', '8a8e8d', '9d9f9c', 'b0b1ab', 'c4c4bb'],
+  block: ['43484b', '565b5e', '6a6f70', '7e8382', '929693', 'a6a8a3', 'b9bab3', 'cccbc2'],
+  lime: ['85867f', '9d9d94', 'b4b3a8', 'c9c8bb', 'dbd9cc', 'e9e6d9', 'f3f0e5'],
+  render: ['8a7a55', 'a3905f', 'bba66f', 'cfba83', 'dfcd9c', 'ebdcb5'],                          // the yellow house's wash
+  /* wood: silver boards, tarred boards, decks, new sawn deals, squared timber, bark */
+  cedar: ['45484a', '585b5b', '6b6d6a', '7e7f79', '908f86', '9f9d92', 'aeab9e', 'bfbbad'],
+  tarred: ['1f2022', '2a2a2b', '353433', '413e3b', '4e4a45', '5d5750'],
+  plank: ['4f4840', '665d51', '7c7263', '918676', 'a39887', 'b3a896', 'c3b9a7', 'd1c8b8'],
+  wet: ['2e2c2b', '3c3936', '4b4742', '5b564f', '6d675e', '807a70'],
+  deal: ['77552e', '966e3d', 'b48a51', 'cba468', 'dcbb82', 'ead0a0', 'f3e1bf'],
+  baulk: ['473a2f', '5e4e3f', '756350', '8c7862', 'a28e76', 'b7a48c', 'cab9a3'],
+  bark: ['2b2420', '3b322b', '4d4238', '605346', '746656', '897a68'],
+  birch: ['4a4a47', '8b8a82', 'b5b3a9', 'd3d0c5', 'e8e5da'],
   weed: ['2b3222', '3a4329', '4b5531', '5f683b', '757c4a'],
-  oil: ['7a5a12', 'a57a14', 'cf9e1c', 'e8bd34', 'f6d766'],                                         // oilskin
-  twine: ['14433a', '1c5c4c', '27775f', '3f9274', '6cb093'],                                       // green net
-  orange: ['7a3312', 'a64616', 'cf5d1f', 'e87a35', 'f49d5e'],                                      // orange net and floats
-  brine: ['1d3f45', '28535a', '356a70', '48848a', '6aa0a3', '94bdbd'],                             // the harbour's own door colour, faded blue green
-  oxide: ['431e1a', '5b2821', '74342a', '8e4436', 'a65947', 'bb7560'],                             // red oxide: the yard, bottoms, doors
-  ochre: ['6b5226', '86692f', 'a3823c', 'bd9b50', 'd2b36c', 'e3ca8d'],                             // dory buff
+  moss: ['2f3a26', '3d4a2f', '4e5d3a', '617147', '768658'],
+  /* paint and cloth */
+  oil: ['7a5a12', 'a57a14', 'cf9e1c', 'e8bd34', 'f6d766'],
+  twine: ['14433a', '1c5c4c', '27775f', '3f9274', '6cb093'],
+  oxide: ['431e1a', '5b2821', '74342a', '8e4436', 'a65947', 'bb7560'],
+  ochre: ['6b5226', '86692f', 'a3823c', 'bd9b50', 'd2b36c', 'e3ca8d'],
   sage: ['3e4a3f', '51604f', '667761', '7f9078', '9aa991', 'b6c1ab'],
   plum: ['3a2a35', '4e3947', '644b5b', '7c6272', '95808d'],
+  duck: ['1f3a40', '2b4d54', '3a636a', '4e7b81', '6b969a', '93b4b5'],                             // the blue of shutters and carts
+  bread: ['6b3d1c', '8f5626', 'b47434', 'd09349', 'e4b56f', 'f1d49d'],
+  syrup: ['3d1a0c', '5f2a10', '8a4316', 'b5641f', 'd68b35'],
+  copper: ['4c2616', '733a1f', '9c5630', 'bf7544', 'd99a66'],
+  maple: ['4d1f17', '712a1b', '993a1f', 'bd5226', 'd87632', 'e89f4c'],                            // leaves in October
   ice: ['6f93a6', '8fb0bf', 'b0cad4', 'cde0e5', 'e5f0f1', 'f6fafa'],
-  mesh: ['1d2322', '2a3230', '39423f', '4b5551'],                                                  // tarred twine
+  mesh: ['1d2322', '2a3230', '39423f', '4b5551'],
 };
 const cache = {};
 function load(name) { if (cache[name]) return cache[name].exports; const file = RIG + name + '.cjs', m = cache[name] = { exports: {} }; let src = fs.readFileSync(file, 'utf8');

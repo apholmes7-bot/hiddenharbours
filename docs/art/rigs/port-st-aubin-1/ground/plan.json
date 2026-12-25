@@ -2025,6 +2025,98 @@
   },
   "paving": [
    {
+    "id": "paving.psa_cross",
+    "surface": "flags",
+    "poly": [
+     [
+      -73.6,
+      73.6
+     ],
+     [
+      -70.4,
+      73.6
+     ],
+     [
+      -70.4,
+      91.8
+     ],
+     [
+      -73.6,
+      91.8
+     ]
+    ],
+    "what": "a flagged way over the setts, from the great stair to the quay"
+   },
+   {
+    "id": "paving.psa_front",
+    "surface": "flags",
+    "poly": [
+     [
+      -55.6,
+      79.5
+     ],
+     [
+      97,
+      79.5
+     ],
+     [
+      97,
+      80.9
+     ],
+     [
+      -55.6,
+      80.9
+     ]
+    ],
+    "what": "the footway before the shops of the lower street"
+   },
+   {
+    "id": "paving.psa_front_west",
+    "surface": "flags",
+    "poly": [
+     [
+      -157,
+      79.3
+     ],
+     [
+      -106,
+      79.3
+     ],
+     [
+      -106,
+      80.7
+     ],
+     [
+      -157,
+      80.7
+     ]
+    ],
+    "what": "the same before the inn"
+   },
+   {
+    "id": "paving.psa_upper",
+    "surface": "flags",
+    "poly": [
+     [
+      -155,
+      105.3
+     ],
+     [
+      84,
+      105.3
+     ],
+     [
+      84,
+      106.3
+     ],
+     [
+      -155,
+      106.3
+     ]
+    ],
+    "what": "the footway of the upper street"
+   },
+   {
     "id": "paving.psa_quay",
     "surface": "flags",
     "poly": [
@@ -3861,9 +3953,9 @@
     ],
     "size": [
      13,
-     30
+     20
     ],
-    "h": 31,
+    "h": 38,
     "z": 3.4,
     "group": "point",
     "faces": "S",
@@ -3879,11 +3971,11 @@
      ],
      [
       -104,
-      60.29
+      53.86
      ],
      [
       -117,
-      60.29
+      53.86
      ]
     ],
     "door": [
@@ -7997,16 +8089,16 @@
   "paintM2": {
    "Silt": 246558.25,
    "Woodsfloor": 110651,
-   "Grass": 92527.25,
+   "Grass": 92163.5,
    "Mud": 24420.25,
    "Marsh": 13869,
-   "Dirt": 12744.25,
+   "Dirt": 12631,
    "Shingle": 10460,
-   "Path": 8174.5,
+   "Path": 8681.25,
    "Sedge": 6006.5,
    "Tilled": 5340,
-   "Heath": 2949.5,
-   "Ledge": 1943,
+   "Heath": 2949,
+   "Ledge": 1913.75,
    "Lawn": 1212,
    "Shelf": 634,
    "Rockweed": 110.5
@@ -8017,9 +8109,9 @@
    "file": "PortStAubinSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2772857,
-   "fileSha256": "52d00a8ef1c3b9460c3924140021cdad2a6f5d3944e86a740c7a05fe1dfdcfde",
-   "pixelsSha256": "fc8dd6e70576067aa09b826d5ee28076de492df1e49da288438085c3b4e498d6"
+   "fileBytes": 2771182,
+   "fileSha256": "6c066cbb1985bdd8109b12035e4ebefb0f58f69011673f4aa8e9bbc6297da0df",
+   "pixelsSha256": "b8cfae14a3bbd04ec7c57491d032a54061da5c0ca34be02bd854fa37c1309a06"
   },
   "still": {
    "file": "PortStAubinSeabed_StillTex_plan.png",
@@ -8033,17 +8125,17 @@
    "file": "PortStAubinSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 79506,
-   "fileSha256": "81f895c4a13257e1eac74b689b6e319914885be653365f92ecea2f74e273a9f7",
-   "pixelsSha256": "ca35b12da6d8bdb6129764652ada79eaeb5301641aac2c7284ad0c55d41ddb21"
+   "fileBytes": 79216,
+   "fileSha256": "9b566d85d84ffc9282fea91a99b294b86c69fab69346a8f03f844341ea8d41e2",
+   "pixelsSha256": "0d6820766723b05a2cdb57262f4c3b18d13c445227e5d36a2f89dc3d17a1dfc7"
   },
   "splatB": {
    "file": "PortStAubinSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 79188,
-   "fileSha256": "2d61f6784da3847f7caf6a0c9141fb749f51d949b5abe7d8df0f45d3d1a2618f",
-   "pixelsSha256": "eff67f0ad71780d8622fe5c89bb9646360de84a3f29e3271c5c8b68e65e64fda"
+   "fileBytes": 79066,
+   "fileSha256": "d869197dda5d4d0d0a50dc1aa9f4d452087c559f12b106f724b20ac3968c4521",
+   "pixelsSha256": "994dc93fe63f0dd790106a99241f29e9da5113cdbdbf96efac20b979a8dabff6"
   },
   "splatC": {
    "file": "PortStAubinSplatC.png",
@@ -8057,9 +8149,9 @@
    "file": "PortStAubinSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 14891,
-   "fileSha256": "3bdfb428924c539a3c58cc32c3898836c69a420c85bbbfead56a0f2ac8888753",
-   "pixelsSha256": "e4ed685c470248753edd14d3b686b2d61e7f14f392b1266a3eaf22af692495ae"
+   "fileBytes": 14839,
+   "fileSha256": "799bfd2608e7ed45c030e5c087541270ec857730078cd0b0cf106f3d0bbebaec",
+   "pixelsSha256": "97f3f6ed15e3af22333521a0883a6189d376fdb8f22de144790c05b40f2090b5"
   },
   "splatE": {
    "file": "PortStAubinSplatE.png",
@@ -8073,9 +8165,9 @@
    "file": "PortStAubinSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 62730,
-   "fileSha256": "0659ad4a3cd08a1c505c05e3005c3112817864bcd5654dc357b508ca13c7fbad",
-   "pixelsSha256": "42f00d6aff0a9d9a9927fa449cfa1c19337f501b848a241b9a359735c0aaa5ef"
+   "fileBytes": 62747,
+   "fileSha256": "398d82f438190b1c02963c5c62d3ee54cd9124ae1669b2f98697312dd6ddd27e",
+   "pixelsSha256": "396be286e70192ed2cd3a84e82717fe737045a576949bb3950e6ffa5d64689c5"
   }
  }
 }

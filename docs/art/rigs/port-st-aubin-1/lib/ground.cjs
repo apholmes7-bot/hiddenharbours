@@ -1,13 +1,13 @@
 'use strict';
-/* Ground and sea of a region of home country as pictures, 32 px to the metre, any window, any tide, any hour, four seasons.
+/* Ground and river of Port St. Aubin as pictures, 32 px to the metre, any window, any tide, any hour, four seasons.
    A region-agnostic child of new-scotland-1/lib/ground.cjs: ground-10's kinds with their year, pass 9's others, road kit v4 painted in, TerrainLight6's light.
-   Red sandstone and red earth; no granite ramps. The sea is drawn here (sea()), through the light's own grade.
+   Grey bedded stone, laid paving (lib/paving.cjs), a tea-brown river that runs, and that river under ice and snow. The water is drawn here (sea()), through the light's own grade.
 
      const G = require('./ground.cjs').make({ hgt, kind, routes, lines, fetch, level, tide, originX, originY, walked, ... });
      G.picture([x0, y0, x1, y1], 'day', 'summer', tide) -> { w, h, px }        region metres, x east, y north; row 0 is the north edge
 
    Everything that varies is read at its place in the whole region and a window is drawn with a margin that is cut off, so windows meet to the pixel. */
-const path = require('path'), fs = require('fs'), v8 = require('v8'), K = require('./groundKit.cjs'), { PxLang, PxKit8: K8, TerrainLight6: TL6, RoadKit4: R4, WeatherSky, GroundRig10: G10, CoastRig11: C11, VillagePaths10: VP } = K;
+const path = require('path'), fs = require('fs'), v8 = require('v8'), K = require('./groundKit.cjs'), PV = require('./paving.cjs'), { PxLang, PxKit8: K8, TerrainLight6: TL6, RoadKit4: R4, WeatherSky, GroundRig10: G10, CoastRig11: C11, VillagePaths10: VP } = K;
 const M = 32, S = 256, PAD = 48, REL = 2.4, { hash2, h2r } = PxLang, vn = TL6.vn, CL = TL6.CL, md = (a, n) => ((a % n) + n) % n, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 /* the hours. day and dusk are the two every scene piece is drawn at (new-scotland-1/lib/cells.cjs) */
 const SKY = { day: { time: 14, cloud: .1, wind: .3 }, dawn: { time: 6, cloud: .12, fog: .1, wind: .15 }, dusk: { time: 20.75, cloud: .18, wind: .3 }, night: { time: 22.75, cloud: .12, wind: .25 }, storm: { time: 15, cloud: 1, rain: .85, fog: .12, wind: .95, gust: .9 }, fog: { time: 8.5, cloud: .5, fog: .85, wind: .06 }, winter: { time: 13, cloud: .25, wind: .3 } };
@@ -44,7 +44,7 @@ function material(kind, step, v, season, own) { kind = named(kind); const n = KI
 /* ---- winter: snow lies on what is open, ways are trodden dark, the tide keeps the shore bare */
 const SNOW = ['#8ea3b5', '#aec0ce', '#cbd7e0', '#e0e8ed', '#eef3f5'].map(h2r), SLUSH = ['#5f6a72', '#7b8890', '#97a5ad', '#b3c0c7', '#cad5da'].map(h2r), STRAW = ['#4d473b', '#6d634c', '#8d7f5e', '#a99b74', '#c2b68f'].map(h2r), TROD = ['#322e2b', '#433d38', '#574f47', '#696056', '#80766a'].map(h2r);
 /* ---- the sea's bodies, shoal to deep: [down to metres, colour, how much of it lies over the bottom] */
-const BODY = [[.22, '#8fb0a4', .34], [.6, '#76a39b', .52], [1.2, '#5d9091', .7], [2.2, '#487c85', .85], [4, '#386a79', 1], [7.5, '#2e5a6c', 1], [1e9, '#274d61', 1]];
+const BODY = [[.22, '#9b8b69', .34], [.6, '#857758', .52], [1.2, '#72674d', .7], [2.2, '#655c46', .86], [4, '#5a523f', 1], [1e9, '#524b3b', 1]];   /* strong tea with a little sky in it: past two metres nobody sees the bottom */
 const hx = (r) => '#' + r.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
 
 function make(R) {
@@ -54,25 +54,30 @@ function make(R) {
   const kindAt = (X, Y, z) => { const i = Math.floor(X / 4), j = Math.floor(Y / 4), q = clamp(Math.floor((z + 24) * 4), 0, 255), k = ((j + 32768) * 65536 + i + 32768) * 256 + q; let v = KM.get(k); if (!v) KM.set(k, v = R.kind((i + .5) / 8 + oX, oY - (j + .5) / 8, q / 4 - 23.875)); return v; };
   const rag = (x, y) => (vn(x / 9, y / 7, 43) - .5) * 1.3 + (vn(x / 3.2, y / 2.6, 53) - .5) * .9;
 
-  function block(box, season) {
+  function block(box, season, opt) {
+    opt = opt || {};
     season = season || 'summer'; const OX = Math.round((box[0] - oX) * M) - PAD, OY = Math.round((oY - box[3]) * M) - PAD, W = Math.round((box[2] - oX) * M) + PAD - OX, H = Math.round((oY - box[1]) * M) + PAD - OY, N = W * H, t = new PxLang.Tile(W, H), cls = [], base = new Map(), near = new Map(), pud = [], z = new Float32Array(N), still = levelAt ? new Float32Array(N).fill(NaN) : null, fetch = new Float32Array(N);
     t.pal = new Uint16Array(N); t.mark = new Uint32Array(N); t.live = []; const add = (p, c, l) => { t.pals.push(p); cls.push(c); t.live.push(l); return t.pals.length - 1; };
+    const pave = R.paved ? new Uint8Array(N) : null, flow = R.flow ? new Float32Array(N) : null, ice = R.ice && season === 'winter' && opt.ice !== false ? new Uint8Array(N) : null, iceD = ice ? new Float32Array(N) : null; let PB = -1;
     const net = NET.R.length ? R4.network(NET, { w: W, h: H, x0: OX, y0: OY }) : null, has = net && net.groups.length > 0; let zone = null; const ZN = ['', 'dirt', 'path', 'grass', 'sedge']; if (has) { zone = new Uint8Array(N); R4.zones(net, zone, { dirt: 1, path: 2, grass: 3, sedge: 4 }); }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const X = x + OX, Y = y + OY, i = y * W + x, r = rag(X, Y), p0 = at(X + .5, Y + .5), z0 = hgt(p0[0], p0[1]), PX = X + .5 + r * 14, PY = Y + .5 + r * 10, p1 = at(PX, PY), z1 = hgt(p1[0], p1[1]);
+      if (flow) flow[i] = R.flow(p0[0], p0[1]); if (ice) { const q = R.ice(p0[0], p0[1], z0); ice[i] = q[0]; iceD[i] = q[1]; }
+      /* laid stone: its edge is where the mason left it, not ragged like turf */
+      { const pk = pave && R.paved(p0[0], p0[1]); if (pk) { if (PB < 0) { PB = t.pals.length; for (const n of PV.NAMES) pud[add(PV.PALS[n][0], PV.PALS[n][1], 0)] = .5; } const q = PV.at(pk, X, Y); pave[i] = 1; t.pal[i] = PB + q.p; t.band[i] = q.b; t.h[i] = q.h; t.mark[i] = q.m; z[i] = z0; fetch[i] = fetchAt(p0[0], p0[1]); if (R.dry && R.dry(p0[0], p0[1])) z[i] = 1e3; continue; } }
       let [key, v] = kindAt(PX, PY, Math.abs(z1 - z0) > 1 ? z0 : z1); if (v == null) v = .5; if (zone && zone[i]) { const k = ZN[zone[i]], g = named(key); if (k !== 'grass') { key = k; v = .5; } else if (g !== 'grass' && g !== 'lawn' && g !== 'heath') { key = 'grass'; v = .2; } }
       const f = v + r * .16, step = f < .28 ? 0 : f < .75 ? 1 : 2, tx = Math.floor(X / S), ty = Math.floor(Y / S), q = near.get(key) || (near.set(key, []), near.get(key)), gv = key === 'grass' ? Math.floor(hash2(tx, ty, 91) * 3) : 0, s = q[step * 3 + gv] || (q[step * 3 + gv] = material(key, step, gv, season, R.ownYear));
       let b = base.get(s); if (b == null) { b = t.pals.length; base.set(s, b); s.pals.forEach((p, k) => { pud[add(p, s.cls[k], s.live[k] ? 1 : 0)] = s.pud; }); }
       const j = md(Y, S) * S + md(X, S), k = s.t.mark[j], wr = s.wrap[j]; t.pal[i] = b + s.t.pal[j]; t.band[i] = s.t.band[j]; t.h[i] = s.t.h[j] * s.relief / REL; t.mark[i] = k ? ((s.id * 64 + md(ty - (wr >> 1), 8) * 8 + md(tx - (wr & 1), 8)) * 65536 + k) >>> 0 : 0;
       z[i] = z0; fetch[i] = fetchAt(p0[0], p0[1]); if (still) { const l = levelAt(p0[0], p0[1]); if (l != null) still[i] = l; } if (R.dry && R.dry(p0[0], p0[1])) z[i] = 1e3; }
-    const nb = t.pals.length; if (has) { R4.paint(t, net); VP.paint(t, net, { season }); }
+    const nb = t.pals.length; if (has && pave) for (let i = 0; i < N; i++) if (pave[i]) net.role[i] = 0; if (has) { R4.paint(t, net); VP.paint(t, net, { season }); }
     const mine = R.lines.filter(l => l[0] < box[2] + 2 && l[1] > box[0] - 2 && l[2] < box[3] + 2 && l[3] > box[1] - 2); if (mine.length) { const PA = {}; for (const [a, b, c, d, col] of mine) { const p = PA[col || 'W'] || (PA[col || 'W'] = K8.pal(t, col === 'Y' ? '#cea53f' : '#d4d6cd', .5, CL.ROCK)); for (let y = Math.max(0, Math.round((oY - d) * M) - OY); y < Math.min(H, Math.round((oY - c) * M) - OY); y++) for (let x = Math.max(0, Math.round((a - oX) * M) - OX); x < Math.min(W, Math.round((b - oX) * M) - OX); x++) { const i = y * W + x; if (vn((x + OX) / 9, (y + OY) / 9, 77) > .2) { t.pal[i] = p; t.band[i] = 2; } } } }
-    while (cls.length < t.pals.length) cls.push(null); if (season === 'winter' && R.snow > 0) snow(t, z, net && has ? net : null, { W, H, OX, OY, add, still, cls, nb });
+    while (cls.length < t.pals.length) cls.push(null); if (R.tone) for (let i = 0; i < t.pals.length; i++) t.pals[i] = R.tone(t.pals[i], cls[i] == null ? TL6.classify(t.pals[i][2]) : cls[i], CL); if (season === 'winter' && R.snow > 0) snow(t, z, net && has ? net : null, { W, H, OX, OY, add, still, cls, nb, pave, ice, melt: opt.melt || 0 });
     if (t.snow != null && has) for (let i = 0; i < N; i++) if (t.pal[i] === t.snow && net.zr[i] < .1) net.zr[i] = 0;
     const GB = gbuf(t, { relief: REL, cls, wrap: false, elev: z, far: () => 0, fetch }); if (has) { R4.patchG(GB, net); R4.faces(net, t, GB); }
     if (t.snow != null && has) for (let i = 0; i < N; i++) if (t.pal[i] === t.snow && net.role[i]) { GB.nx[i] = GB.ny[i] = 0; GB.nz[i] = 1; GB.ao[i] = Math.max(.96, GB.ao[i]); GB.H[i] = 0; }   /* snow fills the little step at a road's edge */
     for (let i = 0; i < N; i++) { const q = pud[t.pal[i]]; if (q != null && q !== 1) GB.pond[i] *= q; }
-    return { W, H, OX, OY, box, season, t, net: has ? net : null, G: GB, ix: GB.ix, z, still, fetch, occ: new Map() };
+    return { W, H, OX, OY, box, season, t, net: has ? net : null, G: GB, ix: GB.ix, z, still, fetch, flow, ice, iceD, pave, occ: new Map() };
   }
 
   /* a wind-cut drift: a short bowed step in the snow, bright on its back and blue under it */
@@ -81,23 +86,24 @@ function make(R) {
   const tuft = (X, Y) => { for (let e = 0; e < 2; e++) { const cw = 23, ch = 17, X1 = X + e * 11, Y1 = Y + e * 8, c = Math.floor(X1 / cw), r = Math.floor(Y1 / ch), h = hash2(c, r, 103 + e); if (h > 2.4 * (vn(X / 90, Y / 44, 104) - .55)) continue; const cx = 6 + Math.floor(hash2(c, r, 105 + e) * 11), fy = 8 + Math.floor(hash2(c, r, 107 + e) * 8), u = X1 - c * cw - cx, v = fy - (Y1 - r * ch), n = 2 + Math.floor(hash2(c, r, 109 + e) * 3); if (v < 0 || v > 8 || Math.abs(u) > 6) continue; for (let q = 0; q < n; q++) { const b = q * 2 - n + 1, tall = 3 + Math.floor(hash2(c * 7 + q, r, 111 + e) * 3 + hash2(c, r, 113) * 3); if (v < tall && u === b + (v > tall * .55 ? 1 : 0) + (v > 4 ? 1 : 0)) return v === 0 ? 1 : v >= tall - 1 ? 3 : 2; } if (v === 0 && Math.abs(u) < n) return 1; } return -1; };
   /* what the snow does to a tile, before any light: so it takes the hour like everything else */
   function snow(t, z, net, o) {
-    const { W, H, OX, OY, add, cls, nb } = o, N = W * H, bare = new Uint8Array(N), ps = t.snow = add(SNOW, CL.LITTER, 1), pl = add(SLUSH, CL.LITTER, 1), pt = add(TROD, CL.SOIL, 1), pg = add(STRAW, CL.VEG, 1), veg = Uint8Array.from(t.pal, (p) => cls[p] === CL.VEG ? 1 : 0), way = new Uint8Array(N);
+    const { W, H, OX, OY, add, cls, nb, pave, ice, melt } = o, N = W * H, bare = new Uint8Array(N), ps = t.snow = add(SNOW, CL.LITTER, 1), pl = add(SLUSH, CL.LITTER, 1), pt = add(TROD, CL.SOIL, 1), pg = add(STRAW, CL.VEG, 1), veg = Uint8Array.from(t.pal, (p) => cls[p] === CL.VEG ? 1 : 0), way = new Uint8Array(N);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const X = x + OX, Y = y + OY, i = y * W + x, r = rag(X, Y), u = vn(X / 26, Y / 15, 86);
-      if (z[i] < R.high + .35 + (vn(X / 40, Y / 30, 81) - .5) * .7) { bare[i] = 3; continue; }                /* the tide was here */
-      if (R.walked) { const p = at(X + .5 + r * 9, Y + .5 + r * 7); if (R.walked(p[0], p[1])) { bare[i] = 1; way[i] = 1; continue; } }
+      if (!ice && z[i] < R.high + .35 + (vn(X / 40, Y / 30, 81) - .5) * .7) { bare[i] = 3; continue; }
+      if (melt && .55 * vn(X / 118, Y / 58, 121) + .3 * vn(X / 37, Y / 21, 122) + .15 * vn(X / 12, Y / 8, 123) < .24 + .4 * melt) { bare[i] = 4; continue; }   /* March: the ground comes through in patches */                /* the tide was here */
+      if (R.walked) { const p = at(X + .5 + r * 9, Y + .5 + r * 7); if (R.walked(p[0], p[1])) { bare[i] = pave && pave[i] ? 2 : 1; way[i] = 1; continue; } }
       if (net && net.role[i]) { const q = net.routes[net.rid[i]], ro = net.role[i], a = net.A[i] / M + r * .12, d = Math.abs(net.D[i]) / q.hwc, wide = q.w > 7; let c = 0;
         if (ro === 1) { const m = q.snow; c = m === 'none' || m === 'lie' ? 0 : m === 'swept' || m === 'plough' || wide ? (a > .3 + u * .5 ? 2 : 0) : m === 'ruts' && q.ruts ? (Math.abs(Math.abs(net.D[i]) / M - q.ruts.off) < q.ruts.w * .62 + r * .08 ? 1 : 0) : d < .66 + r * .12 ? (q.surf === 'trodden' ? 1 : 2) : 0; }
         else if (ro === R4.RI.walk) c = a > .22 + u * .2 && a < net.BW[i] / M - .2 - u * .25 ? 2 : 0; else if (ro === R4.RI.gutter) c = u > .3 ? 2 : 0; else if (ro === R4.RI.kerb) c = u > .55 ? 2 : 0; if (c) { bare[i] = c; way[i] = c; } } }
     /* a rim of broken grey snow along every way, two to five pixels */
     const rim = (x, y) => { const w = 2 + Math.floor(vn((x + OX) / 11, (y + OY) / 8, 87) * 4); for (const [a, b] of [[w, 0], [-w, 0], [0, w - 1], [0, 1 - w]]) { const u = x + a, v = y + b; if (u >= 0 && v >= 0 && u < W && v < H && way[v * W + u]) return true; } return false; };
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, X = x + OX, Y = y + OY; if (bare[i] === 3) continue; const f = .62 * vn(X / 74 + .6 * vn(X / 31, Y / 17, 88), Y / 21, 85) + .38 * vn(X / 27, Y / 9, 84);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, X = x + OX, Y = y + OY; if (bare[i] > 2) continue; const f = .62 * vn(X / 74 + .6 * vn(X / 31, Y / 17, 88), Y / 21, 85) + .38 * vn(X / 27, Y / 9, 84);
       if (bare[i] === 1) { const b = t.band[i], k = vn(X / 8, Y / 5, 89); t.pal[i] = k > .83 ? pl : pt; t.band[i] = k > .83 ? 1 : k > .62 ? 3 : k < .3 || b < 1 ? 1 : 2; t.h[i] *= .5; t.mark[i] = 0; continue; }
       if (bare[i] === 2) { if (vn(X / 13, Y / 6, 90) > .87) { t.pal[i] = pl; t.band[i] = 1; t.mark[i] = 0; } continue; }
       if (rim(x, y)) { const k = vn(X / 6, Y / 4, 92); t.pal[i] = pl; t.band[i] = k > .6 ? 3 : k < .3 ? 1 : 2; t.h[i] = t.h[i] * .3 + 1; t.mark[i] = 0; continue; }
       /* what stands proud of it: whole marks of the ground below, more where the wind has scoured */
       const thin = 1 - R.snow, sc = vn(X / 58, Y / 26, 93), k = t.mark[i], rock = t.h[i] > 2.2; if (k && t.pal[i] < nb && cls[t.pal[i]] === CL.VEG && hash2(k, 5, 94) < Math.max(0, sc - .56 + thin) * 1.3 && t.band[i] !== 0) { t.live[t.pal[i]] = 1; continue; }
       t.pal[i] = ps; t.band[i] = f > .68 ? 4 : f < .34 ? 2 : 3; { const g = drift(X, Y); if (g) t.band[i] = clamp(t.band[i] + g, 1, 4); } if (rock && t.band[i] > 2) t.band[i]--; t.h[i] = net && net.role[i] ? 0 : t.h[i] * .22; t.mark[i] = 0; }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (t.pal[i] !== ps || !veg[i]) continue; const b = tuft(x + OX, y + OY); if (b >= 0) { t.pal[i] = pg; t.band[i] = b; t.h[i] = .4; } } }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (t.pal[i] !== ps || !veg[i] || pave && pave[i]) continue; const b = tuft(x + OX, y + OY); if (b >= 0) { t.pal[i] = pg; t.band[i] = b; t.h[i] = .4; } } }
 
   /* where a drop in the ground keeps the sun off: walked toward the sun over the height, only near a drop */
   function terrainShade(f, sky, tide) {
@@ -110,9 +116,9 @@ function make(R) {
   /* THE SEA. One tone of a stepped body by the water under it, slow combed patches one step darker, short wavelets with a lit back and a dark foot, long swells where it is open,
      foam along whatever it touches, caps and lanes in wind. Every colour goes through the light's own grade. -> ramps for relight and the painter */
   function sea(f, sky, tide) {
-    const { W, H, OX, OY, z, still, fetch } = f, wind = sky.wind.w, cloud = sky.cloud || 0, dull = clamp((cloud - .35) * 1.1, 0, .75), skyC = h2r(sky.skyC), pale = mix(skyC, [255, 255, 255], .45), night = sky.key === 'moon' || sky.sunI0 < .12, rain = sky.rain || 0, rough = clamp((wind - .45) * 2, 0, 1), ramps = [], elev = new Float32Array(z), N = W * H;
-    for (const [, c] of BODY) { const b = mix(h2r(c), [70, 88, 94], dull); ramps.push([mix(b, [16, 34, 48], .30 + .16 * rough), mix(b, [20, 42, 56], .13 + .13 * rough), b, mix(b, pale, .17), mix(b, pale, .44)].map(v => v.map(Math.round))); } const FROZEN = f.season === 'winter' && R.ice !== false; ramps.push([[118, 146, 152], [154, 178, 182], [190, 208, 208], [220, 231, 229], [243, 248, 246]]);
-    ramps.push([[108, 132, 146], [134, 158, 170], [160, 182, 191], [186, 204, 210], [226, 234, 238]]);   /* ice, and the snow blown on to it */
+    const { W, H, OX, OY, z, still, fetch, flow, ice, iceD } = f, wind = sky.wind.w, cloud = sky.cloud || 0, dull = clamp((cloud - .35) * 1.1, 0, .75), skyC = h2r(sky.skyC), pale = mix(skyC, [255, 255, 255], .45), night = sky.key === 'moon' || sky.sunI0 < .12, rain = sky.rain || 0, rough = clamp((wind - .45) * 2, 0, 1), ramps = [], elev = new Float32Array(z), N = W * H;
+    for (const [, c] of BODY) { const b = mix(h2r(c), [70, 88, 94], dull); ramps.push([mix(b, [26, 26, 30], .34 + .14 * rough), mix(b, [30, 30, 34], .16 + .12 * rough), b, mix(b, mix(skyC, pale, .4), .25), mix(b, pale, .5)].map(v => v.map(Math.round))); } const FROZEN = f.season === 'winter' && R.ice !== false; ramps.push([[118, 146, 152], [154, 178, 182], [190, 208, 208], [220, 231, 229], [243, 248, 246]]);
+    ramps.push([[108, 132, 146], [134, 158, 170], [160, 182, 191], [186, 204, 210], [226, 234, 238]]);   /* ice, and the snow blown on to it */ ramps.push(SNOW, SLUSH);
     const fe = new Float32Array(fetch); if (still) for (let i = 0; i < N; i++) if (still[i] === still[i] && z[i] - still[i] < .4) { const l = still[i]; if (z[i] < l + .03) { elev[i] = tide - clamp(l - z[i], .1, 3); fe[i] = -1; } else elev[i] = Math.max(tide + (FROZEN ? 1 : .27), Math.min(z[i], tide + .22 + z[i] - l)); }
     /* pixels to the nearest thing that is not water, both ways of the window, no further than the margin */
     const CAP = PAD - 4, wet = new Uint8Array(N), sw = new Float32Array(W); for (let x = 0; x < W; x++) sw[x] = TL6.swashAt(x + OX, 0, sky).s; let any = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (elev[i] < tide + sw[x]) { let s = 0; if (R.solid) { const p = at(x + OX + .5, y + OY + .5); s = R.solid(p[0], p[1], tide) ? 1 : 0; } wet[i] = s ? 0 : 1; any |= wet[i]; } }
@@ -129,12 +135,22 @@ function make(R) {
       if (brk && v >= 0 && v < 9) { const k = vn(X / 6, Y / 2.6, 277); if (v < 2) return 8; if (k > .30 + (v - 2) * .07) return v < 5 ? 7 : 6; }
       if (brk && v < 0 && v > -12 && Math.abs(vn(X / 8 + v * .3, Y / 4, 279) - .5) < .05 * (1 + v / 12)) return 5;
       if (v < 0 && v >= -Math.round(4 * r) && vn(X / 21, Y / 3, 280) > .55) return 3; if (v >= 0 && v < 1 + Math.round(1.3 * r)) return r > .45 ? 4 : 3; const f = 1 + Math.round(1.3 * r); if (v >= f && v < f + deep) return v < f + deep * .55 + 2 * (vn(X / 11, row, 281) - .5) ? 6.5 : 1; } return 0; };
+    /* a crack in the ice: long, nearly straight, with a kink or two; one to a patch of eleven metres by five */
+    const crack = (X, Y) => { for (let e = 0; e < 2; e++) { const cw = 360, ch = 150, X1 = X + e * 170, Y1 = Y + e * 71, c = Math.floor(X1 / cw), q = Math.floor(Y1 / ch); if (hash2(c, q, 320 + e) > .42) continue; const L = 120 + hash2(c, q, 322 + e) * 230, u = X1 - c * cw - 5; if (u < 0 || u > L) continue; const sl = (hash2(c, q, 324 + e) - .5) * .5, k1 = hash2(c, q, 326 + e), kink = (a, h) => u > L * a ? (u - L * a) * h : 0, y = 30 + hash2(c, q, 328 + e) * 90 + sl * u + kink(.3 + .2 * k1, (k1 - .5) * .7) + kink(.65, (.5 - k1) * .9) + (vn(u / 9, q + c * 7, 330) - .5) * 5; if (Math.abs(Y1 - q * ch - y) < .55 + .35 * Math.max(0, 1 - u / L)) return true; } return false; };
+    /* the river shut: snow blown over grey ice in long tongues, black ice where the wind has swept it, cracks, slabs heaved up along the shore, and the road: two ruts and a hoof line
+       between berms. k: 1 open ice, 2 the road (d metres from its middle), 4 ice cut and drawn, 5 the heaved edge -> [ramp after the foam's: 1 ice, 2 snow, 3 slush, band] */
+    const frozen = (X, Y, k, d, depth) => { const n = .55 * vn(X / 148 + .5 * vn(X / 51, Y / 23, 302), Y / 33, 303) + .45 * vn(X / 43, Y / 13, 304), cr = crack(X, Y), dr = drift(X, Y);
+      if (k === 4) return [1, vn(X / 60, Y / 22, 307) > .6 ? 1 : 0];
+      if (k === 2) { const rut = Math.abs(d - .82 - (vn(X / 40, Y / 60, 308) - .5) * .3) < .2, hoof = d < .34 && vn(X / 5, Y / 4, 309) > .46; if (rut) return [3, vn(X / 9, Y / 21, 310) > .62 ? 1 : 2]; if (hoof) return [3, 2]; { const w = (vn(X / 23, Y / 17, 318) - .5) * .34; if (d + w > 2.02) return [2, d + w > 2.26 ? 4 : 3]; } return [3, vn(X / 30, Y / 26, 311) > .55 ? 4 : 3]; }
+      if (k === 5) { let f1 = 1e9, f2 = 1e9, c = 0, vy = 0; const gx = Math.floor(X / 24), gy = Math.floor(Y / 13); for (let q = -1; q < 2; q++) for (let p = -1; p < 2; p++) { const cx = (gx + p + .1 + .8 * hash2(gx + p, gy + q, 314)) * 24, cy = (gy + q + .1 + .8 * hash2(gx + p, gy + q, 316)) * 13, d1 = Math.abs(X - cx) * .62 + Math.abs(Y - cy) * 1.05 + .25 * Math.abs((X - cx) * .6 + (Y - cy)); if (d1 < f1) { f2 = f1; f1 = d1; c = hash2(gx + p, gy + q, 317); vy = Y - cy; } else if (d1 < f2) f2 = d1; } if (f2 - f1 < 1.1) return [1, c < .5 ? 1 : 0]; const up = vy < -2; return c < .45 ? [2, up ? 4 : 2] : c < .8 ? [1, up ? 4 : 3] : [1, up ? 3 : 2]; }
+      if (cr) return [1, n > .6 ? 0 : 1]; if (n > .63) return [1, n > .7 ? (vn(X / 34, Y / 9, 315) > .62 ? 2 : 1) : 3]; if (n > .605) return [2, 2]; return [2, clamp(3 + dr + (n < .3 ? 1 : 0), 1, 4)]; };
     const paint = (X, Y, li, depth, db, lit, lvl, colour, fq, mixC, i, P) => {
       if (FROZEN && fe[i] < 0) { const n = .6 * vn(X / 46 + .5 * vn(X / 19, Y / 11, 290), Y / 17, 291) + .4 * vn(X / 17, Y / 7, 292), cr = Math.abs(vn(X / 40 + Y / 90, Y / 26, 293) - .5) < .008 && vn(X / 30, Y / 30, 294) > .4; return colour(P + FOAM + 1, clamp((depth < .2 || n > .60 ? 4 : cr ? 0 : n > .52 ? 3 : n < .36 ? 1 : 2) + flatBand, 0, 4), lit, fq, 0, 0); }
+      if (ice && ice[i] && ice[i] !== 3) { const [rp, b] = frozen(X, Y, ice[i], iceD[i], depth); return colour(P + FOAM + rp, clamp(b + flatBand, 0, 4), lit, fq, 0, 0); }
       const pond = fe[i] < 0, fe1 = pond ? 0 : fe[i], w = pond ? wind * .25 : wind, chop = w * (.35 + .65 * fe1), swell = (.12 + .88 * w) * fe1, big = pond ? 0 : clamp((swell - .45) * 2.2, 0, 1) * clamp(depth / 1.6 - .2, 0, 1), d = D[i]; let dd = depth * (1 + (vn(X / 52, Y / 24, 201) - .5) * .5) + (vn(X / 7, Y / 3, 202) - .5) * .05 * Math.min(1, depth), k = 0; while (dd > BODY[k][0]) k++;
       let tone = 2; const comb = hash2(Math.floor(Y / 2), 1, 203) * .035, broad = .6 * vn(X / 190 + 3, Y / 58, 204) + .4 * vn(X / 66, Y / 21, 205) + comb; if (broad < .40) tone = 1;
       let m = 0, cap = 0; if (big > 0) { const S1 = roll(X, Y, big); if (S1 === 6.5) m = -1; else if (S1 > 4) cap = S1 - 4; else m = S1; }
-      const set = vn(X / 150, Y / 44, 207); if (!m && swell > .16) m = arc(X, Y, 104, 25, 220, .14 + .62 * swell + (set > .5 ? .12 : -.06), 20 + 14 * swell, 44 + 50 * swell, swell > .5 ? 3 : 2); if (!m) m = arc(X, Y, 37, 11, 210, .20 + .5 * chop + (set > .55 ? .22 : -.05), 5, 12 + 16 * chop, 1); if (m === 4 && night) m = 3; if (m) tone = m < 0 ? 0 : m === 1 ? (tone === 1 ? 0 : 1) : m;
+      const set = vn(X / 150, Y / 44, 207); if (!m && swell > .16) m = arc(X, Y, 104, 25, 220, .14 + .62 * swell + (set > .5 ? .12 : -.06), 20 + 14 * swell, 44 + 50 * swell, swell > .5 ? 3 : 2); if (!m) { const v = flow ? flow[i] : 0; if (v > .1) { const Yc = Y + R.lean(X / M + oX) * M | 0, gl = vn(X / 230 + .5 * vn(X / 71, Yc / 31, 253), Yc / 8.5, 251); if (gl > .80 - .16 * v) tone = 3; else if (gl < .10 + .18 * v) tone = Math.min(tone, 1); m = arc(X, Yc, 170, 13, 250, .12 + .5 * v + (set > .5 ? .1 : -.08), 30 + 30 * v, 60 + 90 * v, 1); if (m === 4 && night) m = 3; } } if (!m) m = arc(X, Y, 37, 11, 210, .20 + .5 * chop + (set > .55 ? .22 : -.05), 5, 12 + 16 * chop, 1); if (m === 4 && night) m = 3; if (m) tone = m < 0 ? 0 : m === 1 ? (tone === 1 ? 0 : 1) : m;
       let foam = cap; if (!pond && !cap && d > 0) {
         /* along the edge: a broken line in shelter, a torn lace on an open shore */
         const E = fe1 * (.42 + .75 * w) * (1 + 1.5 * Math.max(0, w - .5)), lace = vn(X / 8.5, Y / 4.2, 230), ew = 1.1 + 6.2 * E * (.35 + .9 * vn(X / 31, Y / 17, 231)); if (d <= ew) { if (lace > .30 - .22 * E + .28 * d / ew) foam = d <= ew * .62 ? 4 : 3; } else if (d < Math.min(38, ew * 4.6) && E > .12) { const u = X >> 1, net = Math.abs(vn(u / 6.5, Y / 5.5, 232) - .5), g = .085 * (1 - d / Math.min(38, ew * 4.6)); if (g > .012 && net < g && vn(u / 9, Y / 7, 233) > .34) foam = net < g * .45 ? 3 : 2; }
@@ -157,8 +173,8 @@ function make(R) {
     G.ix = (x, y) => f.ix(x - OX, y - OY); let lit; try { lit = TL6.relight(G, sky, o); } finally { G.ix = f.ix; } if (f.net) lit = R4.composite(f.net, lit, R4.relightFaces(f.net, sky, { frame: 0, lv }));
     const w = W - 2 * PAD, h = H - 2 * PAD, px = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) px.set(lit.subarray(((y + PAD) * W + PAD) * 4, ((y + PAD) * W + PAD + w) * 4), y * w * 4); return { w, h, px }; }
 
-  const picture = (box, hour, season, tide, shade) => light(block(box, season), hour || 'day', shade || 0, tide);
-  return { block, light, picture, region: R, toPx: (x, y, box) => [Math.round((x - box[0]) * M), Math.round((box[3] - y) * M)], net: NET };
+  const picture = (box, hour, season, tide, shade, opt) => light(block(box, season, opt), hour || 'day', shade || 0, tide);
+  return { block, light, picture, melt: 0, region: R, toPx: (x, y, box) => [Math.round((x - box[0]) * M), Math.round((box[3] - y) * M)], net: NET };
 }
 
 /* A finished day picture brought to another hour, for pieces that carry their own light and have no picture of it (after ground-10's scene10.js shade()) */

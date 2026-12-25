@@ -45,7 +45,7 @@ function height(x, y) {
   } else {
     const din = Math.max(0, -d), top = plateau(x, y), bank = lerp(lerp(prof(BANK, din), prof(REED, din), south ? 1 : sm(352, 392, x)), prof(ROCK, din), point); z = Math.min(bank, top); if (south) z = Math.min(z, 3.8 + (vn(x / 14, y / 9, 13) - .5) * .5);
     if (onApron(x, y)) z = 3.4;
-    for (const b of P.benches) { if (!near(x, y, b.poly, 16)) continue; const s = sdf(x, y, b.poly), w = b.wall; if (s <= 0) z = onApron(x, y) ? z : b.z; else if (s < 14 && !onApron(x, y)) { if (w && y < w[0][1]) { if (x > w[0][0] - 1 && x < w[1][0] + 1) z = Math.min(z, b.foot); } else z = lerp(b.z, z, sm(0, 14, s)); } }
+    for (const b of P.benches) { if (!near(x, y, b.poly, 16)) continue; const s = sdf(x, y, b.poly), w = b.wall; if (s <= 0) z = onApron(x, y) ? z : b.z; else if (s < 14 && !onApron(x, y) && !(b !== P.benches[0] && inside(x, y, P.benches[0].poly))) { if (w && y < w[0][1]) { if (x > w[0][0] - 1 && x < w[1][0] + 1) z = Math.min(z, b.foot); } else z = lerp(b.z, z, sm(0, 14, s)); } }
     for (const b of P.bluffs) { const l = b.line, x0 = l[0][0], x1 = l[l.length - 1][0]; if (x < x0 - 2 || x > x1 + 2) continue; const ly = lineY(l, x) + (vn(x / 5, 1, 27) - .5) * 1.6; if (y < ly - 14 || y > ly + 18) continue; const e = Math.min(sm(x0 - 1, x0 + 9, x), sm(x1 + 1, x1 - 9, x)); if (e <= 0) continue;
       if (y < ly && y > ly - 12) z = lerp(z, Math.min(z, b.foot), e * sm(ly - 12, ly - 4, y)); if (y >= ly) z = lerp(z, Math.max(z, lerp(b.top + (vn(x / 7, 3, 28) - .5) * 1.2, z, sm(ly + 5, ly + 18, y))), e); }
     /* the pond lies in a hollow; the brook has cut its own bed */

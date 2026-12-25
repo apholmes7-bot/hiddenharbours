@@ -93,6 +93,7 @@ P.lanes = [
 P.yards = [ // worn to earth where people work and hang and stack
   [[124, 62], [240, 62], [240, 92], [124, 94]], [[-216, 60], [-176, 60], [-176, 96], [-216, 94]], [[-56, 90], [58, 90], [58, 97.6], [-56, 97.6]], [[-222, 112], [-192, 112], [-192, 140], [-222, 140]], [[-164, 199], [-134, 199], [-134, 219], [-164, 219]], [[288, 3], [320, 3], [318, 21], [286, 20]]];
 P.squares = [ // paved whole, not as a way
+  { id: 'paving.psa_cross', surface: 'flags', poly: [[-73.6, 73.6], [-70.4, 73.6], [-70.4, 91.8], [-73.6, 91.8]], what: 'a flagged way over the setts, from the great stair to the quay' }, { id: 'paving.psa_front', surface: 'flags', poly: [[-55.6, 79.5], [97, 79.5], [97, 80.9], [-55.6, 80.9]], what: 'the footway before the shops of the lower street' }, { id: 'paving.psa_front_west', surface: 'flags', poly: [[-157, 79.3], [-106, 79.3], [-106, 80.7], [-157, 80.7]], what: 'the same before the inn' }, { id: 'paving.psa_upper', surface: 'flags', poly: [[-155, 105.3], [84, 105.3], [84, 106.3], [-155, 106.3]], what: 'the footway of the upper street' },
   { id: 'paving.psa_quay', surface: 'flags', poly: [[-101, 58], [100, 58], [100, 73.6], [-101, 73.6]], what: 'the long quay' }, { id: 'paving.psa_point', surface: 'flags', poly: [[-126, 30], [-101, 30], [-101, 73.6], [-103.4, 73.6], [-103.6, 41], [-126, 40]], what: 'before the church and down its east side' },
   { id: 'paving.psa_market', surface: 'setts', poly: [[-104, 73.6], [-56, 73.6], [-56, 97.6], [-104, 97.6]], what: 'the market square' }];
 P.paths = [
@@ -112,7 +113,7 @@ P.paths = [
 const L = (id, what, x, y, w, d, h, z, group, o) => Object.assign({ id: 'lot.psa_' + id, what, at: [x, y], size: [w, d], h, z, group, faces: 'S', art: 'new' }, o);
 P.lots = [
   /* the church point */
-  L('church', 'the church and its silver spire', -110.5, 41, 13, 30, 31, 3.4, 'point'), L('priest', 'the priest\'s house', -147, 44, 11, 9, 8.6, 3.4, 'point'),
+  L('church', 'the church and its silver spire', -110.5, 41, 13, 20, 38, 3.4, 'point'), L('priest', 'the priest\'s house', -147, 44, 11, 9, 8.6, 3.4, 'point'),
   /* the long quay */
   L('port_office', 'the harbour office and the weigh house', -47, 66, 8, 5, 6.2, 3.4, 'quay'), L('salt', 'the salt and timber warehouse, stone', 68, 82, 19, 10, 12, 4, 'quay'), L('cask', 'the cask store: syrup, herring, cheese', 87.4, 83, 15, 9, 9.6, 4, 'quay'),
   /* the lower street and the market square, west to east */
