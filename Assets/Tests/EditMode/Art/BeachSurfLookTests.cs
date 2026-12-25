@@ -61,6 +61,34 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(zone < zoneLook && zoneLook < call, "the bore's residue reads the same one look");
         }
 
+        /// <summary>
+        /// On a flat shore or a bar the shore share is small, so where the breaker's gate falls away the old foam is read
+        /// partly as open-water lace. Inside the break it also gets headroom (_SurfJoin.z). If the two together lift a full
+        /// strand over the top tone's cut, the lace turns full white under one depth contour: a ruled line with bright teeth.
+        /// </summary>
+        [Test]
+        public void OldFoam_AtTheBreakersOuterShoulder_NeverReachesTheTopTone_OnAFlatShore()
+        {
+            string mat = Mat();
+            float look = MatValue(mat, "_SurfShoreLook"), thin = MatValue(mat, "_WashSheetOpacity"), cut = MatValue(mat, "_ShoreFoamCut");
+            float headroom = MatValue(mat, "_SurfJoin", "b"), least = MatValue(mat, "_SurfShoreResidue", "a");
+            for (float breaking = 0.01f; breaking <= 1f; breaking += 0.01f)
+            {
+                float share = look * Mathf.Max(breaking, least);   // no shore share at all: the flattest shore
+                float strand = (1f - share * (1f - thin)) * (1f + headroom * look * breaking);
+                Assert.Less(strand, cut, $"breaking {breaking:F2}: a full strand of old foam reads as fresh white");
+            }
+            Assert.LessOrEqual(least, 0.9f, "a whole share only moves the ruled line to the deposit's own outer edge");
+        }
+
+        static float MatValue(string mat, string name, string channel = null)
+        {
+            string pattern = channel == null ? $@"\n    - {name}: ([-0-9.eE]+)\n" : $@"\n    - {name}: \{{[^}}\n]*\b{channel}: ([-0-9.eE]+)";
+            var m = System.Text.RegularExpressions.Regex.Match(mat, pattern);
+            Assert.IsTrue(m.Success, "missing in the material: " + name);
+            return float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         // ---- the shore surf by age ----------------------------------------------------------------------------
 
         [Test]
