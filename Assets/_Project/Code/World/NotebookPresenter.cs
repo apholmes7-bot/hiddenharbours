@@ -51,7 +51,7 @@ namespace HiddenHarbours.World
     /// can never leave the player unable to walk.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class NotebookPresenter : MonoBehaviour
+    public sealed partial class NotebookPresenter : MonoBehaviour
     {
         /// <summary>Where the baked pieces live — the kit's own answer, not a second copy of it.</summary>
         public const string ArtFolder = NotebookKit.ArtFolder;
@@ -78,17 +78,9 @@ namespace HiddenHarbours.World
         public const float RoomFraction = 0.859f;
 
         // ---- the baked pieces, all optional -------------------------------------------------------
-
-        [SerializeField] private Sprite _stock;
-        [SerializeField] private Sprite _box;
-        [SerializeField] private Sprite _boxTicked;
         [SerializeField] private Sprite _currentMark;
-        [SerializeField] private Sprite _tab;
-        [SerializeField] private Sprite _ribbon;
         [SerializeField] private Sprite _select;
         [SerializeField] private Sprite _cursor;
-        [SerializeField] private Sprite _markNext;
-        [SerializeField] private Sprite _markPrev;
         [SerializeField] private Sprite _stampDone;
 
         [Tooltip("The kit's face, baked to a custom Font asset. Null falls back to the built-in " +
@@ -214,6 +206,7 @@ namespace HiddenHarbours.World
         private void OnDestroy()
         {
             if (_instance == this) _instance = null;
+            ReleasePagePictures();
             ReleasePolaroids();
         }
 
@@ -252,21 +245,12 @@ namespace HiddenHarbours.World
         /// from Resources the first time it opens (<see cref="EnsureArt"/>). Anything wired here WINS —
         /// only the nulls are filled in.</para>
         /// </summary>
-        public void WireKitArt(Sprite stock = null, Sprite box = null, Sprite boxTicked = null,
-                               Sprite currentMark = null, Sprite tab = null, Sprite ribbon = null,
-                               Sprite select = null, Sprite cursor = null, Sprite markNext = null,
-                               Sprite markPrev = null, Sprite stampDone = null, Font face = null)
+        public void WireKitArt(Sprite currentMark = null,
+                               Sprite select = null, Sprite cursor = null, Sprite stampDone = null, Font face = null)
         {
-            if (stock != null) _stock = stock;
-            if (box != null) _box = box;
-            if (boxTicked != null) _boxTicked = boxTicked;
             if (currentMark != null) _currentMark = currentMark;
-            if (tab != null) _tab = tab;
-            if (ribbon != null) _ribbon = ribbon;
             if (select != null) _select = select;
             if (cursor != null) _cursor = cursor;
-            if (markNext != null) _markNext = markNext;
-            if (markPrev != null) _markPrev = markPrev;
             if (stampDone != null) _stampDone = stampDone;
             if (face != null) _face = face;
         }
@@ -289,6 +273,7 @@ namespace HiddenHarbours.World
             _notes = notes;
             _flags = flags;
             _caught = caught;
+            _pageSource = null;
 
             // Wired EXPLICITLY, so the runtime defaults stand down — including when an argument is null.
             // A test that wants an empty book must be able to say so, and "you passed nothing" and "you
@@ -351,17 +336,9 @@ namespace HiddenHarbours.World
         {
             if (_artResolved) return;
             _artResolved = true;
-
-            if (_stock == null) _stock = LoadPiece(NotebookKit.ShippedStock);
-            if (_box == null) _box = LoadPiece(NotebookKit.ShippedBox);
-            if (_boxTicked == null) _boxTicked = LoadPiece(NotebookKit.PieceBoxTicked);
             if (_currentMark == null) _currentMark = LoadPiece(NotebookKit.ShippedCurrentMark);
-            if (_tab == null) _tab = LoadPiece(NotebookKit.ShippedTab);
-            if (_ribbon == null) _ribbon = LoadPiece(NotebookKit.PieceRibbon);
             if (_select == null) _select = LoadPiece(NotebookKit.ShippedSelect);
             if (_cursor == null) _cursor = LoadPiece(NotebookKit.PieceCursorHand);
-            if (_markNext == null) _markNext = LoadPiece(NotebookKit.PieceMarkNext);
-            if (_markPrev == null) _markPrev = LoadPiece(NotebookKit.PieceMarkPrev);
             if (_stampDone == null) _stampDone = LoadPiece(NotebookKit.PieceStampDone);
             if (_face == null) _face = LoadFace();
         }
@@ -401,6 +378,7 @@ namespace HiddenHarbours.World
             _flags = NotebookContentSource.Flags();
             if (_gearSource == null) WireGear(null);
             if (_photos == null) WirePhotos(null);
+            if (_pageSource == null) WirePages(null);
         }
 
         // ---- open / close ----------------------------------------------------------------------------
@@ -504,7 +482,9 @@ namespace HiddenHarbours.World
             // as a fresh push the next time it opens, and the book would open on the wrong tab.
             _lastAxis = Vector2.zero;
 
+            ForgetPlaces();
             if (_root != null) _root.SetActive(false);
+            LetPagesGo();
             EventBus.Publish(new NotebookShown(false));
         }
 
@@ -518,6 +498,7 @@ namespace HiddenHarbours.World
         {
             Fit = FitForScreen();
 
+            string showing = TabIndex < _tabs.Count ? _tabs[TabIndex].Key : null;
             _tabs.Clear();
             IReadOnlyList<NotebookGearHolding> gear = null;
             if (_gearSource != null)
@@ -527,20 +508,24 @@ namespace HiddenHarbours.World
             }
             IReadOnlyList<NotebookPhotoEntry> photos = _photos?.Invoke();
             NotePhotos(photos);
+            IReadOnlyList<CaughtSpeciesEntry> caught = _caught?.Invoke();
             var built = NotebookContent.Build(
                 _quests?.Invoke(), _knowledge?.Invoke(), _notes?.Invoke(), _flags, Fit.Cols,
-                droppedTabs: null, caught: _caught?.Invoke(), gear: gear, gearPage: _gearPage,
-                photos: photos);
-            _tabs.AddRange(built);
+                droppedTabs: null, caught: caught, gear: gear, gearPage: _gearPage,
+                photos: photos, maxTabs: _pageSource != null ? int.MaxValue : NotebookKit.MaxTabs);
+            if (_pageSource != null) built = _pageSource.Weave(built, caught, photos, Fit);
+            _tabs.AddRange(NotebookTabGroups.Arrange(built));
 
             if (_tabs.Count == 0)
             {
                 _spreads = new List<NotebookSpread>();
+                _drawings = Array.Empty<NotebookPageDrawing>();
                 return;
             }
 
-            TabIndex = Mathf.Clamp(TabIndex, 0, _tabs.Count - 1);
-            _spreads = NotebookLayout.Paginate(_tabs[TabIndex].Blocks, Fit.Cols, Fit.Lines);
+            int same = showing != null ? TabIndexOf(showing) : -1;
+            TabIndex = same >= 0 ? same : Mathf.Clamp(TabIndex, 0, _tabs.Count - 1);
+            FlowTab();
             SpreadIndex = Mathf.Clamp(SpreadIndex, 0, Mathf.Max(0, _spreads.Count - 1));
         }
 
@@ -558,8 +543,8 @@ namespace HiddenHarbours.World
             return NotebookLayout.Fit(Mathf.RoundToInt(w * RoomFraction), Mathf.RoundToInt(h * RoomFraction));
         }
 
-        /// <summary>Select a stub. Turning to a tab always opens it at its FIRST spread — a book
-        /// remembers where its ribbon is, not where every tab was left.</summary>
+        /// <summary>Select a stub. The tab opens at its first spread; a press on a closed group's stub goes back
+        /// to where that group was left instead (<see cref="OpenChip"/>), for as long as the book is open.</summary>
         public void SelectTab(int index)
         {
             if (_tabs.Count == 0) return;
@@ -567,14 +552,7 @@ namespace HiddenHarbours.World
             int wrapped = ((index % _tabs.Count) + _tabs.Count) % _tabs.Count;
             if (wrapped == TabIndex) return;
 
-            TabIndex = wrapped;
-            SpreadIndex = 0;
-            _spreads = NotebookLayout.Paginate(_tabs[TabIndex].Blocks, Fit.Cols, Fit.Lines);
-            if (IsOpen)
-            {
-                Rebuild();
-                EventBus.Publish(new NotebookPageTurned(true));
-            }
+            OpenAt(wrapped, 0);
         }
 
         /// <summary>Turn a page. Clamped rather than wrapped: running off the end of a book puts you at
@@ -614,7 +592,7 @@ namespace HiddenHarbours.World
             bool wasX = Mathf.Abs(_lastAxis.x) > Off;
             bool wasY = Mathf.Abs(_lastAxis.y) > Off;
 
-            if (!wasY && Mathf.Abs(axis.y) > On) SelectTab(TabIndex + (axis.y > 0f ? -1 : 1));
+            if (!wasY && Mathf.Abs(axis.y) > On) StepChip(axis.y > 0f ? -1 : 1);
             if (!wasX && Mathf.Abs(axis.x) > On) TurnPage(axis.x > 0f ? 1 : -1);
 
             _lastAxis = axis;
@@ -645,7 +623,8 @@ namespace HiddenHarbours.World
         ///
         /// <para><b>The move axis turns pages and picks tabs</b>, through <see cref="DriveAxis"/>, which
         /// is edge-latched: a held key steps once, not once per frame. The claim raised in
-        /// <see cref="Open"/> is what stops the same push also walking the fisher.</para>
+        /// <see cref="Open"/> is what stops the same push also walking the fisher. A mouse or a finger
+        /// presses the stubs, the bottom corners and the lines of a list (<see cref="PressAt"/>).</para>
         /// </summary>
         private void Update()
         {
@@ -677,6 +656,8 @@ namespace HiddenHarbours.World
             if (CancelPressed(kb, pad) || InteractPressed(kb, pad) || OpenKeyPressed(kb)) { Close(); return; }
 
             DriveAxis(ReadAxis(kb, pad));
+            ReadPointer();
+            FollowTheTide();
         }
 
         /// <summary>
@@ -756,17 +737,7 @@ namespace HiddenHarbours.World
             // place — so the old spread would still be parented and drawing while the new one was
             // added under it, and a page turn would show both leaves at once for a frame. Taking them
             // out of the hierarchy now makes the swap atomic; the deferred Destroy still collects them.
-            for (int i = _bookRect.childCount - 1; i >= 0; i--)
-            {
-                GameObject child = _bookRect.GetChild(i).gameObject;
-                child.transform.SetParent(null, false);
-                child.SetActive(false);
-                // Deferred Destroy needs a frame to defer TO. Outside play mode there is not one, and
-                // Unity refuses the call by name — so an EditMode test or an editor preview that opens
-                // the book a second time would log an error rather than redraw. The detach above has
-                // already made the swap atomic; this only chooses who collects the corpses.
-                if (Application.isPlaying) Destroy(child); else DestroyImmediate(child);
-            }
+            TakePiecesDown();
 
             int cols = Fit.Cols, lines = Fit.Lines;
             _bookRect.sizeDelta = new Vector2(NotebookKit.SpreadWidthFor(cols), NotebookKit.SpreadHeightFor(lines));
@@ -774,17 +745,21 @@ namespace HiddenHarbours.World
 
             // The cover, then the two leaves, then the fore-edge stubs.
             AddPiece(_bookRect, "Cover", null, 0, 0,
-                     NotebookKit.SpreadWidthFor(cols), NotebookKit.SpreadHeightFor(lines), CoverInk);
+                     CoverWidth, NotebookKit.SpreadHeightFor(lines), CoverInk);
 
             int inset = NotebookKit.CoverPad + NotebookKit.Edge;
             int pageW = NotebookKit.PageWidthFor(cols), pageH = NotebookKit.PageHeightFor(lines);
 
             NotebookSpread spread = _spreads.Count > 0 ? _spreads[SpreadIndex] : new NotebookSpread();
 
-            DrawLeaf(spread.Left, inset, inset, pageW, pageH, cols, lines);
-            DrawLeaf(spread.Right, inset + pageW + NotebookKit.Gutter, inset, pageW, pageH, cols, lines);
+            NotebookPageDrawing drawing = Drawing;
+            _plain = drawing != null && drawing.Plain;
+            RectTransform left = DrawLeaf(spread.Left, inset, inset, pageW, pageH, cols, lines);
+            RectTransform right = DrawLeaf(spread.Right, inset + pageW + NotebookKit.Gutter, inset, pageW, pageH, cols, lines);
+            if (drawing != null) DrawMarks(drawing, left, right);
 
-            DrawTabs(inset + 2 * pageW + NotebookKit.Gutter, inset);
+            DrawRibbon(inset + pageW + 1);
+            DrawTabs();
             DrawPageMarks(inset, inset, pageW, pageH);
             DrawPurse(inset + pageW + NotebookKit.Gutter, inset, pageW);
             DrawRegister(inset, inset, pageW);
@@ -806,35 +781,32 @@ namespace HiddenHarbours.World
         /// </summary>
         private void DrawPurse(int x, int y, int pageW)
         {
+            if (_plain) return;   // the album is unruled paper with prints on it; every other page has the money
+            if (Drawing != null)
+            {
+                // A drawn page letters its own heading there, so the purse stands at the leaf's foot.
+                _purseLabel = AddText(_bookRect, PurseLine(), x + NotebookPen.TitleX,
+                                      y + NotebookKit.PageHeightFor(Fit.Lines) - FootHeight,
+                                      pageW - NotebookPen.TitleX - FootMarkLane, InkFaint);
+                return;
+            }
+
             int w = pageW - NotebookKit.PadL - NotebookKit.PadR;
             _purseLabel = AddText(_bookRect, PurseLine(), x + NotebookKit.PadL, y + 2, w,
                                   InkStrong, TextAnchor.UpperRight);
         }
 
-        private void DrawLeaf(NotebookLeaf leaf, int x, int y, int pageW, int pageH, int cols, int lines)
+        private RectTransform DrawLeaf(NotebookLeaf leaf, int x, int y, int pageW, int pageH, int cols, int lines)
         {
-            RectTransform page = AddPiece(_bookRect, "Leaf", _stock, x, y, pageW, pageH, PaperInk);
-
-            // The printed margin rule — the lane the pointing hand rests over.
-            AddPiece(page, "MarginRule", null, NotebookKit.PadL + NotebookKit.CursorLane - 1,
-                     NotebookKit.HeadHeight, 1, lines * NotebookKit.Pitch, RuleInk);
+            RectTransform page = DrawPaper(x, y, pageW, pageH, lines);
+            if (_plain) return page;
 
             int titleX = NotebookKit.PadL + NotebookKit.CursorLane;
             int textX = titleX + NotebookKit.BoxLane;
             int titleW = NotebookKit.CellWidth * NotebookKit.TitleColsFor(cols) - 1;
             int textW = NotebookKit.CellWidth * cols - 1;
 
-            for (int r = 0; r < lines; r++)
-            {
-                int rowY = NotebookKit.HeadHeight + r * NotebookKit.Pitch;
-
-                // Every ruled line is printed, whether or not anything sits on it — it is stock, not
-                // decoration that follows the text.
-                AddPiece(page, "Rule", null, NotebookKit.RuleInset, rowY + NotebookKit.RuleRow,
-                         pageW - 2 * NotebookKit.RuleInset, 1, RuleInk);
-            }
-
-            if (leaf == null) return;
+            if (leaf == null) return page;
 
             foreach (NotebookPlacement placement in leaf.Placements)
             {
@@ -849,12 +821,7 @@ namespace HiddenHarbours.World
                     if (row.HasBox)
                     {
                         bool ticked = row.State == NotebookStepState.Done;
-                        Sprite boxSprite = ticked && _boxTicked != null ? _boxTicked : _box;
-                        AddPiece(page, "Box", boxSprite,
-                                 titleX + (NotebookKit.BoxLane - NotebookKit.BoxSize) / 2,
-                                 rowY + NotebookKit.BaselineRow - NotebookKit.BoxSize + 1,
-                                 NotebookKit.BoxSize, NotebookKit.BoxSize,
-                                 ticked ? InkStrong : Ink);
+                        DrawBox(page, titleX, rowY + NotebookKit.BaselineRow - BoxPx + 1, ticked);
 
                         if (row.State == NotebookStepState.Current)
                         {
@@ -898,6 +865,7 @@ namespace HiddenHarbours.World
                              NotebookKit.HeadHeight + placement.Row * NotebookKit.Pitch, 25, 10, GoldInk);
                 }
             }
+            return page;
         }
 
         /// <summary>The name of a drawn picture, and of the paper placeholder drawn where an id has none —
@@ -954,6 +922,7 @@ namespace HiddenHarbours.World
         private sealed class PolaroidPicture
         {
             public string Thumbnail;
+            public int Less;
             public Texture2D Texture;
             public Sprite Sprite;
         }
@@ -1034,11 +1003,11 @@ namespace HiddenHarbours.World
             return card;
         }
 
-        private Sprite PolaroidSprite(int number, string thumbnail, out int width, out int height)
+        private Sprite PolaroidSprite(int number, string thumbnail, out int width, out int height, int less = 1)
         {
             width = height = 0;
             if (string.IsNullOrEmpty(thumbnail)) return null;
-            if (_polaroids.TryGetValue(number, out PolaroidPicture held) && held.Thumbnail == thumbnail &&
+            if (_polaroids.TryGetValue(number, out PolaroidPicture held) && held.Thumbnail == thumbnail && held.Less == less &&
                 held.Sprite != null)
             {
                 width = held.Texture.width;
@@ -1047,6 +1016,15 @@ namespace HiddenHarbours.World
             }
             Color32[] pixels = PhotoThumbnail.Decode(thumbnail, out width, out height);
             if (pixels == null) return null;
+            if (less > 1)
+            {
+                int w = Mathf.Max(1, width / less), h = Mathf.Max(1, height / less);
+                var small = new Color32[w * h];
+                PhotoThumbnail.Average(pixels, width, height, small, w, h);
+                pixels = small;
+                width = w;
+                height = h;
+            }
             if (held != null) Release(held);
 
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
@@ -1059,7 +1037,7 @@ namespace HiddenHarbours.World
             texture.Apply(false, true);
             Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0f, 1f), 1f);
             sprite.hideFlags = HideFlags.DontSave;
-            _polaroids[number] = new PolaroidPicture { Thumbnail = thumbnail, Texture = texture, Sprite = sprite };
+            _polaroids[number] = new PolaroidPicture { Thumbnail = thumbnail, Less = less, Texture = texture, Sprite = sprite };
             return sprite;
         }
 
@@ -1081,61 +1059,10 @@ namespace HiddenHarbours.World
             if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
         }
 
-        private void DrawTabs(int x, int y)
-        {
-            for (int i = 0; i < _tabs.Count && i < NotebookKit.MaxTabs; i++)
-            {
-                int tabY = y + NotebookKit.TabTop + i * (NotebookKit.TabHeight + NotebookKit.TabGap);
-
-                // ⚠ TabChipWidth, not TabCol: the kit's chip is "the tab column plus the 9 px it
-                // stands proud of the fore-edge", and those 9 px are exactly what a five-character
-                // label needs — ChipChars × CellWidth = 25 px against TabCol's 22 px lane. Drawn at
-                // TabCol, TASKS overflowed its own chip (found on the 2026-08-20 eyeball proofs).
-                // The selected stub is the kit's "on" state: pulled out, inked edge, lit top row. A
-                // tint alone cannot carry it: a baked chip draws white, so the gold never showed.
-                bool on = i == TabIndex;
-                RectTransform chip = AddPiece(_bookRect, "Tab", _tab, on ? x + NotebookKit.TabPull : x, tabY,
-                                              NotebookKit.TabChipWidth, NotebookKit.TabHeight,
-                                              on ? GoldInk : TabInk);
-                if (on) DrawTabOn(chip);
-
-                // The chip clips at the kit's cap, applied here rather than at the model, so the full
-                // label stays readable to anything that wants it.
-                string label = _tabs[i].Label ?? "";
-                if (label.Length > NotebookKit.ChipChars) label = label.Substring(0, NotebookKit.ChipChars);
-
-                AddText(chip, label, NotebookKit.TabPad, NotebookKit.TabPad - 1,
-                        NotebookKit.TabChipWidth - 2 * NotebookKit.TabPad,
-                        i == TabIndex ? InkStrong : Ink);
-            }
-
-            if (_ribbon != null && _tabs.Count > 0)
-            {
-                AddPiece(_bookRect, "Ribbon", _ribbon, x - NotebookKit.RibbonWidth - 1, y, 5, 26, GoldInk);
-            }
-        }
-
-        /// <summary>The "on" stub's ink, drawn over the card in the rig's order: an ink line down the
-        /// end nearest the page and along the top, and a paper-lit row under the top line. Its outer
-        /// end takes the gold band, the one warm accent the shared palette keeps for the selected stub.</summary>
-        private void DrawTabOn(RectTransform chip)
-        {
-            int w = NotebookKit.TabChipWidth, h = NotebookKit.TabHeight;
-            AddPiece(chip, "TabOnGold", null, w - NotebookKit.TabPull, 0, NotebookKit.TabPull, h, GoldInk);
-            AddPiece(chip, "TabOnEdge", null, 0, 0, NotebookKit.Edge, h, InkStrong);
-            AddPiece(chip, "TabOnTop", null, 0, 0, w, NotebookKit.Edge, InkStrong);
-            AddPiece(chip, "TabOnLit", null, NotebookKit.Edge, NotebookKit.Edge,
-                     w - NotebookKit.Edge - NotebookKit.TabPull, NotebookKit.Edge, PaperInk);
-        }
-
         private void DrawPageMarks(int x, int y, int pageW, int pageH)
         {
-            if (HasPrevSpread)
-                AddPiece(_bookRect, "Prev", _markPrev, x + NotebookKit.PadL, y + pageH - 8, 5, 7, InkFaint);
-
-            if (HasNextSpread)
-                AddPiece(_bookRect, "Next", _markNext,
-                         x + 2 * pageW + NotebookKit.Gutter - NotebookKit.PadR - 5, y + pageH - 8, 5, 7, InkFaint);
+            if (HasPrevSpread) DrawArrow("Prev", x + 3, y + pageH - 9, -1);
+            if (HasNextSpread) DrawArrow("Next", x + 2 * pageW + NotebookKit.Gutter - 7, y + pageH - 9, 1);
         }
 
         // ---- the purse ----------------------------------------------------------------------------------
@@ -1404,7 +1331,7 @@ namespace HiddenHarbours.World
         /// open letters them then; an empty register letters nothing).</summary>
         private void EnsureRegisterLabels()
         {
-            if (_bookRect == null) return;
+            if (_bookRect == null || Drawing != null) return;   // a drawn page has its own heading there
             if (_registerLabel == null && !string.IsNullOrEmpty(_registerLine))
                 _registerLabel = AddText(_bookRect, RegisterShown, _leftHeadX, _leftHeadY, _leftHeadW, Ink, TextAnchor.UpperLeft);
             if (_weightLabel == null && (_weight.Value > 0 || _weight.Running))
@@ -1435,6 +1362,8 @@ namespace HiddenHarbours.World
             int w = pageW - NotebookKit.PadL - NotebookKit.PadR;
             _coinFrom = new Vector2(_leftHeadX + _leftHeadW - 8, y + 2 + 2);
             _coinTo = new Vector2(purseX + NotebookKit.PadL + w - 8, y + 2 + 2);
+            if (Drawing != null)
+                _coinTo = new Vector2(purseX + NotebookPen.TitleX, y + NotebookKit.PageHeightFor(Fit.Lines) - FootHeight + 2);
             for (int i = 0; i < n; i++)
             {
                 RectTransform r = AddPiece(_bookRect, "Coin", null, (int)_coinFrom.x, (int)_coinFrom.y, 3, 3, GoldInk);
@@ -1557,6 +1486,5 @@ namespace HiddenHarbours.World
         private static readonly Color InkStrong = NotebookInk.InkStrong;
         private static readonly Color InkFaint = NotebookInk.InkFaint;
         private static readonly Color GoldInk = NotebookInk.Gold;
-        private static readonly Color TabInk = NotebookInk.Tab;
     }
 }

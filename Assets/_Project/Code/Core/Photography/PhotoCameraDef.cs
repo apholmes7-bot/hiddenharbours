@@ -153,14 +153,15 @@ namespace HiddenHarbours.Core
         [Min(1)] public int AlbumCapacity = 60;
 
         [Header("The album's little Polaroids (owner 2026-11-26)")]
-        [Tooltip("Width of the small picture saved with each photo, in art pixels. Drawn one kit pixel per " +
-                 "pixel, point filtered. Each saved picture costs 2 + 2 x width x height bytes before Base64 " +
-                 "(48 x 34: 3,266 bytes, 4,356 characters; about 255 KiB at a 60-picture album).")]
-        [Range(4, 64)] public int ThumbnailWidthPx = 48;
+        [Tooltip("Width of the picture saved with each photo, in art pixels. The frame is averaged down to it, and " +
+                 "the album shows it at a whole number of pixels, one to a leaf. A change does not touch pictures " +
+                 "already kept: each carries its own size. Each costs 2 + 2 x width x height bytes before Base64 " +
+                 "(96 x 68: 13,058 bytes, 17,412 characters; about 1 MB at a 60-picture album).")]
+        [Range(4, 160)] public int ThumbnailWidthPx = 96;
 
         [Tooltip("Height of the small picture saved with each photo, in art pixels. Keep the frame's shape " +
                  "(FrameWidthMetres : FrameHeightMetres) so nothing is squashed.")]
-        [Range(4, 64)] public int ThumbnailHeightPx = 34;
+        [Range(4, 160)] public int ThumbnailHeightPx = 68;
 
         [Tooltip("The Polaroid's white border on the left, right and top, in pixels.")]
         [Range(0, 8)] public int PolaroidBorderPx = 4;
