@@ -503,7 +503,7 @@
       136
      ]
     ],
-    "bed": -8.8
+    "bed": -10.5
    },
    {
     "id": "dredge.kbr_basin",
@@ -1300,7 +1300,7 @@
    },
    {
     "id": "berth.kbr_freight_north",
-    "what": "oil, coal and salt: the freight pier's north side",
+    "what": "oil, coal, iron and steel, off the cars and into a ship: the freight pier's north side",
     "x": [
      124,
      238
@@ -1310,9 +1310,9 @@
     "heading": "W",
     "beam": 17.4,
     "maxLength": 110,
-    "maxDraught": 5.9,
-    "gear": "a hose post, a grab on the shed crane",
-    "bed": -8.735,
+    "maxDraught": 6.5,
+    "gear": "a hose post for the tanker, a grab on the shed crane",
+    "bed": -10.435,
     "water_box": [
      124,
      238,
@@ -1320,12 +1320,12 @@
      95.988
     ],
     "water": {
-     "spring_low": 6.535,
-     "neap_low": 7.745,
-     "mean": 8.735,
-     "spring_high": 10.935
+     "spring_low": 8.235,
+     "neap_low": 9.445,
+     "mean": 10.435,
+     "spring_high": 12.635
     },
-    "under_keel_at_lowest": 0.635
+    "under_keel_at_lowest": 1.735
    },
    {
     "id": "berth.kbr_paper",
@@ -1341,7 +1341,7 @@
     "maxLength": 92,
     "maxDraught": 5.9,
     "gear": "a travelling crane with a paper clamp",
-    "bed": -8.788,
+    "bed": -10.488,
     "water_box": [
      126,
      222,
@@ -1349,12 +1349,12 @@
      135.5
     ],
     "water": {
-     "spring_low": 6.588,
-     "neap_low": 7.798,
-     "mean": 8.788,
-     "spring_high": 10.988
+     "spring_low": 8.288,
+     "neap_low": 9.498,
+     "mean": 10.488,
+     "spring_high": 12.688
     },
-    "under_keel_at_lowest": 0.688
+    "under_keel_at_lowest": 2.388
    },
    {
     "id": "berth.kbr_lumber",
@@ -1370,7 +1370,7 @@
     "maxLength": 62,
     "maxDraught": 5,
     "gear": "ships' own derricks",
-    "bed": -8.71,
+    "bed": -10.41,
     "water_box": [
      228,
      296,
@@ -1378,12 +1378,12 @@
      135.5
     ],
     "water": {
-     "spring_low": 6.51,
-     "neap_low": 7.72,
-     "mean": 8.71,
-     "spring_high": 10.91
+     "spring_low": 8.21,
+     "neap_low": 9.42,
+     "mean": 10.41,
+     "spring_high": 12.61
     },
-    "under_keel_at_lowest": 1.51
+    "under_keel_at_lowest": 3.21
    },
    {
     "id": "berth.kbr_own",
@@ -16248,16 +16248,32 @@
       -34
      ],
      [
-      102,
-      -40
+      98.4,
+      -34
+     ],
+     [
+      98.4,
+      -53
      ],
      [
       102,
-      -60
+      -53
+     ],
+     [
+      102,
+      -67
+     ],
+     [
+      98.4,
+      -67
+     ],
+     [
+      98.4,
+      -86
      ],
      [
       107,
-      -96
+      -90
      ]
     ],
     "what": "the town quay and the way along the piers' roots"
@@ -17310,6 +17326,24 @@
    }
   ],
   "yards": [
+   [
+    [
+     24,
+     -36
+    ],
+    [
+     98.4,
+     -36
+    ],
+    [
+     98.4,
+     -31
+    ],
+    [
+     24,
+     -31
+    ]
+   ],
    [
     [
      -392,
@@ -26481,12 +26515,12 @@
     180,
     90
    ],
-   "bed": -8.939,
+   "bed": -10.639,
    "water": {
-    "spring_low": 6.739,
-    "neap_low": 7.949,
-    "mean": 8.939,
-    "spring_high": 11.139
+    "spring_low": 8.439,
+    "neap_low": 9.649,
+    "mean": 10.639,
+    "spring_high": 12.839
    }
   },
   {
@@ -26495,12 +26529,12 @@
     170,
     130
    ],
-   "bed": -8.91,
+   "bed": -10.61,
    "water": {
-    "spring_low": 6.71,
-    "neap_low": 7.92,
-    "mean": 8.91,
-    "spring_high": 11.11
+    "spring_low": 8.41,
+    "neap_low": 9.62,
+    "mean": 10.61,
+    "spring_high": 12.81
    }
   },
   {
@@ -26509,12 +26543,12 @@
     260,
     130
    ],
-   "bed": -8.802,
+   "bed": -10.502,
    "water": {
-    "spring_low": 6.602,
-    "neap_low": 7.812,
-    "mean": 8.802,
-    "spring_high": 11.002
+    "spring_low": 8.302,
+    "neap_low": 9.512,
+    "mean": 10.502,
+    "spring_high": 12.702
    }
   },
   {
@@ -26815,8 +26849,8 @@
     180,
     130
    ],
-   "plan": -8.8,
-   "texture": -9.005,
+   "plan": -10.5,
+   "texture": -10.705,
    "tol": 0.3,
    "what": "the paper berth"
   },
@@ -26901,7 +26935,7 @@
  "stats": {
   "texels": 2867200,
   "heightRange": [
-   -10.84,
+   -10.846,
    11.795
   ],
   "waterShare": {
@@ -26912,13 +26946,13 @@
   "buildings": 119,
   "paintM2": {
    "Woodsfloor": 193289.5,
-   "Grass": 191013.25,
+   "Grass": 190616.5,
    "Silt": 138771.75,
-   "Dirt": 95107.75,
-   "Path": 50889.75,
+   "Dirt": 95371.5,
+   "Path": 51027.75,
    "Lawn": 16094.75,
    "Shingle": 14215.75,
-   "Heath": 5680.5,
+   "Heath": 5675.5,
    "Sedge": 2524.5,
    "Marram": 2353,
    "Mud": 1918.75,
@@ -26934,9 +26968,9 @@
    "file": "KingsbridgeSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2240 x 1280",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3373294,
-   "fileSha256": "483b920c319167a29aed3d896735186aae54b08c95664da3adf63b5b2e17c66b",
-   "pixelsSha256": "3fee67334b78b7d296ffb18bd8b73e1cf127ecff1d87cf6c70d426898441b3bc"
+   "fileBytes": 3371063,
+   "fileSha256": "7415f6da5897db0f4d5ac85de478b7ba5c18e3f0fb654ec9c4a1285a667e1f0d",
+   "pixelsSha256": "472737a21ac193a01c6691ae729b8d4c9dc6db382319a74ed8a35498dc5cd3f0"
   },
   "still": {
    "file": "KingsbridgeSeabed_StillTex_plan.png",
@@ -26950,17 +26984,17 @@
    "file": "KingsbridgeSplatA.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 167895,
-   "fileSha256": "767ebdf029bf41713f5e02cfbf4ec7aea402c126b3b3c313b3653f1f6eacbe04",
-   "pixelsSha256": "5746fe242b52428576d1717071e765e0d3f93800f5aaf3efd3ed48e39953156f"
+   "fileBytes": 167788,
+   "fileSha256": "4c8b67e0c0fec1760f6c5706a27d740d34123fb6f619f1d226f2cb008c9f725b",
+   "pixelsSha256": "61362d989add12a594eab3c7bc05be38c689550542c9203d609c0bd4600787f0"
   },
   "splatB": {
    "file": "KingsbridgeSplatB.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 76656,
-   "fileSha256": "c15cc5cfb73f86a3871fb6fdfb3e40f7a65998e8080ac6ca0a5ec39114791716",
-   "pixelsSha256": "8b068e918c081b52ae62921c289dbd6ccabf88ed9bb1a9e32b9411d34278c25b"
+   "fileBytes": 77057,
+   "fileSha256": "e335fda6f61493d1b79c64dfebacf0b17e771c1ec0a9ace6ce3c5329e1a6bd11",
+   "pixelsSha256": "c723ea2be4f4e59f5fdcf3a40c114c0997150feaac6f8dcaa97e6cdd21d211b0"
   },
   "splatC": {
    "file": "KingsbridgeSplatC.png",
@@ -26990,9 +27024,9 @@
    "file": "KingsbridgeSplatF.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 117014,
-   "fileSha256": "6e9124906290f1037c1a9af675af26a15984e8cdc646f5cfc03ef7ddd78e1f93",
-   "pixelsSha256": "3eb17e61954b2cd2ca18bc22a0be4834e27895b8cbfed510970c4e599c445363"
+   "fileBytes": 117027,
+   "fileSha256": "63f5a36737a5d1f7c35adebb7fbc7d88e7c1519ff8f5c5b510617465d01ee03b",
+   "pixelsSha256": "069d1e23a866a6e58c0008b076d3fb891977b75b3c84d0acf1314f2ea126ed19"
   }
  }
 }

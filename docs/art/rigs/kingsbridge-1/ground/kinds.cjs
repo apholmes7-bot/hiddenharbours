@@ -7,12 +7,12 @@ const NAMES = 'Grass Marram Sand Shingle Ripple Shelf Silt Dirt Marsh Sedge Fore
 const bl = (x, y, a, b, s) => { const u = x * .82 + y * .74, v = y * 1.1 - x * .47, e = (vn(u / (a * .7), v / (b * .7), s + 200) - .5) * a * .9, g = (vn(u / (a * .7) + 9, v / (b * .7), s + 201) - .5) * b * .9; return Math.max(0, Math.min(1, .5 + 1.22 * (.68 * vn((u + e) / a, (v + g) / b, s) + .32 * vn((u - g) / (a * .37), (v + e) / (b * .37), s + 1) - .5))); };
 const inn = (l, x, y) => l.find(q => { const p = q.poly || q; return near(x, y, p, 0) && inside(x, y, p); });
 /* streets laid in concrete: the slab, then a kerb a hand high */
-const HARD = P.roads.filter(r => r.surface === 'concrete').concat(P.lanes.filter(r => r.surface === 'concrete')), KERB = .32, OPEN = P.paved.filter(p => /apron|quay$|tug$/.test(p.id));
+const HARD = P.roads.filter(r => r.surface === 'concrete' && !r.hide).concat(P.lanes.filter(r => r.surface === 'concrete')), KERB = .32, OPEN = P.paved.filter(p => /apron|quay$|tug$/.test(p.id));
 const onHard = (x, y) => { let d = 9; for (const r of HARD) if (near(x, y, r.pts, 9)) d = Math.min(d, lined(x, y, r.pts) - r.width / 2); return d; };
 const SLABS = P.paths.filter(p => p.surface === 'slab'), CINDER_WAY = P.lanes.filter(p => p.surface === 'cinder');
 const WALKS = P.paths.filter(p => p.surface !== 'slab');
 const GRAVEL = P.roads.concat(P.lanes).filter(r => r.surface === 'gravel');
-function paved(x, y) { const s = inn(P.paved, x, y), h = onHard(x, y); if (h < 0) return 'street'; if (s) return h < KERB && s.surface === 'brick' ? 'kerb' : s.surface; for (const p of SLABS) if (near(x, y, p.pts, 3) && lined(x, y, p.pts) < p.width / 2) return 'concrete'; if (h < KERB) return 'kerb';
+function paved(x, y) { const s = inn(P.paved, x, y), h = onHard(x, y); if (s && x > 106.4 && /quay$/.test(s.id)) return s.surface; if (h < 0) return 'street'; if (s) return h < KERB && s.surface === 'brick' ? 'kerb' : s.surface; for (const p of SLABS) if (near(x, y, p.pts, 3) && lined(x, y, p.pts) < p.width / 2) return 'concrete'; if (h < KERB) return 'kerb';
   const e = (vn(x / 6, y / 5, 97) - .5) * 5 + (vn(x / 2, y / 1.6, 98) - .5) * 1.6; for (const c of P.cinder) if (near(x, y, c, 4) && sdf(x, y, c) < e - .5) return 'cinder'; if (F.nearRail(x, y) && F.railD(x, y) < 2.7 + e * .2) return 'cinder'; for (const p of CINDER_WAY) if (near(x, y, p.pts, 4) && lined(x, y, p.pts) < p.width / 2 + e * .1) return 'cinder'; return null; }
 /* packed earth, worn pale where wheels go, gravel tipped in the wet places */
 const trodden = (x, y, n, n2, n3) => { const q = vn(x / 3.4, y / 2.3, 83), w = vn(x / 9, y / 2.6, 87) * .6 + n2 * .4; return w > .69 ? ['Path', 60] : q < .36 ? ['Dirt', 20] : q > .8 ? ['Dirt', 250] : ['Dirt', 130]; };

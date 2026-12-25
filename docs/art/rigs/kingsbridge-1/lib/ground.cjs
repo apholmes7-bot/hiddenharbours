@@ -1,5 +1,5 @@
 'use strict';
-/* Ground and river of Port St. Aubin as pictures, 32 px to the metre, any window, any tide, any hour, four seasons.
+/* Ground and sea of Kingsbridge as pictures, 32 px to the metre, any window, any tide, any hour, four seasons.
    A region-agnostic child of new-scotland-1/lib/ground.cjs: ground-10's kinds with their year, pass 9's others, road kit v4 painted in, TerrainLight6's light.
    Grey bedded stone, laid paving (lib/paving.cjs), a tea-brown river that runs, and that river under ice and snow. The water is drawn here (sea()), through the light's own grade.
 
@@ -44,7 +44,7 @@ function material(kind, step, v, season, own) { kind = named(kind); const n = KI
 /* ---- winter: snow lies on what is open, ways are trodden dark, the tide keeps the shore bare */
 const SNOW = ['#8ea3b5', '#aec0ce', '#cbd7e0', '#e0e8ed', '#eef3f5'].map(h2r), SLUSH = ['#5f6a72', '#7b8890', '#97a5ad', '#b3c0c7', '#cad5da'].map(h2r), STRAW = ['#4d473b', '#6d634c', '#8d7f5e', '#a99b74', '#c2b68f'].map(h2r), TROD = ['#4a433b', '#5f564b', '#766b5d', '#8b7f70', '#a09483'].map(h2r);
 /* ---- the sea's bodies, shoal to deep: [down to metres, colour, how much of it lies over the bottom] */
-const BODY = [[.22, '#9b8b69', .34], [.6, '#857758', .52], [1.2, '#72674d', .7], [2.2, '#655c46', .86], [4, '#5a523f', 1], [1e9, '#524b3b', 1]];   /* strong tea with a little sky in it: past two metres nobody sees the bottom */
+const BODY = [[.22, '#8d9a8b', .34], [.6, '#748a80', .52], [1.2, '#5f7a74', .7], [2.4, '#4f6b69', .86], [5, '#456062', 1], [1e9, '#3d575c', 1]];   /* a cold bay's grey green: past two metres nobody sees the bottom */
 const hx = (r) => '#' + r.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
 
 function make(R) {
@@ -143,10 +143,12 @@ function make(R) {
       if (k === 4) return [1, vn(X / 60, Y / 22, 307) > .6 ? 1 : 0];
       if (k === 2) { const rut = Math.abs(d - .82 - (vn(X / 40, Y / 60, 308) - .5) * .3) < .2, hoof = d < .34 && vn(X / 5, Y / 4, 309) > .46; if (rut) return [3, vn(X / 9, Y / 21, 310) > .62 ? 1 : 2]; if (hoof) return [3, 2]; { const w = (vn(X / 23, Y / 17, 318) - .5) * .34; if (d + w > 2.02) return [2, d + w > 2.26 ? 4 : 3]; } return [3, vn(X / 30, Y / 26, 311) > .55 ? 4 : 3]; }
       if (k === 5) { let f1 = 1e9, f2 = 1e9, c = 0, vy = 0; const gx = Math.floor(X / 24), gy = Math.floor(Y / 13); for (let q = -1; q < 2; q++) for (let p = -1; p < 2; p++) { const cx = (gx + p + .1 + .8 * hash2(gx + p, gy + q, 314)) * 24, cy = (gy + q + .1 + .8 * hash2(gx + p, gy + q, 316)) * 13, d1 = Math.abs(X - cx) * .62 + Math.abs(Y - cy) * 1.05 + .25 * Math.abs((X - cx) * .6 + (Y - cy)); if (d1 < f1) { f2 = f1; f1 = d1; c = hash2(gx + p, gy + q, 317); vy = Y - cy; } else if (d1 < f2) f2 = d1; } if (f2 - f1 < 1.1) return [1, c < .5 ? 1 : 0]; const up = vy < -2; return c < .45 ? [2, up ? 4 : 2] : c < .8 ? [1, up ? 4 : 3] : [1, up ? 3 : 2]; }
+      /* pancakes: round plates of new ice, grey, with a pale rim where they have rubbed each other; thin sheets: big flat panes, broken, one step apart */
+      if (k === 6 || k === 7) { const CW = k === 6 ? 27 : 74, CH = k === 6 ? 17 : 38; let f1 = 1e9, f2 = 1e9, c = 0; const gx = Math.floor(X / CW), gy = Math.floor(Y / CH); for (let q = -1; q < 2; q++) for (let p = -1; p < 2; p++) { const cx = (gx + p + .15 + .7 * hash2(gx + p, gy + q, 334 + k)) * CW, cy = (gy + q + .15 + .7 * hash2(gx + p, gy + q, 336 + k)) * CH, d1 = Math.hypot((X - cx) / CW, (Y - cy) / CH) * (k === 6 ? 1 : .8 + .4 * hash2(gx + p, gy + q, 342)); if (d1 < f1) { f2 = f1; f1 = d1; c = hash2(gx + p, gy + q, 338 + k); } else if (d1 < f2) f2 = d1; } const e = (f2 - f1) * CH * .5; if (k === 6) { if (e < 1 || f1 > .3 + .3 * c) return null; return [1, f1 > .21 + .3 * c || e < 2.2 ? 4 : c > .5 ? 2 : 1]; } if (e < .9 + (c > .8 ? 1.4 : 0) || c < .13) return null; return [1, c < .4 ? 0 : c < .8 ? 1 : 2]; }
       if (cr) return [1, n > .6 ? 0 : 1]; if (n > .63) return [1, n > .7 ? (vn(X / 34, Y / 9, 315) > .62 ? 2 : 1) : 3]; if (n > .605) return [2, 2]; return [2, clamp(3 + dr + (n < .3 ? 1 : 0), 1, 4)]; };
     const paint = (X, Y, li, depth, db, lit, lvl, colour, fq, mixC, i, P) => {
       if (FROZEN && fe[i] < 0) { const n = .6 * vn(X / 46 + .5 * vn(X / 19, Y / 11, 290), Y / 17, 291) + .4 * vn(X / 17, Y / 7, 292), cr = Math.abs(vn(X / 40 + Y / 90, Y / 26, 293) - .5) < .008 && vn(X / 30, Y / 30, 294) > .4; return colour(P + FOAM + 1, clamp((depth < .2 || n > .60 ? 4 : cr ? 0 : n > .52 ? 3 : n < .36 ? 1 : 2) + flatBand, 0, 4), lit, fq, 0, 0); }
-      if (ice && ice[i] && ice[i] !== 3) { const [rp, b] = frozen(X, Y, ice[i], iceD[i], depth); return colour(P + FOAM + rp, clamp(b + flatBand, 0, 4), lit, fq, 0, 0); }
+      if (ice && ice[i] && ice[i] !== 3) { const q = frozen(X, Y, ice[i], iceD[i], depth); if (q) return colour(P + FOAM + q[0], clamp(q[1] + flatBand, 0, 4), lit, fq, 0, 0); }
       const pond = fe[i] < 0, fe1 = pond ? 0 : fe[i], w = pond ? wind * .25 : wind, chop = w * (.35 + .65 * fe1), swell = (.12 + .88 * w) * fe1, big = pond ? 0 : clamp((swell - .45) * 2.2, 0, 1) * clamp(depth / 1.6 - .2, 0, 1), d = D[i]; let dd = depth * (1 + (vn(X / 52, Y / 24, 201) - .5) * .5) + (vn(X / 7, Y / 3, 202) - .5) * .05 * Math.min(1, depth), k = 0; while (dd > BODY[k][0]) k++;
       let tone = 2; const comb = hash2(Math.floor(Y / 2), 1, 203) * .035, broad = .6 * vn(X / 190 + 3, Y / 58, 204) + .4 * vn(X / 66, Y / 21, 205) + comb; if (broad < .40) tone = 1;
       let m = 0, cap = 0; if (big > 0) { const S1 = roll(X, Y, big); if (S1 === 6.5) m = -1; else if (S1 > 4) cap = S1 - 4; else m = S1; }

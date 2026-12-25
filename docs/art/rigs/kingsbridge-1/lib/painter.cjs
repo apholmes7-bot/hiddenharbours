@@ -1,6 +1,6 @@
 'use strict';
-/* painter.cjs: the hand that paints Port St. Aubin's buildings and pieces. It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
-     1. more colours of this place: silver tin, grey field stone and lime wash, new deals and squared timber, bread, syrup, October maple;
+/* painter.cjs: the hand that paints Kingsbridge's buildings, trains and pieces. It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
+     1. more colours of this place: pale poured concrete, buff and cream brick, grey corrugated iron, creosoted timber, wheat, coal, steam;
      2. room for them (that painter counts its colours in one byte; this one in two);
      3. for every pixel, which surface it belongs to, so that a normal and a height can be written beside the picture.
    const A = require('./painter.cjs'); const L = A.piece('auction_hall', 1840, 720, { px: 900, py: 700 });
@@ -41,6 +41,18 @@ const MORE = {
   copper: ['4c2616', '733a1f', '9c5630', 'bf7544', 'd99a66'],
   maple: ['4d1f17', '712a1b', '993a1f', 'bd5226', 'd87632', 'e89f4c'],                            // leaves in October
   ice: ['6f93a6', '8fb0bf', 'b0cad4', 'cde0e5', 'e5f0f1', 'f6fafa'],
+  /* Kingsbridge: concrete poured pale and gone soft with weather; buff brick and cream; corrugated iron, blue grey when it is sound and brown where it is not; riveted steel; grain; coal; engines */
+  pale: ['6d6c64', '858379', '9d9a8e', 'b3b0a2', 'c6c3b4', 'd6d3c4', 'e3e0d2', 'efede1'],
+  buff: ['5f4c33', '7a6342', '947a52', 'ab9064', 'bfa478', 'd1b88e', 'e0cba6'],
+  creamb: ['77705c', '918a73', 'aaa38a', 'c0b99f', 'd2ccb3', 'e1dcc6', 'eeead8'],
+  iron: ['3c4448', '4d565b', '606a6f', '747e82', '889294', '9ca5a5', 'afb6b4', 'c2c7c3'],
+  ironold: ['41342c', '574439', '6e5748', '856b59', '9b816d', 'b09784'],
+  steel: ['1f2628', '2c3537', '3b4648', '4c585a', '5f6c6d', '758282', '8e9a98'],
+  loco: ['101315', '191d1f', '24292b', '31373a', '42494b', '575f60', '727a79', '939a97'],
+  brass: ['5a4116', '80601f', 'a9832d', 'cda747', 'e8cb78'],
+  wheat: ['6e5120', '8f6c2a', 'b08a38', 'cba64d', 'dfc06e', 'edd798'],
+  coal: ['0e1011', '17191b', '212426', '2e3134', '3f4346', '555a5c'],
+  steam: ['a9b4b8', 'c0c9cb', 'd5dbda', 'e6eae7', 'f4f6f2'],
   mesh: ['1d2322', '2a3230', '39423f', '4b5551'],
 };
 const cache = {};
