@@ -124,7 +124,7 @@ namespace HiddenHarbours.Fishing
         private const string NoticeNoBait = "No bait aboard";
         private const string NoticeNotWired = "No trap gear aboard";
         // Pots-are-owned: a fresh set needs a SPARE owned pot — the cozy refusal names the fix.
-        private const string NoticeNoPots = "No spare pots aboard — the shipwright sells them";
+        private const string NoticeNoPots = "No spare pots aboard — the boat yard sells them";
         // Build 7 deck-pot refusals — the pot aboard must be worked to READY before T sets her.
         private const string NoticeDeckStillFull = "She's still full — pick her out first";
         private const string NoticeDeckUnbanded = "Band the keepers first";
