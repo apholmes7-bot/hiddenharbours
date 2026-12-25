@@ -19,6 +19,9 @@ const C = Object.fromEntries(Object.entries(INK).map(([k, v]) => [k, v[0]]));   
 Object.assign(C, { shoal2: '#dfe7e2', white: '#ffffff', black: '#14181c', green: '#4f7a5a' });
 const memo = {}, rgb = c => memo[c] || (memo[c] = Array.isArray(c) ? c : (h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)))(C[c] || c));
 const textW = (s, k) => NB.textW(s, 1) * (k || 1);
+/** the notebook's letters, but for its 2 and its 9: doubled and trebled for a sheet those read as a Z and as an underlined o, so here they are round */
+const OWN = { 2: ['.##.', '#..#', '...#', '.##.', '#...', '####'], 9: ['.##.', '#..#', '#..#', '.###', '...#', '.##.'] };
+function letters(s, f) { const cut = []; for (let i = 0; i < s.length; i++) if (OWN[s[i]]) cut.push([textW(s.slice(0, i + 1)) - 4, OWN[s[i]]]); NB.text({ set fillStyle(v) { }, fillRect: (X, Y, W, H) => { if (!cut.some(([a]) => X >= a && X < a + 4)) f(X, Y, W, H); } }, s, 0, 0, 1, '#000000'); for (const [a, g] of cut) g.forEach((row, y) => { for (let x = 0; x < 4; x++) if (row[x] === '#') f(a + x, y, 1, 1); }); }
 class Sheet {
   constructor(w, h, c) { this.w = w; this.h = h; this.rgba = new Uint8Array(w * h * 4); if (c) this.fill(0, 0, w, h, c); }
   dot(x, y, c) { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= this.w || y >= this.h) return; const q = rgb(c), i = (y * this.w + x) * 4; this.rgba[i] = q[0]; this.rgba[i + 1] = q[1]; this.rgba[i + 2] = q[2]; this.rgba[i + 3] = 255; }
@@ -30,7 +33,7 @@ class Sheet {
   disc(X, Y, r, c) { for (let y = -Math.ceil(r); y <= r; y++) for (let x = -Math.ceil(r); x <= r; x++) if (x * x + y * y <= r * r + r * .4) this.dot(X + x, Y + y, c); }
   ring(X, Y, r, c) { for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) if (Math.abs(Math.hypot(x, y) - r) < .5) this.dot(X + x, Y + y, c); }
   /** the notebook's letters, each dot k pixels; o.halo a colour laid round them, o.align 'c' or 'r' */
-  text(s, x, y, c, k, o) { k = k || 1; o = o || {}; s = String(s); const w = textW(s, k); x = Math.round(o.align === 'c' ? x - w / 2 : o.align === 'r' ? x - w : x); y = Math.round(y); const run = f => NB.text({ set fillStyle(v) { }, fillRect: f }, s, 0, 0, 1, '#000000'); if (o.halo) run((X, Y, W, H) => this.fill(x + X * k - (o.pad || k), y + Y * k - (o.pad || k), W * k + (o.pad || k) * 2, H * k + (o.pad || k) * 2, o.halo)); run((X, Y, W, H) => this.fill(x + X * k, y + Y * k, W * k, H * k, c)); return w; }
+  text(s, x, y, c, k, o) { k = k || 1; o = o || {}; s = String(s); const w = textW(s, k); x = Math.round(o.align === 'c' ? x - w / 2 : o.align === 'r' ? x - w : x); y = Math.round(y); const run = f => letters(s, f); if (o.halo) run((X, Y, W, H) => this.fill(x + X * k - (o.pad || k), y + Y * k - (o.pad || k), W * k + (o.pad || k) * 2, H * k + (o.pad || k) * 2, o.halo)); run((X, Y, W, H) => this.fill(x + X * k, y + Y * k, W * k, H * k, c)); return w; }
   /** words broken into lines no wider than w; returns the y below the last line */
   lines(s, x, y, w, c, k, o) { k = k || 1; const gap = (o && o.gap) || 11 * k; for (const para of String(s).split('\n')) { let cur = ''; for (const word of para.split(' ')) { const t = cur ? cur + ' ' + word : word; if (textW(t, k) > w && cur) { this.text(cur, x, y, c, k, o); y += gap; cur = word; } else cur = t; } if (cur) this.text(cur, x, y, c, k, o); y += gap; } return y; }
   /** another picture, k pixels to its one; only what is solid is laid */

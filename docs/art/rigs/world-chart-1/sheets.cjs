@@ -18,7 +18,7 @@ const shapes = () => { const S = require('./lib/stage.cjs'), town = require('../
   const row = (im, cap) => ({ cells: [{ im: card(im), cap }] });
   return leaf({ title: '7  TOLD APART IN BLACK', sub: 'Six places with the colour taken away, all at half size. If two of these rows could be mixed up, one of them is wrong.', rows: [
     row(['Village/CmbVillage_Farmhouse_North', 'Village/CmbVillage_Barn_North', 'Houses/CmbHouses_House_1', 'Houses/CmbHouses_House_5'].map(home), 'HOME. Farmhouse, dairy barn with its silo, village houses.'),
-    row(['nsHouseTar', 'nsMeeting', 'nsHouseLong'].map(town.make).concat(works.make('ns_crane_a')), 'NEW SCOTLAND. Tall stone-footed fronts, and a crane.'),
+    row(['nsHouseTar', 'nsMeeting', 'nsHouseLong'].map(town.make).concat(works.make('ns_crane_a')), 'NEW SCOTLAND. Plain square houses, a high meeting house, and a crane.'),
     row(own('outport'), 'HOLLETT\'S HARBOUR. Plain boxes on legs.'), row(own('sands'), 'MARTIN ISLANDS. Hay barrack, vents in a row, washing in the wind.'),
     row(own('tides'), 'PORT HARDING. Covered bridge, tall wharf, a ring of stakes.'), row(own('river'), 'PORT ST. AUBIN. Roofs that flare like a bell, and one spire.')] }); };
 const third = (f, cap) => ({ im: pic(f), box: [0, 0, 512, 300], cap });
@@ -29,7 +29,7 @@ const all = {
     { cells: [third('waters/STW.png', 'STRAIT WEST\nThe light vessel. Mail for her crew.'), third('waters/STE.png', 'STRAIT EAST\nOne long swell. Rain in columns.'), third('waters/SNK.png', 'SHAG ROCKS\nReefs that come up to breathe.')] },
     { cells: [third('waters/SMO.png', 'BELL BANK\nFog every day. She waits it out, lamp lit.'), third('waters/BNK.png', 'THE BANKS\nWhales, along the deep edge.'), third('waters/IRB.png', 'GANNET HEAD\nThe foot of the last rock, then ice.')] },
     { cells: [third('waters/DRL.png', 'COBB\'S FLATS\nThe sea floor, on foot, between tides.'), third('waters/RIP.png', 'FRASER\'S PASSAGE\nGo at slack water, or not at all.'), third('waters/FRE.png', 'TIMBER BAY\nBrown river, green sea, log rafts.')] },
-    { text: 'Cut or joined: West Water, the empty middle of the bay, Governors Island alone, the shipping lane, the deep edge, and the sea east of New Scotland.' }] })],
+    { text: 'Cut or joined: West Water, the empty middle of the bay, Governors Island alone, the shipping lane, the deep edge, the coast behind the home island, and the sea east of New Scotland.' }] })],
   '06': ['06-the-other-edges', () => leaf({ title: '6  THE OTHER EDGES OF THE WORLD', sub: 'No wall anywhere. Each side has its own way of saying: far enough. Light, fog, rain and snow are added to the pictures; the pieces carry none.', rows: [
     { cells: [third('edges/north.png', 'NORTH: ICE\nThe leads close, one by one.'), third('edges/east.png', 'EAST: OCEAN\nSeas too big for your boat, and bigger.'), third('edges/west.png', 'WEST: EMPTY COAST\nWoods and stones, no reason to stop.')] },
     { text: 'And the two ends of Burnt Point Shore, in the south:' },

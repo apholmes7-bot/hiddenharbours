@@ -64,7 +64,7 @@ add('EPT', { n: 11, name: 'East Point', state: 'other', kind: 'both', rect: [190
 
 /* ---------------------------------------------------------------- the waters between */
 add('STW', { n: 12, name: 'Strait West', state: 'ruled', kind: 'water', rect: [2280, 60, 3520, 1100], cross: [[2280, 179], [2400, 179], [3380, 90], [3401.6, 60]],
-  see: 'blue water, the light vessel, two ferries', act: 'keep a course, call at the light vessel', need: 'the first half of the strait', job: 'big (the first deep-water scene)', note: 'the ruled size, lying on its side so that East Point fits under it',
+  see: 'blue water, the light vessel, two ferries', act: 'keep a course, call at the light vessel', need: 'the first half of the strait', job: 'big (the first deep-water scene)', note: 'the decided size, lying on its side so that East Point fits under it',
   doors: [['w', 60, 498, 'HBM', 'sea'], ['n', 2280, 3320, 'SAN', 'sea'], ['n', 3320, 3520, 'IRB', 'sea'], ['e', 60, 1100, 'BNK', 'sea'], ['s', 2280, 2860, 'EPT', 'sea'], ['s', 3320, 3520, 'STE', 'sea']] });
 add('STE', { n: 13, name: 'Strait East', state: 'ruled', kind: 'water', rect: [3320, -1180, 4360, 60], cross: [[3401.6, 60], [4180, -1022], [4360, -1022]],
   see: 'the long swell, the far light, granite rising', act: 'fish the drop, find the leading light', need: 'the second half of the strait', job: 'small once Strait West stands',
@@ -85,7 +85,7 @@ add('DRL', { n: 18, name: 'Cobb\'s Flats', was: 'The Drownded Lands', state: 'of
   see: 'miles of brown flat, stumps of a drowned wood, old ribs', act: 'walk the sea floor, dig, beat the tide back', need: 'the outer bay of Port Harding', job: 'big (walked and sailed)',
   doors: [['w', -1820, -1260, 'GTD', 'sea'], ['n', -3060, -2020, 'FRE', 'sea'], ['e', -1980, -1480, 'RIP', 'sea'], ['e', -1480, -980, 'SOW', 'sea']] });
 add('RIP', { n: 19, name: 'Fraser\'s Passage', was: 'The Rips', state: 'offered', kind: 'water', rect: [-2020, -2280, -1020, -1480], cross: [[-1300, -1480], [-1560, -1880], [-2020, -1720]],
-  see: 'two headlands and a river of sea between them', act: 'wait for slack, ride the race, hide in an eddy', need: 'the only deep way to Port Harding', job: 'big for the game (the current), small to draw',
+  see: 'two headlands and a river of sea between them', act: 'wait in the eddy for slack water, then go through', need: 'the only deep way to Port Harding', job: 'big for the game (the current), small to draw',
   doors: [['w', -1980, -1480, 'DRL', 'sea'], ['n', -2020, -1020, 'SOW', 'sea']] });
 add('FRE', { n: 20, name: 'Timber Bay', was: 'The Freshet', state: 'offered', kind: 'water', rect: [-3060, -980, -2020, 260], cross: [[-2020, -620], [-3060, 40]],
   see: 'brown river water meeting green sea along one line', act: 'take a pilot, dodge logs, net the run', need: 'the mouth of Port St. Aubin', job: 'small',
@@ -96,16 +96,16 @@ add('SSH', { n: 21, name: 'Burnt Point Shore', was: 'The South Shore', state: 'o
   see: 'a black wall of forest behind white fog', act: 'land once, find the hermit\'s light, look at the end of the world', need: 'the southern border you can touch', job: 'small (one landing; the rest is a line on the chart)',
   doors: [['n', 380, 1900, 'SNK', 'sea'], ['n', 1900, 2280, 'SMO', 'sea']] });
 add('SAN', { n: 22, name: 'Martin Islands', was: 'The Sand Islands', state: 'offered', kind: 'both', rect: [2280, 1100, 3320, 2300], cross: [[2800, 1100], [2800, 1732]],
-  see: 'low red and grey hills on a string of sand', act: 'smoked fish, seals to watch, wind', need: 'the nearest far port', job: 'big',
+  see: 'low green hills with red cliffs, on a string of sand', act: 'buy smoked fish, watch the seals, haul the boat up in a gale', need: 'the nearest far port', job: 'big',
   doors: [['e', 1100, 2200, 'IRB', 'sea'], ['s', 2280, 3320, 'STW', 'sea']] });
 add('OUT', { n: 23, name: 'Hollett\'s Harbour', was: 'The Northern Outport', state: 'offered', kind: 'both', rect: [3640, 2200, 4440, 2760], cross: [[4040, 2200], [4040, 2452]],
-  see: 'bare rock, bright small houses on legs', act: 'dried fish, ice pilotage', need: 'the farthest north', job: 'big',
+  see: 'bare rock, bright small houses on legs', act: 'dry fish, find the way in through the ice', need: 'the farthest north', job: 'big',
   doors: [['s', 3640, 4440, 'IRB', 'sea']] });
 add('GTD', { n: 24, name: 'Port Harding', was: 'The Great Tides', state: 'offered', kind: 'both', rect: [-4020, -1820, -3220, -1260], cross: [[-3220, -1560], [-3600, -1560]],
   see: 'a harbour with no water in it, twice a day', act: 'come on the flood, sit on the mud, leave on the next', need: 'the tide as a clock', job: 'big',
   doors: [['e', -1820, -1260, 'DRL', 'sea']] });
 add('RIV', { n: 25, name: 'Port St. Aubin', was: 'The River Port', state: 'offered', kind: 'both', rect: [-4020, -160, -3060, 400], cross: [[-3060, 40], [-3480, 80]],
-  see: 'grey quays, steep tin roofs, one silver spire', act: 'timber, small ships, winter ice', need: 'the inland world\'s door', job: 'big',
+  see: 'grey quays, steep tin roofs, one silver spire', act: 'load timber, buy a small ship, walk the winter ice', need: 'the inland world\'s door', job: 'big',
   doors: [['e', -160, 260, 'FRE', 'sea']] });
 
 /* ---------------------------------------------------------------- places cut, and what became of them */
