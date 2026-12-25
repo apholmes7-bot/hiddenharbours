@@ -5,7 +5,7 @@
  "hull": "tender_launch_88",
  "label": "Covered launch, 8.8 m",
  "kind": "open",
- "derivedFromRigSha256": "f2fafd4fd435f7d3b49ab619266a97a3a1cc0f24064f05108516bed6cbd0ee98",
+ "derivedFromRigSha256": "143665726943457b6bc11f09c2114ec420ed09302ff9e7231203becc971ad5c1",
  "authoring": "Written by the rig: TenderLaunchIso.byId('tender_launch_88').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -194,15 +194,15 @@
     "holes": [],
     "id": "foredeck",
     "cut": "deck",
-    "z": 1.209,
+    "z": 1.345,
     "poly": [
      [
       -0.55,
-      1.98
+      2.28
      ],
      [
       0.55,
-      1.98
+      2.28
      ],
      [
       0.46,
@@ -332,9 +332,9 @@
     "id": "nav_port",
     "kind": "port",
     "lv": "top",
-    "x": -1,
-    "y": 0.95,
-    "z": 2.485,
+    "x": -0.86,
+    "y": 0.55,
+    "z": 2.525,
     "dir": [
      -1,
      0,
@@ -347,9 +347,9 @@
     "id": "nav_star",
     "kind": "star",
     "lv": "top",
-    "x": 1,
-    "y": 0.95,
-    "z": 2.485,
+    "x": 0.86,
+    "y": 0.55,
+    "z": 2.525,
     "dir": [
      1,
      0,
@@ -363,8 +363,8 @@
     "kind": "mast",
     "lv": "top",
     "x": 0,
-    "y": -1.95,
-    "z": 2.865,
+    "y": -2.2,
+    "z": 2.845,
     "dir": [
      0,
      1,
@@ -451,19 +451,19 @@
   ],
   "nav": {
    "nav_port": {
-    "x": -1,
-    "y": 0.95,
-    "z": 2.485
+    "x": -0.86,
+    "y": 0.55,
+    "z": 2.525
    },
    "nav_star": {
-    "x": 1,
-    "y": 0.95,
-    "z": 2.485
+    "x": 0.86,
+    "y": 0.55,
+    "z": 2.525
    },
    "nav_mast": {
     "x": 0,
-    "y": -1.95,
-    "z": 2.865
+    "y": -2.2,
+    "z": 2.845
    },
    "nav_stern": {
     "x": 0,
@@ -711,8 +711,8 @@
    },
    "reach": {
     "x": 0.196,
-    "y": 3.587,
-    "z": 1.209
+    "y": 3.589,
+    "z": 1.345
    },
    "area": "foredeck"
   }
@@ -724,7 +724,7 @@
    "pos": [
     0,
     3.86,
-    1.344
+    1.469
    ]
   },
   {
@@ -733,7 +733,7 @@
    "pos": [
     -1.19,
     -0.9,
-    1.066
+    1.194
    ]
   },
   {
@@ -751,7 +751,7 @@
    "pos": [
     1.19,
     -0.9,
-    1.066
+    1.194
    ]
   },
   {
