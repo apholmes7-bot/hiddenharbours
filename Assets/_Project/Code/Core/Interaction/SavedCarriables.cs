@@ -82,7 +82,6 @@ namespace HiddenHarbours.Core
             return true;
         }
 
-        /// <summary>Forget everything (teardown, tests; and on entering play mode with domain reload off).</summary>
         /// <summary>Put <paramref name="item"/> into the nearest container within <paramref name="reach"/> metres of
         /// <paramref name="at"/> that takes it: in his hands, on the deck or on the ground. Ties go by id. False
         /// when none does. Event time only.</summary>
@@ -112,6 +111,7 @@ namespace HiddenHarbours.Core
 
         private static readonly List<ISavedCarriable> _refused = new List<ISavedCarriable>();
 
+        /// <summary>Forget everything (teardown, tests; and on entering play mode with domain reload off).</summary>
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Reset() => _live.Clear();
 

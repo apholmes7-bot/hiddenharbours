@@ -312,15 +312,13 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return BoardHer();
             yield return PutHerInDeepWater();
 
-            // As he starts: one crab pot, six herring, no fish scrap.
-            yield return Tap(Key.T);
-            yield return Frames(10);
-            Say($"T with the new game's kit: pots down {_save.Current.PlacedTraps.Count}");
-            _save.Current.BaitStock.Add(new BaitStock("bait.fish_scrap", 2));
+            // As he starts: one crab pot with fish scrap for it, and herring.
+            TasksNoteMode note = TasksNoteFold.Mode;
             yield return Tap(Key.T);
             yield return Frames(20);
-            Say($"T with fish scrap aboard: pots down {_save.Current.PlacedTraps.Count}");
-            Assert.AreEqual(1, _save.Current.PlacedTraps.Count, "the pot he was given can be set");
+            Say($"T with the new game's kit: pots down {_save.Current.PlacedTraps.Count}");
+            Assert.AreEqual(1, _save.Current.PlacedTraps.Count, "the pot he was given can be set at once");
+            Assert.AreEqual(note, TasksNoteFold.Mode, "and the same press leaves the tasks note alone");
             Assert.AreEqual("trap.crab", _save.Current.PlacedTraps[0].TrapDefId);
             yield return Shoot("30-crab-pot-set", _player.position);
             yield return WorkAPot("crab", 1f);
@@ -344,6 +342,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Begin(onTheSlip: false, wantsItsOwnSave: false);
             yield return BoardHer();
             yield return PutHerInDeepWater();
+            _save.Current.BaitStock.RemoveAll(b => b.BaitId == "bait.fish_scrap");
             _save.Current.BaitStock.Add(new BaitStock("bait.fish_scrap", 1));
             yield return Tap(Key.T);
             yield return Frames(20);
@@ -460,6 +459,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 (pot == null ? "nothing" : string.Join(", ", pot.Animals.Select(a => $"{a.Item.DisplayName} {a.SizeMm:0} mm keeper {a.Keeper} berried {a.Berried} fate {a.Fate}"))));
             yield return Shoot($"32-{name}-aboard", _player.position);
             Assert.IsNotNull(pot, $"the {name} pot comes aboard");
+            Assert.Greater(pot.Animals.Count, 0, "with something in her");
             began = Time.time;
             // Beside her: her place on his deck is data. He stands there and works; nothing calls him away from it.
             _player.GetComponent<DeckWalkController>().SnapTo(pot.Def.PotDeckOffset);
@@ -587,6 +587,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Frames(4);
             foreach (ArrivalOpening o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsInactive.Include, FindObjectsSortMode.None)) o.enabled = false;
             GameServices.OpeningCinematicRunning = false;
+            Resources.Load<FishSpeciesLibrary>("FishSpeciesLibrary").RegisterAll();   // an earlier class may have emptied it
             _save = new MemorySave(SaveMigration.NewGame());
             if (onTheSlip) SlipDoryStory.BeginForNewGame(_save);
             else

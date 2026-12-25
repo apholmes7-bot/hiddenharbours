@@ -489,12 +489,18 @@ namespace HiddenHarbours.App
             public string VerbLabel => "Step aboard";
             public Vector2 WorldPosition => _atLadder ? _ladderTop : _ride.HullPositionOf(DefId);
             public float ReachMeters { get; }
-            public int Priority => InteractPriority.Fixture;
+            public int Priority => BoardingRung;
             public InteractContext Contexts => InteractContext.OnFoot;
             public bool RequiresFacing => false;
             public bool IsAvailable => _ride != null && _ride.CanBoard(DefId);
             public void Interact(in InteractActor actor) { if (_ride != null) _ride.TryBoard(DefId); }
         }
+
+        /// <summary>With something in his hands the press at her side still means the boat: he signed on, and the
+        /// rod or the pail comes with him. It is set down a pace away, as beside any work-site
+        /// (<see cref="InteractPriority.ToolTarget"/>).</summary>
+        private static int BoardingRung =>
+            GameServices.Hands != null && GameServices.Hands.IsCarrying ? InteractPriority.ToolTarget : InteractPriority.Fixture;
 
         /// <summary><i>Step ashore</i> from anywhere on her deck, only while she lies at her berth.</summary>
         private sealed class CrewStepAshoreOffer : IInteractable
@@ -507,7 +513,7 @@ namespace HiddenHarbours.App
             public string VerbLabel => "Step ashore";
             public Vector2 WorldPosition => _ride.PlayerPosition;   // he carries the way off with him
             public float ReachMeters => GameServices.Config != null ? GameServices.Config.StepAshoreReachMetres : HeadlessReachMetres;
-            public int Priority => InteractPriority.Fixture;
+            public int Priority => BoardingRung;
             public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
             public bool RequiresFacing => false;
             public bool IsAvailable => _ride != null && _ride.CanStepAshore;

@@ -326,19 +326,7 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>One bait back into the locker: a pot baited on deck that was never set.</summary>
-        public void PutBaitBack(string baitId)
-        {
-            SaveData save = GameServices.Save?.Current;
-            if (save == null || string.IsNullOrEmpty(baitId)) return;
-            save.BaitStock ??= new List<BaitStock>();
-            for (int i = 0; i < save.BaitStock.Count; i++)
-            {
-                if (save.BaitStock[i].BaitId != baitId) continue;
-                save.BaitStock[i] = new BaitStock(baitId, save.BaitStock[i].Count + 1);
-                return;
-            }
-            save.BaitStock.Add(new BaitStock(baitId, 1));
-        }
+        public void PutBaitBack(string baitId) => TackleBox.AddBait(GameServices.Save?.Current, baitId, 1);
 
         /// <summary>
         /// Set a Build-7 <b>pre-baited</b> deck pot: the same depth gate as <see cref="TryPlaceGated"/>,
