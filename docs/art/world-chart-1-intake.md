@@ -109,3 +109,21 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 - **New to the game, as far as the papers show:** a plane, a flight, a ticket and a wind sock. At 24 m a second a plane crosses a piece of a thousand metres in 42 seconds, not quite twice as fast as the
   fastest car, so the pieces ahead must load that much sooner. A plane at height h stands 0.766 h higher in the picture than its shadow, so the view has to follow the plane, or it leaves the picture.
 - **The canon** has no word on flying. If the director takes this, the canon and the roadmap need a line; it is not in today's phase.
+
+### For the marinas (section 13 of the design page)
+
+- **A proposal only.** Nothing is drawn, nothing is on the player's chart, no region's rectangle moves. The places are in `marinas.cjs`, `checks/marinas.cjs` tests them, `chart/world-of-marinas.png` shows them.
+- **Three things to draw**, if the director says yes. At Kingsbridge a pier of 120 x 8 m with its yacht on the north side (berth middle -3334, -612) and 15 berths of 12 m behind it (-3376, -646), with a gate, a lamp,
+  a pump and a way ashore. At East Point a working float along the inner end of the fleet wharf's north side (2492, -219.5), 56 x 16 m, with half a metre dug under part of it. Five buoys: two at Martin Islands (2826, 1910
+  and 2852, 1906), two at Port St. Aubin (-3390, 25 and -3335, 22), one in Fraser's Passage (-1928, -1964).
+- **New Scotland's yacht quay and marina are its own artist's** (`plan.json`, `yachts`, on that artist's branch). This page only counts them in.
+- **What each artist would be asked** stands under "Who must agree" in section 13.3. Nobody has been asked yet.
+- **Boats for it are in the game already**: the Sloop 30, the 12 m lobster boats, the sport fisher, the larger motor yachts to 36.75 m, and a yacht tender. Yachts of 58, 78 and 104 m would be new. The nearest that are drawn are two pieces of scenery of 50 and 75 m.
+
+### Found while measuring, for the artists concerned
+
+- **Timber Bay, the inner waiting place** (table of section 10.4): it has 7 m at home's lowest tide. Port Harding's artist has since settled how the great tide there runs out into Timber Bay. By that rule 5.2 m are left,
+  and the coastal packet draws 5. One of the two has to give: the place moves east, or the tide slopes off sooner. The same rule, taken by distance alone, would reach into Kingsbridge's harbour, which is drawn for home's tide.
+- **Two places to wait in the strait.** This chart has the strait roads at 2850, 575; the strait's artist put a waiting ground at 3120, 316. At Martin Islands it is 3225, 1120 here and 3040, 1248 in the islands' plan. One of each should go.
+- **Finnigan's Landing**: two green buoys and a lit one stand inside the circle where ships turn (1194, 698; 1206, 760; 1268, 804).
+- **Fraser's Passage**: this chart had a gap 45 m deep north of Keating's Island, so a boat could go round the tide race. It is closed now, in `lib/bed.cjs` and `ground/RIP.png`; whoever took that picture before should take it again.
