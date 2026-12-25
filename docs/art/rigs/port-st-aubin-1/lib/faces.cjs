@@ -14,6 +14,8 @@ const path = require('path'), K = require('./groundKit.cjs'), { hash2 } = K.PxLa
 const L11 = require(path.join(K.RIGS, 'coast-11/light11.js')), png = require(path.join(K.RIGS, 'new-scotland-1/lib/png.cjs'));
 const lut = (n) => { const p = png.read(path.join(K.REPO, 'Assets/_Project/Art/Terrain/CliffPx', n)); return { w: p.w, h: p.h, d: p.px }; };   /* needs: git lfs pull --include="Assets/_Project/Art/Terrain/CliffPx/**" */
 if (!C.LUT) { C.LUT = { red: lut('CliffPx_palette.png'), tan: lut('CliffPx_palette_board_bedded.png') }; C.LUT.soil = C.LUT.red; }
+/* and its soil: the kit's red bank taken down to a brown valley loam. The only red in this place is the hill's leaves and a few doors */
+if (!C.LUT.loam) { const t = C.LUT.red, d = new Uint8ClampedArray(t.d); for (let i = 0; i < d.length; i += 4) { const l = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; d[i] = l * 1.17 + 3; d[i + 1] = l * .97; d[i + 2] = l * .76 - 1; } C.LUT.loam = { w: t.w, h: t.h, d }; C.LUT.soil = C.LUT.loam; }
 /* this river's rock: the bedded face of the kit in the grey the world chart chose for it, tone for tone */
 if (!C.LUT.grey) { const G = ['#3a3e41', '#4a4f51', '#5b6061', '#6c7070', '#7e8280', '#919490', '#a4a6a0'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))), t = C.LUT.tan, d = new Uint8ClampedArray(t.d); for (let i = 0; i < d.length; i += 4) { const l = Math.max(0, Math.min(5.999, ((.3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]) - 40) / 150 * 6)), a = Math.floor(l), u = l - a; for (let k = 0; k < 3; k++) d[i + k] = Math.round(G[a][k] + (G[a + 1][k] - G[a][k]) * u); } C.LUT.grey = { w: t.w, h: t.h, d }; }
 /* the dusk every scene piece is graded to (new-scotland-1/lib/faces.cjs) */

@@ -1,0 +1,134 @@
+# Port St. Aubin 1: intake
+
+For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/`. What the place is: `docs/design/port-st-aubin.md`.
+**Status: proposed. None of this has been run in the game.** It was drawn and checked in Node on a machine with no editor and no graphics card. Nothing under `Assets/` or `tools/` was changed. What the game has today was read from its code on 25 December; what follows are notes, and none of it is built.
+
+| You need | It is in |
+|---|---|
+| Heights, still water, six splats, 1920 x 1120 at half a metre | `ground/PortStAubinSeabed_HeightTex_plan.png`, `..._StillTex_plan.png`, `PortStAubinSplatA` to `F` |
+| Coast, channel, streets, lots, berths, doors, ice, scene boxes | `ground/plan.json` |
+| What the east edge must meet | `ground/seams.json`, `ground/neighbours.json` |
+| The low cliffs, lip and foot metre by metre | `ground/cliffs.json` |
+| The new pictures and where each lies | `bake/port-st-aubin.json` and the two folders beside it |
+| Where everything goes, and when it is there | `lists/placements.json`; what grows is in `lists/green.json` |
+| Every light | `lists/lamps.json` |
+| People by job, with hours | `lists/people.json` |
+| Sounds | `lists/sounds.json` (none of the files exists) |
+| When the river is open, frozen, or at its sugar | `lists/calendar.json` |
+| Picture memory | `lists/memory.json` |
+
+## Decide first
+
+1. **Timber Bay comes with it.** Port St. Aubin touches none of the six regions in the game. Alone it cannot be reached at all. Timber Bay (world x -3060 to -2020, y -980 to 260) joins it to South Water. Its bed at our edge is in `seams.json`; it may be open brown water with a hut on stilts at first.
+2. **The ice.** St Peters' lagoon has been approved as the first water that freezes, together with ice fishing. This river should come after it and use the same code, or the owner says otherwise.
+3. **Market day.** The game has one, Friday, for the whole coast. Here it is Saturday, so that nobody has to choose. That needs no code: people's routines can already carry another day for one weekday.
+
+## What has to be built, smallest first version named
+
+| What | In the game today | Smallest first version |
+|---|---|---|
+| Region and scene | not there | `RegionDef` `region.port_st_aubin`: 960 x 560, `WorldOrigin` (-3540, 120), 2 texels a metre; its line in `WorldMap`; a `LandScenePlanDef`; `WorldLayoutTests` and `world-frame.md` brought up to date. The placements are in the region's own metres and must stay so |
+| Ground reader | one reader for each region, each refusing the others' files | a copy of `GroundFileIntake.Cumberland.cs` for this plan. The heights run -24 to 24: `height = -24 + 48 x code / 65535`. All 24 paint channels are the game's own |
+| **The current** | one vector for the whole world, turning with the tide, about 0.4 m/s at most; no place, no river | a small river block on `RegionDef` (direction, speeds at ebb, slack and flood, freshet days) that `EnvironmentService` uses while you are in the region. Second step: ask for the current at a point, so that it is slower by the banks. The flood here holds the river **back**, toward the west; the game's flood runs east |
+| Brown water, no swell | a `WaterTypeDef` for each region, with tea stain built in; no `SwellClimate` means no ocean swell | data only: `WaterType_PortStAubin`. Set `WaterSurface._waterTypeSeamMeters` to 0, or the river turns green in its last 32 m |
+| **Ice** | none: nothing freezes, a boat would sail through it | one pure question in Core, `is it frozen, on this day of the season`, days as data. An ice road that answers as an `IStandableSurface` at the water's level; `BoatCrossing` that says no; a white picture for the ice, because ground snow stops at +2.36 m |
+| A log in the river | nothing drifts and knocks. Nav buoys give way to a hull but are moored | `NavBuoyMooring` without its chain, carried by the current, taken away at the region's edge. No damage, and no towing at first |
+| **Goods** | the hold and the market know fish and nothing else. `Data/Commodities` is empty | selling syrup, cheese and wool to the player needs only `SupplyDef` and `SellerDef` assets. Timber, salt and casks in a hold need a second list beside the catch, with weight, and a save step. Then one buyer of salt and one seller of deals. No contracts yet |
+| Loading by the gang | cranes are pictures | a talk that moves goods into that list in an hour or two, only near high water |
+| **The yard** | a yard sells and repairs, at once, on payment | first a second yard with the same service. Building a ship: save one number, the day she was ordered; the stage and the launch day follow from the calendar. The hull in frame that stands here belongs to somebody else and needs nothing saved |
+| The packet | no cargo ship moves; `NpcTrawlDay` starts and ends at a berth | the same pattern, but in by the east door, alongside, and out again. Until then she lies at the first berth by the hour. Berths: `BerthDef` for hers, `PlayerBerth` for yours |
+| People | a routine is a list of hours and stations, with another day for one weekday. It knows no storm, no season and no tide | a `when` on a routine day (season, storm), and an entry counted from high water, turned into hours when the day is planned |
+| Standing figures | a single still picture is accepted for somebody who stands; there is no part that shows it by the hour | that part: show or hide a sprite by hour, weekday, season, part of the year and weather. The nine people who matter most get full bodies first: harbour master, pilot, yard master, baker, innkeeper, priest, gang boss, storekeeper, teacher |
+| French | no field for a second language; **the game's font has no é, è, ç, ô or É** | the letters first. Then the French as one line and its meaning as the next |
+| One window lit at two in the morning | `NightGlass` is lit all night | an optional from and until on it. The bakery is the first to use it |
+| Things to photograph | animals only | a fixed place as a subject: an id, a point, when it shows |
+| Sounds at a place | loops by the kind of ground near you; no bell, no whistle | a placed sound: point, clip, reach, hours, weekday, season, storm. Bells and whistle first |
+| Snow on these roofs | `FoliageSnowBridge` finds its sheets by the start of their names and lays one-channel masks | these come as painted whole-tone overlays, `*_winter.png`, as the outskirts' do. Either lay them as the outskirts' view does, or turn them into masks and add the new name to its list |
+| Reading the bake | `NmcOutskirtsLayer` reads nearly the same form, day, snow, night and sign | a copy of it. New here: `at` (pieces share a sheet), `normal`, `height`. The names end in `_winter`, not `_snow`, because the importer takes `_snow` for numbers. **`_height` is numbers and must be imported as numbers**; today it would be taken for colour |
+| The scow | the player cannot ride anything | a talk at each landing that takes you over in a few minutes |
+| Rooms | the game has them | none is drawn here. A house with no room needs nothing: it is shut |
+
+## An order that is whole at each step
+
+1. **Timber Bay's water, then ground, river, doors, the point and the quay's walls.** A place to sail to: brown water, the pilots, the spire. With the river's current from the first day.
+2. **The quay, the church, the lower street and the square**: your berth, the harbour office, the store, the bakery, the inn. Somewhere to sell nothing yet, and sleep.
+3. **The nine people, then the standing ones**, and the bells.
+4. **The upper street and the stairs.** 5. **The yard**, with the hull in frame.
+6. **Small goods to buy**: syrup, cheese, wool. 7. **The farms, the hill, the sugar bush, the far shore.**
+8. **Snow and lamps in deep winter, river still open.** 9. **Goods in the hold, the timber gang, the packet.** 10. **The ice.** 11. **A ship built for you.**
+
+Steps 1 to 5 need one new thing in the code beyond readers: the river's current.
+
+## How it lies on the screen
+
+- **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up. Land height does not lift the ground: a drop shows by its face and by nothing else.
+- **Walls.** A wall's face hangs below its lip: the quay's stone starts at y 58 and hangs south over the water. Under `walls` in the placements each run says which piece is laid at which middle; the last piece of a run is cut, and says where. The terrace wall between the two streets is the same, at y 98.
+- **Boats beside a wall.** The river is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down by that rule. Boats beside floats lie where they are and ride with the float.
+- **Bows west**, against the river. The river's own coasters are drawn heading east and lie the other way about; a second drawing is wanted, see below.
+- **Order on the ground:** splat, setts and flags, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
+- **Paving.** Grey setts on the two streets and the yard's way, flags on the quay, the square and the walks. They are laid by `lib/paving.cjs` in the scenes, in the places `plan.json` lists under `land.paving`; the splat under them says Path. The game needs these two as ground of its own, or as decals.
+- **In winter** every road has two trodden ruts and every path a trodden line (`RUTS`, `TROD`, `TRACKS` in `lib/land.cjs`).
+- **The river ice** is laid by `ice()` in `lib/land.cjs`: open ice, the marked road, the cut, the heaved edge along the shore, its end at the point and the pilots' lead. The numbers are in `plan.json` under `river.ice`.
+- **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. The pools, the wet shine, the rain and the wakes in the ten scenes are stand-ins for the game's own.
+- **`night` is lit glass and lamp heads only**, unlit by the scene, from dusk to dawn.
+
+## Memory
+
+MEMORY_TABLE
+
+## What is a stand-in
+
+- **Moving water, ice, rain, wakes, smoke and lamp light** are painted for the scenes only.
+- **People** are the character rig in one pose each: no walk, no turn, no normals.
+- **Horses, cows, sheep and hens** are new, drawn as small solids, one pose each. All horses are one bay animal.
+- **The packet, the skiffs and the dory** wear their kits' present finish.
+- **The river's own coaster** (18 m, for the yard, the timber berth and one day for the player) is drawn from one side, heading east, in three states. She has no rig. To be sailed she needs one.
+- **Launch day** has its ways, its flags and its sound. The ship sliding is not drawn: the hull in frame goes, the ways lie bare, and a finished coaster lies at the timber berth.
+- **A ship under way in the yard** has one stage, in frame. Keel, planked and decked stages are not drawn.
+- **Rooms**: none.
+- **The first five steps of a hoist or a saw**: nothing moves. The crane, the wheel and the pit saw are single pictures.
+
+## Clothes the kits do not have
+
+Asked for by the place, and not drawn, as the brief says. In the order they are missed:
+
+| Missing | Who would wear it | Worn instead |
+|---|---|---|
+| a tuque with a tail | half the town in winter | a watch cap |
+| a woollen sash | the timber gang, the sleigh men | nothing |
+| a shawl as its own piece | most of the older women | a kerchief |
+| mittens and gloves | everybody, December to March | bare hands |
+| a leather apron | smith, foundry, cooper, shoemaker | a cloth apron |
+| braces | sawyers, yard hands | a waistcoat |
+| a cassock and a clerical hat | the priest | a long dark coat |
+| wooden shoes | farm and mill | boots |
+| a scarf that is not part of a coat | children | nothing |
+| a fur cap, a lap robe | sleigh drivers | a watch cap |
+| a bonnet, a tall silk hat | Sunday, the notary | a hat, a bowler |
+| stocking feet | the loft's floor | boots |
+
+## Where the kits stopped us
+
+Nothing in them was changed; these were gone round, and are listed for whoever keeps them.
+
+- Character rig 13: a bare head with a bun loses its face; the greatcoat takes no notice of a long skirt; some navy, rust and teal come out brighter than their swatches; one olive skin leans green.
+- The tree rig has no maple in tap, so the sap pails are a loose piece laid at the trunk.
+- In this folder's own painter, `lib/town.cjs`: the far eave of a hipped bell roof is not drawn, and a gallery cannot stand on a gallery. No house here needs either.
+
+## Drawn, but not placed
+
+`river_boat_a`, `drift_log_a`, `_b`, `_c`, `horse_e`, `horse_w`, `stake_mark`, `ramp_side`, `launch_flags`, and some of the twelve turns of `boom_log`. The logs are for the river to carry; the flags are for launch day.
+
+## Where the brief, the repository and this differ
+
+1. **The brief says box 26; the chart's own table calls it 25.** The same place.
+2. **`docs/design/west-river.md` says nobody walks on ice.** That was ruled for that river. Here the winter road is the point of the season; it is question 1 on the design page.
+3. **The game's sun is the same all year**, up at half past five and gone by half past nine. The winter night here is therefore at ten in the evening, not at five.
+4. **The packet's draught is 5.0 m in the game's data and 1.9 m as she is drawn at rest.** Berths follow the 5.0, which is what grounds her.
+5. **`docs/design/economy-and-business.md` speaks of commodities, contracts and freight routes.** The code has none yet.
+
+## Checked, and not checked
+
+Checked by code, and each check shown to fail when its subject is spoilt: the seam; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; the packet's way up from the door, and room to turn off the quay; no two boats, buildings, trees or things in one another; nothing standing in a street, a lane or a path; every door reached dry-shod; nobody in the river, inside a wall or inside a thing; no work on open water when it is frozen; no light without a fitting; nothing half see-through; no brick red in the paving; every sign a word from the list of trade words; everything drawn twice and the same twice, byte for byte.
+
+**Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, colliders, real light on the normals, the tide moving the boats, how the current feels, how loud, how crowded, how long it takes to walk.

@@ -519,7 +519,7 @@
     "flood": 0.1
    },
    "unit": "metres a second in the channel; half of that within 25 m of a bank and next to nothing under the church point, where the foundry's landing breaks it",
-   "freshet": "from the sixth week of spring for a fortnight, half as much again"
+   "freshet": "EarlySpring 7 to 16, half as much again"
   },
   "booms": [
    {
@@ -820,7 +820,19 @@
   },
   "ice": {
    "id": "ice.psa",
-   "season": "deep winter, about eight weeks from the second week of January",
+   "season": "deep winter, from the point up; below it the tide keeps the water open",
+   "days": [
+    "HardWinter",
+    10,
+    24
+   ],
+   "rotten": [
+    "HardWinter 25 to EarlySpring 6: grey, wet on top, closed to feet and to boats"
+   ],
+   "out": [
+    "EarlySpring",
+    7
+   ],
    "thickness": "0.4 m and more on the road",
    "road": {
     "id": "road.psa.ice",
@@ -919,7 +931,58 @@
      -60
     ]
    ],
-   "shut": "no boat gets in or out; the quay is quiet and the sleighs come to it over the river"
+   "shut": "no boat gets up to the town; the quay is quiet and the sleighs come to it over the river",
+   "edge": [
+    [
+     330,
+     300
+    ],
+    [
+     330,
+     0
+    ],
+    [
+     324,
+     -30
+    ],
+    [
+     316,
+     -90
+    ],
+    [
+     322,
+     -150
+    ],
+    [
+     334,
+     -200
+    ],
+    [
+     330,
+     -300
+    ]
+   ],
+   "lead": {
+    "poly": [
+     [
+      286,
+      -9
+     ],
+     [
+      334,
+      -9
+     ],
+     [
+      334,
+      -25
+     ],
+     [
+      286,
+      -25
+     ]
+    ],
+    "what": "kept sawn open by the pilots, from the ice's edge to their float: the one way in by boat in deep winter"
+   }
   },
   "floats": [
    {
@@ -7497,7 +7560,7 @@
    ],
    "to": "region.timber_bay",
    "bed": "the chart's own soundings, see seams.json",
-   "shut": "deep winter: the river is frozen from the point up"
+   "winter": "open to the point; from there the river is frozen. Tie up at the pilots' float, in the sawn lead, and walk up"
   },
   {
    "id": "door.psa_king_road",

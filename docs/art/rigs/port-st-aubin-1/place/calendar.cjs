@@ -1,0 +1,11 @@
+'use strict';
+/* The river's year, in the game's own seasons of 28 days (EarlySpring, HighSummer, TheTurn, HardWinter). Everything else in the lists says part: open, ice or sap, and this says when each part is. Proposed: every day here is the owner's to move.
+   part: what the lists call it. white: the ground, the roofs and the trees are the winter ones. boats: how far up a boat gets. */
+module.exports = { list: [
+  { id: 'part.psa_open_spring', part: 'open', from: ['EarlySpring', 8], to: ['EarlySpring', 28], white: false, boats: 'to the town', what: 'the river runs high and hard to day 16; the log booms are opened between days 8 and 14; the first ship up' },
+  { id: 'part.psa_open_summer', part: 'open', from: ['HighSummer', 1], to: ['TheTurn', 28], white: false, boats: 'to the town', what: 'the working year; the hill turns red from TheTurn 8 and is bare by TheTurn 26' },
+  { id: 'part.psa_open_snow', part: 'open', from: ['HardWinter', 1], to: ['HardWinter', 9], white: true, boats: 'to the town', what: 'first snow, the last ships; the harbour master tells every boat to be gone by day 9' },
+  { id: 'part.psa_ice', part: 'ice', from: ['HardWinter', 10], to: ['HardWinter', 24], white: true, boats: 'to the pilots\' float, in the lead they keep sawn', what: 'the river frozen from the point up; the marked road over it; sleighs, smelt holes, ice cutting' },
+  { id: 'part.psa_sap', part: 'sap', from: ['HardWinter', 25], to: ['EarlySpring', 6], white: true, boats: 'to the pilots\' float; the ice is rotten and nobody walks on it', what: 'cold nights, warm days: the sugar run' },
+  { id: 'part.psa_breakup', part: 'sap', from: ['EarlySpring', 7], to: ['EarlySpring', 7], white: true, boats: 'none: the whole river is moving', what: 'the ice goes out: one day and one night. Everybody stands on the quay and watches' }],
+  days: [{ id: 'day.psa_market', every: 'Saturday, 07:36 to 13:24' }, { id: 'day.psa_sunday', every: 'Sunday; church out at eleven' }, { id: 'day.psa_launch', every: 'once a season but not in HardWinter, on the biggest tide of that season', what: 'a hull goes down the ways' }, { id: 'day.psa_packet', every: 'every day the river is open but Sunday: up on the morning flood, away on the evening\'s; the lists give 06:00 to 18:30' }] };
