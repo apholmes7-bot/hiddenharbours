@@ -65,7 +65,7 @@ The turning circle and the way in have their bed at -10.5 m, and never above -10
 We changed nothing of theirs.
 
 **The chart as it stands already gives our ships their water:** its pool for this city is at -10.2 m across our whole way. We ask to keep only this strip of it, **197 m long and 70 m wide**, out to world x -2863, if
-possible 30 cm deeper (about 4,000 m3 more). The rest of the pool, 370 m long, can be shore again, as it was in the chart before, because our ships turn inside our own harbour. So we need a quarter of it.
+possible 30 cm deeper (about 4,000 m3 more). The rest of the pool, which is 370 m long in all, can be shore again, as it was in the chart before, because our ships turn inside our own harbour. So we need a quarter of it.
 
 Counted from the natural shore, as it was before that pool was cut, the strip is 20,200 m2 and 86,400 m3 of digging: a bed at -10.5 m on 74 m, with sides at one in three. The table says how far out each line must be dug.
 
@@ -105,7 +105,7 @@ ends so that she can turn there. Trucks keep right, and the brick walks are for 
 ### Deep winter
 
 Timber Bay gets skim ice in a hard winter. The harbour stays open, but slowly. One tug breaks the basin and the way out at first light every morning. The mill's warm water
-runs out beside the paper pier and keeps that slip clear. The log pond freezes hard, and the mill lives on what is stacked ashore. Small boats stay away, and Port St. Aubin's river is shut.
+runs out beside the paper pier and keeps that slip clear. The log pond freezes hard, and the mill lives on what is stacked ashore. The dragger still goes out behind the tug, but the small boats lie idle at the quay, and Port St. Aubin's river is shut.
 So this is when the trains matter most: they are the only thing on this whole coast that comes every day. Fish goes inland by them, coal and flour come out, and a ship that does get in is met by half the town.
 
 ## 3. What a player does here
@@ -166,7 +166,6 @@ The table of goods in section 10.2 of the world chart already has a row for King
 | **Kingsbridge** | Paper in rolls; boards by the shipload | Nothing: its list fits as it is |
 | **The city** | | Paper; boards |
 | **New Scotland** | | Paper |
-| **East Point** | | Nothing new, but its "wood for boxes" can come from here |
 
 Paper takes nothing from anybody; boards do. They would compete with Port St. Aubin's planks and New Scotland's sawn spruce. We recommend that ours go by the shipload to Finnigan's Landing only, which wants sawn wood, and that
 the small ports go on buying from Port St. Aubin. The big squared timber stays Port St. Aubin's alone, so it keeps its reason.

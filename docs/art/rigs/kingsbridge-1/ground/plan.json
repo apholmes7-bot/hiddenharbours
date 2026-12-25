@@ -461,6 +461,29 @@
   },
   "dredges": [
    {
+    "id": "dredge.kbr_pier_head",
+    "name": "the water off the grain pier's head, where the next ship waits",
+    "poly": [
+     [
+      300.5,
+      -34
+     ],
+     [
+      330,
+      -34
+     ],
+     [
+      330,
+      -8
+     ],
+     [
+      300.5,
+      -8
+     ]
+    ],
+    "bed": -10.5
+   },
+   {
     "id": "dredge.kbr_grain_south",
     "name": "the grain berth's water",
     "poly": [
@@ -1095,12 +1118,12 @@
     "id": "float.kbr_small",
     "at": [
      158,
-     -143.2
+     -145.8
     ],
     "along": "x",
     "length": 24,
     "width": 3,
-    "what": "a float on the fish quay's lee side for dories, skiffs and visitors; a ladder up"
+    "what": "a float on the fish quay's lee side for dories, skiffs and visitors; its ladder hangs on the quay's north face, where the camera does not see it"
    },
    {
     "id": "float.kbr_boom",
@@ -26884,7 +26907,7 @@
    11.795
   ],
   "waterShare": {
-   "spring_low": 0.192,
+   "spring_low": 0.19,
    "mean": 0.197,
    "spring_high": 0.219
   },
@@ -26892,14 +26915,14 @@
   "paintM2": {
    "Woodsfloor": 193284.75,
    "Grass": 190766.25,
-   "Silt": 139651.75,
+   "Silt": 138340.75,
    "Dirt": 95346.75,
    "Path": 49905,
    "Lawn": 16092,
-   "Shingle": 15068.25,
+   "Shingle": 15424.5,
    "Heath": 5680.25,
+   "Mud": 2826.75,
    "Marram": 2476,
-   "Mud": 1872,
    "Sedge": 1634,
    "Sand": 1274.5,
    "Rockweed": 1020,
@@ -26914,9 +26937,9 @@
    "file": "KingsbridgeSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2240 x 1280",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3370871,
-   "fileSha256": "a9b851ae5a0dab30c2f427218988b3dc667e2ef2ee4af2b8f4d5bcce60aec096",
-   "pixelsSha256": "adb9634ea741fa2243b2e6e60ae5c974888491b416ba48e2628a48d49dbda82d"
+   "fileBytes": 3389274,
+   "fileSha256": "c061259e567a58419a3069b5f01e05b3e73d7bf3561736cea9314dd3f44504f7",
+   "pixelsSha256": "8a942be82dd281f782b7a2e69f058bbe066a57a13ee5d2ae74513ef52bd6efc6"
   },
   "still": {
    "file": "KingsbridgeSeabed_StillTex_plan.png",
@@ -26930,17 +26953,17 @@
    "file": "KingsbridgeSplatA.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 169591,
-   "fileSha256": "d31848f5a2dbd90e3734b92c8243884a15d1b579533f63a1352a0ca7001af413",
-   "pixelsSha256": "b95e0ce918d7958389104a9a55f3835b681d697176881da1a323c78da5d00e2f"
+   "fileBytes": 169743,
+   "fileSha256": "a46ca294a56237f3b112d572c8453f0deb4f710f5668ad263530dcd10219b2c7",
+   "pixelsSha256": "fbc0e9e118b7790fbe5a044847ba64b6b29fd5699cbdaea7717fe61452a0c26e"
   },
   "splatB": {
    "file": "KingsbridgeSplatB.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 77536,
-   "fileSha256": "d8b40fc1d237df6639c80177b5e7bb8964acbe5ea62f4e8eb19f53c9ea9850e6",
-   "pixelsSha256": "6099313d34e1fe6d2af7562ebf09b78bd545d8b3832bc43623fd142026b67f6a"
+   "fileBytes": 78665,
+   "fileSha256": "61acff5ca855c1ede64a9cd758a71fc1b134d2dfdd6f70805dc30acd5a5d1830",
+   "pixelsSha256": "0b01e01ab23e9515b384d86facbe969e65e79ad9e698fd70fdd64ce1d4e44e7e"
   },
   "splatC": {
    "file": "KingsbridgeSplatC.png",
@@ -26962,9 +26985,9 @@
    "file": "KingsbridgeSplatE.png",
    "format": "8-bit RGBA, straight, 2240 x 1280",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 19335,
-   "fileSha256": "e7db4bb86e1b5de9a9d4bff3743752c87a6c231ee810c56456adc2aa0d380c33",
-   "pixelsSha256": "192adb2b0ef1ac46668b730842bfe7d2249fd06530ced32e55620159645a533a"
+   "fileBytes": 20750,
+   "fileSha256": "5e83028868a2c32ff9d75522b9eaa9ccf07d429bccafe2024506039f378daba0",
+   "pixelsSha256": "e4eadf3bc26f7292fa3b281e8cd75be5ebc71971dd80546b665d38f5efaaf9c1"
   },
   "splatF": {
    "file": "KingsbridgeSplatF.png",

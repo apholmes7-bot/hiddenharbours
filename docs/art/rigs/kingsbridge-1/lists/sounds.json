@@ -2,7 +2,7 @@
  "schema": "kingsbridge/sounds@1",
  "note": "sounds the region expects. at: a point or a line in region metres, or what makes it; reach: metres at which it is gone. No file exists for any of them.",
  "sounds": [
-  {"id":"sound.kbr_horn_far","what":"a freight engine's horn a long way inland: two long, one short, one long, and the forest giving it back","at":[-560,32],"reach":900,"at_hours":[4.2,11.6,22],"every":"before a freight comes in from the west"},
+  {"id":"sound.kbr_horn_far","what":"a freight engine's horn a long way inland: two long, one short, one long, and the forest giving it back","at":[-560,32],"reach":900,"at_hours":[22],"every":"before a freight comes in from the west"},
   {"id":"sound.kbr_whistle_far","what":"the old engine's whistle, higher and softer than any horn; people stop and look at the clock","at":[-560,32],"reach":900,"at_hours":[10.6,14.5],"when":"train"},
   {"id":"sound.kbr_engine_walk","what":"a freight engine at walking pace: a low even beat you feel in the ground before you hear it","at":"the engine that moves","reach":120,"loop":true,"when":"while a train runs"},
   {"id":"sound.kbr_engine_stand","what":"a freight engine standing: a slow deep idle, the air pump ticking, a sigh now and then","at":"the engine that stands","reach":45,"loop":true},
@@ -12,6 +12,7 @@
   {"id":"sound.kbr_joints","what":"wheels over the rail joints: two and two, slower and slower","at":"every car that rolls","reach":70,"loop":true,"when":"while a train runs"},
   {"id":"sound.kbr_yard_bell","what":"the yard engine's bell, rung at every crossing","at":"the yard engine","reach":140,"hours":[[7,12],[13,18]],"when":"work"},
   {"id":"sound.kbr_crossing_bell","what":"the crossing bell, quick and thin, while the gates are down","at":[16,-23],"reach":90,"when":"while a crossing's gates are down"},
+  {"id":"sound.kbr_crossing_bell_2","what":"the same bell at the harbour road crossing","at":[16,39.6],"reach":90,"when":"while a crossing's gates are down"},
   {"id":"sound.kbr_retarder","what":"a brakeman's wheel, a squeal, and one car rolling by itself into the rest of its train","at":[[-300,42],[-150,42]],"reach":130,"hours":[[7,12],[13,18]],"when":"work"},
   {"id":"sound.kbr_turntable","what":"the table going round: iron on iron, two people breathing","at":[-330,92],"reach":50,"every":"the table turns"},
   {"id":"sound.kbr_boiler_tubes","what":"steam blown down in the roundhouse, when one of the old engines is made ready","at":[-330,104],"reach":80,"hours":[[4,7]],"when":"train"},

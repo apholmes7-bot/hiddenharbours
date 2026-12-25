@@ -46,7 +46,7 @@ const BANK = [[0, 0], [2.4, .8], [6, 1.9], [10, 2.8], [15, 3.4], [26, 4], [60, 9
 
 function height(x, y) {
   const water = inWater(x, y), bd = bankD(x, y), wd = wallD(x, y), wob = ((vn(x / 13, y / 11, 3) - .5) * 4 + (vn(x / 4.5, y / 4, 5) - .5) * 1.8) * sm(4, 14, wd) * sm(556, 530, x); let z;
-  if (water) { const o = Math.max(0, bd + wob); z = Math.min(prof(SLACK, o), wd < 90 ? -3.4 - Math.min(2, wd * .06) : 0) + (vn(x / 21, y / 13, 21) - .5) * .6 * sm(4, 20, o); if (bd > wd) z = Math.min(z, -3.4);
+  if (water) { const o = Math.max(0, bd + wob); z = Math.min(prof(SLACK, o), -3.4 - Math.min(2, wd * .06) + Math.max(0, wd - bd)) + (vn(x / 21, y / 13, 21) - .5) * .6 * sm(4, 20, o); if (bd > wd) z = Math.min(z, -3.4);
     let c = wayZ(x, y); c = Math.min(c, P.turning.bed + Math.max(0, Math.hypot(x - P.turning.at[0], y - P.turning.at[1]) - P.turning.r) / 3.4); for (const g of P.dredges) if (near(x, y, g.poly, 50)) { const s = sdf(x, y, g.poly); if (s < 46) c = Math.min(c, g.bed + Math.max(0, s) / (g.slope || 3.2)); }
     c += (vn(x / 27, y / 17, 25) - .7) * .5; if (z > c) z = c; }
   else { const din = Math.max(0, bd + wob * .6), top = plateau(x, y); z = Math.min(top, prof(BANK, din));

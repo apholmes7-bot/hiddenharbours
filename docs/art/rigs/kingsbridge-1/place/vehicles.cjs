@@ -10,11 +10,11 @@ V('ev_stake_e', -71, -65.8, MARKET); V('ev_flat_e', -61.4, -65.8, MARKET); V('ev
 /* ---- the crossing on Harbour Road: whoever waits */
 const GATE = { t: [[11.15, 11.75]], day_of: 'work', q: {} }; V('ev_stake_n', 18, -36.4, GATE); V('ev_bike', 20.6, -34, GATE); V('ev_box_s', 14, -9.6, GATE);
 /* ---- the quays */
-V('ev_flat_s', 109.4, -39, RUN); V('ev_fork_boxes_w', 114.2, -52.6, RUN); V('ev_box_n', 114, -77, WORK); V('ev_semi_e', 214, 75.4, WORK); V('ev_flat_e', 148, 75.4, WORK); V('ev_fork_empty_n', 256, 74, RUN); V('ev_semi_w', 190, 158.6, WORK); V('ev_flat_w', 236, 158.6, WORK); V('ev_reefer_s', 112, -146, WORK); V('ev_pickup_n', 100.6, -166, ANY); V('ev_fork_tub_w', 128, -159.6, RUN); V('ev_stake_n', 111.6, 26, RUN);
+V('ev_flat_n', 109.4, -39, RUN); V('ev_fork_boxes_w', 114.2, -52.6, RUN); V('ev_box_n', 114, -77, WORK); V('ev_semi_e', 214, 75.4, WORK); V('ev_flat_e', 148, 75.4, WORK); V('ev_fork_empty_n', 256, 74, RUN); V('ev_semi_w', 190, 158.6, WORK); V('ev_flat_w', 236, 158.6, WORK); V('ev_reefer_s', 112, -152, WORK); V('ev_pickup_s', 100.6, -166, ANY); V('ev_fork_tub_w', 128, -159.6, RUN); V('ev_stake_n', 111.6, 26, RUN);
 /* ---- grain from the near farms, waiting for the old elevator */
 V('ev_stake_w', -13.6, -30.6, WORK); V('ev_flat_w', -2.4, -31.2, Object.assign({}, WORK, { season: 'autumn' }));
 /* ---- the station square, the hotel, the express shed */
 V('v_sedan_maroon_s', -231.9, -82, ANY); V('v_sedan_silver_n', -228.1, -96, ANY); V('v_van_teal_e', -262, -52.6, TRAIN); V('ev_van_blue_n', -150.4, -37, WORK); V('v_parcel_truck_n', -136, -36.6, WORK);
 /* ---- the rest of town */
-V('ev_flat_w', -318, -104.6, WORK); V('ev_pickup_e', -262, -110.6, WORK); V('v_suv_silver_s', -232, -128, ANY); V('ev_van_e', 330, -249.6, ANY); V('v_sedan_blue_e', 356, -249.6, WORK); V('ev_stake_s', 14, 60, RUN); V('ev_box_e', -8, 41.6, WORK); V('ev_pickup_w', 176, 248.4, ANY); V('ev_flat_e', 156, 262, WORK); V('ev_bikes', 162.6, 249.6, WORK); V('ev_bikes', 164.4, 249.6, WORK); V('v_pickup_red_w', -122, -160.2, EVE); V('ev_pickup_e', -48, -210.4, EVE); V('v_sedan_cream_w', 30, -205.4, EVE); V('ev_pickup_red_e', -204, 162.4, EVE);
+V('ev_flat_w', -318, -104.6, WORK); V('ev_pickup_e', -262, -110.6, WORK); V('v_suv_silver_s', -232, -128, ANY); V('ev_van_w', 330, -249.6, ANY); V('v_sedan_cream_w', 356, -249.6, WORK); V('ev_stake_s', 14, 60, RUN); V('ev_box_e', -8, 41.6, WORK); V('ev_pickup_w', 176, 248.4, ANY); V('ev_flat_e', 156, 262, WORK); V('ev_bikes', 162.6, 249.6, WORK); V('ev_bikes', 164.4, 249.6, WORK); V('ev_pickup_red_e', -122, -160.2, EVE); V('ev_pickup_e', -48, -210.4, EVE); V('v_sedan_cream_w', 30, -205.4, EVE); V('ev_pickup_red_e', -204, 162.4, EVE);
 module.exports = { list };

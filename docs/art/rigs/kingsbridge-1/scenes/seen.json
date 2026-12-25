@@ -1,7 +1,7 @@
 {
- "1": {"spoutsman":1,"trimmer_2":0.98},
+ "1": {"spoutsman":1,"trimmer_2":0.99},
  "2": {"gate_sack":0.82,"gate_keeper":1,"gate_old":1,"gate_wave":1,"gate_mother":1,"gate_talk":1},
- "3": {"night_b":1,"night_a":1,"night_fitter":1},
+ "3": {"night_a":1,"night_b":1,"night_fitter":1},
  "4": {"eve_clerk":1,"eve_mail":1,"eve_guard":1,"eve_child":1,"eve_pair":1},
  "5": {"boom_4":1,"boom_2":1,"boom_1":1},
  "6": {"mk_flow":1,"mk_honey":1,"mk_bread":1,"mk_veg":1,"mk_eggs":1,"mk_buy_a":1,"mk_buy_f":1,"mk_buy_e":1,"mk_buy_g":1,"mk_buy_d":1,"mk_buy_b":1,"mk_buy_c":1,"mk_buy_h":1,"mk_kids":0.99,"mk_fiddle":0.99,"mk_clap":1,"mk_old":0.99,"mk2_d":1,"mk2_f":0.71,"mk2_e":1,"mk2_g":0.91,"mk2_b":0.99},
