@@ -45,6 +45,12 @@ MonoBehaviour:
       Sheet: {fileID: 2800000, guid: 42fe6adf75618ae4ba508eb9ebf34699, type: 3}
       At: {x: 269, y: 114}
       Cell: {x: 830, y: 9}
+    HullLine:
+      Sheet: {fileID: 0}
+      At: {x: 0, y: 0}
+      Cell: {x: 0, y: 0}
+    HullLineRamp: 0
+    Ledges: []
     LeftOfWheel:
     - Kind: 0
       Width: 16

@@ -16,7 +16,7 @@ namespace HiddenHarbours.UI
     ///
     /// <para><b>Her own dash.</b> A hull the index names (<see cref="HelmDashLibrary"/>) draws her own
     /// tiller card (<see cref="HelmTillerCard"/>) or her own strip (<see cref="HelmOwnStrip"/>). One dash
-    /// is loaded, when her helm is taken, and let go when she is left, with every picture only she uses. The
+    /// is loaded, from the moment she is boarded and never in one frame, and let go when she is left, with every picture only she uses. The
     /// shared strips' pixel copies stay for the next helm, until a strip that draws from other art is up.</para>
     ///
     /// <para><b>No focus.</b> The click-to-focus state (owner addition 2026-08-03) retired with the
@@ -267,21 +267,21 @@ namespace HiddenHarbours.UI
             PublishFootprint(HelmFootprintArea.None);
         }
 
-        // She is aboard and not at the wheel yet: load the boat's dash behind the scenes, so that taking the wheel
-        // does not wait for it. No boat at all (ashore, or back at the title): nothing is held.
-        private void GetReady(string hullId)
+        // Load the boat's dash behind the scenes and make room for it a picture a frame, so that no frame waits for
+        // it: from the moment she is boarded, and at the wheel too where he went straight to it. True once she can be
+        // drawn. No boat at all (ashore, or back at the title): nothing is held.
+        private bool GetReady(string hullId)
         {
-            if (string.IsNullOrEmpty(hullId)) { LeaveDash(); return; }
+            if (string.IsNullOrEmpty(hullId)) { LeaveDash(); return true; }
             if (string.Equals(hullId, _dashHull, System.StringComparison.Ordinal))
-            {
-                _bandCtl.MakeRoom(_ownStrip.Layout);
-                return;
-            }
-            if (string.Equals(hullId, _coming, System.StringComparison.Ordinal)) return;
+                return !_bandCtl.MakeRoom(_ownStrip.Layout);
+            if (string.Equals(hullId, _coming, System.StringComparison.Ordinal)) return false;
             LeaveDash();
-            _coming = hullId;
             ResourceRequest request = HelmDashLibrary.LoadAhead(hullId);
-            if (request != null) request.completed += _ => Arrived(hullId, request.asset as HelmDashDef);
+            if (request == null) { FindDash(hullId); return true; }     // none of her own, or one lent by a test
+            _coming = hullId;
+            request.completed += _ => Arrived(hullId, request.asset as HelmDashDef);
+            return false;
         }
 
         private void Arrived(string hullId, HelmDashDef dash)
@@ -360,7 +360,21 @@ namespace HiddenHarbours.UI
             }
 
             HelmOverlaySettings cfg = GameServices.HelmOverlay;
-            FindDash(seat != null ? seat.HullId : "");
+            if (!GetReady(seat != null ? seat.HullId : ""))
+            {
+                // He went straight to the wheel: she steers at once, and her dash comes up when it is all there. The
+                // strip's room on screen is hers already, so the camera does not move twice.
+                if (_dragging) { helm.EndDrag(); _dragging = false; }
+                _bandCtl.Deactivate(helm);
+                _shownStyle = HelmControlStyle.None;
+                CardKind = HelmCardKind.None;
+                if (_cardGo.activeSelf) _cardGo.SetActive(false);
+                if (_bandGo.activeSelf) _bandGo.SetActive(false);
+                _tillerCard.Hide();
+                PublishFootprint(style == HelmControlStyle.Lever
+                    ? FootprintOf(HelmCardKind.Band, default, HudScreen.Height) : HelmFootprintArea.None);
+                return;
+            }
 
             // A lever hull with a console draws the BAND (every rig the fleet has); a hull only falls
             // back to the lone lever card if it has no console at all.
@@ -405,7 +419,7 @@ namespace HiddenHarbours.UI
                 if (own) _bandCtl.ReadScreens(seat, in fit, heading, _helmSeconds, in cfg);
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
                 ApplyBand(sw, sh, own);
-                if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown);
+                if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown, seat);
                 else _ownStrip.Show(false);
 
                 _bandUp = true;
@@ -523,7 +537,7 @@ namespace HiddenHarbours.UI
                 for (int i = 0; i < _pieceImages.Length; i++)
                 {
                     // Her end caps are cut from her own sheet, behind the pieces.
-                    bool on = i < count && !(own && _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap);
+                    bool on = i < count && _bandCtl.Shows(i) && !(own && _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap);
                     GameObject go = _pieceImages[i].gameObject;
                     if (go.activeSelf != on) go.SetActive(on);
                     if (!on) continue;

@@ -253,6 +253,9 @@ namespace HiddenHarbours.UI
         /// <summary>The <paramref name="i"/>th piece's screen rect (after <see cref="Layout"/>).</summary>
         public Rect PieceRect(int i) => _rects[i];
 
+        /// <summary>Has the <paramref name="i"/>th piece a place on this screen?</summary>
+        public bool Shows(int i) => _rects[i].width > 0f;
+
         /// <summary>The <paramref name="i"/>th piece's texture (null for the caps, and until painted).</summary>
         public Texture2D TextureOf(int i) => _textures[i];
 
@@ -322,11 +325,9 @@ namespace HiddenHarbours.UI
             _screenW = screenW;
             _screenH = screenH;
             _k = HelmBandLayout.K(screenH);
+            // Her own strip closes up on a screen too narrow for the whole of it.
+            if (_band.Layout != null && _band.Layout.ClearEmptyMounts) { HelmBandLayout.Pack(_band, screenW, screenH, _rects); return; }
             for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_band, i, screenW, screenH);
-            // Her own strip moves over where the screen would cut her lever off; the caps stay at its edges.
-            int slide = _band.Layout != null && _band.Layout.ClearEmptyMounts ? HelmBandLayout.SlideX(_band, screenW, screenH) : 0;
-            if (slide == 0) return;
-            for (int i = 0; i < _count; i++) if (_band[i].Kind != HelmBandPieceKind.Cap) _rects[i].x += slide;
         }
 
         /// <summary>Is this screen point on the band (its full width, 144·k up from the bottom)?</summary>

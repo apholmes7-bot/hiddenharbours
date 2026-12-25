@@ -20,6 +20,9 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>How many hulls in the game draw a strip of their own.</summary>
         public const int OwnStrips = 27;
 
+        /// <summary>The most one boat's dash may hold, bytes: pictures and the copies the painter reads.</summary>
+        private const long MostOneDashHolds = 40L * 1024 * 1024;
+
         private static readonly string[] Everything =
         {
             BoatEquipment.DepthSounderId, BoatEquipment.FishFinderId, BoatEquipment.RadarId, BoatEquipment.GpsId,
@@ -219,7 +222,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsFalse(ctl.Interacting, lever.Id);
                 }
             }
-            Assert.AreEqual(4, seen.Count, "one lever, one lever at the side, two chrome levers, two binnacle levers");
+            Assert.AreEqual(8, seen.Count, "one lever plain, white, red, brass and served in cord, one at the side, two chrome levers, two binnacle levers");
         }
 
         // ---- the drawn screens -------------------------------------------------------------------------
@@ -335,9 +338,10 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 HelmBandController ctl = Band(hull, out HelmFit fit, new string[0], new Vector2Int(1920, 1080));
                 HelmPieceDef lever = ctl.LeverShown;
-                if (!levers.Add(lever.Id + ctl.Piece(ctl.Band.IndexOf(HelmBandPieceKind.Tach)).Art.Id)) continue;
-                int di = ctl.Band.IndexOf(HelmBandPieceKind.Drive), ti = ctl.Band.IndexOf(HelmBandPieceKind.Tach), fi = ctl.Band.IndexOf(HelmBandPieceKind.Fuel);
-                HelmPieceDef tach = ctl.Piece(ti).Art, fuel = ctl.Piece(fi).Art, column = ctl.ArtShown(di) ? ctl.Piece(di).Art : null;
+                int ti = ctl.Band.IndexOf(HelmBandPieceKind.Tach);          // a small boat has none
+                if (!levers.Add(lever.Id + (ti >= 0 ? ctl.Piece(ti).Art.Id : ""))) continue;
+                int di = ctl.Band.IndexOf(HelmBandPieceKind.Drive), fi = ctl.Band.IndexOf(HelmBandPieceKind.Fuel);
+                HelmPieceDef tach = ti >= 0 ? ctl.Piece(ti).Art : null, fuel = ctl.Piece(fi).Art, column = ctl.ArtShown(di) ? ctl.Piece(di).Art : null;
                 int lx = (ctl.Piece(di).W - lever.Size.x - (column != null ? HelmBandGeometry.GearW : 0)) / 2;
                 int lampPart = lever.PartIndex(HelmBandController.GearPart) >= 0 ? lever.PartIndex(HelmBandController.GearPart)
                                                                                   : lever.PartIndex(HelmBandController.GearLampPart);
@@ -364,7 +368,7 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     int needles = 0;
                     float order = tank > 0f ? drive : drive * GameServices.HelmOverlay.DryTankRevShare;
-                    for (int p = 0; p < tach.Parts.Length; p++)
+                    for (int p = 0; tach != null && p < tach.Parts.Length; p++)
                     {
                         if (!tach.Parts[p].Name.StartsWith(HelmBandController.NeedlePart, System.StringComparison.Ordinal)) continue;
                         needles++;
@@ -374,7 +378,7 @@ namespace HiddenHarbours.Tests.EditMode
                     int needle = fuel.PartIndex(HelmBandController.NeedlePart);
                     Assert.AreEqual(HelmPieceBlit.NeedleFrame(tank, fuel.Parts[needle].Frames),
                                     FrameOn(ctl.SurfaceOf(fi), (ctl.Piece(fi).W - fuel.Size.x) / 2, fuel, needle, 0), at + ": the fuel needle");
-                    Assert.AreEqual(arms, needles, hull.Id + ": as many levers as rev needles");
+                    if (tach != null) Assert.AreEqual(arms, needles, hull.Id + ": as many levers as rev needles");
                     if (arms == 2) twins++;
                 }
             }
@@ -410,7 +414,6 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void WheelLeverAndAnchor_TakeAPress_OnEveryScreen()
         {
-            int off = 0;
             foreach (Vector2Int screen in new[] { new Vector2Int(1280, 720), new Vector2Int(3440, 1440), new Vector2Int(844, 390) })
                 foreach (BoatHullDef hull in Hulls())
                 {
@@ -447,11 +450,23 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(ctl.TryAnchorHitBox(out RectInt box), at);
                     Rect bank = ctl.PieceRect(ctl.Band.IndexOf(HelmBandPieceKind.Switches));
                     var key = new Vector2(bank.x + box.center.x * ctl.K, bank.yMax - box.center.y * ctl.K);
-                    if (!whole.Contains(key)) { off++; Assert.AreEqual(844, screen.x, at + ": the anchor switch is on the screen"); continue; }
+                    Assert.IsTrue(whole.Contains(key), at + ": the anchor switch is on the screen");
+                    foreach (HelmBandPieceKind kind in new[] { HelmBandPieceKind.Compass, HelmBandPieceKind.SounderPlate })
+                    {
+                        Rect r = ctl.PieceRect(ctl.Band.IndexOf(kind));
+                        Assert.IsTrue(r.width > 0f && whole.Contains(r.min) && whole.Contains(r.max - Vector2.one), $"{at}: {kind} is on the screen whole");
+                    }
+                    for (int i = 0; i < ctl.PieceCount; i++)
+                    {
+                        if (ctl.Piece(i).Kind == HelmBandPieceKind.Cap || !ctl.Shows(i)) continue;
+                        Rect r = ctl.PieceRect(i);
+                        Assert.IsTrue(r.xMin >= 0f && r.xMax <= screen.x, $"{at}: {ctl.Piece(i).Kind} is drawn whole or not at all");
+                        for (int j = 0; j < i; j++)
+                            Assert.IsFalse(ctl.Shows(j) && ctl.PieceRect(j).Overlaps(r), $"{at}: {ctl.Piece(i).Kind} over {ctl.Piece(j).Kind}");
+                    }
                     ctl.PressControls(helm, key, in cfg);
                     Assert.AreEqual(1, helm.AnchorPresses, at + ": the anchor switch takes the press");
                 }
-            Debug.Log($"[own strip] the anchor switch is off a screen of 844 x 390 on {off} of {OwnStrips} boats (its key still works)");
         }
 
         private void ReleaseAll()
@@ -521,6 +536,8 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EachDash_HoldsOnlyWhatItDraws()
         {
+            var fleet = new HashSet<Object>();
+            long most = 0;
             foreach (HelmDashDef dash in Hulls().Select(h => HelmDashLibrary.Load(h.Id)).Distinct())
             {
                 var own = new HashSet<Object>();
@@ -534,10 +551,16 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(!t.isReadable || t.format == TextureFormat.RGBA32, t.name + ": can be read in place");
                 }
                 foreach (HelmDashStrip strip in dash.Strips)
-                    foreach (Texture2D t in new[] { strip.Panel.Sheet, strip.Sill.Sheet, strip.Trim.Sheet, dash.Tile.Sheet, dash.Caps.Sheet, dash.PlateSheet })
+                    foreach (Texture2D t in strip.Ledges.Select(l => l.Things.Sheet).Concat(new[] { strip.Panel.Sheet, strip.Sill.Sheet, strip.Trim.Sheet, strip.HullLine.Sheet, dash.Tile.Sheet, dash.Caps.Sheet, dash.PlateSheet }))
                         Assert.IsTrue(t == null || !t.isReadable, dash.Id + ": her own pictures are held once");
+                fleet.UnionWith(own);
+                most = System.Math.Max(most, gpu + cpu);
                 Debug.Log($"[own dash] {dash.Id}: {gpu / 1048576f:0.00} MB of pictures and {cpu / 1048576f:0.00} MB of copies, {own.OfType<Texture2D>().Count()} sheets");
             }
+            Assert.LessOrEqual(most, MostOneDashHolds, "what one boat holds while she is steered");
+            // One dash is held at a time (HelmOwnTillerPlayTests), so the fleet's sum is a figure for the log alone.
+            Debug.Log($"[own dash] all of them: {fleet.OfType<Texture2D>().Sum(t => (long)t.width * t.height * 4) / 1048576f:0.0} MB of pictures if ever "
+                      + $"held together, {fleet.OfType<Texture2D>().Count()} sheets; the heaviest one alone {most / 1048576f:0.0} MB with its copies");
         }
 
         /// <summary>What a frame costs under way, turning, with everything bought: her own strip, and the

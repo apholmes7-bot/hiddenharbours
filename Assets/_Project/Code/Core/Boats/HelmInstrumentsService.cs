@@ -31,6 +31,20 @@ namespace HiddenHarbours.Core
         /// ownership and preference read is made against.</summary>
         string HullId { get; }
 
+        /// <summary>Whose boat this is, by the owner's stable id (<c>owner.*</c>), or empty for the player's own and
+        /// for a boat nobody is named for. A default interface member, so every existing implementation keeps
+        /// its meaning.</summary>
+        string OwnerId => "";
+
+        /// <summary>The colour this hull wears now in one of her paint ramps (its lighter middle step), read from
+        /// the paint she is drawn in, so a repainted boat answers with her new colour. False when nobody can
+        /// say.</summary>
+        bool TryReadHullPaint(int ramp, out UnityEngine.Color32 colour)
+        {
+            colour = default;
+            return false;
+        }
+
         /// <summary>
         /// The EFFECTIVE fit of this hull's helm right now — the console's authored default with the
         /// player's owned upgrades layered on, resolved fresh (never stored). <see cref="HelmFit.None"/>

@@ -724,6 +724,39 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(27, shot, "the hulls with a strip of their own");
         }
 
+        /// <summary>P12: the same boats on a phone's screen, everything fitted: what is kept, by day and by night.</summary>
+        [UnityTest]
+        public IEnumerator P12_EveryBoatsOwnStrip_OnAPhone()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            GameServices.TidalTerrain = new ShoreTerrain();
+            yield return Stage();
+            yield return SetScreen(Phone);
+            int shot = 0;
+            foreach (string path in Directory.GetFiles(BoatsFolder, "*.asset").OrderBy(f => f, System.StringComparer.Ordinal))
+            {
+                string tag = Path.GetFileNameWithoutExtension(path);
+                if (path.EndsWith("Helm.asset") || !File.ReadAllText(path).Contains("  Helm: {fileID: 11400000")) continue;
+                BoatHullDef hull = LoadHull(tag);
+                if (HelmDashLibrary.NameFor(hull.Id) == null) continue;
+                shot++;
+                yield return Board(hull, FullKit(hull).ToArray());
+                Steam(40f, 3f);
+                yield return Settle(SettleSeconds);
+                HelmBandController band = _host.BandController;
+                foreach (HelmBandPieceKind kind in new[] { HelmBandPieceKind.Drive, HelmBandPieceKind.Compass, HelmBandPieceKind.SounderPlate, HelmBandPieceKind.Switches })
+                    Assert.IsTrue(band.Shows(band.Band.IndexOf(kind)), $"{tag}: {kind} on a phone");
+                Assert.IsNotNull(band.PlateDigitsShown(band.Band.IndexOf(HelmBandPieceKind.SounderPlate)), tag + ": the depth in digits");
+                yield return Shoot("P12", tag + "_phone_day", BandRect(), tag + ": on a phone, by day");
+                SetNight(true);
+                yield return null;
+                yield return null;
+                yield return Shoot("P12", tag + "_phone_night", BandRect(), tag + ": on a phone, by night");
+                SetNight(false);
+            }
+            Assert.AreEqual(27, shot, "the hulls with a strip of their own");
+        }
+
         /// <summary>A strip dash from one record's sheets, read off the art folder: nothing is imported.</summary>
         private HelmDashDef SheetDash(string file, string hullId)
         {
@@ -973,6 +1006,9 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             _hull = hull;
             _boat.SetHull(hull);
+            // She has no mesh here, but wears her own paint, which the line on her dash is drawn in.
+            if (!_boat.TryGetComponent(out MeshHullDriver paint)) paint = _boat.gameObject.AddComponent<MeshHullDriver>();
+            paint.Wears(hull.Visual != null ? hull.Visual.HullMesh : null, null);
             foreach (string id in kit) InstrumentLocker.Add(_save.Current, hull.Id, id);
             float beam = 0.35f * hull.LengthMeters;
             _hullMarker.transform.localScale = new Vector3(beam, hull.LengthMeters, 1f);
@@ -980,6 +1016,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _bowMark.transform.localPosition = new Vector3(0f, 0.5f * hull.LengthMeters - 0.3f * beam, 0f);
             TellTheCamera();
             yield return null;
+            for (int i = 0; i < 600 && _host.CardKind == HelmOverlayHost.HelmCardKind.None; i++) yield return null;
             yield return null;
         }
 
