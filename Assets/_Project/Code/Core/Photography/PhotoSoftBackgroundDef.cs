@@ -49,6 +49,18 @@ namespace HiddenHarbours.Core
             "wildlife.harbour_porpoise", "wildlife.humpback_whale", "wildlife.long_finned_pilot_whale", "wildlife.minke_whale",
         };
 
+        [Header("An animal lost against its ground (the kept picture only)")]
+        [Tooltip("When much of the animal is as dark as what lies behind it, the whole ground comes out lighter by steps of this much light. 0: never.")]
+        [Range(0f, 0.15f)] public float ApartStep = 0.05f;
+        [Tooltip("At most so many of those steps.")]
+        [Range(0, 3)] public int ApartMostSteps = 2;
+        [Tooltip("A part of the animal is lost when its light is nearer than this to the light behind it.")]
+        [Range(0f, 0.2f)] public float LostWithin = 0.05f;
+        [Tooltip("The ground is only touched when at least this share of the animal is lost.")]
+        [Range(0f, 1f)] public float LostShare = 0.2f;
+        [Tooltip("What a step costs: it must win back more than this share of the animal.")]
+        [Range(0f, 0.2f)] public float ApartCosts = 0.03f;
+
         [Header("When")]
         [Tooltip("An animal is in focus when it is in the frame and no farther from him than this, metres.")]
         [Min(0f)] public float FocusWithinMetres = 26f;

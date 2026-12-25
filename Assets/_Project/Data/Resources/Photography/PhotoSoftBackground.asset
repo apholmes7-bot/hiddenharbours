@@ -27,6 +27,11 @@ MonoBehaviour:
   - wildlife.minke_whale
   - bird.common_eider
   - bird.american_crow
+  ApartStep: 0.05
+  ApartMostSteps: 2
+  LostWithin: 0.05
+  LostShare: 0.2
+  ApartCosts: 0.03
   FocusWithinMetres: 26
   KeepMarginMetres: 0.6
   EdgeMetres: 1.5

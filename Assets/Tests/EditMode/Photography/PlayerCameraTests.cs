@@ -824,6 +824,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(3f, camera.Subject(id).CropWidthMetres, "an art pixel to a pixel of the print");
                 Assert.AreEqual(2.125f, camera.Subject(id).CropHeightMetres);
             }
+            Assert.AreEqual(1.5f, camera.Subject("bird.common_eider").CropWidthMetres, "a duck is as small as a gull");
+            Assert.AreEqual(1.0625f, camera.Subject("bird.common_eider").CropHeightMetres);
             Assert.AreEqual("moment.fox_pounce", camera.Subject(fox).Moments.Single().Id);
             Assert.AreEqual(1, camera.Subject(fox).Moments.Single().Quality);
         }

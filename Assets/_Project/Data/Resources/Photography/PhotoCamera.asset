@@ -94,9 +94,9 @@ MonoBehaviour:
     DisplayName: common eider
     PluralName: common eiders
     PoseWords: ['asleep afloat', 'watching you', 'flying', 'afloat', '']
-    CropWidthMetres: 3
-    CropHeightMetres: 2.125
-    CropRaiseMetres: 0.2
+    CropWidthMetres: 1.5
+    CropHeightMetres: 1.0625
+    CropRaiseMetres: 0.1
     FullQualityDistanceMetres: 0
     FarDistanceMetres: 0
     Moments:

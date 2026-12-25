@@ -433,8 +433,10 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   kept. Nothing about it is saved. An animal is held sharp by its own outline when its producer also
 >   implements `IWildlifePictures`; one that does not goes soft with the rest,
 >   so every producer of the game does (a test says so). The same pictures tell what of it can be seen: one
->   behind a building is neither counted, scored nor in focus (`PhotoSeen`, `LeastSeenPixels`). Animals darker than what they
+>   behind a building is neither counted, scored nor in focus (`PhotoSeen`, `LeastSeenPixels`);
+>   pressed before that is known, the picture is taken at once and named a few frames later. Animals darker than what they
 >   are seen against are listed in `DarkAnimals`: with only those in focus the ground goes greyer, no darker.
+>   In the kept picture the whole ground is lighter by up to `ApartMostSteps` steps when much of the animal is as dark as it.
 > - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and
 >   "does the album hold one that will do" is read from `Photos` (the `QuestDef` doctrine).
 >

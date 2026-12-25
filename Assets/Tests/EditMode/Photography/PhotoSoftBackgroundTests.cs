@@ -111,6 +111,54 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Less(calm.Sum(c => c.r), soft.Sum(c => c.r));
         }
 
+        // An even ground, with an animal in the middle whose lower half is as dark as the ground.
+        static Color32[] Lost(byte ground, byte body, byte legs)
+        {
+            var px = new Color32[W * H];
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    bool mine = x >= 9 && x < 15 && y >= 4 && y < 8;
+                    byte v = !mine ? ground : y < 6 ? legs : body;
+                    px[y * W + x] = new Color32(v, v, v, (byte)(mine ? 255 : 0));
+                }
+            return px;
+        }
+
+        [Test]
+        public void ALostAnimalGetsALighterGround_TheSameEverywhere_AndIsNotTouched()
+        {
+            _def.Look = PhotoSoftLook.SoftAndCalm;
+            var kept = new Color32[W * H];
+            var plain = new Color32[W * H];
+            Color32[] source = Lost(50, 150, 48);
+            Assert.IsTrue(PhotoSoftBackground.Average(_def, 1f, Vector3.one, 20f, source, W, H, kept, W, H));
+            _def.ApartStep = 0f;
+            Assert.IsTrue(PhotoSoftBackground.Average(_def, 1f, Vector3.one, 20f, source, W, H, plain, W, H));
+            int ground = kept[0].g;
+            Assert.Greater(ground, plain[0].g + 8, "lighter");
+            for (int i = 0; i < kept.Length; i++)
+                if (source[i].a > 0) Assert.AreEqual(plain[i], kept[i], "the animal is not touched");
+                else Assert.AreEqual(ground, kept[i].g, 1f, "one ground, and no line round the animal");
+        }
+
+        [Test]
+        public void AnAnimalThatShowsKeepsItsGround()
+        {
+            _def.Look = PhotoSoftLook.SoftAndCalm;
+            foreach (Color32[] source in new[] { Lost(50, 150, 120), Lost(160, 40, 30) })
+            {
+                float was = _def.ApartStep;
+                var kept = new Color32[W * H];
+                var plain = new Color32[W * H];
+                PhotoSoftBackground.Average(_def, 1f, Vector3.one, 20f, source, W, H, kept, W, H);
+                _def.ApartStep = 0f;
+                PhotoSoftBackground.Average(_def, 1f, Vector3.one, 20f, source, W, H, plain, W, H);
+                _def.ApartStep = was;
+                CollectionAssert.AreEqual(plain, kept);
+            }
+        }
+
         [Test]
         public void TheGroundRightAtTheAnimalIsLessSoft()
         {

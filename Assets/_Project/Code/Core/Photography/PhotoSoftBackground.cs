@@ -53,6 +53,7 @@ namespace HiddenHarbours.Core
             float all = (float)sourceWidth * sourceHeight, on = Mathf.Clamp01(amount);
             Vector4[] soft = Blur(ground, width, height, def.Spread(pixelsPerMetre));
             float lighter = Mathf.Lerp(1f, calm.z, on);
+            float apart = Apart(def, animal, soft, all, lighter, calm.y) * on;
             for (int i = 0; i < ground.Length; i++)
             {
                 Vector3 colour = (Vector3)animal[i] * lighter;
@@ -65,12 +66,53 @@ namespace HiddenHarbours.Core
                         : sharp;
                     float grey = Light(c);
                     c = (new Vector3(grey, grey, grey) * (1f - calm.x) + c * calm.x) * calm.y;
-                    c = Stepped(c, def.LightSteps);
+                    c = Stepped(Moved(c, apart), def.LightSteps);
                     colour += Vector3.Lerp(sharp, c, on) * ground[i].w;
                 }
                 into[i] = new Color32(Byte(colour.x / all), Byte(colour.y / all), Byte(colour.z / all), 255);
             }
             return true;
+        }
+
+        /// <summary>
+        /// How much lighter the whole ground is to be, 0 to 1, when much of the animal is as dark as what lies behind
+        /// it: the fewest flat steps that leave least of it lost. The same for every pixel of the ground, so nothing is
+        /// drawn round the animal.
+        /// </summary>
+        static float Apart(PhotoSoftBackgroundDef def, Vector4[] animal, Vector4[] soft, float all, float lighter, float kept)
+        {
+            int most = def.ApartStep > 0f ? def.ApartMostSteps : 0;
+            if (most < 1) return 0f;
+            var lost = new int[most + 1];
+            int whole = 0;
+            for (int i = 0; i < animal.Length; i++)
+            {
+                if (animal[i].w < all * 0.5f || soft[i].w < all * 0.0001f) continue;
+                whole++;
+                float mine = Mathf.Min(1f, Light((Vector3)animal[i] / animal[i].w) * lighter / 255f);
+                float behind = Light((Vector3)soft[i] / soft[i].w) * kept / 255f;
+                for (int k = 0; k <= most; k++)
+                    if (Mathf.Abs(mine - Mathf.Clamp01(behind + k * def.ApartStep)) < def.LostWithin) lost[k]++;
+            }
+            if (whole == 0 || lost[0] < def.LostShare * whole) return 0f;
+            int best = 0;
+            float least = lost[0];
+            for (int k = 1; k <= most; k++)
+            {
+                float left = lost[k] + k * def.ApartCosts * whole;
+                if (left >= least) continue;
+                least = left;
+                best = k;
+            }
+            return best * def.ApartStep;
+        }
+
+        /// <summary>The colour so much lighter, its tint kept.</summary>
+        static Vector3 Moved(Vector3 c, float by)
+        {
+            float light = Light(c);
+            if (by == 0f || light < 1f) return c;
+            return c * (Mathf.Clamp(light + by * 255f, 4f, 250f) / light);
         }
 
         static byte Byte(float v) => (byte)Mathf.Clamp(Mathf.RoundToInt(v), 0, 255);
