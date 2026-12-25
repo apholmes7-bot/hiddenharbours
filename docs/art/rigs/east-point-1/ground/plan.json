@@ -1,0 +1,10919 @@
+{
+ "schema": "hidden-harbours/epw-ground-plan@1",
+ "id": "terrain_plan.epw",
+ "name": "East Point, the ground",
+ "status": "proposed; no game file reads it yet",
+ "date": "2026-12-25",
+ "units": {
+  "position": "East Point's own region metres: centre (0, 0), 960 x 520 m (x -480..480, y -260..260); x east, y north",
+  "world": "world = region + (2380, -200): x 1900..2860, y -460..60 in the shared frame (ADR 0057). On the map a metre is 32 px both ways; inside a picture depth is squashed to 0.643 and height to 0.766 (ADR 0042). A lot's footprint here is its place on the map: width by depth x 0.643.",
+  "height": "metres about mean sea level; spring low -2.20, neap low -0.99, spring high +2.20",
+  "texture": "texel (col, row) from the top-left centred at x = -480 + (col + 0.5) / 2, y = 260 - (row + 0.5) / 2; height = -24 + 48 x code / 65535",
+  "faces": "quay, wall and cliff faces are true steps; a face covers height x 0.766 of the map below its own line"
+ },
+ "tide": {
+  "mean": 0,
+  "amplitude": 2.2,
+  "levels": {
+   "spring_low": -2.2,
+   "neap_low": -0.99,
+   "mean": 0,
+   "neap_high": 0.99,
+   "spring_high": 2.2
+  },
+  "pictures_at": 1.1
+ },
+ "region": {
+  "id": "region.east_point",
+  "name": "East Point",
+  "centre": [
+   0,
+   0
+  ],
+  "size": [
+   960,
+   520
+  ],
+  "world_origin": [
+   2380,
+   -200
+  ],
+  "world": {
+   "x": [
+    1900,
+    2860
+   ],
+   "y": [
+    -460,
+    60
+   ]
+  },
+  "texels": [
+   1920,
+   1040
+  ],
+  "perMetre": 2,
+  "range": [
+   -24,
+   24
+  ],
+  "neighbours": {
+   "west": "region.east_water",
+   "north": "region.harbour_mouth for the western 380 m, then region.strait_west, which has a plan but no scene yet",
+   "south": "region.bell_bank, shut: cliffs and no landing",
+   "east": "nobody: the rest of the island"
+  },
+  "frame": {
+   "rect": [
+    1900,
+    -460,
+    2860,
+    60
+   ],
+   "harbour_mouth": [
+    380,
+    60,
+    2280,
+    498
+   ],
+   "east_water": [
+    1140,
+    -420,
+    1900,
+    100
+   ],
+   "strait_west": [
+    2280,
+    60,
+    3520,
+    1100
+   ],
+   "strait_east": [
+    3320,
+    -1180,
+    4360,
+    60
+   ],
+   "bell_bank": [
+    1900,
+    -1480,
+    3320,
+    -460
+   ],
+   "ship_lane": {
+    "id": "lane of the great ships, Harbour Mouth to New Scotland",
+    "world": [
+     [
+      2280,
+      179
+     ],
+     [
+      2400,
+      179
+     ],
+     [
+      3380,
+      90
+     ],
+     [
+      3401.6,
+      60
+     ],
+     [
+      4180,
+      -1022
+     ],
+     [
+      4360,
+      -1022
+     ]
+    ],
+    "metres": 2654,
+    "half": 45,
+    "ways": "out 26 m south of the middle, home 26 m north of it",
+    "uses": "cargo ships, a gas tanker among them, and two ferries a day, one each way",
+    "rule": "a ship in the lane keeps her course; whoever comes out of East Point waits south of it, own y 300 or less, until the way is clear"
+   }
+  }
+ },
+ "coast": {
+  "line": [
+   [
+    -118,
+    30
+   ],
+   [
+    128,
+    30
+   ],
+   [
+    130,
+    22
+   ],
+   [
+    142,
+    17
+   ],
+   [
+    158,
+    12
+   ],
+   [
+    169,
+    2
+   ],
+   [
+    170,
+    -10
+   ],
+   [
+    160,
+    -19
+   ],
+   [
+    147,
+    -24
+   ],
+   [
+    146,
+    -28
+   ],
+   [
+    -84,
+    -28
+   ],
+   [
+    -84,
+    -44
+   ],
+   [
+    146,
+    -44
+   ],
+   [
+    146,
+    -102
+   ],
+   [
+    132,
+    -110
+   ],
+   [
+    96,
+    -117
+   ],
+   [
+    56,
+    -119
+   ],
+   [
+    10,
+    -124
+   ],
+   [
+    -34,
+    -133
+   ],
+   [
+    -64,
+    -142
+   ],
+   [
+    -80,
+    -152
+   ],
+   [
+    -74,
+    -163
+   ],
+   [
+    -40,
+    -169
+   ],
+   [
+    -8,
+    -171
+   ],
+   [
+    16,
+    -166
+   ],
+   [
+    44,
+    -160
+   ],
+   [
+    78,
+    -162
+   ],
+   [
+    104,
+    -172
+   ],
+   [
+    140,
+    -186
+   ],
+   [
+    178,
+    -196
+   ],
+   [
+    232,
+    -201
+   ],
+   [
+    290,
+    -194
+   ],
+   [
+    338,
+    -204
+   ],
+   [
+    392,
+    -198
+   ],
+   [
+    436,
+    -207
+   ],
+   [
+    470,
+    -204
+   ],
+   [
+    520,
+    -206
+   ],
+   [
+    520,
+    206
+   ],
+   [
+    470,
+    204
+   ],
+   [
+    420,
+    212
+   ],
+   [
+    360,
+    206
+   ],
+   [
+    300,
+    211
+   ],
+   [
+    236,
+    201
+   ],
+   [
+    170,
+    204
+   ],
+   [
+    104,
+    194
+   ],
+   [
+    40,
+    199
+   ],
+   [
+    -30,
+    188
+   ],
+   [
+    -96,
+    192
+   ],
+   [
+    -150,
+    184
+   ],
+   [
+    -196,
+    178
+   ],
+   [
+    -226,
+    160
+   ],
+   [
+    -240,
+    132
+   ],
+   [
+    -242.5,
+    108
+   ],
+   [
+    -240,
+    84
+   ],
+   [
+    -224,
+    68
+   ],
+   [
+    -204,
+    62
+   ],
+   [
+    -176,
+    66
+   ],
+   [
+    -150,
+    60
+   ],
+   [
+    -132,
+    63
+   ],
+   [
+    -124,
+    56
+   ],
+   [
+    -118,
+    50
+   ]
+  ],
+  "sea_cliffs": [
+   {
+    "id": "cliff.epw_point",
+    "line": [
+     [
+      -242.5,
+      108
+     ],
+     [
+      -240,
+      84
+     ],
+     [
+      -224,
+      68
+     ],
+     [
+      -204,
+      62
+     ],
+     [
+      -176,
+      66
+     ],
+     [
+      -150,
+      60
+     ],
+     [
+      -132,
+      63
+     ]
+    ],
+    "top": 7.2
+   },
+   {
+    "id": "cliff.epw_south",
+    "line": [
+     [
+      104,
+      -172
+     ],
+     [
+      140,
+      -186
+     ],
+     [
+      178,
+      -196
+     ],
+     [
+      232,
+      -201
+     ],
+     [
+      290,
+      -194
+     ],
+     [
+      338,
+      -204
+     ],
+     [
+      392,
+      -198
+     ],
+     [
+      436,
+      -207
+     ],
+     [
+      480,
+      -204
+     ]
+    ],
+    "top": 6
+   }
+  ],
+  "bluffs": [
+   {
+    "id": "bluff.epw_hill",
+    "line": [
+     [
+      -92,
+      136
+     ],
+     [
+      -60,
+      139
+     ],
+     [
+      -20,
+      137
+     ],
+     [
+      -6,
+      134
+     ]
+    ],
+    "foot": 8.2,
+    "top": 12.6
+   },
+   {
+    "id": "bluff.epw_row",
+    "line": [
+     [
+      14,
+      129
+     ],
+     [
+      60,
+      130
+     ],
+     [
+      104,
+      128
+     ],
+     [
+      132,
+      130
+     ]
+    ],
+    "foot": 7.6,
+    "top": 11
+   },
+   {
+    "id": "bluff.epw_east",
+    "line": [
+     [
+      236,
+      74
+     ],
+     [
+      280,
+      78
+     ],
+     [
+      330,
+      73
+     ],
+     [
+      372,
+      79
+     ]
+    ],
+    "foot": 4.6,
+    "top": 7.4
+   }
+  ],
+  "benches": [
+   {
+    "id": "terrace.epw_street",
+    "poly": [
+     [
+      -104,
+      90
+     ],
+     [
+      200,
+      90
+     ],
+     [
+      200,
+      122
+     ],
+     [
+      -104,
+      122
+     ]
+    ],
+    "z": 7,
+    "foot": 3.6,
+    "wall": [
+     [
+      -104,
+      90
+     ],
+     [
+      192,
+      90
+     ]
+    ]
+   },
+   {
+    "id": "bench.epw_row",
+    "poly": [
+     [
+      10,
+      131
+     ],
+     [
+      134,
+      131
+     ],
+     [
+      134,
+      150
+     ],
+     [
+      10,
+      150
+     ]
+    ],
+    "z": 11.2,
+    "foot": 7.4,
+    "wall": null
+   },
+   {
+    "id": "yard.epw_ground",
+    "poly": [
+     [
+      146,
+      -102
+     ],
+     [
+      224,
+      -104
+     ],
+     [
+      224,
+      -76
+     ],
+     [
+      146,
+      -76
+     ]
+    ],
+    "z": 3.5,
+    "foot": 3,
+    "wall": null
+   },
+   {
+    "id": "court.epw_church",
+    "poly": [
+     [
+      -70,
+      142
+     ],
+     [
+      -6,
+      142
+     ],
+     [
+      -6,
+      172
+     ],
+     [
+      -70,
+      172
+     ]
+    ],
+    "z": 13.6,
+    "foot": 9,
+    "wall": null
+   },
+   {
+    "id": "court.epw_light",
+    "poly": [
+     [
+      -237,
+      90.6
+     ],
+     [
+      -176,
+      90.6
+     ],
+     [
+      -176,
+      132
+     ],
+     [
+      -237,
+      132
+     ]
+    ],
+    "z": 8.6,
+    "foot": 6,
+    "wall": null
+   }
+  ],
+  "walls": [
+   {
+    "id": "wall.epw_fuel_end",
+    "a": [
+     -118,
+     50
+    ],
+    "b": [
+     -118,
+     30
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.epw_landing",
+    "a": [
+     -118,
+     30
+    ],
+    "b": [
+     128,
+     30
+    ],
+    "top": 3.4,
+    "name": "the landing quay"
+   },
+   {
+    "id": "wall.epw_fleet_north",
+    "a": [
+     146,
+     -28
+    ],
+    "b": [
+     -84,
+     -28
+    ],
+    "top": 3.4,
+    "name": "the fleet wharf, north side"
+   },
+   {
+    "id": "wall.epw_fleet_head",
+    "a": [
+     -84,
+     -28
+    ],
+    "b": [
+     -84,
+     -44
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.epw_fleet_south",
+    "a": [
+     -84,
+     -44
+    ],
+    "b": [
+     146,
+     -44
+    ],
+    "top": 3.4,
+    "name": "the fleet wharf, south side"
+   },
+   {
+    "id": "wall.epw_yard",
+    "a": [
+     146,
+     -44
+    ],
+    "b": [
+     146,
+     -87.3
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.epw_yard_south",
+    "a": [
+     146,
+     -92.7
+    ],
+    "b": [
+     146,
+     -102
+    ],
+    "top": 3.4
+   }
+  ],
+  "wall_faces": {
+   "landing": "steel sheet pile, rusted between the tides, under a concrete cope with timber rubbing strakes",
+   "fleet": "a plank deck on round timber piles, braced, dark underneath, tyres and hung timbers for fenders",
+   "terrace": "red sandstone blocks, a pipe rail on top",
+   "yard": "steel sheet pile"
+  },
+  "breakwater": {
+   "id": "breakwater.epw",
+   "crest": 4.6,
+   "half": 3.2,
+   "top": {
+    "surface": "concrete slabs",
+    "width": 5.2,
+    "along": "south and north, from the shore to the head",
+    "z": 4.6
+   },
+   "side": 1,
+   "blocks": "cast and cut blocks of 2 to 3 m, fitted on the harbour side, thrown on the sea side",
+   "south": [
+    [
+     -74,
+     -152
+    ],
+    [
+     -110,
+     -160
+    ],
+    [
+     -158,
+     -160
+    ],
+    [
+     -200,
+     -146
+    ],
+    [
+     -228,
+     -116
+    ],
+    [
+     -240,
+     -80
+    ],
+    [
+     -242,
+     -36
+    ]
+   ],
+   "north": [
+    [
+     -206,
+     66
+    ],
+    [
+     -219,
+     50
+    ],
+    [
+     -226,
+     36
+    ]
+   ],
+   "heads": [
+    {
+     "id": "light.epw_gap_red",
+     "at": [
+      -242,
+      -34
+     ],
+     "shows": "red",
+     "side": "to starboard coming in",
+     "flash": "red, two seconds lit and two dark"
+    },
+    {
+     "id": "light.epw_gap_green",
+     "at": [
+      -226,
+      34
+     ],
+     "shows": "green",
+     "side": "to port coming in",
+     "flash": "green, two seconds lit and two dark"
+    }
+   ],
+   "gap": {
+    "from": [
+     -242,
+     -34
+    ],
+    "to": [
+     -226,
+     34
+    ],
+    "clear": "about 40 m of water at full depth between the feet of the two heads"
+   }
+  },
+  "ledges": {
+   "id": "shoal.epw_point",
+   "at": [
+    -306,
+    62
+   ],
+   "across": 34,
+   "top": -0.7,
+   "what": "the foul ground off the point: its tops are awash at half tide, and seals lie on them at low water",
+   "buoy": [
+    -330,
+    40
+   ]
+  },
+  "rocks": [
+   {
+    "piece": "ledge_rocks_b",
+    "at": [
+     -308,
+     60
+    ],
+    "foot": -0.72,
+    "top": 0.08
+   },
+   {
+    "piece": "ledge_rocks_a",
+    "at": [
+     -299,
+     64
+    ],
+    "foot": -0.8,
+    "top": 0
+   },
+   {
+    "piece": "ledge_rocks_a",
+    "at": [
+     -310.6,
+     64.4
+    ],
+    "foot": -0.9,
+    "top": -0.1
+   },
+   {
+    "piece": "ledge_rocks_b",
+    "at": [
+     -301,
+     57
+    ],
+    "foot": -0.86,
+    "top": -0.06
+   },
+   {
+    "piece": "ledge_rocks_a",
+    "at": [
+     -36,
+     -181
+    ],
+    "foot": -0.9,
+    "top": -0.1
+   },
+   {
+    "piece": "ledge_rocks_b",
+    "at": [
+     -12,
+     -186
+    ],
+    "foot": -0.95,
+    "top": -0.15
+   }
+  ],
+  "beach": {
+   "id": "beach.epw_ribs",
+   "name": "the beach of the old hulls",
+   "poly": [
+    [
+     2,
+     -172
+    ],
+    [
+     18,
+     -164
+    ],
+    [
+     46,
+     -157
+    ],
+    [
+     80,
+     -159
+    ],
+    [
+     102,
+     -168
+    ],
+    [
+     112,
+     -190
+    ],
+    [
+     60,
+     -204
+    ],
+    [
+     0,
+     -196
+    ]
+   ],
+   "ribs": [
+    [
+     34,
+     -170
+    ],
+    [
+     70,
+     -173
+    ]
+   ],
+   "what": "two old hulls gone to ribs in the sand; dry at low water"
+  },
+  "pools": {
+   "id": "pools.epw",
+   "name": "the tide pools",
+   "poly": [
+    [
+     -64,
+     -163
+    ],
+    [
+     -10,
+     -168
+    ],
+    [
+     0,
+     -184
+    ],
+    [
+     -34,
+     -192
+    ],
+    [
+     -70,
+     -182
+    ]
+   ],
+   "what": "a shelf of red ledge, bare at low water"
+  }
+ },
+ "water": {
+  "way": {
+   "id": "way.epw_deep",
+   "what": "the dug way: from the strait, round the point and in through the gap",
+   "half": 20,
+   "bed": -7.5,
+   "pts": [
+    [
+     40,
+     262
+    ],
+    [
+     -30,
+     246
+    ],
+    [
+     -120,
+     232
+    ],
+    [
+     -206,
+     222
+    ],
+    [
+     -262,
+     194
+    ],
+    [
+     -292,
+     150
+    ],
+    [
+     -300,
+     118
+    ],
+    [
+     -352,
+     84
+    ],
+    [
+     -364,
+     48
+    ],
+    [
+     -344,
+     16
+    ],
+    [
+     -300,
+     1
+    ],
+    [
+     -234,
+     0
+    ],
+    [
+     -176,
+     -6
+    ],
+    [
+     -120,
+     -10
+    ]
+   ]
+  },
+  "dredges": [
+   {
+    "id": "dredge.epw_outer",
+    "name": "the outer basin",
+    "poly": [
+     [
+      -196,
+      36
+     ],
+     [
+      -124,
+      24
+     ],
+     [
+      -88,
+      24
+     ],
+     [
+      -88,
+      -84
+     ],
+     [
+      -120,
+      -124
+     ],
+     [
+      -176,
+      -124
+     ],
+     [
+      -206,
+      -96
+     ],
+     [
+      -214,
+      -52
+     ],
+     [
+      -214,
+      20
+     ]
+    ],
+    "bed": -7.5
+   },
+   {
+    "id": "dredge.epw_landing",
+    "name": "the landing quay's water",
+    "poly": [
+     [
+      -140,
+      30
+     ],
+     [
+      60,
+      30
+     ],
+     [
+      60,
+      6
+     ],
+     [
+      -140,
+      4
+     ]
+    ],
+    "bed": -7.2
+   },
+   {
+    "id": "dredge.epw_north",
+    "name": "the inner basin, north side",
+    "poly": [
+     [
+      -100,
+      30
+     ],
+     [
+      84,
+      30
+     ],
+     [
+      84,
+      -28
+     ],
+     [
+      -100,
+      -28
+     ]
+    ],
+    "bed": -5.8
+   },
+   {
+    "id": "dredge.epw_small",
+    "name": "the small boats' corner",
+    "poly": [
+     [
+      60,
+      30
+     ],
+     [
+      122,
+      30
+     ],
+     [
+      142,
+      4
+     ],
+     [
+      142,
+      -28
+     ],
+     [
+      60,
+      -28
+     ]
+    ],
+    "bed": -4.2
+   },
+   {
+    "id": "dredge.epw_fleet",
+    "name": "the fleet's water",
+    "poly": [
+     [
+      -100,
+      -44
+     ],
+     [
+      145.5,
+      -44
+     ],
+     [
+      145.5,
+      -64
+     ],
+     [
+      130,
+      -80
+     ],
+     [
+      -100,
+      -92
+     ]
+    ],
+    "bed": -7.2
+   },
+   {
+    "id": "dredge.epw_slip",
+    "name": "the water off the slip",
+    "poly": [
+     [
+      60,
+      -78
+     ],
+     [
+      112,
+      -80
+     ],
+     [
+      112,
+      -100
+     ],
+     [
+      60,
+      -98
+     ]
+    ],
+    "bed": -5.8
+   },
+   {
+    "id": "dredge.epw_pier",
+    "name": "the strip along the cargo pier",
+    "poly": [
+     [
+      254,
+      242
+     ],
+     [
+      370,
+      242
+     ],
+     [
+      370,
+      248
+     ],
+     [
+      254,
+      248
+     ]
+    ],
+    "bed": -9.9
+   }
+  ],
+  "beds": {
+   "way": -7.5,
+   "outer": -7.5,
+   "fleet": -7.2,
+   "landing": -7.2,
+   "fleetNorth": -5.8,
+   "small": -4.2,
+   "slipFoot": -4.6
+  },
+  "ponds": [
+   {
+    "id": "pond.epw_ice",
+    "name": "the old ice pond",
+    "c": [
+     338,
+     -34
+    ],
+    "r": [
+     26,
+     15
+    ],
+    "surface": 4.4,
+    "bed": 2.6,
+    "what": "ice was cut here before the ice house; skating in January"
+   }
+  ],
+  "light": {
+   "id": "light.epw",
+   "at": [
+    -232,
+    105
+   ],
+   "h": 19,
+   "flash": "one long white flash every eight seconds: her own",
+   "fog": {
+    "id": "fog.epw",
+    "at": [
+     -233,
+     93.4
+    ],
+    "sound": "one blast of three seconds every half minute",
+    "heard": 460
+   },
+   "seen": "from both sea doors and from the ships' lane in the strait, 270 m and more to the north; nothing on the point stands before it"
+  },
+  "floats": [
+   {
+    "id": "float.epw_main",
+    "at": [
+     106,
+     23.9
+    ],
+    "along": "x",
+    "length": 36,
+    "width": 3,
+    "what": "three floats of 12 m, end to end; the gangway lands on the middle one"
+   },
+   {
+    "id": "float.epw_finger_1",
+    "at": [
+     91,
+     19.1
+    ],
+    "along": "y",
+    "length": 12,
+    "width": 3,
+    "what": "a finger, a berth on each side"
+   },
+   {
+    "id": "float.epw_finger_2",
+    "at": [
+     106,
+     19.1
+    ],
+    "along": "y",
+    "length": 12,
+    "width": 3,
+    "what": "a finger, a berth on each side"
+   },
+   {
+    "id": "float.epw_finger_3",
+    "at": [
+     121,
+     19.1
+    ],
+    "along": "y",
+    "length": 12,
+    "width": 3,
+    "what": "a finger, a berth on each side"
+   }
+  ],
+  "gangway": {
+   "id": "gangway.epw_floats",
+   "hinge": [
+    106,
+    30
+   ],
+   "top": 3.4,
+   "length": 10.2,
+   "width": 1.3,
+   "lands": [
+    106,
+    23.9
+   ],
+   "what": "from the quay's lip down to the main float; steep at low water, nearly level at high"
+  },
+  "marks": [
+   {
+    "id": "mark.epw_bell",
+    "what": "bell buoy",
+    "piece": "bell_buoy",
+    "at": [
+     -330,
+     40
+    ],
+    "keep": "to port",
+    "colour": "green",
+    "light": "one green flash every four seconds",
+    "of": "the foul ground off the point"
+   },
+   {
+    "id": "mark.epw_nun_outer",
+    "what": "nun",
+    "piece": "nun_red",
+    "at": [
+     -272,
+     -24
+    ],
+    "keep": "to starboard",
+    "colour": "red"
+   },
+   {
+    "id": "mark.epw_can_outer",
+    "what": "can",
+    "piece": "can_green",
+    "at": [
+     -270,
+     22
+    ],
+    "keep": "to port",
+    "colour": "green"
+   },
+   {
+    "id": "mark.epw_nun_gap",
+    "what": "nun",
+    "piece": "nun_red",
+    "at": [
+     -228.5,
+     -34.5
+    ],
+    "keep": "to starboard",
+    "colour": "red",
+    "of": "the foot of the south head"
+   },
+   {
+    "id": "mark.epw_can_gap",
+    "what": "can",
+    "piece": "can_green",
+    "at": [
+     -212.5,
+     31
+    ],
+    "keep": "to port",
+    "colour": "green",
+    "of": "the foot of the north head"
+   }
+  ]
+ },
+ "slip": {
+  "id": "slip.epw",
+  "axis": "east and west",
+  "y": -90,
+  "half": 2.7,
+  "foot": {
+   "x": 108,
+   "z": -4.6
+  },
+  "head": {
+   "x": 206,
+   "z": 3.5
+  },
+  "level": {
+   "from": 172,
+   "z": 3.5
+  },
+  "cradle": 184,
+  "length": 98,
+  "slope": "1 in 7.9 from the foot to x 172, then level",
+  "takes": "boats to 28 m and 3.1 m draught at the top of the tide",
+  "winch": [
+   212,
+   -90
+  ]
+ },
+ "pier": {
+  "rule": "built last: nothing else in this plan leans on it but its lane, its berth and the dug strip, which do no harm without it. head and trestle: boxes [x0, x1, y0, y1] of deck at height deck, laid over the water; the height picture has the sea bed under them, so the game needs a deck to stand on there. The foot bridges are 1.2 m wide at the same height; the tops of the posts stand at postTop",
+  "id": "pier.epw_cargo",
+  "name": "the cargo pier",
+  "part": "cargo_pier",
+  "what": "for the ship that brings the fleet its oil and the smaller one that brings salt, rope and boxes and takes frozen fish",
+  "deck": 3.4,
+  "face": 242,
+  "root": [
+   302,
+   200
+  ],
+  "head": [
+   284,
+   322,
+   233,
+   242
+  ],
+  "trestle": {
+   "box": [
+    299,
+    305,
+    199.4,
+    233
+   ],
+   "carriage": 3.6,
+   "walk": 1.2,
+   "bents": 8
+  },
+  "bridges": [
+   {
+    "from": 275.4,
+    "to": 284,
+    "y": 240.2
+   },
+   {
+    "from": 322,
+    "to": 342.6,
+    "y": 240.2
+   }
+  ],
+  "posts": [
+   {
+    "id": "post.epw_pier_1",
+    "at": [
+     250,
+     236.6
+    ]
+   },
+   {
+    "id": "post.epw_pier_2",
+    "at": [
+     274,
+     241.1
+    ],
+    "face": true
+   },
+   {
+    "id": "post.epw_pier_3",
+    "at": [
+     344,
+     241.1
+    ],
+    "face": true
+   },
+   {
+    "id": "post.epw_pier_4",
+    "at": [
+     374,
+     236.6
+    ]
+   }
+  ],
+  "postTop": 4.35,
+  "derrick": {
+   "at": [
+    291.2,
+    238.4
+   ],
+   "mast": 11,
+   "boom": 19,
+   "slew": 16,
+   "lift": 52,
+   "rest": {
+    "slew": -84,
+    "lift": 33
+   },
+   "lifts_t": 5
+  },
+  "valves": [
+   295.2,
+   240.4
+  ],
+  "hut": {
+   "at": [
+    318.4,
+    236.8
+   ],
+   "size": [
+    4,
+    3.6
+   ]
+  },
+  "pipe": {
+   "pts": [
+    [
+     295.2,
+     240.4
+    ],
+    [
+     300.1,
+     233
+    ],
+    [
+     300.1,
+     200
+    ],
+    [
+     298.4,
+     164
+    ],
+    [
+     295,
+     131
+    ],
+    [
+     295,
+     113
+    ],
+    [
+     299.2,
+     102.8
+    ],
+    [
+     282,
+     102.8
+    ],
+    [
+     282,
+     66
+    ],
+    [
+     274,
+     60
+    ]
+   ],
+   "what": "two pipes: from the valves under the planks of the head, along the west side of the trestle, then in the ground: beside the lane, under the island road once, and down the low bank to the two tanks"
+  },
+  "tanks": [
+   {
+    "id": "tank.epw_1",
+    "at": [
+     262,
+     60
+    ],
+    "across": 9,
+    "high": 4.6
+   },
+   {
+    "id": "tank.epw_2",
+    "at": [
+     274,
+     60
+    ],
+    "across": 9,
+    "high": 4.6
+   }
+  ]
+ },
+ "shipLane": {
+  "region": "region.strait_west",
+  "world": [
+   [
+    2400,
+    179
+   ],
+   [
+    3380,
+    90
+   ]
+  ],
+  "half": 45,
+  "note": "shared frame; take (2380, -200) off for region metres"
+ },
+ "memorial": {
+  "id": "memorial.epw",
+  "at": [
+   -150,
+   76
+  ],
+  "z": 7.2,
+  "faces": "the water",
+  "what": "a plain red stone with a flat place for flowers, a low chain, a bench behind it. No names"
+ },
+ "berths": {
+  "rule": "length, draught and beam are the game's own boat files; the bed is the highest texel under every boat of the rank; 0.45 m is the least water kept under a keel at the lowest tide",
+  "list": [
+   {
+    "id": "berth.epw_landing_1",
+    "what": "landing at the hall, west",
+    "x": [
+     -66,
+     -26
+    ],
+    "y": 30,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 39,
+    "maxDraught": 4.3,
+    "use": "come in, land, leave",
+    "boats": 1,
+    "beam": 9,
+    "water_box": [
+     -66,
+     -26,
+     23.413,
+     29.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 0.7
+   },
+   {
+    "id": "berth.epw_landing_2",
+    "what": "landing at the hall, east",
+    "x": [
+     -22,
+     18
+    ],
+    "y": 30,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 39,
+    "maxDraught": 4.3,
+    "use": "come in, land, leave",
+    "boats": 1,
+    "beam": 9,
+    "water_box": [
+     -22,
+     18,
+     23.413,
+     29.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 0.7
+   },
+   {
+    "id": "berth.epw_ice",
+    "what": "under the ice chute",
+    "x": [
+     22,
+     51.5
+    ],
+    "y": 30,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "use": "take ice, leave",
+    "boats": 1,
+    "beam": 8.8,
+    "water_box": [
+     22,
+     51.5,
+     23.542,
+     29.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 1.95
+   },
+   {
+    "id": "berth.epw_fuel",
+    "what": "the fuel berth",
+    "x": [
+     -114,
+     -72
+    ],
+    "y": 30,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 39,
+    "maxDraught": 4.3,
+    "use": "take fuel, leave",
+    "boats": 1,
+    "beam": 9,
+    "water_box": [
+     -114,
+     -72,
+     23.413,
+     29.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 0.7
+   },
+   {
+    "id": "berth.epw_plant",
+    "what": "the plant's own berth",
+    "x": [
+     54,
+     82
+    ],
+    "y": 30,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 25,
+    "maxDraught": 2.9,
+    "bedNote": "inner basin",
+    "boats": 1,
+    "beam": 8.8,
+    "water_box": [
+     54,
+     82,
+     23.542,
+     29.5
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 0.7
+   },
+   {
+    "id": "berth.epw_fleet_1",
+    "what": "the fleet wharf, first rank",
+    "x": [
+     -83,
+     -42.5
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 3,
+    "maxLength": 39,
+    "maxDraught": 4.3,
+    "boats": 3,
+    "beam": 9,
+    "water_box": [
+     -83,
+     -42.5,
+     -62.161,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 0.7
+   },
+   {
+    "id": "berth.epw_fleet_2",
+    "what": "the fleet wharf, second rank",
+    "x": [
+     -41,
+     -12
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 3,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "boats": 3,
+    "beam": 8.8,
+    "water_box": [
+     -41,
+     -12,
+     -61.775,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 1.95
+   },
+   {
+    "id": "berth.epw_fleet_3",
+    "what": "the fleet wharf, third rank",
+    "x": [
+     -11,
+     18
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 3,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "boats": 3,
+    "beam": 8.8,
+    "water_box": [
+     -11,
+     18,
+     -61.775,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 1.95
+   },
+   {
+    "id": "berth.epw_fleet_4",
+    "what": "the fleet wharf, fourth rank",
+    "x": [
+     19,
+     48
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 3,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "boats": 3,
+    "beam": 8.8,
+    "water_box": [
+     19,
+     48,
+     -61.775,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 1.95
+   },
+   {
+    "id": "berth.epw_fleet_5",
+    "what": "the fleet wharf, fifth rank",
+    "x": [
+     49,
+     78
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 2,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "boats": 2,
+    "beam": 8.8,
+    "water_box": [
+     49,
+     78,
+     -56.117,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 1.95
+   },
+   {
+    "id": "berth.epw_fleet_6",
+    "what": "the fleet wharf, by the yard",
+    "x": [
+     79,
+     106
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 2,
+    "maxLength": 25,
+    "maxDraught": 2.9,
+    "boats": 2,
+    "beam": 8.8,
+    "water_box": [
+     79,
+     106,
+     -56.117,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 2.1
+   },
+   {
+    "id": "berth.epw_long_1",
+    "what": "the longliners",
+    "x": [
+     -80,
+     -60
+    ],
+    "y": -28,
+    "heading": "W",
+    "abreast": 2,
+    "maxLength": 15,
+    "maxDraught": 1.45,
+    "side": "N",
+    "boats": 2,
+    "beam": 5.2,
+    "water_box": [
+     -80,
+     -60,
+     -27.5,
+     -20.513
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 2.15
+   },
+   {
+    "id": "berth.epw_long_2",
+    "what": "the longliners",
+    "x": [
+     -58,
+     -38
+    ],
+    "y": -28,
+    "heading": "W",
+    "abreast": 2,
+    "maxLength": 15,
+    "maxDraught": 1.45,
+    "side": "N",
+    "boats": 2,
+    "beam": 5.2,
+    "water_box": [
+     -58,
+     -38,
+     -27.5,
+     -20.513
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 2.15
+   },
+   {
+    "id": "berth.epw_long_3",
+    "what": "the big lobster boats",
+    "x": [
+     -36,
+     -18
+    ],
+    "y": -28,
+    "heading": "W",
+    "abreast": 2,
+    "maxLength": 15,
+    "maxDraught": 1.45,
+    "side": "N",
+    "boats": 2,
+    "beam": 5.2,
+    "water_box": [
+     -36,
+     -18,
+     -27.5,
+     -20.513
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 2.15
+   },
+   {
+    "id": "berth.epw_long_4",
+    "what": "the big lobster boats",
+    "x": [
+     -16,
+     2
+    ],
+    "y": -28,
+    "heading": "W",
+    "abreast": 2,
+    "maxLength": 15,
+    "maxDraught": 1.45,
+    "side": "N",
+    "boats": 2,
+    "beam": 5.2,
+    "water_box": [
+     -16,
+     2,
+     -27.5,
+     -20.513
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 2.15
+   },
+   {
+    "id": "berth.epw_drag_n",
+    "what": "a dragger's winter berth",
+    "x": [
+     6,
+     36
+    ],
+    "y": -28,
+    "heading": "W",
+    "abreast": 1,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "side": "N",
+    "boats": 1,
+    "beam": 8.8,
+    "water_box": [
+     6,
+     36,
+     -27.5,
+     -21.542
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 0.55
+   },
+   {
+    "id": "berth.epw_long_5",
+    "what": "the big lobster boats",
+    "x": [
+     40,
+     57
+    ],
+    "y": -28,
+    "heading": "W",
+    "abreast": 1,
+    "maxLength": 15,
+    "maxDraught": 1.45,
+    "side": "N",
+    "boats": 1,
+    "beam": 5.2,
+    "water_box": [
+     40,
+     57,
+     -27.5,
+     -23.856
+    ],
+    "bed": -5.8,
+    "water": {
+     "spring_low": 3.6,
+     "neap_low": 4.81,
+     "mean": 5.8,
+     "spring_high": 8
+    },
+    "under_keel_at_lowest": 2.15
+   },
+   {
+    "id": "berth.epw_fit_out",
+    "what": "the yard's fitting-out berth",
+    "x": [
+     107,
+     136
+    ],
+    "y": -44,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 28,
+    "maxDraught": 3.05,
+    "bedNote": "dug beside the wharf",
+    "boats": 1,
+    "beam": 8.8,
+    "water_box": [
+     107,
+     136,
+     -50.458,
+     -44.5
+    ],
+    "bed": -7.2,
+    "water": {
+     "spring_low": 5,
+     "neap_low": 6.21,
+     "mean": 7.2,
+     "spring_high": 9.4
+    },
+    "under_keel_at_lowest": 1.95
+   },
+   {
+    "id": "berth.epw_own",
+    "what": "the player's own berth, at the gangway's foot",
+    "x": [
+     107.5,
+     112.9
+    ],
+    "y": 22.6,
+    "heading": "N",
+    "abreast": 1,
+    "maxLength": 14.6,
+    "maxDraught": 1.45,
+    "side": "E",
+    "float": "float.epw_finger_2",
+    "own": true,
+    "boats": 1,
+    "beam": 5,
+    "water_box": [
+     107.5,
+     112.9,
+     12.912,
+     22.3
+    ],
+    "bed": -4.2,
+    "water": {
+     "spring_low": 2,
+     "neap_low": 3.21,
+     "mean": 4.2,
+     "spring_high": 6.4
+    },
+    "under_keel_at_lowest": 0.55
+   },
+   {
+    "id": "berth.epw_float_a",
+    "what": "a visitor",
+    "x": [
+     99.1,
+     104.5
+    ],
+    "y": 22.6,
+    "heading": "N",
+    "abreast": 1,
+    "maxLength": 13,
+    "maxDraught": 1.4,
+    "side": "W",
+    "float": "float.epw_finger_2",
+    "boats": 1,
+    "beam": 5,
+    "water_box": [
+     99.1,
+     104.5,
+     13.941,
+     22.3
+    ],
+    "bed": -4.2,
+    "water": {
+     "spring_low": 2,
+     "neap_low": 3.21,
+     "mean": 4.2,
+     "spring_high": 6.4
+    },
+    "under_keel_at_lowest": 0.6
+   },
+   {
+    "id": "berth.epw_float_b",
+    "what": "a local lobster boat",
+    "x": [
+     92.5,
+     97.9
+    ],
+    "y": 22.6,
+    "heading": "N",
+    "abreast": 1,
+    "maxLength": 13,
+    "maxDraught": 1.4,
+    "side": "E",
+    "float": "float.epw_finger_1",
+    "boats": 1,
+    "beam": 5,
+    "water_box": [
+     92.5,
+     97.9,
+     13.941,
+     22.3
+    ],
+    "bed": -4.2,
+    "water": {
+     "spring_low": 2,
+     "neap_low": 3.21,
+     "mean": 4.2,
+     "spring_high": 6.4
+    },
+    "under_keel_at_lowest": 0.6
+   },
+   {
+    "id": "berth.epw_float_c",
+    "what": "a local lobster boat",
+    "x": [
+     84.1,
+     89.5
+    ],
+    "y": 22.6,
+    "heading": "N",
+    "abreast": 1,
+    "maxLength": 13,
+    "maxDraught": 1.4,
+    "side": "W",
+    "float": "float.epw_finger_1",
+    "boats": 1,
+    "beam": 5,
+    "water_box": [
+     84.1,
+     89.5,
+     13.941,
+     22.3
+    ],
+    "bed": -4.2,
+    "water": {
+     "spring_low": 2,
+     "neap_low": 3.21,
+     "mean": 4.2,
+     "spring_high": 6.4
+    },
+    "under_keel_at_lowest": 0.6
+   },
+   {
+    "id": "berth.epw_float_d",
+    "what": "a local lobster boat",
+    "x": [
+     114.1,
+     119.5
+    ],
+    "y": 22.6,
+    "heading": "N",
+    "abreast": 1,
+    "maxLength": 13,
+    "maxDraught": 1.4,
+    "side": "W",
+    "float": "float.epw_finger_3",
+    "boats": 1,
+    "beam": 5,
+    "water_box": [
+     114.1,
+     119.5,
+     13.941,
+     22.3
+    ],
+    "bed": -4.2,
+    "water": {
+     "spring_low": 2,
+     "neap_low": 3.21,
+     "mean": 4.2,
+     "spring_high": 6.4
+    },
+    "under_keel_at_lowest": 0.6
+   },
+   {
+    "id": "berth.epw_float_e",
+    "what": "skiffs and dories",
+    "x": [
+     122.5,
+     126.9
+    ],
+    "y": 22.6,
+    "heading": "N",
+    "abreast": 1,
+    "maxLength": 9,
+    "maxDraught": 0.9,
+    "side": "E",
+    "float": "float.epw_finger_3",
+    "boats": 1,
+    "beam": 2.6,
+    "water_box": [
+     122.5,
+     126.9,
+     16.513,
+     22.3
+    ],
+    "bed": -4.2,
+    "water": {
+     "spring_low": 2,
+     "neap_low": 3.21,
+     "mean": 4.2,
+     "spring_high": 6.4
+    },
+    "under_keel_at_lowest": 1.1
+   },
+   {
+    "id": "berth.epw_pier",
+    "what": "the cargo pier",
+    "x": [
+     256.5,
+     367.5
+    ],
+    "y": 242,
+    "heading": "E",
+    "abreast": 1,
+    "maxLength": 110,
+    "maxDraught": 6.5,
+    "side": "N",
+    "beam": 17.4,
+    "use": "one ship at a time, now and then",
+    "bedNote": "a strip along the face taken down by less than half a metre",
+    "boats": 1,
+    "water_box": [
+     256.5,
+     367.5,
+     242.5,
+     253.988
+    ],
+    "bed": -9.901,
+    "water": {
+     "spring_low": 7.701,
+     "neap_low": 8.911,
+     "mean": 9.901,
+     "spring_high": 12.101
+    },
+    "under_keel_at_lowest": 1.201
+   }
+  ]
+ },
+ "ways_rule": "pts: the middle of the way. Draw it as straight legs or as a curve through the points (the road kit, TerrainPlanMath.Catmull): they stand close enough that both give the same way within a third of a metre. corners: the plan's straight legs, before their corners were rounded. z: its height at each point, or one height for all of it",
+ "roads": [
+  {
+   "id": "road.epw.island",
+   "name": "the road from the island",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 5.8,
+   "pts": [
+    [
+     480,
+     88
+    ],
+    [
+     475.004,
+     87.8
+    ],
+    [
+     465.852,
+     87.434
+    ],
+    [
+     456.7,
+     87.068
+    ],
+    [
+     447.547,
+     86.702
+    ],
+    [
+     438.395,
+     86.336
+    ],
+    [
+     433.399,
+     86.136
+    ],
+    [
+     430.006,
+     86.144
+    ],
+    [
+     426.627,
+     86.44
+    ],
+    [
+     421.669,
+     87.087
+    ],
+    [
+     410.891,
+     88.492
+    ],
+    [
+     400.113,
+     89.898
+    ],
+    [
+     389.336,
+     91.304
+    ],
+    [
+     384.378,
+     91.951
+    ],
+    [
+     383.621,
+     92.042
+    ],
+    [
+     378.652,
+     92.594
+    ],
+    [
+     368.282,
+     93.746
+    ],
+    [
+     357.912,
+     94.899
+    ],
+    [
+     347.541,
+     96.051
+    ],
+    [
+     337.171,
+     97.203
+    ],
+    [
+     332.202,
+     97.755
+    ],
+    [
+     329.997,
+     97.939
+    ],
+    [
+     327.785,
+     98
+    ],
+    [
+     322.785,
+     98
+    ],
+    [
+     312.892,
+     98
+    ],
+    [
+     303,
+     98
+    ],
+    [
+     293.107,
+     98
+    ],
+    [
+     283.215,
+     98
+    ],
+    [
+     273.323,
+     98
+    ],
+    [
+     268.323,
+     98
+    ],
+    [
+     267.677,
+     97.995
+    ],
+    [
+     262.678,
+     97.914
+    ],
+    [
+     252.407,
+     97.748
+    ],
+    [
+     242.136,
+     97.583
+    ],
+    [
+     231.864,
+     97.417
+    ],
+    [
+     221.593,
+     97.252
+    ],
+    [
+     211.322,
+     97.086
+    ],
+    [
+     206.323,
+     97.005
+    ],
+    [
+     205.677,
+     97
+    ],
+    [
+     200.677,
+     97
+    ],
+    [
+     188.691,
+     97
+    ],
+    [
+     176.704,
+     97
+    ],
+    [
+     164.718,
+     97
+    ],
+    [
+     152.731,
+     97
+    ],
+    [
+     140.745,
+     97
+    ],
+    [
+     128.758,
+     97
+    ],
+    [
+     116.772,
+     97
+    ],
+    [
+     104.785,
+     97
+    ],
+    [
+     92.798,
+     97
+    ],
+    [
+     80.812,
+     97
+    ],
+    [
+     68.825,
+     97
+    ],
+    [
+     56.839,
+     97
+    ],
+    [
+     44.852,
+     97
+    ],
+    [
+     32.866,
+     97
+    ],
+    [
+     20.879,
+     97
+    ],
+    [
+     8.892,
+     97
+    ],
+    [
+     -3.094,
+     97
+    ],
+    [
+     -15.081,
+     97
+    ],
+    [
+     -27.067,
+     97
+    ],
+    [
+     -39.054,
+     97
+    ],
+    [
+     -51.04,
+     97
+    ],
+    [
+     -63.027,
+     97
+    ],
+    [
+     -75.013,
+     97
+    ],
+    [
+     -87,
+     97
+    ],
+    [
+     -92,
+     97
+    ]
+   ],
+   "z": [
+    7.4,
+    7.42,
+    7.457,
+    7.493,
+    7.53,
+    7.566,
+    7.586,
+    7.6,
+    7.615,
+    7.636,
+    7.683,
+    7.73,
+    7.777,
+    7.798,
+    7.799,
+    7.78,
+    7.742,
+    7.703,
+    7.665,
+    7.627,
+    7.608,
+    7.6,
+    7.586,
+    7.553,
+    7.49,
+    7.426,
+    7.362,
+    7.298,
+    7.234,
+    7.202,
+    7.199,
+    7.183,
+    7.15,
+    7.117,
+    7.083,
+    7.05,
+    7.017,
+    7.001,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "note": "its last 300 m are the street",
+   "corners": [
+    [
+     480,
+     88
+    ],
+    [
+     430,
+     86
+    ],
+    [
+     384,
+     92
+    ],
+    [
+     330,
+     98
+    ],
+    [
+     268,
+     98
+    ],
+    [
+     206,
+     97
+    ],
+    [
+     -92,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "road.epw.hill",
+   "name": "the hill down to the harbour",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 5.8,
+   "pts": [
+    [
+     268,
+     98
+    ],
+    [
+     263.001,
+     97.917
+    ],
+    [
+     252.346,
+     97.739
+    ],
+    [
+     247.346,
+     97.656
+    ],
+    [
+     244.014,
+     97.461
+    ],
+    [
+     240.709,
+     96.989
+    ],
+    [
+     236.515,
+     96.21
+    ],
+    [
+     232.32,
+     95.431
+    ],
+    [
+     230.106,
+     94.755
+    ],
+    [
+     228.1,
+     93.6
+    ],
+    [
+     226.354,
+     92.313
+    ],
+    [
+     226.045,
+     92.088
+    ],
+    [
+     222.205,
+     89.315
+    ],
+    [
+     219.429,
+     86.66
+    ],
+    [
+     217.479,
+     83.35
+    ],
+    [
+     215.942,
+     79.661
+    ],
+    [
+     214.869,
+     76.519
+    ],
+    [
+     214.218,
+     73.263
+    ],
+    [
+     214,
+     69.95
+    ],
+    [
+     214,
+     64.975
+    ],
+    [
+     214,
+     60
+    ]
+   ],
+   "z": [
+    7.2,
+    7.19,
+    7.167,
+    7.157,
+    7.15,
+    7.129,
+    7.102,
+    7.075,
+    7.059,
+    7.02,
+    6.983,
+    6.959,
+    6.447,
+    6.005,
+    5.618,
+    5.213,
+    4.876,
+    4.514,
+    4.159,
+    4.006,
+    3.9
+   ],
+   "note": "leaves the island road before the street begins, so nothing heavy drives past the shops",
+   "corners": [
+    [
+     268,
+     98
+    ],
+    [
+     244,
+     97.6
+    ],
+    [
+     230,
+     95
+    ],
+    [
+     226.2,
+     92.2
+    ],
+    [
+     219,
+     87
+    ],
+    [
+     214,
+     75
+    ],
+    [
+     214,
+     69.4
+    ],
+    [
+     214,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "road.epw.back",
+   "name": "the lorry road behind the hall",
+   "cls": "service",
+   "surface": "asphalt",
+   "width": 5.8,
+   "pts": [
+    [
+     214,
+     66
+    ],
+    [
+     212.807,
+     63.019
+    ],
+    [
+     211.615,
+     60.037
+    ],
+    [
+     210.317,
+     57.55
+    ],
+    [
+     208.549,
+     55.371
+    ],
+    [
+     206.382,
+     53.588
+    ],
+    [
+     205.112,
+     52.741
+    ],
+    [
+     202.301,
+     51.296
+    ],
+    [
+     199.238,
+     50.518
+    ],
+    [
+     196.079,
+     50.447
+    ],
+    [
+     193.808,
+     50.654
+    ],
+    [
+     190.172,
+     51.47
+    ],
+    [
+     186.867,
+     53.193
+    ],
+    [
+     182.869,
+     55.992
+    ],
+    [
+     180.098,
+     58.117
+    ],
+    [
+     177.523,
+     60.477
+    ],
+    [
+     174.134,
+     63.866
+    ],
+    [
+     170.744,
+     67.256
+    ],
+    [
+     169.218,
+     68.704
+    ],
+    [
+     166.606,
+     71.055
+    ],
+    [
+     163.993,
+     73.406
+    ],
+    [
+     161.198,
+     75.362
+    ],
+    [
+     158.014,
+     76.584
+    ],
+    [
+     154.628,
+     77
+    ],
+    [
+     149.628,
+     77
+    ],
+    [
+     137.755,
+     77
+    ],
+    [
+     125.883,
+     77
+    ],
+    [
+     114.01,
+     77
+    ],
+    [
+     102.138,
+     77
+    ],
+    [
+     90.265,
+     77
+    ],
+    [
+     78.392,
+     77
+    ],
+    [
+     66.52,
+     77
+    ],
+    [
+     54.647,
+     77
+    ],
+    [
+     42.775,
+     77
+    ],
+    [
+     30.902,
+     77
+    ],
+    [
+     19.03,
+     77
+    ],
+    [
+     7.157,
+     77
+    ],
+    [
+     -4.715,
+     77
+    ],
+    [
+     -16.588,
+     77
+    ],
+    [
+     -28.46,
+     77
+    ],
+    [
+     -40.333,
+     77
+    ],
+    [
+     -52.205,
+     77
+    ],
+    [
+     -64.078,
+     77
+    ],
+    [
+     -75.95,
+     77
+    ],
+    [
+     -80.95,
+     77
+    ],
+    [
+     -84.263,
+     76.782
+    ],
+    [
+     -87.519,
+     76.131
+    ],
+    [
+     -90.661,
+     75.058
+    ],
+    [
+     -92.679,
+     74.217
+    ],
+    [
+     -95.825,
+     72.395
+    ],
+    [
+     -98.395,
+     69.825
+    ],
+    [
+     -100.217,
+     66.679
+    ],
+    [
+     -101.058,
+     64.661
+    ],
+    [
+     -102.131,
+     61.519
+    ],
+    [
+     -102.782,
+     58.263
+    ],
+    [
+     -103,
+     54.95
+    ],
+    [
+     -103,
+     52.667
+    ],
+    [
+     -102.679,
+     49.687
+    ],
+    [
+     -101.731,
+     46.843
+    ],
+    [
+     -100.2,
+     44.267
+    ],
+    [
+     -99.687,
+     43.583
+    ],
+    [
+     -97.728,
+     41.466
+    ],
+    [
+     -95.376,
+     39.795
+    ],
+    [
+     -92.732,
+     38.642
+    ],
+    [
+     -89.366,
+     37.571
+    ],
+    [
+     -86,
+     36.5
+    ]
+   ],
+   "z": [
+    4.1,
+    4.005,
+    3.909,
+    3.826,
+    3.74,
+    3.667,
+    3.628,
+    3.547,
+    3.492,
+    3.478,
+    3.467,
+    3.451,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45
+   ],
+   "corners": [
+    [
+     214,
+     66
+    ],
+    [
+     210,
+     56
+    ],
+    [
+     201,
+     50
+    ],
+    [
+     190,
+     51
+    ],
+    [
+     180,
+     58
+    ],
+    [
+     170,
+     68
+    ],
+    [
+     160,
+     77
+    ],
+    [
+     -86,
+     77
+    ],
+    [
+     -98,
+     72
+    ],
+    [
+     -103,
+     60
+    ],
+    [
+     -103,
+     48
+    ],
+    [
+     -97,
+     40
+    ],
+    [
+     -86,
+     36.5
+    ]
+   ]
+  },
+  {
+   "id": "road.epw.quay",
+   "name": "along the quay, one way, eastward",
+   "cls": "service",
+   "surface": "concrete",
+   "width": 5.2,
+   "pts": [
+    [
+     -86,
+     36.5
+    ],
+    [
+     -81,
+     36.5
+    ],
+    [
+     -69.277,
+     36.5
+    ],
+    [
+     -57.554,
+     36.5
+    ],
+    [
+     -45.831,
+     36.5
+    ],
+    [
+     -34.108,
+     36.5
+    ],
+    [
+     -22.385,
+     36.5
+    ],
+    [
+     -10.662,
+     36.5
+    ],
+    [
+     1.061,
+     36.5
+    ],
+    [
+     12.784,
+     36.5
+    ],
+    [
+     24.507,
+     36.5
+    ],
+    [
+     36.23,
+     36.5
+    ],
+    [
+     47.953,
+     36.5
+    ],
+    [
+     59.676,
+     36.5
+    ],
+    [
+     71.399,
+     36.5
+    ],
+    [
+     83.122,
+     36.5
+    ],
+    [
+     94.845,
+     36.5
+    ],
+    [
+     99.845,
+     36.5
+    ],
+    [
+     102.603,
+     36.595
+    ],
+    [
+     105.348,
+     36.88
+    ],
+    [
+     108.066,
+     37.354
+    ],
+    [
+     109.981,
+     37.756
+    ],
+    [
+     113.721,
+     39.12
+    ],
+    [
+     116.926,
+     41.481
+    ],
+    [
+     117.553,
+     42.098
+    ],
+    [
+     119.272,
+     44.15
+    ],
+    [
+     120.569,
+     46.492
+    ],
+    [
+     121.397,
+     49.037
+    ],
+    [
+     122.197,
+     52.637
+    ],
+    [
+     122.707,
+     55.381
+    ],
+    [
+     123.305,
+     59.368
+    ],
+    [
+     123.975,
+     62.367
+    ],
+    [
+     125.062,
+     65.241
+    ],
+    [
+     126.544,
+     67.932
+    ],
+    [
+     127.182,
+     68.918
+    ],
+    [
+     128.9,
+     71.074
+    ],
+    [
+     131.007,
+     72.851
+    ],
+    [
+     133.421,
+     74.181
+    ],
+    [
+     136.711,
+     75.59
+    ],
+    [
+     140,
+     77
+    ]
+   ],
+   "z": 3.4,
+   "oneWay": "east",
+   "corners": [
+    [
+     -86,
+     36.5
+    ],
+    [
+     104,
+     36.5
+    ],
+    [
+     114,
+     38.6
+    ],
+    [
+     120.5,
+     45
+    ],
+    [
+     122.5,
+     54
+    ],
+    [
+     124,
+     64
+    ],
+    [
+     129.5,
+     72.5
+    ],
+    [
+     140,
+     77
+    ]
+   ]
+  },
+  {
+   "id": "road.epw.shore",
+   "name": "the gear road",
+   "cls": "service",
+   "surface": "gravel",
+   "width": 5.2,
+   "pts": [
+    [
+     214,
+     60
+    ],
+    [
+     214,
+     55
+    ],
+    [
+     214,
+     43.266
+    ],
+    [
+     214,
+     31.533
+    ],
+    [
+     214,
+     19.799
+    ],
+    [
+     214,
+     8.065
+    ],
+    [
+     214,
+     -3.668
+    ],
+    [
+     214,
+     -8.668
+    ],
+    [
+     214.089,
+     -11.329
+    ],
+    [
+     214.421,
+     -16.318
+    ],
+    [
+     214.86,
+     -22.901
+    ],
+    [
+     215.299,
+     -29.484
+    ],
+    [
+     215.632,
+     -34.473
+    ],
+    [
+     216.092,
+     -38.094
+    ],
+    [
+     216.984,
+     -41.635
+    ],
+    [
+     218.292,
+     -45.043
+    ],
+    [
+     220.044,
+     -48.898
+    ],
+    [
+     221.796,
+     -52.752
+    ],
+    [
+     223.549,
+     -56.607
+    ],
+    [
+     224.994,
+     -60.25
+    ],
+    [
+     226.075,
+     -64.017
+    ],
+    [
+     226.783,
+     -67.872
+    ],
+    [
+     227.444,
+     -72.828
+    ],
+    [
+     228.641,
+     -81.808
+    ],
+    [
+     229.302,
+     -86.764
+    ],
+    [
+     229.544,
+     -90.233
+    ],
+    [
+     229.348,
+     -93.705
+    ],
+    [
+     228.719,
+     -97.124
+    ],
+    [
+     227.569,
+     -101.725
+    ],
+    [
+     226.419,
+     -106.325
+    ],
+    [
+     225.269,
+     -110.926
+    ],
+    [
+     224.083,
+     -114.037
+    ],
+    [
+     222.196,
+     -116.78
+    ],
+    [
+     219.715,
+     -118.999
+    ],
+    [
+     215.697,
+     -121.812
+    ],
+    [
+     211.68,
+     -124.624
+    ],
+    [
+     207.662,
+     -127.437
+    ],
+    [
+     205.145,
+     -128.933
+    ],
+    [
+     202.435,
+     -130.041
+    ],
+    [
+     199.591,
+     -130.735
+    ],
+    [
+     194.659,
+     -131.557
+    ],
+    [
+     185.428,
+     -133.095
+    ],
+    [
+     176.197,
+     -134.634
+    ],
+    [
+     171.265,
+     -135.456
+    ],
+    [
+     167.989,
+     -135.864
+    ],
+    [
+     164.689,
+     -136
+    ],
+    [
+     159.689,
+     -136
+    ],
+    [
+     150.374,
+     -136
+    ],
+    [
+     141.058,
+     -136
+    ],
+    [
+     131.742,
+     -136
+    ],
+    [
+     122.427,
+     -136
+    ],
+    [
+     117.427,
+     -136
+    ],
+    [
+     114.577,
+     -136.102
+    ],
+    [
+     109.59,
+     -136.458
+    ],
+    [
+     98.439,
+     -137.254
+    ],
+    [
+     87.288,
+     -138.051
+    ],
+    [
+     76.138,
+     -138.847
+    ],
+    [
+     64.987,
+     -139.644
+    ],
+    [
+     60,
+     -140
+    ]
+   ],
+   "z": [
+    3.9,
+    3.733,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    3.508,
+    3.523,
+    3.54,
+    3.558,
+    3.575,
+    3.592,
+    3.613,
+    3.639,
+    3.672,
+    3.732,
+    3.765,
+    3.788,
+    3.829,
+    3.885,
+    3.962,
+    4.039,
+    4.115,
+    4.169,
+    4.232,
+    4.286,
+    4.366,
+    4.446,
+    4.527,
+    4.575,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.587,
+    4.568,
+    4.532,
+    4.496,
+    4.461,
+    4.425,
+    4.405,
+    4.395,
+    4.377,
+    4.337,
+    4.297,
+    4.258,
+    4.218,
+    4.2
+   ],
+   "corners": [
+    [
+     214,
+     60
+    ],
+    [
+     214,
+     48
+    ],
+    [
+     214,
+     -10
+    ],
+    [
+     216,
+     -40
+    ],
+    [
+     226,
+     -62
+    ],
+    [
+     230,
+     -92
+    ],
+    [
+     224,
+     -116
+    ],
+    [
+     204,
+     -130
+    ],
+    [
+     168,
+     -136
+    ],
+    [
+     116,
+     -136
+    ],
+    [
+     60,
+     -140
+    ]
+   ]
+  },
+  {
+   "id": "road.epw.wharf",
+   "name": "the way on to the fleet wharf",
+   "cls": "service",
+   "surface": "plank and concrete",
+   "width": 5.2,
+   "pts": [
+    [
+     214,
+     -20
+    ],
+    [
+     210.852,
+     -23.498
+    ],
+    [
+     207.703,
+     -26.996
+    ],
+    [
+     204.721,
+     -29.585
+    ],
+    [
+     201.198,
+     -31.369
+    ],
+    [
+     198.347,
+     -32.395
+    ],
+    [
+     195.497,
+     -33.421
+    ],
+    [
+     191.8,
+     -34.553
+    ],
+    [
+     188.012,
+     -35.323
+    ],
+    [
+     184.167,
+     -35.724
+    ],
+    [
+     178.638,
+     -36.031
+    ],
+    [
+     173.109,
+     -36.338
+    ],
+    [
+     170.89,
+     -36.4
+    ],
+    [
+     165.89,
+     -36.4
+    ],
+    [
+     154.445,
+     -36.4
+    ],
+    [
+     143.001,
+     -36.4
+    ],
+    [
+     131.556,
+     -36.4
+    ],
+    [
+     120.112,
+     -36.4
+    ],
+    [
+     108.667,
+     -36.4
+    ],
+    [
+     97.223,
+     -36.4
+    ],
+    [
+     85.778,
+     -36.4
+    ],
+    [
+     74.334,
+     -36.4
+    ],
+    [
+     62.889,
+     -36.4
+    ],
+    [
+     51.445,
+     -36.4
+    ],
+    [
+     40,
+     -36.4
+    ],
+    [
+     28.556,
+     -36.4
+    ],
+    [
+     17.111,
+     -36.4
+    ],
+    [
+     5.667,
+     -36.4
+    ],
+    [
+     -5.778,
+     -36.4
+    ],
+    [
+     -17.222,
+     -36.4
+    ],
+    [
+     -28.667,
+     -36.4
+    ],
+    [
+     -40.111,
+     -36.4
+    ],
+    [
+     -51.556,
+     -36.4
+    ],
+    [
+     -63,
+     -36.4
+    ],
+    [
+     -68,
+     -36.4
+    ]
+   ],
+   "z": 3.4,
+   "corners": [
+    [
+     214,
+     -20
+    ],
+    [
+     205,
+     -30
+    ],
+    [
+     190,
+     -35.4
+    ],
+    [
+     172,
+     -36.4
+    ],
+    [
+     -68,
+     -36.4
+    ]
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "id": "lane.epw_light",
+   "name": "the lane to the light",
+   "surface": "gravel",
+   "width": 3.2,
+   "pts": [
+    [
+     -92,
+     97
+    ],
+    [
+     -96.952,
+     97.688
+    ],
+    [
+     -108.631,
+     99.31
+    ],
+    [
+     -120.309,
+     100.932
+    ],
+    [
+     -125.262,
+     101.62
+    ],
+    [
+     -128.007,
+     101.905
+    ],
+    [
+     -130.765,
+     102
+    ],
+    [
+     -135.765,
+     102
+    ],
+    [
+     -146.614,
+     102
+    ],
+    [
+     -157.464,
+     102
+    ],
+    [
+     -162.464,
+     102
+    ],
+    [
+     -165.532,
+     101.882
+    ],
+    [
+     -170.517,
+     101.499
+    ],
+    [
+     -182.235,
+     100.597
+    ],
+    [
+     -187.22,
+     100.214
+    ],
+    [
+     -190.001,
+     100.097
+    ],
+    [
+     -192.783,
+     100.174
+    ],
+    [
+     -197.189,
+     100.449
+    ],
+    [
+     -201.594,
+     100.725
+    ],
+    [
+     -206,
+     101
+    ]
+   ],
+   "z": [
+    7,
+    7.083,
+    7.277,
+    7.472,
+    7.554,
+    7.6,
+    7.631,
+    7.686,
+    7.807,
+    7.927,
+    7.983,
+    8.029,
+    8.125,
+    8.351,
+    8.447,
+    8.5,
+    8.517,
+    8.545,
+    8.572,
+    8.6
+   ],
+   "corners": [
+    [
+     -92,
+     97
+    ],
+    [
+     -128,
+     102
+    ],
+    [
+     -164,
+     102
+    ],
+    [
+     -190,
+     100
+    ],
+    [
+     -206,
+     101
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_church",
+   "name": "the hill lane",
+   "surface": "gravel",
+   "width": 3.6,
+   "pts": [
+    [
+     0,
+     97
+    ],
+    [
+     0,
+     102
+    ],
+    [
+     0,
+     110.969
+    ],
+    [
+     0,
+     119.938
+    ],
+    [
+     0,
+     124.938
+    ],
+    [
+     -0.125,
+     126.985
+    ],
+    [
+     -0.5,
+     129
+    ],
+    [
+     -0.875,
+     131.015
+    ],
+    [
+     -1,
+     133.062
+    ],
+    [
+     -1,
+     133.51
+    ],
+    [
+     -1.077,
+     135.995
+    ],
+    [
+     -1.309,
+     138.471
+    ],
+    [
+     -1.873,
+     142.981
+    ],
+    [
+     -2.436,
+     147.49
+    ],
+    [
+     -3,
+     152
+    ]
+   ],
+   "z": [
+    7,
+    7.4,
+    8.118,
+    9.629,
+    10.529,
+    10.902,
+    11.1,
+    11.298,
+    11.3,
+    11.3,
+    11.3,
+    11.655,
+    12.304,
+    12.952,
+    13.6
+   ],
+   "corners": [
+    [
+     0,
+     97
+    ],
+    [
+     0,
+     112
+    ],
+    [
+     0,
+     127
+    ],
+    [
+     -1,
+     131
+    ],
+    [
+     -1,
+     136
+    ],
+    [
+     -3,
+     152
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_row",
+   "name": "the row",
+   "surface": "gravel",
+   "width": 3.4,
+   "pts": [
+    [
+     -1,
+     133
+    ],
+    [
+     3.338,
+     133.434
+    ],
+    [
+     7.677,
+     133.868
+    ],
+    [
+     12.015,
+     134.301
+    ],
+    [
+     15.995,
+     134.5
+    ],
+    [
+     20.995,
+     134.5
+    ],
+    [
+     32.057,
+     134.5
+    ],
+    [
+     43.12,
+     134.5
+    ],
+    [
+     54.182,
+     134.5
+    ],
+    [
+     65.244,
+     134.5
+    ],
+    [
+     76.306,
+     134.5
+    ],
+    [
+     87.369,
+     134.5
+    ],
+    [
+     98.431,
+     134.5
+    ],
+    [
+     109.493,
+     134.5
+    ],
+    [
+     120.556,
+     134.5
+    ],
+    [
+     125.556,
+     134.5
+    ],
+    [
+     128.504,
+     134.391
+    ],
+    [
+     131.436,
+     134.065
+    ],
+    [
+     134.336,
+     133.524
+    ],
+    [
+     138.675,
+     132.548
+    ],
+    [
+     143.015,
+     131.572
+    ],
+    [
+     147.354,
+     130.595
+    ],
+    [
+     148.977,
+     130.016
+    ],
+    [
+     150.412,
+     129.063
+    ],
+    [
+     151.576,
+     127.793
+    ],
+    [
+     154.859,
+     123.198
+    ],
+    [
+     158.141,
+     118.603
+    ],
+    [
+     159.159,
+     116.812
+    ],
+    [
+     159.787,
+     114.85
+    ],
+    [
+     160,
+     112.801
+    ],
+    [
+     160,
+     107.534
+    ],
+    [
+     160,
+     102.267
+    ],
+    [
+     160,
+     97
+    ]
+   ],
+   "z": [
+    11.3,
+    11.271,
+    11.242,
+    11.213,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.2,
+    11.112,
+    10.94,
+    10.679,
+    10.419,
+    10.159,
+    10.059,
+    9.884,
+    9.685,
+    9.028,
+    8.372,
+    8.134,
+    7.939,
+    7.832,
+    7.554,
+    7.277,
+    7
+   ],
+   "corners": [
+    [
+     -1,
+     133
+    ],
+    [
+     14,
+     134.5
+    ],
+    [
+     130,
+     134.5
+    ],
+    [
+     150,
+     130
+    ],
+    [
+     160,
+     116
+    ],
+    [
+     160,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_back_east",
+   "name": "the lane behind the shops, east of the hill lane",
+   "surface": "gravel",
+   "width": 2.8,
+   "pts": [
+    [
+     3.1,
+     122.4
+    ],
+    [
+     6.305,
+     122.586
+    ],
+    [
+     9.509,
+     122.772
+    ],
+    [
+     10.491,
+     122.816
+    ],
+    [
+     16.129,
+     123.004
+    ],
+    [
+     21.767,
+     123.192
+    ],
+    [
+     27.405,
+     123.38
+    ],
+    [
+     28.595,
+     123.402
+    ],
+    [
+     33.595,
+     123.42
+    ],
+    [
+     44.833,
+     123.46
+    ],
+    [
+     56.071,
+     123.5
+    ],
+    [
+     67.31,
+     123.54
+    ],
+    [
+     78.548,
+     123.581
+    ],
+    [
+     83.548,
+     123.598
+    ],
+    [
+     84.452,
+     123.591
+    ],
+    [
+     89.451,
+     123.496
+    ],
+    [
+     99.513,
+     123.305
+    ],
+    [
+     109.574,
+     123.113
+    ],
+    [
+     119.636,
+     122.921
+    ],
+    [
+     124.635,
+     122.826
+    ],
+    [
+     127.36,
+     122.681
+    ],
+    [
+     132.158,
+     122.261
+    ],
+    [
+     136.955,
+     121.841
+    ],
+    [
+     141.753,
+     121.422
+    ],
+    [
+     142.248,
+     121.381
+    ],
+    [
+     148.124,
+     120.941
+    ],
+    [
+     154,
+     120.5
+    ]
+   ],
+   "z": [
+    10,
+    9.628,
+    9.257,
+    9.165,
+    8.757,
+    8.35,
+    7.943,
+    7.899,
+    7.89,
+    7.87,
+    7.85,
+    7.83,
+    7.81,
+    7.801,
+    7.799,
+    7.787,
+    7.763,
+    7.739,
+    7.715,
+    7.703,
+    7.717,
+    7.777,
+    7.837,
+    7.897,
+    7.919,
+    8.359,
+    8.8
+   ],
+   "corners": [
+    [
+     3.1,
+     122.4
+    ],
+    [
+     10,
+     122.8
+    ],
+    [
+     28,
+     123.4
+    ],
+    [
+     84,
+     123.6
+    ],
+    [
+     126,
+     122.8
+    ],
+    [
+     142,
+     121.4
+    ],
+    [
+     154,
+     120.5
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_back_west",
+   "name": "and west of it, to the yard of the rooming house",
+   "surface": "gravel",
+   "width": 2.8,
+   "pts": [
+    [
+     -3.1,
+     122.4
+    ],
+    [
+     -6.172,
+     122.578
+    ],
+    [
+     -9.243,
+     122.756
+    ],
+    [
+     -10.758,
+     122.815
+    ],
+    [
+     -15.757,
+     122.915
+    ],
+    [
+     -24.131,
+     123.083
+    ],
+    [
+     -29.13,
+     123.183
+    ],
+    [
+     -30.87,
+     123.18
+    ],
+    [
+     -35.869,
+     123.062
+    ],
+    [
+     -47.152,
+     122.796
+    ],
+    [
+     -58.436,
+     122.531
+    ],
+    [
+     -63.435,
+     122.413
+    ],
+    [
+     -64.565,
+     122.371
+    ],
+    [
+     -69.558,
+     122.112
+    ],
+    [
+     -77.782,
+     121.685
+    ],
+    [
+     -86.007,
+     121.259
+    ],
+    [
+     -91,
+     121
+    ]
+   ],
+   "z": [
+    10,
+    9.599,
+    9.199,
+    9.036,
+    8.611,
+    7.899,
+    7.474,
+    7.392,
+    7.348,
+    7.249,
+    7.149,
+    7.105,
+    7.1,
+    7.1,
+    7.1,
+    7.1,
+    7.1
+   ],
+   "corners": [
+    [
+     -3.1,
+     122.4
+    ],
+    [
+     -10,
+     122.8
+    ],
+    [
+     -30,
+     123.2
+    ],
+    [
+     -64,
+     122.4
+    ],
+    [
+     -91,
+     121
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_gear",
+   "name": "before the net loft and the gear stores",
+   "surface": "gravel",
+   "width": 3.6,
+   "pts": [
+    [
+     214,
+     22
+    ],
+    [
+     219,
+     22.053
+    ],
+    [
+     228.298,
+     22.151
+    ],
+    [
+     237.597,
+     22.248
+    ],
+    [
+     246.895,
+     22.346
+    ],
+    [
+     251.895,
+     22.399
+    ],
+    [
+     252.105,
+     22.401
+    ],
+    [
+     257.105,
+     22.427
+    ],
+    [
+     268.649,
+     22.488
+    ],
+    [
+     280.193,
+     22.548
+    ],
+    [
+     291.737,
+     22.609
+    ],
+    [
+     303.281,
+     22.67
+    ],
+    [
+     314.825,
+     22.731
+    ],
+    [
+     326.368,
+     22.791
+    ],
+    [
+     337.912,
+     22.852
+    ],
+    [
+     349.456,
+     22.913
+    ],
+    [
+     361,
+     22.974
+    ],
+    [
+     366,
+     23
+    ]
+   ],
+   "z": [
+    3.5,
+    3.526,
+    3.575,
+    3.624,
+    3.673,
+    3.699,
+    3.701,
+    3.727,
+    3.788,
+    3.848,
+    3.909,
+    3.97,
+    4.031,
+    4.091,
+    4.152,
+    4.213,
+    4.274,
+    4.3
+   ],
+   "corners": [
+    [
+     214,
+     22
+    ],
+    [
+     252,
+     22.4
+    ],
+    [
+     366,
+     23
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_east",
+   "name": "to the hay barn",
+   "surface": "gravel",
+   "width": 3,
+   "pts": [
+    [
+     424,
+     86.6
+    ],
+    [
+     425.63,
+     91.327
+    ],
+    [
+     428.019,
+     98.256
+    ],
+    [
+     429.649,
+     102.983
+    ],
+    [
+     430.295,
+     105.034
+    ],
+    [
+     431.669,
+     109.842
+    ],
+    [
+     434.626,
+     120.192
+    ],
+    [
+     436,
+     125
+    ]
+   ],
+   "z": [
+    7.6,
+    7.709,
+    7.868,
+    7.977,
+    8.02,
+    8.111,
+    8.308,
+    8.4
+   ],
+   "corners": [
+    [
+     424,
+     86.6
+    ],
+    [
+     430,
+     104
+    ],
+    [
+     436,
+     125
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_farm",
+   "name": "the farm lane",
+   "surface": "gravel",
+   "width": 3,
+   "pts": [
+    [
+     330,
+     98
+    ],
+    [
+     330.981,
+     102.903
+    ],
+    [
+     332.6,
+     111.002
+    ],
+    [
+     333.581,
+     115.905
+    ],
+    [
+     333.944,
+     118.008
+    ],
+    [
+     334.193,
+     120.128
+    ],
+    [
+     334.646,
+     125.107
+    ],
+    [
+     335.547,
+     135.021
+    ],
+    [
+     336,
+     140
+    ]
+   ],
+   "z": [
+    7.6,
+    7.796,
+    8.12,
+    8.316,
+    8.4,
+    8.477,
+    8.658,
+    9.019,
+    9.2
+   ],
+   "corners": [
+    [
+     330,
+     98
+    ],
+    [
+     334,
+     118
+    ],
+    [
+     336,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_pier",
+   "name": "over the hill to the cargo pier",
+   "surface": "gravel",
+   "width": 4.2,
+   "pts": [
+    [
+     303,
+     98
+    ],
+    [
+     302.804,
+     100.347
+    ],
+    [
+     302.517,
+     102.844
+    ],
+    [
+     302.294,
+     104.362
+    ],
+    [
+     302.127,
+     105.64
+    ],
+    [
+     301.46,
+     111.473
+    ],
+    [
+     301.354,
+     112.528
+    ],
+    [
+     300.94,
+     117.253
+    ],
+    [
+     300.527,
+     121.978
+    ],
+    [
+     300.113,
+     126.703
+    ],
+    [
+     299.971,
+     129.301
+    ],
+    [
+     299.854,
+     134.571
+    ],
+    [
+     299.737,
+     139.841
+    ],
+    [
+     299.62,
+     145.111
+    ],
+    [
+     299.62,
+     146.889
+    ],
+    [
+     299.738,
+     152.223
+    ],
+    [
+     299.857,
+     157.558
+    ],
+    [
+     299.975,
+     162.892
+    ],
+    [
+     300.086,
+     165.105
+    ],
+    [
+     300.501,
+     170.442
+    ],
+    [
+     300.916,
+     175.779
+    ],
+    [
+     301.331,
+     181.117
+    ],
+    [
+     301.43,
+     182.886
+    ],
+    [
+     301.596,
+     187.883
+    ],
+    [
+     301.833,
+     195.003
+    ],
+    [
+     302,
+     200
+    ]
+   ],
+   "z": [
+    7.43,
+    7.45,
+    7.566,
+    7.696,
+    7.814,
+    8.397,
+    8.445,
+    8.401,
+    8.356,
+    8.312,
+    8.293,
+    8.263,
+    8.234,
+    8.205,
+    8.136,
+    7.751,
+    7.365,
+    6.98,
+    6.789,
+    6.256,
+    5.722,
+    5.188,
+    5.016,
+    4.544,
+    3.872,
+    3.4
+   ],
+   "note": "one lorry wide; whoever comes up waits at the passing place",
+   "corners": [
+    [
+     303,
+     98
+    ],
+    [
+     302.7,
+     101.6
+    ],
+    [
+     302.2,
+     105
+    ],
+    [
+     301.4,
+     112
+    ],
+    [
+     300,
+     128
+    ],
+    [
+     299.6,
+     146
+    ],
+    [
+     300,
+     164
+    ],
+    [
+     301.4,
+     182
+    ],
+    [
+     302,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_pier_pass",
+   "name": "its passing place",
+   "surface": "gravel",
+   "width": 4,
+   "pts": [
+    [
+     299,
+     113
+    ],
+    [
+     298.3,
+     115
+    ],
+    [
+     297.765,
+     117.03
+    ],
+    [
+     297.558,
+     119.119
+    ],
+    [
+     297.442,
+     124.912
+    ],
+    [
+     297.561,
+     126.978
+    ],
+    [
+     298,
+     129
+    ],
+    [
+     298.6,
+     131
+    ]
+   ],
+   "z": [
+    8.44,
+    8.42,
+    8.4,
+    8.381,
+    8.329,
+    8.31,
+    8.295,
+    8.28
+   ],
+   "corners": [
+    [
+     299,
+     113
+    ],
+    [
+     297.6,
+     117
+    ],
+    [
+     297.4,
+     127
+    ],
+    [
+     298.6,
+     131
+    ]
+   ]
+  },
+  {
+   "id": "lane.epw_tanks",
+   "name": "to the fuel tanks",
+   "surface": "gravel",
+   "width": 3.4,
+   "pts": [
+    [
+     214,
+     54
+    ],
+    [
+     217.312,
+     53.205
+    ],
+    [
+     220.625,
+     52.41
+    ],
+    [
+     224.022,
+     51.749
+    ],
+    [
+     227.464,
+     51.383
+    ],
+    [
+     233.109,
+     51.031
+    ],
+    [
+     238.754,
+     50.678
+    ],
+    [
+     241.249,
+     50.6
+    ],
+    [
+     246.249,
+     50.6
+    ],
+    [
+     257.166,
+     50.6
+    ],
+    [
+     268.083,
+     50.6
+    ],
+    [
+     279,
+     50.6
+    ],
+    [
+     284,
+     50.6
+    ]
+   ],
+   "z": [
+    3.7,
+    3.75,
+    3.799,
+    3.85,
+    3.904,
+    3.992,
+    4.081,
+    4.128,
+    4.242,
+    4.49,
+    4.738,
+    4.986,
+    5.1
+   ],
+   "note": "the oil lorry drives in and backs out",
+   "corners": [
+    [
+     214,
+     54
+    ],
+    [
+     224,
+     51.6
+    ],
+    [
+     240,
+     50.6
+    ],
+    [
+     284,
+     50.6
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "path.epw_walk_north",
+   "name": "the boardwalk before the shops",
+   "surface": "plank",
+   "width": 3,
+   "pts": [
+    [
+     -92,
+     102
+    ],
+    [
+     -87,
+     102
+    ],
+    [
+     -75.4,
+     102
+    ],
+    [
+     -63.8,
+     102
+    ],
+    [
+     -52.2,
+     102
+    ],
+    [
+     -40.6,
+     102
+    ],
+    [
+     -29,
+     102
+    ],
+    [
+     -17.4,
+     102
+    ],
+    [
+     -5.8,
+     102
+    ],
+    [
+     5.8,
+     102
+    ],
+    [
+     17.4,
+     102
+    ],
+    [
+     29,
+     102
+    ],
+    [
+     40.6,
+     102
+    ],
+    [
+     52.2,
+     102
+    ],
+    [
+     63.8,
+     102
+    ],
+    [
+     75.4,
+     102
+    ],
+    [
+     87,
+     102
+    ],
+    [
+     98.6,
+     102
+    ],
+    [
+     110.2,
+     102
+    ],
+    [
+     121.8,
+     102
+    ],
+    [
+     133.4,
+     102
+    ],
+    [
+     145,
+     102
+    ],
+    [
+     150,
+     102
+    ]
+   ],
+   "corners": [
+    [
+     -92,
+     102
+    ],
+    [
+     150,
+     102
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_walk_south",
+   "name": "the walk along the rail, over the harbour",
+   "surface": "gravel",
+   "width": 2.6,
+   "pts": [
+    [
+     -100,
+     92.2
+    ],
+    [
+     -95,
+     92.2
+    ],
+    [
+     -83.333,
+     92.2
+    ],
+    [
+     -71.667,
+     92.2
+    ],
+    [
+     -60,
+     92.2
+    ],
+    [
+     -48.333,
+     92.2
+    ],
+    [
+     -36.667,
+     92.2
+    ],
+    [
+     -25,
+     92.2
+    ],
+    [
+     -13.333,
+     92.2
+    ],
+    [
+     -1.667,
+     92.2
+    ],
+    [
+     10,
+     92.2
+    ],
+    [
+     21.667,
+     92.2
+    ],
+    [
+     33.333,
+     92.2
+    ],
+    [
+     45,
+     92.2
+    ],
+    [
+     56.667,
+     92.2
+    ],
+    [
+     68.333,
+     92.2
+    ],
+    [
+     80,
+     92.2
+    ],
+    [
+     91.667,
+     92.2
+    ],
+    [
+     103.333,
+     92.2
+    ],
+    [
+     115,
+     92.2
+    ],
+    [
+     126.667,
+     92.2
+    ],
+    [
+     138.333,
+     92.2
+    ],
+    [
+     150,
+     92.2
+    ],
+    [
+     161.667,
+     92.2
+    ],
+    [
+     173.333,
+     92.2
+    ],
+    [
+     185,
+     92.2
+    ],
+    [
+     190,
+     92.2
+    ]
+   ],
+   "corners": [
+    [
+     -100,
+     92.2
+    ],
+    [
+     190,
+     92.2
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_stair_west",
+   "name": "the west stair",
+   "surface": "stair",
+   "width": 2.4,
+   "pts": [
+    [
+     -52,
+     91
+    ],
+    [
+     -52,
+     86.5
+    ],
+    [
+     -52,
+     82
+    ]
+   ],
+   "corners": [
+    [
+     -52,
+     91
+    ],
+    [
+     -52,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_stair_east",
+   "name": "the east stair",
+   "surface": "stair",
+   "width": 2.4,
+   "pts": [
+    [
+     53,
+     91
+    ],
+    [
+     53,
+     86.5
+    ],
+    [
+     53,
+     82
+    ]
+   ],
+   "corners": [
+    [
+     53,
+     91
+    ],
+    [
+     53,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_hall_west",
+   "name": "from the west stair to the quay",
+   "width": 2,
+   "pts": [
+    [
+     -52,
+     82
+    ],
+    [
+     -52,
+     77
+    ],
+    [
+     -52,
+     65
+    ],
+    [
+     -52,
+     53
+    ],
+    [
+     -52,
+     41
+    ],
+    [
+     -52,
+     36
+    ]
+   ],
+   "corners": [
+    [
+     -52,
+     82
+    ],
+    [
+     -52,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_hall_east",
+   "name": "from the east stair to the quay",
+   "width": 2,
+   "pts": [
+    [
+     53,
+     82
+    ],
+    [
+     53,
+     76.459
+    ],
+    [
+     53,
+     70.918
+    ],
+    [
+     53,
+     65.377
+    ],
+    [
+     52.521,
+     62.145
+    ],
+    [
+     51.127,
+     59.19
+    ],
+    [
+     50.873,
+     58.81
+    ],
+    [
+     49.479,
+     55.855
+    ],
+    [
+     49,
+     52.623
+    ],
+    [
+     49,
+     47.082
+    ],
+    [
+     49,
+     41.541
+    ],
+    [
+     49,
+     36
+    ]
+   ],
+   "corners": [
+    [
+     53,
+     82
+    ],
+    [
+     53,
+     62
+    ],
+    [
+     49,
+     56
+    ],
+    [
+     49,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_memorial",
+   "name": "to the memorial",
+   "width": 1.6,
+   "pts": [
+    [
+     -142,
+     102
+    ],
+    [
+     -143.518,
+     98.964
+    ],
+    [
+     -145.036,
+     95.927
+    ],
+    [
+     -146.244,
+     93.274
+    ],
+    [
+     -147.255,
+     90.54
+    ],
+    [
+     -148.065,
+     87.74
+    ],
+    [
+     -149.032,
+     83.87
+    ],
+    [
+     -150,
+     80
+    ]
+   ],
+   "corners": [
+    [
+     -142,
+     102
+    ],
+    [
+     -147,
+     92
+    ],
+    [
+     -150,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_fog",
+   "name": "to the fog signal",
+   "width": 1.4,
+   "pts": [
+    [
+     -206,
+     101
+    ],
+    [
+     -210.493,
+     99.203
+    ],
+    [
+     -214.986,
+     97.405
+    ],
+    [
+     -219.479,
+     95.608
+    ],
+    [
+     -222.028,
+     94.688
+    ],
+    [
+     -224.634,
+     93.942
+    ],
+    [
+     -228.517,
+     92.971
+    ],
+    [
+     -232.4,
+     92
+    ]
+   ],
+   "corners": [
+    [
+     -206,
+     101
+    ],
+    [
+     -222,
+     94.6
+    ],
+    [
+     -232.4,
+     92
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_breakwater_n",
+   "name": "the way on to the north head",
+   "width": 1.6,
+   "pts": [
+    [
+     -200,
+     100
+    ],
+    [
+     -200.569,
+     96.014
+    ],
+    [
+     -201.139,
+     92.028
+    ],
+    [
+     -201.708,
+     88.043
+    ],
+    [
+     -202.052,
+     86.01
+    ],
+    [
+     -202.5,
+     83.998
+    ],
+    [
+     -203.483,
+     80.069
+    ],
+    [
+     -204.465,
+     76.14
+    ],
+    [
+     -205.447,
+     72.21
+    ],
+    [
+     -206.062,
+     70.019
+    ],
+    [
+     -206.8,
+     67.867
+    ],
+    [
+     -207.5,
+     66
+    ],
+    [
+     -208.636,
+     63.419
+    ],
+    [
+     -210.054,
+     60.982
+    ],
+    [
+     -211.735,
+     58.718
+    ],
+    [
+     -213.881,
+     56.142
+    ],
+    [
+     -216.028,
+     53.566
+    ],
+    [
+     -217.907,
+     51.126
+    ],
+    [
+     -219.593,
+     48.548
+    ],
+    [
+     -221.076,
+     45.848
+    ],
+    [
+     -223.038,
+     41.924
+    ],
+    [
+     -225,
+     38
+    ]
+   ],
+   "z": [
+    8.5,
+    8.187,
+    7.874,
+    7.561,
+    7.4,
+    7.125,
+    6.584,
+    6.044,
+    5.504,
+    5.2,
+    5.04,
+    4.9,
+    4.702,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6
+   ],
+   "corners": [
+    [
+     -200,
+     100
+    ],
+    [
+     -202,
+     86
+    ],
+    [
+     -206,
+     70
+    ],
+    [
+     -209,
+     62
+    ],
+    [
+     -219,
+     50
+    ],
+    [
+     -225,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_breakwater_s",
+   "name": "the walk on the long arm",
+   "width": 1.6,
+   "pts": [
+    [
+     60,
+     -140
+    ],
+    [
+     55.003,
+     -139.833
+    ],
+    [
+     43.571,
+     -139.452
+    ],
+    [
+     32.139,
+     -139.071
+    ],
+    [
+     20.707,
+     -138.69
+    ],
+    [
+     9.275,
+     -138.309
+    ],
+    [
+     4.277,
+     -138.143
+    ],
+    [
+     1.436,
+     -138.149
+    ],
+    [
+     -1.398,
+     -138.357
+    ],
+    [
+     -4.211,
+     -138.766
+    ],
+    [
+     -9.13,
+     -139.66
+    ],
+    [
+     -18.999,
+     -141.454
+    ],
+    [
+     -28.867,
+     -143.249
+    ],
+    [
+     -38.735,
+     -145.043
+    ],
+    [
+     -43.655,
+     -145.937
+    ],
+    [
+     -44.344,
+     -146.069
+    ],
+    [
+     -49.247,
+     -147.049
+    ],
+    [
+     -58.963,
+     -148.993
+    ],
+    [
+     -68.68,
+     -150.936
+    ],
+    [
+     -73.583,
+     -151.917
+    ],
+    [
+     -74.415,
+     -152.092
+    ],
+    [
+     -79.296,
+     -153.177
+    ],
+    [
+     -90.065,
+     -155.57
+    ],
+    [
+     -100.833,
+     -157.963
+    ],
+    [
+     -105.714,
+     -159.047
+    ],
+    [
+     -108.58,
+     -159.576
+    ],
+    [
+     -111.478,
+     -159.894
+    ],
+    [
+     -114.391,
+     -160
+    ],
+    [
+     -119.391,
+     -160
+    ],
+    [
+     -128.526,
+     -160
+    ],
+    [
+     -137.662,
+     -160
+    ],
+    [
+     -146.797,
+     -160
+    ],
+    [
+     -151.797,
+     -160
+    ],
+    [
+     -154.869,
+     -159.876
+    ],
+    [
+     -157.92,
+     -159.506
+    ],
+    [
+     -160.932,
+     -158.893
+    ],
+    [
+     -163.884,
+     -158.039
+    ],
+    [
+     -168.628,
+     -156.457
+    ],
+    [
+     -176.241,
+     -153.92
+    ],
+    [
+     -183.854,
+     -151.382
+    ],
+    [
+     -191.467,
+     -148.844
+    ],
+    [
+     -196.211,
+     -147.263
+    ],
+    [
+     -199.73,
+     -145.579
+    ],
+    [
+     -202.725,
+     -143.08
+    ],
+    [
+     -206.137,
+     -139.425
+    ],
+    [
+     -213.779,
+     -131.237
+    ],
+    [
+     -221.421,
+     -123.049
+    ],
+    [
+     -224.833,
+     -119.394
+    ],
+    [
+     -226.746,
+     -117.025
+    ],
+    [
+     -228.301,
+     -114.408
+    ],
+    [
+     -229.468,
+     -111.596
+    ],
+    [
+     -231.049,
+     -106.853
+    ],
+    [
+     -233.862,
+     -98.415
+    ],
+    [
+     -236.674,
+     -89.978
+    ],
+    [
+     -238.255,
+     -85.235
+    ],
+    [
+     -239.251,
+     -81.719
+    ],
+    [
+     -239.922,
+     -78.127
+    ],
+    [
+     -240.262,
+     -74.488
+    ],
+    [
+     -240.5,
+     -69.494
+    ],
+    [
+     -240.921,
+     -60.661
+    ],
+    [
+     -241.342,
+     -51.828
+    ],
+    [
+     -241.762,
+     -42.994
+    ],
+    [
+     -242,
+     -38
+    ]
+   ],
+   "z": [
+    4.2,
+    4.208,
+    4.227,
+    4.246,
+    4.265,
+    4.285,
+    4.293,
+    4.298,
+    4.306,
+    4.319,
+    4.341,
+    4.386,
+    4.431,
+    4.476,
+    4.498,
+    4.501,
+    4.517,
+    4.55,
+    4.582,
+    4.599,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6
+   ],
+   "corners": [
+    [
+     60,
+     -140
+    ],
+    [
+     0,
+     -138
+    ],
+    [
+     -44,
+     -146
+    ],
+    [
+     -74,
+     -152
+    ],
+    [
+     -110,
+     -160
+    ],
+    [
+     -158,
+     -160
+    ],
+    [
+     -200,
+     -146
+    ],
+    [
+     -228,
+     -116
+    ],
+    [
+     -240,
+     -80
+    ],
+    [
+     -242,
+     -38
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_beach",
+   "name": "down to the old hulls",
+   "width": 1.6,
+   "pts": [
+    [
+     60,
+     -140
+    ],
+    [
+     62.143,
+     -145.358
+    ],
+    [
+     63.507,
+     -148.377
+    ],
+    [
+     65.13,
+     -151.265
+    ],
+    [
+     67,
+     -154
+    ],
+    [
+     67.702,
+     -154.935
+    ],
+    [
+     69.536,
+     -158.187
+    ],
+    [
+     70.475,
+     -161.801
+    ],
+    [
+     71,
+     -166
+    ]
+   ],
+   "z": [
+    4.2,
+    3.611,
+    3.273,
+    2.779,
+    2.15,
+    1.928,
+    1.224,
+    0.297,
+    -0.7
+   ],
+   "note": "its foot is under water from half tide up",
+   "corners": [
+    [
+     60,
+     -140
+    ],
+    [
+     64,
+     -150
+    ],
+    [
+     70,
+     -158
+    ],
+    [
+     71,
+     -166
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_field",
+   "name": "through the drying field",
+   "width": 1.6,
+   "pts": [
+    [
+     214,
+     14
+    ],
+    [
+     218.881,
+     12.915
+    ],
+    [
+     227.489,
+     11.003
+    ],
+    [
+     236.096,
+     9.09
+    ],
+    [
+     244.704,
+     7.177
+    ],
+    [
+     249.585,
+     6.092
+    ],
+    [
+     250.417,
+     5.917
+    ],
+    [
+     255.32,
+     4.936
+    ],
+    [
+     264.437,
+     3.113
+    ],
+    [
+     273.553,
+     1.289
+    ],
+    [
+     282.669,
+     -0.534
+    ],
+    [
+     291.786,
+     -2.357
+    ],
+    [
+     296.689,
+     -3.338
+    ],
+    [
+     299.764,
+     -4.441
+    ],
+    [
+     302.388,
+     -6.388
+    ],
+    [
+     305.923,
+     -9.923
+    ],
+    [
+     310.194,
+     -14.194
+    ],
+    [
+     314.464,
+     -18.464
+    ],
+    [
+     318,
+     -22
+    ]
+   ],
+   "corners": [
+    [
+     214,
+     14
+    ],
+    [
+     250,
+     6
+    ],
+    [
+     300,
+     -4
+    ],
+    [
+     318,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_cliff",
+   "name": "the cliff walk",
+   "width": 1.4,
+   "pts": [
+    [
+     -2.4,
+     154.4
+    ],
+    [
+     0.8,
+     158.7
+    ],
+    [
+     3.052,
+     161.441
+    ],
+    [
+     5.555,
+     163.954
+    ],
+    [
+     8.288,
+     166.216
+    ],
+    [
+     10.701,
+     168.026
+    ],
+    [
+     13.115,
+     169.836
+    ],
+    [
+     16.085,
+     171.862
+    ],
+    [
+     19.226,
+     173.613
+    ],
+    [
+     24.376,
+     176.188
+    ],
+    [
+     29.526,
+     178.763
+    ],
+    [
+     32.558,
+     180.035
+    ],
+    [
+     35.732,
+     180.894
+    ],
+    [
+     38.991,
+     181.326
+    ],
+    [
+     43.981,
+     181.651
+    ],
+    [
+     54,
+     182.304
+    ],
+    [
+     64.02,
+     182.958
+    ],
+    [
+     74.039,
+     183.611
+    ],
+    [
+     79.029,
+     183.937
+    ],
+    [
+     80.967,
+     184.111
+    ],
+    [
+     85.935,
+     184.678
+    ],
+    [
+     97.213,
+     185.967
+    ],
+    [
+     108.491,
+     187.256
+    ],
+    [
+     119.769,
+     188.545
+    ],
+    [
+     131.047,
+     189.834
+    ],
+    [
+     142.326,
+     191.123
+    ],
+    [
+     147.293,
+     191.691
+    ],
+    [
+     150.004,
+     191.907
+    ],
+    [
+     152.724,
+     191.939
+    ],
+    [
+     157.723,
+     191.828
+    ],
+    [
+     168.572,
+     191.587
+    ],
+    [
+     179.421,
+     191.346
+    ],
+    [
+     190.271,
+     191.105
+    ],
+    [
+     201.12,
+     190.864
+    ],
+    [
+     211.97,
+     190.623
+    ],
+    [
+     222.819,
+     190.382
+    ],
+    [
+     233.668,
+     190.141
+    ],
+    [
+     238.667,
+     190.03
+    ],
+    [
+     241.332,
+     190.059
+    ],
+    [
+     246.327,
+     190.281
+    ],
+    [
+     257.366,
+     190.772
+    ],
+    [
+     268.406,
+     191.262
+    ],
+    [
+     279.445,
+     191.753
+    ],
+    [
+     290.484,
+     192.244
+    ],
+    [
+     301.524,
+     192.734
+    ],
+    [
+     312.563,
+     193.225
+    ],
+    [
+     323.603,
+     193.716
+    ],
+    [
+     328.598,
+     193.938
+    ],
+    [
+     328.972,
+     193.907
+    ],
+    [
+     329.326,
+     193.785
+    ],
+    [
+     329.64,
+     193.579
+    ],
+    [
+     329.892,
+     193.301
+    ],
+    [
+     330.067,
+     192.97
+    ],
+    [
+     330.155,
+     192.605
+    ],
+    [
+     330.707,
+     187.635
+    ],
+    [
+     331.892,
+     176.969
+    ],
+    [
+     333.078,
+     166.302
+    ],
+    [
+     334.263,
+     155.636
+    ],
+    [
+     335.448,
+     144.969
+    ],
+    [
+     336,
+     140
+    ]
+   ],
+   "z": [
+    13.6,
+    12.5,
+    11.773,
+    11.013,
+    10.257,
+    9.613,
+    8.969,
+    8.203,
+    7.591,
+    6.618,
+    5.645,
+    5.091,
+    4.755,
+    4.67,
+    4.54,
+    4.278,
+    4.017,
+    3.756,
+    3.625,
+    3.594,
+    3.566,
+    3.502,
+    3.437,
+    3.373,
+    3.308,
+    3.244,
+    3.215,
+    3.2,
+    3.209,
+    3.226,
+    3.262,
+    3.298,
+    3.334,
+    3.37,
+    3.407,
+    3.443,
+    3.479,
+    3.496,
+    3.513,
+    3.561,
+    3.666,
+    3.772,
+    3.877,
+    3.983,
+    4.088,
+    3.979,
+    3.866,
+    3.814,
+    3.811,
+    3.807,
+    3.804,
+    3.868,
+    3.902,
+    3.94,
+    4.436,
+    5.503,
+    6.57,
+    7.636,
+    8.703,
+    9.2
+   ],
+   "corners": [
+    [
+     -2.4,
+     154.4
+    ],
+    [
+     4,
+     163
+    ],
+    [
+     16,
+     172
+    ],
+    [
+     34,
+     181
+    ],
+    [
+     80,
+     184
+    ],
+    [
+     150,
+     192
+    ],
+    [
+     240,
+     190
+    ],
+    [
+     301.7,
+     192.7
+    ],
+    [
+     330,
+     194
+    ],
+    [
+     336,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_church",
+   "name": "to the church and the school",
+   "width": 1.6,
+   "pts": [
+    [
+     -3,
+     152
+    ],
+    [
+     -8.257,
+     150.248
+    ],
+    [
+     -13.514,
+     148.495
+    ],
+    [
+     -16.52,
+     147.723
+    ],
+    [
+     -19.603,
+     147.379
+    ],
+    [
+     -22.705,
+     147.47
+    ],
+    [
+     -25.962,
+     147.796
+    ],
+    [
+     -29.219,
+     148.122
+    ],
+    [
+     -32.4,
+     148.312
+    ],
+    [
+     -35.587,
+     148.249
+    ],
+    [
+     -38.758,
+     147.932
+    ],
+    [
+     -43.71,
+     147.237
+    ],
+    [
+     -50.629,
+     146.266
+    ],
+    [
+     -57.549,
+     145.295
+    ],
+    [
+     -62.5,
+     144.6
+    ]
+   ],
+   "corners": [
+    [
+     -3,
+     152
+    ],
+    [
+     -18,
+     147
+    ],
+    [
+     -34,
+     148.6
+    ],
+    [
+     -62.5,
+     144.6
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_light_door",
+   "name": "to the light and the keeper's house",
+   "width": 1.4,
+   "pts": [
+    [
+     -232,
+     103.8
+    ],
+    [
+     -228.754,
+     103.086
+    ],
+    [
+     -225.507,
+     102.372
+    ],
+    [
+     -221.98,
+     101.76
+    ],
+    [
+     -218.412,
+     101.465
+    ],
+    [
+     -214.824,
+     101.331
+    ],
+    [
+     -211.237,
+     101.196
+    ],
+    [
+     -207.789,
+     101.286
+    ],
+    [
+     -204.38,
+     101.811
+    ],
+    [
+     -201.065,
+     102.763
+    ],
+    [
+     -196.532,
+     104.381
+    ],
+    [
+     -192,
+     106
+    ]
+   ],
+   "corners": [
+    [
+     -232,
+     103.8
+    ],
+    [
+     -222,
+     101.6
+    ],
+    [
+     -206,
+     101
+    ],
+    [
+     -192,
+     106
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_farm",
+   "name": "the farmyard",
+   "width": 1.6,
+   "pts": [
+    [
+     322,
+     144.6
+    ],
+    [
+     325.841,
+     143.338
+    ],
+    [
+     329.682,
+     142.076
+    ],
+    [
+     333.523,
+     140.814
+    ],
+    [
+     335.143,
+     140.5
+    ],
+    [
+     336.789,
+     140.602
+    ],
+    [
+     338.358,
+     141.112
+    ],
+    [
+     342.239,
+     142.941
+    ],
+    [
+     346.119,
+     144.771
+    ],
+    [
+     350,
+     146.6
+    ]
+   ],
+   "corners": [
+    [
+     322,
+     144.6
+    ],
+    [
+     336,
+     140
+    ],
+    [
+     350,
+     146.6
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_east_house",
+   "name": "to the house by the road",
+   "width": 1.4,
+   "pts": [
+    [
+     404,
+     90
+    ],
+    [
+     404,
+     94.2
+    ],
+    [
+     404,
+     98.4
+    ],
+    [
+     404,
+     102.6
+    ]
+   ],
+   "corners": [
+    [
+     404,
+     90
+    ],
+    [
+     404,
+     102.6
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_engine",
+   "name": "to the engine shop",
+   "width": 2,
+   "pts": [
+    [
+     180,
+     -134
+    ],
+    [
+     180,
+     -128.7
+    ],
+    [
+     180,
+     -123.4
+    ]
+   ],
+   "corners": [
+    [
+     180,
+     -134
+    ],
+    [
+     180,
+     -123.4
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_paint",
+   "name": "to the paint store",
+   "width": 1.6,
+   "pts": [
+    [
+     156,
+     -135
+    ],
+    [
+     156,
+     -129.2
+    ],
+    [
+     156,
+     -123.4
+    ]
+   ],
+   "corners": [
+    [
+     156,
+     -135
+    ],
+    [
+     156,
+     -123.4
+    ]
+   ]
+  },
+  {
+   "id": "path.epw_hall_door",
+   "name": "to the fishermen's hall",
+   "width": 2,
+   "pts": [
+    [
+     20,
+     102
+    ],
+    [
+     20,
+     105
+    ]
+   ],
+   "corners": [
+    [
+     20,
+     102
+    ],
+    [
+     20,
+     105
+    ]
+   ]
+  }
+ ],
+ "lots": {
+  "rule": "at: the middle of the front wall's foot; every front looks south, to the player",
+  "list": [
+   {
+    "id": "lot.epw_fuel",
+    "what": "the fuel and ice-ticket hut",
+    "at": [
+     -111.5,
+     48
+    ],
+    "size": [
+     7,
+     5.5
+    ],
+    "h": 4.6,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "door": [
+     -114.1,
+     47.2
+    ],
+    "footprint": [
+     [
+      -115,
+      48
+     ],
+     [
+      -108,
+      48
+     ],
+     [
+      -108,
+      51.537
+     ],
+     [
+      -115,
+      51.537
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_harbour_office",
+    "what": "the harbour office: berths, dues, the weather board, the harbour radio",
+    "at": [
+     -76,
+     50
+    ],
+    "size": [
+     11,
+     8
+    ],
+    "h": 8.6,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "door": [
+     -78.8,
+     49.2
+    ],
+    "footprint": [
+     [
+      -81.5,
+      50
+     ],
+     [
+      -70.5,
+      50
+     ],
+     [
+      -70.5,
+      55.144
+     ],
+     [
+      -81.5,
+      55.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_auction",
+    "what": "the auction hall",
+    "at": [
+     -20,
+     48
+    ],
+    "size": [
+     56,
+     17
+    ],
+    "h": 13.4,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "doors": 9,
+    "door": [
+     -20,
+     47.2
+    ],
+    "footprint": [
+     [
+      -48,
+      48
+     ],
+     [
+      8,
+      48
+     ],
+     [
+      8,
+      58.931
+     ],
+     [
+      -48,
+      58.931
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_ice",
+    "what": "the ice house, its tower and its chute",
+    "at": [
+     32,
+     40
+    ],
+    "size": [
+     15,
+     13
+    ],
+    "h": 19,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "door": [
+     37.1,
+     39.2
+    ],
+    "footprint": [
+     [
+      24.5,
+      40
+     ],
+     [
+      39.5,
+      40
+     ],
+     [
+      39.5,
+      48.359
+     ],
+     [
+      24.5,
+      48.359
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_plant",
+    "what": "the fish plant",
+    "at": [
+     88,
+     57
+    ],
+    "size": [
+     58,
+     18
+    ],
+    "h": 10.4,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "door": [
+     88,
+     56.2
+    ],
+    "footprint": [
+     [
+      59,
+      57
+     ],
+     [
+      117,
+      57
+     ],
+     [
+      117,
+      68.574
+     ],
+     [
+      59,
+      68.574
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_bait",
+    "what": "the bait shed",
+    "at": [
+     134,
+     34
+    ],
+    "size": [
+     11,
+     8
+    ],
+    "h": 5.6,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "door": [
+     132.55,
+     33.2
+    ],
+    "footprint": [
+     [
+      128.5,
+      34
+     ],
+     [
+      139.5,
+      34
+     ],
+     [
+      139.5,
+      39.144
+     ],
+     [
+      128.5,
+      39.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_boxes",
+    "what": "the box store",
+    "at": [
+     160,
+     50
+    ],
+    "size": [
+     18,
+     10
+    ],
+    "h": 6.6,
+    "z": 3.4,
+    "faces": "S",
+    "group": "quay",
+    "art": "new",
+    "door": [
+     160,
+     49.2
+    ],
+    "footprint": [
+     [
+      151,
+      50
+     ],
+     [
+      169,
+      50
+     ],
+     [
+      169,
+      56.43
+     ],
+     [
+      151,
+      56.43
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_lockers",
+    "what": "the crews' gear lockers, a row of twelve doors",
+    "at": [
+     62,
+     -31.6
+    ],
+    "size": [
+     26,
+     3.4
+    ],
+    "h": 3.4,
+    "z": 3.4,
+    "faces": "S",
+    "group": "wharf",
+    "art": "new",
+    "door": [
+     62.65,
+     -32.4
+    ],
+    "footprint": [
+     [
+      49,
+      -31.6
+     ],
+     [
+      75,
+      -31.6
+     ],
+     [
+      75,
+      -29.414
+     ],
+     [
+      49,
+      -29.414
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_hoist_house",
+    "what": "the hoist man's hut",
+    "at": [
+     -71,
+     -31.8
+    ],
+    "size": [
+     4,
+     3.6
+    ],
+    "h": 3.6,
+    "z": 3.4,
+    "faces": "S",
+    "group": "wharf",
+    "art": "new",
+    "door": [
+     -69.75,
+     -32.6
+    ],
+    "footprint": [
+     [
+      -73,
+      -31.8
+     ],
+     [
+      -69,
+      -31.8
+     ],
+     [
+      -69,
+      -29.485
+     ],
+     [
+      -73,
+      -29.485
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_loft",
+    "what": "the net loft",
+    "at": [
+     252,
+     26
+    ],
+    "size": [
+     52,
+     11
+    ],
+    "h": 9.6,
+    "z": 3.7,
+    "faces": "S",
+    "group": "gear",
+    "art": "new",
+    "door": [
+     242.95,
+     25.2
+    ],
+    "footprint": [
+     [
+      226,
+      26
+     ],
+     [
+      278,
+      26
+     ],
+     [
+      278,
+      33.073
+     ],
+     [
+      226,
+      33.073
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_gear_a",
+    "what": "a gear store",
+    "at": [
+     302,
+     27
+    ],
+    "size": [
+     34,
+     9
+    ],
+    "h": 5.8,
+    "z": 4,
+    "faces": "S",
+    "group": "gear",
+    "art": "new",
+    "door": [
+     302,
+     26.2
+    ],
+    "footprint": [
+     [
+      285,
+      27
+     ],
+     [
+      319,
+      27
+     ],
+     [
+      319,
+      32.787
+     ],
+     [
+      285,
+      32.787
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_gear_b",
+    "what": "a gear store",
+    "at": [
+     344,
+     27
+    ],
+    "size": [
+     30,
+     9
+    ],
+    "h": 5.6,
+    "z": 4.2,
+    "faces": "S",
+    "group": "gear",
+    "art": "new",
+    "door": [
+     344,
+     26.2
+    ],
+    "footprint": [
+     [
+      329,
+      27
+     ],
+     [
+      359,
+      27
+     ],
+     [
+      359,
+      32.787
+     ],
+     [
+      329,
+      32.787
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_gear_c",
+    "what": "the twine and tar shed",
+    "at": [
+     190,
+     12
+    ],
+    "size": [
+     12,
+     7
+    ],
+    "h": 5,
+    "z": 3.4,
+    "faces": "S",
+    "group": "gear",
+    "art": "new",
+    "door": [
+     190,
+     11.2
+    ],
+    "footprint": [
+     [
+      184,
+      12
+     ],
+     [
+      196,
+      12
+     ],
+     [
+      196,
+      16.501
+     ],
+     [
+      184,
+      16.501
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_gear_d",
+    "what": "a crab and lobster store",
+    "at": [
+     192,
+     -10
+    ],
+    "size": [
+     16,
+     7
+    ],
+    "h": 5,
+    "z": 3.4,
+    "faces": "S",
+    "group": "gear",
+    "art": "new",
+    "door": [
+     192,
+     -10.8
+    ],
+    "footprint": [
+     [
+      184,
+      -10
+     ],
+     [
+      200,
+      -10
+     ],
+     [
+      200,
+      -5.499
+     ],
+     [
+      184,
+      -5.499
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_yard",
+    "what": "the yard's big shed, its doors open on a boat",
+    "at": [
+     182,
+     -73
+    ],
+    "size": [
+     36,
+     17
+    ],
+    "h": 13,
+    "z": 3.5,
+    "faces": "S",
+    "group": "yard",
+    "art": "new",
+    "door": [
+     176.5,
+     -73.8
+    ],
+    "footprint": [
+     [
+      164,
+      -73
+     ],
+     [
+      200,
+      -73
+     ],
+     [
+      200,
+      -62.069
+     ],
+     [
+      164,
+      -62.069
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_winch",
+    "what": "the winch house",
+    "at": [
+     215,
+     -93
+    ],
+    "size": [
+     7,
+     6
+    ],
+    "h": 5,
+    "z": 3.5,
+    "faces": "S",
+    "group": "yard",
+    "art": "new",
+    "door": [
+     215,
+     -93.8
+    ],
+    "footprint": [
+     [
+      211.5,
+      -93
+     ],
+     [
+      218.5,
+      -93
+     ],
+     [
+      218.5,
+      -89.142
+     ],
+     [
+      211.5,
+      -89.142
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_engine",
+    "what": "the engine shop",
+    "at": [
+     180,
+     -122
+    ],
+    "size": [
+     20,
+     10
+    ],
+    "h": 6.6,
+    "z": 3.7,
+    "faces": "S",
+    "group": "yard",
+    "art": "new",
+    "door": [
+     180,
+     -122.8
+    ],
+    "footprint": [
+     [
+      170,
+      -122
+     ],
+     [
+      190,
+      -122
+     ],
+     [
+      190,
+      -115.57
+     ],
+     [
+      170,
+      -115.57
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_paint",
+    "what": "the paint store",
+    "at": [
+     156,
+     -122
+    ],
+    "size": [
+     8,
+     6
+    ],
+    "h": 4.6,
+    "z": 3.7,
+    "faces": "S",
+    "group": "yard",
+    "art": "new",
+    "door": [
+     155.1,
+     -122.8
+    ],
+    "footprint": [
+     [
+      152,
+      -122
+     ],
+     [
+      160,
+      -122
+     ],
+     [
+      160,
+      -118.142
+     ],
+     [
+      152,
+      -118.142
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_rooming",
+    "what": "the rooming house",
+    "at": [
+     -78,
+     104
+    ],
+    "size": [
+     17,
+     10
+    ],
+    "h": 12.6,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     -78,
+     103.2
+    ],
+    "footprint": [
+     [
+      -86.5,
+      104
+     ],
+     [
+      -69.5,
+      104
+     ],
+     [
+      -69.5,
+      110.43
+     ],
+     [
+      -86.5,
+      110.43
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_cafe",
+    "what": "the early cafe",
+    "at": [
+     -60,
+     104
+    ],
+    "size": [
+     10,
+     9
+    ],
+    "h": 7.4,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     -59.25,
+     103.2
+    ],
+    "footprint": [
+     [
+      -65,
+      104
+     ],
+     [
+      -55,
+      104
+     ],
+     [
+      -55,
+      109.787
+     ],
+     [
+      -65,
+      109.787
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_outfitter",
+    "what": "the outfitter: oilskins, boots, gloves",
+    "at": [
+     -44,
+     104
+    ],
+    "size": [
+     11,
+     9.5
+    ],
+    "h": 9,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     -44,
+     103.2
+    ],
+    "footprint": [
+     [
+      -49.5,
+      104
+     ],
+     [
+      -38.5,
+      104
+     ],
+     [
+      -38.5,
+      110.109
+     ],
+     [
+      -49.5,
+      110.109
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_bank",
+    "what": "the bank",
+    "at": [
+     -28,
+     104
+    ],
+    "size": [
+     10,
+     10
+    ],
+    "h": 9.4,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     -28,
+     103.2
+    ],
+    "footprint": [
+     [
+      -33,
+      104
+     ],
+     [
+      -23,
+      104
+     ],
+     [
+      -23,
+      110.43
+     ],
+     [
+      -33,
+      110.43
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_post",
+    "what": "the post and telegraph",
+    "at": [
+     -14,
+     104
+    ],
+    "size": [
+     8.6,
+     9
+    ],
+    "h": 7.6,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     -14,
+     103.2
+    ],
+    "footprint": [
+     [
+      -18.3,
+      104
+     ],
+     [
+      -9.7,
+      104
+     ],
+     [
+      -9.7,
+      109.787
+     ],
+     [
+      -18.3,
+      109.787
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_hall",
+    "what": "the fishermen's hall",
+    "at": [
+     20,
+     105
+    ],
+    "size": [
+     21,
+     13
+    ],
+    "h": 11.6,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     20,
+     104.2
+    ],
+    "footprint": [
+     [
+      9.5,
+      105
+     ],
+     [
+      30.5,
+      105
+     ],
+     [
+      30.5,
+      113.359
+     ],
+     [
+      9.5,
+      113.359
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_electrics",
+    "what": "sounders, radios and marine electrics",
+    "at": [
+     42,
+     104
+    ],
+    "size": [
+     10,
+     9
+    ],
+    "h": 7.8,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     42,
+     103.2
+    ],
+    "footprint": [
+     [
+      37,
+      104
+     ],
+     [
+      47,
+      104
+     ],
+     [
+      47,
+      109.787
+     ],
+     [
+      37,
+      109.787
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_grocer",
+    "what": "the grocer",
+    "at": [
+     57,
+     104
+    ],
+    "size": [
+     11,
+     9.5
+    ],
+    "h": 8.4,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     57,
+     103.2
+    ],
+    "footprint": [
+     [
+      51.5,
+      104
+     ],
+     [
+      62.5,
+      104
+     ],
+     [
+      62.5,
+      110.109
+     ],
+     [
+      51.5,
+      110.109
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_barber",
+    "what": "the barber",
+    "at": [
+     71,
+     104
+    ],
+    "size": [
+     7.6,
+     8
+    ],
+    "h": 7.2,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     72.3,
+     103.2
+    ],
+    "footprint": [
+     [
+      67.2,
+      104
+     ],
+     [
+      74.8,
+      104
+     ],
+     [
+      74.8,
+      109.144
+     ],
+     [
+      67.2,
+      109.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_street_a",
+    "what": "a house",
+    "at": [
+     85,
+     104.5
+    ],
+    "size": [
+     8.4,
+     8.5
+    ],
+    "h": 8,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     87,
+     103.7
+    ],
+    "footprint": [
+     [
+      80.8,
+      104.5
+     ],
+     [
+      89.2,
+      104.5
+     ],
+     [
+      89.2,
+      109.966
+     ],
+     [
+      80.8,
+      109.966
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_street_b",
+    "what": "a house",
+    "at": [
+     99,
+     104.5
+    ],
+    "size": [
+     8,
+     8.5
+    ],
+    "h": 8,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     101.2,
+     103.7
+    ],
+    "footprint": [
+     [
+      95,
+      104.5
+     ],
+     [
+      103,
+      104.5
+     ],
+     [
+      103,
+      109.966
+     ],
+     [
+      95,
+      109.966
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_garage",
+    "what": "the lorry garage",
+    "at": [
+     124,
+     104
+    ],
+    "size": [
+     20,
+     11
+    ],
+    "h": 6.8,
+    "z": 7,
+    "faces": "S",
+    "group": "street",
+    "art": "new",
+    "door": [
+     124.7,
+     103.2
+    ],
+    "footprint": [
+     [
+      114,
+      104
+     ],
+     [
+      134,
+      104
+     ],
+     [
+      134,
+      111.073
+     ],
+     [
+      114,
+      111.073
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_church",
+    "what": "the church",
+    "at": [
+     -34,
+     150
+    ],
+    "size": [
+     10,
+     19
+    ],
+    "h": 24,
+    "z": 13.6,
+    "faces": "S",
+    "group": "hill",
+    "art": "new",
+    "door": [
+     -34,
+     149.2
+    ],
+    "footprint": [
+     [
+      -39,
+      150
+     ],
+     [
+      -29,
+      150
+     ],
+     [
+      -29,
+      162.217
+     ],
+     [
+      -39,
+      162.217
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_school",
+    "what": "the small school",
+    "at": [
+     -60,
+     146
+    ],
+    "size": [
+     13,
+     9
+    ],
+    "h": 9.6,
+    "z": 13.6,
+    "faces": "S",
+    "group": "hill",
+    "art": "new",
+    "door": [
+     -62.5,
+     145.2
+    ],
+    "footprint": [
+     [
+      -66.5,
+      146
+     ],
+     [
+      -53.5,
+      146
+     ],
+     [
+      -53.5,
+      151.787
+     ],
+     [
+      -66.5,
+      151.787
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_1",
+    "what": "a company house",
+    "at": [
+     24,
+     139
+    ],
+    "size": [
+     7.4,
+     8
+    ],
+    "h": 8,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     22.05,
+     138.2
+    ],
+    "footprint": [
+     [
+      20.3,
+      139
+     ],
+     [
+      27.7,
+      139
+     ],
+     [
+      27.7,
+      144.144
+     ],
+     [
+      20.3,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_2",
+    "what": "a company house, a porch added",
+    "at": [
+     39,
+     139
+    ],
+    "size": [
+     7.4,
+     8
+    ],
+    "h": 8,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     37.05,
+     138.2
+    ],
+    "footprint": [
+     [
+      35.3,
+      139
+     ],
+     [
+      42.7,
+      139
+     ],
+     [
+      42.7,
+      144.144
+     ],
+     [
+      35.3,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_3",
+    "what": "a company house, a wing added",
+    "at": [
+     55,
+     139
+    ],
+    "size": [
+     11,
+     8
+    ],
+    "h": 8,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     51.25,
+     138.2
+    ],
+    "footprint": [
+     [
+      49.5,
+      139
+     ],
+     [
+      60.5,
+      139
+     ],
+     [
+      60.5,
+      144.144
+     ],
+     [
+      49.5,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_4",
+    "what": "a company house, a dormer added",
+    "at": [
+     71,
+     139
+    ],
+    "size": [
+     7.4,
+     8
+    ],
+    "h": 8.6,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     69.05,
+     138.2
+    ],
+    "footprint": [
+     [
+      67.3,
+      139
+     ],
+     [
+      74.7,
+      139
+     ],
+     [
+      74.7,
+      144.144
+     ],
+     [
+      67.3,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_5",
+    "what": "a company house, a shop front in its parlour",
+    "at": [
+     86,
+     139
+    ],
+    "size": [
+     7.4,
+     8
+    ],
+    "h": 8,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     84.05,
+     138.2
+    ],
+    "footprint": [
+     [
+      82.3,
+      139
+     ],
+     [
+      89.7,
+      139
+     ],
+     [
+      89.7,
+      144.144
+     ],
+     [
+      82.3,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_6",
+    "what": "a company house, a glass porch added",
+    "at": [
+     102,
+     139
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     99.25,
+     138.2
+    ],
+    "footprint": [
+     [
+      97.5,
+      139
+     ],
+     [
+      106.5,
+      139
+     ],
+     [
+      106.5,
+      144.144
+     ],
+     [
+      97.5,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_row_7",
+    "what": "a company house, as it was built",
+    "at": [
+     118,
+     139
+    ],
+    "size": [
+     7.4,
+     8
+    ],
+    "h": 8,
+    "z": 11.2,
+    "faces": "S",
+    "group": "row",
+    "art": "new",
+    "door": [
+     116.05,
+     138.2
+    ],
+    "footprint": [
+     [
+      114.3,
+      139
+     ],
+     [
+      121.7,
+      139
+     ],
+     [
+      121.7,
+      144.144
+     ],
+     [
+      114.3,
+      144.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_light",
+    "what": "the lighthouse",
+    "at": [
+     -232,
+     105
+    ],
+    "size": [
+     7,
+     7
+    ],
+    "h": 19,
+    "z": 8.6,
+    "faces": "S",
+    "group": "point",
+    "art": "new",
+    "door": [
+     -232,
+     104.2
+    ],
+    "footprint": [
+     [
+      -235.5,
+      105
+     ],
+     [
+      -228.5,
+      105
+     ],
+     [
+      -228.5,
+      109.501
+     ],
+     [
+      -235.5,
+      109.501
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_keeper",
+    "what": "the keeper's house",
+    "at": [
+     -192,
+     108
+    ],
+    "size": [
+     9,
+     7.5
+    ],
+    "h": 7.6,
+    "z": 8.6,
+    "faces": "S",
+    "group": "point",
+    "art": "new",
+    "door": [
+     -192,
+     107.2
+    ],
+    "footprint": [
+     [
+      -196.5,
+      108
+     ],
+     [
+      -187.5,
+      108
+     ],
+     [
+      -187.5,
+      112.822
+     ],
+     [
+      -196.5,
+      112.822
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_fog",
+    "what": "the fog signal house",
+    "at": [
+     -233,
+     93.4
+    ],
+    "size": [
+     5.4,
+     4.4
+    ],
+    "h": 5,
+    "z": 8.4,
+    "faces": "S",
+    "group": "point",
+    "art": "new",
+    "door": [
+     -232.35,
+     92.6
+    ],
+    "footprint": [
+     [
+      -235.7,
+      93.4
+     ],
+     [
+      -230.3,
+      93.4
+     ],
+     [
+      -230.3,
+      96.229
+     ],
+     [
+      -235.7,
+      96.229
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_farm_house",
+    "what": "a farmhouse",
+    "at": [
+     322,
+     146
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8,
+    "z": 9.2,
+    "faces": "S",
+    "group": "fields",
+    "art": "new",
+    "door": [
+     320.5,
+     145.2
+    ],
+    "footprint": [
+     [
+      317.5,
+      146
+     ],
+     [
+      326.5,
+      146
+     ],
+     [
+      326.5,
+      151.144
+     ],
+     [
+      317.5,
+      151.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_farm_barn",
+    "what": "its barn",
+    "at": [
+     350,
+     148
+    ],
+    "size": [
+     14,
+     10
+    ],
+    "h": 9,
+    "z": 9.4,
+    "faces": "S",
+    "group": "fields",
+    "art": "new",
+    "door": [
+     352.35,
+     147.2
+    ],
+    "footprint": [
+     [
+      343,
+      148
+     ],
+     [
+      357,
+      148
+     ],
+     [
+      357,
+      154.43
+     ],
+     [
+      343,
+      154.43
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_east_house",
+    "what": "a house by the road",
+    "at": [
+     404,
+     104
+    ],
+    "size": [
+     8.6,
+     8
+    ],
+    "h": 8,
+    "z": 7.8,
+    "faces": "S",
+    "group": "fields",
+    "art": "new",
+    "door": [
+     405.2,
+     103.2
+    ],
+    "footprint": [
+     [
+      399.7,
+      104
+     ],
+     [
+      408.3,
+      104
+     ],
+     [
+      408.3,
+      109.144
+     ],
+     [
+      399.7,
+      109.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.epw_east_barn",
+    "what": "a hay barn",
+    "at": [
+     436,
+     128
+    ],
+    "size": [
+     13,
+     9
+    ],
+    "h": 8.4,
+    "z": 8.4,
+    "faces": "S",
+    "group": "fields",
+    "art": "new",
+    "door": [
+     436,
+     127.2
+    ],
+    "footprint": [
+     [
+      429.5,
+      128
+     ],
+     [
+      442.5,
+      128
+     ],
+     [
+      442.5,
+      133.787
+     ],
+     [
+      429.5,
+      133.787
+     ]
+    ]
+   }
+  ]
+ },
+ "woods": [
+  {
+   "id": "wood.epw_row",
+   "kind": "spruce, bent by the wind",
+   "poly": [
+    [
+     138,
+     140
+    ],
+    [
+     168,
+     136
+    ],
+    [
+     184,
+     150
+    ],
+    [
+     170,
+     164
+    ],
+    [
+     142,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "wood.epw_farm",
+   "kind": "spruce, bent by the wind",
+   "poly": [
+    [
+     364,
+     150
+    ],
+    [
+     392,
+     146
+    ],
+    [
+     398,
+     172
+    ],
+    [
+     370,
+     176
+    ]
+   ]
+  }
+ ],
+ "heaths": [
+  {
+   "id": "heath.epw_point",
+   "poly": [
+    [
+     -240,
+     134
+    ],
+    [
+     -176,
+     134
+    ],
+    [
+     -120,
+     120
+    ],
+    [
+     -104,
+     130
+    ],
+    [
+     -88,
+     186
+    ],
+    [
+     -150,
+     180
+    ],
+    [
+     -196,
+     174
+    ],
+    [
+     -226,
+     156
+    ]
+   ]
+  },
+  {
+   "id": "heath.epw_cliffs",
+   "poly": [
+    [
+     -88,
+     176
+    ],
+    [
+     0,
+     176
+    ],
+    [
+     40,
+     188
+    ],
+    [
+     104,
+     184
+    ],
+    [
+     170,
+     194
+    ],
+    [
+     236,
+     190
+    ],
+    [
+     300,
+     200
+    ],
+    [
+     360,
+     196
+    ],
+    [
+     420,
+     202
+    ],
+    [
+     480,
+     196
+    ],
+    [
+     480,
+     180
+    ],
+    [
+     300,
+     178
+    ],
+    [
+     180,
+     172
+    ],
+    [
+     60,
+     164
+    ],
+    [
+     0,
+     160
+    ],
+    [
+     -88,
+     164
+    ]
+   ]
+  },
+  {
+   "id": "heath.epw_south",
+   "poly": [
+    [
+     104,
+     -166
+    ],
+    [
+     180,
+     -188
+    ],
+    [
+     290,
+     -186
+    ],
+    [
+     392,
+     -190
+    ],
+    [
+     480,
+     -196
+    ],
+    [
+     480,
+     -160
+    ],
+    [
+     380,
+     -150
+    ],
+    [
+     260,
+     -152
+    ],
+    [
+     170,
+     -156
+    ]
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "field.epw_nets",
+   "kind": "the drying field",
+   "use": "grass kept short, trodden between the racks",
+   "poly": [
+    [
+     222,
+     -36
+    ],
+    [
+     312,
+     -30
+    ],
+    [
+     330,
+     18
+    ],
+    [
+     222,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "field.epw_hay_a",
+   "kind": "hay",
+   "poly": [
+    [
+     244,
+     106
+    ],
+    [
+     297,
+     106
+    ],
+    [
+     293,
+     114
+    ],
+    [
+     293,
+     130
+    ],
+    [
+     295.6,
+     146
+    ],
+    [
+     297,
+     171
+    ],
+    [
+     240,
+     168
+    ]
+   ]
+  },
+  {
+   "id": "field.epw_hay_b",
+   "kind": "hay",
+   "poly": [
+    [
+     400,
+     118
+    ],
+    [
+     476,
+     114
+    ],
+    [
+     476,
+     172
+    ],
+    [
+     404,
+     174
+    ]
+   ]
+  },
+  {
+   "id": "field.epw_potato",
+   "kind": "tilled",
+   "poly": [
+    [
+     366,
+     104
+    ],
+    [
+     394,
+     108
+    ],
+    [
+     392,
+     138
+    ],
+    [
+     366,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "field.epw_past_a",
+   "kind": "pasture",
+   "poly": [
+    [
+     388,
+     20
+    ],
+    [
+     476,
+     14
+    ],
+    [
+     476,
+     78
+    ],
+    [
+     400,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "field.epw_past_b",
+   "kind": "pasture",
+   "poly": [
+    [
+     262,
+     -120
+    ],
+    [
+     356,
+     -126
+    ],
+    [
+     366,
+     -60
+    ],
+    [
+     268,
+     -56
+    ]
+   ]
+  },
+  {
+   "id": "field.epw_past_c",
+   "kind": "pasture",
+   "poly": [
+    [
+     388,
+     -140
+    ],
+    [
+     476,
+     -140
+    ],
+    [
+     476,
+     -20
+    ],
+    [
+     394,
+     -26
+    ]
+   ]
+  }
+ ],
+ "kept_grass": [
+  {
+   "id": "grass.epw_church",
+   "poly": [
+    [
+     -70,
+     145
+    ],
+    [
+     -64,
+     142.6
+    ],
+    [
+     -40,
+     143.2
+    ],
+    [
+     -16,
+     143.6
+    ],
+    [
+     -10,
+     146
+    ],
+    [
+     -9.6,
+     166
+    ],
+    [
+     -14,
+     171
+    ],
+    [
+     -44,
+     172
+    ],
+    [
+     -66,
+     171
+    ],
+    [
+     -71,
+     166
+    ]
+   ]
+  },
+  {
+   "id": "grass.epw_keeper",
+   "poly": [
+    [
+     -203,
+     101.6
+    ],
+    [
+     -199,
+     100
+    ],
+    [
+     -184,
+     99.6
+    ],
+    [
+     -179.4,
+     102
+    ],
+    [
+     -179,
+     120
+    ],
+    [
+     -182,
+     124
+    ],
+    [
+     -198,
+     124.6
+    ],
+    [
+     -202.6,
+     121
+    ]
+   ]
+  },
+  {
+   "id": "grass.epw_memorial",
+   "poly": [
+    [
+     -137.6,
+     80.6
+    ],
+    [
+     -138.21,
+     82.82
+    ],
+    [
+     -139.97,
+     84.83
+    ],
+    [
+     -142.71,
+     86.42
+    ],
+    [
+     -146.17,
+     87.45
+    ],
+    [
+     -150,
+     87.8
+    ],
+    [
+     -153.83,
+     87.45
+    ],
+    [
+     -157.29,
+     86.42
+    ],
+    [
+     -160.03,
+     84.83
+    ],
+    [
+     -161.79,
+     82.82
+    ],
+    [
+     -162.4,
+     80.6
+    ],
+    [
+     -161.79,
+     78.38
+    ],
+    [
+     -160.03,
+     76.37
+    ],
+    [
+     -157.29,
+     74.78
+    ],
+    [
+     -153.83,
+     73.75
+    ],
+    [
+     -150,
+     73.4
+    ],
+    [
+     -146.17,
+     73.75
+    ],
+    [
+     -142.71,
+     74.78
+    ],
+    [
+     -139.97,
+     76.37
+    ],
+    [
+     -138.21,
+     78.38
+    ]
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "door.epw_east_water",
+   "kind": "sea",
+   "edge": "west, the whole wall",
+   "span": [
+    [
+     -480,
+     -220
+    ],
+    [
+     -480,
+     260
+    ]
+   ],
+   "to": "region.east_water",
+   "bed": -4,
+   "note": "shared from y -220 to 260 as East Water stands now (origin (1520, -160), 760 x 520); the last 40 m at the south meet nobody"
+  },
+  {
+   "id": "door.epw_harbour_mouth",
+   "kind": "sea",
+   "edge": "north, x -480 to -100",
+   "span": [
+    [
+     -480,
+     260
+    ],
+    [
+     -100,
+     260
+    ]
+   ],
+   "to": "region.harbour_mouth",
+   "bed": -4,
+   "note": "open as soon as Harbour Mouth is a scene in the game; until then the edge holds the mover"
+  },
+  {
+   "id": "door.epw_strait",
+   "kind": "sea",
+   "edge": "north, x -100 to 480",
+   "span": [
+    [
+     -100,
+     260
+    ],
+    [
+     480,
+     260
+    ]
+   ],
+   "to": "region.strait_west",
+   "bed": -10,
+   "shut": true,
+   "note": "the strait: the fleet goes out here, and past it run the great ships. It has a plan but no scene yet: until region.strait_west is a scene in the game the edge holds the mover, and the boats that go fishing leave and come back by it. The dug way ends 2 m past the edge, at own (40, 262), world (2420, 62); from there to the lane it is 6.6 m deep or more at the lowest tide"
+  },
+  {
+   "id": "door.epw_island_road",
+   "kind": "road",
+   "edge": "east",
+   "at": [
+    480,
+    88
+   ],
+   "width": 5.8,
+   "z": 7.4,
+   "to": null,
+   "shut": true,
+   "barrier": "a red and white bar, a road-works lamp and a board with trade words only",
+   "note": "to the rest of the island. The sea beside it, 54 m at the north end of the edge and 54 m at the south, is shut too: the edge holds the mover"
+  }
+ ],
+ "winter": {
+  "picture": {
+   "file": "EastPointTrodden_plan.png",
+   "format": "8-bit grey PNG, 3840 x 2080",
+   "decode": "255 = trodden bare, 0 = snow lies; nothing between",
+   "texel": "texel (col, row) from the top-left centred at x = -480 + (col + 0.5) / 4, y = 260 - (row + 0.5) / 4",
+   "by": "ground/winter.cjs"
+  },
+  "rule": "where snow does not lie: where feet and wheels keep the ground bare. The tide is not in this picture: ground below +2.2 m stays bare too, by the height picture. On the quays and the fleet wharf: two ruts on a road, 0.95 m each side of the middle and 0.8 m wide (but a road of asphalt there is cleared in one band, two thirds of its width); a lane or a path trodden up to 1.6 m wide; the tracks here, 1.2 m. Elsewhere: one band, two thirds of a road's width; the whole width of a lane or a path; and the tracks. And a strip before every door",
+  "tracks": [
+   [
+    [
+     32.6,
+     40
+    ],
+    [
+     31,
+     36.4
+    ],
+    [
+     28.6,
+     33
+    ],
+    [
+     28,
+     30
+    ]
+   ],
+   [
+    [
+     49,
+     36.5
+    ],
+    [
+     44,
+     34.4
+    ],
+    [
+     36,
+     33.5
+    ],
+    [
+     29.4,
+     33.2
+    ]
+   ],
+   [
+    [
+     37.1,
+     39.2
+    ],
+    [
+     36.6,
+     32.8
+    ]
+   ],
+   [
+    [
+     -20,
+     48
+    ],
+    [
+     -20,
+     36.5
+    ],
+    [
+     -14.8,
+     31
+    ]
+   ],
+   [
+    [
+     -36,
+     48
+    ],
+    [
+     -36,
+     31
+    ]
+   ],
+   [
+    [
+     4,
+     48
+    ],
+    [
+     9,
+     31
+    ]
+   ],
+   [
+    [
+     -78.8,
+     50
+    ],
+    [
+     -78,
+     36.5
+    ]
+   ],
+   [
+    [
+     -52,
+     36.5
+    ],
+    [
+     -60,
+     31.4
+    ]
+   ],
+   [
+    [
+     88,
+     57
+    ],
+    [
+     86,
+     44
+    ],
+    [
+     85,
+     31
+    ]
+   ],
+   [
+    [
+     106,
+     38
+    ],
+    [
+     106,
+     30
+    ]
+   ],
+   [
+    [
+     -60,
+     -28.6
+    ],
+    [
+     -62,
+     -36
+    ],
+    [
+     -66,
+     -39.5
+    ],
+    [
+     -66,
+     -43.4
+    ]
+   ],
+   [
+    [
+     -30,
+     -43.4
+    ],
+    [
+     -30,
+     -39
+    ],
+    [
+     -27,
+     -36
+    ],
+    [
+     -27,
+     -28.6
+    ]
+   ],
+   [
+    [
+     2,
+     -43.4
+    ],
+    [
+     3,
+     -36
+    ]
+   ],
+   [
+    [
+     33,
+     -43.4
+    ],
+    [
+     35,
+     -36
+    ],
+    [
+     40.5,
+     -28.6
+    ]
+   ],
+   [
+    [
+     62,
+     -32.4
+    ],
+    [
+     62,
+     -43.4
+    ]
+   ],
+   [
+    [
+     92,
+     -43.4
+    ],
+    [
+     94,
+     -36
+    ]
+   ],
+   [
+    [
+     160,
+     49
+    ],
+    [
+     168,
+     50.5
+    ],
+    [
+     180,
+     58
+    ]
+   ],
+   [
+    [
+     132.55,
+     33
+    ],
+    [
+     126,
+     34.6
+    ],
+    [
+     117,
+     41
+    ]
+   ],
+   [
+    [
+     192,
+     -10.6
+    ],
+    [
+     201,
+     -14.4
+    ],
+    [
+     214,
+     -14
+    ]
+   ],
+   [
+    [
+     190,
+     11
+    ],
+    [
+     201,
+     7.6
+    ],
+    [
+     214,
+     8
+    ]
+   ],
+   [
+    [
+     -114.1,
+     47
+    ],
+    [
+     -103,
+     44.6
+    ]
+   ],
+   [
+    [
+     -69.75,
+     -32.4
+    ],
+    [
+     -67,
+     -36.4
+    ]
+   ],
+   [
+    [
+     176.5,
+     -74
+    ],
+    [
+     180,
+     -79.6
+    ],
+    [
+     187,
+     -82.6
+    ],
+    [
+     201,
+     -84.6
+    ],
+    [
+     213,
+     -88
+    ],
+    [
+     229.4,
+     -89
+    ]
+   ],
+   [
+    [
+     215,
+     -94.2
+    ],
+    [
+     213,
+     -88
+    ]
+   ],
+   [
+    [
+     22.05,
+     138.6
+    ],
+    [
+     22.05,
+     134.8
+    ]
+   ],
+   [
+    [
+     37.05,
+     138.6
+    ],
+    [
+     37.05,
+     134.8
+    ]
+   ],
+   [
+    [
+     51.25,
+     138.6
+    ],
+    [
+     51.25,
+     134.8
+    ]
+   ],
+   [
+    [
+     69.05,
+     138.6
+    ],
+    [
+     69.05,
+     134.8
+    ]
+   ],
+   [
+    [
+     84.05,
+     138.6
+    ],
+    [
+     84.05,
+     134.8
+    ]
+   ],
+   [
+    [
+     99.25,
+     138.6
+    ],
+    [
+     99.25,
+     134.8
+    ]
+   ],
+   [
+    [
+     116.05,
+     138.6
+    ],
+    [
+     116.05,
+     134.8
+    ]
+   ],
+   [
+    [
+     87.05,
+     51
+    ],
+    [
+     87.05,
+     37.4
+    ]
+   ],
+   [
+    [
+     88.95,
+     51
+    ],
+    [
+     88.95,
+     37.4
+    ]
+   ],
+   [
+    [
+     99.05,
+     51
+    ],
+    [
+     99.05,
+     37.4
+    ]
+   ],
+   [
+    [
+     100.95,
+     51
+    ],
+    [
+     100.95,
+     37.4
+    ]
+   ],
+   [
+    [
+     105.05,
+     49
+    ],
+    [
+     105.05,
+     37.4
+    ]
+   ],
+   [
+    [
+     106.95,
+     49
+    ],
+    [
+     106.95,
+     37.4
+    ]
+   ],
+   [
+    [
+     -36.95,
+     66
+    ],
+    [
+     -36.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -35.05,
+     66
+    ],
+    [
+     -35.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     -28.95,
+     66
+    ],
+    [
+     -28.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -27.05,
+     66
+    ],
+    [
+     -27.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     -16.95,
+     66
+    ],
+    [
+     -16.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -15.05,
+     66
+    ],
+    [
+     -15.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     -4.95,
+     66
+    ],
+    [
+     -4.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -3.05,
+     66
+    ],
+    [
+     -3.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     300.95,
+     200
+    ],
+    [
+     300.95,
+     236.4
+    ],
+    [
+     301.9,
+     237.8
+    ],
+    [
+     302.85,
+     236.4
+    ],
+    [
+     302.85,
+     200
+    ]
+   ],
+   [
+    [
+     304.4,
+     200
+    ],
+    [
+     304.4,
+     234.4
+    ],
+    [
+     308,
+     238
+    ],
+    [
+     317.6,
+     236
+    ]
+   ],
+   [
+    [
+     301.6,
+     237.8
+    ],
+    [
+     297.6,
+     236.6
+    ],
+    [
+     292.4,
+     234.2
+    ],
+    [
+     289,
+     234.9
+    ]
+   ],
+   [
+    [
+     304.4,
+     234.4
+    ],
+    [
+     309,
+     240.6
+    ]
+   ]
+  ]
+ },
+ "keyscenes": {
+  "rule": "25 x 14 m, 800 x 448 px; box [x0, x1, y0, y1]; clock, weather, season and tide are those of the picture",
+  "list": [
+   {
+    "n": 1,
+    "id": "keyscene.epw_landfall",
+    "name": "landfall in fog",
+    "box": [
+     -254.5,
+     -229.5,
+     107.2,
+     121.2
+    ],
+    "hour": "fog",
+    "clock": 5.8,
+    "weather": "fog",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 2,
+    "id": "keyscene.epw_gap",
+    "name": "the gap in the breakwater",
+    "box": [
+     -245.5,
+     -220.5,
+     -38.5,
+     -24.5
+    ],
+    "hour": "day",
+    "clock": 10,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 3,
+    "id": "keyscene.epw_dawn_sale",
+    "name": "the dawn sale",
+    "box": [
+     -34.5,
+     -9.5,
+     38.4,
+     52.4
+    ],
+    "hour": "dawn",
+    "clock": 5,
+    "weather": "dawn",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 4,
+    "id": "keyscene.epw_fleet_wharf",
+    "name": "the fleet wharf by day",
+    "box": [
+     -38.5,
+     -13.5,
+     -52.5,
+     -38.5
+    ],
+    "hour": "day",
+    "clock": 15.5,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 5,
+    "id": "keyscene.epw_yard",
+    "name": "the yard",
+    "box": [
+     169,
+     194,
+     -94.4,
+     -80.4
+    ],
+    "hour": "day",
+    "clock": 13.5,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 6,
+    "id": "keyscene.epw_street",
+    "name": "the street in summer",
+    "box": [
+     -80.5,
+     -55.5,
+     95,
+     109
+    ],
+    "hour": "day",
+    "clock": 14.5,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 7,
+    "id": "keyscene.epw_net_field",
+    "name": "nets in the field",
+    "box": [
+     237.5,
+     262.5,
+     13,
+     27
+    ],
+    "hour": "day",
+    "clock": 15,
+    "weather": "day",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 8,
+    "id": "keyscene.epw_storm",
+    "name": "a storm day, the whole fleet in",
+    "box": [
+     33.5,
+     58.5,
+     -58,
+     -44
+    ],
+    "hour": "storm",
+    "clock": 13,
+    "weather": "storm",
+    "season": "autumn",
+    "tide": 1.1
+   },
+   {
+    "n": 9,
+    "id": "keyscene.epw_night",
+    "name": "night, lamps on wet planks",
+    "box": [
+     30.5,
+     55.5,
+     -43.6,
+     -29.6
+    ],
+    "hour": "night",
+    "clock": 21.5,
+    "weather": "night",
+    "season": "summer",
+    "tide": 1.1
+   },
+   {
+    "n": 10,
+    "id": "keyscene.epw_winter",
+    "name": "a winter morning",
+    "box": [
+     21.5,
+     46.5,
+     28,
+     42
+    ],
+    "hour": "winter",
+    "clock": 8.5,
+    "weather": "day",
+    "season": "winter",
+    "tide": 1.1
+   }
+  ]
+ },
+ "ids": {
+  "prefix": "epw",
+  "rule": "type.epw_snake_case, roads road.epw.<name>; proposed, append-only once taken in"
+ },
+ "soundings": [
+  {
+   "what": "the west door",
+   "at": [
+    -479,
+    20
+   ],
+   "bed": -4,
+   "water": {
+    "spring_low": 1.8,
+    "neap_low": 3.01,
+    "mean": 4,
+    "spring_high": 6.2
+   }
+  },
+  {
+   "what": "Harbour Mouth's edge",
+   "at": [
+    -300,
+    255
+   ],
+   "bed": -4,
+   "water": {
+    "spring_low": 1.8,
+    "neap_low": 3.01,
+    "mean": 4,
+    "spring_high": 6.2
+   }
+  },
+  {
+   "what": "the strait",
+   "at": [
+    200,
+    255
+   ],
+   "bed": -10,
+   "water": {
+    "spring_low": 7.8,
+    "neap_low": 9.01,
+    "mean": 10,
+    "spring_high": 12.2
+   }
+  },
+  {
+   "what": "the dug way, north of the point",
+   "at": [
+    -120,
+    232
+   ],
+   "bed": -7.5,
+   "water": {
+    "spring_low": 5.3,
+    "neap_low": 6.51,
+    "mean": 7.5,
+    "spring_high": 9.7
+   }
+  },
+  {
+   "what": "off the point",
+   "at": [
+    -300,
+    118
+   ],
+   "bed": -7.5,
+   "water": {
+    "spring_low": 5.3,
+    "neap_low": 6.51,
+    "mean": 7.5,
+    "spring_high": 9.7
+   }
+  },
+  {
+   "what": "the gap",
+   "at": [
+    -234,
+    0
+   ],
+   "bed": -7.5,
+   "water": {
+    "spring_low": 5.3,
+    "neap_low": 6.51,
+    "mean": 7.5,
+    "spring_high": 9.7
+   }
+  },
+  {
+   "what": "the outer basin",
+   "at": [
+    -150,
+    -60
+   ],
+   "bed": -7.5,
+   "water": {
+    "spring_low": 5.3,
+    "neap_low": 6.51,
+    "mean": 7.5,
+    "spring_high": 9.7
+   }
+  },
+  {
+   "what": "the hall's quay",
+   "at": [
+    -20,
+    26
+   ],
+   "bed": -7.2,
+   "water": {
+    "spring_low": 5,
+    "neap_low": 6.21,
+    "mean": 7.2,
+    "spring_high": 9.4
+   }
+  },
+  {
+   "what": "the inner basin",
+   "at": [
+    30,
+    0
+   ],
+   "bed": -5.8,
+   "water": {
+    "spring_low": 3.6,
+    "neap_low": 4.81,
+    "mean": 5.8,
+    "spring_high": 8
+   }
+  },
+  {
+   "what": "the small boats' corner",
+   "at": [
+    110,
+    -6
+   ],
+   "bed": -4.2,
+   "water": {
+    "spring_low": 2,
+    "neap_low": 3.21,
+    "mean": 4.2,
+    "spring_high": 6.4
+   }
+  },
+  {
+   "what": "the fleet's water",
+   "at": [
+    0,
+    -66
+   ],
+   "bed": -7.2,
+   "water": {
+    "spring_low": 5,
+    "neap_low": 6.21,
+    "mean": 7.2,
+    "spring_high": 9.4
+   }
+  },
+  {
+   "what": "the water off the slip",
+   "at": [
+    100,
+    -90
+   ],
+   "bed": -5.8,
+   "water": {
+    "spring_low": 3.6,
+    "neap_low": 4.81,
+    "mean": 5.8,
+    "spring_high": 8
+   }
+  },
+  {
+   "what": "the tide pools",
+   "at": [
+    -34,
+    -178
+   ],
+   "bed": -0.844,
+   "water": {
+    "spring_low": -1.356,
+    "neap_low": -0.146,
+    "mean": 0.844,
+    "spring_high": 3.044
+   }
+  },
+  {
+   "what": "the beach of the old hulls",
+   "at": [
+    50,
+    -172
+   ],
+   "bed": -1.088,
+   "water": {
+    "spring_low": -1.112,
+    "neap_low": 0.098,
+    "mean": 1.088,
+    "spring_high": 3.288
+   }
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "edge.epw_west_mid",
+   "at": [
+    -479.75,
+    20
+   ],
+   "plan": -4,
+   "texture": -4,
+   "tol": 0.02,
+   "what": "the bed at the west door, as East Water has it"
+  },
+  {
+   "id": "edge.epw_north_west",
+   "at": [
+    -300,
+    259.75
+   ],
+   "plan": -4,
+   "texture": -4,
+   "tol": 0.02,
+   "what": "the bed at Harbour Mouth's edge"
+  },
+  {
+   "id": "edge.epw_strait",
+   "at": [
+    200,
+    259.75
+   ],
+   "plan": -10,
+   "texture": -10,
+   "tol": 0.02,
+   "what": "the strait"
+  },
+  {
+   "id": "way.epw_point",
+   "at": [
+    -300,
+    118
+   ],
+   "plan": -7.5,
+   "texture": -7.5,
+   "tol": 0.1,
+   "what": "the dug way off the point"
+  },
+  {
+   "id": "gap.epw_mid",
+   "at": [
+    -234,
+    0
+   ],
+   "plan": -7.5,
+   "texture": -7.5,
+   "tol": 0.1,
+   "what": "the middle of the gap"
+  },
+  {
+   "id": "basin.epw_outer",
+   "at": [
+    -150,
+    -60
+   ],
+   "plan": -7.5,
+   "texture": -7.5,
+   "tol": 0.1,
+   "what": "the outer basin"
+  },
+  {
+   "id": "berth.epw_fleet_mid",
+   "at": [
+    0,
+    -52
+   ],
+   "plan": -7.2,
+   "texture": -7.2,
+   "tol": 0.1,
+   "what": "beside the fleet wharf"
+  },
+  {
+   "id": "berth.epw_landing_mid",
+   "at": [
+    -20,
+    26
+   ],
+   "plan": -7.2,
+   "texture": -7.2,
+   "tol": 0.1,
+   "what": "at the auction hall's quay"
+  },
+  {
+   "id": "quay.epw_top",
+   "at": [
+    0,
+    38
+   ],
+   "plan": 3.4,
+   "texture": 3.4,
+   "tol": 0.02,
+   "what": "the landing quay"
+  },
+  {
+   "id": "wharf.epw_top",
+   "at": [
+    0,
+    -36
+   ],
+   "plan": 3.4,
+   "texture": 3.4,
+   "tol": 0.02,
+   "what": "the fleet wharf"
+  },
+  {
+   "id": "street.epw",
+   "at": [
+    20,
+    97
+   ],
+   "plan": 7,
+   "texture": 7,
+   "tol": 0.02,
+   "what": "the street"
+  },
+  {
+   "id": "slip.epw_foot",
+   "at": [
+    108.5,
+    -90
+   ],
+   "plan": -4.55,
+   "texture": -4.537,
+   "tol": 0.2,
+   "what": "the slip's foot"
+  },
+  {
+   "id": "slip.epw_head",
+   "at": [
+    190,
+    -90
+   ],
+   "plan": 3.5,
+   "texture": 3.5,
+   "tol": 0.02,
+   "what": "the yard"
+  },
+  {
+   "id": "light.epw_foot",
+   "at": [
+    -212,
+    104
+   ],
+   "plan": 8.6,
+   "texture": 8.6,
+   "tol": 0.1,
+   "what": "the light's ground"
+  },
+  {
+   "id": "road.epw_east",
+   "at": [
+    479.5,
+    88
+   ],
+   "plan": 7.4,
+   "texture": 7.402,
+   "tol": 0.05,
+   "what": "the road at the east edge"
+  },
+  {
+   "id": "hill.epw_church",
+   "at": [
+    -34,
+    148
+   ],
+   "plan": 13.6,
+   "texture": 13.6,
+   "tol": 0.02,
+   "what": "the church's ground"
+  }
+ ],
+ "stats": {
+  "texels": 1996800,
+  "heightRange": [
+   -10,
+   13.6
+  ],
+  "waterShare": {
+   "spring_low": 0.545,
+   "mean": 0.579,
+   "spring_high": 0.597
+  },
+  "paintM2": {
+   "Silt": 174254,
+   "Grass": 123447.25,
+   "Shelf": 55210.75,
+   "Dirt": 32062.75,
+   "Heath": 28579.75,
+   "Eelgrass": 28484.75,
+   "Ripple": 14216.5,
+   "Talus": 10889.25,
+   "Rockweed": 5119.5,
+   "Ledge": 4921.75,
+   "Irishmoss": 4840,
+   "Path": 3001.5,
+   "Shingle": 2814.25,
+   "Lawn": 2513.5,
+   "Foreshore": 2246.75,
+   "Sand": 2078.5,
+   "Marram": 1971.75,
+   "Woodsfloor": 1657.5,
+   "Tilled": 890
+  }
+ },
+ "textures": {
+  "height": {
+   "file": "EastPointSeabed_HeightTex_plan.png",
+   "format": "16-bit grey PNG, 1920 x 1040",
+   "decode": "height = -24 + 48 x code / 65535",
+   "fileBytes": 2299393,
+   "fileSha256": "f9c1669d2e3b522c6b8ba6744e8cb486ecaad76f4dc7619b05ec4a3bb3ad1e9a",
+   "pixelsSha256": "b9b8b8a51dc2d188ea73a7bcfdbcc50fbb0a9dfef44492250d8921fd3a2b8755"
+  },
+  "still": {
+   "file": "EastPointSeabed_StillTex_plan.png",
+   "format": "the same",
+   "decode": "code 0 = no still water; else level = -24 + 48 x code / 65535",
+   "fileBytes": 4174,
+   "fileSha256": "be4699ec56a762685ea332318a688381115cddb23844fbbcede26cf6b90e2351",
+   "pixelsSha256": "28d4643d5b7c923d3927a7c38a75d4d23682d297884e3dae1fcd25895c89c172"
+  },
+  "splatA": {
+   "file": "EastPointSplatA.png",
+   "format": "8-bit RGBA, straight, 1920 x 1040",
+   "decode": "R G B A = Grass, Marram, Sand, Shingle",
+   "fileBytes": 93237,
+   "fileSha256": "c836cd22cd03b2d604e7d79fc2aa06abc66bebeec02acd82318b7110ecb9492f",
+   "pixelsSha256": "c972c4f2840f6a577042beafffcf301039e390f3c4bd59d1753f7b2ad6615ef8"
+  },
+  "splatB": {
+   "file": "EastPointSplatB.png",
+   "format": "8-bit RGBA, straight, 1920 x 1040",
+   "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
+   "fileBytes": 135329,
+   "fileSha256": "76e137078935c1ec4407bc78c2831c9e7a2314b95cf814ba62ee34e1f4ac0d65",
+   "pixelsSha256": "7799d4cf0f72ddc3ff4533535ac3ee0576c18b3a6a6579eecad9595b8fcb6d5b"
+  },
+  "splatC": {
+   "file": "EastPointSplatC.png",
+   "format": "8-bit RGBA, straight, 1920 x 1040",
+   "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
+   "fileBytes": 15199,
+   "fileSha256": "d3dee77111445f31f8a74dad9494c922e803b3820865c270266828ccefb578e8",
+   "pixelsSha256": "8643c8a9c82977eefa8c4ce61e5aff309492f4ef4762fb18c5417fe0a935cd50"
+  },
+  "splatD": {
+   "file": "EastPointSplatD.png",
+   "format": "8-bit RGBA, straight, 1920 x 1040",
+   "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
+   "fileBytes": 21441,
+   "fileSha256": "82cc68d1ee2660e8a1089f53a38c015bde787e7ae03044c25fa744a4becab7bb",
+   "pixelsSha256": "7428ceddcffa6eec515e71ab22f5b2f3f146d32b2e4b765cfd550a1c38d687cf"
+  },
+  "splatE": {
+   "file": "EastPointSplatE.png",
+   "format": "8-bit RGBA, straight, 1920 x 1040",
+   "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
+   "fileBytes": 52721,
+   "fileSha256": "09ea0d847275f257dd4ee293124d5a54ff959540b12d65bee1512f7003ab261e",
+   "pixelsSha256": "c7ece1f9377ac00d2d6cc380dc973998d93e7f033f49a8c645bbb1ba05e5f36e"
+  },
+  "splatF": {
+   "file": "EastPointSplatF.png",
+   "format": "8-bit RGBA, straight, 1920 x 1040",
+   "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
+   "fileBytes": 42133,
+   "fileSha256": "de83f524df787cb71fdf1c023ee13b8ef0044d76604eefd2e009ad7e8a3fb2af",
+   "pixelsSha256": "0cbe4db899a58f7b44c809ce662ad7a54a6484387c9c5c41d8c96c3e6f51ff4c"
+  }
+ }
+}
