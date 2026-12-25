@@ -847,7 +847,8 @@
    {
     "id": "mark.psa_lead_high",
     "what": "the leading lamp in the church's belfry, the upper",
-    "piece": null,
+    "piece": "lead_lamp",
+    "hung": true,
     "at": [
      -110.5,
      41
@@ -3079,7 +3080,7 @@
     "beam": 11.8,
     "maxLength": 68,
     "maxDraught": 5,
-    "gear": "the stone crane, 5 tonnes at 9 m, over a ship's fore hatch; her other holds with her own boom; bollards every 8 m; hand trucks",
+    "gear": "the stone crane, 5 tonnes at 9 m, over a ship's fore deck: deck cargo and her fore store; her holds with her own boom; bollards every 8 m; hand trucks",
     "regular": "the coastal packet, 60 m, from six to noon on working days",
     "water_box": [
      -98,

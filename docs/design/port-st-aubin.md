@@ -72,7 +72,7 @@ The channel is scoured to 8.2 m under mean water, 52 m wide, from the door to th
 
 | Berth | Longest | Deepest | Water at the lowest tide | Gear |
 |---|---|---|---|---|
-| **First berth: cargo boats on their rounds** | **68 m** | **5.0 m** | 5.6 m | **the stone crane, 5 tonnes at 9 m reach**, over a ship's fore hatch; the rest with her own boom; bollards every 8 m; hand trucks |
+| **First berth: cargo boats on their rounds** | **68 m** | **5.0 m** | 5.6 m | **the stone crane, 5 tonnes at 9 m reach**, over a ship's fore deck; her holds with her own boom; bollards every 8 m; hand trucks |
 | Second berth: island coasters, fuel | 42 m | 3.2 m | 5.4 m | a pole derrick, 1.5 tonnes; **a fuel tank with a hand pump**; planks and rollers |
 | Timber berth: wooden coasters, two abreast | 36 m | 2.9 m | 5.4 m | skids from the stacks to the lip, rollers, tongs: loaded by hand |
 | **Your own**, under the church | 14.6 m | 1.45 m | 5.8 m | iron rings, a ladder, steps |
@@ -84,7 +84,7 @@ The channel is scoured to 8.2 m under mean water, 52 m wide, from the door to th
 
 **To lie and wait** there is an anchorage in mid river at (20, -84), silt and good holding, 92 m across, with at least 4.8 m of water at the lowest tide: for ships up to 60 m long and 4.3 m deep.
 
-From noon, and all Sunday, the first berth is free for your own cargo boat. Bow to the west, against the river, like everybody.
+From noon, and all Sunday, the first berth is free for your own cargo boat. The harbour master then calls the crane's two hands back for the afternoon. Bow to the west, against the river, like everybody.
 
 ## The town, from the water up
 
@@ -129,7 +129,7 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 | 18:30 | The last vans are home. The mill stops |
 | 19:00 | A fiddle before the inn |
 | 21:30 | Lamps on the streets, a watchman with a lantern on the quay |
-| 22:30 | House by house the windows go dark; the inn an hour later |
+| 22:30 | House by house the windows go dark; the inn an hour later. The doctor's red lamp burns all night |
 
 **Market day** is Saturday, from half past seven until half past one: six stalls, eighty people, a farm's pickup full of crates. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river needs: the harbour master, the ferryman, the boom master, the pilots, and the innkeeper. **In a storm** the quay is bare. Three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass.
 
@@ -146,7 +146,7 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 **Learn a little French.** People speak French to each other and to you first. They mean it kindly. A greeting answered in French is the first friendship here, and the signs teach you the words.
 
 **Find, and photograph.**
-- the hull from the shore path, daylight between her ribs
+- the hull from the head of the ways, daylight between her ribs
 - the seat on the hill above the town, in the second week of the Turn
 - the mill wheel with ice on it
 - a heron in the reeds below the point

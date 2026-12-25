@@ -2,7 +2,7 @@
  "schema": "port-st-aubin/lamps@1",
  "note": "every light of the night comes from one of these fittings, from a fire, or from a boat of the fleet. at: where the lamp hangs, in region metres on the map; heightM above the ground there; reachM and colour as the pictures use them, for the game side to tune. Warm bulbs in the old iron lanterns, a stove, a candle: small and a little uneven. lit: from dusk, or the hours of a fire people work at. The river, the farms and the hill have few: the dark there is meant.",
  "count": 155,
- "kinds": {"incandescent":135,"lamp":6,"fire":5,"navigation":3,"flame":5,"light":1},
+ "kinds": {"incandescent":135,"fire":5,"navigation":3,"flame":5,"lamp":6,"light":1},
  "sea_lights": [
   {"id":"light.psa_pilot","what":"the pilots' lookout","at":[302,13],"character":"a steady white lamp in the pilots' lookout; a red one beneath it when no pilot is to be had (proposed)","lit":"dusk to dawn"},
   {"id":"mark.psa_lead_low","what":"a leading board and lamp, the lower, in line with the upper","at":[-102.4,39.2],"character":"a steady white lamp (proposed)","lit":"dusk to dawn"},
@@ -11,7 +11,6 @@
  "lamps": [
   {"id":"lamp.psa_church","type":"incandescent","at":[-112.38,40.75],"heightM":2.41,"reachM":6,"colour":"#ffcd80","on":"building.psa_church","lit":"dusk to 21:30"},
   {"id":"lamp.psa_church_2","type":"incandescent","at":[-108.63,40.75],"heightM":2.41,"reachM":6,"colour":"#ffcd80","on":"building.psa_church","lit":"dusk to 21:30"},
-  {"id":"lamp.psa_church_3","type":"lamp","at":[-110.5,40.85],"heightM":17.25,"reachM":9,"colour":"#fff3d0","on":"building.psa_church","what":"the upper leading lamp, over the board on the point","lit":"dusk to dawn"},
   {"id":"lamp.psa_priest","type":"incandescent","at":[-147.91,43.75],"heightM":2.24,"reachM":6,"colour":"#ffcd80","on":"building.psa_priest","lit":"dusk to 22:30"},
   {"id":"lamp.psa_port_office","type":"incandescent","at":[-46,65.75],"heightM":2.24,"reachM":6,"colour":"#ffcd80","on":"building.psa_port_office","lit":"dusk to dawn"},
   {"id":"lamp.psa_salt","type":"incandescent","at":[65.81,81.91],"heightM":2,"reachM":4,"colour":"#ffcd80","on":"building.psa_salt","lit":"dusk to 22:30"},
@@ -142,6 +141,7 @@
   {"id":"lamp.psa_tar_pots_1","type":"fire","at":[183,66.13],"heightM":0.4,"reachM":5,"colour":"#ff9646","on":"place.psa_tar_pots_1","lit":{"hours":[[8,12],[13,17]]}},
   {"id":"lamp.psa_kettle_fire_1","type":"flame","at":[-143,204.06],"heightM":0.4,"reachM":5,"colour":"#ffa854","on":"place.psa_kettle_fire_1","lit":{"hours":[[7,22]]}},
   {"id":"lamp.psa_lantern_pole_1","type":"incandescent","at":[-145.12,205.13],"heightM":1.55,"reachM":6,"colour":"#ffcd80","on":"place.psa_lantern_pole_1","lit":"dusk to dawn"},
+  {"id":"lamp.psa_lead_high","type":"lamp","at":[-110.5,53.83],"heightM":0.3,"reachM":9,"colour":"#fff3d0","on":"mark.psa_lead_high","what":"the upper leading lamp, over the board on the point","lit":"dusk to dawn"},
   {"id":"lamp.psa_lead_low","type":"light","at":[-102.4,39.02],"heightM":2.8,"reachM":8,"colour":"#ffecbe","on":"mark.psa_lead_low","lit":"dusk to dawn"},
   {"id":"lamp.psa_ice_hut_a_1","type":"lamp","at":[115.64,35.87],"heightM":1.75,"reachM":2.6,"colour":"#ffcd80","on":"place.psa_ice_hut_a_1","what":"a lantern inside, through the window","lit":"dusk to dawn"},
   {"id":"lamp.psa_ice_hut_a_2","type":"lamp","at":[76.04,-56.53],"heightM":1.75,"reachM":2.6,"colour":"#ffcd80","on":"place.psa_ice_hut_a_2","what":"a lantern inside, through the window","lit":"dusk to dawn"},

@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 298,
-  "bytesOnDisk": 3692190,
-  "bytesInMemory": 261935224
+  "bytesOnDisk": 3691719,
+  "bytesInMemory": 261643192
  },
  "pieces": {
   "foundry": {
@@ -752,14 +752,14 @@
     "night": {
      "file": "buildings/church_night.png",
      "w": 312,
-     "h": 376,
+     "h": 142,
      "pivotPx": [
       156,
-      423
+      189
      ],
      "pivotUnity": [
       0.5,
-      -0.125
+      -0.331
      ]
     }
    },
@@ -802,19 +802,6 @@
      "eastM": 1.875,
      "heightM": 2.406844689706389,
      "reachM": 6
-    },
-    {
-     "id": "lead_high",
-     "type": "lamp",
-     "px": [
-      237,
-      659
-     ],
-     "eastM": 0,
-     "heightM": 17.25,
-     "reachM": 9,
-     "colour": "#fff3d0",
-     "what": "the upper leading lamp, over the board on the point"
     }
    ]
   },
@@ -10656,7 +10643,7 @@
     "day": {
      "file": "pieces/quay_day.png",
      "at": [
-      580,
+      591,
       393
      ],
      "w": 22,
@@ -10673,7 +10660,7 @@
     "normal": {
      "file": "pieces/quay_normal.png",
      "at": [
-      580,
+      591,
       393
      ],
      "w": 22,
@@ -10690,7 +10677,7 @@
     "height": {
      "file": "pieces/quay_height.png",
      "at": [
-      580,
+      591,
       393
      ],
      "w": 22,
@@ -12051,6 +12038,100 @@
      "eastM": 0.625,
      "heightM": 2.4,
      "reachM": 7.5
+    }
+   ]
+  },
+  "lead_lamp": {
+   "drawnBy": "pieces/quay.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/quay_day.png",
+     "at": [
+      580,
+      393
+     ],
+     "w": 10,
+     "h": 19,
+     "pivotPx": [
+      5,
+      19
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/quay_normal.png",
+     "at": [
+      580,
+      393
+     ],
+     "w": 10,
+     "h": 19,
+     "pivotPx": [
+      5,
+      19
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/quay_height.png",
+     "at": [
+      580,
+      393
+     ],
+     "w": 10,
+     "h": 19,
+     "pivotPx": [
+      5,
+      19
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "night": {
+     "file": "pieces/quay_over.png",
+     "at": [
+      487,
+      366
+     ],
+     "w": 8,
+     "h": 10,
+     "pivotPx": [
+      4,
+      12
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.2
+     ]
+    }
+   },
+   "what": "the upper leading lamp: a white lantern on a hook, hung in the church's belfry",
+   "metres": [
+    0.3,
+    0.3,
+    0.6
+   ],
+   "lamps": [
+    {
+     "id": "lead_high",
+     "type": "lamp",
+     "px": [
+      5,
+      12
+     ],
+     "eastM": 0,
+     "heightM": 0.3,
+     "reachM": 9,
+     "colour": "#fff3d0",
+     "what": "the upper leading lamp, over the board on the point"
     }
    ]
   },
@@ -24315,9 +24396,9 @@
   "buildings/church_day.png": {
    "w": 478,
    "h": 1113,
-   "bytes": 35998,
+   "bytes": 35900,
    "memory": 2128056,
-   "rgbaSha256": "7047208d6724f0aacb17285f5b54778546ea7eca13c940d4509802cdcc59a48e"
+   "rgbaSha256": "d90af8bc305f309c40ec6e7af510cf9a5d4de51d9f27a70a94028e07922b133f"
   },
   "buildings/church_height.png": {
    "w": 478,
@@ -24328,10 +24409,10 @@
   },
   "buildings/church_night.png": {
    "w": 312,
-   "h": 376,
-   "bytes": 2217,
-   "memory": 469248,
-   "rgbaSha256": "0029c29544bebb5c42bc730312d8ba5a6cb49947d6c6f6075e220893e0143f9a"
+   "h": 142,
+   "bytes": 1602,
+   "memory": 177216,
+   "rgbaSha256": "8171871d69b9666fbb9c1c7af3a3767202ae72bcaed69b8de9077195358de912"
   },
   "buildings/church_normal.png": {
    "w": 478,
@@ -25932,30 +26013,30 @@
   "pieces/quay_day.png": {
    "w": 2017,
    "h": 429,
-   "bytes": 60966,
+   "bytes": 61042,
    "memory": 3461172,
-   "rgbaSha256": "4c8480d76e8c7dfb7ec55506d8cbbb8d857110252b824226c393fb4ae513e11f"
+   "rgbaSha256": "d62f729c71482b04c30c57c5d8553ae9e8f980233453ad5a3c993f1f3e2ff63b"
   },
   "pieces/quay_height.png": {
    "w": 2017,
    "h": 429,
-   "bytes": 89072,
+   "bytes": 89180,
    "memory": 3461172,
-   "rgbaSha256": "ebc27e7abc9af0e9544f612e209746752f7e888fd1628d82cfca32d045ca1fb1"
+   "rgbaSha256": "049d862ea2add844189bfc494bf762bdfa9102a6cad377476ddd05b82ddcfdc3"
   },
   "pieces/quay_normal.png": {
    "w": 2017,
    "h": 429,
-   "bytes": 41007,
+   "bytes": 41031,
    "memory": 3461172,
-   "rgbaSha256": "bb9a305ced71cd392c84ebffe92778b3a46e9f826a64aacce7371fd4411581d3"
+   "rgbaSha256": "b03952d83f0ec9472c3ed21eda372eacdcadd426d28166c9342ba47e09b24b4f"
   },
   "pieces/quay_over.png": {
    "w": 2044,
    "h": 400,
-   "bytes": 22680,
+   "bytes": 22714,
    "memory": 3270400,
-   "rgbaSha256": "c80b5c6c7683446ddadece1935d5890f113b7d67964738395006632b28ad87b7"
+   "rgbaSha256": "b9d14a4dd3c45d06c92201a3ea5721487206fce5278cf06a1818588367711277"
   },
   "pieces/river_day.png": {
    "w": 2003,

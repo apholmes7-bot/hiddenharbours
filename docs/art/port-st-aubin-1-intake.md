@@ -43,10 +43,10 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/port-st-aubin-1/
 | The packet | no cargo ship moves; `NpcTrawlDay` starts and ends at a berth | the same pattern, but in by the east door, alongside, and out again. Until then she lies at the first berth by the hour. Berths: `BerthDef` for hers, `PlayerBerth` for yours |
 | **Pictures of the people** | the character rig draws them; there are no files of these figures | write them out once. `lists/people.json` names 122 pictures, most with a winter twin; `require('./lib/cells.cjs').get(name)` draws any of them |
 | **Sugar maple and apple tree** | eleven tree sheets in the game, neither of these two among them | export both from tree rig 7, which has them. A third of all trees here, and the red of the hill, is sugar maple |
-| People | a routine is a list of hours and stations, with another day for one weekday. It knows no storm, no season and no tide | a `when` on a routine day (season, storm), and an entry counted from high water, turned into hours when the day is planned |
+| People | a routine is a list of hours and stations, with another day for one weekday. It knows no storm, no season and no tide | a `when` on a routine day (season, storm), and an entry counted from high water, turned into hours when the day is planned. Two rows carry `on_call`: the crane's hands, when the player's own boat lies at the first berth |
 | Standing figures | a single still picture is accepted for somebody who stands; there is no part that shows it by the hour | that part: show or hide a sprite by hour, weekday, season, part of the year and weather. The nine people who matter most get full bodies first: harbour master, pilot, yard master, baker, innkeeper, priest, gang boss, storekeeper, teacher |
 | French | no field for a second language; **the game's font has no é, è, ç, ô or É** | the letters first. Then the French as one line and its meaning as the next |
-| One window lit at two in the morning | `NightGlass` is lit all night | an optional `from` and `until` on it. The hours stand under `glass` on every building in `placements.json`: most houses until 22:30, the inn until 23:30, the bakery until 21:00 and again from 2:00 |
+| One window lit at two in the morning | `NightGlass` is lit all night | an optional `from` and `until` on it. The hours stand under `glass` on every building in `placements.json`: most houses until 22:30, the inn until 23:30, the bakery until 21:00 and again from 2:00. The doctor's, the pilots' and the port office burn all night. A sea light must not go out with a house: the one in the belfry is a piece of its own, `lead_lamp` |
 | Vans and pickups | the road kits' vehicles stand still in the other towns | the same: parked by the hour, `vehicles` says where. None has to drive. Their lamps are out unless it says `running` |
 | Things to photograph | animals only | a fixed place as a subject: an id, a point, when it shows |
 | Sounds at a place | loops by the kind of ground near you; no bell, no whistle | a placed sound: point, clip, reach, hours, weekday, season, storm. Bells and whistle first |
@@ -76,7 +76,7 @@ Steps 1 to 5 need three new things in the code beyond readers: **the river's cur
 - **Paving.** Grey setts on the two streets, the square and the yard's way; flags on the quay, on the one way across the square, on the walks and before eight doors. They are laid by `lib/paving.cjs` in the scenes, in the places `plan.json` lists under `land.paving`; the splat under them says Path. The game needs these two as ground of its own, or as decals.
 - **In winter** every road has two trodden ruts and every path a trodden line (`RUTS`, `TROD`, `TRACKS` in `lib/land.cjs`).
 - **The river ice** is laid by `ice()` in `lib/land.cjs`: open ice, the marked road, the cut, the heaved edge along the shore, its end at the point and the pilots' lead. The numbers are in `plan.json` under `river.ice`.
-- **Solid or not.** Every piece in `bake/port-st-aubin.json` has its size in metres and `solid: false` where you walk through or over it (grass, rugs, ruts, flat things). There are no collider shapes: the footprint is a box. `doors` gives each door's middle, width and sill on the picture; the plan's `door` is the same place in metres.
+- **Solid or not.** Every piece in `bake/port-st-aubin.json` has its size in metres and `solid: false` where you walk through or over it (grass, rugs, ruts, flat things). There are no collider shapes: the footprint is a box. `doors` gives each door's left edge, width and sill on the picture; the plan's `door` is the same place in metres.
 - **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. The pools, the wet shine, the rain and the wakes in the ten scenes are stand-ins for the game's own.
 - **`night` is lit glass and lamp heads only**, unlit by the scene, from dusk to dawn.
 
@@ -103,7 +103,7 @@ On disk the 298 pictures are 3.7 MB. The world chart guessed 58 MB for the whole
 
 - **Moving water, ice, rain, wakes, smoke and lamp light** are painted for the scenes only.
 - **People** are the character rig in one pose each: no walk, no turn, no normals.
-- **Vehicles** are the road kits' own bodies in plain paint, from one side each. **Birds** are one still picture each. There is no osprey, heron, jay or small bird ready to lay down; the heron is a sound only.
+- **Vehicles** are the road kits' own bodies in plain paint, from one side each. **Birds** are one still picture each. The kits have no osprey, jay or small birds.
 - **The soft shade under people and things**, and the figures standing clear of the dawn haze, are the scenes' own.
 - **Horses, cows, sheep and hens** are new, drawn as small solids, one pose each. All horses are one bay animal.
 - **The packet, the skiffs and the dory** wear their kits' present finish.
