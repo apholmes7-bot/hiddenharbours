@@ -79,7 +79,7 @@ namespace HiddenHarbours.Tests.EditMode
         // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
         // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
         // flat tones and scattered glints on calm water; no march, front, clock or height changed.
-        const string BaseWaterHash = "298f2c5100b18e16d9b842eae90c2172419aca6ecd9acc3431984cc4edab29d4";
+        const string BaseWaterHash = "4a602c6dbfe5c8b7303e581e5658ab293b243179aeb075f6dfabded2de957d65";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

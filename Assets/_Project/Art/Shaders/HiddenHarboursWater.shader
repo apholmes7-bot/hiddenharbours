@@ -5093,6 +5093,12 @@ Shader "HiddenHarbours/Water"
                     crestF = pow(saturate(height / totalAmp), p);
             }
 
+            // The sample's outputs with no wave in them, for a caller that skips the sample.
+            void WaveFieldStill(out float height, out float2 slopeXY, out float crestF, out float primaryCos)
+            {
+                height = 0.0; slopeXY = float2(0.0, 0.0); crestF = 0.0; primaryCos = 0.0;
+            }
+
             // Scalar entry for field-only diagnostic passes; the runtime reuses the factors above.
             void WaveFieldSample(float2 worldXY, float freqScale, float fetch01,
                                  out float height, out float2 slopeXY, out float crestF, out float primaryCos)
@@ -5780,12 +5786,16 @@ Shader "HiddenHarbours/Water"
             // its leading line and the shore line). It still feeds the sheet's one tear, threshold and bands; a flat
             // lace (0.5) tears nothing, and the age tear then thins the sheet evenly instead of into veins.
             // Both dials at 1 return the sheet's lace, bit-exact.
+            // Kept for the cell once worked out (-1 = not yet): the lip, the shore line and the wash all ask for it
+            // at the fragment's one ground point.
+            static float hhShoreLace = -1.0;
             float FoamSheetShoreLace(float2 worldXY)
             {
                 float contrast = saturate(_ShoreLaceContrast);
                 float size = max(_ShoreLaceSize, 1.0);
                 if (contrast <= 0.001) return 0.5;
-                float lace = FoamSheetLace(worldXY / size);
+                [branch] if (hhShoreLace >= 0.0) return hhShoreLace;
+                float lace;
                 // ON THE ART GRID (owner ruling 2026-11-26, "no mixels"): worldXY is the cell's centre, and a lace
                 // vein thinner than a cell falls between centres and breaks into lone pixels. Read the lace as the
                 // MAX over the cell's four corners instead: a corner is shared by four cells, so a thin vein lights
@@ -5797,8 +5807,12 @@ Shader "HiddenHarbours/Water"
                     lace = max(max(FoamSheetLace((worldXY + float2( h,  h)) / size), FoamSheetLace((worldXY + float2(-h,  h)) / size)),
                                max(FoamSheetLace((worldXY + float2( h, -h)) / size), FoamSheetLace((worldXY + float2(-h, -h)) / size)));
                 }
+                else
+                    lace = FoamSheetLace(worldXY / size);
+                hhShoreLace = lace;
                 if (contrast >= 0.999) return lace;
-                return 0.5 + (lace - 0.5) * contrast;
+                hhShoreLace = 0.5 + (lace - 0.5) * contrast;
+                return hhShoreLace;
             }
 
             // THE SHEET'S BAND EDGES (the owner's look of 11-19: the rowed trail's heart read as a dense mat
@@ -7390,6 +7404,8 @@ Shader "HiddenHarbours/Water"
             {
                 if (_StormFoamLaneStrength <= 0.001)
                     return 0.0;                             // EXACT passthrough - opt-in (rule 6): today's look
+                if (dt <= 0.0)
+                    return 0.0;                             // the openWater factor below is 0 here: the same 0
 
                 // MONOTONE wind gate: gone on calm, rising with _Roughness (the wind uniform), eased in so the
                 // lanes come up as the blow builds rather than snapping on.
@@ -7483,6 +7499,8 @@ Shader "HiddenHarbours/Water"
             {
                 if (_DriftLineStrength <= 0.001)
                     return float3(0, 0, 0);                 // EXACT passthrough — opt-in (rule 6): today's look
+                if (dt <= 0.0)
+                    return float3(0, 0, 0);                 // the openWater factor below is 0 here: the same 0
 
                 // (1) SEA-STATE BELL over _Chop: rise (Lo -> mid), hold, fall to 0 by Hi. Zero on glass + storm.
                 float lo = saturate(_DriftLineSeaStateLo);
@@ -8816,6 +8834,11 @@ Shader "HiddenHarbours/Water"
                 float waveCrest;
                 float wavePrimCos;
                 float waveFreqScale = max(_OceanSwellScale, 1e-4) / WAVE_LEGACY_SCALE_REF;
+                // Where the bore has replaced the swell (swellKeep 0) the three reads below are multiplied by 0,
+                // and wavePrimCos feeds only the caps, which need dt > 0: there the sample is not taken.
+                float swellKeep = SwellShoreKeep(surfBreaking, depth);
+                WaveFieldStill(waveHeight, waveSlope, waveCrest, wavePrimCos);
+                [branch] if (swellKeep > 0.0 || dt > 0.0)
                 WaveFieldSample(Pixelize(worldXY), waveFreqScale, waveFetchFactors,
                                 waveHeight, waveSlope, waveCrest, wavePrimCos);
                 // THE SURF ZONE SHOWS THE BORE, NOT THE SWELL (owner clip review 2026-11-15: "All pulsing should
@@ -8825,7 +8848,6 @@ Shader "HiddenHarbours/Water"
                 // that swell has broken and the bore (refracted, shore-normal) is what is there, so its light
                 // yields by the break gate, itself a function of depth and so constant along the shore.
                 // col.rgb ONLY: the hull's sample (WaveMath, the vertex stage) is untouched (rule 5).
-                float swellKeep = SwellShoreKeep(surfBreaking, depth);
                 waveHeight *= swellKeep;
                 waveSlope *= swellKeep;
                 waveCrest *= swellKeep;
@@ -9478,8 +9500,10 @@ Shader "HiddenHarbours/Water"
                     if (_CausticCurvatureBlend > 0.001)
                     {
                         float ce = max(_CausticCurvatureStep, 1e-3);
-                        float chx1, chx0, chy1, chy0, ccrestT, cprimT;
+                        float chx1 = 0.0, chx0 = 0.0, chy1 = 0.0, chy0 = 0.0, ccrestT, cprimT;
                         float2 cslopeT;
+                        [branch] if (swellKeep > 0.0)   // at 0 the yield below makes all four 0
+                        {
                         WaveFieldSample(Pixelize(worldXY + float2(ce, 0.0)), waveFreqScale, waveFetchFactors,
                                         chx1, cslopeT, ccrestT, cprimT);
                         WaveFieldSample(Pixelize(worldXY - float2(ce, 0.0)), waveFreqScale, waveFetchFactors,
@@ -9488,6 +9512,7 @@ Shader "HiddenHarbours/Water"
                                         chy1, cslopeT, ccrestT, cprimT);
                         WaveFieldSample(Pixelize(worldXY - float2(0.0, ce)), waveFreqScale, waveFetchFactors,
                                         chy0, cslopeT, ccrestT, cprimT);
+                        }
                         // The taps read the SAME yielded field as the centre (waveHeight carries swellKeep):
                         // a raw tap around a yielded centre is a false curvature, and a raw field in the
                         // shallows focuses the oblique offshore crests into light that runs along the beach.
@@ -10187,7 +10212,8 @@ Shader "HiddenHarbours/Water"
                 // ELONGATE into long thin streaks ALONG the wind (wind rows) instead of round speckle; it
                 // drifts WITH the body (the foam drift blend, not a counter-scroll); and it is preferentially
                 // placed on the swell CRESTS so the foam rides the rolling swell. All col.rgb-only dressing.
-                if (_Roughness > 0.01)
+                // Every cap below ends in saturate(dt): where the depth key is 0 none can draw, so none is worked out.
+                [branch] if (_Roughness > 0.01 && dt > 0.0)
                 {
                     // wind-aligned anisotropic basis: keep the along-wind axis, COMPRESS the cross-wind axis
                     // by _FoamStreakStretch so a round noise cell reads as a streak stretched down the wind.
@@ -10247,9 +10273,14 @@ Shader "HiddenHarbours/Water"
                     // IS the whitecap lattice the owner saw. See the property's note — the sheet is 4x the
                     // old tile in each axis at 1/4 the scale, so the mark's size, coverage and pixel grid are
                     // unchanged and only the periodicity is gone. Untiling never fixed this and never could.
-                    half4 capSample = UntileSampleW(TEXTURE2D_ARGS(_WhitecapTex, sampler_WhitecapTex),
-                                          worldXY, _WhitecapTexScale, capDrift, _UntileStrength);
-                    float capPat = max(capSample.a, dot(capSample.rgb, float3(0.299, 0.587, 0.114)));
+                    // Read only while its strength is up: at 0 both paths below lerp it away whole.
+                    float capPat = 0.0;
+                    [branch] if (_WhitecapTexStrength != 0.0)
+                    {
+                        half4 capSample = UntileSampleW(TEXTURE2D_ARGS(_WhitecapTex, sampler_WhitecapTex),
+                                              worldXY, _WhitecapTexScale, capDrift, _UntileStrength);
+                        capPat = max(capSample.a, dot(capSample.rgb, float3(0.299, 0.587, 0.114)));
+                    }
                 #endif
                     // SWELL-CREST GATE: lift the caps toward the swell crests so the foam rides the swell
                     // instead of speckling evenly. _FoamCrestGate dials it (0 = even, 1 = crest-only). With
