@@ -29,8 +29,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..');
 export const SCHEMA = 'hidden-harbours/hull-walk@1';
 export const WRITER = 'tools/rig-recipes/hull-walk.mjs';
-import { SHIPS } from './build.mjs';
-export const BOATS = SHIPS.map(([stem, sym, hull]) => ({ rig: stem + '.js', sym, hull })).filter((b) => fs.existsSync(rigPath(b)));
+import { SHIPS, TENDERS } from './build.mjs';
+export const BOATS = SHIPS.concat(TENDERS).map(([stem, sym, hull]) => ({ rig: stem + '.js', sym, hull })).filter((b) => fs.existsSync(rigPath(b)));
 export const CHARACTER = {
   rig: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.js',
   poses: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.poses.js',

@@ -113,7 +113,7 @@
   for(const s of S2) for(const [x,y] of [[5.55,-29.6],[5.75,-20.0]]) bitts(s*x,y,Z_MAIN,'main_deck',{ dk:'main' });
 
   // ==== the rooms ====
-  const leanOf=(back,inn,y0,y1)=>(x,y,t)=>{ const k=sm(y0,y1,y)*(t*1.06+0.02); return [x-Math.sign(x)*Math.min(Math.abs(x),inn*k),y-back*k]; };
+  const leanOf=(back,inn,y0,y1)=>(x,y,t)=>{ const k=sm(y0,y1,y)*(t*1.12+0.07); return [x-Math.sign(x)*Math.min(Math.abs(x),inn*k),y-back*k]; };
   // the lowest floor: beach club, garage, engines, gym, four guest suites, the crew forward
   const HL=planOf((y)=>Math.min(half(y,4.32),half(y,6.4))-0.28,-31.95,26.4,30), PORTS=(y)=>y>0.6&&y<26.8&&((y-0.6)%2.75)<1.7||(y>-23.8&&y<-22.0)?[0.5,1.16]:(y>-29.8&&y<-25)?[0.1,2.0]:null;
   floorPlan('below',{ key:'below', hull:true, z0:Z_PLAT, zt:6.46, H:HL, win:PORTS });

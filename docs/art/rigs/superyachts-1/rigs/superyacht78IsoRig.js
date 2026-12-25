@@ -119,12 +119,13 @@
   // the point of the skin at y, z, pushed `off` out along the skin's own level normal
   const skin=(s,y,z,off)=>{ const x=half(y,z); if(!off) return [s*x,y,z]; const d=(half(y+0.05,z)-half(y-0.05,z))/0.1, k=Math.hypot(1,d); return [s*(x+off/k),y-off*d/k,z]; };
   const TH=HULL.th||0.16, Z_BOOT=DWL+(HULL.boot||0.20), Z_LINE=Z_BOOT+(HULL.line||0.13);
+  const HDB=HULL.hdb==null?1:HULL.hdb;                                                          // how hard a mark is pushed out over the flats of a big hull; a small craft wants almost none
   // a mark laid on the skin, bent with it: corners by (y, z), z may slope
   function onSkin(s,y0,y1,z0,z1,off,m,b,db,o){ o=o||{}; const n=Math.max(1,Math.ceil(Math.abs(y1-y0)/(o.step||1.6))), f=[], a=(t)=>typeof z0==='function'?z0(lerp(y0,y1,t)):z0, c=(t)=>typeof z1==='function'?z1(lerp(y0,y1,t)):z1, sl=o.slant||0;
-    for(let i=0;i<n;i++){ const t0=i/n, t1=(i+1)/n, Y0=lerp(y0,y1,t0), Y1=lerp(y0,y1,t1); fc(f,[skin(s,Y0,a(t0),off),skin(s,Y1,a(t1),off),skin(s,Y1+sl,c(t1),off),skin(s,Y0+sl,c(t0),off)],m,b,(db==null?0.03:db)+0.14,[s,0,0]); } return f; }
+    for(let i=0;i<n;i++){ const t0=i/n, t1=(i+1)/n, Y0=lerp(y0,y1,t0), Y1=lerp(y0,y1,t1); fc(f,[skin(s,Y0,a(t0),off),skin(s,Y1,a(t1),off),skin(s,Y1+sl,c(t1),off),skin(s,Y0+sl,c(t0),off)],m,b,(db==null?0.03:db)+0.14*HDB,[s,0,0]); } return f; }
   // a pane let into the side, its corners cut
   function port(s,y0,y1,z0,z1,m,b,o){ o=o||{}; const k=Math.min(o.k==null?0.14:o.k,(z1-z0)*0.45,(y1-y0)*0.45), f=[], fr=(g,off,mm,bb,d)=>{ const n=Math.max(1,Math.ceil((y1-y0-2*k)/1.6)), ys=[y0-g]; for(let i=0;i<=n;i++) ys.push(lerp(y0+k-g*0.4,y1-k+g*0.4,i/n)); ys.push(y1+g); for(let i=0;i+1<ys.length;i++){ const e0=i===0?k:0, e1=i+2===ys.length?k:0; fc(f,[skin(s,ys[i],z0-g+e0,off),skin(s,ys[i+1],z0-g+e1,off),skin(s,ys[i+1],z1+g-e1,off),skin(s,ys[i],z1+g-e0,off)],mm,bb,d,[s,0,0]); } };
-    if(o.frame!==0) fr(o.g||0.07,0.012,o.fm||'hull',o.fb==null?-1.1:o.fb,0.20); fr(0,0.024,m||'glas',b||0,0.24); return f; }
+    if(o.frame!==0) fr(o.g||0.07,0.012,o.fm||'hull',o.fb==null?-1.1:o.fb,0.03+0.17*HDB); fr(0,0.024,m||'glas',b||0,0.05+0.19*HDB); return f; }
   // ---- the shell: columns by u, rows by level lines; doors in the side are cut out of it and given to their parts ----
   const COLS=(()=>{ const a=[0,0.004,0.010,0.018,0.030,0.046,0.066,0.090]; for(let u=0.115;u<0.60;u+=(HULL.col||2.2)/L) a.push(u); const n=HULL.bow||15, q=HULL.bowP||1.45; for(let i=0;i<=n;i++) a.push(0.60+0.40*(1-Math.pow(1-i/n,q))); return a; })();
   const HOLES=[];                                                                              // [side, y0, y1, z0, z1, id]
@@ -157,6 +158,23 @@
     // seams: a level line or two and staggered butts, so a long smooth side is never empty
     for(const s of [-1,1]){ for(const [z,y0,y1,b] of o.lines||[]) add(onSkin(s,y0,y1,typeof z==='function'?(y)=>z(y)-0.02:z-0.02,typeof z==='function'?(y)=>z(y)+0.02:z+0.02,0.010,'hull',HB+(b==null?-1:b),0.02));
       for(const [y,z0,z1] of o.butts||[]) add(fc([],[skin(s,y-0.02,z0,0.01),skin(s,y+0.02,z0,0.01),skin(s,y+0.02,z1,0.01),skin(s,y-0.02,z1,0.01)],'hull',HB-1,0.02,[s,0,0])); } }
+  // ==== CORE, part 2b: what every craft of the kit carries: lamps and the wheel ==================================
+  // kinds: down (in a ceiling), step (low in a wall), post, pool, under (below the water), pad, flood, side, mast, stern, anchor, room
+  const LAMPS=[]; const LAMP_COL={ down:'warm', step:'warm', post:'warm', pool:'pool', under:'sea', pad:'green', flood:'white', port:'red', star:'green', mast:'white', stern:'white', anchor:'white', room:'warm', steam:'white' }, LAMP_R={ down:3.4, step:1.6, post:2.6, pool:3.0, under:5.0, pad:0.9, flood:7, port:0.8, star:0.8, mast:0.8, stern:0.8, anchor:0.8, room:4.2 };
+  function lamp(id,kind,p,o){ o=Object.assign({ lv:cLV, dir:[0,0,-1], colour:LAMP_COL[kind], reach:LAMP_R[kind]||2 },o); const f=[], [x,y,z]=p, g=o.glow||'glow'; if(o.dk&&kind!=='down') ob(o.dk,x-0.16,x+0.16,y-0.16,y+0.16);
+    if(kind==='down'){ f.push(...box(x-0.11,x+0.11,y-0.11,y+0.11,z,z+0.04,'steel',{ bot:1 })); pZ(f,-1,z-0.004,x-0.07,x+0.07,y-0.07,y+0.07,g,1,0.02); }
+    else if(kind==='step'){ const n=o.n||[0,-1,0], u=[-n[1],n[0],0]; const q=(a,c,e)=>[x+u[0]*a+n[0]*e,y+u[1]*a+n[1]*e,z+c]; fc(f,[q(-0.12,-0.06,0.015),q(0.12,-0.06,0.015),q(0.12,0.06,0.015),q(-0.12,0.06,0.015)],'steel',0,0.03,n); fc(f,[q(-0.09,-0.035,0.02),q(0.09,-0.035,0.02),q(0.09,0.035,0.02),q(-0.09,0.035,0.02)],g,1,0.05,n); }
+    else if(kind==='post'){ f.push(...cyl([x,y,z-(o.h||0.7)],[x,y,z-0.06],0.05,0.04,5,'steel',0)); f.push(...cbox(x-0.07,x+0.07,y-0.07,y+0.07,z-0.08,z+0.08,0.03,g,{ bs:1, bt:0.4 })); }
+    else if(kind==='pool'||kind==='under'){ const n=vn(o.n||[0,1,0]), K=frame([0,0,0],n), q=(r,e)=>ngon(8,r,(a,b)=>va(va([x,y,z],vm(n,e)),va(vm(K.r,a),vm(K.u,b)))); fc(f,q(0.13,0.012),'steel',0,0.03,n); fc(f,q(0.09,0.02),kind==='under'?'tile':g,kind==='under'?4:1,0.05,n); }
+    else if(kind==='pad'){ f.push(...cyl([x,y,z-0.05],[x,y,z],0.10,0.09,8,'steel',-0.2)); f.push(...cyl([x,y,z],[x,y,z+0.05],0.06,0.05,6,o.glow||'glowN',9)); }
+    else if(kind==='flood'){ const n=vn(o.dir); f.push(...cbox(x-0.13,x+0.13,y-0.10,y+0.10,z-0.10,z+0.12,0.03,'iron',{ bs:0.4, bt:1 })); const K=frame([0,0,0],n); fc(f,ngon(6,0.08,(a,b)=>va(va([x,y,z],vm(n,0.15)),va(vm(K.r,a),vm(K.u,b)))),g,1,0.06,n); }
+    else { const c={ port:'glowN', star:'glowN' }[kind]||'glow', cb={ port:-9, star:9 }[kind]; f.push(...cbox(x-0.09,x+0.09,y-0.09,y+0.09,z-0.12,z-0.05,0.03,'iron',{ bs:0.6, bt:1 })); f.push(...cbox(x-0.06,x+0.06,y-0.06,y+0.06,z-0.05,z+0.09,0.02,c,{ bs:cb||1, bt:cb||0.5 })); }
+    const lv=o.lv; stamp(f,lv,'trim',false); for(const q of f) F.push(q); LAMPS.push({ id, kind, x, y, z, dir:o.dir, lv, colour:o.colour, reach:o.reach, part:o.part||null, faces:f.length }); return f; }
+  const WHEEL_GEO={ rad:0.19, rimIn:0.158, rake:-20, seg:16, hubR:0.05, spokes:[0,180,270], col:0.10 };   // the fleet's wheel, seated fit 30 of 30
+  function wheelFaces(H_){ const G=WHEEL_GEO, r=G.rake*DEG, v=[0,Math.sin(-r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], o=[], c=[H_.x,H_.y,H_.z], P=(a,b,d)=>[c[0]+a,c[1]+b*v[1]+d*n[1],c[2]+b*v[2]+d*n[2]];
+    for(let k=0;k<G.seg;k++){ const a=2*Math.PI*k/G.seg, b=2*Math.PI*(k+1)/G.seg, Q=(t,rr,d)=>P(Math.cos(t)*rr,Math.sin(t)*rr,d); fc(o,[Q(a,G.rimIn,0.015),Q(a,G.rad,0.015),Q(b,G.rad,0.015),Q(b,G.rimIn,0.015)],'rm_dark',2,0.02,n); fc(o,[Q(a,G.rad,0.015),Q(b,G.rad,0.015),Q(b,G.rad,-0.015),Q(a,G.rad,-0.015)],'rm_dark',1,0.02,[Math.cos(a),0,Math.sin(a)]); }
+    for(const s of G.spokes){ const a=s*DEG, C=Math.cos(a), S=Math.sin(a), w=0.018; fc(o,[P(-S*w,C*w,0.012),P(C*G.rimIn-S*w,S*G.rimIn+C*w,0.012),P(C*G.rimIn+S*w,S*G.rimIn-C*w,0.012),P(S*w,-C*w,0.012)],'rm_metal',0.5,0.03,n); }
+    fc(o,ngon(8,G.hubR,(a,b)=>P(a,b,0.02)),'rm_metal',1,0.04,n); o.push(...tube(P(0,0,0),P(0,0,-0.36),0.03,'rm_metal',-0.2)); return o; }
   // ==== YARD CORE, part 3: decks, terraces, storeys, doors, stairs, rails, water, lamps =========================
   const R_=0.23, STEP=0.34;                                                                    // the walker: his radius, and the step he takes without a stair
   // every floor out of doors: its outline, height, what stands on it. key: the picture shown while one stands there
@@ -246,17 +264,6 @@
     if(o.dk) obPoly(o.dk,null), DECKS[o.dk].obs[DECKS[o.dk].obs.length-1]={ ring:ngon(12,r+e,(a,b)=>[x+a,y+b]) }; return o; }
 
   // ---- lamps: every light has a drawn fitting, and the place in the data is the fitting's own lens -------------------------------
-  // kinds: down (in a ceiling), step (low in a wall), post, pool, under (below the water), pad, flood, side, mast, stern, anchor, room
-  const LAMPS=[]; const LAMP_COL={ down:'warm', step:'warm', post:'warm', pool:'pool', under:'sea', pad:'green', flood:'white', port:'red', star:'green', mast:'white', stern:'white', anchor:'white', room:'warm', steam:'white' }, LAMP_R={ down:3.4, step:1.6, post:2.6, pool:3.0, under:5.0, pad:0.9, flood:7, port:0.8, star:0.8, mast:0.8, stern:0.8, anchor:0.8, room:4.2 };
-  function lamp(id,kind,p,o){ o=Object.assign({ lv:cLV, dir:[0,0,-1], colour:LAMP_COL[kind], reach:LAMP_R[kind]||2 },o); const f=[], [x,y,z]=p, g=o.glow||'glow'; if(o.dk&&kind!=='down') ob(o.dk,x-0.16,x+0.16,y-0.16,y+0.16);
-    if(kind==='down'){ f.push(...box(x-0.11,x+0.11,y-0.11,y+0.11,z,z+0.04,'steel',{ bot:1 })); pZ(f,-1,z-0.004,x-0.07,x+0.07,y-0.07,y+0.07,g,1,0.02); }
-    else if(kind==='step'){ const n=o.n||[0,-1,0], u=[-n[1],n[0],0]; const q=(a,c,e)=>[x+u[0]*a+n[0]*e,y+u[1]*a+n[1]*e,z+c]; fc(f,[q(-0.12,-0.06,0.015),q(0.12,-0.06,0.015),q(0.12,0.06,0.015),q(-0.12,0.06,0.015)],'steel',0,0.03,n); fc(f,[q(-0.09,-0.035,0.02),q(0.09,-0.035,0.02),q(0.09,0.035,0.02),q(-0.09,0.035,0.02)],g,1,0.05,n); }
-    else if(kind==='post'){ f.push(...cyl([x,y,z-(o.h||0.7)],[x,y,z-0.06],0.05,0.04,5,'steel',0)); f.push(...cbox(x-0.07,x+0.07,y-0.07,y+0.07,z-0.08,z+0.08,0.03,g,{ bs:1, bt:0.4 })); }
-    else if(kind==='pool'||kind==='under'){ const n=vn(o.n||[0,1,0]), K=frame([0,0,0],n), q=(r,e)=>ngon(8,r,(a,b)=>va(va([x,y,z],vm(n,e)),va(vm(K.r,a),vm(K.u,b)))); fc(f,q(0.13,0.012),'steel',0,0.03,n); fc(f,q(0.09,0.02),kind==='under'?'tile':g,kind==='under'?4:1,0.05,n); }
-    else if(kind==='pad'){ f.push(...cyl([x,y,z-0.05],[x,y,z],0.10,0.09,8,'steel',-0.2)); f.push(...cyl([x,y,z],[x,y,z+0.05],0.06,0.05,6,o.glow||'glowN',9)); }
-    else if(kind==='flood'){ const n=vn(o.dir); f.push(...cbox(x-0.13,x+0.13,y-0.10,y+0.10,z-0.10,z+0.12,0.03,'iron',{ bs:0.4, bt:1 })); const K=frame([0,0,0],n); fc(f,ngon(6,0.08,(a,b)=>va(va([x,y,z],vm(n,0.15)),va(vm(K.r,a),vm(K.u,b)))),g,1,0.06,n); }
-    else { const c={ port:'glowN', star:'glowN' }[kind]||'glow', cb={ port:-9, star:9 }[kind]; f.push(...cbox(x-0.09,x+0.09,y-0.09,y+0.09,z-0.12,z-0.05,0.03,'iron',{ bs:0.6, bt:1 })); f.push(...cbox(x-0.06,x+0.06,y-0.06,y+0.06,z-0.05,z+0.09,0.02,c,{ bs:cb||1, bt:cb||0.5 })); }
-    const lv=o.lv; stamp(f,lv,'trim',false); for(const q of f) F.push(q); LAMPS.push({ id, kind, x, y, z, dir:o.dir, lv, colour:o.colour, reach:o.reach, part:o.part||null, faces:f.length }); return f; }
   // a line of light tucked under an edge: a strip of the lit paint; a glow, not a lamp that throws a pool
   const glowLine=(P,h,out,m)=>{ const f=[]; for(let i=0;i+1<P.length;i++){ const a=P[i], b=P[i+1], n=[b[1]-a[1],a[0]-b[0],0]; fc(f,[a,b,[b[0],b[1],b[2]+h],[a[0],a[1],a[2]+h]],m||'glow',0.6,0.03,vm(n,out||1)); } return f; };
 
@@ -358,11 +365,6 @@
   // the stairs inside: drawn on the floors named in draw
   const FL=[]; const flight=(id,o)=>{ FL.push(Object.assign({ id, ax:'y' },o)); return FL[FL.length-1]; };
 
-  const WHEEL_GEO={ rad:0.19, rimIn:0.158, rake:-20, seg:16, hubR:0.05, spokes:[0,180,270], col:0.10 };   // the fleet's wheel, seated fit 30 of 30
-  function wheelFaces(H_){ const G=WHEEL_GEO, r=G.rake*DEG, v=[0,Math.sin(-r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], o=[], c=[H_.x,H_.y,H_.z], P=(a,b,d)=>[c[0]+a,c[1]+b*v[1]+d*n[1],c[2]+b*v[2]+d*n[2]];
-    for(let k=0;k<G.seg;k++){ const a=2*Math.PI*k/G.seg, b=2*Math.PI*(k+1)/G.seg, Q=(t,rr,d)=>P(Math.cos(t)*rr,Math.sin(t)*rr,d); fc(o,[Q(a,G.rimIn,0.015),Q(a,G.rad,0.015),Q(b,G.rad,0.015),Q(b,G.rimIn,0.015)],'rm_dark',2,0.02,n); fc(o,[Q(a,G.rad,0.015),Q(b,G.rad,0.015),Q(b,G.rad,-0.015),Q(a,G.rad,-0.015)],'rm_dark',1,0.02,[Math.cos(a),0,Math.sin(a)]); }
-    for(const s of G.spokes){ const a=s*DEG, C=Math.cos(a), S=Math.sin(a), w=0.018; fc(o,[P(-S*w,C*w,0.012),P(C*G.rimIn-S*w,S*G.rimIn+C*w,0.012),P(C*G.rimIn+S*w,S*G.rimIn-C*w,0.012),P(S*w,-C*w,0.012)],'rm_metal',0.5,0.03,n); }
-    fc(o,ngon(8,G.hubR,(a,b)=>P(a,b,0.02)),'rm_metal',1,0.04,n); o.push(...tube(P(0,0,0),P(0,0,-0.36),0.03,'rm_metal',-0.2)); return o; }
 
   // ---- how each thing is drawn. z the floor under it. S(..) is a block with softened corners. No words, no numbers, no maker's name ------
   const FXD={};
@@ -458,7 +460,7 @@
       // floors
       for(const r of V.rooms){ const fl=stripPoly(r.poly,V.wells.filter(w=>w[1]>r.x0&&w[0]<r.x1&&w[3]>r.y0&&w[2]<r.y1),z,r.floor,0.1); const st=r.floor==='rm_oak'?0.5:r.floor==='rm_marble'||r.floor==='rm_tile'?0.9:r.floor==='rm_steel'?1.1:0; if(st){ const xs=r.poly.map(p=>p[0]), a=Math.min(...xs), b=Math.max(...xs); for(let x=Math.ceil(a/st)*st;x<b;x+=st){ const [p,q]=spanY(r.poly,x); if(q-p<0.4) continue; let u=p; const ws=V.wells.filter(w=>x>w[0]&&x<w[1]&&w[3]>p&&w[2]<q).sort((g,h)=>g[2]-h[2]); for(const w of ws){ if(w[2]>u+0.1) pZ(fl,1,z+0.004,x-0.012,x+0.012,u,w[2],r.floor,-0.9,0.01); u=Math.max(u,w[3]); } if(q>u+0.1) pZ(fl,1,z+0.004,x-0.012,x+0.012,u,q,r.floor,-0.9,0.01); } if(st>0.8){ const ys=r.poly.map(p=>p[1]), c=Math.min(...ys), d=Math.max(...ys); for(let y=Math.ceil(c/st)*st;y<d;y+=st){ const [p,q]=spanX(r.poly,y); let u=p; const ws=V.wells.filter(w=>y>w[2]&&y<w[3]&&w[1]>p&&w[0]<q).sort((g,h)=>g[0]-h[0]); for(const w of ws){ if(w[0]>u+0.1) pZ(fl,1,z+0.004,u,w[0],y-0.012,y+0.012,r.floor,-0.9,0.01); u=Math.max(u,w[1]); } if(q>u+0.1) pZ(fl,1,z+0.004,u,q,y-0.012,y+0.012,r.floor,-0.9,0.01); } } } giv(fl,lv,'floor'); }
       // the outer wall from inside: panel, window, panel
-      { const wl=[], win=V.win||(()=>true), sb=V.sill, hd=V.head; for(const R of V.rings) for(let i=0,n=R.length;i<n;i++){ const a=R[i], b=R[(i+1)%n], N=[-(b[1]-a[1]),b[0]-a[0],0], len=Math.hypot(b[0]-a[0],b[1]-a[1]); if(len<1e-4||(V.rings.length>1&&within((a[0]+b[0])/2-N[0]/len*0.1,(a[1]+b[1])/2-N[1]/len*0.1))) continue; const parts=Math.max(1,Math.round(len/1.7)); for(let k=0;k<parts;k++){ const p=[lerp(a[0],b[0],k/parts),lerp(a[1],b[1],k/parts)], q=[lerp(a[0],b[0],(k+1)/parts),lerp(a[1],b[1],(k+1)/parts)], w=win((p[1]+q[1])/2,(p[0]+q[0])/2), ln=(r,h)=>V.lean?[...V.lean(r[0],r[1],(h-z)/(zt-z)),h]:[...r,h], W_=(z0,z1,m,t,db)=>fc(wl,[ln(p,z0),ln(q,z0),ln(q,z1),ln(p,z1)],m,t,db||0,N); if(!w){ W_(z,z+0.95,'rm_wain',0); W_(z+0.95,zt,'rm_wall',0); } else { const s0=w.length?w[0]:sb, s1=w.length?w[1]:hd; W_(z,z+s0,'rm_wain',0); W_(z+s0,z+s1,'glas',1.4); W_(z+s1,zt,'rm_wall',0); if(k||parts>1||len>1) { const d=[(q[0]-p[0])/Math.max(len/parts,0.01)*0.04,(q[1]-p[1])/Math.max(len/parts,0.01)*0.04]; fc(wl,[[...p,z+s0],[p[0]+d[0],p[1]+d[1],z+s0],[p[0]+d[0],p[1]+d[1],z+s1],[...p,z+s1]],'rm_wall',-0.4,0.02,N); } } } } giv(wl,lv,'lining'); }
+      { const wl=[], win=V.win||(()=>true), sb=V.sill, hd=V.head; for(const R of V.rings) for(let i=0,n=R.length;i<n;i++){ const a=R[i], b=R[(i+1)%n], N=[-(b[1]-a[1]),b[0]-a[0],0], len=Math.hypot(b[0]-a[0],b[1]-a[1]); if(len<1e-4||(V.rings.length>1&&within((a[0]+b[0])/2-N[0]/len*0.1,(a[1]+b[1])/2-N[1]/len*0.1))) continue; const parts=Math.max(1,Math.round(len/1.7)); for(let k=0;k<parts;k++){ const p=[lerp(a[0],b[0],k/parts),lerp(a[1],b[1],k/parts)], q=[lerp(a[0],b[0],(k+1)/parts),lerp(a[1],b[1],(k+1)/parts)], w=win((p[1]+q[1])/2,(p[0]+q[0])/2), ln=(r,h)=>V.lean?[...V.lean(r[0],r[1],(h-z)/(zt-z)),h]:[...r,h], W_=(z0,z1,m,t,db)=>fc(wl,[ln(p,z0),ln(q,z0),ln(q,z1),ln(p,z1)],m,t,db||0,N); if(!w){ W_(z,z+0.95,'rm_wain',0); W_(z+0.95,zt,'rm_wall',0); } else { const s0=w.length?w[0]:sb, s1=w.length?w[1]:hd; W_(z,z+s0,'rm_wain',0); W_(z+s0,z+s1,'glas',1.4); W_(z+s1,zt,'rm_wall',0); if(k||parts>1||len>1) { const d=[(q[0]-p[0])/Math.max(len/parts,0.01)*0.04,(q[1]-p[1])/Math.max(len/parts,0.01)*0.04]; const pd=[p[0]+d[0],p[1]+d[1]]; fc(wl,[ln(p,z+s0),ln(pd,z+s0),ln(pd,z+s1),ln(p,z+s1)],'rm_wall',-0.4,0.02,N); } } } } giv(wl,lv,'lining'); }
       // the hull above and ahead of the rooms, lined, so that a cutaway never shows the back of her plating or the sea through her
       if(V.hull||V.partHull){ const wl=[], h0=V.partHull?V.parts[V.partHull.indexOf(true)]:V.H, ua=uAt(h0[0][1],zt), yb=h0[h0.length-1][1], ub=uAt(yb,z), U=[ua,ub].concat(COLS.filter((u,i)=>u>ua+0.004&&(u>ub?1:i%2)&&Math.abs(u-ub)>0.006)).sort((a,b)=>a-b), P=(s,u,q)=>[s*Math.max(0.02,xAt(u,q)-0.42),yAtU(u,q)-(u>0.999?0.35:0),q], fl=[], top=(u)=>Math.max(zt,Math.min(sheerU(u)-0.06,_floorAt(yAtU(u,sheerU(u)))-0.03));
         for(let i=0;i+1<U.length;i++){ const a=U[i], b=U[i+1], fw=a>=ub-1e-6, lo=fw?z:zt; for(const s of [-1,1]) for(let k=0,n=fw?3:1;k<n;k++){ if(top(a)-lo<0.05&&top(b)-lo<0.05) continue; const h=(u,t)=>P(s,u,lerp(lo,top(u),t)); fc(wl,[h(a,k/n),h(b,k/n),h(b,(k+1)/n),h(a,(k+1)/n)],'rm_steel',-9,0,[-s,0,0]); } if(fw) fc(fl,[P(-1,a,z),P(1,a,z),P(1,b,z),P(-1,b,z)],'rm_steel',-9,0,[0,0,1]); }
@@ -631,7 +633,7 @@
   for(const s of S2) for(const [x,y] of [[5.55,-29.6],[5.75,-20.0]]) bitts(s*x,y,Z_MAIN,'main_deck',{ dk:'main' });
 
   // ==== the rooms ====
-  const leanOf=(back,inn,y0,y1)=>(x,y,t)=>{ const k=sm(y0,y1,y)*(t*1.06+0.02); return [x-Math.sign(x)*Math.min(Math.abs(x),inn*k),y-back*k]; };
+  const leanOf=(back,inn,y0,y1)=>(x,y,t)=>{ const k=sm(y0,y1,y)*(t*1.12+0.07); return [x-Math.sign(x)*Math.min(Math.abs(x),inn*k),y-back*k]; };
   // the lowest floor: beach club, garage, engines, gym, four guest suites, the crew forward
   const HL=planOf((y)=>Math.min(half(y,4.32),half(y,6.4))-0.28,-31.95,26.4,30), PORTS=(y)=>y>0.6&&y<26.8&&((y-0.6)%2.75)<1.7||(y>-23.8&&y<-22.0)?[0.5,1.16]:(y>-29.8&&y<-25)?[0.1,2.0]:null;
   floorPlan('below',{ key:'below', hull:true, z0:Z_PLAT, zt:6.46, H:HL, win:PORTS });
