@@ -53,6 +53,10 @@ namespace HiddenHarbours.Art
         [Tooltip("The lantern's colour (a wick's warm flame).")]
         [SerializeField] private Color _lanternColor = new Color(1f, 0.78f, 0.48f, 1f);
 
+        [Tooltip("How high above the boards a lantern's light on somebody aboard is measured, metres: the chest of a person " +
+                 "sitting. A lantern lights their side, where a flood overhead lights them as the deck at their feet.")]
+        [Range(0f, 1.5f)] [SerializeField] private float _lanternChestMetres = 0.6f;
+
         [Tooltip("A pole flood: the open working deck aft of its pole, its crew and gear, from over their heads.")]
         [SerializeField] private Glow _poleFlood = new Glow(3.6f, 2.2f);
         [Tooltip("The pole flood's colour (the deck light's warm work flood).")]
@@ -154,6 +158,7 @@ namespace HiddenHarbours.Art
         /// spill's screen-space pool stands down, <see cref="BoatLampPresets.ApplyWallSpill"/>).</summary>
         public bool ThrowsWindowLight => _enabled && _windowSpill.Strength > 0f && _windowSpill.ReachMetres > 0f;
         public float WindowSpillHalfAngleDegrees => Mathf.Clamp(_windowSpillHalfAngleDegrees, 10f, 89f);
+        public float LanternChestMetres => Mathf.Clamp(_lanternChestMetres, 0f, 1.5f);
         public float FigureMostLight => Mathf.Clamp(_figureMostLight, 0f, 2f);
 
         /// <summary>The way a lamp of this kind is screened, rig metres, or zero for one that shows all round:

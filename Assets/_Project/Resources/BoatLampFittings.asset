@@ -804,6 +804,7 @@ MonoBehaviour:
     Reason: 'A dory carries no wiring: a lantern on a short post on her middle thwart,
       behind the rower''s back, near enough to light him.'
     ReachMetres: 3.2
+    Strength: 1
     StationShare: 0.6
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
@@ -939,6 +940,7 @@ MonoBehaviour:
     Reason: 'A canoe carries no wiring: a lantern on a short post on her forward
       seat.'
     ReachMetres: 0
+    Strength: 1
     StationShare: 0
   WorkLights:
   - HullId: hullmesh.canoe_iso
