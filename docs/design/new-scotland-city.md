@@ -1,7 +1,8 @@
 # New Scotland, the city: the plan
 
-**Status: proposed.** Art and plan only. Nothing here has been run in the game. The numbers live in
-`docs/art/rigs/new-scotland-2/ground/places2.cjs` and `plan.json`; this page says them in plain words. Names are proposals. Built after the first release.
+**Status: proposed, and drawn.** Art and plan only. Nothing here has been run in the game. The numbers live in
+`docs/art/rigs/new-scotland-2/ground/places2.cjs` and `plan.json`; this page says them in plain words. Names are proposals. Built after the first release. The pictures are in
+[`review/`](../art/rigs/new-scotland-2/review), twelve sheets; what the game needs is in [`new-scotland-2-intake.md`](../art/new-scotland-2-intake.md).
 
 ## For the chart: the rectangle and the goods
 
@@ -41,6 +42,10 @@ You come in past the light, and behind the quay the whole hill is stone and wind
 Finnigan's Landing is a brick city on flat ground between rivers. This one is **steep, stone, and turned to the sea**: terraces held by granite walls,
 stairs between the houses, long warehouses with hoists and iron bridges, a crane that stands over every roof but one, and a tram on a rope.
 
+![The whole city, by day and at dusk](../art/rigs/new-scotland-2/review/12-the-whole-city.png)
+
+Beside each other in black, and in one screen each: [sheet 6](../art/rigs/new-scotland-2/review/06-in-black.png). From the quay to the upper terraces, beside a piece of Finnigan's Landing: [sheet 5](../art/rigs/new-scotland-2/review/05-first-picture.png).
+
 ## The two ways to make room
 
 ![Two ways](../art/rigs/new-scotland-2/review/01-two-ways.png)
@@ -50,7 +55,7 @@ stairs between the houses, long warehouses with hoists and iron bridges, a crane
    about it. It can be built first and loaded alone. It needs only 280 m of depth, half of what was allowed.
 
 **I recommend the second.** The price is one seam that has to be invisible. It runs along the back gardens below High Street, where nothing is built across it, and
-the ground, the heights and the streets are made from one drawing and cut afterwards.
+the ground, the heights and the streets are made from one drawing and cut afterwards. [Sheet 11](../art/rigs/new-scotland-2/review/11-joins.png) shows it from close by.
 
 ## Coming in
 
@@ -58,7 +63,8 @@ the ground, the heights and the streets are made from one drawing and cut afterw
   now the street from the quay goes on up: two cars on a rope, one going up, one coming down.
 - **By your own ship.** The same lane, the same lights, the same berths and depths. Nothing on the water moved. The slip lies along the lane's end, so you sail
   past the hull that is being built, close enough to count her ribs.
-- **On foot over the hill.** The old bench on the hill keeps its view of the way home, from south round to west. The top of the tram has a wider one, nineteen metres higher.
+- **On foot over the hill.** The old bench on the hill keeps its view of the way home, from south round to west. It loses a little of it, 8 of 72 degrees
+  of open water, behind the smallest new roofs. The top of the tram has a second one, nineteen metres higher, over the chimneys to the same water.
 
 ## What a player does there
 
@@ -71,7 +77,7 @@ thing is worth more in the month when nobody else has it, and that a dry floor b
 customs house wants to see your papers when you come from another city, and is slow and polite about it. In the shipping office hangs the board with what the other
 two cities want this week: stone and spruce for Finnigan's Landing, chain, rope and cut stone for Kingsbridge. Steel plate and grain come back. A hold never has to sail empty.
 
-*The yard* is the reason to come back. You order your big ship here, and you **watch her grow**. She stands on the slip for four seasons of work: ribs, then plates, then a deck
+*The yard* is the reason to come back. You order your big ship here, and you **watch her grow** ([sheet 8](../art/rigs/new-scotland-2/review/08-the-ship.png)). She stands on the slip for four seasons of work: ribs, then plates, then a deck
 and a house, then paint and flags. You are not only waiting. The yard asks for what it lacks, and it is on your way: plate from Kingsbridge, squared timber from Port St. Aubin, a casting that is
 ready at the foundry but must come round from the works. What you bring early, she gains early. In the mould loft you choose her lines on the floor, in chalk. On launch day the whole hill comes
 down the stairs, you break the bottle, and she goes in backwards with a noise you will remember. Ships you own come back here too, to the dry dock, once a year.
@@ -92,6 +98,14 @@ ships came in before the buoys, and it still works, at night, when the buoys are
 | Autumn | **launch day**, once a year, on the big tide; the warehouses fill, prices move |
 | Winter | the slip is empty and a new keel is laid; ice on the stairs and sand from a bucket; the concert hall is lit; a warehouse floor bought in summer pays for itself |
 
+## Ten places in the player's own window
+
+The slip in autumn and on launch day, the time ball at noon, washing out, the market on Saturday, the quarry, the stairs in ice: [sheet 9](../art/rigs/new-scotland-2/review/09-key-scenes-day.png).
+The warehouses in rain, the two cars passing, one window lit late, the ferry from the look-out: [sheet 10](../art/rigs/new-scotland-2/review/10-key-scenes-evening.png).
+
+**The ferry from the upper town** needs a word. The camera looks north, so whoever stands at the look-out has the sea behind the picture's lower edge. There is a brass telescope on the wall:
+one looks through it and sees the ferry, larger than she would be from there.
+
 ## Its day
 
 The yard's whistle and the ferry are its clock. It blows at seven, at noon, at one and at five. ([Sheet 4](../art/rigs/new-scotland-2/review/04-one-day.png))
@@ -111,7 +125,7 @@ That is a quarter fewer buildings than Finnigan's Landing's 162, on an eighth le
 | **The great yard** | the slip with its ship, plate shop, foundry with the whistle, mould loft, joiners' shed, a hammerhead crane 34 m high; beside them today's dry dock |
 | **The warehouse row** | seven granite warehouses of four to six floors on the shore road, with cart doors, hoists and iron bridges from floor to floor; one more bridge goes from the tram street into the loft of the rope works |
 | **Office Street** | customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball on its tower |
-| **The tram** | 283 m of rope, 37 m of climb, about one in six where it is steepest; a station at the quay, an engine house at the top |
+| **The tram** | 283 m of rope, 37 m of climb, one in five and a half where it is steepest; a station at the quay, an engine house at the top |
 | **Halfway** | a tea room on a landing, where the cars pass |
 | **The rows** | Rope Row, Middle Row, Long Row, Back Row: tall stone houses on walls, with closes and stairs between them |
 | **High Street** | shops with flats over them, the library, the concert hall, the hospital with its verandahs, a crescent of seven houses round a small park |
@@ -119,13 +133,24 @@ That is a quarter fewer buildings than Finnigan's Landing's 162, on an eighth le
 | **The east side** | today's road out, now with a small works quarter by the brook: smithy, cooperage, stone cutters, laundry, a small boat shed; Quarry Road; the quarry; spruce |
 
 **Quiet places** between: the hill, which stays bare; the garden above Office Street; the Green below the look-out, kept open for the view; the churchyard; the drying green at the end of Rope Row;
-the whole west side, which is heath and spruce down to deep water.
+the whole west side, which is heath and spruce down to deep water, and the wood along the north.
 
 ## What moves, and why
 
 One piece of today's harbour: **the south wall of the yard**. It goes out 11 to 35 m, round the slip. No other water beside the dock is deep enough to launch
 a ship of 92 m into, and the slip has to lie next to the shops that feed it. The dry dock, the cranes, the quay, the lane and the depths stay as they are. Eight knobs of bare rock, some stacks of logs and
 stone, one light mast and the trees in the gaps give way to houses.
+
+## Settled here, until somebody says otherwise
+
+The brief left these open. I took my own recommendation on each, and everything is drawn that way.
+
+1. **Two regions, not one bigger one.** The numbers of today's harbour stay.
+2. **The rest of the new rectangle stays wild**: spruce to the north, heath and cliff to the west. It keeps the city on its hill and costs no new picture. There is room for more streets later.
+3. **The yard's wall moves out.** It is the only part of today's harbour that moves.
+4. **The hull changes with the calendar at first**, one stage a season. That the player's own order drives her comes later.
+5. **The road up is Quarry Road**, one in eleven at its steepest, so that a long lorry reaches High Street. The tram's street is for the tram and for legs.
+6. **Shops and people carry trade words only.** Where a street needed a name, the name says what is in it.
 
 ## With care
 
