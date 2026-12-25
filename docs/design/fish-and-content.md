@@ -420,6 +420,8 @@ re-prices live). "Tide/Time" abbreviates the windows; full structs live in the a
 
 ### 4.7 Storm-grounds / Ironbound
 
+> Ironbound is now Gannet Head (owner, 2026-12-24). See the names table in [`vision-and-pillars.md`](../vision-and-pillars.md) §5.3.
+
 | id / Name | Rarity | Regions | Depth | Tide / Time | Season | Weather | Gear | Bait | Size | Base | Elas. | Perish | Flags / flavor |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `lumpfish` / Lumpfish | R | IB, SK | Shallows, Inshore | High half / Day | **Spring (roe season)** ↑↑↑ | Rough ok | Gillnet, Handline | — | 25–50 / 1–5 | 13 (roe ↑↑) | 0.30 | Perishable | `Bottom`. Knobbly cling-fish of cold rock; the spring roe ("poor caviar") is the real money. |

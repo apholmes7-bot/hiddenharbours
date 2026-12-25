@@ -49712,7 +49712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d57dae905d3c49ecb66df6ae223a96a4, type: 3}
   m_Name:
   m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.HullTideRide
-  _bakedWaterlineElevation: 5.354004
+  _bakedWaterlineElevation: 0
   _draughtOverrideMetres: -1
 --- !u!210 &2176916220612798629
 SortingGroup:

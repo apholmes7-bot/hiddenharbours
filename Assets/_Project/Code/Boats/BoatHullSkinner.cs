@@ -858,7 +858,7 @@ namespace HiddenHarbours.Boats
         /// her) and her draught is read live off the hull she is. A rig that knows better calls
         /// <see cref="HullTideRide.Configure"/>.</para>
         /// </summary>
-        private static void EnsureTideRide(GameObject root)
+        internal static void EnsureTideRide(GameObject root)
         {
             if (root.GetComponent<HullTideRide>() == null) root.AddComponent<HullTideRide>();
         }
