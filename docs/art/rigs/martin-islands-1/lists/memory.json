@@ -1,0 +1,13 @@
+{
+ "schema": "martin-islands/memory@2",
+ "note": "RGBA, four bytes a pixel, nothing compressed: everything in bake/, people, birds and seals with it. The ships of the fleet are not counted: the game has them. Ground maps are counted as the splat surface holds them.",
+ "fields": {
+  "layers": "the folder of bake/ and the layer",
+  "pictures": "how many",
+  "onDisk": "bytes",
+  "inMemory": "bytes",
+  "megabytes": "sums, in megabytes of 1,048,576 bytes"
+ },
+ "layers": {"buildings day":{"pictures":53,"onDisk":356165,"inMemory":12501684},"buildings height":{"pictures":53,"onDisk":247474,"inMemory":12501684},"buildings night":{"pictures":53,"onDisk":19589,"inMemory":994424},"buildings normal":{"pictures":53,"onDisk":104823,"inMemory":12501684},"buildings snow":{"pictures":53,"onDisk":121434,"inMemory":12066960},"life day":{"pictures":1,"onDisk":10541,"inMemory":622120},"life height":{"pictures":1,"onDisk":7368,"inMemory":622120},"life normal":{"pictures":1,"onDisk":4273,"inMemory":622120},"people day":{"pictures":2,"onDisk":122082,"inMemory":1585980},"people height":{"pictures":2,"onDisk":146133,"inMemory":1585980},"people normal":{"pictures":2,"onDisk":172648,"inMemory":1585980},"people over":{"pictures":2,"onDisk":216,"inMemory":640},"pieces day":{"pictures":10,"onDisk":692387,"inMemory":24872668},"pieces height":{"pictures":10,"onDisk":1022980,"inMemory":24872668},"pieces normal":{"pictures":10,"onDisk":576482,"inMemory":24872668},"pieces over":{"pictures":9,"onDisk":214138,"inMemory":17741844}},
+ "megabytes": {"a summer day: colour alone":37.7,"normals":37.7,"heights":37.7,"colour, normals and heights":113.2,"the same with normals at half size and heights in two bytes":66.1,"a summer night, all of it":131.1,"everything":142.6,"ground: height, still water, six splats at 2080 x 2400":133.3,"the bar's two other places: two height patches of 1120 x 940":4}
+}

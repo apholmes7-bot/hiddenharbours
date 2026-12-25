@@ -1,0 +1,65 @@
+{
+ "schema": "martin-islands/range-card@1",
+ "note": "the card with the two range boards. Lay view, back, front one on the other, corner on corner; move back sideways by the rule; keep what is outside the glass hidden",
+ "size": [
+  124,
+  124
+ ],
+ "glass": {
+  "middle": [
+   61.5,
+   61.5
+  ],
+  "radius": 56
+ },
+ "where": {
+  "screen": "top, middle",
+  "from": {
+   "y": [
+    -470,
+    -168
+   ]
+  },
+  "line": "channelX of the bar as it lies now, in lists/placements.json under bar; the first version has bar.mis_a, 40",
+  "off": "more than 60 m from the line"
+ },
+ "rule": {
+  "pixelsPerMetre": 1.2,
+  "most": 24,
+  "how": "round((boat x - channelX) * pixelsPerMetre), no more than most to either hand; above 0 the back mark goes right",
+  "onTheLine": "the red runs unbroken",
+  "oneStripe": "five metres",
+  "boardsClear": "at the stakes, nineteen metres"
+ },
+ "layers": {
+  "day": {
+   "view": "view_day.png",
+   "back": "back_day.png",
+   "front": "front_day.png"
+  },
+  "winter": {
+   "view": "view_winter.png",
+   "back": "back_day.png",
+   "front": "front_day.png"
+  },
+  "night": {
+   "view": "view_night.png",
+   "back": "back_night.png",
+   "front": "front_night.png"
+  },
+  "winter_night": {
+   "view": "view_winter_night.png",
+   "back": "back_night.png",
+   "front": "front_night.png"
+  },
+  "fog": {
+   "view": "view_fog.png"
+  }
+ },
+ "examples": {
+  "example_in_line.png": 0,
+  "example_apart_right.png": 12,
+  "example_apart_left.png": -12,
+  "example_night.png": 0
+ }
+}
