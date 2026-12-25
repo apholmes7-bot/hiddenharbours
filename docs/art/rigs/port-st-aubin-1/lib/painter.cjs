@@ -82,8 +82,11 @@ for (const k of ['curb', 'fanUnit', 'stack', 'ridgeVent', 'hatch', 'pipe']) F[k]
 
 /* ---- out: a cell the scenes read, and the files the game side takes */
 const rgbaOf = (cv) => cv.ink() ? cv.rgba() : null;
-function cell(L, extra) { L.finish(); return Object.assign({ name: L.name, w: L.w, h: L.h, px: L.px, py: L.py, day: L.day.rgba(), snow: rgbaOf(L.snow), night: rgbaOf(L.night), sign: rgbaOf(L.sign), fest: rgbaOf(L.fest), festNight: rgbaOf(L.festNight), normal: L.normals(), height: L.heights(), floor: L.floor ? rgbaOf(L.floor) : null, lamps: L.lamps, strings: L.strings, doors: L.doors }, L.info || {}, extra || {}); }
+/* a fire people work at. fn paints it, day and night; the day picture keeps what was there before, a cold hearth, and the fire by day goes to a layer of its own, which lies over the day only in its hours */
+const burn = (L, fn) => { const d = L.day, was = d.d.slice(), of = d.of.slice(); fn(); L.burnt = L.burnt || new Map(); for (let i = 0; i < was.length; i++) if (d.d[i] !== was[i]) { const q = L.burnt.get(i); L.burnt.set(i, [q ? q[0] : was[i], q ? q[1] : of[i], d.d[i]]); } };
+const quench = (L) => { const v = new K.Canvas(L.w, L.h), d = L.day; v.d = new Uint16Array(L.w * L.h); for (const [i, [was, of, hot]] of L.burnt || []) if (d.d[i] && K.RAMP_OF[d.d[i]] === K.RAMP_OF[hot]) { v.d[i] = d.d[i]; d.d[i] = was; d.of[i] = of; } L.burnt = null; v.clean(1, null); return v; };
+function cell(L, extra) { L.finish(); const fire = quench(L); return Object.assign({ name: L.name, w: L.w, h: L.h, px: L.px, py: L.py, day: L.day.rgba(), snow: rgbaOf(L.snow), night: rgbaOf(L.night), sign: rgbaOf(L.sign), fest: rgbaOf(L.fest), festNight: rgbaOf(L.festNight), normal: L.normals(), height: L.heights(), floor: L.floor ? rgbaOf(L.floor) : null, lamps: L.lamps, strings: L.strings, doors: L.doors }, L.info || {}, extra || {}, { fire: rgbaOf(fire) }); }
 const piece = (name, w, h, o) => new Piece(name, w, h, o);
 /* a stage for things that stand on the ground: px, py the middle of the front edge */
 function stage(name, w, h, o) { const L = piece(name, w, h, Object.assign({ px: Math.round(w / 2), py: h - 12 }, o)); L.floor = new K.Canvas(w, h); return L; }
-module.exports = { K, F, G, T, P, S, PX, GY, UZ, c, rng, Piece, piece, stage, cell, lobe: K.lobe, wander: K.wander, text: K.text, textWidth: K.textWidth, png: K.png, unpng: K.unpng, RAMPS: K.RAMPS };
+module.exports = { K, F, G, T, P, S, PX, GY, UZ, c, rng, Piece, piece, stage, cell, burn, lobe: K.lobe, wander: K.wander, text: K.text, textWidth: K.textWidth, png: K.png, unpng: K.unpng, RAMPS: K.RAMPS };

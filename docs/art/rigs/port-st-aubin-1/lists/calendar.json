@@ -13,6 +13,6 @@
   {"id":"day.psa_market","every":"Saturday, 07:36 to 13:24"},
   {"id":"day.psa_sunday","every":"Sunday; church out at eleven"},
   {"id":"day.psa_launch","every":"once a season but not in HardWinter, on the biggest tide of that season","what":"a hull goes down the ways"},
-  {"id":"day.psa_packet","every":"every day the river is open but Sunday: in by six, away at noon"}
+  {"id":"day.psa_packet","every":"every day the river is open but Sunday and launch day: in by six, away at noon"}
  ]
 }

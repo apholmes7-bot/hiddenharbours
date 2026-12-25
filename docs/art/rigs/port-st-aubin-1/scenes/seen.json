@@ -1,0 +1,12 @@
+{
+"1": {"sa_hail":1},
+"2": {"sa_crank_e":1,"sa_crank_w":1,"sa_wave":0.95},
+"3": {"sa_mallet":1,"sa_auger":1,"sa_hot_plank":1,"sa_yard_master":1,"sa_adze":1},
+"4": {"sa_sweep":1,"sa_baker":1,"sa_shawl_basket":1,"sa_bread_van":1,"sa_bread_girl":1,"sa_bike_walk":1},
+"5": {"sa_kid_pair":1,"sa_pair_arm":1,"sa_talk_d":0.98,"sa_talk_c":1,"sa_stall_apples":0.86,"sa_bargain":1,"sa_stall_syrup":1,"sa_stall_bread":1,"sa_stall_wool":1,"sa_taste":1,"sa_shawl_basket_b":1,"sa_mother_child":1,"sa_old_cane":1,"sa_sunday_woman":1,"sa_look_b":1,"sa_carry_cheese":1,"sa_sailor":1,"sa_bike_walk":1},
+"6": {"sa_pair_walk":1,"sa_axe":1},
+"7": {"sw_sled_man":1,"sw_taffy_pour":1,"sw_taffy_kids":1,"sw_sugar_man":1,"sw_sap_pails":1},
+"8": {"sa_lean_wait":1,"sa_run_shawl":1},
+"9": {"sw_shawl_basket_b":0.7,"sw_axe":1,"sw_carter":0.97,"sw_ice_fish_b":1},
+"10": {"sw_shovel":0.98,"sw_pair_walk":1}
+}

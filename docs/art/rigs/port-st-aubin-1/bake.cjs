@@ -1,9 +1,9 @@
 'use strict';
 /* node bake.cjs [--out dir]    draws every new piece and writes bake/: a building's layers each to a picture of its own (buildings/<name>_<layer>.png), the loose pieces of a kind together on sheets
    (pieces/<kind>_day, _normal, _height share their places; _over holds snow, night, signs and December, each cut to its ink), and bake/port-st-aubin.json, which says where everything is. The same bytes every time.
-   day: what is there by daylight. snow, night (lit glass and lamps), sign, fest, festNight go over the day at their own pivots.
+   day: what is there by daylight. snow, fire (a hearth or a forge while people work at it; without it the coals are dead), night (lit glass and lamps), sign, fest, festNight go over the day at their own pivots.
    normal: view space, x right, y up, z to the camera, (n x .5 + .5) x 255, empty 128,128,255. height: R x 256 + G = millimetres above -10 m, counted from the ground at the piece's pivot. */
-const fs = require('fs'), path = require('path'), crypto = require('crypto'), { fork } = require('child_process'), png = require('./lib/png.cjs'), HERE = __dirname, OVER = ['snow', 'night', 'sign', 'fest', 'festNight'], MAPS = ['day', 'normal', 'height'], MAX = 2048;
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { fork } = require('child_process'), png = require('./lib/png.cjs'), HERE = __dirname, OVER = ['snow', 'fire', 'night', 'sign', 'fest', 'festNight'], MAPS = ['day', 'normal', 'height'], MAX = 2048;
 const files = ['buildings', 'pieces'].flatMap(d => fs.readdirSync(path.join(HERE, d)).filter(f => f.endsWith('.cjs')).sort().map(f => d + '/' + f)), sha = (b) => crypto.createHash('sha256').update(b).digest('hex'), r3 = (v) => +(+v).toFixed(3);
 const ink = (px, w, h) => { let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1]; };
 const cut = (px, w, b) => { const o = Buffer.alloc(b[2] * b[3] * 4); for (let y = 0; y < b[3]; y++) for (let x = 0; x < b[2] * 4; x++) o[y * b[2] * 4 + x] = px[((y + b[1]) * w + b[0]) * 4 + x]; return o; };

@@ -14,14 +14,15 @@ P.seam = { from: -280, step: 10, z: [.5, -.4, -.7, -1.55, -2.7, -3.65, -4.2, -4.
 /* ---- the shore at mean water. North bank from the west, then the south bank from the west. Walls are true steps, the rest is mud, reed, shingle and grey ledge ---- */
 P.north = [
   [-520, 44], [-476, 45], [-440, 41], [-404, 44], [-366, 40], [-330, 42], [-300, 38], [-272, 41], [-252, 48], [-240, 60], [-229, 64], [-221, 52],
-  [-218, 47], [-182, 47], [-172, 42], [-164, 34], [-161, 30], [-101, 30], [-101, 58], [100, 58], [100, 62], [116, 62], [122, 56], [132, 51], [156, 48], [196, 47], [226, 46], [243, 38], [252, 24], [262, 8], [276, -4], [292, -12], [311, -14], [328, -8], [342, 4],
+  [-218, 47], [-182, 47], [-172, 42], [-164, 34], [-161, 30], [-101, 30], [-101, 58], [100, 58], [100, 62], [122, 62], [122.6, 56], [132, 51], [156, 48], [196, 47], [226, 46], [243, 38], [252, 24], [262, 8], [276, -4], [292, -12], [311, -14], [328, -8], [342, 4],
   [356, 20], [374, 36], [396, 50], [424, 66], [452, 82], [480, 99], [520, 99]];
 P.south = [[-520, -214], [-470, -216], [-424, -221], [-380, -219], [-334, -225], [-290, -231], [-246, -229], [-204, -236], [-160, -240], [-112, -238], [-70, -245], [-20, -252], [30, -254], [66, -250], [94, -246], [126, -249], [168, -257], [220, -262], [280, -266], [340, -267], [410, -270], [480, -279], [520, -290]];
 /* walls: water on the south or west hand. top is the walking height */
 P.quays = [
   { id: 'wall.psa_foundry', a: [-218, 47], b: [-182, 47], top: 3.4, name: 'the foundry\'s landing' },
   { id: 'wall.psa_point_west', a: [-161, 36], b: [-161, 30], top: 3.4 }, { id: 'wall.psa_point', a: [-161, 30], b: [-101, 30], top: 3.4, name: 'the church point' }, { id: 'wall.psa_point_east', a: [-101, 30], b: [-101, 58], top: 3.4, name: 'the church point, its east side' },
-  { id: 'wall.psa_quay', a: [-101, 58], b: [100, 58], top: 3.4, name: 'the long quay' }];
+  { id: 'wall.psa_quay', a: [-101, 58], b: [100, 58], top: 3.4, name: 'the long quay' },
+  { id: 'wall.psa_ramp_west', a: [100, 62], b: [104.6, 62], top: 3.4, name: 'beside the ramp, its west side' }, { id: 'wall.psa_ramp_east', a: [111.4, 62], b: [122, 62], top: 3.4, name: 'beside the ramp, its east side' }];
 P.faces = { quay: 'cut grey stone in uneven courses, iron ladders and hung timbers, weed and a brown line between the tides', terrace: 'field stone laid dry, moss in the joints, an iron rail or a low coping on top' };
 P.quaysteps = [ // stairs let into the walls, coming down to the water
   { id: 'steps.psa_church', wall: 'wall.psa_point', at: [-134, 30], w: 2.4, run: 7.2, along: 'x', to: -1.2, what: 'the small boats\' steps, let into the church point\'s river face; they come up to the east' },
@@ -54,12 +55,14 @@ P.slip = { id: 'slip.psa_yard', x: 146, half: 3, head: { y: 68, z: 3.3 }, foot: 
 P.benches = [
   { id: 'terrace.psa_upper', poly: [[-158, 98], [100, 98], [100, 122], [-158, 122]], z: 10, foot: 4.4, wall: [[-158, 98], [96, 98]] },
   { id: 'ground.psa_lower', poly: [[-170, 74], [100, 74], [100, 97.9], [-170, 97.9]], z: 4, foot: 3.4, wall: null },
-  { id: 'ground.psa_ramp', poly: [[100.4, 66], [124, 66], [124, 76], [100.4, 76]], z: 3.5, foot: 3, wall: null },
+  { id: 'ground.psa_ramp', poly: [[100, 62], [122, 62], [124, 66], [124, 76], [100, 76]], z: 3.5, foot: 3, wall: null },
   { id: 'ground.psa_yard', poly: [[124, 62], [240, 62], [240, 92], [124, 92]], z: 3.6, foot: 3, wall: null },
   { id: 'ground.psa_mill', poly: [[-222, 114], [-190, 114], [-190, 142], [-222, 142]], z: 7.4, foot: 6.4, wall: null },
   { id: 'ground.psa_foundry', poly: [[-216, 62], [-176, 62], [-176, 92], [-216, 92]], z: 4, foot: 3.4, wall: null },
   { id: 'ground.psa_cabin', poly: [[-162, 200], [-136, 200], [-136, 218], [-162, 218]], z: 16.4, foot: 15, wall: null },
   { id: 'ground.psa_pilot', poly: [[286, 4], [318, 4], [318, 22], [286, 22]], z: 4.6, foot: 4, wall: null }];
+P.terrace_ends = [ // from the wall's old end out to where wall and hill meet: x. out: how far the eased ground goes. y: its foot and its head
+  { id: 'end.psa_terrace_east', x: [96, 108], out: 117, y: [80, 98], low: 4, top: 9.9, road: 'road.psa.cote' }, { id: 'end.psa_terrace_west', x: [-158, -170], out: -194, y: [90.9, 104], low: 4, top: null, road: 'road.psa.king_west' }];
 P.bluffs = [ // grey rock standing inland or over the river, seen because it faces south
   { id: 'bluff.psa_point', line: [[246, 40], [262, 27], [282, 22], [304, 23], [326, 22], [344, 32], [358, 46]], foot: 4.4, top: 11.4 },
   { id: 'bluff.psa_yard', line: [[122, 94], [150, 99], [182, 97], [214, 98], [240, 92]], foot: 4.2, top: 9.6 },
@@ -90,6 +93,7 @@ P.lanes = [
   { id: 'lane.psa_wood', name: 'the wood road, up to the sugar bush and over the hill', surface: 'earth', width: 2.8, pts: [[30, 133], [36, 146], [28, 158], [4, 164], [-40, 163.5], [-84, 163], [-112, 176], [-124, 190], [-148, 197], [-172, 206], [-178, 232], [-170, 256], [-176, 284]], z: [13.6, 14, 14.4, 14.6, 14.6, 14.8, 15.4, 16, 16.4, 16.4, 17, 17.6, 18] },
   { id: 'lane.psa_pilot', name: 'the lane round the point', surface: 'earth', width: 2.6, pts: [[232, 70], [240, 58], [250, 40], [262, 21], [276, 15], [288, 12.2], [300, 10.6]], z: [3.6, 3.7, 4, 4.2, 4.5, 4.6, 4.6] },
   { id: 'lane.psa_south', name: 'the south shore road', surface: 'earth', width: 3, pts: [[-480, -262], [-400, -264], [-320, -262], [-230, -265], [-150, -268], [-60, -271], [20, -272], [96, -270], [160, -274], [230, -280]], z: 3.6 },
+  { id: 'lane.psa_ramp', name: 'from the hill street down to the ramp', surface: 'gravel', width: 4, pts: [[107.4, 77.4], [108, 71], [108, 66]], z: [4.1, 3.7, 3.4] },
   { id: 'lane.psa_landing', name: 'to the south landing', surface: 'earth', width: 3, pts: [[96, -270], [95, -256], [94, -246], [94, -238]], z: [3.6, 2.6, .2, -1.8] }];
 P.yards = [ // worn to earth where people work and hang and stack
   [[124, 62], [178, 62.4], [181, 58.4], [214, 58], [232, 60], [240, 63], [240, 92], [124, 94]], [[-216, 60], [-176, 60], [-176, 96], [-216, 94]], [[-56, 90], [58, 90], [58, 97.6], [-56, 97.6]], [[-222, 112], [-192, 112], [-192, 140], [-222, 140]], [[-164, 199], [-134, 199], [-134, 219], [-164, 219]], [[291, 6], [297, 4.4], [309, 5], [314, 9], [312, 15], [305, 18], [293, 17], [289, 11]]];
@@ -103,12 +107,12 @@ P.paths = [
   { id: 'path.psa_mid', name: 'the passage below the bakers\' stair', surface: 'setts', width: 2.6, pts: [[-3, 91.6], [-3, 77]] }, { id: 'path.psa_east', name: 'the passage below the east stair', surface: 'setts', width: 2.4, pts: [[51, 91.6], [51, 77]] },
   { id: 'path.psa_church', name: 'round the church to the street', surface: 'gravel', width: 1.8, pts: [[-111, 38], [-121, 38.6], [-124, 48], [-123.4, 64], [-122, 76]] }, { id: 'path.psa_priest', name: 'to the priest\'s house', surface: 'gravel', width: 1.4, pts: [[-123, 43], [-136, 41.8], [-147, 42.6]] },
   { id: 'path.psa_school', name: 'to the school', surface: 'gravel', width: 1.6, pts: [[-124, 141], [-127, 135], [-138, 133.4]] },
-  { id: 'path.psa_hill_a', name: 'garden path', width: 1.2, pts: [[-94, 136], [-92, 139.4]] }, { id: 'path.psa_hill_b', name: 'garden path', width: 1.2, pts: [[-52, 133], [-52, 138]] }, { id: 'path.psa_hill_c', name: 'garden path', width: 1.2, pts: [[-12, 132], [-12, 137]] }, { id: 'path.psa_hill_d', name: 'garden path', width: 1.2, pts: [[56, 132], [57, 137]] },
+  { id: 'path.psa_hill_a', name: 'garden path', width: 1.2, pts: [[-94, 136], [-92, 139.4]] }, { id: 'path.psa_hill_b', name: 'garden path', width: 1.2, pts: [[-52, 133], [-48.3, 138]] }, { id: 'path.psa_hill_c', name: 'garden path', width: 1.2, pts: [[-12, 132], [-12, 137]] }, { id: 'path.psa_hill_d', name: 'garden path', width: 1.2, pts: [[56, 132], [57, 137]] },
   { id: 'path.psa_farm_1', name: 'farm track', width: 1.8, pts: [[-452, 111], [-452, 116.6], [-440, 126], [-438, 137]] }, { id: 'path.psa_farm_2', name: 'farm track', width: 1.8, pts: [[-409, 111.4], [-410, 117.6], [-398, 128], [-393, 139]] }, { id: 'path.psa_farm_3', name: 'farm track', width: 1.8, pts: [[-364, 112.4], [-364, 118], [-350, 128], [-347, 137]] },
   { id: 'path.psa_farm_4', name: 'farm track', width: 1.8, pts: [[-320, 111.4], [-320, 117.4], [-306, 130], [-302, 141]] }, { id: 'path.psa_farm_5', name: 'farm track', width: 1.8, pts: [[-276, 112.4], [-277, 118], [-266, 128], [-262, 137]] },
-  { id: 'path.psa_shore', name: 'the shore path below the fields', width: 1.2, pts: [[-222, 54], [-232, 70], [-240, 74], [-262, 58], [-300, 50], [-350, 52], [-400, 56], [-470, 57]] },
+  { id: 'path.psa_shore', name: 'the shore path: from the king\'s road down the west side of the brook, then below the fields', width: 1.2, pts: [[-246.6, 110.6], [-245, 97], [-241.4, 84], [-244, 72], [-262, 58], [-300, 50], [-350, 52], [-400, 56], [-470, 57]] },
   { id: 'path.psa_seat', name: 'to the seat on the hill', width: 1.2, pts: [[36, 146], [56, 154], [80, 163], [86, 172], [74, 181], [58, 185], [44, 184]] }, { id: 'path.psa_point_top', name: 'up the point', width: 1.2, pts: [[240, 58], [256, 62], [276, 52], [296, 38], [302, 31]] },
-  { id: 'path.psa_pattern', name: 'to the pattern store', width: 1.6, pts: [[-183, 73], [-180, 80], [-177, 85]] }, { id: 'path.psa_pilot_boat', name: 'to the pilots\' boat house', width: 1.4, pts: [[288, 12.2], [283.4, 10], [283.2, 4], [288, 3]] }, { id: 'path.psa_pilot_float', name: 'from the station down the rock to the float', width: 1.2, pts: [[300, 10.6], [297, 6], [297.6, -2], [297.4, -8.4]] },
+  { id: 'path.psa_pattern', name: 'to the pattern store', width: 1.6, pts: [[-179.2, 72], [-178.4, 79], [-177, 85]] }, { id: 'path.psa_pilot_boat', name: 'to the pilots\' boat house', width: 1.4, pts: [[288, 12.2], [283.4, 10], [283.2, 4], [288, 3]] }, { id: 'path.psa_pilot_float', name: 'from the station down the rock to the float', width: 1.2, pts: [[300, 10.6], [297, 6], [297.6, -2], [297.4, -8.4]] },
   { id: 'path.psa_boom', name: 'to the boom master\'s hut', width: 1.2, pts: [[94, -262.6], [87, -263]] }, { id: 'path.psa_saw', name: 'to the sawpit', width: 1.6, pts: [[214, 74], [226, 78]] },
   { id: 'path.psa_south_a', name: 'farm track', width: 1.8, pts: [[-330, -262], [-330, -256]] }, { id: 'path.psa_south_b', name: 'farm track', width: 1.8, pts: [[-158, -267.6], [-158, -260.4]] }];
 
@@ -166,7 +170,7 @@ P.fields = [ // long and narrow, from the road down to the river and up behind t
   strip(-340, -321, 58, 107, 'potato', '4a'), strip(-319, -298, 58, 107, 'hay', '4b'), strip(-324, -284, 160, 218, 'pasture', '4c'),
   strip(-294, -274, 58, 107, 'oats', '5a'), strip(-272, -252, 66, 107, 'pasture', '5b'),
   strip(-380, -346, -256, -232, 'hay', '6a'), strip(-286, -250, -258, -238, 'oats', '6b'), strip(-250, -206, -258, -242, 'pasture', '6c'), strip(-206, -170, -260, -246, 'potato', '7a'), strip(-470, -400, -256, -228, 'hay', '8a')];
-P.fences = [-432, -387, -342, -296].map((x, i) => ({ id: 'fence.psa_' + (i + 1), what: 'split cedar rails, laid zigzag', pts: [[x, 58], [x, 108]] })).concat([-432, -370, -326].map((x, i) => ({ id: 'fence.psa_up_' + (i + 1), what: 'split cedar rails, laid zigzag', pts: [[x, 156], [x, 220]] })));
+P.fences = [[-432, 55.2], [-387, 58], [-342, 58], [-296, 58]].map(([x, y], i) => ({ id: 'fence.psa_' + (i + 1), what: 'split cedar rails, laid zigzag', pts: [[x, y], [x, y + 50]] })).concat([-432, -370, -326].map((x, i) => ({ id: 'fence.psa_up_' + (i + 1), what: 'split cedar rails, laid zigzag', pts: [[x, 156], [x, 220]] })));
 P.gardens = [ // small, dug, by the houses
   { id: 'garden.psa_priest', poly: [[-158, 41], [-154, 41], [-154, 55], [-158, 55]] }, { id: 'garden.psa_a', poly: [[-126, 115.6], [-112, 115.6], [-112, 124], [-126, 124]] }, { id: 'garden.psa_b', poly: [[-68, 117], [-54, 117], [-54, 126], [-68, 126]] }, { id: 'garden.psa_c', poly: [[-16, 116.6], [0, 116.6], [0, 125], [-16, 125]] }, { id: 'garden.psa_d', poly: [[28, 116.6], [44, 116.6], [44, 126], [28, 126]] },
   { id: 'garden.psa_farm3', poly: [[-378, 118], [-371, 118], [-371, 128], [-378, 128]] }, { id: 'garden.psa_farm5', poly: [[-292, 118], [-286, 118], [-286, 128], [-292, 128]] }];
@@ -190,7 +194,7 @@ P.marks = [ // coming up from the bay: red to starboard, green to port
   { id: 'mark.psa_lead_high', what: 'the leading lamp in the church\'s belfry, the upper', piece: 'lead_lamp', hung: true, at: [-110.5, 41], keep: 'over the lower', colour: 'white', light: 'a steady white lamp (proposed)', of: 'the way in from the bend' }];
 P.light = { id: 'light.psa_pilot', at: [302, 13], h: 15, flash: 'a steady white lamp in the pilots\' lookout; a red one beneath it when no pilot is to be had (proposed)', seen: 'from Timber Bay\'s door and from the quay\'s east end' };
 P.anchorage = { id: 'anchorage.psa', at: [20, -84], r: 46, bed: -7, what: 'a place to lie and wait, clear of the channel: silt and good holding', maxLength: 60, maxDraught: 4.3 };
-P.crossing = { id: 'crossing.psa', what: 'the crossing: a flat scow worked over by hand along a rope, five times a day while the river is open', from: [108, 44], to: [94, -240], pts: [[108, 44], [106, -40], [100, -150], [94, -238]] };
+P.crossing = { id: 'crossing.psa', what: 'the crossing: a flat scow worked over by hand along a rope, four times a day while the river is open', from: [108, 44], to: [94, -240], pts: [[108, 44], [106, -40], [100, -150], [94, -238]] };
 P.ice = { id: 'ice.psa', season: 'deep winter, from the point up; below it the tide keeps the water open', days: ['HardWinter', 10, 24], rotten: ['HardWinter 25 to EarlySpring 6: grey, wet on top, closed to feet and to boats'], out: ['EarlySpring', 7], thickness: '0.4 m and more on the road', road: { id: 'road.psa.ice', name: 'the ice road', width: 5, marked: 'cut spruce tops, ten metres apart, both sides', pts: [[108, 64], [108, 48], [106, 24], [100, -20], [101, -70], [97, -130], [92, -186], [94, -238], [95, -256]] }, holes: [[60, 14], [66, 10], [20, -6]], cut: { poly: [[24, 26], [44, 26], [44, 16], [24, 16]], what: 'where ice is sawn for the ice houses' }, fishing: [[74, -58], [82, -64], [70, -70], [62, -60]], shut: 'no boat gets up to the town; the quay is quiet and the sleighs come to it over the river', edge: [[330, 300], [330, 0], [324, -30], [316, -90], [322, -150], [334, -200], [330, -300]], lead: { poly: [[286, -9], [334, -9], [334, -25], [286, -25]], what: 'kept sawn open by the pilots, from the ice\'s edge to their float: the one way in by boat in deep winter' } };
 
 /* ---- berths. Every one is checked: afloat at the lowest tide with 0.45 m under the keel ---- */
@@ -203,8 +207,8 @@ P.floats = [{ id: 'float.psa_small', at: [-148, 26.6], along: 'x', length: 12, w
 P.berths.push({ id: 'berth.psa_float', what: 'visitors, dories and skiffs, at the float', x: [-154, -142], y: 25, heading: 'W', abreast: 1, beam: 3, maxLength: 10, maxDraught: .9, float: 'float.psa_small', gear: 'cleats' }, { id: 'berth.psa_pilot', what: 'the pilots\' boat', x: [290.5, 304.5], y: -16.2, heading: 'W', abreast: 1, beam: 4, maxLength: 11, maxDraught: 1.3, float: 'float.psa_pilot', gear: 'cleats' });
 P.doors = [
   { id: 'door.psa_timber_bay', kind: 'sea', edge: 'east, y -280 to 140', span: [[480, -280], [480, 140]], to: 'region.timber_bay', bed: 'the chart\'s own soundings, see seams.json', winter: 'open to the point; from there the river is frozen. Tie up at the pilots\' float, in the sawn lead, and walk up' },
-  { id: 'door.psa_king_road', kind: 'road', edge: 'west', at: [-480, 112], width: 4.6, z: 8, to: null, shut: true, barrier: 'a farm gate, and a signpost with trade words only', note: 'the road on up the river' }, { id: 'door.psa_wood_road', kind: 'road', edge: 'north', at: [-176, 280], width: 2.8, z: 18, to: null, shut: true, barrier: 'a felled log and a stack of cordwood', note: 'over the hill to the wood camps' },
-  { id: 'door.psa_south_road', kind: 'road', edge: 'west and south', at: [-480, -262], width: 3, z: 3.6, to: null, shut: true, barrier: 'a farm gate', note: 'the south shore\'s own road' }];
+  { id: 'door.psa_king_road', kind: 'road', edge: 'west', at: [-480, 112], width: 4.6, z: 8, to: null, shut: true, barrier: 'a rail fence across it, and a signpost with trade words only', note: 'the road on up the river' }, { id: 'door.psa_wood_road', kind: 'road', edge: 'north', at: [-176, 280], width: 2.8, z: 18, to: null, shut: true, barrier: 'a felled log and a stack of cordwood', note: 'over the hill to the wood camps' },
+  { id: 'door.psa_south_road', kind: 'road', edge: 'west and south', at: [-480, -262], width: 3, z: 3.6, to: null, shut: true, barrier: 'a rail fence across each of its two ends', note: 'the south shore\'s own road' }];
 
 /* ---- street lamps, set one by one: where a street turns, at the head and foot of a stair, by a berth ---- */
 P.lamps = [

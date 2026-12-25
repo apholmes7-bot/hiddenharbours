@@ -166,11 +166,11 @@
     62
    ],
    [
-    116,
+    122,
     62
    ],
    [
-    122,
+    122.6,
     56
    ],
    [
@@ -883,7 +883,7 @@
   },
   "crossing": {
    "id": "crossing.psa",
-   "what": "the crossing: a flat scow worked over by hand along a rope, five times a day while the river is open",
+   "what": "the crossing: a flat scow worked over by hand along a rope, four times a day while the river is open",
    "from": [
     108,
     44
@@ -1274,6 +1274,32 @@
     ],
     "top": 3.4,
     "name": "the long quay"
+   },
+   {
+    "id": "wall.psa_ramp_west",
+    "a": [
+     100,
+     62
+    ],
+    "b": [
+     104.6,
+     62
+    ],
+    "top": 3.4,
+    "name": "beside the ramp, its west side"
+   },
+   {
+    "id": "wall.psa_ramp_east",
+    "a": [
+     111.4,
+     62
+    ],
+    "b": [
+     122,
+     62
+    ],
+    "top": 3.4,
+    "name": "beside the ramp, its east side"
    }
   ],
   "wall_faces": {
@@ -1370,8 +1396,12 @@
     "id": "ground.psa_ramp",
     "poly": [
      [
-      100.4,
-      66
+      100,
+      62
+     ],
+     [
+      122,
+      62
      ],
      [
       124,
@@ -1382,7 +1412,7 @@
       76
      ],
      [
-      100.4,
+      100,
       76
      ]
     ],
@@ -2777,11 +2807,11 @@
     "pts": [
      [
       -432,
-      58
+      55.2
      ],
      [
       -432,
-      108
+      105.2
      ]
     ]
    },
@@ -3769,6 +3799,31 @@
    "z": 3.6
   },
   {
+   "id": "lane.psa_ramp",
+   "name": "from the hill street down to the ramp",
+   "surface": "gravel",
+   "width": 4,
+   "pts": [
+    [
+     107.4,
+     77.4
+    ],
+    [
+     108,
+     71
+    ],
+    [
+     108,
+     66
+    ]
+   ],
+   "z": [
+    4.1,
+    3.7,
+    3.4
+   ]
+  },
+  {
    "id": "lane.psa_landing",
    "name": "to the south landing",
    "surface": "earth",
@@ -3973,7 +4028,7 @@
      133
     ],
     [
-     -52,
+     -48.3,
      138
     ]
    ]
@@ -4125,20 +4180,24 @@
   },
   {
    "id": "path.psa_shore",
-   "name": "the shore path below the fields",
+   "name": "the shore path: from the king's road down the west side of the brook, then below the fields",
    "width": 1.2,
    "pts": [
     [
-     -222,
-     54
+     -246.6,
+     110.6
     ],
     [
-     -232,
-     70
+     -245,
+     97
     ],
     [
-     -240,
-     74
+     -241.4,
+     84
+    ],
+    [
+     -244,
+     72
     ],
     [
      -262,
@@ -4230,12 +4289,12 @@
    "width": 1.6,
    "pts": [
     [
-     -183,
-     73
+     -179.2,
+     72
     ],
     [
-     -180,
-     80
+     -178.4,
+     79
     ],
     [
      -177,
@@ -7851,7 +7910,7 @@
    "z": 8,
    "to": null,
    "shut": true,
-   "barrier": "a farm gate, and a signpost with trade words only",
+   "barrier": "a rail fence across it, and a signpost with trade words only",
    "note": "the road on up the river"
   },
   {
@@ -7881,7 +7940,7 @@
    "z": 3.6,
    "to": null,
    "shut": true,
-   "barrier": "a farm gate",
+   "barrier": "a rail fence across each of its two ends",
    "note": "the south shore's own road"
   }
  ],
@@ -8504,7 +8563,7 @@
   "texels": 2150400,
   "heightRange": [
    -8.449,
-   18.723
+   21.991
   ],
   "waterShare": {
    "spring_low": 0.446,
@@ -8512,18 +8571,18 @@
    "spring_high": 0.558
   },
   "paintM2": {
-   "Silt": 246558.25,
-   "Woodsfloor": 111461.25,
-   "Grass": 91269.5,
-   "Mud": 24420.25,
+   "Silt": 246574,
+   "Woodsfloor": 111473.25,
+   "Grass": 91283.5,
+   "Mud": 24424.5,
    "Marsh": 13869,
-   "Dirt": 12409.25,
-   "Shingle": 10460,
+   "Dirt": 12413.75,
+   "Shingle": 10455,
    "Path": 9009.75,
-   "Sedge": 6006.5,
+   "Sedge": 6004,
    "Tilled": 5340,
-   "Heath": 2926,
-   "Ledge": 1913.75,
+   "Heath": 2926.25,
+   "Ledge": 1870.5,
    "Lawn": 1212,
    "Shelf": 634,
    "Rockweed": 110.5
@@ -8534,65 +8593,65 @@
    "file": "PortStAubinSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2720378,
-   "fileSha256": "4146134065d72f97588f95e5a33c34974d395daa7dd12d4222b3bc6fe8cb3660",
-   "pixelsSha256": "e457938ec4355c3a2b780a60b44cc604e58194763250a7bc5cc5dccd56d3cd1e"
+   "fileBytes": 3028714,
+   "fileSha256": "aca193a55a2e24d4fac54390c674a973202ea718e3fb06d0cc14ddee46393874",
+   "pixelsSha256": "f66f9eec8f0f55427db5bc33c3bf6dc466e5e880c9f79e29f5c2c6ef61b98ca9"
   },
   "still": {
    "file": "PortStAubinSeabed_StillTex_plan.png",
    "format": "the same",
    "decode": "code 0 = no still water; else level = -24 + 48 x code / 65535",
-   "fileBytes": 11948,
-   "fileSha256": "afc0a87859e6222e4be195c3c83a8b2b9d393f8281d6e81cf35f320b2877574f",
-   "pixelsSha256": "6c6eb24cf8569984094cd07fb3584bcb6e71d7b26b37695f227b23f1d1c6879e"
+   "fileBytes": 12238,
+   "fileSha256": "a2b3f66afd7adc96b1e1be1989d5b2e8b9a9ce5082e0000f64f512459eb53f7f",
+   "pixelsSha256": "9e7c243d0f5f310289ee0ab9b20bc0537fe57b9ab13d64b3ccac1a1ab225083a"
   },
   "splatA": {
    "file": "PortStAubinSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 79436,
-   "fileSha256": "0ae91a0dfd93b8597af8370d9c69e1c40b3925ea8fbe6f8359a5f329d3e31a9e",
-   "pixelsSha256": "6586c2fa91043135f99e66f442c2b27a40e6b6f5588b53298ae2dee6f7c5adf4"
+   "fileBytes": 79287,
+   "fileSha256": "f4468e1f730c4fa005d4e1f76b301660e936a4eafdecefaed21e9d87a6b2140f",
+   "pixelsSha256": "243526d4397b789cf76ae4a767ed93fe471f3ca4cbd06a36e67ae8029d0e4e70"
   },
   "splatB": {
    "file": "PortStAubinSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 79736,
-   "fileSha256": "f62b20f1b191e0239f686c001ae01e0aa990e0b85626476ccbc89c6ec184eb2d",
-   "pixelsSha256": "cdd265feb220901c62398839eabc919f588ee58a4e23831c86128ab96ac60950"
+   "fileBytes": 79738,
+   "fileSha256": "58cd00f18b47051e0ee98e882085a4ac9b8e5df9bc749a95c1b96e9cd5e971df",
+   "pixelsSha256": "0189e79139abd10c5c18fd23fde778fc6ed94de2b25b4f69d2d687a7b823a0ef"
   },
   "splatC": {
    "file": "PortStAubinSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 27578,
-   "fileSha256": "f9efce86f886a1f7eeeda8ac1d00bce9f049c0c0c5551df337ee49d01e8e922f",
-   "pixelsSha256": "9e1137eec4ab9fbf2283576ab1cf0ceb74b814e362aa5cc1d5648dc00d616040"
+   "fileBytes": 27570,
+   "fileSha256": "bac6dbb4a61550da37697cfd312d133c86260d4f53ab9411b5183f29f1a841c9",
+   "pixelsSha256": "862ff540e795342664be45f1cadf5cc01d7fec8c0dd49abf880b7d8ab84ea514"
   },
   "splatD": {
    "file": "PortStAubinSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 14839,
-   "fileSha256": "799bfd2608e7ed45c030e5c087541270ec857730078cd0b0cf106f3d0bbebaec",
-   "pixelsSha256": "97f3f6ed15e3af22333521a0883a6189d376fdb8f22de144790c05b40f2090b5"
+   "fileBytes": 14635,
+   "fileSha256": "f40306187abf6b5b07799f90b70c25e74fac3cb45dc5bab65930131929455d45",
+   "pixelsSha256": "3e2804910ea17f9869c0931196c055de880f5f12dfce75ceced846be8b549f00"
   },
   "splatE": {
    "file": "PortStAubinSplatE.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 32998,
-   "fileSha256": "9127dbea78e8201bbb4ab7254b92f439b122094081b175bf25e40f9e38df502f",
-   "pixelsSha256": "9277cc39bda9d4bdfdeae0a2429cf7d7ed875b25fc1bcdde1e549f41bacb40c3"
+   "fileBytes": 33014,
+   "fileSha256": "cdabef75e0b40088b30f783d93df834aae61f4cc37becbc0903c50c6bb5e3e50",
+   "pixelsSha256": "66c9073bb5f6a7980cdf6dc3345d16f15e1f3dcb4284555fe7e4d92839ec731b"
   },
   "splatF": {
    "file": "PortStAubinSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 63041,
-   "fileSha256": "c1d20f50861dcfae74da6a7f9e42e12ceea6d9b59391e788da022f7c22d586aa",
-   "pixelsSha256": "7ba9df3bec61ba44eb1c8c4492c7f3c4e8c5a395436ba71cd2ca352a34e47ae1"
+   "fileBytes": 62971,
+   "fileSha256": "3a4e069f4636d163857c5bd83799f88bc60761e341fbaa2e297210933bf42f74",
+   "pixelsSha256": "319cf79252df4cf36596308a2aa5b1f215b6ba83c77b8a3ffbddb08738950534"
   }
  }
 }
