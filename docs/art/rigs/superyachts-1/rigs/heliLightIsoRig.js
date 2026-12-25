@@ -14,10 +14,11 @@
     'sand-ink':{ name:'Sand and Ink', hull:'#b9a88c', boot:'#2a3440', line:BONE, shell:BONE, accent:'#2a3440', crown:BONE, teak:TEAKS, cush:'#e2dccd', cush2:'#3d4c5c', padg:'#555a5c', note:'bone over sand, ink slash and seats' },
     'moss-bone':{ name:'Moss and Bone', hull:'#5c6b52', boot:'#8a5a34', line:BONE, shell:BONE, accent:'#8a5a34', crown:BONE, teak:TEAKS, cush:'#ded6c4', cush2:'#8a5a34', padg:'#525a50', note:'bone over moss, leather slash and seats' },
   };
-  const EXTRA_MATS={}, ROCK_={ frames:12, rollA:1.8, pitchA:1.2, heaveA:1.0, period:3.4 };       // the sway of her while she hangs in the air; on the deck she stands still
+  const EXTRA_MATS={ oil:'#d3a035' }, ROCK_={ frames:12, rollA:1.8, pitchA:1.2, heaveA:1.0, period:3.4 };       // the sway of her while she hangs in the air; on the deck she stands still
+  const SEAT=0.22;                                                                                 // her seats are low, so that heads stay under the roof
   const HUBZ=2.4525;
   const META={ rig:'heliLightIsoRig', sym:'HeliLightIso', hull:'heli_light', label:'Helicopter, pilot and two, 7.0 m', kind:'aircraft', sole:FLOOR, spawn:[1.45,0.95,0], reach:1.75, rock:ROCK_,
-    helm:{ x:0, y:1.12, z:FLOOR+0.32, label:'Pilot’s seat', prompt:'Take the controls' },
+    helm:{ x:0, y:0.98, z:FLOOR+SEAT, label:'Pilot’s seat', prompt:'Take the controls' },
     spec:{ loa:7.0, beam:1.80, bodyBeam:1.36, height:2.50, rotorDiameter:7.8, blades:2, engines:1, seats:3, belongsTo:'superyacht_58' },
     levels:[{ id:'hull', deck:'ground', lv:'hull', sole:0, ceil:null, kind:'open', soleZ:0, ceilingZ:null, ceiling:{ kind:'open', lid:null, note:'she stands on the ground or on her pad' } }],
     cuts:[['ground','she stands whole',[]],['cabin','roof, glass and rotor lifted: the seats',['top']]],
@@ -293,13 +294,13 @@
     const hull={ id:META.hull, label:META.label, kind:META.kind||'open', faceList:faces_, layerFaces, partFaces, interiorFaces, doorFaces, waterFaces, geometry, matsFor, walk, fitCheck, render:(dir,o)=>{ o=Object.assign({},optsOf(o),{ dir }); return paint([[faces_(o),0]],o); }, renderCut, cutFaces, GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV }, schemeIds, defaultScheme, DWL, cockpitZ:META.sole, loa:L, DIRS:8, ROCK, rock, SPEC:META.spec };
     const HULLS={ [META.hull]:hull }; root[META.sym]=Object.assign({},hull,{ byId:(i)=>HULLS[i]||null, HULLS, hullIds:[META.hull], defaultHull:META.hull, order:['N','NE','E','SE','S','SW','W','NW'], LV, RO, LEVEL_IDS:LV, GHOST_ROLES, KEYLINE_DEFAULT:false, SCHEMES, WHEEL_GEO, HELM:META.helm, faces:()=>F.concat(...PARTS.map(p=>p.build(0))), YARD:{ META, PARTS, LAMPS, SEATS, AREAS, CLEATS, L, BEAM, half:typeof half==='function'?half:null, SHEER:typeof SHEER==='function'?SHEER:null, Z:{ DWL } }, CRAFT:META.craft||null },extra||{}); }
   // <<<< air core
-  const S2=[-1,1], YB=-0.22, RESTA=0;                                                                       // YB: the wall behind the seats
+  const S2=[-1,1], YB=-0.22, RESTA=65*DEG;                                                                  // YB: the wall behind the seats; RESTA: how the two blades are parked, clear of the windscreen
   // ==== her skin, cut like a stone: corners by name to starboard ('-' before a name: the same corner to port), flat planes between them ====
   // C the edge of the belly, A the fold where she is widest, S the foot of the glass, D the head of it, R the edge of the roof, T the slanted cut at her back
   const V3={ C0:[0.14,2.04,0.60], C1:[0.36,1.62,0.45], C2:[0.46,1.22,0.42], C3:[0.47,0.20,0.42], C4:[0.38,-0.50,0.50], T1:[0.26,-1.10,0.74],
     A0:[0.17,2.30,0.84], A1:[0.49,1.80,0.88], A2:[0.67,1.22,0.91], A3:[0.68,0.20,0.95], A4:[0.57,-0.45,0.98], T2:[0.39,-1.005,1.00],
-    N0:[0.16,2.25,0.99], D1:[0.41,0.90,1.61], D2:[0.46,0.62,1.58], D3:[0.48,-0.20,1.58], D4:[0.37,-0.58,1.53], T3:[0.27,-0.86,1.40],
-    R0:[0.23,1.06,1.67], R2:[0.25,0.60,1.71], R3:[0.26,-0.22,1.71], R4:[0.20,-0.58,1.65], T4:[0.16,-0.823,1.50] };
+    N0:[0.16,2.25,0.99], D1:[0.41,0.95,1.61], D2:[0.46,0.62,1.58], D3:[0.48,-0.20,1.58], D4:[0.37,-0.58,1.53], T3:[0.27,-0.86,1.40],
+    R0:[0.23,1.15,1.77], R2:[0.25,0.60,1.83], R3:[0.26,-0.22,1.83], R4:[0.20,-0.58,1.75], T4:[0.16,-0.823,1.54] };
   // two corners are set so that the panels behind the doors lie truly flat
   { const flat=(p,q,r,n)=>{ const a=V3[p], w=vx(vs(V3[q],a),vs(V3[r],a)), v=V3[n]; v[0]=a[0]-(w[1]*(v[1]-a[1])+w[2]*(v[2]-a[2]))/w[0]; }; flat('A3','A4','D3','D4'); flat('A4','T2','D4','T3'); }
   const mixV=(n,a,b,t)=>{ V3[n]=[0,1,2].map(j=>lerp(V3[a][j],V3[b][j],t)); }; mixV('K2','C2','A2',0.24); mixV('K3','C3','A3',0.24); mixV('S1','A1','D1',0.13); mixV('S2','A2','D2',0.13); mixV('S3','A3','D3',0.27);
@@ -329,13 +330,17 @@
   // a flat pane in its frame, over a whole plane: the frame g broad
   const pane3=(v,n,g,b,fm,fb)=>{ const N=v.length, FM=typeof fm==='function'?fm:()=>[fm||'shell',fb==null?0.45:fb], w=nrm(v), sg=w[0]*n[0]+w[1]*n[1]+w[2]*n[2]<0?-1:1, E=v.map((p,i)=>{ const q=v[(i+1)%N]; return vm(vn(vx(n,vs(q,p))),sg); }), I_=v.map((p,i)=>{ const a=E[(i+N-1)%N], c=E[i], k=1+a[0]*c[0]+a[1]*c[1]+a[2]*c[2]; return va(p,vm(va(a,c),g/k)); }), f=[]; for(let i=0;i<N;i++){ const j=(i+1)%N, q=[v[i],v[j],I_[j],I_[i]]; fc(f,q,...FM(i),0.004,n); fc(f,q.map(p=>vs(p,vm(n,0.03))),'crown',-1.0,0,vm(n,-1)); } return f.concat(glassPane(I_,n,b)); };
   const glaze=(s,id,g,b,fm)=>{ const r=PL[id], c=(s<0?r[1].map(port):r[1]).map(P0); return pane3(c,wayOf(s,id),g,b,fm); };
+  // the panes at her sides are painted as the yachts' lit rooms are: dark by day, amber at night while someone is aboard. The nose stays dark, and so does a leaf's inner side
+  const UNLIT=[], warm=(l)=>{ const f=l.find(q=>q.mat==='glas'&&q.db>0.01); if(f){ UNLIT.push(Object.assign({},f,{ db:f.db+0.01 })); f.mat='win'; } return l; };
+  // a leaf that stands open no longer hangs before the lit room
+  const dark=(l)=>l.map(f=>f.mat==='win'?Object.assign({},f,{ mat:'glas' }):f);
   // ==== the shell ====
   const GL=-1.5, TH=0.045;
   at('hull','shell'); for(const [id,c] of NET){ const both=c.some(n=>n[0]==='-'); for(const s of both?[1]:S2) if(/^belly|^low|^chin$|^sill$|^tip|^strip1$|^bay|^eaveAft$|^eaveEnd$|^roof[23]$|^back$/.test(id)) add(face(s,id)); }
   at('top','roof'); add(face(1,'roof1')); for(const s of S2){ add(face(s,'brow')); add(face(s,'eave')); }
-  at('top','roof'); add(glaze(1,'screen',0.022,GL)); add(glaze(1,'roof0',0.045,GL)); for(const s of S2){
+  at('top','roof'); add(glaze(1,'screen',0.036,GL,(i)=>['shell',i%2?9:0.45])); add(glaze(1,'roof0',0.045,GL)); for(const s of S2){
     // the two panes of the corner meet glass to glass, with only a pale line between; the posts are at the windscreen's sides and before the door
-    const J=(k)=>(i)=>i===k?['glas',0.9]:['shell',0.45]; add(glaze(s,'quarter0',0.022,GL,J(1))); add(glaze(s,'quarter1',0.022,GL,J(3))); for(const [a,b,t] of [['N0','R0',0.6],['S2','D2',9]]) add(tube(PT(s<0?port(a):a,-0.004),PT(s<0?port(b):b,-0.004),0.018,'shell',t,0.02)); }
+    const J=(k)=>(i)=>i===k?['glas',0.9]:['shell',i===3&&k===1?9:0.45]; add(glaze(s,'quarter0',0.022,GL,J(1))); add(warm(glaze(s,'quarter1',0.022,GL,J(3)))); for(const [a,b,t] of [['N0','R0',9],['S2','D2',9]]) add(tube(PT(s<0?port(a):a,-0.004),PT(s<0?port(b):b,-0.004),0.018,'shell',t,0.02)); }
   // the inside: a lining, the floor, the wall behind the seats
   at('hull','lining'); for(const s of S2) for(const id of ['low0','low1','sill','low3']) add(face(s,id,-TH,'cush',-1.0,0,true)); for(const s of S2) for(const id of ['tipSide','strip1','bay']) add(face(s,id,-TH,'cush',-0.8,0,true)); add(face(1,'chin',-TH,'cush',-1.0,0,true)); add(face(1,'tip',-TH,'cush',-0.8,0,true));
   at('top','lining'); add(face(1,'roof1',-TH,'crown',-1.0,0,true)); for(const s of S2) for(const id of ['brow','eave']) add(face(s,id,-TH,'crown',-1.0,0,true));
@@ -350,14 +355,20 @@
     for(let i=0;i<Q.length;i++){ const a=Q[i], b=Q[(i+1)%Q.length], up=[a,b].some(n=>n[0]==='D'); at(up?'top':'hull','lining'); add(rim(a,b,TH,'shell',-0.9,-1)); }
     const lowL=[...face(s,'doorLow'),...face(s,'doorStrip'),...face(s,'doorLow',-TH,'cush',-0.8,0,true),...face(s,'doorStrip',-TH,'cush',-0.8,0,true),...rim('K2','K3',TH,'hull',-0.6,1),...rim('K3','A3',TH,'hull',-0.6,1),...rim('A3','S3',TH,'shell',-0.6,1),...rim('K2','A2',TH,'hull',-0.6,1)];
     lowL.push(...line(s,'doorLow',[[0.98,0],[0.98,1]],0.036,'hull',HB-1.2),...line(s,'doorLow',[[0.02,0],[0.02,1]],0.036,'hull',HB-1.2),...line(s,'doorStrip',[[0.02,0],[0.02,1]],0.036,'shell',SB-1.2),...line(s,'doorStrip',[[0.985,0],[0.985,1]],0.036,'shell',SB-1.2)); lowL.push(...patch(s,'doorStrip',[[0.74,0.30],[0.90,0.30],[0.90,0.62],[0.74,0.62]],'iron',1.0));
-    const topL=[...glaze(s,'doorGlass',0.045,GL),...rim('S3','D3',TH,'shell',-0.6,1),...rim('D3','D2',TH,'shell',-0.6,1)];
-    for(const [L_,g] of [[lowL,0],[topL,1]]) part({ id:id+(g?'Glass':''), group:'doors', lv:g?'top':'hull', ro:'part', pivot:[px,py,0.6], axis:[0,0,1], range:[0,Math.round(ang/DEG)], note:(s<0?'the port door':'the starboard door')+(g?': its glass':': the leaf below its glass'), build:(t)=>t<=0?moved(L_,p=>p):moved(L_,turnZ([px,py],ang*t)) }); }
+    const topL=[...warm(glaze(s,'doorGlass',0.045,GL)),...rim('S3','D3',TH,'shell',-0.6,1),...rim('D3','D2',TH,'shell',-0.6,1)];
+    for(const [L_,g] of [[lowL,0],[topL,1]]) part({ id:id+(g?'Glass':''), group:'doors', lv:g?'top':'hull', ro:'part', pivot:[px,py,0.6], axis:[0,0,1], range:[0,Math.round(ang/DEG)], note:(s<0?'the port door':'the starboard door')+(g?': its glass':': the leaf below its glass'), build:(t)=>t<=0?moved(L_,p=>p):moved(dark(L_),turnZ([px,py],ang*t)) }); }
   // ==== seats and what the pilot holds ====
-  at('hull','fit'); add(chair({ id:'helm', x:0, y:1.12, z:FLOOR, w:0.46, d:0.48, h:0.32, bh:0.54, c:'cush2', post:0 })); for(const [id,x] of [['guest_port',-0.25],['guest_star',0.25]]) add(chair({ id, x, y:0.12, z:FLOOR, w:0.46, d:0.48, h:0.32, bh:0.54, c:'cush2', post:0 }));
+  at('hull','fit'); add(chair({ id:'helm', x:0, y:0.98, z:FLOOR, w:0.46, d:0.48, h:SEAT, bh:0.54, c:'cush2', post:0 })); for(const [id,x] of [['guest_port',-0.25],['guest_star',0.25]]) add(chair({ id, x, y:0.12, z:FLOOR, w:0.46, d:0.48, h:SEAT, bh:0.54, c:'cush2', post:0 }));
   add(dash({ x0:-0.22, x1:0.22, y:1.74, z:0.74, d:0.24, h:0.26, lean:0.13, n:2, m:'iron' })); add(cbox(-0.07,0.07,1.75,1.86,FLOOR,0.76,0.02,'iron',{ bs:0.4 }));
-  add(bar([[0,1.56,FLOOR],[0,1.52,0.76],[0,1.44,0.90]],0.018,'iron',0.6)); add(cbox(-0.035,0.035,1.40,1.46,0.88,0.98,0.015,'iron',{ bs:1, bt:2 })); add(bar([[-0.30,1.02,0.62],[-0.30,1.42,0.82]],0.018,'iron',1)); for(const x of [-0.13,0.13]) add(box(x-0.05,x+0.05,1.68,1.71,FLOOR+0.05,FLOOR+0.19,'steel',{ bs:0 }));
+  add(bar([[0,1.52,FLOOR],[0,1.46,0.72],[0,1.36,0.84]],0.018,'iron',0.6)); add(cbox(-0.035,0.035,1.32,1.38,0.82,0.92,0.015,'iron',{ bs:1, bt:2 })); add(bar([[-0.30,0.94,0.60],[-0.30,1.34,0.78]],0.018,'iron',1)); for(const x of [-0.13,0.13]) add(box(x-0.05,x+0.05,1.68,1.71,FLOOR+0.05,FLOOR+0.19,'steel',{ bs:0 }));
+  // what her people leave in her: a headset on the pilot's seat, a soft bag behind it, an oilskin over a guest's
+  { const T=FLOOR+SEAT+0.54, y=0.80, B=[0,0.56,FLOOR], X=-0.27; add(bar(bow3([-0.105,y,T+0.07],[0,y,T+0.32],[0.105,y,T+0.07],6),0.022,'iron',1.6)); for(const s of S2) add(cbox(s*0.11-0.035,s*0.11+0.035,y-0.05,y+0.05,T,T+0.12,0.015,'iron',{ bs:1, bt:2 }));
+    add(cbox(B[0]-0.21,B[0]+0.21,B[1]-0.10,B[1]+0.10,B[2],B[2]+0.21,0.06,'teak',{ bs:-0.6, bt:0.5 })); for(const s of S2) add(cbox(B[0]+s*0.11-0.025,B[0]+s*0.11+0.025,B[1]-0.108,B[1]+0.108,B[2],B[2]+0.222,0.05,'teak',{ bs:-2.4, bt:-1.6 }));
+    add(cbox(X-0.15,X+0.15,-0.135,0.025,T-0.29,T+0.03,0.03,'oil',{ bs:0, bt:0.9 })); add(cbox(X+0.09,X+0.17,0.02,0.065,T-0.42,T-0.02,0.02,'oil',{ bs:-0.9 })); }
+  // a warm lamp high on the wall behind the guests
+  airLamp('cabin','room',[0,YB+0.04,1.62],{ dir:[0,0.45,-0.89], hx:0.10, hy:0.035, hz:0.04, reach:1.8 }); add(cbox(-0.12,0.12,YB+0.004,YB+0.09,1.66,1.685,0.01,'steel',{ bt:0.6, bot:1 }));
   // ==== the fairing round the mast: four slanted planes on the roof, running aft into the boom ====
-  const FA={ Q0:[0.05,0.62,1.70], Q1:[0.20,0.22,1.70], Q2:[0.20,-0.36,1.69], Q3:[0.085,-0.98,1.43], U1:[0.055,0.17,2.06], U2:[0.055,-0.26,2.08], U3:[0.07,-0.98,1.47] }, f3=(s,c,m,b,w)=>fc([],c.map(k=>typeof k==='string'?[k[0]==='-'?-FA[k.slice(1)][0]:s*FA[k][0],...FA[k[0]==='-'?k.slice(1):k].slice(1)]:[s*k[0],k[1],k[2]]),m,b,0,w);
+  const FA={ Q0:[0.05,0.62,1.82], Q1:[0.20,0.22,1.82], Q2:[0.20,-0.36,1.80], Q3:[0.085,-0.98,1.43], U1:[0.055,0.17,2.10], U2:[0.055,-0.26,2.12], U3:[0.07,-0.98,1.47] }, f3=(s,c,m,b,w)=>fc([],c.map(k=>typeof k==='string'?[k[0]==='-'?-FA[k.slice(1)][0]:s*FA[k][0],...FA[k[0]==='-'?k.slice(1):k].slice(1)]:[s*k[0],k[1],k[2]]),m,b,0,w);
   const cutF=(a,b,y)=>{ const t=(y-FA[a][1])/(FA[b][1]-FA[a][1]); return [0,1,2].map(j=>lerp(FA[a][j],FA[b][j],t)); }, M1=cutF('Q1','Q2',YB), M2=cutF('U1','U2',YB);
   at('top','roof'); add(f3(1,['-Q0','Q0','U1','-U1'],'shell',SB,[0,1,1])); add(f3(1,['U1',[M2[0],M2[1],M2[2]],[-M2[0],M2[1],M2[2]],'-U1'],'shell',SB,[0,0,1])); for(const s of S2){ add(f3(s,['Q0','Q1','U1'],'shell',SB,[s,1,1])); add(f3(s,['Q1',M1,M2,'U1'],'shell',SB,[s,0,0.5])); }
   at('hull','shell'); add(f3(1,['U3','-U3','-U2','U2'],'shell',SB,[0,-1,1])); for(const s of S2){ add(f3(s,[M1,'Q2','U2',M2],'shell',SB,[s,0,0.5])); add(f3(s,['Q2','Q3','U3','U2'],'shell',SB,[s,-0.3,0.5])); }
@@ -390,6 +401,8 @@
   at('hull','trim'); add(patch(1,'tip',[[0.12,0.28],[0.88,0.28],[0.88,0.92],[0.12,0.92]],'glow',0.8,0.03,0.008)); for(const s of S2){ const id=s<0?'port':'star', p=on(1,'tip',0.5+s*0.2,0.53,0.02); LAMPS.push({ id:'landing_'+id, kind:'flood', x:p[0], y:p[1], z:p[2], dir:[s*0.10,0.80,-0.59], lv:'hull', colour:LAMP_COL.flood, reach:9, part:null });
     airLamp('nav_'+id,id,[s*0.60,-3.47,1.51],{ dir:[s,0.3,0], hx:0.035, hy:0.075, hz:0.035 }); }
   airLamp('nav_tail','stern',[0,-4.53,1.80],{ dir:[0,-1,0], hx:0.035, hy:0.04, hz:0.045 }); airLamp('beacon','mast',[0,-4.55,2.20],{ dir:[0,0,1], hx:0.032, hy:0.06, hz:0.03, reach:1.2 });
+  // ==== nobody aboard at night ====
+  part({ id:'unlit', lv:'top', ro:'part', pivot:[0,0,0], axis:[0,0,1], note:'0 someone aboard: at night the panes at her sides are lit; 1 nobody aboard: they are dark. Doors shut; by day the two are the same', build:(t)=>t<=0?[]:UNLIT.map(f=>Object.assign({},f)) });
   // ==== tied down for the night: a fitted cloth over glass and engine, cut in the same planes; a bung in the pipe, socks on the blades, straps to four rings ====
   part({ id:'cover', lv:'top', ro:'part', pivot:[0,0,0], axis:[0,0,1], note:'0 nothing; 1 tied down: cloth over glass and engine, the blades strapped to four rings in the deck. Doors shut and rotors still', build:(t)=>{ if(t<=0) return []; const f=[], G=0.055, C='cush2', ids=['tip','bay','bayAft','screen','brow','eave','eaveAft','eaveEnd','roof0','roof1','roof2','roof3'];
       for(const id of ids){ const both=PL[id][1].some(n=>n[0]==='-'); for(const s of both?[1]:S2) f.push(...face(s,id,G,C,0.1,0.03)); }
@@ -403,12 +416,14 @@
       for(const s of S2){ const r=['A0','A1','A2','A3','A4','T2'].map(n=>s<0?port(n):n); for(let i=0;i<5;i++) fc(f,[PT(r[i],G),PT(r[i+1],G),hem(r[i+1]),hem(r[i])],C,-0.5,0.004,[s,i===0?0.6:0,-0.2]); for(const [id,u] of [['low1',0.62],['low3',0.45]]) f.push(...rule(on(s,id,u,0),on(s,id,u,0.92),wayOf(s,id),0.05,'iron',0.8,0.02,0.010)); }
       fc(f,[PT('-A0',G),PT('A0',G),hem('A0'),hem('-A0')],C,-0.5,0.004,[0,1,-0.2]); fc(f,[PT('-T2',G),PT('T2',G),hem('T2'),hem('-T2')],C,-0.5,0.004,[0,-1,0]);
       // a sock on each tip, two straps from it down to the rings
-      const tip=(k,q)=>{ const a=RESTA+k*Math.PI; return [Math.sin(a)*q,Math.cos(a)*q,HUBZ-0.08*Math.pow(q/3.9,2)]; }, ties=META.craft.ties; for(let k=0;k<2;k++){ f.push(...beam(tip(k,3.42),tip(k,3.925),0.225,0.09,C,0.5,{ w2:0.205, db:0.03 })); const a=tip(k,3.50); for(const j of k?[0,1]:[3,2]) f.push(...tube([a[0],a[1],a[2]-0.04],[ties[j][0],ties[j][1],0.08],0.024,C,-9)); }
+      const tip=(k,q)=>{ const a=RESTA+k*Math.PI; return [Math.sin(a)*q,Math.cos(a)*q,HUBZ-0.08*Math.pow(q/3.9,2)]; }, ties=META.craft.ties; for(let k=0;k<2;k++){ f.push(...beam(tip(k,3.42),tip(k,3.925),0.225,0.09,C,0.5,{ w2:0.205, db:0.03 })); const a=tip(k,3.50); for(const j of k?[0,3]:[1,2]) f.push(...tube([a[0],a[1],a[2]-0.04],[ties[j][0],ties[j][1],0.08],0.024,C,-9)); }
       for(const p of ties) for(const a of [-0.05,0.05]) f.push(...tube([p[0]+a,p[1],0.01],[p[0]+a*0.4,p[1],0.09],0.018,'steel',0.4)); return f; } });
   // ==== where one stands to board her, what one can do ====
   for(const s of S2) AREAS.push({ id:'ground_'+(s<0?'port':'star'), cut:'ground', z:0, poly:s<0?rect(-2.05,-0.55,-1.12,1.85):rect(1.12,-0.55,2.05,1.85), note:'the ground beside her door, '+(s<0?'port':'starboard') });
   for(const s of S2) ACTS.push({ id:'board_'+(s<0?'port':'star'), action:'board', label:s<0?'Port door':'Starboard door', prompt:'Climb in', at:[s*0.66,0.70,FLOOR+0.05] });
-  EXCL.push({ id:'cabin_floor', of:'area', z:FLOOR, reason:'one sits in her: '+q3(1.68-FLOOR)+' m from floor to roof, too low to stand; the seats are entered from the ground' });
+  EXCL.push({ id:'cabin_floor', of:'area', z:FLOOR, reason:'one sits in her: '+q3(1.78-FLOOR)+' m from floor to roof, too low to stand; the seats are entered from the ground' });
   for(const s of S2) for(const [q,y] of [['fore',1.28],['aft',-0.52]]) CLEATS.push({ id:'skid_'+q+'_'+(s<0?'port':'star'), type:'tie', pos:[s*0.80,y,0.05].map(q3) });
+  // people aboard are flat upright pictures, taller on the screen than the room under any roof of hers: so this rule goes with her
+  META.anchors={ aboard:{ behind:'top', seenThrough:'doors', cut:'cabin', rule:'While her roof is on, people aboard are drawn behind her roof and glass: they are seen only through a door that stands open, their picture cut to that opening, and with the doors shut not at all. In the cut named here the roof is lifted and they are drawn whole' } };
   finish();
 })(typeof globalThis !== 'undefined' ? globalThis : this);

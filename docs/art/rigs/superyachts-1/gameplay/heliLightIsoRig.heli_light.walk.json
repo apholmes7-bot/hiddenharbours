@@ -5,7 +5,7 @@
  "hull": "heli_light",
  "label": "Helicopter, pilot and two, 7.0 m",
  "kind": "aircraft",
- "derivedFromRigSha256": "53e7a7c0f09e74cc641c6bb7dd556b6db10d60cfd15328e15b9534ce8d70b8c4",
+ "derivedFromRigSha256": "075b21c96a020757e38c690a21e3089734a65c1d5129936ac0aad0e2d17eaf38",
  "authoring": "Written by the rig: HeliLightIso.byId('heli_light').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y nose, +z up; origin on the ground under the mast; polygons counter-clockwise seen from above",
@@ -134,39 +134,55 @@
  "anchors": {
   "helm": {
    "x": 0,
-   "y": 1.12,
-   "z": 0.82
+   "y": 0.98,
+   "z": 0.72
   },
   "wheel": null,
   "pilot": {
    "x": 0,
-   "y": 1.42,
+   "y": 1.28,
    "z": 0.5
   },
   "seats": [
    {
     "id": "helm",
     "x": 0,
-    "y": 1.12,
-    "z": 0.82,
+    "y": 0.98,
+    "z": 0.72,
     "face": 0
    },
    {
     "id": "guest_port",
     "x": -0.25,
     "y": 0.12,
-    "z": 0.82,
+    "z": 0.72,
     "face": 0
    },
    {
     "id": "guest_star",
     "x": 0.25,
     "y": 0.12,
-    "z": 0.82,
+    "z": 0.72,
     "face": 0
    }
   ],
   "lamps": [
+   {
+    "id": "cabin",
+    "kind": "room",
+    "lv": "hull",
+    "x": 0,
+    "y": -0.18,
+    "z": 1.62,
+    "dir": [
+     0,
+     0.45,
+     -0.89
+    ],
+    "colour": "warm",
+    "reach": 1.8,
+    "pool": true
+   },
    {
     "id": "landing_port",
     "kind": "flood",
@@ -285,6 +301,12 @@
     "y": -4.55,
     "z": 2.2
    }
+  },
+  "aboard": {
+   "behind": "top",
+   "seenThrough": "doors",
+   "cut": "cabin",
+   "rule": "While her roof is on, people aboard are drawn behind her roof and glass: they are seen only through a door that stands open, their picture cut to that opening, and with the doors shut not at all. In the cut named here the roof is lifted and they are drawn whole"
   }
  },
  "interact": [
@@ -295,19 +317,19 @@
    "prompt": "Take the controls",
    "at": {
     "x": 0,
-    "y": 1.12,
-    "z": 0.82
+    "y": 0.98,
+    "z": 0.72
    },
    "reach": {
     "x": -1.189,
-    "y": 0.768,
+    "y": 0.733,
     "z": 0
    },
    "area": "ground_port",
    "seat": {
     "x": 0,
-    "y": 1.12,
-    "z": 0.82
+    "y": 0.98,
+    "z": 0.72
    }
   },
   {
@@ -318,7 +340,7 @@
    "at": {
     "x": -0.25,
     "y": 0.12,
-    "z": 0.82
+    "z": 0.72
    },
    "reach": {
     "x": -1.236,
@@ -335,7 +357,7 @@
    "at": {
     "x": 0.25,
     "y": 0.12,
-    "z": 0.82
+    "z": 0.72
    },
    "reach": {
     "x": 1.236,
@@ -428,7 +450,7 @@
    "id": "cabin_floor",
    "of": "area",
    "z": 0.5,
-   "reason": "one sits in her: 1.18 m from floor to roof, too low to stand; the seats are entered from the ground"
+   "reason": "one sits in her: 1.28 m from floor to roof, too low to stand; the seats are entered from the ground"
   }
  ],
  "rock": {

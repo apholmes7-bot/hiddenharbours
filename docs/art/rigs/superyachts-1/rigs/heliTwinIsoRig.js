@@ -16,10 +16,10 @@
     'ink-gold':coat('Ink and Gold','#1e2733','#7c5a24',STONE,'#b8893b','#e2d9c4','#7c3b42','#4a5058','an ink belly, pale sides and a scale of brass, wine seats'),
     'silver-plum':coat('Silver and Plum','#a7b0b5','#3a2434',PEARL,'#6c3c5c','#dcd5cc','#7f9fa8','#4c5560','a silver belly, pearl sides and a plum scale, grey-blue seats'),
   };
-  const EXTRA_MATS={}, ROCK_={ frames:12, rollA:1.0, pitchA:0.7, heaveA:1.0, period:4.8 };       // the sway of her while she hangs in the air; on the deck she stands still
+  const EXTRA_MATS={}, ROCK_={ frames:12, rollA:1.0, pitchA:0.7, heaveA:1.0, period:4.8 }, SEAT=0.22;       // ROCK_: the sway of her while she hangs in the air; on the deck she stands still. SEAT: her seats are low, so that heads stay under the roof
   const RINGS=[[-2.1,-2.1],[2.1,-2.1],[2.1,2.1],[-2.1,2.1]];                                     // where the rings of her mother's pad are
   const META={ rig:'heliTwinIsoRig', sym:'HeliTwinIso', hull:'heli_twin', label:'Helicopter, two engines, pilot and six, 11 m', kind:'aircraft', sole:FLOOR, spawn:[2.0,1.0,0], reach:1.75, rock:ROCK_,
-    helm:{ x:0.44, y:1.98, z:FLOOR+0.32, label:'Pilot’s seat', prompt:'Take the controls' },
+    helm:{ x:0.44, y:1.98, z:FLOOR+SEAT, label:'Pilot’s seat', prompt:'Take the controls' },
     spec:{ loa:11.0, beam:2.45, bodyBeam:2.0, height:3.35, rotorDiameter:11.2, blades:5, engines:2, seats:7, belongsTo:'superyacht_104' },
     levels:[{ id:'hull', deck:'ground', lv:'hull', sole:0, ceil:null, kind:'open', soleZ:0, ceilingZ:null, ceiling:{ kind:'open', lid:null, note:'she stands on the ground or on her pad' } }],
     cuts:[['ground','she stands whole',[]],['cabin','roof, engines, glass and rotor lifted: the seats',['top']]],
@@ -298,7 +298,7 @@
   const S2=[-1,1], YB=-0.92;                                                                      // YB: the wall behind the seats
   // ==== her lines ====
   const YF=3.10;                                                                                  // the foot of the windscreen on the centreline
-  const body=bodyOf({ top:[[-5.9,1.80],[-5.0,1.79],[-4.0,1.81],[-3.2,1.87],[-2.4,1.98],[-1.6,2.09],[-0.8,2.17],[0,2.21],[0.8,2.22],[1.5,2.19],[2.0,2.11],[2.35,1.99],[2.7,1.76],[YF,1.42],[3.4,1.30],[3.7,1.17],[3.88,1.05],[3.97,0.95],[4.0,0.88]],
+  const body=bodyOf({ top:[[-5.9,1.80],[-5.0,1.79],[-4.0,1.81],[-3.2,1.87],[-2.4,1.98],[-1.6,2.10],[-0.8,2.21],[0,2.27],[0.8,2.29],[1.5,2.26],[2.0,2.18],[2.35,2.05],[2.7,1.79],[YF,1.42],[3.4,1.30],[3.7,1.17],[3.88,1.05],[3.97,0.95],[4.0,0.88]],
     bot:[[-5.9,1.46],[-5.0,1.43],[-4.0,1.35],[-3.2,1.21],[-2.5,1.02],[-1.9,0.84],[-1.3,0.71],[-0.6,0.63],[0.5,0.61],[2.0,0.61],[2.8,0.63],[3.4,0.69],[3.8,0.77],[3.95,0.82],[4.0,0.88]],
     mid:[[-5.9,1.63],[-4.0,1.58],[-3.0,1.50],[-2.0,1.33],[-1.0,1.16],[0.5,1.08],[2.0,1.05],[3.1,0.98],[4.0,0.88]],
     wide:[[-5.9,0.13],[-5.0,0.165],[-4.0,0.21],[-3.2,0.30],[-2.5,0.47],[-1.9,0.67],[-1.3,0.85],[-0.6,0.96],[0.3,1.0],[1.4,1.0],[2.0,0.96],[2.5,0.87],[2.9,0.745],[3.2,0.62],[3.5,0.47],[3.75,0.31],[3.9,0.18],[3.97,0.09],[4.0,0]],
@@ -314,6 +314,10 @@
   const inScreen=(k,i)=>k>=KA&&k<KF&&i>=R_.sill, isScale=(k,i)=>k>=KT&&k<KA&&i>=R_.edge&&(k>=KC||i<R_.cres), isPane=(k,i)=>i>=R_.sill&&i<R_.edge&&k>=KB&&k<KA, isBand=(k,i)=>i>=R_.sill&&i<R_.edge&&k>=KW&&k<KA;
   const DOOR=(k,i)=>i<R_.door||i>=R_.edge?null:k>=KP0&&k<KA?'F':k>=KS0&&k<KS1?'C':null;
   const HULLB=0.35, SHB=0.25, SCB=0.1;
+  // the panes at her sides are painted as the yachts' lit rooms are: dark by day, amber at night while someone is aboard. The windscreen stays dark, and so does a leaf's inner side
+  const UNLIT=[], warm=(l)=>{ const f=l.find(q=>q.mat==='glas'&&q.db>0.01); if(f){ UNLIT.push(Object.assign({},f,{ db:f.db+0.01 })); f.mat='win'; } return l; };
+  // a leaf that stands open no longer hangs before the lit room
+  const dark=(l)=>l.map(f=>f.mat==='win'?Object.assign({},f,{ mat:'glas' }):f);
   const herPaint=(k,i)=>i<1?['boot',0.6]:i>=R_.a0&&i<R_.a1?['accent',0.5]:i<R_.a0?['hull',HULLB]:['shell',SHB];
   const where=(k,i,s)=>{ const d=s?DOOR(k,i):null, up=k>=KB&&i>=R_.sill; return d?d+(s<0?'P':'S')+(up?'g':'l'):up?'roof':'body'; };
   const net=body.net(COLS,ROWS,(k,i,s)=>{ if(inScreen(k,i)||isScale(k,i)) return null; if(isPane(k,i)&&(DOOR(k,i)||k<KS0)) return null; if(isBand(k,i)) return ['glas',-2.0,0,k>=KB?'roof':'body']; const m=herPaint(k,i); return [m[0],m[1],0,where(k,i,s)]; }), NP=net.P, zP=(k,i)=>[NP[k][i][0],body.sec(...NP[k][i])[1]];
@@ -332,17 +336,17 @@
   at('hull','lining'); add(lin.lists.body); at('top','lining'); add(lin.lists.roof);
   { const Y=[YB,-0.3,0.4,1.1,1.8,2.2,2.5,2.75,2.95], w=(y)=>Math.max(0.05,body.x(y,FLOOR)-0.03); at('hull','floor'); add(fc([],Y.map(y=>[w(y),y,FLOOR]).concat(Y.slice().reverse().map(y=>[-w(y),y,FLOOR])),'padg',0.4,0,[0,0,1])); }
   at('hull','wall'); add(fc([],body.wall(YB,body.aZ(YB,FLOOR),-0.004,12),'cush',-0.7,0,[0,1,0])); for(const s of S2) for(let i=R_.edge;i<R_.top;i++) add(fc([],[body.p(s,...NP[KB][i],-0.03),body.p(s,...NP[KB][i+1],-0.03),scalePt(s,KB,i+1),scalePt(s,KB,i)],'shell',0.3,0.01,[0,1,0]));
-  at('top','roof'); for(const s of S2) add(body.pane(s,NP,KB,KS0,R_.sill,R_.edge,0.035,{ fm:'iron', fb:0.6, b:-2.0 }));            // the fixed window behind the cabin door
+  at('top','roof'); for(const s of S2) add(warm(body.pane(s,NP,KB,KS0,R_.sill,R_.edge,0.035,{ fm:'iron', fb:0.6, b:-2.0 })));            // the fixed window behind the cabin door
   // ==== the doors: the pilots' open forward on hinges, the cabin's slide aft along her side ====
   const DT=0.05, SLIDE=1.44, reveal=(s,k0,k1,i0,i1,top)=>{ const f=[], q=(k,i,o)=>body.p(s,NP[k][i][0],NP[k][i][1],o), run=(a,b,w)=>fc(f,[q(...a,0),q(...b,0),q(...b,-TH),q(...a,-TH)],'shell',-0.9,0,w); for(let k=k0;k<k1;k++) run([k,top?i1:i0],[k+1,top?i1:i0],[0,0,top?-1:1]); for(let i=i0;i<i1;i++){ run([k0,i],[k0,i+1],[0,1,0]); run([k1,i],[k1,i+1],[0,-1,0]); } return f; };
   for(const s of S2) for(const d of ['F','C']){ const q=d+(s<0?'P':'S'), f=d==='F', k0=f?KP0:KS0, k1=f?KA:KS1, px=s*(body.x(NP[k1][R_.door][0],0.95)-0.02), py=NP[k1][R_.door][0], ang=s*(f?64:0)*DEG, id=(f?'doorPilot':'doorCabin')+(s<0?'Port':'Star');
     at('hull','lining'); add(reveal(s,k0,k1,R_.door,R_.sill,0)); at('top','lining'); add(reveal(s,k0,k1,R_.sill,R_.edge,1));
     const slide=(t)=>{ const o=0.10*sm(0,0.22,t), v=clamp01((t-0.12)/0.88), a=-s*3.2*DEG*v, z=turnZ([px,py],a); return (p)=>{ const r=z(p); return [r[0]+s*o,r[1]-SLIDE*v,r[2]]; }; };
     for(const up of [0,1]){ const r0=up?R_.sill:R_.door, r1=up?R_.edge:R_.sill, L_=(net.lists[q+(up?'g':'l')]||[]).concat(lin.lists[q+(up?'g':'l')]||[],body.edge(s,NP,k0,k1,r0,r1,DT,'shell',-0.6,1));
-      if(up) L_.push(...body.pane(s,NP,k0,k1,r0,r1,0.045,{ fm:'iron', fb:0.6, b:-2.0 })); else { for(let i=r0;i<r1;i++) for(const k of [k0,k1]){ const m=herPaint(k0,i); L_.push(...body.seam(s,NP,k,i,i+1,0.036,m[0],m[1]-1.2)); }
+      if(up) L_.push(...warm(body.pane(s,NP,k0,k1,r0,r1,0.045,{ fm:'iron', fb:0.6, b:-2.0 }))); else { for(let i=r0;i<r1;i++) for(const k of [k0,k1]){ const m=herPaint(k0,i); L_.push(...body.seam(s,NP,k,i,i+1,0.036,m[0],m[1]-1.2)); }
         for(let k=k0;k<k1;k++) L_.push(...body.line(s,[zP(k,r0),zP(k+1,r0)],0.045,'hull',HULLB-1.3));
         const hy=f?1.80:1.28, h2=hy+0.22, hz=(y)=>zSill(y)-0.13; L_.push(...body.mark(s,[[hy,hz(hy)],[h2,hz(h2)],[h2,hz(h2)+0.05],[hy,hz(hy)+0.05]],'iron',1.2,0.03)); }
-      part({ id:id+(up?'Glass':''), group:'doors', lv:up?'top':'hull', ro:'part', pivot:f?[px,py,0.8]:[0,0,0], axis:f?[0,0,1]:[0,-1,0], range:f?[0,Math.round(ang/DEG)]:[0,SLIDE], note:(f?'the front row, hinged at its fore edge':'the cabin, slides aft '+SLIDE+' m')+', '+(s<0?'port':'starboard')+(up?': the glass of the leaf':': the leaf below its glass'), build:(t)=>t<=0?moved(L_,p=>p):moved(L_,f?turnZ([px,py],ang*t):slide(t)) }); }
+      part({ id:id+(up?'Glass':''), group:'doors', lv:up?'top':'hull', ro:'part', pivot:f?[px,py,0.8]:[0,0,0], axis:f?[0,0,1]:[0,-1,0], range:f?[0,Math.round(ang/DEG)]:[0,SLIDE], note:(f?'the front row, hinged at its fore edge':'the cabin, slides aft '+SLIDE+' m')+', '+(s<0?'port':'starboard')+(up?': the glass of the leaf':': the leaf below its glass'), build:(t)=>t<=0?moved(L_,p=>p):moved(f?dark(L_):L_,f?turnZ([px,py],ang*t):slide(t)) }); }
     // a step that comes out from under her with the doors
     const y=f?2.12:0.78, w=f?0.15:0.30; part({ id:'step'+(f?'Pilot':'Cabin')+(s<0?'Port':'Star'), group:'doors', lv:'hull', ro:'part', pivot:[0,0,0], axis:[s,0,0], range:[0,0.42], note:'a step below the door, '+(s<0?'port':'starboard'), build:(t)=>{ if(t<=0) return []; const o=0.42*sm(0.2,1,t), x=0.62+o, g=[]; for(const e of [-0.7,0.7]) g.push(...tube([s*0.5,y+w*e,0.58],[s*x,y+w*e,0.43],0.022,'iron',0.8)); g.push(...cbox(Math.min(s*(x-0.02),s*(x+0.17)),Math.max(s*(x-0.02),s*(x+0.17)),y-w,y+w,0.40,0.44,0.03,'iron',{ bs:0.4, bt:1.8, bot:1 })); return g; } }); }
   at('hull','trim'); for(const s of S2) add(body.line(s,rng(0,6).map(i=>{ const y=lerp(-1.36,0.06,i/6); return [y,zSill(y)-0.10]; }),0.042,'shell',-1.0));       // the rail the cabin door runs on
@@ -372,10 +376,17 @@
   { const L_=[...wheel_(-0.10,2.66,0.17,0.17,0.10),...wheel_(0.10,2.66,0.17,0.17,0.10),...beam([0,2.72,0.86],[0,2.66,0.17],0.08,0.08,'steel',0),...beam([-0.10,2.66,0.17],[0.10,2.66,0.17],0.05,0.05,'steel',0)]; part({ id:'wheelNose', group:'wheels', lv:'hull', ro:'part', pivot:[0,2.72,0.86], axis:[1,0,0], range:[0,95], note:'0 down, 1 folded up forward into the nose', build:(t)=>moved(L_,turnX(2.72,0.86,95*DEG*t)) });
     for(const s of S2){ const x=0.21, y=[2.56,3.40], v=[[0,y[0]],[x,y[0]],[x,y[1]],[0,y[1]]].map(([a,b])=>[s*a,b,body.bot(b)-0.012]); part({ id:'wheelDoor'+(s<0?'Port':'Star'), group:'wheels', lv:'hull', ro:'part', pivot:[s*x,3.0,body.bot(3.0)], axis:[0,1,0], range:[0,s*88], note:'a leaf of the nose wheel’s bay, '+(s<0?'port':'starboard')+': open while the wheel is down', build:(t)=>moved(fc(fc([],v,'hull',HULLB,0,[0,0,-1]),v.map(p=>[p[0],p[1],p[2]+0.02]),'iron',0.6,0,[0,0,1]),turnY(s*x,body.bot(3.0),-s*88*DEG*(1-sm(0.5,1,t)))) }); } }
   // ==== the seats and what the pilot holds ====
-  at('hull','fit'); for(const [id,x] of [['helm',0.44],['mate',-0.44]]) add(chair({ id, x, y:1.98, z:FLOOR, w:0.54, d:0.52, h:0.32, bh:0.56, c:'cush2', post:0 })); for(const [id,x] of [['fore_1',-0.44],['fore_2',0.44]]) add(chair({ id, x, y:1.22, z:FLOOR, w:0.54, d:0.52, h:0.32, bh:0.54, face:-1, c:'cush2', post:0 })); add(bench({ id:'back', x0:-0.86, x1:0.86, y0:-0.86, y1:-0.26, z:FLOOR, back:'s', c:'cush2', seats:3, h:0.32, bh:0.54 }));
-  for(const [x,y] of [[0.44,1.78],[-0.44,1.78],[0.44,1.42],[-0.44,1.42],[-0.575,-0.80],[0,-0.80],[0.575,-0.80]]) add(soft(x-0.14,x+0.14,y-0.055,y+0.055,FLOOR+(y<0?0.86:0.87),FLOOR+1.03,'cush',0.1,0.04));
+  at('hull','fit'); for(const [id,x] of [['helm',0.44],['mate',-0.44]]) add(chair({ id, x, y:1.98, z:FLOOR, w:0.54, d:0.52, h:SEAT, bh:0.56, c:'cush2', post:0 })); for(const [id,x] of [['fore_1',-0.44],['fore_2',0.44]]) add(chair({ id, x, y:1.22, z:FLOOR, w:0.54, d:0.52, h:SEAT, bh:0.54, face:-1, c:'cush2', post:0 })); add(bench({ id:'back', x0:-0.86, x1:0.86, y0:-0.86, y1:-0.26, z:FLOOR, back:'s', c:'cush2', seats:3, h:SEAT, bh:0.54 }));
+  for(const [x,y] of [[0.44,1.78],[-0.44,1.78],[0.44,1.42],[-0.44,1.42],[-0.575,-0.80],[0,-0.80],[0.575,-0.80]]) add(soft(x-0.14,x+0.14,y-0.055,y+0.055,FLOOR+SEAT+0.54,FLOOR+SEAT+0.71,'cush',0.1,0.04));
   add(dash({ x0:-0.60, x1:0.60, y:2.58, z:FLOOR, d:0.36, h:0.52, lean:0.20, n:4, m:'iron' })); add(cbox(-0.11,0.11,1.80,2.60,FLOOR,FLOOR+0.26,0.03,'iron',{ bs:0.4, bt:1.2 }));
-  add(bar([[0.44,2.40,FLOOR],[0.44,2.36,1.04],[0.44,2.28,1.18]],0.018,'iron',0.6)); add(cbox(0.405,0.475,2.24,2.30,1.16,1.26,0.015,'iron',{ bs:1, bt:2 })); add(bar([[0.15,1.74,0.96],[0.14,2.16,1.18]],0.018,'iron',1)); for(const x of [0.34,0.54]) add(box(x-0.05,x+0.05,2.52,2.55,FLOOR+0.05,FLOOR+0.20,'steel',{ bs:0 }));
+  add(bar([[0.44,2.40,FLOOR],[0.44,2.36,1.04],[0.44,2.28,1.18]],0.018,'iron',0.6)); add(cbox(0.405,0.475,2.24,2.30,1.16,1.26,0.015,'iron',{ bs:1, bt:2 })); add(bar([[0.15,1.74,0.92],[0.14,2.16,1.12]],0.018,'iron',1)); for(const x of [0.34,0.54]) add(box(x-0.05,x+0.05,2.52,2.55,FLOOR+0.05,FLOOR+0.20,'steel',{ bs:0 }));
+  // what her people leave in her: a rug in her own colour on the cabin floor with a basket on it, a blanket over the end of the bench, a headset on the pilot's seat
+  { const T=FLOOR+SEAT, h=0.44, y=1.71, q=(x0,x1,y0,y1,m,b,d)=>fc([],[[x0,y0,FLOOR+0.012],[x1,y0,FLOOR+0.012],[x1,y1,FLOOR+0.012],[x0,y1,FLOOR+0.012]],m,b,d,[0,0,1]); add(q(-0.62,0.62,-0.14,0.88,'crown',0,0.010)); for(const e of [-0.14,0.76]) add(q(-0.62,0.62,e,e+0.12,'cush',0.4,0.012));
+    add(cbox(-0.21,0.21,0.32,0.62,FLOOR+0.012,FLOOR+0.24,0.05,'teak',{ bs:-0.6, bt:0.4 })); add(cbox(-0.19,0.0,0.34,0.60,FLOOR+0.24,FLOOR+0.27,0.03,'cush',{ bs:0, bt:0.9 })); add(bar(bow3([0,0.32,FLOOR+0.20],[0,0.47,FLOOR+0.46],[0,0.62,FLOOR+0.20],6),0.022,'teak',-1.6));
+    add(cbox(-0.80,-0.42,-0.75,-0.24,T,T+0.03,0.02,'cush',{ bs:-0.6, bt:0.6 })); add(cbox(-0.80,-0.42,-0.27,-0.235,T-0.18,T+0.03,0.01,'cush',{ bs:-0.2 })); for(const x of [-0.71,-0.51]) add(cbox(x-0.03,x+0.03,-0.75,-0.23,T-0.185,T+0.034,0.01,'crown',{ bs:-0.4, bt:0.2 }));
+    add(bar(bow3([h-0.17,y,T+0.52],[h,y,T+0.84],[h+0.17,y,T+0.52],6),0.022,'iron',1.6)); for(const s of S2) add(cbox(h+s*0.175-0.035,h+s*0.175+0.035,y-0.05,y+0.05,T+0.44,T+0.57,0.015,'iron',{ bs:1, bt:2 })); }
+  // a warm lamp high on the wall behind the bench
+  airLamp('cabin','room',[0,YB+0.045,1.93],{ dir:[0,0.45,-0.89], hx:0.14, hy:0.035, hz:0.04, reach:2.6 }); add(cbox(-0.16,0.16,YB+0.004,YB+0.095,1.97,1.995,0.01,'steel',{ bt:0.6, bot:1 }));
   // ==== the rotors ====
   rotor({ c:[0,0,3.07], r:5.6, n:5, w:0.31, wt:0.25, root:0.78, droop:0.14, rest:Math.PI, mat:'iron', tip:'accent', th:0.06, hub:()=>{ const f=[]; f.push(...cyl([0,0,2.60],[0,0,2.96],0.09,0.08,6,'steel',0)); f.push(...cyl([0,0,2.96],[0,0,3.12],0.21,0.21,8,'iron',0.6)); f.push(...cyl([0,0,3.12],[0,0,3.18],0.21,0.17,8,'shell',0.2)); f.push(...cyl([0,0,3.18],[0,0,3.24],0.17,0.08,8,'shell',0.2)); for(let k=0;k<5;k++){ const a=k*Math.PI*0.4, d=[Math.sin(a),Math.cos(a)]; f.push(...beam([d[0]*0.16,d[1]*0.16,3.06],[d[0]*0.86,d[1]*0.86,3.068],0.19,0.11,'steel',-1.0,{ w2:0.14, h2:0.08 })); } return f; } });
   for(const m of ['still','slow']){ const was=ROTOR[m]; ROTOR[m]=(k)=>was(k).map(f=>f.b===2.4||f.b===1.3?Object.assign({},f,{ b:5 }):f); }      // seen from above the edges and undersides show only as specks: one tone with the tops
@@ -395,6 +406,8 @@
   at('hull','trim'); add(body.over([[-0.185,3.70],[0,3.71],[0.185,3.70],[0.155,3.855],[0,3.90],[-0.155,3.855]],'iron',0.4,0.02,0.010)); for(const s of S2){ const id=s<0?'port':'star', p=body.p(s,3.80,body.aX(3.80,0.07),0.02); add(body.over([[0,3.745],[s*0.13,3.735],[s*0.105,3.835],[0,3.855]],'glow',0.8,0.03,0.016)); LAMPS.push({ id:'landing_'+id, kind:'flood', x:p[0], y:p[1], z:p[2], dir:[s*0.08,0.80,-0.59], lv:'hull', colour:LAMP_COL.flood, reach:10, part:null });
     airLamp('nav_'+id,id,[s*1.19,-5.30,1.665],{ dir:[s,0.3,0], hx:0.035, hy:0.08, hz:0.03 }); }
   airLamp('nav_tail','stern',[0,-6.76,2.98],{ dir:[0,-1,0], hx:0.035, hy:0.035, hz:0.05 }); airLamp('beacon','mast',[0,-6.52,3.32],{ dir:[0,0,1], hx:0.035, hy:0.07, hz:0.03, reach:1.2 });
+  // ==== nobody aboard at night ====
+  part({ id:'unlit', lv:'top', ro:'part', pivot:[0,0,0], axis:[0,0,1], note:'0 someone aboard: at night the panes at her sides are lit; 1 nobody aboard: they are dark. Doors shut; by day the two are the same', build:(t)=>t<=0?[]:UNLIT.map(f=>Object.assign({},f)) });
   // ==== tied down for the night ====
   part({ id:'cover', lv:'top', ro:'part', pivot:[0,0,0], axis:[0,0,1], note:'0 nothing; 1 tied down: cloth over glass and engines, the blades strapped to four rings in the deck. Doors shut and rotors still', build:(t)=>{ if(t<=0) return []; const f=[], G=0.085, C='cush', CB=0, D='accent', y0=-2.42, y1=3.42, hem=(y)=>{ const z=curve([[y0,1.72],[-1.8,1.60],[-1.0,1.44],[0,1.34],[1.6,1.29],[3.0,1.25],[y1,1.22]])(y), a=body.aZ(y,Math.min(z,body.top(y))), u=clamp01((y-2.9)/(y1-2.9)); return y>=y1-1e-6?1:lerp(a,1,1-Math.sqrt(1-Math.pow(u,3))); };
       const YS=[y0,-2.2,-2.0,-1.8,-1.55,-1.3,-1.0,-0.7,-0.4,-0.1,0.2,0.5,0.8,1.1,1.4,1.7,1.95,2.2,2.45,2.65,2.82,2.96,3.08,3.18,3.27,3.34,3.39,3.41,y1], rows=[0,0.12,0.24,0.36,0.48,0.60,0.72,0.84,0.94].map(q=>(y)=>lerp(hem(y),1,q)); f.push(...body.net(YS.map(y=>[y,0]),rows,(k,i)=>i===-1?null:[C,i===0?-0.4:CB],{ off:G }).lists.body);
@@ -404,12 +417,14 @@
       for(const s of S2){ f.push(...body.hoop(s,y0+0.03,hem(y0),1,0.06,D,0.2,0.02,G+0.008)); f.push(...body.hoop(s,1.66,hem(1.66),1,0.07,D,0.2,0.015,G+0.008)); for(const y of [0.62,-0.42,-1.4,2.62]) f.push(...body.hoop(s,y,hem(y),y>2?0.95:0.52,0.042,C,-0.95,0.015,G+0.006)); for(let k=0;k+1<YS.length-1;k++){ const q=(y,u)=>body.p(s,y,Math.min(1,hem(y)+u/Math.max(0.12,body.wide(y))*0.62),G+0.008); f.push(...fc([],[q(YS[k],0),q(YS[k+1],0),q(YS[k+1],0.08),q(YS[k],0.08)],D,0.2,0.015,[s,0,0.3])); } for(const y of [1.66,0.62,-0.42]) f.push(...body.hoop(s,y,-0.9,hem(y),0.05,'iron',0.9,0.02,0.014)); }
       // a sock on each blade's tip; four blades are strapped to the rings, the one over her tail to the boom
       const Z=(q)=>3.07-0.14*Math.pow(q/5.6,2), tip=(k,q)=>{ const a=Math.PI+k*Math.PI*0.4; return [Math.sin(a)*q,Math.cos(a)*q]; }, ties=META.craft.ties; for(let k=0;k<5;k++) f.push(...beam([...tip(k,4.92),Z(4.92)],[...tip(k,5.66),Z(5.6)],0.33,0.11,C,0.4,{ w2:0.31, db:0.03 }));
-      const strap=(a,b)=>f.push(...tube(a,b,0.024,C,-0.6)); [[1,0],[2,3],[3,2],[4,1]].forEach(([k,j])=>strap([...tip(k,5.0),Z(5.0)-0.05],[ties[j][0],ties[j][1],0.08])); strap([...tip(0,5.0),Z(5.0)-0.05],[0,-4.86,1.84]); for(const s of S2) f.push(...body.hoop(s,-4.86,-1,1,0.06,D,0.2,0.03,0.012));
+      const strap=(a,b)=>f.push(...tube(a,b,0.03,'iron',-9)); [[1,0],[2,3],[3,2],[4,1]].forEach(([k,j])=>strap([...tip(k,5.0),Z(5.0)-0.05],[ties[j][0],ties[j][1],0.08])); strap([...tip(0,5.0),Z(5.0)-0.05],[0,-4.86,1.84]); for(const s of S2) f.push(...body.hoop(s,-4.86,-1,1,0.06,D,0.2,0.03,0.012));
       for(const p of ties) for(const a of [-0.05,0.05]) f.push(...tube([p[0]+a,p[1],0.01],[p[0]+a*0.4,p[1],0.09],0.018,'steel',0.4)); return f; } });
   // ==== where one stands to board her, what one can do ====
   for(const s of S2) AREAS.push({ id:'ground_'+(s<0?'port':'star'), cut:'ground', z:0, poly:s<0?rect(-2.60,-0.40,-1.55,2.70):rect(1.55,-0.40,2.60,2.70), note:'the ground beside her doors, '+(s<0?'port':'starboard') });
   for(const s of S2) for(const [q,y] of [['pilot',2.05],['cabin',0.80]]) ACTS.push({ id:'board_'+q+'_'+(s<0?'port':'star'), action:'board', label:q==='pilot'?(s>0?'Pilot’s door':'Front door'):'Cabin door', prompt:'Climb in', at:[s*0.98,y,FLOOR+0.05] });
   EXCL.push({ id:'cabin_floor', of:'area', z:FLOOR, reason:'one sits in her: '+q3(body.top(0.6)-0.05-FLOOR)+' m from floor to roof, too low to stand; the seats are entered from the ground' });
   for(const s of S2) CLEATS.push({ id:'leg_'+(s<0?'port':'star'), type:'tie', pos:[s*(GX-0.11),-0.70,0.38].map(q3) }); CLEATS.push({ id:'leg_nose', type:'tie', pos:[0,2.70,0.45] }); CLEATS.push({ id:'tail', type:'tie', pos:[0,-6.14,1.10] });
+  // people aboard are flat upright pictures, taller on the screen than the room under any roof of hers: so this rule goes with her
+  META.anchors={ aboard:{ behind:'top', seenThrough:'doors', cut:'cabin', rule:'While her roof is on, people aboard are drawn behind her roof and glass: they are seen only through a door that stands open, their picture cut to that opening, and with the doors shut not at all. In the cut named here the roof is lifted and they are drawn whole' } };
   finish();
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -5,7 +5,7 @@
  "hull": "heli_twin",
  "label": "Helicopter, two engines, pilot and six, 11 m",
  "kind": "aircraft",
- "derivedFromRigSha256": "c1b04a032f00532d4b08f643f3fd94f6f734dcaaaf1f4c731dd47dd4cc307e73",
+ "derivedFromRigSha256": "13ff315488cfaf58759925567c58a2e33a96540a98c3dfcd5cc37fa981abce40",
  "authoring": "Written by the rig: HeliTwinIso.byId('heli_twin').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y nose, +z up; origin on the ground under the mast; polygons counter-clockwise seen from above",
@@ -135,7 +135,7 @@
   "helm": {
    "x": 0.44,
    "y": 1.98,
-   "z": 1.12
+   "z": 1.02
   },
   "wheel": null,
   "pilot": {
@@ -148,53 +148,69 @@
     "id": "helm",
     "x": 0.44,
     "y": 1.98,
-    "z": 1.12,
+    "z": 1.02,
     "face": 0
    },
    {
     "id": "mate",
     "x": -0.44,
     "y": 1.98,
-    "z": 1.12,
+    "z": 1.02,
     "face": 0
    },
    {
     "id": "fore_1",
     "x": -0.44,
     "y": 1.22,
-    "z": 1.12,
+    "z": 1.02,
     "face": 180
    },
    {
     "id": "fore_2",
     "x": 0.44,
     "y": 1.22,
-    "z": 1.12,
+    "z": 1.02,
     "face": 180
    },
    {
     "id": "back_1",
     "x": -0.573,
     "y": -0.5,
-    "z": 1.12,
+    "z": 1.02,
     "face": 0
    },
    {
     "id": "back_2",
     "x": 0,
     "y": -0.5,
-    "z": 1.12,
+    "z": 1.02,
     "face": 0
    },
    {
     "id": "back_3",
     "x": 0.573,
     "y": -0.5,
-    "z": 1.12,
+    "z": 1.02,
     "face": 0
    }
   ],
   "lamps": [
+   {
+    "id": "cabin",
+    "kind": "room",
+    "lv": "hull",
+    "x": 0,
+    "y": -0.875,
+    "z": 1.93,
+    "dir": [
+     0,
+     0.45,
+     -0.89
+    ],
+    "colour": "warm",
+    "reach": 2.6,
+    "pool": true
+   },
    {
     "id": "landing_port",
     "kind": "flood",
@@ -313,6 +329,12 @@
     "y": -6.52,
     "z": 3.32
    }
+  },
+  "aboard": {
+   "behind": "top",
+   "seenThrough": "doors",
+   "cut": "cabin",
+   "rule": "While her roof is on, people aboard are drawn behind her roof and glass: they are seen only through a door that stands open, their picture cut to that opening, and with the doors shut not at all. In the cut named here the roof is lifted and they are drawn whole"
   }
  },
  "interact": [
@@ -324,7 +346,7 @@
    "at": {
     "x": 0.44,
     "y": 1.98,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": 1.681,
@@ -335,7 +357,7 @@
    "seat": {
     "x": 0.44,
     "y": 1.98,
-    "z": 1.12
+    "z": 1.02
    }
   },
   {
@@ -346,7 +368,7 @@
    "at": {
     "x": -0.44,
     "y": 1.98,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": -1.681,
@@ -363,7 +385,7 @@
    "at": {
     "x": -0.44,
     "y": 1.22,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": -1.666,
@@ -380,7 +402,7 @@
    "at": {
     "x": 0.44,
     "y": 1.22,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": 1.666,
@@ -397,7 +419,7 @@
    "at": {
     "x": -0.573,
     "y": -0.5,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": -1.56,
@@ -414,7 +436,7 @@
    "at": {
     "x": 0,
     "y": -0.5,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": 1.55,
@@ -431,7 +453,7 @@
    "at": {
     "x": 0.573,
     "y": -0.5,
-    "z": 1.12
+    "z": 1.02
    },
    "reach": {
     "x": 1.55,
@@ -558,7 +580,7 @@
    "id": "cabin_floor",
    "of": "area",
    "z": 0.8,
-   "reason": "one sits in her: 1.369 m from floor to roof, too low to stand; the seats are entered from the ground"
+   "reason": "one sits in her: 1.438 m from floor to roof, too low to stand; the seats are entered from the ground"
   }
  ],
  "rock": {
