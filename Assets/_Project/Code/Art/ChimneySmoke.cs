@@ -136,7 +136,7 @@ namespace HiddenHarbours.Art
             float full = grown * Mathf.Lerp(0.75f, 1f, thick01);
             int width = PixelPuffs.WidthOf(full * Mathf.Lerp(going ? 0.2f : 0.6f, 1f, going ? Mathf.Sqrt(left) : left));
             body = width - 2 * Mathf.Max(1, Mathf.RoundToInt(going ? 0.6f * width * (1f - left) : 0f));
-            if (body < PixelPuffs.Narrowest) body = going ? 0 : width;   // it leaves the flue whole
+            if (body < PixelPuffs.Narrowest || (going && body * 2 < width)) body = going ? 0 : width;   // whole at the flue; no small eye at the end
             return width;
         }
 
