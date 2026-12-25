@@ -87,7 +87,10 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(room, 0, "she is stood on the deck, not in the house");
             Assert.AreEqual("house_sole", cabin.Levels[room].Id);
             Assert.IsTrue(BoatCabinWalkMath.IsStandable(cabin.Levels[room], seat), $"she is left on no floor, at {seat}");
-            Assert.Less(Vector2.Distance(seat, deck.HelmStationLocalMeters), 0.3f, "beside the chair at the farthest: a chair with no room before it is left sideways");
+            // The Cape alone may stand her farther off: her chair touches the console, so there is no floor between them and
+            // she gets down sideways, beside the chair.
+            float farthest = b.Stem == "CapeIslanderIso" ? 0.30f : 0.15f;
+            Assert.Less(Vector2.Distance(seat, deck.HelmStationLocalMeters), farthest, "she is stood away from the wheel");
         }
 
         /// <summary>Nothing hangs in the air over the opened house: the mast and the gear on the roof lift with it.</summary>
