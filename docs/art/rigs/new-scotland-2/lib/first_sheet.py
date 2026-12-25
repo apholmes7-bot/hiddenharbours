@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Sheet 05: the first picture, beside a piece of Finnigan's Landing at the same scale. first_sheet.py <day.png> <dusk.png> <other_day.png> <other_dusk.png> <out.png>
+All four are at 32 px a metre and are cut to the same 120 m of width; the sheet shows them at one scale, by day above and at dusk below."""
+import sys
+from PIL import Image, ImageDraw, ImageFont
+a, b, c, d = [Image.open(p).convert('RGB') for p in sys.argv[1:5]]; W = 1600; GAP = 16; w = (W - 3 * GAP) // 2; F = lambda s, k=1: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if k else ''), s)
+small = lambda i: i.resize((w, round(i.height * w / i.width)), Image.LANCZOS)
+rows = [(small(a), small(c)), (small(b), small(d))]; H = 150 + sum(max(p.height for p in r) + 70 for r in rows); o = Image.new('RGB', (W, H), (238, 234, 224)); t = ImageDraw.Draw(o)
+t.text((GAP, 18), 'The first picture: from the quay to the second terrace', fill=(30, 40, 48), font=F(38)); t.text((GAP, 74), 'Left: New Scotland. Right: a piece of Finnigan\'s Landing. Both 120 m wide, one scale.', fill=(60, 70, 76), font=F(27, 0)); y = 126
+for (p, q), n in zip(rows, ('by day', 'at dusk')): t.text((GAP, y), n, fill=(30, 40, 48), font=F(30)); y += 46; o.paste(p, (GAP, y)); o.paste(q, (2 * GAP + w, y)); y += max(p.height, q.height) + 24
+o.crop((0, 0, W, y)).save(sys.argv[5], optimize=True); print(sys.argv[5], o.width, y)

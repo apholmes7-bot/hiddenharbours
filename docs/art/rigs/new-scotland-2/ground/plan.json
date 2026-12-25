@@ -93,8 +93,8 @@
    202.4
   ],
   "track": [
-   192.8,
-   199.2
+   194,
+   198
   ],
   "walks": [
    [
@@ -211,13 +211,9 @@
     41
    ]
   ],
-  "loop": {
-   "y": [
-    243,
-    278
-   ],
-   "split": 1.75,
-   "what": "the only place with two tracks: the cars hang on one rope and always meet here"
+  "pass": {
+   "y": 260.5,
+   "what": "two tracks all the way, a metre and a half between the cars. They hang on one rope, one up and one down, so they always meet here, at Halfway"
   },
   "stops": [
    {
@@ -7280,6 +7276,18 @@
     ],
     [
      138,
+     384.4
+    ],
+    [
+     152,
+     384.4
+    ],
+    [
+     166,
+     384.4
+    ],
+    [
+     180,
      384.4
     ],
     [
