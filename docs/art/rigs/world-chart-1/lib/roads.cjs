@@ -26,7 +26,8 @@ function hull(at, turn, s, out = 0) { const t = turn * Math.PI / 180, c = Math.c
 function under(at, turn, s) { let z = 1e9; const t = turn * Math.PI / 180, c = Math.cos(t), n = Math.sin(t); for (let i = 0; i <= 24; i++) for (let j = 0; j <= 6; j++) { const x = (i / 24 - .5) * s.L, y = (j / 6 - .5) * s.B; z = Math.min(z, low(at[0] + x * c - y * n, at[1] + x * n + y * c)); } return z; }
 /** one round for one hull: every leg with its metres, minutes, shallows and what is in the hold; the tides waited for; the metres between fuel and fuel */
 function round(r, id) { const s = C.SHIPS[id], legs = r.lines[id].map((L, i) => ({ i, from: r.stops[id][i], to: r.stops[id][i + 1], line: L, m: L ? F.long(L) : 0, min: L ? F.minutes(F.long(L), s.v) : 0, shallow: L ? shallows(L, s) : [], hold: r.cargo.filter(([g, a, b]) => (g === 'fuel') === (id === 'tanker') && rides(r, a, b).some(([p, q]) => p <= i && q > i)) }));
-  const runs = []; let run = 0; legs.forEach((l, i) => { run += l.m; if (C.PORTS[l.to[0]].fuel || i === legs.length - 1) { runs.push(run); run = 0; } });
+  /* she takes fuel where she lies alongside a port that has it; and, where the round says so, at a pier she passes */
+  const runs = [], pier = r.top && r.top[id] && C.PORTS[r.top[id]].fuel && C.PORTS[r.top[id]].at; let run = 0; legs.forEach((l, i) => { if (pier && l.line && l.to[0] !== r.top[id] && l.from[0] !== r.top[id]) { const q = F.project(l.line, pier); if (q.off < 160) { runs.push(run + q.at); run = -q.at; } } run += l.m; if (l.to[1] === 'berth' && C.PORTS[l.to[0]].fuel || i === legs.length - 1) { runs.push(run); run = 0; } });
   return { s, legs, m: legs.reduce((a, l) => a + l.m, 0), min: legs.reduce((a, l) => a + l.min, 0), runs, waits: legs.flatMap(l => l.shallow.map(q => ({ ...q, leg: l.i, tide: tideFor(s, q.z) }))) }; }
 /** where in a round a cargo is aboard: from each call that sends it to the next call that wants it */
 function rides(r, a, b) { const o = []; r.calls.forEach((c, i) => { if (c !== a) return; const j = r.calls.indexOf(b, i + 1); if (j > 0 && !r.calls.slice(i + 1, j).includes(a)) o.push([i, j]); }); return o; }
@@ -36,8 +37,10 @@ function cargoLine(id) { const p = C.PORTS[id], say = z => z.toFixed(1).replace(
 const water = p => Math.max(0, under(p.at, p.turn, p.for ? C.SHIPS[p.for] : { L: 14, B: 4 }));
 /** the least water at low tide on the way in to a berth behind a gate */
 const sill = p => Math.min(...C.ROUNDS.flatMap(r => (r.lines[p.for] || []).flatMap(L => L ? shallows(L, C.SHIPS[p.for]).filter(q => q.id === p.gate).map(q => q.z) : [])));
+/** a loaded lighter on her way in, from the ship or from the place she waits at: the minutes in every tide at which she may set out and get through, on the big tides and on the small; all of them if no tide is needed */
+function setsOut(b) { const s = C.LIGHTER, all = sound(b.line, s), cut = b.rest ? F.project(b.line, b.rest).at : null, part = (a, z) => { const q = all.filter(e => e.d >= a && e.d <= z && e.z < need(s)); if (!q.length) return CYCLE; return Math.min(...[TIDE.high, NEAP].map(A => { let n = 0; for (let k = 0; k < 310; k++) if (q.every(e => A * Math.cos(6.28318 * (k / 310 + F.minutes(e.d - a, s.v) / CYCLE)) >= tideFor(s, e.z))) n++; return n / 310 * CYCLE; })); }; const end = all[all.length - 1].d; return cut === null ? [part(0, end)] : [part(0, cut), part(cut, end)]; }
 /** metres and minutes of a chain of roads */
 const chain = (L, s) => { const m = L.reduce((a, l) => a + (l ? F.long(l) : 0), 0); return { m, min: F.minutes(m, s.v) }; };
 /** what a tide does for a hull over so much water: how many minutes of every tide it is open, on the worst of the month's tides, and the longest wait */
 const opens = t => { const s = Math.min(share(t, TIDE.high), share(t, NEAP)); return { open: s * CYCLE, wait: (1 - s) * CYCLE }; };
-module.exports = { sill, chain, opens, cargoLine, water, low, NEAP, CYCLE, need, sound, tideFor, share, longestWait, shallows, passing, narrows, circle, inside, hull, under, round, rides, inBox };
+module.exports = { setsOut, sill, chain, opens, cargoLine, water, low, NEAP, CYCLE, need, sound, tideFor, share, longestWait, shallows, passing, narrows, circle, inside, hull, under, round, rides, inBox };
