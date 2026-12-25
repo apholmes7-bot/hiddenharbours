@@ -207,7 +207,7 @@ namespace HiddenHarbours.Tests.EditMode
                         {
                             spot.Configure(root, place, ccw, elevation);
                             float d = Vector2.Distance(spot.transform.position, bunk.WorldPosition);
-                            if (name == "the door" && d <= bunk.ReachMeters)
+                            if (d <= bunk.ReachMeters)
                                 faults.Add($"{bunk.Id} @ {heading}: offered from {name}, {d:F2} m");
                             Debug.Log($"[berth reach] {bunk.Id} @ {heading}: {d:F2} m from {name}");
                         }
