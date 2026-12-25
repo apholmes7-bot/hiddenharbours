@@ -194,7 +194,7 @@ namespace HiddenHarbours.App.Editor
             patch.Edit(go, DockComponents(go, new[] { ride, group, sort }), "Dory: authored picture components");
             DockPut(scene, patch, MonoBehaviourYaml(ride, go.FileId, DockScript("HullTideRide"), new[]
             {
-                "  _bakedWaterlineElevation: " + F(StPetersLandingLayout.DatumElevation),
+                "  _bakedWaterlineElevation: " + F(StPetersBuilder.DoryPictureDatumElevation),
                 "  _draughtOverrideMetres: -1",
             }), "Dory: HullTideRide");
             DockPut(scene, patch, string.Join("\n", Header(210, group, "SortingGroup"), Unlinked,

@@ -995,6 +995,18 @@ namespace HiddenHarbours.App.Editor
         public static float DoryMooredX => StPetersWharf.ExtensionFootprint().xMax - StPetersLandingLayout.StandingInset;
 
         /// <summary>
+        /// The elevation her picture is drawn from: <b>sea level</b>, the datum every other region's boats, every
+        /// neighbour's boat and the porpoises are drawn from (director's yes, 2026-12-03).
+        ///
+        /// <para>She used to be drawn from the landing deck's art datum
+        /// (<see cref="StPetersLandingLayout.DatumElevation"/>, 5.354 m), which lies above every tide, so her picture
+        /// drew 4.1 m below every boat beside her, in every region: the persistent boat carries the number with her.
+        /// The arrival boat at the south face keeps the deck datum: drawn from sea level she would rise onto the
+        /// planks on the flood.</para>
+        /// </summary>
+        public const float DoryPictureDatumElevation = 0f;
+
+        /// <summary>
         /// How far north she lies: the pier's NORTH face, plus the fendering gap, plus her own
         /// half-beam — the same three terms, in the same order, that put the cape against the south
         /// face (<see cref="AlongsideBerthY"/>). She lies against the pier; she is not parked near it.
@@ -1541,7 +1553,7 @@ namespace HiddenHarbours.App.Editor
                 CameraBackground = new Color(0.07f, 0.14f, 0.18f),   // St Peters' cool dawn water
                 PlayerStartPos   = StartSpawnPos,
                 BoatMooredPos    = DoryMooredPos,
-                BoatPictureDatum = StPetersLandingLayout.DatumElevation,
+                BoatPictureDatum = DoryPictureDatumElevation,
                 BoatPier = StPetersWharf.WholeFootprint(),   // she lies off the extension's north face
                 BoatMooredHeadingDegrees = DoryMooredHeadingDegrees,   // she lies ALONGSIDE, not athwart
                 TideGatedWalk    = true,

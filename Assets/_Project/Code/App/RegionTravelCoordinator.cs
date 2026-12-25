@@ -1031,7 +1031,10 @@ namespace HiddenHarbours.App
             _boat.SetPositionAndRotation(new Vector3(boat.X, boat.Y, _boat.position.z),
                                          Quaternion.Euler(0f, 0f, boat.HeadingDegrees));
             if (_boat.TryGetComponent<BoatController>(out var controller))
+            {
+                controller.Berths.LayOffTheWall(_boat, controller.Hull, boat.RegionId);
                 controller.Berths.FitAtMark(_boat, controller.Hull, false, boat.RegionId);
+            }
             var body = _boat.GetComponent<Rigidbody2D>();
             if (body != null) { body.position = _boat.position; body.rotation = _boat.eulerAngles.z; }
             UpdateBoatPresence(GameServices.CurrentRegionId);

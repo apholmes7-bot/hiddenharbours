@@ -110,13 +110,9 @@ namespace HiddenHarbours.Art
         [Tooltip("A floor added to every surface's answer, so a wash still shows on near-black planking.")]
         [Range(0f, 1f)] [SerializeField] private float _surfaceFloor = 0.06f;
 
-        [Tooltip("A figure on her deck is lit as the deck under its feet is: how far down the screen, in art pixels, " +
-                 "the overlay looks from a figure pixel for the deck it stands on.")]
-        [Range(8, 256)] [SerializeField] private int _figureFootScanArtPixels = 96;
-
-        [Tooltip("The floor a FIGURE's surface answers with (in place of the surface floor), so dark clothes standing " +
-                 "on a lit deck still read as lit and not as a cut-out.")]
-        [Range(0f, 1f)] [SerializeField] private float _figureSurfaceFloor = 0.15f;
+        [Tooltip("The most light somebody on her deck takes from her lamps, against full day (1 = their own colours as " +
+                 "by day). The deck itself may go brighter; past 1 white shirts and faces burn out.")]
+        [Range(0f, 2f)] [SerializeField] private float _figureMostLight = 1f;
 
         [Tooltip("How much of the night tint's hue is divided out of the lamp colour (1 = the light comes out of the " +
                  "night in the lamp's own colour; 0 = graded by the night like everything else).")]
@@ -158,8 +154,7 @@ namespace HiddenHarbours.Art
         /// spill's screen-space pool stands down, <see cref="BoatLampPresets.ApplyWallSpill"/>).</summary>
         public bool ThrowsWindowLight => _enabled && _windowSpill.Strength > 0f && _windowSpill.ReachMetres > 0f;
         public float WindowSpillHalfAngleDegrees => Mathf.Clamp(_windowSpillHalfAngleDegrees, 10f, 89f);
-        public int FigureFootScanArtPixels => Mathf.Clamp(_figureFootScanArtPixels, 8, 256);
-        public float FigureSurfaceFloor => Mathf.Clamp01(_figureSurfaceFloor);
+        public float FigureMostLight => Mathf.Clamp(_figureMostLight, 0f, 2f);
 
         /// <summary>The way a lamp of this kind is screened, rig metres, or zero for one that shows all round:
         /// a sidelight outboard (its flush lens normal, else the side its lens is on), the stern light aft.</summary>
