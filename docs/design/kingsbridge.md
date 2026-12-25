@@ -224,7 +224,7 @@ The main places in the chart that name Kingsbridge would read differently:
 
 | Where | Today | With this plan |
 |---|---|---|
-| 2.5 and 10.1, the berth | One quay north and south along x -3170, a pool before it, 8.0 m at low tide, the tanker at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for two ships of 110 m and more. The tanker loads oil at (-3439, -390), the grain ship lies at (-3441, -520) |
+| 2.5 and 10.1, the berth | One quay north and south along x -3170, a pool before it, 8.0 m at low tide, the tanker at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for three ships of 110 m. The tanker loads oil at (-3439, -390), the grain ship lies at (-3441, -520) |
 | 2.1 and 2.5, the room | 1,280 x 820 m | 1,120 x 640 m |
 | 7, memory | 113 MB | about 77 MB, counted the same way |
 | 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
