@@ -13,13 +13,15 @@ namespace HiddenHarbours.World
     /// <para><b>The words are always true.</b> Nothing here is a forecast of its own: <see cref="WeatherRead"/>
     /// asks Core's deterministic wind law for this day's wind at <see cref="ReadHour"/> and at
     /// <see cref="OutlookHour"/> and only chooses words for what it is told. Nothing is saved; the line is
-    /// recomputed from <c>(worldSeed, day)</c> every time he is asked (CLAUDE.md rule 5).</para>
+    /// recomputed from <c>(worldSeed, gameTime)</c> every time he is asked (CLAUDE.md rule 5).</para>
     ///
     /// <para><b>Lines.</b> A <i>now</i> line names where the wind is from and how hard (write
     /// <c>{from}</c> where the compass word goes), and an <i>outlook</i> line says what the rest of the day
     /// does and what that means for a man in a rowing dory. He says one of each, joined with a space. Which
-    /// line of a pool he picks comes from <c>(worldSeed, day)</c>, so he does not repeat himself every day
-    /// and never changes his mind within one.</para>
+    /// line of a pool he picks comes from <c>(worldSeed, day)</c>, so he does not repeat himself every day.
+    /// His read of the wind stands all day. From <see cref="AirFromDay"/> on, the outlook pool also goes by the
+    /// air when he is asked: with fog coming in or lifting, or thick rain or snow, his advice changes within
+    /// the day.</para>
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/World/Weather Read", fileName = "WeatherRead")]
     public class WeatherReadDef : ScriptableObject
@@ -67,10 +69,12 @@ namespace HiddenHarbours.World
                  "hides as much. The number the neighbours' talk calls fog.")]
         [Range(0f, 1f)] public float ThickBelow = 0.65f;
 
-        [Tooltip("Outlook lines for thick air, in place of the usual ones. An empty pool keeps the usual.")]
+        [Tooltip("Outlook lines for thick air, in place of the usual ones. An empty pool keeps the usual. Each says he " +
+                 "can't see far and to leave the dory; Home Early also that the wind will be too much.")]
         public FairWindLines InThickAir = new FairWindLines();
 
-        [Tooltip("Outlook lines for a winter day, in place of the usual ones. An empty pool keeps the usual.")]
+        [Tooltip("Outlook lines for a winter day, in place of the usual ones. An empty pool keeps the usual. Each speaks " +
+                 "of the cold; Home Early also says that the wind will be too much.")]
         public FairWindLines InWinter = new FairWindLines();
 
         [Header("Compass words, the eight points clockwise from north")]

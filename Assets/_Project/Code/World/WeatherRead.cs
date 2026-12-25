@@ -11,8 +11,9 @@ namespace HiddenHarbours.World
     ///
     /// <para><b>Always true, never saved.</b> The wind is a pure function of <c>(worldSeed, gameTime)</c>,
     /// so the reading is recomputed every time he is asked and comes out the same (rule 5). The line he
-    /// picks from each pool is chosen by a hash of <c>(worldSeed, day)</c>: no new randomness, and the same
-    /// day always gets the same words.</para>
+    /// picks from each pool is chosen by a hash of <c>(worldSeed, day)</c>: no new randomness. The day's wind
+    /// always gets the same words in the same air; when the air thickens or clears (<see cref="AirNow"/>) the
+    /// outlook half changes with it.</para>
     ///
     /// <para>The REAL sim wind, not the shaded look: a storm band at the island's edge is presentation
     /// (Core's <c>LocalWeather</c>), and a man reading the harbour reads the weather the HUD and the boats
@@ -49,7 +50,7 @@ namespace HiddenHarbours.World
 
         /// <summary>
         /// Today's line for <paramref name="def"/>, from the live services: the environment's wind law,
-        /// the world seed and the clock's day. Null when any of them is missing (pre-boot, a test scene
+        /// the world seed, the clock's day and the air at this moment. Null when any of them is missing (pre-boot, a test scene
         /// without an environment): a missing read is better than an untrue one.
         /// </summary>
         public static string TodayLine(WeatherReadDef def)
@@ -140,7 +141,7 @@ namespace HiddenHarbours.World
             return Mathf.FloorToInt((bearing + 22.5f) / 45f) % 8;
         }
 
-        /// <summary>The words for a reading: one now line and one outlook line, each picked by (seed, day).</summary>
+        /// <summary>The words for a reading in this air: one now line and one outlook line, each picked by (seed, day).</summary>
         public static string Compose(WeatherReadDef def, in Reading reading, int worldSeed, int day,
                                      WeatherAir air = WeatherAir.Usual)
         {
