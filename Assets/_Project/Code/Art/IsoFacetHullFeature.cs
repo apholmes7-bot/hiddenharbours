@@ -181,6 +181,7 @@ namespace HiddenHarbours.Art
             // So is the lamp pools' read of the hull depth, raised only by this camera's own resolve.
             // (After the two above: ShallowsFloorTests pins those two as the body's first lines.)
             Shader.SetGlobalFloat(IsoFacetShaderIds.HullDepthLive, 0f);
+            Shader.SetGlobalFloat(IsoFacetShaderIds.HullMarksLive, 0f);
             // ADR 0040 B2: so is the sea's curl handoff, raised only by this camera's own curl mask.
             CurlingBreakerPasses.Lower();
             // The figure pixel look's map is per camera: zero (the overlays' untouched path) unless
@@ -350,6 +351,7 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalFloat(UnderWaterShaderIds.UnderWaterLive, 0f);
             // Nor the lamp pools reading a hull depth nobody writes any more.
             Shader.SetGlobalFloat(IsoFacetShaderIds.HullDepthLive, 0f);
+            Shader.SetGlobalFloat(IsoFacetShaderIds.HullMarksLive, 0f);
             // ADR 0040 B2: nor fading its lip under a curl nobody draws any more.
             CurlingBreakerPasses.Lower();
             CalmMirror.Release();
@@ -709,6 +711,7 @@ namespace HiddenHarbours.Art
             {
                 public Material Material;
                 public TextureHandle Facet, Dark, Key, Depth;
+                public bool MarksLive;   // the dark target is this frame's _HHHullCausticTex
                 public HullMeshReflection.Snapshot MeshSnapshot;
                 public Mesh Lights;
                 public Vector4 TexSize;
@@ -1378,6 +1381,7 @@ namespace HiddenHarbours.Art
                     passData.Material = ResolveMaterial;
                     passData.Facet = facet;
                     passData.Dark = dark;
+                    passData.MarksLive = HullCausticLighting.Enabled && DrawWater;
                     passData.Key = key;
                     passData.Depth = depthVal;
                     passData.TexSize = new Vector4(w, h, 0, 0);
@@ -1406,6 +1410,7 @@ namespace HiddenHarbours.Art
                     builder.SetRenderFunc((ResolvePassData data, RasterGraphContext ctx) =>
                     {
                         ctx.cmd.SetGlobalFloat(IsoFacetShaderIds.HullDepthLive, 1f);
+                        ctx.cmd.SetGlobalFloat(IsoFacetShaderIds.HullMarksLive, data.MarksLive ? 1f : 0f);
                         data.Material.SetTexture(IsoFacetShaderIds.FacetTex, (RTHandle)data.Facet);
                         data.Material.SetTexture(IsoFacetShaderIds.DarkTex, (RTHandle)data.Dark);
                         data.Material.SetTexture(IsoFacetShaderIds.KeyTex, (RTHandle)data.Key);
