@@ -16,8 +16,8 @@ namespace HiddenHarbours.Tests.PlayMode
     public partial class WharfBuildingPass2PlatePlayTests
     {
         // The film: two looks, as it blows up and at its height, both at the speed it is played.
-        const float GaleCutSeconds = 12f;
-        static readonly float[] GaleCuts = { 21f, 23f };
+        // Most of it while one can see.
+        static readonly (float Hour, float Seconds)[] GaleCuts = { (21f, 16f), (23f, 6f) };
 
         static readonly (string Name, float Hours)[] GaleTimes =
         {
@@ -80,14 +80,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 string film = Path.Combine(dir, "film");
                 Directory.CreateDirectory(film);
                 int frame = 0;
-                foreach (float at in GaleCuts)
+                foreach (var cut in GaleCuts)
                 {
                     Time.captureFramerate = 0;
-                    yield return PinTheHour(4 * 24 + at, 6f);
+                    yield return PinTheHour(4 * 24 + cut.Hour, 6f);
                     yield return FrameOn(stations[0].At, tall);
                     yield return RunFor(3f);
                     Time.captureFramerate = FilmFramesPerSecond;
-                    for (int f = 0; f < FilmFramesPerSecond * GaleCutSeconds; f++)
+                    for (int f = 0; f < FilmFramesPerSecond * cut.Seconds; f++)
                     {
                         yield return null;
                         WriteWindFrame(Path.Combine(film, $"{frame++:00000}.png"));
@@ -121,7 +121,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     int n = 0;
                     foreach (var smoke in Object.FindObjectsByType<ChimneySmoke>(FindObjectsInactive.Exclude))
                     {
-                        if (n == 2) break;   // two chimneys are enough
+                        // Two chimneys are enough, and the same two every time.
+                        if (smoke.name != "nurses_ell" && smoke.name != "teachers_cape") continue;
                         yield return PinTheHour(time.Hours, 6f);
                         yield return FrameOn(OnTheHalfMetre(smoke.transform.position), tall);
                         yield return RunFor(4f);
@@ -134,11 +135,31 @@ namespace HiddenHarbours.Tests.PlayMode
                             yield return FrameOn(OnTheHalfMetre(sum / puffs + new Vector2(0f, -1f)), tall);
                             yield return ShadersReady();
                             yield return RunFor(2f);
-                            WriteWindFrame(Path.Combine(dir, $"smoke{n}_{time.Name}.png"));
+                            WriteWindFrame(Path.Combine(dir, $"smoke_{smoke.name}_{time.Name}.png"));
                         }
                         GameServices.Clock.TimeScale = 0f;
                         n++;
                     }
+                    Assert.AreEqual(2, n);
+
+                    // The steam off the chowder pot, with the player inside the tavern so its roof is away.
+                    Transform pot = System.Array.Find(Object.FindObjectsByType<ChimneySmoke>(FindObjectsInactive.Include), s => s.name == "chowder pot").transform;
+                    Vector2 inside = (Vector2)GameObject.Find("tavern").transform.position + new Vector2(2.2f, -2.3f);
+                    Transform player = GameServices.PlayerTransform;
+                    Vector3 stood = player.position;
+                    void Stand(Vector2 where)
+                    {
+                        if (player.TryGetComponent(out Rigidbody2D body)) body.position = where;
+                        player.position = new Vector3(where.x, where.y, stood.z);
+                    }
+                    Stand(inside);
+                    yield return PinTheHour(time.Hours, 6f);
+                    yield return FrameOn(OnTheHalfMetre(pot.position), tall);
+                    yield return ShadersReady();
+                    yield return RunFor(3f);
+                    WriteWindFrame(Path.Combine(dir, $"smoke_chowder_pot_{time.Name}.png"));
+                    GameServices.Clock.TimeScale = 0f;
+                    Stand(stood);
                 }
             }
             finally { Time.timeScale = 1f; }

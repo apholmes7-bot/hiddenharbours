@@ -11,7 +11,7 @@ namespace HiddenHarbours.Art
     /// hearth smoke (Pillar 3: a lived-in, inhabited coast).
     ///
     /// <para><b>Shared signals, seam discipline (rule 4) &amp; determinism (rule 5).</b> The downwind bend reads
-    /// the shared global wind <c>_WindWorld</c> (<see cref="AmbientGlobals.Wind"/>); the look dims with the
+    /// the shared global wind <c>_WindWorld</c> (<see cref="AmbientGlobals.Wind"/>); it stands thinner at night by the
     /// global day/night tint <c>_DayNightTint</c> — both READ-ONLY. Per-puff variation is the deterministic
     /// <see cref="AmbientParticleMath.Hash01(int,int)"/>, not <see cref="System.Random"/>. It drives no sim and
     /// saves nothing. <b>Performance (rule 7):</b> a fixed recycled pool, one shared sprite/material (batched),
@@ -38,6 +38,7 @@ namespace HiddenHarbours.Art
         [Min(2f)] [SerializeField] private float _tickHz = 20f;
 
         private const float PuffPixelsPerSize = 20f;  // game pixels across for a puff of size 1
+        private const float PuffsToAWisp = 2f;        // so many follow for each one asked for, or solid puffs rise like beads
         private const float EdgeLighter = 0.45f;      // how far the step around a puff goes toward white
         private const float BehindTheBodies = 0.05f;  // every edge lies further off than any body
 
@@ -103,7 +104,7 @@ namespace HiddenHarbours.Art
         {
             // Enough for the close-following puffs of a full gale as well as an ordinary day's.
             GaleLookSettings look = GameServices.GaleLook;
-            float most = _config.EmitPerSecond * (1f + look.SmokeCrowd) * _config.Lifetime / (1f + look.SmokeHurry);
+            float most = _config.EmitPerSecond * Mathf.Max(PuffsToAWisp, 1f + look.SmokeCrowd) * _config.Lifetime / (1f + look.SmokeHurry);
             int n = Mathf.Max(1, Mathf.Max(_config.MaxPuffs, Mathf.CeilToInt(most) + 1));
             _pool = new Puff[n];
             _renderers = new Drawn[n];
@@ -132,15 +133,15 @@ namespace HiddenHarbours.Art
             float grown = config.StartSize * sizeJitter * Mathf.Lerp(1f, Mathf.Max(1f, config.Spread), life01) * PuffPixelsPerSize;
             float left = AmbientParticleMath.LifeEnvelope(life01, config.FadeIn, config.FadeOut);
             bool going = life01 > config.FadeIn;
-            float full = grown * Mathf.Sqrt(Mathf.Clamp01(thick01));
+            float full = grown * Mathf.Lerp(0.75f, 1f, thick01);
             int width = PixelPuffs.WidthOf(full * Mathf.Lerp(going ? 0.2f : 0.6f, 1f, left));
             body = width - 2 * Mathf.Max(1, Mathf.RoundToInt(going ? 0.6f * width * (1f - left) : 0f));
             if (body < PixelPuffs.Narrowest) body = going ? 0 : width;   // it leaves the flue whole
             return width;
         }
 
-        /// <summary>The share of the longest life one puff gets: most of the plume reaches half way, few the end.</summary>
-        public static float ShareOfLife(float hash01) => Mathf.Lerp(0.5f, 1f, hash01);
+        /// <summary>The share of the longest life one puff gets: all of them reach well along the plume, few the end.</summary>
+        public static float ShareOfLife(float hash01) => Mathf.Lerp(0.75f, 1f, hash01);
 
         private void Update()
         {
@@ -168,25 +169,23 @@ namespace HiddenHarbours.Art
             Vector2 flue = (Vector2)transform.position + _chimneyOffset;
             // The shared wind stops growing at a stiff breeze; a gale tears the plume flatter still.
             Vector2 wind = AmbientGlobals.Wind * (1f + AmbientGlobals.Gale01 * GameServices.GaleLook.SmokeBend);
-            Color tint = AmbientGlobals.DayNightTint;
-            float brightness = AmbientParticleMath.DayNightBrightness(tint);
+            float brightness = AmbientParticleMath.DayNightBrightness(AmbientGlobals.DayNightTint);
             float dayOpacity = AmbientParticleMath.DayNightOpacity(brightness, _config.NightFade);
 
-            // In a gale it is torn off faster and lies flat and thick down the wind. And it stands out: the night's
-            // shade over the picture darkens it once, not twice.
+            // In a gale it is torn off faster and lies flat and thick down the wind.
             // Steam the wind does not reach (a pot indoors) stands as it always does.
             float gale = _config.WindResponse > 0f ? AmbientGlobals.Gale01 : 0f, hurry = 1f + gale * GameServices.GaleLook.SmokeHurry;
             dayOpacity = Mathf.Lerp(dayOpacity, 1f, gale);
-            tint = Color.Lerp(tint, Color.white, gale);
 
             // --- emit (steady rate, integrated carry; recycle round-robin) ---
-            _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * (1f + gale * GameServices.GaleLook.SmokeCrowd) * dt;
+            _emitCarry += Mathf.Max(0f, _config.EmitPerSecond) * Mathf.Max(PuffsToAWisp, 1f + gale * GameServices.GaleLook.SmokeCrowd) * dt;
             int toEmit = Mathf.FloorToInt(_emitCarry);
             if (toEmit > 0) _emitCarry -= toEmit;
             for (int k = 0; k < toEmit; k++) Emit(flue);
 
             float thick = _config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * dayOpacity;
-            Color shade = _config.Color * tint, pale = Color.Lerp(_config.Color, Color.white, EdgeLighter) * tint;
+            // The night's shade lies over the whole picture and darkens it once; its own colour stays smoke's.
+            Color shade = _config.Color, pale = Color.Lerp(_config.Color, Color.white, EdgeLighter);
             shade.a = pale.a = 1f;
 
             // --- age + place each puff on the bent plume + render ---

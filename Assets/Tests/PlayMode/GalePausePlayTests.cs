@@ -113,7 +113,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.Less(Wide(0.9f, 1f), Wide(0.2f, 0.6f), "it does not get smaller toward its end");
                 puffs.Sort((a, b) => a.bounds.center.x.CompareTo(b.bounds.center.x));
                 float reached = puffs[0].bounds.max.x, end = puffs[puffs.Count - 1].bounds.max.x, gap = 0f;
-                float body = Mathf.Lerp(puffs[0].bounds.min.x, end, 0.6f), tail = 0f;
+                float body = Mathf.Lerp(puffs[0].bounds.min.x, end, 0.45f), tail = 0f;   // from here on they shrink and end
                 foreach (SpriteRenderer r in puffs)
                 {
                     if (r.bounds.min.x < body) gap = Mathf.Max(gap, r.bounds.min.x - reached); else tail = Mathf.Max(tail, r.bounds.min.x - reached);

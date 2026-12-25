@@ -54,7 +54,8 @@ namespace HiddenHarbours.Art
         private const int PlacesPerStretch = 2;
         private const float ShareAtOnce = 0.4f;   // of the places a sea reaches, about how many it is striking at one moment
         // How hard it hits: along the edge, square on to it, and how much more at a corner that stands out.
-        private const float Glancing = 0.6f, SquareOn = 1.15f, AtACorner = 1.4f;
+        private const float Glancing = 0.6f, SquareOn = 1.15f, AtACorner = 1.7f, CornerMetres = 1.1f;
+        private const float LeastFacing = 0.1f;   // of the wind that comes square at an edge, or it only blows along it
         private const int GustSeed = 71;
         private const float DepthOffset = 0.01f;   // nearer the camera than any lamp's quad, for the tie in order
         // The runs, drawn once: every way a streak can lie, in a few lengths (shares of the longest).
@@ -88,6 +89,7 @@ namespace HiddenHarbours.Art
 
         private readonly Place[] _places = new Place[MaxPlaces];
         private int _placeCursor;
+        private Vector2 _windWay;   // the way it blows now
 
         /// <summary>Places at the water's edge it can strike at now (tests, plates).</summary>
         public int PlaceCount { get; private set; }
@@ -158,7 +160,7 @@ namespace HiddenHarbours.Art
                 FindLampsByTheWater(ground, level, look.LampWatersideMetres);
             }
 
-            Vector2 dir = wind.normalized;
+            Vector2 dir = _windWay = wind.normalized;
             float gust = GaleBeat.Gust01(seconds, GustSeed, look.GustSeconds);
             for (int i = 0; i < _lampCount; i++)
             {
@@ -223,7 +225,7 @@ namespace HiddenHarbours.Art
                 float a = k * Mathf.PI * 0.25f;
                 var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
                 if (Stands(ground, level, at + d * 0.4f)) dry += d;
-                if (Stands(ground, level, at + dir * 0.15f + d * 0.6f)) about++;   // from just inside it: 5 of 8 on a straight edge
+                if (Stands(ground, level, at + dir * 0.15f + d * CornerMetres)) about++;   // from just inside it: 5 of 8 on a straight edge
             }
             dry = dry.sqrMagnitude > 1e-4f ? dry.normalized : dir;
             force = Mathf.Lerp(Glancing, SquareOn, Mathf.Clamp01(Vector2.Dot(dry, dir))) * (about <= 3 ? AtACorner : 1f);
@@ -239,8 +241,9 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < MaxPlaces; i++) if (InSight(i, centre, half, seconds)) PlaceCount++;
         }
 
+        /// <summary>Known, on screen, and still on the side the wind blows at: it veers while a place is remembered.</summary>
         private bool InSight(int i, Vector2 centre, Vector2 half, float seconds) =>
-            _places[i].Until > seconds && Mathf.Abs(_places[i].At.x - centre.x) <= half.x + 1f
+            _places[i].Until > seconds && _places[i].Along.y * _windWay.x - _places[i].Along.x * _windWay.y > LeastFacing && Mathf.Abs(_places[i].At.x - centre.x) <= half.x + 1f
                                        && Mathf.Abs(_places[i].At.y - centre.y) <= half.y + 1f;
 
         /// <summary>A hard puff brings a sea: it runs along the edge from the end that lies up the wind, a stretch at a

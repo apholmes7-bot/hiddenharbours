@@ -19,7 +19,7 @@ namespace HiddenHarbours.Art
         public const int Narrowest = 4, Widest = 40;
 
         private const int Steps = (Widest - Narrowest) / 2 + 1;
-        private static readonly byte[] Tones = { 188, 222, 255 };   // under, body, lit
+        private static readonly byte[] Tones = { 210, 234, 255 };   // under, body, lit
         private static Sprite[] _puffs;
 
         /// <summary>The drawn billow nearest to a width in game pixels, shaded.</summary>
@@ -83,6 +83,7 @@ namespace HiddenHarbours.Art
         public static int ToneAt(int px, int py, int n, int shape)
         {
             float r = n * 0.5f, dx = px + 0.5f - r, dy = py + 0.5f - r;
+            if (n <= 6) return dx * dx + dy * dy < r * r ? Lit(dx, dy, r) : -1;   // too small for lumps: one round bit
             int tone = dx * dx + dy * dy < 0.36f * r * r ? Lit(dx, dy, 0.6f * r) : -1;
             for (int k = 0; k < 5; k++)
             {

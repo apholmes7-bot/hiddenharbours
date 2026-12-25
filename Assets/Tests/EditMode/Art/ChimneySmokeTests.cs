@@ -81,8 +81,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             for (int salt = 0; salt < 200; salt++)
             {
                 float share = ChimneySmoke.ShareOfLife(AmbientParticleMath.Hash01(salt, 29));
-                if (share > 0.5f) half++;
-                if (share > 0.8f) late++;
+                if (share > 0.75f) half++;
+                if (share > 0.9f) late++;
             }
             Assert.Greater(half, 190);
             Assert.That(late, Is.InRange(40, 120), "as many puffs at the end as at the start");
