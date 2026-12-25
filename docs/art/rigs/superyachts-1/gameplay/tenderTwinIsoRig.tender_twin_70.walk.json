@@ -5,7 +5,7 @@
  "hull": "tender_twin_70",
  "label": "Twin-hulled fast boat, 7.0 m",
  "kind": "open",
- "derivedFromRigSha256": "2026a7a14976f1fa14196338cabef844e874fc828271ff72afea5583faa9d5f1",
+ "derivedFromRigSha256": "94869f4ec12fb814785dccfe0b4170ea6499e5303b9d72937dd72cb60fc4a4ff",
  "authoring": "Written by the rig: TenderTwinIso.byId('tender_twin_70').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

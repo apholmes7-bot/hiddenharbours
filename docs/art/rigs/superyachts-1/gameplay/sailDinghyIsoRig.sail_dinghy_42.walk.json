@@ -1,0 +1,406 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "sailDinghyIsoRig.js",
+ "exportSymbol": "SailDinghyIso",
+ "hull": "sail_dinghy_42",
+ "label": "Sailing dinghy, 4.2 m",
+ "kind": "open",
+ "derivedFromRigSha256": "994d7df5891efd4bc4d591280e50dc9cc943bb3940d1c11b4e22179f17fe653e",
+ "authoring": "Written by the rig: SailDinghyIso.byId('sail_dinghy_42').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 4.2,
+ "beam_m": 1.6,
+ "DWL": 0.18,
+ "cockpitZ": 0.24,
+ "cell": {
+  "W": 232,
+  "H": 272,
+  "pivot": {
+   "x": 116,
+   "y": 190
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7,
+   "upper": 8,
+   "sun": 9,
+   "crown": 10
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis between a0 and a1. Polygons are player-centre: already inset by radius. An area with `when` exists only while that part is at its open end.",
+  "spawn": {
+   "x": 0,
+   "y": -0.7,
+   "area": "cockpit"
+  },
+  "areas": [
+   {
+    "holes": [],
+    "id": "cockpit",
+    "cut": "cockpit",
+    "z": 0.24,
+    "poly": [
+     [
+      -0.16,
+      -1.18
+     ],
+     [
+      0.16,
+      -1.18
+     ],
+     [
+      0.16,
+      -0.62
+     ],
+     [
+      -0.16,
+      -0.62
+     ]
+    ],
+    "note": "the bottom boards between the benches"
+   }
+  ]
+ },
+ "anchors": {
+  "helm": {
+   "x": 0.5,
+   "y": -0.98,
+   "z": 0.45
+  },
+  "wheel": null,
+  "pilot": {
+   "x": 0.5,
+   "y": -0.68,
+   "z": 0.24
+  },
+  "seats": [
+   {
+    "id": "helm",
+    "x": 0.5,
+    "y": -0.98,
+    "z": 0.45,
+    "face": 0
+   },
+   {
+    "id": "crew",
+    "x": -0.42,
+    "y": -0.62,
+    "z": 0.45,
+    "face": 0
+   }
+  ],
+  "lamps": [
+   {
+    "id": "nav_port",
+    "kind": "port",
+    "lv": "hull",
+    "x": -0.384,
+    "y": 1.42,
+    "z": 0.792,
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "colour": "red",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "nav_star",
+    "kind": "star",
+    "lv": "hull",
+    "x": 0.384,
+    "y": 1.42,
+    "z": 0.792,
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "colour": "green",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "nav_stern",
+    "kind": "stern",
+    "lv": "hull",
+    "x": -0.3,
+    "y": -1.92,
+    "z": 0.726,
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "colour": "white",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "case",
+    "kind": "step",
+    "lv": "hull",
+    "x": 0,
+    "y": -0.12,
+    "z": 0.35,
+    "dir": [
+     0,
+     0,
+     -1
+    ],
+    "colour": "warm",
+    "reach": 0.9,
+    "pool": true
+   }
+  ],
+  "nav": {
+   "nav_port": {
+    "x": -0.384,
+    "y": 1.42,
+    "z": 0.792
+   },
+   "nav_star": {
+    "x": 0.384,
+    "y": 1.42,
+    "z": 0.792
+   },
+   "nav_stern": {
+    "x": -0.3,
+    "y": -1.92,
+    "z": 0.726
+   }
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Helm",
+   "prompt": "Take the tiller",
+   "at": {
+    "x": 0.5,
+    "y": -0.98,
+    "z": 0.45
+   },
+   "reach": {
+    "x": 0.125,
+    "y": -0.92,
+    "z": 0.24
+   },
+   "area": "cockpit",
+   "seat": {
+    "x": 0.5,
+    "y": -0.98,
+    "z": 0.45
+   }
+  },
+  {
+   "id": "seat_crew",
+   "action": "enter_ride",
+   "label": "Crew",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.42,
+    "y": -0.62,
+    "z": 0.45
+   },
+   "reach": {
+    "x": -0.157,
+    "y": -0.626,
+    "z": 0.24
+   },
+   "area": "cockpit"
+  },
+  {
+   "id": "board_star",
+   "action": "board",
+   "label": "Over the side",
+   "prompt": "Step across",
+   "at": {
+    "x": 0.72,
+    "y": -0.6,
+    "z": 0.6
+   },
+   "reach": {
+    "x": 0.157,
+    "y": -0.626,
+    "z": 0.24
+   },
+   "area": "cockpit"
+  },
+  {
+   "id": "board_port",
+   "action": "board",
+   "label": "Over the side",
+   "prompt": "Step across",
+   "at": {
+    "x": -0.72,
+    "y": -0.6,
+    "z": 0.6
+   },
+   "reach": {
+    "x": -0.157,
+    "y": -0.626,
+    "z": 0.24
+   },
+   "area": "cockpit"
+  },
+  {
+   "id": "sails",
+   "action": "open_close",
+   "label": "Sails",
+   "prompt": "Lower · hoist",
+   "at": {
+    "x": 0,
+    "y": 0.55,
+    "z": 0.95
+   },
+   "reach": {
+    "x": 0.157,
+    "y": -0.626,
+    "z": 0.24
+   },
+   "area": "cockpit",
+   "state": "sails"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow",
+   "type": "cleat",
+   "pos": [
+    0,
+    1.66,
+    0.802
+   ]
+  },
+  {
+   "id": "quarter_port",
+   "type": "cleat",
+   "pos": [
+    -0.66,
+    -1.62,
+    0.674
+   ]
+  },
+  {
+   "id": "quarter_star",
+   "type": "cleat",
+   "pos": [
+    0.66,
+    -1.62,
+    0.674
+   ]
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "none: her side deck is narrower than the walker; one boards over it, or by the ways named in interact"
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 5,
+  "pitchA": 2.4,
+  "heaveA": 1.6,
+  "period": 2.2
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "vertices": 0,
+   "outside": 0,
+   "worst": 0,
+   "worstAt": null,
+   "note": "an open craft: no room faces to check"
+  },
+  "unreached": [],
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    }
+   ],
+   "waitsOn": []
+  }
+ }
+}

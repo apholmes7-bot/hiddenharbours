@@ -5,7 +5,7 @@
  "hull": "superyacht_78",
  "label": "Superyacht, 78 m",
  "kind": "ship",
- "derivedFromRigSha256": "132d586bd30b111019ecc9d20daba54a9ea50d1b851647fc4e9280322341d97c",
+ "derivedFromRigSha256": "48afdd87f0aaaae97b62d2f351a66c074c40ecdd9d634c963723095d4421825d",
  "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -14479,7 +14479,7 @@
      -0.25
     ],
     "colour": "white",
-    "reach": 7,
+    "reach": 10,
     "pool": true
    },
    {
@@ -14527,7 +14527,7 @@
      -0.25
     ],
     "colour": "white",
-    "reach": 7,
+    "reach": 10,
     "pool": true
    },
    {

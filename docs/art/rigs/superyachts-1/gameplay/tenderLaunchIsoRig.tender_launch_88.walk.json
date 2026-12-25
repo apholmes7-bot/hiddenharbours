@@ -5,7 +5,7 @@
  "hull": "tender_launch_88",
  "label": "Covered launch, 8.8 m",
  "kind": "open",
- "derivedFromRigSha256": "25b024c7472fcd8ca2b0634e52355eb46720713cf6e4ff4cd235bd7d9944ef25",
+ "derivedFromRigSha256": "3062ec32d7bfd98afe05802687bdc592f72b7f7278f30f939b10630f7061e52a",
  "authoring": "Written by the rig: TenderLaunchIso.byId('tender_launch_88').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
