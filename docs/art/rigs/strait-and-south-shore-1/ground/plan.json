@@ -89,9 +89,9 @@
     "texels": [950, 260],
     "metresPerTexel": 2,
     "range": [-70, 9.641],
-    "waterShare": 0.553,
-    "fileBytes": 292916,
-    "fileSha256": "19103dc04a717da5219ae627654af207788123ad3383dfe8be67ddff728eef1d"
+    "waterShare": 0.554,
+    "fileBytes": 321725,
+    "fileSha256": "b2842648ae9b30036c3a3ec79e705b6ecbb85e75b30bc7ac6370c1a06448d167"
    }
   }
  ],
@@ -100,9 +100,9 @@
   "texels": [560, 480],
   "metresPerTexel": 0.5,
   "range": [-7.034, 9.66],
-  "waterShare": 0.335,
-  "fileBytes": 415818,
-  "fileSha256": "f56a7b16789202df24ba7ad2446229889b6995ba58f61e9d8b5b65f1f596897d",
+  "waterShare": 0.336,
+  "fileBytes": 416845,
+  "fileSha256": "83e43e891b13db22c8935898defdea818a37ded15d30d4d09ce6424abb265c1d",
   "rect": [
    1180,
    -1960,
@@ -888,12 +888,12 @@
    ],
    "width": 2.6,
    "z": [
-    0.2,
-    1.6,
-    3,
-    4,
-    4.8,
-    5.4
+    2.3,
+    2.9,
+    3.7,
+    4.4,
+    5,
+    5.5
    ],
    "says": "brown as tea, and never dry"
   },

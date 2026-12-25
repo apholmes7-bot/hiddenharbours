@@ -42,9 +42,12 @@ function water(x, y, d) { let z = prof([[0, 2.2], [1.1, 1.2], [2.6, -.2], [5, -1
 const dug = (x, y, z) => { const w = lined(x, y, C.way.pts); if (w < 40) { const c = C.way.bed + Math.max(0, w - C.way.half) / C.way.side + (vn(x / 12, y / 12, 58) - .5) * .2; z = Math.min(z, c + 9 * sm(-2.2, -.9, c)); } return z; };   // it cuts the sea floor only, never the rock that dries
 const slipZ = (x, y, z) => { const S = C.slip, w = Math.abs(x - S.head[0]); if (w > S.width / 2 + 2.2 || y > S.head[1] + 1 || y < S.foot[1] - 3) return z; const t = clamp((S.head[1] - y) / (S.head[1] - S.foot[1]), 0, 1), s = lerp(S.top, S.low, t) - .22; return w <= S.width / 2 + .3 && y >= S.foot[1] ? s : lerp(s, z, sm(S.width / 2 + .3, S.width / 2 + 2.2, w) || (y < S.foot[1] ? sm(0, 3, S.foot[1] - y) : 0)); };
 
+/* the long shore on both sides of the cove: the chart's own even slope, pushed in and out by gullies and ribs of rock; none of it at the seams */
+function shore(x, y) { const k = sm(-1600, -1680, y) * sm(384, 430, x) * sm(2276, 2230, x); if (k <= 0) return B.bed(x, y); const z = B.bed(x, y + k * ((vn(x / 21, y / 34, 201) - .5) * 19 + (vn(x / 7, y / 9, 202) - .5) * 7)), w = k * sm(-6, -2.4, z) * sm(3.7, 2.7, z); return z + w * ((vn(x / 11 + y / 40, y / 6.5, 204) - .5) * 1.1 + (vn(x / 3.1, y / 2.5, 205) - .5) * .4); }
+
 /** the height of the ground or the sea floor at a place, metres about mean sea */
 function height(x, y) { let z = y < -1500 ? null : sea(x, y);
-  if (z === null) { const far = B.bed(x, y), s = share(x, y); if (s <= 0) z = far; else { const d = shoreD(x, y), near = d < 0 ? land(x, y, -d) : water(x, y, d); z = lerp(far, near, s); } z = slipZ(x, y, z); }
+  if (z === null) { const far = shore(x, y), s = share(x, y); if (s <= 0) z = far; else { const d = shoreD(x, y), near = d < 0 ? land(x, y, -d) : water(x, y, d); z = lerp(far, near, s); } z = slipZ(x, y, z); }
   return y < -1480 ? dug(x, y, z) : z; }
 
 /* ------------------------------------------------------------ what lies on the bottom, in the words a skipper uses who arms the lead with tallow */
