@@ -1,15 +1,15 @@
 {
- "schema": "east-point/bake@1",
+ "schema": "east-point/bake@2",
  "ppu": 32,
  "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x, y, width, height in pixels from the top left of the day picture. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766. metres: across, deep and high, true metres; but for the floors, deck_, walk_ and floor_snow, whose depth is in metres of the map, because a floor is laid on it at 32 px both ways. On a piece that holds a hull, liftM is how high the keel it is drawn for stands and keelNorthM how many true metres north of the pivot that keel lies: both are in the picture already, so lay the piece at its own place. Only the two boats under ashore, in lists/placements.json, are raised by their liftM, x 0.766 m of map.",
  "spaces": {
   "normal": "view space: x right, y up, z to the camera; (n x .5 + .5) x 255; empty 128,128,255",
-  "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
+  "height": "one channel of 16 bits: millimetres above -10 m, from the ground at the pivot; 0 is empty"
  },
  "totals": {
   "pictures": 312,
-  "bytesOnDisk": 2627322,
-  "bytesInMemory": 257810316
+  "bytesOnDisk": 2807769,
+  "bytesInMemory": 225758920
  },
  "pieces": {
   "auction_hall": {
@@ -22571,9 +22571,9 @@
   "buildings/auction_hall_height.png": {
    "w": 1812,
    "h": 611,
-   "bytes": 10098,
-   "memory": 4428528,
-   "rgbaSha256": "a11be54653b0838c079f65191154991894236e05bbfe474577fc2d6817d7afd4"
+   "bytes": 8066,
+   "memory": 2214264,
+   "codesSha256": "330e77a57082aeef16da38c9e237d3e1ee2a24e415b6ac17c0dbdb0ce93c19f4"
   },
   "buildings/auction_hall_night.png": {
    "w": 1518,
@@ -22606,9 +22606,9 @@
   "buildings/bait_shed_height.png": {
    "w": 372,
    "h": 249,
-   "bytes": 3260,
-   "memory": 370512,
-   "rgbaSha256": "f97dd3a8d1a8e5ea4d99e76b61dc896f541250a1c6267d66dead67b1891adffb"
+   "bytes": 4069,
+   "memory": 185256,
+   "codesSha256": "7c00fd46493bf6c03a8928fab557b289e6ff2232beb7966688d8d70b25278dc4"
   },
   "buildings/bait_shed_night.png": {
    "w": 195,
@@ -22648,9 +22648,9 @@
   "buildings/bank_height.png": {
    "w": 332,
    "h": 419,
-   "bytes": 5946,
-   "memory": 556432,
-   "rgbaSha256": "566fe1d69b4f1cee4e4ffd26ad95618cc9fbf7a2e2f222e4406d93d385e3de78"
+   "bytes": 5463,
+   "memory": 278216,
+   "codesSha256": "384a40eb253e62f6bda280f2eeb30b55ee4a912ff4fd6161ae4224c597578164"
   },
   "buildings/bank_night.png": {
    "w": 173,
@@ -22683,9 +22683,9 @@
   "buildings/barber_height.png": {
    "w": 266,
    "h": 354,
-   "bytes": 4705,
-   "memory": 376656,
-   "rgbaSha256": "ab0d0c1770d457c4a88560149074c1b95ab1d49474563096e5b13cbb7350e62b"
+   "bytes": 3667,
+   "memory": 188328,
+   "codesSha256": "d53917def79c8fe802d6a067aa841716845b3bd75abe7a4384ae473f6a65dcb5"
   },
   "buildings/barber_night.png": {
    "w": 151,
@@ -22718,9 +22718,9 @@
   "buildings/box_store_height.png": {
    "w": 596,
    "h": 303,
-   "bytes": 4522,
-   "memory": 722352,
-   "rgbaSha256": "41c3f3044231e927a21d2d3edc4b0a592bd1211d6a7109144a69cd316037ad95"
+   "bytes": 5037,
+   "memory": 361176,
+   "codesSha256": "0ecb6c5cc4f726c472443dcb13cebea1eaf8bf679ba13b550ef2719108c1fe60"
   },
   "buildings/box_store_night.png": {
    "w": 391,
@@ -22760,9 +22760,9 @@
   "buildings/cafe_height.png": {
    "w": 342,
    "h": 380,
-   "bytes": 6066,
-   "memory": 519840,
-   "rgbaSha256": "5a370552c2cab1319099a17ecc1dad24bad6082bd2fed7825084093586a807f3"
+   "bytes": 5031,
+   "memory": 259920,
+   "codesSha256": "1a786dff2a2b17acedccf4f949260330b3d2c6f7d9e7aacf85b9dcca73887016"
   },
   "buildings/cafe_night.png": {
    "w": 271,
@@ -22802,9 +22802,9 @@
   "buildings/church_height.png": {
    "w": 343,
    "h": 692,
-   "bytes": 13964,
-   "memory": 949424,
-   "rgbaSha256": "8ae65f1e98edc0e23323c42cb341acb2740a115cac11ccd00ff8633dd60c3bab"
+   "bytes": 24216,
+   "memory": 474712,
+   "codesSha256": "3f410e1ec2a6c5b9058fba82f08af882afdedc93695a95b81785b568ae72ce83"
   },
   "buildings/church_night.png": {
    "w": 161,
@@ -22844,9 +22844,9 @@
   "buildings/east_house_height.png": {
    "w": 297,
    "h": 317,
-   "bytes": 7542,
-   "memory": 376596,
-   "rgbaSha256": "c3d02693d251a3678fd84ed5f6d13ff90889ae8ab4d5115ef43149e69143f8fa"
+   "bytes": 9884,
+   "memory": 188298,
+   "codesSha256": "1152fedb00f9b5120fb7e3f31d3458e217309db8e6e5bdf0e791f2682d89a582"
   },
   "buildings/east_house_night.png": {
    "w": 192,
@@ -22879,9 +22879,9 @@
   "buildings/electrics_height.png": {
    "w": 330,
    "h": 436,
-   "bytes": 7002,
-   "memory": 575520,
-   "rgbaSha256": "be0ddbc5b29be5ceb3fe45856fa9d03f6b5c3a24868ddf03b12271cc8c6a34e3"
+   "bytes": 6300,
+   "memory": 287760,
+   "codesSha256": "d91c3f4905c0cb7934bf2a606c01979129a4a52bf11a824ad974bc03499658e0"
   },
   "buildings/electrics_night.png": {
    "w": 272,
@@ -22928,9 +22928,9 @@
   "buildings/engine_shop_height.png": {
    "w": 660,
    "h": 332,
-   "bytes": 3660,
-   "memory": 876480,
-   "rgbaSha256": "529ad7d4274b1f978800eb6d4d3b29832e4235ede73b76f419ff523e563d0bf5"
+   "bytes": 4367,
+   "memory": 438240,
+   "codesSha256": "739ab9147dd0ccbdf9a2781446f580eb7c7ff81f17091cfc2909c71e3e9aadbe"
   },
   "buildings/engine_shop_night.png": {
    "w": 541,
@@ -22970,9 +22970,9 @@
   "buildings/farm_barn_height.png": {
    "w": 466,
    "h": 354,
-   "bytes": 6064,
-   "memory": 659856,
-   "rgbaSha256": "9b481a1d1f76ffaa926c5db54de66cdd5a6bae39487ee12279cb30b74dd4fe64"
+   "bytes": 6950,
+   "memory": 329928,
+   "codesSha256": "9a67ee865716db7eac77aa9acd71dc4b51b436e9cf2049b64a4a91c59c5dbb6e"
   },
   "buildings/farm_barn_night.png": {
    "w": 401,
@@ -23012,9 +23012,9 @@
   "buildings/farm_house_height.png": {
    "w": 305,
    "h": 321,
-   "bytes": 3486,
-   "memory": 391620,
-   "rgbaSha256": "0bd8c37b964acdccb2eb8ee80b48d13683892eeb39d727701fd4f36313861881"
+   "bytes": 4147,
+   "memory": 195810,
+   "codesSha256": "fabf0c604d7f67b6f8aa6c91595d3c0dfe4e7e30a8f870dbe0899c900a773030"
   },
   "buildings/farm_house_night.png": {
    "w": 164,
@@ -23047,9 +23047,9 @@
   "buildings/fish_conveyor_height.png": {
    "w": 1633,
    "h": 233,
-   "bytes": 22441,
-   "memory": 1521956,
-   "rgbaSha256": "8315ac4cb46a9db1002146a58eb2adc2d9557cae6d861b98e9c0455a70ef7b90"
+   "bytes": 26668,
+   "memory": 760978,
+   "codesSha256": "e0dc02a4c3ab3234b45b5050fdacdd057dee938865d75f4d2e484aae0cd395f1"
   },
   "buildings/fish_conveyor_night.png": {
    "w": 1518,
@@ -23089,9 +23089,9 @@
   "buildings/fish_plant_height.png": {
    "w": 1879,
    "h": 605,
-   "bytes": 32845,
-   "memory": 4547180,
-   "rgbaSha256": "0cda1e0c512d7d01f98cd2d2e146e30204d554f9a286c83ed1fd6537e9e7e04b"
+   "bytes": 30618,
+   "memory": 2273590,
+   "codesSha256": "05ca00dcd71d98ba4ce748b565aca4d9e973cc137cb76997755defaed3df9782"
   },
   "buildings/fish_plant_night.png": {
    "w": 1717,
@@ -23138,9 +23138,9 @@
   "buildings/fishermens_hall_height.png": {
    "w": 694,
    "h": 577,
-   "bytes": 12900,
-   "memory": 1601752,
-   "rgbaSha256": "1269ded8b7ad5c4f2cc698b025b7654e032da59cf837d1a053c9d5e96f523305"
+   "bytes": 10812,
+   "memory": 800876,
+   "codesSha256": "2224806ba7ec3dbfbb64dc41ec87d852211a1d186a3491afa8aa727b671101aa"
   },
   "buildings/fishermens_hall_night.png": {
    "w": 491,
@@ -23173,9 +23173,9 @@
   "buildings/fog_house_height.png": {
    "w": 176,
    "h": 208,
-   "bytes": 4791,
-   "memory": 146432,
-   "rgbaSha256": "d413c7109d5eb6dad1659cde91e25121c892f795958a3baeacbbb428591b9396"
+   "bytes": 8881,
+   "memory": 73216,
+   "codesSha256": "95cc0331c96b154eab8e028e5ff957492a30f1a384d1607b88fcd1c125bca207"
   },
   "buildings/fog_house_night.png": {
    "w": 90,
@@ -23215,9 +23215,9 @@
   "buildings/fuel_hut_height.png": {
    "w": 244,
    "h": 254,
-   "bytes": 2097,
-   "memory": 247904,
-   "rgbaSha256": "a8250e6e83deea391e3e9dfee6a1349b2618dcfbb8a7d24f601c6f5f16c0a07d"
+   "bytes": 2447,
+   "memory": 123952,
+   "codesSha256": "c76b188e941b271a0d7d9d2fe94e5d3a181bec797c5bd06151e17f6891956a44"
   },
   "buildings/fuel_hut_night.png": {
    "w": 131,
@@ -23250,9 +23250,9 @@
   "buildings/fuel_pumps_height.png": {
    "w": 128,
    "h": 100,
-   "bytes": 1028,
-   "memory": 51200,
-   "rgbaSha256": "12084e6d761427e8e45b0ac616b89f6433e367fdb7e3682eb7251dc14c898862"
+   "bytes": 1081,
+   "memory": 25600,
+   "codesSha256": "ba109521c1811f5be0e74490b73c6b9d8eb45da59a258f8a51f4743de9212a4c"
   },
   "buildings/fuel_pumps_night.png": {
    "w": 12,
@@ -23292,9 +23292,9 @@
   "buildings/gear_lockers_height.png": {
    "w": 852,
    "h": 163,
-   "bytes": 2638,
-   "memory": 555504,
-   "rgbaSha256": "f25f2cce905c34aa6852e501092b9663f46dbf242ee661295a63fd5dc8f9a364"
+   "bytes": 2671,
+   "memory": 277752,
+   "codesSha256": "8b5aa2d6a98ce7c77212efe0a035125f49b05d8602bcf577df817b1c21d60669"
   },
   "buildings/gear_lockers_night.png": {
    "w": 563,
@@ -23334,9 +23334,9 @@
   "buildings/gear_store_a_height.png": {
    "w": 1108,
    "h": 300,
-   "bytes": 3772,
-   "memory": 1329600,
-   "rgbaSha256": "14127c555458e3ee8edf70e6fad5df3f95dfab16990ca19fa8027804d815cb58"
+   "bytes": 4712,
+   "memory": 664800,
+   "codesSha256": "ff08f1c69d8d267466967c9b919760a901d007cc80c01850085eb6d8f8f862b9"
   },
   "buildings/gear_store_a_night.png": {
    "w": 915,
@@ -23369,9 +23369,9 @@
   "buildings/gear_store_b_height.png": {
    "w": 980,
    "h": 287,
-   "bytes": 3466,
-   "memory": 1125040,
-   "rgbaSha256": "67eb3fc5e34a425f979837542f6776362ee296b4c8a056ba51f8dfb92e033ff6"
+   "bytes": 3727,
+   "memory": 562520,
+   "codesSha256": "29a3ed4b696400b62e73e773ded19032b241f7c32695b84141f65b072694e7bd"
   },
   "buildings/gear_store_b_night.png": {
    "w": 634,
@@ -23411,9 +23411,9 @@
   "buildings/grocer_height.png": {
    "w": 372,
    "h": 354,
-   "bytes": 3224,
-   "memory": 526752,
-   "rgbaSha256": "a892121352e68b0aa19a275d537b654b8970df04a74612627649768232f359b7"
+   "bytes": 3999,
+   "memory": 263376,
+   "codesSha256": "373a9c4f8185dcc3be0515da3bdab2c454559ed37dee37ef355c69400fed05d9"
   },
   "buildings/grocer_night.png": {
    "w": 308,
@@ -23453,9 +23453,9 @@
   "buildings/harbour_office_height.png": {
    "w": 372,
    "h": 472,
-   "bytes": 10511,
-   "memory": 702336,
-   "rgbaSha256": "2b10bbad41f689e01fb50edbab0b7fc1422919caf65136669250532c62bc59b6"
+   "bytes": 9513,
+   "memory": 351168,
+   "codesSha256": "939fa5c7c67cc9fca3cbb416019f4e4d444f22f0bc02cbd78b24bda9e76fc102"
   },
   "buildings/harbour_office_night.png": {
    "w": 167,
@@ -23488,9 +23488,9 @@
   "buildings/hay_barn_height.png": {
    "w": 426,
    "h": 399,
-   "bytes": 15298,
-   "memory": 679896,
-   "rgbaSha256": "c9e33ad0d0347a3db091c43df977e06d188e6fadc200fc6b288727ccf9bf418a"
+   "bytes": 11475,
+   "memory": 339948,
+   "codesSha256": "b5f919c426e6002e76025da7a2abeb85bf8658c6aac047c786aaea6e4beb8541"
   },
   "buildings/hay_barn_night.png": {
    "w": 5,
@@ -23530,9 +23530,9 @@
   "buildings/hoist_hut_height.png": {
    "w": 148,
    "h": 167,
-   "bytes": 2075,
-   "memory": 98864,
-   "rgbaSha256": "d69aff6fe0da4d313a0a76bd59b3ec3b1e932eff502a8cd801004d86fa84fca7"
+   "bytes": 1908,
+   "memory": 49432,
+   "codesSha256": "7d60e777f0e7d67ade351e148fbfe2fd06a4aed95120cf078f4edd3d285c81d0"
   },
   "buildings/hoist_hut_night.png": {
    "w": 106,
@@ -23565,9 +23565,9 @@
   "buildings/ice_chute_height.png": {
    "w": 136,
    "h": 558,
-   "bytes": 8572,
-   "memory": 303552,
-   "rgbaSha256": "c5d75b0b0591cb9f8b9ae4e3831de434c9e9239d990f206e78d62c2432d1708e"
+   "bytes": 22232,
+   "memory": 151776,
+   "codesSha256": "7ca9b8cf60352bd3fee1c562077f22c1b1d9d0e5a97d2b607cbde5814849bb38"
   },
   "buildings/ice_chute_night.png": {
    "w": 8,
@@ -23607,9 +23607,9 @@
   "buildings/ice_house_height.png": {
    "w": 493,
    "h": 611,
-   "bytes": 9634,
-   "memory": 1204892,
-   "rgbaSha256": "f9fe620fe65108ed0ba984e1eb14b730760f29b03c0fabdaf815f7bce9954237"
+   "bytes": 9190,
+   "memory": 602446,
+   "codesSha256": "b135d2cab732caac746d3c2d05edeb51115d76893e36d434dc4c0206e614d061"
   },
   "buildings/ice_house_night.png": {
    "w": 305,
@@ -23649,9 +23649,9 @@
   "buildings/keepers_house_height.png": {
    "w": 310,
    "h": 329,
-   "bytes": 4669,
-   "memory": 407960,
-   "rgbaSha256": "69b7b0e4b0ed73b86e79eaf25b6a885b22e851a57d1119c43b0aabbe7aa481ab"
+   "bytes": 5069,
+   "memory": 203980,
+   "codesSha256": "9fd5d97c73ac178e97783559b82ebcdd32673f88900dd91bb4766ed478ddfdcd"
   },
   "buildings/keepers_house_night.png": {
    "w": 136,
@@ -23691,9 +23691,9 @@
   "buildings/lighthouse_height.png": {
    "w": 224,
    "h": 574,
-   "bytes": 18515,
-   "memory": 514304,
-   "rgbaSha256": "7834b99ac2d4ebca2c239c3a4af934100c1a7a73602449e6bdc6d7ed22710308"
+   "bytes": 43411,
+   "memory": 257152,
+   "codesSha256": "ef502f253935676dd8b49ef6a8875b6abc01979a3f6a7a177b8e0354cd7e488d"
   },
   "buildings/lighthouse_night.png": {
    "w": 104,
@@ -23733,9 +23733,9 @@
   "buildings/lorry_garage_height.png": {
    "w": 661,
    "h": 416,
-   "bytes": 8785,
-   "memory": 1099904,
-   "rgbaSha256": "91a1ce421ac9d2b33f9c912c21a168b9caa72e383b978881113488ba82fb1e42"
+   "bytes": 7783,
+   "memory": 549952,
+   "codesSha256": "2c346e2aec25885cc6115f213448742d7a8b7458d2c22c052d62b687373a21b2"
   },
   "buildings/lorry_garage_night.png": {
    "w": 431,
@@ -23775,9 +23775,9 @@
   "buildings/net_loft_height.png": {
    "w": 1684,
    "h": 435,
-   "bytes": 15688,
-   "memory": 2930160,
-   "rgbaSha256": "8a24c616bf6524fc4d412c11e5e72530c48cdd24fd64524f01ff64d32b58033a"
+   "bytes": 13353,
+   "memory": 1465080,
+   "codesSha256": "7ab2d1a3d3ba87f52b7fa5146a85e646b2f83ecd0c36acc6c8bebb0d726dadd4"
   },
   "buildings/net_loft_night.png": {
    "w": 1531,
@@ -23817,9 +23817,9 @@
   "buildings/outfitter_height.png": {
    "w": 364,
    "h": 359,
-   "bytes": 2814,
-   "memory": 522704,
-   "rgbaSha256": "47e3211c73dd7456282de6135526efe85b9120461673d910a22c63dd5792472e"
+   "bytes": 3657,
+   "memory": 261352,
+   "codesSha256": "3cdf0262800c7ee9ae257e8d128d628a7e6ed9526166ec1877996914c61924f8"
   },
   "buildings/outfitter_night.png": {
    "w": 287,
@@ -23859,9 +23859,9 @@
   "buildings/paint_store_height.png": {
    "w": 276,
    "h": 217,
-   "bytes": 1910,
-   "memory": 239568,
-   "rgbaSha256": "98996b96b1efb02024a6de33ec13dd6247f88e857de60a9f4d7186a79a9e07a6"
+   "bytes": 2306,
+   "memory": 119784,
+   "codesSha256": "f94e4554c91052ef342942c784d130dffd3f144a7b6e2f3fc01a92826fe309d0"
   },
   "buildings/paint_store_night.png": {
    "w": 143,
@@ -23901,9 +23901,9 @@
   "buildings/post_office_height.png": {
    "w": 294,
    "h": 353,
-   "bytes": 5240,
-   "memory": 415128,
-   "rgbaSha256": "4e1f7822ec7ba922d1cb917247ccfdca66ff5184b1dab2687054a5a401065d54"
+   "bytes": 5181,
+   "memory": 207564,
+   "codesSha256": "c0241b0c25277bd28f12a4f1c5797de4d681c870bb6eca7815e2b064c89f8be0"
   },
   "buildings/post_office_night.png": {
    "w": 146,
@@ -23943,9 +23943,9 @@
   "buildings/pot_store_height.png": {
    "w": 532,
    "h": 235,
-   "bytes": 3553,
-   "memory": 500080,
-   "rgbaSha256": "85bff06cabdc663b07a2d04331397937e28091f0b932002ff2ed5d9f3fa96842"
+   "bytes": 4084,
+   "memory": 250040,
+   "codesSha256": "280e786c8147bf5094e821097b9a9962c286ede3365f5be20e4dff37b1a8129c"
   },
   "buildings/pot_store_night.png": {
    "w": 253,
@@ -23985,9 +23985,9 @@
   "buildings/rooming_house_height.png": {
    "w": 564,
    "h": 465,
-   "bytes": 10550,
-   "memory": 1049040,
-   "rgbaSha256": "4d58f6e24a7fc3304a71cfc77cf4e0f807ce987809b0ef57ca2ef6893e31490a"
+   "bytes": 9827,
+   "memory": 524520,
+   "codesSha256": "65c638be17f2ac381b57b20616890d614ad905e943b2e8f3a453421e2101233e"
   },
   "buildings/rooming_house_night.png": {
    "w": 475,
@@ -24020,9 +24020,9 @@
   "buildings/row_house_1_height.png": {
    "w": 261,
    "h": 383,
-   "bytes": 4811,
-   "memory": 399852,
-   "rgbaSha256": "598b26e473743874ea49c47ccfc2642f679977e76a548b269bed9f3d29243775"
+   "bytes": 3981,
+   "memory": 199926,
+   "codesSha256": "53ceb4167f44e58a59362951fa5c489762c1fcf3567af66a91efc334250aa0cb"
   },
   "buildings/row_house_1_night.png": {
    "w": 167,
@@ -24062,9 +24062,9 @@
   "buildings/row_house_2_height.png": {
    "w": 261,
    "h": 376,
-   "bytes": 5529,
-   "memory": 392544,
-   "rgbaSha256": "076bb59c7b4c91a928ffa8ff63af45e3ad4a43537f5df7cbbc37804cd46760e9"
+   "bytes": 5093,
+   "memory": 196272,
+   "codesSha256": "ae08025d21b0ef33ed0e0f6bb81ab82ebed5ed2fffd13577b0d0aacf21a11f7a"
   },
   "buildings/row_house_2_night.png": {
    "w": 146,
@@ -24104,9 +24104,9 @@
   "buildings/row_house_3_height.png": {
    "w": 374,
    "h": 383,
-   "bytes": 6476,
-   "memory": 572968,
-   "rgbaSha256": "87b68d110e72d278d624408a112c44e31f669fe6a300b221dd53bfe82a6e57a1"
+   "bytes": 5611,
+   "memory": 286484,
+   "codesSha256": "13a4b8551d25fc11bdb6ad579daf1aa81d7544b83a2ce809c7db307e1e984503"
   },
   "buildings/row_house_3_night.png": {
    "w": 286,
@@ -24146,9 +24146,9 @@
   "buildings/row_house_4_height.png": {
    "w": 261,
    "h": 398,
-   "bytes": 6048,
-   "memory": 415512,
-   "rgbaSha256": "e2c5fed4681b2f01b368f2a5648ddba08deb7f7578bad0acf832c52ed197f2f0"
+   "bytes": 5127,
+   "memory": 207756,
+   "codesSha256": "b7ecede987c1be801cb9c9ba9007a5a0b9ba861772204cf965fcff2c1781092a"
   },
   "buildings/row_house_4_night.png": {
    "w": 153,
@@ -24188,9 +24188,9 @@
   "buildings/row_house_5_height.png": {
    "w": 261,
    "h": 401,
-   "bytes": 5978,
-   "memory": 418644,
-   "rgbaSha256": "b1102dd0a2c04e2daf3c022f3edcc02681a3bae8415c8655eb0d6153bfe9f077"
+   "bytes": 5381,
+   "memory": 209322,
+   "codesSha256": "48cac2f522a8c17d6fc0590168f9d9c9ab976e791cd302a5a5fc6c4bea9c3729"
   },
   "buildings/row_house_5_night.png": {
    "w": 176,
@@ -24223,9 +24223,9 @@
   "buildings/row_house_6_height.png": {
    "w": 307,
    "h": 383,
-   "bytes": 5535,
-   "memory": 470324,
-   "rgbaSha256": "e0ab86bd47be15360aac7fbdf8aaa03b75d311441c2502bcd91d71f160aedf3f"
+   "bytes": 4386,
+   "memory": 235162,
+   "codesSha256": "7f6e1074401736ba0887b19cc5a7a70645c91e9345ce2e4919cd769d225e6c81"
   },
   "buildings/row_house_6_night.png": {
    "w": 292,
@@ -24265,9 +24265,9 @@
   "buildings/row_house_7_height.png": {
    "w": 261,
    "h": 383,
-   "bytes": 4897,
-   "memory": 399852,
-   "rgbaSha256": "8322d98203bef8bb6c458a696b0906d53e19b0a59feb882b172503a0229d1863"
+   "bytes": 4145,
+   "memory": 199926,
+   "codesSha256": "8d363cf6929d6b6413be4d16895baf34abe17aaf7a9f5ee773e485f4e46e568f"
   },
   "buildings/row_house_7_night.png": {
    "w": 47,
@@ -24314,9 +24314,9 @@
   "buildings/school_height.png": {
    "w": 436,
    "h": 363,
-   "bytes": 7768,
-   "memory": 633072,
-   "rgbaSha256": "e640ec76fed5339577dab2d06db676738581f9e8b22f0341cc4fe93172c8df90"
+   "bytes": 7231,
+   "memory": 316536,
+   "codesSha256": "daf5b861a85da0183029ba5101f9eff7b3581be19bd69337bf369e926a357762"
   },
   "buildings/school_night.png": {
    "w": 266,
@@ -24356,9 +24356,9 @@
   "buildings/street_house_a_height.png": {
    "w": 288,
    "h": 350,
-   "bytes": 4784,
-   "memory": 403200,
-   "rgbaSha256": "8f7b18de79cb38d6eb4432c019b8b54d8f2b3b73bedd1ad638409dfb4a0ab004"
+   "bytes": 5139,
+   "memory": 201600,
+   "codesSha256": "5cb24cc9847dc245188a74c74be45c4d297f6ac6b92911a423f5e5bee79e187b"
   },
   "buildings/street_house_a_night.png": {
    "w": 230,
@@ -24391,9 +24391,9 @@
   "buildings/street_house_b_height.png": {
    "w": 266,
    "h": 390,
-   "bytes": 6796,
-   "memory": 414960,
-   "rgbaSha256": "24867d1c342b7ee1a57272f34926e44956309b0ee36991cf1f3098f99df8c68f"
+   "bytes": 10014,
+   "memory": 207480,
+   "codesSha256": "198dd40e228e8a13b2f7daa93ba7c5e7b96b3f6df861eb6f68165a8fa1f31b5d"
   },
   "buildings/street_house_b_night.png": {
    "w": 187,
@@ -24433,9 +24433,9 @@
   "buildings/twine_shed_height.png": {
    "w": 404,
    "h": 246,
-   "bytes": 2556,
-   "memory": 397536,
-   "rgbaSha256": "58eecf158447ecb31af029b8a3561adc07f007c3eba1e4adaaab19be777a1e3e"
+   "bytes": 2703,
+   "memory": 198768,
+   "codesSha256": "f31419e2fa1058bd891918d131a0ec27eddae58ff14a1d572df6cc2c09432d2d"
   },
   "buildings/twine_shed_night.png": {
    "w": 147,
@@ -24475,9 +24475,9 @@
   "buildings/winch_house_height.png": {
    "w": 286,
    "h": 233,
-   "bytes": 2182,
-   "memory": 266552,
-   "rgbaSha256": "84ab1cd1c2d47a5bea8404742088cf2c97331753f549fb738d91284a7ea7629c"
+   "bytes": 2329,
+   "memory": 133276,
+   "codesSha256": "a3502765e9ef2eaf4f3c41e8cdf37746dca2e9dc2bc7ab2b6084b6db8e17d1ae"
   },
   "buildings/winch_house_night.png": {
    "w": 212,
@@ -24517,9 +24517,9 @@
   "buildings/yard_shed_height.png": {
    "w": 1174,
    "h": 552,
-   "bytes": 12567,
-   "memory": 2592192,
-   "rgbaSha256": "642a3c7e56ccc0213cb0a4ad05d3c0e82687a0b19f1923de04ad047a8ee1ae2d"
+   "bytes": 12546,
+   "memory": 1296096,
+   "codesSha256": "b0b4cb529996172db5dfffdfeccd80e2e6a6bfb15e1fe7364d8b4e3306fc0d33"
   },
   "buildings/yard_shed_night.png": {
    "w": 950,
@@ -24552,9 +24552,9 @@
   "pieces/breakwater_height.png": {
    "w": 2008,
    "h": 393,
-   "bytes": 101000,
-   "memory": 3156576,
-   "rgbaSha256": "1876c1b96a79078d49ea93d001b024ae057e4cffe5a562adcac425697857858d"
+   "bytes": 207998,
+   "memory": 1578288,
+   "codesSha256": "d21dffd55d168ae1327b830658e641e6874307584db28709165c415dfebe6950"
   },
   "pieces/breakwater_normal.png": {
    "w": 2008,
@@ -24580,9 +24580,9 @@
   "pieces/goods_height.png": {
    "w": 870,
    "h": 91,
-   "bytes": 17588,
-   "memory": 316680,
-   "rgbaSha256": "e6154d1bbf0bb8b75e169cb1fc7451ec12b362d9158d4419e879de25529be92b"
+   "bytes": 19385,
+   "memory": 158340,
+   "codesSha256": "f0dbd6f50b957c1c7fd7c7527b5a0a8321b18b47f85ee80d577e20a4bcb7a906"
   },
   "pieces/goods_normal.png": {
    "w": 870,
@@ -24608,9 +24608,9 @@
   "pieces/quays_height.png": {
    "w": 1967,
    "h": 1310,
-   "bytes": 17818,
-   "memory": 10307080,
-   "rgbaSha256": "81009b6700fdeed372a314b81bdd619a4d294219289ff836f4132347799e04db"
+   "bytes": 17666,
+   "memory": 5153540,
+   "codesSha256": "50cb67a61e2c0fc5e2078574ab718afa3858b9497dd3f64deabf4836a0204666"
   },
   "pieces/quays_normal.png": {
    "w": 1967,
@@ -24636,9 +24636,9 @@
   "pieces/shore_height.png": {
    "w": 2027,
    "h": 465,
-   "bytes": 115768,
-   "memory": 3770220,
-   "rgbaSha256": "af8af5b369cc52d4f3a14fcf93b176e9a0d0be2576a6e1bc7c7907b5a1bb1956"
+   "bytes": 124211,
+   "memory": 1885110,
+   "codesSha256": "32185d8c60e0e5331fc5d8794601fd1d824b56dd4fd9cd6f378da0ee8b0e57d9"
   },
   "pieces/shore_normal.png": {
    "w": 2027,
@@ -24664,9 +24664,9 @@
   "pieces/wharf_height.png": {
    "w": 2019,
    "h": 263,
-   "bytes": 71142,
-   "memory": 2123988,
-   "rgbaSha256": "ffbbe8f06696ce325520ef31f7d3c8c1074452db9a6fcb472a32301dfa627e7f"
+   "bytes": 82399,
+   "memory": 1061994,
+   "codesSha256": "4bd4fc88baee621ae6f4890572669e1fd303451b5e90431e23db2fa69f08a2d5"
   },
   "pieces/wharf_normal.png": {
    "w": 2019,
@@ -24692,9 +24692,9 @@
   "pieces/yard_height.png": {
    "w": 1993,
    "h": 343,
-   "bytes": 70216,
-   "memory": 2734396,
-   "rgbaSha256": "05ca6e3d0c205847f6c7173601a981cacda43e1d70cbd99189e0789eaee66260"
+   "bytes": 70808,
+   "memory": 1367198,
+   "codesSha256": "025e0083afe90863080bd1fd1adff0d9a24fa6df1b5f0f47d25a26832f6369f5"
   },
   "pieces/yard_normal.png": {
    "w": 1993,
@@ -24720,9 +24720,9 @@
   "pieces/yards_height.png": {
    "w": 1595,
    "h": 124,
-   "bytes": 11363,
-   "memory": 791120,
-   "rgbaSha256": "cc2e99c857b4f583fda5d569211ee8fb1ab1b4371eb7d6297fabc5c1844b01ae"
+   "bytes": 16645,
+   "memory": 395560,
+   "codesSha256": "5a285e0140b739b1e0d110036ace5de5ee926ebdfdebd3973bdc4f9afa934527"
   },
   "pieces/yards_normal.png": {
    "w": 1595,
