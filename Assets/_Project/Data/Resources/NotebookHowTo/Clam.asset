@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b3599a7e6e734d7cdaacdae12655918, type: 3}
+  m_Name: Clam
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookHowToDef
+  Id: notebook_howto.clam
+  Heading: 'DIGGING A CLAM'
+  Order: 1
+  StepsText:
+  - 'Look for two small holes.'
+  - 'Dig beside them, not on top.'
+  - 'Lift it out. Fill the hole.'
+  Drawings:
+  - 'NotebookPages/HowTo_clam_1'
+  - 'NotebookPages/HowTo_clam_2'
+  - 'NotebookPages/HowTo_clam_3'
+  OwnsGear:
+  - 'gear.shovel'
+  HasPots: []
+  OwnsBoats: []
+  HasCaught:
+  - 'fish.soft_shell_clam'
