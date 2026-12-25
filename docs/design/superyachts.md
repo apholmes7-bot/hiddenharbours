@@ -17,7 +17,7 @@ After years of wet boots, low roofs and a bunk under a wheelhouse window, the pl
 | | Length x beam | Draws | Shape | Belongs to her |
 |---|---|---|---|---|
 | **The 58** | 58 x 10.2 m | 3.0 m | Sharp and angular: a grey hull, white blade-edged terraces, dark slanting glass. A piece of her side folds down as a bathing platform. | A twin-hulled open boat, 7 m, that runs out of her stern down a slip; a light helicopter for a pilot and two |
-| **The 78** | 78 x 13.0 m | 3.8 m | Soft and sculpted: a dark blue hull whose edge sweeps down to a low stern, white decks like shells, teak, four small terraces that fold out of her sides. | A covered launch, 8.8 m, out of a door in her port side; a helicopter with a shrouded tail for a pilot and four |
+| **The 78** | 78 x 13.0 m | 3.8 m | Soft and sculpted: a dark blue hull whose edge sweeps down to a low stern, white decks like shells, teak, four small terraces that fold out of her sides. | A covered launch, 8.9 m, out of a door in her port side; a helicopter with a shrouded tail for a pilot and four |
 | **The 104** | 104 x 15.2 m | 4.4 m | Bold: an upright bow, a white hull with one long black window, overlapping coloured roofs like the scales of a fish, five terraces. | A landing launch with a bow door, 11 m; a low saloon launch, 9.6 m; a sailing dinghy, 4.2 m; the largest helicopter, for a pilot and six |
 
 Each has five colourways. Her boats and her helicopter are painted to match, so one choice dresses the whole set. None carries a name, a flag or a maker's mark; each has a plain place on her stern for the name the player gives her.
@@ -43,6 +43,7 @@ A deck without something to do on it is a corridor, so every deck has at least o
 | Sun beds, sun pads | Lie down | The lying pose, yes |
 | Bar, fire bowl, outdoor table | Pour a drink, sit, talk, warm hands | Yes. There is no eating at a table yet |
 | Swim platform | Dive in, climb out, shower, take a paddle board | Climbing out yes; board and shower no |
+| Fold-out terraces, side platform | Sit at the water’s edge, climb down the ladder, step into a small boat | Climbing out yes; opening them is new |
 | Galley | Cook, put away the catch | Yes |
 | Owner's cabin, guest cabins, crew cabins | Sleep. Every sleeping place has its own id, which the two-player sleep rule needs | Yes |
 | Gym, library or games room, cinema | Work out, read, play | Gym designed (`gym-workouts.md`); the rest is new |
@@ -70,17 +71,40 @@ The rule, in the owner's words, is that it can land at most places within a cert
 - **How far:** proposed as a number per machine, set by the owner in data, not here. The largest flies farthest.
 - **Where it can land:** the one marked place in each region (below), or the pad of any yacht the player owns.
 - **It can always go home.** If the yacht has moved, it finds her. A player is never stranded by a yacht that was towed, seized by the tide or sailed by a crew.
-- **Bigger does not fit on smaller.** Each pad has a free circle, and the check proves it for the machine that belongs there. The smallest helicopter may land on all three yachts; the largest only on the 104. All three may land ashore.
+- **The 58 takes only her own.** Each pad has a free circle, and the check proves it for every machine on every yacht. The smallest helicopter may land on all three yachts. The other two may land on the 78 and the 104, never on the 58: her house stands 5.8 m from the middle of the pad and they need 6.0 and 6.6 m.
+- **Which way round:** on the 58, and with the 78’s own machine on the 78, she comes down with her nose forward or aft. Straight across the ship her tail would meet the rail.
 - **Weather:** no flying in fog, a gale or lightning. The sea keeps its teeth; the player takes the tender instead.
 - **Tied down:** left on deck it is lashed to four rings and covered. It should not fly off, or be flown, covered.
 
-Its rotor is three separate layers: still, turning slowly, and at speed as a few broken rings. Nothing is half see-through.
+| | Seats | Length | Rotor across | Lives on |
+|---|---|---|---|---|
+| The light one | a pilot and two | 7.0 m | 7.8 m | The 58 |
+| The middle one, with a fan set in her tail | a pilot and four | 9.5 m | 10.0 m | The 78 |
+| The large one, two engines | a pilot and six | 11 m | 11.2 m | The 104 |
+
+The rotor is three separate layers: still, turning slowly, and at speed as a few broken rings. Nothing is half see-through. People aboard are seen only through an open door, or in the cut with the roof lifted.
 
 ## Landing places ashore
 
-One marked place in each region, about 16 x 16 m, in three kinds: a mown field, a square of crushed shell or gravel, and a corner of a quay. The same few things stand on all of them: a wind sock, low edge lights, a small gate, a bench. It should be quiet enough for a fishing harbour that a visitor could mistake it for a field with a wind sock, because that is what it is.
+One marked place in each region, 16 x 16 m, in three kinds: a mown field, raked gravel, and a corner of a quay. All carry the same mark as the yachts’ own pads, a ring and an H, so a player learns it once. The same few things stand on all of them: a wind sock, low edge lights, a small gate, a bench. It should be quiet enough for a fishing harbour that a visitor could mistake it for a field with a wind sock, because that is what it is.
 
 It must lie clear of roofs, trees, wires and boats' masts, and a player must be able to walk from the gate to the road.
+
+A spot is proposed for each region that has land. The reasons, and what is still to be looked at, are in `docs/art/rigs/superyachts-1/landing/sites.json`. None has been walked in the game.
+
+| Region | Kind | Middle of the circle | Where |
+|---|---|---|---|
+| Cumberland | field | (160, -20) | the open grass between Rocky Point Road and the lodge’s west lawn |
+| Finnigan’s Landing | gravel | (210, 186) | rough pasture north of the freight yards; a path has still to be drawn |
+| Nine Mile Creek | field | (-154, 24) | below the parish hall, between Route 91 and the campground |
+| Rice Point | field | (126, 50) | the back field, north of Route 91 |
+| St Peters Island | field | (-12, -24) | the meadow between the Storm Pond and the Heath Path; not in a south-west gale |
+| New Scotland (planned) | gravel | (-153, 147) | the west heath above the shore road, clear of the city plan too |
+| West River (planned) | field | (4, 8) | the mill field |
+| Harbour Mouth (planned), Coddle Cove | - | by hand | nothing to measure yet, or only crops |
+| The three waters | - | none | open sea: she lands on a yacht |
+
+No region needs the quay corner yet. It is drawn for a port that has no field.
 
 ## Where she can lie
 
