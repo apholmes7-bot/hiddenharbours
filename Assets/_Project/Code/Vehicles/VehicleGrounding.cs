@@ -118,6 +118,20 @@ namespace HiddenHarbours.Vehicles
         }
 
         /// <summary>
+        /// What a wheel stands on there: the ground, or a road bridge's deck where one passes over it
+        /// (<see cref="IRoadDeck"/>). A float or a plank walk is not a road, so it never answers here.
+        /// </summary>
+        public static float GroundUnderWheels(ITidalTerrain terrain, Vector2 worldPos)
+        {
+            float ground = terrain.ElevationAt(worldPos);
+            var surfaces = StandableSurfaces.Active;
+            for (int i = 0; i < surfaces.Count; i++)
+                if (surfaces[i] is IRoadDeck road && road.TryGetDeckElevation(worldPos, out float deck))
+                    ground = Mathf.Max(ground, deck);
+            return ground;
+        }
+
+        /// <summary>
         /// Water depth (m) over a world point, from the authored terrain and the deterministic water level.
         /// Returns <see cref="float.NegativeInfinity"/> when nothing is wired — "no map, so infinitely dry",
         /// which is the value that makes <see cref="IsDryLand"/> self-disable. (The hull's twin returns
@@ -129,7 +143,7 @@ namespace HiddenHarbours.Vehicles
         {
             if (terrain == null || environment == null) return float.NegativeInfinity;
             float waterLevel = environment.WaterLevelAt(totalSeconds);
-            float ground = terrain.ElevationAt(worldPos);
+            float ground = GroundUnderWheels(terrain, worldPos);
             return TidalExposure.WaterDepth(waterLevel, ground);
         }
 

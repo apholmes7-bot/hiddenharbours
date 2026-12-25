@@ -61,6 +61,9 @@ MonoBehaviour:
   - Dory
   - 'Dory_*'
   - '*BoatVisual*'
+  - 'FinnigansQuay*'
+  - 'FinnigansWallGranite*'
+  - 'FinnigansCrossingDock*'
   - '*Hull*'
   - 'Oar*'
   - LeftOar

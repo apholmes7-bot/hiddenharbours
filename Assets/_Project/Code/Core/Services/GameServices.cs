@@ -1018,6 +1018,11 @@ namespace HiddenHarbours.Core
             UnityEngine.Mathf.Max(0f, Config != null ? Config.RegionCrossingHysteresisMetres
                                                      : GameConfig.DefaultRegionCrossingHysteresisMetres);
 
+        /// <summary>How far (m) inside a region's edge a driven vehicle's body is stopped.</summary>
+        public static float VehicleRegionEdgeMetres =>
+            UnityEngine.Mathf.Max(0f, Config != null ? Config.VehicleRegionEdgeMetres
+                                                     : GameConfig.DefaultVehicleRegionEdgeMetres);
+
         /// <summary>How near (m) a shared edge a mover must come before the neighbour's scene starts
         /// loading in the background (PR 1223). 0 = no preload. Same <c>Config != null</c> contract.</summary>
         public static float RegionPreloadDistanceMetres =>

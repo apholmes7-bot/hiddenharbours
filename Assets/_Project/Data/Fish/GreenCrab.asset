@@ -23,6 +23,7 @@ MonoBehaviour:
   - region.nine_mile_creek
   - region.rice_point
   - region.cumberland
+  - region.finnigans_landing
   AllowedGear: 8
   Seasons: 6
   MinTide: -10
