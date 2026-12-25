@@ -6,7 +6,7 @@ Kingsbridge is the third and last big city of the map, on the west side of Timbe
 long, and very tall in a few places. Finnigan's Landing is red brick on a neck of land, New Scotland is grey granite that climbs, and this is pale
 concrete, iron and painted boards beside a railway yard.
 
-Status: plan and art. Nothing of it is in the game. The files are in [`docs/art/rigs/kingsbridge-1/`](../art/rigs/kingsbridge-1/). What the game side
+Status: plan and art, drawn and checked outside the game. Nothing of it is in the game. The files are in [`docs/art/rigs/kingsbridge-1/`](../art/rigs/kingsbridge-1/). What the game side
 needs is in [the intake](../art/kingsbridge-1-intake.md).
 
 ## 1. Two ways to lay it out, and the one we took
@@ -37,12 +37,18 @@ the town off from its own harbour.
 | Track | 8.3 km, 25 tracks, smallest curve 70 m |
 | Water | a fifth of the region |
 
-The free ground was 1,280 x 820 m and we used less on purpose. The forest closes the west and the south, and nobody misses the rest.
+The free ground was 1,280 x 820 m and we used less on purpose. The forest closes the west. In the south only a thin screen of trees stands behind the last street, and beyond it lies the open ground we keep for an airfield.
+Until that is built, a post-and-wire fence along the south edge should stop the player; the piece for it is drawn already.
+
+*What we measured against.* The world chart and Port St. Aubin's plan were read on 25 December, each from a branch that was not yet part of the main line. Where this page gives their figures, read them again once both are in. How they were read stands in
+`ground/neighbours.json`.
 
 ### The harbour
 
-The coast runs almost on the region's edge and is shallow there, so the harbour is cut into the land behind two stone moles, each with a light. A ship comes in
+The coast runs almost on the region's edge and is shallow there, so the harbour is cut into the land behind two moles, long banks of piled stone, each with a light at its end. A ship comes in
 between them, a tug takes her in the turning circle, 220 m across, and she is laid alongside.
+
+*Draws* is how deep a ship reaches down into the water.
 
 | Berth | For | Bed, m | Water at the lowest tide, m | Under her keel then, m |
 |---|---|---|---|---|
@@ -57,7 +63,7 @@ between them, a tug takes her in the turning circle, 220 m across, and she is la
 | The tug basin, two abreast | 30 m, draws 4.3 | -7.0 | 4.8 | 0.5 |
 | The fish quay | 24 m, draws 2.95 | -5.8 | 3.6 | 0.6 |
 
-The bed is the highest spot found anywhere under the ship, read from the ground file. The biggest ship and a 92 m ship can lie here at once, with room left.
+The bed is the highest spot found anywhere under the ship, read from the ground file. Three ships of 110 m can lie here at the same time, and smaller ones beside them.
 The turning circle and the way in have their bed at -10.5 m, and never above -10.2.
 
 ### What must change in Timber Bay
@@ -67,7 +73,7 @@ We changed nothing of theirs.
 **The chart as it stands already gives our ships their water:** its pool for this city is at -10.2 m across our whole way. We ask to keep only this strip of it, **197 m long and 70 m wide**, out to world x -2863, if
 possible 30 cm deeper (about 4,000 m3 more). The rest of the pool, which is 370 m long in all, can be shore again, as it was in the chart before, because our ships turn inside our own harbour. So we need a quarter of it.
 
-Counted from the natural shore, as it was before that pool was cut, the strip is 20,200 m2 and 86,400 m3 of digging: a bed at -10.5 m on 74 m, with sides at one in three. The table says how far out each line must be dug.
+Counted from the natural shore, as it was before that pool was cut, the strip is 20,200 m2 and 86,400 m3 of digging: a bed at -10.5 m, dug 74 m wide so that 70 m are always free, with sides at one in three. The table says how far out each line must be dug.
 
 | World y | Dig from x -3060 out to x | | World y | Dig from x -3060 out to x |
 |---|---|---|---|---|
@@ -80,7 +86,7 @@ Counted from the natural shore, as it was before that pool was cut, the strip is
 | -490 | -2872 | | -384 to -420, -560 to -754 | nothing: the natural shore |
 
 Every 20 m along each strip, `ground/seams.json` gives three heights under `timber_bay_must_change`: the natural shore, what we need, and the chart as it stands. From the end of the way, the water out to the
-outer anchorage is deep enough for the biggest ship. One mark moves: the bay's fairway buoy for this city should stand 17 m further south, at world (-2560, -490). There it is on our
+outer anchorage is deep enough for the biggest ship. One mark moves: the bay's fairway buoy for this city, the one that marks the start of the way in, should stand 17 m further south, at world (-2560, -490). There it is on our
 leading line: two green lamps, one on the end of the grain pier and one on top of the great elevator.
 
 **The water's colour.** By the chart (3.3) Timber Bay is tea brown from the rivers, and turns green along a line that lies far out, near world (-2230, -470). Our edge is on the brown side of it. Our pictures use the coast's
@@ -96,21 +102,26 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
 
 ### Ground we kept free
 
-Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. They are violet on the plan. Nothing that belongs on them is drawn.
+Four pieces of flat ground carry nothing: no house, track, tree or lamp, and the land is level there already. They are outlined in violet on the plan. Nothing that belongs on them is drawn.
 
-**An airfield** fits, along the south edge. Its runway is 900 by 30 m, with room for an apron, a small terminal, a freight shed, two hangars, parked cars, and a road in from the shore road. It is 271 m from the great elevator, 256 m from the
-nearest track and 529 m from the mill's chimney, and planes come and go over the open bay. It falls almost 4 m from west to east, evenly, less than one step in a hundred. It has two faults, and both should be known before anybody builds it:
+**An airfield** fits, along the south edge. Its runway is 900 by 30 m. Beside it there is room for an apron, two hangars, a small terminal, a freight shed, and cars, a bus and lorries, with a road in from the shore road that never crosses the apron. It is
+271 m from the great elevator, 256 m from the nearest track and 529 m from the mill's chimney. The ground falls almost 4 m from west to east, gently, a little more in the west: less than one metre in a hundred. What is built there should stay under 10 m, or it hides the shore road.
 
-- **It runs close behind the town.** The gardens of Fifth Street are 36 m from the edge of the runway and the hospital is 45 m from it, with only a thin screen of spruce between them. We recommend small planes, by day only.
-- **It uses up the south edge.** The end of the ground is 2 m from the region's edge, so there is no room for a longer runway. If a big plane should ever land here, the airfield belongs in the empty land south of us, towards Cobb's Flats, not in this region.
+It fits, but not easily. Five things should be known before anybody builds it:
+
+- **It runs close behind the town.** From the edge of the runway it is 36 m to the houses of Fifth Street, 38 m to the white church, which is 16 m tall, 44 m to the nurses' house and 45 m to the hospital, with only a thin screen of trees between. We recommend small planes, by day only.
+- **Planes can use one end only.** The forest begins 62 m from the west end, so they come and go over the open bay in the east. The nearest trees beside the runway are 10 m from it.
+- **It cannot grow.** The forest stops it in the west and the shore in the east. It cannot be widened either: the region ends 2 m from its south side.
+- **The path along the shore crosses the end of it,** 36 m past the paving. It should be shut while a plane lands.
+- **It takes the player's south edge.** If a big plane should ever land here, the airfield belongs in the empty land south of us, towards Cobb's Flats, and not in this region.
 
 **Three lots for works of the player's own,** each on a road, with a yard beside it for loading and for the cars of whoever works there. A board says FOR SALE, and small pegs mark the corners.
 
 | Lot | Works | Yard | What is good about it |
 |---|---|---|---|
 | Small, beside the tug basin, at the corner of Second Street | 24 x 16 m | 12 x 16 m, five cars | Close to your own berth. A sail loft, a bakery, a smokehouse |
-| Middle, on the old coast road | 32 x 24 m | 13 x 24 m, two lorries and eight cars | Room behind it to grow. A cannery, a joinery |
-| Big, above the yard | 48 x 32 m | 10 x 32 m, three lorries and ten cars | A siding can reach it: three or four cars of your own along its south side, on a curve of 90 m that crosses no road |
+| Middle, on the old coast road | 32 x 24 m | 13 x 24 m, two lorries and eight cars | Room behind it to grow. A cannery, a joinery. Lorries reach it; the long trucks do not |
+| Big, above the yard | 48 x 32 m | 10 x 32 m, three lorries and ten cars | A siding can reach it: three railway cars of your own beside the works, on a curve of 90 m that crosses no road. The lane to it is one lorry wide |
 
 **The name** comes from that road. It was the king's road once, and it crosses the creek on one small arch of field stones: the king's bridge. The railway came a hundred years
 later and took the name for its station. Most people in town have never walked out to see it.
@@ -122,15 +133,24 @@ ends so that she can turn there. Trucks keep right, and the brick walks are for 
 
 ### Main Street from above
 
-It is fourteen metres wide, and it looked bare. Now a strip of brick runs down the middle in three pieces, with a kerb and maples and mountain ash in beds of earth. More cars and vans stand along both kerbs, and a row of them on the waste ground behind the south walk.
-The town bus stops at the foot of the street, by a green shelter with a bench. It comes once an hour, waits twenty minutes and goes back up to the square. No kit has a bus, so it is a red crew van with windows all round. The strip leaves gaps where the long trucks turn.
+It is fourteen metres wide, and it looked bare. Now a strip of brick runs down the middle in four pieces, with a kerb and with maples and mountain ash in beds of earth. The strip leaves gaps where the long trucks turn. Cars, vans and pick-ups stand along both kerbs, each where a player can see it and not behind a tree.
+Behind the south walk, people who work by the quay leave their cars on a patch of cinders with a board fence.
+
+The town bus is cream and blue-green, with seven windows and people in them. It stops at the foot of the street by a green shelter with a bench. It comes once an hour, waits twenty minutes and goes back up to the square.
 
 ### At night
 
-A stranger can find the way at eleven at night. Along every street, platform, pier and quay there is never more than 8 m of black between one lit spot and the next, and there is light by every house door. All of it comes from lamps that are drawn:
+A stranger can find the way at eleven at night. We walked every street, lane, path, platform, pier and quay of the plan half a metre at a time: there is never more than 8 m of black between one lit spot and the next, and the step of every house door has light. All of it comes from lamps that are drawn:
 globes on Main Street and the squares, a shade on a timber pole in the side streets, tall steel lamps on the piers, lanterns on the platforms. No view of the game holds twenty of them.
 
-Dark on purpose: the tracks of the yard, the two moles, the lookout, the shore road past the hospital, the road into the forest, the fields and the ground we kept free.
+These stay dark on purpose:
+
+- the tracks of the yard, where only the tall masts burn;
+- the road into the forest, the old coast road north of the mill, and the shore road past the hospital: country;
+- the lookout, where people go to see the yard's lamps and the stars;
+- the two moles, so that a ship sees only their own lights;
+- the floor of the farmers' market, which is shut at night; the path over the school field; the path along the shore, and the scramble down to the creek;
+- the ground we kept free.
 
 ### Deep winter
 
@@ -252,5 +272,6 @@ These were open. We took the answer we would recommend, and drew it. Each can st
 | Which clock hands does the station show? | Four pictures of the hands, at 6:30, 10:40, noon and 8:40 in the evening | Enough for pictures. The game should turn two hands of its own |
 | Can the player ride the passenger train out? | No. It comes, it stands, it leaves | There is nothing drawn beyond the forest, and a train that never takes you is better than one that takes you nowhere |
 | Does the road from the west ever open? | No | The same reason |
-| When may planes fly? | By day only, small ones | The runway passes close behind Fifth Street and the hospital |
+| When may planes fly? | By day only, small ones | The runway passes close behind Fifth Street, the church and the hospital |
+| How bright are the streets at eleven? | Bright enough to walk everywhere in town; country stays dark | A player who cannot see the way does not come back at night |
 | What are the lots sold as? | Bare ground, with a board and pegs. The siding is laid only when somebody pays for it | A track that leads to an empty field looks like a mistake |

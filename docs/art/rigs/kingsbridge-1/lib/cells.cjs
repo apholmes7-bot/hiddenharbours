@@ -9,7 +9,7 @@ function draw(name) { if (name.startsWith('hull:')) { const [, kind, head, schem
   if (name.startsWith('ship:')) return require('./ships.cjs').byName(name);
   if (name.startsWith('t:')) return L2().treeByName(name); if (name.startsWith('p:')) return L2().plantByName(name); if (name.startsWith('wh_')) return W().make(name); if (/^(sa|sw|ep|ew|ec|ev|em)_|^b_ep_|^y_ep_|^l_ep_/.test(name)) return L2().make(name); return L1().make(name); }
 /* a kept figure is only as good as the files that draw it: one younger than the picture, and it is drawn again */
-const AGE = {}, born = (n) => { const l = /^s[aw]_/.test(n) ? ['cast_a.cjs', 'cast_b.cjs', 'life2.cjs'] : /^p:/.test(n) ? ['life2.cjs'] : []; return Math.max(0, ...l.map(f => AGE[f] = AGE[f] || fs.statSync(path.join(__dirname, f)).mtimeMs)); };
+const AGE = {}, born = (n) => { const l = /^s[aw]_/.test(n) ? ['cast_a.cjs', 'cast_b.cjs', 'life2.cjs'] : /^(p:|t:|y_ep_)/.test(n) ? ['life2.cjs'] : []; return Math.max(0, ...l.map(f => AGE[f] = AGE[f] || fs.statSync(path.join(__dirname, f)).mtimeMs)); };
 /* KBR_FRESH=1 draws everything anew and trusts nothing that was kept: the check that draws twice uses it */
 /* this folder's own pieces are kept too, under the marks of the file that draws them and of the paint box: change either, and they are drawn again */
 const crypto = require('crypto'), OWN = path.join(__dirname, 'cache', 'own'), marks = {}, sha = (f) => marks[f] = marks[f] || crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex'), BOX = lazy(() => ['painter', 'solid', 'kb', 'house', 'recipe', 'town', 'track', 'png'].map(n => sha(path.join(__dirname, n + '.cjs'))).join(''));

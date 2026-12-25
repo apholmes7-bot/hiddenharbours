@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 689,
-  "bytesOnDisk": 9043639,
-  "bytesInMemory": 915543416
+  "bytesOnDisk": 9048474,
+  "bytesInMemory": 916129784
  },
  "pieces": {
   "church_brick": {
@@ -25692,7 +25692,7 @@
      ],
      "eastM": -1.063,
      "heightM": 8.18,
-     "reachM": 16
+     "reachM": 19
     },
     {
      "id": "lamp_pier_e",
@@ -25703,7 +25703,7 @@
      ],
      "eastM": 1.063,
      "heightM": 8.18,
-     "reachM": 16
+     "reachM": 19
     }
    ]
   },
@@ -25812,7 +25812,7 @@
      ],
      "eastM": -1.188,
      "heightM": 6.18,
-     "reachM": 13
+     "reachM": 16
     }
    ]
   },
@@ -25921,7 +25921,7 @@
      ],
      "eastM": -0.594,
      "heightM": 4.05,
-     "reachM": 10.5
+     "reachM": 13.5
     },
     {
      "id": "main_e",
@@ -25932,7 +25932,7 @@
      ],
      "eastM": 0.594,
      "heightM": 4.05,
-     "reachM": 10.5
+     "reachM": 13.5
     }
    ]
   },
@@ -26041,7 +26041,7 @@
      ],
      "eastM": 1.063,
      "heightM": 4.36,
-     "reachM": 11
+     "reachM": 14
     }
    ]
   },
@@ -26150,7 +26150,7 @@
      ],
      "eastM": 0,
      "heightM": 3.17,
-     "reachM": 9
+     "reachM": 12
     }
    ]
   },
@@ -35943,7 +35943,7 @@
      ],
      "eastM": -0.719,
      "heightM": 4.67,
-     "reachM": 9
+     "reachM": 11.5
     },
     {
      "id": "square_e",
@@ -35954,7 +35954,7 @@
      ],
      "eastM": 0.719,
      "heightM": 4.67,
-     "reachM": 9
+     "reachM": 11.5
     },
     {
      "id": "square_top",
@@ -35965,7 +35965,7 @@
      ],
      "eastM": 0,
      "heightM": 5.16,
-     "reachM": 9
+     "reachM": 11.5
     }
    ]
   },
@@ -35975,7 +35975,7 @@
     "day": {
      "file": "pieces/street_day.png",
      "at": [
-      1,
+      299,
       1
      ],
      "w": 112,
@@ -35992,7 +35992,7 @@
     "normal": {
      "file": "pieces/street_normal.png",
      "at": [
-      1,
+      299,
       1
      ],
      "w": 112,
@@ -36009,7 +36009,7 @@
     "height": {
      "file": "pieces/street_height.png",
      "at": [
-      1,
+      299,
       1
      ],
      "w": 112,
@@ -36048,13 +36048,153 @@
    ],
    "pivotIs": "the middle of its open side"
   },
+  "bus_w": {
+   "drawnBy": "pieces/street.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/street_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 297,
+     "h": 116,
+     "pivotPx": [
+      150,
+      91
+     ],
+     "pivotUnity": [
+      0.505,
+      0.216
+     ]
+    },
+    "normal": {
+     "file": "pieces/street_normal.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 297,
+     "h": 116,
+     "pivotPx": [
+      150,
+      91
+     ],
+     "pivotUnity": [
+      0.505,
+      0.216
+     ]
+    },
+    "height": {
+     "file": "pieces/street_height.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 297,
+     "h": 116,
+     "pivotPx": [
+      150,
+      91
+     ],
+     "pivotUnity": [
+      0.505,
+      0.216
+     ]
+    },
+    "snow": {
+     "file": "pieces/street_over.png",
+     "at": [
+      114,
+      1
+     ],
+     "w": 285,
+     "h": 52,
+     "pivotPx": [
+      142,
+      90
+     ],
+     "pivotUnity": [
+      0.498,
+      -0.731
+     ]
+    },
+    "night": {
+     "file": "pieces/street_over.png",
+     "at": [
+      114,
+      54
+     ],
+     "w": 290,
+     "h": 29,
+     "pivotPx": [
+      146,
+      26
+     ],
+     "pivotUnity": [
+      0.503,
+      0.103
+     ]
+    }
+   },
+   "metres": [
+    9.2,
+    2.4,
+    3
+   ],
+   "pivotIs": "the middle of its footprint",
+   "lamps": [
+    {
+     "id": "bus_head",
+     "type": "headlamp",
+     "px": [
+      5,
+      90
+     ],
+     "eastM": -4.531,
+     "heightM": 0.9
+    },
+    {
+     "id": "bus_tail",
+     "type": "tail lamp",
+     "px": [
+      291,
+      89
+     ],
+     "eastM": 4.406,
+     "heightM": 0.9
+    },
+    {
+     "id": "bus_window_1",
+     "type": "incandescent",
+     "px": [
+      86,
+      69
+     ],
+     "eastM": -2,
+     "heightM": 1.9,
+     "reachM": 4.4
+    },
+    {
+     "id": "bus_window_2",
+     "type": "incandescent",
+     "px": [
+      201,
+      69
+     ],
+     "eastM": 1.594,
+     "heightM": 1.9,
+     "reachM": 4.4
+    }
+   ]
+  },
   "lot_board": {
    "drawnBy": "pieces/street.cjs",
    "layers": {
     "day": {
      "file": "pieces/street_day.png",
      "at": [
-      114,
+      412,
       1
      ],
      "w": 54,
@@ -36071,7 +36211,7 @@
     "normal": {
      "file": "pieces/street_normal.png",
      "at": [
-      114,
+      412,
       1
      ],
      "w": 54,
@@ -36088,7 +36228,7 @@
     "height": {
      "file": "pieces/street_height.png",
      "at": [
-      114,
+      412,
       1
      ],
      "w": 54,
@@ -36132,8 +36272,8 @@
     "day": {
      "file": "pieces/street_day.png",
      "at": [
-      169,
-      1
+      412,
+      49
      ],
      "w": 4,
      "h": 20,
@@ -36149,8 +36289,8 @@
     "normal": {
      "file": "pieces/street_normal.png",
      "at": [
-      169,
-      1
+      412,
+      49
      ],
      "w": 4,
      "h": 20,
@@ -36166,8 +36306,8 @@
     "height": {
      "file": "pieces/street_height.png",
      "at": [
-      169,
-      1
+      412,
+      49
      ],
      "w": 4,
      "h": 20,
@@ -36183,8 +36323,8 @@
     "snow": {
      "file": "pieces/street_over.png",
      "at": [
-      52,
-      62
+      405,
+      1
      ],
      "w": 4,
      "h": 2,
@@ -46725,34 +46865,34 @@
    "rgbaSha256": "3b404bf5ba5cd82e6831e8015d2617ef6b0d458f34bd0281bc9827db67668d74"
   },
   "pieces/street_day.png": {
-   "w": 174,
-   "h": 87,
-   "bytes": 1059,
-   "memory": 60552,
-   "colours": 27,
-   "rgbaSha256": "f584aa9eca477eb977d602db686e077a17ce5ced91318041266c5c37e86b2c1a"
+   "w": 467,
+   "h": 118,
+   "bytes": 2914,
+   "memory": 220424,
+   "colours": 46,
+   "rgbaSha256": "50fe246d26a5775c9121cec310f19853c621c165ae1fe8217813d8552cc4dc2b"
   },
   "pieces/street_height.png": {
-   "w": 174,
-   "h": 87,
-   "bytes": 1059,
-   "memory": 60552,
-   "rgbaSha256": "c12e800c5921edc9fd1e439178bca6bd97349662a4c4eaf4c100a45f1d000d5e"
+   "w": 467,
+   "h": 118,
+   "bytes": 2460,
+   "memory": 220424,
+   "rgbaSha256": "eb255d52caadb4193137365c5dce50351b3a6735d89595ce840532eca4a86853"
   },
   "pieces/street_normal.png": {
-   "w": 174,
-   "h": 87,
-   "bytes": 424,
-   "memory": 60552,
-   "rgbaSha256": "e8db88440c903dcefd96a7822a2df0c537b741346710b548a4819d1b7ebea056"
+   "w": 467,
+   "h": 118,
+   "bytes": 1024,
+   "memory": 220424,
+   "rgbaSha256": "8395b8681f80b0efcd09f3b6e834a81e4363928fa513e32a51c444c5c35418e7"
   },
   "pieces/street_over.png": {
-   "w": 114,
-   "h": 68,
-   "bytes": 390,
-   "memory": 31008,
-   "colours": 4,
-   "rgbaSha256": "a23e217abe3b2a36840c82672fbb56f3851dc65b64fb9ff3ae87bcbfe761e503"
+   "w": 410,
+   "h": 84,
+   "bytes": 1369,
+   "memory": 137760,
+   "colours": 11,
+   "rgbaSha256": "2f48f4ad8bdabb3c33319419b5e4b5aea413628c7c5953350a6f8d36f647d69d"
   },
   "pieces/trains_day.png": {
    "w": 1553,

@@ -266,7 +266,7 @@
   {"id":"worker.kbr_st_ms_c","job":"the post, second round","step":2,"weather":"!storm","day":[{"from":13,"to":15,"picture":"ep_postie","at":[-84,-51.4]}]},
   {"id":"worker.kbr_st_ms_d","job":"a boy with a bicycle, walking it because he was told","step":2,"weather":"!storm","day":[{"from":15.4,"to":18,"picture":"sa_bike_walk","at":[-34.6,-51.6]}]},
   {"id":"worker.kbr_st_ms_e","job":"crosses with the hens' feed","step":2,"weather":"!storm","day":[{"from":9,"to":12,"picture":"sa_sack","at":[-94,-68.6]}]},
-  {"id":"worker.kbr_st_ms_f","job":"two old men on the bench, who saw the first train come in","step":2,"weather":"!storm","day":[{"from":9,"to":18,"picture":"ep_bench_old","at":[-86,-70.2]}]},
+  {"id":"worker.kbr_st_ms_f","job":"two old men on the bench, who saw the first train come in","step":2,"weather":"!storm","day":[{"from":9,"to":18,"picture":"ep_bench_old","at":[-82.6,-70.2]}]},
   {"id":"worker.kbr_st_ms_g","job":"going to the hall","step":2,"weather":"!storm","day":[{"from":17,"to":19,"picture":"ep_walk_teal","at":[-112.6,-73]}]},
   {"id":"worker.kbr_eve_pic_a","job":"going to the pictures","step":2,"weather":"!storm","day":[{"from":18.6,"to":22,"picture":"sa_pair_walk","at":[-79,-51.4]}]},
   {"id":"worker.kbr_eve_pic_b","job":"counting out the coins","step":2,"weather":"!storm","day":[{"from":18.6,"to":20,"picture":"sa_kid_pair","at":[-74.4,-51]}]},
@@ -355,7 +355,7 @@
   {"id":"worker.kbr_patient","job":"a blanket, a book, the ships going by","step":5,"season":"!winter","weather":"!storm","day":[{"from":10,"to":12,"picture":"p_hector_paper","at":[350,-208]},{"from":14,"to":17,"picture":"p_hector_paper","at":[350,-208]}]},
   {"id":"worker.kbr_keeper","job":"the harbour light's keeper, with paint","step":5,"weather":"!storm","day":[{"from":9,"to":12,"picture":"sa_pilot_paint","at":[490,-158.6]},{"from":13,"to":17,"picture":"sa_pilot_paint","at":[490,-158.6]}]},
   {"id":"worker.kbr_mole_rod","job":"a rod off the mole","step":5,"weather":"!storm","day":[{"from":15.4,"to":20,"picture":"sa_kid_rod","at":[540.3,-80]}]},
-  {"id":"worker.kbr_bus_a","job":"waits for the bus, early as always","step":1,"weather":"!storm","day_of":"work","day":[{"from":7,"to":7.6,"picture":"sa_shawl_basket","at":[68.8,-52.8]},{"from":10,"to":10.6,"picture":"sa_shawl_basket","at":[68.8,-52.8]},{"from":15,"to":15.6,"picture":"sa_shawl_basket","at":[68.8,-52.8]}]},
-  {"id":"worker.kbr_bus_b","job":"has just asked whether it has gone","step":1,"weather":"!storm","day":[{"from":10,"to":10.5,"picture":"sa_old_cane","at":[70.6,-52.75]},{"from":12,"to":12.6,"picture":"sa_old_cane","at":[70.6,-52.75]},{"from":17,"to":17.6,"picture":"sa_old_cane","at":[70.6,-52.75]}]}
+  {"id":"worker.kbr_bus_a","job":"waits for the bus, early as always","step":1,"weather":"!storm","day_of":"work","day":[{"from":7,"to":7.6,"picture":"sa_shawl_basket","at":[68.8,-51.9]},{"from":10,"to":10.6,"picture":"sa_shawl_basket","at":[68.8,-51.9]},{"from":15,"to":15.6,"picture":"sa_shawl_basket","at":[68.8,-51.9]}]},
+  {"id":"worker.kbr_bus_b","job":"has just asked whether it has gone","step":1,"weather":"!storm","day":[{"from":10,"to":10.5,"picture":"sa_old_cane","at":[70.6,-51.95]},{"from":12,"to":12.6,"picture":"sa_old_cane","at":[70.6,-51.95]},{"from":17,"to":17.6,"picture":"sa_old_cane","at":[70.6,-51.95]}]}
  ]
 }

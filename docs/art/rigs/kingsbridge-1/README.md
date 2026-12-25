@@ -26,6 +26,7 @@ The words are in [docs/design/kingsbridge.md](../../../design/kingsbridge.md), a
     node scenes/above.cjs            the city from above by day, in snow and at night, the strips at the sea edge (an hour)
     node layouts.cjs; node chart.cjs; node review.cjs                     the sheets
     node checks/night.cjs            how dark it is at eleven at night, way by way
+    node checks/seen.cjs             how much of each parked vehicle a player can see
     node checks/ground.cjs --prove; node checks/art.cjs --prove           the checks (five minutes; --quick leaves out drawing all of it twice)
 
 In order: ground, bake, lists, scenes, sheets. Everything is in the region's own metres: x east, y north, centre (0, 0), 1,120 x 640 m. World = region + (-3620, -480).

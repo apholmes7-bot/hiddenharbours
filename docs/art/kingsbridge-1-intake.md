@@ -1,7 +1,7 @@
 # Kingsbridge 1: intake
 
 For whoever puts it into the game. Art and plan: `docs/art/rigs/kingsbridge-1/`. What the place is: `docs/design/kingsbridge.md`.
-**Status: proposed. None of this has been run in the game.** It was drawn and checked in Node on a machine with no editor and no graphics card. Nothing under `Assets/` or `tools/` was changed. What the game has today was read from its code on 25 December. The city comes after the first release; nothing here is asked for sooner.
+**Status: proposed. None of this has been run in the game.** It was drawn and checked outside the game, on a machine with no editor and no graphics card. Nothing under `Assets/` or `tools/` was changed. What the game has today was read from its code on 25 December. The world chart and Port St. Aubin's plan were read the same day, from branches that were not yet merged (`ground/neighbours.json` says how): read their figures again once they are in. The city comes after the first release; nothing here is asked for sooner.
 
 | You need | It is in |
 |---|---|
@@ -20,12 +20,11 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/kingsbridge-1/`.
 
 ## Settled before you start
 
-1. **Timber Bay comes first.** Kingsbridge touches none of the regions in the game, and ships can only come through Timber Bay. What we need from it is one way, 197 m long and 70 m wide, bed -10.5 m. It is listed in the design page, and in `seams.json` every 20 m along strips 10 m apart. We changed nothing of theirs.
+1. **Timber Bay comes first.** Kingsbridge touches none of the regions in the game, and ships can only come through Timber Bay. What we need from it is one way, 197 m long, bed -10.5 m, dug 74 m wide so that 70 m are always free. It is listed in the design page, and in `seams.json` every 20 m along strips 10 m apart. We changed nothing of theirs.
 2. **Freight is pulled by diesels; steam is for the passenger train twice a week.** Dark breath from a diesel, white steam only from the old engine and from chimneys that would give it.
 3. **Nobody rides out of the region.** Trains come from the forest and go back into it. The road west stays shut.
 4. **Market day is Saturday, the passenger train Tuesday and Friday.** The game's own market day is Friday, for the whole coast. Moving ours costs one word in the lists.
 5. **The names** in the lists are ids and proposals. Only *Kingsbridge* is painted on anything, on the station and the harbour office. Every other sign is a trade word.
-
 6. **Four pieces of ground are kept free,** an airfield and three lots. See below. Put nothing there.
 
 **How the lists say when.** `season: winter` is every part of the year the calendar calls `white`. `part` is `open`, `logs`, `rush` or `ice`. `day` is `work`, `market`, `train` or `sunday`; market and train days are work days too. `!` before a word means every one but that.
@@ -58,19 +57,19 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/kingsbridge-1/`.
 
 ## Ground kept free
 
-Asked for while the work was under way: an airfield, as every big port will get one, and three lots where a player can put up works. Nothing of it is drawn but a board and pegs at each lot. The ground is level in the height file already, so whoever builds need not touch it. `plan.json` has all of it under `reserved`, and two checks keep it free. Corners are south-west to north-east, in metres on the map.
+Asked for while the work was under way: an airfield, as every big port will get one, and three lots where a player can put up works. Nothing of it is drawn but a board and pegs at each lot. The ground is level in the height file already, so whoever builds need not touch it. `plan.json` has all of it under `reserved`, and two checks keep it free. Corners are south-west to north-east, in metres on the map. **The airfield belongs to none of the seven steps below:** it is work for later, on ground that is ready.
 
 | What | On the map, m | In the region | In the world |
 |---|---|---|---|
 | **The airfield**, all of it (outline in `plan.json`) | 966 x 63 at the most | (-460, -318) to (506, -255.4) | (-4080, -798) to (-3114, -735.4) |
 | Runway, paved | 900 x 30 | (-400, -315) to (500, -285) | (-4020, -795) to (-3120, -765) |
-| Apron | 170 x 18 | (130, -285) to (300, -267) | (-3490, -765) to (-3320, -747) |
-| First hangar | 24 x 11 | (132, -267) to (156, -256) | (-3488, -747) to (-3464, -736) |
-| Second hangar | 24 x 11 | (160, -267) to (184, -256) | (-3460, -747) to (-3436, -736) |
-| Small terminal | 22 x 9 | (188, -266) to (210, -257) | (-3432, -746) to (-3410, -737) |
-| Road in, from the shore road | 6 x 12.6 | (213, -267) to (219, -254.4) | (-3407, -747) to (-3401, -734.4) |
-| Freight shed | 28 x 10 | (222, -267) to (250, -257) | (-3398, -747) to (-3370, -737) |
-| Cars, a bus, lorries | 46 x 11 | (254, -267) to (300, -256) | (-3366, -747) to (-3320, -736) |
+| Apron | 170 x 12 | (130, -285) to (300, -273) | (-3490, -765) to (-3320, -753) |
+| First hangar | 24 x 11 | (132, -273) to (156, -262) | (-3488, -753) to (-3464, -742) |
+| Second hangar | 24 x 11 | (160, -273) to (184, -262) | (-3460, -753) to (-3436, -742) |
+| Small terminal | 22 x 9 | (188, -272) to (210, -263) | (-3432, -752) to (-3410, -743) |
+| Road in, from the shore road | 6 x 18.6 | (213, -273) to (219, -254.4) | (-3407, -753) to (-3401, -734.4) |
+| Cars, a bus, lorries, reached from that road and not over the apron | 43 x 15 | (219, -273) to (262, -258) | (-3401, -753) to (-3358, -738) |
+| Freight shed | 28 x 10 | (266, -272) to (294, -262) | (-3354, -752) to (-3326, -742) |
 | **Small lot**, works | 24 x 16 | (33, -130.5) to (57, -114.5) | (-3587, -610.5) to (-3563, -594.5) |
 | its yard | 12 x 16 | (21, -130.5) to (33, -114.5) | (-3599, -610.5) to (-3587, -594.5) |
 | **Middle lot**, works | 32 x 24 | (33, 178) to (65, 202) | (-3587, -302) to (-3555, -278) |
@@ -81,10 +80,13 @@ Asked for while the work was under way: an airfield, as every big port will get 
 
 - **Heights.** The runway falls from 8.0 m in the west to 4.2 m in the east, never more than 0.6 percent. Lots: 3.6, 4.2 and 3.8 m.
 - **The sizes are metres on the map.** A building covers 0.643 of its depth there, so works 16 m deep need only 10.3 m of the small lot, and the rest is more yard.
-- **Tall things.** From the edge of the runway to the great elevator (48 m tall) 271 m, to the old elevator (27 m) 274 m, to the mill's chimney 529 m. The nearest houses are 36 m away, the hospital 45 m.
-- **The siding** leaves the yard's northern track, `track.kbr_up_5`, by one switch. Smallest curve 90 m. Its points are in `plan.json`; it is in no list of tracks, so no train knows it.
-- **For the lots** the backlog already has the work: M3-28, vacant lots you can buy, and M3-29, building on them step by step. `lot_board` and `lot_stake` are small pieces that go away when a lot is sold.
-- **The bus** is `ev_bus_w`, the road kit's crew van, there from about twenty past every hour until twenty to the next, from seven in the morning to half past nine at night. A scheduled trip can drive it from the square to the shelter and back.
+- **Tall things.** From the edge of the runway to the great elevator (48 m tall) 271 m, to the old elevator (27 m) 274 m, to the mill's chimney 529 m. The nearest houses are 36 m away (9 m tall), the white church 38 m (16 m tall), the nurses' house 44 m, the hospital 45 m (14 m tall). Trees stand 10 m from its north edge, and the forest 62 m from its west end, so planes come and go over the bay. The path along the shore passes 36 m beyond its east end.
+- **Low things.** What is built on the airfield should stay under 10 m, or its roof hides the shore road behind it.
+- **The siding** leaves the yard's northern track, `track.kbr_up_5`, by one switch. Smallest curve 90 m. Three cars stand on it beside the works. Its points are in `plan.json`; it is in no list of tracks, so no train knows it. No standing train covers its switch at any hour: checked.
+- **The roads to the lots.** Lorries reach the middle lot by the old coast road, the long trucks do not. The lane to the big lot is one lorry wide.
+- **For the lots** the backlog already has the work: M3-28, vacant lots you can buy, and M3-29, building on them step by step. `lot_board` and `lot_stake` are small pieces that go away when a lot is sold; the small lot's come with step 1, the other two with step 7.
+- **The south edge.** Until an airfield is built, a post-and-wire fence (`fence_wire_e`, 6 m a piece) along it stops the player. It is not in the lists.
+- **The bus** is `bus_w`, a new piece, nose to the west, there from about twenty past every hour until twenty to the next, from seven in the morning to half past nine at night. A scheduled trip can drive it from the square to the shelter and back.
 
 ## Seven steps, each whole by itself
 
@@ -100,7 +102,7 @@ The ground, the harbour with all its quay walls, and the tracks lie from the fir
 | 6 | **The paper mill, the log pond, the paper pier** | 9 | goods by weight | 29 | 128 |
 | 7 | **Railway Row, the king's bridge, the road north,** the middle and the big lot | 10 | the join with Port St. Aubin | 4 | 16 |
 
-Deep winter, the log drive and the grain rush are not steps: each is a set of rows with a `part`, and can be switched on when all it touches is there. `steps.json` says which building belongs to which step, and every row of things, trains, lamps, people and boats says its own `step`. The 287 loose pieces lie on 17 sets of sheets by kind, are shared by all steps, and take 40 MB by day. (One MB here is always 1,048,576 bytes.)
+Deep winter, the log drive and the grain rush are not steps: each is a set of rows with a `part`, and can be switched on when all it touches is there. `steps.json` says which building belongs to which step, and every row of things, trains, lamps, people and boats says its own `step`. The 288 loose pieces lie on 17 sets of sheets by kind, are shared by all steps, and take 40 MB by day. (One MB here is always 1,048,576 bytes.)
 
 If you only ever build steps 1 to 3, Kingsbridge is still a whole place.
 
@@ -112,14 +114,14 @@ If you only ever build steps 1 to 3, Kingsbridge is still a whole place.
 | Buildings | 162 | 119 | 27 percent fewer |
 | Ground files in memory, counted as the world chart counts | 99 MB | 77 MB | 22 percent less |
 
-**Lighter in ground and in number, but about twice as heavy in pictures.** The brief asked for lighter, and in pictures this is not. That city's papers count its pictures in two ways: every picture once and whole, and every different little square of 8 x 8 pixels once. Ours are counted here in the same two ways. Both columns are colour by day only, four bytes a pixel; light, snow, people, trees, ships and vehicles are left out on both sides. We drew that city's own pieces again and got its printed figures back, so the columns can be compared.
+**Lighter in ground and in number, but about twice as heavy in pictures.** Lighter was asked for, and in pictures this is not. That city's papers count its pictures in two ways: every picture once and whole, and every different little square of 8 x 8 pixels once. Ours are counted here in the same two ways. Both columns are colour by day only, four bytes a pixel; light, snow, people, trees, ships and vehicles are left out on both sides. We drew that city's own pieces again and got its printed figures back, so the columns can be compared. The squares were counted once, by hand, before the last small changes: take them as good to two or three MB.
 
 | Colour by day, MB | Finnigan's Landing | Kingsbridge | |
 |---|---|---|---|
 | The buildings, whole pictures | 80 (94 designs for 162 buildings) | 160 (125 pictures for 119 buildings) | 2.0 times |
 | The buildings, different squares | 22 | 46 | 2.1 times |
 | Everything newly drawn, whole pictures | 104 | 196 | 1.9 times |
-| Everything newly drawn, different squares | about 20 | 59 | 2.9 times |
+| Everything newly drawn, different squares | about 20 | about 60 | 3 times |
 
 There are two reasons. Our buildings are bigger: the elevator, the roundhouse, the station and the mill's hall are each one large picture. And nearly every one of ours is its own design, where that city sets down 94 designs 162 times. For the same painted area we are no more wasteful: in both cities the different squares of the buildings come to about 28 percent of their whole pictures.
 
@@ -127,9 +129,9 @@ There are two reasons. Our buildings are bigger: the elevator, the roundhouse, t
 
 **What does help is keeping the pictures in another way, and none of it changes a pixel:**
 
-- **A table of colours.** No picture here holds more than 196 colours, so one byte a pixel with a small table is exact. A summer day falls from 200 to 50 MB. Finnigan's Landing could do the same, so it would still be the lighter of the two.
+- **A table of colours.** No picture here holds more than 196 colours, so one byte a pixel with a small table is exact. A summer day falls from 201 to 50 MB. Finnigan's Landing could do the same, so it would still be the lighter of the two.
 - **Twelve houses in four coats of paint.** With such a table the game can paint one house green, yellow, white or red, so forty-eight houses need twelve pictures and still do not look alike.
-- **Load by step.** The grain pier and Main Street with all loose pieces are 33 MB of squares, Main Street and the houses 34, the yard and the mill 26, against 59 for the whole city.
+- **Load by step.** The grain pier and Main Street with all loose pieces are 33 MB of squares, Main Street and the houses 34, the yard and the mill 26, against about 60 for the whole city.
 
 ## Memory
 
@@ -137,11 +139,11 @@ New pictures only, four bytes a pixel, nothing compressed. The kits' trees, plan
 
 | | In memory |
 |---|---|
-| A summer day, colour alone | 200 MB |
+| A summer day, colour alone (196 without the empty room on the sheets) | 201 MB |
 | The same with normals and heights | 602 MB |
 | The same, normals at half size and heights in two bytes | 351 MB |
 | A summer night, all of it | 724 MB |
-| A winter night, all of it | 873 MB |
+| A winter night, all of it | 874 MB |
 | Ground: heights, still water, six splats | 77 MB |
 
 On disk the 689 pictures are 9 MB. **This must not go in as it is.** Four ways down, all recommended:
@@ -151,7 +153,7 @@ On disk the 689 pictures are 9 MB. **This must not go in as it is.** Four ways d
 3. **Load snow with the first snow** and lit windows with dusk.
 4. **Load by step, not by region.** The mill and the houses are never on one screen with the elevator.
 
-About 5,760 trees, bushes and plants stand in the region, most of them in the forest at the west edge. The thinning that the game does with distance is needed there.
+About 5,660 plants stand in the region, 3,290 of them trees; a little under half of all, and most of the trees, stand in the western woods. The thinning that the game does with distance is needed there.
 
 ## How it lies on the screen
 
@@ -165,7 +167,7 @@ About 5,760 trees, bushes and plants stand in the region, most of them in the fo
 - **Paving.** Brick on the walks of Main Street, the two squares and the passage to the quay. No vehicle drives on it: checked. Concrete on Main Street, Water Street, Harbour Road, the grain pier and the freight pier, planks on the paper pier, the fish quay and the station's platforms, cinders in the yard, gravel in the side streets.
 - **Order on the ground:** splat, paving, rails, what is marked `flat` (the edges of the quays that look north, east and west are), then everything that stands, by its `sortY` where one is given and by its y where none is. A wall that looks south stands, and sorts at its own y.
 - **Solid or not.** `solid: false` stands where you walk through or over a thing. Everything else with a size is solid. There are no collider shapes: the footprint is a box. `doors` on a building's picture gives left edge, width and sill; the plan's `door` is the same place in metres.
-- **Lamps.** No light is painted on anything. `lamps.json` gives place, height, kind, colour, reach and hours: 1,114 lights, 409 of them posts in the streets and on the piers. The reaches are set so that no way that is lived in has more than 8 m of black at eleven at night, and no view of 25 x 14 m holds twenty lamps (at most 19, by the express shed, just after sunset). `node checks/night.cjs` walks every way and says where it fails; run it again if you change a reach. If lights cost too much, take the posts of the shore road and the park out first. The pools of light, the rain, the haze and the water in the scenes are stand-ins for the game's own.
+- **Lamps.** No light is painted on anything. `lamps.json` gives place, height, kind, colour, reach and hours: 1,177 lights, 463 of them posts in the streets, on the piers and in the yard. The reaches are set so that no way that is lived in has more than 8 m of black at eleven at night, and no view of 25 x 14 m holds twenty lamps (at most 19, by the express shed, just after sunset). `node checks/night.cjs` walks 103 ways, half a metre at a time, and says where it fails; run it again if you change a reach. What stays dark, and why, is written at the top of that file. If lights cost too much, take the posts of the shore road, the park and the lane to the roundhouse out first. The pools of light, the rain, the haze and the water in the scenes are stand-ins for the game's own.
 
 ## What is a stand-in
 
@@ -173,7 +175,7 @@ About 5,760 trees, bushes and plants stand in the region, most of them in the fo
 - **Nothing moves.** Trains, cranes, spouts, the turntable and the saws are single pictures.
 - **People** are the character rig in one pose each, most of them from Port St. Aubin and East Point: no walk, no turn. A good number wear the same clothes as somebody there.
 - **The ships** are the cargo fleet's own, in their present finish: the 108 m cargo ship, the 92 m oil ship, the container coaster, the reefer, the packet, the island coaster. The holds full of wheat are the fleet's bulk cargo.
-- **Cars and trucks** are the road kits' own bodies in plain paint. **The town bus** is a red crew van.
+- **Cars and trucks** are the road kits' own bodies in plain paint. The town bus is drawn new, and only in one direction: it looks west.
 - **The workers' houses** are 48 new designs for the house builder that the outskirts use. Big buildings, trains, piers and loose pieces are drawn new.
 - **The diesel's driver** is a small red shape at the window, not a figure.
 - **The station's clock** is four pictures.
@@ -192,7 +194,7 @@ About 5,760 trees, bushes and plants stand in the region, most of them in the fo
 
 ## Clothes the kits do not have
 
-None of these was drawn, as the brief says. Everybody wears what the rest of the coast wears.
+None of these was drawn, as was asked. Everybody wears what the rest of the coast wears.
 
 | Missing | Who would wear it | Worn instead |
 |---|---|---|
@@ -210,16 +212,16 @@ None of these was drawn, as the brief says. Everybody wears what the rest of the
 
 `grain_fall_c` (the third picture of the falling wheat), `crane_sling_crate`, `crane_sling_rolls`, `crane_sling_lumber` (for a crane that moves), `boom_log_e`, `wall_end_e`, `wall_end_w`, `fender_tyres`, `iron_ladder_float`, `steam_jet_w` and four pigeons.
 
-## Where the brief, the repository and this differ
+## Where the order, the repository and this differ
 
 1. **The chart cut a pool and a quay for this city into Timber Bay's shore.** Our ships turn inside our own harbour, so three quarters of that pool can be shore again.
 2. **The chart gives this city no paper mill.** The design page lists the rows we would change, all by adding.
-3. **The brief says the biggest ship is 110 m.** The grain ship is the fleet's 108 m cargo ship. Berths, circle and way are measured for the fleet's biggest, the 110 m gas tanker, which is not placed.
+3. **The biggest ship was to be 110 m.** The grain ship is the fleet's 108 m cargo ship. Berths, circle and way are measured for the fleet's biggest, the 110 m gas tanker, which is not placed.
 4. **The game's sun is the same all year**, gone by half past nine. Winter nights here are therefore at ten, not at five.
 5. **`docs/design/economy-and-business.md` speaks of commodities and contracts.** The code has none yet.
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to fail when its subject is spoilt (`node checks/ground.cjs --prove`, `node checks/art.cjs --prove`): nothing overlaps; every door is reached on foot over dry ground; every ship floats in her berth and on her way in at the lowest tide; two big ships fit at once; the circle and the way are wide and deep enough; a tractor with a 16.3 m trailer gets from each quay to the west road without reversing, and touches nothing on the way; the seams and the soundings agree; trains stay on their tracks, clear of one another, and gates are down when they pass; vehicles keep right and stand on dry land; no two houses are the same; nobody stands in water, in a wall, on a rail or behind something in a key scene; the runway and the three lots are level, on a road and empty, and a siding could reach the big one; no lamp without a fitting, and no way in town with more than 8 m of black at night; the first two trains run their whole way clear of everything; every row says its step, and every house where its doors are; no soft pixel and no speckle; the same seed draws the same bytes twice.
+Checked by code, and each check shown to fail when its subject is spoilt (`node checks/ground.cjs --prove`, `node checks/art.cjs --prove`): nothing overlaps; every door is reached on foot over dry ground; every ship floats in her berth and on her way in at the lowest tide; three ships of 110 m fit at once; the circle and the way are wide and deep enough; a tractor with a 16.3 m trailer gets from each quay to the west road without reversing, and touches nothing on the way; the seams and the soundings agree; trains stay on their tracks, clear of one another, and gates are down when they pass; vehicles keep right and stand on dry land; no two houses are the same; nobody stands in water, in a wall, on a rail or behind something in a key scene; the runway and the three lots are level, on a road and empty, and a siding could reach the big one; no lamp without a fitting, no post in a way or under a roof, and no way in town with more than 8 m of black at night; no vehicle more than a quarter hidden; no standing train on the switches of the paper track and the siding; the first two trains run their whole way clear of everything; every row says its step, and every house where its doors are; no soft pixel and no speckle; the same seed draws the same bytes twice.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, collision, real light on the normals, the tide moving the boats, how loud, how crowded, how long it takes to walk from the quay to the station, and whether bringing a big ship in is fun.
