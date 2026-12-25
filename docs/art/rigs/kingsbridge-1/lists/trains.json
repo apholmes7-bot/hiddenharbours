@@ -1,6 +1,6 @@
 {
  "schema": "kingsbridge/trains@1",
- "note": "track: an id of ground/plan.json, whose points carry the metres along it. head: metres along the track to the nose of the first car. way: 1 the train looks along the track, -1 against it. cars: names in bake/, longest first to last; each is drawn _e or _w, or turned in steps of five degrees where a track bends (lib/show.cjs name@degrees). turned: which of them look the other way. dark: cars that only stand: no lamp, no smoke. cold: an engine without a fire. couplers: metres over the couplers; .12 m of air goes between two cars. A diesel gives exhaust_puff_1 to 3 when she pulls, the old engine steam_puff_1 to 6 and coal_smoke_1 to 4.",
+ "note": "track: an id of ground/plan.json, whose points carry the metres along it. head: metres along the track to the nose of the first car. way: 1 the train looks along the track, -1 against it. cars: names in bake/, from the first to the last; each is drawn _e or _w, or turned in steps of five degrees where a track bends (lib/show.cjs name@degrees). turned: which of them look the other way. dark: cars that only stand: no lamp, no smoke. cold: an engine without a fire. couplers: metres over the couplers; .12 m of air goes between two cars. A diesel gives exhaust_puff_1 to 3 when she pulls, the old engine steam_puff_1 to 6 and coal_smoke_1 to 4.",
  "gauge_metres": 1.435,
  "couplers": {"engine_freight":16,"engine_yard":10,"engine_steam":13.5,"tender":9,"boxcar_brown":12.2,"boxcar_green":12.2,"boxcar_grey":12.2,"boxcar_open":12.2,"graincar_a":11.8,"graincar_b":11.8,"flat_empty":12.2,"flat_timber":12.2,"flat_machine":12.2,"flat_rolls":12.2,"tankcar":11.6,"logcar":12,"gondola_coal":12.2,"caboose":10,"coach":20,"baggage_coach":20},
  "runs_first": {"id":"run.kbr_grain","cars":["engine_freight","graincar_a","graincar_b","boxcar_brown","graincar_a","boxcar_grey","graincar_b","boxcar_green","caboose"],"track":"track.kbr_grain_3","from":250.2,"to":0,"metres_a_second":2.4,"leaves":11.2,"gates":"crossing.kbr_elevators","next":["track.kbr_down_3","track.kbr_main"]},
@@ -38,7 +38,7 @@
   {"id":"train.kbr_oiling","track":"track.kbr_engines","way":1,"head":168.3,"cars":["engine_freight"],"when":{"hours":[[5.4,6.8],[16.8,19]],"day":"work"}},
   {"id":"train.kbr_ready","track":"track.kbr_ready","way":1,"head":41.5,"cars":["engine_freight"],"when":{"hours":[[7.2,9.2],[21,24],[0,5]]}},
   {"id":"train.kbr_freight_a","track":"track.kbr_freight","way":1,"head":269.8,"cars":["boxcar_brown","flat_machine","boxcar_green","gondola_coal"],"dark":true},
-  {"id":"train.kbr_freight_b","track":"track.kbr_freight_2","way":1,"head":192,"cars":["tankcar","tankcar","tankcar"],"dark":true},
+  {"id":"train.kbr_freight_b","track":"track.kbr_freight_2","way":1,"head":178,"cars":["tankcar","tankcar","tankcar"],"dark":true},
   {"id":"train.kbr_paper_a","track":"track.kbr_paper","way":1,"head":396.9,"cars":["boxcar_grey","boxcar_open","boxcar_grey"],"dark":true},
   {"id":"train.kbr_paper_b","track":"track.kbr_paper_2","way":1,"head":148.9,"cars":["flat_timber","flat_timber","flat_empty"],"dark":true},
   {"id":"train.kbr_mill_logs","track":"track.kbr_mill","way":1,"head":234.4,"cars":["logcar","logcar","logcar"],"dark":true},

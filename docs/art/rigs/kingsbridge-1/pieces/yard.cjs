@@ -108,7 +108,7 @@ add('ash_pit', () => { const m = S.mesh(), k = hs('ash'), h = 3, w = .56, z = -.
   /* the rake across a barrel, a hose coiled on its post */
   { const p = L.at(.6, -2.25, 0); L.front(-2.25); d.rect(p[0], p[1] - 24, 19, 24, c('ironold', 3)); d.rect(p[0], p[1] - 24, 4, 24, c('ironold', 4)); d.rect(p[0] + 15, p[1] - 24, 4, 24, c('ironold', 1)); d.ell(p[0] + 9.5, p[1] - 24, 9.5, 5, c('ironold', 1)); d.ell(p[0] + 9.5, p[1] - 23, 7, 3, c('coal', 4)); d.rect(p[0], p[1] - 15, 19, 2, c('ironold', 2)); L.snow.ell(p[0] + 9.5, p[1] - 25, 9, 4, c('snow', 5)); d.line(p[0] - 32, p[1] - 6, p[0] + 34, p[1] - 30, c('steel', 5), 2); d.rect(p[0] - 36, p[1] - 11, 4, 11, c('steel', 3)); }
   { const p = L.at(3.1, 1.75, 0); L.front(1.75); d.rect(p[0], p[1] - 34, 4, 34, c('steel', 4)); d.rect(p[0] + 3, p[1] - 34, 1, 34, c('steel', 2)); d.ell(p[0] + 2, p[1] - 22, 10, 10, c('ink', 2)); d.ell(p[0] + 2, p[1] - 22, 7, 7, c('ink', 4)); d.ell(p[0] + 2, p[1] - 22, 5, 5, c('ink', 1)); d.rect(p[0] - 3, p[1] - 36, 10, 3, c('red', 4)); L.snow.rect(p[0] - 3, p[1] - 38, 10, 3, c('snow', 5)); }
-  L.lamp('ash_pit', L.at(-.6, 0, -.3), { heightM: .2, reach: 4.5, type: 'fire' }); delete L.floor; L.info = { metres: [6.7, 3.2, 0], flat: true, smokes: [[...L.at(-.8, 0, 0), 'steam', .5]] }; return L; });
+  L.lamp('ash_pit', L.at(-.6, 0, -.3), { heightM: .2, reach: 4.5, type: 'fire' }); delete L.floor; L.info = { metres: [6.7, 3.2, 0], flat: true }; return L; });
 
 /* ==== signals. The arm looks at the player: level is stop, raised is go ==== */
 const signal = (name, go) => () => { const m = S.mesh(), y = .35, H = 6.7, k = hs('sig'); m.box([0, y, 0], [1, 1, .3], ['pale', 4]);

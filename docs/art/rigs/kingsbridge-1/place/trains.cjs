@@ -28,7 +28,7 @@ R('evening', 'platform', -1, -254, 'engine_freight baggage_coach boxcar_green ca
 /* ---- the freight engines at the roundhouse: taking oil, and one warm on the ready track */
 R('oiling', 'engines', 1, -384, 'engine_freight', Object.assign({ t: [[5.4, 6.8], [16.8, 19]] }, WORK)); R('ready', 'ready', 1, -276, 'engine_freight', { t: [[7.2, 9.2], [21, 24], [0, 5]] });
 /* ---- the freight pier, the paper pier and the mill */
-R('freight_a', 'freight', 1, 214, 'boxcar_brown flat_machine boxcar_green gondola_coal', DARK); R('freight_b', 'freight_2', 1, 268, 'tankcar tankcar tankcar', DARK); R('paper_a', 'paper', 1, 206, 'boxcar_grey boxcar_open boxcar_grey', DARK); R('paper_b', 'paper_2', 1, 252, 'flat_timber flat_timber flat_empty', DARK);
+R('freight_a', 'freight', 1, 214, 'boxcar_brown flat_machine boxcar_green gondola_coal', DARK); R('freight_b', 'freight_2', 1, 254, 'tankcar tankcar tankcar', DARK); R('paper_a', 'paper', 1, 206, 'boxcar_grey boxcar_open boxcar_grey', DARK); R('paper_b', 'paper_2', 1, 252, 'flat_timber flat_timber flat_empty', DARK);
 R('mill_logs', 'mill', 1, 232, 'logcar logcar logcar', DARK); R('mill_coal', 'mill_2', 1, 296, 'gondola_coal gondola_coal', DARK); R('mill_out', 'mill_2', 1, 446, 'boxcar_brown boxcar_open boxcar_brown', DARK); R('house', 'paper', 1, -14 - 4, 'boxcar_green', DARK);
 /* the first train that should run in the game: it only goes along one track and comes back */
 const RUNS_FIRST = { id: 'run.kbr_grain', cars: GRAIN.split(' '), track: 'track.kbr_grain_3', from: +X('grain_3', 200).toFixed(1), to: 0, metres_a_second: 2.4, leaves: 11.2, gates: 'crossing.kbr_elevators', next: ['track.kbr_down_3', 'track.kbr_main'] };
