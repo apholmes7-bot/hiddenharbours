@@ -1294,7 +1294,24 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithWalksHerOut_AndHerCabinLetsHerGo(
-            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland", "LobsterStandardHardtopNorthumberland")] string subjectName)
+            [Values("LobsterStandardHardtopNorthumberland")] string subjectName)
+        {
+            yield return HoldTheSteeringKeyFromTheWheel(subjectName, walksOut: true);
+        }
+
+        /// <summary>
+        /// <b>The redrawn boats have a floor of their own in the house and a chair or a sill on the way.</b> On the
+        /// cape the chair stands squarely behind the wheel, on the inshore boat the held key brings her to the
+        /// sill. She stays in the house, and her cabin still counts her inside: feet and cabin agree.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithLeavesHerInARedrawnHouse_AndHerCabinKnowsIt(
+            [Values("CapeIslander", "LobsterInshoreHardtopNorthumberland")] string subjectName)
+        {
+            yield return HoldTheSteeringKeyFromTheWheel(subjectName, walksOut: false);
+        }
+
+        private IEnumerator HoldTheSteeringKeyFromTheWheel(string subjectName, bool walksOut)
         {
             Rig rig = NewDoryRig();
             BoatHullDef subject = LoadHull(subjectName);
@@ -1325,6 +1342,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(cabin.IsInside, "premise: she steps back from the wheel in her wheelhouse");
             for (int f = 0; f < 60; f++) yield return null;
             held.Release();
+            if (!walksOut)
+            {
+                Assert.Greater(deck.DeckLocalPosition.y, door.Door.ThresholdPoint.y, "her feet are in the house");
+                Assert.IsTrue(cabin.IsInside, "and her cabin counts her inside");
+                yield break;
+            }
             Assert.Less(deck.DeckLocalPosition.y, door.Door.ThresholdPoint.y - .2f, "premise: her feet are out on the cockpit");
             Assert.IsFalse(cabin.IsInside, "and her cabin does not count her inside");
         }
