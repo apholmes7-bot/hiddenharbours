@@ -75,9 +75,36 @@ namespace HiddenHarbours.Player
             finally { RenderTexture.ReleaseTemporary(drawn); }
         }
 
+        /// <summary>The frame as <see cref="DrawBright"/> draws it, brought down to the 8 bits a print is read from, in a
+        /// temporary target the caller releases.</summary>
+        private static RenderTexture Draw(PhotoCameraDef def, Rect frame)
+        {
+            RenderTexture bright = DrawBright(def, frame);
+            if (bright == null) return null;
+            RenderTexture print = RenderTexture.GetTemporary(bright.width, bright.height, 0, RenderTextureFormat.ARGB32);
+            print.filterMode = FilterMode.Point;
+            RenderTexture previous = RenderTexture.active;
+            bool write = GL.sRGBWrite;
+            try
+            {
+                GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+                Graphics.Blit(bright, print);
+                return print;
+            }
+            finally
+            {
+                GL.sRGBWrite = write;
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(bright);
+            }
+        }
+
+        // The game draws in more than 8 bits, and the light of its lamps needs them: a lamp's pool multiplies the dark
+        // ground by up to a dozen, and in an 8-bit frame what one drawing adds is cut off at the ground once more. So a
+        // photograph is drawn as the game is and only then brought down.
         /// <summary>The frame drawn at the art grid, in a temporary target the caller releases; null with nothing
         /// to draw it with.</summary>
-        private static RenderTexture Draw(PhotoCameraDef def, Rect frame)
+        private static RenderTexture DrawBright(PhotoCameraDef def, Rect frame)
         {
             if (def == null || frame.width <= 0f || frame.height <= 0f) return null;
             Camera main = Camera.main;
@@ -102,7 +129,7 @@ namespace HiddenHarbours.Player
             cam.transform.SetPositionAndRotation(new Vector3(frame.center.x, frame.center.y, at.z),
                                                  main.transform.rotation);
 
-            RenderTexture target = RenderTexture.GetTemporary(sourceW, sourceH, 24, RenderTextureFormat.ARGB32);
+            RenderTexture target = RenderTexture.GetTemporary(sourceW, sourceH, 24, RenderTextureFormat.ARGBHalf);
             target.filterMode = FilterMode.Point;
             RenderTexture previous = RenderTexture.active;
             try
