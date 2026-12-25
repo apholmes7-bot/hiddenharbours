@@ -12,7 +12,8 @@ namespace HiddenHarbours.Environment
     {
         /// <summary>Looks per in-game hour. The gusts turn over in 0.4 h.</summary>
         public const int LooksPerHour = 2;
-        /// <summary>The same where the space between two gales counts, so that no short one is missed.</summary>
+        /// <summary>Finer where the space between two gales counts. A puff that reaches a gale between two looks, a
+        /// quarter of an hour apart, still goes unseen.</summary>
         public const int FirstMonthLooksPerHour = 4;
 
         /// <summary>Will this weather do for a new game? Stops at the first fault.</summary>
