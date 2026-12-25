@@ -103,6 +103,9 @@ namespace HiddenHarbours.Core
             public SidelightMount Mount;
             [Tooltip("All added lanterns and navigation lights are on the roof or its mast. Lift them with the cutaway.")]
             public bool LiftWithRoof;
+            [Tooltip("With Lift With Roof: her sidelights and stern light stand on the hull, not on the roof. Their bodies and " +
+                     "glows stay when the roof opens; only the mast and roof lights go with it.")]
+            public bool HullLightsStay;
             [TextArea(1, 3)] public string Reason;
         }
 
@@ -119,6 +122,18 @@ namespace HiddenHarbours.Core
                     if (choice.HullId == hullId) return choice.LiftWithRoof;
             return false;
         }
+
+        /// <summary>Do this hull's sidelights and stern light stay lit and drawn while her roof is open?</summary>
+        public bool HullLightsStay(string hullId)
+        {
+            if (MountChoices != null)
+                foreach (var choice in MountChoices)
+                    if (choice.HullId == hullId) return choice.LiftWithRoof && choice.HullLightsStay;
+            return false;
+        }
+
+        /// <summary>The kinds that can stand on the hull itself, clear of any roof: the two sidelights and the stern light.</summary>
+        public static bool IsHullLight(HullLampKind kind) => IsSidelight(kind) || kind == HullLampKind.SternLight;
 
         /// <summary>The mount chosen for this hull's sidelights.</summary>
         public SidelightMount MountFor(string hullId)

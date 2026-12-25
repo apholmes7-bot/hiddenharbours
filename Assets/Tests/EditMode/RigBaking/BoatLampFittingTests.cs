@@ -26,19 +26,47 @@ namespace HiddenHarbours.Tests.RigBaking
     /// </summary>
     public class BoatLampFittingTests
     {
+        static readonly string[] RoofKits =
+        {
+            "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso",
+            "hullmesh.cape_islander_iso", "hullmesh.lobster_inshore_hardtop_northumberland_iso",
+        };
+
+        /// <summary>A redrawn boat's mast goes up with her roof; her stern light stands on the taffrail and stays, body and all.</summary>
         [Test]
-        public void OnlyTheTwoRoofMountedKitsLiftWithTheHouse()
+        public void WhereTheHullLightsStay_OnlyTheirOwnBodiesAreLeftBehind()
         {
             var set = Set();
-            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+            var stay = LampedHulls().Where(h => set.HullLightsStay(h.Id)).ToArray();
+            CollectionAssert.AreEquivalent(new[] { "hullmesh.cape_islander_iso", "hullmesh.lobster_inshore_hardtop_northumberland_iso" },
+                stay.Select(h => h.Id));
+            CollectionAssert.AreEquivalent(stay.Select(h => h.Id),
+                BoatLampFittingBaker.FirstMountChoices().Where(c => c.HullLightsStay).Select(c => c.HullId));
+            foreach (var hull in stay)
+            {
+                var stern = hull.Lamps.Single(l => l.Kind == HullLampKind.SternLight).RigLocalMetres;
+                var onHull = HullLampFittings.StayingDefFor(hull, set);
+                Assert.IsTrue(onHull != null && onHull.IsUsable(), hull.Id);
+                Bounds b = onHull.Mesh.bounds;
+                Assert.Less((b.ClosestPoint(stern) - stern).magnitude, .01f, hull.Id);
+                Assert.Less(b.size.magnitude, 1f, hull.Id + ": something of the mast was left with the stern light");
+            }
+            Assert.IsNull(HullLampFittings.StayingDefFor(LampedHulls().Single(h => h.Id == "hullmesh.mussel_boat_iso"), set));
+        }
+
+        [Test]
+        public void OnlyTheRoofMountedKitsLiftWithTheHouse()
+        {
+            var set = Set();
+            CollectionAssert.AreEquivalent(RoofKits,
                 LampedHulls().Where(h => set.LiftsWithRoof(h.Id)).Select(h => h.Id));
         }
 
         [Test]
-        public void FreshMountChoicesLiftOnlyTheTwoRoofKits()
+        public void FreshMountChoicesLiftOnlyTheRoofKits()
         {
             var choices = BoatLampFittingBaker.FirstMountChoices();
-            CollectionAssert.AreEquivalent(new[] { "hullmesh.lobster_carrier_iso", "hullmesh.mussel_boat_iso" },
+            CollectionAssert.AreEquivalent(RoofKits,
                 choices.Where(c => c.LiftWithRoof).Select(c => c.HullId));
         }
 

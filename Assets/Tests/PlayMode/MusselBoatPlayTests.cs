@@ -228,7 +228,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 _stage.SavePlate($"wheelhouse-{angle:000}.png", _stage.Capture());
                 Assert.IsFalse(kit.Visible, "Lamp bodies left behind by the lifted mast");
                 for (int row = 0; row < lamps.Lamps.Length; row++)
-                    if (lamps.Lights[row] != null && lamps.Lamps[row].Kind != HullLampKind.CabinGlow)
+                    if (lamps.Lights[row] != null && lamps.Lamps[row].Kind != HullLampKind.CabinGlow
+                        && !(BoatLampFittingSet.IsHullLight(lamps.Lamps[row].Kind)
+                             && BoatLampFittingSet.Current.HullLightsStay(hull.Visual.HullMesh.Id)))
                         Assert.IsFalse(lamps.Lights[row].enabled, "Orphan navigation glow");
                 Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey);
                 Assert.AreEqual(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal);

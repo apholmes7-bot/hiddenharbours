@@ -318,9 +318,16 @@ namespace HiddenHarbours.Art
         // one, leaving the working beams, cabin and switch settings intact.
         IsoFacetPropRenderer _roofFittings;
         bool _roofLifted;
-        internal void SetRoofFittings(IsoFacetPropRenderer fittings)
+        // The fittings that stand on the hull, drawn only while the roof is open
+        // (closed, they are part of the merged prop), and whether their glows stay.
+        IsoFacetPropRenderer _hullFittings;
+        bool _hullLightsStay;
+        internal void SetRoofFittings(IsoFacetPropRenderer fittings, IsoFacetPropRenderer onHull = null,
+                                      bool hullLightsStay = false)
         {
             _roofFittings = fittings;
+            _hullFittings = onHull;
+            _hullLightsStay = hullLightsStay;
             UpdateRoofFittings();
         }
 
@@ -328,6 +335,7 @@ namespace HiddenHarbours.Art
         {
             bool lifted = _roofFittings != null && _hull != null && _hull.CutawayShown.Opens;
             if (_roofFittings != null && _roofFittings.Visible == lifted) _roofFittings.Visible = !lifted;
+            if (_hullFittings != null && _hullFittings.Visible != lifted) _hullFittings.Visible = lifted;
             if (_roofLifted == lifted) return;
             _roofLifted = lifted;
             ApplyEnabled();
@@ -569,7 +577,8 @@ namespace HiddenHarbours.Art
                 bool allowed = _lamps != null && i < _lamps.Length
                              && (_lamps[i].Kind == HullLampKind.CabinGlow
                                  ? CabinLightsLit
-                                 : !_roofLifted && ShowsWhen(_lamps[i].Kind, _way, _cabinOccupied));
+                                 : (!_roofLifted || (_hullLightsStay && BoatLampFittingSet.IsHullLight(_lamps[i].Kind)))
+                                   && ShowsWhen(_lamps[i].Kind, _way, _cabinOccupied));
                 _lights[i].enabled = on && allowed;
             }
         }

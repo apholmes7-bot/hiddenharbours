@@ -40,182 +40,223 @@ MonoBehaviour:
   - HullId: hullmesh.lobster_carrier_iso
     Mount: 3
     LiftWithRoof: 1
+    HullLightsStay: 0
     Reason: Screened sidelights stand at the wheelhouse roof edges.
   - HullId: hullmesh.mussel_boat_iso
     Mount: 3
     LiftWithRoof: 1
+    HullLightsStay: 0
     Reason: Both light housings are drawn on the wheelhouse sides.
   - HullId: hullmesh.cape_islander_iso
     Mount: 3
-    LiftWithRoof: 0
+    LiftWithRoof: 1
+    HullLightsStay: 0
     Reason: Hooded sidelights are drawn on chocks at the bow, bolted to the covering
       boards.
   - HullId: hullmesh.coast_guard_lifeboat_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A lifeboat's lights are on her wheelhouse sides, high and clear of the
       sea.
   - HullId: hullmesh.coastal_packet_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'A small ship: sidelights on the bridge sides.'
   - HullId: hullmesh.console_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: Her red and green sit on the bow topsides just under the sheer, forward
       of the console, so they bolt flush there.
   - HullId: hullmesh.deck_barge_iso
     Mount: 3
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: The barge has screened lenses on her coamings.
   - HullId: hullmesh.harbour_tug_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A tug carries them on her wheelhouse sides, above her fendering.
   - HullId: hullmesh.lobster_boat_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'An open working lobster boat: flush on the bow topsides.'
   - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
   - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
       a pole at the game lens.'
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Mount: 3
-    LiftWithRoof: 0
+    LiftWithRoof: 1
+    HullLightsStay: 0
     Reason: Hooded sidelights are drawn on chocks at the bow, bolted to the covering
       boards.
   - HullId: hullmesh.lobster_inshore_open_fundy_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
   - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'An open boat with no arch: on the bow topsides.'
   - HullId: hullmesh.lobster_inshore_open_northumberland_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
       a pole at the game lens.'
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
   - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
       game lens, and her house has no side wide enough for the fitting.'
   - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
       game lens, and her house has no side wide enough for the fitting.'
   - HullId: hullmesh.lobster_offshore_open_fundy_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
   - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'An open boat with no arch: on the bow topsides.'
   - HullId: hullmesh.lobster_offshore_open_northumberland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
       game lens, and her house has no side wide enough for the fitting.'
   - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
   - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
       game lens, and her house has no side wide enough for the fitting.'
   - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
       a pole at the game lens.'
   - HullId: hullmesh.lobster_standard_open_fundy_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
   - HullId: hullmesh.lobster_standard_open_newfoundland_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'An open boat with no arch: on the bow topsides.'
   - HullId: hullmesh.lobster_standard_open_northumberland_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
       a pole at the game lens.'
   - HullId: hullmesh.punt_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: Her red and green sit on the bow topsides just under the sheer, so they
       bolt flush there.
   - HullId: hullmesh.purse_seiner_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A seiner carries them on her wheelhouse sides.
   - HullId: hullmesh.scallop_dragger_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A dragger carries them on her wheelhouse sides.
   - HullId: hullmesh.side_dragger_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A side dragger carries them on her wheelhouse sides.
   - HullId: hullmesh.sport_fisher_convertible_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'A sport fisher: flush on her bow topsides.'
   - HullId: hullmesh.sport_fisher_skybridge_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'A sport fisher: flush on her bow topsides.'
   - HullId: hullmesh.sport_skiff_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'A sport skiff: flush on her bow topsides, forward of the pulpit''s stanchions.'
   - HullId: hullmesh.sport_skiff_mk2_iso
     Mount: 0
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'A sport skiff: flush on her bow topsides under the sheer.'
   - HullId: hullmesh.stern_trawler_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A trawler carries them on her bridge sides.
   - HullId: hullmesh.stern_trawler_mk2_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: A trawler carries them on her bridge sides.
   - HullId: hullmesh.tanker_iso
     Mount: 3
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Her rig already draws the sidelight boxes on her bridge-wing ends: only
       that one set remains.'
   - HullId: hullmesh.yacht_tender_iso
     Mount: 2
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'A tender''s lights are on her console''s sides, forward: her tubes take
       no fitting.'
   - HullId: hullmesh.zodiac_frc_iso
     Mount: 3
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Her rig draws a small light board on each console side with its lens:
       a tube takes no fitting.'
   - HullId: hullmesh.zodiac_hurricane_iso
     Mount: 3
     LiftWithRoof: 0
+    HullLightsStay: 0
     Reason: 'Her rig draws a small light board on each console side with its lens:
       a tube takes no fitting.'
   DefaultMount: 0
