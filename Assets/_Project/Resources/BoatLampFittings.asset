@@ -50,7 +50,7 @@ MonoBehaviour:
   - HullId: hullmesh.cape_islander_iso
     Mount: 3
     LiftWithRoof: 1
-    HullLightsStay: 0
+    HullLightsStay: 1
     Reason: Hooded sidelights are drawn on chocks at the bow, bolted to the covering
       boards.
   - HullId: hullmesh.coast_guard_lifeboat_iso
@@ -99,7 +99,7 @@ MonoBehaviour:
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Mount: 3
     LiftWithRoof: 1
-    HullLightsStay: 0
+    HullLightsStay: 1
     Reason: Hooded sidelights are drawn on chocks at the bow, bolted to the covering
       boards.
   - HullId: hullmesh.lobster_inshore_open_fundy_iso
