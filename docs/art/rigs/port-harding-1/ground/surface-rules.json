@@ -1,0 +1,38 @@
+{
+ "schema": "hidden-harbours/land-starter-paint@1",
+ "bands": [
+  {
+   "below": -4.6,
+   "channel": 6
+  },
+  {
+   "below": 0.5,
+   "channel": 4
+  },
+  {
+   "below": 3,
+   "channel": 19
+  },
+  {
+   "below": 5.2,
+   "channel": 8
+  },
+  {
+   "below": 5.7,
+   "channel": 3
+  },
+  {
+   "below": 25,
+   "channel": 0
+  }
+ ],
+ "marsh": [
+  "marsh.phg_head",
+  "marsh.phg_creek",
+  "marsh.phg_isle_w",
+  "marsh.phg_isle_s",
+  "marsh.phg_south",
+  "marsh.phg_north"
+ ],
+ "stillChannel": 6
+}
