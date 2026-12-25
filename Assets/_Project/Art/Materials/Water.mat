@@ -436,6 +436,7 @@ Material:
     - _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}
     - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}
     - _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}
+    - _EnvelopeEdgeLap: {r: 0.16, g: 2.6, b: 0.35, a: 0.5}
     - _SwellFaceEdge: {r: 1, g: 0.01, b: 6, a: 1}
     - _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}
     - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}
@@ -456,6 +457,7 @@ Material:
     - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}
     - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}
     - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}
+    - _SurfEdgeBend: {r: 0.38, g: 1.6, b: 0.7, a: 0.05}
     - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}
     - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}

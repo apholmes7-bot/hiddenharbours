@@ -101,6 +101,58 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.LessOrEqual(m.GetVector("_SurfShoreAge").y, 0.35f, "the older sheet keeps less of the fresh tone");
         }
 
+        static float Fr(float v) => v - Mathf.Floor(v);
+        static float LapHash(float x, float y)
+        {
+            float a = Fr(x * 0.1031f), b = Fr(y * 0.1031f), c = a;
+            float d = a * (b + 33.33f) + b * (c + 33.33f) + c * (a + 33.33f);
+            return Fr((a + d + b + d) * (c + d));
+        }
+        static float LapNoise(float x, float y)
+        {
+            float ix = Mathf.Floor(x), iy = Mathf.Floor(y), fx = x - ix, fy = y - iy;
+            fx *= fx * (3f - 2f * fx); fy *= fy * (3f - 2f * fy);
+            return Mathf.Lerp(Mathf.Lerp(LapHash(ix, iy), LapHash(ix + 1f, iy), fx),
+                              Mathf.Lerp(LapHash(ix, iy + 1f), LapHash(ix + 1f, iy + 1f), fx), fy);
+        }
+
+        /// <summary>The twin of the envelope tones' lap (_EnvelopeEdgeLap), in value.</summary>
+        static float EdgeLap(Vector4 dial, float x, float y) => dial.x <= 0f ? 0f : dial.x * (Mathf.Lerp(
+            LapNoise(x / dial.y + 41.3f, y / dial.z + 7.7f),
+            LapNoise(x / (dial.y * 0.37f) + 11.9f, y / (dial.z * 0.45f) + 23.1f), Mathf.Clamp01(dial.w)) - 0.5f);
+
+        [Test]
+        public void ACalmSeasTones_LapIntoEachOther_NeverOneCleanCurve()
+        {
+            Vector4 lap = Water().GetVector("_EnvelopeEdgeLap");
+            float bands = Water().GetFloat("_EnvelopeBands") - 1f;
+            // The slope measured in the calm view that showed the fault: one tone in about nine metres.
+            int Jumps(Vector4 dial)
+            {
+                int jumps = 0; float before = -1f;
+                for (int row = 0; row < 360; row++)
+                {
+                    float edge = -1f;
+                    for (int c = 0; c < 640 && edge < 0f; c++)
+                    {
+                        float x = c / 32f, y = row / 32f, v = 0.5f + 0.0185f * (0.75f * x + 0.66f * y - 9f) + EdgeLap(dial, x, y);
+                        if (Mathf.Floor(v * bands + 0.5f) > 0.5f * bands) edge = c;
+                    }
+                    if (before >= 0f && edge >= 0f && Mathf.Abs(edge - before) >= 4f) jumps++;
+                    before = edge;
+                }
+                return jumps;
+            }
+            Assert.AreEqual(0, Jumps(Vector4.zero), "without the lap the edge is one clean line");
+            Assert.Greater(Jumps(lap), 36, "the edge steps by ripple-wide pieces");
+            Assert.LessOrEqual(lap.x, 1f / bands, "a lap never reaches past the next tone's heart");
+            string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains("float lapBroad = FoamValueNoise(lapAt / lapCell + float2(41.3, 7.7));", shader);
+            StringAssert.Contains("float lapFine  = FoamValueNoise(lapAt / (lapCell * float2(0.37, 0.45)) + float2(11.9, 23.1));", shader);
+            StringAssert.Contains("vN = saturate(vN + _EnvelopeEdgeLap.x * swellKeep * seaReach", shader);
+            StringAssert.Contains("* (lerp(lapBroad, lapFine, saturate(_EnvelopeEdgeLap.w)) - 0.5));", shader);
+        }
+
         [Test]
         public void SlowBow_OpensAheadOfTheStemAndNarrowsToTheTrailingTangent()
         {

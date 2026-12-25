@@ -560,6 +560,7 @@ Shader "HiddenHarbours/Water"
         _WashSandFade ("Flooded sand: start share, attenuation, patch metres, onset variation", Vector) = (0,0,0,0)
         _SurfRafts ("Beach foam: spacing m, warp, torn margin, opening strength", Vector) = (0,0,0,0)
         _SurfUndertone ("Beach foam: x opening cut, y extra cut behind lip, z feather, w drain mix", Vector) = (0,0,0,0)
+        _SurfEdgeBend ("Beach breaker edge: x bend m (0 off), y main cell m, z small cell m, w slide m/s", Vector) = (0,0,0,0)
         _SurfArrivalCover  ("Incoming beach foam: minimum tone in the crest and new wash (0 off)", Range(0,1)) = 0
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
@@ -1322,6 +1323,8 @@ Shader "HiddenHarbours/Water"
         // the step is split into: the rim rises one tone and the foot falls one, so a dark face meets the water
         // above it through tones a few art cells wide. x and y both 0 = off (then the ease above holds).
         _EnvelopeTroughRim     ("Envelope trough rim (x dark rim width, y next foot width, z tones per step)", Vector) = (0, 0, 3, 0)
+        // A long calm swell carried each tone's edge across the sea as one clean curve, like a line on a map. 0 = off.
+        _EnvelopeEdgeLap       ("Envelope tone edges lap (x reach in value, y length m, z height m, w fine share)", Vector) = (0, 2.6, 0.35, 0.5)
         _SwellFaceEdge         ("Swell face edge (x strength, y luma half-width, z steps, w ripple share excluded)", Vector) = (0, 0.01, 6, 1)
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
         // ---- DE-REGULARIZING THE BANDS (owner judge pass 2026-08-01: "the large white bands are too
@@ -2288,7 +2291,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfOverlap;
                 float4 _SurfContrast;
                 float  _SurfArrivalCover;
-                float4 _SurfUndertone, _SurfRafts, _WashSandFade;
+                float4 _SurfUndertone, _SurfRafts, _WashSandFade, _SurfEdgeBend;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float4 _WashHighWater;
@@ -2531,6 +2534,7 @@ Shader "HiddenHarbours/Water"
                 float  _EnvelopeBands;
                 float4 _EnvelopeTroughEase;
                 float4 _EnvelopeTroughRim;
+                float4 _EnvelopeEdgeLap;
                 float4 _SwellFaceEdge;
                 float  _EnvelopeBandPatchScale;
                 float  _EnvelopeBandPatchMin;
@@ -5560,6 +5564,27 @@ Shader "HiddenHarbours/Water"
                 return ValueNoise(Pixelize(worldXY + shore * up) * 0.35 + float2(0.0, 11.3));
             }
 
+            // THE BREAKER'S EDGES BEND: metres further out (0 to _SurfEdgeBend.x) this stretch of shore stands its drawn
+            // breaker. A straight beach has straight depth contours, and the gate, the lip's leading edge and the left
+            // foam's rim are all drawn on one. The noise is read at the WATERLINE straight up the shore (as
+            // SwashStretchNoise), so a stretch keeps its offset while the wave runs in. It slides under the shore at
+            // _SurfEdgeBend.w m/s along one fixed axis, so later waves stand a little differently and none jumps (never
+            // along the shore's normal: a turning normal times a growing time tears the pattern). 0 through the lip's
+            // join at the still line, full at twice that reach; whole art pixels; x = 0 returns exactly 0. The reach is
+            // held over 1.6 bends so the bent ground never folds. Twin: BeachSurfLookTests.EdgeBendM.
+            float ShoreSurfEdgeBendM(float2 worldXY, float3 groundFrame, float depth, float shoreX, float keep, float t)
+            {
+                float joinM = max(_SurfJoin.x, 1.6 * _SurfEdgeBend.x);
+                if (_SurfEdgeBend.x <= 0.0 || abs(shoreX) <= joinM) return 0.0;
+                float share = saturate(keep) * smoothstep(joinM, 2.0 * joinM, abs(shoreX));
+                float2 root = Pixelize(worldXY + groundFrame.xy * clamp(depth / max(groundFrame.z, 0.02), -12.0, 12.0))
+                            + float2(0.6, 0.8) * (_SurfEdgeBend.w * t);
+                float wide = saturate(0.5 + 3.0 * (FoamValueNoise(root / max(_SurfEdgeBend.y, 0.1)) - 0.5));
+                float little = saturate(0.5 + 1.5 * (FoamValueNoise(root / max(_SurfEdgeBend.z, 0.1) + 17.3) - 0.5));
+                float ppu = max(_PixelsPerUnit, 1.0);
+                return floor(_SurfEdgeBend.x * share * (0.75 * wide + 0.25 * little) * ppu + 0.5) / ppu;
+            }
+
             float BeachSwash(float2 worldXY, float depth, float t)
             {
                 // shore-normal (toward land) from the seabed gradient.
@@ -7844,7 +7869,7 @@ Shader "HiddenHarbours/Water"
                 float surfOpenField = 0.5;
                 float drainField = 0.5, drainShare = 0.0;
                 bool drainRim = false;
-                float surfLipTrail = 0.0, lipTravel = 0.0;
+                float surfLipTrail = 0.0, lipTravel = 0.0, lipLateS = 0.0;
                 float surfJoinStep = 0.0, surfJoinLip = 0.0;
                 // Negative until the lip needs the wash's four-tap tent. Reuse it at the residue pass.
                 float overlapCover = -1.0, overlapFresh = 0.0;
@@ -8048,12 +8073,25 @@ Shader "HiddenHarbours/Water"
                         surfBoreEnv = FetchFactorAt(boreGateFactors, boreDominant);
                     }
                     surfBreaking = SurfBreaking01(surfGateDepth, surfBoreEnv);
+                    // The drawn gate stands this stretch's bend further out (metres of level; see ShoreSurfEdgeBendM).
+                    // Only ever OUT: the surf test's corner already starts its sheet .5 m inside the gate. Beside a beach
+                    // only, and not over a shallow bank. The march, the clocks and the sheet's sweep never read it.
+                    float surfEdgeFall = 0.0;
+                    if (_SurfEdgeBend.x > 0.0 && surfShore > 0.0 && depth > 0.0
+                        && surfGateDepth < BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv)
+                                         + (_SurfEdgeBend.x + max(_WashDrainPatches.z, 0.0)) * max(groundFrame.z, saturate(_ShoreSlopeFloor)))
+                    {
+                        float edgeKeep = surfShore * (1.0 - ShoreSurfBank01(worldXY + warp, groundDir, surfLook));
+                        surfEdgeFall = groundFrame.z * ShoreSurfEdgeBendM(worldXY + warp, groundFrame, depth, surfShoreX, edgeKeep, t);
+                        surfBreaking = max(surfBreaking, SurfBreaking01(max(surfGateDepth - surfEdgeFall, 0.5 * surfGateDepth), surfBoreEnv));
+                    }
                     // The tent can still hold wash just outside the break. Limit the rim to one
                     // patch beside a breaking beach, with the same slope floor as the sweep.
                     if (_WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && surfShore > 0.0
                         && surfBreaking <= 0.002 && depth > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfBeatStrength > 0.0)
                     {
                         float rimDepth = surfGateDepth - max(groundFrame.z, saturate(_ShoreSlopeFloor)) * _WashDrainPatches.z;
+                        rimDepth -= surfEdgeFall;               // the rim outside the gate goes with the bent gate
                         drainRim = SurfBreaking01(max(rimDepth, 1e-3), surfBoreEnv) > 0.002;
                     }
                     if (surfBreaking > 0.002 && dot(surfDir, surfDir) > 1e-6)
@@ -8225,6 +8263,36 @@ Shader "HiddenHarbours/Water"
                         // With the beat up, the lip is thrown AT the crest's arrival and travels with the
                         // bore; the barrel's hollow shades under it and the pocket peels beside it, then all
                         // of it collapses into the bore's back. Only where xi earns it — unchanged.
+                        // THE LIP STANDS WITH THE BENT EDGE: the lip, barrel and pocket below read the surf as it is
+                        // surfEdgeFall of level further in, so their shoreward edge bends as one piece: the travelling
+                        // edge, and the line it stalls on where the march gains its next step. The step's share there and
+                        // its travel come from the gate at the march's own next tap, one seabed read: guessed from the
+                        // slope here, the crest reached the outer strip after the water inside it wherever the bed's
+                        // slope changes, and the foam ran seaward. The share never passes what the step has left. Drawn
+                        // anatomy only: the sheet, its front, the run-up and the wave's clock were all taken above.
+                        if (surfEdgeFall > 0.0 && boreBeat > 0.001)
+                        {
+                            float edgeStepM = max(_BreakerParams.x, 0.05);
+                            float edgeSteps = floor(ageM / edgeStepM + 1e-3);
+                            float edgeTapDepth = max(surfGateDepth + groundFrame.z * edgeStepM * (edgeSteps + 1.0),
+                                _WaterLevel - SeabedElevation(FetchPixelize(surfEvalXY - surfDir * (edgeStepM * (edgeSteps + 1.0)))));
+                            float edgeShare = max(SurfBreaking01(max(edgeTapDepth - surfEdgeFall, 1e-3), surfBoreEnv)
+                                                  - SurfBreaking01(edgeTapDepth, surfBoreEnv), 0.0);
+                            edgeShare = min(edgeShare, saturate(1.0 - (ageM / edgeStepM - edgeSteps)));
+                            float edgeG = max(_BreakerParams.z, 1e-3);
+                            float edgeOmega = max(SurfBoreOmega(), 1e-4);
+                            float edgeSinceS = leftFoamAgeS - edgeShare * edgeStepM / sqrt(edgeG * max(edgeTapDepth, 0.02));
+                            lipLateS = leftFoamAgeS - edgeSinceS;       // the bent lip's crest passes this much later
+                            float edgePhase = 90.0 - degrees(edgeOmega * edgeSinceS);
+                            float edgePulse = SurfBorePulse01(edgePhase, _BreakerBore.x)
+                                            / max(SurfBorePulse01(90.0 - degrees(edgeOmega * leftFoamAgeS), _BreakerBore.x), 1e-4);
+                            ageM += edgeShare * edgeStepM;
+                            surfEvalDepth = max(surfEvalDepth - surfEdgeFall, 0.02);
+                            surfGateDepth = max(surfGateDepth - surfEdgeFall, 1e-3);
+                            anatomyAge = lerp(ageM, -SurfSignedSecondsFromCrest(edgePhase, 6.2831853 / edgeOmega)
+                                                    * sqrt(edgeG * surfEvalDepth), boreBeat);
+                            boreEvent = lerp(1.0, saturate(surfBore * edgePulse), boreBeat);
+                        }
                         surfPlunge = SurfPlunging01(surfXi) * saturate(_SurfPlungeStrength) * boreEvent;
                         if (surfPlunge > 0.002)
                         {
@@ -8702,6 +8770,16 @@ Shader "HiddenHarbours/Water"
                     if (leftFoamQ2 >= 0.0)
                         leftCarryA = saturate(_WashLeftFoamCarry)
                                    * LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurnCarry, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
+                    // The left foam's upper rim is one level contour too: each stretch stands it back by its own bend.
+                    // Under the next run-up too, or the hidden part of the rim came back for as long as that lasted.
+                    if (_SurfEdgeBend.x > 0.0 && depth < 0.0 && surfShore > 0.0
+                        && min(abs(leftFoamQ), abs(leftFoamQ2)) < 0.5 * _SurfEdgeBend.x)
+                    {
+                        float3 rimFrame = GroundFrame(worldXY, _WashGroundScale);
+                        float rimFall = rimFrame.z * ShoreSurfEdgeBendM(worldXY + warp, rimFrame, depth, surfShoreX, surfShore, t);
+                        if (leftFoamQ < rimFall) leftFoamA = 0.0;
+                        if (leftFoamQ2 < rimFall) leftCarryA = 0.0;
+                    }
                     if (leftFoamOnly) { leftFoamA = max(leftFoamA, leftCarryA); leftCarryA = 0.0; }
                 }
 
@@ -9336,6 +9414,21 @@ Shader "HiddenHarbours/Water"
                         // The field itself is untouched — bands still mark the real crests, they just stop
                         // marking them on a ruler.
                         vN = saturate(vN + (ValueNoise(patchUV * 2.3 + 31.7) - 0.5) * _EnvelopeBandWarp);
+                        // (a2) THE TONES LAP INTO EACH OTHER. On a long calm swell the value climbs so slowly that a
+                        // band's edge crossed the whole view as one clean curve. Flat ripple-shaped pieces of each
+                        // tone now lie in the next, on the art grid, carried with the ripples. The reach is in VALUE,
+                        // so a steep sea, whose bands are narrow, only frays by a few cells. Where the swell yields to
+                        // the surf, and on cut-off water, there is no tone edge to lap. x 0 skips it.
+                        // Twin: WaterJoinedLookTests.EdgeLap.
+                        [branch] if (_EnvelopeEdgeLap.x * swellKeep * seaReach > 0.0)
+                        {
+                            float2 lapAt = Pixelize(worldXY) - patchAxis * (_RippleSpeed * t);
+                            float2 lapCell = max(_EnvelopeEdgeLap.yz, 0.05);
+                            float lapBroad = FoamValueNoise(lapAt / lapCell + float2(41.3, 7.7));
+                            float lapFine  = FoamValueNoise(lapAt / (lapCell * float2(0.37, 0.45)) + float2(11.9, 23.1));
+                            vN = saturate(vN + _EnvelopeEdgeLap.x * swellKeep * seaReach
+                                             * (lerp(lapBroad, lapFine, saturate(_EnvelopeEdgeLap.w)) - 0.5));
+                        }
                         float q = BandValue01(vN, _EnvelopeBands, _EnvelopeBandDitherWin, bay);
                         // EASED TROUGH EDGES (_EnvelopeTroughEase; twin: WaterRipple.TroughEased): each dark band
                         // (under the mean level) met the next in one solid step, so a dark trough ended in a hard
@@ -9852,12 +9945,13 @@ Shader "HiddenHarbours/Water"
                 // The old sheet resets across a whole tap at the crest. Let its passing lip finish
                 // over the sheet build interval, at the ordinary cap. Never hold it up for the entire
                 // sweep delay, which painted a second solid band across shallow bars.
-                // Twin: WaterSurface.ShoreSurfLipCarry01. leftFoamAgeS is seconds since this crest.
+                // Twin: WaterSurface.ShoreSurfLipCarry01. leftFoamAgeS is seconds since this crest; lipLateS is how much
+                // later a bent lip's crest passes (0 where the edge is not bent).
                 bool lipOnly = lipTravel > 0.0 && surfCover <= 0.001 && surfBarrel <= 0.001
-                            && surfFrontAgeS < 0.0 && leftFoamAgeS < _SurfSheetBuildSeconds;
+                            && surfFrontAgeS < 0.0 && leftFoamAgeS - lipLateS < _SurfSheetBuildSeconds;
                 if (lipOnly)
                 {
-                    surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS));
+                    surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS - lipLateS));
                     surfFresh = 0.0;
                 }
                 if (surfCover > 0.001 || surfBarrel > 0.001 || (lipOnly && surfLip > 0.001))

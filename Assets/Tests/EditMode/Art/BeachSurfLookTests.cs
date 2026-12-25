@@ -205,8 +205,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0f, WaterSurface.ShoreSurfLipCarry01(1f, -1f, 0f, 0f));
             string src = Src();
             int carry = IndexOf(src, "bool lipOnly = lipTravel > 0.0 && surfCover <= 0.001 && surfBarrel <= 0.001");
-            int limit = IndexOf(src, "&& surfFrontAgeS < 0.0 && leftFoamAgeS < _SurfSheetBuildSeconds;");
-            int fade = IndexOf(src, "surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS));");
+            int limit = IndexOf(src, "&& surfFrontAgeS < 0.0 && leftFoamAgeS - lipLateS < _SurfSheetBuildSeconds;");
+            int fade = IndexOf(src, "surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS - lipLateS));");
             int cap = IndexOf(src, "surfFresh = 0.0;");
             int draw = IndexOf(src, "|| (lipOnly && surfLip > 0.001))");
             Assert.That(carry < limit && limit < fade && fade < cap && cap < draw);
@@ -917,6 +917,110 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         // ---- what the base sea ships -------------------------------------------------------------------------
+
+        // ---- the breaker's edges bend -------------------------------------------------------------------------
+
+        static float Fr(float v) => v - Mathf.Floor(v);
+        static float EdgeHash(float x, float y)
+        {
+            float a = Fr(x * 0.1031f), b = Fr(y * 0.1031f), c = a;
+            float d = a * (b + 33.33f) + b * (c + 33.33f) + c * (a + 33.33f);
+            return Fr((a + d + b + d) * (c + d));
+        }
+        static float EdgeNoise(float x, float y)
+        {
+            float ix = Mathf.Floor(x), iy = Mathf.Floor(y), fx = x - ix, fy = y - iy;
+            fx *= fx * (3f - 2f * fx); fy *= fy * (3f - 2f * fy);
+            return Mathf.Lerp(Mathf.Lerp(EdgeHash(ix, iy), EdgeHash(ix + 1f, iy), fx),
+                              Mathf.Lerp(EdgeHash(ix, iy + 1f), EdgeHash(ix + 1f, iy + 1f), fx), fy);
+        }
+
+        /// <summary>The twin of ShoreSurfEdgeBendM on a straight shore along x whose waterline is y = 0.</summary>
+        static float EdgeBendM(Vector4 dial, float joinDial, float along, float shoreX, float t)
+        {
+            float join = Mathf.Max(joinDial, 1.6f * dial.x);
+            if (dial.x <= 0f || Mathf.Abs(shoreX) <= join) return 0f;
+            float s = Mathf.Clamp01((Mathf.Abs(shoreX) - join) / join); s *= s * (3f - 2f * s);
+            float rx = Mathf.Floor(along * 32f) / 32f + 0.6f * dial.w * t, ry = 0.8f * dial.w * t;
+            float wide = Mathf.Clamp01(0.5f + 3f * (EdgeNoise(rx / dial.y, ry / dial.y) - 0.5f));
+            float little = Mathf.Clamp01(0.5f + 1.5f * (EdgeNoise(rx / dial.z + 17.3f, ry / dial.z + 17.3f) - 0.5f));
+            return Mathf.Floor(dial.x * s * (0.75f * wide + 0.25f * little) * 32f + 0.5f) / 32f;
+        }
+
+        [Test]
+        public void TheBreakersEdge_NeverStandsOnOneStraightLine_AndZeroIsOff()
+        {
+            var dial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath).GetVector("_SurfEdgeBend");
+            Assert.That(dial.x, Is.InRange(0.2f, 0.45f), "metres: enough to break the line, never outside the drawn surf");
+            const float join = 0.75f, cell = 1f / 32f;
+            // 120 m of dead straight shore, read 3.6 m out: how far does the edge run inside one art pixel?
+            float lo = float.MaxValue, hi = float.MinValue, run = 0f, longest = 0f, most = 0f;
+            for (float x = 0.01f; x < 120f; x += cell)
+            {
+                float b = EdgeBendM(dial, join, x, 3.6f, 100f);
+                Assert.AreEqual(0f, EdgeBendM(Vector4.zero, join, x, 3.6f, 100f), "off is exactly off");
+                Assert.AreEqual(0f, EdgeBendM(dial, join, x, 0.5f, 100f), "the join at the waterline never moves");
+                Assert.That(b, Is.InRange(0f, dial.x + cell), "only ever further out");
+                Assert.LessOrEqual(Mathf.Abs(b - EdgeBendM(dial, join, x, 3.6f, 100f + 1f / 60f)), cell + 1e-4f, "it never jumps");
+                lo = Mathf.Min(lo, b); hi = Mathf.Max(hi, b); most = Mathf.Max(most, b);
+                if (hi - lo > cell + 1e-4f) { lo = hi = b; run = 0f; }
+                run += cell; longest = Mathf.Max(longest, run);
+            }
+            Assert.Less(longest, 8f, "no piece of the breaker is cut along one straight line for metres (it was 120 of 120)");
+            Assert.Greater(most, 0.6f * dial.x, "the bend is seen");
+
+            string src = Src();
+            StringAssert.Contains("surfBreaking = max(surfBreaking, SurfBreaking01(max(surfGateDepth - surfEdgeFall, 0.5 * surfGateDepth), surfBoreEnv));", src);
+            StringAssert.Contains("surfEvalDepth = max(surfEvalDepth - surfEdgeFall, 0.02);", src);
+            Assert.Less(IndexOf(src, "float surfEdgeFall = 0.0;"), IndexOf(src, "float lipAgeM = anatomyAge;"), "the lip reads the bent ground");
+            StringAssert.Contains("surfEdgeFall = groundFrame.z * ShoreSurfEdgeBendM(worldXY + warp, groundFrame, depth, surfShoreX, edgeKeep, t);", src);
+            StringAssert.Contains("float wide = saturate(0.5 + 3.0 * (FoamValueNoise(root / max(_SurfEdgeBend.y, 0.1)) - 0.5));", src);
+            StringAssert.Contains("float little = saturate(0.5 + 1.5 * (FoamValueNoise(root / max(_SurfEdgeBend.z, 0.1) + 17.3) - 0.5));", src);
+            StringAssert.Contains("return floor(_SurfEdgeBend.x * share * (0.75 * wide + 0.25 * little) * ppu + 0.5) / ppu;", src);
+            StringAssert.Contains("float rimFall = rimFrame.z * ShoreSurfEdgeBendM(worldXY + warp, rimFrame, depth, surfShoreX, surfShore, t);", src);
+            StringAssert.Contains("lipLateS = leftFoamAgeS - edgeSinceS;", src);
+            StringAssert.Contains("ageM += edgeShare * edgeStepM;", src);
+        }
+
+        /// <summary>
+        /// The twin of the bent lip's clock on a beach whose slope changes <paramref name="breakAt"/> metres out: the
+        /// seconds the crest needs to reach each art pixel. Marches as SurfMarch does; the bend is at its fullest.
+        /// </summary>
+        static float WorstSeawardRun(float near, float far, float breakAt, float full, float bend, bool readsTheTap)
+        {
+            const float step = 2f, g = 9.81f, reach = 1.139f;
+            float Depth(float x) => x < breakAt ? near * x : near * breakAt + far * (x - breakAt);
+            float Gate(float d) { float s = Mathf.Clamp01((d - full) / (full * reach - full)); return d <= 0f ? 0f : 1f - s * s * (3f - 2f * s); }
+            float worst = 0f, latest = float.MinValue;
+            for (int i = 959; i >= 48; i--)     // from the outside in: every pixel further in must be reached later
+            {
+                float x = (i + 0.5f) / 32f, d = Depth(x), slope = (Depth(x + 1.5f) - Depth(Mathf.Max(x - 1.5f, 0f))) / (x < 1.5f ? x + 1.5f : 3f);
+                float fall = slope * bend;
+                if (Mathf.Max(Gate(d), Gate(Mathf.Max(d - fall, 0.5f * d))) <= 0.002f) continue;
+                float age = 0f, seconds = 0f, whole = 1f;
+                for (int k = 1; k <= 16; k++) { float sd = Depth(x + step * k); whole *= Gate(sd); age += whole; seconds += whole * step / Mathf.Sqrt(g * Mathf.Max(sd, 0.02f)); }
+                float n = Mathf.Floor(age + 1e-3f), tap = d + slope * step * (n + 1f);
+                if (readsTheTap) tap = Mathf.Max(tap, Depth(x + step * (n + 1f)));
+                float share = Mathf.Max(Gate(Mathf.Max(tap - fall, 1e-3f)) - Gate(tap), 0f);
+                if (readsTheTap) share = Mathf.Min(share, Mathf.Clamp01(1f - (age - n)));
+                seconds += share * step / Mathf.Sqrt(g * Mathf.Max(tap, 0.02f));
+                worst = Mathf.Max(worst, latest - seconds); latest = Mathf.Max(latest, seconds);
+            }
+            return worst;
+        }
+
+        [Test]
+        public void TheBentLip_StillRunsAshore_WhereTheBedChangesSlope()
+        {
+            float bend = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath).GetVector("_SurfEdgeBend").x;
+            Assert.Greater(WorstSeawardRun(0.12f, 0.18f, 4f, 0.9f, bend, false), 0.2f, "guessed from the slope, the outer strip is reached late");
+            foreach (var bed in new[] { new Vector2(0.12f, 0.12f), new Vector2(0.12f, 0.18f), new Vector2(0.12f, 0.24f), new Vector2(0.1f, 0.2f), new Vector2(0.2f, 0.12f) })
+                foreach (float full in new[] { 0.6f, 0.9f, 1.3f })
+                    Assert.LessOrEqual(WorstSeawardRun(bed.x, bed.y, 4f, full, bend, true), 0.06f, "bed " + bed + ", breaks at " + full + " m");
+            string src = Src();
+            StringAssert.Contains("_WaterLevel - SeabedElevation(FetchPixelize(surfEvalXY - surfDir * (edgeStepM * (edgeSteps + 1.0)))));", src);
+            StringAssert.Contains("edgeShare = min(edgeShare, saturate(1.0 - (ageM / edgeStepM - edgeSteps)));", src);
+        }
 
         [Test]
         public void TheBaseSea_ShipsTheBeachSurf()
