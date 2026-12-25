@@ -1983,7 +1983,13 @@ namespace HiddenHarbours.Tests.PlayMode
                            $", not '{OpenTheDoor}' on her door");
                     yield break;
                 }
-                if (!w.Rig.Switcher.BeginInteract() || (!door.IsCueing && !door.IsOpen))
+                bool pressed = w.Rig.Switcher.BeginInteract();
+                // In a small cabin the lockers are in reach too, and E lists them with her door already
+                // chosen: the second E takes it. Any other first row is a failure.
+                InteractChoiceList rows = InteractChooser.Rows;
+                if (InteractChooser.IsOpen && ReferenceEquals(rows[rows.Selected].Candidate, door))
+                    InteractChooser.Confirm();
+                if (!pressed || (!door.IsCueing && !door.IsOpen))
                 {
                     w.Fail($"E under the offer '{offer.Label}' did not move the leaf of {door.Id} " +
                            $"(she is {w.Rig.Switcher.Mode}, {w.Where}, " +

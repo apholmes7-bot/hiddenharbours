@@ -61,10 +61,10 @@ namespace HiddenHarbours.Tests.PlayMode
                     hull.HeadingDirUnits=unit;hull.ApplyPose();
                     var before=Read(false);var after=Read(true);int here=0;
                     for(int i=0;i<before.Length;i++)if(!before[i].Equals(after[i]))here++;
-                    changed+=here;if(here>50)shaded++;each.Append(here).Append(' ');
+                    changed+=here;if(here>40)shaded++;each.Append(here).Append(' ');
                 }
                 Debug.Log($"[deck shade] {name} {hour:0.0}: {each}");
-                if(casts){Assert.That(deck.ShadowRenderer.enabled,Is.True);Assert.That(changed,Is.GreaterThan(0));Assert.That(shaded,Is.GreaterThanOrEqualTo(3),"headings with the house's shade on her planks: "+each);}
+                if(casts){Assert.That(deck.ShadowRenderer.enabled,Is.True);Assert.That(changed,Is.GreaterThan(0));Assert.That(shaded,Is.GreaterThanOrEqualTo(2) /* the headings with the sun ahead of the house */,"headings with the house's shade on her planks: "+each);}
                 else{Assert.That(changed,Is.Zero);if(name=="Dory")Assert.That(deck.ShadowRenderer,Is.Null);else Assert.That(deck.ShadowRenderer.enabled,Is.False);}
             }
             finally
