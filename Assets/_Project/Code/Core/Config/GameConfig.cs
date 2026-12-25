@@ -489,6 +489,9 @@ namespace HiddenHarbours.Core
                  "boat lying a little off her lines — while staying small enough that it never invents " +
                  "a step across open water to a pier you are not actually alongside.")]
         [Min(0.1f)] public float StepAshoreReachMetres = 1.5f;
+        [Tooltip("How far inside the DRAWN edge of a wharf a fisher is put down when he steps ashore, in metres. " +
+                 "Some wharves are drawn above their plan, so the first plank by plan is the wall's face on screen.")]
+        [Min(0f)] public float StepAshoreInsideEdgeMetres = 0.5f;
         [Tooltip("How wide the arc must be, in DEGREES of full width centred on the way she is looking, " +
                  "for a press on deck to mean 'step ashore' (owner playtest 2026-09-07: 'im also close " +
                  "to the dock so i understand why it happens but this will be an everyday occurance " +

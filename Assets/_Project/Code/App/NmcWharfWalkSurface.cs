@@ -55,6 +55,9 @@ namespace HiddenHarbours.App
             return n;
         }
 
+        /// <inheritdoc/>
+        public float DrawnLiftAt(Vector2 plan) => _drawAtPlanHeight ? 0f : StandableOutline.Lift(ElevationAt(plan));
+
         public bool TryGetDeckElevation(Vector2 at, out float elevation)
         {
             elevation = ElevationAt(at);

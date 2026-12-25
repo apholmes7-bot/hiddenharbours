@@ -20,6 +20,11 @@ namespace HiddenHarbours.Boats
         public Rect Deck;
         [Tooltip("Water already allocated to the local fleet.")]
         public Rect Working;
+        [Tooltip("Which way that water runs along its width, in degrees clockwise from north. 90 = east and west.")]
+        public float WorkingBearing = 90f;
+        [Tooltip("Set where this wall is a neighbour's berth: he may make fast here himself, but a hull the game " +
+                 "lays goes to this other berth, and that berth's size limits are the ones in force.")]
+        public PlayerBerth LaidAt;
 
         [Tooltip("A quay face drawn below its lip: metres above chart datum of that lip. The hull then lies with " +
                  "her drawn side at the drawn foot of the wall, at every tide. 0 = lie on the plan line (Face, Gap).")]
@@ -72,7 +77,8 @@ namespace HiddenHarbours.Boats
             return -Seaward * Mathf.Clamp(2f * apart - Mathf.Abs(DrawnClearance(hull)), 0f, Mathf.Max(0f, apart));
         }
 
-        public bool Fits(BoatHullDef hull) => hull != null && hull.LengthMeters <= Length
+        public bool Fits(BoatHullDef hull) => LaidAt != null ? LaidAt.Fits(hull)
+            : hull != null && hull.LengthMeters <= Length
             && HullPresence.HalfBeamOf(hull) <= HalfBeam && hull.DraughtMeters <= Draught;
 
         public Vector2 Centre(BoatHullDef hull) => Centre(hull.LengthMeters, HullPresence.HalfBeamOf(hull));
@@ -89,17 +95,25 @@ namespace HiddenHarbours.Boats
                 : Face + Vector2.down * (Gap + halfBeamMetres);
         }
 
-        public static void Refuse() => EventBus.Publish(new DevNotice("Too big for this berth. Try open water.", true));
+        public const string NoticeTooBig = "She's a little too big for this berth. There's room for her in open water.";
+        public const string NoticeAtTheRoads = "No berth here is big enough for her, so she's lying safe out in deep water.";
+
+        public static void Refuse() => EventBus.Publish(new DevNotice(NoticeTooBig, true));
 
         // Arrival and save restoration cannot discard a player's hull. Leave it outside
         // the harbour if there is no suitable slot. A picker swap can simply be declined.
         public bool Place(Transform boat, BoatHullDef hull, bool canDecline)
         {
+            if (LaidAt != null) return LaidAt.Place(boat, hull, canDecline);
             bool fits = Fits(hull);
             if (!fits)
             {
-                Refuse();
-                if (canDecline) return false;
+                if (canDecline)
+                {
+                    Refuse();
+                    return false;
+                }
+                EventBus.Publish(new DevNotice(NoticeAtTheRoads, true));
             }
             boat.SetPositionAndRotation(fits ? Centre(hull) : Roads, Quaternion.Euler(0, 0, -Heading));
             return fits;
@@ -184,13 +198,13 @@ namespace HiddenHarbours.Boats
                 if (slot.RegionId != region) continue;
                 if (slot.HasDrawnWall && slot.Approach.Contains(outline.Center) &&
                     slot.DrawnClearance(outline) < -tolerance) return true;
-                if (slot.Deck.width <= 0) continue;
                 if (slot.Working.width > 0)
                 {
-                    var reserved = HullFootprint.FromHeading(slot.Working.center, 90f,
+                    var reserved = HullFootprint.FromHeading(slot.Working.center, slot.WorkingBearing,
                         slot.Working.width, slot.Working.height * .5f);
                     if (outline.SignedGapTo(reserved) < slot.Gap - tolerance) return true;
                 }
+                if (slot.Deck.width <= 0) continue;
                 var deck = HullFootprint.FromHeading(slot.Deck.center, 90f, slot.Deck.width, slot.Deck.height * .5f);
                 if (outline.SignedGapTo(deck) < slot.Gap - tolerance) return true;
             }
