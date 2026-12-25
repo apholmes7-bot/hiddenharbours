@@ -1,0 +1,8081 @@
+{
+ "schema": "hidden-harbours/psa-ground-plan@1",
+ "id": "terrain_plan.psa",
+ "name": "Port St. Aubin, the ground",
+ "status": "proposed; no game file reads it yet",
+ "date": "2026-12-25",
+ "units": {
+  "position": "Port St. Aubin's own region metres: centre (0, 0), 960 x 560 m (x -480..480, y -280..280); x east, y north",
+  "world": "world = region + (-3540, 120): x -4020..-3060, y -160..400 in the shared frame (ADR 0057). On the map a metre is 32 px both ways; inside a picture depth is squashed to 0.643 and height to 0.766 (ADR 0042). A lot's footprint here is its place on the map: width by depth x 0.643.",
+  "height": "metres about mean sea level; spring low -2.20, neap low -0.99, spring high +2.20",
+  "texture": "texel (col, row) from the top-left centred at x = -480 + (col + 0.5) / 2, y = 280 - (row + 0.5) / 2; height = -24 + 48 x code / 65535",
+  "faces": "quay, wall and cliff faces are true steps; a face covers height x 0.766 of the map below its own line"
+ },
+ "tide": {
+  "mean": 0,
+  "amplitude": 2.2,
+  "levels": {
+   "spring_low": -2.2,
+   "neap_low": -0.99,
+   "mean": 0,
+   "neap_high": 0.99,
+   "spring_high": 2.2
+  },
+  "pictures_at": 1.1
+ },
+ "region": {
+  "id": "region.port_st_aubin",
+  "name": "Port St. Aubin",
+  "centre": [
+   0,
+   0
+  ],
+  "size": [
+   960,
+   560
+  ],
+  "world_origin": [
+   -3540,
+   120
+  ],
+  "world": {
+   "x": [
+    -4020,
+    -3060
+   ],
+   "y": [
+    -160,
+    400
+   ]
+  },
+  "texels": [
+   1920,
+   1120
+  ],
+  "perMetre": 2,
+  "range": [
+   -24,
+   24
+  ],
+  "neighbours": {
+   "east": "region.timber_bay, by water, y -280 to 140; the last 140 m at the north meet nobody",
+   "north": "nobody: woods",
+   "west": "nobody: the river and the king's road go on",
+   "south": "nobody: woods and farms"
+  },
+  "frame": {
+   "rect": [
+    -4020,
+    -160,
+    -3060,
+    400
+   ],
+   "timber_bay": [
+    -3060,
+    -980,
+    -2020,
+    260
+   ],
+   "chart": "world chart of 25 December, box 25 in its table"
+  }
+ },
+ "river": {
+  "north_shore": [
+   [
+    -520,
+    44
+   ],
+   [
+    -476,
+    45
+   ],
+   [
+    -440,
+    41
+   ],
+   [
+    -404,
+    44
+   ],
+   [
+    -366,
+    40
+   ],
+   [
+    -330,
+    42
+   ],
+   [
+    -300,
+    38
+   ],
+   [
+    -272,
+    41
+   ],
+   [
+    -252,
+    48
+   ],
+   [
+    -240,
+    60
+   ],
+   [
+    -229,
+    64
+   ],
+   [
+    -221,
+    52
+   ],
+   [
+    -218,
+    47
+   ],
+   [
+    -182,
+    47
+   ],
+   [
+    -172,
+    42
+   ],
+   [
+    -164,
+    34
+   ],
+   [
+    -161,
+    30
+   ],
+   [
+    -101,
+    30
+   ],
+   [
+    -101,
+    58
+   ],
+   [
+    100,
+    58
+   ],
+   [
+    100,
+    62
+   ],
+   [
+    116,
+    62
+   ],
+   [
+    122,
+    56
+   ],
+   [
+    132,
+    51
+   ],
+   [
+    156,
+    48
+   ],
+   [
+    196,
+    47
+   ],
+   [
+    226,
+    46
+   ],
+   [
+    243,
+    38
+   ],
+   [
+    252,
+    24
+   ],
+   [
+    262,
+    8
+   ],
+   [
+    276,
+    -4
+   ],
+   [
+    292,
+    -12
+   ],
+   [
+    311,
+    -14
+   ],
+   [
+    328,
+    -8
+   ],
+   [
+    342,
+    4
+   ],
+   [
+    356,
+    20
+   ],
+   [
+    374,
+    36
+   ],
+   [
+    396,
+    50
+   ],
+   [
+    424,
+    66
+   ],
+   [
+    452,
+    82
+   ],
+   [
+    480,
+    99
+   ],
+   [
+    520,
+    99
+   ]
+  ],
+  "south_shore": [
+   [
+    -520,
+    -214
+   ],
+   [
+    -470,
+    -216
+   ],
+   [
+    -424,
+    -221
+   ],
+   [
+    -380,
+    -219
+   ],
+   [
+    -334,
+    -225
+   ],
+   [
+    -290,
+    -231
+   ],
+   [
+    -246,
+    -229
+   ],
+   [
+    -204,
+    -236
+   ],
+   [
+    -160,
+    -240
+   ],
+   [
+    -112,
+    -238
+   ],
+   [
+    -70,
+    -245
+   ],
+   [
+    -20,
+    -252
+   ],
+   [
+    30,
+    -254
+   ],
+   [
+    66,
+    -250
+   ],
+   [
+    94,
+    -246
+   ],
+   [
+    126,
+    -249
+   ],
+   [
+    168,
+    -257
+   ],
+   [
+    220,
+    -262
+   ],
+   [
+    280,
+    -266
+   ],
+   [
+    340,
+    -267
+   ],
+   [
+    410,
+    -270
+   ],
+   [
+    480,
+    -279
+   ],
+   [
+    520,
+    -290
+   ]
+  ],
+  "way": {
+   "id": "way.psa_channel",
+   "what": "the channel, scoured by the river: from Timber Bay round the point, up past the quay and on to the west",
+   "half": 26,
+   "bed": -8.2,
+   "pts": [
+    [
+     500,
+     -50
+    ],
+    [
+     440,
+     -52
+    ],
+    [
+     380,
+     -58
+    ],
+    [
+     320,
+     -64
+    ],
+    [
+     272,
+     -58
+    ],
+    [
+     226,
+     -34
+    ],
+    [
+     176,
+     -8
+    ],
+    [
+     120,
+     14
+    ],
+    [
+     60,
+     24
+    ],
+    [
+     -40,
+     24
+    ],
+    [
+     -90,
+     14
+    ],
+    [
+     -140,
+     -8
+    ],
+    [
+     -200,
+     -26
+    ],
+    [
+     -280,
+     -38
+    ],
+    [
+     -380,
+     -44
+    ],
+    [
+     -500,
+     -48
+    ]
+   ]
+  },
+  "dredges": [
+   {
+    "id": "dredge.psa_first",
+    "name": "the first berth's water",
+    "poly": [
+     [
+      -100.6,
+      58
+     ],
+     [
+      -14,
+      58
+     ],
+     [
+      -14,
+      30
+     ],
+     [
+      -100.6,
+      30
+     ]
+    ],
+    "bed": -7.8
+   },
+   {
+    "id": "dredge.psa_second",
+    "name": "the timber berths' water",
+    "poly": [
+     [
+      -14,
+      58
+     ],
+     [
+      99.5,
+      58
+     ],
+     [
+      99.5,
+      32
+     ],
+     [
+      -14,
+      32
+     ]
+    ],
+    "bed": -7.6
+   },
+   {
+    "id": "dredge.psa_foundry",
+    "name": "the foundry's landing",
+    "poly": [
+     [
+      -216,
+      47
+     ],
+     [
+      -184,
+      47
+     ],
+     [
+      -184,
+      32
+     ],
+     [
+      -216,
+      32
+     ]
+    ],
+    "bed": -4.6
+   },
+   {
+    "id": "dredge.psa_yard",
+    "name": "where the yard's hulls go in",
+    "poly": [
+     [
+      176,
+      34
+     ],
+     [
+      224,
+      34
+     ],
+     [
+      224,
+      12
+     ],
+     [
+      176,
+      12
+     ]
+    ],
+    "bed": -4.6
+   }
+  ],
+  "current": {
+   "id": "current.psa",
+   "what": "the river runs to the east. The tide holds it back on the flood and helps it on the ebb",
+   "speeds": {
+    "ebb": 1.1,
+    "slack": 0.5,
+    "flood": 0.1
+   },
+   "unit": "metres a second in the channel; half of that within 25 m of a bank and next to nothing under the church point, where the foundry's landing breaks it",
+   "freshet": "from the sixth week of spring for a fortnight, half as much again"
+  },
+  "booms": [
+   {
+    "id": "boom.psa_upper",
+    "name": "the upper boom",
+    "closed": true,
+    "pts": [
+     [
+      -268,
+      -120
+     ],
+     [
+      -206,
+      -112
+     ],
+     [
+      -130,
+      -114
+     ],
+     [
+      -62,
+      -124
+     ],
+     [
+      -22,
+      -142
+     ],
+     [
+      -12,
+      -170
+     ],
+     [
+      -30,
+      -186
+     ],
+     [
+      -76,
+      -190
+     ],
+     [
+      -150,
+      -187
+     ],
+     [
+      -222,
+      -183
+     ],
+     [
+      -270,
+      -174
+     ],
+     [
+      -290,
+      -156
+     ]
+    ],
+    "holds": "saw logs, brought down by the river in spring and let out to the sawyers through the summer",
+    "gate": {
+     "at": [
+      -12,
+      -170
+     ],
+     "half": 7,
+     "faces": "east",
+     "opens": "the first week the river is clear of ice"
+    }
+   },
+   {
+    "id": "boom.psa_lower",
+    "name": "the lower boom",
+    "closed": false,
+    "pts": [
+     [
+      156,
+      -160
+     ],
+     [
+      214,
+      -150
+     ],
+     [
+      270,
+      -154
+     ],
+     [
+      318,
+      -168
+     ]
+    ],
+    "holds": "nothing: it turns drifting logs away from the channel",
+    "gate": null
+   }
+  ],
+  "cribs": [
+   {
+    "id": "crib.psa_1",
+    "at": [
+     -268,
+     -120
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_2",
+    "at": [
+     -130,
+     -114
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_3",
+    "at": [
+     -22,
+     -142
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_4",
+    "at": [
+     -30,
+     -186
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_5",
+    "at": [
+     -150,
+     -187
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_6",
+    "at": [
+     -290,
+     -156
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_7",
+    "at": [
+     156,
+     -160
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_8",
+    "at": [
+     236,
+     -151
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   },
+   {
+    "id": "crib.psa_9",
+    "at": [
+     318,
+     -168
+    ],
+    "half": 2.6,
+    "top": 3.2,
+    "what": "a pier of squared logs filled with stone; ice breaks on its upstream edge"
+   }
+  ],
+  "ledges": {
+   "id": "shoal.psa_point",
+   "at": [
+    306,
+    -30
+   ],
+   "across": 24,
+   "top": -1.4,
+   "what": "the foot of the point runs out under water; the outer mark stands on its edge"
+  },
+  "marks": [
+   {
+    "id": "mark.psa_nun_point",
+    "what": "nun",
+    "piece": "nun_red",
+    "at": [
+     306,
+     -44
+    ],
+    "keep": "to starboard",
+    "colour": "red",
+    "of": "the foot of the point"
+   },
+   {
+    "id": "mark.psa_can_bend",
+    "what": "can",
+    "piece": "can_green",
+    "at": [
+     256,
+     -92
+    ],
+    "keep": "to port",
+    "colour": "green",
+    "of": "the lower boom"
+   },
+   {
+    "id": "mark.psa_can_reach",
+    "what": "can",
+    "piece": "can_green",
+    "at": [
+     96,
+     -26
+    ],
+    "keep": "to port",
+    "colour": "green",
+    "of": "the slack water on the south side"
+   },
+   {
+    "id": "mark.psa_lead_low",
+    "what": "a leading board and lamp, the lower",
+    "piece": "lead_low",
+    "at": [
+     -102.4,
+     32.4
+    ],
+    "keep": "in line with the upper",
+    "colour": "white",
+    "light": "a steady white lamp (proposed)",
+    "of": "the way in from the bend"
+   }
+  ],
+  "light": {
+   "id": "light.psa_pilot",
+   "at": [
+    302,
+    13
+   ],
+   "h": 15,
+   "flash": "a steady white lamp in the pilots' lookout; a red one beneath it when no pilot is to be had (proposed)",
+   "seen": "from Timber Bay's door and from the quay's east end"
+  },
+  "anchorage": {
+   "id": "anchorage.psa",
+   "at": [
+    20,
+    -84
+   ],
+   "r": 46,
+   "bed": -7,
+   "what": "a place to lie and wait, clear of the channel: silt and good holding",
+   "maxLength": 60,
+   "maxDraught": 4.3
+  },
+  "crossing": {
+   "id": "crossing.psa",
+   "what": "the crossing: a flat scow worked over by hand along a rope, five times a day while the river is open",
+   "from": [
+    108,
+    44
+   ],
+   "to": [
+    94,
+    -240
+   ],
+   "pts": [
+    [
+     108,
+     44
+    ],
+    [
+     106,
+     -40
+    ],
+    [
+     100,
+     -150
+    ],
+    [
+     94,
+     -238
+    ]
+   ]
+  },
+  "ice": {
+   "id": "ice.psa",
+   "season": "deep winter, about eight weeks from the second week of January",
+   "thickness": "0.4 m and more on the road",
+   "road": {
+    "id": "road.psa.ice",
+    "name": "the ice road",
+    "width": 5,
+    "marked": "cut spruce tops, ten metres apart, both sides",
+    "pts": [
+     [
+      108,
+      64
+     ],
+     [
+      108,
+      48
+     ],
+     [
+      106,
+      24
+     ],
+     [
+      100,
+      -20
+     ],
+     [
+      101,
+      -70
+     ],
+     [
+      97,
+      -130
+     ],
+     [
+      92,
+      -186
+     ],
+     [
+      94,
+      -238
+     ],
+     [
+      95,
+      -256
+     ]
+    ]
+   },
+   "holes": [
+    [
+     60,
+     14
+    ],
+    [
+     66,
+     10
+    ],
+    [
+     20,
+     -6
+    ]
+   ],
+   "cut": {
+    "poly": [
+     [
+      24,
+      26
+     ],
+     [
+      44,
+      26
+     ],
+     [
+      44,
+      16
+     ],
+     [
+      24,
+      16
+     ]
+    ],
+    "what": "where ice is sawn for the ice houses"
+   },
+   "fishing": [
+    [
+     74,
+     -58
+    ],
+    [
+     82,
+     -64
+    ],
+    [
+     70,
+     -70
+    ],
+    [
+     62,
+     -60
+    ]
+   ],
+   "shut": "no boat gets in or out; the quay is quiet and the sleighs come to it over the river"
+  },
+  "floats": [
+   {
+    "id": "float.psa_small",
+    "at": [
+     -148,
+     26.6
+    ],
+    "along": "x",
+    "length": 12,
+    "width": 3,
+    "what": "a float under the church point's wall, held by two posts; a ladder up"
+   },
+   {
+    "id": "float.psa_pilot",
+    "at": [
+     290,
+     -19
+    ],
+    "along": "x",
+    "length": 10,
+    "width": 3,
+    "what": "the pilots' float, inside the point"
+   }
+  ],
+  "brook": {
+   "id": "brook.psa",
+   "name": "the mill brook",
+   "half": 2.6,
+   "pts": [
+    [
+     -206,
+     300
+    ],
+    [
+     -214,
+     262
+    ],
+    [
+     -208,
+     226
+    ],
+    [
+     -220,
+     196
+    ],
+    [
+     -226,
+     178
+    ],
+    [
+     -229,
+     163
+    ],
+    [
+     -229.4,
+     160.7
+    ],
+    [
+     -229.4,
+     160.5
+    ],
+    [
+     -230,
+     150
+    ],
+    [
+     -233,
+     128
+    ],
+    [
+     -231,
+     112
+    ],
+    [
+     -235,
+     92
+    ],
+    [
+     -231,
+     76
+    ],
+    [
+     -229,
+     60
+    ]
+   ],
+   "z": [
+    17.6,
+    16,
+    14.4,
+    12.4,
+    10.6,
+    10.4,
+    10.4,
+    7.2,
+    6.6,
+    5.6,
+    4.6,
+    3,
+    1.2,
+    -0.7
+   ],
+   "water": 0.4
+  },
+  "pond": {
+   "id": "pond.psa_mill",
+   "name": "the mill pond",
+   "c": [
+    -227,
+    171
+   ],
+   "r": [
+    19,
+    10
+   ],
+   "surface": 11.4,
+   "bed": 9.8,
+   "weir": {
+    "a": [
+     -239,
+     160.6
+    ],
+    "b": [
+     -219,
+     160.6
+    ],
+    "top": 11.7,
+    "foot": 7.4,
+    "what": "a stone weir with a spillway of planks; the flume leaves it on the east side"
+   }
+  }
+ },
+ "land": {
+  "walls": [
+   {
+    "id": "wall.psa_foundry",
+    "a": [
+     -218,
+     47
+    ],
+    "b": [
+     -182,
+     47
+    ],
+    "top": 3.4,
+    "name": "the foundry's landing"
+   },
+   {
+    "id": "wall.psa_point_west",
+    "a": [
+     -161,
+     36
+    ],
+    "b": [
+     -161,
+     30
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.psa_point",
+    "a": [
+     -161,
+     30
+    ],
+    "b": [
+     -101,
+     30
+    ],
+    "top": 3.4,
+    "name": "the church point"
+   },
+   {
+    "id": "wall.psa_point_east",
+    "a": [
+     -101,
+     30
+    ],
+    "b": [
+     -101,
+     58
+    ],
+    "top": 3.4,
+    "name": "the church point, its east side"
+   },
+   {
+    "id": "wall.psa_quay",
+    "a": [
+     -101,
+     58
+    ],
+    "b": [
+     100,
+     58
+    ],
+    "top": 3.4,
+    "name": "the long quay"
+   }
+  ],
+  "wall_faces": {
+   "quay": "cut grey stone in uneven courses, iron ladders and hung timbers, weed and a brown line between the tides",
+   "terrace": "field stone laid dry, moss in the joints, an iron rail or a low coping on top"
+  },
+  "quay_steps": [
+   {
+    "id": "steps.psa_church",
+    "wall": "wall.psa_point",
+    "at": [
+     -134,
+     30
+    ],
+    "w": 2.4,
+    "run": 7.2,
+    "along": "x",
+    "to": -1.2,
+    "what": "the small boats' steps, let into the church point's river face; they come up to the east"
+   },
+   {
+    "id": "steps.psa_quay",
+    "wall": "wall.psa_quay",
+    "at": [
+     -19,
+     58
+    ],
+    "w": 2.4,
+    "run": 7.2,
+    "along": "x",
+    "to": -1.2,
+    "what": "the river steps, let into the long quay between the first berth and the second; they come up to the east"
+   }
+  ],
+  "benches": [
+   {
+    "id": "terrace.psa_upper",
+    "poly": [
+     [
+      -158,
+      98
+     ],
+     [
+      100,
+      98
+     ],
+     [
+      100,
+      122
+     ],
+     [
+      -158,
+      122
+     ]
+    ],
+    "z": 10,
+    "foot": 4.4,
+    "wall": [
+     [
+      -158,
+      98
+     ],
+     [
+      96,
+      98
+     ]
+    ]
+   },
+   {
+    "id": "ground.psa_lower",
+    "poly": [
+     [
+      -170,
+      74
+     ],
+     [
+      100,
+      74
+     ],
+     [
+      100,
+      97.9
+     ],
+     [
+      -170,
+      97.9
+     ]
+    ],
+    "z": 4,
+    "foot": 3.4,
+    "wall": null
+   },
+   {
+    "id": "ground.psa_ramp",
+    "poly": [
+     [
+      100.4,
+      66
+     ],
+     [
+      124,
+      66
+     ],
+     [
+      124,
+      76
+     ],
+     [
+      100.4,
+      76
+     ]
+    ],
+    "z": 3.5,
+    "foot": 3,
+    "wall": null
+   },
+   {
+    "id": "ground.psa_yard",
+    "poly": [
+     [
+      124,
+      62
+     ],
+     [
+      240,
+      62
+     ],
+     [
+      240,
+      92
+     ],
+     [
+      124,
+      92
+     ]
+    ],
+    "z": 3.6,
+    "foot": 3,
+    "wall": null
+   },
+   {
+    "id": "ground.psa_mill",
+    "poly": [
+     [
+      -222,
+      114
+     ],
+     [
+      -190,
+      114
+     ],
+     [
+      -190,
+      142
+     ],
+     [
+      -222,
+      142
+     ]
+    ],
+    "z": 7.4,
+    "foot": 6.4,
+    "wall": null
+   },
+   {
+    "id": "ground.psa_foundry",
+    "poly": [
+     [
+      -216,
+      62
+     ],
+     [
+      -176,
+      62
+     ],
+     [
+      -176,
+      92
+     ],
+     [
+      -216,
+      92
+     ]
+    ],
+    "z": 4,
+    "foot": 3.4,
+    "wall": null
+   },
+   {
+    "id": "ground.psa_cabin",
+    "poly": [
+     [
+      -162,
+      200
+     ],
+     [
+      -136,
+      200
+     ],
+     [
+      -136,
+      218
+     ],
+     [
+      -162,
+      218
+     ]
+    ],
+    "z": 16.4,
+    "foot": 15,
+    "wall": null
+   },
+   {
+    "id": "ground.psa_pilot",
+    "poly": [
+     [
+      286,
+      4
+     ],
+     [
+      318,
+      4
+     ],
+     [
+      318,
+      22
+     ],
+     [
+      286,
+      22
+     ]
+    ],
+    "z": 4.6,
+    "foot": 4,
+    "wall": null
+   }
+  ],
+  "bluffs": [
+   {
+    "id": "bluff.psa_point",
+    "line": [
+     [
+      246,
+      40
+     ],
+     [
+      262,
+      27
+     ],
+     [
+      282,
+      22
+     ],
+     [
+      304,
+      23
+     ],
+     [
+      326,
+      22
+     ],
+     [
+      344,
+      32
+     ],
+     [
+      358,
+      46
+     ]
+    ],
+    "foot": 4.4,
+    "top": 11.4
+   },
+   {
+    "id": "bluff.psa_yard",
+    "line": [
+     [
+      122,
+      94
+     ],
+     [
+      150,
+      99
+     ],
+     [
+      182,
+      97
+     ],
+     [
+      214,
+      98
+     ],
+     [
+      240,
+      92
+     ]
+    ],
+    "foot": 4.2,
+    "top": 9.6
+   },
+   {
+    "id": "bluff.psa_school",
+    "line": [
+     [
+      -156,
+      128
+     ],
+     [
+      -128,
+      131
+     ],
+     [
+      -100,
+      130
+     ]
+    ],
+    "foot": 10.4,
+    "top": 13.4
+   },
+   {
+    "id": "bluff.psa_hill",
+    "line": [
+     [
+      -96,
+      168
+     ],
+     [
+      -52,
+      172
+     ],
+     [
+      -10,
+      169
+     ],
+     [
+      34,
+      173
+     ],
+     [
+      78,
+      168
+     ]
+    ],
+    "foot": 14.6,
+    "top": 18
+   }
+  ],
+  "spots": [
+   [
+    -476,
+    60,
+    3.6
+   ],
+   [
+    -470,
+    110,
+    8
+   ],
+   [
+    -470,
+    150,
+    9.4
+   ],
+   [
+    -470,
+    220,
+    13
+   ],
+   [
+    -470,
+    285,
+    17
+   ],
+   [
+    -420,
+    60,
+    3.6
+   ],
+   [
+    -420,
+    110,
+    7.8
+   ],
+   [
+    -420,
+    180,
+    11.4
+   ],
+   [
+    -420,
+    250,
+    15
+   ],
+   [
+    -370,
+    60,
+    3.6
+   ],
+   [
+    -370,
+    110,
+    8
+   ],
+   [
+    -370,
+    150,
+    9.6
+   ],
+   [
+    -370,
+    220,
+    13.4
+   ],
+   [
+    -370,
+    285,
+    18
+   ],
+   [
+    -320,
+    60,
+    3.6
+   ],
+   [
+    -320,
+    110,
+    7.8
+   ],
+   [
+    -320,
+    180,
+    11.4
+   ],
+   [
+    -320,
+    250,
+    16.4
+   ],
+   [
+    -280,
+    62,
+    3.8
+   ],
+   [
+    -280,
+    110,
+    7.4
+   ],
+   [
+    -280,
+    150,
+    9.2
+   ],
+   [
+    -280,
+    220,
+    14
+   ],
+   [
+    -280,
+    285,
+    19
+   ],
+   [
+    -232,
+    90,
+    4.6
+   ],
+   [
+    -232,
+    130,
+    7.6
+   ],
+   [
+    -214,
+    152,
+    9.4
+   ],
+   [
+    -248,
+    152,
+    10
+   ],
+   [
+    -228,
+    172,
+    11.8
+   ],
+   [
+    -228,
+    205,
+    14.2
+   ],
+   [
+    -228,
+    240,
+    16.6
+   ],
+   [
+    -200,
+    285,
+    18.2
+   ],
+   [
+    -190,
+    80,
+    4
+   ],
+   [
+    -190,
+    110,
+    8
+   ],
+   [
+    -190,
+    140,
+    11
+   ],
+   [
+    -172,
+    170,
+    14.2
+   ],
+   [
+    -150,
+    110,
+    10
+   ],
+   [
+    -150,
+    126,
+    10.6
+   ],
+   [
+    -150,
+    150,
+    14.6
+   ],
+   [
+    -150,
+    180,
+    15.8
+   ],
+   [
+    -150,
+    208,
+    16.4
+   ],
+   [
+    -150,
+    250,
+    17.4
+   ],
+   [
+    -150,
+    285,
+    18.4
+   ],
+   [
+    -90,
+    110,
+    10
+   ],
+   [
+    -90,
+    126,
+    11.4
+   ],
+   [
+    -90,
+    140,
+    13.8
+   ],
+   [
+    -90,
+    165,
+    14.8
+   ],
+   [
+    -90,
+    190,
+    18
+   ],
+   [
+    -90,
+    230,
+    20
+   ],
+   [
+    -90,
+    285,
+    21
+   ],
+   [
+    -20,
+    110,
+    10
+   ],
+   [
+    -20,
+    126,
+    11.6
+   ],
+   [
+    -20,
+    138,
+    13.6
+   ],
+   [
+    -20,
+    160,
+    14.6
+   ],
+   [
+    -20,
+    185,
+    18.4
+   ],
+   [
+    -20,
+    230,
+    20.6
+   ],
+   [
+    -20,
+    285,
+    21.6
+   ],
+   [
+    60,
+    110,
+    10
+   ],
+   [
+    60,
+    126,
+    11.8
+   ],
+   [
+    60,
+    138,
+    13.4
+   ],
+   [
+    60,
+    165,
+    14.8
+   ],
+   [
+    60,
+    190,
+    18.4
+   ],
+   [
+    60,
+    230,
+    20.4
+   ],
+   [
+    60,
+    285,
+    21
+   ],
+   [
+    112,
+    122,
+    10.6
+   ],
+   [
+    130,
+    110,
+    10.4
+   ],
+   [
+    180,
+    112,
+    10.6
+   ],
+   [
+    230,
+    110,
+    10.8
+   ],
+   [
+    130,
+    160,
+    15
+   ],
+   [
+    180,
+    150,
+    14.6
+   ],
+   [
+    180,
+    200,
+    18.6
+   ],
+   [
+    180,
+    260,
+    20.4
+   ],
+   [
+    250,
+    70,
+    8
+   ],
+   [
+    270,
+    60,
+    11
+   ],
+   [
+    300,
+    50,
+    12.6
+   ],
+   [
+    330,
+    54,
+    12.4
+   ],
+   [
+    250,
+    120,
+    12.6
+   ],
+   [
+    300,
+    90,
+    13.4
+   ],
+   [
+    300,
+    140,
+    15.6
+   ],
+   [
+    300,
+    200,
+    17
+   ],
+   [
+    300,
+    275,
+    17
+   ],
+   [
+    368,
+    66,
+    8.4
+   ],
+   [
+    380,
+    110,
+    9
+   ],
+   [
+    380,
+    160,
+    10.6
+   ],
+   [
+    380,
+    220,
+    12
+   ],
+   [
+    380,
+    285,
+    12.6
+   ],
+   [
+    430,
+    100,
+    4.6
+   ],
+   [
+    430,
+    140,
+    5.4
+   ],
+   [
+    440,
+    200,
+    6.6
+   ],
+   [
+    440,
+    275,
+    8
+   ],
+   [
+    470,
+    120,
+    2.6
+   ],
+   [
+    470,
+    150,
+    3
+   ],
+   [
+    470,
+    200,
+    3.6
+   ],
+   [
+    470,
+    250,
+    5.6
+   ],
+   [
+    470,
+    285,
+    6
+   ],
+   [
+    -470,
+    -262,
+    3.6
+   ],
+   [
+    -300,
+    -262,
+    3.7
+   ],
+   [
+    -150,
+    -266,
+    3.7
+   ],
+   [
+    0,
+    -274,
+    3.6
+   ],
+   [
+    150,
+    -276,
+    3.6
+   ],
+   [
+    300,
+    -278,
+    3.2
+   ],
+   [
+    440,
+    -282,
+    1.4
+   ]
+  ],
+  "ramp": {
+   "id": "ramp.psa",
+   "x": 108,
+   "half": 3.4,
+   "head": {
+    "y": 66,
+    "z": 3.4
+   },
+   "foot": {
+    "y": 41,
+    "z": -3.4
+   },
+   "what": "a stone ramp: the crossing scow lands here, and the ice road starts from it"
+  },
+  "launching_ways": {
+   "id": "ways.psa_yard",
+   "x": [
+    184,
+    210
+   ],
+   "head": {
+    "y": 60,
+    "z": 2.9
+   },
+   "foot": {
+    "y": 33,
+    "z": -3.4
+   },
+   "slope": "1 in 6.7 of true ground",
+   "takes": "hulls to 30 m, put over sideways at the top of a big tide, as river yards do",
+   "what": "the launching ways: greased timbers from under the hull to the river"
+  },
+  "slip": {
+   "id": "slip.psa_yard",
+   "x": 146,
+   "half": 3,
+   "head": {
+    "y": 68,
+    "z": 3.3
+   },
+   "foot": {
+    "y": 36,
+    "z": -3.4
+   },
+   "what": "the mending slip, rails and a cradle, up to the shed's doors",
+   "takes": "boats to 16 m and 1.9 m draught at the top of the tide",
+   "winch": [
+    146,
+    78
+   ]
+  },
+  "paving": [
+   {
+    "id": "paving.psa_quay",
+    "surface": "flags",
+    "poly": [
+     [
+      -101,
+      58
+     ],
+     [
+      100,
+      58
+     ],
+     [
+      100,
+      73.6
+     ],
+     [
+      -101,
+      73.6
+     ]
+    ],
+    "what": "the long quay"
+   },
+   {
+    "id": "paving.psa_point",
+    "surface": "flags",
+    "poly": [
+     [
+      -126,
+      30
+     ],
+     [
+      -101,
+      30
+     ],
+     [
+      -101,
+      73.6
+     ],
+     [
+      -103.4,
+      73.6
+     ],
+     [
+      -103.6,
+      41
+     ],
+     [
+      -126,
+      40
+     ]
+    ],
+    "what": "before the church and down its east side"
+   },
+   {
+    "id": "paving.psa_market",
+    "surface": "setts",
+    "poly": [
+     [
+      -104,
+      73.6
+     ],
+     [
+      -56,
+      73.6
+     ],
+     [
+      -56,
+      97.6
+     ],
+     [
+      -104,
+      97.6
+     ]
+    ],
+    "what": "the market square"
+   }
+  ],
+  "sugar_bush": {
+   "id": "bush.psa_sugar",
+   "name": "the sugar bush",
+   "poly": [
+    [
+     -218,
+     186
+    ],
+    [
+     -190,
+     172
+    ],
+    [
+     -110,
+     186
+    ],
+    [
+     -98,
+     214
+    ],
+    [
+     -104,
+     268
+    ],
+    [
+     -166,
+     278
+    ],
+    [
+     -206,
+     262
+    ],
+    [
+     -198,
+     222
+    ]
+   ],
+   "kind": "old sugar maples, well apart, nothing under them but leaves",
+   "cabin": "lot.psa_cabin"
+  },
+  "orchards": [
+   {
+    "id": "orchard.psa",
+    "kind": "old apple trees",
+    "poly": [
+     [
+      -468,
+      130
+     ],
+     [
+      -446,
+      130
+     ],
+     [
+      -446,
+      150
+     ],
+     [
+      -468,
+      150
+     ]
+    ]
+   }
+  ],
+  "gardens": [
+   {
+    "id": "garden.psa_priest",
+    "poly": [
+     [
+      -158,
+      41
+     ],
+     [
+      -154,
+      41
+     ],
+     [
+      -154,
+      55
+     ],
+     [
+      -158,
+      55
+     ]
+    ]
+   },
+   {
+    "id": "garden.psa_a",
+    "poly": [
+     [
+      -126,
+      115.6
+     ],
+     [
+      -112,
+      115.6
+     ],
+     [
+      -112,
+      124
+     ],
+     [
+      -126,
+      124
+     ]
+    ]
+   },
+   {
+    "id": "garden.psa_b",
+    "poly": [
+     [
+      -68,
+      117
+     ],
+     [
+      -54,
+      117
+     ],
+     [
+      -54,
+      126
+     ],
+     [
+      -68,
+      126
+     ]
+    ]
+   },
+   {
+    "id": "garden.psa_c",
+    "poly": [
+     [
+      -16,
+      116.6
+     ],
+     [
+      0,
+      116.6
+     ],
+     [
+      0,
+      125
+     ],
+     [
+      -16,
+      125
+     ]
+    ]
+   },
+   {
+    "id": "garden.psa_d",
+    "poly": [
+     [
+      28,
+      116.6
+     ],
+     [
+      44,
+      116.6
+     ],
+     [
+      44,
+      126
+     ],
+     [
+      28,
+      126
+     ]
+    ]
+   },
+   {
+    "id": "garden.psa_farm3",
+    "poly": [
+     [
+      -378,
+      118
+     ],
+     [
+      -371,
+      118
+     ],
+     [
+      -371,
+      128
+     ],
+     [
+      -378,
+      128
+     ]
+    ]
+   },
+   {
+    "id": "garden.psa_farm5",
+    "poly": [
+     [
+      -292,
+      118
+     ],
+     [
+      -286,
+      118
+     ],
+     [
+      -286,
+      128
+     ],
+     [
+      -292,
+      128
+     ]
+    ]
+   }
+  ],
+  "fences": [
+   {
+    "id": "fence.psa_1",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -432,
+      58
+     ],
+     [
+      -432,
+      108
+     ]
+    ]
+   },
+   {
+    "id": "fence.psa_2",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -387,
+      58
+     ],
+     [
+      -387,
+      108
+     ]
+    ]
+   },
+   {
+    "id": "fence.psa_3",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -342,
+      58
+     ],
+     [
+      -342,
+      108
+     ]
+    ]
+   },
+   {
+    "id": "fence.psa_4",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -296,
+      58
+     ],
+     [
+      -296,
+      108
+     ]
+    ]
+   },
+   {
+    "id": "fence.psa_up_1",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -432,
+      156
+     ],
+     [
+      -432,
+      220
+     ]
+    ]
+   },
+   {
+    "id": "fence.psa_up_2",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -370,
+      156
+     ],
+     [
+      -370,
+      220
+     ]
+    ]
+   },
+   {
+    "id": "fence.psa_up_3",
+    "what": "split cedar rails, laid zigzag",
+    "pts": [
+     [
+      -326,
+      156
+     ],
+     [
+      -326,
+      220
+     ]
+    ]
+   }
+  ],
+  "churchyard": {
+   "id": "yard.psa_church",
+   "poly": [
+    [
+     -160,
+     57
+    ],
+    [
+     -128,
+     57
+    ],
+    [
+     -128,
+     72
+    ],
+    [
+     -160,
+     72
+    ]
+   ],
+   "what": "a low stone wall and grass; plain old stones with nothing written on them"
+  },
+  "cross": {
+   "id": "cross.psa",
+   "at": [
+    -338,
+    116.4
+   ],
+   "what": "a wayside cross of grey wood where two farms meet, a bunch of flowers on it in summer"
+  },
+  "beach": {
+   "id": "beach.psa",
+   "name": "the shingle below the fields",
+   "poly": [
+    [
+     -478,
+     34
+    ],
+    [
+     -300,
+     32
+    ],
+    [
+     -262,
+     34
+    ],
+    [
+     -262,
+     52
+    ],
+    [
+     -300,
+     46
+    ],
+    [
+     -366,
+     47
+    ],
+    [
+     -478,
+     51
+    ]
+   ]
+  },
+  "reeds": [
+   {
+    "id": "reeds.psa_south",
+    "poly": [
+     [
+      -460,
+      -236
+     ],
+     [
+      -380,
+      -232
+     ],
+     [
+      -300,
+      -240
+     ],
+     [
+      -210,
+      -246
+     ],
+     [
+      -140,
+      -250
+     ],
+     [
+      -60,
+      -256
+     ],
+     [
+      20,
+      -262
+     ],
+     [
+      20,
+      -244
+     ],
+     [
+      -60,
+      -236
+     ],
+     [
+      -140,
+      -230
+     ],
+     [
+      -210,
+      -226
+     ],
+     [
+      -300,
+      -221
+     ],
+     [
+      -380,
+      -210
+     ],
+     [
+      -460,
+      -208
+     ]
+    ]
+   },
+   {
+    "id": "reeds.psa_east",
+    "poly": [
+     [
+      372,
+      44
+     ],
+     [
+      420,
+      70
+     ],
+     [
+      478,
+      104
+     ],
+     [
+      478,
+      90
+     ],
+     [
+      430,
+      56
+     ],
+     [
+      388,
+      34
+     ]
+    ]
+   },
+   {
+    "id": "reeds.psa_south_east",
+    "poly": [
+     [
+      140,
+      -262
+     ],
+     [
+      240,
+      -268
+     ],
+     [
+      360,
+      -272
+     ],
+     [
+      470,
+      -282
+     ],
+     [
+      470,
+      -262
+     ],
+     [
+      360,
+      -256
+     ],
+     [
+      240,
+      -250
+     ],
+     [
+      140,
+      -244
+     ]
+    ]
+   }
+  ]
+ },
+ "berths": {
+  "rule": "length, draught and beam are the game's own boat files; the bed is the highest texel under every boat of the rank; 0.45 m is the least water kept under a keel at the lowest tide",
+  "list": [
+   {
+    "id": "berth.psa_first",
+    "what": "the first berth: cargo boats on their rounds",
+    "x": [
+     -98,
+     -29
+    ],
+    "y": 58,
+    "heading": "W",
+    "abreast": 1,
+    "beam": 11.8,
+    "maxLength": 68,
+    "maxDraught": 5,
+    "gear": "the stone crane, 5 tonnes at 9 m; bollards every 12 m; hand trucks",
+    "regular": "the coastal packet, 60 m",
+    "water_box": [
+     -98,
+     -29,
+     49.613,
+     57.5
+    ],
+    "bed": -7.8,
+    "water": {
+     "spring_low": 5.6,
+     "neap_low": 6.81,
+     "mean": 7.8,
+     "spring_high": 10
+    },
+    "under_keel_at_lowest": 0.6
+   },
+   {
+    "id": "berth.psa_second",
+    "what": "the second berth: island coasters, fuel",
+    "x": [
+     0,
+     44
+    ],
+    "y": 58,
+    "heading": "W",
+    "abreast": 1,
+    "beam": 8.2,
+    "maxLength": 42,
+    "maxDraught": 3.2,
+    "gear": "a pole derrick, 1.5 tonnes; bollards; planks and rollers",
+    "water_box": [
+     0,
+     44,
+     51.927,
+     57.5
+    ],
+    "bed": -7.6,
+    "water": {
+     "spring_low": 5.4,
+     "neap_low": 6.61,
+     "mean": 7.6,
+     "spring_high": 9.8
+    },
+    "under_keel_at_lowest": 2.2
+   },
+   {
+    "id": "berth.psa_timber",
+    "what": "the timber berth: wooden coasters loading deals",
+    "x": [
+     47,
+     98
+    ],
+    "y": 58,
+    "heading": "W",
+    "abreast": 2,
+    "beam": 7.6,
+    "maxLength": 36,
+    "maxDraught": 2.9,
+    "gear": "skids from the stacks to the lip, rollers, tongs; loaded by hand",
+    "regular": "the yard's own wooden coasters",
+    "water_box": [
+     47,
+     98,
+     47.426,
+     57.5
+    ],
+    "bed": -7.6,
+    "water": {
+     "spring_low": 5.4,
+     "neap_low": 6.61,
+     "mean": 7.6,
+     "spring_high": 9.8
+    },
+    "under_keel_at_lowest": 2.5
+   },
+   {
+    "id": "berth.psa_small",
+    "what": "under the church: the player's own boat",
+    "x": [
+     -124,
+     -108
+    ],
+    "y": 30,
+    "heading": "W",
+    "abreast": 1,
+    "beam": 5.2,
+    "maxLength": 14.6,
+    "maxDraught": 1.45,
+    "own": true,
+    "gear": "iron rings and a ladder; the steps are 3 m astern",
+    "water_box": [
+     -124,
+     -108,
+     25.856,
+     29.5
+    ],
+    "bed": -8.075,
+    "water": {
+     "spring_low": 5.875,
+     "neap_low": 7.085,
+     "mean": 8.075,
+     "spring_high": 10.275
+    },
+    "under_keel_at_lowest": 4.425
+   },
+   {
+    "id": "berth.psa_foundry",
+    "what": "the foundry's landing: sand, coal and pig iron in, stoves out",
+    "x": [
+     -216,
+     -190
+    ],
+    "y": 47,
+    "heading": "W",
+    "abreast": 1,
+    "beam": 6,
+    "maxLength": 24,
+    "maxDraught": 1.8,
+    "gear": "a hand crane on a post, 1 tonne",
+    "water_box": [
+     -216,
+     -190,
+     42.342,
+     46.5
+    ],
+    "bed": -4.6,
+    "water": {
+     "spring_low": 2.4,
+     "neap_low": 3.61,
+     "mean": 4.6,
+     "spring_high": 6.8
+    },
+    "under_keel_at_lowest": 0.6
+   },
+   {
+    "id": "berth.psa_float",
+    "what": "visitors, dories and skiffs, at the float",
+    "x": [
+     -154,
+     -142
+    ],
+    "y": 25,
+    "heading": "W",
+    "abreast": 1,
+    "beam": 3,
+    "maxLength": 10,
+    "maxDraught": 0.9,
+    "float": "float.psa_small",
+    "gear": "cleats",
+    "water_box": [
+     -154,
+     -142,
+     22.271,
+     24.5
+    ],
+    "bed": -6.731,
+    "water": {
+     "spring_low": 4.531,
+     "neap_low": 5.741,
+     "mean": 6.731,
+     "spring_high": 8.931
+    },
+    "under_keel_at_lowest": 3.631
+   },
+   {
+    "id": "berth.psa_pilot",
+    "what": "the pilots' boat",
+    "x": [
+     283,
+     297
+    ],
+    "y": -21,
+    "heading": "W",
+    "abreast": 1,
+    "beam": 4,
+    "maxLength": 11,
+    "maxDraught": 1.3,
+    "float": "float.psa_pilot",
+    "gear": "cleats",
+    "water_box": [
+     283,
+     297,
+     -24.372,
+     -21.5
+    ],
+    "bed": -6.212,
+    "water": {
+     "spring_low": 4.012,
+     "neap_low": 5.222,
+     "mean": 6.212,
+     "spring_high": 8.412
+    },
+    "under_keel_at_lowest": 2.712
+   }
+  ]
+ },
+ "roads": [
+  {
+   "id": "road.psa.king_west",
+   "name": "the king's road, along the farms",
+   "cls": "route",
+   "surface": "gravel",
+   "width": 4.6,
+   "pts": [
+    [
+     -480,
+     112
+    ],
+    [
+     -430,
+     110
+    ],
+    [
+     -380,
+     113
+    ],
+    [
+     -330,
+     111
+    ],
+    [
+     -286,
+     113
+    ],
+    [
+     -252,
+     111
+    ],
+    [
+     -231,
+     111
+    ],
+    [
+     -206,
+     110
+    ],
+    [
+     -182,
+     106
+    ],
+    [
+     -158,
+     103
+    ]
+   ],
+   "z": [
+    8,
+    7.8,
+    8,
+    7.8,
+    7.4,
+    7.2,
+    7.2,
+    7.5,
+    8.8,
+    10
+   ],
+   "note": "crosses the brook on a stone bridge"
+  },
+  {
+   "id": "road.psa.upper",
+   "name": "the upper street",
+   "cls": "street",
+   "surface": "setts and earth",
+   "width": 5,
+   "pts": [
+    [
+     -158,
+     103
+    ],
+    [
+     -130,
+     102.8
+    ],
+    [
+     -60,
+     102.6
+    ],
+    [
+     20,
+     102.8
+    ],
+    [
+     96,
+     103
+    ]
+   ],
+   "z": 10
+  },
+  {
+   "id": "road.psa.cote",
+   "name": "the hill street, from the lower street to the upper",
+   "cls": "street",
+   "surface": "setts",
+   "width": 4.6,
+   "pts": [
+    [
+     96,
+     103
+    ],
+    [
+     106,
+     102
+    ],
+    [
+     114,
+     97.4
+    ],
+    [
+     117,
+     90
+    ],
+    [
+     114,
+     83
+    ],
+    [
+     107,
+     78.4
+    ],
+    [
+     98,
+     77
+    ]
+   ],
+   "z": [
+    10,
+    9.6,
+    8.4,
+    6.8,
+    5.2,
+    4.2,
+    4
+   ]
+  },
+  {
+   "id": "road.psa.lower",
+   "name": "the lower street",
+   "cls": "street",
+   "surface": "setts",
+   "width": 5,
+   "pts": [
+    [
+     98,
+     77
+    ],
+    [
+     40,
+     76.8
+    ],
+    [
+     -20,
+     77.2
+    ],
+    [
+     -54,
+     77
+    ],
+    [
+     -106,
+     77
+    ],
+    [
+     -140,
+     76.6
+    ],
+    [
+     -172,
+     76
+    ]
+   ],
+   "z": 4
+  },
+  {
+   "id": "road.psa.foundry",
+   "name": "to the foundry",
+   "cls": "service",
+   "surface": "gravel",
+   "width": 4,
+   "pts": [
+    [
+     -172,
+     76
+    ],
+    [
+     -182,
+     69.6
+    ],
+    [
+     -200,
+     66
+    ]
+   ],
+   "z": 4
+  },
+  {
+   "id": "road.psa.yard",
+   "name": "the way to the yard",
+   "cls": "service",
+   "surface": "gravel",
+   "width": 4,
+   "pts": [
+    [
+     107,
+     78.4
+    ],
+    [
+     122,
+     76
+    ],
+    [
+     138,
+     74
+    ],
+    [
+     170,
+     73
+    ],
+    [
+     214,
+     74
+    ],
+    [
+     232,
+     70
+    ]
+   ],
+   "z": [
+    4.2,
+    3.8,
+    3.6,
+    3.6,
+    3.6,
+    3.6
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "id": "lane.psa_mill",
+   "name": "the mill lane",
+   "surface": "gravel",
+   "width": 3.2,
+   "pts": [
+    [
+     -206,
+     110
+    ],
+    [
+     -205,
+     116
+    ],
+    [
+     -206,
+     122
+    ]
+   ],
+   "z": [
+    7.5,
+    7.4,
+    7.4
+   ]
+  },
+  {
+   "id": "lane.psa_hill",
+   "name": "the lane up behind the houses",
+   "surface": "gravel",
+   "width": 3,
+   "pts": [
+    [
+     84,
+     103
+    ],
+    [
+     88,
+     114
+    ],
+    [
+     84,
+     124
+    ],
+    [
+     70,
+     131
+    ],
+    [
+     30,
+     133
+    ],
+    [
+     -20,
+     132
+    ],
+    [
+     -60,
+     133
+    ],
+    [
+     -94,
+     136
+    ],
+    [
+     -124,
+     141
+    ]
+   ],
+   "z": [
+    10,
+    10.8,
+    12.4,
+    13.4,
+    13.6,
+    13.6,
+    13.6,
+    13.8,
+    13.6
+   ]
+  },
+  {
+   "id": "lane.psa_wood",
+   "name": "the wood road, up to the sugar bush and over the hill",
+   "surface": "earth",
+   "width": 2.8,
+   "pts": [
+    [
+     30,
+     133
+    ],
+    [
+     36,
+     146
+    ],
+    [
+     28,
+     158
+    ],
+    [
+     4,
+     164
+    ],
+    [
+     -40,
+     163.5
+    ],
+    [
+     -84,
+     163
+    ],
+    [
+     -112,
+     176
+    ],
+    [
+     -124,
+     190
+    ],
+    [
+     -148,
+     197
+    ],
+    [
+     -172,
+     206
+    ],
+    [
+     -178,
+     232
+    ],
+    [
+     -170,
+     256
+    ],
+    [
+     -176,
+     284
+    ]
+   ],
+   "z": [
+    13.6,
+    14,
+    14.4,
+    14.6,
+    14.6,
+    14.8,
+    15.4,
+    16,
+    16.4,
+    16.4,
+    17,
+    17.6,
+    18
+   ]
+  },
+  {
+   "id": "lane.psa_pilot",
+   "name": "the lane round the point",
+   "surface": "earth",
+   "width": 2.6,
+   "pts": [
+    [
+     232,
+     70
+    ],
+    [
+     240,
+     58
+    ],
+    [
+     250,
+     40
+    ],
+    [
+     262,
+     21
+    ],
+    [
+     276,
+     15
+    ],
+    [
+     288,
+     12.2
+    ],
+    [
+     300,
+     10.6
+    ]
+   ],
+   "z": [
+    3.6,
+    3.7,
+    4,
+    4.2,
+    4.5,
+    4.6,
+    4.6
+   ]
+  },
+  {
+   "id": "lane.psa_south",
+   "name": "the south shore road",
+   "surface": "earth",
+   "width": 3,
+   "pts": [
+    [
+     -480,
+     -262
+    ],
+    [
+     -400,
+     -264
+    ],
+    [
+     -320,
+     -262
+    ],
+    [
+     -230,
+     -265
+    ],
+    [
+     -150,
+     -268
+    ],
+    [
+     -60,
+     -271
+    ],
+    [
+     20,
+     -272
+    ],
+    [
+     96,
+     -270
+    ],
+    [
+     160,
+     -274
+    ],
+    [
+     230,
+     -280
+    ]
+   ],
+   "z": 3.6
+  },
+  {
+   "id": "lane.psa_landing",
+   "name": "to the south landing",
+   "surface": "earth",
+   "width": 3,
+   "pts": [
+    [
+     96,
+     -270
+    ],
+    [
+     95,
+     -256
+    ],
+    [
+     94,
+     -246
+    ],
+    [
+     94,
+     -238
+    ]
+   ],
+   "z": [
+    3.6,
+    2.6,
+    0.2,
+    -1.8
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "path.psa_stair_great",
+   "name": "the great stair, from the market square to the upper street",
+   "surface": "stair",
+   "width": 5,
+   "pts": [
+    [
+     -72,
+     99
+    ],
+    [
+     -72,
+     91.6
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_stair_mid",
+   "name": "the bakers' stair",
+   "surface": "stair",
+   "width": 2.4,
+   "pts": [
+    [
+     -3,
+     99
+    ],
+    [
+     -3,
+     91.6
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_stair_east",
+   "name": "the east stair",
+   "surface": "stair",
+   "width": 2.2,
+   "pts": [
+    [
+     51,
+     99
+    ],
+    [
+     51,
+     91.6
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_mid",
+   "name": "the passage below the bakers' stair",
+   "surface": "setts",
+   "width": 2.6,
+   "pts": [
+    [
+     -3,
+     91.6
+    ],
+    [
+     -3,
+     77
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_east",
+   "name": "the passage below the east stair",
+   "surface": "setts",
+   "width": 2.4,
+   "pts": [
+    [
+     51,
+     91.6
+    ],
+    [
+     51,
+     77
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_church",
+   "name": "round the church to the street",
+   "surface": "gravel",
+   "width": 1.8,
+   "pts": [
+    [
+     -111,
+     38
+    ],
+    [
+     -121,
+     38.6
+    ],
+    [
+     -124,
+     48
+    ],
+    [
+     -123.4,
+     64
+    ],
+    [
+     -122,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_priest",
+   "name": "to the priest's house",
+   "surface": "gravel",
+   "width": 1.4,
+   "pts": [
+    [
+     -123,
+     43
+    ],
+    [
+     -136,
+     41.8
+    ],
+    [
+     -147,
+     42.6
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_school",
+   "name": "to the school",
+   "surface": "gravel",
+   "width": 1.6,
+   "pts": [
+    [
+     -124,
+     141
+    ],
+    [
+     -127,
+     135
+    ],
+    [
+     -138,
+     133.4
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_hill_a",
+   "name": "garden path",
+   "width": 1.2,
+   "pts": [
+    [
+     -94,
+     136
+    ],
+    [
+     -92,
+     139.4
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_hill_b",
+   "name": "garden path",
+   "width": 1.2,
+   "pts": [
+    [
+     -52,
+     133
+    ],
+    [
+     -52,
+     138
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_hill_c",
+   "name": "garden path",
+   "width": 1.2,
+   "pts": [
+    [
+     -12,
+     132
+    ],
+    [
+     -12,
+     137
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_hill_d",
+   "name": "garden path",
+   "width": 1.2,
+   "pts": [
+    [
+     56,
+     132
+    ],
+    [
+     57,
+     137
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_farm_1",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -452,
+     111
+    ],
+    [
+     -452,
+     116.6
+    ],
+    [
+     -440,
+     126
+    ],
+    [
+     -438,
+     137
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_farm_2",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -409,
+     111.4
+    ],
+    [
+     -410,
+     117.6
+    ],
+    [
+     -398,
+     128
+    ],
+    [
+     -393,
+     139
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_farm_3",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -364,
+     112.4
+    ],
+    [
+     -364,
+     118
+    ],
+    [
+     -350,
+     128
+    ],
+    [
+     -347,
+     137
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_farm_4",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -320,
+     111.4
+    ],
+    [
+     -320,
+     117.4
+    ],
+    [
+     -306,
+     130
+    ],
+    [
+     -302,
+     141
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_farm_5",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -276,
+     112.4
+    ],
+    [
+     -277,
+     118
+    ],
+    [
+     -266,
+     128
+    ],
+    [
+     -262,
+     137
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_shore",
+   "name": "the shore path below the fields",
+   "width": 1.2,
+   "pts": [
+    [
+     -222,
+     54
+    ],
+    [
+     -232,
+     70
+    ],
+    [
+     -240,
+     74
+    ],
+    [
+     -262,
+     58
+    ],
+    [
+     -300,
+     50
+    ],
+    [
+     -350,
+     52
+    ],
+    [
+     -400,
+     56
+    ],
+    [
+     -470,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_seat",
+   "name": "to the seat on the hill",
+   "width": 1.2,
+   "pts": [
+    [
+     36,
+     146
+    ],
+    [
+     56,
+     154
+    ],
+    [
+     80,
+     163
+    ],
+    [
+     86,
+     172
+    ],
+    [
+     74,
+     181
+    ],
+    [
+     58,
+     185
+    ],
+    [
+     44,
+     184
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_point_top",
+   "name": "up the point",
+   "width": 1.2,
+   "pts": [
+    [
+     240,
+     58
+    ],
+    [
+     256,
+     62
+    ],
+    [
+     276,
+     52
+    ],
+    [
+     296,
+     38
+    ],
+    [
+     302,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_pattern",
+   "name": "to the pattern store",
+   "width": 1.6,
+   "pts": [
+    [
+     -183,
+     73
+    ],
+    [
+     -180,
+     80
+    ],
+    [
+     -177,
+     85
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_boom",
+   "name": "to the boom master's hut",
+   "width": 1.2,
+   "pts": [
+    [
+     94,
+     -262.6
+    ],
+    [
+     87,
+     -263
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_saw",
+   "name": "to the sawpit",
+   "width": 1.6,
+   "pts": [
+    [
+     214,
+     74
+    ],
+    [
+     226,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_south_a",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -330,
+     -262
+    ],
+    [
+     -330,
+     -256
+    ]
+   ]
+  },
+  {
+   "id": "path.psa_south_b",
+   "name": "farm track",
+   "width": 1.8,
+   "pts": [
+    [
+     -158,
+     -267.6
+    ],
+    [
+     -158,
+     -260.4
+    ]
+   ]
+  }
+ ],
+ "lots": {
+  "rule": "at: the middle of the front wall's foot; every front looks south, to the player",
+  "list": [
+   {
+    "id": "lot.psa_church",
+    "what": "the church and its silver spire",
+    "at": [
+     -110.5,
+     41
+    ],
+    "size": [
+     13,
+     30
+    ],
+    "h": 31,
+    "z": 3.4,
+    "group": "point",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -117,
+      41
+     ],
+     [
+      -104,
+      41
+     ],
+     [
+      -104,
+      60.29
+     ],
+     [
+      -117,
+      60.29
+     ]
+    ],
+    "door": [
+     -110.5,
+     40.2
+    ]
+   },
+   {
+    "id": "lot.psa_priest",
+    "what": "the priest's house",
+    "at": [
+     -147,
+     44
+    ],
+    "size": [
+     11,
+     9
+    ],
+    "h": 8.6,
+    "z": 3.4,
+    "group": "point",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -152.5,
+      44
+     ],
+     [
+      -141.5,
+      44
+     ],
+     [
+      -141.5,
+      49.787
+     ],
+     [
+      -152.5,
+      49.787
+     ]
+    ],
+    "door": [
+     -147,
+     43.2
+    ]
+   },
+   {
+    "id": "lot.psa_port_office",
+    "what": "the harbour office and the weigh house",
+    "at": [
+     -47,
+     66
+    ],
+    "size": [
+     8,
+     5
+    ],
+    "h": 6.2,
+    "z": 3.4,
+    "group": "quay",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -51,
+      66
+     ],
+     [
+      -43,
+      66
+     ],
+     [
+      -43,
+      69.215
+     ],
+     [
+      -51,
+      69.215
+     ]
+    ],
+    "door": [
+     -47,
+     65.2
+    ]
+   },
+   {
+    "id": "lot.psa_salt",
+    "what": "the salt and timber warehouse, stone",
+    "at": [
+     68,
+     82
+    ],
+    "size": [
+     19,
+     10
+    ],
+    "h": 12,
+    "z": 4,
+    "group": "quay",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      58.5,
+      82
+     ],
+     [
+      77.5,
+      82
+     ],
+     [
+      77.5,
+      88.43
+     ],
+     [
+      58.5,
+      88.43
+     ]
+    ],
+    "door": [
+     68,
+     81.2
+    ]
+   },
+   {
+    "id": "lot.psa_cask",
+    "what": "the cask store: syrup, herring, cheese",
+    "at": [
+     87.4,
+     83
+    ],
+    "size": [
+     15,
+     9
+    ],
+    "h": 9.6,
+    "z": 4,
+    "group": "quay",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      79.9,
+      83
+     ],
+     [
+      94.9,
+      83
+     ],
+     [
+      94.9,
+      88.787
+     ],
+     [
+      79.9,
+      88.787
+     ]
+    ],
+    "door": [
+     87.4,
+     82.2
+    ]
+   },
+   {
+    "id": "lot.psa_foundry",
+    "what": "the foundry: stoves",
+    "at": [
+     -196,
+     74
+    ],
+    "size": [
+     25,
+     11
+    ],
+    "h": 9,
+    "z": 4,
+    "group": "brook",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -208.5,
+      74
+     ],
+     [
+      -183.5,
+      74
+     ],
+     [
+      -183.5,
+      81.073
+     ],
+     [
+      -208.5,
+      81.073
+     ]
+    ],
+    "door": [
+     -196,
+     73.2
+    ]
+   },
+   {
+    "id": "lot.psa_pattern",
+    "what": "the pattern store and the coal",
+    "at": [
+     -176,
+     86
+    ],
+    "size": [
+     11,
+     7
+    ],
+    "h": 6,
+    "z": 4,
+    "group": "brook",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -181.5,
+      86
+     ],
+     [
+      -170.5,
+      86
+     ],
+     [
+      -170.5,
+      90.501
+     ],
+     [
+      -181.5,
+      90.501
+     ]
+    ],
+    "door": [
+     -176,
+     85.2
+    ]
+   },
+   {
+    "id": "lot.psa_inn",
+    "what": "the inn",
+    "at": [
+     -147,
+     82.6
+    ],
+    "size": [
+     17,
+     9
+    ],
+    "h": 11.4,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -155.5,
+      82.6
+     ],
+     [
+      -138.5,
+      82.6
+     ],
+     [
+      -138.5,
+      88.387
+     ],
+     [
+      -155.5,
+      88.387
+     ]
+    ],
+    "door": [
+     -147,
+     81.8
+    ]
+   },
+   {
+    "id": "lot.psa_sailloft",
+    "what": "the sail and rope loft",
+    "at": [
+     -129.6,
+     81.2
+    ],
+    "size": [
+     14,
+     9
+    ],
+    "h": 9.6,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -136.6,
+      81.2
+     ],
+     [
+      -122.6,
+      81.2
+     ],
+     [
+      -122.6,
+      86.987
+     ],
+     [
+      -136.6,
+      86.987
+     ]
+    ],
+    "door": [
+     -129.6,
+     80.4
+    ]
+   },
+   {
+    "id": "lot.psa_smith",
+    "what": "the smith",
+    "at": [
+     -115.4,
+     83.4
+    ],
+    "size": [
+     9,
+     7.5
+    ],
+    "h": 6.6,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -119.9,
+      83.4
+     ],
+     [
+      -110.9,
+      83.4
+     ],
+     [
+      -110.9,
+      88.222
+     ],
+     [
+      -119.9,
+      88.222
+     ]
+    ],
+    "door": [
+     -115.4,
+     82.6
+    ]
+   },
+   {
+    "id": "lot.psa_hall",
+    "what": "the market hall, open on posts of stone",
+    "at": [
+     -91,
+     84
+    ],
+    "size": [
+     14,
+     6
+    ],
+    "h": 7.4,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -98,
+      84
+     ],
+     [
+      -84,
+      84
+     ],
+     [
+      -84,
+      87.858
+     ],
+     [
+      -98,
+      87.858
+     ]
+    ],
+    "door": [
+     -91,
+     83.2
+    ]
+   },
+   {
+    "id": "lot.psa_bakery",
+    "what": "the bakery",
+    "at": [
+     -47,
+     81.2
+    ],
+    "size": [
+     12,
+     9
+    ],
+    "h": 9,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -53,
+      81.2
+     ],
+     [
+      -41,
+      81.2
+     ],
+     [
+      -41,
+      86.987
+     ],
+     [
+      -53,
+      86.987
+     ]
+    ],
+    "door": [
+     -47,
+     80.4
+    ]
+   },
+   {
+    "id": "lot.psa_low_a",
+    "what": "a stone house with green shutters",
+    "at": [
+     -34,
+     82.8
+    ],
+    "size": [
+     9.6,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -38.8,
+      82.8
+     ],
+     [
+      -29.2,
+      82.8
+     ],
+     [
+      -29.2,
+      88.266
+     ],
+     [
+      -38.8,
+      88.266
+     ]
+    ],
+    "door": [
+     -34,
+     82
+    ]
+   },
+   {
+    "id": "lot.psa_store",
+    "what": "the general store",
+    "at": [
+     -18,
+     81.6
+    ],
+    "size": [
+     15,
+     9.5
+    ],
+    "h": 10,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -25.5,
+      81.6
+     ],
+     [
+      -10.5,
+      81.6
+     ],
+     [
+      -10.5,
+      87.709
+     ],
+     [
+      -25.5,
+      87.709
+     ]
+    ],
+    "door": [
+     -18,
+     80.8
+    ]
+   },
+   {
+    "id": "lot.psa_post",
+    "what": "the post office",
+    "at": [
+     6,
+     82.6
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      1.5,
+      82.6
+     ],
+     [
+      10.5,
+      82.6
+     ],
+     [
+      10.5,
+      87.744
+     ],
+     [
+      1.5,
+      87.744
+     ]
+    ],
+    "door": [
+     6,
+     81.8
+    ]
+   },
+   {
+    "id": "lot.psa_low_b",
+    "what": "a board house with a gallery",
+    "at": [
+     18,
+     84
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.8,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      13,
+      84
+     ],
+     [
+      23,
+      84
+     ],
+     [
+      23,
+      89.466
+     ],
+     [
+      13,
+      89.466
+     ]
+    ],
+    "door": [
+     18,
+     83.2
+    ]
+   },
+   {
+    "id": "lot.psa_shoes",
+    "what": "the shoemaker",
+    "at": [
+     29,
+     81.4
+    ],
+    "size": [
+     8,
+     8
+    ],
+    "h": 7.8,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      25,
+      81.4
+     ],
+     [
+      33,
+      81.4
+     ],
+     [
+      33,
+      86.544
+     ],
+     [
+      25,
+      86.544
+     ]
+    ],
+    "door": [
+     29,
+     80.6
+    ]
+   },
+   {
+    "id": "lot.psa_low_c",
+    "what": "a tall stone house, two families",
+    "at": [
+     41,
+     82.6
+    ],
+    "size": [
+     10.4,
+     9
+    ],
+    "h": 11,
+    "z": 4,
+    "group": "lower",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      35.8,
+      82.6
+     ],
+     [
+      46.2,
+      82.6
+     ],
+     [
+      46.2,
+      88.387
+     ],
+     [
+      35.8,
+      88.387
+     ]
+    ],
+    "door": [
+     41,
+     81.8
+    ]
+   },
+   {
+    "id": "lot.psa_school",
+    "what": "the school",
+    "at": [
+     -138,
+     135
+    ],
+    "size": [
+     15,
+     9
+    ],
+    "h": 10,
+    "z": 13.6,
+    "group": "hill",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -145.5,
+      135
+     ],
+     [
+      -130.5,
+      135
+     ],
+     [
+      -130.5,
+      140.787
+     ],
+     [
+      -145.5,
+      140.787
+     ]
+    ],
+    "door": [
+     -138,
+     134.2
+    ]
+   },
+   {
+    "id": "lot.psa_up_a",
+    "what": "a white house with red shutters",
+    "at": [
+     -149,
+     106.6
+    ],
+    "size": [
+     11,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -154.5,
+      106.6
+     ],
+     [
+      -143.5,
+      106.6
+     ],
+     [
+      -143.5,
+      112.066
+     ],
+     [
+      -154.5,
+      112.066
+     ]
+    ],
+    "door": [
+     -149,
+     105.8
+    ]
+   },
+   {
+    "id": "lot.psa_up_b",
+    "what": "a stone house, long and low",
+    "at": [
+     -134,
+     108
+    ],
+    "size": [
+     12.6,
+     8.5
+    ],
+    "h": 8.4,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -140.3,
+      108
+     ],
+     [
+      -127.7,
+      108
+     ],
+     [
+      -127.7,
+      113.466
+     ],
+     [
+      -140.3,
+      113.466
+     ]
+    ],
+    "door": [
+     -134,
+     107.2
+    ]
+   },
+   {
+    "id": "lot.psa_cheese",
+    "what": "the cheese maker",
+    "at": [
+     -119.6,
+     106.4
+    ],
+    "size": [
+     10,
+     8
+    ],
+    "h": 7.8,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -124.6,
+      106.4
+     ],
+     [
+      -114.6,
+      106.4
+     ],
+     [
+      -114.6,
+      111.544
+     ],
+     [
+      -124.6,
+      111.544
+     ]
+    ],
+    "door": [
+     -119.6,
+     105.6
+    ]
+   },
+   {
+    "id": "lot.psa_up_c",
+    "what": "a yellow house with a gallery",
+    "at": [
+     -106.6,
+     108.8
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 9,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -111.6,
+      108.8
+     ],
+     [
+      -101.6,
+      108.8
+     ],
+     [
+      -101.6,
+      114.266
+     ],
+     [
+      -111.6,
+      114.266
+     ]
+    ],
+    "door": [
+     -106.6,
+     108
+    ]
+   },
+   {
+    "id": "lot.psa_notary",
+    "what": "the notary's house",
+    "at": [
+     -91,
+     107.4
+    ],
+    "size": [
+     11.4,
+     9
+    ],
+    "h": 9.6,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -96.7,
+      107.4
+     ],
+     [
+      -85.3,
+      107.4
+     ],
+     [
+      -85.3,
+      113.187
+     ],
+     [
+      -96.7,
+      113.187
+     ]
+    ],
+    "door": [
+     -91,
+     106.6
+    ]
+   },
+   {
+    "id": "lot.psa_town_hall",
+    "what": "the town hall",
+    "at": [
+     -72,
+     110
+    ],
+    "size": [
+     13,
+     10
+    ],
+    "h": 12.6,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -78.5,
+      110
+     ],
+     [
+      -65.5,
+      110
+     ],
+     [
+      -65.5,
+      116.43
+     ],
+     [
+      -78.5,
+      116.43
+     ]
+    ],
+    "door": [
+     -72,
+     109.2
+    ]
+   },
+   {
+    "id": "lot.psa_doctor",
+    "what": "the doctor's house",
+    "at": [
+     -56,
+     109.2
+    ],
+    "size": [
+     11.6,
+     9
+    ],
+    "h": 9.4,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -61.8,
+      109.2
+     ],
+     [
+      -50.2,
+      109.2
+     ],
+     [
+      -50.2,
+      114.987
+     ],
+     [
+      -61.8,
+      114.987
+     ]
+    ],
+    "door": [
+     -56,
+     108.4
+    ]
+   },
+   {
+    "id": "lot.psa_up_d",
+    "what": "a board house, silver grey",
+    "at": [
+     -43.6,
+     106.2
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8.2,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -48.1,
+      106.2
+     ],
+     [
+      -39.1,
+      106.2
+     ],
+     [
+      -39.1,
+      111.344
+     ],
+     [
+      -48.1,
+      111.344
+     ]
+    ],
+    "door": [
+     -43.6,
+     105.4
+    ]
+   },
+   {
+    "id": "lot.psa_up_e",
+    "what": "a blue house with a side door",
+    "at": [
+     -32.8,
+     107.6
+    ],
+    "size": [
+     9.4,
+     8.5
+    ],
+    "h": 8.8,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -37.5,
+      107.6
+     ],
+     [
+      -28.1,
+      107.6
+     ],
+     [
+      -28.1,
+      113.066
+     ],
+     [
+      -37.5,
+      113.066
+     ]
+    ],
+    "door": [
+     -32.8,
+     106.8
+    ]
+   },
+   {
+    "id": "lot.psa_wool",
+    "what": "the wool shop",
+    "at": [
+     -21,
+     106.4
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -26,
+      106.4
+     ],
+     [
+      -16,
+      106.4
+     ],
+     [
+      -16,
+      111.866
+     ],
+     [
+      -26,
+      111.866
+     ]
+    ],
+    "door": [
+     -21,
+     105.6
+    ]
+   },
+   {
+    "id": "lot.psa_up_f",
+    "what": "a stone house with a big chimney",
+    "at": [
+     -9,
+     108.6
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 9,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -14,
+      108.6
+     ],
+     [
+      -4,
+      108.6
+     ],
+     [
+      -4,
+      114.066
+     ],
+     [
+      -14,
+      114.066
+     ]
+    ],
+    "door": [
+     -9,
+     107.8
+    ]
+   },
+   {
+    "id": "lot.psa_up_g",
+    "what": "a double house under one roof",
+    "at": [
+     9,
+     106.6
+    ],
+    "size": [
+     15,
+     8.5
+    ],
+    "h": 9,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      1.5,
+      106.6
+     ],
+     [
+      16.5,
+      106.6
+     ],
+     [
+      16.5,
+      112.066
+     ],
+     [
+      1.5,
+      112.066
+     ]
+    ],
+    "door": [
+     9,
+     105.8
+    ]
+   },
+   {
+    "id": "lot.psa_up_h",
+    "what": "a small white house",
+    "at": [
+     23,
+     109.8
+    ],
+    "size": [
+     8,
+     7.5
+    ],
+    "h": 7.6,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      19,
+      109.8
+     ],
+     [
+      27,
+      109.8
+     ],
+     [
+      27,
+      114.622
+     ],
+     [
+      19,
+      114.622
+     ]
+    ],
+    "door": [
+     23,
+     109
+    ]
+   },
+   {
+    "id": "lot.psa_up_i",
+    "what": "a red house with a gallery",
+    "at": [
+     35,
+     107.6
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 9,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      30,
+      107.6
+     ],
+     [
+      40,
+      107.6
+     ],
+     [
+      40,
+      113.066
+     ],
+     [
+      30,
+      113.066
+     ]
+    ],
+    "door": [
+     35,
+     106.8
+    ]
+   },
+   {
+    "id": "lot.psa_up_j",
+    "what": "a stone house, half in ivy",
+    "at": [
+     48,
+     109
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.8,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      43,
+      109
+     ],
+     [
+      53,
+      109
+     ],
+     [
+      53,
+      114.466
+     ],
+     [
+      43,
+      114.466
+     ]
+    ],
+    "door": [
+     48,
+     108.2
+    ]
+   },
+   {
+    "id": "lot.psa_cooper",
+    "what": "the cooper",
+    "at": [
+     63,
+     106.6
+    ],
+    "size": [
+     12,
+     8
+    ],
+    "h": 7.4,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      57,
+      106.6
+     ],
+     [
+      69,
+      106.6
+     ],
+     [
+      69,
+      111.744
+     ],
+     [
+      57,
+      111.744
+     ]
+    ],
+    "door": [
+     63,
+     105.8
+    ]
+   },
+   {
+    "id": "lot.psa_up_k",
+    "what": "a house at the top of the hill street",
+    "at": [
+     78,
+     108.4
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8.4,
+    "z": 10,
+    "group": "upper",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      73.5,
+      108.4
+     ],
+     [
+      82.5,
+      108.4
+     ],
+     [
+      82.5,
+      113.544
+     ],
+     [
+      73.5,
+      113.544
+     ]
+    ],
+    "door": [
+     78,
+     107.6
+    ]
+   },
+   {
+    "id": "lot.psa_hill_a",
+    "what": "a house on the hill lane",
+    "at": [
+     -92,
+     141
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8.2,
+    "z": 13.8,
+    "group": "hill",
+    "faces": "S",
+    "art": "new",
+    "twin": "low_a",
+    "footprint": [
+     [
+      -96.5,
+      141
+     ],
+     [
+      -87.5,
+      141
+     ],
+     [
+      -87.5,
+      146.144
+     ],
+     [
+      -96.5,
+      146.144
+     ]
+    ],
+    "door": [
+     -92,
+     140.2
+    ]
+   },
+   {
+    "id": "lot.psa_hill_b",
+    "what": "a house on the hill lane",
+    "at": [
+     -52,
+     139
+    ],
+    "size": [
+     9.4,
+     8
+    ],
+    "h": 8.4,
+    "z": 13.6,
+    "group": "hill",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_e",
+    "footprint": [
+     [
+      -56.7,
+      139
+     ],
+     [
+      -47.3,
+      139
+     ],
+     [
+      -47.3,
+      144.144
+     ],
+     [
+      -56.7,
+      144.144
+     ]
+    ],
+    "door": [
+     -52,
+     138.2
+    ]
+   },
+   {
+    "id": "lot.psa_hill_c",
+    "what": "a house on the hill lane",
+    "at": [
+     -12,
+     138
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 13.6,
+    "group": "hill",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_i",
+    "footprint": [
+     [
+      -17,
+      138
+     ],
+     [
+      -7,
+      138
+     ],
+     [
+      -7,
+      143.466
+     ],
+     [
+      -17,
+      143.466
+     ]
+    ],
+    "door": [
+     -12,
+     137.2
+    ]
+   },
+   {
+    "id": "lot.psa_hill_d",
+    "what": "a house on the hill lane",
+    "at": [
+     57,
+     138
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "h": 8.2,
+    "z": 13.4,
+    "group": "hill",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_d",
+    "footprint": [
+     [
+      52.5,
+      138
+     ],
+     [
+      61.5,
+      138
+     ],
+     [
+      61.5,
+      143.144
+     ],
+     [
+      52.5,
+      143.144
+     ]
+    ],
+    "door": [
+     57,
+     137.2
+    ]
+   },
+   {
+    "id": "lot.psa_mill",
+    "what": "the wool mill on the brook",
+    "at": [
+     -206,
+     124
+    ],
+    "size": [
+     20,
+     11
+    ],
+    "h": 13,
+    "z": 7.4,
+    "group": "brook",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -216,
+      124
+     ],
+     [
+      -196,
+      124
+     ],
+     [
+      -196,
+      131.073
+     ],
+     [
+      -216,
+      131.073
+     ]
+    ],
+    "door": [
+     -206,
+     123.2
+    ]
+   },
+   {
+    "id": "lot.psa_yard_shed",
+    "what": "the yard's big shed",
+    "at": [
+     147,
+     82
+    ],
+    "size": [
+     24,
+     13
+    ],
+    "h": 12.6,
+    "z": 3.6,
+    "group": "yard",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      135,
+      82
+     ],
+     [
+      159,
+      82
+     ],
+     [
+      159,
+      90.359
+     ],
+     [
+      135,
+      90.359
+     ]
+    ],
+    "door": [
+     147,
+     81.2
+    ]
+   },
+   {
+    "id": "lot.psa_yard_loft",
+    "what": "the mould loft and the yard office",
+    "at": [
+     172,
+     84
+    ],
+    "size": [
+     14,
+     8
+    ],
+    "h": 9,
+    "z": 3.6,
+    "group": "yard",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      165,
+      84
+     ],
+     [
+      179,
+      84
+     ],
+     [
+      179,
+      89.144
+     ],
+     [
+      165,
+      89.144
+     ]
+    ],
+    "door": [
+     172,
+     83.2
+    ]
+   },
+   {
+    "id": "lot.psa_yard_forge",
+    "what": "the yard's forge",
+    "at": [
+     190,
+     85
+    ],
+    "size": [
+     9,
+     6.5
+    ],
+    "h": 6,
+    "z": 3.6,
+    "group": "yard",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      185.5,
+      85
+     ],
+     [
+      194.5,
+      85
+     ],
+     [
+      194.5,
+      89.179
+     ],
+     [
+      185.5,
+      89.179
+     ]
+    ],
+    "door": [
+     190,
+     84.2
+    ]
+   },
+   {
+    "id": "lot.psa_sawpit",
+    "what": "the sawpit under its roof",
+    "at": [
+     228,
+     80
+    ],
+    "size": [
+     13,
+     5
+    ],
+    "h": 5,
+    "z": 3.6,
+    "group": "yard",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      221.5,
+      80
+     ],
+     [
+      234.5,
+      80
+     ],
+     [
+      234.5,
+      83.215
+     ],
+     [
+      221.5,
+      83.215
+     ]
+    ],
+    "door": [
+     228,
+     79.2
+    ]
+   },
+   {
+    "id": "lot.psa_pilot",
+    "what": "the pilots' station",
+    "at": [
+     302,
+     13
+    ],
+    "size": [
+     10,
+     7
+    ],
+    "h": 10.4,
+    "z": 4.6,
+    "group": "pilot",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      297,
+      13
+     ],
+     [
+      307,
+      13
+     ],
+     [
+      307,
+      17.501
+     ],
+     [
+      297,
+      17.501
+     ]
+    ],
+    "door": [
+     302,
+     12.2
+    ]
+   },
+   {
+    "id": "lot.psa_pilot_boat",
+    "what": "the pilots' boat house",
+    "at": [
+     288,
+     5.4
+    ],
+    "size": [
+     6,
+     6
+    ],
+    "h": 4.8,
+    "z": 4.6,
+    "group": "pilot",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      285,
+      5.4
+     ],
+     [
+      291,
+      5.4
+     ],
+     [
+      291,
+      9.258
+     ],
+     [
+      285,
+      9.258
+     ]
+    ],
+    "door": [
+     288,
+     4.6
+    ]
+   },
+   {
+    "id": "lot.psa_farm_1",
+    "what": "a farmhouse",
+    "at": [
+     -454,
+     119
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 8.2,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_a",
+    "footprint": [
+     [
+      -459,
+      119
+     ],
+     [
+      -449,
+      119
+     ],
+     [
+      -449,
+      124.466
+     ],
+     [
+      -459,
+      124.466
+     ]
+    ],
+    "door": [
+     -454,
+     118.2
+    ]
+   },
+   {
+    "id": "lot.psa_barn_1",
+    "what": "its barn",
+    "at": [
+     -434,
+     139
+    ],
+    "size": [
+     18,
+     9
+    ],
+    "h": 9.4,
+    "z": 9.4,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -443,
+      139
+     ],
+     [
+      -425,
+      139
+     ],
+     [
+      -425,
+      144.787
+     ],
+     [
+      -443,
+      144.787
+     ]
+    ],
+    "door": [
+     -434,
+     138.2
+    ]
+   },
+   {
+    "id": "lot.psa_farm_2",
+    "what": "a farmhouse",
+    "at": [
+     -410,
+     120
+    ],
+    "size": [
+     11,
+     8.5
+    ],
+    "h": 8.8,
+    "z": 8.2,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_b",
+    "footprint": [
+     [
+      -415.5,
+      120
+     ],
+     [
+      -404.5,
+      120
+     ],
+     [
+      -404.5,
+      125.466
+     ],
+     [
+      -415.5,
+      125.466
+     ]
+    ],
+    "door": [
+     -410,
+     119.2
+    ]
+   },
+   {
+    "id": "lot.psa_barn_2",
+    "what": "its barn, eight sided",
+    "at": [
+     -390,
+     141
+    ],
+    "size": [
+     14,
+     14
+    ],
+    "h": 13,
+    "z": 9.6,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -397,
+      141
+     ],
+     [
+      -383,
+      141
+     ],
+     [
+      -383,
+      150.002
+     ],
+     [
+      -397,
+      150.002
+     ]
+    ],
+    "door": [
+     -390,
+     140.2
+    ]
+   },
+   {
+    "id": "lot.psa_farm_3",
+    "what": "a farmhouse",
+    "at": [
+     -364,
+     120.6
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.8,
+    "z": 8.2,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -369,
+      120.6
+     ],
+     [
+      -359,
+      120.6
+     ],
+     [
+      -359,
+      126.066
+     ],
+     [
+      -369,
+      126.066
+     ]
+    ],
+    "door": [
+     -364,
+     119.8
+    ]
+   },
+   {
+    "id": "lot.psa_barn_3",
+    "what": "its barn",
+    "at": [
+     -344,
+     139
+    ],
+    "size": [
+     16,
+     9
+    ],
+    "h": 9,
+    "z": 9.4,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "twin": "barn_1",
+    "footprint": [
+     [
+      -352,
+      139
+     ],
+     [
+      -336,
+      139
+     ],
+     [
+      -336,
+      144.787
+     ],
+     [
+      -352,
+      144.787
+     ]
+    ],
+    "door": [
+     -344,
+     138.2
+    ]
+   },
+   {
+    "id": "lot.psa_farm_4",
+    "what": "a farmhouse",
+    "at": [
+     -320,
+     120
+    ],
+    "size": [
+     10,
+     8
+    ],
+    "h": 8.4,
+    "z": 8.2,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_f",
+    "footprint": [
+     [
+      -325,
+      120
+     ],
+     [
+      -315,
+      120
+     ],
+     [
+      -315,
+      125.144
+     ],
+     [
+      -325,
+      125.144
+     ]
+    ],
+    "door": [
+     -320,
+     119.2
+    ]
+   },
+   {
+    "id": "lot.psa_barn_4",
+    "what": "its barn",
+    "at": [
+     -299,
+     143
+    ],
+    "size": [
+     18,
+     9
+    ],
+    "h": 9.4,
+    "z": 9.6,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "twin": "barn_1",
+    "footprint": [
+     [
+      -308,
+      143
+     ],
+     [
+      -290,
+      143
+     ],
+     [
+      -290,
+      148.787
+     ],
+     [
+      -308,
+      148.787
+     ]
+    ],
+    "door": [
+     -299,
+     142.2
+    ]
+   },
+   {
+    "id": "lot.psa_farm_5",
+    "what": "a farmhouse, with a summer kitchen",
+    "at": [
+     -277,
+     120.4
+    ],
+    "size": [
+     14,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 7.8,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -284,
+      120.4
+     ],
+     [
+      -270,
+      120.4
+     ],
+     [
+      -270,
+      125.866
+     ],
+     [
+      -284,
+      125.866
+     ]
+    ],
+    "door": [
+     -277,
+     119.6
+    ]
+   },
+   {
+    "id": "lot.psa_barn_5",
+    "what": "its barn, the oldest",
+    "at": [
+     -260,
+     139
+    ],
+    "size": [
+     15,
+     9
+    ],
+    "h": 8.6,
+    "z": 8.8,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -267.5,
+      139
+     ],
+     [
+      -252.5,
+      139
+     ],
+     [
+      -252.5,
+      144.787
+     ],
+     [
+      -267.5,
+      144.787
+     ]
+    ],
+    "door": [
+     -260,
+     138.2
+    ]
+   },
+   {
+    "id": "lot.psa_oven",
+    "what": "the outdoor bread oven",
+    "at": [
+     -350.4,
+     119
+    ],
+    "size": [
+     3.4,
+     3
+    ],
+    "h": 2.6,
+    "z": 8.1,
+    "group": "farms",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -352.1,
+      119
+     ],
+     [
+      -348.7,
+      119
+     ],
+     [
+      -348.7,
+      120.929
+     ],
+     [
+      -352.1,
+      120.929
+     ]
+    ],
+    "door": [
+     -350.4,
+     118.2
+    ]
+   },
+   {
+    "id": "lot.psa_cabin",
+    "what": "the sugar cabin",
+    "at": [
+     -149,
+     206
+    ],
+    "size": [
+     10,
+     6.5
+    ],
+    "h": 6.6,
+    "z": 16.4,
+    "group": "sugar",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      -154,
+      206
+     ],
+     [
+      -144,
+      206
+     ],
+     [
+      -144,
+      210.179
+     ],
+     [
+      -154,
+      210.179
+     ]
+    ],
+    "door": [
+     -149,
+     205.2
+    ]
+   },
+   {
+    "id": "lot.psa_south_house",
+    "what": "a farmhouse on the south shore",
+    "at": [
+     -330,
+     -255
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 3.7,
+    "group": "south",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_h",
+    "footprint": [
+     [
+      -335,
+      -255
+     ],
+     [
+      -325,
+      -255
+     ],
+     [
+      -325,
+      -249.534
+     ],
+     [
+      -335,
+      -249.534
+     ]
+    ],
+    "door": [
+     -330,
+     -255.8
+    ]
+   },
+   {
+    "id": "lot.psa_south_barn",
+    "what": "its barn",
+    "at": [
+     -302,
+     -256
+    ],
+    "size": [
+     16,
+     9
+    ],
+    "h": 9,
+    "z": 3.7,
+    "group": "south",
+    "faces": "S",
+    "art": "new",
+    "twin": "barn_1",
+    "footprint": [
+     [
+      -310,
+      -256
+     ],
+     [
+      -294,
+      -256
+     ],
+     [
+      -294,
+      -250.213
+     ],
+     [
+      -310,
+      -250.213
+     ]
+    ],
+    "door": [
+     -302,
+     -256.8
+    ]
+   },
+   {
+    "id": "lot.psa_south_house_2",
+    "what": "a farmhouse on the south shore",
+    "at": [
+     -158,
+     -259.6
+    ],
+    "size": [
+     10,
+     8.5
+    ],
+    "h": 8.6,
+    "z": 3.7,
+    "group": "south",
+    "faces": "S",
+    "art": "new",
+    "twin": "up_d",
+    "footprint": [
+     [
+      -163,
+      -259.6
+     ],
+     [
+      -153,
+      -259.6
+     ],
+     [
+      -153,
+      -254.134
+     ],
+     [
+      -163,
+      -254.134
+     ]
+    ],
+    "door": [
+     -158,
+     -260.4
+    ]
+   },
+   {
+    "id": "lot.psa_boom",
+    "what": "the boom master's hut",
+    "at": [
+     87,
+     -262
+    ],
+    "size": [
+     5,
+     4
+    ],
+    "h": 4.4,
+    "z": 3.4,
+    "group": "south",
+    "faces": "S",
+    "art": "new",
+    "footprint": [
+     [
+      84.5,
+      -262
+     ],
+     [
+      89.5,
+      -262
+     ],
+     [
+      89.5,
+      -259.428
+     ],
+     [
+      84.5,
+      -259.428
+     ]
+    ],
+    "door": [
+     87,
+     -262.8
+    ]
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "id": "lamp.psa_quay_1",
+   "piece": "lamp_quay",
+   "at": [
+    -99.4,
+    61
+   ]
+  },
+  {
+   "id": "lamp.psa_quay_2",
+   "piece": "lamp_quay",
+   "at": [
+    -70,
+    60.6
+   ]
+  },
+  {
+   "id": "lamp.psa_quay_3",
+   "piece": "lamp_quay",
+   "at": [
+    -38,
+    60.6
+   ]
+  },
+  {
+   "id": "lamp.psa_quay_4",
+   "piece": "lamp_quay",
+   "at": [
+    -2,
+    60.6
+   ]
+  },
+  {
+   "id": "lamp.psa_quay_5",
+   "piece": "lamp_quay",
+   "at": [
+    30,
+    60.6
+   ]
+  },
+  {
+   "id": "lamp.psa_quay_6",
+   "piece": "lamp_quay",
+   "at": [
+    62,
+    60.6
+   ]
+  },
+  {
+   "id": "lamp.psa_quay_7",
+   "piece": "lamp_quay",
+   "at": [
+    96,
+    60.6
+   ]
+  },
+  {
+   "id": "lamp.psa_point_1",
+   "piece": "lamp_post",
+   "at": [
+    -103,
+    38
+   ]
+  },
+  {
+   "id": "lamp.psa_point_2",
+   "piece": "lamp_post",
+   "at": [
+    -120,
+    37.4
+   ]
+  },
+  {
+   "id": "lamp.psa_point_3",
+   "piece": "lamp_post",
+   "at": [
+    -103,
+    72.4
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_1",
+   "piece": "lamp_post",
+   "at": [
+    -137.4,
+    79.8
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_2",
+   "piece": "lamp_post",
+   "at": [
+    -101,
+    90
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_3",
+   "piece": "lamp_post",
+   "at": [
+    -58.6,
+    90.6
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_4",
+   "piece": "lamp_post",
+   "at": [
+    -54.6,
+    73.7
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_5",
+   "piece": "lamp_post",
+   "at": [
+    -10.4,
+    80
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_6",
+   "piece": "lamp_post",
+   "at": [
+    12.2,
+    80.4
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_7",
+   "piece": "lamp_post",
+   "at": [
+    54,
+    80
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_8",
+   "piece": "lamp_post",
+   "at": [
+    101.4,
+    80.6
+   ]
+  },
+  {
+   "id": "lamp.psa_lower_9",
+   "piece": "lamp_post",
+   "at": [
+    -171,
+    79.6
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_1",
+   "piece": "lamp_post",
+   "at": [
+    -125,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_2",
+   "piece": "lamp_post",
+   "at": [
+    -76.4,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_3",
+   "piece": "lamp_post",
+   "at": [
+    -67.6,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_4",
+   "piece": "lamp_post",
+   "at": [
+    -98,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_5",
+   "piece": "lamp_post",
+   "at": [
+    -30,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_6",
+   "piece": "lamp_post",
+   "at": [
+    -6,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_7",
+   "piece": "lamp_post",
+   "at": [
+    28,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_8",
+   "piece": "lamp_post",
+   "at": [
+    54,
+    99.4
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_9",
+   "piece": "lamp_post",
+   "at": [
+    81.8,
+    105.8
+   ]
+  },
+  {
+   "id": "lamp.psa_upper_10",
+   "piece": "lamp_post",
+   "at": [
+    119.6,
+    94
+   ]
+  },
+  {
+   "id": "lamp.psa_yard_1",
+   "piece": "lamp_yard",
+   "at": [
+    122.4,
+    78.6
+   ]
+  },
+  {
+   "id": "lamp.psa_yard_2",
+   "piece": "lamp_yard",
+   "at": [
+    162,
+    79.6
+   ]
+  },
+  {
+   "id": "lamp.psa_yard_3",
+   "piece": "lamp_yard",
+   "at": [
+    216,
+    76.8
+   ]
+  },
+  {
+   "id": "lamp.psa_bridge",
+   "piece": "lamp_post",
+   "at": [
+    -224.6,
+    114.4
+   ]
+  }
+ ],
+ "woods": [
+  {
+   "id": "wood.psa_hill",
+   "kind": "sugar maple and red maple, white birch, fir in the wet places",
+   "poly": [
+    [
+     -96,
+     172
+    ],
+    [
+     -40,
+     176
+    ],
+    [
+     36,
+     178
+    ],
+    [
+     96,
+     166
+    ],
+    [
+     118,
+     130
+    ],
+    [
+     150,
+     112
+    ],
+    [
+     214,
+     108
+    ],
+    [
+     250,
+     88
+    ],
+    [
+     292,
+     70
+    ],
+    [
+     340,
+     78
+    ],
+    [
+     392,
+     128
+    ],
+    [
+     424,
+     180
+    ],
+    [
+     436,
+     280
+    ],
+    [
+     -60,
+     280
+    ],
+    [
+     -96,
+     240
+    ]
+   ]
+  },
+  {
+   "id": "wood.psa_point",
+   "kind": "red maple and birch over fir, down to the edge of the rock",
+   "poly": [
+    [
+     252,
+     48
+    ],
+    [
+     276,
+     32
+    ],
+    [
+     304,
+     28
+    ],
+    [
+     330,
+     30
+    ],
+    [
+     350,
+     44
+    ],
+    [
+     372,
+     74
+    ],
+    [
+     388,
+     112
+    ],
+    [
+     330,
+     74
+    ],
+    [
+     288,
+     66
+    ],
+    [
+     254,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "wood.psa_brook",
+   "kind": "alder and birch",
+   "poly": [
+    [
+     -262,
+     160
+    ],
+    [
+     -246,
+     172
+    ],
+    [
+     -240,
+     196
+    ],
+    [
+     -228,
+     224
+    ],
+    [
+     -232,
+     280
+    ],
+    [
+     -300,
+     280
+    ],
+    [
+     -296,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "wood.psa_west",
+   "kind": "the farms' wood lots: maple, birch and fir",
+   "poly": [
+    [
+     -480,
+     226
+    ],
+    [
+     -420,
+     220
+    ],
+    [
+     -360,
+     228
+    ],
+    [
+     -300,
+     222
+    ],
+    [
+     -296,
+     280
+    ],
+    [
+     -480,
+     280
+    ]
+   ]
+  },
+  {
+   "id": "wood.psa_south_a",
+   "kind": "fir and birch",
+   "poly": [
+    [
+     -120,
+     -262
+    ],
+    [
+     -40,
+     -266
+    ],
+    [
+     40,
+     -268
+    ],
+    [
+     70,
+     -272
+    ],
+    [
+     60,
+     -280
+    ],
+    [
+     -130,
+     -280
+    ]
+   ]
+  },
+  {
+   "id": "wood.psa_south_b",
+   "kind": "fir and birch",
+   "poly": [
+    [
+     120,
+     -262
+    ],
+    [
+     190,
+     -266
+    ],
+    [
+     300,
+     -272
+    ],
+    [
+     440,
+     -276
+    ],
+    [
+     470,
+     -280
+    ],
+    [
+     130,
+     -280
+    ]
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "field.psa_1a",
+   "kind": "hay",
+   "poly": [
+    [
+     -478,
+     60
+    ],
+    [
+     -457,
+     60
+    ],
+    [
+     -457,
+     107
+    ],
+    [
+     -478,
+     107
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_1b",
+   "kind": "potato",
+   "poly": [
+    [
+     -455,
+     60
+    ],
+    [
+     -434,
+     60
+    ],
+    [
+     -434,
+     106
+    ],
+    [
+     -455,
+     106
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_1c",
+   "kind": "pasture",
+   "poly": [
+    [
+     -478,
+     156
+    ],
+    [
+     -434,
+     156
+    ],
+    [
+     -434,
+     222
+    ],
+    [
+     -478,
+     222
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_2a",
+   "kind": "oats",
+   "poly": [
+    [
+     -430,
+     62
+    ],
+    [
+     -409,
+     62
+    ],
+    [
+     -409,
+     106
+    ],
+    [
+     -430,
+     106
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_2b",
+   "kind": "hay",
+   "poly": [
+    [
+     -407,
+     62
+    ],
+    [
+     -389,
+     62
+    ],
+    [
+     -389,
+     107
+    ],
+    [
+     -407,
+     107
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_2c",
+   "kind": "hay",
+   "poly": [
+    [
+     -430,
+     164
+    ],
+    [
+     -372,
+     164
+    ],
+    [
+     -372,
+     220
+    ],
+    [
+     -430,
+     220
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_3a",
+   "kind": "pasture",
+   "poly": [
+    [
+     -385,
+     60
+    ],
+    [
+     -366,
+     60
+    ],
+    [
+     -366,
+     108
+    ],
+    [
+     -385,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_3b",
+   "kind": "oats",
+   "poly": [
+    [
+     -364,
+     60
+    ],
+    [
+     -344,
+     60
+    ],
+    [
+     -344,
+     108
+    ],
+    [
+     -364,
+     108
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_3c",
+   "kind": "stubble",
+   "poly": [
+    [
+     -368,
+     156
+    ],
+    [
+     -328,
+     156
+    ],
+    [
+     -328,
+     222
+    ],
+    [
+     -368,
+     222
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_4a",
+   "kind": "potato",
+   "poly": [
+    [
+     -340,
+     58
+    ],
+    [
+     -321,
+     58
+    ],
+    [
+     -321,
+     107
+    ],
+    [
+     -340,
+     107
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_4b",
+   "kind": "hay",
+   "poly": [
+    [
+     -319,
+     58
+    ],
+    [
+     -298,
+     58
+    ],
+    [
+     -298,
+     107
+    ],
+    [
+     -319,
+     107
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_4c",
+   "kind": "pasture",
+   "poly": [
+    [
+     -324,
+     160
+    ],
+    [
+     -284,
+     160
+    ],
+    [
+     -284,
+     218
+    ],
+    [
+     -324,
+     218
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_5a",
+   "kind": "oats",
+   "poly": [
+    [
+     -294,
+     58
+    ],
+    [
+     -274,
+     58
+    ],
+    [
+     -274,
+     107
+    ],
+    [
+     -294,
+     107
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_5b",
+   "kind": "pasture",
+   "poly": [
+    [
+     -272,
+     66
+    ],
+    [
+     -252,
+     66
+    ],
+    [
+     -252,
+     107
+    ],
+    [
+     -272,
+     107
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_6a",
+   "kind": "hay",
+   "poly": [
+    [
+     -380,
+     -256
+    ],
+    [
+     -346,
+     -256
+    ],
+    [
+     -346,
+     -232
+    ],
+    [
+     -380,
+     -232
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_6b",
+   "kind": "oats",
+   "poly": [
+    [
+     -286,
+     -258
+    ],
+    [
+     -250,
+     -258
+    ],
+    [
+     -250,
+     -238
+    ],
+    [
+     -286,
+     -238
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_6c",
+   "kind": "pasture",
+   "poly": [
+    [
+     -250,
+     -258
+    ],
+    [
+     -206,
+     -258
+    ],
+    [
+     -206,
+     -242
+    ],
+    [
+     -250,
+     -242
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_7a",
+   "kind": "potato",
+   "poly": [
+    [
+     -206,
+     -260
+    ],
+    [
+     -170,
+     -260
+    ],
+    [
+     -170,
+     -246
+    ],
+    [
+     -206,
+     -246
+    ]
+   ]
+  },
+  {
+   "id": "field.psa_8a",
+   "kind": "hay",
+   "poly": [
+    [
+     -470,
+     -256
+    ],
+    [
+     -400,
+     -256
+    ],
+    [
+     -400,
+     -228
+    ],
+    [
+     -470,
+     -228
+    ]
+   ]
+  }
+ ],
+ "kept_grass": [
+  {
+   "id": "grass.psa_church",
+   "poly": [
+    [
+     -160,
+     41
+    ],
+    [
+     -155,
+     38
+    ],
+    [
+     -141,
+     38.6
+    ],
+    [
+     -127,
+     41
+    ],
+    [
+     -126,
+     56
+    ],
+    [
+     -126,
+     72
+    ],
+    [
+     -159,
+     72.6
+    ]
+   ]
+  },
+  {
+   "id": "grass.psa_nave",
+   "poly": [
+    [
+     -121.4,
+     41
+    ],
+    [
+     -117.6,
+     41.4
+    ],
+    [
+     -117.4,
+     72
+    ],
+    [
+     -120.6,
+     72.6
+    ]
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "door.psa_timber_bay",
+   "kind": "sea",
+   "edge": "east, y -280 to 140",
+   "span": [
+    [
+     480,
+     -280
+    ],
+    [
+     480,
+     140
+    ]
+   ],
+   "to": "region.timber_bay",
+   "bed": "the chart's own soundings, see seams.json",
+   "shut": "deep winter: the river is frozen from the point up"
+  },
+  {
+   "id": "door.psa_king_road",
+   "kind": "road",
+   "edge": "west",
+   "at": [
+    -480,
+    112
+   ],
+   "width": 4.6,
+   "z": 8,
+   "to": null,
+   "shut": true,
+   "barrier": "a farm gate, and a signpost with trade words only",
+   "note": "the road on up the river"
+  },
+  {
+   "id": "door.psa_wood_road",
+   "kind": "road",
+   "edge": "north",
+   "at": [
+    -176,
+    280
+   ],
+   "width": 2.8,
+   "z": 18,
+   "to": null,
+   "shut": true,
+   "barrier": "a felled log and a stack of cordwood",
+   "note": "over the hill to the wood camps"
+  },
+  {
+   "id": "door.psa_south_road",
+   "kind": "road",
+   "edge": "west and south",
+   "at": [
+    -480,
+    -262
+   ],
+   "width": 3,
+   "z": 3.6,
+   "to": null,
+   "shut": true,
+   "barrier": "a farm gate",
+   "note": "the south shore's own road"
+  }
+ ],
+ "keyscenes": {
+  "rule": "25 x 14 m, 800 x 448 px; box [x0, x1, y0, y1]",
+  "list": [
+   {
+    "n": 1,
+    "id": "keyscene.psa_bend",
+    "name": "the bend",
+    "box": [
+     283.5,
+     308.5,
+     7,
+     21
+    ],
+    "hour": "day",
+    "season": "autumn"
+   },
+   {
+    "n": 2,
+    "id": "keyscene.psa_quay",
+    "name": "the quay by day",
+    "box": [
+     -113,
+     -88,
+     50,
+     64
+    ],
+    "hour": "day"
+   },
+   {
+    "n": 3,
+    "id": "keyscene.psa_yard",
+    "name": "the yard, a hull in frame",
+    "box": [
+     184.5,
+     209.5,
+     59,
+     73
+    ],
+    "hour": "day"
+   },
+   {
+    "n": 4,
+    "id": "keyscene.psa_lower_street",
+    "name": "the lower street",
+    "box": [
+     -52.5,
+     -27.5,
+     77,
+     91
+    ],
+    "hour": "dawn"
+   },
+   {
+    "n": 5,
+    "id": "keyscene.psa_market",
+    "name": "market day",
+    "box": [
+     -92.5,
+     -67.5,
+     79,
+     93
+    ],
+    "hour": "day"
+   },
+   {
+    "n": 6,
+    "id": "keyscene.psa_red_hill",
+    "name": "the hill in red autumn",
+    "box": [
+     27.5,
+     52.5,
+     139,
+     153
+    ],
+    "hour": "day",
+    "season": "autumn"
+   },
+   {
+    "n": 7,
+    "id": "keyscene.psa_sugar",
+    "name": "the sugar cabin in March",
+    "box": [
+     -159.5,
+     -134.5,
+     203,
+     217
+    ],
+    "hour": "day",
+    "season": "winter"
+   },
+   {
+    "n": 8,
+    "id": "keyscene.psa_rain",
+    "name": "rain on tin roofs",
+    "box": [
+     -68.5,
+     -43.5,
+     104,
+     118
+    ],
+    "hour": "storm"
+   },
+   {
+    "n": 9,
+    "id": "keyscene.psa_ice_road",
+    "name": "the ice road",
+    "box": [
+     95.5,
+     120.5,
+     43,
+     57
+    ],
+    "hour": "winter",
+    "season": "winter"
+   },
+   {
+    "n": 10,
+    "id": "keyscene.psa_winter_night",
+    "name": "a winter night, lamps on snow",
+    "box": [
+     -90.5,
+     -65.5,
+     96.4,
+     110.4
+    ],
+    "hour": "night",
+    "season": "winter"
+   }
+  ]
+ },
+ "ids": {
+  "prefix": "psa",
+  "rule": "type.psa_snake_case; proposed, append-only once taken in"
+ },
+ "soundings": [
+  {
+   "what": "the door, mid channel",
+   "at": [
+    479,
+    -50
+   ],
+   "bed": -8.199,
+   "water": {
+    "spring_low": 5.999,
+    "neap_low": 7.209,
+    "mean": 8.199,
+    "spring_high": 10.399
+   }
+  },
+  {
+   "what": "the door, north side",
+   "at": [
+    479,
+    60
+   ],
+   "bed": -5.139,
+   "water": {
+    "spring_low": 2.939,
+    "neap_low": 4.149,
+    "mean": 5.139,
+    "spring_high": 7.339
+   }
+  },
+  {
+   "what": "the door, south side",
+   "at": [
+    479,
+    -200
+   ],
+   "bed": -5.017,
+   "water": {
+    "spring_low": 2.817,
+    "neap_low": 4.027,
+    "mean": 5.017,
+    "spring_high": 7.217
+   }
+  },
+  {
+   "what": "off the point",
+   "at": [
+    306,
+    -62
+   ],
+   "bed": -8.311,
+   "water": {
+    "spring_low": 6.111,
+    "neap_low": 7.321,
+    "mean": 8.311,
+    "spring_high": 10.511
+   }
+  },
+  {
+   "what": "the bend",
+   "at": [
+    230,
+    -36
+   ],
+   "bed": -8.103,
+   "water": {
+    "spring_low": 5.903,
+    "neap_low": 7.113,
+    "mean": 8.103,
+    "spring_high": 10.303
+   }
+  },
+  {
+   "what": "before the quay",
+   "at": [
+    20,
+    24
+   ],
+   "bed": -8.103,
+   "water": {
+    "spring_low": 5.903,
+    "neap_low": 7.113,
+    "mean": 8.103,
+    "spring_high": 10.303
+   }
+  },
+  {
+   "what": "the first berth",
+   "at": [
+    -64,
+    54
+   ],
+   "bed": -7.8,
+   "water": {
+    "spring_low": 5.6,
+    "neap_low": 6.81,
+    "mean": 7.8,
+    "spring_high": 10
+   }
+  },
+  {
+   "what": "the second berth",
+   "at": [
+    20,
+    54
+   ],
+   "bed": -7.616,
+   "water": {
+    "spring_low": 5.416,
+    "neap_low": 6.626,
+    "mean": 7.616,
+    "spring_high": 9.816
+   }
+  },
+  {
+   "what": "the timber berth",
+   "at": [
+    72,
+    52
+   ],
+   "bed": -7.811,
+   "water": {
+    "spring_low": 5.611,
+    "neap_low": 6.821,
+    "mean": 7.811,
+    "spring_high": 10.011
+   }
+  },
+  {
+   "what": "under the church",
+   "at": [
+    -116,
+    27
+   ],
+   "bed": -8.23,
+   "water": {
+    "spring_low": 6.03,
+    "neap_low": 7.24,
+    "mean": 8.23,
+    "spring_high": 10.43
+   }
+  },
+  {
+   "what": "the foundry's landing",
+   "at": [
+    -203,
+    44
+   ],
+   "bed": -4.6,
+   "water": {
+    "spring_low": 2.4,
+    "neap_low": 3.61,
+    "mean": 4.6,
+    "spring_high": 6.8
+   }
+  },
+  {
+   "what": "the channel above the town",
+   "at": [
+    -300,
+    -39
+   ],
+   "bed": -8.07,
+   "water": {
+    "spring_low": 5.87,
+    "neap_low": 7.08,
+    "mean": 8.07,
+    "spring_high": 10.27
+   }
+  },
+  {
+   "what": "the anchorage",
+   "at": [
+    20,
+    -84
+   ],
+   "bed": -6.548,
+   "water": {
+    "spring_low": 4.348,
+    "neap_low": 5.558,
+    "mean": 6.548,
+    "spring_high": 8.748
+   }
+  },
+  {
+   "what": "inside the upper boom",
+   "at": [
+    -150,
+    -164
+   ],
+   "bed": -4.895,
+   "water": {
+    "spring_low": 2.695,
+    "neap_low": 3.905,
+    "mean": 4.895,
+    "spring_high": 7.095
+   }
+  },
+  {
+   "what": "the crossing, half way",
+   "at": [
+    102,
+    -110
+   ],
+   "bed": -6.562,
+   "water": {
+    "spring_low": 4.362,
+    "neap_low": 5.572,
+    "mean": 6.562,
+    "spring_high": 8.762
+   }
+  },
+  {
+   "what": "the south landing",
+   "at": [
+    94,
+    -232
+   ],
+   "bed": -0.827,
+   "water": {
+    "spring_low": -1.373,
+    "neap_low": -0.163,
+    "mean": 0.827,
+    "spring_high": 3.027
+   }
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "edge.psa_door_s240",
+   "at": [
+    479.75,
+    -240
+   ],
+   "plan": -1.845,
+   "texture": -1.845,
+   "tol": 0.05,
+   "what": "the bed at Timber Bay's edge"
+  },
+  {
+   "id": "edge.psa_door_s150",
+   "at": [
+    479.75,
+    -150
+   ],
+   "plan": -6.425,
+   "texture": -6.425,
+   "tol": 0.05,
+   "what": "the bed at Timber Bay's edge"
+  },
+  {
+   "id": "edge.psa_door_s50",
+   "at": [
+    479.75,
+    -50
+   ],
+   "plan": -8.199,
+   "texture": -8.199,
+   "tol": 0.05,
+   "what": "the bed at Timber Bay's edge"
+  },
+  {
+   "id": "edge.psa_door_n40",
+   "at": [
+    479.75,
+    40
+   ],
+   "plan": -6.437,
+   "texture": -6.436,
+   "tol": 0.05,
+   "what": "the bed at Timber Bay's edge"
+  },
+  {
+   "id": "edge.psa_door_n100",
+   "at": [
+    479.75,
+    100
+   ],
+   "plan": -0.607,
+   "texture": -0.607,
+   "tol": 0.05,
+   "what": "the bed at Timber Bay's edge"
+  },
+  {
+   "id": "way.psa_mid",
+   "at": [
+    60,
+    24
+   ],
+   "plan": -8.2,
+   "texture": -8.026,
+   "tol": 0.4,
+   "what": "the channel before the quay"
+  },
+  {
+   "id": "way.psa_west",
+   "at": [
+    -380,
+    -44
+   ],
+   "plan": -8.2,
+   "texture": -8.349,
+   "tol": 0.4,
+   "what": "the channel above the town"
+  },
+  {
+   "id": "way.psa_point",
+   "at": [
+    320,
+    -64
+   ],
+   "plan": -8.2,
+   "texture": -8.257,
+   "tol": 0.4,
+   "what": "the channel round the point"
+  },
+  {
+   "id": "berth.psa_first",
+   "at": [
+    -60,
+    54
+   ],
+   "plan": -7.8,
+   "texture": -7.8,
+   "tol": 0.1,
+   "what": "beside the long quay, first berth"
+  },
+  {
+   "id": "berth.psa_timber",
+   "at": [
+    70,
+    54
+   ],
+   "plan": -7.6,
+   "texture": -7.616,
+   "tol": 0.2,
+   "what": "beside the long quay, the timber berth"
+  },
+  {
+   "id": "berth.psa_own",
+   "at": [
+    -116,
+    27
+   ],
+   "plan": -8.2,
+   "texture": -8.23,
+   "tol": 0.2,
+   "what": "under the church"
+  },
+  {
+   "id": "quay.psa_top",
+   "at": [
+    0,
+    64
+   ],
+   "plan": 3.4,
+   "texture": 3.4,
+   "tol": 0.02,
+   "what": "the long quay"
+  },
+  {
+   "id": "point.psa_top",
+   "at": [
+    -124,
+    34
+   ],
+   "plan": 3.4,
+   "texture": 3.4,
+   "tol": 0.02,
+   "what": "the church point"
+  },
+  {
+   "id": "street.psa_lower",
+   "at": [
+    -20,
+    77
+   ],
+   "plan": 4,
+   "texture": 4,
+   "tol": 0.02,
+   "what": "the lower street"
+  },
+  {
+   "id": "street.psa_upper",
+   "at": [
+    -40,
+    102.6
+   ],
+   "plan": 10,
+   "texture": 10,
+   "tol": 0.02,
+   "what": "the upper street"
+  },
+  {
+   "id": "square.psa",
+   "at": [
+    -80,
+    80
+   ],
+   "plan": 4,
+   "texture": 4,
+   "tol": 0.02,
+   "what": "the market square"
+  },
+  {
+   "id": "ramp.psa_foot",
+   "at": [
+    108,
+    41.4
+   ],
+   "plan": -3.3,
+   "texture": -3.291,
+   "tol": 0.2,
+   "what": "the foot of the stone ramp"
+  },
+  {
+   "id": "ways.psa_foot",
+   "at": [
+    197,
+    33.6
+   ],
+   "plan": -3.3,
+   "texture": -3.26,
+   "tol": 0.3,
+   "what": "the foot of the launching ways"
+  },
+  {
+   "id": "yard.psa",
+   "at": [
+    200,
+    70
+   ],
+   "plan": 3.6,
+   "texture": 3.6,
+   "tol": 0.02,
+   "what": "the yard"
+  },
+  {
+   "id": "weir.psa_foot",
+   "at": [
+    -236,
+    159.4
+   ],
+   "plan": 7.4,
+   "texture": 7.4,
+   "tol": 0.6,
+   "what": "below the weir"
+  },
+  {
+   "id": "cabin.psa",
+   "at": [
+    -149,
+    208
+   ],
+   "plan": 16.4,
+   "texture": 16.4,
+   "tol": 0.02,
+   "what": "the sugar cabin"
+  },
+  {
+   "id": "pilot.psa",
+   "at": [
+    302,
+    14
+   ],
+   "plan": 4.6,
+   "texture": 4.6,
+   "tol": 0.02,
+   "what": "the pilots' station"
+  },
+  {
+   "id": "road.psa_west",
+   "at": [
+    -479,
+    112
+   ],
+   "plan": 8,
+   "texture": 7.996,
+   "tol": 0.1,
+   "what": "the king's road at the west edge"
+  }
+ ],
+ "stats": {
+  "texels": 2150400,
+  "heightRange": [
+   -8.449,
+   18.723
+  ],
+  "waterShare": {
+   "spring_low": 0.446,
+   "mean": 0.52,
+   "spring_high": 0.558
+  },
+  "paintM2": {
+   "Silt": 246558.25,
+   "Woodsfloor": 110651,
+   "Grass": 92527.25,
+   "Mud": 24420.25,
+   "Marsh": 13869,
+   "Dirt": 12744.25,
+   "Shingle": 10460,
+   "Path": 8174.5,
+   "Sedge": 6006.5,
+   "Tilled": 5340,
+   "Heath": 2949.5,
+   "Ledge": 1943,
+   "Lawn": 1212,
+   "Shelf": 634,
+   "Rockweed": 110.5
+  }
+ },
+ "textures": {
+  "height": {
+   "file": "PortStAubinSeabed_HeightTex_plan.png",
+   "format": "16-bit grey PNG, 1920 x 1120",
+   "decode": "height = -24 + 48 x code / 65535",
+   "fileBytes": 2772857,
+   "fileSha256": "52d00a8ef1c3b9460c3924140021cdad2a6f5d3944e86a740c7a05fe1dfdcfde",
+   "pixelsSha256": "fc8dd6e70576067aa09b826d5ee28076de492df1e49da288438085c3b4e498d6"
+  },
+  "still": {
+   "file": "PortStAubinSeabed_StillTex_plan.png",
+   "format": "the same",
+   "decode": "code 0 = no still water; else level = -24 + 48 x code / 65535",
+   "fileBytes": 11948,
+   "fileSha256": "afc0a87859e6222e4be195c3c83a8b2b9d393f8281d6e81cf35f320b2877574f",
+   "pixelsSha256": "6c6eb24cf8569984094cd07fb3584bcb6e71d7b26b37695f227b23f1d1c6879e"
+  },
+  "splatA": {
+   "file": "PortStAubinSplatA.png",
+   "format": "8-bit RGBA, straight, 1920 x 1120",
+   "decode": "R G B A = Grass, Marram, Sand, Shingle",
+   "fileBytes": 79506,
+   "fileSha256": "81f895c4a13257e1eac74b689b6e319914885be653365f92ecea2f74e273a9f7",
+   "pixelsSha256": "ca35b12da6d8bdb6129764652ada79eaeb5301641aac2c7284ad0c55d41ddb21"
+  },
+  "splatB": {
+   "file": "PortStAubinSplatB.png",
+   "format": "8-bit RGBA, straight, 1920 x 1120",
+   "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
+   "fileBytes": 79188,
+   "fileSha256": "2d61f6784da3847f7caf6a0c9141fb749f51d949b5abe7d8df0f45d3d1a2618f",
+   "pixelsSha256": "eff67f0ad71780d8622fe5c89bb9646360de84a3f29e3271c5c8b68e65e64fda"
+  },
+  "splatC": {
+   "file": "PortStAubinSplatC.png",
+   "format": "8-bit RGBA, straight, 1920 x 1120",
+   "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
+   "fileBytes": 27578,
+   "fileSha256": "f9efce86f886a1f7eeeda8ac1d00bce9f049c0c0c5551df337ee49d01e8e922f",
+   "pixelsSha256": "9e1137eec4ab9fbf2283576ab1cf0ceb74b814e362aa5cc1d5648dc00d616040"
+  },
+  "splatD": {
+   "file": "PortStAubinSplatD.png",
+   "format": "8-bit RGBA, straight, 1920 x 1120",
+   "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
+   "fileBytes": 14891,
+   "fileSha256": "3bdfb428924c539a3c58cc32c3898836c69a420c85bbbfead56a0f2ac8888753",
+   "pixelsSha256": "e4ed685c470248753edd14d3b686b2d61e7f14f392b1266a3eaf22af692495ae"
+  },
+  "splatE": {
+   "file": "PortStAubinSplatE.png",
+   "format": "8-bit RGBA, straight, 1920 x 1120",
+   "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
+   "fileBytes": 32998,
+   "fileSha256": "9127dbea78e8201bbb4ab7254b92f439b122094081b175bf25e40f9e38df502f",
+   "pixelsSha256": "9277cc39bda9d4bdfdeae0a2429cf7d7ed875b25fc1bcdde1e549f41bacb40c3"
+  },
+  "splatF": {
+   "file": "PortStAubinSplatF.png",
+   "format": "8-bit RGBA, straight, 1920 x 1120",
+   "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
+   "fileBytes": 62730,
+   "fileSha256": "0659ad4a3cd08a1c505c05e3005c3112817864bcd5654dc357b508ca13c7fbad",
+   "pixelsSha256": "42f00d6aff0a9d9a9927fa449cfa1c19337f501b848a241b9a359735c0aaa5ef"
+  }
+ }
+}
