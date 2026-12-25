@@ -1053,139 +1053,6 @@ MonoBehaviour:
   _decodesInFlight: 4
   _ringChunks: 1
   _camera: {fileID: 0}
---- !u!1 &175220983
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 175220984}
-  - component: {fileID: 175220987}
-  - component: {fileID: 175220986}
-  - component: {fileID: 175220985}
-  m_Layer: 0
-  m_Name: vehicle.finnigans_hotel_van
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &175220984
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175220983}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -97.4, y: 42.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2124746498}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &175220985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175220983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
-  _vehicle: {fileID: 11400000, guid: d7d405b70eec4b688dd4a1b1630ba292, type: 2}
-  _drivable: 0
-  _lent: 0
-  _offerId: 
-  _cargoKey: 
-  _instanceId: 
-  _region: 
-  _paint: {fileID: 0}
-  _paintKey: 
---- !u!60 &175220986
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175220983}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.5900792, y: -2.4060006}
-      - {x: 0.59007907, y: 2.4060004}
-      - {x: -0.5900792, y: 2.4060006}
-      - {x: -0.59007907, y: -2.4060004}
-  m_UseDelaunayMesh: 1
---- !u!50 &175220987
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175220983}
-  m_BodyType: 2
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!1 &186769033
 GameObject:
   m_ObjectHideFlags: 0
@@ -12095,6 +11962,166 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &273625842
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 273625843}
+  - component: {fileID: 273625848}
+  - component: {fileID: 273625847}
+  - component: {fileID: 273625846}
+  - component: {fileID: 273625845}
+  - component: {fileID: 273625844}
+  m_Layer: 0
+  m_Name: FinnigansPasserBy3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &273625843
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273625842}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -102.4, y: 50.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1581571570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &273625844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273625842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
+  _routine: {fileID: 11400000, guid: 22e9a603c0cdd453a97a0ce571a85c93, type: 2}
+  _stations: {fileID: 1581571572}
+  _lanes: {fileID: 1581571571}
+  _renderer: {fileID: 273625848}
+  _regionHere: 
+--- !u!114 &273625845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273625842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
+  _dynamic: 1
+  _baseOrder: 1202
+  _orderPerUnit: 4
+  _minOrder: 2
+  _maxOrder: 2402
+  _pivotYOffset: 0
+--- !u!114 &273625846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273625842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
+  _build: {fileID: 11400000, guid: 5db0a8d5cda481d5a43d674315c99399, type: 2}
+--- !u!114 &273625847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273625842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
+  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  _initialHeadingDegrees: 180
+  _speedSmoothingSeconds: 0.08
+  _headingMinSpeed: 0.05
+--- !u!212 &273625848
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273625842}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1001
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2.875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &281151709
 GameObject:
   m_ObjectHideFlags: 0
@@ -12415,6 +12442,40 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &317692140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 317692141}
+  m_Layer: 0
+  m_Name: ParkedVehicles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &317692141
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317692140}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1790733088}
+  - {fileID: 1696883736}
+  - {fileID: 930462826}
+  m_Father: {fileID: 1376496715}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &328874301
 GameObject:
   m_ObjectHideFlags: 0
@@ -13302,7 +13363,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3703370951144126903, guid: 05b99877cf7fe23489361461bd5b4bb6, type: 3}
   m_PrefabInstance: {fileID: 382082075}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &387875555
+--- !u!1 &393121760
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -13310,131 +13371,158 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 387875556}
-  - component: {fileID: 387875559}
-  - component: {fileID: 387875558}
-  - component: {fileID: 387875557}
+  - component: {fileID: 393121761}
+  - component: {fileID: 393121766}
+  - component: {fileID: 393121765}
+  - component: {fileID: 393121764}
+  - component: {fileID: 393121763}
+  - component: {fileID: 393121762}
   m_Layer: 0
-  m_Name: vehicle.finnigans_market_stake
+  m_Name: FinnigansPasserBy4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &387875556
+--- !u!4 &393121761
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 387875555}
+  m_GameObject: {fileID: 393121760}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -134.6, y: 42.2, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -138.8, y: 68.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2124746498}
+  m_Father: {fileID: 1581571570}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &387875557
+--- !u!114 &393121762
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 387875555}
+  m_GameObject: {fileID: 393121760}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
+  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
-  _vehicle: {fileID: 11400000, guid: 0c872bea3527fff48a7b5dfdd12c4590, type: 2}
-  _drivable: 0
-  _lent: 0
-  _offerId: 
-  _cargoKey: 
-  _instanceId: 
-  _region: 
-  _paint: {fileID: 0}
-  _paintKey: 
---- !u!60 &387875558
-PolygonCollider2D:
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
+  _routine: {fileID: 11400000, guid: c445c7c410802b6ea1080e47a703ff76, type: 2}
+  _stations: {fileID: 1581571572}
+  _lanes: {fileID: 1581571571}
+  _renderer: {fileID: 393121766}
+  _regionHere: 
+--- !u!114 &393121763
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 387875555}
+  m_GameObject: {fileID: 393121760}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.7906291, y: -4.190001}
-      - {x: 0.79062873, y: 3.5000007}
-      - {x: -0.79062915, y: 3.5000007}
-      - {x: -0.7906288, y: -4.190001}
-  m_UseDelaunayMesh: 1
---- !u!50 &387875559
-Rigidbody2D:
-  serializedVersion: 5
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
+  _dynamic: 1
+  _baseOrder: 1202
+  _orderPerUnit: 4
+  _minOrder: 2
+  _maxOrder: 2402
+  _pivotYOffset: 0
+--- !u!114 &393121764
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 387875555}
-  m_BodyType: 2
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_GameObject: {fileID: 393121760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
+  _build: {fileID: 11400000, guid: 190812c5683e6f3c6a070cb0494b26da, type: 2}
+--- !u!114 &393121765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393121760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
+  _visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
+  _initialHeadingDegrees: 180
+  _speedSmoothingSeconds: 0.08
+  _headingMinSpeed: 0.05
+--- !u!212 &393121766
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393121760}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 929
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 988208639, guid: 6ca6213b07b0b934488f59382f24bf31, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2.875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &398283668
 GameObject:
   m_ObjectHideFlags: 0
@@ -13636,6 +13724,166 @@ SpriteRenderer:
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 18, y: 7.15625}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!1 &453453663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 453453664}
+  - component: {fileID: 453453669}
+  - component: {fileID: 453453668}
+  - component: {fileID: 453453667}
+  - component: {fileID: 453453666}
+  - component: {fileID: 453453665}
+  m_Layer: 0
+  m_Name: FinnigansPasserBy5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &453453664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453453663}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -129, y: 68.3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1581571570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &453453665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453453663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
+  _routine: {fileID: 11400000, guid: a41d9c1c6da4daafa29dc9d57e78f9b9, type: 2}
+  _stations: {fileID: 1581571572}
+  _lanes: {fileID: 1581571571}
+  _renderer: {fileID: 453453669}
+  _regionHere: 
+--- !u!114 &453453666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453453663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
+  _dynamic: 1
+  _baseOrder: 1202
+  _orderPerUnit: 4
+  _minOrder: 2
+  _maxOrder: 2402
+  _pivotYOffset: 0
+--- !u!114 &453453667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453453663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
+  _build: {fileID: 11400000, guid: 2dba5b06580abc2fd8feb69fb1fc1eb3, type: 2}
+--- !u!114 &453453668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453453663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
+  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  _initialHeadingDegrees: 180
+  _speedSmoothingSeconds: 0.08
+  _headingMinSpeed: 0.05
+--- !u!212 &453453669
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453453663}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 929
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2.875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -14169,6 +14417,166 @@ SpriteRenderer:
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 18, y: 9.625}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!1 &531215693
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 531215694}
+  - component: {fileID: 531215699}
+  - component: {fileID: 531215698}
+  - component: {fileID: 531215697}
+  - component: {fileID: 531215696}
+  - component: {fileID: 531215695}
+  m_Layer: 0
+  m_Name: FinnigansPasserBy2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &531215694
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531215693}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -128.2, y: 49.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1581571570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &531215695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531215693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
+  _routine: {fileID: 11400000, guid: 1cfc5ebb625123517c6ba638c7df04e2, type: 2}
+  _stations: {fileID: 1581571572}
+  _lanes: {fileID: 1581571571}
+  _renderer: {fileID: 531215699}
+  _regionHere: 
+--- !u!114 &531215696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531215693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
+  _dynamic: 1
+  _baseOrder: 1202
+  _orderPerUnit: 4
+  _minOrder: 2
+  _maxOrder: 2402
+  _pivotYOffset: 0
+--- !u!114 &531215697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531215693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
+  _build: {fileID: 11400000, guid: e3323a9957b9321d20856d85c6391ace, type: 2}
+--- !u!114 &531215698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531215693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
+  _visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
+  _initialHeadingDegrees: 180
+  _speedSmoothingSeconds: 0.08
+  _headingMinSpeed: 0.05
+--- !u!212 &531215699
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531215693}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1003
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 988208639, guid: 6ca6213b07b0b934488f59382f24bf31, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2.875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -16013,491 +16421,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &650856500
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 650856501}
-  - component: {fileID: 650856506}
-  - component: {fileID: 650856505}
-  - component: {fileID: 650856504}
-  - component: {fileID: 650856503}
-  - component: {fileID: 650856502}
-  m_Layer: 0
-  m_Name: FinnigansPasserBy2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &650856501
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650856500}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -128.2, y: 49.7, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 683158861}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &650856502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650856500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
-  _routine: {fileID: 11400000, guid: 1cfc5ebb625123517c6ba638c7df04e2, type: 2}
-  _stations: {fileID: 683158863}
-  _lanes: {fileID: 683158862}
-  _renderer: {fileID: 650856506}
-  _regionHere: 
---- !u!114 &650856503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650856500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
-  _dynamic: 1
-  _baseOrder: 1202
-  _orderPerUnit: 4
-  _minOrder: 2
-  _maxOrder: 2402
-  _pivotYOffset: 0
---- !u!114 &650856504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650856500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
-  _build: {fileID: 11400000, guid: e3323a9957b9321d20856d85c6391ace, type: 2}
---- !u!114 &650856505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650856500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
-  _initialHeadingDegrees: 180
-  _speedSmoothingSeconds: 0.08
-  _headingMinSpeed: 0.05
---- !u!212 &650856506
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650856500}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1003
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 988208639, guid: 6ca6213b07b0b934488f59382f24bf31, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2, y: 2.875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!1 &683158860
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 683158861}
-  - component: {fileID: 683158862}
-  - component: {fileID: 683158863}
-  m_Layer: 0
-  m_Name: PassersBy
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &683158861
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 683158860}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1811857796}
-  - {fileID: 650856501}
-  - {fileID: 969729470}
-  - {fileID: 1571013845}
-  - {fileID: 1276132620}
-  m_Father: {fileID: 2123113091}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &683158862
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 683158860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85951bb4abfb8654fad097c2a48b7f5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineLanes
-  _nodePositions:
-  - {x: -122.9, y: 48.1}
-  - {x: -128.2, y: 48.1}
-  - {x: -137, y: 48.1}
-  - {x: -147.5, y: 48.1}
-  - {x: -102.4, y: 48.1}
-  - {x: -90.2, y: 48.1}
-  - {x: -73.4, y: 48.1}
-  - {x: -52, y: 48.1}
-  - {x: -122.6, y: 34.95}
-  - {x: -138.1, y: 34.95}
-  - {x: -102, y: 34.95}
-  - {x: -89.3, y: 34.95}
-  - {x: -62, y: 34.95}
-  - {x: -124.8, y: 67.75}
-  - {x: -147.5, y: 67.75}
-  _nodeParents: ffffffff00000000010000000200000000000000040000000500000006000000000000000800000008000000050000000b000000000000000d000000
-  _nodeNames:
-  - water_corner
-  - hardware
-  - shops
-  - shops_west
-  - hotel
-  - hotel_corner
-  - chapel
-  - exchange
-  - promenade_west
-  - market
-  - promenade_hotel
-  - promenade_middle
-  - promenade_east
-  - main_corner
-  - post
-  _viaStart: 0000000000000000000000000000000000000000030000000300000006000000060000000900000009000000090000000c0000000f00000011000000
-  _viaCount: 000000000000000000000000000000000300000000000000030000000000000003000000000000000000000003000000030000000200000000000000
-  _via:
-  - {x: -115.2, y: 48.1}
-  - {x: -116.3, y: 49.9}
-  - {x: -122.3, y: 49.9}
-  - {x: -82.2, y: 48.1}
-  - {x: -82.7, y: 49.9}
-  - {x: -88.6, y: 49.9}
-  - {x: -122.7, y: 38.2}
-  - {x: -124, y: 40.4}
-  - {x: -124, y: 47.6}
-  - {x: -89.3, y: 38.6}
-  - {x: -90.2, y: 41}
-  - {x: -90.2, y: 47}
-  - {x: -85.2, y: 34.95}
-  - {x: -86.2, y: 35.7}
-  - {x: -88, y: 35.7}
-  - {x: -124.8, y: 60.2}
-  - {x: -123.1, y: 58.8}
---- !u!114 &683158863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 683158860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b62134dab38776c42951df356e3588ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineStations
-  _stations:
-  - Id: station.finnigans.stores_door
-    Position: {x: -137, y: 49.7}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 1
-    LaneNodeName: shops
-    Why: in at the door beside the general stores
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.hardware_door
-    Position: {x: -128.2, y: 49.7}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 1
-    LaneNodeName: hardware
-    Why: in at the door beside the hardware
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.hotel_door
-    Position: {x: -102.4, y: 50.2}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 1
-    LaneNodeName: hotel
-    Why: in at the hotel door
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.chandlery_door
-    Position: {x: -138.8, y: 68.3}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 1
-    LaneNodeName: post
-    Why: in at the door beside the chandlery
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.grocer_door
-    Position: {x: -129, y: 68.3}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 1
-    LaneNodeName: main_corner
-    Why: in at the door beside the green grocer
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.bread_stall
-    Position: {x: -141.6, y: 35.15}
-    StandHeadingDegrees: 0
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: market
-    Why: at the bread stall
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.produce_stall
-    Position: {x: -145.4, y: 35.05}
-    StandHeadingDegrees: 0
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: market
-    Why: at the produce stall
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.fish_stall
-    Position: {x: -125, y: 35.05}
-    StandHeadingDegrees: 0
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: promenade_west
-    Why: at the fish stall
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.flower_stall
-    Position: {x: -66.6, y: 35.2}
-    StandHeadingDegrees: 0
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: promenade_east
-    Why: at the flower stall
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.post_window
-    Position: {x: -146.2, y: 68.1}
-    StandHeadingDegrees: 0
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: post
-    Why: at the post office window
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.main_kerb
-    Position: {x: -133, y: 67.9}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: main_corner
-    Why: on the walk, looking down Main Street
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.stores_window
-    Position: {x: -131.4, y: 48.6}
-    StandHeadingDegrees: 0
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: shops
-    Why: at the hardware window
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.hotel_walk
-    Position: {x: -99.5, y: 48.7}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: hotel
-    Why: outside the hotel, looking at the harbour
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.chapel_walk
-    Position: {x: -73.4, y: 48.3}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: chapel
-    Why: at the foot of the chapel steps
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.exchange_walk
-    Position: {x: -54.2, y: 48.3}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: exchange
-    Why: outside the exchange
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.rail_west
-    Position: {x: -105, y: 33.5}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: promenade_hotel
-    Why: at the rail, watching the water
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.rail_middle
-    Position: {x: -90, y: 33.5}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: promenade_middle
-    Why: at the rail, watching the water
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.rail_east
-    Position: {x: -61, y: 33.5}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: promenade_east
-    Why: at the rail, watching the water
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
-  - Id: station.finnigans.bus_stop
-    Position: {x: -71.4, y: 35.6}
-    StandHeadingDegrees: 180
-    Interior: {fileID: 0}
-    OutOfSight: 0
-    LaneNodeName: promenade_east
-    Why: by the bus shelter
-    Storey: 0
-    StairApproach: []
-    StairHead: {x: 0, y: 0}
-    InsideWay: []
 --- !u!1001 &696853994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18739,6 +18662,139 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &930462825
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930462826}
+  - component: {fileID: 930462829}
+  - component: {fileID: 930462828}
+  - component: {fileID: 930462827}
+  m_Layer: 0
+  m_Name: vehicle.finnigans_freight_reefer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &930462826
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930462825}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -31.6, y: 45.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 317692141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &930462827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930462825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
+  _vehicle: {fileID: 11400000, guid: 35003f1efa627174991fcbcce27cc8ce, type: 2}
+  _drivable: 0
+  _lent: 0
+  _offerId: 
+  _cargoKey: 
+  _instanceId: 
+  _region: 
+  _paint: {fileID: 0}
+  _paintKey: 
+--- !u!60 &930462828
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930462825}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.7970569, y: -4.8100014}
+      - {x: 0.7970566, y: 3.640001}
+      - {x: -0.79705703, y: 3.6400008}
+      - {x: -0.79705673, y: -4.810001}
+  m_UseDelaunayMesh: 1
+--- !u!50 &930462829
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930462825}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &932320879
 GameObject:
   m_ObjectHideFlags: 0
@@ -19274,166 +19330,6 @@ SpriteRenderer:
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 8, y: 5.78125}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!1 &969729469
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 969729470}
-  - component: {fileID: 969729475}
-  - component: {fileID: 969729474}
-  - component: {fileID: 969729473}
-  - component: {fileID: 969729472}
-  - component: {fileID: 969729471}
-  m_Layer: 0
-  m_Name: FinnigansPasserBy3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &969729470
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 969729469}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -102.4, y: 50.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 683158861}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &969729471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 969729469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
-  _routine: {fileID: 11400000, guid: 22e9a603c0cdd453a97a0ce571a85c93, type: 2}
-  _stations: {fileID: 683158863}
-  _lanes: {fileID: 683158862}
-  _renderer: {fileID: 969729475}
-  _regionHere: 
---- !u!114 &969729472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 969729469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
-  _dynamic: 1
-  _baseOrder: 1202
-  _orderPerUnit: 4
-  _minOrder: 2
-  _maxOrder: 2402
-  _pivotYOffset: 0
---- !u!114 &969729473
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 969729469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
-  _build: {fileID: 11400000, guid: 5db0a8d5cda481d5a43d674315c99399, type: 2}
---- !u!114 &969729474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 969729469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
-  _initialHeadingDegrees: 180
-  _speedSmoothingSeconds: 0.08
-  _headingMinSpeed: 0.05
---- !u!212 &969729475
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 969729469}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1001
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2, y: 2.875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -20416,6 +20312,166 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3703370951144126903, guid: 05b99877cf7fe23489361461bd5b4bb6, type: 3}
   m_PrefabInstance: {fileID: 1019214512}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1026970680
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1026970681}
+  - component: {fileID: 1026970686}
+  - component: {fileID: 1026970685}
+  - component: {fileID: 1026970684}
+  - component: {fileID: 1026970683}
+  - component: {fileID: 1026970682}
+  m_Layer: 0
+  m_Name: FinnigansPasserBy1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1026970681
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026970680}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -137, y: 49.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1581571570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1026970682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026970680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
+  _routine: {fileID: 11400000, guid: 02e48ae25e0c132d0e8c410ed7c408c0, type: 2}
+  _stations: {fileID: 1581571572}
+  _lanes: {fileID: 1581571571}
+  _renderer: {fileID: 1026970686}
+  _regionHere: 
+--- !u!114 &1026970683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026970680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
+  _dynamic: 1
+  _baseOrder: 1202
+  _orderPerUnit: 4
+  _minOrder: 2
+  _maxOrder: 2402
+  _pivotYOffset: 0
+--- !u!114 &1026970684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026970680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
+  _build: {fileID: 11400000, guid: d1af019ea138232211e958a790061581, type: 2}
+--- !u!114 &1026970685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026970680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
+  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  _initialHeadingDegrees: 180
+  _speedSmoothingSeconds: 0.08
+  _headingMinSpeed: 0.05
+--- !u!212 &1026970686
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026970680}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1003
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 2.875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1001 &1073905723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22339,166 +22395,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &1276132619
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1276132620}
-  - component: {fileID: 1276132625}
-  - component: {fileID: 1276132624}
-  - component: {fileID: 1276132623}
-  - component: {fileID: 1276132622}
-  - component: {fileID: 1276132621}
-  m_Layer: 0
-  m_Name: FinnigansPasserBy5
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1276132620
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276132619}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -129, y: 68.3, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 683158861}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1276132621
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276132619}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
-  _routine: {fileID: 11400000, guid: a41d9c1c6da4daafa29dc9d57e78f9b9, type: 2}
-  _stations: {fileID: 683158863}
-  _lanes: {fileID: 683158862}
-  _renderer: {fileID: 1276132625}
-  _regionHere: 
---- !u!114 &1276132622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276132619}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
-  _dynamic: 1
-  _baseOrder: 1202
-  _orderPerUnit: 4
-  _minOrder: 2
-  _maxOrder: 2402
-  _pivotYOffset: 0
---- !u!114 &1276132623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276132619}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
-  _build: {fileID: 11400000, guid: 2dba5b06580abc2fd8feb69fb1fc1eb3, type: 2}
---- !u!114 &1276132624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276132619}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
-  _initialHeadingDegrees: 180
-  _speedSmoothingSeconds: 0.08
-  _headingMinSpeed: 0.05
---- !u!212 &1276132625
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276132619}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 929
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2, y: 2.875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
 --- !u!1001 &1281821846
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23124,6 +23020,39 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1376496714
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376496715}
+  m_Layer: 0
+  m_Name: FinnigansLife
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1376496715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376496714}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 317692141}
+  - {fileID: 1581571570}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1376854995
 GameObject:
   m_ObjectHideFlags: 0
@@ -24428,7 +24357,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3703370951144126903, guid: 05b99877cf7fe23489361461bd5b4bb6, type: 3}
   m_PrefabInstance: {fileID: 1564861975}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1571013844
+--- !u!1 &1581571569
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -24436,158 +24365,337 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1571013845}
-  - component: {fileID: 1571013850}
-  - component: {fileID: 1571013849}
-  - component: {fileID: 1571013848}
-  - component: {fileID: 1571013847}
-  - component: {fileID: 1571013846}
+  - component: {fileID: 1581571570}
+  - component: {fileID: 1581571571}
+  - component: {fileID: 1581571572}
+  - component: {fileID: 1581571573}
   m_Layer: 0
-  m_Name: FinnigansPasserBy4
+  m_Name: PassersBy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1571013845
+--- !u!4 &1581571570
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571013844}
+  m_GameObject: {fileID: 1581571569}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -138.8, y: 68.3, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 683158861}
+  m_Children:
+  - {fileID: 1026970681}
+  - {fileID: 531215694}
+  - {fileID: 273625843}
+  - {fileID: 393121761}
+  - {fileID: 453453664}
+  m_Father: {fileID: 1376496715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1571013846
+--- !u!114 &1581571571
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571013844}
+  m_GameObject: {fileID: 1581571569}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
+  m_Script: {fileID: 11500000, guid: 85951bb4abfb8654fad097c2a48b7f5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
-  _routine: {fileID: 11400000, guid: c445c7c410802b6ea1080e47a703ff76, type: 2}
-  _stations: {fileID: 683158863}
-  _lanes: {fileID: 683158862}
-  _renderer: {fileID: 1571013850}
-  _regionHere: 
---- !u!114 &1571013847
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineLanes
+  _nodePositions:
+  - {x: -122.9, y: 48.1}
+  - {x: -128.2, y: 48.1}
+  - {x: -137, y: 48.1}
+  - {x: -147.5, y: 48.1}
+  - {x: -102.4, y: 48.1}
+  - {x: -90.2, y: 48.1}
+  - {x: -73.4, y: 48.1}
+  - {x: -52, y: 48.1}
+  - {x: -122.6, y: 34.95}
+  - {x: -138.1, y: 34.95}
+  - {x: -102, y: 34.95}
+  - {x: -89.3, y: 34.95}
+  - {x: -62, y: 34.95}
+  - {x: -124.8, y: 67.75}
+  - {x: -147.5, y: 67.75}
+  _nodeParents: ffffffff00000000010000000200000000000000040000000500000006000000000000000800000008000000050000000b000000000000000d000000
+  _nodeNames:
+  - water_corner
+  - hardware
+  - shops
+  - shops_west
+  - hotel
+  - hotel_corner
+  - chapel
+  - exchange
+  - promenade_west
+  - market
+  - promenade_hotel
+  - promenade_middle
+  - promenade_east
+  - main_corner
+  - post
+  _viaStart: 0000000000000000000000000000000000000000030000000300000006000000060000000900000009000000090000000c0000000f00000011000000
+  _viaCount: 000000000000000000000000000000000300000000000000030000000000000003000000000000000000000003000000030000000200000000000000
+  _via:
+  - {x: -115.2, y: 48.1}
+  - {x: -116.3, y: 49.9}
+  - {x: -122.3, y: 49.9}
+  - {x: -82.2, y: 48.1}
+  - {x: -82.7, y: 49.9}
+  - {x: -88.6, y: 49.9}
+  - {x: -122.7, y: 38.2}
+  - {x: -124, y: 40.4}
+  - {x: -124, y: 47.6}
+  - {x: -89.3, y: 38.6}
+  - {x: -90.2, y: 41}
+  - {x: -90.2, y: 47}
+  - {x: -85.2, y: 34.95}
+  - {x: -86.2, y: 35.7}
+  - {x: -88, y: 35.7}
+  - {x: -124.8, y: 60.2}
+  - {x: -123.1, y: 58.8}
+--- !u!114 &1581571572
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571013844}
+  m_GameObject: {fileID: 1581571569}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
+  m_Script: {fileID: 11500000, guid: b62134dab38776c42951df356e3588ca, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
-  _dynamic: 1
-  _baseOrder: 1202
-  _orderPerUnit: 4
-  _minOrder: 2
-  _maxOrder: 2402
-  _pivotYOffset: 0
---- !u!114 &1571013848
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineStations
+  _stations:
+  - Id: station.finnigans.stores_door
+    Position: {x: -137, y: 49.7}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 1
+    LaneNodeName: shops
+    Why: in at the door beside the general stores
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.hardware_door
+    Position: {x: -128.2, y: 49.7}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 1
+    LaneNodeName: hardware
+    Why: in at the door beside the hardware
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.hotel_door
+    Position: {x: -102.4, y: 50.2}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 1
+    LaneNodeName: hotel
+    Why: in at the hotel door
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.chandlery_door
+    Position: {x: -138.8, y: 68.3}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 1
+    LaneNodeName: post
+    Why: in at the door beside the chandlery
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.grocer_door
+    Position: {x: -129, y: 68.3}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 1
+    LaneNodeName: main_corner
+    Why: in at the door beside the green grocer
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.bread_stall
+    Position: {x: -141.6, y: 35.15}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: market
+    Why: at the bread stall
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.produce_stall
+    Position: {x: -145.4, y: 35.05}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: market
+    Why: at the produce stall
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.fish_stall
+    Position: {x: -125, y: 35.05}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: promenade_west
+    Why: at the fish stall
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.flower_stall
+    Position: {x: -66.6, y: 35.2}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: promenade_east
+    Why: at the flower stall
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.post_window
+    Position: {x: -146.2, y: 68.1}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: post
+    Why: at the post office window
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.main_kerb
+    Position: {x: -133, y: 67.9}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: main_corner
+    Why: on the walk, looking down Main Street
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.stores_window
+    Position: {x: -131.4, y: 48.6}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: shops
+    Why: at the hardware window
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.hotel_walk
+    Position: {x: -99.5, y: 48.7}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: hotel
+    Why: outside the hotel, looking at the harbour
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.chapel_walk
+    Position: {x: -73.4, y: 48.3}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: chapel
+    Why: at the foot of the chapel steps
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.exchange_walk
+    Position: {x: -54.2, y: 48.3}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: exchange
+    Why: outside the exchange
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.rail_west
+    Position: {x: -105, y: 33.5}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: promenade_hotel
+    Why: at the rail, watching the water
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.rail_middle
+    Position: {x: -90, y: 33.5}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: promenade_middle
+    Why: at the rail, watching the water
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.rail_east
+    Position: {x: -61, y: 33.5}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: promenade_east
+    Why: at the rail, watching the water
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+  - Id: station.finnigans.bus_stop
+    Position: {x: -71.4, y: 35.6}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: promenade_east
+    Why: by the bus shelter
+    Storey: 0
+    StairApproach: []
+    StairHead: {x: 0, y: 0}
+    InsideWay: []
+--- !u!114 &1581571573
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571013844}
+  m_GameObject: {fileID: 1581571569}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
+  m_Script: {fileID: 11500000, guid: 67f848295c367864192c756e62ec86c9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
-  _build: {fileID: 11400000, guid: 190812c5683e6f3c6a070cb0494b26da, type: 2}
---- !u!114 &1571013849
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571013844}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: b20094509ca991840b8df1a2519c731f, type: 2}
-  _initialHeadingDegrees: 180
-  _speedSmoothingSeconds: 0.08
-  _headingMinSpeed: 0.05
---- !u!212 &1571013850
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571013844}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 929
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 988208639, guid: 6ca6213b07b0b934488f59382f24bf31, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2, y: 2.875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PassersByDays
+  _leadHours: 0.5
 --- !u!1 &1584175511
 GameObject:
   m_ObjectHideFlags: 0
@@ -26174,6 +26282,139 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1696883735
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1696883736}
+  - component: {fileID: 1696883739}
+  - component: {fileID: 1696883738}
+  - component: {fileID: 1696883737}
+  m_Layer: 0
+  m_Name: vehicle.finnigans_hotel_van
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1696883736
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696883735}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -97.4, y: 42.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 317692141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1696883737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696883735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
+  _vehicle: {fileID: 11400000, guid: d7d405b70eec4b688dd4a1b1630ba292, type: 2}
+  _drivable: 0
+  _lent: 0
+  _offerId: 
+  _cargoKey: 
+  _instanceId: 
+  _region: 
+  _paint: {fileID: 0}
+  _paintKey: 
+--- !u!60 &1696883738
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696883735}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.5900792, y: -2.4060006}
+      - {x: 0.59007907, y: 2.4060004}
+      - {x: -0.5900792, y: 2.4060006}
+      - {x: -0.59007907, y: -2.4060004}
+  m_UseDelaunayMesh: 1
+--- !u!50 &1696883739
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696883735}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1708308455
 GameObject:
   m_ObjectHideFlags: 0
@@ -27166,6 +27407,139 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1790733087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1790733088}
+  - component: {fileID: 1790733091}
+  - component: {fileID: 1790733090}
+  - component: {fileID: 1790733089}
+  m_Layer: 0
+  m_Name: vehicle.finnigans_market_stake
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1790733088
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790733087}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -134.6, y: 42.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 317692141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1790733089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790733087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
+  _vehicle: {fileID: 11400000, guid: 0c872bea3527fff48a7b5dfdd12c4590, type: 2}
+  _drivable: 0
+  _lent: 0
+  _offerId: 
+  _cargoKey: 
+  _instanceId: 
+  _region: 
+  _paint: {fileID: 0}
+  _paintKey: 
+--- !u!60 &1790733090
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790733087}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.7906291, y: -4.190001}
+      - {x: 0.79062873, y: 3.5000007}
+      - {x: -0.79062915, y: 3.5000007}
+      - {x: -0.7906288, y: -4.190001}
+  m_UseDelaunayMesh: 1
+--- !u!50 &1790733091
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790733087}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &1795270473
 GameObject:
   m_ObjectHideFlags: 0
@@ -27436,166 +27810,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5037594704861807625, guid: 938dec5b68191bb48ac19d6dd5138c44, type: 3}
   m_PrefabInstance: {fileID: 1808227457}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1811857795
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1811857796}
-  - component: {fileID: 1811857801}
-  - component: {fileID: 1811857800}
-  - component: {fileID: 1811857799}
-  - component: {fileID: 1811857798}
-  - component: {fileID: 1811857797}
-  m_Layer: 0
-  m_Name: FinnigansPasserBy1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1811857796
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1811857795}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -137, y: 49.7, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 683158861}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1811857797
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1811857795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 530e5d011ef68ef448317f6060e2c3d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.VillagerRoutine
-  _routine: {fileID: 11400000, guid: 02e48ae25e0c132d0e8c410ed7c408c0, type: 2}
-  _stations: {fileID: 683158863}
-  _lanes: {fileID: 683158862}
-  _renderer: {fileID: 1811857801}
-  _regionHere: 
---- !u!114 &1811857798
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1811857795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
-  _dynamic: 1
-  _baseOrder: 1202
-  _orderPerUnit: 4
-  _minOrder: 2
-  _maxOrder: 2402
-  _pivotYOffset: 0
---- !u!114 &1811857799
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1811857795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 883294108ac32b44899d18836721ab4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.HeronViewGolferColours
-  _build: {fileID: 11400000, guid: d1af019ea138232211e958a790061581, type: 2}
---- !u!114 &1811857800
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1811857795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1b17ccfdf2f57149a3a8d03c1a6e8b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.IsoCharacterSprite
-  _visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
-  _initialHeadingDegrees: 180
-  _speedSmoothingSeconds: 0.08
-  _headingMinSpeed: 0.05
---- !u!212 &1811857801
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1811857795}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1003
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2, y: 2.875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
 --- !u!115 &1813029897
 MonoScript:
   m_ObjectHideFlags: 0
@@ -28938,139 +29152,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &1980224747
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1980224748}
-  - component: {fileID: 1980224751}
-  - component: {fileID: 1980224750}
-  - component: {fileID: 1980224749}
-  m_Layer: 0
-  m_Name: vehicle.finnigans_freight_reefer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1980224748
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980224747}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -31.6, y: 45.4, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2124746498}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1980224749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980224747}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
-  _vehicle: {fileID: 11400000, guid: 35003f1efa627174991fcbcce27cc8ce, type: 2}
-  _drivable: 0
-  _lent: 0
-  _offerId: 
-  _cargoKey: 
-  _instanceId: 
-  _region: 
-  _paint: {fileID: 0}
-  _paintKey: 
---- !u!60 &1980224750
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980224747}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.7970569, y: -4.8100014}
-      - {x: 0.7970566, y: 3.640001}
-      - {x: -0.79705703, y: 3.6400008}
-      - {x: -0.79705673, y: -4.810001}
-  m_UseDelaunayMesh: 1
---- !u!50 &1980224751
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980224747}
-  m_BodyType: 2
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!1 &1983446195
 GameObject:
   m_ObjectHideFlags: 0
@@ -30566,39 +30647,6 @@ Transform:
   - {fileID: 763229916}
   m_Father: {fileID: 575563319}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2123113090
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2123113091}
-  m_Layer: 0
-  m_Name: FinnigansLife
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2123113091
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2123113090}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2124746498}
-  - {fileID: 683158861}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2123202225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30733,40 +30781,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3703370951144126903, guid: 05b99877cf7fe23489361461bd5b4bb6, type: 3}
   m_PrefabInstance: {fileID: 2123202225}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2124746497
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2124746498}
-  m_Layer: 0
-  m_Name: ParkedVehicles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2124746498
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2124746497}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 387875556}
-  - {fileID: 175220984}
-  - {fileID: 1980224748}
-  m_Father: {fileID: 2123113091}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -30778,4 +30792,4 @@ SceneRoots:
   - {fileID: 917759678}
   - {fileID: 1721190324}
   - {fileID: 92570788}
-  - {fileID: 2123113091}
+  - {fileID: 1376496715}

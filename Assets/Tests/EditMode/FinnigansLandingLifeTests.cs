@@ -201,6 +201,45 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(used.Count, Is.EqualTo(5), "the crossings they use");
         }
 
+        /// <summary>Every person, on an ordinary day and on their weekly one, with a gale come on at any hour of it: nobody is out in it, at the rail or on the way home.</summary>
+        [Test]
+        public void WhateverHourAGaleComesOn_NobodyIsOutInIt()
+        {
+            const float Lead = 0.5f, Blows = 4f;
+            var config = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            float perHour = config.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            var lanes = _life.GetComponentInChildren<RoutineLanes>(true);
+            var stations = _life.GetComponentInChildren<RoutineStations>(true);
+            var caught = new SortedSet<string>(StringComparer.Ordinal);
+            int atTheRail = 0;
+            float earliest = 0f, roundTrip = 0f;
+            foreach (var routine in _life.GetComponentsInChildren<VillagerRoutine>(true).Select(w => w.Routine))
+                foreach (int day in new[] { 0, config.MarketDayIndex })
+                {
+                    var entries = RoutineLegs.EntriesFor(routine, day, config.DaysPerWeek, out int weekly);
+                    var hours = new float[entries.Length];
+                    RoutineLegs.DepartureHours(routine, entries, weekly, day, 1234, hours);
+                    var stops = RoutinePlanner.OwnRegionStops(routine, entries, hours, stations, out string problem);
+                    Assert.That(stops, Is.Not.Null, problem);
+                    var walks = PassersByDays.WalksOf(routine, lanes, perHour);
+                    for (float from = 0f; from < 24f; from += 0.5f)
+                    {
+                        if (stops[RoutineSchedule.BlockIndexAt(from, hours)].Station.Id.Contains("rail")) atTheRail++;
+                        var kept = PassersByDays.HomeInAGale(stops, stops[^1], h => h >= from && h < from + Blows, Lead, walks);
+                        var plan = RoutinePlanner.BuildFromStops(routine.Id, kept, lanes, routine.WalkSpeedMetresPerSecond, routine.CatchUpSpeedMetresPerSecond, out _, out problem, perHour);
+                        Assert.That(plan, Is.Not.Null, problem);
+                        for (int b = 1; b < plan.BlockCount; b++)
+                            if (kept[b].ArriveBy) { earliest = Mathf.Max(earliest, from - plan.DepartureHours[b]); roundTrip = Mathf.Max(roundTrip, plan.TravelHours(b, perHour) + plan.TravelHours(b - 1, perHour)); }
+                        for (float h = from; h < Mathf.Min(24f, from + Blows); h += 0.1f)
+                            if (plan.SampleAt(h, perHour).Shelter != RoutineShelter.OutOfSight) caught.Add(routine.Id + ", day " + day + ", a gale at " + from + ": out at " + h.ToString("0.0"));
+                    }
+                }
+            Debug.Log("[finnigans] the first to go in leaves " + earliest.ToString("0.00") + " h before the gale; the longest walk out and home is " + roundTrip.ToString("0.00") + " h");
+            Assert.That(earliest, Is.LessThan(2.5f), "nobody runs home from a wind that is hours off");
+            Assert.That(atTheRail, Is.GreaterThan(20), "the rail was tried");
+            Assert.That(caught, Is.Empty);
+        }
+
         [Test]
         public void PassersBy_AreNobodyWeKnow_HaveNothingToSay_AndGoHome()
         {

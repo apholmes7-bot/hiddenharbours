@@ -100,6 +100,7 @@ namespace HiddenHarbours.App.Editor
                 LaneNodeName = s.Get("node").Text, Why = s.Get("why").Text, OutOfSight = s.Has("hidden")
             }).ToArray());
 
+            root.AddComponent<PassersByDays>();   // the market's day, and home in a gale
             foreach (var person in record.Get("people").Items)
             {
                 var day = FinnigansLandingWays.Load<RoutineDef>(Days + person.Text + "Routine.asset");

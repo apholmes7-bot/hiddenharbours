@@ -15,6 +15,9 @@ namespace HiddenHarbours.World
         /// <summary>How finely a day is asked for its wind.</summary>
         public const float StepHours = 0.25f;
 
+        /// <summary>An outing is worth making for this many game hours at the place; with less than that before the walk home from a gale, it is not made.</summary>
+        public const float StayHours = 0.5f;
+
         [Tooltip("They are off the street this many game hours before a gale comes on, and stay in as long after it.")]
         [SerializeField, Min(0f)] float _leadHours = 0.5f;
 
@@ -72,9 +75,7 @@ namespace HiddenHarbours.World
             }
             if (environment is IWaveWindSource wind)
             {
-                double start = (double)dayIndex * secondsPerGameHour * RoutineSchedule.HoursPerDay;
-                bool Gale(float hour) => wind.WaveWindAt(start + (double)hour * secondsPerGameHour).SeaState01 >= (int)SeaState.Gale / (float)(int)SeaState.Storm;
-                RoutineStop[] kept = HomeInAGale(stops, home, Gale, _leadHours);
+                RoutineStop[] kept = HomeInAGale(stops, home, GaleOn(wind, dayIndex, secondsPerGameHour), _leadHours, WalksOf(routine, villager.Lanes, secondsPerGameHour));
                 changed |= !ReferenceEquals(kept, stops);
                 stops = kept;
             }
@@ -83,8 +84,28 @@ namespace HiddenHarbours.World
                                                  out blockInteriors, out string _, secondsPerGameHour);
         }
 
-        /// <summary>The day with everybody at <paramref name="home"/> while <paramref name="gale"/> blows; the very same stops on a day without one.</summary>
-        public static RoutineStop[] HomeInAGale(RoutineStop[] stops, in RoutineStop home, System.Func<float, bool> gale, float leadHours)
+        /// <summary>How many game hours <paramref name="routine"/>'s person walks from one place to another.</summary>
+        public static System.Func<RoutineStop, RoutineStop, float> WalksOf(RoutineDef routine, RoutineLanes lanes, float secondsPerGameHour) => (from, to) =>
+        {
+            if (from.Station.Id == to.Station.Id) return 0f;
+            from.DepartureHour = 0f; to.DepartureHour = RoutineSchedule.HoursPerDay / 2f; to.ArriveBy = false;
+            RoutinePlan walk = RoutinePlanner.BuildFromStops(routine.Id, new[] { from, to }, lanes, routine.WalkSpeedMetresPerSecond, routine.CatchUpSpeedMetresPerSecond, out _, out _, secondsPerGameHour);
+            return walk != null ? walk.TravelHours(1, secondsPerGameHour) : 0f;
+        };
+
+        /// <summary>Whether a gale blows at an hour of this day (past 24 is the next one). Asked of the wind's own law, so it follows from the seed and the clock; anything short of a gale is no reason to go in.</summary>
+        public static System.Func<float, bool> GaleOn(IWaveWindSource wind, int dayIndex, float secondsPerGameHour)
+        {
+            double start = (double)dayIndex * secondsPerGameHour * RoutineSchedule.HoursPerDay;
+            return hour => wind.WaveWindAt(start + (double)hour * secondsPerGameHour).SeaState01 >= (int)SeaState.Gale / (float)(int)SeaState.Storm;
+        }
+
+        /// <summary>
+        /// The day with everybody at <paramref name="home"/> while <paramref name="gale"/> blows; the very same stops on a day without one.
+        /// They are through the door by then, however far they walk: an outing they could not be back from, by <paramref name="walkHours"/> there
+        /// and home, is not made. Everything that fits is.
+        /// </summary>
+        public static RoutineStop[] HomeInAGale(RoutineStop[] stops, RoutineStop home, System.Func<float, bool> gale, float leadHours, System.Func<RoutineStop, RoutineStop, float> walkHours)
         {
             int steps = Mathf.RoundToInt(RoutineSchedule.HoursPerDay / StepHours), lead = Mathf.CeilToInt(leadHours / StepHours);
             var blows = new bool[steps];
@@ -111,7 +132,21 @@ namespace HiddenHarbours.World
             for (int i = 0; i < steps; i++)
             {
                 float hour = i * StepHours;
-                if (blows[i]) { Go(home, hour); continue; }
+                if (blows[i])
+                {
+                    if (i > 0 && !blows[i - 1])
+                    {
+                        // already for home at their own hour, but not to be there in time: they set off sooner
+                        if (day.Count > 1 && day[^1].Station.Id == home.Station.Id && day[^1].DepartureHour + walkHours(day[^2], home) > hour) day.RemoveAt(day.Count - 1);
+                        while (day.Count > 1 && day[^1].Station.Id != home.Station.Id && day[^1].DepartureHour + walkHours(day[^2], day[^1]) + StayHours + walkHours(day[^1], home) > hour)
+                            day.RemoveAt(day.Count - 1);
+                    }
+                    last = day.Count > 0 ? day[^1].Station.Id : null;
+                    RoutineStop indoors = home;
+                    indoors.ArriveBy = i > 0;
+                    Go(indoors, hour);
+                    continue;
+                }
                 if (i == 0 || blows[i - 1]) Go(stops[RoutineSchedule.BlockIndexAt(hour, hours)], hour);
                 for (int s = 0; s < stops.Length; s++) if (hours[s] >= hour && hours[s] < hour + StepHours) Go(stops[s], hours[s]);
             }
