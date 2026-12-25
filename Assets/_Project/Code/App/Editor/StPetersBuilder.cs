@@ -1561,6 +1561,7 @@ namespace HiddenHarbours.App.Editor
                 TideMean         = TideMean,        // St Peters' BIG tide (±2.2 m) so the bar bares + floods
                 TideAmplitude    = TideAmplitude,
                 TidePhaseHours   = TidePhaseHours,
+                Wind             = AssetDatabase.LoadAssetAtPath<WindProfileDef>(StPetersLayerRefresh.WindAssetPath),
             });
 
             // --- ISLAND GROUND: PAINTED now, by StPetersShorePainter further down -----------------------

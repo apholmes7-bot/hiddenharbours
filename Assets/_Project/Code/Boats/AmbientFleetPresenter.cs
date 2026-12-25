@@ -227,7 +227,8 @@ namespace HiddenHarbours.Boats
             {
                 var fleet = _fleets[i];
                 if (!fleet.Active) continue;
-                if (clock.DayIndex != fleet.PlannedDayIndex) PlanFleetDay(fleet);   // fishers shift grounds daily
+                if (clock.DayIndex != fleet.PlannedDayIndex || GameServices.Environment.WorldSeed != fleet.PlannedSeed)
+                    PlanFleetDay(fleet);   // fishers shift grounds daily, and a new game is another sea
                 UpdateFleet(fleet, clock, dt, slowTick);
             }
         }
@@ -437,6 +438,7 @@ namespace HiddenHarbours.Boats
 
             var def = fleet.Def;
             fleet.PlannedDayIndex = clock.DayIndex;
+            fleet.PlannedSeed = env.WorldSeed;
 
             // The tide's all-time floor (spring low): the depth gate that makes routes safe at EVERY phase.
             TideProfile profile = env.ActiveTideProfile;
@@ -821,6 +823,7 @@ namespace HiddenHarbours.Boats
             public GameObject Root;
             public bool Active;
             public int PlannedDayIndex = int.MinValue;
+            public int PlannedSeed;
             public Fisher[] Boats = System.Array.Empty<Fisher>();
             public Vector2[] BoatPositions = System.Array.Empty<Vector2>();
             public AmbientFleetWater Water;       // measured once per terrain and tide floor (WaterFor)
