@@ -1,7 +1,7 @@
 {
  "schema": "east-point/lamps@2",
  "note": "every light of the night comes from one of these fittings, or from a boat or a lorry. at: where the lamp hangs, in region metres on the map; heightM above the ground there; reachM and colour as the pictures use them, for the game side to tune. when: the lamp is there only while the thing it hangs on is. Where bake/east-point.json gives a lamp less, this list rules. The ice, the breakwater and the point have few: the dark there is meant.",
- "kinds": {"incandescent":207,"led":1,"light":1,"navigation":2,"metalHalide":15,"fire":2},
+ "kinds": {"incandescent":207,"led":1,"light":1,"navigation":3,"metalHalide":15,"fire":2},
  "sea_lights": [
   {"id":"light.epw","what":"the lighthouse","at":[-232,105],"character":"one long white flash every eight seconds (proposed): her own","lit":"dusk to dawn, and all day in a storm or a fog","serves":"the way in from both sea doors, and the ships' lane in the strait"},
   {"id":"light.epw_gap_red","what":"red, to starboard coming in","at":[-242,-34],"character":"red, two seconds lit and two dark (proposed)","lit":"dusk to dawn, and all day in a storm or a fog"},
@@ -236,6 +236,7 @@
   {"id":"lamp.epw_sale_desk_1","type":"incandescent","at":[-22.71,42.65],"heightM":1.42,"reachM":7.5,"colour":"#ffcd80","on":"place.epw_sale_desk_1","what":"the clerk writes by it","when":{"hours":[[3.6,8.2]],"weather":"!storm"},"lit":"dusk to dawn, and all day in a storm or a fog"},
   {"id":"lamp.epw_fire_barrel_1","type":"fire","at":[197.66,-83.01],"heightM":1,"reachM":5,"colour":"#ff9646","on":"place.epw_fire_barrel_1","what":"a fire in a drum","when":{"weather":"!storm","season":"winter"},"lit":{"hours":[[8,12],[13,17]]}},
   {"id":"lamp.epw_fire_barrel_2","type":"fire","at":[45.06,-32.76],"heightM":1,"reachM":5,"colour":"#ff9646","on":"place.epw_fire_barrel_2","what":"a fire in a drum","when":{"weather":"!storm"},"lit":{"hours":[[19.5,24],[0,0.8]]}},
-  {"id":"lamp.epw_road_bar_1","type":"incandescent","at":[476,85.28],"heightM":1.4,"reachM":7.5,"colour":"#ffb040","on":"place.epw_road_bar_1","what":"the road-works lamp","lit":"dusk to dawn, and all day in a storm or a fog"}
+  {"id":"lamp.epw_road_bar_1","type":"incandescent","at":[476,85.28],"heightM":1.4,"reachM":7.5,"colour":"#ffb040","on":"place.epw_road_bar_1","what":"the road-works lamp","lit":"dusk to dawn, and all day in a storm or a fog"},
+  {"id":"lamp.epw_bell_1","type":"navigation","at":[-329.81,40.01],"heightM":3.5,"reachM":2.4,"colour":"#4be08a","on":"mark.epw_bell","what":"flashes green","lit":"dusk to dawn, and all day in a storm or a fog"}
  ]
 }

@@ -28,7 +28,7 @@ node review.cjs [2 to 12]        the review sheets, once those are drawn
 
 | Folder | What it is |
 |---|---|
-| `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. The rest is written by `build.cjs` |
+| `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. The rest is written: the trodden picture by `winter.cjs`, `cliffs.json` by `cliffs.cjs`, all else by `build.cjs`. Run all three after a change; no check notices an old `cliffs.json` |
 | `buildings/` | 49 pieces: the 46 buildings, the ice chute, the covered belt and the fuel pumps |
 | `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`: 210 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
 | `place/` | where things, lamps, people, boats, floats and sounds are, and when |
@@ -45,4 +45,4 @@ Everything is seeded by name: the same pictures every time.
 
 A **normal** is in view space: x right, y up, z to the camera, `(n x .5 + .5) x 255`; empty is 128, 128, 255. A **height** is `R x 256 + G`, millimetres above -10 m, counted from the ground at the piece's own pivot.
 
-To add a building: copy the shape of a file in `buildings/`, give it a lot in `ground/places.cjs` and a line in `LOTS` in `scenes/world.cjs`; build, bake, lists, checks. To move a thing: change its numbers in `place/`, then `lists/build.cjs` and the checks.
+To add a building: copy the shape of a file in `buildings/`, give it a lot in `ground/places.cjs` and a line in `LOTS` in `scenes/world.cjs`; the three of `ground/`, bake, lists, checks. To move a thing: change its numbers in `place/`, then `lists/build.cjs` and the checks.

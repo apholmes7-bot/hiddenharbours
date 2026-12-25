@@ -1,15 +1,15 @@
 {
  "schema": "east-point/bake@1",
  "ppu": 32,
- "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x, y, width, height in pixels from the top left of the day picture. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766. metres: across, deep and high, true metres; but for the floors, deck_, walk_ and floor_snow, whose depth is in metres of the map, because a floor is laid on it at 32 px both ways.",
+ "note": "pivotPx from the top left corner of the layer, pivotUnity from the bottom left, 0 to 1. at: where the piece lies on its sheet, from the top left. Every layer meets its day picture when the pivots meet. doors: x, y, width, height in pixels from the top left of the day picture. Lamps here say where a fitting is on its picture; lists/lamps.json says how far it reaches, what colour it is and when it burns. Depth is drawn at 0.643 and height at 0.766. metres: across, deep and high, true metres; but for the floors, deck_, walk_ and floor_snow, whose depth is in metres of the map, because a floor is laid on it at 32 px both ways. On a piece that holds a hull, liftM is how high the keel it is drawn for stands and keelNorthM how many true metres north of the pivot that keel lies: both are in the picture already, so lay the piece at its own place. Only the two boats under ashore, in lists/placements.json, are raised by their liftM, x 0.766 m of map.",
  "spaces": {
   "normal": "view space: x right, y up, z to the camera; (n x .5 + .5) x 255; empty 128,128,255",
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
   "pictures": 312,
-  "bytesOnDisk": 2614694,
-  "bytesInMemory": 256300792
+  "bytesOnDisk": 2627322,
+  "bytesInMemory": 257810316
  },
  "pieces": {
   "auction_hall": {
@@ -6678,6 +6678,23 @@
       0.5,
       0.233
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1833,
+      1
+     ],
+     "w": 84,
+     "h": 34,
+     "pivotPx": [
+      43,
+      57
+     ],
+     "pivotUnity": [
+      0.512,
+      -0.676
+     ]
     }
    },
    "what": "a cut block, over the tides",
@@ -6863,6 +6880,23 @@
      "pivotUnity": [
       0.5,
       0.298
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      811,
+      1
+     ],
+     "w": 96,
+     "h": 56,
+     "pivotPx": [
+      49,
+      67
+     ],
+     "pivotUnity": [
+      0.51,
+      -0.196
      ]
     }
    },
@@ -7050,6 +7084,23 @@
       0.5,
       0.324
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      364,
+      1
+     ],
+     "w": 82,
+     "h": 64,
+     "pivotPx": [
+      43,
+      73
+     ],
+     "pivotUnity": [
+      0.524,
+      -0.141
+     ]
     }
    },
    "what": "a cut block, over the tides",
@@ -7235,6 +7286,23 @@
      "pivotUnity": [
       0.507,
       0.311
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      592,
+      1
+     ],
+     "w": 59,
+     "h": 61,
+     "pivotPx": [
+      29,
+      72
+     ],
+     "pivotUnity": [
+      0.492,
+      -0.18
      ]
     }
    },
@@ -7422,6 +7490,23 @@
       0.495,
       0.311
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      267,
+      1
+     ],
+     "w": 96,
+     "h": 64,
+     "pivotPx": [
+      49,
+      72
+     ],
+     "pivotUnity": [
+      0.51,
+      -0.125
+     ]
     }
    },
    "what": "a cut block, over the tides",
@@ -7607,6 +7692,23 @@
      "pivotUnity": [
       0.5,
       0.27
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1766,
+      1
+     ],
+     "w": 66,
+     "h": 38,
+     "pivotPx": [
+      33,
+      55
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.447
      ]
     }
    },
@@ -7794,6 +7896,23 @@
       0.5,
       0.3
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1074,
+      1
+     ],
+     "w": 82,
+     "h": 54,
+     "pivotPx": [
+      39,
+      64
+     ],
+     "pivotUnity": [
+      0.476,
+      -0.185
+     ]
     }
    },
    "what": "a cut block, over the tides",
@@ -7979,6 +8098,23 @@
      "pivotUnity": [
       0.5,
       0.316
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      652,
+      1
+     ],
+     "w": 77,
+     "h": 59,
+     "pivotPx": [
+      39,
+      66
+     ],
+     "pivotUnity": [
+      0.506,
+      -0.119
      ]
     }
    },
@@ -8166,6 +8302,23 @@
       0.5,
       0.306
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1390,
+      1
+     ],
+     "w": 64,
+     "h": 49,
+     "pivotPx": [
+      32,
+      60
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.224
+     ]
     }
    },
    "what": "a cut block, over the tides",
@@ -8351,6 +8504,23 @@
      "pivotUnity": [
       0.5,
       0.323
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      730,
+      1
+     ],
+     "w": 80,
+     "h": 57,
+     "pivotPx": [
+      41,
+      64
+     ],
+     "pivotUnity": [
+      0.512,
+      -0.123
      ]
     }
    },
@@ -8538,6 +8708,23 @@
       0.5,
       0.25
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1520,
+      1
+     ],
+     "w": 57,
+     "h": 41,
+     "pivotPx": [
+      27,
+      64
+     ],
+     "pivotUnity": [
+      0.474,
+      -0.561
+     ]
     }
    },
    "what": "a cast block, over the tides",
@@ -8723,6 +8910,23 @@
      "pivotUnity": [
       0.5,
       0.287
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1315,
+      1
+     ],
+     "w": 74,
+     "h": 52,
+     "pivotPx": [
+      38,
+      68
+     ],
+     "pivotUnity": [
+      0.514,
+      -0.308
      ]
     }
    },
@@ -8910,6 +9114,23 @@
       0.5,
       0.289
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1157,
+      1
+     ],
+     "w": 77,
+     "h": 54,
+     "pivotPx": [
+      38,
+      70
+     ],
+     "pivotUnity": [
+      0.494,
+      -0.296
+     ]
     }
    },
    "what": "a cast block, over the tides",
@@ -9095,6 +9316,23 @@
      "pivotUnity": [
       0.5,
       0.267
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1455,
+      1
+     ],
+     "w": 64,
+     "h": 44,
+     "pivotPx": [
+      33,
+      64
+     ],
+     "pivotUnity": [
+      0.516,
+      -0.455
      ]
     }
    },
@@ -9282,6 +9520,23 @@
       0.5,
       0.296
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1235,
+      1
+     ],
+     "w": 79,
+     "h": 53,
+     "pivotPx": [
+      39,
+      70
+     ],
+     "pivotUnity": [
+      0.494,
+      -0.321
+     ]
     }
    },
    "what": "a cast block, over the tides",
@@ -9468,6 +9723,23 @@
       0.5,
       0.244
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1918,
+      1
+     ],
+     "w": 90,
+     "h": 20,
+     "pivotPx": [
+      45,
+      32
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.6
+     ]
     }
    },
    "what": "a parapet stone, sea side",
@@ -9529,6 +9801,23 @@
      "pivotUnity": [
       0.5,
       0.333
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1578,
+      1
+     ],
+     "w": 93,
+     "h": 41,
+     "pivotPx": [
+      47,
+      43
+     ],
+     "pivotUnity": [
+      0.505,
+      -0.049
      ]
     }
    },
@@ -9592,6 +9881,23 @@
       0.5,
       0.372
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      908,
+      1
+     ],
+     "w": 82,
+     "h": 56,
+     "pivotPx": [
+      41,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.107
+     ]
     }
    },
    "what": "a parapet stone, sea side",
@@ -9653,6 +9959,23 @@
      "pivotUnity": [
       0.5,
       0.372
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      506,
+      1
+     ],
+     "w": 58,
+     "h": 62,
+     "pivotPx": [
+      29,
+      54
+     ],
+     "pivotUnity": [
+      0.5,
+      0.129
      ]
     }
    },
@@ -9716,6 +10039,23 @@
       0.5,
       0.373
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      565,
+      1
+     ],
+     "w": 26,
+     "h": 62,
+     "pivotPx": [
+      13,
+      53
+     ],
+     "pivotUnity": [
+      0.5,
+      0.145
+     ]
     }
    },
    "what": "a parapet stone, sea side",
@@ -9777,6 +10117,23 @@
      "pivotUnity": [
       0.5,
       0.372
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      447,
+      1
+     ],
+     "w": 58,
+     "h": 64,
+     "pivotPx": [
+      29,
+      54
+     ],
+     "pivotUnity": [
+      0.5,
+      0.156
      ]
     }
    },
@@ -9840,6 +10197,23 @@
       0.5,
       0.372
      ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      991,
+      1
+     ],
+     "w": 82,
+     "h": 55,
+     "pivotPx": [
+      41,
+      50
+     ],
+     "pivotUnity": [
+      0.5,
+      0.091
+     ]
     }
    },
    "what": "a parapet stone, sea side",
@@ -9901,6 +10275,23 @@
      "pivotUnity": [
       0.5,
       0.333
+     ]
+    },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      1672,
+      1
+     ],
+     "w": 93,
+     "h": 40,
+     "pivotPx": [
+      46,
+      43
+     ],
+     "pivotUnity": [
+      0.495,
+      -0.075
      ]
     }
    },
@@ -9965,11 +10356,28 @@
       0.195
      ]
     },
+    "snow": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      134,
+      1
+     ],
+     "w": 132,
+     "h": 177,
+     "pivotPx": [
+      66,
+      146
+     ],
+     "pivotUnity": [
+      0.5,
+      0.175
+     ]
+    },
     "night": {
      "file": "pieces/breakwater_over.png",
      "at": [
-      26,
-      1
+      1,
+      212
      ],
      "w": 24,
      "h": 15,
@@ -10058,10 +10466,27 @@
       0.191
      ]
     },
-    "night": {
+    "snow": {
      "file": "pieces/breakwater_over.png",
      "at": [
       1,
+      1
+     ],
+     "w": 132,
+     "h": 210,
+     "pivotPx": [
+      66,
+      179
+     ],
+     "pivotUnity": [
+      0.5,
+      0.148
+     ]
+    },
+    "night": {
+     "file": "pieces/breakwater_over.png",
+     "at": [
+      2009,
       1
      ],
      "w": 24,
@@ -12653,8 +13078,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1,
-      314
+      712,
+      273
      ],
      "w": 333,
      "h": 21,
@@ -12732,7 +13157,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1162,
+      56,
       273
      ],
      "w": 301,
@@ -12811,7 +13236,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1464,
+      358,
       273
      ],
      "w": 353,
@@ -12890,8 +13315,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      785,
-      273
+      1698,
+      1
      ],
      "w": 321,
      "h": 24,
@@ -13129,7 +13554,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1692,
+      956,
       1
      ],
      "w": 83,
@@ -13208,7 +13633,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1154,
+      728,
       1
      ],
      "w": 90,
@@ -13287,8 +13712,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      616,
-      273
+      1529,
+      1
      ],
      "w": 168,
      "h": 24,
@@ -13366,8 +13791,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      574,
-      314
+      1264,
+      273
      ],
      "w": 193,
      "h": 12,
@@ -13445,8 +13870,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      385,
-      273
+      1298,
+      1
      ],
      "w": 130,
      "h": 37,
@@ -13524,7 +13949,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1583,
+      847,
       1
      ],
      "w": 108,
@@ -13541,8 +13966,8 @@
     "fest": {
      "file": "pieces/shore_over.png",
      "at": [
-      420,
-      314
+      1131,
+      273
      ],
      "w": 18,
      "h": 20,
@@ -13620,8 +14045,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      456,
-      314
+      1184,
+      273
      ],
      "w": 60,
      "h": 14,
@@ -13778,7 +14203,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1245,
+      819,
       1
      ],
      "w": 27,
@@ -13795,8 +14220,8 @@
     "night": {
      "file": "pieces/shore_over.png",
      "at": [
-      768,
-      314
+      1458,
+      273
      ],
      "w": 18,
      "h": 6,
@@ -13887,8 +14312,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      547,
-      273
+      1460,
+      1
      ],
      "w": 68,
      "h": 25,
@@ -13966,7 +14391,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1107,
+      1,
       273
      ],
      "w": 54,
@@ -14045,8 +14470,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      516,
-      273
+      1429,
+      1
      ],
      "w": 30,
      "h": 25,
@@ -14248,8 +14673,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1059,
-      314
+      1749,
+      273
      ],
      "w": 25,
      "h": 3,
@@ -14327,8 +14752,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      439,
-      314
+      1167,
+      273
      ],
      "w": 16,
      "h": 15,
@@ -14406,8 +14831,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      555,
-      314
+      1245,
+      273
      ],
      "w": 18,
      "h": 13,
@@ -14502,8 +14927,8 @@
     "night": {
      "file": "pieces/shore_over.png",
      "at": [
-      795,
-      314
+      1485,
+      273
      ],
      "w": 6,
      "h": 6,
@@ -14591,23 +15016,6 @@
       0.511,
       -0.273
      ]
-    },
-    "snow": {
-     "file": "pieces/shore_over.png",
-     "at": [
-      728,
-      1
-     ],
-     "w": 425,
-     "h": 108,
-     "pivotPx": [
-      217,
-      169
-     ],
-     "pivotUnity": [
-      0.511,
-      -0.565
-     ]
     }
    },
    "what": "an old hull gone to ribs, half sunk in the sand, her bow to the west and a little towards the water",
@@ -14669,23 +15077,6 @@
      "pivotUnity": [
       0.508,
       -0.236
-     ]
-    },
-    "snow": {
-     "file": "pieces/shore_over.png",
-     "at": [
-      1273,
-      1
-     ],
-     "w": 309,
-     "h": 91,
-     "pivotPx": [
-      160,
-      132
-     ],
-     "pivotUnity": [
-      0.518,
-      -0.451
      ]
     }
    },
@@ -14753,7 +15144,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1861,
+      1125,
       1
      ],
      "w": 25,
@@ -14766,6 +15157,23 @@
       0.24,
       -0.636
      ]
+    },
+    "night": {
+     "file": "pieces/shore_over.png",
+     "at": [
+      1150,
+      273
+     ],
+     "w": 16,
+     "h": 16,
+     "pivotPx": [
+      3,
+      89
+     ],
+     "pivotUnity": [
+      0.188,
+      -4.563
+     ]
     }
    },
    "what": "an iron bell buoy: a float, a cage of four legs, a bell with its clappers, a small green light on top",
@@ -14773,6 +15181,20 @@
     2.5,
     2.5,
     3.6
+   ],
+   "lamps": [
+    {
+     "id": "lamp.epw_bell",
+     "type": "navigation",
+     "px": [
+      41,
+      3
+     ],
+     "eastM": 0.188,
+     "heightM": 3.5,
+     "colour": "green",
+     "what": "flashes green"
+    }
    ]
   },
   "can_green": {
@@ -14832,7 +15254,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      2003,
+      1267,
       1
      ],
      "w": 30,
@@ -14911,8 +15333,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      787,
-      314
+      1477,
+      273
      ],
      "w": 7,
      "h": 6,
@@ -14986,23 +15408,6 @@
       0.5,
       0
      ]
-    },
-    "snow": {
-     "file": "pieces/shore_over.png",
-     "at": [
-      238,
-      273
-     ],
-     "w": 146,
-     "h": 38,
-     "pivotPx": [
-      67,
-      59
-     ],
-     "pivotUnity": [
-      0.459,
-      -0.553
-     ]
     }
    },
    "what": "low red ledge awash, 6 m; a flat place on it, 2 m long, where a seal can lie",
@@ -15064,23 +15469,6 @@
      "pivotUnity": [
       0.5,
       0
-     ]
-    },
-    "snow": {
-     "file": "pieces/shore_over.png",
-     "at": [
-      1,
-      273
-     ],
-     "w": 236,
-     "h": 40,
-     "pivotPx": [
-      118,
-      63
-     ],
-     "pivotUnity": [
-      0.5,
-      -0.575
      ]
     }
    },
@@ -15397,8 +15785,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      335,
-      314
+      1046,
+      273
      ],
      "w": 84,
      "h": 20,
@@ -15471,23 +15859,6 @@
      "pivotUnity": [
       0.5,
       0
-     ]
-    },
-    "snow": {
-     "file": "pieces/shore_over.png",
-     "at": [
-      517,
-      314
-     ],
-     "w": 37,
-     "h": 14,
-     "pivotPx": [
-      18,
-      17
-     ],
-     "pivotUnity": [
-      0.486,
-      -0.214
      ]
     }
    },
@@ -15681,7 +16052,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1776,
+      1040,
       1
      ],
      "w": 84,
@@ -15760,7 +16131,7 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      1887,
+      1151,
       1
      ],
      "w": 115,
@@ -15839,8 +16210,8 @@
     "snow": {
      "file": "pieces/shore_over.png",
      "at": [
-      802,
-      314
+      1492,
+      273
      ],
      "w": 256,
      "h": 5,
@@ -19521,8 +19892,7 @@
     0.2,
     3
    ],
-   "pivotIs": "on the hull's own line, 10.3 m west of the point of the hull: the same y as the hull",
-   "liftM": 1
+   "pivotIs": "on the hull's own line, 10.3 m west of the point of the hull: the same y as the hull"
   },
   "stands_ew_back": {
    "drawnBy": "pieces/yard.cjs",
@@ -24194,11 +24564,11 @@
    "rgbaSha256": "ec9e67753629c1f75842dd33a7514b81dcb32d7fea2064015af6254426521f95"
   },
   "pieces/breakwater_over.png": {
-   "w": 51,
-   "h": 17,
-   "bytes": 219,
-   "memory": 3468,
-   "rgbaSha256": "caa99e69b4f5316658744f44dd2ed4479a9f5241cc51f83ccb065cc6b0dd06fc"
+   "w": 2034,
+   "h": 228,
+   "bytes": 16313,
+   "memory": 1855008,
+   "rgbaSha256": "562a52547650132b42b482c05041758434f66b8b318aa0d996dca0b69e94992d"
   },
   "pieces/goods_day.png": {
    "w": 870,
@@ -24278,11 +24648,11 @@
    "rgbaSha256": "b13726abb9361de83038662f8a577dbc2e914157cee46f1f89939982b98668ac"
   },
   "pieces/shore_over.png": {
-   "w": 2034,
-   "h": 336,
-   "bytes": 23863,
-   "memory": 2733696,
-   "rgbaSha256": "fdbe398bb3b1e806022d7e70b5c1cdba32b7a2231f42cf7a0fc239dea7f25842"
+   "w": 2020,
+   "h": 296,
+   "bytes": 20397,
+   "memory": 2391680,
+   "rgbaSha256": "85632e1d62d98ce56609acf98c89172a54128cdd3907f47f00fc5fb5c1a8563d"
   },
   "pieces/wharf_day.png": {
    "w": 2019,

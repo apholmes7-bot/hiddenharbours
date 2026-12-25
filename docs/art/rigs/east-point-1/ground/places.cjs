@@ -22,17 +22,17 @@ P.quays = [
   { id: 'wall.epw_landing', a: [-118, 30], b: [128, 30], top: 3.4, name: 'the landing quay' },
   { id: 'wall.epw_fleet_north', a: [146, -28], b: [-84, -28], top: 3.4, name: 'the fleet wharf, north side' }, { id: 'wall.epw_fleet_head', a: [-84, -28], b: [-84, -44], top: 3.4 },
   { id: 'wall.epw_fleet_south', a: [-84, -44], b: [146, -44], top: 3.4, name: 'the fleet wharf, south side' },
-  { id: 'wall.epw_yard', a: [146, -44], b: [146, -78], top: 3.4 }];
+  { id: 'wall.epw_yard', a: [146, -44], b: [146, -87.3], top: 3.4 }, { id: 'wall.epw_yard_south', a: [146, -92.7], b: [146, -102], top: 3.4 }];
 P.faces = { landing: 'steel sheet pile, rusted between the tides, under a concrete cope with timber rubbing strakes', fleet: 'a plank deck on round timber piles, braced, dark underneath, tyres and hung timbers for fenders', terrace: 'red sandstone blocks, a pipe rail on top', yard: 'steel sheet pile' };
 /* made ground: flat at 3.4 and ending in a true step */
 P.apron = [[[-118, 30], [128, 30], [136, 27], [168, 26], [176, 18], [178, 2], [178, -18], [170, -27], [146, -28], [-84, -28], [-84, -44], [146, -44], [146, -76], [218, -76], [218, 84], [-118, 84]]];
 P.steepTo = [[0, 0], [2, -0.7], [5, -1.7], [10, -2.6], [18, -3.4], [34, -4.4], [70, -5.4], [130, -6]];
 
 /* ---- the breakwater of great blocks, and the gap ---- */
-P.breakwater = { id: 'breakwater.epw', crest: 4.6, half: 3.2, side: 1.0, blocks: 'cast and cut blocks of 2 to 3 m, fitted on the harbour side, thrown on the sea side',
+P.breakwater = { id: 'breakwater.epw', crest: 4.6, half: 3.2, top: { surface: 'concrete slabs', width: 5.2, along: 'south and north, from the shore to the head', z: 4.6 }, side: 1.0, blocks: 'cast and cut blocks of 2 to 3 m, fitted on the harbour side, thrown on the sea side',
   south: [[-74, -152], [-110, -160], [-158, -160], [-200, -146], [-228, -116], [-240, -80], [-242, -36]], north: [[-206, 66], [-219, 50], [-226, 36]],
   heads: [{ id: 'light.epw_gap_red', at: [-242, -34], shows: 'red', side: 'to starboard coming in', flash: 'red, two seconds lit and two dark (proposed)' }, { id: 'light.epw_gap_green', at: [-226, 34], shows: 'green', side: 'to port coming in', flash: 'green, two seconds lit and two dark (proposed)' }],
-  gap: { from: [-242, -34], to: [-226, 34], clear: 'about 45 m of water at full depth between the feet of the two heads' } };
+  gap: { from: [-242, -34], to: [-226, 34], clear: 'about 40 m of water at full depth between the feet of the two heads' } };
 P.marks = [ // coming in from the sea: red to starboard, green to port
   { id: 'mark.epw_bell', what: 'bell buoy', piece: 'bell_buoy', at: [-330, 40], keep: 'to port', colour: 'green', light: 'one green flash every four seconds (proposed)', of: 'the foul ground off the point' },
   { id: 'mark.epw_nun_outer', what: 'nun', piece: 'nun_red', at: [-272, -24], keep: 'to starboard', colour: 'red' }, { id: 'mark.epw_can_outer', what: 'can', piece: 'can_green', at: [-270, 22], keep: 'to port', colour: 'green' },
@@ -58,7 +58,7 @@ P.street = { z: 7.0, y: 97, x: [-100, 206] };
 P.benches = [
   { id: 'terrace.epw_street', poly: [[-104, 90], [200, 90], [200, 122], [-104, 122]], z: 7, foot: 3.6, wall: [[-104, 90], [192, 90]] },
   { id: 'bench.epw_row', poly: [[10, 131], [134, 131], [134, 150], [10, 150]], z: 11.2, foot: 7.4, wall: null },
-  { id: 'yard.epw_ground', poly: [[150, -104], [224, -104], [224, -76], [150, -76]], z: 3.5, foot: 3, wall: null },
+  { id: 'yard.epw_ground', poly: [[146, -102], [224, -104], [224, -76], [146, -76]], z: 3.5, foot: 3, wall: null },
   { id: 'court.epw_church', poly: [[-70, 142], [-6, 142], [-6, 172], [-70, 172]], z: 13.6, foot: 9, wall: null },
   { id: 'court.epw_light', poly: [[-237, 90.6], [-176, 90.6], [-176, 132], [-237, 132]], z: 8.6, foot: 6, wall: null }];
 P.bluffs = [ // low red cliffs and banks standing inland, seen because they face south
@@ -81,7 +81,7 @@ P.lanes = [
   { id: 'lane.epw_light', name: 'the lane to the light', surface: 'gravel', width: 3.2, pts: [[-92, 97], [-128, 102], [-164, 102], [-190, 100], [-206, 101]], z: [7, 7.6, 8, 8.5, 8.6] },
   { id: 'lane.epw_church', name: 'the hill lane', surface: 'gravel', width: 3.6, pts: [[0, 97], [0, 112], [0, 127], [-1, 131], [-1, 136], [-3, 152]], z: [7, 8.2, 10.9, 11.3, 11.3, 13.6] },
   { id: 'lane.epw_row', name: 'the row', surface: 'gravel', width: 3.4, pts: [[-1, 133], [14, 134.5], [130, 134.5], [150, 130], [160, 116], [160, 97]], z: [11.3, 11.2, 11.2, 10, 8, 7] },
-  { id: 'lane.epw_back_east', name: 'the lane behind the shops, east of the hill lane', surface: 'gravel', width: 2.8, pts: [[3.1, 122.4], [10, 122.8], [28, 123.4], [84, 123.6], [126, 122.8], [142, 121.4], [152.2, 120.6]], z: [10, 9.2, 7.9, 7.8, 7.7, 7.9, 8.8] },
+  { id: 'lane.epw_back_east', name: 'the lane behind the shops, east of the hill lane', surface: 'gravel', width: 2.8, pts: [[3.1, 122.4], [10, 122.8], [28, 123.4], [84, 123.6], [126, 122.8], [142, 121.4], [154, 120.5]], z: [10, 9.2, 7.9, 7.8, 7.7, 7.9, 8.8] },
   { id: 'lane.epw_back_west', name: 'and west of it, to the yard of the rooming house', surface: 'gravel', width: 2.8, pts: [[-3.1, 122.4], [-10, 122.8], [-30, 123.2], [-64, 122.4], [-91, 121]], z: [10, 9.1, 7.4, 7.1, 7.1] },
   { id: 'lane.epw_gear', name: 'before the net loft and the gear stores', surface: 'gravel', width: 3.6, pts: [[214, 22], [252, 22.4], [366, 23]], z: [3.5, 3.7, 4.3] },
   { id: 'lane.epw_east', name: 'to the hay barn', surface: 'gravel', width: 3, pts: [[424, 86.6], [430, 104], [436, 125]], z: [7.6, 8, 8.4] },
@@ -173,9 +173,11 @@ P.doors = [
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.epw_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
 /* in winter: the tracks people wear across the quay and the fleet wharf, from door to hoist to boat. 1.2 m wide. The first row crosses the ice house's yard */
-P.tracks = [[[32.6, 40], [31, 36.4], [28.6, 33], [28, 30]], [[49, 36.5], [44, 34], [36, 32.6], [30, 32]], [[37.1, 39.2], [36.6, 32.8]], [[-20, 48], [-20, 36.5], [-14.8, 31]], [[-36, 48], [-36, 31]], [[4, 48], [9, 31]], [[-78.8, 50], [-78, 36.5]], [[-52, 36.5], [-60, 31.4]], [[88, 57], [86, 44], [85, 31]], [[106, 38], [106, 30]], [[-60, -28.6], [-58, -36], [-57, -43.4]], [[-28, -43.4], [-26, -36], [-27, -28.6]], [[2, -43.4], [3, -36]], [[33, -43.4], [35, -36], [47, -28.6]], [[62, -32.4], [62, -43.4]], [[92, -43.4], [94, -36]]];
+P.tracks = [[[32.6, 40], [31, 36.4], [28.6, 33], [28, 30]], [[49, 36.5], [44, 34.4], [36, 33.5], [29.4, 33.2]], [[37.1, 39.2], [36.6, 32.8]], [[-20, 48], [-20, 36.5], [-14.8, 31]], [[-36, 48], [-36, 31]], [[4, 48], [9, 31]], [[-78.8, 50], [-78, 36.5]], [[-52, 36.5], [-60, 31.4]], [[88, 57], [86, 44], [85, 31]], [[106, 38], [106, 30]], [[-60, -28.6], [-62, -36], [-66, -39.5], [-66, -43.4]], [[-30, -43.4], [-30, -39], [-27, -36], [-27, -28.6]], [[2, -43.4], [3, -36]], [[33, -43.4], [35, -36], [40.5, -28.6]], [[62, -32.4], [62, -43.4]], [[92, -43.4], [94, -36]]];
 /* and from the doors that stand off the ways to the nearest one: box store, bait shed, the two shore sheds, fuel, the hoist hut, the yard shed and the winch house, and the seven houses of the row */
 P.tracks.push([[160, 49], [168, 50.5], [180, 58]], [[132.55, 33], [126, 34.6], [117, 41]], [[192, -10.6], [201, -14.4], [214, -14]], [[190, 11], [201, 7.6], [214, 8]], [[-114.1, 47], [-103, 44.6]], [[-69.75, -32.4], [-67, -36.4]], [[176.5, -74], [180, -79.6], [187, -82.6], [201, -84.6], [213, -88], [229.4, -89]], [[215, -94.2], [213, -88]], ...P.lots.filter(l => /_row_\d$/.test(l.id)).map(l => [[l.door[0], l.at[1] - .4], [l.door[0], 134.8]]));
+/* the lorries' two ruts, from where each loads to its road: before the plant, and behind the hall */
+for (const [x, a, b] of [[88, 51, 37.4], [100, 51, 37.4], [106, 49, 37.4], [-36, 66, 75.4], [-28, 66, 75.4], [-16, 66, 75.4], [-4, 66, 75.4]]) for (const u of [-.95, .95]) P.tracks.push([[x + u, a], [x + u, b]]);
 P.scenes = [S(1, 'landfall', 'landfall in fog', -242, 114.2, 'fog'), S(2, 'gap', 'the gap in the breakwater', -233, -31.5, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 45.4, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 181.5, -87.4, 'day'),
   S(6, 'street', 'the street in summer', -68, 102, 'day'), S(7, 'net_field', 'nets in the field', 250, 20, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 46, -51, 'storm'), S(9, 'night', 'night, lamps on wet planks', 43, -36.6, 'night'), S(10, 'winter', 'a winter morning', 34, 35, 'winter')];
 /* the clock, the weather and the season of each, as the lists have them; the tide is that of all the pictures */

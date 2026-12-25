@@ -19,7 +19,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 
 ## Decide first
 
-1. **The strait first, or later.** Its place is settled on the world chart of 25 December: west half x 2280 to 3520, y 60 to 1100, covering nobody. It is not drawn yet, so the big boats' way out, the east part of the north wall, stays shut. Everything else can go in without it, but as long as it is missing a player's own side dragger can come and go only over the East Water, for about six tenths of a big tide, and a stern trawler for four tenths. When it is drawn, its bed must be 10 m down along y 60 from x 2350 to 2860, and fall to it from 4 m between x 2280 and 2350.
+1. **The strait first, or later.** Its place is settled on the world chart of 25 December: west half x 2280 to 3520, y 60 to 1100, covering nobody. It is not drawn yet, so the big boats' way out, the east part of the north wall, stays shut. Everything else can go in without it, but as long as it is missing a player's own side dragger can come and go only over 4 m of water, by the East Water or, once that region is in, by Harbour Mouth's door, for about six tenths of a big tide, and a stern trawler for four tenths. When it is drawn, its bed must be 10 m down along y 60 from x 2350 to 2860, and fall to it from 4 m between x 2280 and 2350.
 2. **The East Water stays 4 m deep.** Built that way here. It is why the dug way exists.
 3. **The lights' rhythms.** Four are proposed, in `sea_lights` in `lists/lamps.json`. The lighthouse is her own: one long white flash every eight seconds, and no other light may have the same, because the great ships in the strait steer by her too.
 
@@ -48,14 +48,14 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 - **The map is square, the picture is squashed.** Everything is placed at 32 px a metre both ways. A thing 10 m wide and 10 m deep covers 10 x 6.43 m of the map. Heights add 0.766 m of map for every metre up. Land height does not lift the ground: a drop shows by its face and by nothing else.
 - **Walls.** A wall's face hangs below its lip: the steel of the landing quay starts at y 30 and hangs south over the water. The pieces are listed under `walls`, each with the middle it is laid at; the last piece of a run is cut, and says where.
 - **Boats beside a wall.** The sea is lower than the quay, so a boat is drawn `(3.4 - tide) x 0.766` m south of her place on the chart, and rides up and down with the tide by that rule. Floats (`ridesWall`), and boats beside floats, do the same. A boat lying outside another counts from the wall as well: every row's `at` is her own place. What lies on open water (`onWater`: buoys, foam, the raft, birds) is drawn just where its row says. On the south sides she hides the foot of the wall. **On the north side of the fleet wharf the deck hides her near side**: draw her first, then the deck, sorted at its north edge, y -28.
-- **Roads.** `pts` in `ground/plan.json` lie close enough that straight legs, the road kit's curve and `TerrainPlanMath.Catmull` all give the same road within a third of a metre. `corners` are the plan's own few points, for reading.
+- **Roads.** `pts` in `ground/plan.json` lie close enough that straight legs, the road kit's curve and `TerrainPlanMath.Catmull` all give the same road within a third of a metre. `corners` are the plan's own few points, for reading. A path without `surface` is trodden earth. Not painted: `path.epw_hall_west` and `path.epw_hall_east`, which only say how people cross the court; the two stairs; and the roads whose surface is concrete or plank, where the floor is the surface. `path.epw_beach` is painted only down to about (66, -153), where the ground falls below +2.5 m. The breakwater's top is concrete slabs, 5.2 m wide, along `coast.breakwater` south and north: the road kit's walk in concrete, on the splat and under the stones. `path.epw_breakwater_n` and `_s` are trodden earth only as far as the first slab, at (-206, 66) and (-74, -152).
 - **What the tide covers.** For what stands still, not for what floats (`ridesWall`, `onWater`). A pixel stands at its row's `z` (for a wall, its lip, 3.4) plus the metres in its height picture. Below the tide it is under water. The scenes let a third of it go at 0.1 m down, two thirds at 0.3, most at 0.6, and then all.
 - **Way of lying.** On the south sides bows point east, port side to the wall, because the gear hangs over the starboard rail. On the north side bows point west.
 - **Mooring lines.** Each boat's row has `ties`: where a line leaves her, and the bollard, float or boat it goes to. They hang a little. A line to a bollard on the south sides is sorted 0.06 m south of the wall's lip, at y -44.06 and 29.94: after the wall, before the boat, whose house then hides its end. On the north side of the fleet wharf: after the planks. From boat to boat: after the inner boat, before the outer one. At the floats: after both. A float is named by the `of` of its pieces, and its middle is in `plan.json`, `water.floats`. The scenes' lines are plain strokes of one colour: use the game's own rope if it has one. On a storm day every line is doubled.
 - **People aboard.** Who works on a boat has a place on her instead of a place on the map: `aboard`, in metres of the hull, with the height of the deck. The note in `lists/people.json` says how that becomes a place on the screen; they are drawn just after her, and only while she is in.
-- **Order on the ground:** splat, concrete and the boardwalk (each floor's `laid` says which piece lies where; the last three, narrow strips, show the edge of a wall that runs away from the player, and go over the rest), the snow on them in winter, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is. The fleet wharf's planks are the one floor that is sorted, at y -28.01.
+- **Order on the ground:** splat; roads, lanes and paths; then concrete and the boardwalk over them (each floor's `laid` says which piece lies where; the last three, narrow strips, show the edge of a wall that runs away from the player, and go over the rest), the snow on them in winter; what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is. Two floors are sorted, by the `sortY` in their rows: the fleet wharf's planks at y -28.01, and the rail along its west end (`rail_side`, the last row) just after them, at -28.015.
 - **When is it there.** Hours run from the first up to, but not including, the second. `season`, `weather` and `tide` are asked first, and a no there is final. Then a storm, then winter, then the hours: `storm` and `winter` say yes or no for the whole of such a day. So on a storm day in winter it is `storm` that rules. `tide: low` is there only while the water stands below -1.4 m.
-- **In winter** everything level is white except where people and wheels go, and where the tide comes. `ground/EastPointTrodden_plan.png` says where that is: white is bare, black is snow. Off the quays the ground's own snow does it. Over the concrete, the wharf's planks and the boardwalk lay `floor_snow`, 24 x 16 m, which repeats both ways, and leave it out where the picture is white. It lies under everything that stands. On the fleet wharf it is sorted with the planks, just after them, so that it hides the boats on the north side as they do. The scenes roughen the edge by a quarter of a metre and put a rim of grey, broken snow along it, two to five pixels; that rim is not in the pictures.
+- **In winter** everything level is white except where people and wheels go, and where the tide comes. `ground/EastPointTrodden_plan.png` says where feet and wheels go: white is bare, black is snow. The tide is not in it: below +2.2 m the game's own ground snow already stays away (`SpringHighWater`). Off the quays the ground's own snow does it. Over the concrete, the wharf's planks and the boardwalk lay `floor_snow`, 24 x 16 m, which repeats both ways, and leave it out where the picture is white. It lies under everything that stands. On the fleet wharf it is sorted with the planks, just after them, so that it hides the boats on the north side as they do. The scenes roughen the edge by a quarter of a metre and put a rim of grey, broken snow along it, two to five pixels; that rim is not in the pictures.
   The rule behind it: on the quays and the fleet wharf two wheel ruts on every road, 0.95 m each side of the middle and 0.8 m wide (but the asphalt lorry road is cleared in one band, like the roads elsewhere), paths up to 1.6 m wide, and tracks, 1.2 m, from door to hoist to boat (`winter.tracks` in `ground/plan.json`). Elsewhere one band, the middle two thirds of a road, and the whole width of a lane or a path. And a strip before every door.
 - **Lamps.** No light is painted on the ground, and no cast shadow: the shadows in the scenes stand in for the ones the game throws. `lamps.json` gives place, height, kind, colour and reach. The light in the pictures is a mood, not the game's clock: at five in the morning the game is still full night (first light is 05:30) where the sale is drawn in half-light; at 20:30 its lamps are not yet lit; at 21:30 the sun is only setting. The pools, the glints on wet planks, the fog, the rain and the wakes in the ten scenes are stand-ins for the game's own.
 - **`night` is lit glass and lamp heads only**, unlit by the scene, from dusk. `sign` is the one box lit from inside. `fest` and `festNight` as the outskirts have them; the bulbs are `stringLights` for the game to hang.
@@ -71,14 +71,14 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 
 ## Memory
 
-RGBA with nothing compressed. The first five rows are the new pictures; the reused pieces have a row of their own.
+RGBA with nothing compressed. The first four rows are the new pictures; the ground maps and the reused pieces have a row each.
 
 | | MB |
 |---|---|
 | A summer day, colour only | 61 |
-| With normals and heights | 182 |
-| A summer night, everything on | 206 |
-| A winter night, everything on | 242 |
+| With normals and heights | 183 |
+| A summer night, everything on | 208 |
+| A winter night, everything on | 245 |
 | The ground maps | 53, and in winter 8 for the trodden picture |
 | The reused pieces, colour only | 12, with their winter 23 |
 
@@ -88,7 +88,7 @@ That is a lot for one region. Three ways down:
 - **Heights in one channel of two bytes**: 61 to 30 MB, saves 30, and nothing is lost.
 - **Sheets split by quarter**, so that the farm and the row wait until you walk up the hill.
 
-The first two together make a summer day 106 MB instead of 182. On disk it is 2.6 MB, and half a megabyte for the reused pieces.
+The first two together make a summer day 107 MB instead of 183. On disk it is 2.6 MB, and half a megabyte for the reused pieces.
 
 ## What is a stand-in
 
@@ -96,6 +96,7 @@ The first two together make a summer day 106 MB instead of 182. On disk it is 2.
 - **The boat on the slip** is an ordinary side dragger. Her half-painted bottom, new red forward and old coat aft, is painted by `lib/hulls.cjs` for the scenes; it is not in the fleet kit nor in `bake/`. Until the game has it, show her with her plain bottom.
 - **The boats** wear their kits' present finish. Hull names are the kits' unreadable marks.
 - **Moving water, fog, rain, wakes, lamp light and the light's beam** are painted for the scenes only. So are a few passers-by that are in no list: in scene 1 a lobster boat under way, a gull and a cormorant; in scene 2 another lobster boat, three lines of foam and a flock on the wing.
+- **Porpoises** are in no list. `sea-mammals-1` keeps a places file for each region and has none for East Point. A harbour porpoise needs 3 m of water, which the dug way has on every tide. Its whales need 8 to 12 m, so they belong in the strait.
 - **Seven of the vehicles** (`v_...`: three pickups, two cars, the stake truck, the oil truck) have no winter picture, because their kit has none. They stand there without snow.
 - **People** are cells of the character rig in poses that exist. The faces are this place's own; no villager of another place is used. The auctioneer's picture shows a bell and no speaking pose; the call is in the sound list.
 

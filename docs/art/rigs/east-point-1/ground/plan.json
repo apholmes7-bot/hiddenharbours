@@ -591,8 +591,8 @@
     "id": "yard.epw_ground",
     "poly": [
      [
-      150,
-      -104
+      146,
+      -102
      ],
      [
       224,
@@ -603,7 +603,7 @@
       -76
      ],
      [
-      150,
+      146,
       -76
      ]
     ],
@@ -732,7 +732,19 @@
     ],
     "b": [
      146,
-     -78
+     -87.3
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.epw_yard_south",
+    "a": [
+     146,
+     -92.7
+    ],
+    "b": [
+     146,
+     -102
     ],
     "top": 3.4
    }
@@ -747,6 +759,12 @@
    "id": "breakwater.epw",
    "crest": 4.6,
    "half": 3.2,
+   "top": {
+    "surface": "concrete slabs",
+    "width": 5.2,
+    "along": "south and north, from the shore to the head",
+    "z": 4.6
+   },
    "side": 1,
    "blocks": "cast and cut blocks of 2 to 3 m, fitted on the harbour side, thrown on the sea side",
    "south": [
@@ -824,7 +842,7 @@
      -226,
      34
     ],
-    "clear": "about 45 m of water at full depth between the feet of the two heads"
+    "clear": "about 40 m of water at full depth between the feet of the two heads"
    }
   },
   "ledges": {
@@ -4318,28 +4336,28 @@
      122.681
     ],
     [
-     132.18,
-     122.259
+     132.158,
+     122.261
     ],
     [
-     137,
-     121.837
+     136.955,
+     121.841
     ],
     [
-     141.821,
-     121.416
+     141.753,
+     121.422
     ],
     [
-     142.18,
-     121.386
+     142.248,
+     121.381
     ],
     [
-     147.19,
-     120.993
+     148.124,
+     120.941
     ],
     [
-     152.2,
-     120.6
+     154,
+     120.5
     ]
    ],
    "z": [
@@ -4365,10 +4383,10 @@
     7.703,
     7.717,
     7.777,
-    7.838,
-    7.898,
-    7.916,
-    8.358,
+    7.837,
+    7.897,
+    7.919,
+    8.359,
     8.8
    ],
    "corners": [
@@ -4397,8 +4415,8 @@
      121.4
     ],
     [
-     152.2,
-     120.6
+     154,
+     120.5
     ]
    ]
   },
@@ -9060,7 +9078,7 @@
    "texel": "texel (col, row) from the top-left centred at x = -480 + (col + 0.5) / 4, y = 260 - (row + 0.5) / 4",
    "by": "ground/winter.cjs"
   },
-  "rule": "where snow does not lie: where feet and wheels keep the ground bare, and below the tide line. On the quays and the fleet wharf: two ruts on a road, 0.95 m each side of the middle and 0.8 m wide; a lane or a path trodden up to 1.6 m wide; the tracks here, 1.2 m. Elsewhere: one band, two thirds of a road's width; the whole width of a lane or a path; and the tracks. And a strip before every door",
+  "rule": "where snow does not lie: where feet and wheels keep the ground bare. The tide is not in this picture: ground below +2.2 m stays bare too, by the height picture. On the quays and the fleet wharf: two ruts on a road, 0.95 m each side of the middle and 0.8 m wide (but a road of asphalt there is cleared in one band, two thirds of its width); a lane or a path trodden up to 1.6 m wide; the tracks here, 1.2 m. Elsewhere: one band, two thirds of a road's width; the whole width of a lane or a path; and the tracks. And a strip before every door",
   "tracks": [
    [
     [
@@ -9087,15 +9105,15 @@
     ],
     [
      44,
-     34
+     34.4
     ],
     [
      36,
-     32.6
+     33.5
     ],
     [
-     30,
-     32
+     29.4,
+     33.2
     ]
    ],
    [
@@ -9192,21 +9210,29 @@
      -28.6
     ],
     [
-     -58,
+     -62,
      -36
     ],
     [
-     -57,
+     -66,
+     -39.5
+    ],
+    [
+     -66,
      -43.4
     ]
    ],
    [
     [
-     -28,
+     -30,
      -43.4
     ],
     [
-     -26,
+     -30,
+     -39
+    ],
+    [
+     -27,
      -36
     ],
     [
@@ -9234,7 +9260,7 @@
      -36
     ],
     [
-     47,
+     40.5,
      -28.6
     ]
    ],
@@ -9438,6 +9464,146 @@
     [
      116.05,
      134.8
+    ]
+   ],
+   [
+    [
+     87.05,
+     51
+    ],
+    [
+     87.05,
+     37.4
+    ]
+   ],
+   [
+    [
+     88.95,
+     51
+    ],
+    [
+     88.95,
+     37.4
+    ]
+   ],
+   [
+    [
+     99.05,
+     51
+    ],
+    [
+     99.05,
+     37.4
+    ]
+   ],
+   [
+    [
+     100.95,
+     51
+    ],
+    [
+     100.95,
+     37.4
+    ]
+   ],
+   [
+    [
+     105.05,
+     49
+    ],
+    [
+     105.05,
+     37.4
+    ]
+   ],
+   [
+    [
+     106.95,
+     49
+    ],
+    [
+     106.95,
+     37.4
+    ]
+   ],
+   [
+    [
+     -36.95,
+     66
+    ],
+    [
+     -36.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -35.05,
+     66
+    ],
+    [
+     -35.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     -28.95,
+     66
+    ],
+    [
+     -28.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -27.05,
+     66
+    ],
+    [
+     -27.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     -16.95,
+     66
+    ],
+    [
+     -16.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -15.05,
+     66
+    ],
+    [
+     -15.05,
+     75.4
+    ]
+   ],
+   [
+    [
+     -4.95,
+     66
+    ],
+    [
+     -4.95,
+     75.4
+    ]
+   ],
+   [
+    [
+     -3.05,
+     66
+    ],
+    [
+     -3.05,
+     75.4
     ]
    ]
   ]
@@ -9999,24 +10165,24 @@
    "spring_high": 0.597
   },
   "paintM2": {
-   "Silt": 174311.75,
-   "Grass": 123471.5,
-   "Shelf": 55177.5,
+   "Silt": 174254,
+   "Grass": 123491.75,
+   "Shelf": 55210.75,
    "Dirt": 32062.75,
-   "Heath": 28538,
-   "Eelgrass": 28485.5,
-   "Ripple": 14195,
+   "Heath": 28530.75,
+   "Eelgrass": 28484.75,
+   "Ripple": 14216.5,
    "Talus": 10889.25,
-   "Rockweed": 5117.5,
-   "Ledge": 4930,
-   "Irishmoss": 4838.25,
+   "Rockweed": 5119.5,
+   "Ledge": 4921.75,
+   "Irishmoss": 4840,
    "Path": 3001.5,
-   "Shingle": 2823.25,
+   "Shingle": 2816,
    "Lawn": 2513.5,
-   "Foreshore": 2251.5,
+   "Foreshore": 2246.75,
    "Sand": 2078.5,
-   "Marram": 1968.25,
-   "Woodsfloor": 1656.5,
+   "Marram": 1974.5,
+   "Woodsfloor": 1657.5,
    "Tilled": 890
   }
  },
@@ -10025,9 +10191,9 @@
    "file": "EastPointSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1040",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2301504,
-   "fileSha256": "2a321db6093636c0e75354752fa6a2790b8384df641a266e65ce4e011e90a249",
-   "pixelsSha256": "6a2fcec1a7bacfdac044751941faf16ca28c1f07c1f7daadb6b08453137d6931"
+   "fileBytes": 2301645,
+   "fileSha256": "57aa65df85977a95526adf4a0a2388894606d7d938b50d56f260bef83b8b9294",
+   "pixelsSha256": "3ae288f992a7d6c690e63c6c20a7242eacdbf2edba1b12b23b1b8a451480936c"
   },
   "still": {
    "file": "EastPointSeabed_StillTex_plan.png",
@@ -10041,49 +10207,49 @@
    "file": "EastPointSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 91350,
-   "fileSha256": "9ef8a993469c020b0161e7e1d5044c49fa79381c79b9c16597b38524b1c70c63",
-   "pixelsSha256": "22b557a9cff5dcb7bbbcd96347eba077e5cf2f5ad72a229bffa3d99da330d5e6"
+   "fileBytes": 92726,
+   "fileSha256": "3caa55db6906006749aee1d94b6bfbfdef0aa0c7984fd3f10aa40b3a888ca143",
+   "pixelsSha256": "d3b1a26a6dafc3d1714e11baa456f635321f44b639441d9743c98634fa4e1405"
   },
   "splatB": {
    "file": "EastPointSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 135215,
-   "fileSha256": "cb2d6395db9f4507ce9a5f5af56fe7c9c2a0052bba3bc21de0e9d6c860ae12eb",
-   "pixelsSha256": "e6ff126941d44369e634aa46af2fe531a4a66885bed773359cb099ed8a64754c"
+   "fileBytes": 135329,
+   "fileSha256": "76e137078935c1ec4407bc78c2831c9e7a2314b95cf814ba62ee34e1f4ac0d65",
+   "pixelsSha256": "7799d4cf0f72ddc3ff4533535ac3ee0576c18b3a6a6579eecad9595b8fcb6d5b"
   },
   "splatC": {
    "file": "EastPointSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 15200,
-   "fileSha256": "687f6138e8e1631e58f6d176e48c8b6a632f3bd0a22e18f1573a6bba1d65e5f3",
-   "pixelsSha256": "77e0e445cedf78ca8e684057d40fe783907e7e728abfa013c787be84666d1258"
+   "fileBytes": 15199,
+   "fileSha256": "d3dee77111445f31f8a74dad9494c922e803b3820865c270266828ccefb578e8",
+   "pixelsSha256": "8643c8a9c82977eefa8c4ce61e5aff309492f4ef4762fb18c5417fe0a935cd50"
   },
   "splatD": {
    "file": "EastPointSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 21464,
-   "fileSha256": "fc34e3eb0cc2deb1aa1594494c82729d39ce2e5ba7ca59ed2ab6a7a59b2b09af",
-   "pixelsSha256": "a8517c1643cf874c7e2dc9f7cd061b55349a9025444ea8253e8bd8d6d7aa9708"
+   "fileBytes": 21441,
+   "fileSha256": "82cc68d1ee2660e8a1089f53a38c015bde787e7ae03044c25fa744a4becab7bb",
+   "pixelsSha256": "7428ceddcffa6eec515e71ab22f5b2f3f146d32b2e4b765cfd550a1c38d687cf"
   },
   "splatE": {
    "file": "EastPointSplatE.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 52713,
-   "fileSha256": "0799c62d5c088151496d51252ca0fb19befd56b49c6060221cb74d730b422265",
-   "pixelsSha256": "a751c48a59fe2a9110a9b6b890eb421f8233d26cc080a55bc41480ef0469c5fd"
+   "fileBytes": 52721,
+   "fileSha256": "09ea0d847275f257dd4ee293124d5a54ff959540b12d65bee1512f7003ab261e",
+   "pixelsSha256": "c7ece1f9377ac00d2d6cc380dc973998d93e7f033f49a8c645bbb1ba05e5f36e"
   },
   "splatF": {
    "file": "EastPointSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 40475,
-   "fileSha256": "f1d90d4efa18fa0d93f02d3abe492e0ea4b18456a9b3ad40906f8946820414eb",
-   "pixelsSha256": "fb824629f0d4393668be0902700b32755278e74ad1b2f061ec1ef5f4b6df5c2f"
+   "fileBytes": 41955,
+   "fileSha256": "dc9a8682faa2a60a39cdeb8c9a4bacb5365368587ce477c3fb20d06fa72aca81",
+   "pixelsSha256": "777b60b2bf856bcb8978342a8881b1f94ff823a06853a481a2da347bc40254bf"
   }
  }
 }

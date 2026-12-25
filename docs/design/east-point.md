@@ -64,7 +64,7 @@ The East Water is 4 m deep and stays so. At the lowest tide that leaves 1.8 m.
 
 - **A lobster boat, a Cape Islander or a skiff** crosses it on any tide and comes straight at the point from the west.
 - **A side dragger (2.9 m)** can cross only for a bit more than half of a big tide, **a stern trawler (4.2 m)** for well under half of it.
-- **When a dragger or a trawler is your own**, those hours are yours too, for as long as the strait is not drawn: until then there is no other way out for you.
+- **When a dragger or a trawler is your own**, those hours are yours too, over the East Water or at Harbour Mouth's door, which is just as shallow, for as long as the strait is not drawn: until then there is no way out for you on every tide.
 - So the fleet goes by the **dug way**: from the strait, along the north shore, round the light and in at the gap. 40 m wide, bed -7.5. It is the only road a trawler has on every tide, and it is why the town is on this corner and not on a kinder one.
 
 Off the point lie the **ledges**, awash at half tide, with seals on them at low water. **From the west**, steer for the red light on the end of the breakwater, not for the big one, and leave the bell to port. **From the north**, keep outside the bell, round the ledges, and then in. The two heads stand 70 m apart, wider than one screen: you find the red one, round it, and the water goes flat.
@@ -179,7 +179,7 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 **Things to find.**
 - two old hulls on the beach, and what the sand uncovers after a gale
 - the tide pools under the south bank, at low water
-- seals on the ledges, and in summer a whale off the point: to watch and to photograph, never more
+- seals on the ledges, in summer porpoises off the point, and a whale out in the strait once that is drawn: to watch and to photograph, never more
 - the lightkeeper's log, with the weather of every bad night there has been
 - the memorial above the harbour, where there is nothing to do but stand
 - the seven houses of the row, and who changed what
