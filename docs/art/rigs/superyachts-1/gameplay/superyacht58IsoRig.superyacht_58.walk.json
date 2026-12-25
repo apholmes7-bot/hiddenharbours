@@ -5,8 +5,8 @@
  "hull": "superyacht_58",
  "label": "Superyacht, 58 m",
  "kind": "ship",
- "derivedFromRigSha256": "54225735992657121cc5113aba96b22a53bdd5995b6752e438f792706105e4c5",
- "authoring": "Written by the rig: Superyacht58Iso.byId('superyacht_58').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "derivedFromRigSha256": "dab30dc8faecd6faacc4b6d870aa4cbe922f7314e63a56e1d3ce127618766fa3",
+ "authoring": "Written by the rig: Superyacht58Iso.byId('superyacht_58').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/superyachts-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 58,
@@ -919,6 +919,42 @@
      ],
      [
       [
+       -4.81,
+       -24.16
+      ],
+      [
+       -4.03,
+       -24.16
+      ],
+      [
+       -4.03,
+       -22.94
+      ],
+      [
+       -4.81,
+       -22.94
+      ]
+     ],
+     [
+      [
+       4.03,
+       -24.16
+      ],
+      [
+       4.81,
+       -24.16
+      ],
+      [
+       4.81,
+       -22.94
+      ],
+      [
+       4.03,
+       -22.94
+      ]
+     ],
+     [
+      [
        -0.73,
        18.77
       ],
@@ -991,20 +1027,20 @@
      ],
      [
       [
-       -1.73,
-       -23.53
+       -1.76,
+       -23.56
       ],
       [
-       1.73,
-       -23.53
+       1.76,
+       -23.56
       ],
       [
-       1.73,
-       -18.67
+       1.76,
+       -18.64
       ],
       [
-       -1.73,
-       -18.67
+       -1.76,
+       -18.64
       ]
      ],
      [
@@ -1337,19 +1373,19 @@
      ],
      [
       [
-       -3.91,
-       -17.376
+       -3.94,
+       -17.406
       ],
       [
-       -2.43,
-       -17.376
+       -2.4,
+       -17.406
       ],
       [
-       -2.43,
+       -2.4,
        -13.87
       ],
       [
-       -3.91,
+       -3.94,
        -13.87
       ]
      ],
@@ -1811,19 +1847,19 @@
      ],
      [
       [
-       1.91,
-       -15.089
+       1.88,
+       -15.119
       ],
       [
-       3.39,
-       -15.089
+       3.42,
+       -15.119
       ],
       [
-       3.39,
+       3.42,
        -11.67
       ],
       [
-       1.91,
+       1.88,
        -11.67
       ]
      ]
@@ -13723,6 +13759,42 @@
     "z": 3.4
    },
    "area": "platform"
+  },
+  {
+   "id": "pool_cover",
+   "action": "open_close",
+   "label": "Pool cover",
+   "prompt": "Cover · uncover",
+   "at": {
+    "x": 1.85,
+    "y": -20.1,
+    "z": 6.5
+   },
+   "reach": {
+    "x": 2.17,
+    "y": -20.1,
+    "z": 6
+   },
+   "area": "main",
+   "state": "covers"
+  },
+  {
+   "id": "hot_tub_cover",
+   "action": "open_close",
+   "label": "Cover of the hot tub",
+   "prompt": "Cover · uncover",
+   "at": {
+    "x": -0.35,
+    "y": -13.4,
+    "z": 11.9
+   },
+   "reach": {
+    "x": 0.1,
+    "y": -13.2,
+    "z": 11.4
+   },
+   "area": "sun",
+   "state": "covers"
   }
  ],
  "cleats": [
@@ -13777,6 +13849,24 @@
    "pos": [
     4.2,
     4.6,
+    6.3
+   ]
+  },
+  {
+   "id": "quarter_port",
+   "type": "bollard",
+   "pos": [
+    -4.42,
+    -23.55,
+    6.3
+   ]
+  },
+  {
+   "id": "quarter_star",
+   "type": "bollard",
+   "pos": [
+    4.42,
+    -23.55,
     6.3
    ]
   }

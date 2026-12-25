@@ -5,8 +5,8 @@
  "hull": "superyacht_78",
  "label": "Superyacht, 78 m",
  "kind": "ship",
- "derivedFromRigSha256": "36eb271f7cee6d0fef8029d4992ea7ac8e6ccd45f2fe79c89fd8cc45a287aaa8",
- "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "derivedFromRigSha256": "b30e7b9745d2dc2eed37f69836ff642cadac594ae65d10f5299d67046ff5d314",
+ "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/superyachts-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 78,
@@ -165,37 +165,37 @@
      ],
      [
       [
-       2.37,
+       1.52,
        -33.83
       ],
       [
-       3.43,
+       2.58,
        -33.83
       ],
       [
-       3.43,
+       2.58,
        -32.67
       ],
       [
-       2.37,
+       1.52,
        -32.67
       ]
      ],
      [
       [
-       -3.58,
+       -2.73,
        -33.13
       ],
       [
-       -1.92,
+       -1.07,
        -33.13
       ],
       [
-       -1.92,
+       -1.07,
        -32.27
       ],
       [
-       -3.58,
+       -2.73,
        -32.27
       ]
      ],
@@ -10511,7 +10511,7 @@
    "sillZ": 4.3,
    "travel": 1.248,
    "leaf": "doorFaces(t)",
-   "lv": "hull",
+   "lv": "main_deck",
    "ro": "wall",
    "room": "below",
    "clear": {
@@ -10534,7 +10534,7 @@
     "sillZ": 4.3,
     "travel": 1.248,
     "leaf": "doorFaces(t)",
-    "lv": "hull",
+    "lv": "main_deck",
     "ro": "wall",
     "room": "below",
     "clear": {
@@ -16336,7 +16336,11 @@
     "z0": 4.12,
     "z1": 6.52
    },
-   "note": "the keel amidships of the launch, heading as the yacht; from out she is let straight down until she floats"
+   "notWith": [
+    "sideStairP",
+    "gangwayP"
+   ],
+   "note": "the keel amidships of the launch, heading as the yacht; from out she is let straight down until she floats. The port side stair and the port gangway hang in front of this door: stow both before it opens, and leave them stowed until it is shut. The terraces and all that is to starboard are clear of it"
   }
  },
  "interact": [
@@ -18766,12 +18770,12 @@
    "label": "Deck shower",
    "prompt": "Rinse",
    "at": {
-    "x": 2.9,
+    "x": 2.05,
     "y": -33.25,
     "z": 5.1
    },
    "reach": {
-    "x": 2.9,
+    "x": 2.05,
     "y": -33.86,
     "z": 4.3
    },
@@ -18783,12 +18787,12 @@
    "label": "Towels",
    "prompt": "Take one",
    "at": {
-    "x": -2.75,
+    "x": -1.9,
     "y": -32.7,
     "z": 5.1
    },
    "reach": {
-    "x": -2.75,
+    "x": -1.9,
     "y": -33.16,
     "z": 4.3
    },
@@ -19231,10 +19235,10 @@
    },
    "reach": {
     "x": 0,
-    "y": -29,
-    "z": 6.8
+    "y": -22.2,
+    "z": 7.3
    },
-   "area": "main",
+   "area": "pool_edge",
    "waterZ": 7.18,
    "floorZ": 5.95,
    "cover": "poolCover"
@@ -19520,6 +19524,208 @@
    },
    "area": "below_garage",
    "state": "tenderDoor"
+  },
+  {
+   "id": "terrace_aft_port",
+   "action": "open_close",
+   "label": "Aft terrace, port",
+   "prompt": "Let the terrace down · up",
+   "at": {
+    "x": -6.1,
+    "y": -27.4,
+    "z": 5.3
+   },
+   "reach": {
+    "x": -5.4,
+    "y": -27.4,
+    "z": 4.3
+   },
+   "area": "below_beach",
+   "state": "terraces",
+   "part": "terraceAftP"
+  },
+  {
+   "id": "terrace_aft_starboard",
+   "action": "open_close",
+   "label": "Aft terrace, starboard",
+   "prompt": "Let the terrace down · up",
+   "at": {
+    "x": 6.1,
+    "y": -27.4,
+    "z": 5.3
+   },
+   "reach": {
+    "x": 5.4,
+    "y": -27.4,
+    "z": 4.3
+   },
+   "area": "below_beach",
+   "state": "terraces",
+   "part": "terraceAftS"
+  },
+  {
+   "id": "terrace_mid_port",
+   "action": "open_close",
+   "label": "Midships terrace, port",
+   "prompt": "Let the terrace down · up",
+   "at": {
+    "x": -6.1,
+    "y": -3.9,
+    "z": 5.3
+   },
+   "reach": {
+    "x": -5.4,
+    "y": -3.9,
+    "z": 4.3
+   },
+   "area": "below_sea_room",
+   "state": "terraces",
+   "part": "terraceMidP"
+  },
+  {
+   "id": "terrace_mid_starboard",
+   "action": "open_close",
+   "label": "Midships terrace, starboard",
+   "prompt": "Let the terrace down · up",
+   "at": {
+    "x": 6.1,
+    "y": -5,
+    "z": 5.3
+   },
+   "reach": {
+    "x": 5.4,
+    "y": -5,
+    "z": 4.3
+   },
+   "area": "below_gym",
+   "state": "terraces",
+   "part": "terraceMidS"
+  },
+  {
+   "id": "pool_cover",
+   "action": "open_close",
+   "label": "Pool cover",
+   "prompt": "Cover · uncover",
+   "at": {
+    "x": 1.7,
+    "y": -28.6,
+    "z": 7.3
+   },
+   "reach": {
+    "x": 1.7,
+    "y": -29.05,
+    "z": 6.8
+   },
+   "area": "main",
+   "state": "covers",
+   "part": "poolCover"
+  },
+  {
+   "id": "hot_tub_cover",
+   "action": "open_close",
+   "label": "Cover of the hot tub",
+   "prompt": "Cover · uncover",
+   "at": {
+    "x": 0.95,
+    "y": -10,
+    "z": 15.9
+   },
+   "reach": {
+    "x": 1.15,
+    "y": -9.5,
+    "z": 15.4
+   },
+   "area": "sun",
+   "state": "covers",
+   "part": "hot_tubCover"
+  },
+  {
+   "id": "terrace_ladder_aft_port",
+   "action": "board",
+   "label": "Ladder of the aft terrace, port",
+   "prompt": "Climb down · come aboard",
+   "at": {
+    "x": -8.574,
+    "y": -27.4,
+    "z": 4.32
+   },
+   "reach": {
+    "x": -8.104,
+    "y": -27.4,
+    "z": 4.32
+   },
+   "area": "terraceAftP",
+   "part": "terraceAftP",
+   "when": {
+    "state": "terraces",
+    "min": 0.98
+   }
+  },
+  {
+   "id": "terrace_ladder_aft_starboard",
+   "action": "board",
+   "label": "Ladder of the aft terrace, starboard",
+   "prompt": "Climb down · come aboard",
+   "at": {
+    "x": 8.574,
+    "y": -27.4,
+    "z": 4.32
+   },
+   "reach": {
+    "x": 8.104,
+    "y": -27.4,
+    "z": 4.32
+   },
+   "area": "terraceAftS",
+   "part": "terraceAftS",
+   "when": {
+    "state": "terraces",
+    "min": 0.98
+   }
+  },
+  {
+   "id": "terrace_ladder_mid_port",
+   "action": "board",
+   "label": "Ladder of the midships terrace, port",
+   "prompt": "Climb down · come aboard",
+   "at": {
+    "x": -8.638,
+    "y": -3.9,
+    "z": 4.32
+   },
+   "reach": {
+    "x": -8.168,
+    "y": -3.9,
+    "z": 4.32
+   },
+   "area": "terraceMidP",
+   "part": "terraceMidP",
+   "when": {
+    "state": "terraces",
+    "min": 0.98
+   }
+  },
+  {
+   "id": "terrace_ladder_mid_starboard",
+   "action": "board",
+   "label": "Ladder of the midships terrace, starboard",
+   "prompt": "Climb down · come aboard",
+   "at": {
+    "x": 8.654,
+    "y": -5.7,
+    "z": 4.32
+   },
+   "reach": {
+    "x": 8.184,
+    "y": -5.7,
+    "z": 4.32
+   },
+   "area": "terraceMidS",
+   "part": "terraceMidS",
+   "when": {
+    "state": "terraces",
+    "min": 0.98
+   }
   }
  ],
  "cleats": [
@@ -19614,8 +19820,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 13461,
-   "vertices": 56827,
+   "faces": 13560,
+   "vertices": 57239,
    "outside": 0,
    "worst": 0,
    "worstAt": null

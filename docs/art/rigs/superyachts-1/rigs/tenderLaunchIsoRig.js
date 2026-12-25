@@ -97,7 +97,6 @@
       const mm=typeof M==='function'?M(hi,(a[1]+b[1])/2,i<m2?1:-1):M; if(mm) fc(f,[a,b,c,d],mm[0],mm[1],mm[2]); } } return f; }
   const hwOf=(H)=>{ const S=H.map(p=>[p[1],p[0]]); return (y)=>{ let w=0; for(let i=0;i+1<S.length;i++){ const [a,p]=S[i], [b,q]=S[i+1], lo=Math.min(a,b), hi=Math.max(a,b); if(y<lo-1e-9||y>hi+1e-9) continue; w=Math.max(w,hi-lo<1e-9?Math.max(p,q):lerp(p,q,(y-a)/(b-a))); } return w; }; };
   const planOf=(fn,y0,y1,n)=>{ const H=[[0,y0]]; for(let i=0;i<=n;i++){ const y=lerp(y0,y1,i/n); H.push([fn(y),y]); } H.push([0,y1]); return H; };
-  const areaOf=(H)=>{ let s=0; const r=ringOf(H,0); for(let i=0;i<r.length;i++){ const a=r[i], b=r[(i+1)%r.length]; s+=a[0]*b[1]-b[0]*a[1]; } return s/2; };
   // points along a line of points, `step` apart
   function along(P,step){ const o=[P[0]]; for(let i=0;i+1<P.length;i++){ const a=P[i], b=P[i+1], d=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]), n=Math.max(1,Math.round(d/step)); for(let k=1;k<=n;k++) o.push([lerp(a[0],b[0],k/n),lerp(a[1],b[1],k/n),lerp(a[2],b[2],k/n)]); } return o; }
   // a smooth line through a table: monotone cubic, so it never overshoots
@@ -205,7 +204,6 @@
   function rail(P,o){ o=o||{}; const f=[], T=(p)=>o.topZ!=null?o.topZ:p[2]+(o.h||1.05), m=o.mat||'steel', pts=along(P,o.step||1.5); for(let i=0;i<pts.length;i++){ const p=pts[i]; if(T(p)-p[2]<0.12) continue; if(!(o.closed&&i===pts.length-1)) f.push(...tube(p,[p[0],p[1],T(p)],0.022,m,0.2)); }
     for(let i=0;i+1<P.length;i++){ const a=P[i], b=P[i+1]; if(Math.hypot(a[0]-b[0],a[1]-b[1])<0.01) continue; f.push(...tube([a[0],a[1],T(a)],[b[0],b[1],T(b)],0.034,o.bar||'steel',1.0)); const w=o.wires==null?2:o.wires; for(let k=1;k<=w;k++){ const za=lerp(a[2],T(a),k/(w+1)), zb=lerp(b[2],T(b),k/(w+1)); if(T(a)-a[2]>0.25*(w)) f.push(...tube([a[0],a[1],za],[b[0],b[1],zb],0.012,m,0.4)); } } return f; }
   // the part of a plan's outline between two heights along y, as a line of points (both sides are asked for apart)
-  const sideLine=(H,y0,y1,s,z)=>H.filter(p=>p[1]>=y0-1e-6&&p[1]<=y1+1e-6&&p[0]>0.001).map(p=>[s*p[0],p[1],typeof z==='function'?z(p[1]):z]);
   // round the after end from port to starboard, as far forward as yTo
   const aftLine=(H,yTo,z)=>{ const h=H.filter(p=>p[1]<=yTo+1e-6), hw=hwOf(H), Z=typeof z==='function'?z:()=>z, st=h.map(p=>[p[0],p[1],Z(p[1])]); if(h.length&&h[h.length-1][1]<yTo-0.05) st.push([hw(yTo),yTo,Z(yTo)]); return st.slice(1).reverse().map(p=>[-p[0],p[1],p[2]]).concat(st); };
 

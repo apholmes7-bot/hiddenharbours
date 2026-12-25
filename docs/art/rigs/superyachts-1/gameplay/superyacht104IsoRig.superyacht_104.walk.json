@@ -5,8 +5,8 @@
  "hull": "superyacht_104",
  "label": "Great yacht, 104 m",
  "kind": "ship",
- "derivedFromRigSha256": "37f9b3b3cdf25feb4f267d44458c053cc953d66a6a9a50a27ac1b49c71baa9cd",
- "authoring": "Written by the rig: Superyacht104Iso.byId('superyacht_104').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
+ "derivedFromRigSha256": "b91571f574c5b2a20280ffa1a59378d22eab9cc70ab3a28c36eecf327485a879",
+ "authoring": "Written by the rig: Superyacht104Iso.byId('superyacht_104').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/superyachts-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 104,
@@ -161,74 +161,74 @@
      ],
      [
       [
-       3.32,
-       -45.83
+       2.57,
+       -48.53
       ],
       [
-       4.38,
-       -45.83
+       3.63,
+       -48.53
       ],
       [
-       4.38,
-       -44.67
+       3.63,
+       -47.37
       ],
       [
-       3.32,
-       -44.67
+       2.57,
+       -47.37
       ]
      ],
      [
       [
-       -4.43,
-       -45.23
+       -3.98,
+       -48.28
       ],
       [
-       -2.67,
-       -45.23
+       -2.22,
+       -48.28
       ],
       [
-       -2.67,
-       -44.37
+       -2.22,
+       -47.42
       ],
       [
-       -4.43,
-       -44.37
+       -3.98,
+       -47.42
       ]
      ],
      [
       [
        -3.69,
-       -48.83
+       -47.43
       ],
       [
        -2.47,
-       -48.83
+       -47.43
       ],
       [
        -2.47,
-       -46.37
+       -44.97
       ],
       [
        -3.69,
-       -46.37
+       -44.97
       ]
      ],
      [
       [
        2.47,
-       -48.83
+       -47.43
       ],
       [
        3.69,
-       -48.83
+       -47.43
       ],
       [
        3.69,
-       -46.37
+       -44.97
       ],
       [
        2.47,
-       -46.37
+       -44.97
       ]
      ],
      [
@@ -260,11 +260,11 @@
       ],
       [
        -4.32,
-       -44.37
+       -44.19
       ],
       [
        -6.38,
-       -44.37
+       -44.19
       ]
      ],
      [
@@ -278,11 +278,11 @@
       ],
       [
        6.38,
-       -44.37
+       -44.19
       ],
       [
        4.32,
-       -44.37
+       -44.19
       ]
      ]
     ],
@@ -853,6 +853,42 @@
       [
        6.36,
        -11.99
+      ]
+     ],
+     [
+      [
+       -7.09,
+       -43.81
+      ],
+      [
+       -6.31,
+       -43.81
+      ],
+      [
+       -6.31,
+       -42.59
+      ],
+      [
+       -7.09,
+       -42.59
+      ]
+     ],
+     [
+      [
+       6.31,
+       -43.81
+      ],
+      [
+       7.09,
+       -43.81
+      ],
+      [
+       7.09,
+       -42.59
+      ],
+      [
+       6.31,
+       -42.59
       ]
      ],
      [
@@ -3189,7 +3225,7 @@
     "ramp": {
      "axis": "y",
      "a0": -48.7,
-     "a1": -44.6,
+     "a1": -44.42,
      "z0": 4.9,
      "z1": 8
     },
@@ -3207,15 +3243,15 @@
      ],
      [
       -4.734,
-      -44.24
+      -44.06
      ],
      [
       -5.966,
-      -44.24
+      -44.06
      ]
     ],
     "holes": [],
-    "note": "the stern stairs, either side"
+    "note": "the stern stairs, either side; the head comes right up to the deck"
    },
    {
     "id": "stern_star",
@@ -3224,7 +3260,7 @@
     "ramp": {
      "axis": "y",
      "a0": -48.7,
-     "a1": -44.6,
+     "a1": -44.42,
      "z0": 4.9,
      "z1": 8
     },
@@ -3242,15 +3278,15 @@
      ],
      [
       5.966,
-      -44.24
+      -44.06
      ],
      [
       4.734,
-      -44.24
+      -44.06
      ]
     ],
     "holes": [],
-    "note": "the stern stairs, either side"
+    "note": "the stern stairs, either side; the head comes right up to the deck"
    },
    {
     "id": "pool_steps",
@@ -21565,7 +21601,7 @@
     "deck": "platform",
     "lie": true,
     "x": -3.08,
-    "y": -47.6,
+    "y": -46.2,
     "z": 5.26,
     "face": 180
    },
@@ -21575,7 +21611,7 @@
     "deck": "platform",
     "lie": true,
     "x": 3.08,
-    "y": -47.6,
+    "y": -46.2,
     "z": 5.26,
     "face": 180
    },
@@ -27832,13 +27868,13 @@
    "label": "Deck shower",
    "prompt": "Rinse",
    "at": {
-    "x": 3.85,
-    "y": -45.25,
+    "x": 3.1,
+    "y": -47.95,
     "z": 5.7
    },
    "reach": {
-    "x": 3.85,
-    "y": -45.86,
+    "x": 3.1,
+    "y": -48.56,
     "z": 4.9
    },
    "area": "platform"
@@ -27849,13 +27885,13 @@
    "label": "Towels",
    "prompt": "Take one",
    "at": {
-    "x": -3.55,
-    "y": -44.8,
+    "x": -3.1,
+    "y": -47.85,
     "z": 5.7
    },
    "reach": {
-    "x": -3.55,
-    "y": -45.26,
+    "x": -3.1,
+    "y": -48.31,
     "z": 4.9
    },
    "area": "platform"
@@ -27867,12 +27903,12 @@
    "prompt": "Lie down",
    "at": {
     "x": -3.08,
-    "y": -47.6,
+    "y": -46.2,
     "z": 5.7
    },
    "reach": {
-    "x": -3.08,
-    "y": -48.86,
+    "x": -3.72,
+    "y": -46.2,
     "z": 4.9
    },
    "area": "platform"
@@ -27884,12 +27920,12 @@
    "prompt": "Lie down",
    "at": {
     "x": 3.08,
-    "y": -47.6,
+    "y": -46.2,
     "z": 5.7
    },
    "reach": {
-    "x": 3.08,
-    "y": -48.86,
+    "x": 2.44,
+    "y": -46.2,
     "z": 4.9
    },
    "area": "platform"
@@ -28518,10 +28554,10 @@
    },
    "reach": {
     "x": 0,
-    "y": -41.2,
-    "z": 8
+    "y": -31.22,
+    "z": 8.5
    },
-   "area": "main",
+   "area": "pool_edge",
    "waterZ": 8.38,
    "floorZ": 7.15,
    "cover": "poolCover"
@@ -28783,6 +28819,48 @@
    },
    "area": "sun",
    "state": "covers"
+  },
+  {
+   "id": "terrace_ladder_port",
+   "action": "board",
+   "label": "Terrace ladder, port",
+   "prompt": "Climb down · come aboard",
+   "at": {
+    "x": -9.71,
+    "y": -41.85,
+    "z": 5.02
+   },
+   "reach": {
+    "x": -9.18,
+    "y": -41.85,
+    "z": 5.02
+   },
+   "area": "terraceP",
+   "when": {
+    "state": "terraces",
+    "min": 0.98
+   }
+  },
+  {
+   "id": "terrace_ladder_starboard",
+   "action": "board",
+   "label": "Terrace ladder, starboard",
+   "prompt": "Climb down · come aboard",
+   "at": {
+    "x": 9.71,
+    "y": -41.85,
+    "z": 5.02
+   },
+   "reach": {
+    "x": 9.18,
+    "y": -41.85,
+    "z": 5.02
+   },
+   "area": "terraceS",
+   "when": {
+    "state": "terraces",
+    "min": 0.98
+   }
   }
  ],
  "cleats": [
@@ -28857,6 +28935,24 @@
     -12.6,
     8.3
    ]
+  },
+  {
+   "id": "quarter_port",
+   "type": "bollard",
+   "pos": [
+    -6.7,
+    -43.2,
+    8.3
+   ]
+  },
+  {
+   "id": "quarter_star",
+   "type": "bollard",
+   "pos": [
+    6.7,
+    -43.2,
+    8.3
+   ]
   }
  ],
  "washboards": [],
@@ -28877,8 +28973,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 13959,
-   "vertices": 58618,
+   "faces": 13978,
+   "vertices": 58694,
    "outside": 0,
    "worst": 0,
    "worstAt": null
@@ -31531,7 +31627,7 @@
      "ramp": {
       "axis": "y",
       "a0": -48.7,
-      "a1": -44.6,
+      "a1": -44.42,
       "z0": 4.9,
       "z1": 8
      },
@@ -31552,7 +31648,7 @@
      "ramp": {
       "axis": "y",
       "a0": -48.7,
-      "a1": -44.6,
+      "a1": -44.42,
       "z0": 4.9,
       "z1": 8
      },
