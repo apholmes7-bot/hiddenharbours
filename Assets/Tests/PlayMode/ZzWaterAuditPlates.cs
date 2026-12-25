@@ -186,7 +186,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         Wx WeatherAt(double t)
         {
-            WeatherModel.Sample(t, _env.WorldSeed, GameServices.Config, _env.ActiveWindProfile, out Vector2 wind, out _, out float vis);
+            WeatherModel.Sample(t, _env.WeatherSeeds, GameServices.Config, _env.ActiveWindProfile, out Vector2 wind, out _, out float vis);
             float sea01 = WeatherModel.SeaState01(wind.magnitude);
             float spd = GameServices.SecondsPerDay;
             MoonCycle.ComputeState(t, (float)((t / spd) % 1.0), GameServices.LunarMonthDays, spd, 14f, 0.78f, 0.30f, 0.6f,
