@@ -162,31 +162,39 @@
    ],
    [
     28,
+    -15.6
+   ],
+   [
+    40,
     -15
    ],
    [
-    37,
-    -11
+    47.6,
+    -12.4
    ],
    [
-    44,
-    -4
+    51.2,
+    -7
    ],
    [
-    47.4,
-    4
+    52.2,
+    0
    ],
    [
-    48.4,
-    11
+    51.4,
+    6
    ],
    [
-    48,
-    19
+    49.6,
+    12
    ],
    [
-    44.4,
-    27.6
+    47.8,
+    18
+   ],
+   [
+    44.2,
+    26.6
    ],
    [
     34,
@@ -405,28 +413,32 @@
     23.4
    ],
    [
-    73.8,
-    16
+    73.4,
+    14
    ],
    [
-    74.2,
-    6
+    73.4,
+    4
    ],
    [
-    77.4,
-    -4
+    73.6,
+    -6
    ],
    [
-    80,
+    74.4,
     -14
    ],
    [
-    88,
+    79.4,
     -22
    ],
    [
-    102,
+    88,
     -27
+   ],
+   [
+    102,
+    -28.6
    ],
    [
     126,
@@ -503,18 +515,26 @@
      ],
      [
       28,
-      -13
+      -13.4
      ],
      [
-      36.4,
-      -9.4
+      39,
+      -12.8
      ],
      [
-      43,
-      -2.6
+      47,
+      -10
      ],
      [
-      45,
+      50,
+      -5
+     ],
+     [
+      50.6,
+      2
+     ],
+     [
+      48,
       8
      ],
      [
@@ -2388,8 +2408,8 @@
   "light": {
    "id": "light.hol",
    "at": [
-    33.4,
-    -6.6
+    47,
+    -3.4
    ],
    "ground": 14,
    "h": 8.6,
@@ -3803,12 +3823,12 @@
      -2
     ],
     [
-     16,
-     -7.4
+     20,
+     -6.6
     ],
     [
-     30.6,
-     -7.4
+     44.4,
+     -5
     ]
    ],
    "z": [
@@ -4205,8 +4225,8 @@
     "id": "lot.hol_light",
     "what": "the light",
     "at": [
-     33.4,
-     -6.6
+     47,
+     -3.4
     ],
     "size": [
      3.6,
@@ -4219,33 +4239,33 @@
     "art": "new",
     "footprint": [
      [
-      31.6,
-      -6.6
+      45.2,
+      -3.4
      ],
      [
-      35.2,
-      -6.6
+      48.8,
+      -3.4
      ],
      [
-      35.2,
-      -4.285
+      48.8,
+      -1.085
      ],
      [
-      31.6,
-      -4.285
+      45.2,
+      -1.085
      ]
     ],
     "door": [
-     33.4,
-     -7.4
+     47,
+     -4.2
     ]
    },
    {
     "id": "lot.hol_keeper",
     "what": "the light keeper's house",
     "at": [
-     17,
-     -5.4
+     30,
+     -4.6
     ],
     "size": [
      8.2,
@@ -4258,25 +4278,25 @@
     "art": "new",
     "footprint": [
      [
-      12.9,
-      -5.4
+      25.9,
+      -4.6
      ],
      [
-      21.1,
-      -5.4
+      34.1,
+      -4.6
      ],
      [
-      21.1,
-      -1.542
+      34.1,
+      -0.742
      ],
      [
-      12.9,
-      -1.542
+      25.9,
+      -0.742
      ]
     ],
     "door": [
-     17,
-     -6.2
+     30,
+     -5.4
     ]
    },
    {
@@ -7208,8 +7228,8 @@
     "id": "stand.hol_light",
     "job": "light keeper",
     "at": [
-     29.6,
-     -7.4
+     43.6,
+     -4.4
     ],
     "hours": [
      17,
@@ -7223,8 +7243,8 @@
     "id": "stand.hol_light_b",
     "job": "light keeper",
     "at": [
-     14,
-     -6.4
+     27,
+     -5.8
     ],
     "hours": [
      11,
@@ -7322,10 +7342,10 @@
     "id": "keyscene.hol_gap",
     "name": "the gap",
     "box": [
-     39.5,
-     64.5,
-     -26,
-     -12
+     49.9,
+     74.9,
+     -17,
+     -3
     ],
     "hour": "day"
    },
@@ -7663,11 +7683,11 @@
   {
    "id": "way.hol_gap",
    "at": [
-    60.6,
+    61,
     0
    ],
    "plan": -14.5,
-   "texture": -14.695,
+   "texture": -14.697,
    "tol": 1.2,
    "what": "the middle of the gap"
   },
@@ -7744,7 +7764,7 @@
     -4
    ],
    "plan": 14,
-   "texture": 14.103,
+   "texture": 13.999,
    "tol": 0.3,
    "what": "the light's ground"
   },
@@ -7774,25 +7794,25 @@
  "stats": {
   "texels": 1792000,
   "heightRange": [
-   -40.506,
+   -40.494,
    26.013
   ],
   "waterShare": {
-   "spring_low": 0.529,
-   "mean": 0.533,
-   "spring_high": 0.538
+   "spring_low": 0.528,
+   "mean": 0.532,
+   "spring_high": 0.537
   },
   "paintM2": {
-   "Silt": 222537,
-   "Ledge": 101290,
-   "Heath": 97948,
-   "Shelf": 8818.5,
-   "Irishmoss": 6301,
+   "Silt": 222080.75,
+   "Ledge": 101579.5,
+   "Heath": 98051.5,
+   "Shelf": 8833.5,
+   "Irishmoss": 6305.5,
    "Woodsfloor": 4312,
-   "Rockweed": 2444,
-   "Grass": 2031.25,
+   "Rockweed": 2467.5,
+   "Grass": 2081.25,
    "Sedge": 1397.75,
-   "Dirt": 426.5,
+   "Dirt": 396.75,
    "Shingle": 248.75,
    "Tilled": 245.25
   }
@@ -7802,9 +7822,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2732519,
-   "fileSha256": "8bc3b1e23a083f35233089b2ffcf47da3c532d2159ae559813be730e69897a14",
-   "pixelsSha256": "8bf6e44801eb9970b9f4e99e10fbc2203b9c4937e5430490a79a2aa16b1bcb2c"
+   "fileBytes": 2734974,
+   "fileSha256": "fab95182f91a8ac35a463010693b17913e3ff3a084e6381f8fec629137458dae",
+   "pixelsSha256": "243c09378f6a3f92223406cdf7a9b2237509d9ece149f11ad7e36ca013383e84"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -7818,17 +7838,17 @@
    "file": "HollettsHarbourSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 13185,
-   "fileSha256": "889df0406c63d879c25369269e9dfadc5e5348ad291a9a210cbf1464933c322a",
-   "pixelsSha256": "5b17a24718d60a7b000a3fbeaf4241fe7c24dd515531ec266a9be4a06e22bbe1"
+   "fileBytes": 13188,
+   "fileSha256": "3f87a766e398e7c0da4d038240c605e201d68a715ced8104594db8bcaa0cbcde",
+   "pixelsSha256": "66859965c823fb24f781d3705a9bd51329ede222e07cd6890f654a6517642a3e"
   },
   "splatB": {
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19500,
-   "fileSha256": "3e6d46c652b7563ff3db881bfa92bc331dc4ccfb119d37f22f8edcf2b55b2395",
-   "pixelsSha256": "bbb5ec401315d633bd7c0633db2ef176fb0c66109fca8e65b11eb18314254675"
+   "fileBytes": 19491,
+   "fileSha256": "22ba4e9ffd18eb4dcf907547d9849815f5cf98ea0e3cb976c2a1b7b08a953c66",
+   "pixelsSha256": "27f7985847a63626f6499f193fb9c3e3fec8ad1bddddf0ad6fba2c99bc5c5cee"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -7842,25 +7862,25 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79285,
-   "fileSha256": "f75ea70330aaa1b7095006ba684fe4cc6abf58333b50093f06bd9d2e06dc05b7",
-   "pixelsSha256": "cb96ddc759cba1b0389e29a1de44911baf133ef9e35db8bd6f7f85c5bcd26a15"
+   "fileBytes": 79348,
+   "fileSha256": "c3af19bbe9d62df638fd48e2877a10de3c1f48b9ee5e8c5d300e8c1605df673f",
+   "pixelsSha256": "c91ff6146b8059e0fc8eb036fc590879b71702c44ce68cee7c3ff03a73dc5a5f"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17571,
-   "fileSha256": "0d7c7c07788a36fee7f80e7740ce22b64759bfbdbb48afea2efd3ba4a549731e",
-   "pixelsSha256": "1be146c338112a59878af3d8b1360a508c3987b878a154889caeda26b4e37d6b"
+   "fileBytes": 17514,
+   "fileSha256": "d41258f905d9c641014e804266819a7161004587fe3501b3074da525308fca62",
+   "pixelsSha256": "86084e6973e279e60322e500b7909fe70844580ed47a67c69bd20d6c3d3323f5"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 138119,
-   "fileSha256": "a2fff5a1725ef713ada59190a8c861c48fa38ed6033c7922385f30743ba84792",
-   "pixelsSha256": "2619a9a6484bcb48952c237ada42640735105d02f7719daa04db707946e2dbfd"
+   "fileBytes": 138345,
+   "fileSha256": "24894157f17e0441e9a081578cc2755b7c19ab9ab6ece3006562315228accf20",
+   "pixelsSha256": "94fa02c26bd81c50decb9ecbfeba9913a1e569718a814839c588d86ea0391c6e"
   }
  }
 }
