@@ -899,6 +899,33 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(Enumerable.Range(0, 7).Any(d => PlaysOn(moved, d)), "at three in the morning they are in bed, and this must see it");
         }
 
+        /// <summary>The overheard talks that speak of the sky or the wind, at every tenth of an hour of a year at which
+        /// one may begin.</summary>
+        [Test]
+        public void EveryTalkOverheard_SpeaksOfWeatherThatIsThere_AllTheYearRound(
+            [Values(WorldSeeds.Authored, 1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(drawn == WorldSeeds.Authored ? drawn : _env.FairSeed(drawn));
+            int said = 0;
+            var save = new NeighbourTalkFakes.Save();
+            foreach (ConversationDef c in Resources.Load<ConversationLibrary>("ConversationLibrary").Conversations
+                         .Where(c => c != null && c.RegionId == Here && (c.When.Wind != 0 || c.When.Sky != 0)))
+            {
+                Assert.AreEqual(TalkWind.Blowing, c.When.Wind, c.Id + " asks for a wind no sum here checks");
+                Assert.AreEqual((TalkSky)0, c.When.Sky, c.Id + " asks for a sky no sum here checks");
+                for (int day = 0; day < Year; day++)
+                    for (float h = c.EarliestHour; h <= c.LatestHour; h += 0.1f)
+                    {
+                        (_clock.Day, _clock.Hour) = (day, h);
+                        if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
+                        said++;
+                        Assert.IsTrue(IsSo("blowing", day, h, save), $"{c.Id}, seed {_env.WorldSeed}, day {day + 1} at {h:0.0}: it is not blowing");
+                    }
+            }
+            Assert.Greater(said, 0, "and the written Saturday at the least has one");
+        }
+
         [Test]
         public void JuniorAndEileen_SpeakOfTheTide_OnlyWhenItIsTrue()
         {
