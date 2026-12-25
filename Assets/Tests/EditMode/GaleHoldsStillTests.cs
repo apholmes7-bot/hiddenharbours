@@ -252,6 +252,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- spray -------------------------------------------------------------------------------------
 
+        private const float Edge = -2f;   // the wind blows east: the sea is driven against stone from here on
+
         private GaleSpray Spray()
         {
             GameObject eye = Make("eye");
@@ -260,8 +262,7 @@ namespace HiddenHarbours.Tests.EditMode
             cam.orthographic = true;
             cam.orthographicSize = 8f;
             eye.transform.position = new Vector3(0f, 0f, -10f);
-            _quay.Stone = _ => false;
-            _quay.Bed = -0.5f;
+            _quay.Stone = p => p.x > Edge;
             return Make("spray").AddComponent<GaleSpray>();
         }
 
@@ -271,12 +272,85 @@ namespace HiddenHarbours.Tests.EditMode
         public void InAPause_TheSprayHangsStill_AndNoneIsAdded()
         {
             GaleSpray spray = Spray();
-            for (int i = 0; i < 60; i++) spray.Tick(1f / 30f);
+            for (int i = 0; i < 3000 && spray.Alive < 20; i++) spray.Tick(1f / 30f);
             Assert.Greater(spray.Alive, 5, "control: it flies while the game runs");
             Vector3[] was = Flying(spray).Select(r => r.transform.position).ToArray();
             _clock.IsPaused = true;
             for (int i = 0; i < 90; i++) spray.Tick(1f / 30f);
             CollectionAssert.AreEqual(was, Flying(spray).Select(r => r.transform.position).ToArray(), "it flies on in a pause");
+        }
+
+        [Test]
+        public void SprayIsStruckOffTheWeatherEdge_ThickThereAndThinDownwind_AndSettlesBetween()
+        {
+            GaleSpray spray = Spray();
+            int near = 0, middle = 0, far = 0, before = 0, empty = 0, bursts = 0, steps = 60 * 60;
+            bool was = false;
+            for (int i = 0; i < steps; i++)
+            {
+                spray.Tick(1f / 60f);
+                if (spray.Alive == 0) { empty++; was = false; }
+                else if (spray.Alive > 25 && !was) { bursts++; was = true; }
+                foreach (var r in Flying(spray))
+                {
+                    float off = r.bounds.center.x - Edge;
+                    if (off < -1f) before++; else if (off < 1f) near++; else if (off < 3f) middle++; else far++;
+                }
+            }
+            TestContext.WriteLine($"a minute: {bursts} strikes, still for {empty / 60f:0} s; near {near}, middle {middle}, far {far}, out over the sea {before}");
+            Assert.AreEqual(0, before, "it starts over open water");
+            Assert.Greater(near, middle * 1.5f, "it is not thickest at the edge");
+            Assert.Greater(middle, far * 1.5f, "it does not thin down the wind");
+            Assert.That(bursts, Is.InRange(8, 40), "it does not come in strikes");
+            Assert.Greater(empty, steps / 5, "the air never settles");
+        }
+
+        /// <summary>The wall at Nine Mile Creek is drawn over a metre off its plan, where no look at the ground finds it
+        /// from a boat: the berths have to say it themselves, to him and to the local boats beside him.</summary>
+        [Test]
+        public void TheCreeksWall_IsKnownFromTheBerth_ToEveryBoatAlongIt()
+        {
+            var berths = new BerthChart();
+            HullFootprint At(float x, float y) => HullFootprint.FromHeading(new Vector2(x, y), 90f, 11f, 1.9f);
+            Assert.IsTrue(berths.TryWallBeside("region.nine_mile_creek", At(86.2f, 83.4f), 0.85f, out Vector2 his));
+            Assert.AreEqual(Vector2.down, his);
+            Assert.IsTrue(berths.TryWallBeside("region.nine_mile_creek", At(120f, 83.4f), 0.85f, out Vector2 theirs), "a neighbour at the wall");
+            Assert.AreEqual(Vector2.down, theirs);
+            Assert.IsFalse(berths.TryWallBeside("region.nine_mile_creek", At(120f, 60f), 0.85f, out _), "out in the creek");
+            Assert.IsFalse(berths.TryWallBeside("region.st_peters", At(120f, 83.4f), 0.85f, out _), "another harbour");
+        }
+
+        [Test]
+        public void NoSpray_WhereNothingStandsInTheSea()
+        {
+            GaleSpray spray = Spray();
+            _quay.Stone = _ => false;
+            for (int i = 0; i < 1800; i++) { spray.Tick(1f / 60f); Assert.AreEqual(0, spray.Alive, "it scratches the open water"); }
+        }
+
+        [Test]
+        public void NothingFlyingIsTakenOutOfTheAir_ForSomethingNew()
+        {
+            GaleSpray spray = Spray();
+            var renderers = new SpriteRenderer[0];
+            var age = new Dictionary<SpriteRenderer, float>();
+            int flown = 0; float shortest = float.MaxValue;
+            for (int i = 0; i < 60 * 40; i++)
+            {
+                var last = age.Keys.ToDictionary(r => r, r => r.transform.position);
+                spray.Tick(1f / 60f);
+                if (renderers.Length == 0) renderers = spray.GetComponentsInChildren<SpriteRenderer>(true);
+                foreach (SpriteRenderer r in renderers)
+                {
+                    bool had = age.TryGetValue(r, out float a);
+                    // A step longer than the fastest can go is a new one in its place.
+                    bool swapped = had && r.enabled && Vector3.Distance(last[r], r.transform.position) > 0.6f;
+                    if (had && (!r.enabled || swapped)) { flown++; shortest = Mathf.Min(shortest, a); age.Remove(r); had = false; }
+                    if (r.enabled) age[r] = had ? a + 1f / 60f : 0f;
+                }
+            }
+            Assert.Greater(flown, 300, "control: plenty has flown");
+            Assert.Greater(shortest, 0.18f, "something was gone before its time");
         }
 
         [Test]

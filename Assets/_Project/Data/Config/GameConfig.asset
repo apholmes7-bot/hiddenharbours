@@ -1318,11 +1318,14 @@ MonoBehaviour:
     SmokeBend: 3.5
     BoatSurgeMetres: 0.35
     BoatYawDegrees: 6
+    BoatBeatSeconds: 3.1
+    BoatEasePerSecond: 0.5
+    BoatSettlePerSecond: 4
     LampSprayDim: 0.45
     LampWatersideMetres: 7
-    StreakCount: 128
+    StreakCount: 320
     StreaksPerSecond: 320
-    StreakPixels: 20
+    StreakPixels: 12
     StreakAlphaLit: 0.95
     StreakAlphaUnlit: 0.85
     SmokeHurry: 1
@@ -1332,6 +1335,13 @@ MonoBehaviour:
     WetInTheDark: {r: 0.14, g: 0.18, b: 0.2, a: 1}
     WetLampTint: 0.15
     DropsPerSlap: 7
+    GustSeconds: 0.9
+    SlapGust: 0.22
+    SlapEverySeconds: 1.2
+    SlapSeconds: 0.45
+    SlapPlaces: 8
+    DropGravity: 7
+    SmokeCrowd: 4
   WashVisuals:
     Enabled: 1
     FillSeconds: 1.6

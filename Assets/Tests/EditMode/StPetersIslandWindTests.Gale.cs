@@ -443,10 +443,10 @@ namespace HiddenHarbours.Tests.EditMode
         public void ABoatAtHerLine_IsThrownUnevenly_AndNeverTowardsWhatSheIsTiedTo()
         {
             var peaks = new List<float>();
-            float peak = 0f, last = GaleBeat.Jerk01(0, 42, out _);
+            float peak = 0f, last = GaleBeat.Jerk01(0, 42, GaleLookSettings.Default.BoatBeatSeconds, out _);
             for (double t = 0; t < 120; t += 1 / 60.0)
             {
-                float back = GaleBeat.Jerk01(t, 42, out float side);
+                float back = GaleBeat.Jerk01(t, 42, GaleLookSettings.Default.BoatBeatSeconds, out float side);
                 Assert.That(back, Is.InRange(0f, 1f));
                 Assert.LessOrEqual(Mathf.Abs(side), back + 1e-5f);
                 Assert.Less(Mathf.Abs(back - last), 0.09f, $"she jumps at {t:0.00}");

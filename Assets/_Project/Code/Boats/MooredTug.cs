@@ -25,8 +25,6 @@ namespace HiddenHarbours.Boats
     [DefaultExecutionOrder(-115)]
     public sealed class MooredTug : MonoBehaviour
     {
-        private const float EasePerSecond = 0.5f;       // how fast she takes up a new wind
-        private const float SettlePerSecond = 4f;       // how fast she comes to rest when he steps aboard
         private const float AbeamShare = 0.5f;          // on two lines she goes along more than off
         private const float LookAgainSeconds = 1f;
         private const float ReachMarginMetres = 0.15f;
@@ -104,7 +102,7 @@ namespace HiddenHarbours.Boats
             Vector2 way = Vector2.zero;
             bool lying = _visual != null && Lies(wind, out way);
             if (lying) _way = way;
-            _weight = Mathf.MoveTowards(_weight, lying ? gale : 0f, (lying ? EasePerSecond : SettlePerSecond) * dt);
+            _weight = Mathf.MoveTowards(_weight, lying ? gale : 0f, (lying ? look.BoatEasePerSecond : look.BoatSettlePerSecond) * dt);
             if (_weight <= 0f || _visual == null) { Clear(); return; }
 
             float yawMost = look.BoatYawDegrees;
@@ -124,7 +122,7 @@ namespace HiddenHarbours.Boats
                 }
             }
 
-            float back = GaleBeat.Jerk01(_seconds, _seed, out float side);
+            float back = GaleBeat.Jerk01(_seconds, _seed, look.BoatBeatSeconds, out float side);
             // She lies a little back on a taut line all the while the wind holds, and is thrown the rest.
             Vector2 shift = _way * (look.BoatSurgeMetres * _weight * (0.15f + 0.85f * back));
             float yaw = yawMost * _weight * side;
