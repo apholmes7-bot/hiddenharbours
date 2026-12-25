@@ -1,14 +1,15 @@
 # Hollett's Harbour 1: intake
 
 For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour-1/`. What the place is: `docs/design/holletts-harbour.md`.
-**Status: proposed. None of this has been run in the game.** It was drawn and checked in Node on a machine with no editor and no graphics card. Nothing under `Assets/` or `tools/` was changed. What follows are notes; none of it is built.
+**Status: proposed. None of this has been run in the game.** It was drawn and checked by script, on a machine with no editor and no graphics card. Nothing under `Assets/` or `tools/` was changed. What follows are notes; none of it is built.
 
 | You need | It is in |
 |---|---|
 | Heights, still water, six splats, 1600 x 1120 at half a metre | `ground/HollettsHarbourSeabed_HeightTex_plan.png`, `..._StillTex_plan.png`, `HollettsHarbourSplatA` to `F` |
 | Coast, walks, stairs, lots, berths, the door, depths, scene boxes | `ground/plan.json` |
 | What the edge must meet | `ground/seams.json`; Gannet Head's own row is in `ground/gannet-head-edge.json` |
-| The rock faces, lip and foot every quarter metre | `ground/cliffs.json` |
+| Where the rock faces run, lip and foot every quarter metre | `ground/cliffs.json` |
+| The rock faces as pieces, with normals, heights and snow | `rock_*` in the bake: straight, slanting and sea faces, shelves, corners, buttresses, falls of rock |
 | The new pictures and where each lies | `bake/holletts-harbour.json` and the two folders beside it |
 | Where everything goes, and when it is there | `lists/placements.json` |
 | The drift ice, its lanes and what a boat can push | `lists/ice.json` |
@@ -18,13 +19,13 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 
 ## Decide first
 
-1. **Gannet Head's water first, or a passage.** Its only door is the whole south edge, y -280, to water nobody has drawn finished. The bed along that edge follows the world chart's own function to 5 mm, from -4.4 to -40.3 m. If Gannet Head is not ready, the edge can carry a voyage screen and nothing here changes.
+1. **Gannet Head's water first, or a passage.** Its only door is the whole south edge, y -280, to water nobody has drawn finished. The bed along that edge follows the world chart's own function to 5 mm, from -4.4 to -40.3 m. If Gannet Head is not ready, the edge can carry a voyage screen and nothing here changes. How the ice crosses that edge is below.
 2. **An Inuit and an Innu reader before anything is shown.** The questions are in the design page under "With care".
 3. **The light's rhythm** is proposed: two short, one long, every ten seconds. The horn is a hand horn.
 
 ## The smallest first version
 
-**Ground, the way in, the wharf and the shop; no moving ice and no drying fish.** You sail through the gap, tie up, sell, buy, look at the houses and sail home. It needs only what the game has already: a region, a door, cliffs, a berth, a deck, a buyer. Everything else can come after it, one piece at a time.
+**Ground, the way in, the wharf and the shop; no moving ice and no drying fish.** You sail through the gap, tie up, sell, buy, look at the houses and sail home. The play in it is what the game has already: a region, a door, cliffs, a berth, a deck, a buyer. Three small things come first even so: a ground reader for the wider height range, the dark stone's colours, and a voyage screen in place of Gannet Head's water. Everything else can come after it, one piece at a time.
 
 ## What needs new game code
 
@@ -45,9 +46,9 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 |---|---|
 | Region and scene records | `region.holletts_harbour`, one scene, loaded additively. Shared frame x 3640 to 4440, y 2200 to 2760; own + (4040, 2480) = shared |
 | A ground reader for the wider range | heights run -64 to 64: `height = -64 + 128 x code / 65535`, 2 mm a step. New Scotland's -24 to 24 cannot hold the bed at the door |
-| The door | the whole south edge, by sea. The other three edges are land: they hold the player |
+| The door | the whole south edge, by sea. North is land and holds the player. **West (y @@WEST@@) and east (y @@EAST@@) are open sea with nobody beyond:** they need the water that turns a boat back, or a wall. `seams.json` lists the two stretches under `open` |
 | Dark rock on the splats | the ground uses the same 24 kinds; the dark stone needs its own colour ramps for ledge, talus, shelf and rockweed, the way New Scotland's grey ones are made. The ramps used in the pictures are in `lib/land.cjs` |
-| Rock faces | `ground/cliffs.json` gives a lip and a foot for each. Faces hang to the south only. **The game's wall blocks from brow to foot**, so every walk and stair here has its own deck, and every path goes round a wall and never down one |
+| Rock faces | `ground/cliffs.json` gives a lip and a foot for each. Faces hang to the south only; build them from the `rock_*` pieces, or from the game's cliff wall with a dark skin. **The game's wall blocks from brow to foot**, so every walk and stair here has its own deck, and every path goes round a wall and never down one |
 | Walkable decks | boardwalks, stairs, stage heads and the wharf: `placements.json` marks them `floor`. Heights are in `plan.json` under `walks` and `decks` |
 | Boats beside a deck | drawn (deck - tide) x 0.766 m south of their place on the chart, and they ride by that rule |
 | Snow | whole-tone overlays, as the outskirts have them. The boards are swept on the wharf and trodden elsewhere |
@@ -68,9 +69,17 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 1. **Ground, water, the door, the rock faces, the light and the white mark.** A place to find.
 2. **The wharf, the shop, the freight store, your berth.** Sell and buy.
 3. **The walks and stairs, the eighteen houses, church, school, hall.** Somewhere to walk.
-4. **The six stages, their boats, the flakes.** 5. **People, by the hour:** 78 in all, the six crews and the wharf first.
-6. **The hill:** gardens, goats, graveyard, barrens, lookout. 7. **The yard.**
-8. **The ice, standing still.** 9. **The packet's day.** 10. **Fish that dries, ice that moves.**
+4. **The six stages, their boats, the flakes.**
+5. **People, by the hour:** @@PEOPLE@@, the six crews and the wharf first.
+6. **The hill:** gardens, goats, graveyard, barrens, lookout.
+7. **The yard.**
+8. **The ice, standing still.**
+9. **The packet's day.**
+10. **Fish that dries, ice that moves.**
+
+## How the ice crosses the seam
+
+@@CROSS@@
 
 ## Memory
 
@@ -88,13 +97,13 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 ## Where the brief, the repository and this differ
 
 1. **The canon and the older pages still say "Northern Outport" and "Ironbound".** Here it is Hollett's Harbour and Gannet Head throughout. The old names need changing in the pages outside these folders; that was not touched.
-2. **The chart's gap is 50 m wide and straight.** This one is 19 m, 14 m deep, with a corner, so that it lies deep behind its walls. The packet, 60 m long and 10.4 m wide, has 2 m on each side where it is narrowest. That is a tight fit on purpose; if the game steers her by a wider path, widen `P.coast` between y -12 and 20.
-3. **The chart put the harbour's head at y 100.** The bowl here reaches y 176 and opens to the west, because the village needed five levels of rock.
+2. **The chart's gap is 50 m wide and straight.** This one is 15.5 m at its narrowest, lies between three pairs of rocks and has a corner behind it, so that it is deep and not a hole in a wall. The packet, 60 m long and 10.4 m wide, has 2.5 m on each side between the first pair, and at least 1.5 m where her stern swings. That is a tight fit on purpose; if the game steers her by a wider path, widen `P.coast` between y -44 and 24.
+3. **The chart put the harbour's head at y 100.** The bowl here reaches y 174.5 and opens to the west, because the village needed five levels of rock.
 4. **Height range -64 to 64.** No region has it yet.
-5. **The brief asks for the player's boat to come in through ice.** The lanes are 6 m wide at the least; a dragger does not fit.
+5. **The brief asks for the player's boat to come in through ice.** @@LANEWIDTH@@
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to notice when its subject is spoilt: the bed at the door against Gannet Head's to 5 mm; every boat afloat in her berth at the lowest tide with the bed read under the whole of her; the packet's whole way in, swept as a hull 60 m long; the bowl not to be seen from the sea; every door reached dry-shod from your berth; no path with a drop in it; every boardwalk whole; nobody standing in the sea, in a wall, in a barrel or in two places at once; no two buildings, things or boats in one another; no fish lying open in fog, rain or a gale; one picture on every flake at every hour; no two pieces of ice touching, and every lane open from end to end; no light without a lamp; no half-clear pixel; every picture the same bytes twice; no words that do not belong here.
+Checked by code, and each check shown to notice when its subject is spoilt: the bed at the door against Gannet Head's to 5 mm; every boat afloat in her berth at the lowest tide with the bed read under the whole of her; the packet's whole way in, swept as a hull 60 m long; the bowl not to be seen from the sea; every door reached dry-shod from your berth; no path with a drop in it; every boardwalk whole; nobody standing in the sea, in a wall, in a barrel or in two places at once; no two buildings, things or boats in one another; no fish lying open in fog, rain or a gale; one picture on every flake at every hour; no two pieces of ice touching, and every lane that is a way through open from end to end; no light without a lamp; no half-clear pixel; every picture the same bytes twice; no words that do not belong here.
 
-**Not checked, because it cannot be from here:** anything in the engine. Frame rate with four thousand pieces of ice, sorting by the game's own rules, colliders, real light on the normals, how the gap feels at the helm, whether a player finds the white mark, how long the voyage is.
+**Not checked, because it cannot be from here:** anything in the engine. Frame rate with some @@FLOES@@ pieces of ice, sorting by the game's own rules, colliders, real light on the normals, how the gap feels at the helm, whether a player finds the white mark, how long the voyage is.

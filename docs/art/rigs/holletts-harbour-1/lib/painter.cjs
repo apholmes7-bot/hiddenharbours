@@ -82,7 +82,8 @@ for (const k of ['curb', 'fanUnit', 'stack', 'ridgeVent', 'hatch', 'pipe']) F[k]
 
 /* ---- out: a cell the scenes read, and the files the game side takes */
 const rgbaOf = (cv) => cv.ink() ? cv.rgba() : null;
-function cell(L, extra) { L.finish(); return Object.assign({ name: L.name, w: L.w, h: L.h, px: L.px, py: L.py, day: L.day.rgba(), snow: rgbaOf(L.snow), night: rgbaOf(L.night), sign: rgbaOf(L.sign), fest: rgbaOf(L.fest), festNight: rgbaOf(L.festNight), normal: L.normals(), height: L.heights(), floor: L.floor ? rgbaOf(L.floor) : null, lamps: L.lamps, strings: L.strings, doors: L.doors }, L.info || {}, extra || {}); }
+/* a piece that comes ready made, as pixels and not as paint (pieces/rock.cjs), passes through */
+function cell(L, extra) { if (L.ready) return Object.assign({}, L.ready, extra || {}); L.finish(); return Object.assign({ name: L.name, w: L.w, h: L.h, px: L.px, py: L.py, day: L.day.rgba(), snow: rgbaOf(L.snow), night: rgbaOf(L.night), sign: rgbaOf(L.sign), fest: rgbaOf(L.fest), festNight: rgbaOf(L.festNight), normal: L.normals(), height: L.heights(), floor: L.floor ? rgbaOf(L.floor) : null, lamps: L.lamps, strings: L.strings, doors: L.doors }, L.info || {}, extra || {}); }
 const piece = (name, w, h, o) => new Piece(name, w, h, o);
 /* a stage for things that stand on the ground: px, py the middle of the front edge */
 function stage(name, w, h, o) { const L = piece(name, w, h, Object.assign({ px: Math.round(w / 2), py: h - 12 }, o)); L.floor = new K.Canvas(w, h); return L; }

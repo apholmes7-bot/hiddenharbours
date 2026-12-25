@@ -59,9 +59,9 @@
   ],
   "neighbours": {
    "south": "region.gannet_head",
-   "west": "nobody: the coast goes on",
+   "west": "nobody: open sea south of the shore, barrens north of it",
    "north": "nobody: barrens",
-   "east": "nobody: the coast goes on"
+   "east": "nobody: open sea south of the shore, barrens north of it"
   },
   "frame": {
    "rect": [
@@ -165,48 +165,128 @@
     -13.8
    ],
    [
-    40,
+    38,
     -13.2
    ],
    [
+    42.6,
+    -14
+   ],
+   [
+    42.2,
+    -18.6
+   ],
+   [
+    43.1,
+    -23
+   ],
+   [
+    42.8,
+    -27.6
+   ],
+   [
     46.4,
-    -12.2
+    -29.2
+   ],
+   [
+    50.2,
+    -29.4
+   ],
+   [
+    53.7,
+    -28.6
+   ],
+   [
+    53.9,
+    -27
+   ],
+   [
+    52.8,
+    -25.2
+   ],
+   [
+    53.5,
+    -23.4
+   ],
+   [
+    53,
+    -21.2
+   ],
+   [
+    50.8,
+    -19.8
+   ],
+   [
+    47.4,
+    -19.2
+   ],
+   [
+    46.4,
+    -15.2
    ],
    [
     47,
-    -8.6
+    -10.6
    ],
    [
-    52.3,
-    -5.4
+    46.6,
+    -7.2
    ],
    [
-    52.6,
-    2
+    49.4,
+    -6.6
    ],
    [
-    52,
-    6.6
+    52.4,
+    -5.2
+   ],
+   [
+    52.8,
+    -2.6
+   ],
+   [
+    52.2,
+    0.4
+   ],
+   [
+    52.5,
+    3
+   ],
+   [
+    51.4,
+    6.2
    ],
    [
     48,
-    8.4
+    7.8
    ],
    [
-    43.2,
-    9.6
+    43.8,
+    9
    ],
    [
-    43.4,
+    42.6,
+    12.4
+   ],
+   [
+    43.6,
+    16.8
+   ],
+   [
+    43,
     20
    ],
    [
-    47,
-    22.6
+    46.8,
+    22
+   ],
+   [
+    47.2,
+    24
    ],
    [
     45,
-    26
+    26.4
    ],
    [
     34,
@@ -417,56 +497,120 @@
     41
    ],
    [
-    84,
-    31
-   ],
-   [
-    75,
-    25.6
-   ],
-   [
-    71.8,
-    20.8
-   ],
-   [
-    71.8,
-    16.4
-   ],
-   [
-    79.6,
-    13.6
-   ],
-   [
-    79.8,
-    4.6
-   ],
-   [
-    72.4,
-    3.4
-   ],
-   [
-    72.4,
-    -6
-   ],
-   [
-    72,
-    -11.6
-   ],
-   [
-    79.4,
-    -15.8
+    86.4,
+    34.4
    ],
    [
     81,
-    -20
+    30.4
+   ],
+   [
+    75,
+    27.4
+   ],
+   [
+    71.6,
+    23.6
+   ],
+   [
+    72.2,
+    20.6
+   ],
+   [
+    71.4,
+    17.6
+   ],
+   [
+    74.4,
+    15.6
+   ],
+   [
+    80.6,
+    14.2
+   ],
+   [
+    81.4,
+    9
+   ],
+   [
+    80.4,
+    4.4
+   ],
+   [
+    76.4,
+    3.4
+   ],
+   [
+    71.8,
+    2
+   ],
+   [
+    71.1,
+    -1.2
+   ],
+   [
+    72.2,
+    -3.4
+   ],
+   [
+    71,
+    -5.4
+   ],
+   [
+    70.9,
+    -8.6
+   ],
+   [
+    75.4,
+    -10
+   ],
+   [
+    81.4,
+    -11
+   ],
+   [
+    82.2,
+    -17
+   ],
+   [
+    81.4,
+    -22.6
+   ],
+   [
+    76,
+    -22.9
+   ],
+   [
+    71.4,
+    -23.2
+   ],
+   [
+    69.7,
+    -24.6
+   ],
+   [
+    70.6,
+    -26.4
+   ],
+   [
+    69.3,
+    -28.2
+   ],
+   [
+    74.6,
+    -29.4
+   ],
+   [
+    80,
+    -30.4
    ],
    [
     88,
-    -27
+    -31
    ],
    [
-    102,
-    -28.6
+    104,
+    -29
    ],
    [
     126,
@@ -477,8 +621,24 @@
     -8
    ],
    [
+    164,
+    -4.6
+   ],
+   [
     170,
-    -4
+    -6
+   ],
+   [
+    176,
+    -6.8
+   ],
+   [
+    183,
+    -7.4
+   ],
+   [
+    188,
+    -10
    ],
    [
     196,
@@ -551,16 +711,16 @@
       -12.2
      ],
      [
-      46.6,
+      48,
       -11.4
      ],
      [
-      46.8,
+      48,
       1
      ],
      [
       55,
-      3.6
+      2.4
      ],
      [
       55,
@@ -578,27 +738,59 @@
     "z": 14
    },
    {
+    "id": "shelf.hol_nose",
+    "shore": true,
+    "poly": [
+     [
+      41,
+      -11
+     ],
+     [
+      41,
+      -31
+     ],
+     [
+      56,
+      -31
+     ],
+     [
+      56,
+      -18
+     ],
+     [
+      48,
+      -18
+     ],
+     [
+      48,
+      -11
+     ]
+    ],
+    "z": 13.2,
+    "rough": 0.2
+   },
+   {
     "id": "shelf.hol_tooth_w",
     "shore": true,
     "poly": [
      [
-      46.4,
-      -10
+      45.6,
+      -11.4
      ],
      [
       55,
-      -8
+      -9
      ],
      [
       55,
-      3.6
+      2.4
      ],
      [
-      46.8,
+      48,
       1
      ]
     ],
-    "z": 6.6
+    "z": 11.6
    },
    {
     "id": "shelf.hol_tooth_w2",
@@ -636,23 +828,35 @@
     "shore": true,
     "poly": [
      [
-      69,
-      -8
+      68,
+      -33
      ],
      [
-      82,
-      -18
+      84,
+      -33
      ],
      [
-      82,
-      -6.4
+      90,
+      -29.4
      ],
      [
-      69,
-      -0.6
+      88.6,
+      -26
+     ],
+     [
+      91,
+      -22.6
+     ],
+     [
+      86,
+      -20.4
+     ],
+     [
+      68,
+      -21
      ]
     ],
-    "z": 8
+    "z": 10.6
    },
    {
     "id": "shelf.hol_tooth_e2",
@@ -660,27 +864,27 @@
     "poly": [
      [
       69,
-      -0.6
+      -12
      ],
      [
-      82,
-      -6.4
+      83,
+      -13
      ],
      [
       87,
-      -6
+      -11
      ],
      [
       90.6,
-      -3.4
+      -8.4
      ],
      [
       88.4,
-      -0.6
+      -3.6
      ],
      [
       91.4,
-      2.2
+      0.2
      ],
      [
       89,
@@ -731,6 +935,34 @@
      ]
     ],
     "z": 12.4
+   },
+   {
+    "id": "shelf.hol_lookout",
+    "shore": true,
+    "poly": [
+     [
+      165,
+      -14
+     ],
+     [
+      191,
+      -14
+     ],
+     [
+      185,
+      -2.6
+     ],
+     [
+      179,
+      -0.4
+     ],
+     [
+      171,
+      -1
+     ]
+    ],
+    "z": 3.4,
+    "rough": 0.2
    },
    {
     "id": "shelf.hol_yard",
@@ -1107,8 +1339,16 @@
       139
      ],
      [
-      -122,
-      146
+      -125.8,
+      143.4
+     ],
+     [
+      -125.6,
+      152.6
+     ],
+     [
+      -121,
+      154.8
      ],
      [
       -121,
@@ -1276,8 +1516,12 @@
       162.8
      ],
      [
-      -121,
-      165.4
+      -124,
+      164.6
+     ],
+     [
+      -122.6,
+      170
      ],
      [
       -122,
@@ -1835,15 +2079,15 @@
      -40
     ],
     [
-     60.8,
+     60.7,
      -12
     ],
     [
-     60.8,
+     60.5,
      0.4
     ],
     [
-     58.9,
+     58.8,
      14.6
     ],
     [
@@ -2600,10 +2844,10 @@
   "light": {
    "id": "light.hol",
    "at": [
-    49.6,
-    4
+    50,
+    -25.8
    ],
-   "ground": 14,
+   "ground": 13.2,
    "h": 8.6,
    "shows": "white to seaward, red over the sunker (proposed)",
    "flash": "two short, one long, every ten seconds (proposed)"
@@ -2611,13 +2855,23 @@
   "marks": [
    {
     "id": "mark.hol_white",
-    "what": "the white mark: a square of whitewash on the Black Wall, renewed every spring",
+    "what": "the second white mark: a square of whitewash on the Black Wall, renewed every spring. It shows where the way in turns",
     "at": [
      60,
      65.6
     ],
     "z": 6,
     "seen": "from the sea through the middle of the gap, and from nowhere else"
+   },
+   {
+    "id": "mark.hol_mouth",
+    "what": "the white mark at the mouth: a tall square of whitewash on the east tooth, over against the light. Steer between the two",
+    "at": [
+     72.4,
+     -32.4
+    ],
+    "z": 6.6,
+    "seen": "from the south, 1 km"
    },
    {
     "id": "mark.hol_cairn",
@@ -3967,8 +4221,12 @@
    "width": 1.3,
    "pts": [
     [
-     -160,
-     124.4
+     -161.2,
+     123
+    ],
+    [
+     -164,
+     124.2
     ],
     [
      -179,
@@ -4020,18 +4278,31 @@
     ],
     [
      38,
-     -7
+     -7.4
     ],
     [
-     43.4,
-     -1
+     43.6,
+     -11.4
     ],
     [
-     46.6,
-     3.2
+     44.6,
+     -18
+    ],
+    [
+     44.8,
+     -24
+    ],
+    [
+     45.8,
+     -27
+    ],
+    [
+     49.6,
+     -27.5
     ]
    ],
    "z": [
+    3.6,
     3.5,
     3.5,
     4.2,
@@ -4046,8 +4317,11 @@
     14,
     14,
     14,
-    14,
-    14
+    13.6,
+    13.2,
+    13.2,
+    13.2,
+    13.2
    ]
   },
   {
@@ -4138,12 +4412,20 @@
      46
     ],
     [
-     184,
-     20
+     186,
+     23
     ],
     [
-     178,
-     6
+     183,
+     13
+    ],
+    [
+     180,
+     4
+    ],
+    [
+     178.4,
+     -2
     ]
    ],
    "z": [
@@ -4154,8 +4436,10 @@
     21.4,
     25,
     21,
-    16.4,
-    14.6
+    14.6,
+    10,
+    5.6,
+    3.4
    ]
   },
   {
@@ -4405,12 +4689,20 @@
   },
   {
    "id": "path.hol_store",
-   "name": "behind the shop, up to the hall",
+   "name": "off the back of the wharf to the way round to the corner",
    "width": 1.3,
    "pts": [
     [
-     72,
-     184
+     74.4,
+     175.8
+    ],
+    [
+     76.6,
+     178
+    ],
+    [
+     80,
+     179.6
     ],
     [
      84,
@@ -4427,39 +4719,39 @@
     "id": "lot.hol_light",
     "what": "the light",
     "at": [
-     49.6,
-     4
+     50,
+     -25.8
     ],
     "size": [
      3.6,
      3.6
     ],
     "h": 8.6,
-    "z": 14,
+    "z": 13.2,
     "faces": "S",
     "group": "head",
     "art": "new",
     "footprint": [
      [
-      47.8,
-      4
+      48.2,
+      -25.8
      ],
      [
-      51.4,
-      4
+      51.8,
+      -25.8
      ],
      [
-      51.4,
-      6.315
+      51.8,
+      -23.485
      ],
      [
-      47.8,
-      6.315
+      48.2,
+      -23.485
      ]
     ],
     "door": [
-     49.6,
-     3.2
+     50,
+     -26.6
     ]
    },
    {
@@ -4478,6 +4770,10 @@
     "faces": "S",
     "group": "head",
     "art": "new",
+    "door": [
+     31.06,
+     -5.4
+    ],
     "footprint": [
      [
       25.9,
@@ -4495,10 +4791,6 @@
       25.9,
       -0.742
      ]
-    ],
-    "door": [
-     30,
-     -5.4
     ]
    },
    {
@@ -4517,6 +4809,10 @@
     "faces": "S",
     "group": "yard",
     "art": "new",
+    "door": [
+     -171.6,
+     115.2
+    ],
     "footprint": [
      [
       -177.5,
@@ -4534,10 +4830,6 @@
       -177.5,
       121.144
      ]
-    ],
-    "door": [
-     -172,
-     115.2
     ]
    },
    {
@@ -4796,6 +5088,10 @@
     "faces": "S",
     "group": "stores",
     "art": "new",
+    "door": [
+     -145.3,
+     125.6
+    ],
     "footprint": [
      [
       -149.6,
@@ -4813,10 +5109,6 @@
       -149.6,
       129.615
      ]
-    ],
-    "door": [
-     -146.4,
-     125.6
     ]
    },
    {
@@ -4835,6 +5127,10 @@
     "faces": "S",
     "group": "stores",
     "art": "new",
+    "door": [
+     -114.46,
+     142.4
+    ],
     "footprint": [
      [
       -119.4,
@@ -4852,10 +5148,6 @@
       -119.4,
       146.415
      ]
-    ],
-    "door": [
-     -116.4,
-     142.4
     ]
    },
    {
@@ -4874,6 +5166,10 @@
     "faces": "S",
     "group": "stores",
     "art": "new",
+    "door": [
+     -93.88,
+     160.6
+    ],
     "footprint": [
      [
       -95.1,
@@ -4891,10 +5187,6 @@
       -95.1,
       164.872
      ]
-    ],
-    "door": [
-     -92,
-     160.6
     ]
    },
    {
@@ -4913,6 +5205,10 @@
     "faces": "S",
     "group": "stores",
     "art": "new",
+    "door": [
+     -25.94,
+     179.2
+    ],
     "footprint": [
      [
       -29.1,
@@ -4930,10 +5226,6 @@
       -29.1,
       183.215
      ]
-    ],
-    "door": [
-     -25.6,
-     179.2
     ]
    },
    {
@@ -4952,6 +5244,10 @@
     "faces": "S",
     "group": "wharf",
     "art": "new",
+    "door": [
+     23.9,
+     179.2
+    ],
     "footprint": [
      [
       19,
@@ -4969,10 +5265,6 @@
       19,
       185.144
      ]
-    ],
-    "door": [
-     25,
-     179.2
     ]
    },
    {
@@ -4991,6 +5283,10 @@
     "faces": "S",
     "group": "wharf",
     "art": "new",
+    "door": [
+     52.1,
+     178.8
+    ],
     "footprint": [
      [
       48.5,
@@ -5008,10 +5304,6 @@
       48.5,
       184.101
      ]
-    ],
-    "door": [
-     56,
-     178.8
     ]
    },
    {
@@ -5069,6 +5361,10 @@
     "faces": "S",
     "group": "up",
     "art": "new",
+    "door": [
+     -29.14,
+     208
+    ],
     "footprint": [
      [
       -35.5,
@@ -5086,10 +5382,6 @@
       -35.5,
       213.301
      ]
-    ],
-    "door": [
-     -31,
-     208
     ]
    },
    {
@@ -5108,6 +5400,10 @@
     "faces": "S",
     "group": "up",
     "art": "new",
+    "door": [
+     -8.56,
+     225.6
+    ],
     "footprint": [
      [
       -12,
@@ -5125,10 +5421,6 @@
       -12,
       235.402
      ]
-    ],
-    "door": [
-     -8,
-     225.6
     ]
    },
    {
@@ -5192,6 +5484,10 @@
     "kind": "leanto",
     "colour": "tarn",
     "art": "new",
+    "door": [
+     -6.5,
+     95.7
+    ],
     "footprint": [
      [
       -10.6,
@@ -5209,10 +5505,6 @@
       -10.6,
       99.586
      ]
-    ],
-    "door": [
-     -7.3,
-     95.7
     ]
    },
    {
@@ -5319,6 +5611,10 @@
     "kind": "low",
     "colour": "plum",
     "art": "new",
+    "door": [
+     -156.66,
+     145.2
+    ],
     "footprint": [
      [
       -160.4,
@@ -5336,10 +5632,6 @@
       -160.4,
       149.086
      ]
-    ],
-    "door": [
-     -157,
-     145.2
     ]
    },
    {
@@ -5360,6 +5652,10 @@
     "kind": "porch",
     "colour": "leek",
     "art": "new",
+    "door": [
+     -162,
+     158.6
+    ],
     "footprint": [
      [
       -164.2,
@@ -5377,10 +5673,6 @@
       -164.2,
       163.129
      ]
-    ],
-    "door": [
-     -161,
-     158.6
     ]
    },
    {
@@ -5401,6 +5693,10 @@
     "kind": "low",
     "colour": "oxide",
     "art": "new",
+    "door": [
+     -146.56,
+     159.2
+    ],
     "footprint": [
      [
       -150.3,
@@ -5418,10 +5714,6 @@
       -150.3,
       163.215
      ]
-    ],
-    "door": [
-     -147,
-     159.2
     ]
    },
    {
@@ -5485,6 +5777,10 @@
     "kind": "saltbox",
     "colour": "tarn",
     "art": "new",
+    "door": [
+     -113.87,
+     159.6
+    ],
     "footprint": [
      [
       -117.8,
@@ -5502,10 +5798,6 @@
       -117.8,
       164.772
      ]
-    ],
-    "door": [
-     -114.4,
-     159.6
     ]
    },
    {
@@ -5556,7 +5848,7 @@
     "what": "a low house with a lean-to, cream",
     "at": [
      -96,
-     175
+     176.5
     ],
     "size": [
      7,
@@ -5569,27 +5861,27 @@
     "kind": "leanto",
     "colour": "cream",
     "art": "new",
+    "door": [
+     -95.88,
+     175.7
+    ],
     "footprint": [
      [
       -99.5,
-      175
+      176.5
      ],
      [
       -92.5,
-      175
+      176.5
      ],
      [
       -92.5,
-      178.086
+      179.586
      ],
      [
       -99.5,
-      178.086
+      179.586
      ]
-    ],
-    "door": [
-     -96,
-     174.2
     ]
    },
    {
@@ -5653,6 +5945,10 @@
     "kind": "porch",
     "colour": "plum",
     "art": "new",
+    "door": [
+     -78.6,
+     180.2
+    ],
     "footprint": [
      [
       -83.8,
@@ -5670,10 +5966,6 @@
       -83.8,
       184.729
      ]
-    ],
-    "door": [
-     -80.6,
-     180.2
     ]
    },
    {
@@ -5737,6 +6029,10 @@
     "kind": "low",
     "colour": "mustard",
     "art": "new",
+    "door": [
+     -63.1,
+     186.6
+    ],
     "footprint": [
      [
       -66,
@@ -5754,10 +6050,6 @@
       -66,
       190.615
      ]
-    ],
-    "door": [
-     -62.6,
-     186.6
     ]
    },
    {
@@ -5819,6 +6111,10 @@
     "kind": "saltbox",
     "colour": "oxide",
     "art": "new",
+    "door": [
+     -26.54,
+     192.8
+    ],
     "footprint": [
      [
       -28.9,
@@ -5836,10 +6132,6 @@
       -28.9,
       197.844
      ]
-    ],
-    "door": [
-     -25.6,
-     192.8
     ]
    },
    {
@@ -5860,6 +6152,10 @@
     "kind": "low",
     "colour": "leek",
     "art": "new",
+    "door": [
+     -85.72,
+     192.8
+    ],
     "footprint": [
      [
       -89.4,
@@ -5877,10 +6173,6 @@
       -89.4,
       196.686
      ]
-    ],
-    "door": [
-     -86,
-     192.8
     ]
    }
   ]
@@ -6153,10 +6445,10 @@
    "id": "lookout.hol",
    "at": [
     178,
-    6
+    -4
    ],
-   "z": 14.6,
-   "what": "a flat rock, a bench of driftwood and a cairn; the bay and the ice under it"
+   "z": 3.4,
+   "what": "a low shelf under the cliff, a bench of driftwood and a cairn; in spring the ice grinds along the edge of it"
   },
   "flakes": [
    {
@@ -6575,12 +6867,12 @@
     "id": "stand.hol_stage_1_head",
     "job": "crew",
     "at": [
-     -141,
-     114.6
+     -140.6,
+     114.5
     ],
     "hours": [
-     4,
-     5
+     3.4,
+     4.6
     ],
     "seasons": "sp su au",
     "what": "handing down gear in the dark; again from 8.30, forking fish up",
@@ -6620,12 +6912,12 @@
     "id": "stand.hol_stage_2_head",
     "job": "crew",
     "at": [
-     -113.4,
-     131.8
+     -113,
+     131.7
     ],
     "hours": [
-     4,
-     5
+     3.4,
+     4.6
     ],
     "seasons": "sp su au",
     "what": "handing down gear in the dark; again from 8.30, forking fish up",
@@ -6665,12 +6957,12 @@
     "id": "stand.hol_stage_3_head",
     "job": "crew",
     "at": [
-     -92,
-     150
+     -91.6,
+     149.9
     ],
     "hours": [
-     4,
-     5
+     3.4,
+     4.6
     ],
     "seasons": "sp su au",
     "what": "handing down gear in the dark; again from 8.30, forking fish up",
@@ -6710,12 +7002,12 @@
     "id": "stand.hol_stage_4_head",
     "job": "crew",
     "at": [
-     -71,
-     156.6
+     -70.6,
+     156.5
     ],
     "hours": [
-     4,
-     5
+     3.4,
+     4.6
     ],
     "seasons": "sp su au",
     "what": "handing down gear in the dark; again from 8.30, forking fish up",
@@ -6755,12 +7047,12 @@
     "id": "stand.hol_stage_5_head",
     "job": "crew",
     "at": [
-     -48,
-     164.2
+     -47.6,
+     164.1
     ],
     "hours": [
-     4,
-     5
+     3.4,
+     4.6
     ],
     "seasons": "sp su au",
     "what": "handing down gear in the dark; again from 8.30, forking fish up",
@@ -6800,12 +7092,12 @@
     "id": "stand.hol_stage_6_head",
     "job": "crew",
     "at": [
-     -1.5,
-     85.2
+     -1.1,
+     85.1
     ],
     "hours": [
-     4,
-     5
+     3.4,
+     4.6
     ],
     "seasons": "sp su au",
     "what": "handing down gear in the dark; again from 8.30, forking fish up",
@@ -6830,8 +7122,8 @@
     "id": "stand.hol_stage_2_child",
     "job": "child",
     "at": [
-     -108.4,
-     137.3
+     -108.3,
+     138.7
     ],
     "hours": [
      9.5,
@@ -6839,29 +7131,29 @@
     ],
     "seasons": "su",
     "what": "cutting out tongues, for pocket money",
-    "z": 3.3
+    "z": 3.386
    },
    {
     "id": "stand.hol_flake_1a",
     "job": "fish maker",
     "at": [
      -57,
-     173.9
+     174.34
     ],
     "hours": [
      7,
      9
     ],
     "seasons": "su au",
-    "what": "spreading, skin down; turns at noon; takes up before the dew",
-    "z": 3.364
+    "what": "close against the flake, spreading, skin down; turns at noon; takes up before the dew",
+    "z": 3.36
    },
    {
     "id": "stand.hol_flake_1b",
     "job": "fish maker",
     "at": [
-     -45,
-     173.9
+     -45.4,
+     174.34
     ],
     "hours": [
      7,
@@ -6869,7 +7161,7 @@
     ],
     "seasons": "su au",
     "what": "the same",
-    "z": 3.47
+    "z": 3.466
    },
    {
     "id": "stand.hol_flake_1c",
@@ -6905,16 +7197,16 @@
     "id": "stand.hol_flake_5b",
     "job": "fish maker",
     "at": [
-     -112,
-     79
+     -112.6,
+     79.94
     ],
     "hours": [
-     8,
-     11
+     11,
+     13.5
     ],
     "seasons": "su au",
-    "what": "the second pair of hands",
-    "z": 10.755
+    "what": "at the wind flakes: turns the fish",
+    "z": 10.698
    },
    {
     "id": "stand.hol_shop",
@@ -6965,8 +7257,8 @@
     "id": "stand.hol_wharf_barrow",
     "job": "hand",
     "at": [
-     52,
-     172.6
+     67.1,
+     171.6
     ],
     "hours": [
      9,
@@ -6980,8 +7272,8 @@
     "id": "stand.hol_wharf_barrow_b",
     "job": "hand",
     "at": [
-     34,
-     172
+     32.9,
+     171.2
     ],
     "hours": [
      9,
@@ -7025,8 +7317,8 @@
     "id": "stand.hol_wharf_wait",
     "job": "neighbour",
     "at": [
-     18,
-     173
+     23,
+     172.1
     ],
     "hours": [
      10,
@@ -7040,42 +7332,42 @@
     "id": "stand.hol_wharf_wait_b",
     "job": "neighbour",
     "at": [
-     26,
-     173.4
+     35.7,
+     171.5
     ],
     "hours": [
      10,
      14
     ],
     "seasons": "all",
-    "what": "the same",
+    "what": "waiting for a letter",
     "z": 3.399
    },
    {
     "id": "stand.hol_wharf_wait_c",
     "job": "child",
     "at": [
-     23,
-     171.6
+     9.8,
+     170.2
     ],
     "hours": [
      10,
      14
     ],
     "seasons": "all",
-    "what": "the same, nearest the edge",
+    "what": "waiting for whatever there is, nearest the edge",
     "z": 3.399
    },
    {
     "id": "stand.hol_wharf_mail",
     "job": "mail carrier",
     "at": [
-     38,
-     171.6
+     36.8,
+     172.2
     ],
     "hours": [
-     10,
-     11
+     9.6,
+     11.4
     ],
     "seasons": "all",
     "what": "the bag, on the packet's day; then round by the walks",
@@ -7115,23 +7407,23 @@
     "id": "stand.hol_yard_b",
     "job": "apprentice",
     "at": [
-     -160,
-     109.8
+     -161.6,
+     105.6
     ],
     "hours": [
      7,
      17
     ],
-    "seasons": "sp su au",
-    "what": "caulking on the slip",
-    "z": 3.388
+    "seasons": "all",
+    "what": "caulking on the slip, before the boat",
+    "z": 3.433
    },
    {
     "id": "stand.hol_yard_kettle",
     "job": "apprentice",
     "at": [
-     -178,
-     112.4
+     -181.6,
+     112.5
     ],
     "hours": [
      10,
@@ -7139,7 +7431,7 @@
     ],
     "seasons": "sp",
     "what": "minding the tar kettle",
-    "z": 3.413
+    "z": 3.405
    },
    {
     "id": "stand.hol_store_a",
@@ -7205,7 +7497,7 @@
     "id": "stand.hol_hens",
     "job": "neighbour",
     "at": [
-     -88.7,
+     -88.3,
      173.2
     ],
     "hours": [
@@ -7265,8 +7557,8 @@
     "id": "stand.hol_garden_b",
     "job": "gardener",
     "at": [
-     23,
-     211.6
+     23.2,
+     213.9
     ],
     "hours": [
      16,
@@ -7274,13 +7566,13 @@
     ],
     "seasons": "sp su",
     "what": "the same, behind the hall",
-    "z": 12.251
+    "z": 12.183
    },
    {
     "id": "stand.hol_school",
     "job": "teacher",
     "at": [
-     -31,
+     -29.1,
      207.8
     ],
     "hours": [
@@ -7289,7 +7581,7 @@
     ],
     "seasons": "sp au wi",
     "what": "at the door with the bell; inside after",
-    "z": 12.249
+    "z": 12.251
    },
    {
     "id": "stand.hol_school_a",
@@ -7340,8 +7632,8 @@
     "id": "stand.hol_church",
     "job": "sexton",
     "at": [
-     -3,
-     225
+     -8.2,
+     225.4
     ],
     "hours": [
      9,
@@ -7416,7 +7708,7 @@
     "job": "watcher",
     "at": [
      178,
-     7
+     -4.9
     ],
     "hours": [
      6,
@@ -7424,14 +7716,14 @@
     ],
     "seasons": "sp",
     "what": "somebody is always at the lookout when the ice is in",
-    "z": 14.693
+    "z": 3.335
    },
    {
     "id": "stand.hol_light",
     "job": "light keeper",
     "at": [
-     46.2,
-     3
+     47.2,
+     -27.3
     ],
     "hours": [
      17,
@@ -7439,7 +7731,7 @@
     ],
     "seasons": "all",
     "what": "lighting up; also at dawn",
-    "z": 13.999
+    "z": 13.2
    },
    {
     "id": "stand.hol_light_b",
@@ -7454,7 +7746,7 @@
     ],
     "seasons": "all",
     "what": "at the house",
-    "z": 13.999
+    "z": 14.044
    },
    {
     "id": "stand.hol_fiddle",
@@ -7467,8 +7759,8 @@
      19,
      23
     ],
-    "seasons": "wi au",
-    "what": "in the hall on a Saturday; on the step in summer",
+    "seasons": "sp su au",
+    "what": "before the hall on a Saturday evening; in winter he plays inside",
     "z": 8.007
    },
    {
@@ -7482,8 +7774,8 @@
      19,
      23
     ],
-    "seasons": "wi au",
-    "what": "out for air",
+    "seasons": "all",
+    "what": "out for air while there is a dance",
     "z": 8.021
    },
    {
@@ -7544,10 +7836,10 @@
     "id": "keyscene.hol_gap",
     "name": "the gap",
     "box": [
-     48.1,
-     73.1,
-     -2.6,
-     11.4
+     48.9,
+     73.9,
+     -32.2,
+     -18.2
     ],
     "hour": "day"
    },
@@ -7996,25 +8288,25 @@
  "stats": {
   "texels": 1792000,
   "heightRange": [
-   -40.523,
+   -40.373,
    26.013
   ],
   "waterShare": {
-   "spring_low": 0.528,
-   "mean": 0.532,
-   "spring_high": 0.537
+   "spring_low": 0.527,
+   "mean": 0.531,
+   "spring_high": 0.536
   },
   "paintM2": {
-   "Silt": 222077.75,
-   "Ledge": 101741.75,
-   "Heath": 97981.25,
-   "Shelf": 8801,
-   "Irishmoss": 6263,
+   "Silt": 221588.25,
+   "Ledge": 101909.5,
+   "Heath": 98213.25,
+   "Shelf": 8828,
+   "Irishmoss": 6296.5,
    "Woodsfloor": 4312,
-   "Rockweed": 2488,
-   "Grass": 2038.25,
+   "Rockweed": 2494,
+   "Grass": 2068.75,
    "Sedge": 1397.75,
-   "Dirt": 405.25,
+   "Dirt": 398,
    "Shingle": 248.75,
    "Tilled": 245.25
   }
@@ -8024,9 +8316,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2734539,
-   "fileSha256": "2642edb86432727eec0164fc9c483e09c6e3af5783e26851e41b3252be81c9e4",
-   "pixelsSha256": "17070a4e0241a39baeb6f4a7769bcdf902f7f5350de8fb5e5fdcf2cf93f6431e"
+   "fileBytes": 2740398,
+   "fileSha256": "c7c5e516ce164d389e0ea9b2d061e264507019fab0c598836540e51eeb3477c4",
+   "pixelsSha256": "c24d2d702ff9ea03ab33a377ec7b58f26802672a1f2602b7f3a5afc8be79fa17"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -8040,17 +8332,17 @@
    "file": "HollettsHarbourSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 13130,
-   "fileSha256": "9ff9d4fc1746ec240de6baa6585eefd0b157b07f7fd79cbce321ce678caefd51",
-   "pixelsSha256": "5e07712d73d78c4205fa51ef1e8c62b216a6fde6625ecef30d6db4148552d291"
+   "fileBytes": 13239,
+   "fileSha256": "399264aeae8ff4a4807421a2e01c935405d7c2d7f79611413dc6b466b2d34398",
+   "pixelsSha256": "3f6672ccf5c97632c08f9093aeb537375b49e701053911feaa904f572e94f9e4"
   },
   "splatB": {
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19494,
-   "fileSha256": "8caf4f1d972511cb5d2a7507b6251a9d0f761dd4b03fce65da429fb6f7e46c36",
-   "pixelsSha256": "3d366a560e1d948ab23ad4ee4400e440428270a3f5c0d66e060c1420d1868cb0"
+   "fileBytes": 19639,
+   "fileSha256": "817a898472aa1b1dbb7100dfa94066e6da376800b8dac8b25d8f804cc1651a5a",
+   "pixelsSha256": "220c86b88a1304cb51b1fd5070d03496468d7bdebbb037093808ac250c0d15d6"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -8064,25 +8356,25 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79446,
-   "fileSha256": "dd8db8c7b26fcf3d221549f98a423c0c8cd32d93255296baa218922d0bf81a9a",
-   "pixelsSha256": "821112b07a7b8eca9c34e747698226e18013d23f4d34b5cab43ffcb35f46acb2"
+   "fileBytes": 79409,
+   "fileSha256": "d57af5ae18cc939e0ec04472b4863ddf8219c2d05629d9f9b42a91ecd0cd08c5",
+   "pixelsSha256": "6f81b37801d2e54165e872e7bcbbf279c39fb7ef4d6e7e1e9d409d72182a10d5"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17543,
-   "fileSha256": "3ae37c894632508df191376235531dfdb38485ff5c1392cbb0a87e2daea3eb48",
-   "pixelsSha256": "6d8d105568e2c615df22f09625720022536bdf52757259c16894f2af7ba9706f"
+   "fileBytes": 17647,
+   "fileSha256": "5cf94bafb4196b3e254101494bddeef06ac944a9a4552c5bdd45c60b1a89a38e",
+   "pixelsSha256": "a0b8603c9e464edef38b85001c73c409ad30dbae53bb94f9ac0a3d0e5951e419"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 138227,
-   "fileSha256": "6cacf79408c6f9eb4813677a1928a8282cfe87b76cd161bfdcdde6f52df87ebd",
-   "pixelsSha256": "7757b4feb23bc301db5d3a3a46d3c2e9d1c65d78b074b7d863df6120e47e0ec3"
+   "fileBytes": 138236,
+   "fileSha256": "1cde1abe066a8163f18ab6a5cc83f55fd84fa7d5cac91e959053b65266982596",
+   "pixelsSha256": "bc0ff31d414a98eb9276e6575fed1f9a2317d0f1df9347a8d16b200eb5688259"
   }
  }
 }

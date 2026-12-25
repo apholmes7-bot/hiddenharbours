@@ -16,7 +16,7 @@ The northern village of bright houses on bare rock, and the farthest port in the
 - `review/src/` holds the other ports in black and one screen of each, for sheet 10.
 
 ## To make it again
-Node 22, no packages. The sheets need a browser for their words only. Run in this order; the same numbers give the same bytes.
+Plain JavaScript, no packages. The sheets need a browser for their words only. Run in this order; the same numbers give the same bytes.
 
     node ground/build.cjs
     node ground/cliffs.cjs

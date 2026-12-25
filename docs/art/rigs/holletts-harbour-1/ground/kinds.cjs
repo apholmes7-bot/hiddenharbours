@@ -8,7 +8,8 @@ const bl = (x, y, a, b, s) => { const u = x * .82 + y * .74, v = y * 1.1 - x * .
 const inn = (l, x, y) => l.find(q => near(x, y, q.poly, 0) && inside(x, y, q.poly)), LEDGE = ['Ledge', 130];
 const beach = P.shelves.find(s => s.id === 'shelf.hol_black_beach');
 /* how much of the ground is bare rock: nearly all of it at the sea and in the village, less in the hollows and far inland */
-function bare(x, y) { const d = near(x, y, [[-400, -60], [400, 175]], 0) ? Math.max(0, -F.sdfCoast(x, y)) : 60, v = near(x, y, P.village, 0) && inside(x, y, P.village) ? 1 : 0, w = P.hollows.some(h => near(x, y, h.poly, 6) && sdf(x, y, h.poly) < 4); return w ? .12 : Math.max(.40, .86 - d * .0085, v * .60); }
+function bare(x, y) { const d = near(x, y, [[-400, -60], [400, 175]], 0) ? Math.max(0, -F.sdfCoast(x, y)) : 60, e = (vn(x / 13, y / 11, 93) - .5) * 15 + (vn(x / 5, y / 4, 94) - .5) * 5, fade = (p, a, b) => near(x, y, p, 24) ? sm(a, b, sdf(x, y, p) + e) : 0;
+  const v = fade(P.village, 13, -4), w = P.hollows.reduce((m, h) => Math.max(m, fade(h.poly, 9, -2)), 0), all = Math.max(.40, .86 - d * .0085, v * .60); return all + (.12 - all) * w; }
 function kindAt(x, y, z, slope) {
   const n = vn(x / 5, y / 4, 71) - .5, n2 = bl(x, y, 15, 11, 73), n3 = bl(x, y, 7, 5.4, 79);
   for (const p of P.ponds) { const q = F.pondQ(p, x, y); if (q < 1.04) return ['Silt', 255]; if (q < 1.22 + n3 * .3) return n3 > .42 ? ['Sedge', 150] : ['Heath', 240]; }
