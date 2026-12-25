@@ -36,11 +36,11 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 
 1. **The bar bell.** A red and white buoy with a bell that the swell rings, 100 m outside the surf.
 2. **The line of surf.** The sea breaks on the outer bar in long white lines. There is one dark gap in them.
-3. **The range marks.** Two marks on the middle ground, a low one before a tall one. When they stand one over the other you are on the line. The channel runs due north on them. They are further off than one screen reaches, so the game has to show them to you from afar: a small look-ahead card while you are on the leg.
+3. **The range marks.** Two marks on the middle ground, a low one before a tall one. When they stand one over the other you are on the line. The channel runs due north on them. They are further off than one screen reaches, so a small card shows them to you while you are on the leg: what you see when you put a hand glass to your eye. Too far left or right, the boards stand apart; steer toward the lower one until the red is one line. In thick fog the glass shows nothing, and you go by the bell and the stakes.
 4. **The stakes.** Brush stakes on both hands, one every twenty-five metres or so on each: to starboard the brush is tied down to a cone and carries a red rag, to port it stands open like a broom and carries a green one. Beside them the water goes pale at once.
 5. **The turn.** Close under the front mark, to port, into the lagoon; two more marks at the wharf lead you up it.
 
-**The bar moves.** The plan holds three states of it: after the spring dredging, after the autumn gales, 24 m east of where it was dug; after the ice, 46 m back to the west. The stakes and the two outer marks are set again each time. A player who steers by memory touches sand at low water, and one who comes in after the ice by the autumn's line touches it at half tide too. One who looks for the marks does not.
+**The bar moves**, though not in the first version of the game, which has one place for it. The plan holds three states: after the spring dredging, after the autumn gales, 24 m east of where it was dug; after the ice, 46 m back to the west. The stakes and the two outer marks are set again each time. A player who steers by memory touches sand at low water, and one who comes in after the ice by the autumn's line touches it at half tide too. One who looks for the marks does not.
 
 ## Berths, and what cargo boats need to know
 
@@ -92,9 +92,9 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 | Early summer | Terns, swallows, lambs. The channel is dug and at its best. Boats go up the beach for paint |
 | Late summer | Hay. Roofs come up their poles as the barracks fill; whoever lends a hand gets supper |
 | Autumn | Gales. The bar shifts east. The wreck shows. The station's crew walks the beach at night; lamb is sold, and lumber and firewood are wanted before the ice |
-| Winter | Ice round the islands, and no boat gets in. The mail comes over it, hauled in a boat that can be rowed if the ice opens. The one time of the year one may walk where one sails |
+| Winter | In the first version: snow, an open channel, the island's boats hauled up, the packet with the mail. Later: ice round the islands, and no boat gets in. The mail comes over it, hauled in a boat that can be rowed if the ice opens. The one time of the year one may walk where one sails |
 
-**Why come twice.** Because the way in is not where you left it.
+**Why come twice.** Because every season wants something else and shows something else; and later, when the bar moves, because the way in is not where you left it.
 
 ## The year on the ground
 

@@ -15,7 +15,8 @@ node lists/build.cjs             placements, lamps, people, sounds, memory      
 node checks/ground.cjs --prove   the plan, read back; each check is also shown to fail when its subject is spoilt
 node checks/art.cjs --prove      the pictures and lists, likewise; then everything is drawn again and compared, byte for byte
 node checks/piece.cjs FILE       one painter's file: no half-clear pixel, no lone dots, maps that fit
-node chart.cjs                   sheets 1 and 2, the map and the way in
+node card/card.cjs               the card with the two range boards: its layers, four examples, card.json
+node chart.cjs                   sheets 1 and 2, the map and the way in. The second wants scene 2, so draw the scenes first
 node scenes/scenes.cjs all       the ten key scenes, 800 x 448, about 12 s each
 node scenes/aerial.cjs OUT x0 x1 y0 y1 [shrink] [hour] [season] [t] [weather] [tide]
                                  any stretch, made smaller by a whole number, 1 to 16. Time and weather follow the hour if left out or given as -.
@@ -37,7 +38,8 @@ Sheet 11 wants East Point's silhouettes: its folder is on another branch, so nam
 | `scenes/` | the world put together, the ten scenes |
 | `bake/` | the delivery: 315 pictures and one file that says where everything is. `buildings`, `pieces`, `people` (each in warm and in winter clothes), `life` (birds and seals) |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 40 checks of the plan, 51 of the pictures and lists |
+| `card/` | the delivery: the card with the two range boards, and what paints it |
+| `checks/` | 40 checks of the plan, 52 of the pictures and lists |
 
 ## How the pictures are made
 

@@ -13,15 +13,26 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/martin-islands-1
 | The new pictures and where each lies | `bake/martin-islands.json` and the four folders beside it: `buildings`, `pieces`, `people` (`mi_` in warm clothes, `mw_` the same people in winter clothes), `life` (birds and seals) |
 | Where everything goes, and when it is there | `lists/placements.json` |
 | Every light | `lists/lamps.json` |
+| The card with the two range boards | `card/`: 9 layers, 4 examples put together, and `card.json` with the rule |
 | People by job, with hours | `lists/people.json` |
 | Sounds | `lists/sounds.json` (none of the files exists) |
 
-## Decide first
+## Settled for the first version
 
-1. **The number on the chart.** The brief says box 23. The world chart's own table gives Martin Islands number 22, and 23 to Hollett's Harbour. Size, place and neighbours all fit number 22, and that is what was built. Put one of the two right.
-2. **Neither neighbour is in the game yet.** The strait has been drawn on a branch of its own, and its northern edge meets this southern one: 4 cm apart on the average, 12 cm at most, where the water is 23 m deep. Gannet Head is not drawn. Until one of them is in, no boat can sail here; the islands can be opened by a door of the game's ordinary kind. Whoever draws it must meet `ground/seams.json`. Both edges here already follow the chart's soundings to the half centimetre.
-3. **One place for the bar, or three.** Ship it with the first. The other two are finished and can wait.
-4. **Winter.** As planned no boat gets in while the ice lies. Start without the ice: snow on the ground and an open channel. Shut the way in only when the ice crossing is there, so that nobody finds a closed door and nothing behind it.
+The director went with the recommended answers, passed on by the coordinating session on 25 December 2026.
+
+1. **Number 22 on the chart is right.** The brief says box 23; the world chart gives that to Hollett's Harbour.
+2. **By sea only.** The islands open when the strait or Gannet Head is in the game, whichever comes first. No door that jumps over water. The strait has been drawn on a branch of its own, and its northern edge meets this southern one: 4 cm apart on the average, 12 cm at most, where the water is 23 m deep. Gannet Head is not drawn; whoever draws it must meet `ground/seams.json`. Both edges here already follow the chart's soundings to the half centimetre.
+3. **One place for the bar**, the first: `bar.mis_a`, the channel at x 40. The moving comes later, because it changes what is saved. The other two places are finished and can wait.
+4. **Winter begins without the ice:** snow and an open channel. The way in is shut only when the ice crossing is there.
+5. **The card with the two range boards is in the first version.** It is drawn: `card/`.
+
+What was still open has been filled with what is recommended here. Say so if any of it is wrong:
+
+- **The first winter.** Leave out `ice` and `ice_lines` in `placements.json`, and the four people of the ice boat, `worker.mis_mail_a` to `_d`. The island's own boats lie hauled up, as listed. The packet keeps calling, so that there is mail and somebody to sell to; her rows say `!winter` and have to be read as all year until the ice is there.
+- **Everybody has the glass.** The game's rule is that nothing floats on the screen unless a real thing carries it, and that such things are earned. The card obeys the first half: it is what one sees in a hand glass. It should not have to be bought, for without it the way in is a guess.
+- **In thick fog the glass shows grey**, and one goes by the bell and the stakes.
+- **The turn and the inner pair of marks need no card.** The stakes stand close on both hands there and the water is quiet.
 
 ## What has to be built
 
@@ -33,7 +44,7 @@ Smallest first version in the right-hand column.
 | A ground reader for the range | heights run -28 to 28: `height = -28 + 56 x code / 65535`, 16 bits | the same reader New Scotland needs, with other numbers |
 | **The bar moves** | three states in the save: one number. The height patch is swapped, and the marks go to their `atByBar` places | state a, always. Second step: change the state only while the player is in another region |
 | **A channel too shallow beside it** | the bed under the keel stops a boat, and the depth sounder tells it | the game's own grounding rule on these heights; nothing new |
-| **Range marks** | from the boat they are 70 to 370 m off, more than any small boat's screen shows, and in this camera two boards due north always stand one over the other. So the game has to say when they do: a card at the top of the screen while the boat is on the outer leg (y -470 to -168), with both boards on it, the back one pushed sideways by the boat's distance from `channelX`, so much that five metres can be read | the card with two plain boards. **Without it the way in is a guess** |
+| **The card with the range boards** | from the boat the boards are 70 to 370 m off, more than any small boat's screen shows, and in this camera two boards due north always stand one over the other. So a card at the top of the screen shows them while the boat is on the outer leg (y -470 to -168) and no more than 60 m to the side. It is three pictures of 124 x 124 px, one on the other: the view in its brass ring, the back mark, the front mark. The game moves the back mark sideways, 1.2 px for every metre the boat is off `channelX`, 24 px at most. On the line the red is one line; five metres off, the stripes stand a whole stripe apart; at the stakes the boards are clear of one another. By day, by night with both lamps lit, in winter, and in fog. The rule is in `card/card.json` | the day and the night pictures. **Without the card the way in is a guess** |
 | **Smoke that leans with the wind** | three pictures each for a west and an east wind, and three for a calm, at every vent. Where the vents are: `vents` of the piece in `bake/martin-islands.json`. Which building smokes, and when: `smokes` in `placements.json` | the calm ones, always |
 | **Barracks' roofs** | the roof stands higher as the hay comes in: pictures at 2.6, 3.3 and 3.9 m, called by the season | one picture for each barrack, as placed for late summer |
 | **Mown hay on the ground** | a state of a field: standing, lying in rows, stubble. `lib/hay.cjs` draws the rows for the scenes only | the field's plain grass, with the haycocks on it |
@@ -69,7 +80,7 @@ Smallest first version in the right-hand column.
 
 ## An order that is whole at each step
 
-1. **Ground, water, the channel with its marks and the bell.** A place to find your way into.
+1. **Ground, water, the channel with its marks, the bell and the card.** A place to find your way into.
 2. **The wharf**, the freight shed, the store, your berth. Something to sell to.
 3. **The smokehouse row** and the smell of the place: smoke, racks, the stringers.
 4. **The north hill**: church, school, hall, fifteen houses, paths.
@@ -89,12 +100,12 @@ All that is in `bake/`, people, birds and seals with it, RGBA with nothing compr
 | heights | 37.7 |
 | colour, normals and heights | 113.2 |
 | the same with normals at half size and heights in two bytes | 66.1 |
-| a summer night, all of it | 131.2 |
-| everything | 142.8 |
+| a summer night, all of it | 131.1 |
+| everything | 142.6 |
 | ground: height, still water, six splats at 2080 x 2400 | 133.3 |
 | the bar's two other places: two height patches of 1120 x 940 | 4 |
 
-Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make 113.2 MB into 66.1. On disk the pictures are 3.6 MB.
+Two ways down: normals at half size, and heights in one channel of two bytes. Nothing is lost by the second. Together they make 113.2 MB into 66.1. On disk the pictures are 3.6 MB. The card adds half a megabyte.
 
 ## What is a stand-in
 
@@ -107,7 +118,7 @@ Two ways down: normals at half size, and heights in one channel of two bytes. No
 
 ## Where the brief, the repository and this differ
 
-1. **Number 22, not 23.** See above.
+1. **Number 22, not 23.** Settled, see above.
 2. **"Tide of 2.2 m"** is taken as the other regions take it: 2.2 m up and 2.2 m down from mean water.
 3. **Thirty-three houses**, where the brief says some thirty. All stand alone but four, two to three metres apart on the west hill: they belong to one family. The brief also asks for one screen with four houses in it, and a screen is 25 by 14 metres.
 4. **A wind pump** and no windmill: the brief leaves the choice. It stands on the west hill and fills a tank for the houses and the sheep there.
@@ -115,6 +126,6 @@ Two ways down: normals at half size, and heights in one channel of two bytes. No
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to fail when its subject is spoilt: both seams against the neighbours' soundings; the least water in every berth, pocket and metre of the channel at the lowest tide, for all three places of the bar; the marks on the channel's line and the stakes at its edges, each time; no two boats, buildings or things in one another; nothing standing on a path or a track; doors reached on dry ground; nobody inside a thing, in another person, or aboard a boat that is out; nobody at work on a ship that is not there; every special word in the lists known and explained; smoke in the lists and in the pictures at the same hours; no light without a lamp; no half-clear pixel; no house like another; every picture the same bytes twice. That the islands cannot be taken for another port was judged by eye, on sheet 11, against East Point, St Peters, Nine Mile Creek and New Scotland. Hollett's Harbour, Port Harding and Port St. Aubin are only sketched so far, on the world chart, and were not set beside this: whoever draws them should hold them against sheet 11.
+Checked by code, and each check shown to fail when its subject is spoilt: both seams against the neighbours' soundings; the least water in every berth, pocket and metre of the channel at the lowest tide, for all three places of the bar; the marks on the channel's line and the stakes at its edges, each time; no two boats, buildings or things in one another; nothing standing on a path or a track; doors reached on dry ground; nobody inside a thing, in another person, or aboard a boat that is out; nobody at work on a ship that is not there; every special word in the lists known and explained; smoke in the lists and in the pictures at the same hours; no light without a lamp; the card's two stripes one over the other on the line, and its boards clear of each other at the stakes; no half-clear pixel; no house like another; every picture the same bytes twice. That the islands cannot be taken for another port was judged by eye, on sheet 11, against East Point, St Peters, Nine Mile Creek and New Scotland. Hollett's Harbour, Port Harding and Port St. Aubin are only sketched so far, on the world chart, and were not set beside this: whoever draws them should hold them against sheet 11.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, colliders, real light on the normals, how the channel feels in a sea, whether the marks can be found in fog, how long it takes to walk.
