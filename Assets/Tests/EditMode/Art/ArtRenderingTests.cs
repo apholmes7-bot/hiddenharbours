@@ -352,7 +352,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // parts of the FORMULA that "the phase depends on depth" alone does not: the DIRECTION and rate of
         // the shoreward march (a sign flip would roll the crests out to sea and still vary with depth), the
         // half-rate SECOND beat, and the (sample − 0.5)·vary·2π along-shore desync mapping. The two GPU-only
-        // inputs (the value-noise sample along the shore tangent, and ShoreDir's haveShore) are parameters
+        // inputs (the value-noise sample at the waterline, and ShoreDir's haveShore) are parameters
         // here — they cannot be evaluated headless — so those are the only places the twin can drift.
 
         [Test]
@@ -462,7 +462,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void SwashOffset_AlongShoreDesync_IsCentredOnTheMidSample_AndScaledByVary()
         {
             // The desync mirrors the shader's (sample − 0.5)·_SwashAlongShoreVary·2π, where `sample` is the
-            // 0..1 value-noise the GPU draws along the shore TANGENT (passed in here — GPU-only). It nudges
+            // 0..1 value-noise the GPU reads at the WATERLINE (passed in here — GPU-only). It nudges
             // neighbouring stretches of coast out of sync WITHOUT a travel direction, so it can never re-form
             // a wave circling the island. Two pins: the mid sample is the zero point, and vary = 0 is the
             // perfectly in-phase ring the doc describes — whatever the noise says.

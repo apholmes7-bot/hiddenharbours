@@ -34,7 +34,15 @@ namespace HiddenHarbours.Tests.EditMode
             new[] { "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}\n", "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}\n" },
             new[] { "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}\n", "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}\n" },
             new[] { "    - _RippleStrength: 0.36\n", "    - _RippleStrength: 0.12\n" },
-            new[] { "    - _RipplePatch: {r: 0.82, g: 0.72, b: 0.37, a: 0.28}\n", "    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n" },
+            // The look judged against the game (feat/water-pass-6-1): the fine ripples ran as a fingerprint grain over all
+            // dark water, the slow bow ripple was one drawn double line, the moon's path showed at a tenth of its strength
+            // and rain rings had all but gone from the sea. Exactly these values are authorized.
+            new[] { "    - _RipplePatch: {r: 1, g: 0.72, b: 0.4, a: 0.12}\n", "    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n" },
+            new[] { "    - _SurfaceBreak: {r: 1, g: 1.2, b: 2.5, a: 1}\n", "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n" },
+            new[] { "    - _SlowBow: {r: 0.44, g: 1, b: 0.07, a: 0.34}\n", "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n" },
+            new[] { "    - _MoonGlitter: 2\n", "    - _MoonGlitter: 1\n" },
+            new[] { "    - _MoonStrength: 1.8\n", "    - _MoonStrength: 0.9\n" },
+            new[] { "    - _RainSpeckSoft: {r: 0.45, g: 0, b: 0, a: 0}\n", "    - _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}\n" },
             new[] { "    - _CloudStrength: 0.15\n", "    - _CloudStrength: 0.3\n" },
             new[] { "    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}\n", "    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}\n" },
             new[] { "    - _EnvelopeBandDitherWin: 0\n", "" },
@@ -68,7 +76,10 @@ namespace HiddenHarbours.Tests.EditMode
         // Bound the shore churn drift on bends and vary the breaks across the drawn front and residue.
         // Ease the first undithered depth stop under the high wash without raising any channel.
         // Limit the torn rim to the live beach lip and fade after the common bed composite.
-        const string BaseWaterHash = "825c02b8876247a06d4c90ec49c4a1eb11c322f20037f2834e026c56c95221b9";
+        // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
+        // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
+        // flat tones and scattered glints on calm water; no march, front, clock or height changed.
+        const string BaseWaterHash = "298f2c5100b18e16d9b842eae90c2172419aca6ecd9acc3431984cc4edab29d4";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -341,6 +352,10 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _PaletteValueFloor: 0\.16$").Count, Is.EqualTo(1), files[i] + ": f+e floor");
                     yaml = yaml.Replace("    - _PaletteValueFloor: 0.16\n", "    - _PaletteValueFloor: 0.07\n");
+                    // The storm's foam as a comb of upright dashes (feat/water-pass-6-1): its streak stretch 3.5 -> 2.2.
+                    // Exactly that value is authorized; it maps back before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _FoamStreakStretch: 2\.2$").Count, Is.EqualTo(1), files[i] + ": storm foam stretch");
+                    yaml = yaml.Replace("    - _FoamStreakStretch: 2.2\n", "    - _FoamStreakStretch: 3.5\n");
                 }
                 // [fogswell] Fog and rain keep a little swell (feat/open-sea-water, seventh pass: the centre water
                 // nearly featureless): Water_FoggySmother's _SwellFaceShade 0 -> 0.2 and _OceanSwellStrength
@@ -593,7 +608,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _RippleDitherWin: 0\n",
                                  "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
                                  "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n",
-                                 "    - _ShelteredGrain: {r: 0.19, g: 0.66, b: 3.4, a: 0.36}\n",
+                                 "    - _ShelteredGrain: {r: 0.15, g: 0.66, b: 3.4, a: 0.36}\n",
                                  "    - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}\n",
                                  "    - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
@@ -754,6 +769,11 @@ namespace HiddenHarbours.Tests.EditMode
                     const string pondKey = "    - _PondDepthSoftening: 0.75\n";
                     Assert.That(Regex.Matches(yaml, Regex.Escape(pondKey)).Count, Is.EqualTo(1), files[i] + ": " + pondKey.Trim());
                     yaml = yaml.Replace(pondKey, "");
+                    // Only Water.mat lets still water's depth tones wander (feat/water-pass-6-1: ruled seams across the creek,
+                    // rings in the pond). Exactly that value is authorized; it is stripped before the hash.
+                    const string wanderKey = "    - _StillBandWander: 0.14\n";
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(wanderKey)).Count, Is.EqualTo(1), files[i] + ": " + wanderKey.Trim());
+                    yaml = yaml.Replace(wanderKey, "");
                     // Still water keeps a lighter cast tone, fading further in overcast and rain.
                     // At ebb the creek keeps 62% of the gable shade independently of pond weather.
                     // In rain the pond keeps up to 52% of a tree's shade at a tenth of its reach.
@@ -828,7 +848,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
                 // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
                 // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
-                Is.EqualTo("0d1500f5a96f176e7bf94db4462320ee17616adac69f673ff0258c95d3bedf16"));
+                // The still-water lip reads less fresh (feat/water-pass-6-1): WashLipStillFresh 0.75 -> 0.25; the pinned source includes it.
+                Is.EqualTo("11a9c26f51b04fd16db7d0ef38bd053f414bfadcce94203a1a0ad0980ac3e16d"));
             Assert.That(Hash(Read("Assets/_Project/Code/Art/WaterSurface.cs")),
             // Intro at sea PR 2 moves the wind-shape lookup to the hour clock; the pinned source includes it.
             // The shore-normal pulse adds SwellShoreKeep, the CPU twin of the shader's swell yield; the pinned source includes it.
@@ -883,7 +904,8 @@ namespace HiddenHarbours.Tests.EditMode
                 // and the wash behind it. The _SurfContrast default keeps the older arithmetic.
                 // The beach arrival adds ShoreArrivalLip and ShoreArrivalWash for the crest tones and the
                 // release of the new wash in patches. The _SurfArrivalCover default keeps the older arithmetic.
-                Is.EqualTo("ddc1968c456ca17755647a54b196b65e2d817e0eeccb216d0442301e40b0de64"));
+                // The bare film row (feat/water-pass-6-1): LeftFoamDrawn also covers the row where the wet film is under its cut; the pinned source includes it.
+                Is.EqualTo("fd26fb13ac62e1f04557ff9e36e48399cd9ea1ba48ece56ec51f7fcb3f363ef2"));
         }
 
         static void RequireGpu()

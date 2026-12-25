@@ -186,7 +186,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("objReflPost + RainSpecks(worldXY, dt, t, seaReach);", src);
             StringAssert.Contains("float3 rings = RainRings(worldXY, dt, t, seaReach);", src);
             StringAssert.Contains("rings *= 1.0 - saturate(_RainSpeckSoft.x);", src);
-            StringAssert.Contains("- _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}", Mat());
+            StringAssert.Contains("- _RainSpeckSoft: {r: 0.45, g: 0, b: 0, a: 0}", Mat());
         }
 
         // [trough] ---- eased trough edges --------------------------------------------------------------------------

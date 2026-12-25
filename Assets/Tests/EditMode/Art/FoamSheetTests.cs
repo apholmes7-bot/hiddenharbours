@@ -280,13 +280,19 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string swash = Body(code, "float BeachSwash(float2 worldXY, float depth, float t)");
             string rate = Body(code, "float BeachSwashBackwash01(float2 worldXY, float depth, float t)");
             foreach (string line in new[] {
-                "float alongCoord = dot(Pixelize(worldXY), tangent) * 0.35;",
+                "float desync = (SwashStretchNoise(worldXY, shore, depth) - 0.5)",
                 "float shoreward = haveShore ? (max(depth, 0.0) * _SwashWavelength) : 0.0;",
                 "float base = t * _SwashSpeed * 6.2831853 + shoreward;" })
             {
                 StringAssert.Contains(line, swash);
                 StringAssert.Contains(line, rate);
             }
+            // Read at the waterline straight up the shore: along the shore tangent the noise raced at every bend and drew teeth.
+            string stretch = Body(code, "float SwashStretchNoise(float2 worldXY, float2 shore, float depth)");
+            StringAssert.Contains("float up = min(max(depth, 0.0) / max(SeabedSlopeMag(worldXY), 0.02), 12.0);", stretch);
+            StringAssert.Contains("return ValueNoise(Pixelize(worldXY + shore * up) * 0.35 + float2(0.0, 11.3));", stretch);
+            StringAssert.DoesNotContain("tangent", swash);
+            StringAssert.DoesNotContain("tangent", rate);
             // d/dt of 0.7 sin(b) + 0.3 sin(b/2) is 0.7 cos(b) + 0.15 cos(b/2) (times the clock rate).
             StringAssert.Contains("cos(base + desync) * 0.7 + cos(base * 0.5 + desync * 1.7) * 0.15", rate);
         }

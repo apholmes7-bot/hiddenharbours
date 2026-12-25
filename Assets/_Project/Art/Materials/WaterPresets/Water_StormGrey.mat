@@ -231,7 +231,7 @@ Material:
     - _OceanSwellSpeed: 0.024
     - _OceanSwellStrength: 0.16
     - _OceanSwellSharpness: 2.5
-    - _FoamStreakStretch: 1.6
+    - _FoamStreakStretch: 2.2
     - _FoamCrestGate: 0.6
     - _SpecSwellBias: 0.21
     - _FoamDriftWindVsCurrent: 0.84

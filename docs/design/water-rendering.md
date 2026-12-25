@@ -323,8 +323,8 @@ cosmetic** waterline wash — "waves crashing in and out" — driven off `_Time`
   no fixed compass direction is involved. `_SwashWavelength` sets the shoreward wave spacing (crests per
   metre of depth); larger = tighter-packed run-up lines.
 - **Along-shore desync, not a travelling wave.** To keep the wash from pulsing as one flat ring, a
-  **small** value-noise offset (`_SwashAlongShoreVary`) sampled along the shore **tangent** (perpendicular
-  to `ShoreDir`) breaks neighbouring stretches of coast slightly out of sync — organic, but it carries
+  **small** value-noise offset (`_SwashAlongShoreVary`) read at the **waterline**, straight up the
+  shore from each place, breaks neighbouring stretches of coast slightly out of sync — organic, but it carries
   **no** single world direction, so it can never re-form a coherent wave circling the island. The
   dominant motion stays shoreward (in/out); this term is only a subtle desync. `0` = a perfectly
   in-phase ring; the default `0.35` reads natural.
@@ -358,7 +358,7 @@ not pushed to the material; the shader owns the live wash.
 > the same two beats (0.7 at full rate + 0.3 at half), the same `(sample − 0.5)·vary·2π` desync and the
 > same flat-seabed fallback as `BeachSwash`; `SwashBandGate` matches the call site's
 > `reach = max(foamWidth,1e-3)·2 + max(|amp|,1e-3)`. The only inputs it takes rather than computes are
-> the two **GPU-only** ones — the value-noise sample along the shore tangent, and `haveShore` from
+> the two **GPU-only** ones — the value-noise sample at the waterline, and `haveShore` from
 > `ShoreDir()` — so those are the only places it can drift. The headless tests pin the shoreward march's
 > **direction and rate** (follow a crest's constant-phase characteristic and the same wash reappears at
 > shallower depth; a sign flip rolling crests out to sea fails), the half-rate second beat (one beat does

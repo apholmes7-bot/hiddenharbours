@@ -1946,7 +1946,7 @@ Shader "HiddenHarbours/Water"
                     float2 d = p - a.xy;
                     float2 local = float2(dot(b.xy, d), dot(b.zw, d));
                     float r = length(local);
-                    // A narrow pressure ridge round the stem, opening into two
+                    // A narrow pressure ridge either side of the stem: two
                     // shoulders that fade astern. Rowing uses the same waterline
                     // frame as a motor at idle. No extra wave sources or foam.
                     float4 hull = _HHHullContact[i];
@@ -1970,7 +1970,9 @@ Shader "HiddenHarbours/Water"
                                   / max(2.0 * length(float2(span, radius)), width);
                         float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width));
                         float ridge = 1.0 - smoothstep(0.0, width, abs(arm - width));
-                        ripple = max(ripple, hull.y * trail * ridge);
+                        // Two shoulders beside the stem, never a line drawn across her path (local.x is in half-beams).
+                        float shoulder = smoothstep(0.45, 1.05, abs(local.x));
+                        ripple = max(ripple, hull.y * trail * ridge * shoulder);
                     }
                     float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
                     float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
@@ -3589,7 +3591,7 @@ Shader "HiddenHarbours/Water"
                 }
                 // The dry tiles' own marks, under still water: the sand's dark pebble strokes read as cracks in a dry floor,
                 // and the mud's painted puddles as teal ovals every eight metres. Each keeps its light flecks and takes its own
-                // plain tone where a mark lies. The cuts are halfway between tone and mark in linear space.
+                // plain tone where a mark lies. The sand's cut is halfway between its dark strokes and its soft specks, in linear space.
                 const int sandTile = 2, mudTile = 19;
                 [branch]
                 if (hhPondTufts > 0.0 && w[sandTile] > 0.004)
@@ -5529,13 +5531,12 @@ Shader "HiddenHarbours/Water"
             // marches to ever-shallower water — i.e. IN toward the beach — the SAME radial motion everywhere.
             //   depth  — the LOCAL (visual) depth at this pixel; shoreward = decreasing depth. Never the real
             //            clip depth (caller passes the same read-only depth it feeds the foam gate). P1-safe.
-            // A subtle along-shore DESYNC (value-noise sampled along the shore TANGENT, low _SwashAlongShoreVary)
+            // A subtle DESYNC (a still value-noise read at the waterline, low _SwashAlongShoreVary)
             // breaks neighbouring stretches slightly out of sync so the wash isn't one flat pulsing line —
             // WITHOUT a single world direction, so it never becomes a coherent wave travelling around the ring.
-            // THE STEADY EDGE: the desync below is keyed to the shore TANGENT, which a near-flat bed cannot give
-            // (the 8-bit height map's flats turn the normalised gradient round at every bump), so on a flat it
-            // became speckle and the drawn edge's clip drew its contours: the marbling. It fades out below
-            // _ShoreThinEdge.x of slope, so there the swash is one smooth pulse. 1 when unpublished.
+            // THE STEADY EDGE: on a near-flat bed a few centimetres of level are metres of ground, so places out of
+            // step would draw the edge in rings and leave water cut off from the sheet (the marbling). The desync fades
+            // out below _ShoreThinEdge.x of slope, so there the swash is one smooth pulse. 1 when unpublished.
             // Twin: BreakerMath.SwashDesyncKeep01.
             float SwashDesyncKeep(float2 worldXY)
             {
@@ -5543,15 +5544,22 @@ Shader "HiddenHarbours/Water"
                 return steady > 0.0 ? smoothstep(0.25 * steady, steady, SeabedSlopeMag(worldXY)) : 1.0;
             }
 
+            // Which stretch of beach a place belongs to (0..1): a still world noise read at the WATERLINE straight up the
+            // shore from it, so one stretch keeps one step out to sea and the pulse runs square to the shore.
+            // Never along the shore tangent: measured from the map's origin, one degree of bend swung that sample by half a
+            // noise cell and drew the waterline as teeth. From the waterline the lever is a few metres (12 at most).
+            float SwashStretchNoise(float2 worldXY, float2 shore, float depth)
+            {
+                float up = min(max(depth, 0.0) / max(SeabedSlopeMag(worldXY), 0.02), 12.0);
+                return ValueNoise(Pixelize(worldXY + shore * up) * 0.35 + float2(0.0, 11.3));
+            }
+
             float BeachSwash(float2 worldXY, float depth, float t)
             {
-                // shore-normal (toward land) from the seabed gradient; tangent = along the coast.
+                // shore-normal (toward land) from the seabed gradient.
                 float2 shore = ShoreDir(worldXY);
-                float2 tangent = float2(-shore.y, shore.x);   // 90deg rotation; length matches shore (0 if flat)
-                // low-amplitude desync sampled ALONG the coast (per-stretch offset), so adjacent bits of beach
-                // break a touch out of phase — organic, but carries no fixed travel direction around the ring.
-                float alongCoord = dot(Pixelize(worldXY), tangent) * 0.35;
-                float desync = (ValueNoise(float2(alongCoord, alongCoord * 0.7 + 11.3)) - 0.5)
+                // low-amplitude desync (SwashStretchNoise), so adjacent bits of beach break a touch out of phase.
+                float desync = (SwashStretchNoise(worldXY, shore, depth) - 0.5)
                                * _SwashAlongShoreVary * 6.2831853 * SwashDesyncKeep(worldXY);
                 // On the real coast the phase RUNS UP the beach. A crest sits at a constant total phase
                 // theta = t*w + depth*k; holding theta as t grows forces depth to SHRINK, i.e. the crest
@@ -5571,15 +5579,13 @@ Shader "HiddenHarbours/Water"
             // THE SWASH'S AGE (the one foam sheet, 2026-11-19): 0 while the swash RUNS UP the beach (its foam
             // is fresh, just thrown up by the wave), 1 at the height of the BACKWASH (the line it leaves is
             // foam that has sat on the water). The time derivative of BeachSwash's two beats, at the same
-            // phase (the shoreward term and the along-shore desync), normalised to -1..1 by their peak
+            // phase (the shoreward term and the desync), normalised to -1..1 by their peak
             // rate (0.7 + 0.5 x 0.3). A run-up is BeachSwash rising: the drawn edge moves onto the sand.
             // Visual only; the same pure function of (worldXY, depth, t) as BeachSwash (rule 5).
             float BeachSwashBackwash01(float2 worldXY, float depth, float t)
             {
                 float2 shore = ShoreDir(worldXY);
-                float2 tangent = float2(-shore.y, shore.x);
-                float alongCoord = dot(Pixelize(worldXY), tangent) * 0.35;
-                float desync = (ValueNoise(float2(alongCoord, alongCoord * 0.7 + 11.3)) - 0.5)
+                float desync = (SwashStretchNoise(worldXY, shore, depth) - 0.5)
                                * _SwashAlongShoreVary * 6.2831853 * SwashDesyncKeep(worldXY);
                 bool haveShore = dot(shore, shore) > 1e-6;
                 float shoreward = haveShore ? (max(depth, 0.0) * _SwashWavelength) : 0.0;
@@ -6152,7 +6158,7 @@ Shader "HiddenHarbours/Water"
                 float gap = 2.0 + floor(abs(jitter.y - 0.5) * reach * 2.0);
                 float wings = floor(energy * reach + jitter.x);
                 float core = step(abs(d.x), 1.0 + wings) * step(abs(row), 0.0);
-                // About a third of the groups are a single dash, so no one shape repeats down the columns.
+                // At least a third of the groups are a single dash, so no one shape repeats down the columns.
                 float echo = step(abs(d.x - stagger), floor(energy * reach + jitter.y)) * step(abs(row - side * gap), 0.0)
                            * step(0.35, frac(jitter.y * 8.0 + 0.5));
                 // Only the centre of a strong flash reaches full light. Keep its wings and the
@@ -8557,11 +8563,6 @@ Shader "HiddenHarbours/Water"
                 // floor's gate (_WashFloorPainted) and the depth bands' dither (_DepthDitherWashMute); both 0 = no
                 // change anywhere.
                 float washBand = step(0.5, washPresence) * step(depth, _WashSeawardDepth);
-                // Its seaward end comes in by a varying depth, in flat patches on the art grid (the size and the depth of
-                // _WashSandFade), so the pale sand never stops on one drawn contour of the ground.
-                [branch] if (washBand > 0.0 && _WashSandFade.w > 0.0)
-                    washBand *= step(depth, _WashSeawardDepth
-                                         - _WashSandFade.w * FoamValueNoise(Pixelize(worldXY) / max(_WashSandFade.z, 1e-3)));
                 // THE LINE IS MEASURED ON THE GROUND, PER PIXEL (v7, the editor look of 11-15): a wet pixel is on
                 // the line when the drawn edge lies within _WashLineWidth metres of ground SHOREWARD of it, i.e.
                 // the seabed one line-width up the shore normal is above the same drawn level. The run-up is held
@@ -10166,8 +10167,10 @@ Shader "HiddenHarbours/Water"
                 col.a   = max(col.a, washLine);
                 if (leftFoamOnly)
                 {
-                    col.rgb = _SurfColor.rgb;
-                    col.a   = leftFoamA * _SurfColor.a;
+                    // In the film's bare row the next wave's sheet may already lie: keep the heavier of the two.
+                    float leftW = leftFoamA * _SurfColor.a;
+                    if (washEdgeQ < 0.0 || leftW >= col.a) { col.rgb = _SurfColor.rgb; col.a = leftW; }
+                    else leftFoamOnly = false;
                 }
                 else if (leftCarryA > 0.0)
                 {
@@ -10819,8 +10822,8 @@ Shader "HiddenHarbours/Water"
                 [branch] if (bowRipple > 0.0)
                 {
                     // Torn into separate flat pieces by the sea's own lace, never one drawn line.
-                    float bowMark = bowRipple * FoamSheetLace(worldXY / 3.0);
-                    float bowTone = (step(0.34, bowMark) + step(0.52, bowMark)) * 0.5;
+                    float bowMark = bowRipple * FoamSheetLace(worldXY / 1.5);
+                    float bowTone = (step(0.46, bowMark) + step(0.60, bowMark)) * 0.5;
                     col.rgb = lerp(col.rgb, _FoamColor.rgb, bowTone * _SlowBow.w * seaReach * lowSunDilute);
                 }
                 // LOW SUN: the sea keeps its own hue under the coloured light (see the LOW SUN header). After

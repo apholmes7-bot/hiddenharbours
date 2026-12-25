@@ -119,6 +119,10 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(Span(1), 1.5f);
             Assert.Greater(Span(1) - Span(0), Span(2) - Span(1));
             Assert.Greater(Span(2) - Span(1), bow.x);
+            // Two shoulders, never an arc drawn across her path: nothing inside 0.45 of a half-beam, all of it past 1.05.
+            string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains("float shoulder = smoothstep(0.45, 1.05, abs(local.x));", shader);
+            StringAssert.Contains("ripple = max(ripple, hull.y * trail * ridge * shoulder);", shader);
         }
 
         [Test]

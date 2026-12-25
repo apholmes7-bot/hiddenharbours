@@ -8,8 +8,8 @@ using UnityEngine;
 namespace HiddenHarbours.Tests.Art.EditMode
 {
     /// <summary>
-    /// Headless guards for the marbled thin edge. On a near-flat bed the beach swash's along-shore offset is
-    /// keyed to a shore direction the bed cannot give, so it turned to speckle, and the drawn edge's hard cut
+    /// Headless guards for the marbled thin edge. On a near-flat bed the beach swash's offset was
+    /// keyed to a shore direction the bed cannot give (it is read at the waterline since), so it turned to speckle, and the drawn edge's hard cut
     /// drew its contours as nested rings of water and sand. The fix is two dials: the offset fades out below a
     /// seabed slope (<see cref="BreakerSettings.SwashSteadyEdgeSlope"/>), and the water thins to a film over the
     /// last few centimetres of level inside the edge (<see cref="BreakerSettings.EdgeWetFilmMeters"/>).

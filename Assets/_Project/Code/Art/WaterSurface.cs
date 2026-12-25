@@ -2529,8 +2529,8 @@ namespace HiddenHarbours.Art
         /// no height map — the shader's <c>ShoreDir == 0</c>) the travelling term drops out and it degrades to a
         /// gentle time-only pulse.
         /// </para>
-        /// The along-shore DESYNC comes from <paramref name="alongShoreNoise01"/> — a 0..1 value-noise sample the
-        /// shader draws along the shore TANGENT (GPU-only, so passed in here, the same way the old twin took its
+        /// The DESYNC comes from <paramref name="alongShoreNoise01"/> — a 0..1 value-noise sample the
+        /// shader reads at the WATERLINE straight up the shore (GPU-only, so passed in here, the same way the old twin took its
         /// along-shore term) — mapped to a phase offset scaled by <paramref name="alongShoreVary"/>
         /// (<c>_SwashAlongShoreVary</c>): <c>(sample−0.5)·vary·2π</c>. It nudges neighbouring stretches slightly
         /// out of phase without a fixed travel direction.
