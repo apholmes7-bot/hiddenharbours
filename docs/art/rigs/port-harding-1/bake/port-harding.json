@@ -7,9 +7,9 @@
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
-  "pictures": 253,
-  "bytesOnDisk": 4640183,
-  "bytesInMemory": 254574236
+  "pictures": 257,
+  "bytesOnDisk": 4645967,
+  "bytesInMemory": 254715192
  },
  "pieces": {
   "ph_barn": {
@@ -902,53 +902,53 @@
     "day": {
      "file": "buildings/ph_house_g_day.png",
      "w": 369,
-     "h": 280,
+     "h": 282,
      "pivotPx": [
       185,
       266
      ],
      "pivotUnity": [
       0.501,
-      0.05
+      0.057
      ]
     },
     "normal": {
      "file": "buildings/ph_house_g_normal.png",
      "w": 369,
-     "h": 280,
+     "h": 282,
      "pivotPx": [
       185,
       266
      ],
      "pivotUnity": [
       0.501,
-      0.05
+      0.057
      ]
     },
     "height": {
      "file": "buildings/ph_house_g_height.png",
      "w": 369,
-     "h": 280,
+     "h": 282,
      "pivotPx": [
       185,
       266
      ],
      "pivotUnity": [
       0.501,
-      0.05
+      0.057
      ]
     },
     "snow": {
      "file": "buildings/ph_house_g_snow.png",
      "w": 369,
-     "h": 276,
+     "h": 277,
      "pivotPx": [
       185,
       267
      ],
      "pivotUnity": [
       0.501,
-      0.033
+      0.036
      ]
     },
     "night": {
@@ -978,7 +978,7 @@
      ]
     }
    },
-   "what": "a long house in two parts, two doors, two chimneys; the weir man's stakes and brush before it",
+   "what": "a long house in two parts, two doors, two chimneys; lath lobster traps before the west end, one half made on the bench, a small sail drying on its mast",
    "lot": "lot.phg_house_g",
    "metres": [
     11,
@@ -3907,64 +3907,64 @@
     }
    ]
   },
-  "ph_weir_store": {
+  "ph_gear_store": {
    "drawnBy": "buildings/wharf.cjs",
    "layers": {
     "day": {
-     "file": "buildings/ph_weir_store_day.png",
-     "w": 316,
+     "file": "buildings/ph_gear_store_day.png",
+     "w": 312,
      "h": 275,
      "pivotPx": [
       158,
       247
      ],
      "pivotUnity": [
-      0.5,
+      0.506,
       0.102
      ]
     },
     "normal": {
-     "file": "buildings/ph_weir_store_normal.png",
-     "w": 316,
+     "file": "buildings/ph_gear_store_normal.png",
+     "w": 312,
      "h": 275,
      "pivotPx": [
       158,
       247
      ],
      "pivotUnity": [
-      0.5,
+      0.506,
       0.102
      ]
     },
     "height": {
-     "file": "buildings/ph_weir_store_height.png",
-     "w": 316,
+     "file": "buildings/ph_gear_store_height.png",
+     "w": 312,
      "h": 275,
      "pivotPx": [
       158,
       247
      ],
      "pivotUnity": [
-      0.5,
+      0.506,
       0.102
      ]
     },
     "snow": {
-     "file": "buildings/ph_weir_store_snow.png",
+     "file": "buildings/ph_gear_store_snow.png",
      "w": 312,
-     "h": 260,
+     "h": 261,
      "pivotPx": [
       158,
       246
      ],
      "pivotUnity": [
       0.506,
-      0.054
+      0.057
      ]
     }
    },
-   "what": "the weir men's store",
-   "lot": "lot.phg_weir_store",
+   "what": "the gear store: traps, anchors, oars and chain",
+   "lot": "lot.phg_gear_store",
    "metres": [
     9,
     6,
@@ -11123,7 +11123,7 @@
      ]
     }
    },
-   "what": "the weir cart's ruts, wet, with the marks of what drew it between: 8 m going east",
+   "what": "cart ruts, wet, with the marks of what drew it between: 8 m going east",
    "metres": [
     8,
     2.6,
@@ -22630,7 +22630,8 @@
     8,
     4.8
    ],
-   "pivotIs": "the foot of the ring's northernmost point: 8 true m (5.14 on the map) north of the pen's middle"
+   "pivotIs": "the foot of the ring's northernmost point: 8 true m (5.14 on the map) north of the pen's middle",
+   "waiting": true
   },
   "ph_weir_near": {
    "drawnBy": "pieces/weir.cjs",
@@ -22693,7 +22694,8 @@
     8,
     4.8
    ],
-   "pivotIs": "the foot of the ring's southernmost point: 8 true m (5.14 on the map) south of the pen's middle"
+   "pivotIs": "the foot of the ring's southernmost point: 8 true m (5.14 on the map) south of the pen's middle",
+   "waiting": true
   },
   "ph_weir_gate": {
    "drawnBy": "pieces/weir.cjs",
@@ -22756,7 +22758,8 @@
     1.8,
     2.6
    ],
-   "pivotIs": "the foot of the gate's west post"
+   "pivotIs": "the foot of the gate's west post",
+   "waiting": true
   },
   "ph_weir_gate_open": {
    "drawnBy": "pieces/weir.cjs",
@@ -22819,7 +22822,8 @@
     2,
     2.6
    ],
-   "pivotIs": "the foot of the gate's west post"
+   "pivotIs": "the foot of the gate's west post",
+   "waiting": true
   },
   "ph_leader_a": {
    "drawnBy": "pieces/weir.cjs",
@@ -22882,7 +22886,8 @@
     0.3,
     4.5
    ],
-   "pivotIs": "the foot of its west end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its west end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_leader_b": {
    "drawnBy": "pieces/weir.cjs",
@@ -22945,7 +22950,8 @@
     0.3,
     4.5
    ],
-   "pivotIs": "the foot of its west end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its west end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_leader_ns": {
    "drawnBy": "pieces/weir.cjs",
@@ -23008,7 +23014,8 @@
     9.3,
     4.5
    ],
-   "pivotIs": "the foot of its south end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its south end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_leader_ns_b": {
    "drawnBy": "pieces/weir.cjs",
@@ -23071,7 +23078,8 @@
     9.3,
     4.5
    ],
-   "pivotIs": "the foot of its south end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its south end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_leader_ns_mid": {
    "drawnBy": "pieces/weir.cjs",
@@ -23134,7 +23142,8 @@
     9.3,
     3.4
    ],
-   "pivotIs": "the foot of its south end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its south end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_leader_ns_low": {
    "drawnBy": "pieces/weir.cjs",
@@ -23197,7 +23206,8 @@
     9.3,
     2.4
    ],
-   "pivotIs": "the foot of its south end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its south end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_leader_diag": {
    "drawnBy": "pieces/weir.cjs",
@@ -23260,7 +23270,8 @@
     6.2,
     4.5
    ],
-   "pivotIs": "the foot of its south end; the next piece begins where this one ends"
+   "pivotIs": "the foot of its south end; the next piece begins where this one ends",
+   "waiting": true
   },
   "ph_stakes_bundle": {
    "drawnBy": "pieces/weir.cjs",
@@ -23268,7 +23279,7 @@
     "day": {
      "file": "pieces/weir_day.png",
      "at": [
-      998,
+      863,
       412
      ],
      "w": 185,
@@ -23285,7 +23296,7 @@
     "normal": {
      "file": "pieces/weir_normal.png",
      "at": [
-      998,
+      863,
       412
      ],
      "w": 185,
@@ -23302,7 +23313,7 @@
     "height": {
      "file": "pieces/weir_height.png",
      "at": [
-      998,
+      863,
       412
      ],
      "w": 185,
@@ -23319,7 +23330,7 @@
     "snow": {
      "file": "pieces/weir_over.png",
      "at": [
-      390,
+      319,
       121
      ],
      "w": 185,
@@ -23339,7 +23350,8 @@
     5,
     1,
     0.6
-   ]
+   ],
+   "waiting": true
   },
   "ph_brush_heap": {
    "drawnBy": "pieces/weir.cjs",
@@ -23398,7 +23410,7 @@
     "snow": {
      "file": "pieces/weir_over.png",
      "at": [
-      773,
+      578,
       121
      ],
      "w": 46,
@@ -23418,7 +23430,8 @@
     3,
     1.5,
     1
-   ]
+   ],
+   "waiting": true
   },
   "ph_weir_net_heap": {
    "drawnBy": "pieces/weir.cjs",
@@ -23426,7 +23439,7 @@
     "day": {
      "file": "pieces/weir_day.png",
      "at": [
-      1264,
+      1049,
       412
      ],
      "w": 83,
@@ -23443,7 +23456,7 @@
     "normal": {
      "file": "pieces/weir_normal.png",
      "at": [
-      1264,
+      1049,
       412
      ],
      "w": 83,
@@ -23460,7 +23473,7 @@
     "height": {
      "file": "pieces/weir_height.png",
      "at": [
-      1264,
+      1049,
       412
      ],
      "w": 83,
@@ -23477,7 +23490,7 @@
     "snow": {
      "file": "pieces/weir_over.png",
      "at": [
-      700,
+      505,
       121
      ],
      "w": 72,
@@ -23497,7 +23510,8 @@
     2.4,
     1.3,
     0.7
-   ]
+   ],
+   "waiting": true
   },
   "ph_weir_cart": {
    "drawnBy": "pieces/weir.cjs",
@@ -23577,7 +23591,8 @@
     1.9,
     1.8
    ],
-   "pivotIs": "the ground under its near wheel"
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_cart_full": {
    "drawnBy": "pieces/weir.cjs",
@@ -23657,7 +23672,8 @@
     1.9,
     2.3
    ],
-   "pivotIs": "the ground under its near wheel"
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_cart_w": {
    "drawnBy": "pieces/weir.cjs",
@@ -23737,7 +23753,8 @@
     1.9,
     1.8
    ],
-   "pivotIs": "the ground under its near wheel"
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_cart_full_w": {
    "drawnBy": "pieces/weir.cjs",
@@ -23817,7 +23834,8 @@
     1.9,
     2.3
    ],
-   "pivotIs": "the ground under its near wheel"
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_cart_full_held_e": {
    "drawnBy": "pieces/weir.cjs",
@@ -23897,7 +23915,8 @@
     1.9,
     2.3
    ],
-   "pivotIs": "the ground under its near wheel"
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_cart_full_held_w": {
    "drawnBy": "pieces/weir.cjs",
@@ -23977,7 +23996,8 @@
     1.9,
     2.3
    ],
-   "pivotIs": "the ground under its near wheel"
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_cart_full_drawn_w": {
    "drawnBy": "pieces/weir.cjs",
@@ -24057,86 +24077,8 @@
     1.9,
     2.3
    ],
-   "pivotIs": "the ground under its near wheel"
-  },
-  "ph_mud_sled": {
-   "drawnBy": "pieces/weir.cjs",
-   "layers": {
-    "day": {
-     "file": "pieces/weir_day.png",
-     "at": [
-      1184,
-      412
-     ],
-     "w": 79,
-     "h": 31,
-     "pivotPx": [
-      32,
-      32
-     ],
-     "pivotUnity": [
-      0.405,
-      -0.032
-     ]
-    },
-    "normal": {
-     "file": "pieces/weir_normal.png",
-     "at": [
-      1184,
-      412
-     ],
-     "w": 79,
-     "h": 31,
-     "pivotPx": [
-      32,
-      32
-     ],
-     "pivotUnity": [
-      0.405,
-      -0.032
-     ]
-    },
-    "height": {
-     "file": "pieces/weir_height.png",
-     "at": [
-      1184,
-      412
-     ],
-     "w": 79,
-     "h": 31,
-     "pivotPx": [
-      32,
-      32
-     ],
-     "pivotUnity": [
-      0.405,
-      -0.032
-     ]
-    },
-    "snow": {
-     "file": "pieces/weir_over.png",
-     "at": [
-      634,
-      121
-     ],
-     "w": 65,
-     "h": 27,
-     "pivotPx": [
-      32,
-      29
-     ],
-     "pivotUnity": [
-      0.492,
-      -0.074
-     ]
-    }
-   },
-   "what": "a low sled for the soft mud, two clam baskets and a rope",
-   "metres": [
-    2.2,
-    0.9,
-    0.5
-   ]
+   "pivotIs": "the ground under its near wheel",
+   "waiting": true
   },
   "ph_weir_boat_e": {
    "drawnBy": "pieces/weir.cjs",
@@ -24216,7 +24158,8 @@
     2.9,
     4.1
    ],
-   "pivotIs": "her waterline amidships"
+   "pivotIs": "her waterline amidships",
+   "waiting": true
   },
   "ph_weir_boat_w": {
    "drawnBy": "pieces/weir.cjs",
@@ -24296,7 +24239,8 @@
     2.9,
     4.1
    ],
-   "pivotIs": "her waterline amidships"
+   "pivotIs": "her waterline amidships",
+   "waiting": true
   },
   "ph_weir_boat_mud_e": {
    "drawnBy": "pieces/weir.cjs",
@@ -24376,7 +24320,8 @@
     2.9,
     4.1
    ],
-   "pivotIs": "the ground under her keel amidships"
+   "pivotIs": "the ground under her keel amidships",
+   "waiting": true
   },
   "ph_weir_boat_mud_w": {
    "drawnBy": "pieces/weir.cjs",
@@ -24456,7 +24401,8 @@
     2.9,
     4.1
    ],
-   "pivotIs": "the ground under her keel amidships"
+   "pivotIs": "the ground under her keel amidships",
+   "waiting": true
   },
   "ph_dip_nets": {
    "drawnBy": "pieces/weir.cjs",
@@ -24515,7 +24461,7 @@
     "snow": {
      "file": "pieces/weir_over.png",
      "at": [
-      820,
+      625,
       121
      ],
      "w": 83,
@@ -24535,16 +24481,96 @@
     2.6,
     0.9,
     2.6
+   ],
+   "waiting": true
+  },
+  "ph_mud_sled": {
+   "drawnBy": "pieces/weir.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/flatsgear_day.png",
+     "at": [
+      136,
+      1
+     ],
+     "w": 79,
+     "h": 31,
+     "pivotPx": [
+      32,
+      32
+     ],
+     "pivotUnity": [
+      0.405,
+      -0.032
+     ]
+    },
+    "normal": {
+     "file": "pieces/flatsgear_normal.png",
+     "at": [
+      136,
+      1
+     ],
+     "w": 79,
+     "h": 31,
+     "pivotPx": [
+      32,
+      32
+     ],
+     "pivotUnity": [
+      0.405,
+      -0.032
+     ]
+    },
+    "height": {
+     "file": "pieces/flatsgear_height.png",
+     "at": [
+      136,
+      1
+     ],
+     "w": 79,
+     "h": 31,
+     "pivotPx": [
+      32,
+      32
+     ],
+     "pivotUnity": [
+      0.405,
+      -0.032
+     ]
+    },
+    "snow": {
+     "file": "pieces/flatsgear_over.png",
+     "at": [
+      130,
+      1
+     ],
+     "w": 65,
+     "h": 27,
+     "pivotPx": [
+      32,
+      29
+     ],
+     "pivotUnity": [
+      0.492,
+      -0.074
+     ]
+    }
+   },
+   "what": "a low sled for the soft mud, two clam baskets and a rope",
+   "metres": [
+    2.2,
+    0.9,
+    0.5
    ]
   },
   "ph_fish_baskets": {
    "drawnBy": "pieces/weir.cjs",
    "layers": {
     "day": {
-     "file": "pieces/weir_day.png",
+     "file": "pieces/flatsgear_day.png",
      "at": [
-      863,
-      412
+      1,
+      1
      ],
      "w": 62,
      "h": 40,
@@ -24558,10 +24584,10 @@
      ]
     },
     "normal": {
-     "file": "pieces/weir_normal.png",
+     "file": "pieces/flatsgear_normal.png",
      "at": [
-      863,
-      412
+      1,
+      1
      ],
      "w": 62,
      "h": 40,
@@ -24575,10 +24601,10 @@
      ]
     },
     "height": {
-     "file": "pieces/weir_height.png",
+     "file": "pieces/flatsgear_height.png",
      "at": [
-      863,
-      412
+      1,
+      1
      ],
      "w": 62,
      "h": 40,
@@ -24592,10 +24618,10 @@
      ]
     },
     "snow": {
-     "file": "pieces/weir_over.png",
+     "file": "pieces/flatsgear_over.png",
      "at": [
-      576,
-      121
+      72,
+      1
      ],
      "w": 57,
      "h": 27,
@@ -24620,10 +24646,10 @@
    "drawnBy": "pieces/weir.cjs",
    "layers": {
     "day": {
-     "file": "pieces/weir_day.png",
+     "file": "pieces/flatsgear_day.png",
      "at": [
-      926,
-      412
+      64,
+      1
      ],
      "w": 71,
      "h": 39,
@@ -24637,10 +24663,10 @@
      ]
     },
     "normal": {
-     "file": "pieces/weir_normal.png",
+     "file": "pieces/flatsgear_normal.png",
      "at": [
-      926,
-      412
+      64,
+      1
      ],
      "w": 71,
      "h": 39,
@@ -24654,10 +24680,10 @@
      ]
     },
     "height": {
-     "file": "pieces/weir_height.png",
+     "file": "pieces/flatsgear_height.png",
      "at": [
-      926,
-      412
+      64,
+      1
      ],
      "w": 71,
      "h": 39,
@@ -24671,10 +24697,10 @@
      ]
     },
     "snow": {
-     "file": "pieces/weir_over.png",
+     "file": "pieces/flatsgear_over.png",
      "at": [
-      319,
-      121
+      1,
+      1
      ],
      "w": 70,
      "h": 41,
@@ -24756,7 +24782,8 @@
     4.8,
     0.1
    ],
-   "lies": "on the ground, before everything that stands"
+   "lies": "on the ground, before everything that stands",
+   "waiting": true
   },
   "ph_bollard": {
    "drawnBy": "pieces/wharfgear.cjs",
@@ -27814,6 +27841,34 @@
    "memory": 804272,
    "rgbaSha256": "5bc4ce466979a4ceeb195294c497ed5d1f5659845bda5cc07534ef3ff267fa05"
   },
+  "buildings/ph_gear_store_day.png": {
+   "w": 312,
+   "h": 275,
+   "bytes": 14836,
+   "memory": 343200,
+   "rgbaSha256": "6033fb384fe97f1db719527ba7b731ae5e4e2e91ac35180c63208ae2eb83547f"
+  },
+  "buildings/ph_gear_store_height.png": {
+   "w": 312,
+   "h": 275,
+   "bytes": 7004,
+   "memory": 343200,
+   "rgbaSha256": "37ce80ef7a7d333875907a2fe1cc7344d8f6914f1b2d5b0fb8c5d996f95e9b6a"
+  },
+  "buildings/ph_gear_store_normal.png": {
+   "w": 312,
+   "h": 275,
+   "bytes": 2445,
+   "memory": 343200,
+   "rgbaSha256": "1d74455f69c289c3362009f2aba38e1788aeab06a120b1e456cf71594cb2e856"
+  },
+  "buildings/ph_gear_store_snow.png": {
+   "w": 312,
+   "h": 261,
+   "bytes": 2888,
+   "memory": 325728,
+   "rgbaSha256": "958ab33509063cccb8412fc8bc4d2b870ca76cb07c5d7c3646477761cbb8689e"
+  },
   "buildings/ph_hall_day.png": {
    "w": 372,
    "h": 552,
@@ -28138,10 +28193,10 @@
   },
   "buildings/ph_house_g_day.png": {
    "w": 369,
-   "h": 280,
-   "bytes": 10152,
-   "memory": 413280,
-   "rgbaSha256": "2a9a263801fe0610bb7395fee1cd5477b6d50a0660f498363628343e07a2b559"
+   "h": 282,
+   "bytes": 10616,
+   "memory": 416232,
+   "rgbaSha256": "b4e2f4916f92ca978f6a722c2a5c7017be9f8262c5035e7432cfdc1f907bb642"
   },
   "buildings/ph_house_g_fest.png": {
    "w": 201,
@@ -28152,10 +28207,10 @@
   },
   "buildings/ph_house_g_height.png": {
    "w": 369,
-   "h": 280,
-   "bytes": 6189,
-   "memory": 413280,
-   "rgbaSha256": "6ece28698462084441b6c782c5aa80fb845aafc9f03bb35930fe3ba32891e977"
+   "h": 282,
+   "bytes": 6153,
+   "memory": 416232,
+   "rgbaSha256": "450f3411da667c18313587d3a4644e2e67a5b4d2dbe0ce2f82c8dbd1efdfd5d9"
   },
   "buildings/ph_house_g_night.png": {
    "w": 121,
@@ -28166,17 +28221,17 @@
   },
   "buildings/ph_house_g_normal.png": {
    "w": 369,
-   "h": 280,
-   "bytes": 1725,
-   "memory": 413280,
-   "rgbaSha256": "b8a3ceeeb1754e686fd1dd7b5d007be526d6dc6b2163caf113de137ae0d5f4f8"
+   "h": 282,
+   "bytes": 1871,
+   "memory": 416232,
+   "rgbaSha256": "95e4816ea5e672acdc2acc9661259b6f204348ac84e31750b9e1d1704ba236d7"
   },
   "buildings/ph_house_g_snow.png": {
    "w": 369,
-   "h": 276,
-   "bytes": 2201,
-   "memory": 407376,
-   "rgbaSha256": "8e1731d5c1bd7d02f46d5c1e68852886f1559998784eaf0c2150685b44fb5301"
+   "h": 277,
+   "bytes": 2953,
+   "memory": 408852,
+   "rgbaSha256": "4ee7e874deccf637cf0f46702b282cf520d135412c9850911002edca0ea906f5"
   },
   "buildings/ph_house_h_day.png": {
    "w": 306,
@@ -28685,16 +28740,16 @@
   "buildings/ph_twine_day.png": {
    "w": 500,
    "h": 224,
-   "bytes": 13313,
+   "bytes": 13825,
    "memory": 448000,
-   "rgbaSha256": "5709172c6ad45ffd44f40842650ebaf52e395af77e953535a82c4ecd708fe687"
+   "rgbaSha256": "b58debfbddbfa54d5ae5a0e84a63a5e196fed83843a70686a5f483b052d4117d"
   },
   "buildings/ph_twine_height.png": {
    "w": 500,
    "h": 224,
-   "bytes": 3682,
+   "bytes": 3628,
    "memory": 448000,
-   "rgbaSha256": "f0f030f7ef52d9af9d3d28d80e41712fd8798cbcaed6ef403ecc2872163ae4f4"
+   "rgbaSha256": "ba0d06231387822b1aed1bb0a0c351ff0f9251b166dab40881d4d56dca7bfce9"
   },
   "buildings/ph_twine_night.png": {
    "w": 169,
@@ -28713,37 +28768,9 @@
   "buildings/ph_twine_snow.png": {
    "w": 500,
    "h": 217,
-   "bytes": 3417,
+   "bytes": 3551,
    "memory": 434000,
-   "rgbaSha256": "0b11044a09b19ef0c3e3d829af291a712792c075a440fbd06bc1971186aa6220"
-  },
-  "buildings/ph_weir_store_day.png": {
-   "w": 316,
-   "h": 275,
-   "bytes": 12414,
-   "memory": 347600,
-   "rgbaSha256": "2b87cb1ae56a1bcd223496b5a7b4e1fe56916e93ee31a91e2f5cac3ef6e76ea6"
-  },
-  "buildings/ph_weir_store_height.png": {
-   "w": 316,
-   "h": 275,
-   "bytes": 6306,
-   "memory": 347600,
-   "rgbaSha256": "842b24530e0717932f52debfcf0e75c661dd867a18681eda906d43449ed737d0"
-  },
-  "buildings/ph_weir_store_normal.png": {
-   "w": 316,
-   "h": 275,
-   "bytes": 1971,
-   "memory": 347600,
-   "rgbaSha256": "617d2e014d081ce2d388ee1a6ea42f81c92c958b37b3a47ff1984824f85c2b70"
-  },
-  "buildings/ph_weir_store_snow.png": {
-   "w": 312,
-   "h": 260,
-   "bytes": 2807,
-   "memory": 324480,
-   "rgbaSha256": "fc5e92db8d8b0a11516c1cae36eafdb5682f614e192bd37a114edd877c040d36"
+   "rgbaSha256": "505c67101cae13f7174cec9d25501362dd994d25c58e7c0c467eb3ac61ac96c3"
   },
   "buildings/ph_yard_shed_day.png": {
    "w": 442,
@@ -28835,6 +28862,34 @@
    "bytes": 6954,
    "memory": 502656,
    "rgbaSha256": "1a92ceb3bb3c202fd2460aa5a64e944258157e2b6809a138f04090e3108ed64a"
+  },
+  "pieces/flatsgear_day.png": {
+   "w": 216,
+   "h": 42,
+   "bytes": 3258,
+   "memory": 36288,
+   "rgbaSha256": "63aa329a5e19da6e8e362186cd5f6ff5642aad57d6647abd9c2f8f97ee054ff3"
+  },
+  "pieces/flatsgear_height.png": {
+   "w": 216,
+   "h": 42,
+   "bytes": 4541,
+   "memory": 36288,
+   "rgbaSha256": "c6db7b8082ae934e2b2a8ff2125c5c12b90b441c6de2d1ff0e39c986d1b5543b"
+  },
+  "pieces/flatsgear_normal.png": {
+   "w": 216,
+   "h": 42,
+   "bytes": 3376,
+   "memory": 36288,
+   "rgbaSha256": "7baaec74f65ec9047dcbd3492a3ea9329a3db64a70cd987335f3d4f09750d2f0"
+  },
+  "pieces/flatsgear_over.png": {
+   "w": 196,
+   "h": 43,
+   "bytes": 1255,
+   "memory": 33712,
+   "rgbaSha256": "5cfc18cb5f14829411ebbfdccc236dd89486593177c60e904ef95d20fdfe6df9"
   },
   "pieces/ice_day.png": {
    "w": 1334,
@@ -29070,30 +29125,30 @@
   "pieces/weir_day.png": {
    "w": 2003,
    "h": 492,
-   "bytes": 166979,
+   "bytes": 163494,
    "memory": 3941904,
-   "rgbaSha256": "35945f1cf1366c78a68261f0071e8b221ef82dadc09c7f7fd2527af42434d2c0"
+   "rgbaSha256": "3bafbd568e26881e35a369917743313a149952fcb08b3a5c02b2556561973b35"
   },
   "pieces/weir_height.png": {
    "w": 2003,
    "h": 492,
-   "bytes": 308359,
+   "bytes": 303990,
    "memory": 3941904,
-   "rgbaSha256": "ce002390aed863030167304afaf89fa51d37213190bac04f3cca3d82bf333608"
+   "rgbaSha256": "fadfd4e360b74de3f0e2d354365dbef336279cdde062a2d346174b31e0c76b9c"
   },
   "pieces/weir_normal.png": {
    "w": 2003,
    "h": 492,
-   "bytes": 159129,
+   "bytes": 155708,
    "memory": 3941904,
-   "rgbaSha256": "3f773f74e6c134c288d5d923ac93b2f34f545121e72277411a01a55a3b325cbe"
+   "rgbaSha256": "a77bbdd81a8bbba388536e7f4f4c8c340b49f35e97028a7f5002ba80b864e314"
   },
   "pieces/weir_over.png": {
    "w": 1928,
    "h": 172,
-   "bytes": 22731,
+   "bytes": 21767,
    "memory": 1326464,
-   "rgbaSha256": "0190dfff5386c2e5c38918ac5e509e4c0553a6cd253233f2f2dc63a82c0995b9"
+   "rgbaSha256": "35e8702a368e118f117399c88df72386daeb0bdd1bedff03b6d6519906e81620"
   },
   "pieces/weirpool_day.png": {
    "w": 203,

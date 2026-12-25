@@ -8,9 +8,9 @@ const opt = (f) => { try { return require(f); } catch (e) { if (e.code === 'MODU
 const near = (s, x, y, w = 30, up = 32, down = 8) => { const [a, b, c, d] = s.box; return x > a - w && x < b + w && y > c - up && y < d + down; };
 /* the five pictures of a shore piece, and which one belongs to a level */
 const five = (z) => z > 4 ? 'full' : z > 1.5 ? 'falling' : z > -.65 ? 'half' : z > -3 ? 'last' : 'empty';
-/* is a thing there now? w: [from, to] the water it wants; t: hours; season, wx: 'a|b' or '!a'; winter, storm: said outright */
+/* is a thing there now? What waits for a reader's answer (waiting: true) only when now.waiting is said; nothing else changes with it. w: [from, to] the water it wants; t: hours; season, wx: 'a|b' or '!a'; winter, storm: said outright */
 const says = (v, k) => { const no = v[0] === '!', l = (no ? v.slice(1) : v).split('|'); return l.includes(k) !== no; };
-const on = (o, now) => { if (now.under ? !o.under && o.y > 64.2 && o.y < 86.5 && o.x > -61 && o.x < 61 && !o.aboard : o.under) return false; if (o.w && !(now.water >= o.w[0] && now.water < o.w[1])) return false; if (o.wx && !says(o.wx, now.wx)) return false; if (o.season && !says(o.season, now.season)) return false; if (now.wx === 'storm' && o.storm !== undefined && !o.storm) return false; if (now.season === 'winter' && o.winter !== undefined && !o.winter) return false; return !o.t || o.t.some(([a, b]) => now.t >= a && now.t < b); };
+const on = (o, now) => { if (o.waiting && !now.waiting) return false; if (now.under ? !o.under && o.y > 64.2 && o.y < 86.5 && o.x > -61 && o.x < 61 && !o.aboard : o.under) return false; if (o.w && !(now.water >= o.w[0] && now.water < o.w[1])) return false; if (o.wx && !says(o.wx, now.wx)) return false; if (o.season && !says(o.season, now.season)) return false; if (now.wx === 'storm' && o.storm !== undefined && !o.storm) return false; if (now.season === 'winter' && o.winter !== undefined && !o.winter) return false; return !o.t || o.t.some(([a, b]) => now.t >= a && now.t < b); };
 const AB = ['a', 'b'], pick = (l, i) => l[(i * 7 + (i >> 1)) % l.length], warn = new Set(), get = (n) => { try { return C.get(n); } catch (e) { warn.add(n + ': ' + e.message.slice(0, 90)); return null; } };
 const lay = (s, n, x, y, q) => { const c = get(n); if (c) s.put(c, x, y, q); return c; };
 /* ---- floors and faces */

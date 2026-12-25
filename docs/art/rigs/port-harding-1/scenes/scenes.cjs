@@ -19,7 +19,7 @@ FX[4] = (v) => { const { img, W: w, H: h, X0, Y0, vn, hash2, hi, toMap } = v, PX
 FX[3] = (v) => { const { img, W: w, H: h, toMap, foot, hi, kind } = v, DIM = [[65.6, .98, 1, 1.02], [68, .86, .89, .94], [71, .74, .78, .85], [74.4, .64, .69, .77], [78, .56, .61, .7], [81, .5, .55, .65]];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, z = hi[i], [X] = toMap(x, y), Y = foot[i]; if (Y < 64.3 || Y > 80.6) continue; const e = Y + (kind[i] ? 0 : .35 * Math.sin(X * 1.7) + .2 * Math.sin(X * 4.1)), q = DIM.find(d => e < d[0]) || DIM[5], cap = z > 6.6 ? .72 : 1;
     for (let c = 0; c < 3; c++) img[i * 4 + c] = Math.min(255, img[i * 4 + c] * q[c + 1] * cap); } };
-const now_ = (q, o) => Object.assign({ water: q.tide, t: HOUR[q.hour], season: q.season, wx: q.hour === 'winter' ? 'day' : q.hour }, o);
+const now_ = (q, o) => Object.assign({ water: q.tide, t: HOUR[q.hour], season: q.season, wx: q.hour === 'winter' ? 'day' : q.hour }, q.waiting ? { waiting: true } : {}, o);
 const EXTRA = { 5: { t: 14.5 }, 6: { t: 14 }, 1: {} };
 function scene(n, box, o) { const q = P.scenes.find(q => q.n === String(n)); if (!q) throw Error('no scene ' + n); const now = now_(q, Object.assign({}, EXTRA[n], q.n === '3' ? { under: 1 } : {}, o)), s = (St.LAND.under(!!now.under), St.open(box || q.box, q.season === 'winter' && q.hour === 'day' ? 'winter' : q.hour, { season: q.season, tide: q.tide })); W.all(s, now); if (MORE[n]) MORE[n](s, now); return s.finish(FX[n] && ((v) => FX[n](v, s, now))); }
 module.exports = { scene, MORE, FX, PASSING, HOUR, now: now_ };

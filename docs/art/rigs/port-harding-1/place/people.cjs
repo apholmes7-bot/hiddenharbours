@@ -5,16 +5,20 @@
    Jobs only, no names: names are the owner's to give. In winter the same people wear their winter clothes. */
 const list = [], people = [], LO = [-9, -1.8], HALF = [-1.8, 1.2], HI = [1.2, 9], W = { low: LO, half: HALF, high: HI, wet: [-1.8, 9], all: undefined }, DAY = [[5.5, 20.8]], NIGHT = [[20.8, 24], [0, 5.5]], FAIR = '!storm', on = (b, a, s) => ({ aboard: ['boat.phg_' + b, a, s], lines: false });
 function who(id, job, day, o = {}) { const at = day.map(([pose, d, x, y, w, q = {}]) => Object.assign({ picture: pose === 'tractor' ? `ve:tractor:${d}:${o.as || id}` : `fo:${o.as || id}:${pose}:${d}`, at: [x, y], w: Array.isArray(w) ? w : W[w], t: DAY }, o.all, q)); people.push({ id: 'worker.phg_' + id, job, home: o.home, waiting: o.waiting, at });
-  for (const a of at) list.push(Object.assign({ c: a.picture, x: a.at[0], y: a.at[1], who: id, wx: FAIR }, a.w ? { w: a.w } : {}, a)); }
+  for (const a of at) list.push(Object.assign({ c: a.picture, x: a.at[0], y: a.at[1], who: id, wx: FAIR }, a.w ? { w: a.w } : {}, o.waiting ? { waiting: true } : {}, a)); }
 const SW = { season: 'spring|summer|autumn' }, AUT = { season: 'autumn' }, HAY = { season: 'autumn', w: [-9, 4] }, SUM = { season: 'summer' }, WIN = { season: 'winter' };
 /* ================ half of them: boots on the flats at low water, on the wharf at high ================ */
 who('digger_a', 'digs clams; carries fish', [['fork', 'E', 40.9, 41, 'low'], ['basket', 'E', -17, 72.2, 'high'], ['slow', 'NW', -64.6, 101.2, 'half']]);
 who('digger_b', 'digs clams; packs fish in salt', [['pick', 'W', 42.8, 37.8, 'low', { q: { dx: 0 } }], ['herring', 'SE', -46.4, 73.4, 'high'], ['talk', 'SW', -64.6, 103.4, 'half']]);
 who('digger_c', 'digs clams; rolls barrels', [['spade', 'SE', 45.8, 36.2, 'low'], ['low', 'E', 35.4, 72, 'high'], ['stand', 'S', 34, 74.4, 'half']]);
 who('digger_d', 'rakes the drain clear; at the hoist, down in the boat', [['rake', 'SW', -15.4, 60.7, 'low'], ['up', 'N', 0, 0, 'high', on('middle', -1.6, -.4)], ['up', 'N', 0, 0, 'high', Object.assign({ t: NIGHT }, on('middle', -1.6, -.4))], ['sit', 'S', -10.4, 72, 'half']]);
-who('weir_a', 'tends the weir; brings the weir boat up on the flood', [['net', 'SE', 201.3, 35.3, 'low'], ['haul', 'N', 0, 0, 'high', on('weir', 1.2, .2)], ['mug', 'SE', 133, 103.4, 'half']], { waiting: true });
-who('weir_b', 'tends the weir; hands baskets up', [['herring', 'NW', 199.6, 38.8, 'low'], ['take', 'SW', -14.4, 70.9, 'high'], ['shoulder', 'E', 140.6, 101.4, 'half']], { waiting: true });
-who('weir_c', 'mends the weir\'s brush; salts herring', [['pick', 'E', 198.3, 33.7, 'low'], ['net', 'E', -39.4, 73.4, 'high'], ['stand', 'SW', 128, 104.8, 'half']], { waiting: true });
+who('bait_a', 'digs bait at the end of the cart track; brings the small boat in on the flood', [['fork', 'SE', 181.6, 48.4, 'low'], ['haul', 'N', 0, 0, 'high', on('inshore', -1.9, .2)], ['worn', 'S', -16.6, 71.8, 'half']]);
+who('bait_b', 'digs bait; hands the baskets up', [['pick', 'W', 184.4, 46.9, 'low'], ['take', 'SW', -14.4, 70.9, 'high'], ['shoulder', 'E', 140.6, 101.4, 'half']]);
+who('bait_c', 'carries bait in to the hard; mends a net', [['basket', 'NW', 176.8, 50.6, 'low'], ['net', 'E', -39.4, 73.4, 'high'], ['stand', 'SW', 128, 104.8, 'half']]);
+/* the weir's own four wait with it for a reader's answer; the port is whole without them */
+who('weir_a', 'tends the weir; sees to the weir boat', [['net', 'SE', 201.3, 35.3, 'low'], ['haul', 'N', 0, 0, 'high', Object.assign({ season: '!winter' }, on('weir', 1.2, .2))], ['mug', 'SE', 133, 103.4, 'half']], { waiting: true });
+who('weir_b', 'tends the weir; carries', [['herring', 'NW', 199.6, 38.8, 'low'], ['shoulder', 'E', 134.8, 108.6, 'wet']], { waiting: true });
+who('weir_c', 'mends the weir\'s brush and its nets', [['pick', 'E', 198.3, 33.7, 'low'], ['net', 'E', 127.4, 106.6, 'wet']], { waiting: true });
 who('weir_d', 'drives the tractor out to the weir and home', [['tractor', 'W', 188.6, 40.1, 'low'], ['pails', 'S', 124.4, 107.6, 'wet']], { waiting: true });
 who('dulse_a', 'picks dulse on the ledge; turns it on the racks', [['dulse', 'SE', 305, 40.2, 'low', SW], ['hold', 'E', 152.8, 139, 'wet', SW], ['stand', 'S', 150.8, 136.4, 'all', WIN]]);
 who('dulse_b', 'picks dulse on the ledge; turns it on the racks', [['dulse', 'W', 308.4, 38.6, 'low', SW], ['rake', 'SW', 172.4, 138.6, 'wet', SW]]);
