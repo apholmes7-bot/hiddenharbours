@@ -1,6 +1,6 @@
 {
  "what": "East Point's own planned heights, copied from its artist's picture and thinned: row 0 is the north edge",
- "from": "claude/festive-hawking-yy7gqt, docs/art/rigs/east-point-1/ground/EastPointSeabed_HeightTex_plan.png, at 8e4f0ca02",
+ "from": "docs/art/rigs/east-point-1/ground/EastPointSeabed_HeightTex_plan.png, at 8e4f0ca02",
  "world": "region metres + 2380, -200",
  "step": 4,
  "w": 240,

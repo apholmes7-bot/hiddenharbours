@@ -99,7 +99,7 @@ add('SSH', { n: 22, name: 'The South Shore', state: 'offered', kind: 'both', rec
   see: 'a black wall of forest behind white fog', act: 'land once, find the hermit\'s light, look at the end of the world', need: 'the southern border you can touch', job: 'small (one landing; the rest is a line on the chart)',
   doors: [['n', 380, 1900, 'SNK', 'sea'], ['n', 1900, 2280, 'SMO', 'sea']] });
 add('SAN', { n: 23, name: 'The Sand Islands', state: 'offered', kind: 'both', rect: [2280, 1100, 3320, 2300], cross: [[2800, 1100], [2800, 1732]],
-  see: 'low red and grey hills on a string of sand', act: 'smoked fish, seals, wind', need: 'the nearest far port', job: 'big',
+  see: 'low red and grey hills on a string of sand', act: 'smoked fish, seals to watch, wind', need: 'the nearest far port', job: 'big',
   doors: [['e', 1100, 2200, 'IRB', 'sea'], ['s', 2280, 3320, 'STW', 'sea']] });
 add('OUT', { n: 24, name: 'The Northern Outport', state: 'offered', kind: 'both', rect: [3640, 2200, 4440, 2760], cross: [[4040, 2200], [4040, 2452]],
   see: 'bare rock, bright small houses on legs', act: 'dried fish, ice pilotage', need: 'the farthest north', job: 'big',
@@ -122,14 +122,14 @@ const CUT = [
   ['the sea east of New Scotland', 'the weather keeps it; it is the world\'s far wall'],
 ];
 /* what the sea is on a fair day and on a hard one (0 glass .. 7 storm), for the regions the ways lead to */
-const SEA = { STW: [2, 5], STE: [3, 6], SNK: [1, 4], SMO: [1, 3], BNK: [3, 7], IRB: [4, 7], DRL: [1, 3], RIP: [4, 6], FRE: [2, 4], SSH: [2, 5], SAN: [2, 5], OUT: [1, 3], GTD: [0, 2], RIV: [0, 2], NSC: [1, 3], SOW: [2, 5] };
-/* which way leads there, and how far along it the place itself stands (metres; null: the way's end) */
-const BY = { STW: ['strait', 1104], STE: ['strait', 1790], SNK: ['south', 1050], SMO: ['fog', 2250], BNK: ['north', 1800], IRB: ['north', 2590], DRL: ['tides', 3900], RIP: ['tides', 2600], FRE: ['west', 3400], SSH: ['south', null], SAN: ['sand', null], OUT: ['north', null], GTD: ['tides', null], RIV: ['west', null], NSC: ['strait', null] };
+const SEA = { COV: [1, 3], EPT: [1, 4], STW: [2, 5], STE: [3, 6], SNK: [1, 4], SMO: [1, 3], BNK: [3, 7], IRB: [4, 7], DRL: [1, 3], RIP: [4, 6], FRE: [2, 4], SSH: [2, 5], SAN: [2, 5], OUT: [1, 3], GTD: [0, 2], RIV: [0, 2], NSC: [1, 3], SOW: [2, 5] };
+/* which way leads there, how far along it the place itself stands (metres; null: the way's end), and the last stretch off that way, if it lies off it */
+const BY = { EPT: ['strait', 128, [[2420, 60], [2350, 46], [2260, 32], [2174, 22], [2118, -6], [2088, -50], [2080, -82]]], COV: ['west', 2290, [[-1560, -240], [-1560, -70]]], STW: ['strait', 1104], STE: ['strait', 1790], SNK: ['south', 1050], SMO: ['fog', 2250], BNK: ['north', 1800], IRB: ['north', 2590], DRL: ['tides', 3900], RIP: ['tides', 2600], FRE: ['west', 3400], SSH: ['south', null], SAN: ['sand', null], OUT: ['north', null], GTD: ['tides', null], RIV: ['west', null], NSC: ['strait', null] };
 /* from the wharf at Nine Mile Creek to the Harbour Mouth's east door, where three of the ways begin */
 const OUT_OF_HOME = [[300, -60], [440, 120], [1330, 183], [2280, 179]];
 /* the outside road, for ships that draw too much for the home bay: round the far end of East Point's island, by the Smother, the sound south of the reefs and the deep of South Water */
 const OUTSIDE = [[2280, 179], [2400, 179], [3380, 90], [3440, -200], [3330, -620], [2700, -1200], [2300, -1330], [1500, -1420], [380, -1400]];
-const BIG_ROAD = { SNK: OUTSIDE.slice(0, 8), SSH: OUTSIDE.slice(0, 8).concat([[1330, -1480], [1330, -1600]]), FRE: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60]]), RIV: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60], [-2940, 60], [-3060, 72], [-3480, 90]]), RIP: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840]]), DRL: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640]]), GTD: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640], [-2820, -1600], [-3060, -1570], [-3230, -1560], [-3600, -1522]]) };
+const BIG_ROAD = { COV: OUTSIDE.concat([[-1200, -1000], [-1560, -600], [-1560, -240], [-1560, -70]]), SNK: OUTSIDE.slice(0, 8), SSH: OUTSIDE.slice(0, 8).concat([[1330, -1480], [1330, -1600]]), FRE: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60]]), RIV: OUTSIDE.concat([[-1900, -700], [-2020, -620], [-2400, -300], [-2700, -60], [-2940, 60], [-3060, 72], [-3480, 90]]), RIP: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840]]), DRL: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640]]), GTD: OUTSIDE.concat([[-1000, -1300], [-1300, -1480], [-1560, -1840], [-1760, -1905], [-1960, -1890], [-2120, -1800], [-2340, -1720], [-2560, -1640], [-2820, -1600], [-3060, -1570], [-3230, -1560], [-3600, -1522]]) };
 /* what cannot all be true at once, said out loud. The strait was ruled at about 2,460 m and 22 minutes, in one straight run from the Harbour
    Mouth to New Scotland. East Point is now drawn 960 m wide and its island goes on east, so that straight line crosses land. Both strait
    regions keep their ruled size, New Scotland keeps its place, and the lane goes round the island: it comes out longer. */
