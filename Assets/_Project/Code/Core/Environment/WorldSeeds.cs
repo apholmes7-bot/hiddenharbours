@@ -197,6 +197,9 @@ namespace HiddenHarbours.Core
         [Min(0.5f)] public float WorkHoursTogether;
         [Tooltip("Most days running a game may keep a dory in.")]
         [Min(1)] public int MostDaysIn;
+        [Tooltip("The same in the first days of a game, to the end of MostDaysInEarlyToDay.")]
+        [Min(1)] public int MostDaysInEarly;
+        [Min(0)] public int MostDaysInEarlyToDay;
         [Tooltip("Seasons looked at from the start of a game. The weather after them is not judged.")]
         [Min(1)] public int SeasonsJudged;
         [Tooltip("Most seeds tried before a new game takes the authored one.")]
@@ -212,6 +215,8 @@ namespace HiddenHarbours.Core
             WorkToHour = 20f,
             WorkHoursTogether = 3f,
             MostDaysIn = 3,
+            MostDaysInEarly = 2,
+            MostDaysInEarlyToDay = 28,
             SeasonsJudged = 8,
             MostTries = 32,
         };

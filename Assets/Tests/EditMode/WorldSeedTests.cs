@@ -491,6 +491,26 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(gales[1].Average(), gales[3].Average() + 1.0, "autumn blows harder than spring");
         }
 
+        /// <summary>One drawn number in twenty thousand kept a dory in three days running in the first month. Those
+        /// games are turned away now; a game already begun on such a seed keeps it, and its weather.</summary>
+        [Test]
+        public void TheFirstMonth_KeepsADoryInTwoDaysRunning_AtTheMost([Values(9374807, 7626568, 8074260)] int seed)
+        {
+            EnvironmentService world = World();
+            WindProfile law = IslandWind().Profile;
+            WorldSeedSettings now = Config().WorldSeed, without = now;
+            now.SeasonsJudged = without.SeasonsJudged = 8;
+            without.MostDaysInEarly = without.MostDaysIn;
+            Assert.IsTrue(SeedWeather.WillDo(WeatherOf(seed), in law, in without, GameConfig.DefaultDaysPerSeason), "nothing else is wrong with it");
+            Assert.IsFalse(SeedWeather.WillDo(WeatherOf(seed), in law, in now, GameConfig.DefaultDaysPerSeason));
+            Assert.AreNotEqual(seed, world.FairSeed(seed));
+
+            var save = new NeighbourTalkFakes.Save();
+            save.Data.WorldSeed = seed;
+            GameServices.Save = save;
+            Assert.AreEqual(seed, world.WorldSeed, "a game begun on it keeps it");
+        }
+
         [Test]
         public void TheJudgement_IsAFixedWalk_ThatCostsTheTitleNoHitch()
         {

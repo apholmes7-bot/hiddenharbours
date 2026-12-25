@@ -1,3 +1,4 @@
+using System;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Environment
@@ -23,7 +24,7 @@ namespace HiddenHarbours.Environment
             for (int day = 0; day < days; day++)
             {
                 inRunning = DoryWorks(day, in seeds, in law, in s) ? 0 : inRunning + 1;
-                if (inRunning > s.MostDaysIn) return false;
+                if (inRunning > (day < s.MostDaysInEarlyToDay ? Math.Min(s.MostDaysInEarly, s.MostDaysIn) : s.MostDaysIn)) return false;
                 gale = gale || Blows(day, s.GaleAt, in seeds, in law);
                 if ((day + 1) % daysPerSeason != 0) continue;
                 if (!gale && seeds.Year.MustBlow(day)) return false;
