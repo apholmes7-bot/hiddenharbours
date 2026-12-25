@@ -16,12 +16,18 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/strait-and-south
 | The four signs at each open side | `lists/edges.json` |
 | Memory, and what is missing in code | `lists/memory.json`, `lists/needs.json` |
 
-## Decide first
+## Settled, and the one thing that is not
 
-1. **The gap behind East Point,** x 2860 to 3320, y -460 to 60, belongs to no region. Here three of our sides treat it as shut (foul ground, a race). The other way is to widen Strait East over it.
-2. **A Mi'kmaw reader before the shore.** The seven questions are in the design page, section 10. The two halves of the strait can go in without waiting for the answers; Burnt Point Shore should not.
-3. **Lane buoy 2** is a red cone at the side here and not in the middle as on the chart: a red light belongs to a side mark.
-4. **`strait_m`** in the Harbour Mouth's `day/hours.json` says 2458 and must say 2654; every ferry hour after it moves with it. That file belongs to its owner and was not touched. `lists/ferry.json` has the hours that follow.
+The director's answers of 25 December 2026, passed on by the coordinator, and what was then taken by our own recommendation, are all in section 13 of the design page. For the build they mean:
+
+1. **The gap behind East Point,** x 2860 to 3320, y -460 to 60, belongs to no region and stays shut: foul ground and a race. Three of our sides border on it. They have no signs, because the lane runs close by: rock in sight, and a race in the last 8 m (`turns: the ground` in `lists/edges.json`).
+2. **Lane buoy 2** is a red cone at the side, not in the middle as the chart had it.
+3. **The strait is 2,654 m.** `strait_m` in the Harbour Mouth's `day/hours.json` still says 2458; it is changed when that part is built, and every ferry hour after it moves with it. `lists/ferry.json` has the hours that follow. That file was not touched.
+4. **New Scotland grows** along our east edge from y -652 to -92. `ground/seams.json` has the bed it must meet there, every two metres: `seam.ste_e_m652`, marked `will meet ours`. The bed there lies between 19 and 39 m, deepest near y -263: take the rows, not a slope. Until that part is drawn, the side turns a boat back like the open stretch north of it: `edge.strait_east_e_-652` in `lists/edges.json`, a row for the time being.
+5. **East Point's cargo pier** may stand near (2711, 72), 12 m inside Strait West. The measures are our own, for East Point to use or to change with us: `keptFree` in `ground/plan.json` is the box to stay inside, x 2641 to 2781, y 60 to 95, bed about 10 m down, the pier's north side no farther north than y 75. Nothing of ours stands in it, and `checks/plan.cjs` watches the plan, the ships' ways and `lists/placements.json` for that.
+6. **Not settled: Burnt Point Shore.** It waits for a Mi'kmaw reader. The seven questions are in section 10 of the design page. Everything else can go in without it. As long as it waits, Bell Bank's way south turns a boat back: `edge.bell_bank_s_1900`.
+
+The Martin Islands have been drawn since, on a branch of their own. Their south edge, `seam.mis_strait` at commit 05d51f33 of 25 December 2026, meets our north edge to within 1.5 cm. Sheet 11 and `ground/seams.json` still compare that side with the world chart, 15 cm at most, and say so.
 
 ## What has to be built, smallest first version named
 
@@ -65,18 +71,18 @@ The keeper needs nothing new: he or she is a villager with a routine (door, wood
 
 1. **Strait West and Strait East as water,** with buoys, light vessel and bird rock. A crossing with something new every three minutes.
 2. **The ferries,** then the ships' rounds and the waiting ground.
-3. **The edges:** outer sign, radio, storm.
+3. **The edges of the three water regions:** outer sign, radio, storm. Never on a marked way or the waiting ground.
 4. **Bell Bank and its fog.**
-5. **The landing,** after the reader's answers. 6. **The wall,** and the rest of the shore.
+5. **Burnt Point Shore,** the landing first, then the wall and the rest: only after the reader's answers, and only if they allow it.
 
 ## Memory
 
 328.8 MB if every picture of every season and heading were open at once, unpacked and uncompressed, which is never needed; 9.7 MB on disk. One summer visit, with normals and heights: light vessel 9.7 MB, bird rock 19.4, the whole landing 23.0, the wall's trees 6.1, the fog bank 7.4, all buoys 1.8. **The sleeping ship is the dear one: 29.6 MB for one heading.** Load one heading at a time.
 
-## Where the papers disagree
+## Where the papers disagree, and what we took
 
 1. The chart says boats at the edge are "never moved"; the storm in the code pushes. Here the storm stays and stands behind three signs, so that a careful player never meets the push.
-2. `strait_m`, 2458 against 2654: see above.
+2. `strait_m`, 2458 against 2654: settled, see above.
 3. The chart puts one boat on this shore that the order for this work leaves out. It is left out.
 4. The chart asks for new Loran stations; the chain that stands covers the strait.
 5. The chart's current in the strait runs north and south; the game has one current, east and west, for the whole world.
@@ -85,6 +91,6 @@ The keeper needs nothing new: he or she is a villager with a routine (door, wood
 
 ## What was checked, and what was not
 
-`node checks/plan.cjs --prove` and `node checks/art.cjs --prove`, 17 checks each; every check that can be spoiled was spoiled once on purpose, and noticed. Among them: depth under a tanker along the lane, room for two ferries, seams, lights, nothing standing on another thing, the doors' paths on dry ground, every boat afloat in her berth at the lowest tide, normals and heights under every pixel, and all pictures drawn a second time in fresh processes, byte for byte the same.
+`node checks/plan.cjs --prove` and `node checks/art.cjs --prove`, 20 and 17 checks; every check that can be spoiled was spoiled once on purpose, and noticed. Among them: depth under a tanker along the lane, the water kept free for East Point's pier, the bed New Scotland has to meet, every metre of every side being a door or an edge, room for two ferries, seams, lights, nothing standing on another thing, the doors' paths on dry ground, every boat afloat in her berth at the lowest tide, normals and heights under every pixel, and all pictures drawn a second time in fresh processes, byte for byte the same.
 
 **Not checked:** anything in the game. No scene, no import, no frame rate, no test of the project was run. Whether the light falls right on the normals, whether the tide shader covers the ledges, how the fog looks moving, and how far a bell should carry have to be seen in the editor.

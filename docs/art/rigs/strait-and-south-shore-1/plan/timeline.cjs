@@ -55,7 +55,7 @@ const STOPS = [
 ];
 const CHANCES = [
   { id: 'chance.ferries', when: 'every day at 12:20', where: [3084, 117], what: 'the two sister ferries pass port side to port side, and both sound one long blast' },
-  { id: 'chance.sleeper', when: 'two days in five', where: P.anchorage.at, what: 'a cargo ship lies at anchor and waits for her tide. In a north wind she swings close to the lane and you can read the marks on her bow; in a south wind she is a lamp over the water' },
+  { id: 'chance.sleeper', when: 'six days in eight', where: P.anchorage.at, what: 'a cargo ship lies at anchor and waits for her tide. In a north wind she swings close to the lane and you can read the marks on her bow; in a south wind she is a lamp over the water' },
   { id: 'chance.draggers', when: 'most mornings, half past four', where: [2700, 640], what: 'East Point\'s draggers stand out in line for the north road' },
   { id: 'chance.whales', when: 'High Summer and the Turn, one crossing in three', where: P.whales[0].at, what: 'a minke or a humpback at the whistle' },
   { id: 'chance.mail', when: 'once a week', where: P.lightvessel.at, what: 'the light vessel hoists a basket on a boom: she has letters to go' },

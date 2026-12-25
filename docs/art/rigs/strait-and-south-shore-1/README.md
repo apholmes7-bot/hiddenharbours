@@ -1,6 +1,7 @@
 # The strait, Bell Bank and Burnt Point Shore
 
 Finished art and a plan for the crossing to New Scotland and for the dark shore in the south. Nothing here has been run in the game.
+**Burnt Point Shore waits for a Mi'kmaw reader and does not go into the game before.** The water regions can.
 In plain words: [`docs/design/strait-and-south-shore.md`](../../../design/strait-and-south-shore.md). For whoever puts it into the game: [`docs/art/strait-and-south-shore-1-intake.md`](../../strait-and-south-shore-1-intake.md).
 
 **Look here first:** `review/`, twelve sheets for a phone, 01 to 12.

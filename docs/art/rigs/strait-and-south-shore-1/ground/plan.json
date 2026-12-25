@@ -185,6 +185,15 @@
   },
   {
    "region": "region.strait_east",
+   "side": "e",
+   "from": -652,
+   "to": -92,
+   "neighbour": "region.new_scotland",
+   "how": "sea",
+   "neighbourIs": "will meet ours"
+  },
+  {
+   "region": "region.strait_east",
    "side": "w",
    "from": -1180,
    "to": -460,
@@ -227,6 +236,26 @@
    "neighbour": "region.shag_rocks",
    "how": "sea",
    "neighbourIs": "chart only"
+  }
+ ],
+ "keptFree": [
+  {
+   "id": "kept.east_point_pier",
+   "for": "region.east_point",
+   "at": [2711, 72],
+   "box": [
+    2641,
+    60,
+    2781,
+    95
+   ],
+   "pierNorthAtMost": 75,
+   "ship": {
+    "long": 110,
+    "wide": 17.4,
+    "needs": 7.5
+   },
+   "what": "water kept free for a cargo pier that East Point may build, and for one ship along its north side"
   }
  ],
  "lane": {

@@ -35,7 +35,7 @@ Written by `plan/timeline.cjs` from the plan; do not edit by hand. Minutes are a
 | When | What |
 |---|---|
 | every day at 12:20 | the two sister ferries pass port side to port side, and both sound one long blast |
-| two days in five | a cargo ship lies at anchor and waits for her tide. In a north wind she swings close to the lane and you can read the marks on her bow; in a south wind she is a lamp over the water |
+| six days in eight | a cargo ship lies at anchor and waits for her tide. In a north wind she swings close to the lane and you can read the marks on her bow; in a south wind she is a lamp over the water |
 | most mornings, half past four | East Point's draggers stand out in line for the north road |
 | High Summer and the Turn, one crossing in three | a minke or a humpback at the whistle |
 | once a week | the light vessel hoists a basket on a boom: she has letters to go |

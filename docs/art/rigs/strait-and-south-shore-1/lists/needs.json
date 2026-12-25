@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/strait-needs@1",
- "note": "what the pictures and the plan ask of the game. smallest: the first version that is worth having.",
+ "note": "what the pictures and the plan ask of the game. smallest: the first version that is worth having. region.shore, wood.wall, slip.haul and keeper belong to Burnt Point Shore, which waits for a Mi'kmaw reader: do not start on them before.",
  "rows": [
   {"id":"region.water","what":"Three water regions and their rows on the world map","smallest":"Two water plans the way South Water was made, from ground/*_plan.png and ground/plan.json. Harbour Mouth, East Point and New Scotland have no scene yet, so the first test joins only our two halves","size":"small"},
   {"id":"region.shore","what":"The landing as a painted place in a region that is mostly sea","smallest":"Only the window 280 x 240 m is painted; the rest is water and wall","size":"middle"},
@@ -9,7 +9,7 @@
   {"id":"fog.place","what":"Fog as a place","smallest":"The storm at the edge without its push and with a pale tint. Next: a fog with an outline and a daily breath from seed and time","size":"small"},
   {"id":"fog.matters","what":"Fog you steer in","smallest":"Only the white and the sounds first. Then the radar. Never a wall","size":"middle"},
   {"id":"light.beyond","what":"A light seen from beyond the picture's edge","smallest":"A soft glow on the side it lies on, in time with its flash, by night or in fog","size":"middle"},
-  {"id":"light.beats","what":"Two beats the reader of lights does not know","smallest":"None: every beat here is written the way the game reads it today (Fl, LFl, groups, one colour)","size":"none"},
+  {"id":"light.beats","what":"The rhythms of the lights","smallest":"Nothing new: every rhythm here is written the way the game reads it today (Fl, LFl, groups, one colour)","size":"none"},
   {"id":"sound.marks","what":"A bell and a whistle that sound with the sea","smallest":"Two fields on the buoy's data: a sound and how far it is heard (460 m), struck every 6 to 12 s by the state of the sea","size":"small"},
   {"id":"sound.horn","what":"A horn that belongs to a place","smallest":"A point, a blast, a time, a distance; the world's horn stands down where one is heard. Today's fog is never thick enough to sound any horn: the line is 0.35, the thickest fog leaves 0.65","size":"small"},
   {"id":"ship.light_vessel","what":"The light vessel","smallest":"A moored thing with a solid outline and a lamp at a point: no tower is needed. Going aboard, mail and papers later","size":"small"},

@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/strait-ferry@1",
- "note": "hours by the clock, every day of the year. From the Harbour Mouth's day (harbour-mouth-1/day/hours.json) with the strait at 2,654 m; its strait_m still says 2458 and should be changed there by its owner. On odd days the black ferry goes out and her sister comes home; on even days the other way round.",
+ "note": "hours by the clock, every day of the year. From the Harbour Mouth's day (harbour-mouth-1/day/hours.json) with the strait at 2,654 m; the old 2458 there is changed when that part is built. On odd days the black ferry goes out and her sister comes home; on even days the other way round.",
  "speedMetresPerSecond": 6,
  "out": {
   "leavesTheCity": 7,

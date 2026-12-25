@@ -1,5 +1,5 @@
 'use strict';
-/* ships.cjs: who sails here and when. The two ferries keep the hours of the ports they sail between (the Harbour Mouth's own day). The cargo ships' rounds are a proposal: no paper has them.
+/* ships.cjs: who sails here and when. The two ferries keep the hours of the ports they sail between (the Harbour Mouth's own day). The cargo ships' rounds are ours: no other paper has them.
    A round is eight days. Each passage has the hour it would like; it is moved later by quarter hours until it never comes within 45 m of any other ship on the water, any day of the eight.
      at(day, hour) every ship that is in these waters then: { ship, voyage, x, y, course (degrees from north), m (metres sailed), of } */
 const P = require('../ground/places.cjs'), CLK = 75, DAY = 24, ROUND = 8, road = (id) => P.roads.find(r => r.id === 'road.' + id).pts;

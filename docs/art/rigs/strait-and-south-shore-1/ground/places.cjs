@@ -13,14 +13,21 @@ P.regions = {
   bbk: { id: 'region.bell_bank', name: 'Bell Bank', rect: [1900, -1480, 3320, -460], chart: 'SMO', once: 'region.smother in the East Point papers' },
   bps: { id: 'region.burnt_point_shore', name: 'Burnt Point Shore', rect: [380, -2000, 2280, -1480], chart: 'SSH' },
 };
-/* a door is a whole shared edge; the neighbour's bed at the edge is the authority where the neighbour stands or is drawn */
+/* a door is a whole shared edge; the neighbour's bed at the edge is the authority where the neighbour stands or is drawn. 'will meet ours': the neighbour grows along this edge later (New Scotland, north and east into a
+   city, settled 25 December 2026) and takes our bed as it stands in seams.json; until then the side is open sea and turns a boat back like the stretch north of it */
 P.doors = [
   ['stw', 'w', 60, 498, 'region.harbour_mouth', 'sea', 'drawn'], ['stw', 's', 2280, 2860, 'region.east_point', 'sea', 'drawn'], ['stw', 's', 3320, 3520, 'ste', 'sea', 'ours'],
-  ['stw', 'n', 2280, 3320, 'region.martin_islands', 'sea', 'chart only'], ['stw', 'n', 3320, 3520, 'region.gannet_head', 'sea', 'chart only'], ['stw', 'e', 60, 1100, 'region.the_banks', 'sea', 'chart only'],
-  ['ste', 'n', 3520, 4360, 'region.the_banks', 'sea', 'chart only'], ['ste', 'e', -1180, -652, 'region.new_scotland', 'sea', 'drawn'], ['ste', 'w', -1180, -460, 'bbk', 'sea', 'ours'],
+  ['stw', 'n', 2280, 3320, 'region.martin_islands', 'sea', 'chart only', 'drawn since on a branch of its own (its commit 05d51f33, 25 December 2026): its south edge meets ours to within 1.5 cm'], ['stw', 'n', 3320, 3520, 'region.gannet_head', 'sea', 'chart only'], ['stw', 'e', 60, 1100, 'region.the_banks', 'sea', 'chart only'],
+  ['ste', 'n', 3520, 4360, 'region.the_banks', 'sea', 'chart only'], ['ste', 'e', -1180, -652, 'region.new_scotland', 'sea', 'drawn'], ['ste', 'e', -652, -92, 'region.new_scotland', 'sea', 'will meet ours'], ['ste', 'w', -1180, -460, 'bbk', 'sea', 'ours'],
   ['bbk', 'w', -1480, -460, 'region.shag_rocks', 'sea', 'chart only'], ['bbk', 's', 1900, 2280, 'bps', 'sea', 'ours'], ['bbk', 'n', 1900, 2860, 'region.east_point', 'shut: cliffs, no landing', 'drawn'],
   ['bps', 'n', 380, 1900, 'region.shag_rocks', 'sea', 'chart only'],
 ];
+
+/* water of ours that a neighbour may build into: nothing of ours stands there, and the ships' ways keep off it. East Point may get a cargo pier; its north side must not stand farther north than y 75, so that the largest ship,
+   110 m long and 17.4 m wide, lies alongside inside this box */
+P.kept = [{ id: 'kept.east_point_pier', for: 'region.east_point', at: [2711, 72], box: [2641, 60, 2781, 95], pierNorthAtMost: 75, ship: { long: 110, wide: 17.4, needs: 7.5 }, what: 'water kept free for a cargo pier that East Point may build, and for one ship along its north side' }];
+/* the edges: on a marked way (quiet: metres each side of its middle) and on the waiting ground no sign is given. The gap behind East Point is shut by its own ground; a race sets a boat back from `race` metres before it */
+P.edge = { quiet: 45, race: 8, gap: [2860, -460, 3320, 60] };
 
 /* ------------------------------------------------------------ the lane: decided, 2,654 m, bent round East Point */
 P.lane = { id: 'lane.strait', pts: [[2280, 179], [2400, 179], [3380, 90], [3401.6, 60], [4180, -1022], [4360, -1022]], metres: 2654, half: 45,

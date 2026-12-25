@@ -1,6 +1,7 @@
 {
  "schema": "hidden-harbours/strait-edges@1",
- "note": "every stretch of our regions' sides that meets no other region. The four signs come in this order on each of them, so many metres inside the side. The words are first thoughts, for the writer. Nobody meets a line, and no boat is harmed.",
+ "note": "every stretch of our regions' sides that meets no other region. Where turns says the four signs, they come in this order, so many metres inside the side. Where it says the ground, there are no signs: rock and cliffs stand in sight, and a race sets a boat back raceFromM before the side. No sign is ever given on a marked way (quietM each side of the middle of the lane, the roads and the small boats' ways) nor on the waiting ground: a boat there is where it should be. Rows with until are for the time being only. A side whose neighbour is not in the game yet turns boats back with the four signs too. The words are first thoughts, for the writer. Nobody meets a line, and no boat is harmed.",
+ "quietM": 45,
  "signs": [
   {
    "sign": 1,
@@ -28,16 +29,18 @@
   }
  ],
  "rows": [
-  {"id":"edge.strait_west_s_2860","region":"region.strait_west","side":"south","along":"x","from":2860,"to":3320,"how":"The gap behind East Point's far end: foul ground, a tide race and standing cliffs. A boat is set back into the lane."},
-  {"id":"edge.strait_west_w_498","region":"region.strait_west","side":"west","along":"y","from":498,"to":1100,"how":"South of the Martin Islands: the sand comes up, and short steep seas break on it. You see green water turn pale ahead."},
-  {"id":"edge.strait_east_e_-652","region":"region.strait_east","side":"east","along":"y","from":-652,"to":60,"how":"The open ocean. Each hundred metres the swell is longer and higher; a weather ship you never see reads the forecast."},
-  {"id":"edge.strait_east_s_3320","region":"region.strait_east","side":"south","along":"x","from":3320,"to":4360,"how":"The ocean from the south: swell, then squalls out of a black sky. It meets New Scotland's own weather at y -1112."},
-  {"id":"edge.strait_east_w_-460","region":"region.strait_east","side":"west","along":"y","from":-460,"to":60,"how":"The same gap from the other side: foul ground and the race."},
-  {"id":"edge.bell_bank_n_2860","region":"region.bell_bank","side":"north","along":"x","from":2860,"to":3320,"how":"The same gap from the bank: fog, and the race heard inside it."},
-  {"id":"edge.bell_bank_e_-1480","region":"region.bell_bank","side":"east","along":"y","from":-1480,"to":-1180,"how":"Swell from the ocean under the fog. The Loran has gone, the bell is behind you, and the weather from the south-east comes in over the lid."},
-  {"id":"edge.bell_bank_s_2280","region":"region.bell_bank","side":"south","along":"x","from":2280,"to":3320,"how":"Fog that does not thin, a swell that breaks on something, and no bell. The fog is the edge."},
-  {"id":"edge.burnt_point_shore_e_-2000","region":"region.burnt_point_shore","side":"east","along":"y","from":-2000,"to":-1480,"how":"The brown shore turns to grey granite and the fog lies on it. The ledges bare in the last hour of the ebb."},
-  {"id":"edge.burnt_point_shore_s_380","region":"region.burnt_point_shore","side":"south","along":"x","from":380,"to":2280,"how":"The wood itself. By boat: no landing but the slip, poor holding, ledges that bare. On foot: it gets thick, then wet, and your boots fill.","byFoot":true},
-  {"id":"edge.burnt_point_shore_w_-2000","region":"region.burnt_point_shore","side":"west","along":"y","from":-2000,"to":-1480,"how":"A wooded head, a tide race past it, fog and shoals. Nobody, and nothing new, until you turn round by yourself."}
+  {"id":"edge.strait_west_s_2860","region":"region.strait_west","side":"south","along":"x","from":2860,"to":3320,"turns":"the ground","raceFromM":8,"how":"The gap behind East Point's far end: foul ground, a tide race and standing cliffs. A boat is set back into the lane."},
+  {"id":"edge.strait_west_w_498","region":"region.strait_west","side":"west","along":"y","from":498,"to":1100,"turns":"the four signs","how":"South of the Martin Islands: the sand comes up, and short steep seas break on it. You see green water turn pale ahead."},
+  {"id":"edge.strait_east_e_-92","region":"region.strait_east","side":"east","along":"y","from":-92,"to":60,"turns":"the four signs","how":"The open ocean, between New Scotland's water and the Banks. Each hundred metres the swell is longer and higher; a weather ship you never see reads the forecast."},
+  {"id":"edge.strait_east_s_3320","region":"region.strait_east","side":"south","along":"x","from":3320,"to":4360,"turns":"the four signs","how":"The ocean from the south: swell, then squalls out of a black sky. It meets New Scotland's own weather at y -1112."},
+  {"id":"edge.strait_east_w_-460","region":"region.strait_east","side":"west","along":"y","from":-460,"to":60,"turns":"the ground","raceFromM":8,"how":"The same gap from the other side: foul ground and the race."},
+  {"id":"edge.bell_bank_n_2860","region":"region.bell_bank","side":"north","along":"x","from":2860,"to":3320,"turns":"the ground","raceFromM":8,"how":"The same gap from the bank: fog, and the race heard inside it."},
+  {"id":"edge.bell_bank_e_-1480","region":"region.bell_bank","side":"east","along":"y","from":-1480,"to":-1180,"turns":"the four signs","how":"Swell from the ocean under the fog. The Loran has gone, the bell is behind you, and the weather from the south-east comes in over the lid."},
+  {"id":"edge.bell_bank_s_2280","region":"region.bell_bank","side":"south","along":"x","from":2280,"to":3320,"turns":"the four signs","how":"Fog that does not thin, a swell that breaks on something, and no bell. The fog is the edge."},
+  {"id":"edge.burnt_point_shore_e_-2000","region":"region.burnt_point_shore","side":"east","along":"y","from":-2000,"to":-1480,"turns":"the four signs","how":"The brown shore turns to grey granite and the fog lies on it. The ledges bare in the last hour of the ebb."},
+  {"id":"edge.burnt_point_shore_s_380","region":"region.burnt_point_shore","side":"south","along":"x","from":380,"to":2280,"turns":"the four signs","how":"The wood itself. By boat: no landing but the slip, poor holding, ledges that bare. On foot: it gets thick, then wet, and your boots fill.","byFoot":true},
+  {"id":"edge.burnt_point_shore_w_-2000","region":"region.burnt_point_shore","side":"west","along":"y","from":-2000,"to":-1480,"turns":"the four signs","how":"A wooded head, a tide race past it, fog and shoals. Nobody, and nothing new, until you turn round by yourself."},
+  {"id":"edge.strait_east_e_-652","region":"region.strait_east","side":"east","along":"y","from":-652,"to":-92,"turns":"the four signs","how":"The open ocean, as on the stretch north of it.","until":"New Scotland is drawn along here"},
+  {"id":"edge.bell_bank_s_1900","region":"region.bell_bank","side":"south","along":"x","from":1900,"to":2280,"turns":"the four signs","how":"Fog that does not thin. The bell is behind you, and something ahead has no sound at all.","until":"Burnt Point Shore goes into the game, which waits for a Mi'kmaw reader"}
  ]
 }

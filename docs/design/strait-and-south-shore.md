@@ -1,6 +1,7 @@
 # The strait, Bell Bank and Burnt Point Shore: the plan in plain words
 
 **Status: proposed.** Art and plan only. No game file reads any of this, and nothing here has been run in the game. All names may change.
+**Burnt Point Shore waits for a Mi'kmaw reader and does not go into the game before.** What is settled and what is still open: section 13.
 The numbers live in one file, `docs/art/rigs/strait-and-south-shore-1/ground/places.cjs`; this page says them in words.
 
 **In one line:** out of sight of land for the first time, with something new coming up every few minutes; and to the south a dark wall of
@@ -20,8 +21,8 @@ with a crew, two ferries on their own day, ships asleep at anchor) and P2 (the l
 | **Bell Bank** | 1,420 x 1,020 m | soft grey mud, and one cold hole | 7 m on the bank, 60 m in the hole |
 | **Burnt Point Shore** | 1,900 x 520 m | stones, then grey mud | 2 m in the way into the cove |
 
-Rectangles, neighbours and the lane are the world chart's and are not changed. At each seam our floor is the neighbour's own floor, to within
-3 cm: the Harbour Mouth, East Point and New Scotland set theirs first.
+Rectangles and the lane are the world chart's and are not changed. Where the neighbour is drawn, our floor is the neighbour's own floor to within 3 cm: the Harbour Mouth, East Point and New Scotland set theirs first.
+Where the neighbour is only on the chart, we meet the chart to within 15 cm. One neighbour comes closer later: New Scotland grows along our east side (section 6).
 
 ## 2. The lane
 
@@ -44,10 +45,10 @@ Mouth. At the landfall bell the buoys of the two ports meet, and from there New 
 | Lane buoy 3 | 2,060 m, middle | red and white pillar | white, a short flash and a long one, every 8 seconds |
 | The landfall bell | 2,360 m, middle | red and white cage | a slow bell |
 
-No two lights that can be seen together keep the same time. Every beat is one the game's own light reader takes.
+No two lights that can be seen together keep the same time. The game can show every one of these rhythms as it is.
 
-**One thing differs from the chart.** It gives lane buoy 2 a red light and stands it in the middle. A red light belongs on a side mark, so here it is a
-red cone 46 m to the north-east, in front of the rock it warns of.
+**One thing differs from the chart, and it stands.** The chart gave lane buoy 2 a red light and stood it in the middle. A red light belongs on a side mark, so here it is a
+red cone 46 m to the north-east, in front of the rock it warns of. Settled on 25 December 2026.
 
 ### Where the roads part
 
@@ -120,10 +121,11 @@ outside road, and last the tops of black trees. **Good fishing is the reason to 
 
 ![Four sides](../art/rigs/strait-and-south-shore-1/review/10-the-edges.png)
 
-No wall, no line, no boat harmed. Four signs come in the same order on every open side, 400, 300, 200 and 100 m before it:
+No wall, no line, no boat harmed. Four signs come in the same order on every open side, 400, 300, 200 and 100 m before it. **Never on a marked way** (45 m each side of the lane, the roads and the small boats' ways) **nor on the waiting ground:**
+a boat there is where it should be.
 
 1. **The swell grows and the birds leave.** "The gulls have gone back without me."
-2. **Fog comes and the Loran numbers fade.** "That is the second number gone. I would not call this a position any more."
+2. **Fog comes and the Loran numbers fade.** (Loran: radio signals from the shore that give a boat her place as two numbers.) "That is the second number gone. I would not call this a position any more."
 3. **A voice on the radio,** plain and kind. "Vessel to the outside: are you lost out there? There is nothing for you that way tonight."
 4. **Weather she cannot stand,** and your own skipper puts the wheel over. "No. Not in this. Home."
 
@@ -136,7 +138,11 @@ The words are first thoughts, for a writer. What changes from side to side is th
 | **West** | an empty coast: fog, shoals, short steep seas | Nobody, and nothing new, until you turn by yourself |
 | **South** | the forest. By boat: no landing but the slip, poor holding, ledges that bare in the last hour of the ebb. On foot: thick, then wet, and your boots fill | The keeper says it plainly: "Past the big spruce there is only more of it." |
 
-**One place needs a decision.** Behind East Point's far end lies a gap, 460 x 520 m, that belongs to no region (x 2860 to 3320, y -460 to 60). Here it is kept shut by foul ground and a tide race.
+**The far end of East Point stays shut.** This is the gap behind it, marked SHUT on the plan: 460 x 520 m (x 2860 to 3320, y -460 to 60) that belong to no region. Most of it is the point's own high ground, with deep water at its
+rims. There are no signs here, because the lane runs close by: cliffs and foul ground stand in sight, and a tide race sets a boat back in the last 8 m. Settled on 25 December 2026.
+
+**Strait East's open side will grow shorter.** New Scotland will grow north and east into a city, along our east edge up to y -92, and will meet our depths there. After that 152 m of open ocean remain on that side of Strait East. Until it is
+drawn, the whole side from y -652 up turns a boat back in the way this page says. So does the way from Bell Bank to Burnt Point Shore, as long as the shore waits.
 
 ## 7. What a player does there
 
@@ -172,9 +178,10 @@ is left open on purpose, and it should not stay ours to judge. Before this shore
 6. Nothing can be dug up, found or taken from this shore, and there are no graves, stones set up or old camps. Is that the right line, and does any piece look like one of these by accident? The bit of low stone wall with moss on it is meant as the keeper's own.
 7. Should this place be in the game at all in this form?
 
-## 11. Other names, if you want them
+## 11. Other names
 
-Only plain old kinds of names, none made up as words, and only as proposals:
+Plain old kinds of names, none made up as words, and only proposals. Our recommendation: leave the names of the water on the chart as they are, and let people in the game say the ones on the right. **This does not cover Burnt Point Shore, its
+landing or its wood road.** Whether they keep an English name at all is question 3 in section 10.
 
 | Now | Could be |
 |---|---|
@@ -187,5 +194,31 @@ Only plain old kinds of names, none made up as words, and only as proposals:
 
 ## 12. What is a stand-in
 
-The fleet's boats, the ferries, the cargo ships, whales, single birds and most trees come out of kits the project has already. The cargo ships' eight days are a proposal, no other paper has them. The words at the edges and the keeper's line wait for a
-writer. North and east are drawn on our own water, because those sides lie beyond these regions. Sounds are a list; there is no file for any of them.
+The fleet's boats, the ferries, the cargo ships, whales, single birds and most trees come out of kits the project has already. The cargo ships' eight days are ours, no other paper has them. The words at the edges and the keeper's line wait for a
+writer. The ice of the north is drawn on our own water, because that side lies beyond these regions; the empty west is drawn at the west end of Burnt Point Shore. East and south are our own sides. Sounds are a list; there is no file for any of them.
+
+## 13. What is settled, and what is still open
+
+**The director's answers, 25 December 2026, passed on by the coordinator:** go with the recommendations. So:
+
+1. The gap behind East Point stays shut: foul ground and a race.
+2. Lane buoy 2 stays a red side mark.
+3. The strait is 2,654 m long. The old 2,458 in the Harbour Mouth's hours is changed when that part is built.
+4. New Scotland will grow north and east into a city, along our east edge up to y -92, and will meet our depths there. East Point may get a cargo pier near (2711, 72).
+5. The two halves of the strait may go into the game first, without the shore.
+6. Burnt Point Shore waits for a Mi'kmaw reader.
+
+**Taken by our own recommendation,** where the papers left a question open:
+
+7. After the two halves come the ships, the edges of the three water regions, and Bell Bank. Burnt Point Shore, landing and forest together, comes only after the reader's answers, and only if they allow it.
+8. The cargo ships sail the eight-day round as listed.
+9. The storm at an edge stays, but stands behind the three softer signs, so that a careful player never meets it.
+10. The Loran chain that stands covers the strait; no new stations.
+11. The current stays the game's one current, east and west. Nothing drawn here needs another.
+12. The light vessel's horn sounds for the fog at her own place, and does not wait for the world's fog to thicken. On Bell Bank the bell and the whistles go by the sea, fog or not.
+13. The East Water, the bay west of East Point, stays shallow, as East Point and the Harbour Mouth drew it.
+
+**Room for that pier: our own measure, for East Point to use or to change with us.** The spot lies 12 m inside our water and 78 m from the middle of the lane. We keep a box of 140 x 35 m free round it (x 2641 to 2781, y 60 to 95): nothing of
+ours stands there, and it has at least 7.5 m of water at the lowest tide. If the pier's north side stops at y 75, the largest ship, 110 m long and 17 m wide, can lie along it, and ships in the lane pass her with 17 m between.
+
+**Still open, and nobody here may close it:** the seven questions in section 10. Burnt Point Shore does not go into the game before a Mi'kmaw reader has answered them.
