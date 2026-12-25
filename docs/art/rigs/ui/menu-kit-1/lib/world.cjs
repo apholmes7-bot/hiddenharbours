@@ -1,0 +1,28 @@
+'use strict';
+/* world.cjs: the harbour's own rigs, run in memory and never edited. Each call gives a picture { w, h, px, py, d }: px, py = the ground point.
+   32 px = 1 m, one three-quarter view (40 degrees). Buildings and the light are lit by the shared sky; boats, people and gear, whose rigs
+   carry no sky, take the same hour through tint(). Pictures of gear and ground come from the game's own sprite folders (see PICTURES). */
+const fs = require('fs'), path = require('path'), vm = require('vm'), P = require('./px.cjs');
+const RIGS = path.resolve(__dirname, '../../..'), D = require('../../../st-peters-village-1/lib/draw.cjs'), H = require('../../../st-peters-village-1/lib/host.cjs');
+const PICTURES = ['Assets/_Project/Art/Sprites/StPeters/SetPieces', 'Assets/_Project/Art/Sprites/StPeters/LandingProps', 'Assets/_Project/Art/Sprites/Wharf/Decor', 'Assets/_Project/Art/Sprites/DeckGear/Traps', 'Assets/_Project/Art/Sprites/DeckGear/Buoys', 'Assets/_Project/Art/Sprites/Grass', 'Assets/_Project/Art/Terrain'];
+const SKY = { noon: { time: 13, cloud: 0.1, wind: 0.2 }, dawn: { time: 6.35, cloud: 0.1, wind: 0.1 }, dusk: { time: 20.35, cloud: 0.1, wind: 0.1 }, rain: { time: 16, cloud: 1, rain: 0.8, fog: 0.3, wind: 0.4 } };
+/* what the hour does to a flat colour: dull it by m, then warm the light tones by w */
+const HOUR = { noon: { m: [1, 1, 1], w: [0, 0, 0] }, dawn: { m: [0.66, 0.62, 0.76], w: [44, 26, 10] }, dusk: { m: [0.62, 0.46, 0.46], w: [70, 30, 6] }, rain: { m: [0.66, 0.72, 0.74], w: [0, 4, 6] } };
+const tint = (mode) => { const q = HOUR[mode]; return (c) => { const l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255, k = l * l; return [0, 1, 2].map(i => Math.min(255, P.rnd(c[i] * q.m[i] + q.w[i] * k))); }; };
+const paint = (s, f) => { const o = P.mk(s.w, s.h), d = s.d || s.rgba; for (let i = 0; i < s.w * s.h; i++) { if (d[i * 4 + 3] < 128) continue; const c = f([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); o.d[i * 4] = c[0]; o.d[i * 4 + 1] = c[1]; o.d[i * 4 + 2] = c[2]; o.d[i * 4 + 3] = 255; } o.px = s.px; o.py = s.py; return o; };
+let ctx = null; function boats() { if (ctx) return ctx; ctx = vm.createContext({ console }); for (const f of ['nmc-set-pieces-kit/lib/weatherSky.js', 'lighthouse-rig-kit-v2/stationLight2.js', 'lighthouse-rig-kit-v2/lighthouseRig2.js', 'doryIsoRig.js', 'birds-2/seagullIsoRig.js']) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f });
+  // the workboat's rig mixes neighbouring tones pixel by pixel; run in memory with one flat tone a face instead
+  vm.runInContext(fs.readFileSync(path.join(RIGS, 'capeIslanderIsoRig.js'), 'utf8').replace('BAYER[x&3][y&3]', '0.5'), ctx, { filename: 'capeIslanderIsoRig.js' }); return ctx; }
+const as = (r, w, h, pv) => ({ w, h, px: pv.x, py: pv.y, d: r });
+const shed = (preset, o, mode) => { const W = H.house().WharfBuilding2; return D.wharf(Object.assign({}, W.PRESETS[preset], o), 4, SKY[mode]); };
+const house = (o, mode) => D.houseX(o, 4, null, SKY[mode]);
+function light(o, mode) { const c = boats(), L = c.LightStation2, op = Object.assign({}, L.PRESETS.rangeLight, o), fr = L.frame(0, op), sk = c.WeatherSky.at(SKY[mode]), px = L.relight(fr, sk); return as(px, fr.W, fr.H, fr.pivot || { x: fr.C.ox, y: fr.C.oy }); }
+const dory = (dir, mode, rock) => { const R = boats().DoryIso; return paint(as(R.render(dir, Object.assign({ flat: true, outline: false, scheme: 'dory-buff' }, rock || {})), R.W, R.H, R.pivot), tint(mode)); };
+function workboat(dir, mode, scheme) { const R = boats().CapeIslanderIso, r = R.render(dir, { scheme: scheme || R.defaultScheme }), key = P.col(R.KEY), s = as(new Uint8ClampedArray(r), R.W, R.H, R.pivot);
+  for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const i = (y * s.w + x) * 4; if (s.d[i + 3] && s.d[i] === key[0] && s.d[i + 1] === key[1] && s.d[i + 2] === key[2]) { let edge = !x || !y || x === s.w - 1 || y === s.h - 1; for (const j of [i - 4, i + 4, i - s.w * 4, i + s.w * 4]) if (!r[j + 3]) edge = true; if (edge) s.d[i + 3] = 0; } } return paint(s, tint(mode)); }
+function gull(clip, frame, dir, mode) { const R = boats().SeagullIso; return paint(as(R.render(dir, { anim: clip, frame, keyline: false, outline: false }), R.W, R.H, R.pivot), tint(mode)); }
+let M = null; function person(key, clip, dir, mode, frame, k) { M = M || require('../../../character/rig13/tools/load.cjs'); const q = M.dress(key), b = k ? Object.assign(M.C.normBuild(Object.assign({}, q, k), Object.assign({}, k.person || {})), { preset: null }) : q, r = M.C.render({ build: b, clip, frame: frame || 0, dir }); return paint(as(r.rgba, r.W, r.H, M.C.pivot), tint(mode)); }
+function tree(key, o, mode) { const c = H.trees(), T = c.TreeRig6, fr = T.frame(key, { variant: o.variant || 0, stage: o.stage || 'mature', state: 'summer' }), px = T.light(fr, c.WeatherSky.at(SKY[mode]), { state: 'summer', snow: 0 }); return { w: fr.w, h: fr.h, px: fr.pivot[0], py: fr.pivot[1], d: px }; }
+const gear = (rel, mode, name) => paint(H.game('Assets/_Project/Art/Sprites/' + rel + '.png', name), tint(mode));
+const ground = (name, mode) => { const f = tint(mode), t = H.readPng('Assets/_Project/Art/Terrain/' + name + '.png'), m = new Map(); return (x, y) => { const i = ((((y % t.h) + t.h) % t.h) * t.w + (((x % t.w) + t.w) % t.w)) * 4, k = t.rgba[i] << 16 | t.rgba[i + 1] << 8 | t.rgba[i + 2]; let v = m.get(k); if (!v) m.set(k, v = f([t.rgba[i], t.rgba[i + 1], t.rgba[i + 2]])); return v; }; };
+module.exports = { PICTURES, SKY, HOUR, tint, paint, shed, house, light, dory, workboat, gull, person, tree, gear, ground, people: () => (M = M || require('../../../character/rig13/tools/load.cjs')) };

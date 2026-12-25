@@ -44,7 +44,8 @@ namespace HiddenHarbours.Tests.EditMode
         static readonly HashSet<string> SpeechKinds = new HashSet<string>(StringComparer.Ordinal)
         {
             "NpcDef", "DialogueDef", "ConversationDef", "InnerVoiceLineDef", "StoryGateDef",
-            "QuestDef", "KnowledgePageDef", "NotebookGearPageDef", "GiftConfig"
+            "QuestDef", "KnowledgePageDef", "NotebookGearPageDef",
+            "NotebookAnimalDef", "NotebookHowToDef", "GiftConfig"
         };
         static readonly Regex Reference = new Regex(@"guid: ([a-f0-9]{32})", RegexOptions.CultureInvariant);
         static readonly Regex Property = new Regex(@"^( +)([A-Za-z_][A-Za-z0-9_]*):(?: (.*))?$", RegexOptions.CultureInvariant);
@@ -95,8 +96,12 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var page in All<QuestDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var page in All<KnowledgePageDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var page in All<NotebookGearPageDef>()) corpus.AddAsset(page, "Notebook");
+            foreach (var page in All<NotebookAnimalDef>()) corpus.AddAsset(page, "Notebook");
+            foreach (var page in All<NotebookHowToDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var exchange in All<ConversationDef>())
                 if (corpus.InsideIds.Contains(exchange.RegionId)) corpus.AddAsset(exchange, "Dialogue");
+            foreach (var talk in All<NeighbourTalkDef>())
+                if (talk.Npc != null && corpus._npcIds.Contains(talk.Npc.Id)) corpus.AddAsset(talk, "Dialogue");
             foreach (var line in All<InnerVoiceLineDef>())
                 if (string.IsNullOrEmpty(line.RegionId) || corpus.InsideIds.Contains(line.RegionId)) corpus.AddAsset(line, "Inner voice");
 

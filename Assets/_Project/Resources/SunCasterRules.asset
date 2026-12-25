@@ -53,6 +53,7 @@ MonoBehaviour:
   - campPoolClosed_day
   - creekCanopy_day
   - '*ClamHole*'
+  - 'foxDen*'
   - '*Foam*'
   - '*Wake*'
   - '*Ripple*'
@@ -90,6 +91,15 @@ MonoBehaviour:
   - 'finger*'
   - 'recFloat*'
   - door leaf
+  - Seal_r2_f2
+  - Seal_r2_f3
+  - Seal_r2_f4
+  - Seal_r2_f5
+  - Seal_r3_f0
+  - Seal_r3_f1
+  - Seal_r3_f2
+  - Seal_r3_f3
+  - 'Seal_r4_*'
   ExcludedScenes:
   - 'InitTestScene*'
   Classes:

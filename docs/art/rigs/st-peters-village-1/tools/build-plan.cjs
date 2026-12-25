@@ -66,10 +66,20 @@ P.paths = L;
 P.roadsUnchanged = ['bar_road', 'slip_road', 'landing'];
 
 // ---- fences: a run between two points, walked in panels; gates are the only holes ---------------------------------------------------------------
-P.fences = []; const yard = (id, of, kind, x0, y0, x1, y1, gx, gw) => { const g = (gw || 1.8) / 2; P.fences.push({ id, of, kind, runs: [[[x0, y0], [gx - g, y0]], [[gx + g, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]], gates: [{ at: [gx, y0], widthMetres: gw || 1.8, leaf: kind, open: true }] }); };
-yard('fence_red_saltbox', 'red_saltbox', 'postRail', 19.2, 12.3, 30.1, 22.4, 23.4); yard('fence_white_farmhouse', 'white_farmhouse', 'picket', 32.7, 12.2, 47.4, 21.8, 39.2);
+P.fences = [];
+// Walk the lot counterclockwise from the front opening.
+const yard = (id, of, kind, outline, gx, widthMetres = 1.8) => {
+  const y = outline[0][1], half = widthMetres / 2;
+  const points = [[gx + half, y], ...outline.slice(1), outline[0], [gx - half, y]];
+  const runs = points.slice(1).map((p, i) => [points[i], p]);
+  runs.unshift(runs.pop());
+  P.fences.push({ id, of, kind, runs, gates: [{ at: [gx, y], widthMetres, leaf: kind, open: true }] });
+};
+yard('fence_red_saltbox', 'red_saltbox', 'postRail', [[19.2, 12.3], [30.1, 12.3], [30.1, 22.4], [19.2, 22.4]], 23.4);
+yard('fence_white_farmhouse', 'white_farmhouse', 'picket', [[32.7, 12.2], [47.4, 12.2], [47.4, 21.8], [32.7, 21.8]], 39.2);
+yard('fence_white_gable', 'white_gable', 'picket', [[47.4, 29.985], [58.5, 29.985], [58.5, 40.1], [47.4, 40.1]], 53);
 P.fences.push({ id: 'fence_green', of: 'green', kind: 'postRail', runs: [[[-16.3, 26.45], [-12.7, 26.45]], [[-10.1, 26.45], [-0.7, 26.45]]], gates: [{ at: [-11.4, 26.45], widthMetres: 2.6, leaf: null, open: true, note: 'open, across from the school gate' }] });
-P.fencesUnchanged = ['School', 'SageCottage', 'HarbourGable', 'WhiteGable', 'GinnyPlot'];
+P.fencesUnchanged = ['School', 'SageCottage', 'HarbourGable'];
 P.ropes = [{ id: 'square_rope', pts: [[3.0, 12.1], [3.0, 15.9]], posts: 'old mooring posts' }];
 P.walls = [{ id: 'square_wall', pts: [[6.6, 8.0], [16.4, 8.0], [16.4, 9.5]], note: 'low enough to sit on and to see over' }];
 
@@ -94,7 +104,7 @@ const YR = (n, o, cell) => ({ yard: n, o: o || {}, cell: cell == null ? 4 : cell
 const GP = 'Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_';
 cluster('chopping_basil', 'a chopping corner', [-32.2, 4.05], [[pc('woodRow'), 0, 0]], 'Basil’s stove burns wood; it is the only fire he has');
 cluster('flowers_rose', 'a flower corner', [28.0, 13.5], [[pc('flowerBorder'), 0.0, 0.7], [YR('hydrangea'), 1.0, -0.2], [YR('trellisVine'), -0.9, 1.0], [gm(WD + 'wheelbarrow', '_5'), -0.7, -0.35]], 'Rose keeps the island’s best garden, and everybody passes it');
-cluster('wash_farm', 'a wash corner', [45.4, 18.6], [[pc('washPulley'), -0.3, 1.0], [pc('washTub'), -1.2, -0.2], [pc('buckets'), 0.2, -0.5], [pc('basket', { crop: 'linen' }), 1.1, -0.2]], 'the farmhouse washes for four, in sight of the lane');
+cluster('wash_farm', 'a wash corner', [45.4, 18.6], [[pc('washPulley'), -1.6, 2.3], [pc('washTub'), -1.2, -0.2], [pc('buckets'), 0.2, -0.5], [pc('basket', { crop: 'linen' }), 0.5, 1.0]], 'the farmhouse washes for four, in sight of the lane');
 cluster('wash_harbour', 'a wash corner', [-10.6, 44.2], [[pc('washTub'), 0.2, 0.5], [pc('buckets'), -0.8, 0.1], [pc('stool'), 1.2, 0.0]], 'two men and one tub, in the lee of the house');
 cluster('mending_flakes', 'a mending corner', [37.6, 32.6], [[pc('meshHorse'), 0, 0.3], [pc('stool'), 0.3, -0.5], [gm(WD + 'buoyRack', '_4'), 2.0, 0.6], [gm(WD + 'netPile', '_4'), -1.3, -0.5], [pc('buckets'), 1.0, -0.8]], 'the cannery hands, between the flakes');
 cluster('mending_boathouse', 'a boat corner', [168.9, -13.8], [[gm(YD + 'sawhorses', '_d4'), 0, 0.3], [gm(WD + 'crateStack', '_4'), -1.0, 1.1], [pc('buckets'), 0.7, -0.5]], 'planks and paint for whatever lies in the boathouse');
@@ -103,7 +113,7 @@ cluster('nets_basil', 'a net corner', [-33.6, 6.6], [[gm(WD + 'netFrame', '_4'),
 cluster('casks_harbour', 'a fish corner', [-1.3, 43.2], [[gm(WD + 'saltBin', '_4'), 0, 0.5], [gm(WD + 'baitBarrel', '_4'), -1.0, 0.0], [gm(WD + 'guttingTable', '_4'), 0.2, -0.6]], 'two hands who bring their work home');
 cluster('potting', 'a potting corner', [-15.1, 17.6], [[pc('pottingBench'), 0, 0.4], [YR('compostBin'), -0.3, -0.9], [pc('basket', { crop: 'cabbage' }), 0.95, 0.0], [pc('buckets'), 0.4, -0.7]], 'the low bench the west garden was promised, off the Garden Walk');
 cluster('children_gable', 'a children’s corner', [50.4, 31.2], [[YR('sandbox'), 0, 0], [YR('doghouse'), -1.2, 1.6], [pc('stool'), 1.0, 0.4]], 'Lucie and Sam Landry, in sight of the kitchen window');
-cluster('hens_flakes', 'a hen corner', [45.6, 38.6], [[{ game: GP + 'henHouse.png', cell: null }, -0.95, 0.48], [{ game: GP + 'henRunBack.png', cell: null }, 0, 0, 0.75], [{ game: GP + 'henRunFront.png', cell: null }, 0, 0, -0.77], [pc('basket'), 1.0, -1.2]], 'the Gillises keep the hens and sell the eggs to the store');
+cluster('hens_flakes', 'a hen corner', [45.1, 38.6], [[{ game: GP + 'henHouse.png', cell: null }, -0.95, 0.48], [{ game: GP + 'henRunBack.png', cell: null }, 0, 0, 0.75], [{ game: GP + 'henRunFront.png', cell: null }, 0, 0, -0.77], [pc('basket'), 1.0, -1.2]], 'the Gillises keep the hens and sell the eggs to the store');
 cluster('gate_nurse', 'a gate corner', [63.0, 28.5], [[YR('mailbox'), 0.9, -0.4], [YR('roseBush'), -0.1, 0.3], [gm(WD + 'bench', '_4'), -1.6, 0.5]], 'somewhere to wait for the nurse');
 cluster('drums', 'a drum corner', [184.95, 4.5], [[pc('drumRack'), 0, 0], [gm(WD + 'jerryCans', '_4'), 1.55, -0.2], [gm(WD + 'handTruck', '_4'), -1.4, -0.1]], 'beside the fuel shed, a roll from the wharf');
 cluster('porch_teacher', 'a dooryard corner', [38.9, 40.8], [[YR('adirondack'), -0.7, 0.0], [gm(WD + 'bicycle', '_4'), 0.6, 0.75], [YR('birdbath'), -4.7, -0.7]], 'the teacher’s bicycle, and a chair to read in')
@@ -151,7 +161,7 @@ P.lanes = { note: 'the villagers’ lane tree: node, parent, at, via. Node names
   { node: 'cross_walk', parent: 'green', from: [2.5, 12.5], to: [2.5, 11] }, { node: 'green_walk_foot', parent: 'cross_walk', from: [2.5, 15.658], to: [0.9, 13.6] }, { node: 'lane_store', parent: 'green_walk_foot', at: [2.5, 28.3], via: [[0.9, 25.4]] },
   { node: 'yard_saltbox', parent: 'cross_walk', wasParent: 'east_walk_head', from: [13.25, 20.3], to: [23.4, 11] }, { node: 'lane_farmhouse', parent: 'yard_saltbox', wasParent: 'farm_walk_head', from: [34, 18.9], to: [39.2, 11] }, { node: 'east_walk_head', parent: 'lane_store', from: [13.25, 28.3], to: [17.4, 28.3] }, { node: 'farm_walk_head', parent: 'lane_cream_saltbox', from: [34, 28.3], to: [31.2, 28.3] },
   { node: 'garden_gate', parent: 'bluff_walk_foot', wasParent: 'cross_walk', from: [-17.5, 12.5], to: [-17.5, 16.4] } ],
-  add: [ { node: 'lane_hall', parent: 'cross_walk', at: [9.3, 11] }, { node: 'hall_door', parent: 'lane_hall', at: [9.3, 15.6] }, { node: 'lane_barren', parent: 'farm_walk_head', at: [41, 28.3] }, { node: 'yard_teachers_cape', parent: 'lane_barren', at: [36.3, 39.9], via: [[41, 39.9]] }, { node: 'yard_nurses_ell', parent: 'green_row_east', at: [65.29, 26.8], via: [[62, 27]] }, { node: 'yard_root_cellar', parent: 'lane_farmhouse', at: [50.4, 11] } ],
+  add: [ { node: 'lane_hall', parent: 'cross_walk', at: [9.3, 11] }, { node: 'hall_door', parent: 'lane_hall', at: [9.3, 15.6] }, { node: 'lane_barren', parent: 'farm_walk_head', at: [41, 28.3] }, { node: 'yard_teachers_cape', parent: 'lane_barren', at: [36.3, 39.9], via: [[41, 39.9]] }, { node: 'yard_nurses_ell', parent: 'green_row_east', at: [65.29, 26.8], via: [[62, 27]] }, { node: 'yard_root_cellar', parent: 'lane_farmhouse', at: [50.4, 11] }, { node: 'yard_farmhouse_wash', parent: 'lane_farmhouse', at: [46.75, 12.85], via: [[39.2, 12.85]] } ],
   note2: 'Rose, the Poiriers and everyone on the lane now reach the store through the Hall Square: that is the reason to cross it.' };
 // trees: only where the crown falls on a roof, a yard or a hedge, never on a lane
 P.trees = []; const yardTree = (species, at, why, variant) => P.trees.push({ id: 'tree_' + (P.trees.length + 1), species, habit: 'yard', variant: variant || 0, at, why }), tree = (species, stage, at, why, variant) => P.trees.push({ id: 'tree_' + (P.trees.length + 1), species, stage, variant: variant || 0, at, why });

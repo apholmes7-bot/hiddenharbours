@@ -823,13 +823,22 @@ fuel is a **guaranteed breakdown-class stop**, you lose propulsion, you drift, y
 and the small boats **row or sail home free**. This does not re-decide any of that. It states the
 states and the wire, and hands the machine to the lane that owns it.
 
+> **What ships (director, 2026-12-24): a dry motor boat crawls, and always gets home.** At
+> `GameConfig.Fuel.DryTankCrawlKnots` (1.5) her engine gives only the share of its push that holds her at
+> that speed through still water, the same speed for every hull, light or laden, easing over
+> `DryTankEaseSeconds` (1.5) both ways; half throttle is half of it and astern is weaker, as always. The
+> rudder goes on answering to the way she has. The strongest tide in the game is about 0.7 knots, so the
+> number must stay well above that. She is told once when the tank is low and once when it is dry
+> (`BoatFuelTank`). Sails, oars and hulls with no tank are untouched, and nothing new is saved. This
+> replaces "no engine" and the tow for a dry tank below; breakdowns, holing and grounding keep the machine
+> described here.
 #### 9.9.1 The states
 
 | State | Enters when | Player can | Leaves when |
 |---|---|---|---|
 | `Running` | fuel > `LowFuelFraction` | everything | fuel falls |
 | `LowFuel` | fuel ≤ `LowFuelFraction` × capacity | **everything** — it is a *warning*, not a limp mode | refuelled, or dry |
-| `Dry` | fuel ≤ 0 | no engine; helm and rudder still answer as she carries way | fuel is poured/filled in |
+| `Dry` | fuel ≤ 0 | a crawl; helm and rudder still answer to the way she has | fuel is poured/filled in |
 | `Adrift` | `Dry`, and she has a way home | **row / sail / anchor / wait** | under way again |
 | `Stranded` | `Dry`, and she has **no** way home | radio a tow · flare · drift · anchor | help arrives |
 

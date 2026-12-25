@@ -94,6 +94,10 @@ namespace HiddenHarbours.World
                  "INSIDE this window — same world seed and same day, same minute, every time.")]
         [Range(0f, 24f)] public float LatestHour = 13f;
 
+        [Tooltip("What the day, the tide and the weather must be for them to say this. Left alone, it is not " +
+                 "asked. The hours are the two above, not the ones in here.")]
+        public TalkAsk When;
+
         [Header("How often")]
         [Tooltip("OFF: they have this exchange once per day at most. ON: it may come round again, no " +
                  "sooner than the gap below.")]

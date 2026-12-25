@@ -175,6 +175,13 @@ namespace HiddenHarbours.Tests.PlayMode
                                                        WildlifePose.Alert, 30),
                           "at least one of them is the picture Odile asks for");
 
+            // One of them as the camera kept them before: half the size, in the same print, at twice its pixels.
+            PhotoRecordDto older = album.Photos[album.Photos.Count - 2];
+            Color32[] full = PhotoThumbnail.Decode(older.Thumbnail, out int fullW, out int fullH);
+            var half = new Color32[48 * 34];
+            Assert.IsTrue(PhotoThumbnail.Average(full, fullW, fullH, half, 48, 34));
+            Assert.IsTrue(PhotoAlbumRows.SetThumbnail(album, older.Number, PhotoThumbnail.Encode(half, 48, 34)));
+
             List<NotebookPhotoEntry> entries = NotebookPhotoPage.Entries(album, SavePlayerKeys.Local, def, 86400f);
             yield return ShootTheAlbum(main, entries, def, evidence);
         }
@@ -213,6 +220,11 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Transform player = GameServices.PlayerTransform;
             Assert.IsNotNull(player, "the player is in St Peters");
+            // One o'clock: the picture is judged by what it holds, not by a dim morning.
+            var clock = Object.FindFirstObjectByType<GameClock>();
+            Assert.IsNotNull(clock);
+            clock.SeekTo(GameServices.SecondsPerDay * (13d / 24d));
+            yield return new WaitForSecondsRealtime(1f);
             SealHaulout host = null;
             yield return HoldLowWater(h => host = h);
 
@@ -270,9 +282,16 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!string.IsNullOrEmpty(evidence))
                 yield return Plate(main, null, Path.Combine(evidence, "framing-the-seals"), false);
 
+            if (!string.IsNullOrEmpty(evidence))
+            {
+                Directory.CreateDirectory(evidence);
+                WriteFrame(main, framed, Path.Combine(evidence, "framing-the-seals-live.png"));
+            }
             held.PressShutter();
             yield return null;
             held.Release();
+            PhotoThumbnailCapture.Finish();   // the game put away in the very frame of the press
+            Assert.IsTrue(PhotoThumbnail.IsValid(save.Current.Photos.Single().Thumbnail), "the picture is not lost");
             yield return null;
             SaveData data = save.Current;
             Assert.IsNotNull(data.Photos);
@@ -285,11 +304,54 @@ namespace HiddenHarbours.Tests.PlayMode
                           "his picture of the seals is the one Odile asks for");
             if (!string.IsNullOrEmpty(evidence))
                 WriteThumbnail(kept.Thumbnail, Path.Combine(evidence, "framing-the-seals-kept.png"));
+
+            // Seven more, each slid to its own aim and taken by the shutter; then the book is opened on them.
+            float[] ordinary = new float[40], pressed = new float[8];
+            for (int i = 1; i < 8; i++)
+            {
+                Vector2 aim = lying[i % lying.Count] + Nudges[i] * 0.5f;
+                double slideUntil = Time.realtimeSinceStartupAsDouble + 5d;
+                while (Time.realtimeSinceStartupAsDouble < slideUntil)
+                {
+                    Vector2 off = aim - camera.Model.FrameFor(player.position).center;
+                    if (off.magnitude < 0.5f) break;
+                    held.HoldAim(off.normalized);
+                    yield return null;
+                }
+                held.Release();
+                yield return new WaitForSecondsRealtime(def.ShutterCooldownSeconds + 0.25f);
+                Rect at = camera.Model.FrameFor(player.position);
+                for (int k = 0; k < ordinary.Length; k++)
+                {
+                    long from = System.Diagnostics.Stopwatch.GetTimestamp();
+                    yield return null;
+                    ordinary[k] = Milliseconds(from);
+                }
+                held.PressShutter();
+                for (int k = 0; k < pressed.Length; k++)
+                {
+                    long from = System.Diagnostics.Stopwatch.GetTimestamp();
+                    yield return null;
+                    if (k == 0) held.Release();
+                    pressed[k] = Milliseconds(from);
+                }
+                System.Array.Sort(ordinary);
+                Debug.Log($"[shutter] ordinary frame {ordinary[ordinary.Length / 2]:0.0} ms, slowest of {ordinary.Length} {ordinary[ordinary.Length - 1]:0.0}; " +
+                          $"the press {pressed[0]:0.0}, then {string.Join(", ", pressed.Skip(1).Select(m => m.ToString("0.0")))}");
+                Assert.AreEqual(i + 1, data.Photos.Count, "each press keeps a picture");
+                Debug.Log($"[album plate] shutter {i + 1}: \"{NotebookPhotoPage.Caption(def, data.Photos[i])}\" at ({at.center.x:0.0}, {at.center.y:0.0})");
+            }
             held.PressRaise();
             yield return null;
             held.Release();
             yield return null;
+            yield return new WaitForSecondsRealtime(def.ResultShowSeconds + 0.5f);   // his line about the last one goes
+            yield return ShootTheAlbum(main, NotebookPhotoPage.Entries(data, SavePlayerKeys.Local, def, GameServices.SecondsPerDay),
+                                       def, string.IsNullOrEmpty(evidence) ? null : Path.Combine(evidence, "by-the-shutter"));
         }
+
+        static float Milliseconds(long from) =>
+            (System.Diagnostics.Stopwatch.GetTimestamp() - from) * 1000f / System.Diagnostics.Stopwatch.Frequency;
 
         /// <summary>A dry, clear spot near enough the seals that the whole frame shows on his screen.</summary>
         static Vector2 StandingSpotBy(Vector2 seals, Transform player)
@@ -358,11 +420,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return null;
                 spread++;
             }
-            int across = NotebookPhotoGrid.For(NotebookPhotoPage.Style(def), book.Fit.Cols).Across;
             Debug.Log($"[album plate] screen {Screen.width}x{Screen.height} fit cols {book.Fit.Cols} lines {book.Fit.Lines} " +
-                      $"scale {book.Fit.Scale} across {across} first spread {firstSpreadCards} spreads shot {spread}");
-            Assert.GreaterOrEqual(firstSpreadCards, 2 * across, "two full rows on the first spread");
-            Assert.GreaterOrEqual(firstSpreadCards, 4, "two rows to a leaf, four to a spread");
+                      $"scale {book.Fit.Scale} first spread {firstSpreadCards} spreads shot {spread}");
+            Assert.AreEqual(2, firstSpreadCards, "one to a leaf");
             Assert.Greater(spread, 1, "ten pictures turn the page");
             book.Close();
             yield return null;
@@ -377,49 +437,21 @@ namespace HiddenHarbours.Tests.PlayMode
             RectTransform bookRect = book.GetComponentsInChildren<RectTransform>(true).First(r => r.name == "Book");
             bookRect.localScale = Vector3.one * fit.Scale;
 
+            // The album's prints: his own picture, straight, at a whole number of pixels, never blurred.
             Image[] cards = book.GetComponentsInChildren<Image>(false)
-                                .Where(i => i.name == NotebookPresenter.PolaroidPieceName).ToArray();
-            Image[] pictures = book.GetComponentsInChildren<Image>(false)
-                                   .Where(i => i.name == NotebookPresenter.PolaroidPicturePieceName).ToArray();
-            Assert.Greater(cards.Length, 0, "a Polaroid card on the page");
-            Assert.AreEqual(cards.Length, pictures.Length, "every card holds its picture");
-            foreach (Image p in pictures)
+                                .Where(i => i.name == NotebookPresenter.PagePhotoPieceName).ToArray();
+            Assert.Greater(cards.Length, 0, "a picture on the page");
+            foreach (Image p in cards)
             {
                 Assert.AreEqual(FilterMode.Point, p.sprite.texture.filterMode, "point filtered, no mixels");
-                Assert.AreEqual(def.ThumbnailWidthPx, Mathf.RoundToInt(p.rectTransform.rect.width));
-                Assert.AreEqual(def.ThumbnailHeightPx, Mathf.RoundToInt(p.rectTransform.rect.height));
+                int scale = Mathf.RoundToInt(p.rectTransform.rect.width) / def.ThumbnailWidthPx;
+                Assert.GreaterOrEqual(scale, 1);
+                Assert.AreEqual(scale * def.ThumbnailWidthPx, Mathf.RoundToInt(p.rectTransform.rect.width));
+                Assert.AreEqual(scale * def.ThumbnailHeightPx, Mathf.RoundToInt(p.rectTransform.rect.height));
+                Assert.AreEqual(Quaternion.identity, p.rectTransform.localRotation, "a straight print");
             }
-            RectTransform card = cards[0].rectTransform;
-            Assert.AreEqual(def.PolaroidWidthPx, Mathf.RoundToInt(card.rect.width));
-            Assert.AreEqual(def.PolaroidHeightPx, Mathf.RoundToInt(card.rect.height));
-
-            // An album: straight cards (a tilt would be mixels), side by side with air, a caption under each.
-            foreach (Image c in cards)
-                Assert.AreEqual(Quaternion.identity, c.rectTransform.localRotation, "a straight card");
-            for (int i = 0; i < cards.Length; i++)
-                for (int j = i + 1; j < cards.Length; j++)
-                {
-                    RectTransform a = cards[i].rectTransform, b = cards[j].rectTransform;
-                    if (a.parent != b.parent ||
-                        !Mathf.Approximately(a.anchoredPosition.y, b.anchoredPosition.y)) continue;
-                    float gap = Mathf.Abs(a.anchoredPosition.x - b.anchoredPosition.x) - def.PolaroidWidthPx;
-                    Assert.GreaterOrEqual(gap, def.PolaroidMinGapPx, "air between two cards in a row");
-                }
-            // What and how many is written on each card's strip, inside the card and clear of its edges; the
-            // day and place sit under it.
-            Text[] onCard = book.GetComponentsInChildren<Text>(false)
-                                .Where(t => t.name == NotebookPresenter.PolaroidCardCaptionPieceName).ToArray();
-            Assert.AreEqual(cards.Length, onCard.Length, "every card has its line written on the strip");
-            foreach (Text t in onCard)
-            {
-                var r = t.rectTransform;
-                Assert.AreEqual(NotebookPresenter.PolaroidPieceName, r.parent.name, "written on the card itself");
-                Assert.IsFalse(t.text.Contains("\n"), "one line, never wrapped");
-                Assert.LessOrEqual(t.text.Length, NotebookPhotoPage.Style(def).OnCardCols, "clipped to the card");
-            }
-            Text[] under = book.GetComponentsInChildren<Text>(false)
-                               .Where(t => t.name == NotebookPresenter.PolaroidCaptionPieceName).ToArray();
-            Assert.GreaterOrEqual(under.Length, cards.Length, "the day and place under each card");
+            int written = book.Drawing.Marks.Count(m => m.Kind == NotebookMarkKind.Text);
+            Assert.GreaterOrEqual(written, 2 * cards.Length, "what is in it, and the day, under each print");
 
             cardsShown(cards.Length);
             RectTransform leaf = book.GetComponentsInChildren<RectTransform>(false).First(r => r.name == "Leaf");
@@ -460,12 +492,12 @@ namespace HiddenHarbours.Tests.PlayMode
             uiCamera.targetTexture = uiTarget;
             uiCamera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
 
-            var overlays = new List<(Canvas canvas, Camera camera, float distance)>();
+            var overlays = new List<(Canvas canvas, Camera camera, float distance, string sorting)>();
             var layers = new List<(GameObject go, int layer)>();
             foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
             {
                 if (!canvas.isActiveAndEnabled || !canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
-                overlays.Add((canvas, canvas.worldCamera, canvas.planeDistance));
+                overlays.Add((canvas, canvas.worldCamera, canvas.planeDistance, canvas.sortingLayerName));
                 foreach (Transform t in canvas.GetComponentsInChildren<Transform>(true))
                 {
                     layers.Add((t.gameObject, t.gameObject.layer));
@@ -474,6 +506,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = uiCamera;
                 canvas.planeDistance = 1f;
+                // An overlay canvas has no sorting layer: only the order counts, and the book's is above the
+                // HUD's. A camera canvas obeys the layer first, so all of them go on one.
+                canvas.sortingLayerName = ReadingSurface.Layer;
             }
             yield return null;
             Canvas.ForceUpdateCanvases();
@@ -545,7 +580,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (overlay.canvas == null) continue;
                     overlay.canvas.renderMode = RenderMode.ScreenSpaceOverlay;
                     overlay.canvas.worldCamera = overlay.camera;
-                    overlay.canvas.planeDistance = overlay.distance;
+                    overlay.canvas.planeDistance = overlay.distance; overlay.canvas.sortingLayerName = overlay.sorting;
                 }
                 foreach (var held in layers)
                     if (held.go != null) held.go.layer = held.layer;
@@ -604,6 +639,36 @@ namespace HiddenHarbours.Tests.PlayMode
             byte[] png = big.EncodeToPNG();
             Object.Destroy(big);
             return png;
+        }
+
+        /// <summary>What the frame holds at the world's own 32 pixels a metre: the live view the kept picture is
+        /// taken from.</summary>
+        static void WriteFrame(Camera main, Rect frame, string file)
+        {
+            int w = Mathf.RoundToInt(frame.width * 32f), h = Mathf.RoundToInt(frame.height * 32f);
+            var go = new GameObject("LiveFrame");
+            var cam = go.AddComponent<Camera>();
+            cam.CopyFrom(main);
+            // Once drawn, the main camera carries a view fixed by its pixel snapping; copied as it is, that view
+            // would look where the main camera looks and not at the frame.
+            cam.ResetWorldToCameraMatrix();
+            cam.enabled = false;
+            cam.orthographicSize = frame.height * 0.5f;
+            cam.aspect = frame.width / frame.height;
+            cam.transform.SetPositionAndRotation(new Vector3(frame.center.x, frame.center.y, main.transform.position.z), main.transform.rotation);
+            RenderTexture target = RenderTexture.GetTemporary(w, h, 24, RenderTextureFormat.ARGB32), previous = RenderTexture.active;
+            cam.targetTexture = target;
+            cam.Render();
+            RenderTexture.active = target;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(file, tex.EncodeToPNG());
+            RenderTexture.active = previous;
+            cam.targetTexture = null;
+            RenderTexture.ReleaseTemporary(target);
+            Object.Destroy(tex);
+            Object.Destroy(go);
         }
 
         static void WriteThumbnail(string stored, string file)
