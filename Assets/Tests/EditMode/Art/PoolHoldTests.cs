@@ -6,18 +6,18 @@ using HiddenHarbours.Art;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>The two settings for ground burnt out under overlapping lamps: one lamp's pool turned down, and a
-    /// limit on what all the pools together may do. Both ship off, so the picture is the one before them.</summary>
+    /// limit on what all the pools together may do. Both ship on.</summary>
     public class PoolHoldTests
     {
         const string Pit = "light.st_peters.fire_pit_square";
 
         [Test]
-        public void ShippedProfile_LeavesEveryPoolAsItWas()
+        public void ShippedProfile_HoldsStackedPools_AndTurnsOnlyTheFirePitDown()
         {
             var p = Resources.Load<LampShadowProfile>("LampShadowProfile");
-            Assert.AreEqual(0f, p.PoolHoldAt, "no limit until it is chosen");
-            Assert.AreEqual(0f, p.PoolHoldEase);
-            Assert.AreEqual(1f, p.PoolShareOf(Pit), "the hall's fire pit as built");
+            Assert.AreEqual(1.3f, p.PoolHoldAt, 1e-6f, "the chosen limit");
+            Assert.AreEqual(1f, p.PoolHoldEase, 1e-6f);
+            Assert.AreEqual(.25f, p.PoolShareOf(Pit), 1e-6f, "the hall's fire pit, a quarter of what was built");
             Assert.AreEqual(1f, p.PoolShareOf("any other lamp"));
         }
 
@@ -25,8 +25,8 @@ namespace HiddenHarbours.Tests.EditMode
         public void ATrim_TurnsDownOnlyTheLampItNames()
         {
             LampShadowProfile p = Object.Instantiate(Resources.Load<LampShadowProfile>("LampShadowProfile"));
-            p.SetPoolShare(Pit, .25f);
-            Assert.AreEqual(.25f, p.PoolShareOf(Pit));
+            p.SetPoolShare(Pit, .5f);
+            Assert.AreEqual(.5f, p.PoolShareOf(Pit));
             Assert.AreEqual(1f, p.PoolShareOf("light.st_peters.lantern_post_green"));
             Object.DestroyImmediate(p);
         }

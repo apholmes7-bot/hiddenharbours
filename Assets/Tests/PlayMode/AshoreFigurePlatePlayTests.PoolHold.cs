@@ -8,7 +8,7 @@ using HiddenHarbours.Art;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// The hold over the lamp pools (off as shipped) draws every outdoor pool with one quad, each pixel worked out
+    /// The hold over the lamp pools draws every outdoor pool with one quad, each pixel worked out
     /// once. The picture must be the one the pools make each with a quad of its own, held by the same rule.
     /// </summary>
     public partial class AshoreFigurePlatePlayTests
@@ -25,8 +25,8 @@ namespace HiddenHarbours.Tests.PlayMode
             try
             {
                 yield return _stage.FrameOn(new Vector2(5.6f, 13.6f), 900);
-                p.PoolHoldAt = 1.3f;
-                p.PoolHoldEase = 1f;
+                Assert.AreEqual(1.3f, hold, 1e-6f, "the hold is on as shipped");
+                Assert.AreEqual(1f, ease, 1e-6f);
                 Time.timeScale = 0f;
                 for (int f = 0; f < 40; f++) yield return null;
 
