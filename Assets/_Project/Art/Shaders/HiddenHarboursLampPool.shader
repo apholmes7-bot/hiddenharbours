@@ -177,6 +177,9 @@ Shader "HiddenHarbours/LampPool"
             float4 _HHLampFaceWall[HH_POOL_HOLD_MAX];
 
             // What the pools lift this pixel by together, unheld; `mine` is the part the one shared quad draws.
+            // The limit is measured on _HHLampFaceColor, the lamps' colours as they are chosen, and `mine` is drawn in
+            // the same colours made linear. So green and blue count for a little more here than they are drawn, and a
+            // warm pool is held a little sooner than its own light alone would be. The look was chosen so: leave it.
             float3 HHPoolsTogether(float2 world, out float3 mine)
             {
                 float3 all = float3(1, 1, 1);

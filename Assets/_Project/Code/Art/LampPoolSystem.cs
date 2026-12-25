@@ -267,6 +267,7 @@ namespace HiddenHarbours.Art
             SetEnabled(ref _held, false);
             _active = 0;
             Shader.SetGlobalFloat(IdFaceCount, 0f);   // no pool, so no face of hers to light
+            Shader.SetGlobalFloat(IdHoldCount, 0f);   // and none to hold
             for (int i = 0; i < _slots.Length; i++)
             {
                 SetEnabled(ref _slots[i], false);

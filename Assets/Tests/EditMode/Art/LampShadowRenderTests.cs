@@ -81,14 +81,66 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void VillageGlass_GreyStoneRemainsGoldUnderOverlappingPools(int count)
         {
             RequireAGraphicsDevice();
+            // Bound exposure on the grey card so even three pools stay below white.
+            var stone = UnderVillageLanterns(count, .55f, 1.3f, true, "village-glass-" + count);
+            Color.RGBToHSV(stone, out float hue, out float saturation, out _);
+            Debug.Log($"[village-glass] {count} pools {stone} hue {hue * 360} degrees");
+            Assert.That(stone.r, Is.InRange(135, 254));
+            Assert.That(saturation, Is.GreaterThan(.025f));
+            Assert.That(hue * 360, Is.InRange(32f, 56f), stone.ToString());
+        }
+
+        /// <summary>With no limit the pools stack as they did before there was one: each multiplies what the last left.</summary>
+        [Test]
+        public void WithTheLimitOff_StackedPoolsMultiplyOneAnother()
+        {
+            RequireAGraphicsDevice();
+            Color card = ((Color)new Color32(128, 128, 128, 255)).linear;
+            Color one = ((Color)UnderVillageLanterns(1, .3f, 0f, true, "limit-off-1")).linear;
+            TearDown();
+            SetUp();
+            Color three = ((Color)UnderVillageLanterns(3, .3f, 0f, true, "limit-off-3")).linear;
+            for (int c = 0; c < 3; c++)
+            {
+                float each = one[c] / card[c];
+                Assert.Greater(each, 1.02f, "one pool does not show");
+                Assert.AreEqual(each * each * each, three[c] / card[c], .05f, "channel " + c);
+            }
+        }
+
+        /// <summary>Every held pool is one drawing, and an 8-bit frame cuts what one drawing adds at the ground once more.
+        /// The game's frame holds more; whatever draws the world into a picture must too (PhotoThumbnailCapture).</summary>
+        [Test]
+        public void AnEightBitFrame_CutsTheHeldPoolsAtTwiceTheGround_AndTheGamesFrameDoesNot()
+        {
+            RequireAGraphicsDevice();
+            float card = ((Color)new Color32(128, 128, 128, 255)).linear.r;
+            float cut = ((Color)UnderVillageLanterns(3, .55f, 1.3f, false, "eight-bit-3")).linear.r;
+            TearDown();
+            SetUp();
+            float whole = ((Color)UnderVillageLanterns(3, .55f, 1.3f, true, "whole-3")).linear.r;
+            Assert.AreEqual(2f, cut / card, .03f);
+            Assert.Greater(whole / card, 2.5f);
+        }
+
+        /// <summary>The middle of a grey card under so many of the village's lanterns, all in one place.</summary>
+        private Color32 UnderVillageLanterns(int count, float gain, float limit, bool whole, string name)
+        {
             BuildTheStage();
-            // As the game draws: held pools share one quad, whose lift passes 2 where they stack, and an 8-bit
-            // frame would clip every channel of that alike.
-            _cam.allowHDR = true;
-            var frame = new RenderTexture(ShotPx, ShotPx, 24, RenderTextureFormat.ARGBHalf) { filterMode = FilterMode.Point };
-            _spawned.Add(frame);
-            _cam.targetTexture = frame;
+            if (whole)
+            {
+                // As the game draws: held pools share one quad, whose lift passes 2 where they stack, and an 8-bit
+                // frame would clip every channel of that alike.
+                _cam.allowHDR = true;
+                var frame = new RenderTexture(ShotPx, ShotPx, 24, RenderTextureFormat.ARGBHalf) { filterMode = FilterMode.Point };
+                _spawned.Add(frame);
+                _cam.targetTexture = frame;
+            }
             var pools = _system.gameObject.AddComponent<LampPoolSystem>();
+            LampShadowProfile look = Object.Instantiate(pools.Profile);
+            _spawned.Add(look);
+            look.PoolHoldAt = limit;
+            pools.Profile = look;
             for (int i = 0; i < count; i++)
             {
                 var lamp = LitLamp(Vector2.zero, .3f);
@@ -99,18 +151,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 lamp.DrawsBloom = false;
                 lamp.Staggers = false;
                 lamp.LampHeightMeters = 2f;
-                // Bound exposure on the grey card so even three pools stay below white.
-                lamp.PoolMaxGain = .55f;
+                lamp.PoolMaxGain = gain;
             }
             pools.PublishFrame(_cam);
             Assert.AreEqual(count, pools.ActivePoolCount);
-            var stone = Shoot("village-glass-" + count, 0, false)[(ShotPx + 1) * (ShotPx / 2)];
-            Color.RGBToHSV(stone, out float hue, out float saturation, out _);
-            Debug.Log($"[village-glass] {count} pools {stone} hue {hue * 360} degrees");
-            Assert.That(stone.r, Is.InRange(135, 254));
-            Assert.That(saturation, Is.GreaterThan(.025f));
-            Assert.That(hue * 360, Is.InRange(32f, 56f), stone.ToString());
+            Assert.AreEqual(limit > 0f ? count : 0f, Shader.GetGlobalFloat("_HHPoolHoldCount"));
+            Color32 middle = Shoot(name, 0, false)[(ShotPx + 1) * (ShotPx / 2)];
             pools.DisableAll();
+            Assert.AreEqual(0f, Shader.GetGlobalFloat("_HHPoolHoldCount"), "with every pool down none is held");
+            return middle;
         }
 
         [Test]

@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Art;
@@ -19,6 +20,14 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1f, p.PoolHoldEase, 1e-6f);
             Assert.AreEqual(.25f, p.PoolShareOf(Pit), 1e-6f, "the hall's fire pit, a quarter of what was built");
             Assert.AreEqual(1f, p.PoolShareOf("any other lamp"));
+        }
+
+        /// <summary>The trim hangs on the lamp's name: renamed in the scene, the pit would burn at full again.</summary>
+        [Test]
+        public void TheFirePitTheTrimNames_StandsInStPeters()
+        {
+            string scene = Path.Combine(Application.dataPath, "_Project/Scenes/StPeters.unity");
+            Assert.AreEqual(1, File.ReadLines(scene).Count(l => l.Trim() == "m_Name: " + Pit));
         }
 
         [Test]

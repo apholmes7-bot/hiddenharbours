@@ -58,8 +58,9 @@ namespace HiddenHarbours.Art
         [SerializeField] private bool _poolAmbientInFrameSpace;
 
         [Tooltip("The most all the pools TOGETHER may lift the ground, as a share of full day. 0 = no limit: " +
-                 "overlapping pools multiply one another and can burn the ground out. 1 = ground and props under " +
-                 "them never pass their own colours by day.")]
+                 "overlapping pools multiply one another and can burn the ground out. 1 = the light " +
+                 "is held at full day, and with the ease at 0 ground and props under the pools never pass their " +
+                 "own colours by day; with an ease they rise a little past it where many pools lie over one another.")]
         [Range(0f, 2f)] [SerializeField] private float _poolHoldAt;
 
         [Tooltip("How far light past the hold may still rise. 0 = the hold is a flat ceiling, which also flattens a " +
