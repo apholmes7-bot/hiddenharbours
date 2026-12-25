@@ -11,6 +11,7 @@ const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i
 const sdf = (x, y, p) => { let d = 1e9; for (let i = 0, j = p.length - 1; i < p.length; j = i++) d = Math.min(d, segd(x, y, p[i], p[j])); return inside(x, y, p) ? -d : d; };   // below 0 inside
 const prof = (t, d) => { if (d <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (d <= t[i][0]) return lerp(t[i - 1][1], t[i][1], (d - t[i - 1][0]) / (t[i][0] - t[i - 1][0])); return t[t.length - 1][1]; };
 /* a line with values along it: [distance, value at the nearest point, how far along, index, side: + left of its run] */
+/* true while the floor under the threads is being measured */ let noThreads = false;
 const zline = (x, y, pts, z) => { let bd = 1e9, bz = 0, s = 0, bs = 0, sd = 0;
   for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], vx = b[0] - a[0], vy = b[1] - a[1], L = Math.hypot(vx, vy), t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (L * L), 0, 1), d = Math.hypot(x - a[0] - t * vx, y - a[1] - t * vy);
     if (d < bd) { bd = d; bz = typeof z === 'number' ? z : z.length === pts.length ? lerp(z[i - 1], z[i], t) : null; bs = s + t * L; sd = vx * (y - a[1]) - vy * (x - a[0]) > 0 ? 1 : -1; } s += L; }
@@ -88,8 +89,8 @@ function height(x, y) {
   if (!made && x > -110.01 && x < -59.99 && y > 82 && y <= 100.01) z = Math.min(z, lerp(-1.78, .7, sm(68, 96, y)) + (vn(x / 5, y / 4, 66) - .5) * .12);
   /* the creek goes through the bank, under the bridge, and past the made ground. Its sides there are laid stone */
   if (y > 99 && y < 124 && x > -170 && x < -138) { const mid = lerp(-151, -154, sm(99, 108, y)), hw = lerp(7.6, 6.6, sm(99, 108, y)), q = Math.abs(x - mid); if (q < hw) z = Math.min(z, lerp(.5, 2.2, sm(2.2, hw, q)) + (y - 108) * .02); }
-  /* the threads of water that never leave */
-  for (const t of THREADS) if (near(x, y, t.pts, 4)) { const [q, b] = zline(x, y, t.pts, t.z); if (q < t.half * 1.7) z = Math.min(z, b - t.deep + Math.max(0, q - t.half * .55) * (t.deep / (t.half * .75))); }
+  /* the threads of water that never leave: a groove in the floor they run on */
+  for (const t of THREADS) if (!noThreads && near(x, y, t.pts, 6)) { const [q, b] = zline(x, y, t.pts, t.z); if (b > -5.1 && q < t.half * 3.5) z = Math.min(z, b - t.deep + Math.max(0, q - t.half * .55) * (t.deep / (t.half * .75))); }
   /* the marsh pans */
   for (const p of P.pans) if (Math.abs(x - p.c[0]) < 9 && Math.abs(y - p.c[1]) < 7) { const q = Math.hypot((x - p.c[0]) / p.r[0], (y - p.c[1]) / p.r[1]) + (vn(x / 2.4, y / 2.2, 65) - .5) * .5; if (q < 1) z = Math.min(z, 4.0 - .3 * sm(1, .5, q)); }
   /* the edges: Cobb's Flats' own bed in the east, dry land in the west */
@@ -97,9 +98,12 @@ function height(x, y) {
   if (x < -380) z = Math.max(z, 5.34);
   return clamp(z, -23.9, 23.9); }
 
+/* a thread's water stands four centimetres under the floor it runs on, whatever the plan's line says, or it would stand up in the air; in the Hole there is none, for the sea never leaves it */
+noThreads = true; for (const t of THREADS) { const up = t.z[0] < t.z[t.z.length - 1], n = t.pts.length; for (let i = 0; i < n; i++) { const a = t.pts[Math.max(0, i - 1)], b = t.pts[Math.min(n - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let lo = 99; for (const u of [-1.7, -1, -.5, 0, .5, 1, 1.7]) lo = Math.min(lo, height(t.pts[i][0] - (b[1] - a[1]) / L * u * t.half, t.pts[i][1] + (b[0] - a[0]) / L * u * t.half)); t.z[i] = Math.min(t.z[i], lo - .04); } for (let i = 1; i < n; i++) if (!up) t.z[i] = Math.min(t.z[i], t.z[i - 1]); for (let i = n - 2; i >= 0; i--) if (up) t.z[i] = Math.min(t.z[i], t.z[i + 1]); } noThreads = false;
+
 /* still water: the threads, the ditches, the pans. A level, or null */
 function still(x, y) {
-  let s = null; for (const t of THREADS) if (near(x, y, t.pts, 3)) { const [q, b] = zline(x, y, t.pts, t.z); if (q < t.half * 1.5) s = s == null ? b : Math.max(s, b); }
+  let s = null; for (const t of THREADS) if (near(x, y, t.pts, 3)) { const [q, b] = zline(x, y, t.pts, t.z); if (b > -5.05 && q < t.half * 1.5) s = s == null ? b : Math.max(s, b); }
   for (const c of P.ditches) if (s == null && near(x, y, c.pts, 2) && lined(x, y, c.pts) < c.half + .4) s = c.water;
   for (const p of P.pans) if (s == null && Math.abs(x - p.c[0]) < 9 && Math.abs(y - p.c[1]) < 7 && Math.hypot((x - p.c[0]) / p.r[0], (y - p.c[1]) / p.r[1]) < 1.4) s = 3.94;
   return s != null && height(x, y) < s - .01 ? s : null; }
