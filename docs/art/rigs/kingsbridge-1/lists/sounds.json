@@ -12,7 +12,7 @@
   {"id":"sound.kbr_joints","step":3,"what":"wheels over the rail joints: two and two, slower and slower","at":"every car that rolls","reach":70,"loop":true,"when":"while a train runs"},
   {"id":"sound.kbr_yard_bell","step":3,"what":"the yard engine's bell, rung at every crossing","at":"the yard engine","reach":140,"hours":[[7,12],[13,18]],"when":"work"},
   {"id":"sound.kbr_crossing_bell","step":3,"what":"the crossing bell, quick and thin, while the gates are down","at":[16,-23],"reach":90,"when":"while a crossing's gates are down"},
-  {"id":"sound.kbr_crossing_bell_2","step":3,"what":"the same bell at the harbour road crossing","at":[16,39.6],"reach":90,"when":"while a crossing's gates are down"},
+  {"id":"sound.kbr_crossing_bell_2","step":4,"what":"the same bell at the harbour road crossing","at":[16,39.6],"reach":90,"when":"while a crossing's gates are down"},
   {"id":"sound.kbr_retarder","step":3,"what":"a brakeman's wheel, a squeal, and one car rolling by itself into the rest of its train","at":[[-300,42],[-150,42]],"reach":130,"hours":[[7,12],[13,18]],"when":"work"},
   {"id":"sound.kbr_turntable","step":3,"what":"the table going round: iron on iron, two people breathing","at":[-330,92],"reach":50,"every":"the table turns"},
   {"id":"sound.kbr_boiler_tubes","step":3,"what":"steam blown down in the roundhouse, when one of the old engines is made ready","at":[-330,104],"reach":80,"hours":[[4,7]],"when":"train"},

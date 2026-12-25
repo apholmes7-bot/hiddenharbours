@@ -16,8 +16,8 @@ needs is in [the intake](../art/kingsbridge-1-intake.md).
 
 ![Two layouts](../art/rigs/kingsbridge-1/review/01-two-layouts.png)
 
-**A, the comb** (taken). Three long piers reach east into a harbour of our own. Ships lie along the south sides, so the player sees the whole ship
-and the train beside her. Main Street starts at the station square, bends once, and then runs dead straight for 260 m to the water. The tall things stand north of their piers and hide only
+**A, the comb** (taken). Three long piers reach east into a harbour of our own. The ships at work lie along the south sides, so the player sees the whole ship
+and the train beside her; two berths are on north sides, for waiting and for oil and iron. Main Street starts at the station square, bends once, and then runs dead straight for 260 m to the water. The tall things stand north of their piers and hide only
 their own back yards. The yard lies between the town and the mill, so the crossings are places where people meet.
 
 **B, the long wharf.** One quay 650 m long faces south with every track in a row behind it. It has the finer line of rail. But its
@@ -101,8 +101,8 @@ ordinary blue-grey, as a stand-in, so whoever builds the two must let the colour
 
 - **The railway** leaves west into the forest. Trains come and go; a person who follows the line is turned back at the west cabin, the signal house at the end of the yard.
 - **The west road** leaves the same way. It is shut at the edge by a gate and a stack of ties: the bridge further on is being mended.
-- **The road north** we do offer. Port St. Aubin's south shore road already ends at our edge, at world (-3310, -160). So the old coast road crosses the creek and meets it. It
-  is an earth road for carts and people on foot, never for the long trucks, so ships keep their work. In a hard winter, when the river is frozen, it is how Port St. Aubin is reached at all.
+- **The road north** we do offer. Port St. Aubin's south shore road already ends at our edge, at world (-3310, -160). So the old coast road crosses the creek and meets it. Our
+  piece is gravel, and lorries use it as far as the mill; beyond the edge it is an earth road for carts and people on foot. The long trucks never take it, so ships keep their work. In a hard winter, when the river is frozen, it is how Port St. Aubin is reached at all.
 - **A path along the shore** goes south towards Cobb's Flats, as the chart wishes. Our land ends 180 m short of it, because we used less of the room. Until somebody draws that strip the path stops at our edge.
 
 ### Ground we kept free
@@ -252,7 +252,7 @@ Fifth Street, Station Street, Rink Street, Bridge Street (the south end of the s
 
 ## 5. With care
 
-Many families from many places live and work here side by side. The art shows them by what they do today and never by costume. The churches are of several kinds, and none stands above the others.
+Many families from many places live and work here side by side. The art shows them by what they do today and never by costume. The churches are of several kinds, and none is given the place of honour.
 
 This coast has been home to First Nations for thousands of years, the Mi'kmaq among them. We drew and named no community, clothing, boat or custom, and we filled that gap with nothing. Before this region is built, a reader from the
 communities concerned should be asked:

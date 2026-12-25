@@ -15,8 +15,8 @@ The words are in [docs/design/kingsbridge.md](../../../design/kingsbridge.md), a
 | `scenes/` | the drawing of any window at any hour (`run.cjs`), the first picture, the twelve key scenes, the city from above, the strips at the sea edge |
 | `bake/` | every new piece as finished pictures: day, snow, lit windows, normals and heights, and `kingsbridge.json`, which says where each one lies |
 | `lists/` | the lists for the game side, made from the same numbers |
-| `lib/` | the drawing tools. Taken over from the Port St. Aubin, Harbour Mouth and New Scotland folders, and added to |
-| `checks/` | what is checked, each with `--prove`, which spoils it once on purpose |
+| `lib/` | the drawing tools. Taken over from the Port St. Aubin, East Point and New Scotland folders, and added to |
+| `checks/` | what is checked. `ground.cjs` and `art.cjs` take `--prove`, which spoils every check once on purpose |
 
     node ground/build.cjs            the ground files, plan.json, seams.json (20 seconds)
     node bake.cjs                    bake/ (a minute)
@@ -30,7 +30,7 @@ The words are in [docs/design/kingsbridge.md](../../../design/kingsbridge.md), a
     node checks/ground.cjs --prove; node checks/art.cjs --prove           the checks (five minutes; --quick leaves out drawing all of it twice)
 
 In order: ground, bake, lists, scenes, sheets. Everything is in the region's own metres: x east, y north, centre (0, 0), 1,120 x 640 m. World = region + (-3620, -480).
-Only Node and its own modules; a browser that runs without a window sets the words on the sheets (`lib/sheet.cjs`). The same seed draws the same picture, byte for byte. `lib/cache/` is made while drawing and is not kept; `KBR_FRESH=1` draws without it.
+Drawing, lists and checks need only Node and its own modules. The three commands for the sheets also need a browser that runs without a window, to set the words; `lib/sheet.cjs` says which, and stops with a plain sentence where it is missing. The same seed draws the same picture, byte for byte. `lib/cache/` is made while drawing and is not kept; `KBR_FRESH=1` draws without it.
 
-**What is not ours.** People, ships, road vehicles, birds, trees and plants are drawn by the kits beside this folder, loaded and never changed. The workers' houses are new designs for the outskirts' house builder.
-`scenes/others/` holds the other ports in black and one screen of each, cut from Port St. Aubin's own sheet of the same name; Finnigan's Landing and New Scotland on sheets 5 and 6 are their own finished pictures.
+**What is not ours.** People, ships, road vehicles but for the town bus, birds, trees and plants are drawn by the kits beside this folder, loaded and never changed. The workers' houses are new designs for the house builder of North Creek.
+`scenes/others/` holds the other ports in black and one screen of each, cut from Port St. Aubin's own sheet of the same name; both other cities on sheet 5, and Finnigan's Landing on sheet 6, are their own finished pictures.
