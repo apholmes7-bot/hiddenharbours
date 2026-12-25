@@ -1,0 +1,7 @@
+'use strict';
+/* node scenes/scenes.cjs <n|all> [out.png]    the key scenes, 800 x 448: the region as the lists have it at that hour, and what only that moment has (a boat under way, spray, rain, fog) */
+const path = require('path'), St = require('../lib/stage.cjs'), P = require('../ground/places.cjs'), W = require('./world.cjs'), C = require('../lib/cells.cjs'), FX = {}, MORE = {};
+const NOW = { 1: { t: 5.8, wx: 'fog', season: 'summer' }, 2: { t: 10, wx: 'day', season: 'summer' }, 3: { t: 5, wx: 'dawn', season: 'summer' }, 4: { t: 11, wx: 'day', season: 'summer' }, 5: { t: 13.5, wx: 'day', season: 'summer' }, 6: { t: 14.5, wx: 'day', season: 'summer' }, 7: { t: 15, wx: 'day', season: 'summer' }, 8: { t: 13, wx: 'storm', season: 'autumn' }, 9: { t: 21.5, wx: 'night', season: 'summer' }, 10: { t: 8.5, wx: 'day', season: 'winter' } };
+function scene(n, box) { const q = P.scenes[n - 1], now = NOW[n], s = St.open(box || q.box, q.hour, { season: now.season }); W.all(s, now); if (MORE[n]) MORE[n](s, now); return s.finish(FX[n] && ((v) => FX[n](v, s))); }
+module.exports = { scene, NOW, MORE, FX };
+if (require.main === module) { const [, , n, out, ...b] = process.argv; for (const k of n === 'all' ? Object.keys(NOW) : [n]) { const t = Date.now(), r = scene(+k, b.length === 4 ? b.map(Number) : null), f = out || path.join(__dirname, `scene-${String(k).padStart(2, '0')}-${P.scenes[k - 1].id.slice(13)}.png`); St.save(f, r); console.log(k, r.w, r.h, 'lamps ' + r.lamps, ((Date.now() - t) / 1000).toFixed(1) + ' s', f); } }
