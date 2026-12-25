@@ -19,5 +19,10 @@ a thing goes back to its scene spot. Repair drops rows with no name or place, se
 for a thing that is in a hand or on a deck.
 
 The upgrade adds an empty list and changes nothing else. v34 is kept for the notebook's conversations, which add
-their own list; either step may land first. An older build loses the places and no contents but a can's litres.
-The next schema change takes v36.
+their own list; either step may land first. The next schema change takes v36.
+
+**Between builds.** A build that does not know this step still opens a v35 file: it writes it back under its own
+number (33 or 34) without `GroundItems`, so the things go back to their scene spots and a can's litres are lost.
+The build with v35 then adds an empty list; it cannot bring them back. The same holds the other way for a v34 list a
+build with only v35 does not know. So saves must not travel between a build with only one of the two steps and any
+other until v34 and v35 are both in main. No catch, money or owned thing is lost either way.
