@@ -1,0 +1,620 @@
+{
+ "schema": "hidden-harbours/strait-timeline@1",
+ "lane": {
+  "id": "lane.strait",
+  "metres": 2654
+ },
+ "rule": "minutes are real minutes at each boat's cruise; one hour by the clock is 75 real seconds, so a tanker that leaves at five in the morning meets the dark at the landfall bell",
+ "sun": {
+  "rises": 5.5,
+  "sets": 21.5,
+  "dark": 22
+ },
+ "boats": {
+  "tanker": {
+   "minutes": 24.3,
+   "hoursByTheClock": 19.4
+  },
+  "packet": {
+   "minutes": 19.9,
+   "hoursByTheClock": 15.9
+  },
+  "longliner": {
+   "minutes": 18.1,
+   "hoursByTheClock": 14.5
+  },
+  "cape": {
+   "minutes": 15,
+   "hoursByTheClock": 12
+  },
+  "skiff": {
+   "minutes": 15.3,
+   "hoursByTheClock": 12.2
+  },
+  "dory": {
+   "minutes": 21.8,
+   "hoursByTheClock": 17.4
+  }
+ },
+ "out": {
+  "tanker": [
+   {
+    "id": "stop.harbour",
+    "name": "The harbour closes behind you",
+    "metres": 100,
+    "minute": 0.9,
+    "clock": "05:45"
+   },
+   {
+    "id": "stop.lane_1",
+    "name": "Lane buoy 1",
+    "metres": 450,
+    "minute": 4.1,
+    "clock": "08:20"
+   },
+   {
+    "id": "stop.tide_line",
+    "name": "The tide line at the far-end gate",
+    "metres": 807,
+    "minute": 7.4,
+    "clock": "10:55"
+   },
+   {
+    "id": "stop.light_vessel",
+    "name": "The light vessel: the roads part",
+    "metres": 1104,
+    "minute": 10.1,
+    "clock": "13:05"
+   },
+   {
+    "id": "stop.bird_rock",
+    "name": "The bird rock and buoy 2",
+    "metres": 1471,
+    "minute": 13.5,
+    "clock": "15:45"
+   },
+   {
+    "id": "stop.whistle",
+    "name": "The whistle buoy, over the deepest water",
+    "metres": 1750,
+    "minute": 16,
+    "clock": "17:50"
+   },
+   {
+    "id": "stop.lane_3",
+    "name": "Lane buoy 3 and the flag buoys",
+    "metres": 2060,
+    "minute": 18.9,
+    "clock": "20:05"
+   },
+   {
+    "id": "stop.landfall",
+    "name": "The landfall bell",
+    "metres": 2360,
+    "minute": 21.6,
+    "clock": "22:15"
+   },
+   {
+    "id": "stop.land",
+    "name": "Grey rock and black trees",
+    "metres": 2640,
+    "minute": 24.2,
+    "clock": "00:20"
+   }
+  ],
+  "cape": [
+   {
+    "id": "stop.harbour",
+    "name": "The harbour closes behind you",
+    "metres": 100,
+    "minute": 0.6,
+    "clock": "07:25"
+   },
+   {
+    "id": "stop.lane_1",
+    "name": "Lane buoy 1",
+    "metres": 450,
+    "minute": 2.6,
+    "clock": "09:00"
+   },
+   {
+    "id": "stop.tide_line",
+    "name": "The tide line at the far-end gate",
+    "metres": 807,
+    "minute": 4.6,
+    "clock": "10:40"
+   },
+   {
+    "id": "stop.light_vessel",
+    "name": "The light vessel: the roads part",
+    "metres": 1104,
+    "minute": 6.3,
+    "clock": "12:00"
+   },
+   {
+    "id": "stop.bird_rock",
+    "name": "The bird rock and buoy 2",
+    "metres": 1471,
+    "minute": 8.3,
+    "clock": "13:40"
+   },
+   {
+    "id": "stop.whistle",
+    "name": "The whistle buoy, over the deepest water",
+    "metres": 1750,
+    "minute": 9.9,
+    "clock": "14:55"
+   },
+   {
+    "id": "stop.lane_3",
+    "name": "Lane buoy 3 and the flag buoys",
+    "metres": 2060,
+    "minute": 11.7,
+    "clock": "16:20"
+   },
+   {
+    "id": "stop.landfall",
+    "name": "The landfall bell",
+    "metres": 2360,
+    "minute": 13.4,
+    "clock": "17:40"
+   },
+   {
+    "id": "stop.land",
+    "name": "Grey rock and black trees",
+    "metres": 2640,
+    "minute": 15,
+    "clock": "19:00"
+   }
+  ]
+ },
+ "home": {
+  "tanker": [
+   {
+    "id": "stop.land",
+    "name": "Grey rock and black trees",
+    "metres": 14,
+    "minute": 0.1,
+    "clock": "05:05"
+   },
+   {
+    "id": "stop.landfall",
+    "name": "The landfall bell",
+    "metres": 294,
+    "minute": 2.7,
+    "clock": "07:10"
+   },
+   {
+    "id": "stop.lane_3",
+    "name": "Lane buoy 3 and the flag buoys",
+    "metres": 594,
+    "minute": 5.4,
+    "clock": "09:20"
+   },
+   {
+    "id": "stop.whistle",
+    "name": "The whistle buoy, over the deepest water",
+    "metres": 904,
+    "minute": 8.3,
+    "clock": "11:35"
+   },
+   {
+    "id": "stop.bird_rock",
+    "name": "The bird rock and buoy 2",
+    "metres": 1183,
+    "minute": 10.8,
+    "clock": "13:40"
+   },
+   {
+    "id": "stop.light_vessel",
+    "name": "The light vessel: the roads part",
+    "metres": 1550,
+    "minute": 14.2,
+    "clock": "16:20"
+   },
+   {
+    "id": "stop.tide_line",
+    "name": "The tide line at the far-end gate",
+    "metres": 1847,
+    "minute": 16.9,
+    "clock": "18:30"
+   },
+   {
+    "id": "stop.lane_1",
+    "name": "Lane buoy 1",
+    "metres": 2204,
+    "minute": 20.2,
+    "clock": "21:10"
+   },
+   {
+    "id": "stop.harbour",
+    "name": "The harbour closes behind you",
+    "metres": 2554,
+    "minute": 23.4,
+    "clock": "23:45"
+   }
+  ],
+  "cape": [
+   {
+    "id": "stop.land",
+    "name": "Grey rock and black trees",
+    "metres": 14,
+    "minute": 0.1,
+    "clock": "07:05"
+   },
+   {
+    "id": "stop.landfall",
+    "name": "The landfall bell",
+    "metres": 294,
+    "minute": 1.7,
+    "clock": "08:20"
+   },
+   {
+    "id": "stop.lane_3",
+    "name": "Lane buoy 3 and the flag buoys",
+    "metres": 594,
+    "minute": 3.4,
+    "clock": "09:40"
+   },
+   {
+    "id": "stop.whistle",
+    "name": "The whistle buoy, over the deepest water",
+    "metres": 904,
+    "minute": 5.1,
+    "clock": "11:05"
+   },
+   {
+    "id": "stop.bird_rock",
+    "name": "The bird rock and buoy 2",
+    "metres": 1183,
+    "minute": 6.7,
+    "clock": "12:20"
+   },
+   {
+    "id": "stop.light_vessel",
+    "name": "The light vessel: the roads part",
+    "metres": 1550,
+    "minute": 8.8,
+    "clock": "14:00"
+   },
+   {
+    "id": "stop.tide_line",
+    "name": "The tide line at the far-end gate",
+    "metres": 1847,
+    "minute": 10.5,
+    "clock": "15:25"
+   },
+   {
+    "id": "stop.lane_1",
+    "name": "Lane buoy 1",
+    "metres": 2204,
+    "minute": 12.5,
+    "clock": "17:00"
+   },
+   {
+    "id": "stop.harbour",
+    "name": "The harbour closes behind you",
+    "metres": 2554,
+    "minute": 14.5,
+    "clock": "18:35"
+   }
+  ]
+ },
+ "ferries": {
+  "speed": 6,
+  "meet": {
+   "clock": "12:20",
+   "metres": 809
+  }
+ },
+ "stops": [
+  {
+   "id": "stop.harbour",
+   "name": "The harbour closes behind you",
+   "d": 100,
+   "seen": "far",
+   "see": {
+    "day": "the last pair of harbour buoys, then only water ahead",
+    "night": "the harbour's red and green lights draw together astern",
+    "fog": "the two buoys, one each side, and nothing past them"
+   },
+   "hear": {
+    "day": "the town's gulls give up and turn back",
+    "night": "your own engine",
+    "fog": "East Point's horn on the right, three seconds long"
+   },
+   "do": {
+    "day": "set the course: a little south of east",
+    "night": "switch your side lights on; note the hour",
+    "fog": "slow down; count the horn, every half minute"
+   },
+   "home": {
+    "day": "the harbour buoys open like a gate, the lighthouse over them",
+    "night": "red to the right, green to the left: steer between",
+    "fog": "the first buoy comes up close; then the city's own bell",
+    "do": "choose: the city's quay, or straight on to your own wharf"
+   }
+  },
+  {
+   "id": "stop.lane_1",
+   "name": "Lane buoy 1",
+   "d": 450,
+   "seen": "near",
+   "see": {
+    "day": "a red and white pillar in the middle of the lane, a gull on it. On the right the last of East Point: its light, small and white",
+    "night": "one long white flash every ten seconds",
+    "fog": "her stripes at thirty metres, and East Point already gone"
+   },
+   "hear": {
+    "day": "the chop slapping under her float",
+    "night": "the same, closer than you thought",
+    "fog": "the horn again, now behind your shoulder"
+   },
+   "do": {
+    "day": "pass her on either side; look back once",
+    "night": "count her: ten seconds and she is the right one",
+    "fog": "take your bearing from her for the next"
+   },
+   "home": {
+    "day": "East Point's light on the left: first sight of home",
+    "night": "her long flash, with the harbour's glow low behind it",
+    "fog": "the horn grows louder: you are in",
+    "do": "tell the harbour you are coming, if the radio is there"
+   }
+  },
+  {
+   "id": "stop.tide_line",
+   "name": "The tide line at the far-end gate",
+   "d": 807,
+   "seen": "near",
+   "see": {
+    "day": "a seam across the sea: green water, then blue. Weed, feathers, a log, a lost hatch board; porpoise feeding along it. A can and a cone, and the tree tops of East Point's far end",
+    "night": "weed sliding through your own deck light; black tree tops where there are no stars",
+    "fog": "the weed first, so you know the gate is here; then the can"
+   },
+   "hear": {
+    "day": "terns, and the porpoise breathing",
+    "night": "a breath, somewhere to the left",
+    "fog": "water running past the can"
+   },
+   "do": {
+    "day": "photograph the porpoise; pick up the hatch board. At twenty past twelve the two ferries meet here",
+    "night": "keep a man forward for logs",
+    "fog": "pass between can and cone, close to the can"
+   },
+   "home": {
+    "day": "the water turns green: the bay is near",
+    "night": "the tree tops on the left hand now",
+    "fog": "the weed, and warmer air",
+    "do": "photograph the ferries if it is noon"
+   }
+  },
+  {
+   "id": "stop.light_vessel",
+   "name": "The light vessel: the roads part",
+   "d": 1104,
+   "seen": "near",
+   "see": {
+    "day": "a stout red ship that never goes anywhere, two boats on her side, washing on a line, somebody waving. South of her a mast stands out of the water, if the tide is low",
+    "night": "three white flashes every twenty seconds; her cabin windows, warm and low",
+    "fog": "a red wall, all at once, higher than you; a lamp over it with a ring round it"
+   },
+   "hear": {
+    "day": "a hammer chipping rust; the cook's radio",
+    "night": "her generator, and a door",
+    "fog": "her horn: two deep blasts every minute. You feel it in the deck"
+   },
+   "do": {
+    "day": "turn to the south-east. Or hail her; bring mail, papers, fresh bread; ask about the weather. Ships for the north and for the west leave you here",
+    "night": "turn when she is abeam",
+    "fog": "stop, sound your horn, and wait for hers; then turn"
+   },
+   "home": {
+    "day": "the same wave from the same deckhand",
+    "night": "the light you have steered on for an hour is suddenly a ship",
+    "fog": "her horn from ten minutes off, then the red wall",
+    "do": "turn to the west; take her letters home"
+   }
+  },
+  {
+   "id": "stop.bird_rock",
+   "name": "The bird rock and buoy 2",
+   "d": 1471,
+   "seen": "near",
+   "see": {
+    "day": "a grey rock with ledges as white as paint, and a cloud over it that is birds. The red buoy stands before it, a green can across the lane",
+    "night": "two red flashes every six seconds; behind them something pale",
+    "fog": "birds, low and quick, all going one way: the rock is that way"
+   },
+   "hear": {
+    "day": "ten thousand birds, a full minute before you see them",
+    "night": "a mutter, all night",
+    "fog": "the noise, and the smell"
+   },
+   "do": {
+    "day": "photograph gannets diving, seals on the low ledge. Fish the edge, cod and pollock, but stay off the rock",
+    "night": "keep the red buoy between you and the pale thing",
+    "fog": "steer for the quiet side"
+   },
+   "home": {
+    "day": "the white rock ahead for five minutes",
+    "night": "red on your right hand: the way home",
+    "fog": "the noise on the right, and growing",
+    "do": "keep the red buoy on your right hand"
+   }
+  },
+  {
+   "id": "stop.whistle",
+   "name": "The whistle buoy, over the deepest water",
+   "d": 1750,
+   "seen": "heard",
+   "see": {
+    "day": "nothing at all, all round, for the first time; then a red and white cage that breathes. In summer a tall breath of spray, and a long back",
+    "night": "stars to the water on every side",
+    "fog": "nothing. That is why she whistles"
+   },
+   "hear": {
+    "day": "a low moan each time the swell lifts her",
+    "night": "the moan, from far off; then a whale's breath, very near",
+    "fog": "the moan; steer so that it comes from straight ahead"
+   },
+   "do": {
+    "day": "stop the engine. Whales come to a quiet boat; watch, photograph, never chase",
+    "night": "stop, and listen",
+    "fog": "pass close; then lose her astern"
+   },
+   "home": {
+    "day": "the same emptiness, but now you know what comes after it",
+    "night": "the light vessel's three flashes begin, low ahead",
+    "fog": "the moan, then the birds",
+    "do": "stop the engine once more"
+   }
+  },
+  {
+   "id": "stop.lane_3",
+   "name": "Lane buoy 3 and the flag buoys",
+   "d": 2060,
+   "seen": "near",
+   "see": {
+    "day": "orange and black flags in a row on the right, each leaning its own way, and a dragger or a longliner working down them; then buoy 3",
+    "night": "white, a short flash and a long one, every eight seconds; a working boat lit like a kitchen",
+    "fog": "one flag, close, then the next: somebody's gear"
+   },
+   "hear": {
+    "day": "a winch, and gulls quarrelling behind the boat",
+    "night": "the winch again, over dark water",
+    "fog": "an engine you cannot place, that stops when yours does"
+   },
+   "do": {
+    "day": "keep outside the flags; buy or swap fish, wave; set your own line on the shell bottom",
+    "night": "read the two flashes, so you do not take her for buoy 1",
+    "fog": "sound your horn; something answers"
+   },
+   "home": {
+    "day": "the flags on the left hand",
+    "night": "the short flash and the long",
+    "fog": "the flags, one by one",
+    "do": "see whose gear it is"
+   }
+  },
+  {
+   "id": "stop.landfall",
+   "name": "The landfall bell",
+   "d": 2360,
+   "seen": "heard",
+   "see": {
+    "day": "shearwaters low over the swell, the water going from slate to green; a bell cage, leaning",
+    "night": "low ahead, two white flashes every ten seconds: New Scotland",
+    "fog": "a grey glow that comes twice and goes"
+   },
+   "hear": {
+    "day": "the bell: four hammers and no beat",
+    "night": "the bell, before you are ready for it",
+    "fog": "the bell; and very far off, surf"
+   },
+   "do": {
+    "day": "turn due east. From here the buoys are New Scotland's: green to the left, red to the right",
+    "night": "line up the two leading lights",
+    "fog": "stop at the bell until the glow tells you which side"
+   },
+   "home": {
+    "day": "the last bell; past it the red ones are on your right hand, all the way home",
+    "night": "turn to the north-west; the light goes out behind you",
+    "fog": "the bell, then nothing for three minutes",
+    "do": "turn to the north-west and set the course home"
+   }
+  },
+  {
+   "id": "stop.land",
+   "name": "Grey rock and black trees",
+   "d": 2640,
+   "seen": "near",
+   "see": {
+    "day": "grey granite with a black line round its foot, dark spruce to the edge, a stone tower. Another country",
+    "night": "the tower's light going over your head; the town's lamps climbing the hill",
+    "fog": "rock, close, and the breakwater's end"
+   },
+   "hear": {
+    "day": "surf on stone, a crane, somebody whistling at work",
+    "night": "the town's clock",
+    "fog": "surf on the left, quiet water ahead: go to the quiet"
+   },
+   "do": {
+    "day": "six more minutes to the quay",
+    "night": "the same",
+    "fog": "the same, slowly"
+   },
+   "home": {
+    "day": "the headland slides by; ahead, no land at all",
+    "night": "the leading lights in line behind you",
+    "fog": "the breakwater's end, then white",
+    "do": "check the tank and the forecast: this is the last place to ask"
+   }
+  }
+ ],
+ "chances": [
+  {
+   "id": "chance.ferries",
+   "when": "every day at 12:20",
+   "where": [
+    3084,
+    117
+   ],
+   "what": "the two sister ferries pass port side to port side, and both sound one long blast"
+  },
+  {
+   "id": "chance.sleeper",
+   "when": "two days in five",
+   "where": [
+    3120,
+    316
+   ],
+   "what": "a cargo ship lies at anchor and waits for her tide. In a north wind she swings close to the lane and you can read the marks on her bow; in a south wind she is a lamp over the water"
+  },
+  {
+   "id": "chance.draggers",
+   "when": "most mornings, half past four",
+   "where": [
+    2700,
+    640
+   ],
+   "what": "East Point's draggers stand out in line for the north road"
+  },
+  {
+   "id": "chance.whales",
+   "when": "High Summer and the Turn, one crossing in three",
+   "where": [
+    3800,
+    -560
+   ],
+   "what": "a minke or a humpback at the whistle"
+  },
+  {
+   "id": "chance.mail",
+   "when": "once a week",
+   "where": [
+    3420,
+    150
+   ],
+   "what": "the light vessel hoists a basket on a boom: she has letters to go"
+  },
+  {
+   "id": "chance.lost_buoy",
+   "when": "after a gale",
+   "where": [
+    3100,
+    262
+   ],
+   "what": "a lost buoy on its side in the tide line, its lamp still turning"
+  },
+  {
+   "id": "chance.gale",
+   "when": "when the sea stands at Gale",
+   "where": [
+    3650,
+    -290
+   ],
+   "what": "the lane is open, but big ships go to the waiting ground and small ones stay home; the light vessel asks each boat by name how she does"
+  }
+ ]
+}
