@@ -62,6 +62,8 @@ namespace HiddenHarbours.Tests.EditMode
             "_RippleSpeed", "_WhitecapCollapseRate", "_RippleStrength", "_WakeFoamStrength",
         };
 
+        const string BendMaterial = "Assets/_Project/Art/Materials/Water.mat";
+
         static readonly string[] PhaseReaders =
         {
             "_SwellReadStrength", "_SwellFaceShade", "_EnvelopeBandStrength", "_FoamConvergenceStrength",
@@ -632,8 +634,14 @@ namespace HiddenHarbours.Tests.EditMode
             // red shot taken a few frames apart; any live layer between them is measured as "surf". A
             // fixture must own its clock (the #697 lesson), and the precondition below proves it does.
             if (!d.LiveChurn)
+            {
                 foreach (string key in FrozenLayers)
                     block.SetFloat(key, 0f);
+                // The breaker's bent edge changes its shape slowly (its .w, metres a second). The bend stays, its clock stops.
+                Vector4 bend = AssetDatabase.LoadAssetAtPath<Material>(BendMaterial).GetVector("_SurfEdgeBend");
+                bend.w = 0f;
+                block.SetVector("_SurfEdgeBend", bend);
+            }
             // The passthrough arms: the water UNDER the sheet must not read the published phases either
             // (the swell read, the face shade, the envelope bands, the convergence foam, the wind's caps and
             // the glitter all do), or the estimator sees THEIR motion through the sheet's partial cover
