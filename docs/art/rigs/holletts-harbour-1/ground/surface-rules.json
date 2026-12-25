@@ -1,0 +1,32 @@
+{
+ "schema": "hidden-harbours/land-starter-paint@1",
+ "bands": [
+  {
+   "below": -9,
+   "channel": 6
+  },
+  {
+   "below": -2.4,
+   "channel": 5
+  },
+  {
+   "below": -0.5,
+   "channel": 17
+  },
+  {
+   "below": 1.3,
+   "channel": 13
+  },
+  {
+   "below": 3,
+   "channel": 12
+  },
+  {
+   "below": 65,
+   "channel": 22
+  }
+ ],
+ "marsh": [],
+ "stillChannel": 6,
+ "stone": "dark: Ledge, Shelf, Talus, Shingle, Rockweed and Irishmoss take this place's own seven tones, #17161a to #7e7671"
+}
