@@ -9,6 +9,10 @@
 > `progression-and-housing.md`, `art-and-audio-bible.md`, and the ADRs
 > `../adr/0002-procedural-vs-handcrafted.md`, `../adr/0003-data-driven-content.md`.
 
+> **Names — owner, 2026-12-24.** The far waters carry their new names here; the table old to new is in
+> `../vision-and-pillars.md` §5.3. **Coddle Cove is retired (owner, 2026-12-24).** St Peters is the home island, for good. Where this
+> doc still speaks of Coddle Cove it describes the retired place: read St Peters for home.
+
 ---
 
 ## 1. Purpose & scope
@@ -46,8 +50,8 @@ lobster traps, working wharves.
 > St Peters; **Governors Island** (uninhabited, rock-fringed) mid-bay; **East Point** — which
 > **replaces the retired Port Greywick** — as the commercial fishing port on the east shore;
 > **Finnigan's Landing** (the main city, all hulls, late game) up the channel off the north shore;
-> **New Scotland** across the strait SE as the cargo run. The far arc (the Banks, Ironbound, the
-> Smother…) keeps its slots; its placement is unruled. The live map and build order:
+> **New Scotland** across the strait SE as the cargo run. The far arc (the Banks, Gannet Head,
+> Bell Bank…) keeps its slots; its placement is unruled. The live map and build order:
 > [`world-map-plan.md`](world-map-plan.md); canon: `../vision-and-pillars.md` §5.3 amendment. The
 > sketch below is kept for the gradient it still teaches — read "Port Greywick" as East Point /
 > Finnigan's Landing per the split.
@@ -55,7 +59,7 @@ lobster traps, working wharves.
 ```
                               ~ open North Atlantic ~
 
-        IRONBOUND  ·  ·  ·  ·  ·  ·  ·  THE SMOTHER (fogbank, far)
+        GANNET HEAD  ·  ·  ·  ·  ·  ·  BELL BANK (fogbank, far)
         (outer storm islands)                  ·
               \                                ·
                \                              ·
@@ -63,19 +67,19 @@ lobster traps, working wharves.
           (offshore grounds)                  /
                 |                             /
                 |                            /
-            FUNDY RIPS  (narrows, fierce current)
+            FRASER'S PASSAGE  (narrows, fierce current)
                 |
-   THE DROWNDED LANDS ——— THE SUNKERS  (reef field)
+   COBB'S FLATS ————————— SHAG ROCKS   (reef field)
      (tidal flats)             |
             \                  |
              \                 |
-              PORT GREYWICK ———+——— CODDLE COVE   ← M1 slice start; home base in the full arc
-              (market town)    |    (home harbour, sailed to AFTER the dory is repaired)
+              PORT GREYWICK ———+——— CODDLE COVE   ← RETIRED 2026-12-24 (owner)
+              (market town)    |    (was the home harbour)
                                ·
                  (tide-gated SANDBAR — bares as a walking path at low water)
                                ·
                         ST PETERS ISLAND   ← the opening (M2 prologue)
-                        (home island, tide-gated)
+                        (the home island for good, tide-gated)
 
         ←——— sheltered, shallow, inshore        offshore, deep, dangerous ———→
 ```
@@ -84,9 +88,9 @@ lobster traps, working wharves.
 > `../roadmap.md`).** The arc is now **DECIDED** (owner-ratified 2026; amended 2026-11-23): **St Peters,
 > the first week (buy the broken dory on the island from Basil Samson and mend her by hand; rod, bait and
 > the cod licence on the island; row and fish) → [the island gate; walk the tide-gated sandbar] → Nine
-> Mile Creek → Coddle Cove (it becomes the home base).** Until the gate, the other regions are closed by
+> Mile Creek → home to St Peters.** *(Amended 2026-12-24: it was Coddle Cove, now retired.)* Until the gate, the other regions are closed by
 > weather only (canon §5.3's 2026-11-23 amendment). St Peters **prepends** the arc
-> **without deleting** the Coddle Cove opening — Coddle Cove stays central and **everything built for
+> *(as written before 2026-12-24)* **without deleting** the Coddle Cove opening — Coddle Cove stays central and **everything built for
 > it is reused**; it is simply **reordered** to be the home you *arrive at* once the dory is yours
 > (it remains the **M1 vertical-slice** start). St Peters links to the mainland **only across a
 > tide-gated SANDBAR at low water** (pure P1): the **first crossing is on foot to Nine Mile Creek**, at
@@ -95,7 +99,7 @@ lobster traps, working wharves.
 
 The deliberate design gradient runs **bottom-left to top-right**: from sheltered, shallow,
 forgiving, populated inshore water (Coddle Cove, Nine Mile Creek) outward and upward to open, deep,
-lonely, lethal water (The Banks, Ironbound, The Smother). This gradient is the spine of
+lonely, lethal water (The Banks, Gannet Head, Bell Bank). This gradient is the spine of
 progression (P2) and of escalating danger (P5). The player literally sails *up the difficulty
 curve* as they sail away from home.
 
@@ -105,8 +109,8 @@ curve* as they sail away from home.
 single most important structural decision in this doc, so it is spelled out fully.
 
 - **Within a region, the sea is fully contiguous and free.** You sail a continuous water
-  surface, with no invisible walls inside the playable area. Coddle Cove, The Sunkers, and the
-  inshore edge of The Drownded Lands form one continuous **Inshore cluster** you can roam
+  surface, with no invisible walls inside the playable area. Coddle Cove, Shag Rocks, and the
+  inshore edge of Cobb's Flats form one continuous **Inshore cluster** you can roam
   without a loading transition once they are unlocked. Contiguity is what sells "a place,"
   and free local sailing is what makes tide and wind feel like forces you fight in real space
   (P1), not menu states.
@@ -115,7 +119,7 @@ single most important structural decision in this doc, so it is spelled out full
   (a channel mouth, a strait, a sea-lane buoy line) that streams the next cluster in. The
   player still *drives the boat through* the passage (it is not a teleport menu), but the
   passage is where we hide a streaming load and a difficulty/identity gate. Examples: the mouth
-  of Coddle Cove opening to The Sunkers; the strait into the **Fundy Rips**; the run offshore
+  of Coddle Cove opening to Shag Rocks; the strait into **Fraser's Passage**; the run offshore
   to **The Banks**.
 
 - **Far/late regions can also be reached by a "set a course" fast-travel** once discovered and
@@ -136,14 +140,14 @@ single most important structural decision in this doc, so it is spelled out full
 | From | Reachable directly via | Transition type |
 |------|------------------------|-----------------|
 | St Peters Island *(prologue, M2)* | **Nine Mile Creek** (the mainland) | **Tide-gated SANDBAR** — bares as a **walking path** near **low water** (boat-crossable channels narrow as the tide falls); cut off at high tide (P1). The opening's **first crossing is on foot to Nine Mile Creek**, after the first week's island gate; until then wind-driven surf closes the bar, and the dory is bought and mended on the island first (canon §5.8, amended 2026-11-23). |
-| Coddle Cove | The Sunkers, Nine Mile Creek | Contiguous (inshore cluster). *(In the full arc, Coddle Cove is **first reached in the repaired dory once the first week's gate has opened the way off St Peters**, then it is the home base — `../vision-and-pillars.md` §5.8.)* |
-| The Sunkers | Coddle Cove, The Drownded Lands | Contiguous |
-| The Drownded Lands | The Sunkers, Nine Mile Creek, Fundy Rips | Contiguous inshore / passage to Rips |
-| Nine Mile Creek | Coddle Cove, The Drownded Lands, The Shipping Lanes, **St Peters Island** *(tide-gated sandbar, M2)* | Contiguous harbour + lane buoys; St Peters via the tide-gated sandbar (on foot at low water) |
-| Fundy Rips | The Drownded Lands, The Banks | Timed passage (tide-gated strait) |
-| The Banks | Fundy Rips, Ironbound, The Smother, The Shipping Lanes | Open-water passages / set-a-course |
-| Ironbound | The Banks | Open-water passage (weather-gated) |
-| The Smother | The Banks | Instrument-gated passage |
+| Coddle Cove *(retired 2026-12-24)* | Shag Rocks, Nine Mile Creek | Contiguous (inshore cluster). *(In the full arc, Coddle Cove is **first reached in the repaired dory once the first week's gate has opened the way off St Peters**, then it is the home base — `../vision-and-pillars.md` §5.8.)* |
+| Shag Rocks | Coddle Cove, Cobb's Flats | Contiguous |
+| Cobb's Flats | Shag Rocks, Nine Mile Creek, Fraser's Passage | Contiguous inshore / passage to Fraser's Passage |
+| Nine Mile Creek | Coddle Cove, Cobb's Flats, The Shipping Lanes, **St Peters Island** *(tide-gated sandbar, M2)* | Contiguous harbour + lane buoys; St Peters via the tide-gated sandbar (on foot at low water) |
+| Fraser's Passage | Cobb's Flats, The Banks | Timed passage (tide-gated strait) |
+| The Banks | Fraser's Passage, Gannet Head, Bell Bank, The Shipping Lanes | Open-water passages / set-a-course |
+| Gannet Head | The Banks | Open-water passage (weather-gated) |
+| Bell Bank | The Banks | Instrument-gated passage |
 | The Shipping Lanes | Nine Mile Creek, The Banks, → mainland | Lane network (freight) |
 
 `MapGraph` (a ScriptableObject, see §8) holds these edges; each edge carries its gate
@@ -163,7 +167,7 @@ variety live."** Applied to the world:
   channel and passage network, where the safe water and the killing water are, depth contours
   (the bathymetry that drives grounding), and which tiles are land/water/intertidal.
 - All **landmarks**: the lighthouse, the wreck on the flats, the auction house, named sunkers,
-  the gut of the Rips.
+  the gut of Fraser's Passage.
 - **Town and buildings** in Nine Mile Creek and the home wharf in Coddle Cove.
 - The placement of **named NPCs** and their home/work anchors (see `npcs-and-routines.md`).
 - **Quest geography** — where story beats happen.
@@ -179,7 +183,7 @@ variety live."** Applied to the world:
   on the current.
 - **"Extra" background NPCs** — dock workers, market crowds, other skippers' boats passing
   (see `npcs-and-routines.md`).
-- The **optional endless outer grounds** beyond The Banks/Ironbound — a procedural late-game
+- The **optional endless outer grounds** beyond The Banks/Gannet Head — a procedural late-game
   zone for players who want to keep fishing forever (canon §5.7).
 
 **The seam between them:** authored regions expose a small, fixed set of **habitat zones** and
@@ -208,7 +212,7 @@ this section covers only how travel reads at the *world* level.)
 - **The sea is never neutral.** Wind pushes, current sets, tide raises and lowers the floor
   under you. Reading these to pick a route, a departure time, and a tide window is core
   navigation (P1). The chart, tide table, and barometer are your instruments.
-- **Getting lost is possible** in fog and in The Smother — see §7 and `time-tides-weather.md`.
+- **Getting lost is possible** in fog and in Bell Bank — see §7 and `time-tides-weather.md`.
   Fog reduces draw/sensor range; without instruments you navigate by landmark, sound, and dead
   reckoning, and you *can* go the wrong way (P5).
 
@@ -226,14 +230,14 @@ system in itself, layering three mechanisms:
    **sea charts** that pre-reveal the safe channels, marked sunkers, and depth contours of a
    region *before* you go — at a price. A chart is the difference between groping blind and
    knowing where the rocks are. Some charts are gated behind story or NPC relationships rather
-   than money (e.g., the lighthouse keeper's hand-annotated chart of Ironbound; a smuggler's
-   chart of The Smother). Charts are also a soft progression gate: you *can* enter an unlocked
+   than money (e.g., the lighthouse keeper's hand-annotated chart of Gannet Head; a smuggler's
+   chart of Bell Bank). Charts are also a soft progression gate: you *can* enter an unlocked
    region with no chart, but it is far more dangerous (P5).
 
 3. **Tide tables & instruments as a layer of the map.** A purchased/earned **tide table**
    (`time-tides-weather.md`) overlays predicted water levels onto the chart, which is what
-   actually makes The Drownded Lands and the Fundy Rips legible. Late-game instruments (sounder,
-   radar/sonar) extend reveal range and are mandatory for The Smother.
+   actually makes Cobb's Flats and Fraser's Passage legible. Late-game instruments (sounder,
+   radar/sonar) extend reveal range and are mandatory for Bell Bank.
 
 > **Charts vs fog-of-war, reconciled:** buying a chart fills in the *authored* features
 > (channels, named hazards, contours) immediately. Fog-of-war still governs the *living* layer
@@ -247,14 +251,14 @@ system in itself, layering three mechanisms:
 | # | Region | Cluster | Identity (one line) | Unlock gate (canon) |
 |---|--------|---------|---------------------|---------------------|
 | 0 | **St Peters Island** *(prologue, M2)* | Inshore (home island) | Tide-gated home island; the opening and the first week (the demo) — clam-dig at low water, **buy + mend the dory on the island**, row and fish; then **walk the sandbar to Nine Mile Creek** | The opening (no gate; built M2); its own way out opens at the island gate (amended 2026-11-23) |
-| 1 | **Coddle Cove** | Inshore | Home harbour; sheltered tutorial water | Start zone (M1 slice); in the full arc, **home base sailed to after the dory is bought + mended on St Peters** and the island gate has opened |
-| 2 | **The Sunkers** | Inshore | Tidal reef field; shellfish & grounding hazard | Basic boat + reading tide |
+| 1 | **Coddle Cove** *(retired 2026-12-24 by the owner; home is St Peters)* | Inshore | Home harbour; sheltered tutorial water | Start zone (M1 slice); in the full arc, **home base sailed to after the dory is bought + mended on St Peters** and the island gate has opened |
+| 2 | **Shag Rocks** | Inshore | Tidal reef field; shellfish & grounding hazard | Basic boat + reading tide |
 | 3 | **Nine Mile Creek** | Inshore | The market town; shops, auction, most NPCs | Story unlock (early) |
-| 4 | **The Drownded Lands** | Inshore→mid | Tidal flats that become walkable seabed at low water | Tide mastery + tide table |
-| 5 | **Fundy Rips** | Mid | Narrows with ferocious tidal current; time the tide | Capable hull + navigation skill |
+| 4 | **Cobb's Flats** | Inshore→mid | Tidal flats that become walkable seabed at low water | Tide mastery + tide table |
+| 5 | **Fraser's Passage** | Mid | Narrows with ferocious tidal current; time the tide | Capable hull + navigation skill |
 | 6 | **The Banks** | Offshore | Open offshore grounds; deepwater & big pelagics | Seaworthy offshore boat (dragger-class) |
-| 7 | **Ironbound** | Outer | Cold storm-lashed outer islands; end-game grounds | Weather-capable boat + skill |
-| ✦ | **The Smother** | Outer (opt) | Permanent fogbank; navigate by instrument & sound | Late-game instruments |
+| 7 | **Gannet Head** | Outer | Cold storm-lashed outer islands; end-game grounds | Weather-capable boat + skill |
+| ✦ | **Bell Bank** | Outer (opt) | Permanent fogbank; navigate by instrument & sound | Late-game instruments |
 | ⚓ | **The Shipping Lanes** | Commerce | Freight/cargo routes to mainland & wider markets | Freighter tier + business unlocks |
 
 ---
@@ -279,7 +283,7 @@ present · Authored vs simulated · Role in progression.**
 > broken dory beached on the island from Basil Samson and mend her yourself at the slip**, get the
 > **cod licence** on the island, row and fish from her → **the island gate** (dory mended, cod licence,
 > a fish landed from the dory, shellfish sold, day 7 or later, then Ginny's word) → **walk the
-> tide-gated sandbar to Nine Mile Creek** → later, **Coddle Cove** (canon §5.8). *(This supersedes,
+> tide-gated sandbar to Nine Mile Creek** → **home to St Peters** (canon §5.8; Coddle Cove was retired on 2026-12-24). *(This supersedes,
 > for the first dory, the 2026-07-25 wharf and 2026-08-09 NMC yard readings; the NMC yard keeps
 > selling and repairing later boats.)*
 
@@ -320,8 +324,8 @@ automatically, he says "I don't have a license for this <named catch> yet", and 
 **Tide behaviour.** Tide is the island's defining force from minute one (the purest P1 primer): low
 water bares the clam flats **and** opens the **sandbar** to Nine Mile Creek; high water drowns the flats and
 **seals the island off**. Before anything else, the player learns that the sea's clock decides *what
-they can do* and *where they can go* — the ideal warm-up for the Sunkers, the Drownded Lands, and the
-Rips. **Spring lows** bare the most flat (best digging) and the widest sandbar window; neaps the
+they can do* and *where they can go* — the ideal warm-up for Shag Rocks, Cobb's Flats, and
+Fraser's Passage. **Spring lows** bare the most flat (best digging) and the widest sandbar window; neaps the
 least. (Curves owned by `time-tides-weather.md`.)
 
 **NPCs present.** The **aunt** — the teaching / home figure of the opening (*reconcile with Aunt
@@ -341,13 +345,16 @@ possible scale, the spine of the whole game: **read the tide → work by hand (d
 spend (rod, then buy + mend the dory, then the cod licence) → row and fish from her → the island gate →
 walk the sandbar.** *(Amended 2026-11-23: the first week, and the demo, is this island alone; the demo
 ends at Ginny's word and he can keep fishing after.)* Completing it opens Nine Mile Creek, and in time
-**graduates the player to Coddle Cove** as the home base and the rest of the arc. Because it is **M2**, the M1 slice still *starts* at
+**opens the rest of the arc**, with St Peters still home *(amended 2026-12-24; it led to Coddle Cove, now retired)*. Because it is **M2**, the M1 slice still *starts* at
 Coddle Cove; when St Peters lands, the start and onboarding move here and Coddle Cove is reused as
 the reordered home base.
 
 ---
 
-### 6.1 Coddle Cove — *the home harbour*
+### 6.1 Coddle Cove — *the home harbour* (retired)
+
+> **Retired on 2026-12-24 by the owner.** St Peters (§6.0) is the home island. The brief below is kept as
+> history; its scene, region asset and ids stay, unused.
 
 **Identity & mood.** The first place you ever see and the emotional anchor of the whole game.
 A small, sheltered, working cove on a hard but beautiful stretch of coast — your late uncle's
@@ -357,7 +364,7 @@ inherited very little and a lot of weather. This is the cozy heart the whole gam
 from (P5).
 
 **Physical layout & landmarks.** A horseshoe cove with a narrow mouth opening seaward toward
-The Sunkers, and an inshore passage hugging the coast toward Nine Mile Creek. Landmarks: the
+Shag Rocks, and an inshore passage hugging the coast toward Nine Mile Creek. Landmarks: the
 **uncle's cottage & wharf** (your home base, save/rest, basic storage, the dory's mooring); a
 small **stony beach** for beachcombing; a **fish shack / bait stand**; a couple of neighbour
 cottages; a leaning **cove marker beacon** at the mouth. Shallow, soft-bottomed, forgiving
@@ -395,7 +402,7 @@ eventually to *miss* it as you spend your days at the edge of the world.
 
 ---
 
-### 6.2 The Sunkers — *the reef field*
+### 6.2 Shag Rocks — *the reef field*
 
 **Identity & mood.** The first taste of teeth (P5). A scatter of low islets and **submerged
 rocks** ("sunkers" — canon vernacular) just seaward of Coddle Cove, where the inshore cluster
@@ -503,14 +510,14 @@ staff, relationships) routes through Nine Mile Creek.
 
 ---
 
-### 6.4 The Drownded Lands — *the walkable seabed*
+### 6.4 Cobb's Flats — *the walkable seabed*
 
 **Identity & mood.** The game's signature "wow, the tide *does that?*" region and the purest
 expression of P1. A vast expanse of **tidal flats** that, at low water, drains into **walkable
 seabed** — you beach the boat, step out onto the exposed bottom, and harvest clams, pick over
 revealed wrecks, and find secrets in a landscape that is *ocean* a few hours later. Eerie,
 beautiful, faintly melancholy; the bones of old shipwrecks in the mud, the line of the
-incoming tide on the horizon. ("Drownded" = flooded, canon vernacular.)
+incoming tide on the horizon. ("Drownded" land is flooded land, canon vernacular.)
 
 **Physical layout & landmarks.** A huge gently-shelving flat cut by **tidal channels** (guts)
 that drain and fill. Landmarks: the **bones** (a large half-buried **wreck** you can board only
@@ -555,7 +562,7 @@ late-game destination, because spring-low secret runs stay valuable.
 
 ---
 
-### 6.5 Fundy Rips — *the narrows*
+### 6.5 Fraser's Passage — *the narrows*
 
 **Identity & mood.** A white-knuckle threshold region. Tight **narrows** where the enormous
 tides of the Banks squeeze into a strait and tear through as **ferocious tidal currents** and
@@ -584,7 +591,7 @@ reward for fishing a dangerous place, fishable mainly in the calmer slack/eddy w
 
 **Tide behaviour.** Tide *is* the gate. The region cycles flood → slack → ebb → slack, and only
 the **slack windows** are safely transitable or fishable; peak current is a wall. The strength
-of the current scales with the tidal range, so **spring tides make the Rips far more dangerous**
+of the current scales with the tidal range, so **spring tides make Fraser's Passage far more dangerous**
 than neaps — an advanced player reads not just the tide clock but the spring/neap state before
 attempting a transit. This is the most demanding application of tide-reading before the offshore
 regions.
@@ -600,7 +607,7 @@ of each slack window.
 
 **Role in progression.** The graduation gate from inshore to offshore. **Gate: a capable hull +
 navigation skill** (canon) — your dory/skiff cannot fight this water; you need a real boat (Cape
-Islander class) and the navigation skill to read slack water. Passing the Rips is a major
+Islander class) and the navigation skill to read slack water. Passing Fraser's Passage is a major
 P2 milestone: it is the door to The Banks and everything beyond. It also remains a *toll* you
 pay (timing the tide) every time you go offshore, keeping the sea's moods relevant late-game.
 
@@ -608,7 +615,7 @@ pay (timing the tide) every time you go offshore, keeping the sea's moods releva
 
 ### 6.6 The Banks — *the open grounds*
 
-**Identity & mood.** The open sea. Past the Rips the coast falls away and you are on the
+**Identity & mood.** The open sea. Past Fraser's Passage the coast falls away and you are on the
 **offshore grounds** — big water, big sky, big fish, and the first real loneliness of being out
 of sight of land. This is the historical heart of the Atlantic fishery (cod on the banks) and
 the region where the game's scale fantasy fully lands: you are a small boat on a vast,
@@ -618,8 +625,8 @@ indifferent ocean (P2, P5). Awe and exposure in equal measure.
 fish concentrate) separated by deeper troughs. Largely landmark-sparse by design — the point is
 openness — but anchored by a few features for orientation and content: named **banks/shoals**
 (the productive fishing marks), a lone **weather buoy**, a distant **gas/lighthouse platform** or
-sea-mark, and the **edge of soundings** where the bottom drops away toward Ironbound and the
-Smother. This is where the procedural endless outer-grounds zone (canon §5.7) can attach at the
+sea-mark, and the **edge of soundings** where the bottom drops away toward Gannet Head and
+Bell Bank. This is where the procedural endless outer-grounds zone (canon §5.7) can attach at the
 far edge.
 
 **Hazards.** **Distance and weather** (P5). You are far from help; a breakdown or a sudden blow is
@@ -645,22 +652,22 @@ traffic; possibly a named rival working the same marks). No settlements — this
 home.
 
 **Authored vs simulated.** *Authored:* the productive bank/shoal locations and their bathymetry,
-the weather buoy and sea-marks, the edge-of-soundings boundary, the seams to Ironbound/Smother.
+the weather buoy and sea-marks, the edge-of-soundings boundary, the seams to Gannet Head/Bell Bank.
 *Simulated:* fish spawns/schools over the banks, the live weather and sea state, tidal-stream
 drift, the optional endless outer grounds.
 
 **Role in progression.** The transition from *laborer to industry* (P4) and the mid-to-late game
 core grind. **Gate: a seaworthy offshore boat, dragger-class** (canon). Reaching The Banks means
 you have climbed the boat ladder into real commercial fishing; the catch volume here bankrolls
-the jump to the commerce tier and unlocks the two end-game frontiers (Ironbound, the Smother).
+the jump to the commerce tier and unlocks the two end-game frontiers (Gannet Head, Bell Bank).
 
 ---
 
-### 6.7 Ironbound — *the storm coast*
+### 6.7 Gannet Head — *the storm coast*
 
 **Identity & mood.** The edge of the world. Cold, **storm-lashed outer islands** of bare rock and
 breaking surf at the seaward limit of the Banks — the most dangerous *terrain* in the game married
-to the most dangerous *weather* in the game. Grim, magnificent, and lethal. Going to Ironbound is
+to the most dangerous *weather* in the game. Grim, magnificent, and lethal. Going to Gannet Head is
 a statement: you have a boat and the skill to survive where almost nothing does. The end-game
 fishing grounds for the bravest skippers (P5 at full volume).
 
@@ -683,7 +690,7 @@ where the weather keeps everyone else away. The ultimate risk/reward fishing.
 
 **Tide behaviour.** Tide compounds the danger: tidal current wrapping the islands stacks against
 storm swell to make the approaches even worse (wind-and-tide-against-sea), and tide-covered reefs
-around the islands are grounding hazards like a lethal version of the Sunkers. Reading tide *and*
+around the islands are grounding hazards like a lethal version of Shag Rocks. Reading tide *and*
 weather *and* sea state together is the mastery ceiling of the natural-world game.
 
 **NPCs present.** Almost none — the **lighthouse keeper** is the lone human presence and a key
@@ -696,18 +703,18 @@ severe) weather and sea state, fish spawns including legendaries, tide/current a
 
 **Role in progression.** A true end-game frontier. **Gate: a weather-capable boat + skill**
 (canon — stern-trawler/seiner class that can survive offshore weather, plus the skill to read it).
-Ironbound is where late-game *natural-world* mastery is proven and where the rarest content lives;
+Gannet Head is where late-game *natural-world* mastery is proven and where the rarest content lives;
 it runs parallel to the commerce-tier endgame rather than blocking it.
 
 ---
 
-### 6.8 The Smother — *the fogbank* (late / optional)
+### 6.8 Bell Bank — *the fogbank* (late / optional)
 
 **Identity & mood.** The uncanny one. A **permanent fog bank** out beyond the Banks where you
 **navigate by instrument and sound** alone (canon) — eerie, disorienting, hushed, and home to
 **cryptid fish** that exist nowhere else. This is the game's brush with the strange (the *Dredge*
 inspiration, canon §4): not horror exactly, but unease; the menacing side of fishing. Optional,
-late, and unforgettable. ("Smother" = a thick fog, coastal usage.)
+late, and unforgettable. (A "smother" is a thick fog, coastal usage.)
 
 **Physical layout & landmarks.** Deliberately *illegible by sight* — visibility is near zero, so
 the "landmarks" are **non-visual**: a mournful **bell buoy** and a **whistle buoy** you home in on
@@ -776,7 +783,7 @@ provides the spatial lane network.
 
 **Tide behaviour.** Largely tide-agnostic on the open routes (deep water), but **tide gates the
 terminals**: big ships may need a tide window to enter/leave port (deep-draught vessels and tidal
-harbours), and the Fundy Rips remain a tide-timed choke point on any route that threads them.
+harbours), and Fraser's Passage remains a tide-timed choke point on any route that threads them.
 Tide thus stays relevant even at the top of the ladder (P1).
 
 **NPCs present.** Freight **brokers / contract-givers** and **port agents** (likely a mix of named
@@ -808,30 +815,30 @@ section gathers the cross-cutting rules; the simulation lives in `time-tides-wea
   tide falls**); the flood **covers it and seals the island off**. It is the **first way to reach the
   mainland — on foot**, at the end of the first week: until the island gate, strong wind raises surf
   over the bar that turns a walker back (amended 2026-11-23, canon §5.8; the dory is now owned and mended
-  on the island before the crossing). Mechanically identical to the Drownded Lands cutoff
+  on the island before the crossing). Mechanically identical to the cutoff on Cobb's Flats
   (a `seabedElevation`/terrain-elevation threshold compared against the deterministic water level —
   §3.5; consumed via the Core tidal-exposure seam `IsExposed(elevation)` so terrain authoring and the
   walkability sim agree on one source of truth), tuned to be the *kindest* version — being cut off
   costs only **time**. This is the player's very first tide lesson (P1), authored before the more
   dangerous tide-gates downstream.
 
-- **The Drownded Lands — walkable seabed.** At low water the flats drain to a **walkable
+- **Cobb's Flats — walkable seabed.** At low water the flats drain to a **walkable
   seabed** the player can disembark onto and traverse on foot (clams, wrecks, secrets); at high
   water it floods to navigable sea. The water level is a continuous driver: terrain state is a
   function of tide height, and the **returning tide is a lethal clock** (P5). Spring lows expose
   the most and the rarest; neap lows barely uncover it.
 
-- **The Sunkers — grounding hazard.** Submerged rocks that are safe to sail over at high water
+- **Shag Rocks — grounding hazard.** Submerged rocks that are safe to sail over at high water
   become **hull-holing grounding hazards** at low water. The same channel is forgiving or
-  fatal depending on the tide. The Three Brothers serve as an in-world tide gauge. The Sunkers
-  teach this lesson cheaply so Ironbound's reefs and the flats' cutoff channels don't have to.
+  fatal depending on the tide. The Three Brothers serve as an in-world tide gauge. Shag Rocks
+  teach this lesson cheaply so Gannet Head's reefs and the flats' cutoff channels don't have to.
 
 - **General intertidal reveal.** Across the inshore regions, low water exposes a **foreshore /
   intertidal band** for light beachcombing and harvest (Coddle Cove beach, harbour edges,
-  Sunkers shelves), and high water covers it. This is the gentle, low-stakes version of the
-  Drownded Lands transformation, present everywhere as ambient P1 texture.
+  Shag Rocks shelves), and high water covers it. This is the gentle, low-stakes version of the
+  Cobb's Flats transformation, present everywhere as ambient P1 texture.
 
-- **Fundy Rips — tide as a wall.** Not terrain reveal but **current**: peak tidal flow is a
+- **Fraser's Passage — tide as a wall.** Not terrain reveal but **current**: peak tidal flow is a
   barrier that only opens at slack water. Tide here gates *passage* rather than *terrain*.
 
 - **Implementation shape.** Each tide-driven region authors a set of **tidal-height thresholds**
@@ -867,14 +874,14 @@ bought with one currency (P2, P4).
 | Order | Region | Gate (canon) | Why here / what it teaches |
 |-------|--------|--------------|----------------------------|
 | 0 | St Peters Island *(prologue, M2)* | The opening (no gate) | The pre-cradle and the first week (the demo): read the tide, dig clams by hand, buy a rod, **earn the broken dory and mend her by hand on the island**, get the cod licence, fish from her; at the island gate, **walk the tide-gated sandbar to Nine Mile Creek** (amended 2026-11-23). The whole game's spine, in miniature. |
-| 1 | Coddle Cove | Start (M1 slice) | Cradle: learn the core loop safely. |
-| 2 | The Sunkers | Basic boat + reading tide | First teeth; learn grounding & tide-reading cheaply. |
+| 1 | Coddle Cove *(retired 2026-12-24; St Peters is home)* | Start (M1 slice) | Cradle: learn the core loop safely. |
+| 2 | Shag Rocks | Basic boat + reading tide | First teeth; learn grounding & tide-reading cheaply. |
 | 3 | Nine Mile Creek | Story (early) | Open the economy/social hub once you have something to sell. |
-| 4 | The Drownded Lands | Tide mastery + tide table | First region requiring a *tool*; deepen tide mastery. |
-| 5 | Fundy Rips | Capable hull + nav skill | Graduation gate: timing slack water; door to offshore. |
+| 4 | Cobb's Flats | Tide mastery + tide table | First region requiring a *tool*; deepen tide mastery. |
+| 5 | Fraser's Passage | Capable hull + nav skill | Graduation gate: timing slack water; door to offshore. |
 | 6 | The Banks | Offshore dragger-class boat | Industry scale; laborer→owner; bankrolls commerce. |
-| 7 | Ironbound | Weather-capable boat + skill | Apex natural danger; rarest fish; weather mastery. |
-| ✦ | The Smother | Late instruments | Optional uncanny capstone; navigation-by-instrument. |
+| 7 | Gannet Head | Weather-capable boat + skill | Apex natural danger; rarest fish; weather mastery. |
+| ✦ | Bell Bank | Late instruments | Optional uncanny capstone; navigation-by-instrument. |
 | ⚓ | Shipping Lanes | Freighter tier + business unlocks | Dynasty endgame; logistics; "earn it then automate it." |
 
 **The pacing logic, in prose.** The ramp is a clean escalation along three braided strands —
@@ -882,17 +889,17 @@ bought with one currency (P2, P4).
 exactly one new thing while standing on solid ground for the rest.
 
 The first three regions establish the loop and the economy in safe water; the player learns to
-fish, to read the tide a little, and to sell. The Drownded Lands then demands they *use a tool*
+fish, to read the tide a little, and to sell. Cobb's Flats then demands they *use a tool*
 (the tide table) to be safe — the first real cognitive step up — but in a region where the
-penalty for failure is mostly lost time and a soggy walk back. The Fundy Rips is the deliberate
+penalty for failure is mostly lost time and a soggy walk back. Fraser's Passage is the deliberate
 hard gate in the middle of the game: it requires a real boat *and* real tide-timing skill *and*
 nerve, and passing it is the threshold from the cozy inshore world to the dangerous open ocean —
 a clean, memorable graduation. The Banks open industry-scale fishing and the laborer→owner turn,
-which produces the capital and the reason to climb into the commerce tier. Ironbound and the
-Smother are *parallel* late-game frontiers (one weather-mastery, one instrument-mastery) that the
+which produces the capital and the reason to climb into the commerce tier. Gannet Head and
+Bell Bank are *parallel* late-game frontiers (one weather-mastery, one instrument-mastery) that the
 player can chase in either order for the rarest content, while the Shipping Lanes provide the
 *other* kind of endgame — business and automation — so late-game players who prefer logistics to
-storm-fishing have an equally deep path. Crucially, the two endgames (Ironbound/Smother fishing
+storm-fishing have an equally deep path. Crucially, the two endgames (Gannet Head/Bell Bank fishing
 vs Shipping-Lanes commerce) are not sequential: a player can lean into whichever fantasy they
 prefer, satisfying P2 (the ladder forks near the top, mirroring the boat tree) and P4 (you
 automate the fishing economy into a freight empire only after you've mastered the fishing by
@@ -923,8 +930,8 @@ and none is a flat repeat of the last.
 > names are still locked until the owner rules on §5 of it.
 
 - **One Unity scene per region** (additively loaded), e.g. `Scene_CoddleCove`,
-  `Scene_TheSunkers`, `Scene_PortNine Mile Creek`, `Scene_DrowndedLands`, `Scene_FundyRips`,
-  `Scene_TheBanks`, `Scene_Ironbound`, `Scene_TheSmother`, plus the lane network for
+  `Scene_ShagRocks`, `Scene_PortNine Mile Creek`, `Scene_CobbsFlats`, `Scene_FrasersPassage`,
+  `Scene_TheBanks`, `Scene_GannetHead`, `Scene_BellBank`, plus the lane network for
   `Scene_ShippingLanes`. A **persistent core scene** (player, boat, time/tide/weather sim, UI,
   audio, save) stays loaded across all of them; regions load/unload additively around it.
   **Intro-at-sea PR 1 adds `EastWater.unity` to the committed regions and build list:**
@@ -937,7 +944,7 @@ and none is a flat repeat of the last.
   finish the journey. Under the cover, the opening places the existing lens on the passenger
   once at each hop, so its first frame includes the cape. The hour releases only after landing.
   Returning later runs normally.
-- **Contiguous clusters** (the inshore cluster: Coddle Cove + Sunkers + inshore Drownded Lands)
+- **Contiguous clusters** (the inshore cluster: Coddle Cove + Shag Rocks + inshore Cobb's Flats)
   may be authored as **one scene** or as adjacent scenes streamed without a visible load, so the
   player roams them seamlessly (§2.2). Cross-cluster passages are the scene/streaming boundaries.
 
@@ -950,7 +957,7 @@ and none is a flat repeat of the last.
 - **Async + addressables.** Load region scenes and their content (tilemaps, habitat data, NPC
   sets) via Unity Addressables, asynchronously, with the transit acting as the loading screen.
   Pre-warm the adjacent region when the player approaches a passage to hide latency.
-- **LOD the far edge.** The open regions (Banks, Ironbound, Smother, Lanes) lean on procedural
+- **LOD the far edge.** The open regions (Banks, Gannet Head, Bell Bank, Lanes) lean on procedural
   content and sparse landmarks specifically so they are cheap to stream; the optional endless
   outer grounds generate on demand and discard behind the player.
 
@@ -975,7 +982,7 @@ and none is a flat repeat of the last.
   (the authored↔procedural seam, §3). References categories in `fish-and-content.md`.
 - **Loot/flotsam/tide-pool tables** for procedural detail (clams, secrets, salvage, beachcombing).
 - **Landmark & POI list**: positions and types of authored landmarks (lighthouse, wreck, buoys,
-  named sunkers, the Gut, etc.), including non-visual landmarks for the Smother (bell/whistle
+  named sunkers, the Gut, etc.), including non-visual landmarks for Bell Bank (bell/whistle
   buoys, foghorn).
 - **NPC anchor set**: which named NPCs and which "extras" templates inhabit the region and where
   their home/work anchors are (consumed from `npcs-and-routines.md`).
@@ -988,8 +995,8 @@ and none is a flat repeat of the last.
 
 ## 10. Open questions / decisions deferred
 
-- **Cluster boundaries — exact scene partition.** Is the whole inshore cluster (Cove + Sunkers +
-  inshore Drownded Lands) one scene, or three streamed-without-load scenes? Depends on mobile
+- **Cluster boundaries — exact scene partition.** Is the whole inshore cluster (Cove + Shag Rocks +
+  inshore Cobb's Flats) one scene, or three streamed-without-load scenes? Depends on mobile
   memory profiling once art is in. (§9.1) — defer to a prototyping spike.
 - **Set-a-course vs hand-sailing balance.** Exactly which regions allow fast-travel, after which
   unlock, and how much of the journey is auto-resolved vs played. Needs playtesting to find where
@@ -998,13 +1005,13 @@ and none is a flat repeat of the last.
   abstract nodes (a name + a market on the chart) or lightly visitable? Leaning abstract for
   scope; confirm with `economy-and-business.md`. (§6.9)
 - **The endless outer grounds — where exactly does it attach,** and does it sit off The Banks, off
-  Ironbound, or both? And how does it reveal on the chart (it can't be a fixed authored chart)?
+  Gannet Head, or both? And how does it reveal on the chart (it can't be a fixed authored chart)?
   Coordinate with canon §5.7 and `fish-and-content.md`. (§6.6)
-- **The Smother's degree of menace.** How far toward *Dredge*-style unease do we push it without
+- **Bell Bank's degree of menace.** How far toward *Dredge*-style unease do we push it without
   breaking the cozy-first promise (P5 / anti-pillar "not a grim survival sim")? A tone dial to set
   with the art/audio bible. (§6.8)
-- **Do any regions change with season** (not just tide/weather)? e.g., ice/cold affecting Ironbound
-  or the Banks in winter, seasonal fish runs through the Rips. Canon has four seasons; how strongly
+- **Do any regions change with season** (not just tide/weather)? e.g., ice/cold affecting Gannet Head
+  or the Banks in winter, seasonal fish runs through Fraser's Passage. Canon has four seasons; how strongly
   they reshape *geography* (vs just fish availability) is open. Coordinate with
   `time-tides-weather.md` and `fish-and-content.md`.
 - **Nine Mile Creek harbour tide convenience.** Confirmed-deliberate that the home market never strands

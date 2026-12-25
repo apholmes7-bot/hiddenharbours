@@ -270,7 +270,7 @@ namespace HiddenHarbours.Tests.EditMode
             var result = dev.DropTrap();
 
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock, result);
-            CollectionAssert.Contains(_notices, "No spare pots aboard — the shipwright sells them",
+            CollectionAssert.Contains(_notices, "No spare pots aboard — the boat yard sells them",
                 "the refusal names the fix (diegetic outcomes-only voice)");
         }
     }

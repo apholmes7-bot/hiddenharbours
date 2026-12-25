@@ -22,12 +22,12 @@ namespace HiddenHarbours.Tests.EditMode
         private static readonly int[] Days = { -1, 0, 3, 21, 70 };
         private const double SampleSeconds = 7.0;
 
-        /// <summary>Fingerprints of the creek's days on the code before the swing mooring, by Def id.</summary>
+        /// <summary>Fingerprints of the creek's days, by Def id, from their berths at the drawn foot of the wall.</summary>
         private static readonly Dictionary<string, ulong> CreekFingerprints = new Dictionary<string, ulong>
         {
-            { "potday.nmc_arsenault_leo", 2602770697549923753UL },
-            { "potday.nmc_doiron_yvette", 10385772637786177939UL },
-            { "potday.nmc_gallant_marie", 11535119196315188409UL },
+            { "potday.nmc_arsenault_leo", 6006532131537142476UL },
+            { "potday.nmc_doiron_yvette", 3846440648363248578UL },
+            { "potday.nmc_gallant_marie", 9305570660254427904UL },
         };
 
         private static List<NpcPotDayDef> CreekDefs()

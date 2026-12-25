@@ -61,6 +61,8 @@ On top of that base we layer **Kingdoms Two Crowns mood**:
 
 ### 2.2 Reading the seabed at low tide (The Drownded Lands)
 
+> The Drownded Lands is now Cobb's Flats (owner, 2026-12-24). See the names table in [`vision-and-pillars.md`](../vision-and-pillars.md) §5.3.
+
 In **The Drownded Lands** (and tide-pools in **The Sunkers**), low water exposes *walkable seabed*.
 In the ¾ view this reads as a **tide-driven autotile/overlay swap on the same ground grid**:
 
