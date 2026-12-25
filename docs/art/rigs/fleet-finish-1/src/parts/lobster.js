@@ -95,12 +95,16 @@
     // every boat one can sleep on has two berths apart. She has no forward cabin, so the second lies across the house ahead of
     // the console, where nobody walks; none where that space is under half a metre deep (her fit must find another place)
     const berthOf=(y0)=>{ const y1=Math.min(V.yFront(DECK+0.70)-0.06,y0+0.70); return V.size.id==='offshore'||y1-y0<0.5 ? null : { y0, y1, h:0.56 }; };
+    const BUNK={ w:0.45, l:1.62 };
     V.fit = (inner)=>{ const wall=(a,b)=>Math.min(inner(a,DECK+0.02),inner(b,DECK+0.02))-0.012, dMax=(a,b)=>wall(a,b)-(V.seatHalf+2*WALK.radius+0.04);
       const s=D.stove_counter, k=D.locker, n=D.bench, c=D.helm_console, ws=wall(s[2],s[3]), sd=Math.min(s[1]-s[0],Math.max(0.24,dMax(s[2],s[3]))), kd=Math.min(0.42,Math.max(0.27,dMax(k[2],k[3]))), wk=wall(k[2],k[3]);
       const ny1=Math.max(n[3], Math.min(n[2]+1.86, V.FYb-0.85)), wn=wall(n[2],ny1), nd=Math.min(n[1]-n[0],Math.max(0.36,dMax(n[2],ny1)));
       const cl=Math.min(k[2]-0.06,HYaft+LIN+0.02+0.36); const cooler = k[2]-HYaft>0.42 ? { x0:wk-Math.min(0.40,kd), x1:wk, y0:HYaft+LIN+0.02, y1:cl } : null;
-      const sy1=V.size.id==='offshore'?Math.min(s[3],Math.min(c[2],V.hub[1]+0.12)-2*WALK.radius-0.08):s[3]; return { console:{ x0:c[0], x1:c[1], y0:Math.min(c[2],V.hub[1]+0.12), y1:c[3], h:1.06 }, stove:{ x0:-ws, x1:-ws+sd, y0:s[2], y1:sy1 }, locker:{ x0:wk-kd, x1:wk, y0:k[2], y1:k[3], h:Math.min(1.6,PL.sill-DECK-0.10) },
-        cooler: cooler || { x0:wn-nd-0.02, x1:wn-nd+0.22, y0:n[2]+0.06, y1:n[2]+0.46 }, bunk:{ x0:wn-nd, x1:wn, y0:n[2], y1:ny1 }, berth:berthOf(Math.max(c[3]+0.04,ny1+0.02)) }; };
+      const sy1=V.size.id==='offshore'?Math.min(s[3],Math.min(c[2],V.hub[1]+0.12)-2*WALK.radius-0.08):s[3]; const bh=berthOf(Math.max(c[3]+0.04,ny1+0.02));
+        // a one-room boat with a berth across her: the other bed is a full length bunk along the starboard side, the locker drawers under it
+        const by=HYaft+LIN+0.06, bx=wall(by,by+BUNK.l), bk=bh&&V.size.id==='inshore'?{ x0:bx-BUNK.w, x1:bx, y0:by, y1:by+BUNK.l, drawers:true }:null;
+        return { console:{ x0:c[0], x1:c[1], y0:Math.min(c[2],V.hub[1]+0.12), y1:c[3], h:1.06 }, stove:{ x0:-ws, x1:-ws+sd, y0:s[2], y1:sy1 }, locker:bk?{ x0:bk.x0, x1:bk.x1, y0:k[2], y1:k[3], h:0.36, under:true }:{ x0:wk-kd, x1:wk, y0:k[2], y1:k[3], h:Math.min(1.6,PL.sill-DECK-0.10) },
+        cooler: bk ? { x0:bk.x0-0.02, x1:bk.x0+0.22, y0:bk.y1-0.42, y1:bk.y1-0.02 } : cooler || { x0:wn-nd-0.02, x1:wn-nd+0.22, y0:n[2]+0.06, y1:n[2]+0.46 }, bunk:bk||{ x0:wn-nd, x1:wn, y0:n[2], y1:ny1 }, berth:bh }; };
     { const small=V.size.id==='inshore', y0=V.FYb, soleZ=DECK-0.30*dK; if(V.size.id==='offshore') V.cuddy = { x0:-0.36, x1:0.36, z1:DECK+1.42*dK, y0, soleZ, single:true, h:0.98, b0:y0+0.64, b1:L/2-0.42*lK-0.05, y1:L/2-0.42*lK }; }
     V.drawConsole = whiteConsole; V.gear = gearOf(V, V.P);
     return V;

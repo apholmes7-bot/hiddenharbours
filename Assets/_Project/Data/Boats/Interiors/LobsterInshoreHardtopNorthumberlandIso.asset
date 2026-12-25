@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json
   SourceInteriorRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
   SourceHullRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
-  InteriorRigSha256: 5bd5ee4a79801ae29bcbc713b31d343e59940cff45f198dcb23517f45e8def3b
-  HullRigSha256: 5bd5ee4a79801ae29bcbc713b31d343e59940cff45f198dcb23517f45e8def3b
+  InteriorRigSha256: 574c18966db4a89722301dd95fcbe7d9c9aedb6f0b7fc517b448385d8ce82859
+  HullRigSha256: 574c18966db4a89722301dd95fcbe7d9c9aedb6f0b7fc517b448385d8ce82859
   PixelsPerMetre: 32
   CellPixels: {x: 480, y: 420}
   PivotPixels: {x: 240, y: 232}
@@ -30,14 +30,12 @@ MonoBehaviour:
   - {x: -0.791, y: 1.58}
   - {x: -0.44, y: 1.58}
   - {x: -0.44, y: 0.45200002}
-  - {x: 0.43999994, y: 0.452}
-  - {x: 0.44, y: 1.21}
-  - {x: 0.28, y: 1.21}
-  - {x: 0.28, y: 1.02}
+  - {x: 0.194, y: 0.452}
+  - {x: 0.194, y: 1.02}
   - {x: -0.28, y: 1.02}
   - {x: -0.28, y: 1.58}
-  - {x: 0.10800001, y: 1.58}
-  - {x: 0.108, y: 1.61}
+  - {x: 0.174, y: 1.58}
+  - {x: 0.174, y: 1.61}
   - {x: -0.62, y: 1.61}
   - {x: -0.62, y: 2.13}
   Levels:
@@ -50,14 +48,12 @@ MonoBehaviour:
     - {x: -0.791, y: 1.58}
     - {x: -0.44, y: 1.58}
     - {x: -0.44, y: 0.452}
-    - {x: 0.43999994, y: 0.452}
-    - {x: 0.44, y: 1.21}
-    - {x: 0.28, y: 1.21}
-    - {x: 0.28, y: 1.02}
+    - {x: 0.194, y: 0.452}
+    - {x: 0.194, y: 1.02}
     - {x: -0.28, y: 1.02}
     - {x: -0.28, y: 1.58}
-    - {x: 0.108000025, y: 1.58}
-    - {x: 0.108, y: 1.61}
+    - {x: 0.174, y: 1.58}
+    - {x: 0.174, y: 1.61}
     - {x: -0.62, y: 1.61}
     - {x: -0.62, y: 2.13}
     Obstructions:
@@ -224,7 +220,7 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: locker
     Action: storage
-    ReachPoint: {x: 0.42, y: 0.78, z: 0.44}
+    ReachPoint: {x: 0.18, y: 0.98, z: 0.44}
     ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
@@ -237,7 +233,7 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: cooler
     Action: food_storage
-    ReachPoint: {x: 0.1, y: 1.6, z: 0.44}
+    ReachPoint: {x: 0.16, y: 1.6, z: 0.44}
     ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 
@@ -276,7 +272,7 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: bunk_bench
     Action: sleep
-    ReachPoint: {x: 0.28, y: 1.2, z: 0.44}
+    ReachPoint: {x: 0.18, y: 0.72, z: 0.44}
     ReachMetres: 0.3
     VisibleFacings: []
     BunkLevel: 

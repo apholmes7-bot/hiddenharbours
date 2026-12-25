@@ -232,7 +232,7 @@ Same rig file and `LAYOUT.lobvar` as 3.3.
 | Newfoundland | (0, 3.034, 0.07) | (0.93, 2.76, 0.44) | (-0.29, 1.294) / (-0.29, 1.472) | 2.90 |
 | Northumberland | (0, 3.163, 0.07) | (0.84, 2.6, 0.44) | (0.068, 0.989) / (0.068, 0.99) | 2.78 |
 
-- The Northumberland hardtop is redrawn (`fleet-finish-1`, `gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json`) and has no forward cabin: `bunk` lies across the house under the windscreen (reach (-0.44, 1.58)), `bunk_bench` is the bench to starboard (reach (0.28, 1.2)); stove (-0.44, 0.94), prep (-0.44, 1.2).
+- The Northumberland hardtop is redrawn (`fleet-finish-1`, `gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json`) and has no forward cabin: `bunk` lies across the house under the windscreen (reach (-0.44, 1.58)), `bunk_bench` is a 1.62 m bunk along the starboard side with the drawers under it (reach (0.18, 0.72)); stove (-0.44, 0.94), prep (-0.44, 1.2).
 - Berths 2 = crew slots 2: **no berth owed**. Helm `helm.novi`. No `BoatDeckGearDef`. Lamps kinds 0-6.
 
 **Owed**

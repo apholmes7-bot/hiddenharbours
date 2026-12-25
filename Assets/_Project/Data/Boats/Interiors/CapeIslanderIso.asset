@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
   SourceInteriorRig: docs/art/rigs/capeIslanderIsoRig.js
   SourceHullRig: docs/art/rigs/capeIslanderIsoRig.js
-  InteriorRigSha256: e4495d644cf501f829468b03bafd3fa7a0410a021e4dbbbb3d8483f364cc86a4
-  HullRigSha256: e4495d644cf501f829468b03bafd3fa7a0410a021e4dbbbb3d8483f364cc86a4
+  InteriorRigSha256: 8e09ee4682998a61f0fab59c09b06d086a9e8b89f2b4ddb106a4d437050b71b4
+  HullRigSha256: 8e09ee4682998a61f0fab59c09b06d086a9e8b89f2b4ddb106a4d437050b71b4
   PixelsPerMetre: 32
   CellPixels: {x: 456, y: 420}
   PivotPixels: {x: 228, y: 258}
