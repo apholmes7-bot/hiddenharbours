@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: FinnigansRoadBridge
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoadBridgeDef
   Id: bridge.finnigans_road
-  Deck: {fileID: 21300000, guid: 79ab60889396ed88533efab0d32186ce, type: 3}
-  NearParapet: {fileID: 21300000, guid: 2abb1b238d06b4cda9abbfd6021cb641, type: 3}
   HalfLength: 84
   HalfWidth: 4.1
   StandingReach: 0.8

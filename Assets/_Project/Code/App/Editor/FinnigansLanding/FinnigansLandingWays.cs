@@ -68,7 +68,7 @@ namespace HiddenHarbours.App.Editor
             var bridges = root.GetComponentsInChildren<RoadBridge>(true);
             var scows = root.GetComponentsInChildren<HarbourScow>(true);
             var floors = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<RoadFloorStreamer>(true)).ToArray();
-            if (bridges.Length != 2 || bridges.Any(b => b.Def == null || b.Def.Deck == null) || scows.Length != 1 || floors.Length != 1)
+            if (bridges.Length != 2 || bridges.Any(b => b.Def == null) || scows.Length != 1 || floors.Length != 1)
                 throw new InvalidOperationException("The city's bridges, scow or street floor did not take.");
             return "2 bridges, 1 scow, " + root.GetComponentsInChildren<EdgeCollider2D>(true).Length + " walls, "
                 + root.GetComponentsInChildren<SceneLight>(true).Length + " lamps, "
@@ -132,8 +132,8 @@ namespace HiddenHarbours.App.Editor
                 go.AddComponent<RoadBridge>().Configure(def, "");
                 // The deck draws over every hull and under every walker on it: sorted at its far edge, and its near
                 // parapet at its near one.
-                Picture(go.transform, cells, "FinnigansRoadBridgeDeck", def.Deck, def.RiseAt(0f) + def.HalfWidth + def.StandingReach);
-                Picture(go.transform, cells, "FinnigansRoadBridgeNear", def.NearParapet, -def.HalfWidth);
+                Picture(go.transform, cells, "FinnigansRoadBridgeDeck", def.DeckSortsAt);
+                Picture(go.transform, cells, "FinnigansRoadBridgeNear", -def.HalfWidth);
                 foreach (int side in new[] { -1, 1 })
                     foreach (int edge in new[] { -1, 1 })
                         Child(go.transform, "Parapet" + (side < 0 ? "West" : "East") + (edge < 0 ? "South" : "North"), Vector2.zero)
@@ -144,21 +144,28 @@ namespace HiddenHarbours.App.Editor
             finally { Object.DestroyImmediate(go); }
         }
 
-        static void Picture(Transform bridge, Json cells, string name, Sprite sprite, float sortAt)
+        static void Picture(Transform bridge, Json cells, string name, float sortAt)
         {
             var row = cells.Get(name);
             var picture = Child(bridge, name, new Vector2(0f, -Drop));
-            Draw(picture, sprite, SortingBands.DecorFloor);
-            picture.AddComponent<YSortSprite>().SortPivotYOffset = sortAt + Drop;
+            foreach (var file in row.Get("pieces").Items)
+            {
+                var piece = Child(picture.transform, "Piece", Vector2.zero);
+                Draw(piece, Load<Sprite>(Art + file.Get("file").Text), SortingBands.DecorFloor);
+                piece.AddComponent<YSortSprite>().SortPivotYOffset = sortAt + Drop;
+            }
             Lamps(picture.transform, row);
         }
 
         static void Lamps(Transform picture, Json row)
         {
-            var glass = Child(picture, "Glass", Vector2.zero);
-            var sr = Draw(glass, Load<Sprite>(Art + row.Get("glow").Text), SceneLight.MaxSortingOrder);
-            glass.AddComponent<NightGlass>().Bind(sr);
-            sr.enabled = false;
+            foreach (string glow in row.Has("glows") ? row.Get("glows").Items.Select(g => g.Get("file").Text) : new[] { row.Get("glow").Text })
+            {
+                var glass = Child(picture, "Glass", Vector2.zero);
+                var sr = Draw(glass, Load<Sprite>(Art + glow), SceneLight.MaxSortingOrder);
+                glass.AddComponent<NightGlass>().Bind(sr);
+                sr.enabled = false;
+            }
             // Every lantern glows; of the two on a post one lights the ground, since pools that overlap multiply each other.
             var pivot = new Vector2(Number(row.Get("px")), Number(row.Get("py")));
             var heads = row.Get("lamps").Items.Where(l => !l.Get("kind").Text.StartsWith("navigation", StringComparison.Ordinal))

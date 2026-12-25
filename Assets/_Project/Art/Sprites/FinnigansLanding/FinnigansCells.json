@@ -156,8 +156,52 @@
   },
   "FinnigansRoadBridgeDeck": {
    "cell": "bridge",
-   "file": "FinnigansRoadBridgeDeck.png",
-   "glow": "FinnigansRoadBridgeDeckGlow.png",
+   "pieces": [
+    {
+     "file": "FinnigansRoadBridgeDeck1.png",
+     "w": 1794,
+     "h": 640,
+     "px": 2690,
+     "py": 414
+    },
+    {
+     "file": "FinnigansRoadBridgeDeck2.png",
+     "w": 1794,
+     "h": 692,
+     "px": 896,
+     "py": 466
+    },
+    {
+     "file": "FinnigansRoadBridgeDeck3.png",
+     "w": 1792,
+     "h": 640,
+     "px": -898,
+     "py": 414
+    }
+   ],
+   "glows": [
+    {
+     "file": "FinnigansRoadBridgeDeckGlow1.png",
+     "w": 1546,
+     "h": 149,
+     "px": 2677,
+     "py": 397
+    },
+    {
+     "file": "FinnigansRoadBridgeDeckGlow2.png",
+     "w": 1578,
+     "h": 36,
+     "px": 789,
+     "py": 449
+    },
+    {
+     "file": "FinnigansRoadBridgeDeckGlow3.png",
+     "w": 1546,
+     "h": 149,
+     "px": -1131,
+     "py": 397
+    }
+   ],
    "w": 5380,
    "h": 692,
    "px": 2690,
@@ -369,8 +413,52 @@
   },
   "FinnigansRoadBridgeNear": {
    "cell": "bridge_near",
-   "file": "FinnigansRoadBridgeNear.png",
-   "glow": "FinnigansRoadBridgeNearGlow.png",
+   "pieces": [
+    {
+     "file": "FinnigansRoadBridgeNear1.png",
+     "w": 1794,
+     "h": 219,
+     "px": 2690,
+     "py": 117
+    },
+    {
+     "file": "FinnigansRoadBridgeNear2.png",
+     "w": 1794,
+     "h": 159,
+     "px": 896,
+     "py": 169
+    },
+    {
+     "file": "FinnigansRoadBridgeNear3.png",
+     "w": 1792,
+     "h": 219,
+     "px": -898,
+     "py": 117
+    }
+   ],
+   "glows": [
+    {
+     "file": "FinnigansRoadBridgeNearGlow1.png",
+     "w": 1546,
+     "h": 148,
+     "px": 2677,
+     "py": 100
+    },
+    {
+     "file": "FinnigansRoadBridgeNearGlow2.png",
+     "w": 1578,
+     "h": 123,
+     "px": 789,
+     "py": 152
+    },
+    {
+     "file": "FinnigansRoadBridgeNearGlow3.png",
+     "w": 1546,
+     "h": 148,
+     "px": -1131,
+     "py": 100
+    }
+   ],
    "w": 5380,
    "h": 271,
    "px": 2690,

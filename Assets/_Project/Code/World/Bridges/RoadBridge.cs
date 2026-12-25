@@ -10,7 +10,7 @@ namespace HiddenHarbours.World
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-10)]   // the restraint is on before the walker takes this tick's step
-    public sealed class RoadBridge : MonoBehaviour, IRoadDeck, IWalkMovementConstraint
+    public sealed class RoadBridge : MonoBehaviour, IRoadDeck, IWalkMovementConstraint, IHullSortingInput
     {
         [SerializeField] private RoadBridgeDef _def;
         [SerializeField] private string _placeId;
@@ -26,14 +26,26 @@ namespace HiddenHarbours.World
 
         public void Configure(RoadBridgeDef def, string placeId) { _def = def; _placeId = placeId; }
 
-        private void OnEnable() => StandableSurfaces.Register(this);
-        private void OnDisable() { StandableSurfaces.Unregister(this); _hold.Release(); }
+        private void OnEnable() { StandableSurfaces.Register(this); HullSorting.AddOverhead(this); }
+        private void OnDisable() { StandableSurfaces.Unregister(this); HullSorting.RemoveOverhead(this); _hold.Release(); }
 
         private void FixedUpdate()
         {
             if (_def == null) return;
             _body = _hold.Find();
             _hold.Set(this, _body != null && OnOpenSpan(_body.position - (Vector2)transform.position));
+        }
+
+        /// <summary>A hull from the near parapet's line on the water to the deck's drawn far edge lies under the span or behind it. South of
+        /// that line she lies in front, mast and all.</summary>
+        public bool TryOrderAt(Vector2 waterlinePivot, out int order)
+        {
+            order = 0;
+            if (_def == null) return false;
+            Vector2 from = waterlinePivot - (Vector2)transform.position;
+            if (Mathf.Abs(from.x) > _def.HalfLength || from.y < -_def.HalfWidth || from.y > _def.DeckSortsAt) return false;
+            order = HullSorting.OrderAt(transform.position.y + _def.DeckSortsAt);
+            return true;
         }
 
         private bool OnOpenSpan(Vector2 fromMiddle) => Mathf.Abs(fromMiddle.x) <= _def.OpenSpanHalf + OverlapMetres && _def.Covers(fromMiddle);

@@ -69,8 +69,6 @@ namespace HiddenHarbours.Tests.EditMode
         public void BothBridges_MeetTheirStreets_AndClearASailUnderTheMiddle()
         {
             var def = AssetDatabase.LoadAssetAtPath<RoadBridgeDef>(FinnigansLandingWays.BridgeDef);
-            Assert.That(def.Deck, Is.Not.Null);
-            Assert.That(def.NearParapet, Is.Not.Null);
             Assert.That(def.ElevationAt(def.HalfLength), Is.EqualTo(def.StreetElevation).Within(0.001f));
             Assert.That(def.ElevationAt(0f) - HighTide, Is.GreaterThan(5f), "headroom at the highest tide");
             Assert.That(Source.Get("bridges").Items.Count(), Is.EqualTo(2));
@@ -168,12 +166,69 @@ namespace HiddenHarbours.Tests.EditMode
             finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        static (string Id, Rect[] Solid)[] Buildings()
+        {
+            string path = FinnigansLandingBuildings.RecordPath;
+            return KeySceneImport.Json.Parse(System.IO.File.ReadAllText(path), path).Get("rows").Items.SelectMany(r => r.Get("buildings").Items)
+                .Select(b =>
+                {
+                    Vector2 at = Point(b.Get("at"));
+                    return (b.Get("id").Text, b.Get("solid").Items.Select(s =>
+                    {
+                        var v = s.Items.Select(n => n.Float("solid")).ToArray();
+                        return Rect.MinMaxRect(at.x + v[0], at.y + v[1], at.x + v[2], at.y + v[3]);
+                    }).ToArray());
+                }).ToArray();
+        }
+
+        [Test]
+        public void EveryBuilding_StandsOnDryGround_InNobodyElsesWay()
+        {
+            var all = Buildings();
+            Assert.That(all.Select(b => b.Id).Distinct().Count(), Is.EqualTo(all.Length));
+            foreach (var b in all)
+                foreach (Rect r in b.Solid)
+                {
+                    foreach (var p in new[] { r.min, r.max, new Vector2(r.xMin, r.yMax), new Vector2(r.xMax, r.yMin) })
+                        Assert.That(Plan.Ground.Field.ElevationAt(p), Is.GreaterThan(3f), b.Id + " at " + p);
+                    foreach (var o in all.Where(o => o.Id != b.Id))
+                        foreach (Rect q in o.Solid)
+                            Assert.That(Mathf.Min(r.xMax, q.xMax) - Mathf.Max(r.xMin, q.xMin) > 0.6f && Mathf.Min(r.yMax, q.yMax) - Mathf.Max(r.yMin, q.yMin) > 0.6f,
+                                Is.False, b.Id + " stands in " + o.Id);
+                }
+        }
+
+        [Test]
+        public void AHullUnderTheBridge_DrawsBehindItsDeck_AndOneSouthOfItInFront()
+        {
+            var go = new GameObject("bridge");
+            try
+            {
+                go.transform.position = new Vector3(40f, 100f);
+                var bridge = go.AddComponent<HiddenHarbours.World.RoadBridge>();
+                var def = AssetDatabase.LoadAssetAtPath<RoadBridgeDef>(FinnigansLandingWays.BridgeDef);
+                bridge.Configure(def, "bridge.test");
+                HullSorting.AddOverhead(bridge);
+                int deck = HullSorting.OrderAt(100f + def.DeckSortsAt) + SortingBands.HullYieldRungs;
+                foreach (float y in new[] { -4f, 0f, 4f, 9f, 14f })
+                    Assert.That(HullSorting.OrderFor(new Vector2(40f, 100f + y), null), Is.LessThan(deck), "under it, or behind it, at " + y);
+                Assert.That(HullSorting.OrderFor(new Vector2(40f, 95f), null), Is.GreaterThan(deck), "in front of it, mast and all");
+                Assert.That(HullSorting.OrderFor(new Vector2(40f + def.HalfLength + 1f, 100f), null), Is.EqualTo(HullSorting.OrderAt(100f)), "off its end");
+                HullSorting.RemoveOverhead(bridge);
+                Assert.That(HullSorting.OrderFor(new Vector2(40f, 100f), null), Is.EqualTo(HullSorting.OrderAt(100f)));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
+
         [Test]
         public void TheSavedScene_HoldsItsBridgesScowAndStreetFloor()
         {
             var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(Plan.ScenePath);
             try { Assert.That(FinnigansLandingWays.Check(scene), Is.EqualTo("2 bridges, 1 scow, 15 walls, 124 lamps, 22 marks, 1 barrier")); }
             finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene); }
+            var held = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(Plan.ScenePath);
+            try { Assert.That(FinnigansLandingBuildings.Check(held), Is.EqualTo("31 buildings in 3 rows, 29 with lit glass, 28 window pools, 44 building lamps")); }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(held); }
             Assert.That(EditorBuildSettings.scenes.Any(s => s.path == Plan.ScenePath && s.enabled), Is.True);
         }
     }

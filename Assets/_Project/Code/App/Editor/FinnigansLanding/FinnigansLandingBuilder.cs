@@ -26,6 +26,7 @@ namespace HiddenHarbours.App.Editor
             GroundFileIntake.ReadFinnigansFolder(GroundFolder);
             LandSceneTemplate.Create(LoadPlan());
             FinnigansLandingWays.Apply();
+            FinnigansLandingBuildings.Apply();
         }
 
         [MenuItem(Menu + "REFRESH Logic")]
@@ -35,6 +36,7 @@ namespace HiddenHarbours.App.Editor
             EditorSceneManager.OpenScene(LoadPlan().ScenePath, OpenSceneMode.Single);
             LandSceneTemplate.Refresh(LoadPlan());
             FinnigansLandingWays.Apply();
+            FinnigansLandingBuildings.Apply();
         }
 
         public static void CreateCli() => Run("CREATE", Create);
@@ -85,7 +87,7 @@ namespace HiddenHarbours.App.Editor
                     throw new InvalidOperationException(what + " did not save and register its scene.");
                 var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 Debug.Log("[finnigans] " + what + " OK: " + LandSceneTemplate.CheckWiring(LoadPlan(), scene)
-                    + "; " + FinnigansLandingWays.Check(scene));
+                    + "; " + FinnigansLandingWays.Check(scene) + "; " + FinnigansLandingBuildings.Check(scene));
             }
             catch (Exception exception)
             {

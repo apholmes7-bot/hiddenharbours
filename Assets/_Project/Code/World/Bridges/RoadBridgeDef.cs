@@ -11,8 +11,6 @@ namespace HiddenHarbours.World
     public sealed class RoadBridgeDef : ScriptableObject
     {
         public string Id;
-        [Tooltip("The part drawn under the traffic, and the near parapet drawn over it. Both pivot on the roadway's middle.")]
-        public Sprite Deck, NearParapet;
         [Min(0f), Tooltip("From the middle to either foot, metres.")] public float HalfLength = 84f;
         [Min(0f), Tooltip("From the roadway's middle to the inside of a parapet, metres.")] public float HalfWidth = 4.1f;
         [Min(0f), Tooltip("How far north of the deck a body still counts as on it: feet are read at the body.")] public float StandingReach = 0.8f;
@@ -32,6 +30,9 @@ namespace HiddenHarbours.World
                     return Mathf.Lerp(Rise[i - 1].y, Rise[i].y, (d - Rise[i - 1].x) / Mathf.Max(1e-4f, Rise[i].x - Rise[i - 1].x));
             return Rise[Rise.Length - 1].y;
         }
+
+        /// <summary>How far north of the bridge's middle its deck sorts: its far edge at its highest, so whoever is on it draws over it.</summary>
+        public float DeckSortsAt => RiseAt(0f) + HalfWidth + StandingReach;
 
         /// <summary>The deck's real height there, metres above mean sea level.</summary>
         public float ElevationAt(float along) => StreetElevation + RiseAt(along) / Mathf.Max(0.01f, DrawnPerMetreOfHeight);

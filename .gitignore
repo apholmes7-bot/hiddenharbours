@@ -134,6 +134,7 @@ InitTestScene*.unity*
 # The city's streets, the same bake: tools/nmc-roads/bake-chunks.cjs with --network (FinnigansLandingRoadNetwork.json).
 /[Aa]ssets/StreamingAssets/RoadFloor/FinnigansLanding/*.png
 /[Aa]ssets/StreamingAssets/RoadFloor/FinnigansLanding/*.png.meta
+/[Aa]ssets/StreamingAssets/RoadFloor/*/RoadFloor.part-*.json*
 
 # ADR 0047: terrain arrays are recipe import artifacts in Library.
 /[Aa]ssets/_Project/Art/Terrain/Derived/
