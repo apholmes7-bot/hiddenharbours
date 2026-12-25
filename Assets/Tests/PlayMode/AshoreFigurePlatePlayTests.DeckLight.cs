@@ -67,8 +67,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (seen.Pixels < 60 || seen.Odd > seen.Pixels * .03f) wrong.Add($"{boat} {clip}: {seen}");
             }
             // Where along her deck (metres from his place) her lamp is near, and where it is far. The skiff carries
-            // no lamp that reaches her deck; the lobster boat's deck rises aft of him before her light falls a step,
-            // and a man slid along it without being lifted sinks to his boots.
+            // no lamp that reaches her deck; the lobster boat's lamp is
+            // left out too: this slides the picture of him, it does not walk him, and along her that hides him.
             (float near, float far) step;
             switch (boat)
             {
