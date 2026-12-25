@@ -605,8 +605,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // a moonless dusk now carries a day-sky cloud reflection: 0.0244 to 0.0252 measured across
             // runs on 2026-11-24 (it was under 0.01 before #1349). The bar bounds that look with an
             // 11-15 % margin; the legacy full-strength night share (0.066-0.068) still trips it.
-            // 2026-12-25: the shipped clouds are fainter now (_CloudStrength 0.15, was 0.5) and a moonless dusk measures
-            // 0.0104 to 0.0105, so 0.028 could no longer see a veil. The bar follows the clouds down to 0.015, and the same
+            // 2026-12-25: the shipped clouds are fainter now (_CloudStrength 0.15, was 0.5) and a moonless dusk measured
+            // 0.0104 to 0.0130 by the clouds of the moment, so 0.028 could no longer see a veil. The bar follows the clouds down to 0.015, and the same
             // clouds without the moon gate must still stand above it.
             Assert.Greater(ungated, 0.015f,
                 $"SABOTAGE NOT DETECTED — the shipped clouds without the moon gate ({ungated:F4}) do not exceed the " +
@@ -631,19 +631,31 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         /// <summary>The clouds' imprint = |sky content on − off| (with moon/stars/sun glitter
-        /// zeroed, the difference IS the clouds), measured as mean |ΔL| over the frame.</summary>
+        /// zeroed, the difference IS the clouds), measured as mean |ΔL| over the frame. In EDIT mode the
+        /// shader clock is REAL time, so one look reads whichever clouds happen to be overhead; the mean of
+        /// eight looks, each one frame width further along the drift, reads the sky and not the moment.</summary>
         static float CloudImprint(SeaFrameScene scene, Material mat, in SeaCondition c, string tag)
         {
-            mat.SetFloat("_SkyReflectionStrength", 0.7f);   // the shipped master
-            Color[] on = scene.Render();
-            mat.SetFloat("_SkyReflectionStrength", 0f);
-            Color[] off = scene.Render();
-            mat.SetFloat("_SkyReflectionStrength", 0.7f);
+            const int looks = 8;
+            const float frameWidth = 2f * ViewHalfHeightMeters * FrameW / FrameH;
+            float drift = mat.GetFloat("_CloudDriftSpeed");
             double sum = 0;
-            for (int i = 0; i < on.Length; i++)
-                sum += Mathf.Abs(Luma(on[i]) - Luma(off[i]));
-            DumpPng($"clouds_{tag}_on", on, c.DayNightTint);
-            return (float)(sum / on.Length);
+            int count = 0;
+            for (int look = 0; look < looks; look++)
+            {
+                mat.SetFloat("_CloudDriftSpeed", look * frameWidth / Time.realtimeSinceStartup);   // the shader reads speed x clock
+                mat.SetFloat("_SkyReflectionStrength", 0.7f);   // the shipped master
+                Color[] on = scene.Render();
+                mat.SetFloat("_SkyReflectionStrength", 0f);
+                Color[] off = scene.Render();
+                for (int i = 0; i < on.Length; i++)
+                    sum += Mathf.Abs(Luma(on[i]) - Luma(off[i]));
+                count += on.Length;
+                if (look == 0) DumpPng($"clouds_{tag}_on", on, c.DayNightTint);
+            }
+            mat.SetFloat("_SkyReflectionStrength", 0.7f);
+            mat.SetFloat("_CloudDriftSpeed", drift);
+            return (float)(sum / count);
         }
 
         /// <summary>

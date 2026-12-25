@@ -1186,6 +1186,13 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>How many moments one mirror arm is averaged over. In EDIT mode the shader clock is REAL time, so one
+        /// shot reads whichever clouds and whichever swash the run happened to meet: on one unchanged sea that moved
+        /// mirror / no reflection over the sand between 2.96 and 3.15. The two clocks that carry it are stepped by hand:
+        /// the clouds one frame width per look, so no two looks share a cloud, and the swash a quarter beat per look, so
+        /// eight looks are two whole beats (its slow term runs at half rate).</summary>
+        const int MirrorLooks = 8;
+
         /// <summary>One mirror plate: the GLASS sea at mean tide and noon — the sacred state — with the form
         /// dial (and, for the control arm, the reflection master) overridden on the property block after the
         /// shipped push, exactly as the knob diagnostic does it.</summary>
@@ -1197,26 +1204,46 @@ namespace HiddenHarbours.Tests.EditMode
             Material mat = sr.sharedMaterial;
             var block = new MaterialPropertyBlock();
             sr.GetPropertyBlock(block);
-            Assert.IsTrue(mat.HasProperty("_MirrorForm"), "_MirrorForm must be a water-shader property");
+            foreach (string key in new[] { "_MirrorForm", "_CloudDriftSpeed", "_SwashSpeed" })
+                Assert.IsTrue(mat.HasProperty(key), key + " must be a water-shader property");
 
-            float restoreForm = block.HasFloat("_MirrorForm") ? block.GetFloat("_MirrorForm")
-                                                              : mat.GetFloat("_MirrorForm");
-            float restoreRefl = block.HasFloat("_ReflectionStrength") ? block.GetFloat("_ReflectionStrength")
-                                                                      : mat.GetFloat("_ReflectionStrength");
+            float Shipped(string key) => block.HasFloat(key) ? block.GetFloat(key) : mat.GetFloat(key);
+            float restoreForm = Shipped("_MirrorForm");
+            float restoreRefl = Shipped("_ReflectionStrength");
+            float restoreDrift = Shipped("_CloudDriftSpeed");
+            float restoreSwash = Shipped("_SwashSpeed");
+
             block.SetFloat("_MirrorForm", form);
             if (killReflection) block.SetFloat("_ReflectionStrength", 0f);
-            sr.SetPropertyBlock(block);
 
-            Color[] ldr = Capture(tint, path);
+            // The shader reads both speeds only as speed x clock, so (where it should be) / clock puts it there. Look 0 is
+            // the plate on disk; the numbers are the mean of all the looks.
+            Color[] plate = null;
+            float luma = 0f, row = 0f, col = 0f;
+            for (int i = 0; i < MirrorLooks; i++)
+            {
+                float clock = Time.realtimeSinceStartup;
+                block.SetFloat("_CloudDriftSpeed", i * FrameMetres / clock);
+                block.SetFloat("_SwashSpeed", i * 0.25f / clock);
+                sr.SetPropertyBlock(block);
+
+                Color[] ldr = Capture(tint, i == 0 ? path : null);
+                if (i == 0) plate = ldr;
+                WetStatistics(stage, _env.WaterLevel, ldr, out _, out float meanLumaWet);
+                BandContrast(ldr, out float rowStd, out float colStd);
+                luma += meanLumaWet / MirrorLooks;
+                row += rowStd / MirrorLooks;
+                col += colStd / MirrorLooks;
+            }
 
             block.SetFloat("_MirrorForm", restoreForm);
             block.SetFloat("_ReflectionStrength", restoreRefl);
+            block.SetFloat("_CloudDriftSpeed", restoreDrift);
+            block.SetFloat("_SwashSpeed", restoreSwash);
             sr.SetPropertyBlock(block);
 
-            WetStatistics(stage, _env.WaterLevel, ldr, out _, out float meanLumaWet);
-            BandContrast(ldr, out float rowStd, out float colStd);
-            rec = new MirrorRecord { MeanLumaWet = meanLumaWet, RowBandContrast = rowStd, ColBandContrast = colStd };
-            return ldr;
+            rec = new MirrorRecord { MeanLumaWet = luma, RowBandContrast = row, ColBandContrast = col };
+            return plate;
         }
 
         /// <summary>The standard deviation of the per-ROW and per-COLUMN mean luma. A rug of horizontal
@@ -1261,7 +1288,8 @@ namespace HiddenHarbours.Tests.EditMode
             var sb = new StringBuilder();
             sb.AppendLine("# The glass calm at mean tide, noon. rowBand = std-dev of the per-row mean luma " +
                           "(horizontal stripes, and almost nothing else, score on it); colBand = the same " +
-                          "down the columns; meanWet = how much light the reflection is putting on the sea.");
+                          "down the columns; meanWet = how much light the reflection is putting on the sea. " +
+                          $"Each number is the mean of {MirrorLooks} looks; the plate on disk is look 0.");
             sb.AppendLine("plate                              meanWet  rowBand  colBand   [arm]");
             foreach (MirrorRecord r in records)
                 sb.AppendLine($"{r.File,-34} {r.MeanLumaWet:F4}   {r.RowBandContrast:F4}   " +
