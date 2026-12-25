@@ -33,7 +33,7 @@ Smallest first version in the right-hand column.
 | A ground reader for the range | heights run -28 to 28: `height = -28 + 56 x code / 65535`, 16 bits | the same reader New Scotland needs, with other numbers |
 | **The bar moves** | three states in the save: one number. The height patch is swapped, and the marks go to their `atByBar` places | state a, always. Second step: change the state only while the player is in another region |
 | **A channel too shallow beside it** | the bed under the keel stops a boat, and the depth sounder tells it | the game's own grounding rule on these heights; nothing new |
-| **Range marks** | from the boat they are 70 to 340 m off, more than any small boat's screen shows, and in this camera two boards due north always stand one over the other. So the game has to say when they do: a card at the top of the screen while the boat is on the outer leg (y -470 to -168), with both boards on it, the back one pushed sideways by the boat's distance from `channelX`, so much that five metres can be read | the card with two plain boards. **Without it the way in is a guess** |
+| **Range marks** | from the boat they are 70 to 370 m off, more than any small boat's screen shows, and in this camera two boards due north always stand one over the other. So the game has to say when they do: a card at the top of the screen while the boat is on the outer leg (y -470 to -168), with both boards on it, the back one pushed sideways by the boat's distance from `channelX`, so much that five metres can be read | the card with two plain boards. **Without it the way in is a guess** |
 | **Smoke that leans with the wind** | three pictures each for a west and an east wind, and three for a calm, at every vent in `placements.json` | the calm ones, always |
 | **Barracks' roofs** | the roof stands higher as the hay comes in: pictures at 2.6, 3.3 and 3.9 m, called by the season | one picture for each barrack, as placed for summer |
 | **Mown hay on the ground** | a state of a field: standing, lying in rows, stubble. `lib/hay.cjs` draws the rows for the scenes only | the field's plain grass, with the haycocks on it |
@@ -46,7 +46,11 @@ Smallest first version in the right-hand column.
 | **The herring run ends** | seasons finer than four: `early summer` and `late summer` part the summer at the end of the run. The same people have other work in each | read `early summer` as summer and leave `late summer` out |
 | **The wreck** | two pictures: bare from the first gale of autumn until spring, buried but for the tips of her ribs in spring and summer. Both carry their heights: the sea and the ice go over them | by season, as listed |
 | **Blown sand** | a weather: a haze a hand high over the bars in a gale | none |
-| **A boat to school** | three calls at the town's small berth and the hill stages, as listed; two children come over in the morning and go back at half past three | they stand on the stage at those hours |
+| **A boat to school** | three calls at the town's small berth and the hill stages, as listed; two children come over in the morning, leave the town at three and are home by half past | they stand on the stage at those hours |
+| **The yard on the beach** | the player's boat goes up on rollers, the capstan is walked round, and she is mended in the open | the yard's ordinary menu at the capstan; the boat stays in the water |
+| **Seals that see you** | heads go up when a boat comes near, and they slide off when it does not stop | the game's own haul-out at the place in `plan.json` under `land.seals`, below half tide; nobody nearer than 9 m |
+| **Terns that scold** | two or three go up when somebody comes within 30 m, and settle again | they sit |
+| **Supper for a hand in the hay; the bench in the hall in bad weather** | an hour's work and a meal; a place to wait out a gale | the hall is one of the game's ordinary places to wait; the hay has none |
 
 ## How it lies on the screen
 
@@ -55,7 +59,7 @@ Smallest first version in the right-hand column.
 - **Boats beside a wall.** The sea is lower than the deck, so a boat is drawn `(3 - tide) x 0.766` m south of her place on the chart, and rides up and down by that rule. At the two hill stages the deck is 2.8 m.
 - **Marks and piles that stand in the water** are placed by their foot at mean sea level (`z` 0). Their lower part is drawn wet and dark to the sea floor; the game's water covers it to the tide.
 - **What hangs on a cliff**, swallow holes, turf lips, undercuts, is placed on the lip or on the foot line of `ground/cliffs.json`, with that height in `z`.
-- **Arches, stacks and ribs** stand on the ledge at -0.6 m. A player may walk through the larger openings; the holes are open in the picture.
+- **Arches, stacks and ribs** stand on the ledge, each at the height of the ground under it (@LEDGE@). A player may walk through the larger openings when they are dry; the holes are open in the picture.
 - **Order on the ground:** splat, planks, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
 - **In winter** the ground is white except where people and wheels go. The scenes use the lists `RUTS`, `TRODDEN` and `BEFORE` in `lib/land.cjs`.
 - **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. `night` is lit glass and lamp heads only, from dusk. The dark between the houses is meant.
@@ -102,7 +106,7 @@ Two ways down: normals at half size, and heights in one channel of two bytes. No
 
 1. **Number 22, not 23.** See above.
 2. **"Tide of 2.2 m"** is taken as the other regions take it: 2.2 m up and 2.2 m down from mean water.
-3. **Thirty-three houses**, where the brief says some thirty.
+3. **Thirty-three houses**, where the brief says some thirty. All stand alone but four, two to three metres apart on the west hill: they belong to one family. The brief also asks for one screen with four houses in it, and a screen is 25 by 14 metres.
 4. **A wind pump** and no windmill: the brief leaves the choice. It stands on the west hill and fills a tank for the houses and the sheep there.
 5. **The world chart these edges follow is on its own branch**, not on main.
 

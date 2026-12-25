@@ -1,6 +1,6 @@
 'use strict';
 /* Who lies where. The herring boats, lagoon boats, lighters and the eel boat are this folder's own (pieces/boats.cjs); every other boat is a hull of the repository's fleet kits.
-   berth: one of the plan's; rank out from the wall (0 lies against it); t: hours she is in; season; tide: 'high' when she can only come on the top half of the tide. Bow east at the wharf: port side to.
+   berth: one of the plan's; rank out from the wall (0 lies against it); t: hours she is in; season; arrives: 'high' when she can only come in on the top half of the tide (once in she stays her hours). Bow east at the wharf: port side to.
    FACTS: length, beam and draught of our own boats in metres, rail: height of her rail over the water, deck: of the boards one stands on. */
 const FACTS = { herring: { L: 8.4, beam: 2.5, draught: .8, rail: .72, deck: .22 }, lagoon_boat: { L: 7.2, beam: 2.7, draught: .45, rail: .5, deck: .16 }, lighter: { L: 16, beam: 5.6, draught: 1.6, rail: 1, deck: .8 }, eel_flat: { L: 4, beam: 1.3, draught: .25, rail: .36, deck: .1 } };
 const B = (berth, rank, c, o) => Object.assign({ berth: 'berth.mis_' + berth, rank, c }, o), H = (berth, rank, hull, scheme, o) => Object.assign({ berth: 'berth.mis_' + berth, rank, hull, scheme }, o), OPEN = { season: '!winter' }, RUN = { season: 'spring|early summer' }, LATE = { season: 'late summer|autumn' }, ALL = [[0, 24]];
@@ -10,7 +10,7 @@ module.exports = { FACTS, list: [
   B('herring_1', 1, 'herring_b_e_full', { t: [[5.5, 9]], ...RUN, id: 'boat_b', dx: 1.2, what: 'waits outside her' }), B('herring_1', 1, 'herring_b_e_empty', { t: [[9, 20.6]], ...RUN, id: 'boat_b', dx: 1.2 }), B('herring_1', 1, 'herring_b_e_empty', { t: [[14, 24], [0, 5]], ...LATE, id: 'boat_b', dx: 1.2 }),
   B('herring_2', 0, 'herring_c_e_full', { t: [[5.5, 9]], ...RUN, id: 'boat_c', dx: .3 }), B('herring_2', 0, 'herring_c_e_empty', { t: [[9, 21.2]], ...RUN, id: 'boat_c', dx: .3 }), B('herring_2', 0, 'herring_c_e_empty', { t: [[14, 24], [0, 5]], ...LATE, id: 'boat_c', dx: .3 }),
   /* what comes from away */
-  H('packet', 0, 'coastal_packet', 'slate-ochre', { t: [[9, 13]], ...OPEN, id: 'packet', tide: 'high', what: 'the coastal packet, twice a week: in and out on the top half of the tide' }),
+  H('packet', 0, 'coastal_packet', 'slate-ochre', { t: [[9, 13]], ...OPEN, id: 'packet', arrives: 'high', callsPerWeek: 2, what: 'the coastal packet, twice a week: in and out on the top half of the tide' }),
   B('lighter', 0, 'lighter_e_empty', { t: [[16, 24], [0, 8]], ...OPEN, id: 'lighter' }), B('lighter', 0, 'lighter_e_salt', { t: [[10.5, 16]], season: 'summer', id: 'lighter', what: 'salt out of a ship in the Roads' }), B('lighter', 0, 'lighter_e_lumber', { t: [[10.5, 16]], season: 'spring|autumn', id: 'lighter', what: 'sawn lumber: there is no tree here to saw' }),
   H('dragger', 0, 'side_dragger', 'moss-green', { t: [[11, 18]], ...OPEN, id: 'dragger', what: 'in for salt, any day of the summer' }),
   H('own', 0, 'cape_islander', 'sage-green', { t: ALL, id: 'own', own: true, what: 'the player\'s boat, whichever it is' }),

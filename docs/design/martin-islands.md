@@ -9,7 +9,7 @@ The numbers live in `docs/art/rigs/martin-islands-1/ground/plan.json`; this page
 
 You smell smoke and hay before you see land. Then three green hills lift out of a line of surf, and the way in is not quite where you left it.
 
-Three round hills stand on a ring of sand with a warm green lagoon inside it. No tree anywhere. Some three hundred people live here, in houses that stand each alone in the grass, painted in strong colours, no two alike, so that a boat coming home can pick out its own.
+Three round hills stand on a ring of sand with a warm green lagoon inside it. No tree anywhere. Some three hundred people live here, in houses painted in strong colours, no two alike, so that a boat coming home can pick out its own. Every house stands alone in the grass. The one exception is four of one family on the west hill, who share a yard.
 
 ## Why it is not any other port
 
@@ -17,10 +17,12 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 |---|---|---|
 | The way in | a creek or a bay that is always there | one dug channel through a bar that moves; two marks to line up |
 | The water | deep and dark beside the shore | pale and green, half of it sand at the lowest tide |
-| The houses | along a street | no street at all: thirty-three houses, far apart, on open hills |
+| The houses | along a street | no street at all: thirty-three houses on open hills, all but one family's four far apart |
 | Trees | woods to the water | none; hay, salt grass and sky |
 | The sound and the smell | gulls and engines | surf all day, a bell, smoke and hay |
 | The yard | a slip and a shed | the beach: rollers and a capstan |
+
+**How it serves the canon.** The sea has moods (the bar, the ice, the fog). The coast lives and works (two trades to every pair of hands). Cozy, with teeth: a warm lagoon behind a bar that can hurt you. And it gives the middle of the game, between a first real boat and a first cargo boat, a place worth the voyage.
 
 ## Size and place
 
@@ -35,10 +37,10 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 1. **The bar bell.** A red and white buoy with a bell that the swell rings, 100 m outside the surf.
 2. **The line of surf.** The sea breaks on the outer bar in long white lines. There is one dark gap in them.
 3. **The range marks.** Two marks on the middle ground, a low one before a tall one. When they stand one over the other you are on the line. The channel runs due north on them. They are further off than one screen reaches, so the game has to show them to you from afar: a small look-ahead card while you are on the leg.
-4. **The stakes.** Brush stakes on both hands, one every twenty metres or so on each: bushy with a red rag to starboard, cut flat with a green rag to port. Beside them the water goes pale at once.
+4. **The stakes.** Brush stakes on both hands, one every twenty metres or so on each: to starboard the brush is tied down to a cone and carries a red rag, to port it stands open like a broom and carries a green one. Beside them the water goes pale at once.
 5. **The turn.** Close under the front mark, to port, into the lagoon; two more marks at the wharf lead you up it.
 
-**The bar moves.** The plan holds three states of it: after the spring dredging, after the autumn gales (24 m further east), after the ice (22 m further west). The stakes and the two outer marks are set again each time. After a move, a player who steers by memory touches sand at low water, and after the ice at half tide too; one who looks for the marks does not.
+**The bar moves.** The plan holds three states of it: after the spring dredging, after the autumn gales, 24 m east of where it was dug; after the ice, 46 m back to the west. The stakes and the two outer marks are set again each time. A player who steers by memory touches sand at low water, and one who comes in after the ice by the autumn's line touches it at half tide too. One who looks for the marks does not.
 
 ## Berths, and what cargo boats need to know
 
@@ -50,7 +52,7 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 | The dragger's | 25 m, 2.9 m draught, at any tide | 3.6 m | bollards, a water tap |
 | The player's own | 13 m | 3.6 m | a ladder, a lamp, bollards |
 | Skiffs | 8.6 m | 3.6 m | a ladder |
-| The two hill stages | 7.2 m | 1.0 m | a ladder |
+| The two hill stages | 7.2 m | 1.1 m | a ladder |
 | **The Roads, outside** | **110 m, 6.5 m draught** | **8.6 m, sand** | lighters come out; open from south-east to south-west |
 
 The channel itself holds 3.6 m at the lowest tide.
@@ -63,13 +65,13 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 
 ## What a player does there
 
-**The voyage.** Two kilometres of open strait from the mouth of the home harbour, four from the home wharf. In the dory it is half an hour of rowing and only for a fair day; it is meant for a proper boat. You meet a seam of weed and feathers where two tides run together, then a white line in the north, then the bell. You smell smoke before the hills have edges.
+**The voyage.** Two kilometres of open strait from the mouth of the home harbour, four from the home wharf. In the dory it is half an hour of rowing, and only for a fair day: it is meant for a proper boat. You smell smoke before the hills have edges.
 
-**The way in.** Find the bell. Find the two red and white boards and bring one over the other. Then hold that line between the stakes, with the sand coming up pale on both hands and the surf falling behind you. If the bar has moved since you were here, your memory is wrong and the marks are right. At low water, or in a sea from the south, a careful skipper waits outside, and nobody thinks less of them.
+**The way in.** Find the bell, bring one red and white board over the other, and hold that line between the stakes with the surf on both hands. At low water, or in a sea from the south, a careful skipper waits outside, and nobody thinks less of them.
 
-**What is sold and wanted.** They send out smoked herring, and lamb off the salt grass in autumn. They have no tree and no works, so they want lumber, firewood, salt, paint, and potatoes in spring: paint above all, in strong colours. A boat that comes with a load of planks and leaves with boxes of smoked herring has made a good day of it both ways.
+**What is sold and wanted.** They send out smoked herring, and lamb off the salt grass in autumn. They have no tree and no works, so they want lumber, firewood, salt, potatoes in spring, and paint above all, in strong colours. In with planks, out with boxes of smoked herring: a good day both ways.
 
-**A berth.** The place by the east bridge is yours: a ladder, a lamp, two bollards, water enough at any tide for anything up to thirteen metres. The hall has a stove and a bench for whoever is caught by the weather.
+**A berth.** The place by the east bridge is yours: a ladder, a lamp, two bollards, water enough at any tide for a boat of up to thirteen metres. The hall has a stove and a bench for whoever is caught by the weather.
 
 **The yard is the beach.** Anything up to twelve metres is run up on rollers and hauled by the capstan, two people walking it round. They plank, caulk and paint in the open air. For a bigger boat, or for engines, one goes to East Point.
 
@@ -77,12 +79,10 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 
 - The four bright houses on the west hill in the last light.
 - Smoke leaning off the row, all one way, telling the wind to the whole harbour.
-- The red arches under the west hill. At low water one can walk through the larger one. The tide comes back.
-- Swallows at their holes in the cliff, in early summer.
-- Seals on the west spit, below half tide. The path along the spit ends on a bank of marram with a gut of deep water before it, and they lie on the sand across it. From a boat: come in slowly, and stop when a head goes up. They are watched and photographed, nothing else.
-- Terns on their islet inside the lagoon. Some sit; come near, and two or three go up scolding.
-- The wreck on the long beach. In spring and summer only the grey tips of her ribs show, and the tide goes over most of them. The first gale of autumn lays her bare to her floor, and so she lies until spring brings the sand back.
-- Nine tide pools under the east hill, with something living in each; what the sea leaves along the tide line after a blow.
+- The red arches under the west hill. At the lowest tides one can walk through the larger one, for @ARCH@. Then the sea has it again.
+- Seals on the west spit, below half tide, across a gut of deep water from the end of the path. From a boat: come in slowly, and stop when a head goes up. They are watched and photographed, nothing else.
+- The wreck on the long beach: grey rib tips in summer. The first gale of autumn lays her bare to her floor, and so she lies until spring brings the sand back.
+- Small things for whoever walks: swallows at the cliff in early summer, terns on their islet, nine tide pools under the east hill with something living in each, and what a blow leaves along the tide line.
 
 **A reason to come in each season.**
 
@@ -95,8 +95,6 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 | Winter | Ice round the islands, and no boat gets in. The mail comes over it, hauled in a boat that can be rowed if the ice opens. The one time of the year one may walk where one sails |
 
 **Why come twice.** Because the way in is not where you left it.
-
-**How it serves the canon.** The sea has moods (the bar, the ice, the fog). The coast lives and works (two trades to every pair of hands). Cozy, with teeth: a warm lagoon behind a bar that can hurt you. And it gives the middle of the game, between a first real boat and a first cargo boat, a place worth the voyage.
 
 ## The year on the ground
 
