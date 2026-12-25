@@ -1,5 +1,5 @@
 'use strict';
-/* life2.cjs : the LIFE AND GOODS of East Point, a commercial fishing port. What new-scotland-1/lib/life.cjs has not, in the same form:
+/* life2.cjs : the LIFE AND GOODS of a working port. Carried over from the folder of East Point; this town's own people, vans, pickups, bicycles and heron were added to it. What new-scotland-1/lib/life.cjs has not, in the same form:
      const L2 = require('./life2.cjs'); L2.list(group?); L2.make(name);
    A cell: { name, group, note, w, h, px, py, day, dusk, winter|null, glow|null, shadow|null, lamps, metres, rig, version }. (px,py) is the ground pivot.
    Every kit is loaded from the repository and none is changed: character rig 13 with its weather and kitchen files, catch-storage-1, birds-2, sea-mammals-1,

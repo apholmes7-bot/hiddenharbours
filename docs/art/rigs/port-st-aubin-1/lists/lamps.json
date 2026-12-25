@@ -162,7 +162,7 @@
   {"id":"lamp.psa_3_2","type":"incandescent","at":[17.38,55.92],"heightM":8.6,"reachM":4,"colour":"#ffcd80","on":"boat.psa_3","there":{"hours":[[0,6.4],[13,24]],"part":"open","storm":true},"lit":"dusk to dawn"},
   {"id":"lamp.psa_3_3","type":"incandescent","at":[9.13,55.26],"heightM":2,"reachM":6,"colour":"#ffcd80","on":"boat.psa_3","there":{"hours":[[0,6.4],[13,24]],"part":"open","storm":true},"lit":"dusk to dawn"},
   {"id":"lamp.psa_4","type":"incandescent","at":[71.63,55.26],"heightM":2,"reachM":6,"colour":"#ffcd80","on":"boat.psa_4","there":{"hours":[[0,24]],"part":"ice|sap","storm":true},"lit":"dusk to dawn"},
-  {"id":"lamp.psa_7","type":"incandescent","at":[301.5,-15.91],"heightM":2,"reachM":5,"colour":"#ffcd80","on":"boat.psa_7","there":{"hours":[[0,5.5],[8,24]],"part":"!sap","storm":true},"lit":"dusk to dawn"},
+  {"id":"lamp.psa_7","type":"incandescent","at":[301.5,-15.91],"heightM":2,"reachM":5,"colour":"#ffcd80","on":"boat.psa_7","there":{"hours":[[0,5.5],[8,24]],"part":"open","storm":true},"lit":"dusk to dawn"},
   {"id":"lamp.psa_loose_1","type":"incandescent","at":[109.5,46.51],"heightM":2.1,"reachM":5,"colour":"#ffcd80","on":"boat.psa_loose_1","there":{"hours":[[0,6.5],[7.4,9.6],[10.6,13],[14,16.4],[17.4,24]],"part":"open","storm":true},"lit":"dusk to dawn"}
  ]
 }

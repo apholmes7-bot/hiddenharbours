@@ -35,7 +35,7 @@ It is the place the world chart of 25 December gives it, 4,460 m from the home w
 
 | Door | Line | Leads to | State |
 |---|---|---|---|
-| East | x = -3060, from y -160 to y 260 | Timber Bay | open, 420 m of river |
+| East | x = -3060, from y -160 to y 260 | Timber Bay | open: 420 m of shared line, nearly all of it river |
 | East, above that | x = -3060, from y 260 to y 400 | nobody yet | land; the woods go on |
 | King's road, west | (-4020, 232), 4.6 m wide | the road on up the river | shut: a rail fence across it |
 | Wood road, north | (-3716, 400), 2.8 m | the wood camps over the hill | shut: a felled log and a stack of cordwood |
@@ -92,7 +92,7 @@ From noon, and all Sunday, the first berth is free for your own cargo boat. The 
 
 - **The long quay**, 201 m of grey blocks facing south, 1.2 m above the highest tide. From the west: the crane, the first berth, the harbour office and its scale, sacks of salt, casks of syrup, the second berth, then the timber: squared logs and stacks of pale deals, open to the wind, and the two warehouses behind them.
 - **The church point** stands out into the river west of it: the church, its yard, the priest's house, and under its wall your berth. On the screen you see the spire from the crane at the west end of the quay and from the lower street as far as the smith's. Further east it is out of the picture, and only the bell is left.
-- **The market square** opens at the crane's back: grey setts with one flagged way across, a pump, the market hall on posts of stone, a stair up.
+- **The market square** opens at the crane's back: grey setts, which are squared paving stones, with one flagged way across, a pump, the market hall on posts of stone, a stair up.
 - **The lower street** runs behind the quay on grey setts: inn, sail loft, smith, hall, bakery (BOULANGERIE), general store (MAGASIN GÉNÉRAL), post office (POSTE), shoemaker, three houses, one of them tall. The bakery's van, the post's van, a few bicycles.
 - **The great stair**, 5 m wide, and two narrow ones climb the terrace wall. So does the hill street, for carts.
 - **The upper street**: seventeen fronts in a row, among them the town hall, cheese, wool, notary, doctor and cooper. White, bare stone, yellow, blue, red, and one half in ivy.
@@ -131,15 +131,15 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 | 21:30 | Lamps on the streets, a watchman with a lantern on the quay |
 | 22:30 | House by house the windows go dark; the inn an hour later. The doctor's red lamp burns all night |
 
-**Market day** is Saturday, from half past seven until half past one: eight stalls, some eighty people, a farm's pickup full of crates. Cheese, syrup, wool, bread, apples, potatoes, ironware, and smelt and eel. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river needs: the harbour master, the ferryman, the boom master, the pilots, the innkeeper, and whoever has hens to feed. Every forge and oven is cold. **In a storm** the quay is bare. By day three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass. The baker still opens his half door twice, and lamps burn at noon.
+**Market day** is Saturday, from half past seven until half past one: eight stalls, some eighty people, a farm's pickup full of crates. Cheese, syrup, wool, bread, apples, potatoes, ironware, and smelt and eel. (The game's own market day is Friday; one day later, nobody has to choose.) **Sunday** both bells swing over the whole river, the church lets out at eleven, and nobody works but those the river and the beasts need: the harbour master, the ferryman, the boom master, the pilots, the innkeeper, the doctor, the watchman, and whoever has hens or cows; in winter the snow shovellers, and in March the sugar cabin, since sap does not wait. Every forge and oven is cold. **In a storm** the quay is bare. By day three people are out of doors in the whole town: one runs, one waits under the eaves, and the pilot keeps his glass. The baker still opens his half door twice, and lamps burn at noon.
 
 # What a player does here
 
 **Come in.** You sell on the coast first and hear of it there: somebody wants salt cod where the river is brown. You come up on the flood, dodge a log or tow it to the boom master for a coin, answer the man on the float, and tie up under the church. The harbour master gives you a berth and tells you when to go.
 
-**Buy and sell.** *They want:* salt cod, barrel herring, salt, coal, rope, sugar, tea. *They sell:* squared timber and sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, and small wooden ships. A smaller boat takes syrup, cheese and wool home. Timber needs a real hold, and the gang will load you only on the tide. Salt up, deals down is the first cargo round that pays both ways. *(What it pays is the owner's to set. There are no prices here.)*
+**Buy and sell.** *They want:* salt cod, barrel herring, salt, coal, rope, sugar, tea. *They sell:* squared timber and deals, which are sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, and small wooden ships. A smaller boat takes syrup, cheese and wool home. Timber needs a real hold, and the gang will load you only on the tide. Salt up, deals down is the first cargo round that pays both ways. *(What it pays is the owner's to set. There are no prices here.)*
 
-**Have a ship built.** The yard is where a small wooden coaster comes from. You talk to the yard master, bring part of the timber yourself if you like, and come back each season to see her: keel, frames, planks, deck. She is launched on the big tide with you there. This is the only port where you watch a boat become one. The yard also hauls out, planks and caulks what you already own, up to 16 m.
+**Have a ship built.** The yard is where a small wooden coaster comes from. You talk to the yard master, bring part of the timber yourself if you like, and order her for the next launch day, a season away. Each time you come up the river she is further on: keel, frames, planks, deck. She goes down the ways on the big tide with you there. This is the only port where you watch a boat become one. The yard also hauls out, planks and caulks what you already own, up to 16 m.
 
 **Lend a hand.** Roll casks with the dockers. Row a letter over to the far shore. Hold the other end of a two metre saw. Drive a load of cordwood. Empty sap pails, all of them. Carry the bread round when the girl is ill, and learn every door in the town. Later you pay somebody to do these things, and you will know what the work is worth.
 
@@ -164,7 +164,7 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 | **The Turn** | The hill goes red from the second week. The best timber, the new cheese, stoves wanted everywhere on the coast before winter. This is the season to see it first |
 | **Hard Winter** | To day 9 the last ships leave. **Days 10 to 24 the river is ice**: a road marked with little spruces, sleighs with bells, smelt through a hole, skating on the mill pond. From day 25 the ice is grey and nobody walks on it, and up on the hill the sap has started |
 
-**In deep winter you can still come.** Ice begins at the point; the tide keeps it open below. The pilots saw a lead to their float: you tie up there and walk round the point by the lane. The marked road over the ice is further in: it runs from the quay's ramp to the south landing. No boat is ever lost to it: everybody is told a week ahead. A boat up to 16 m that stays is hauled up on the yard's slip; a bigger one lies in the ice at the quay, boarded over, and is yours again when it goes. *(The West River says nobody walks on its ice. Here the road is marked, tested and nearly half a metre thick, and safe on the road and the ice round it. That is a decision to make on purpose; see the questions.)*
+**In deep winter you can still come.** Ice begins at the point; the tide keeps it open below. The pilots saw a lead, an open lane of water, to their float and haul their own boat into its house: you tie up there, with a boat of up to 11 m that draws no more than 1.3, and walk round the point by the lane. The marked road over the ice is further in: it runs from the quay's ramp to the south landing. No boat is ever lost to it: everybody is told a week ahead. A boat up to 16 m that stays is hauled up on the yard's slip; a bigger one lies in the ice at the quay, boarded over, and is yours again when it goes. *(The West River says nobody walks on its ice. Here the road is marked, tested and nearly half a metre thick, and safe on the road and the ice round it. That is a decision to make on purpose; see the questions.)*
 
 **What it asks of you.** To read a river: when to push, when to wait, which side to creep up. To leave before you are frozen in.
 
@@ -174,14 +174,14 @@ She lies along the river, bow to the east, and will go in sideways, as ships do 
 
 ## With care: whose river it is
 
-A river like this has been home to First Nations for thousands of years. It was a road, a fishery and a sugar bush long before there was a quay on it. **Nothing here shows or names a community, their clothing, their boats or their customs, and nothing was invented to fill that gap.** An empty place in the drawing is better than a wrong one, but it is still an empty place, and it should be said that it is.
+A river like this has been home to First Nations for thousands of years. **Nothing here shows or names a community, their clothing, their boats or their customs, and nothing was invented to fill that gap.** An empty place in the drawing is better than a wrong one, but it is still an empty place, and it should be said that it is.
 
 Before a name is settled or a line of story written, ask **a reader from a nation of such a river**. What to ask:
 
 1. **The river's name.** It has none here, on purpose. Should it carry one, whose is it to give, and in which language?
 2. **The river mouth and the fishery.** Smelt through the ice, salmon and their season in Timber Bay: how may that be shown, and who should be seen doing it?
 3. **The woods and the timber.** The town lives by cutting a forest. What would an honest telling say about whose forest?
-4. **Maple sugar.** It was made here first by the people who were here first. How should the sugar cabin say so, if it says anything?
+4. **Maple sugar.** Who should tell where it comes from, and should the sugar cabin say anything about it?
 5. **The winter road.** Who travels on the ice, and by what right and custom?
 6. **Who lives here now.** Should somebody of that nation live and work in this town, and who would write that person?
 7. **The empty place itself.** Is leaving it empty the right thing to ship, or should the region wait?
@@ -210,6 +210,6 @@ Several of these are common names on such rivers and are meant to be. Whether a 
 ## Questions for the owner
 
 1. **May this river freeze too, with a marked road over it?** St Peters' lagoon is already meant to freeze first, for smelt. Recommended: yes, on the road and the ice round it, days 10 to 24 of Hard Winter, after St Peters and with the same code. A road over a river is what no other port has.
-2. **Does a boat of yours come from this yard?** Recommended: yes, the river's own 18 m wooden coaster, built over three seasons. If that is too much at first, the yard only repairs, and the hull in frame is somebody else's.
+2. **Does a boat of yours come from this yard?** Recommended: yes, the river's own 18 m wooden coaster, one season on the blocks, from one launch day to the next. If that is too much at first, the yard only repairs, and the hull in frame is somebody else's.
 3. **When does the current start to matter?** Recommended: from the first visit, but soft: half the plan's speeds until the player has been here three times.
 4. **Build Timber Bay with it, or after?** Recommended: with it, and as simply as you like. This town touches no region the game has today, so without the bay nobody can get here; and the bay's brown line, its drifting logs and the two lamps are half of the arrival.

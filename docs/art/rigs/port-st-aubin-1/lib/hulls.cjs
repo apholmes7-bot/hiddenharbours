@@ -1,5 +1,5 @@
 'use strict';
-/* hulls.cjs - the fishing fleet of East Point as cells, at any heading, afloat or hauled out.
+/* hulls.cjs - fishing boats as cells, carried over unchanged from the folder of East Point, at any heading, afloat or hauled out.
 
      const H = require('./hulls.cjs');
      H.makeHull(kind, heading, { scheme, state, tide, bed, dry, bottom, lift, winter, wear, rig, variant, under, name })  -> a cell

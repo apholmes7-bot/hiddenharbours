@@ -8,7 +8,7 @@
  },
  "totals": {
   "pictures": 308,
-  "bytesOnDisk": 3775505,
+  "bytesOnDisk": 3775516,
   "bytesInMemory": 268956220
  },
  "pieces": {
@@ -25267,9 +25267,9 @@
   "buildings/boom_day.png": {
    "w": 284,
    "h": 223,
-   "bytes": 7750,
+   "bytes": 7761,
    "memory": 253328,
-   "rgbaSha256": "136069fcd52819f6e3ff1fcf576f119fcfd7c05ceccf74568311a3da3ec163f2"
+   "rgbaSha256": "de433abe120aabc57418c4e7fb4de25ef5db6807b096dba93c4cd62ba2cd51d9"
   },
   "buildings/boom_height.png": {
    "w": 284,

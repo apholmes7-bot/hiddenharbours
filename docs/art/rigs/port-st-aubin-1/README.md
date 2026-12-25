@@ -20,7 +20,7 @@ node scenes/aerial.cjs OUT x0 x1 y0 y1 [shrink] [hour] [season] [t] [weather]   
 node scenes/aerial.cjs lib/cache/town.png -160 240 22 150 8 day summer 10.4 day   sheet 7 (some minutes)
 node scenes/aerial.cjs lib/cache/seam-summer.png 440 480 -270 130 8 day summer 10.4 day    sheet 12; likewise autumn, and  winter winter
 node review.cjs --year N         one panel of sheet 7, N from 0 to 5
-node review.cjs [3 to 12]        the review sheets, once those are drawn. Sheet 11 takes East Point from its own folder beside this one, or from PSA_EAST; without either it is left out
+node review.cjs [3 to 12]        the review sheets, once those are drawn. Sheet 11 takes East Point from its own folder beside this one, or from PSA_EAST, and home and the other far ports from the world chart's folder, or from PSA_CHART; without them they are left out
 ```
 
 | Folder | What it is |
@@ -29,7 +29,7 @@ node review.cjs [3 to 12]        the review sheets, once those are drawn. Sheet 
 | `buildings/` | 51 pictures for the 63 buildings, and one more for the sugar cabin when it is shut: a farmhouse, a barn or a hill house may stand two to four times |
 | `pieces/` | `quay`, `stone`, `yard`, `river`, `boats`, `ice`, `town`, `farm`, `sugar`, `ways`: the loose pieces. Drawn but not placed: see the intake |
 | `place/` | where things, trees, lamps, people, vehicles, birds, boats, floats and sounds are, and when. `calendar.cjs` says when the river is open, frozen, or at its sugar |
-| `lib/` | `painter.cjs` and `town.cjs` paint walls and roofs, `solid.cjs` draws small true solids; both keep a normal and a height for every pixel. `paving.cjs` lays setts and flags. `cast_a`, `cast_b`, `life2` dress the game's own character rig, and take the vehicles and birds from their kits. `hulls`, `wharf`, `groundKit`, `faces` read the repository's kits and change nothing in them. `stage.cjs` puts a scene together. `cache/` is not committed |
+| `lib/` | `painter.cjs` and `town.cjs` paint walls and roofs, `solid.cjs` draws small true solids; both keep a normal and a height for every pixel. `paving.cjs` lays setts and flags. `cast_a`, `cast_b`, `life2` dress the game's own character rig, and take the vehicles and birds from their kits. `hulls`, `wharf`, `groundKit`, `faces` read the repository's kits and change nothing in them. `life2`, `hulls`, `wharf`, `groundKit`, `house`, `png`, `sea`, `show` and `solid` began in the folder of East Point; when both are in, keep one copy of whatever is still the same. `stage.cjs` puts a scene together. `cache/` is not committed |
 | `scenes/` | the world put together, the ten scenes; `seen.json` says how much of each figure shows in them |
 | `bake/` | the delivery: the pictures and one file that says where everything is on them |
 | `lists/` | the delivery: where it all goes, and when |

@@ -3200,7 +3200,7 @@
     "maxLength": 14.6,
     "maxDraught": 1.45,
     "own": true,
-    "gear": "iron rings and a ladder; the steps are 3 m astern",
+    "gear": "iron rings and a ladder; the steps are 6 m ahead of the bow",
     "water_box": [
      -124,
      -108,
@@ -7726,11 +7726,11 @@
     ],
     [
      -346,
-     -232
+     -246
     ],
     [
      -380,
-     -232
+     -246
     ]
    ]
   },
@@ -7740,19 +7740,19 @@
    "poly": [
     [
      -286,
-     -258
+     -279
     ],
     [
      -250,
-     -258
+     -279
     ],
     [
      -250,
-     -238
+     -267.4
     ],
     [
      -286,
-     -238
+     -267.4
     ]
    ]
   },
@@ -7762,19 +7762,19 @@
    "poly": [
     [
      -250,
-     -258
+     -262.4
     ],
     [
      -206,
-     -258
+     -262.4
     ],
     [
      -206,
-     -242
+     -256
     ],
     [
      -250,
-     -242
+     -256
     ]
    ]
   },
@@ -7784,19 +7784,19 @@
    "poly": [
     [
      -206,
-     -260
+     -279.4
     ],
     [
      -170,
-     -260
+     -279.4
     ],
     [
      -170,
-     -246
+     -270
     ],
     [
      -206,
-     -246
+     -270
     ]
    ]
   },
@@ -7814,11 +7814,11 @@
     ],
     [
      -400,
-     -228
+     -244
     ],
     [
      -470,
-     -228
+     -244
     ]
    ]
   }
@@ -8573,16 +8573,16 @@
   "paintM2": {
    "Silt": 246574,
    "Woodsfloor": 111473.25,
-   "Grass": 91283.5,
+   "Grass": 91072.25,
    "Mud": 24424.5,
    "Marsh": 13869,
    "Dirt": 12413.75,
    "Shingle": 10455,
    "Path": 9009.75,
    "Sedge": 6004,
-   "Tilled": 5340,
-   "Heath": 2926.25,
-   "Ledge": 1870.5,
+   "Tilled": 5542,
+   "Heath": 2937,
+   "Ledge": 1869,
    "Lawn": 1212,
    "Shelf": 634,
    "Rockweed": 110.5
@@ -8593,9 +8593,9 @@
    "file": "PortStAubinSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1120",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3028714,
-   "fileSha256": "aca193a55a2e24d4fac54390c674a973202ea718e3fb06d0cc14ddee46393874",
-   "pixelsSha256": "f66f9eec8f0f55427db5bc33c3bf6dc466e5e880c9f79e29f5c2c6ef61b98ca9"
+   "fileBytes": 3028717,
+   "fileSha256": "0a93a3408864eceed7f40ccef37e1d38ef4e21158da551cd5aaab1a6e82b5cd4",
+   "pixelsSha256": "f2cef539e573853d13b922f1486270f78f049368848bb479ee6c2c2ad29837bf"
   },
   "still": {
    "file": "PortStAubinSeabed_StillTex_plan.png",
@@ -8609,9 +8609,9 @@
    "file": "PortStAubinSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 79287,
-   "fileSha256": "f4468e1f730c4fa005d4e1f76b301660e936a4eafdecefaed21e9d87a6b2140f",
-   "pixelsSha256": "243526d4397b789cf76ae4a767ed93fe471f3ca4cbd06a36e67ae8029d0e4e70"
+   "fileBytes": 79514,
+   "fileSha256": "a93896b75fb8a212d04adb68409ca2ac9df1b65ba994dd501688af341b71bdd4",
+   "pixelsSha256": "5c4122f30f9a1b4854153f485a3e8178922424805fbba61c137c9c6d7bdce5ea"
   },
   "splatB": {
    "file": "PortStAubinSplatB.png",
@@ -8633,9 +8633,9 @@
    "file": "PortStAubinSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 14635,
-   "fileSha256": "f40306187abf6b5b07799f90b70c25e74fac3cb45dc5bab65930131929455d45",
-   "pixelsSha256": "3e2804910ea17f9869c0931196c055de880f5f12dfce75ceced846be8b549f00"
+   "fileBytes": 14623,
+   "fileSha256": "244e294864384387b639875734dac2d969659c4b345fa3c8e54969101dc9e422",
+   "pixelsSha256": "f7ccd742bfef79c6bcee30e0d7783a6b62d664952b685642a59f957ef0aa2aaa"
   },
   "splatE": {
    "file": "PortStAubinSplatE.png",
@@ -8649,9 +8649,9 @@
    "file": "PortStAubinSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 62971,
-   "fileSha256": "3a4e069f4636d163857c5bd83799f88bc60761e341fbaa2e297210933bf42f74",
-   "pixelsSha256": "319cf79252df4cf36596308a2aa5b1f215b6ba83c77b8a3ffbddb08738950534"
+   "fileBytes": 62935,
+   "fileSha256": "722fa867176ff01d7b7421f2427a1b13953bcdc6cd08fb11b4949b46554b763a",
+   "pixelsSha256": "541df593b5d35b3ec9fe7cf562223dbaf8e87310a058c504c52204a4699a3ca5"
   }
  }
 }

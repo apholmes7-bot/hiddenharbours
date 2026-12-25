@@ -1,6 +1,6 @@
 'use strict';
-/* wharf.cjs: wharf, light and marks for East Point.   list()   make(name) -> cell   groups()
-     node wharf.cjs bake [i/n] [regex]     writes the cells (PNG + JSON) to ep/cells/
+/* wharf.cjs: wharf, light and marks, carried over unchanged from the folder of East Point; only a few of its pieces are used here.   list()   make(name) -> cell   groups()
+     node wharf.cjs bake [i/n] [regex]     writes the cells (PNG + JSON) to lib/cache/wharf/
    Every piece is drawn by a kit of the repository; the kits are loaded, never edited. What this file adds of its own is named where
    it is done: explicit fittings, the dark under an open deck, the trodden snow, the calming of loose pixels, and the parts in wharfOwn.
    Heights in metres above mean sea level (msl). The wharf rig counts from the lowest tide: datum = msl + 2.2. Deck +3.4 msl = 5.6 datum.
