@@ -179,7 +179,7 @@ namespace HiddenHarbours.Core
         {
             /// <summary>A flood under the after edge of her wheelhouse roof, aimed down at the working deck.</summary>
             DeckLight = 0,
-            /// <summary>A small lantern on its own short post, standing on a thwart near the bow (a dory's light).</summary>
+            /// <summary>A small lantern on its own short post, standing on one of her thwarts (a dory's light).</summary>
             Lantern = 1,
             /// <summary>A flood head on its own pole, standing on her open working deck aft of her helm, lens aft:
             /// the deck light of a working boat with no roof to hang one under.</summary>
@@ -198,8 +198,12 @@ namespace HiddenHarbours.Core
             [Tooltip("How far this hull's work light reaches, metres: 0 = the glow look's own reach for its kind. " +
                      "A deck light hung high over a long working deck (an offshore hardtop) needs more to reach it.")]
             [Min(0f)] public float ReachMetres;
+            [Tooltip("How strong this hull's work light is, against the night: 0 = the glow look's own strength for its kind. " +
+                     "A dory's lantern stands two metres from the hand on her tiller and needs more to show him.")]
+            [Min(0f)] public float Strength;
             [Tooltip("A pole flood only: where along her length its pole is looked for first (0 = her transom, 1 = her stem); " +
-                     "the bake steps aft from there to the first clear spot on her deck. 0 = the set's own station.")]
+                     "the bake steps aft from there to the first clear spot on her deck. 0 = the set's own station. " +
+                     "A lantern: the thwart nearest that far along her carries its post. 0 = her forward-most thwart.")]
             [Range(0f, 1f)] public float StationShare;
         }
 
@@ -214,6 +218,17 @@ namespace HiddenHarbours.Core
             for (int i = 0; i < WorkLightChoices.Length; i++)
                 if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == kind)
                     return Mathf.Max(0f, WorkLightChoices[i].ReachMetres);
+            return 0f;
+        }
+
+        /// <summary>The strength this hull's work light of this kind is given in the table; 0 when the table gives
+        /// none (the glow look's own strength then).</summary>
+        public float WorkStrengthFor(string hullId, WorkLightKind kind)
+        {
+            if (WorkLightChoices == null || hullId == null) return 0f;
+            for (int i = 0; i < WorkLightChoices.Length; i++)
+                if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == kind)
+                    return Mathf.Max(0f, WorkLightChoices[i].Strength);
             return 0f;
         }
 

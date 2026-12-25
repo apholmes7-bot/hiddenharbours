@@ -73,6 +73,9 @@ namespace HiddenHarbours.Art
         /// <summary>Each of <see cref="WorkLights"/>' reach from the owner's table, metres, same order; 0 (or
         /// null) = the glow look's own reach for its kind.</summary>
         public float[] WorkLightReach;
+        /// <summary>Each of <see cref="WorkLights"/>' strength from the owner's table, same order; 0 (or null) = the
+        /// glow look's own strength for its kind.</summary>
+        public float[] WorkLightStrength;
         /// <summary>The windows of the room her cabin glow lights, in her own rig metres
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Panes"/>). Null or empty = no lit windows,
         /// which is the shipped answer for every open boat: absence is data.</summary>
@@ -625,6 +628,13 @@ namespace HiddenHarbours.Art
         {
             float[] r = _setup != null ? _setup.WorkLightReach : null;
             return r != null && w >= 0 && w < r.Length ? r[w] : 0f;
+        }
+
+        /// <summary>Work light <paramref name="w"/>'s strength from the owner's table; 0 = the look's own.</summary>
+        public float WorkLightStrength(int w)
+        {
+            float[] s = _setup != null ? _setup.WorkLightStrength : null;
+            return s != null && w >= 0 && w < s.Length ? s[w] : 0f;
         }
 
         /// <summary>True while someone stands on her deck (a deck slot is in use this frame).</summary>
