@@ -445,6 +445,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("float 7", "NineMileCreek", "", "float")]
         [TestCase("face north", "RicePoint", "ladder.rpt_face_north", "fixed")]
         [TestCase("face south", "RicePoint", "ladder.rpt_face_south", "fixed")]
+        [TestCase("face at the landing", "RicePoint", "ladder.rpt_landing", "fixed")]
         [TestCase("end", "RicePoint", "ladder.rpt_end", "fixed")]
         [TestCase("inner", "RicePoint", "ladder.rpt_inner", "fixed")]
         [TestCase("stage 2 float", "RicePoint", "", "future growth")]

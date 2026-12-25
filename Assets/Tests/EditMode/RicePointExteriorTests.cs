@@ -146,7 +146,7 @@ namespace HiddenHarbours.Tests.EditMode
             reserved.Add(("landing forklift", Strip(new(-97, -76), new(-110, -79.5f), 3)));
             reserved.Add(("truck reversing", Strip(new(-118.251f, -68), new(-118.251f, -78.4f), 2.2f)));
             var ladders = layer.GetComponentsInChildren<WharfLadder>();
-            Assert.That(ladders.Length, Is.EqualTo(4));
+            Assert.That(ladders.Length, Is.EqualTo(5));
             foreach (var ladder in ladders) reserved.Add((ladder.Id, Box(ladder.WorldPosition, Vector2.one * 1.6f)));
 
             Vector2[] Path(PolygonCollider2D shape, int i) =>
