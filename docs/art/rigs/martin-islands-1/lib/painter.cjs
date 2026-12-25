@@ -1,5 +1,5 @@
 'use strict';
-/* painter.cjs: the hand that paints East Point's buildings and pieces. It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
+/* painter.cjs: the hand that paints this place's buildings and pieces (first made for east-point-1, copied here). It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
      1. more colours of this place: silver shingle, tarred boards, red sandstone, salt planks, sheet pile, oilskin, twine;
      2. room for them (that painter counts its colours in one byte; this one in two);
      3. for every pixel, which surface it belongs to, so that a normal and a height can be written beside the picture.
@@ -27,6 +27,23 @@ const MORE = {
   plum: ['3a2a35', '4e3947', '644b5b', '7c6272', '95808d'],
   ice: ['6f93a6', '8fb0bf', 'b0cad4', 'cde0e5', 'e5f0f1', 'f6fafa'],
   mesh: ['1d2322', '2a3230', '39423f', '4b5551'],                                                  // tarred twine
+  /* the houses of Martin Islands: clear strong colours, each in eight steps; 4 is a wall that looks at the player */
+  hsea: ['274a3b', '35604c', '457662', '568b76', '6b9f8a', '83b19d', '9dc3b0', 'b8d3c4'],    // sea green
+  hred: ['4f1a18', '6b2420', '873029', 'a03d33', 'b64e42', 'c86657', 'd68474', 'e2a294'],    // red
+  hyel: ['7d5719', '9c711f', 'b98c2b', 'd0a63f', 'dfbb5c', 'e9cd7f', 'f1dca2', 'f7e9c3'],    // yellow
+  hvio: ['3b2c4e', '4e3b66', '634d7d', '786294', '8d79a8', 'a392bb', 'b8abcc', 'cdc3dc'],    // violet
+  htur: ['174c53', '22646c', '2f7d84', '42959a', '5dabae', '7dbfc0', '9dd1d0', 'bde1df'],    // turquoise
+  hwht: ['7f8a8b', '9aa4a3', 'b4bbb7', 'c9cdc6', 'dadbd2', 'e8e7dd', 'f2f0e7', 'faf8f1'],    // white
+  hrst: ['4d2416', '683321', '84452d', '9d593a', 'b16e4b', 'c38661', 'd29f7c', 'dfb89a'],    // rust
+  hsky: ['2b4a68', '3a6083', '4b779b', '6190b1', '7ba7c4', '98bdd4', 'b5d0e1', 'd1e2ed'],    // sky
+  horg: ['7c3413', '9c4619', 'ba5b25', 'd17236', 'e08a4e', 'eaa26d', 'f1ba8f', 'f6d0b1'],    // orange
+  shake: ['45453f', '56564f', '67675e', '79786d', '8b8a7d', '9d9b8d', 'afad9e', 'c2bfb0'],    // roofs of split shingle, grey brown
+  hay: ['5f5328', '7b6b32', '98853f', 'b39d50', 'c9b366', 'dac77f', 'e8d99d'],    // hay in the barrack: gold with green still in it
+  sand: ['8e7a58', 'a99469', 'c0ac7d', 'd3c192', 'e3d4aa', 'efe4c3'],    // the pale sand of the bars
+  fish: ['3f4f5b', '5c6e7a', '7f919b', 'a7b6bc', 'cdd7d8', 'e8eceb'],    // herring, fresh
+  smoked: ['5a3c18', '7a5420', '9c7029', 'bd8f3c', 'd6ad5c', 'e8c988'],    // herring, smoked
+  wool: ['8f8a7a', 'aaa592', 'c3bfac', 'd8d4c2', 'e9e6d8', 'f5f3e8'],    // sheep
+  smoke: ['8d9698', 'a5adad', 'bcc2c0', 'd0d4d0', 'e2e4df'],    // wood smoke by day
 };
 const cache = {};
 function load(name) { if (cache[name]) return cache[name].exports; const file = RIG + name + '.cjs', m = cache[name] = { exports: {} }; let src = fs.readFileSync(file, 'utf8');
