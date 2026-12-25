@@ -80,7 +80,7 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/holletts-harbour
 
 ## How the ice crosses the seam
 
-- **Who owns a pan on the line.** The region its middle lies in. 24 pans of ours hang over y -280; `lists/ice.json` gives each one under `crossing`, with its place in Gannet Head's own metres. Gannet Head draws those same pieces there and lays nothing else on the line, so nobody sees a pan cut or doubled.
+- **Who owns a pan on the line.** The region its middle lies in. 30 pieces of ours (25 pans, a growler and four patches of brash) hang over y -280; `lists/ice.json` gives each one under `crossing`, with its place in Gannet Head's own metres. Gannet Head draws those same pieces there and lays nothing else on the line, so nobody sees a pan cut or doubled.
 - **How it goes on.** The same rule, density and seed fill Gannet Head's north strip (`beyond`, 159 pieces). The pack is drawn out in tongues, loses half of itself on the last 40 m of our side, and is gone 45 m beyond the line.
 - **Where the lanes meet the line.** The main lane at x 60, the one past the seal rock at x 202, a dead end at x -292. They must stay open on both sides.
 - **When the ice moves,** both regions must move it by one number from the seed and the hour, or the pans on the line will part.
