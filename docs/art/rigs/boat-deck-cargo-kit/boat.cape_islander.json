@@ -1,0 +1,1786 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.cape_islander",
+  "rig": "capeIslanderIsoRig.js",
+  "sidecar": "gameplay/capeIslanderIsoRig.gameplay.json",
+  "pick": "cape_islander",
+  "derivedFromRigSha256": "009775b481758f9802515fb205af2716c7f12ba87d46f392d50804d7cd3257db",
+  "cargo": {
+    "payloadKg": 1120,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_cape_islander",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.186,
+            -6.4
+          ],
+          [
+            1.404,
+            -5.216
+          ],
+          [
+            1.546,
+            -4.032
+          ],
+          [
+            1.626,
+            -2.848
+          ],
+          [
+            1.657,
+            -1.664
+          ],
+          [
+            1.629,
+            -0.48
+          ],
+          [
+            1.543,
+            0.704
+          ],
+          [
+            1.387,
+            1.888
+          ],
+          [
+            1.13,
+            3.072
+          ],
+          [
+            -1.13,
+            3.072
+          ],
+          [
+            -1.387,
+            1.888
+          ],
+          [
+            -1.543,
+            0.704
+          ],
+          [
+            -1.629,
+            -0.48
+          ],
+          [
+            -1.657,
+            -1.664
+          ],
+          [
+            -1.626,
+            -2.848
+          ],
+          [
+            -1.546,
+            -4.032
+          ],
+          [
+            -1.404,
+            -5.216
+          ],
+          [
+            -1.186,
+            -6.4
+          ]
+        ],
+        "z": 0.72,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -0.4325,
+              "y": -5.831,
+              "z": 0.72
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_p1",
+            "access": "access.deck_cape_islander_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_cape_islander_c1",
+              "slot.deck_cape_islander_c2",
+              "slot.deck_cape_islander_c13",
+              "slot.deck_cape_islander_c14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.4325,
+              "y": -4.79,
+              "z": 0.72
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_p2",
+            "access": "access.deck_cape_islander_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_cape_islander_c2",
+              "slot.deck_cape_islander_c3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.4325,
+              "y": -3.749,
+              "z": 0.72
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_p3",
+            "access": "access.deck_cape_islander_p3",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_cape_islander_c3",
+              "slot.deck_cape_islander_c5",
+              "slot.deck_cape_islander_c6",
+              "slot.deck_cape_islander_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.4325,
+              "y": -2.708,
+              "z": 0.72
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_p4",
+            "access": "access.deck_cape_islander_p4",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_cape_islander_c6",
+              "slot.deck_cape_islander_c7",
+              "slot.deck_cape_islander_c8"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -0.387,
+              "y": -5.994,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c1",
+            "access": "access.deck_cape_islander_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_cape_islander_p1",
+              "slot.deck_cape_islander_c13",
+              "slot.deck_cape_islander_c14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.387,
+              "y": -5.279,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c2",
+            "access": "access.deck_cape_islander_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_cape_islander_p1",
+              "slot.deck_cape_islander_p2",
+              "slot.deck_cape_islander_c13"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.387,
+              "y": -4.564,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c3",
+            "access": "access.deck_cape_islander_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_cape_islander_p2",
+              "slot.deck_cape_islander_p3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.632,
+              "y": -4.875,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c4",
+            "access": "access.deck_cape_islander_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.387,
+              "y": -3.849,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c5",
+            "access": "access.deck_cape_islander_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_cape_islander_p3",
+              "slot.deck_cape_islander_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.387,
+              "y": -3.134,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c6",
+            "access": "access.deck_cape_islander_c6",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_cape_islander_p3",
+              "slot.deck_cape_islander_p4",
+              "slot.deck_cape_islander_c8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.387,
+              "y": -2.419,
+              "z": 0.72
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c7",
+            "access": "access.deck_cape_islander_c7",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_cape_islander_p4",
+              "slot.deck_cape_islander_c8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.263,
+              "y": -2.754,
+              "z": 0.72
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c8",
+            "access": "access.deck_cape_islander_c8",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_cape_islander_p4",
+              "slot.deck_cape_islander_c6",
+              "slot.deck_cape_islander_c7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.697,
+              "y": -3.929,
+              "z": 0.72
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c9",
+            "access": "access.deck_cape_islander_c9",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.293,
+              "y": -0.929,
+              "z": 0.72
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c10",
+            "access": "access.deck_cape_islander_c10",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.293,
+              "y": -3.709,
+              "z": 0.72
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c11",
+            "access": "access.deck_cape_islander_c11",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_cape_islander_p3",
+              "slot.deck_cape_islander_c5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.293,
+              "y": -1.514,
+              "z": 0.72
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c12",
+            "access": "access.deck_cape_islander_c12",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.438,
+              "y": -5.824,
+              "z": 0.72
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c13",
+            "access": "access.deck_cape_islander_c13",
+            "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_cape_islander_p1",
+              "slot.deck_cape_islander_c1",
+              "slot.deck_cape_islander_c2",
+              "slot.deck_cape_islander_c14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.451,
+              "y": -6.051,
+              "z": 0.72
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_cape_islander_c14",
+            "access": "access.deck_cape_islander_c14",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_cape_islander_p1",
+              "slot.deck_cape_islander_c1",
+              "slot.deck_cape_islander_c13"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_cape_islander_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.387,
+              "y": -5.994,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -5.994,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.387,
+              "y": -5.279,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -5.279,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.387,
+              "y": -4.564,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -4.564,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.632,
+              "y": -4.875,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 1.217,
+              "y": -4.875,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.387,
+              "y": -3.849,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -3.849,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.387,
+              "y": -3.134,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -3.134,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.387,
+              "y": -2.419,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -2.419,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.263,
+              "y": -2.754,
+              "z": 0.72
+            },
+            "reach": {
+              "x": -0.743,
+              "y": -2.754,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.697,
+              "y": -3.929,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 1.217,
+              "y": -3.929,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.293,
+              "y": -0.929,
+              "z": 0.72
+            },
+            "reach": {
+              "x": -0.863,
+              "y": -0.929,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.293,
+              "y": -3.709,
+              "z": 0.72
+            },
+            "reach": {
+              "x": -0.863,
+              "y": -3.709,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c12",
+            "action": "storage",
+            "label": "Deck 12",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.293,
+              "y": -1.514,
+              "z": 0.72
+            },
+            "reach": {
+              "x": -0.863,
+              "y": -1.514,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c13",
+            "action": "storage",
+            "label": "Deck 13",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.438,
+              "y": -5.824,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -5.824,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_c14",
+            "action": "storage",
+            "label": "Deck 14",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.451,
+              "y": -6.051,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -6.051,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.4325,
+              "y": -5.831,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -5.831,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.4325,
+              "y": -4.79,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -4.79,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_p3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.4325,
+              "y": -3.749,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -3.749,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_cape_islander_p4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.4325,
+              "y": -2.708,
+              "z": 0.72
+            },
+            "reach": {
+              "x": 0.417,
+              "y": -2.708,
+              "z": 0.72
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit_sole",
+      "length": 12.8,
+      "beam": 4.2,
+      "storage": {
+        "holdUnits": 60,
+        "deckContainer": false,
+        "potStowage": "potstowage.cape_islander",
+        "tubs": 5
+      },
+      "keep": [
+        {
+          "reason": "house",
+          "box": [
+            -9,
+            0.5,
+            9,
+            99
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -9,
+            -0.1,
+            9,
+            0.5
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            1.057,
+            -99,
+            9,
+            0.5
+          ]
+        },
+        {
+          "reason": "hauler",
+          "box": [
+            0.4,
+            -3.46,
+            9,
+            -1.66
+          ]
+        },
+        {
+          "reason": "bait",
+          "box": [
+            0.257,
+            -99,
+            9,
+            -5.5
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            0.9,
+            0.4,
+            1.8
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            1.35,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -0.64,
+            -0.53,
+            0.7,
+            1.47
+          ]
+        },
+        {
+          "reason": "engine hatch",
+          "box": [
+            -0.66,
+            -2.01,
+            0.66,
+            -0.49
+          ]
+        }
+      ],
+      "lane": 1.357,
+      "helm": {
+        "x": 0,
+        "y": 1.35,
+        "z": 0.74
+      },
+      "gear": {
+        "x": 1.3,
+        "y": -2.5600000000000005,
+        "z": 1.592
+      },
+      "door": {
+        "kind": "slide",
+        "face": "aft",
+        "y": 0.47,
+        "x0": -0.34,
+        "x1": 0.4,
+        "z0": 0.74,
+        "z1": 2.34,
+        "leaf": {
+          "x0": -0.4,
+          "x1": 0.46,
+          "z1": 2.4
+        },
+        "travel": 0.8,
+        "dir": 1,
+        "clearAt": 0.76
+      },
+      "walkAreas": [
+        "cockpit_sole",
+        "foredeck"
+      ],
+      "eye": {
+        "x": 0,
+        "y": 1.35,
+        "z": 2.29
+      },
+      "gameplayPin": "42a90608978e6fdeec82d11b49dee0608b917a7a2d721f6e6cb97195df82e350",
+      "clearM2": 10.745,
+      "rejected": [
+        {
+          "reason": "house",
+          "anchor": {
+            "x": 0,
+            "y": 1.786,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": 0.2,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 1.357,
+            "y": -2.95,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "hauler",
+          "anchor": {
+            "x": 1.0285,
+            "y": -2.56,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "bait",
+          "anchor": {
+            "x": 0.957,
+            "y": -5.95,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0,
+            "y": 1.35,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0,
+            "y": 2.211,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": 0.03,
+            "y": 0.47,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "engine hatch",
+          "anchor": {
+            "x": 0,
+            "y": -1.25,
+            "z": 0.72
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "cockpit_sole",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.72,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": 5,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 28,
+      "settingDayTraps": 35,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_cape_islander_c12",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.293,
+          "y": -1.514,
+          "z": 0.72
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_cape_islander_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_cape_islander_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_cape_islander_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_cape_islander_c4",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_cape_islander_c5",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_cape_islander_c6",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_cape_islander_c7",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 896,
+          "centre": {
+            "x": -0.2414,
+            "y": -4.302,
+            "z": 1.02
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_cape_islander_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_cape_islander_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_cape_islander_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_cape_islander_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_cape_islander_c5",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_cape_islander_c6",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_cape_islander_c7",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 1120,
+          "centre": {
+            "x": -0.2414,
+            "y": -4.302,
+            "z": 1.275
+          },
+          "warnings": [
+            "Setting day only. Confirm lashings, windage and stability before departure.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_cape_islander_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_cape_islander_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_cape_islander_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_cape_islander_c4",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_cape_islander_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_cape_islander_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_cape_islander_c7",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_cape_islander_c9",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_cape_islander_c10",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_cape_islander_c12",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 567,
+          "centre": {
+            "x": -0.1075,
+            "y": -4.0559,
+            "z": 0.35
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_cape_islander_p2",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_cape_islander_c4",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_cape_islander_c5",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_cape_islander_c8",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_cape_islander_c9",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_cape_islander_c10",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_cape_islander_c12",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_cape_islander_c14",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 785.53,
+          "centre": {
+            "x": -0.4333,
+            "y": -4.3098,
+            "z": 0.4208
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}

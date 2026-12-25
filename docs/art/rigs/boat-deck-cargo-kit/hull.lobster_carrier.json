@@ -1,0 +1,1208 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "hull.lobster_carrier",
+  "rig": "lobsterCarrierIsoRig.js",
+  "sidecar": "gameplay/lobsterCarrierIsoRig.lobster_carrier.walk.json",
+  "pick": "lobster_carrier",
+  "derivedFromRigSha256": "80b1772ce3f8852a27587478550a6182720c806dbbab060ca65d1ffd161069b5",
+  "cargo": {
+    "payloadKg": 512,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_lobster_carrier",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.82,
+            -6.5
+          ],
+          [
+            1.888,
+            -5.425
+          ],
+          [
+            1.914,
+            -4.887
+          ],
+          [
+            1.948,
+            -3.812
+          ],
+          [
+            1.961,
+            -3.275
+          ],
+          [
+            1.96,
+            -1.662
+          ],
+          [
+            1.905,
+            -0.05
+          ],
+          [
+            -1.905,
+            -0.05
+          ],
+          [
+            -1.96,
+            -1.662
+          ],
+          [
+            -1.961,
+            -3.275
+          ],
+          [
+            -1.914,
+            -4.887
+          ],
+          [
+            -1.888,
+            -5.425
+          ],
+          [
+            -1.82,
+            -6.5
+          ]
+        ],
+        "z": 1.25,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -0.848,
+              "y": -5.8295,
+              "z": 1.25
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_p1",
+            "access": "access.deck_lobster_carrier_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_carrier_c1",
+              "slot.deck_lobster_carrier_c2",
+              "slot.deck_lobster_carrier_c8",
+              "slot.deck_lobster_carrier_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.848,
+              "y": -5.8295,
+              "z": 1.25
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_lobster_carrier_p2",
+            "access": "access.deck_lobster_carrier_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons",
+              "load.deck_mixed_pallet"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_carrier_c3",
+              "slot.deck_lobster_carrier_c4"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -0.904,
+              "y": -5.379,
+              "z": 1.25
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_c1",
+            "access": "access.deck_lobster_carrier_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_lobster_carrier_p1",
+              "slot.deck_lobster_carrier_c7",
+              "slot.deck_lobster_carrier_c8",
+              "slot.deck_lobster_carrier_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.904,
+              "y": -6.094,
+              "z": 1.25
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_c2",
+            "access": "access.deck_lobster_carrier_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_lobster_carrier_p1",
+              "slot.deck_lobster_carrier_c8",
+              "slot.deck_lobster_carrier_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.904,
+              "y": -5.379,
+              "z": 1.25
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_lobster_carrier_c3",
+            "access": "access.deck_lobster_carrier_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_lobster_carrier_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.904,
+              "y": -6.094,
+              "z": 1.25
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_lobster_carrier_c4",
+            "access": "access.deck_lobster_carrier_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_lobster_carrier_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.5,
+              "y": -1.034,
+              "z": 1.25
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_c5",
+            "access": "access.deck_lobster_carrier_c5",
+            "accepts": [
+              "container.research_hand_pail",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.5,
+              "y": -1.034,
+              "z": 1.25
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_lobster_carrier_c6",
+            "access": "access.deck_lobster_carrier_c6",
+            "accepts": [
+              "container.research_hand_pail"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.66,
+              "y": -4.984,
+              "z": 1.25
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_c7",
+            "access": "access.deck_lobster_carrier_c7",
+            "accepts": [
+              "container.research_hand_pail"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_lobster_carrier_c1"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.855,
+              "y": -5.824,
+              "z": 1.25
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_c8",
+            "access": "access.deck_lobster_carrier_c8",
+            "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_lobster_carrier_p1",
+              "slot.deck_lobster_carrier_c1",
+              "slot.deck_lobster_carrier_c2",
+              "slot.deck_lobster_carrier_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.228,
+              "y": -5.811,
+              "z": 1.25
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_lobster_carrier_c9",
+            "access": "access.deck_lobster_carrier_c9",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_lobster_carrier_p1",
+              "slot.deck_lobster_carrier_c1",
+              "slot.deck_lobster_carrier_c2",
+              "slot.deck_lobster_carrier_c8"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_lobster_carrier_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.904,
+              "y": -5.379,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -5.379,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.904,
+              "y": -6.094,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -6.094,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.904,
+              "y": -5.379,
+              "z": 1.25
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -5.379,
+              "z": 1.25
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.904,
+              "y": -6.094,
+              "z": 1.25
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -6.094,
+              "z": 1.25
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.5,
+              "y": -1.034,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -1.034,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.5,
+              "y": -1.034,
+              "z": 1.25
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -1.034,
+              "z": 1.25
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.66,
+              "y": -4.984,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -1.26,
+              "y": -4.984,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.855,
+              "y": -5.824,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -5.824,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.228,
+              "y": -5.811,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -0.7,
+              "y": -5.811,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.848,
+              "y": -5.8295,
+              "z": 1.25
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -5.8295,
+              "z": 1.25
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_lobster_carrier_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.848,
+              "y": -5.8295,
+              "z": 1.25
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -5.8295,
+              "z": 1.25
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "working_deck",
+      "length": 14,
+      "beam": 5,
+      "storage": {
+        "holdUnits": null,
+        "deckContainer": false,
+        "potStowage": null,
+        "cargo": 9
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.25,
+            -4.63,
+            -0.69,
+            -1.27
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            0.69,
+            -4.63,
+            2.25,
+            -1.27
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.18,
+            -0.98,
+            -1.02,
+            0.08
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            0.72,
+            -1.03,
+            2.25,
+            0.13
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -6.5,
+            0.26,
+            -0.05
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.75,
+            1.15,
+            0.05,
+            2.05
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.6,
+            1.6,
+            -0.1,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -0.4,
+            -0.8,
+            0.9,
+            1.2
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": -0.35,
+        "y": 1.6,
+        "z": 1.78
+      },
+      "gear": null,
+      "door": {
+        "id": "wheelhouse_door",
+        "kind": "hinge",
+        "face": "aft",
+        "y": 0.2,
+        "x0": -0.1,
+        "x1": 0.6,
+        "z0": 1.3,
+        "z1": 3.2,
+        "sillZ": 1.25,
+        "hinge": {
+          "x": 0.6,
+          "y": 0.185,
+          "z0": 1.3,
+          "z1": 3.2,
+          "side": "starboard"
+        },
+        "maxDeg": 105,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.677,
+        "keepClear": [
+          [
+            0.6,
+            0.185
+          ],
+          [
+            -0.14,
+            0.185
+          ],
+          [
+            -0.121,
+            0.017
+          ],
+          [
+            -0.064,
+            -0.142
+          ],
+          [
+            0.028,
+            -0.284
+          ],
+          [
+            0.15,
+            -0.402
+          ],
+          [
+            0.295,
+            -0.489
+          ],
+          [
+            0.456,
+            -0.541
+          ],
+          [
+            0.624,
+            -0.555
+          ],
+          [
+            0.792,
+            -0.53
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "bridge",
+        "ro": "wall",
+        "clear": {
+          "width": 0.7,
+          "height": 1.95
+        },
+        "note": "the wheelhouse door, in its aft wall on the working deck: hinged on its starboard jamb, swinging aft. Shut until opened; E opens it. A 0.05 m sill under it. keepClear is the swept arc: the leaf’s collider. The cuddy is reached by the companion inside."
+      },
+      "walkAreas": [
+        "working_deck",
+        "wheelhouse_doorway",
+        "wheelhouse",
+        "companion",
+        "cuddy_sole"
+      ],
+      "eye": {
+        "x": -0.35,
+        "y": 1.6,
+        "z": 3.33
+      },
+      "gameplayPin": "80b1772ce3f8852a27587478550a6182720c806dbbab060ca65d1ffd161069b5",
+      "clearM2": 8.2775,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.3255,
+            "y": -2.95,
+            "z": 1.25
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.3255,
+            "y": -2.95,
+            "z": 1.25
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.4905,
+            "y": -0.515,
+            "z": 1.25
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.3405,
+            "y": -0.54,
+            "z": 1.25
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -3.275,
+            "z": 1.25
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": 0.25,
+            "y": -0.425,
+            "z": 1.25
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "working_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.25,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": false
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 16,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_lobster_carrier_c5",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -0.5,
+          "y": -1.034,
+          "z": 1.25
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_carrier_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c4",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 512,
+          "centre": {
+            "x": 0,
+            "y": -5.7365,
+            "z": 1.02
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_carrier_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c3",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c4",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c5",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c6",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            }
+          ],
+          "kg": 165,
+          "centre": {
+            "x": -0.4438,
+            "y": -5.1917,
+            "z": 0.2992
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_lobster_carrier_p2",
+              "key": "load.deck_mixed_pallet",
+              "n": 1,
+              "grossKg": 228
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c5",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c6",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c7",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_lobster_carrier_c9",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 301.53,
+          "centre": {
+            "x": 0.3915,
+            "y": -5.4909,
+            "z": 0.3811
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}
