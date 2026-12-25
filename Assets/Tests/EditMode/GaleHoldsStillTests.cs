@@ -422,9 +422,13 @@ namespace HiddenHarbours.Tests.EditMode
         public void WhenTheWindVeers_TheSideNowInTheLee_IsStruckNoMore()
         {
             GaleSpray spray = Spray();
-            _quay.Stone = p => Mathf.Abs(p.y) < 2f;
+            const float Side = 5f;   // wider than any streak flies: what is seen at one side was thrown up there
+            _quay.Stone = p => Mathf.Abs(p.y) < Side;
+            int At(float y) => Flying(spray).Count(r => Mathf.Abs(r.bounds.center.y - y) < 0.4f);
             _blow.Wind = Bearing(70f) * 15f;
-            for (int i = 0; i < 600; i++) spray.Tick(1f / 60f);
+            int before = 0;
+            for (int i = 0; i < 60 * 20; i++) { spray.Tick(1f / 60f); before += At(-Side); }
+            Assert.Greater(before, 100, "control: this side is struck before the wind veers");
             _blow.Wind = Bearing(115f) * 15f;
             int still = 0;
             for (int i = 0; i < 240; i++) spray.Tick(1f / 60f);   // the sea already running at it when the wind veered
@@ -433,7 +437,8 @@ namespace HiddenHarbours.Tests.EditMode
             for (int i = 0; i < 60 * 20; i++)
             {
                 spray.Tick(1f / 60f);
-                foreach (var r in Flying(spray)) if (Mathf.Abs(r.bounds.center.y + 2f) < 0.4f) lee++; else if (Mathf.Abs(r.bounds.center.y - 2f) < 0.4f) weather++;
+                lee += At(-Side);
+                weather += At(Side);
             }
             Assert.Greater(weather, 100, "control: the other side is struck");
             Assert.AreEqual(0, lee);
