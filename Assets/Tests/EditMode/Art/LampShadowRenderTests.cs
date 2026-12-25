@@ -85,6 +85,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // As the game draws: held pools share one quad, whose lift passes 2 where they stack, and an 8-bit
             // frame would clip every channel of that alike.
             _cam.allowHDR = true;
+            var frame = new RenderTexture(ShotPx, ShotPx, 24, RenderTextureFormat.ARGBHalf) { filterMode = FilterMode.Point };
+            _spawned.Add(frame);
+            _cam.targetTexture = frame;
             var pools = _system.gameObject.AddComponent<LampPoolSystem>();
             for (int i = 0; i < count; i++)
             {
@@ -470,6 +473,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             _cam.Render();   // the second is read: a cold shader cache has faked a regression here before
 
             RenderTexture prev = RenderTexture.active;
+            if (_cam.targetTexture != _rt)   // an HDR frame, brought down to the 8 bits that are read
+            {
+                bool write = GL.sRGBWrite;
+                GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+                Graphics.Blit(_cam.targetTexture, _rt);
+                GL.sRGBWrite = write;
+            }
             RenderTexture.active = _rt;
             var tex = new Texture2D(ShotPx, ShotPx, TextureFormat.RGBA32, false);
             tex.ReadPixels(new Rect(0, 0, ShotPx, ShotPx), 0, 0);
