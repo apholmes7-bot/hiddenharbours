@@ -5,8 +5,9 @@ using HiddenHarbours.Core;
 namespace HiddenHarbours.Art
 {
     /// <summary>
-    /// <b>Spray struck off the pier and the shore, and the lamps it crosses.</b> Each hard puff strikes at a few
-    /// places along the pier's weather side and the shore line: solid lumps of wet jump up at the edge, drops
+    /// <b>Spray struck off the pier and the shore, and the lamps it crosses.</b> With each hard puff a sea runs along
+    /// the pier's weather side and the shore line, a stretch at a time and never evenly, and bursts higher where it
+    /// meets the edge square on or finds a corner: solid lumps of wet jump up at the edge, drops
     /// jump, and short flat runs of whole pixels are torn off it down the wind, thick and low by the edge and few
     /// further off. Then the air settles till the next. Nothing starts over open water. Each gust takes a share of
     /// the waterside lamps' light as it goes by.
@@ -38,14 +39,22 @@ namespace HiddenHarbours.Art
         private struct Place
         {
             public Vector2 At, Along;   // on the edge, and the way the edge runs
+            public float Force;         // how hard a sea hits here: about 1, more square on and at a corner
             public float Until;      // known good till then: the tide and the view move on
             public float StrikesAt, Struck;
+
+            /// <summary>A sea is on its way to it, or is striking it now.</summary>
+            public bool Taken(float seconds, float strikeSeconds) => StrikesAt < float.MaxValue && seconds < StrikesAt + strikeSeconds;
         }
 
         private const float GamePixelsPerMetre = PixelPuffs.PixelsPerMetre;
         private const float SlowTickSeconds = 0.5f;
         private const int MaxLamps = 24, MaxPlaces = 48, LooksPerTick = 3, MostAtOnce = 24;
         private const float KeepAPlaceSeconds = 6f, FarthestLook = 8f;
+        private const int PlacesPerStretch = 2;
+        private const float ShareAtOnce = 0.4f;   // of the places a sea reaches, about how many it is striking at one moment
+        // How hard it hits: along the edge, square on to it, and how much more at a corner that stands out.
+        private const float Glancing = 0.6f, SquareOn = 1.15f, AtACorner = 1.4f;
         private const int GustSeed = 71;
         private const float DepthOffset = 0.01f;   // nearer the camera than any lamp's quad, for the tie in order
         // The runs, drawn once: every way a streak can lie, in a few lengths (shares of the longest).
@@ -164,11 +173,11 @@ namespace HiddenHarbours.Art
             float halfHeight = cam.orthographic ? cam.orthographicSize : 8f;
             var half = new Vector2(halfHeight * cam.aspect, halfHeight);
 
-            for (int k = 0; k < LooksPerTick; k++) LookForAnEdge(ground, level, centre, half, dir, seconds);
+            for (int k = 0; k < LooksPerTick; k++) LookForAnEdge(ground, level, centre, half, dir, seconds, look.SlapSeconds);
             CountThePlaces(centre, half, seconds);
             if (PlaceCount > 0 && seconds >= _nextStrike && gust * gale >= look.SlapGust)
             {
-                _nextStrike = seconds + look.SlapSeconds + look.SlapEverySeconds;
+                _nextStrike = seconds + look.SlapSweepSeconds + look.SlapSeconds + look.SlapEverySeconds;
                 Strike(look, centre, half, dir, seconds);
             }
             Throw(look, dir, wind.magnitude, gale, seconds, dt);
@@ -180,7 +189,7 @@ namespace HiddenHarbours.Art
         /// One look for a place the wind drives the sea against: from a chance point on screen, along the wind to
         /// where water meets something standing. A pier's lee side and open water never answer.
         /// </summary>
-        private void LookForAnEdge(ITidalTerrain ground, float level, Vector2 centre, Vector2 half, Vector2 dir, float seconds)
+        private void LookForAnEdge(ITidalTerrain ground, float level, Vector2 centre, Vector2 half, Vector2 dir, float seconds, float strikeSeconds)
         {
             int salt = ++_salt;
             Vector2 p = centre + new Vector2((AmbientParticleMath.Hash01(salt, 13) * 2f - 1f) * half.x,
@@ -196,21 +205,28 @@ namespace HiddenHarbours.Art
                 Vector2 mid = (wet + on) * 0.5f;
                 if (Stands(ground, level, mid)) on = mid; else wet = mid;
             }
-            _places[_placeCursor] = new Place { At = on, Along = WayOfTheEdge(ground, level, on, dir), Until = seconds + KeepAPlaceSeconds, StrikesAt = float.MaxValue };
+            // A place a sea is running at keeps till it has struck.
+            for (int i = 0; i < MaxPlaces && _places[_placeCursor].Taken(seconds, strikeSeconds); i++) _placeCursor = (_placeCursor + 1) % MaxPlaces;
+            Vector2 along = WayOfTheEdge(ground, level, on, dir, out float force);
+            _places[_placeCursor] = new Place { At = on, Along = along, Force = force, Until = seconds + KeepAPlaceSeconds, StrikesAt = float.MaxValue };
             _placeCursor = (_placeCursor + 1) % MaxPlaces;
         }
 
-        /// <summary>Which way the edge runs at a point of it: square to where the dry lies.</summary>
-        private static Vector2 WayOfTheEdge(ITidalTerrain ground, float level, Vector2 at, Vector2 dir)
+        /// <summary>Which way the edge runs at a point of it, square to where the dry lies, and how hard a sea coming
+        /// down the wind hits it there.</summary>
+        public static Vector2 WayOfTheEdge(ITidalTerrain ground, float level, Vector2 at, Vector2 dir, out float force)
         {
             Vector2 dry = Vector2.zero;
+            int about = 0;
             for (int k = 0; k < 8; k++)
             {
                 float a = k * Mathf.PI * 0.25f;
                 var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
                 if (Stands(ground, level, at + d * 0.4f)) dry += d;
+                if (Stands(ground, level, at + dir * 0.15f + d * 0.6f)) about++;   // from just inside it: 5 of 8 on a straight edge
             }
             dry = dry.sqrMagnitude > 1e-4f ? dry.normalized : dir;
+            force = Mathf.Lerp(Glancing, SquareOn, Mathf.Clamp01(Vector2.Dot(dry, dir))) * (about <= 3 ? AtACorner : 1f);
             return new Vector2(-dry.y, dry.x);
         }
 
@@ -227,47 +243,85 @@ namespace HiddenHarbours.Art
             _places[i].Until > seconds && Mathf.Abs(_places[i].At.x - centre.x) <= half.x + 1f
                                        && Mathf.Abs(_places[i].At.y - centre.y) <= half.y + 1f;
 
-        /// <summary>A hard puff: it reaches a few of the places, the ones up the wind first.</summary>
+        /// <summary>A hard puff brings a sea: it runs along the edge from the end that lies up the wind, a stretch at a
+        /// time with uneven gaps, and is at the other end <see cref="GaleLookSettings.SlapSweepSeconds"/> later.</summary>
         private void Strike(in GaleLookSettings look, Vector2 centre, Vector2 half, Vector2 dir, float seconds)
         {
-            int want = Mathf.Min(look.SlapPlaces, PlaceCount), at = (int)(AmbientParticleMath.Hash01(++_salt, 5) * MaxPlaces);
-            for (int n = 0; n < MaxPlaces && want > 0; n++)
+            var across = new Vector2(-dir.y, dir.x);
+            float from = float.MaxValue, to = float.MinValue, meanA = 0f, meanW = 0f, lean = 0f;
+            for (int i = 0; i < MaxPlaces; i++)
             {
-                int i = (at + n * 7) % MaxPlaces;
                 if (!InSight(i, centre, half, seconds)) continue;
-                want--;
-                float reach = Vector2.Dot(_places[i].At - centre, dir) / Mathf.Max(half.x, half.y);   // -1 up the wind .. 1 down it
-                _places[i].StrikesAt = seconds + 0.15f * (1f + Mathf.Clamp(reach, -1f, 1f));
-                _places[i].Struck = 0f;
-                _places[i].Until = seconds + KeepAPlaceSeconds;
+                float a = Vector2.Dot(_places[i].At, across);
+                from = Mathf.Min(from, a); to = Mathf.Max(to, a);
+                meanA += a / PlaceCount; meanW += Vector2.Dot(_places[i].At, dir) / PlaceCount;
+            }
+            for (int i = 0; i < MaxPlaces; i++)
+                if (InSight(i, centre, half, seconds))
+                    lean += (Vector2.Dot(_places[i].At, across) - meanA) * (Vector2.Dot(_places[i].At, dir) - meanW) / PlaceCount;
+            // Up the wind first; an edge lying square to it is taken from either end.
+            float width = to - from;
+            bool backward = Mathf.Abs(lean) > 0.02f * width * width ? lean < 0f : AmbientParticleMath.Hash01(++_salt, 7) < 0.5f;
+
+            int want = Mathf.Min(look.SlapPlaces, PlaceCount), stretches = (want + PlacesPerStretch - 1) / PlacesPerStretch;
+            float gaps = 0f, gone = 0f;
+            int first = _salt + 1;
+            _salt += stretches;
+            for (int s = 1; s < stretches; s++) gaps += Gap(first + s);
+            for (int n = 0; n < want; n++)
+            {
+                if (n > 0 && n % PlacesPerStretch == 0) gone += Gap(first + n / PlacesPerStretch);
+                float share = (n + AmbientParticleMath.Hash01(++_salt, 5)) / want;
+                int at = NearestFree(backward ? to - share * width : from + share * width, across, centre, half, seconds, look.SlapSeconds);
+                if (at < 0) continue;
+                ref Place place = ref _places[at];
+                place.StrikesAt = seconds + (gaps > 0f ? look.SlapSweepSeconds * gone / gaps : 0f) + 0.08f * AmbientParticleMath.Hash01(_salt, 19);
+                place.Struck = 0f;
+                place.Until = place.StrikesAt + KeepAPlaceSeconds;
             }
         }
 
+        /// <summary>From one stretch to the next: now close on its heels, now a good while after.</summary>
+        private static float Gap(int salt) => 0.35f + 1.3f * AmbientParticleMath.Hash01(salt, 23);
+
+        private int NearestFree(float a, Vector2 across, Vector2 centre, Vector2 half, float seconds, float strikeSeconds)
+        {
+            int best = -1;
+            float away = float.MaxValue;
+            for (int i = 0; i < MaxPlaces; i++)
+            {
+                if (!InSight(i, centre, half, seconds) || _places[i].Taken(seconds, strikeSeconds)) continue;
+                float d = Mathf.Abs(Vector2.Dot(_places[i].At, across) - a);
+                if (d >= away) continue;
+                away = d; best = i;
+            }
+            return best;
+        }
         /// <summary>What the struck places throw up in this step.</summary>
         private void Throw(in GaleLookSettings look, Vector2 dir, float windMs, float gale, float seconds, float dt)
         {
-            int striking = 0;
+            float striking = 0f;
             for (int i = 0; i < MaxPlaces; i++)
             {
                 ref Place place = ref _places[i];
                 if (!Struck(place, look, seconds)) continue;
-                striking++;
+                striking += place.Force;
                 if (place.Struck > 0f) continue;
                 place.Struck = 1f;
-                for (int k = 0; k < Mathf.CeilToInt(LumpsPerPlace * gale); k++) StandUp(place, dir, windMs);
+                for (int k = 0; k < Mathf.CeilToInt(LumpsPerPlace * gale * place.Force); k++) StandUp(place, dir, windMs);
                 for (int k = 0; k < look.DropsPerSlap; k++) TearOff(look, place, dir, windMs, drop: true);
             }
-            if (striking == 0) { _carry = 0f; return; }
+            if (striking <= 0f) { _carry = 0f; return; }
 
-            _carry += look.StreaksPerSecond * gale * dt;
+            _carry += look.StreaksPerSecond * gale * Mathf.Min(1f, striking / (ShareAtOnce * Mathf.Max(1, look.SlapPlaces))) * dt;
             int throws = Mathf.Min(MostAtOnce, Mathf.FloorToInt(_carry));
             _carry = Mathf.Min(_carry - throws, 1f);
             for (int k = 0; k < throws; k++)
             {
-                int which = (int)(AmbientParticleMath.Hash01(++_salt, 57) * striking);
+                float which = AmbientParticleMath.Hash01(++_salt, 57) * striking;   // the harder it hits, the more flies
                 for (int i = 0; i < MaxPlaces; i++)
                 {
-                    if (!Struck(_places[i], look, seconds) || which-- > 0) continue;
+                    if (!Struck(_places[i], look, seconds) || (which -= _places[i].Force) > 0f) continue;
                     if (k % 5 < 2) StandUp(_places[i], dir, windMs); else TearOff(look, _places[i], dir, windMs, drop: false);
                     break;
                 }
@@ -286,9 +340,9 @@ namespace HiddenHarbours.Art
             {
                 Pos = edge.At + edge.Along * (a * 1.1f),
                 // The highest in the middle, like any splash.
-                Velocity = dir * (windMs * (0.08f + 0.2f * b)) + Vector2.up * ((0.5f + 3.6f * c * c) * (1f - 0.6f * a * a)),
+                Velocity = dir * (windMs * (0.08f + 0.2f * b)) + Vector2.up * ((0.5f + 3.6f * c * c) * (1f - 0.6f * a * a) * edge.Force),
                 Gravity = 6f,
-                Life = 0.32f + 0.38f * c,
+                Life = (0.32f + 0.38f * c) * Mathf.Max(1f, 0.5f + 0.5f * edge.Force),
                 Shape = _lumps[salt % LumpShapes],
                 Lump = 1 + salt % LumpShapes,
                 Solid = 0.85f,

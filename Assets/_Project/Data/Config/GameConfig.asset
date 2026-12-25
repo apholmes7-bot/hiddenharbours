@@ -1383,6 +1383,7 @@ MonoBehaviour:
     GustSeconds: 0.9
     SlapGust: 0.22
     SlapEverySeconds: 1.2
+    SlapSweepSeconds: 1
     SlapSeconds: 0.45
     SlapPlaces: 8
     DropGravity: 7

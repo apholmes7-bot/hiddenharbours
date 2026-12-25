@@ -374,6 +374,69 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(most, 0.1f, "she never stirred");
         }
 
+        /// <summary>A sea does not strike a whole pier in one moment: it takes about a second to run along it, one stretch
+        /// after another, and the gaps between are never even.</summary>
+        [Test]
+        public void ASeaRunsAlongTheEdge_AStretchAtATime_WithUnevenGaps()
+        {
+            GaleSpray spray = Spray();
+            var takes = new List<float>(); var gaps = new List<float>();
+            int ways = 0, up = 0, most = 0, quiet = 0, seas = 0;
+            var first = new Dictionary<int, float>();
+            for (int i = 0; i < 60 * 90; i++)
+            {
+                spray.Tick(1f / 60f);
+                most = Mathf.Max(most, spray.Alive);
+                foreach (var r in Flying(spray))
+                {
+                    if (Mathf.Abs(r.bounds.center.x - Edge) > 0.35f) continue;
+                    int stretch = Mathf.FloorToInt(r.bounds.center.y / 2f);
+                    if (!first.ContainsKey(stretch)) first[stretch] = i / 60f;
+                }
+                quiet = spray.Alive == 0 ? quiet + 1 : 0;
+                if (quiet != 6 || first.Count == 0) continue;
+                seas++;
+                float start = first.Values.Min(), took = first.Values.Max() - start;
+                takes.Add(took);
+                float[] times = first.Values.OrderBy(t => t).ToArray();
+                for (int k = 1; k < times.Length; k++) if (times[k] - times[k - 1] > 0.05f) gaps.Add(times[k] - times[k - 1]);
+                double y = first.Keys.Average(), at = first.Values.Average(t => (double)t);
+                double both = first.Sum(p => (p.Key - y) * (p.Value - at)), yy = first.Sum(p => (p.Key - y) * (p.Key - y)), tt = first.Sum(p => (p.Value - at) * (p.Value - at));
+                double along = both / System.Math.Sqrt(System.Math.Max(1e-9, yy * tt));
+                if (System.Math.Abs(along) > 0.75) ways++;
+                if (along > 0) up++;
+                first.Clear();
+            }
+            TestContext.WriteLine($"{seas} seas, {ways} plainly from one end to the other, {up} of them up the picture; first to last " +
+                $"{takes.Min():0.00} to {takes.Max():0.00} s; gaps {gaps.Min():0.00} to {gaps.Max():0.00} s; most in the air {most}");
+            Assert.Greater(seas, 8);
+            Assert.Greater(ways, seas * 0.8f, "it does not run along the edge");
+            Assert.That(up, Is.InRange(1, seas - 1), "square to the wind it always comes from the same end");
+            Assert.That(takes.Average(), Is.InRange(0.7f, 1.4f));
+            Assert.Greater(gaps.Max(), 2.5f * gaps.Min(), "the stretches come on an even beat");
+            Assert.LessOrEqual(most, GameServices.GaleLook.StreakCount);
+        }
+
+        [Test]
+        public void ItHitsHardest_SquareOn_AndAtACornerThatStandsOut()
+        {
+            Vector2 east = Vector2.right;
+            float Force(System.Func<Vector2, bool> stone, Vector2 at, Vector2 dir)
+            {
+                _quay.Stone = stone;
+                GaleSpray.WayOfTheEdge(_quay, 0f, at, dir, out float force);
+                return force;
+            }
+            bool Wall(Vector2 p) => p.x > Edge;
+            bool Pier(Vector2 p) => p.x > Edge && Mathf.Abs(p.y) < 2f;
+            float square = Force(Wall, new Vector2(Edge + 0.01f, 0f), east), glancing = Force(Wall, new Vector2(Edge + 0.01f, 0f), Bearing(20f)),
+                  end = Force(Pier, new Vector2(Edge + 0.01f, 0f), east), corner = Force(Pier, new Vector2(Edge + 0.01f, 1.95f), east);
+            TestContext.WriteLine($"glancing {glancing:0.00}, square on {square:0.00}, a pier's end {end:0.00}, its corner {corner:0.00}");
+            Assert.Greater(square, 1.3f * glancing);
+            Assert.AreEqual(square, end, 1e-3f);
+            Assert.Greater(corner, 1.1f * square);
+        }
+
         [Test]
         public void NoSpray_WhereNothingStandsInTheSea()
         {
