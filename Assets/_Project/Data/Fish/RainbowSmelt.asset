@@ -22,6 +22,7 @@ MonoBehaviour:
   - region.east_water
   - region.nine_mile_creek
   - region.cumberland
+  - region.finnigans_landing
   AllowedGear: 33
   Seasons: 13
   MinTide: -10
