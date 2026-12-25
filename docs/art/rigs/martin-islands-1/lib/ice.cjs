@@ -1,0 +1,31 @@
+'use strict';
+/* ice.cjs: the winter's ice as it lies on the water, drawn into a picture. Plates of drifted ice, frozen together near the shore and in the lagoon, apart where the current runs; the channel never quite closes.
+     cover(x, y)     0 open water .. 1 fast ice, at a point of the map, on the picture's tide            sheet(box, tide)     a flat cell over the whole box, its pivot at the box's middle
+   Set out in the map's own metres from one seed, so that two pictures of the same place show the same plates. A stand-in: the game has no ice on its water yet, and this is what it should look like (see the intake). */
+const P = require('../ground/places.cjs'), F = require('../ground/field.cjs'), M = 32, SQ = .643, { h2, vn, sm, clamp } = F;
+const hex = (l) => l.map(s => [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16))), SNOW = hex(['b9cdd6', 'cfdde3', 'e0e9ec', 'eff4f4']), EDGE = hex(['5f8698', '7ba1b0', '9cbcc7']), WET = hex(['2f4f60', '3a5d6e', '486f7f']), GREY = hex(['8fabb8', 'a1bac5']);
+
+function cover(x, y, tide = .4) { const z = F.height(x, y); if (z > tide + .3) return 0; const lag = F.lagK(x, y), d = F.lined(x, y, F.WP[0]), run = sm(12, 34, d), shore = sm(-4.4, -.6, z); return clamp(lag * (.5 + .5 * shore) * (.32 + .68 * run) + (1 - lag) * (.16 + .62 * shore) * (.2 + .8 * run) + (vn(x / 34, y / 26, 501) - .5) * .3, 0, 1); }
+/* one plate for every 5 m of a jittered grid; a point belongs to its nearest plate, and how near the next one is says how far it is from the crack between them. y counts true metres here */
+const CEL = 5.2, seedAt = (i, j) => [(i + .16 + .68 * h2(i, j, 511)) * CEL, (j + .16 + .68 * h2(i, j, 512)) * CEL];
+const G = new Map(), grid = (i, j) => { const k = i * 65537 + j; let g = G.get(k); if (!g) { const [a, b] = seedAt(i, j); G.set(k, g = { i, j, a, b, w: .7 + .75 * h2(i, j, 513), c: -1, r: h2(i, j, 514), s: h2(i, j, 516) }); } return g; };
+function plate(x, y) { const i0 = Math.floor(x / CEL), j0 = Math.floor(y / CEL); let p = null, q = null, dp = 1e9, dq = 1e9; for (let j = j0 - 2; j <= j0 + 2; j++) for (let i = i0 - 2; i <= i0 + 2; i++) { const g = grid(i, j), d = Math.hypot(g.a - x, g.b - y) / g.w; if (d < dp) { q = p; dq = dp; p = g; dp = d; } else if (d < dq) { q = g; dq = d; } } return [p, (dq - dp) * (p.w + q.w) / 4]; }
+/* heights every metre, eased between */
+function relief([x0, x1, y0, y1]) { const n = Math.ceil(x1 - x0) + 2, m = Math.ceil(y1 - y0) + 2, z = new Float32Array(n * m); for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) z[j * n + i] = F.height(x0 + i, y0 + j); return (x, y) => { const u = x - x0, v = y - y0, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * n + i; return (z[k] * (1 - a) + z[k + 1] * a) * (1 - b) + (z[k + n] * (1 - a) + z[k + n + 1] * a) * b; }; }
+function sheet(box, tide = .4) { const [x0, x1, y0, y1] = box, w = Math.round((x1 - x0) * M), h = Math.round((y1 - y0) * M), day = new Uint8ClampedArray(w * h * 4), top = new Int8Array(w * h).fill(-1), th = new Uint8Array(w * h), W2 = w >> 1, H2 = Math.ceil(h / 2);
+  /* worked out on half the pixels both ways: the game's stepped look, and four times as quick */
+  const covAt = (p) => p.c < 0 || p.t !== tide ? (p.t = tide, p.c = cover(p.a, p.b * SQ, tide)) : p.c, lift = relief(box);
+  const lay = (v, u, t, k) => { for (let b = 0; b < 2; b++) for (let a = 0; a < 2; a++) { const y = v * 2 + b, x = u * 2 + a; if (y < h && x < w) { top[y * w + x] = t; th[y * w + x] = k; } } };
+  /* the ice foot: what the tides have left on the sand, a hard white shelf with snow on it, broken along its lower edge, thin and patched higher up */
+  const foot = (v, u, X, Y, z) => { const f = (z - tide) / (2.9 - tide), n = vn(X / 3.4, Y / 1.5, 561) * .62 + vn(X / 1.1, Y / .6, 562) * .3 + vn(X / 9, Y / 5, 563) * .3, k = n - Math.max(0, f - .52) * .5 - (f < .1 ? .12 : 0); if (k < .4) return; lay(v, u, k > .78 ? 3 : k > .6 ? 2 : k > .47 ? 1 : 0, f < .4 ? 4 : 2); };
+  for (let v = 0; v < H2; v++) for (let u = 0; u < W2; u++) { const X = x0 + (u * 2 + 1) / M, Y = y1 - (v * 2 + 1) / M, z = lift(X, Y) + (vn(X / 2.4, Y / 2.4, 551) - .5) * .5 + (vn(X / .7, Y / .7, 552) - .5) * .16; if (z > 3.1) continue; if (z > tide - .12) { foot(v, u, X, Y, z); continue; } const wob = (s, k) => (vn(X * 1.3, Y * 2, s) - .5) * k + (vn(X * 3.6, Y * 5.4, s + 1) - .5) * k * .45, [p, gap] = plate(X + wob(521, .7), Y / SQ + wob(523, .7)), c = covAt(p); let t = -1;
+    const size = p.s, here = p.r < c * 1.25 - .06, lead = here ? Math.max(.05, .95 - 1.05 * c) + (c > .8 ? 0 : .1 * h2(p.i, p.j, 515)) : 9, d = gap - lead;
+    if (d > 0) { const dr = vn(X / 2.6 + size * 9, Y / 1.1, 531) * .6 + vn(X / 6.5, Y / 2.4, 532) * .4 + (size - .5) * .16; t = d < .09 ? 3 : dr > .66 ? 3 : dr > .44 ? 2 : dr > .3 ? 1 : 0; if (d > .16 && size < .16 && c < .9) t = dr > .6 ? 0 : dr > .36 ? 5 : 4; }
+    /* bits between the plates, more of them where the ice is close */
+    else if (c > .3) { const g = 1.5, i = Math.floor(X / g), j = Math.floor(Y / SQ / g), a = (i + .3 + .4 * h2(i, j, 541)) * g - X, b = (j + .3 + .4 * h2(i, j, 542)) * g - Y / SQ, r = .16 + .4 * h2(i, j, 543), o = h2(i, j, 547) * 3.14, m = Math.cos(o) * a + Math.sin(o) * b, n = Math.cos(o) * b - Math.sin(o) * a, k = .35 + .5 * h2(i, j, 548); if (h2(i, j, 544) < c * .9 - .12 && Math.max(Math.abs(m) + Math.abs(n) * .5, Math.abs(n) / k, Math.abs(m - n * 1.4) * .8) < r) t = 1 + (h2(i, j, 546) > .5 ? 1 : 0); }
+    if (t < 0 && c > .72 && z < tide) t = -2;   /* new dark ice in the narrow cracks */
+    lay(v, u, t, c > .85 ? 3 : 5); }
+  const set = (i, c) => { day[i * 4] = c[0]; day[i * 4 + 1] = c[1]; day[i * 4 + 2] = c[2]; day[i * 4 + 3] = 255; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, t = top[i]; if (t >= 0) set(i, t > 3 ? GREY[t - 4] : SNOW[t]); else { /* the side of the plate above it, towards the player; then what lies on the water between */ let k = 0; for (let q = 1; q <= 5; q++) if (y - q >= 0 && top[i - q * w] >= 0) { k = q; break; } if (k && k <= th[i - k * w]) set(i, EDGE[k === 1 ? 2 : k < 4 ? 1 : 0]); else if (t === -2) set(i, WET[k ? 1 : 2]); } }
+  return { name: 'ice_sheet', w, h, px: w / 2, py: h / 2, day, lamps: [] }; }
+module.exports = { cover, sheet, plate };

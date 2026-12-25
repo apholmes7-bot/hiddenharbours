@@ -182,7 +182,7 @@ function school(L) { const d = L.day, X = (m) => L.at(m)[0], N = 1.15, Y = (z, n
   L.front(0); return [vent]; }
 
 module.exports = { H, list: [
-  { name: 'church', lot: 'lot.mis_church', draw() { const L = A.piece('church', 320, 560, { px: 160, py: 520 }); church(L); L.info = { lot: 'lot.mis_church', metres: [8.6, 13, 18.8], what: 'the church on the bare crown: a broad white tower under a turquoise cap, stayed with iron' }; return L; } },
-  { name: 'hall', lot: 'lot.mis_hall', draw() { const L = A.piece('hall', 372, 272, { px: 186, py: 236 }), vents = hall(L); L.info = { lot: 'lot.mis_hall', metres: [10, 6.4, 6.5], what: 'the hall: dances, suppers, meetings; the stage end a step higher', vents }; return L; } },
-  { name: 'school', lot: 'lot.mis_school', draw() { const L = A.piece('school', 372, 412, { px: 186, py: 380 }), vents = school(L); L.info = { lot: 'lot.mis_school', metres: [10, 6.4, 9.4], what: 'the school: the old red room, the new white one, and the porch between them', vents }; return L; } },
+  { name: 'church', lot: 'lot.mis_church', draw() { const L = A.piece('church', 320, 560, { px: 160, py: 520 }); church(L); L.sealed = true; L.info = { lot: 'lot.mis_church', metres: [8.6, 13, 18.8], what: 'the church on the bare crown: a broad white tower under a turquoise cap, stayed with iron' }; return L; } },
+  { name: 'hall', lot: 'lot.mis_hall', draw() { const L = A.piece('hall', 372, 288, { px: 186, py: 252 }), vents = hall(L); L.sealed = true; L.info = { lot: 'lot.mis_hall', metres: [10, 6.4, 6.5], what: 'the hall: dances, suppers, meetings; the stage end a step higher', vents }; return L; } },
+  { name: 'school', lot: 'lot.mis_school', draw() { const L = A.piece('school', 372, 412, { px: 186, py: 380 }), vents = school(L); L.sealed = true; L.info = { lot: 'lot.mis_school', metres: [10, 6.4, 9.4], what: 'the school: the old red room, the new white one, and the porch between them', vents }; return L; } },
 ] };

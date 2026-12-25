@@ -29,6 +29,6 @@ function build(state) {
     if (D < 16 && D > -3 && l < .3) o.push([D + 1.2 * tide, x > 345 && y > 250 ? y : ANG(x, y), (.62 + .3 * fetch(x, y)) * sm(.5, .1, l) * (y > -230 && y < -110 && x > -60 && x < 220 ? .45 : 1), 21, SHORE]); return o.length ? o : null; };
   /* where a wall or a cliff's drawn face stands in the water: foam gathers along it */
   const solid = (x, y, tide) => { for (const [a, b, l, top] of P.faces) if (x > a && x < b && y <= l && y > l - (top - tide) * .766) return true; for (const q of CLIFFS) { const p = q.points, k = Math.round(x - p[0][0]); if (k < 0 || k >= p.length) continue; if (y <= p[k][1] && y > p[k][1] - (q.lip[k] - Math.max(tide - .2, q.foot[k])) * .766) return true; } return false; };
-  return { state, height, kind, surf, G: GR.make({ solid, level: F.pool, hgt: height, kind, routes, lines: [], fetch, surf, warm: F.lagK, tide: 1.1, high: 2.2, originX: P.X0, originY: P.Y1, walked }) }; }
+  return { state, height, kind, surf, G: GR.make({ solid, level: F.pool, hgt: height, kind, routes, lines: [], fetch, surf, warm: F.lagK, tide: 1.1, high: 2.2, originX: P.X0, originY: P.Y1, walked, /* no foam along a deck's edge: the ground is only lifted there for walking, the water runs on beneath */ decks: P.decks.map(d => { const x = d.poly.map(q => q[0]), y = d.poly.map(q => q[1]); return [Math.min(...x) - .8, Math.max(...x) + .8, Math.min(...y) - .8, Math.max(...y) + .8]; }) }) }; }
 const made = []; const at = (s) => made[s] || (made[s] = build(s));
 module.exports = Object.assign({ walked, P, F, routes, fetch, GR, at }, at(0));

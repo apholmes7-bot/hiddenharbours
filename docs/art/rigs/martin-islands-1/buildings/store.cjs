@@ -54,5 +54,5 @@ function store(L) { const d = L.day, X = (m) => L.at(m)[0], N = 1, Y = (z, n = N
   steps(L, -.18, -.1, .18, 1.7, 1, { ramp: 'stone', step: 4, tread: .36 }); L.front(0); return [vent]; }
 
 module.exports = { list: [
-  { name: 'store', lot: 'lot.mis_store', draw() { const L = A.piece('store', 344, 372, { px: 172, py: 350 }), vents = store(L); L.info = { lot: 'lot.mis_store', metres: [8.6, 6.4, 6.8], what: 'the store, with the post wicket under the same porch and people living upstairs', vents }; return L; } },
+  { name: 'store', lot: 'lot.mis_store', draw() { const L = A.piece('store', 344, 372, { px: 172, py: 350 }), vents = store(L); L.sealed = true; L.info = { lot: 'lot.mis_store', metres: [8.6, 6.4, 6.8], what: 'the store, with the post wicket under the same porch and people living upstairs', vents }; return L; } },
 ] };

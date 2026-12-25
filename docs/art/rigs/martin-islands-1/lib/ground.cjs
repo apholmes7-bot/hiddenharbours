@@ -148,7 +148,7 @@ function make(R) {
       let tone = 2; const comb = hash2(Math.floor(Y / 2), 1, 203) * .03, broad = .7 * vn(X / 460 + 3, Y / 46, 204) + .3 * vn(X / 150, Y / 19, 205) + comb; if (broad < .315) tone = 1;
       let m = 0, cap = 0; if (big > 0) { const S1 = roll(X, Y, big); if (S1 === 6.5) m = -1; else if (S1 > 4) cap = S1 - 4; else m = S1; }
       const set = vn(X / 150, Y / 44, 207); if (!m && swell > .16) m = arc(X, Y, 104, 25, 220, .14 + .62 * swell + (set > .5 ? .12 : -.06), 20 + 14 * swell, 44 + 50 * swell, swell > .5 ? 3 : 2); if (!m) m = arc(X, Y, 37, 11, 210, .20 + .5 * chop + (set > .55 ? .22 : -.05), 5, 12 + 16 * chop, 1); if (m === 4 && night) m = 3; if (m) tone = m < 0 ? 0 : m === 1 ? (tone === 1 ? 0 : 1) : m;
-      let foam = cap; if (!pond && !cap && d > 0) {
+      let foam = cap; if (!pond && !cap && d > 0 && !(R.decks && R.decks.some(q => { const [a, b] = at(X, Y); return a > q[0] && a < q[1] && b > q[2] && b < q[3]; }))) {
         /* along the edge: a broken line in shelter, a torn lace on an open shore */
         const E = fe1 * (.42 + .75 * w) * (1 + 1.5 * Math.max(0, w - .5)), lace = vn(X / 8.5, Y / 4.2, 230), ew = 1.1 + 6.2 * E * (.35 + .9 * vn(X / 31, Y / 17, 231)); if (d <= ew) { if (lace > .30 - .22 * E + .28 * d / ew) foam = d <= ew * .62 ? 4 : 3; } else if (!R.surf && d < Math.min(38, ew * 4.6) && E > .12) { const u = X >> 1, net = Math.abs(vn(u / 6.5, Y / 5.5, 232) - .5), g = .085 * (1 - d / Math.min(38, ew * 4.6)); if (g > .012 && net < g && vn(u / 9, Y / 7, 233) > .34) foam = net < g * .45 ? 3 : 2; }
         /* where it shoals gently the swells break in lines along the shore */
