@@ -1,0 +1,191 @@
+# Kingsbridge
+
+*The rails come out of the forest and stop at the sea, and everything the inland country grows and makes is waiting there for a ship: yours.*
+
+Kingsbridge is the third and last big city of the map, on the west side of Timber Bay between Port St. Aubin and Port Harding. It is flat and
+long, and very tall in a few places. Finnigan's Landing is red brick on a neck of land, New Scotland is grey granite that climbs, and this is pale
+concrete, iron and painted boards beside a railway yard.
+
+Status: plan and art. Nothing of it is in the game. The files are in [`docs/art/rigs/kingsbridge-1/`](../art/rigs/kingsbridge-1/). What the game side
+needs is in [the intake](../art/kingsbridge-1-intake.md).
+
+## 1. Two ways to lay it out, and the one we took
+
+![Two layouts](../art/rigs/kingsbridge-1/review/01-two-layouts.png)
+
+**A, the comb** (taken). Three long piers reach east into a harbour of our own. Ships lie along the south sides, so the player sees the whole ship
+and the train beside her. Main Street runs dead straight from the station to the water. The tall things stand north of their piers and hide only
+their own back yards. The yard lies between the town and the mill, so the crossings are places where people meet.
+
+**B, the long wharf.** One quay 650 m long faces south with every track in a row behind it. It has the finer line of rail. But its
+piers point at the camera, so ships are seen end on and the spouts hide behind them; the elevators stand between the town and the water; and ten tracks cut
+the town off from its own harbour.
+
+**Recommended: A.** Ships and trains read from the side, and here they are seen from the side.
+
+## 2. The plan
+
+![The plan](../art/rigs/kingsbridge-1/review/02-plan-map.png)
+
+| | |
+|---|---|
+| Region | 1,120 x 640 m, world x -4180 to -3060, y -800 to -160 |
+| East edge | x -3060, where Timber Bay begins |
+| North edge | y -160, flush with Port St. Aubin's south edge |
+| Buildings | 119. Finnigan's Landing has 162, so 27 percent fewer |
+| Ground | 716,800 m2 against 921,600 m2: 22 percent less |
+| Track | 8.4 km, 25 tracks, smallest curve 70 m |
+| Water | a fifth of the region |
+
+The free ground was 1,280 x 820 m and we used less on purpose. The forest closes the west and the south, and nobody misses the rest.
+
+### The harbour
+
+The coast runs almost on the region's edge and is shallow there, so the harbour is cut into the land behind two stone moles, each with a light. A ship comes in
+between them, a tug takes her in the turning circle, 220 m across, and she is laid alongside.
+
+| Berth | For | Bed, m | Water at the lowest tide, m | Under her keel then, m |
+|---|---|---|---|---|
+| The grain berth, under the spouts | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
+| The lay-by, north side of the grain pier | 92 m, draws 5.9 | -10.4 | 8.2 | 2.3 |
+| The freight berth | 110 m, draws 6.5 | -10.4 | 8.2 | 1.7 |
+| The freight pier's outer berth | 52 m, draws 4.2 | -10.4 | 8.2 | 4.0 |
+| Oil, coal and salt, freight pier north | 110 m, draws 5.9 | -8.7 | 6.5 | 0.6 |
+| The paper berth | 92 m, draws 5.9 | -8.8 | 6.6 | 0.7 |
+| The lumber berth | 62 m, draws 5.0 | -8.7 | 6.5 | 1.5 |
+| The town quay: your own boat | 44 m, draws 3.2 | -7.6 | 5.4 | 2.2 |
+| The tug basin, two abreast | 30 m, draws 2.6 | -5.7 | 3.5 | 0.9 |
+| The fish quay | 24 m, draws 1.9 | -4.8 | 2.6 | 0.7 |
+
+The bed is the highest spot found anywhere under the ship, read from the ground file. The biggest ship and a 92 m ship can lie here at once, with room left.
+The turning circle and the way in have their bed at -10.5 m, and never above -10.2.
+
+### What must change in Timber Bay
+
+We changed nothing of theirs. The numbers are measured against the world chart as it stands on 25 December.
+
+The way in needs the bay's floor at -10.2 m or lower from our edge out to where it is as deep by nature: **197 m, to world x -2863**, 70 m wide. We ask for a bed of -10.5 on 74 m, with sides at one in
+three. Dug through the natural shore, that is 20,200 m2 and 86,400 m3.
+
+The chart has already cut a whole pool for this city there, 370 m long and to -10.2 m. **We need a quarter of it**, because our ships turn inside our own harbour. The rest can be shore again, as it was in the chart before.
+
+| World y | Dig from x -3060 out to x | | World y | Dig from x -3060 out to x |
+|---|---|---|---|---|
+| -430 | -3002 | | -500 | -2870 |
+| -440 | -2942 | | -510 | -2864 |
+| -450 | -2884 | | -520 | -2862 |
+| -460 | -2868 | | -530 | -2890 |
+| -470 | -2872 | | -540 | -2950 |
+| -480 | -2874 | | -550 | -3006 |
+| -490 | -2872 | | -384 to -420, -560 to -754 | nothing: the natural shore |
+
+Every 20 m along each strip, `ground/seams.json` gives three heights under `timber_bay_must_change`: the natural shore, what we need, and the chart as it stands. From the end of the way, the water out to the
+outer anchorage is deep enough for the biggest ship. One mark moves: the bay's fairway buoy for this city should stand 17 m further south, at world (-2560, -490). There it is on our
+leading line: two green lamps, one on the end of the grain pier and one on top of the great elevator.
+
+### By land
+
+- **The railway** leaves west into the forest. Trains come and go; a person who follows the line is turned back at the west cabin.
+- **The west road** leaves the same way. It is shut at the edge by a gate and a stack of ties: the bridge further on is being mended.
+- **The road north** we do offer. Port St. Aubin's south shore road already ends at our edge, at world (-3310, -160). So the old coast road crosses the creek and meets it. It
+  is an earth road for carts and people on foot, never for the long trucks, so ships keep their work. In a hard winter, when the river is frozen, it is how Port St. Aubin is reached at all.
+- **A path along the shore** goes south towards Cobb's Flats, as the chart wishes. Our land ends 180 m short of it, because we used less of the room. Until somebody draws that strip the path stops at our edge.
+
+**The name** comes from that road. It was the king's road once, and it crosses the creek on one small arch of field stones: the king's bridge. The railway came a hundred years
+later and took the name for its station. Most people in town have never walked out to see it.
+
+### Trucks
+
+A tractor with a 16.3 m trailer drives from each of the six quays to the west road without once reversing. The grain and the paper pier are ten metres wider at their
+ends so that she can turn there. Trucks keep right, and the brick walks are for feet.
+
+### Deep winter
+
+Timber Bay gets skim ice in a hard winter. The harbour stays open, but slowly. One tug breaks the basin and the way out at first light every morning. The mill's warm water
+runs out beside the paper pier and keeps that slip clear. The log pond freezes hard, and the mill lives on what is stacked ashore. Small boats stay away, and Port St. Aubin's river is shut.
+So this is when the trains matter most: they are the only thing on this whole coast that comes every day. Fish goes inland by them, coal and flour come out, and a ship that does get in is met by half the town.
+
+## 3. What a player does here
+
+**The voyage.** Kingsbridge is far. By the chart's own figures it is about half an hour from Nine Mile Creek in a boat of your own, an hour and twenty minutes from Finnigan's Landing in the packet, and an hour and
+a half in the biggest ship. You see it before you see land: a pale block standing straight out of the sea, and a thread of steam. Then the mill's stack. Then, low down, a line of roofs that never seems to
+end. You steer for two green lamps, one above the other, and the stone arms take you in.
+
+**Waiting your turn.** In autumn there are ships ahead of you. You drop anchor in Timber Bay, and the harbour master puts you on a list. You can wait on board, or take the small boat in, sell some fish, eat
+something hot and look at the board outside the harbour office to see how far you have moved up. When your number comes, a tug whistles.
+
+**Under the spouts.** The tug turns you and lays you alongside the grain pier. Above you a gallery on legs runs the whole length of the pier. You open a hatch, a spout swings
+down, the man on the walk blows his whistle, and the wheat comes. Your work is to keep the ship level: which hatch, how long, when to shift to the next. The trimmers
+below shovel it into the corners. Do it badly and she lists, and you wait while they put it right. Nobody shouts.
+
+**An errand with the yard engine.** The yard is short of hands. You ride the little engine with its driver, throw the switches, and put three cars in the order the elevator wants
+them. Later you may drive her yourself, at a walking pace, along one track.
+
+**Something to find.** The king's bridge, on the old road, with letters cut under the arch where only a dory at high water or a wet pair of boots can reach them. And the lookout: children
+come there after school to wave at the engine, and if you wave too, long enough, the driver answers with the whistle.
+
+**A reason in every season.**
+
+| Season | What happens |
+|---|---|
+| Spring | Rafts of logs come down to the pond. The mill needs a boat to help with the boom |
+| Summer | Market days on Main Street. Farmers come in by the morning train, and will buy anything with a shell on it |
+| Autumn | The harvest. Trains day and night, ships waiting in the bay, the best freights of the year for whoever has a big hold |
+| Winter | Steam and ice. The trains carry frozen fish inland, the rink is full, and any ship that gets in is news |
+
+**The week.** The passenger train comes twice. The night freight goes through when the lamps are lit. At noon the mill's whistle goes and the whole city stops for its dinner.
+
+### The three cities
+
+They feed each other as a triangle, and every side of it is a full hold. This is the chart's own table, with paper added:
+
+- **Kingsbridge to Finnigan's Landing:** wheat by the trainload, coal, iron and steel, oil from inland, and paper in rolls. Bread, stoves, tools and newspapers all begin here.
+- **Kingsbridge to New Scotland:** flour, coal, iron and steel, oil, paper. No steel ship is built there without a train arriving here first.
+- **New Scotland to Kingsbridge:** ship's engines and machinery, rope and chain, and granite for the railway's bridges.
+- **Finnigan's Landing to Kingsbridge:** salt, sugar and tea, and fish for the inland trains.
+- **Between those two,** as today: granite and engines one way, flour, coal and hardware the other.
+
+The small ports are the stops on the way, and the trains give them a new buyer: shad and apples from Port Harding, lobster from Nine Mile Creek, salt cod from Hollett's Harbour. Somebody far inland, who
+has never seen the sea, will eat them.
+
+### The rows we would change
+
+The table of goods in section 10.2 of the world chart already has a row for Kingsbridge. It fits this city as drawn, but for one thing: it has no paper mill. We would change these rows, all by adding. Nothing is taken from anybody.
+
+| Port | Add to what it sends | Add to what it wants |
+|---|---|---|
+| **Kingsbridge** | Paper in rolls; boards by the carload | Nothing: its list fits as it is |
+| **The city** | | Paper |
+| **New Scotland** | | Paper |
+| **East Point** | | Nothing new, but its "wood for boxes" can come from here |
+
+Boards are wanted already by Hollett's Harbour, Martin Islands, Rice Point, Cumberland and Nine Mile Creek. The big squared timber stays Port St. Aubin's alone, so it keeps its reason.
+
+Four other places in the chart name Kingsbridge, and would read differently:
+
+| Where | Today | With this plan |
+|---|---|---|
+| 2.5 and 10.1, the berth | One quay north and south along x -3170, a pool before it, 8.0 m at low tide, the tanker at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for two ships of 110 m and more. The tanker loads oil at (-3439, -390), the grain ship lies at (-3441, -520) |
+| 2.1 and 2.5, the room | 1,280 x 820 m | 1,120 x 640 m |
+| 7, memory | 113 MB | about 77 MB, counted the same way |
+| 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
+
+## 4. Names
+
+Only *Kingsbridge* is decided. It stands on the station and on the harbour board. The others are proposals, and none is painted on anything: Main Street, Water Street, Harbour Road, Union Street, Second to
+Fifth Street, Railway Row, Tug Lane, the king's bridge, the old coast road.
+
+## 5. With care
+
+Many families from many places live and work here side by side. The art shows them by what they do today and never by costume. The churches are of several kinds, and none stands above the others.
+
+This coast has been home to First Nations for thousands of years, the Mi'kmaq among them. We drew and named no community, clothing, boat or custom, and we filled that gap with nothing. Before this region is built, a reader from the
+communities concerned should be asked:
+
+1. Is it right to put a railway and a grain port on this shore of an invented coast without saying whose shore it was? How would they want that said, and by whom?
+2. Should the creek, the point or the bay have a name in Mi'kmaw? Who may give it, and how should it be written and spoken?
+3. Would they want anybody of their people shown at work here: in the yard, on the piers, at the mill, as many did work? If so, how?
+4. The harbour is dug through a shore. Is there a place on it that must not be drawn as built over?
+5. Is the story of the name, a king's road and a king's bridge, one they would want answered in the game?
+
+Kingsbridge is based on no real city. No real skyline, landmark, street or place name was used.
