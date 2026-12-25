@@ -21,7 +21,7 @@ the ideas; draw every ground and building anew.
 ## What must change outside this folder (written down, not done)
 
 - `docs/architecture/world-frame.md` needs a row for every rectangle the director accepts.
-- East Point's row is its own artist's: 960 x 520 m at 1900, -460. Its heights are copied here only until that branch is on main; then
+- East Point's row is its own artist's: 960 x 520 m at 1900, -460. Its heights are copied here only until its branch is on main; then
   `lib/eastpoint.json` should give way to the picture itself.
 - The strait's lane is 2,654 m, not the ruled 2,460: see the clash in `docs/design/world-chart.md`, section 2.2. The director decides.
 - East Water ships at y -420 to 100, which lies over Harbour Mouth. The chart shows it 40 m south, as the Harbour Mouth papers already ask.

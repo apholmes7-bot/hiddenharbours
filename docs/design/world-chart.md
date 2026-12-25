@@ -27,7 +27,7 @@ is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png).
 7. West of the bay the water turns brown in **the Freshet**, and a river leads up to **the River Port**.
 8. In the south-west a race of tide, **the Rips**, guards **the Drownded Lands**, and behind them is **the Great Tides**, a harbour that empties twice a day.
 9. All along the south runs one dark shore of forest, joined to New Scotland at its east end: the world's southern border.
-10. Everywhere else the weather keeps the edge: ice in the north, ocean swell in the east, empty coast in the west.
+10. Everywhere else the weather keeps the edge: ice off a bare coast in the north, ocean swell in the east, empty coast in the west.
 
 ## 2. The regions
 
@@ -56,7 +56,7 @@ is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png).
 | 20 | **The Rips** | offered | water | two headlands and a river of sea between them | wait for slack, ride the race, hide in an eddy | the only deep way to the great tides | big for the game (the current), small to draw |
 | 21 | **The Freshet** | offered | water | brown river water meeting green sea along one line | take a pilot, dodge logs, net the run | the mouth of the river port | small |
 | 22 | **The South Shore** | offered | land and water | a black wall of forest behind white fog | land once, find the hermit's light, look at the end of the world | the southern border you can touch | small (one landing; the rest is a line on the chart) |
-| 23 | **The Sand Islands** | offered | land and water | low red and grey hills on a string of sand | smoked fish, seals, wind | the nearest far port | big |
+| 23 | **The Sand Islands** | offered | land and water | low red and grey hills on a string of sand | smoked fish, seals to watch, wind | the nearest far port | big |
 | 24 | **The Northern Outport** | offered | land and water | bare rock, bright small houses on legs | dried fish, ice pilotage | the farthest north | big |
 | 25 | **The Great Tides** | offered | land and water | a harbour with no water in it, twice a day | come on the flood, sit on the mud, leave on the next | the tide as a clock | big |
 | 26 | **The River Port** | offered | land and water | grey quays, steep tin roofs, one silver spire | timber, small ships, winter ice | the inland world's door | big |
@@ -64,27 +64,28 @@ is [`chart/world-plan.png`](../art/rigs/world-chart-1/chart/world-plan.png).
 
 ### 2.1 Sizes, doors and crossing times
 
-Times are minutes of real play along the region's main crossing, at cruise. A game day is 30 of them. A door is the whole shared edge.
+Times are minutes of real play along the region's main crossing, at cruise. A game day is 30 of them. A door is the whole shared edge. Places on
+dry land have no crossing by boat, so their boat columns say "by road".
 
 <!-- table: sizes -->
 | No. | Region | Size, m | From x, y | To x, y | Neighbours and doors (side, metres of door) | Main crossing, m | Tanker | Packet | Cape boat | Dory, rowed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Nine Mile Creek | 760 x 560 | -380, -280 | 380, 280 | Rice Point west 360 by road; Cumberland north 760 by road; St Peters Island east 340; Harbour Mouth east 220; South Water south 760 | 191 | 1.7 | 1.4 | 1.1 | 1.6 |
+| 1 | Nine Mile Creek | 760 x 560 | -380, -280 | 380, 280 | Rice Point west 360 by road; Cumberland north 760 by road and sea; St Peters Island east 340; Harbour Mouth east 220; South Water south 760 | 191 | 1.7 | 1.4 | 1.1 | 1.6 |
 | 2 | St Peters Island | 760 x 520 | 380, -460 | 1140, 60 | South Water west 180; Nine Mile Creek west 340; Harbour Mouth north 760; East Water east 520; The Sunkers south 760 | 760 | 7.0 | 5.7 | 4.3 | 6.2 |
 | 3 | Rice Point | 760 x 360 | -1140, -280 | -380, 80 | Coddle Cove west 360 by road; Nine Mile Creek east 360 by road; South Water south 760 | 760 | 7.0 | 5.7 | 4.3 | 6.2 |
-| 4 | Cumberland | 760 x 560 | -380, 280 | 380, 840 | West River north 760 by road; Harbour Mouth east 218; Finnigan's Landing east 342; Nine Mile Creek south 760 by road | 560 | 5.1 | 4.2 | 3.2 | 4.6 |
+| 4 | Cumberland | 760 x 560 | -380, 280 | 380, 840 | West River north 760 by road; Harbour Mouth east 218; Finnigan's Landing east 342; Nine Mile Creek south 760 by road and sea | 560 | by road | by road | by road | by road |
 | 5 | East Water | 760 x 520 | 1140, -460 | 1900, 60 | St Peters Island west 520; Harbour Mouth north 760; East Point east 520; The Sunkers south 760 | 760 | 7.0 | 5.7 | 4.3 | 6.2 |
 | 6 | South Water | 2,400 x 1,200 | -2020, -1480 | 380, -280 | The Drownded Lands west 500; The Freshet west 700; Coddle Cove north 880; Rice Point north 760; Nine Mile Creek north 760; The Sunkers east 1,020; St Peters Island east 180; The Rips south 1,000 | 2,408 | 22.1 | 18.1 | 13.7 | 19.8 |
 | 7 | Harbour Mouth | 1,900 x 438 | 380, 60 | 2280, 498 | Nine Mile Creek west 220; Cumberland west 218; Finnigan's Landing north 1,280; Strait West east 438; St Peters Island south 760; East Water south 760; East Point south 380 | 1,584 | 14.5 | 11.9 | 9.0 | 13.0 |
 | 8 | West River | 760 x 560 | -380, 840 | 380, 1400 | Finnigan's Landing east 378; Cumberland south 760 by road | 777 | 7.1 | 5.8 | 4.4 | 6.4 |
 | 9 | Finnigan's Landing | 1,280 x 720 | 380, 498 | 1660, 1218 | Cumberland west 342; West River west 378; Harbour Mouth south 1,280 | 288 | 2.6 | 2.2 | 1.6 | 2.4 |
 | 10 | New Scotland | 960 x 560 | 4360, -1212 | 5320, -652 | Strait East west 528 | 380 | 3.5 | 2.9 | 2.2 | 3.1 |
-| 11 | East Point | 960 x 520 | 1900, -460 | 2860, 60 | East Water west 520; Harbour Mouth north 380; Strait West north 580; The Smother south 960 by shut | 763 | 7.0 | 5.7 | 4.3 | 6.3 |
+| 11 | East Point | 960 x 520 | 1900, -460 | 2860, 60 | East Water west 520; Harbour Mouth north 380; Strait West north 580; The Smother south 960, shut | 763 | 7.0 | 5.7 | 4.3 | 6.3 |
 | 12 | Coddle Cove | 880 x 360 | -2020, -280 | -1140, 80 | The Freshet west 360; Rice Point east 360 by road; South Water south 880 | 423 | 3.9 | 3.2 | 2.4 | 3.5 |
 | 13 | Strait West | 1,240 x 1,040 | 2280, 60 | 3520, 1100 | Harbour Mouth west 438; The Sand Islands north 1,040; Ironbound north 200; The Banks east 1,040; East Point south 580; Strait East south 200 | 1,141 | 10.4 | 8.6 | 6.5 | 9.4 |
 | 14 | Strait East | 1,040 x 1,240 | 3320, -1180 | 4360, 60 | The Smother west 720; Strait West north 200; The Banks north 840; New Scotland east 528 | 1,513 | 13.9 | 11.4 | 8.6 | 12.4 |
 | 15 | The Sunkers | 1,520 x 1,020 | 380, -1480 | 1900, -460 | South Water west 1,020; St Peters Island north 760; East Water north 760; The Smother east 1,020; The South Shore south 1,520 | 1,268 | 11.6 | 9.5 | 7.2 | 10.4 |
-| 16 | The Smother | 1,420 x 1,020 | 1900, -1480 | 3320, -460 | The Sunkers west 1,020; East Point north 960 by shut; Strait East east 720; The South Shore south 380 | 1,420 | 13.0 | 10.7 | 8.0 | 11.7 |
+| 16 | The Smother | 1,420 x 1,020 | 1900, -1480 | 3320, -460 | The Sunkers west 1,020; East Point north 960, shut; Strait East east 720; The South Shore south 380 | 1,420 | 13.0 | 10.7 | 8.0 | 11.7 |
 | 17 | The Banks | 1,940 x 1,040 | 3520, 60 | 5460, 1100 | Strait West west 1,040; Ironbound north 1,200; Strait East south 840 | 832 | 7.6 | 6.2 | 4.7 | 6.8 |
 | 18 | Ironbound | 1,400 x 1,100 | 3320, 1100 | 4720, 2200 | The Sand Islands west 1,100; The Northern Outport north 800; Strait West south 200; The Banks south 1,200 | 1,101 | 10.1 | 8.3 | 6.2 | 9.0 |
 | 19 | The Drownded Lands | 1,200 x 1,000 | -3220, -1980 | -2020, -980 | The Great Tides west 560; The Freshet north 1,040; The Rips east 500; South Water east 500 | 1,208 | 11.1 | 9.1 | 6.8 | 9.9 |
@@ -117,21 +118,38 @@ its island. The lane has to go round: **2,654 m, 24.3 minutes**. The plan shows 
 - *If the 22 minutes matter more:* move New Scotland 210 m north in the frame. Its own drawing does not change, only the one number that
   says where it stands, and the lane comes back to between 2,460 and 2,490 m.
 
-Two small things to settle with the others: 32 m at the south end of New Scotland's west side now face open sea with no region beyond, and
-the far end of East Point's island (460 m of it) is chart land that no one has drawn.
+If the bend is accepted, both ferries come in about 26 minutes later by the game's clock than the hours already agreed: 17:40 at the berth
+instead of 17:14. One number changes for it, `strait_m` in `docs/art/rigs/harbour-mouth-1/day/hours.json`.
+
+Three small things to settle with the others:
+
+- 32 m at the south end of New Scotland's west side now face open sea with no region beyond.
+- The far end of East Point's island (460 m of it) is chart land that no one has drawn.
+- East Water is drawn 40 m south of where the game has it today, as the Harbour Mouth plan asks. Until it is moved, the two overlap by 40 m.
 
 ### 2.3 Who can reach it, and why
 
 Nothing is locked. A boat is held back only by the sea she can stand, the tank she carries and the water under her. The small boats are
 timed from the wharf at Nine Mile Creek. The longliner and the tanker draw too much for the home bay, so they are timed from the Harbour
-Mouth and go west by the outside road, round the Smother and south of the reefs. "Longliner" uses the side dragger's figures, the nearest
+Mouth and go west by the outside road, through the south of the Smother and south of the reefs. "Longliner" uses the side dragger's figures, the nearest
 hull the game has. "Fair days" means the sea there is often worse than she is safe in. "On the tide" means she touches at low water and
 floats at high. "A day at the oars" is more than one game day each way.
+"Needs a pump there" means her tank does not hold the way out and back. The table asks only for sea, tank and depth, not for room: the tanker is
+up to 110 m long and cannot turn inside any of the four far ports, so she lies off and boats come out to her. Section 5 gives the biggest boat
+that goes in.
+
+The places not in the table are minutes from the wharf. St Peters' dock has about 0.6 m at low water: the dory and the skiffs. Nine Mile
+Creek has about 1.6 m: up to the lobster and Cape boats. The city takes every ship.
+
+The Smother is near, but it is blind. A boat without compass and sounder can get in and not find her way out, so it is a late water. The
+canon put it beyond the Banks for the same reason.
 
 <!-- table: who -->
 | Region | From the home wharf, m | Dory, rowed | Skiff | Lobster boat | Longliner (from the city) | Tanker (from the city) |
 |---|---|---|---|---|---|---|
 | **New Scotland** | 4,724 | 39 min; fair days; a day at the oars | 27 min; fair days | 26 min | 18 min | 24 min |
+| **East Point** | 2,715 | 22 min; fair days | 16 min | 15 min | 4 min | 6 min; on the tide |
+| **Coddle Cove** | 2,817 | 23 min; fair days | 16 min | 15 min; on the tide | 53 min | 71 min |
 | **Strait West** | 3,174 | 26 min; fair days | 18 min | 17 min | 8 min | 10 min |
 | **Strait East** | 3,860 | 32 min; fair days; a day at the oars | 22 min; fair days | 21 min | 12 min | 16 min |
 | **The Sunkers** | 1,050 | 9 min | 6 min | 6 min; on the tide | 27 min | 36 min |
@@ -143,7 +161,7 @@ floats at high. "A day at the oars" is more than one game day each way.
 | **The Freshet** | 3,400 | 28 min; fair days | 20 min | 19 min; on the tide | 58 min | 77 min; on the tide |
 | **The South Shore** | 2,241 | 18 min; fair days | 13 min; on the tide | 12 min; on the tide | 29 min | 39 min |
 | **The Sand Islands** | 4,069 | 33 min; fair days; a day at the oars | 23 min | 22 min | 14 min | 18 min; on the tide |
-| **The Northern Outport** | 5,581 | 46 min; fair days; a day at the oars | 32 min; fair days; needs a pump there | 31 min; fair days | 24 min | 32 min |
+| **The Northern Outport** | 5,582 | 46 min; fair days; a day at the oars | 32 min; fair days; needs a pump there | 31 min; fair days | 24 min | 32 min |
 | **The Great Tides** | 4,918 | 40 min; on the tide; fair days; a day at the oars | 28 min; on the tide; fair days; needs a pump there | 27 min; on the tide | 64 min; on the tide; needs a pump there | no: too shallow |
 | **The River Port** | 4,460 | 37 min; fair days; a day at the oars | 26 min | 24 min; on the tide | 63 min; needs a pump there | 85 min; on the tide |
 <!-- end table: who -->
@@ -157,7 +175,7 @@ floats at high. "A day at the oars" is more than one game day each way.
 |---|---|---|---|---|---|---|---|---|---|
 | **The strait** | Harbour Mouth | New Scotland | 2,654 | 24.3 | 19.9 | 15.0 | 21.8 | 8.1 | 10 |
 | **The sand run** | Harbour Mouth | the Sand Islands | 1,999 | 18.3 | 15.0 | 11.3 | 16.4 | 3.6 | 8 |
-| **The north road** | Harbour Mouth | the Northern Outport | 3,511 | 32.1 | 26.4 | 19.9 | 28.8 | 8.1 | 14 |
+| **The north road** | Harbour Mouth | the Northern Outport | 3,511 | 32.2 | 26.4 | 19.9 | 28.8 | 8.1 | 14 |
 | **The south road** | Nine Mile Creek | the South Shore | 2,241 | 20.5 | 16.8 | 12.7 | 18.4 | dries | 10 |
 | **The west road** | Nine Mile Creek | the River Port | 4,460 | 40.8 | 33.5 | 25.3 | 36.6 | 1.2 | 15 |
 | **The tide road** | Nine Mile Creek | the Great Tides | 4,918 | 45.0 | 36.9 | 27.9 | 40.4 | dries | 17 |
@@ -168,10 +186,11 @@ floats at high. "A day at the oars" is more than one game day each way.
 
 The rule used: after the first sight, never less than a minute and a half and never more than four and a quarter between one new thing and
 the next. A thing to see stands inside the tanker's own view (160 m of sea, top to bottom); a bell or a horn may be 460 m off. What moves
-(ferries, whales, weather) is the game's own to move: the list says only where the chance of it is.
+(ferries, whales, weather) is the game's own to move: the list says only where the chance of it is. A few things are only far: a light, a bank
+of fog, a horn a long way off. They lie outside the screen, and the game must find a way to show or sound them.
 
 <!-- table: beats -->
-**The strait**, Harbour Mouth to New Scotland: 0.4 the harbour lights close behind you · 3.0 lane buoy 1 · 4.9 East Point's light and red cliffs, close to the right · 7.6 the two ferries pass, at noon, inside the tide line: weed, gulls, porpoise · 10.1 the light vessel, where the lane turns south · 13.2 lane buoy 3 · 16.4 the whistle buoy · 19.0 the first flash of New Scotland's light · 22.2 the landfall bell · 24.0 grey rock and black trees.
+**The strait**, Harbour Mouth to New Scotland: 0.4 the harbour lights close behind you · 3.0 lane buoy 1 · 4.9 East Point's island and its red cliffs, close to the right · 7.6 the two ferries pass, at noon, inside the tide line: weed, gulls, porpoise · 10.1 the light vessel, where the lane turns south · 13.2 lane buoy 3 · 16.4 the whistle buoy · 19.0 the first flash of New Scotland's light · 22.2 the landfall bell · 24.0 grey rock and black trees.
 
 **The sand run**, Harbour Mouth to the Sand Islands: 0.4 the harbour lights close behind you · 3.8 draggers standing out from East Point, one behind the other · 7.3 a seam of weed and feathers: two tides meeting · 10.0 a white line in the north: the bar is breaking · 11.7 the bar bell · 13.6 green water turns pale: sand below · 15.6 the bar, and seals on the west spit · 17.9 bright houses, one at a time.
 
@@ -179,7 +198,7 @@ the next. A thing to see stands inside the tanker's own view (160 m of sea, top 
 
 **The south road**, Nine Mile Creek to the South Shore: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 6.3 the outer bell · 8.4 the first ledge breathes: swell, foam, swell · 10.3 the Three Brothers · 13.8 the seal ledge · 15.7 the air goes cold and white · 18.2 surf, and no harbour · 20.5 the hermit's light.
 
-**The west road**, Nine Mile Creek to the River Port: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 red cliffs and the shore road's lamps · 13.1 the bay's whales, in summer · 16.1 the uncle's cove, a slip and one house · 19.1 porpoise at the bow · 22.2 the cape goes by and the wind comes round it · 25.3 the deep turns green and shoal · 27.7 the line where brown water meets green · 30.5 loose logs: keep a watch · 33.5 the pilot's hut on stilts · 36.1 the log booms · 38.3 a silver spire over grey stone.
+**The west road**, Nine Mile Creek to the River Port: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 red cliffs and the shore road's lamps · 13.1 the bay's whales, in summer · 16.1 one lamp low in the north: the uncle's cove · 19.1 porpoise at the bow · 22.2 the cape goes by and the wind comes round it · 25.3 the deep turns green and shoal · 27.7 the line where brown water meets green · 30.5 loose logs: keep a watch · 33.5 the pilot's hut on stilts · 36.1 the log booms · 38.3 a silver spire over grey stone.
 
 **The tide road**, Nine Mile Creek to the Great Tides: 0.4 the wharf and its breakwater · 2.5 the gut through the bar · 4.3 off the shelf: the colour drops · 7.1 lobster gear in long lines · 10.1 the deep: blue, slow, a whale's back in summer · 13.1 Gate Island's red light · 16.1 gannets, high and white · 19.0 the first standing wave · 22.0 the race, before you see it · 25.7 the Boiling Ground · 28.1 Gate Island light · 30.3 the bottom comes up: brown water · 33.4 the first withy · 35.0 the bones · 37.9 the last withy · 40.7 the weir, and herons · 43.2 tall wharves with no water under them.
 
@@ -251,7 +270,7 @@ the next. A thing to see stands inside the tanker's own view (160 m of sea, top 
 | Colour | pewter under fog, black in the hole |
 | Swell | low and oily, no wind to break it |
 | Tide and current | slides west without a sign; only the bells tell you |
-| Weather | fog four days in five, sun above it if you could climb |
+| Weather | fog every day, sun above it if you could climb |
 | Birds and animals | a whale you hear breathe and never see |
 | Marks and lights | the edge buoy, the cold-hole whistle, the Smother bell, East Point's horn |
 | A thing to do | steer from sound to sound; fish the hole for what lives nowhere else |
@@ -297,11 +316,11 @@ the next. A thing to see stands inside the tanker's own view (160 m of sea, top 
 
 |  |  |
 |---|---|
-| Depth at low water | 0 to 67 m, mostly about 3 |
+| Depth at low water | 0 to 68 m, mostly about 3 |
 | Bottom | red-brown mud, clam beds, stumps |
 | Colour | brown and silver |
 | Swell | none; ripples a hand high |
-| Tide and current | the whole region: it covers and bares every day, and the last hour comes in faster than a walk |
+| Tide and current | the flats cover and bare every day, and the last hour comes in faster than a walk |
 | Weather | soft rain, long light, mirages in high summer |
 | Birds and animals | herons, plover by the thousand, eels in the channels |
 | Marks and lights | withies in a line, the refuge marker on its hump |
@@ -314,7 +333,7 @@ the next. A thing to see stands inside the tanker's own view (160 m of sea, top 
 
 |  |  |
 |---|---|
-| Depth at low water | 2 to 68 m, mostly about 34 |
+| Depth at low water | 2 to 68 m, mostly about 33 |
 | Bottom | scoured rock, a hole and a sill |
 | Colour | grey-green with white lines that stand still |
 | Swell | standing waves on the ebb; flat as a plate for twenty minutes at slack |
@@ -323,7 +342,7 @@ the next. A thing to see stands inside the tanker's own view (160 m of sea, top 
 | Birds and animals | gannets, porpoise and big fish feeding in the seam |
 | Marks and lights | Gate Island light: red over the race, white over the way in |
 | A thing to do | wait in the eddy under Gate Island, then go |
-| A thing to find | an old tide mill on South Head, its wheel still wet |
+| A thing to find | an old tide mill on the south head, its wheel still wet |
 
 #### 21. The Freshet
 
@@ -387,8 +406,8 @@ of the ebb leaves the ledges bare, and the keeper tells you when it is time to g
 boots fill. Nobody meets a line.
 
 **Its two ends.** To the **east** the brown earth gives way to grey granite, the birches stop, and the first cut stone and the first road
-belong to New Scotland: the same coast, so the world closes there. To the **west** the trees stop on a bare head over the Rips, with an old
-tide mill on it; past that is only the race.
+belong to New Scotland: the same coast, so the world closes there. To the **west** the forest comes down to a wooded head over the Rips,
+where an old tide mill stands. Past the race the woods go on, with no landing, behind the Drownded Lands to the Great Tides.
 
 ### 4.2 The other edges
 
@@ -396,8 +415,8 @@ Sheet: [`review/06-the-other-edges.png`](../art/rigs/world-chart-1/review/06-the
 in the same order: the swell grows and the birds leave you; fog comes and the Loran numbers fade; a voice on the radio asks if you are lost;
 then weather your boat cannot stand, and your own skipper puts the wheel over. You are never stopped by a line and never moved.
 
-**North.** Past Ironbound and the Northern Outport the leads in the ice close one by one. In summer it is not ice but cold fog and a swell
-with bergs in it. It is the slowest and quietest of the four: you see the way shut, long before it shuts.
+**North.** A bare northern coast closes the top of the chart, and the Outport is the only way into it. The water before it, north of home
+and on each side of Ironbound, is kept by ice: in spring the leads close one by one. In summer it is cold fog and a swell with bergs in it. It is the slowest and quietest of the four: you see the way shut, long before it shuts.
 
 **East.** Past the Banks and New Scotland is open ocean, and it needs no trick. Each kilometre the swell is longer and higher, until a tanker
 would think about it. The last thing you hear is a weather ship you never see, reading the forecast.
@@ -413,8 +432,40 @@ Each has a plan, the way in from the sea, three scenes in the game's camera, one
 [great tides](../art/rigs/world-chart-1/review/10-the-great-tides.png),
 [river port](../art/rigs/world-chart-1/review/11-the-river-port.png). Sheet 7 sets all of them, home and New Scotland side by side
 [in black](../art/rigs/world-chart-1/review/07-told-apart-in-black.png). The names on the sheets say what each port is; section 8 offers proper ones.
+Each has a boat yard of its own size, so that a boat can be mended there and a bigger one means a longer voyage.
 
 <!-- table: ports -->
+**24. The Northern Outport** (800 by 560 m, 5,582 m from the home wharf). Bare rock, one deep and narrow way in, and colour all at once behind it. No street: boardwalks and steps.
+
+- **Buys:** flour, salt, lumber, coal, apples, boots. **Sells:** dry salt cod, barrel herring, berries off the barrens, knitted mitts.
+- **Why come twice:** in spring you follow the leads through the ice; in summer you dry fish and pick berries; the fiddle knows a tune more each time.
+- **Who:** sixty people and one road, made of planks. They fish in family crews and paint the house with what is left from the boat.
+- **Boat yard:** a slip on the rock and one shed. Skiffs, and nothing over ten metres.
+- **Best season:** early spring, for the ice. **Biggest boat:** the packet; the tanker waits outside.
+
+**23. The Sand Islands** (1,040 by 1,200 m, 4,069 m from the home wharf). Round green hills on a string of sand, and no tree at all.
+
+- **Buys:** lumber, firewood, potatoes, salt, paint. **Sells:** smoked herring, and lamb off the salt grass.
+- **Why come twice:** the bars move, so the way in is never quite where you left it; herring in spring, hay in August, a wreck laid bare after a gale.
+- **Who:** three hundred people on three hills. Every house stands alone and is painted so that a boat can find its own. Seals lie on the west spit. You watch them.
+- **Boat yard:** the beach. Boats are hauled up by the capstan and mended on rollers; nothing over twelve metres.
+- **Best season:** late spring, when the smokehouses are lit. **Biggest boat:** the packet, at high water; a dragger at any tide.
+
+**25. The Great Tides** (800 by 560 m, 4,918 m from the home wharf). A harbour with no water in it, twice a day. Come on the flood, sit on the mud, leave on the next.
+
+- **Buys:** barrels, salt, twine, machine parts, coal. **Sells:** weir herring and shad, dulse, apples and cider, salt hay.
+- **Why come twice:** at low water you walk under the wharf and dig clams where you anchored; at high water you load at deck height. Shad in spring, cider in the fall.
+- **Who:** farmers who fish and fishers who farm. They cut hay by the moon and mend the weir between two tides.
+- **Boat yard:** the mud. She sits on timbers by the wharf at low water, and you work on her until the tide is back; up to twenty metres.
+- **Best season:** the fall, for apples and hay. **Biggest boat:** a dragger, if she can sit upright.
+
+**26. The River Port** (960 by 560 m, 4,460 m from the home wharf). Up the brown river: grey stone quays, tin roofs that turn up at the eaves, one silver spire.
+
+- **Buys:** salt cod, barrel herring, salt, coal, rope, sugar, tea. **Sells:** squared timber and deals, maple syrup and sugar, cheese, iron stoves, wool cloth, small wooden ships.
+- **Why come twice:** in autumn you load timber under red maples; in deep winter no boat gets in and you walk over the ice; in spring the sap runs, and the log booms open.
+- **Who:** some four hundred people, most of them French speaking. Sawyers, bakers, boat yard hands, and a farmer to every strip.
+- **Boat yard:** the biggest of the four, a shed, a slip and a wooden coaster in frame; up to thirty metres.
+- **Best season:** autumn, for the hill and the timber. **Biggest boat:** the coastal packet, on the flood.
 <!-- end table: ports -->
 
 **The land and the light of each.**
@@ -443,22 +494,60 @@ please ask:
 | Order | Build | Why now | What it needs from the game side |
 |---|---|---|---|
 | 1 | **The strait**: Strait West and Strait East, with the light vessel | New Scotland cannot be reached without it. It is open water, so it is almost all behaviour and hardly any painting | two water regions in the frame, joined over whole edges; the lane's buoys and lights as data; the light vessel as a mark with a crew to call on; two ferries on one timetable; new Loran masters for this frame; the director's word on the bend (section 2.2) |
-| 2 | **The dark shore**, with the edge warnings | It closes the world, and it is small: one cove. Built once, the warnings serve all four sides | swell, fog and Loran strength that depend on where you are as well as on the hour, worked out from the seed and the time and never saved; a radio call; a skipper who puts the wheel over; landing at a slip with no wharf; one keeper with a day of their own |
-| 3 | **The Sand Islands** | The nearest far port: it opens straight off Strait West, 18 minutes from the mouth by tanker, and needs no other new water | new goods both ways in the market; a dug channel that is too shallow beside it; blown sand as a weather; smoke that follows the wind; its own houses, smokehouse, hay barrack and lagoon boat drawn as finished pieces |
+| 2 | **The dark shore**, with the Smother in front of it, and the edge warnings | It closes the world, and both are small: one cove, and one fishing ground in fog. The Smother opens straight off Strait East. Built once, the warnings serve all four sides | swell, fog and Loran strength that depend on where you are as well as on the hour, worked out from the seed and the time and never saved; a radio call; a skipper who puts the wheel over; landing at a slip with no wharf; one keeper with a day of their own |
+| 3 | **The Sand Islands** | The nearest far port: it opens straight off Strait West, 14 minutes from the mouth for a dragger, and needs no other new water | new goods both ways in the market; a dug channel that is too shallow beside it; blown sand as a weather; smoke that follows the wind; its own houses, smokehouse, hay barrack and lagoon boat drawn as finished pieces |
 
-After those: the Drownded Lands and the **Great Tides** together (they need boats that sit on the mud, a wharf you climb down from, and mud you
-walk on), then the Freshet and the **River Port** (current that carries you, a pilot, river ice you can cross), then Ironbound and the **Northern
-Outport** (floes that move and open leads), which is the longest road and the hardest sea, so it should come last.
+After those, in this order:
+
+- **The Sunkers and Coddle Cove**, whenever there is a gap: both lie next to home, and neither waits for anything.
+- **The Rips, the Drownded Lands and the Great Tides**, together, for the race is the only deep way in. They need a current that carries you
+  and turns, boats that sit on the mud, a wharf you climb down from, and mud you walk on.
+- **The Freshet and the River Port**: the same current, a pilot, river ice you can cross.
+- **The Banks, then Ironbound, then the Northern Outport**: a fleet that works, floes that move, leads that open. The longest road and the
+  hardest sea, so it comes last. Strait West has a door of its own to Ironbound, so the Banks can wait if they must.
+
+One need belongs to all of it: letting go of regions far behind you (section 7).
 
 Nothing in this list has been tried in the game. It is what the pictures ask for, for the game side to answer.
 
 ## 7. What it costs in memory
 
 Counted, not measured. A painted ground is counted as Harbour Mouth's is made today: two heights and six pictures, 112 bytes for each square
-metre. Open water has only its floor: half a byte. Houses, boats and people come on top and are shared between places. Only the region you are
-in and those next to it are loaded, so the sum is what the whole world would take on disk in that form, not what the game would hold at once.
+metre. Open water has only its floor: half a byte. Houses, boats and people come on top and are shared between places. Today
+the game keeps every region you have entered, switched off, for as long as you play. So a voyage round the whole world in one sitting would
+come near the sum below. Letting go of the regions far behind you is something the game side would have to add.
 
 <!-- table: memory -->
+| No. | Region | Share of it that is painted ground | Megabytes while it is loaded |
+|---|---|---|---|
+| 1 | Nine Mile Creek | 100% | 46 |
+| 2 | St Peters Island | 100% | 42 |
+| 3 | Rice Point | 100% | 29 |
+| 4 | Cumberland | 100% | 46 |
+| 5 | East Water | none, open water | 0.2 |
+| 6 | South Water | none, open water | 1 |
+| 7 | Harbour Mouth | 100% | 89 |
+| 8 | West River | 100% | 46 |
+| 9 | Finnigan's Landing | 100% | 99 |
+| 10 | New Scotland | 100% | 58 |
+| 11 | East Point | 100% | 54 |
+| 12 | Coddle Cove | 100% | 34 |
+| 13 | Strait West | none, open water | 0.6 |
+| 14 | Strait East | none, open water | 0.6 |
+| 15 | The Sunkers | 10% | 17 |
+| 16 | The Smother | none, open water | 0.7 |
+| 17 | The Banks | none, open water | 1.0 |
+| 18 | Ironbound | 6% | 11 |
+| 19 | The Drownded Lands | 50% | 65 |
+| 20 | The Rips | 15% | 13 |
+| 21 | The Freshet | none, open water | 0.6 |
+| 22 | The South Shore | 30% | 32 |
+| 23 | The Sand Islands | 55% | 74 |
+| 24 | The Northern Outport | 100% | 48 |
+| 25 | The Great Tides | 100% | 48 |
+| 26 | The River Port | 100% | 58 |
+
+All twenty-six together: **913 MB**. What stands today: 165 MB. Drawn or ruled: 346 MB. Offered here: 402 MB. The heaviest single place is Finnigan's Landing, 99 MB.
 <!-- end table: memory -->
 
 ## 8. Names
@@ -476,14 +565,24 @@ one is painted on a sign, someone should look it up in the official list of plac
 | The brown water off the river | The Freshet | Brownwater | The Booms |
 | The tide race | The Rips | The Milling | Slackwater Gate |
 
-Two warnings. **"The Dark Shore"** is only our word for the look: a well-known game already has a zone called almost that, so it should not go
+Three warnings. **"The Dark Shore"** is only our word for the look: a well-known game already has a zone called almost that, so it should not go
 on the chart. And **"Ironbound"** comes from the canon and is used here as it stands, but there are real islands of that name on this coast; the
-director may want another.
+director may want another. The third is small: **"Gate Island"** on the chart is ours too, a working name that nobody has looked up.
 
 ## 9. What reads wrong, and what could not be checked
 
 - The camera looks north, so a shore that faces north shows only the tops of its trees and roofs, never its cliffs. That is why the dark shore
   works and the bare headlands did not, and it holds for every south-shore scene that follows.
-- The raven is drawn with the crow's picture, only for the mood. A raven is bigger and should have its own.
-- The four ports are single windows of a plan. Between those windows the plan is only a plan: no street has been walked.
+- Some animals have no proper rig: the raven is the crow's picture, and the loon, the osprey and the moose were drawn here for the mood. Each
+  should have its own before it goes into the game.
+- **The outport:** the only way to tell it is deep behind the gap is the plan. In winter the people still wear their autumn coats, as they do in
+  the river port, because the kits hold few winter ones.
+- **The sand islands:** the day picture is very full, and the foam on the bars looks a little like camouflage. The seals and the wreck are only
+  on the plan.
+- **The great tides:** the red bank is a large dark shape, and the red earth and red barn are the nearest of all four to home. The harbour's
+  channel is drawn with water in it, though the words say it dries.
+- **The river port:** the silver spire shows only in the approach. In the black shapes the warehouse is a plain gable. The paving can be taken
+  for brick.
+- Houses on the four plans are set out by a rule, not one by one. The four ports are single windows of a plan; between those windows no street
+  has been walked.
 - Depths, crossing times and memory are worked out from the data here. Nothing was opened in the game, and no game test was run.
