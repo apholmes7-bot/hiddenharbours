@@ -5,7 +5,7 @@
  "hull": "superyacht_78",
  "label": "Superyacht, 78 m",
  "kind": "ship",
- "derivedFromRigSha256": "f0f26815e50c4877ab0aa30026d2294eb07dea03f7adf446eef6132365d61074",
+ "derivedFromRigSha256": "132d586bd30b111019ecc9d20daba54a9ea50d1b851647fc4e9280322341d97c",
  "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -12534,7 +12534,7 @@
     "x": -1.52,
     "y": -29.88,
     "z": 5.08,
-    "face": 90
+    "face": 0
    },
    {
     "id": "seat_10",
@@ -12570,7 +12570,7 @@
     "x": 1.52,
     "y": -29.88,
     "z": 5.08,
-    "face": 270
+    "face": 0
    },
    {
     "id": "seat_14",
@@ -12858,7 +12858,7 @@
     "x": -3.937,
     "y": -6.38,
     "z": 7.58,
-    "face": 90
+    "face": 0
    },
    {
     "id": "seat_46",
@@ -12885,7 +12885,7 @@
     "x": -1.762,
     "y": -6.38,
     "z": 7.58,
-    "face": 270
+    "face": 0
    },
    {
     "id": "seat_49",
@@ -13155,7 +13155,7 @@
     "x": 2.82,
     "y": -9.025,
     "z": 10.48,
-    "face": 0
+    "face": 90
    },
    {
     "id": "seat_79",
@@ -13182,7 +13182,7 @@
     "x": 2.82,
     "y": -6.775,
     "z": 10.48,
-    "face": 180
+    "face": 90
    },
    {
     "id": "seat_82",
@@ -13737,7 +13737,7 @@
     "x": -3.817,
     "y": -14.18,
     "z": 10.48,
-    "face": 90
+    "face": 0
    },
    {
     "id": "seat_143",
@@ -13755,7 +13755,7 @@
     "x": -2.283,
     "y": -14.18,
     "z": 10.48,
-    "face": 270
+    "face": 0
    },
    {
     "id": "seat_145",
@@ -14033,7 +14033,7 @@
     "x": -1.2,
     "y": -7.78,
     "z": 16.18,
-    "face": 90
+    "face": 0
    },
    {
     "id": "seat_175",
@@ -14060,7 +14060,7 @@
     "x": 1.2,
     "y": -7.78,
     "z": 16.18,
-    "face": 270
+    "face": 0
    },
    {
     "id": "seat_178",
@@ -14149,7 +14149,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_2",
@@ -14164,7 +14165,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_3",
@@ -14179,7 +14181,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_4",
@@ -14194,7 +14197,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_5",
@@ -14209,7 +14213,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_6",
@@ -14224,7 +14229,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_7",
@@ -14239,7 +14245,8 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "pad_edge_8",
@@ -14254,14 +14261,15 @@
      1
     ],
     "colour": "green",
-    "reach": 0.9
+    "reach": 0.9,
+    "pool": false
    },
    {
     "id": "upper_down_1",
     "kind": "down",
     "lv": "upper",
     "x": 0,
-    "y": -19.6,
+    "y": -18.6,
     "z": 9.32,
     "dir": [
      0,
@@ -14269,14 +14277,16 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 4.4,
+    "pool": true,
+    "on": "main_deck"
    },
    {
     "id": "upper_down_2",
     "kind": "down",
     "lv": "upper",
-    "x": -3.4,
-    "y": -16,
+    "x": 5.4,
+    "y": -9.6,
     "z": 9.32,
     "dir": [
      0,
@@ -14284,44 +14294,16 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 3.4,
+    "pool": true,
+    "on": "main_deck"
    },
    {
     "id": "upper_down_3",
     "kind": "down",
     "lv": "upper",
-    "x": 3.4,
-    "y": -16,
-    "z": 9.32,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "colour": "warm",
-    "reach": 3.4
-   },
-   {
-    "id": "upper_down_4",
-    "kind": "down",
-    "lv": "upper",
-    "x": 5.4,
-    "y": -10,
-    "z": 9.32,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "colour": "warm",
-    "reach": 3.4
-   },
-   {
-    "id": "upper_down_5",
-    "kind": "down",
-    "lv": "upper",
     "x": -5.4,
-    "y": -10,
+    "y": -9.6,
     "z": 9.32,
     "dir": [
      0,
@@ -14329,14 +14311,16 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 3.4,
+    "pool": true,
+    "on": "main_deck"
    },
    {
     "id": "bridge_down_1",
     "kind": "down",
     "lv": "bridge",
     "x": 0,
-    "y": -15.6,
+    "y": -14.6,
     "z": 12.22,
     "dir": [
      0,
@@ -14344,40 +14328,12 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 4.4,
+    "pool": true,
+    "on": "upper"
    },
    {
     "id": "bridge_down_2",
-    "kind": "down",
-    "lv": "bridge",
-    "x": -3.2,
-    "y": -12.6,
-    "z": 12.22,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "colour": "warm",
-    "reach": 3.4
-   },
-   {
-    "id": "bridge_down_3",
-    "kind": "down",
-    "lv": "bridge",
-    "x": 3,
-    "y": -9.6,
-    "z": 12.22,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "colour": "warm",
-    "reach": 3.4
-   },
-   {
-    "id": "bridge_down_4",
     "kind": "down",
     "lv": "bridge",
     "x": 5.2,
@@ -14389,10 +14345,12 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 3.4,
+    "pool": true,
+    "on": "upper"
    },
    {
-    "id": "bridge_down_5",
+    "id": "bridge_down_3",
     "kind": "down",
     "lv": "bridge",
     "x": -5.2,
@@ -14404,14 +14362,16 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 3.4,
+    "pool": true,
+    "on": "upper"
    },
    {
     "id": "sun_down_1",
     "kind": "down",
     "lv": "sun",
     "x": 0,
-    "y": -12.6,
+    "y": -11.8,
     "z": 15.02,
     "dir": [
      0,
@@ -14419,25 +14379,12 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 4.4,
+    "pool": true,
+    "on": "bridge"
    },
    {
     "id": "sun_down_2",
-    "kind": "down",
-    "lv": "sun",
-    "x": 3,
-    "y": -10.6,
-    "z": 15.02,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "colour": "warm",
-    "reach": 3.4
-   },
-   {
-    "id": "sun_down_3",
     "kind": "down",
     "lv": "sun",
     "x": 4.5,
@@ -14449,10 +14396,12 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 3.4,
+    "pool": true,
+    "on": "bridge"
    },
    {
-    "id": "sun_down_4",
+    "id": "sun_down_3",
     "kind": "down",
     "lv": "sun",
     "x": -4.5,
@@ -14464,13 +14413,15 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
+    "reach": 3.4,
+    "pool": true,
+    "on": "bridge"
    },
    {
     "id": "top_down_1",
     "kind": "down",
     "lv": "top",
-    "x": -2.2,
+    "x": 0,
     "y": -6.6,
     "z": 17.68,
     "dir": [
@@ -14479,22 +14430,9 @@
      -1
     ],
     "colour": "warm",
-    "reach": 3.4
-   },
-   {
-    "id": "top_down_2",
-    "kind": "down",
-    "lv": "top",
-    "x": 2.2,
-    "y": -6.6,
-    "z": 17.68,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "colour": "warm",
-    "reach": 3.4
+    "reach": 4,
+    "pool": true,
+    "on": "sun"
    },
    {
     "id": "stern_step_port",
@@ -14509,7 +14447,8 @@
      -0.5
     ],
     "colour": "warm",
-    "reach": 1.6
+    "reach": 1.6,
+    "pool": true
    },
    {
     "id": "fore_step_port",
@@ -14524,7 +14463,8 @@
      -0.5
     ],
     "colour": "warm",
-    "reach": 1.6
+    "reach": 1.6,
+    "pool": true
    },
    {
     "id": "pad_flood_port",
@@ -14539,7 +14479,8 @@
      -0.25
     ],
     "colour": "white",
-    "reach": 7
+    "reach": 7,
+    "pool": true
    },
    {
     "id": "stern_step_star",
@@ -14554,7 +14495,8 @@
      -0.5
     ],
     "colour": "warm",
-    "reach": 1.6
+    "reach": 1.6,
+    "pool": true
    },
    {
     "id": "fore_step_star",
@@ -14569,7 +14511,8 @@
      -0.5
     ],
     "colour": "warm",
-    "reach": 1.6
+    "reach": 1.6,
+    "pool": true
    },
    {
     "id": "pad_flood_star",
@@ -14584,7 +14527,8 @@
      -0.25
     ],
     "colour": "white",
-    "reach": 7
+    "reach": 7,
+    "pool": true
    },
    {
     "id": "pool_lamp_1",
@@ -14599,7 +14543,8 @@
      0
     ],
     "colour": "pool",
-    "reach": 3
+    "reach": 3,
+    "pool": true
    },
    {
     "id": "pool_lamp_2",
@@ -14614,7 +14559,8 @@
      0
     ],
     "colour": "pool",
-    "reach": 3
+    "reach": 3,
+    "pool": true
    },
    {
     "id": "tub_lamp",
@@ -14629,14 +14575,15 @@
      0
     ],
     "colour": "pool",
-    "reach": 1.6
+    "reach": 1.6,
+    "pool": true
    },
    {
     "id": "sea_port_1",
     "kind": "under",
     "lv": "hull",
-    "x": -6.014,
-    "y": -34.001,
+    "x": -6.113,
+    "y": -32,
     "z": 3.1,
     "dir": [
      -1,
@@ -14644,14 +14591,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_port_2",
     "kind": "under",
     "lv": "hull",
-    "x": -6.248,
-    "y": -26.8,
+    "x": -6.317,
+    "y": -21,
     "z": 3.1,
     "dir": [
      -1,
@@ -14659,14 +14607,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_port_3",
     "kind": "under",
     "lv": "hull",
-    "x": -6.324,
-    "y": -19.6,
+    "x": -6.359,
+    "y": -10,
     "z": 3.1,
     "dir": [
      -1,
@@ -14674,14 +14623,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_port_4",
     "kind": "under",
     "lv": "hull",
-    "x": -6.354,
-    "y": -12.4,
+    "x": -6.232,
+    "y": 1,
     "z": 3.1,
     "dir": [
      -1,
@@ -14689,14 +14639,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_port_5",
     "kind": "under",
     "lv": "hull",
-    "x": -6.354,
-    "y": -5.2,
+    "x": -5.415,
+    "y": 12.001,
     "z": 3.1,
     "dir": [
      -1,
@@ -14704,14 +14655,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_port_6",
     "kind": "under",
     "lv": "hull",
-    "x": -6.202,
-    "y": 2,
+    "x": -3.424,
+    "y": 23.002,
     "z": 3.1,
     "dir": [
      -1,
@@ -14719,59 +14671,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_port_7",
-    "kind": "under",
-    "lv": "hull",
-    "x": -5.728,
-    "y": 9.201,
-    "z": 3.1,
-    "dir": [
-     -1,
-     0,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_port_8",
-    "kind": "under",
-    "lv": "hull",
-    "x": -4.772,
-    "y": 16.402,
-    "z": 3.1,
-    "dir": [
-     -1,
-     0,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_port_9",
-    "kind": "under",
-    "lv": "hull",
-    "x": -3.281,
-    "y": 23.602,
-    "z": 3.1,
-    "dir": [
-     -1,
-     0,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_star_1",
     "kind": "under",
     "lv": "hull",
-    "x": 6.014,
-    "y": -34.001,
+    "x": 6.113,
+    "y": -32,
     "z": 3.1,
     "dir": [
      1,
@@ -14779,14 +14687,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_star_2",
     "kind": "under",
     "lv": "hull",
-    "x": 6.248,
-    "y": -26.8,
+    "x": 6.317,
+    "y": -21,
     "z": 3.1,
     "dir": [
      1,
@@ -14794,14 +14703,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_star_3",
     "kind": "under",
     "lv": "hull",
-    "x": 6.324,
-    "y": -19.6,
+    "x": 6.359,
+    "y": -10,
     "z": 3.1,
     "dir": [
      1,
@@ -14809,14 +14719,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_star_4",
     "kind": "under",
     "lv": "hull",
-    "x": 6.354,
-    "y": -12.4,
+    "x": 6.232,
+    "y": 1,
     "z": 3.1,
     "dir": [
      1,
@@ -14824,14 +14735,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_star_5",
     "kind": "under",
     "lv": "hull",
-    "x": 6.354,
-    "y": -5.2,
+    "x": 5.415,
+    "y": 12.001,
     "z": 3.1,
     "dir": [
      1,
@@ -14839,14 +14751,15 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_star_6",
     "kind": "under",
     "lv": "hull",
-    "x": 6.202,
-    "y": 2,
+    "x": 3.424,
+    "y": 23.002,
     "z": 3.1,
     "dir": [
      1,
@@ -14854,58 +14767,14 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_star_7",
-    "kind": "under",
-    "lv": "hull",
-    "x": 5.728,
-    "y": 9.201,
-    "z": 3.1,
-    "dir": [
-     1,
-     0,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_star_8",
-    "kind": "under",
-    "lv": "hull",
-    "x": 4.772,
-    "y": 16.402,
-    "z": 3.1,
-    "dir": [
-     1,
-     0,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_star_9",
-    "kind": "under",
-    "lv": "hull",
-    "x": 3.281,
-    "y": 23.602,
-    "z": 3.1,
-    "dir": [
-     1,
-     0,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
+    "reach": 5.8,
+    "pool": true
    },
    {
     "id": "sea_stern_1",
     "kind": "under",
     "lv": "hull",
-    "x": -3,
+    "x": -2.6,
     "y": -39.01,
     "z": 3.1,
     "dir": [
@@ -14914,13 +14783,14 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
+    "reach": 5,
+    "pool": true
    },
    {
     "id": "sea_stern_2",
     "kind": "under",
     "lv": "hull",
-    "x": 0,
+    "x": 2.6,
     "y": -39.01,
     "z": 3.1,
     "dir": [
@@ -14929,22 +14799,8 @@
      -0.2
     ],
     "colour": "sea",
-    "reach": 5
-   },
-   {
-    "id": "sea_stern_3",
-    "kind": "under",
-    "lv": "hull",
-    "x": 3,
-    "y": -39.01,
-    "z": 3.1,
-    "dir": [
-     0,
-     -1,
-     -0.2
-    ],
-    "colour": "sea",
-    "reach": 5
+    "reach": 5,
+    "pool": true
    },
    {
     "id": "nav_port",
@@ -14959,7 +14815,8 @@
      0
     ],
     "colour": "red",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_star",
@@ -14974,7 +14831,8 @@
      0
     ],
     "colour": "green",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_mast",
@@ -14989,7 +14847,8 @@
      0
     ],
     "colour": "white",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_anchor",
@@ -15004,7 +14863,8 @@
      1
     ],
     "colour": "white",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_stern",
@@ -15019,10 +14879,11 @@
      0
     ],
     "colour": "white",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
-    "id": "below_lamp_60",
+    "id": "below_lamp_47",
     "kind": "room",
     "lv": "below",
     "x": -5.3,
@@ -15038,7 +14899,7 @@
     "indoors": true
    },
    {
-    "id": "below_lamp_61",
+    "id": "below_lamp_48",
     "kind": "room",
     "lv": "below",
     "x": 5.3,
@@ -15054,7 +14915,7 @@
     "indoors": true
    },
    {
-    "id": "below_lamp_62",
+    "id": "below_lamp_49",
     "kind": "room",
     "lv": "below",
     "x": -5.3,
@@ -15070,7 +14931,7 @@
     "indoors": true
    },
    {
-    "id": "below_lamp_63",
+    "id": "below_lamp_50",
     "kind": "room",
     "lv": "below",
     "x": 5.3,
@@ -15086,7 +14947,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_64",
+    "id": "house_lamp_51",
     "kind": "room",
     "lv": "house",
     "x": -4.3,
@@ -15102,7 +14963,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_65",
+    "id": "house_lamp_52",
     "kind": "room",
     "lv": "house",
     "x": 4.3,
@@ -15118,7 +14979,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_66",
+    "id": "house_lamp_53",
     "kind": "room",
     "lv": "house",
     "x": -4.35,
@@ -15134,7 +14995,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_67",
+    "id": "house_lamp_54",
     "kind": "room",
     "lv": "house",
     "x": -5.5,
@@ -15150,7 +15011,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_68",
+    "id": "house_lamp_55",
     "kind": "room",
     "lv": "house",
     "x": 0.9,
@@ -15166,7 +15027,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_69",
+    "id": "house_lamp_56",
     "kind": "room",
     "lv": "house",
     "x": -1.55,
@@ -15182,7 +15043,7 @@
     "indoors": true
    },
    {
-    "id": "house_lamp_70",
+    "id": "house_lamp_57",
     "kind": "room",
     "lv": "house",
     "x": 1.55,
@@ -15198,7 +15059,7 @@
     "indoors": true
    },
    {
-    "id": "upper_lamp_71",
+    "id": "upper_lamp_58",
     "kind": "room",
     "lv": "upper",
     "x": -4,
@@ -15214,7 +15075,7 @@
     "indoors": true
    },
    {
-    "id": "upper_lamp_72",
+    "id": "upper_lamp_59",
     "kind": "room",
     "lv": "upper",
     "x": 3.9,
@@ -15230,7 +15091,7 @@
     "indoors": true
    },
    {
-    "id": "bridge_lamp_73",
+    "id": "bridge_lamp_60",
     "kind": "room",
     "lv": "bridge",
     "x": 3.6,
@@ -15246,7 +15107,7 @@
     "indoors": true
    },
    {
-    "id": "fire_74",
+    "id": "fire_61",
     "kind": "fire",
     "lv": "upper",
     "x": 0,
@@ -15290,6 +15151,103 @@
       "z": 9.72
      }
     ]
+   }
+  ],
+  "fenders": {
+   "hung": [
+    {
+     "x": -6.401,
+     "y": -23.4,
+     "z": 4.7
+    },
+    {
+     "x": -6.416,
+     "y": -17.16,
+     "z": 4.7
+    },
+    {
+     "x": -6.418,
+     "y": -10.92,
+     "z": 4.7
+    },
+    {
+     "x": -6.404,
+     "y": -4.68,
+     "z": 4.7
+    },
+    {
+     "x": -6.297,
+     "y": 1.56,
+     "z": 4.7
+    },
+    {
+     "x": -6,
+     "y": 7.8,
+     "z": 4.7
+    },
+    {
+     "x": -5.382,
+     "y": 14.04,
+     "z": 4.7
+    },
+    {
+     "x": 6.401,
+     "y": -23.4,
+     "z": 4.7
+    },
+    {
+     "x": 6.416,
+     "y": -17.16,
+     "z": 4.7
+    },
+    {
+     "x": 6.418,
+     "y": -10.92,
+     "z": 4.7
+    },
+    {
+     "x": 6.404,
+     "y": -4.68,
+     "z": 4.7
+    },
+    {
+     "x": 6.297,
+     "y": 1.56,
+     "z": 4.7
+    },
+    {
+     "x": 6,
+     "y": 7.8,
+     "z": 4.7
+    },
+    {
+     "x": 5.382,
+     "y": 14.04,
+     "z": 4.7
+    }
+   ],
+   "note": "where a fender hangs against her side; the ones at an open door or a stair stay in"
+  },
+  "smoke": [
+   {
+    "x": -0.42,
+    "y": -7.9,
+    "z": 22.55
+   },
+   {
+    "x": 0.42,
+    "y": -7.9,
+    "z": 22.55
+   },
+   {
+    "x": -0.75,
+    "y": -7.6,
+    "z": 21.95
+   },
+   {
+    "x": 0.75,
+    "y": -7.6,
+    "z": 21.95
    }
   ],
   "garage": {
@@ -18369,8 +18327,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 10947,
-   "vertices": 45876,
+   "faces": 10939,
+   "vertices": 45844,
    "outside": 0,
    "worst": 0,
    "worstAt": null

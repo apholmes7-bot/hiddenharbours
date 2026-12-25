@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// How many pools of light the player's window (25 x 14 m, 800 x 448 px) needs anywhere along a yacht by night: from outside, and on each deck with
+// the decks above lifted off as the game does it. A lamp counts when it lights at least 48 px of what is seen in the window. Fewer than 20 is the rule.
+//   node checks/night-check.mjs [--hull superyacht_78] [--break]      --break lights every lamp twice over, a metre apart; the check must fail
+import { SHIPS } from './build.mjs'; import { Stage, rig } from '../scenes/stage.mjs';
+const A = process.argv.slice(2), only = A.includes('--hull') ? A[A.indexOf('--hull') + 1] : null, bad = A.includes('--break'), MAX = 20; let fail = 0;
+for (const [stem, sym, id] of SHIPS) { if (only && id !== only) continue; const R = rig(stem, sym), len = R.walk().loa_m, W = Math.ceil((len + 10) * 32), H = 1300, rows = []; for (const cut of [null, ...Object.keys(R.geometry().cutaway.gate).filter((k) => !/platform|foredeck/.test(k))]) for (const dir of [2, 6, 0, 4]) { if (cut && dir !== 6) continue; const up = dir % 4 === 0, w = up ? 1200 : W, h = up ? Math.ceil((len * 0.643 + 40) * 32) : H, st = new Stage(w, h, w / 2, up ? h / 2 + 300 : 850); st.craft(R, { dir, night: true, cut }); if (bad) for (const l of st.lamps.slice()) st.lamp({ ...l, id: l.id + 'x', p: [l.p[0] + 1, l.p[1], l.p[2]] }); st.sea(); st.dusk({}); rows.push([cut || 'outside', dir, st.most(800, 448)]); }
+  const top = rows.reduce((a, r) => r[2].n > a[2].n ? r : a), ok = top[2].n < MAX; if (!ok) fail++; console.log((ok ? 'PASS ' : 'FAIL ') + id + ': the fullest window needs ' + top[2].n + ' pools (' + top[0] + ', dir ' + top[1] + ' ' + JSON.stringify(top[2].by) + ')'); for (const r of rows) console.log('     ' + r[0].padEnd(9), 'dir', r[1], String(r[2].n).padStart(3), JSON.stringify(r[2].by), 'at', r[2].x, r[2].y); }
+if (bad) { console.log(fail ? 'caught' : 'NOT CAUGHT'); process.exit(fail ? 0 : 1); } process.exit(fail ? 1 : 0);
