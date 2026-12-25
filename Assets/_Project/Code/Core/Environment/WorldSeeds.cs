@@ -217,7 +217,7 @@ namespace HiddenHarbours.Core
             MostDaysIn = 3,
             MostDaysInEarly = 2,
             MostDaysInEarlyToDay = 28,
-            SeasonsJudged = 8,
+            SeasonsJudged = 20,
             MostTries = 32,
         };
     }

@@ -491,6 +491,29 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(gales[1].Average(), gales[3].Average() + 1.0, "autumn blows harder than spring");
         }
 
+        /// <summary>The judgement looks five years ahead: in none of them is a dory kept in longer than in the first.</summary>
+        [Test]
+        public void FiveYearsOfAGame_AreJudged()
+        {
+            WorldSeedSettings s = Config().WorldSeed;
+            WindProfile law = IslandWind().Profile;
+            Assert.AreEqual(5 * 4, s.SeasonsJudged);
+            var games = new int[s.MostDaysIn + 1];
+            foreach (int seed in GameSeeds(World(), Games))
+            {
+                WeatherSeeds w = WeatherOf(seed);
+                int running = 0, most = 0;
+                for (int day = 0; day < 5 * Year; day++)
+                {
+                    running = SeedWeather.DoryWorks(day, in w, in law, in s) ? 0 : running + 1;
+                    most = Mathf.Max(most, running);
+                }
+                Assert.LessOrEqual(most, s.MostDaysIn, $"seed {seed}");
+                games[most]++;
+            }
+            TestContext.WriteLine("  games by the most days running a dory stays in over five years, 0 to 3: " + string.Join(", ", games));
+        }
+
         /// <summary>One drawn number in twenty thousand kept a dory in three days running in the first month. Those
         /// games are turned away now; a game already begun on such a seed keeps it, and its weather.</summary>
         [Test]
