@@ -112,7 +112,7 @@ namespace HiddenHarbours.Player
         {
             Rect frame = FrameFor(standingAt);
             int n = WildlifePresences.CopyInFrame(frame, _scratch, _inFrame);
-            if (IsUp && _def != null && now >= _readyAt) n = PhotoSeen.AtThePress(_def, standingAt, frame, _inFrame, n);
+            if (IsUp && _def != null && now >= _readyAt) n = PhotoSeen.AtThePress(_def, standingAt, frame, _inFrame, n, now);
             return Shoot(save, playerKey, standingAt, gameSeconds, regionId, now, _inFrame, n);
         }
 

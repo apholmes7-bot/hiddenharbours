@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 using Object = UnityEngine.Object;
 
@@ -28,8 +28,8 @@ namespace HiddenHarbours.Player
         private const float Apart = 0.25f;
         /// <summary>One that was hidden is looked up again when it has moved so far, metres.</summary>
         private const float OutAgain = 0.5f;
-        /// <summary>What the gathering may take of one frame, milliseconds.</summary>
-        private const double GatherMs = 0.4;
+        /// <summary>How many pictures are looked over in a frame while the things about him are gathered.</summary>
+        private const int GatherInAFrame = 128;
         /// <summary>How many of the things gathered are read again in a frame.</summary>
         private const int ReadAgain = 48;
         /// <summary>The gathering is done again when he has gone so far, metres, or after so long, seconds.</summary>
@@ -71,15 +71,17 @@ namespace HiddenHarbours.Player
         private static readonly Dictionary<Shader, int> Passes = new Dictionary<Shader, int>();
         private static readonly ShaderTagId LightMode = new ShaderTagId("LightMode"), Flat = new ShaderTagId("Universal2D"),
             Plain = new ShaderTagId("SRPDefaultUnlit"), Forward = new ShaderTagId("UniversalForward");
-        private static readonly Stopwatch Clock = new Stopwatch();
         private static CommandBuffer _commands;
-        private static Renderer[] _all;
-        private static int _next, _read;
+        // The scenes' roots still to be walked, and the pictures under the last one walked.
+        private static readonly List<GameObject> Roots = new List<GameObject>(256), SomeRoots = new List<GameObject>(256);
+        private static readonly List<Renderer> Under = new List<Renderer>(2048);
+        private static bool _gathering;
+        private static int _root, _next, _read;
         private static Vector2 _gatheredAt;
         private static float _gatheredWhen = float.NegativeInfinity;
         private static int _asked, _known;
         private static bool _waiting;
-        private static float _again, _soonest, _knownWhen = float.NegativeInfinity;
+        private static float _again, _soonest, _askedWhen, _knownWhen = float.NegativeInfinity;
         private static int _least;
         private static Rect _frame;
         // One small target to draw in and one that holds both drawings, kept for the next look.
@@ -94,21 +96,22 @@ namespace HiddenHarbours.Player
 
         /// <summary>Leaves out of <paramref name="sightings"/> what cannot be seen in <paramref name="frame"/> from
         /// <paramref name="standingAt"/>, and returns how many are left.</summary>
-        public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count)
+        public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
             if (count == 0 || sightings == null || !Can(def)) return count;
-            bool known = Time.unscaledTime - _knownWhen <= def.LookAgainSeconds + 1f;
+            bool known = now >= _knownWhen && now - _knownWhen <= def.LookAgainSeconds + 1f;
             for (int i = 0; i < count && known; i++) known = !Judged(def, frame, sightings[i]) || Stands(sightings[i]);
-            return known ? Left(sightings, count) : LookNow(def, standingAt, frame, sightings, count);
+            return known ? Left(sightings, count) : LookNow(def, standingAt, frame, sightings, count, now);
         }
 
-        private static int LookNow(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count)
+        private static int LookNow(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
-            Gather(def, standingAt, Time.unscaledTime, true);
+            Gather(def, standingAt, now, true);
             for (int i = 0; i < Near.Count; i++) Read(i);
             // This answer is wanted now; one still on its way is out of date.
             if (_waiting && !_toDraw) _stale++;
             _toDraw = _waiting = false;
+            _askedWhen = now;
             if (Ask(def, frame, sightings, count))
             {
                 Graphics.ExecuteCommandBuffer(_commands);
@@ -133,6 +136,8 @@ namespace HiddenHarbours.Player
         public static int WhileAiming(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
             if (sightings == null || !Can(def)) return count;
+            // Making the targets is the share of the first two frames.
+            if (Make(ref _one, frame, 1, 24) || Make(ref _both, frame, 2, 0)) return Left(sightings, count, def, frame);
             bool gathered = Gather(def, standingAt, now, false);
             if (gathered) for (int i = Mathf.Min(ReadAgain, Near.Count); i > 0; i--) Read(_read = (_read + 1) % Near.Count);
             if (gathered && !_waiting && count > 0)
@@ -141,12 +146,18 @@ namespace HiddenHarbours.Player
                 for (int i = 0; i < count && !strange; i++) strange = Judged(def, frame, sightings[i]) && Strange(sightings[i]);
                 if ((strange && now >= _soonest) || now >= _again || now < _again - def.LookAgainSeconds)
                 {
+                    _askedWhen = now;
                     _again = now + def.LookAgainSeconds;
                     _soonest = now + Mathf.Min(Apart, def.LookAgainSeconds);
                     // Drawn with the next view, so that the game does not stop for the card.
                     if (Ask(def, frame, sightings, count)) _commands.RequestAsyncReadback(_both, 0, TextureFormat.RGBA32, Answer);
                 }
             }
+            return Left(sightings, count, def, frame);
+        }
+
+        private static int Left(WildlifeSighting[] sightings, int count, PhotoCameraDef def, Rect frame)
+        {
             int kept = 0;
             for (int i = 0; i < count; i++)
             {
@@ -189,32 +200,52 @@ namespace HiddenHarbours.Player
         /// <summary>The things near him that can stand before an animal. True when they are gathered.</summary>
         private static bool Gather(PhotoCameraDef def, Vector2 standingAt, float now, bool atOnce)
         {
-            if (_all == null)
+            if (!_gathering)
             {
                 bool fresh = (standingAt - _gatheredAt).sqrMagnitude < GatherAfterMetres * GatherAfterMetres
                              && now >= _gatheredWhen && now < _gatheredWhen + GatherAfterSeconds;
                 if (fresh) return true;
                 if (_waiting && !atOnce) return true;   // one thing at a time
-                _all = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None);
-                _next = 0;
-                _gatheredAt = standingAt;
+                Roots.Clear();
+                Under.Clear();
                 Near.Clear();
-                if (!atOnce) return false;   // finding them is this frame's share
+                for (int i = 0; i < SceneManager.sceneCount; i++)
+                {
+                    Scene scene = SceneManager.GetSceneAt(i);
+                    if (!scene.isLoaded) continue;
+                    scene.GetRootGameObjects(SomeRoots);
+                    Roots.AddRange(SomeRoots);
+                }
+                SomeRoots.Clear();
+                _root = _next = 0;
+                _gatheredAt = standingAt;
+                _gathering = true;
             }
             float reach = def.MaxReachMetres + def.FrameWidthMetres + GatherAfterMetres;
             var about = new Rect(_gatheredAt.x - reach, _gatheredAt.y - reach, reach * 2f, reach * 2f);
-            Clock.Restart();
-            for (; _next < _all.Length; _next++)
+            for (int left = atOnce ? int.MaxValue : GatherInAFrame; ; left--)
             {
-                if (!atOnce && (_next & 15) == 15 && Clock.Elapsed.TotalMilliseconds > GatherMs) return false;
-                Renderer r = _all[_next];
+                if (left <= 0) return false;
+                if (_next >= Under.Count)
+                {
+                    if (_root >= Roots.Count) break;
+                    GameObject root = Roots[_root++];
+                    Under.Clear();
+                    _next = 0;
+                    if (root != null && root.activeInHierarchy) root.GetComponentsInChildren(false, Under);
+                    left -= Under.Count / 8;   // a wide root is most of a frame's share by itself
+                    continue;
+                }
+                Renderer r = Under[_next++];
                 if (r == null || r is ParticleSystemRenderer) continue;
                 Bounds b = r.bounds;
                 if (!about.Overlaps(Flatten(b)) || r.sharedMaterial == null || PassOf(r.sharedMaterial.shader) < 0) continue;
                 Near.Add(new Thing { Picture = r, Group = r.GetComponentInParent<SortingGroup>() });
                 Read(Near.Count - 1);
             }
-            _all = null;
+            Roots.Clear();
+            Under.Clear();
+            _gathering = false;
             _gatheredWhen = now;
             return true;
         }
@@ -322,8 +353,9 @@ namespace HiddenHarbours.Player
 
         private static void Draw(PhotoCameraDef def, Rect frame, int drawn)
         {
-            const float Px = FigurePixelGrid.ArtPixelsPerMetre;
-            int w = Mathf.Max(1, Mathf.RoundToInt(frame.width * Px)), h = Mathf.Max(1, Mathf.RoundToInt(frame.height * Px));
+            Make(ref _one, frame, 1, 24);
+            Make(ref _both, frame, 2, 0);
+            int w = _one.width, h = _one.height;
             // Back to front, as the view draws them.
             for (int i = 1; i < drawn; i++)
             {
@@ -332,8 +364,6 @@ namespace HiddenHarbours.Player
                 for (; j >= 0 && List[j].Order > d.Order; j--) List[j + 1] = List[j];
                 List[j + 1] = d;
             }
-            Make(ref _one, w, h, 24);
-            Make(ref _both, w, h * 2, 0);
             _commands ??= new CommandBuffer { name = "HH Photo Seen" };
             _commands.Clear();
             // From two hundred metres before the picture, straight at it.
@@ -362,12 +392,17 @@ namespace HiddenHarbours.Player
             RenderPipelineManager.beginCameraRendering += WithTheView;
         }
 
-        private static void Make(ref RenderTexture texture, int w, int h, int depth)
+        /// <summary>A target the size of the frame, or of several one over the other. True when it had to be made.</summary>
+        private static bool Make(ref RenderTexture texture, Rect frame, int frames, int depth)
         {
-            if (texture != null && texture.width == w && texture.height == h) return;
+            const float Px = FigurePixelGrid.ArtPixelsPerMetre;
+            int w = Mathf.Max(1, Mathf.RoundToInt(frame.width * Px)), h = Mathf.Max(1, Mathf.RoundToInt(frame.height * Px)) * frames;
+            if (texture != null && texture.width == w && texture.height == h) return false;
             if (texture != null) Object.Destroy(texture);
             texture = new RenderTexture(w, h, depth, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear)
             { name = "HH Photo Seen", hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Point };
+            texture.Create();
+            return true;
         }
 
         private static void WithTheView(ScriptableRenderContext context, Camera camera)
@@ -396,7 +431,7 @@ namespace HiddenHarbours.Player
         {
             Array.Copy(Asked, Known, _asked);
             _known = _asked;
-            _knownWhen = Time.unscaledTime;
+            _knownWhen = _askedWhen;
         }
 
         private static bool Differs(Unity.Collections.NativeArray<Color32> px, Rect body, int w, int h)
@@ -424,7 +459,9 @@ namespace HiddenHarbours.Player
             _again = _soonest = 0f;
             RenderPipelineManager.beginCameraRendering -= WithTheView;
             _hooked = false;
-            _all = null;
+            _gathering = false;
+            Roots.Clear();
+            Under.Clear();
             _gatheredWhen = _knownWhen = float.NegativeInfinity;
             Near.Clear();
             // Made ready now, not in the frame he first lifts the camera in.

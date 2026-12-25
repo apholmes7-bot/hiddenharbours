@@ -396,7 +396,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Rect frame = FrameOn(at);
                 int n = WildlifePresences.CopyInFrame(frame, _scratch, _seen);
                 clock.Restart();
-                int left = PhotoSeen.AtThePress(_photo, at, frame, _seen, n);
+                int left = PhotoSeen.AtThePress(_photo, at, frame, _seen, n, Time.unscaledTime);
                 press.Add(clock.Elapsed.TotalMilliseconds);
                 bool told = _seen.Take(left).Any(s => s.Key == 777);
                 if (really && told) both++;
@@ -446,7 +446,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.AreEqual(before, PhotoFocus.Holds(Seal, 777), before ? "in focus before the wall" : "no hold on one behind the wall");
                 int n = WildlifePresences.CopyInFrame(model.FrameFor(him), _scratch, _seen);
                 var clock = System.Diagnostics.Stopwatch.StartNew();
-                int left = PhotoSeen.AtThePress(_photo, him, model.FrameFor(him), _seen, n);
+                int left = PhotoSeen.AtThePress(_photo, him, model.FrameFor(him), _seen, n, Time.unscaledTime);
                 Debug.Log($"[seen] before the wall {before}: {left} of {n}, {clock.Elapsed.TotalMilliseconds:0.0} ms at the press");
                 Assert.AreEqual(before, _seen.Take(left).Any(s => s.Key == 777), "counted only when it is seen");
             }
@@ -689,7 +689,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         presses++;
                         m = WildlifePresences.CopyInFrame(about, _scratch, _seen, true);
                         clock.Restart();
-                        PhotoSeen.AtThePress(_photo, at, about, _seen, m);
+                        PhotoSeen.AtThePress(_photo, at, about, _seen, m, Time.unscaledTime);
                         press.Add(clock.Elapsed.TotalMilliseconds);
                     }
                     yield return null;
