@@ -74,7 +74,22 @@ Steps 1 to 5 need one new thing in the code beyond readers: the river's current.
 
 ## Memory
 
-MEMORY_TABLE
+New pictures only, four bytes a pixel, nothing compressed. The kits' own trees, plants, people and boats are not counted.
+
+| | In memory |
+|---|---|
+| A summer day, colour alone | 62 MB |
+| The same with normals and heights | 185 MB |
+| The same, normals at half size and heights in two bytes | 108 MB |
+| A summer night, all of it | 216 MB |
+| A winter night, all of it | 249 MB |
+| Ground: heights, still water, six splats | 57 MB |
+
+On disk the 298 pictures are 3.7 MB. The world chart guessed 58 MB for the whole region, and colour alone comes to that. Three ways down, in the order they cost least to look at:
+
+1. **Compress.** Block compression on a desktop card takes a byte a pixel in place of four: a winter night with everything comes to about 62 MB. Whole-pixel art can show it, so look first; normals and heights will not.
+2. **Leave the heights out** of everything that never stands in moving water. Only the quay walls, the river pieces, the yard's ways and the boats need them: about 37 MB saved, uncompressed.
+3. **Load the buildings' snow with the first snow** and their lit windows with dusk, not with the region: 33 MB and 8 MB. The loose pieces keep both on one sheet, 23 MB.
 
 ## What is a stand-in
 

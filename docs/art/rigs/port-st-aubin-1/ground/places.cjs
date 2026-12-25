@@ -114,7 +114,7 @@ P.paths = [
 const L = (id, what, x, y, w, d, h, z, group, o) => Object.assign({ id: 'lot.psa_' + id, what, at: [x, y], size: [w, d], h, z, group, faces: 'S', art: 'new' }, o);
 P.lots = [
   /* the church point */
-  L('church', 'the church and its silver spire', -110.5, 41, 13, 20, 38, 3.4, 'point'), L('priest', 'the priest\'s house', -147, 44, 11, 9, 8.6, 3.4, 'point'),
+  L('church', 'the church and its silver spire', -110.5, 41, 13, 20, 42, 3.4, 'point'), L('priest', 'the priest\'s house', -147, 44, 11, 9, 8.6, 3.4, 'point'),
   /* the long quay */
   L('port_office', 'the harbour office and the weigh house', -47, 66, 8, 5, 6.2, 3.4, 'quay'), L('salt', 'the salt and timber warehouse, stone', 68, 82, 19, 10, 12, 4, 'quay'), L('cask', 'the cask store: syrup, herring, cheese', 87.4, 83, 15, 9, 9.6, 4, 'quay'),
   /* the lower street and the market square, west to east */

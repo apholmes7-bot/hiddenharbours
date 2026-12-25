@@ -1,9 +1,9 @@
 'use strict';
 /* The church on the stone point: grey field stone with squared corners, a steep tin roof that turns up at the eaves, a tower that stands half out of its front, an open belfry with two bells in it, and the one tall
-   silver spire that a skipper steers for. An iron cross and a gilt cock at the tip, as on every river church. Thirty-eight metres from the step to the cock. */
+   silver spire that a skipper steers for. An iron cross and a gilt cock at the tip, as on every river church. Forty-two metres from the step to the cock. */
 const A = require('../lib/painter.cjs'), H = require('../lib/town.cjs'), { F, G, K, P, S, c, rng, PX, GY, UZ } = A, R0 = Math.round;
 const nave = (Q, w, h) => { Q.rect(0, 0, w, h, 'mid'); Q.rect(0, 0, w, h * .3, 'lit'); for (let x = 5; x < w; x += 9) Q.rect(x, h * .55, 5, h * .45, 'wood'); Q.rect(w * .5 - 1, h * .3, 2, h * .5, 'lit'); };
-function draw() { const L = H.sheet('church', 540, 1070, { py: 1025 }), d = L.day, TIN = { kind: 'canadienne', course: 10, sheet: 19, ramp: 'tinold', step: 3 };
+function draw() { const L = H.sheet('church', 540, 1170, { py: 1125 }), d = L.day, TIN = { kind: 'canadienne', course: 10, sheet: 19, ramp: 'tinold', step: 3 };
   const g = H.bellNS(L, { half: 6.5, depth: 20, eave: 7.4, ridge: 14.6, over: .9, flare: .9, m: TIN, key: 'nave' });
   /* the stove's chimney far back, and the small roof lights that let the heat out in July */
   H.chimney(L, { x: 3.4, n: 16.5, w: 1.1, zr: 11.2, z1: 14, smoke: true });
@@ -31,9 +31,9 @@ function draw() { const L = H.sheet('church', 540, 1070, { py: 1025 }), d = L.da
   hole(ox, ow, 0); { const by = oy0 + 34; d.rect(ox, by - 14, ow, 3, c('wood', 3)); for (const [q, e] of [[ow * .3, 9], [ow * .72, 7]]) { const x = ox + q; d.poly([[x - e * .5, by - 9], [x + e * .5, by - 9], [x + e * .7, by + 6], [x + e, by + 11], [x - e, by + 11], [x - e * .7, by + 6]], c('copper', 3)); d.rect(x - e * .4, by - 8, 2, 14, c('copper', 4)); d.rect(x - 1, by + 11, 2, 3, c('ink', 1)); } }
   for (const s of [0, 1]) { const p = s ? bf.b[3] : bf.b[1], q = s ? bf.b[4] : bf.b[2], w = q[0] - p[0]; hole(p[0] + w * .28, w * .46, s ? -6 : -6); } for (const [y, t] of [[oy1 + 5, 0], [oy1 + 8, -2]]) d.rect(ox - 4, y, ow + 8, t ? 1 : 3, c('white', 5 + t));
   for (let i = ox + 2; i < ox + ow; i += 6) d.rect(i, oy1 - 13, 2, 13, c('white', 4)); d.rect(ox, oy1 - 15, ow, 2, c('white', 5));
-  H.octa(L, { n, r0: r + .55, z0: z1 - .05, r1: r - .35, z1: z1 + .8, course: 7, tones: [7, 6, 5, 4, 3] }); H.octa(L, { n, r0: r - .35, z0: z1 + .8, r1: .95, z1: z1 + 1.7, course: 7, tones: [7, 6, 5, 4, 3] });
-  const zs = z1 + 1.7; H.octa(L, { n, r0: .95, z0: zs, r1: .07, z1: 36.2, course: 9, tones: [7, 7, 6, 4, 2] });
+  H.octa(L, { n, r0: r + .55, z0: z1 - .05, r1: r - .35, z1: z1 + .8, course: 7, tones: [7, 6, 5, 4, 3] }); H.octa(L, { n, r0: r - .35, z0: z1 + .8, r1: 1.04, z1: z1 + 1.7, course: 7, tones: [7, 6, 5, 4, 3] });
+  const zs = z1 + 1.7; H.octa(L, { n, r0: 1.04, z0: zs, r1: .07, z1: 40.4, course: 9, tones: [7, 7, 6, 4, 2] });
   /* the ball, the cross and the cock */
-  L.front(n); const [tx, tyy] = L.at(0, n, 36.2); d.ell(tx, tyy - 1, 4, 4, c('yell', 4)); d.ell(tx - 1, tyy - 2, 2, 2, c('yell', 6 > 5 ? 5 : 6)); d.rect(tx - 1, tyy - 42, 3, 38, c('ink', 3)); d.rect(tx - 9, tyy - 27, 19, 3, c('ink', 3)); for (const [x, y] of [[-10, -28], [9, -28]]) d.rect(tx + x, tyy + y, 3, 5, c('ink', 3)); d.poly([[tx - 8, tyy - 50], [tx - 3, tyy - 46], [tx + 4, tyy - 47], [tx + 9, tyy - 53], [tx + 9, tyy - 44], [tx + 3, tyy - 41], [tx - 3, tyy - 41], [tx - 6, tyy - 46]], c('yell', 4)); d.rect(tx - 8, tyy - 53, 3, 4, c('yell', 3));
+  L.front(n); const [tx, tyy] = L.at(0, n, 40.4); d.ell(tx, tyy - 1, 4, 4, c('yell', 4)); d.ell(tx - 1, tyy - 2, 2, 2, c('yell', 6 > 5 ? 5 : 6)); d.rect(tx - 1, tyy - 42, 3, 38, c('ink', 3)); d.rect(tx - 9, tyy - 27, 19, 3, c('ink', 3)); for (const [x, y] of [[-10, -28], [9, -28]]) d.rect(tx + x, tyy + y, 3, 5, c('ink', 3)); d.poly([[tx - 8, tyy - 50], [tx - 3, tyy - 46], [tx + 4, tyy - 47], [tx + 9, tyy - 53], [tx + 9, tyy - 44], [tx + 3, tyy - 41], [tx - 3, tyy - 41], [tx - 6, tyy - 46]], c('yell', 4)); d.rect(tx - 8, tyy - 53, 3, 4, c('yell', 3));
   return H.done(L, { bell: [m, R0((oy0 + oy1) / 2)] }); }
 module.exports = { name: 'church', draw };

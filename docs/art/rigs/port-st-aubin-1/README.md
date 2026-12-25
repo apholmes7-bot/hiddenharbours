@@ -5,7 +5,7 @@ A whole region: an old French river town that builds wooden ships and loads timb
 
 Look first at `review/`, twelve numbered sheets made to be read on a phone.
 
-Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need the `playwright` package with a browser, to set the words on the sheets. The rigs this reads (trees, plants, people, boats, ground) are the repository's own; pictures among them are LFS files, so run `git lfs pull` for `docs/art/rigs/**` and `Assets/_Project/Art/Terrain/CliffPx/**` first.
+Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need more, a browser that runs without a window (`lib/sheet.cjs`), to set the words on the sheets. The rigs this reads (trees, plants, people, boats, ground) are the repository's own; pictures among them are LFS files, so run `git lfs pull` for `docs/art/rigs/**` and `Assets/_Project/Art/Terrain/CliffPx/**` first.
 
 ```
 node ground/build.cjs            heights, still water, six splats, plan.json, seams.json        20 s
