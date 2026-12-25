@@ -126,6 +126,32 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.Greater(set.LightToleranceMetres, 0f);
         }
 
+        /// <summary>The dory's all-round white stands right behind whoever has her tiller, so it is drawn smaller there.
+        /// Every other lamp in the fleet takes the lamp look's size for its kind.</summary>
+        [Test]
+        public void OnlyTheDorysWhiteLight_HasASizeOfItsOwn()
+        {
+            BoatLampFittingSet set = Set();
+            NavLampLook shared = BoatLampLook.Current.For(HullLampKind.Masthead);
+            int sized = 0;
+            foreach (HullMeshDef hull in LampedHulls())
+                foreach (HullLamp lamp in hull.Lamps)
+                {
+                    Vector2 own = set.LampSizeFor(hull.Id, lamp.Kind);
+                    if (hull.Id == "hullmesh.dory_iso" && lamp.Kind == HullLampKind.Masthead)
+                    {
+                        sized++;
+                        Assert.AreEqual(new Vector2(0.1875f, 0.09375f), own, "six art pixels of glow, three of bright middle");
+                        Assert.Less(own.x, shared.HaloRadiusMetres);
+                    }
+                    else Assert.AreEqual(Vector2.zero, own, $"{hull.Id} {lamp.Kind} must keep the fleet's size");
+                }
+            Assert.AreEqual(1, sized, "the dory's white light was not found");
+            Assert.AreEqual(1, set.LampSizes.Length, "a size for a lamp nobody carries");
+            Assert.AreEqual(0.3125f, shared.HaloRadiusMetres, 1e-6f, "the fleet's own size is left alone");
+            Assert.AreEqual(0.09375f, shared.CoreRadiusMetres, 1e-6f);
+        }
+
         [Test]
         public void TheFleetHasLampedHulls()
         {

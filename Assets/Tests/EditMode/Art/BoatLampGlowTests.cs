@@ -197,6 +197,22 @@ namespace HiddenHarbours.Tests.Art.EditMode
             }
         }
 
+        /// <summary>The canoe's lantern stands on her forward seat and reaches whoever has the paddle at her stern.</summary>
+        [Test]
+        public void TheCanoesLantern_ReachesWhoeverPaddlesHer()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            const string Canoe = "hullmesh.canoe_iso";
+            BoatLampFittingSet.WorkLight w = System.Array.Find(set.WorkLights, x => x.HullId == Canoe);
+            var feet = new Vector3(0f, -1.5f, 0.25f);   // her helm station (CanoeIso deck def)
+            var round = new Vector4(0f, 0f, 0f, -2f);
+            float Side(float reach) => BoatLampGlowSystem.BesideLevelAt(feet,
+                new Vector4(w.LensMetres.x, w.LensMetres.y, w.LensMetres.z, reach), round, look);
+            Assert.Greater(Side(set.WorkReachFor(Canoe, w.Kind)), 0f, "the paddler sits in the dark");
+            Assert.AreEqual(0f, Side(look.ForWork(w.Kind, out _).ReachMetres), "the look's own reach falls short: her row is what lights him");
+        }
+
         [Test]
         public void APoleFlood_LightsTheDeckUnderIt_FromOverHerCrewsHeads()
         {

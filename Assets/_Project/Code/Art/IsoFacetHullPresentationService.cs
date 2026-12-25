@@ -549,6 +549,7 @@ namespace HiddenHarbours.Art
                 Lamps = def.Lamps,
                 LampLenses = LensesOf(def),
                 LampNormals = NormalsOf(def),
+                LampSizes = SizesOf(def),
                 WorkLights = HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id),
                 WorkLightReach = HullLampFittings.WorkReachOf(BoatLampFittingSet.Current, def.Id,
                                                               HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
@@ -556,6 +557,16 @@ namespace HiddenHarbours.Art
                                                                     HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
                 Panes = def.Panes,
             };
+        }
+
+        /// <summary>Each lamp's own size from the table; zero rows take the lamp look's.</summary>
+        static Vector2[] SizesOf(HullMeshDef def)
+        {
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            if (set == null || def.Lamps == null || def.Lamps.Length == 0) return null;
+            var size = new Vector2[def.Lamps.Length];
+            for (int i = 0; i < size.Length; i++) size[i] = set.LampSizeFor(def.Id, def.Lamps[i].Kind);
+            return size;
         }
 
         /// <summary>Each lamp's lens (where its glow is drawn), by the fitting convention.</summary>

@@ -247,6 +247,36 @@ namespace HiddenHarbours.Core
         [Tooltip("Measured by the bake from each hull's mesh: never typed.")]
         public WorkLight[] WorkLights = Array.Empty<WorkLight>();
 
+        /// <summary>One hull's own size for one of her navigation lamps.</summary>
+        [Serializable]
+        public struct LampSize
+        {
+            public string HullId;
+            public HullLampKind Kind;
+            [Tooltip("Outer radius of her lamp's glow, metres. The lamp stays on its fitting; only the drawn glow changes.")]
+            [Min(0f)] public float GlowRadiusMetres;
+            [Tooltip("Radius of the bright middle, metres. Smaller than the glow.")]
+            [Min(0f)] public float MiddleRadiusMetres;
+        }
+
+        [Tooltip("Hulls whose lamp is drawn at a size of its own. A hull or lamp with no row here takes the lamp look's " +
+                 "size for its kind, like the rest of the fleet.")]
+        public LampSize[] LampSizes = Array.Empty<LampSize>();
+
+        /// <summary>This hull's own size for a lamp of this kind: x the glow's radius, y the bright middle's, metres;
+        /// zero when the table gives none (the lamp look's own size then).</summary>
+        public Vector2 LampSizeFor(string hullId, HullLampKind kind)
+        {
+            if (LampSizes == null || hullId == null) return Vector2.zero;
+            for (int i = 0; i < LampSizes.Length; i++)
+                if (LampSizes[i].HullId == hullId && LampSizes[i].Kind == kind)
+                {
+                    float glow = Mathf.Max(0f, LampSizes[i].GlowRadiusMetres);
+                    return new Vector2(glow, Mathf.Clamp(LampSizes[i].MiddleRadiusMetres, 0f, glow));
+                }
+            return Vector2.zero;
+        }
+
         [Tooltip("The deck light's fitting: lens facing down, its flat back on the roof's underside.")]
         public FlushFitting DeckLight;
 

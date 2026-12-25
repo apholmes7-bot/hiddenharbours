@@ -122,6 +122,33 @@ namespace HiddenHarbours.Tests.PlayMode
         // ---- the regime ------------------------------------------------------------------------------
 
         [UnityTest]
+        public IEnumerator TheDorysWhiteLightIsDrawnSmaller_AndNoOtherLampChangesSize()
+        {
+            const string Folder = "Assets/_Project/Data/Boats/HullMeshes/";
+            BoatLampLook look = BoatLampLook.Current;
+            int own = 0, shared = 0;
+            foreach (string path in new[] { Folder + "DoryIsoHullMesh.asset", CapeMeshPath, LobsterMeshPath })
+            {
+                bool dory = path.EndsWith("DoryIsoHullMesh.asset");
+                var boat = Build(LoadCommitted(path), path, VesselWay.UnderWay);
+                yield return null;
+                for (int i = 0; i < boat.Lamps.Lamps.Length; i++)
+                {
+                    HullLampKind kind = boat.Lamps.Lamps[i].Kind;
+                    SceneLight light = boat.Lamps.Lights[i];
+                    if (light == null || !BoatLampPresets.IsNavigationLamp(kind)) continue;
+                    bool hers = dory && kind == HullLampKind.Masthead;
+                    if (hers) own++; else shared++;
+                    Assert.AreEqual(hers ? 0.1875f : look.For(kind).HaloRadiusMetres, light.Range, 1e-6f, $"{path} {kind} glow");
+                    Assert.AreEqual(hers ? 0.09375f : look.For(kind).SafeCoreRadiusMetres, light.CoreRadiusMetres, 1e-6f, $"{path} {kind} middle");
+                    Assert.AreEqual(look.For(kind).Intensity * boat.Lamps.Lamps[i].SafeIntensityScale, light.Intensity, 1e-5f, $"{path} {kind} brightness");
+                }
+            }
+            Assert.AreEqual(1, own);
+            Assert.Greater(shared, 6, "the working boats' lamps were not looked at");
+        }
+
+        [UnityTest]
         public IEnumerator WharfMaskFollowsTheHullAndReleasesItsId()
         {
             var boat = Build(LoadCommitted(LobsterMeshPath), "Berth", VesselWay.UnderWay);
