@@ -55,6 +55,8 @@ Shader "HiddenHarbours/LampPool"
         // A lamp in a lit room (RoomAmbient): the room's world rectangle (xy min, zw max; zero = none) and
         // the colour x gain the pool uses INSIDE it, where the frame holds the room's ambient.
         _PoolRoom       ("Lit room rect (xy min, zw max)", Vector) = (0, 0, 0, 0)
+        // 1 = the one quad that draws every held pool together (LampPoolSystem, the hold); 0 = one pool's own quad.
+        _PoolAll        ("Draw every held pool", Float) = 0
         _PoolRoomColor  ("In-room colour (rgb) x gain (a)", Color) = (1, 0.88, 0.62, 1)
         // The room sheet, so "inside" is the sheet's own drawn pixels: its texture, the UV rect that maps
         // the room rect onto it (zw <= xy = no sheet, the rectangle alone) and the alpha cut.
@@ -120,6 +122,7 @@ Shader "HiddenHarbours/LampPool"
                 float4 _PoolRoomColor;
                 float4 _PoolRoomUv;
                 float  _PoolRoomCutoff;
+                float  _PoolAll;
             CBUFFER_END
             TEXTURE2D(_PoolRoomTex);
             SAMPLER(sampler_PoolRoomTex);
@@ -158,6 +161,58 @@ Shader "HiddenHarbours/LampPool"
                 return gain <= 1e-4 ? 0.0 : gain;
             }
 
+            // THE HOLD (LampShadowProfile.PoolHoldAt; off = x 0). Pools stack by MULTIPLYING, so where several
+            // overlap the ground went past full day to plain yellow and white. Held, the pools together lift a
+            // pixel to at most that share of full day, in the light's own colour; one that is under it is left alone.
+            // With an ease, light past the hold still rises, by the logarithm of how far past it is: a pool keeps
+            // its bright middle, and twenty times too much light is still only a little brighter than twice.
+            #define HH_POOL_HOLD_MAX 32
+            float  _HHPoolHoldCount;                       // the pools drawn this frame (0 = the hold is off)
+            float4 _HHPoolHold;                            // rgb the lift at the hold, per channel; w the ease past it
+            float4 _HHLampFaceColor[HH_POOL_HOLD_MAX];     // the overlay's own copies of every pool drawn
+            float4 _HHPoolHoldColor[HH_POOL_HOLD_MAX];     // the same colours as each pool's own quad draws them (linear)
+            float4 _HHLampFaceLamp[HH_POOL_HOLD_MAX];
+            float4 _HHLampFaceCone[HH_POOL_HOLD_MAX];
+            float4 _HHLampFaceSea[HH_POOL_HOLD_MAX];       // w = 1: a pool in a lit room, drawn by its own quad
+            float4 _HHLampFaceWall[HH_POOL_HOLD_MAX];
+
+            // What the pools lift this pixel by together, unheld; `mine` is the part the one shared quad draws.
+            float3 HHPoolsTogether(float2 world, out float3 mine)
+            {
+                float3 all = float3(1, 1, 1);
+                mine = all;
+                int count = (int)min(_HHPoolHoldCount, (float)HH_POOL_HOLD_MAX);
+                for (int k = 0; k < HH_POOL_HOLD_MAX; k++)
+                {
+                    if (k >= count) break;
+                    float4 L = _HHLampFaceLamp[k];
+                    float reach = max(L.w, 1e-4);
+                    float2 to = world - L.xy;
+                    float dd = dot(to, to);
+                    if (L.z <= 0.0 || dd >= reach * reach) continue;
+                    float d = sqrt(dd);
+                    float g = HHLampPoolGain(L.z * rsqrt(L.z * L.z + d * d), to, d, reach,
+                                             _HHLampFaceColor[k].a, _HHLampFaceCone[k], _HHLampFaceWall[k]);
+                    float4 S = _HHLampFaceSea[k];
+                    if (S.z > S.y + 1e-4) g *= smoothstep(S.y, S.z, dot(to, _HHLampFaceCone[k].zw));
+                    if (g <= 1e-4) continue;
+                    all *= 1.0 + _HHLampFaceColor[k].rgb * g;
+                    if (S.w < 0.5) mine *= 1.0 + _HHPoolHoldColor[k].rgb * g;
+                }
+                return all;
+            }
+
+            float3 HHHeldFactor(float3 own, float3 all)
+            {
+                float3 over = all - 1.0;
+                float3 room = max(_HHPoolHold.rgb - 1.0, 0.0) / max(over, 1e-4);
+                float share = min(1.0, min(room.r, min(room.g, room.b)));
+                if (share >= 1.0) return own;
+                share *= 1.0 - _HHPoolHold.w * log(max(share, 1e-4));
+                // Each pool gives up the same share of its logarithm, so their product is the held light exactly.
+                return pow(own, log(1.0 + over * share) / max(log(all), 1e-4));
+            }
+
             Varyings vert (Attributes v)
             {
                 Varyings o;
@@ -173,6 +228,14 @@ Shader "HiddenHarbours/LampPool"
 
             half4 frag (Varyings i) : SV_Target
             {
+                float3 mine;
+                // EVERY HELD POOL IN ONE GO: the pixel is worked out once, however many pools lie over it.
+                if (_PoolAll > 0.5)
+                {
+                    float3 together = HHPoolsTogether(i.worldXY, mine);
+                    return half4(HHHeldFactor(mine, together) - 1.0, 0);
+                }
+
                 float2 lamp = _PoolLamp.xy;
                 float  h    = _PoolLamp.z;
                 float  reach = max(_PoolLamp.w, 1e-4);
@@ -215,6 +278,8 @@ Shader "HiddenHarbours/LampPool"
 
                 // The colour rides the gain: a sodium lamp warms the planks it lifts, and the multiply
                 // means a channel the ground does not return cannot be invented here.
+                if (_HHPoolHoldCount > 0.5 && !inRoom)
+                    return half4(HHHeldFactor(1.0 + poolColor.rgb * gain, HHPoolsTogether(i.worldXY, mine)) - 1.0, 0);
                 return half4(poolColor.rgb * gain, 0);
             }
             ENDHLSL
