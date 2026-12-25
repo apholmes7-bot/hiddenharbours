@@ -153,8 +153,11 @@ namespace HiddenHarbours.App.Editor
         /// away from both sheds and the door. It used to be the west side, back when the cottage stood in
         /// the village and west was its quiet flank; out here west is the FRONT (the door faces the
         /// approach), so the garden moved round rather than being left standing on her own doorstep.
+        ///
+        /// <para>She stands past her split rail, between it and the raised bed: at 7 m her feet were on the rail.
+        /// The rail opens where she walks through it (<see cref="StPetersYards"/>).</para>
         /// </summary>
-        public static readonly Vector2 GardenOffset = new Vector2(0f, -7f);
+        public static readonly Vector2 GardenOffset = new Vector2(0f, -7.8f);
 
         /// <summary>Where she gardens: <see cref="CottagePos"/> + <see cref="GardenOffset"/>.</summary>
         public static Vector2 GardenPos => CottagePos + GardenOffset;

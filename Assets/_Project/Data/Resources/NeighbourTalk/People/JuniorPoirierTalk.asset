@@ -1,0 +1,323 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: JuniorPoirierTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.junior_poirier
+  Npc: {fileID: 11400000, guid: 1812e1b614eb4f5da2ad5be5808f804f, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: junior.monday
+    Text: 'Look at all that sand. Biggest low you''ll get this week, so don''t stand talking to me.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 7.75
+      ToHour: 9
+      Tide: 4
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_dig
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: junior.tuesday
+    Text: 'She''s in over the flats, and I can''t see her to swear at. Good time for a sandwich.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13
+      ToHour: 14.3333
+      Tide: 32
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.store_customer_b
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: junior.wednesday
+    Text: 'Two cans of fuel over the sand and a crick in my neck. Best day of my week.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 20.5
+      ToHour: 21.3333
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.tavern_bar_b
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: junior.thursday
+    Text: 'Dig where you hear them squirt. You''ll not see much else.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.25
+      ToHour: 11.5
+      Tide: 20
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_dig
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: junior.friday
+    Text: 'No wind, and no fellas with engines. Just the two of us and the clams.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 7.75
+      ToHour: 11.5
+      Tide: 0
+      Sky: 0
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_dig
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: junior.sunday
+    Text: 'I''m not digging today. I''m just out here bent over.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 15.5833
+      ToHour: 18
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.flats_dig
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: junior.shellfish_sold
+    Text: 'You sold a bucket. Now you know what a back is worth.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: junior.dug_on_flats
+    Text: 'You''ve been in my patch. That''s fine, the clams don''t know whose they are.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: d67db55e06c15985de492c98f89ec6dd, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: junior.clam_licence
+    Text: 'You got the paper for clams. I framed mine, and then I needed the frame.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 5bd8f34b2efb4c4d17c2ea0cf19f1b99, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: junior.dory_bought
+    Text: 'You bought a rower! Come and see me when you''ve got your senses back.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: junior.dory_afloat
+    Text: 'She floats, and no engine in her. I''ll say it again: she floats.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: d437d06da41f62cdbb69743efe59abfe, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: junior.fish_from_dory
+    Text: 'You rowed out, you caught one, you rowed home. I''m tired just hearing it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: junior.met_raymond
+    Text: 'You met my father. He says I got none of his sense, and I''ve been thanking him since.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 4080c7b56479e003d1811ce80d69a46c, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: junior.rod_owned
+    Text: 'That''s a nice rod. Does it dig?'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: ff5ba7f82890837f659261b23191a820, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: junior.muddy
+    Text: 'You''re muddier than me, and I do it for money.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 4d30077d59b9534aae6549f80ff26629, type: 2}
+    Unless: []
+    AgainAfterDays: 7

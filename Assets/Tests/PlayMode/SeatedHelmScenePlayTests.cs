@@ -8,9 +8,11 @@ using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
 using HiddenHarbours.Player;
+using HiddenHarbours.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -67,7 +69,12 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest] public IEnumerator Dory_RowsFromTheThwart() => Plate("Dory", handToPicker: true);
 
-        IEnumerator Plate(string file, bool handToPicker = false)
+        /// <summary>The outboard dory's own tiller card off the pier in the real scene, at her tiller, by
+        /// the game's own framing.</summary>
+        [UnityTest] public IEnumerator DoryOutboard_HerOwnTillerCard_OverTheHarbour()
+            => Plate("DoryOutboard", handToPicker: true, helmCard: true);
+
+        IEnumerator Plate(string file, bool handToPicker = false, bool helmCard = false)
         {
             WharfNightStage.RequireAGraphicsDevice();
 #if UNITY_EDITOR
@@ -133,6 +140,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(sw.BeginInteract());
             Assert.AreEqual(ControlMode.Aboard, sw.Mode);
             yield return null;
+            if (helmCard) { yield return ShootTheCard(boat, file); yield break; }
             var rider = player.GetComponent<DeckRiderVisual>();
             var presenter = player.GetComponent<DeckRiderMeshPresenter>();
             Assert.IsNotNull(rider); Assert.IsNotNull(presenter);
@@ -199,5 +207,61 @@ namespace HiddenHarbours.Tests.PlayMode
             yield break;
 #endif
         }
+
+#if UNITY_EDITOR
+        // What the card's images hold, laid on the scene's frame where they stand: an overlay canvas is in no
+        // camera's picture, and one drawn through a camera is mirrored by the water.
+        IEnumerator ShootTheCard(BoatController boat, string file)
+        {
+            const int height = 720;
+            var input = boat.GetComponent<DevBoatInput>(); if (input != null) input.enabled = false;
+            var helm = boat.GetComponent<HelmControlRelay>();
+            Camera.main.aspect = 16f / 9f;
+            boat.transform.SetPositionAndRotation(HiddenHarbours.App.Editor.StPetersBuilder.DoryMooredPos + new Vector3(6f, 2f, 0f),
+                                                  Quaternion.Euler(0f, 0f, -55f));
+            Physics2D.SyncTransforms();
+            helm.DragDrive(.5f); helm.EndDrag();
+            helm.DragSteer(.25f);
+            for (int i = 0; i < 20; i++) yield return null;
+            Rect her = HelmHullView.Outline(boat.GetComponent<IHullPresence>());
+            yield return _stage.FrameOn(her.center, height);
+            int w = _stage.Width, h = _stage.Height;
+            HudScreen.Override(new Vector2Int(w, h));
+            for (int i = 0; i < 4; i++) yield return null;
+            HelmTillerCard card = HelmOverlayHost.Instance.TillerCard;
+            Rect stands = card.Rect;
+            bool up = card.Up, lamps = card.RunLampsLit;
+            int steps = card.StepsLit;
+            byte[] world = _stage.Capture();
+            HudScreen.Reset();
+            Assert.IsTrue(up, "her own card is up");
+            Assert.IsTrue(lamps, "her motor runs");
+            Assert.AreEqual(4, steps, "half ahead");
+
+            var frame = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            frame.LoadRawTextureData(world); frame.Apply();
+            var rt = _stage.Track(new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB));
+            RenderTexture was = RenderTexture.active;
+            RenderTexture.active = rt;
+            GL.PushMatrix();
+            GL.LoadPixelMatrix(0f, w, h, 0f);
+            Graphics.DrawTexture(new Rect(0f, 0f, w, h), frame);
+            Transform root = null;
+            foreach (Transform t in HelmOverlayHost.Instance.GetComponentsInChildren<Transform>(true)) if (t.name == "TillerCard") root = t;
+            foreach (RawImage image in root.GetComponentsInChildren<RawImage>())
+            {
+                if (!image.enabled) continue;
+                Vector2 at = image.rectTransform.anchoredPosition, size = image.rectTransform.sizeDelta;
+                float k = root.localScale.x;
+                Graphics.DrawTexture(new Rect(stands.x + at.x * k, h - stands.yMax - at.y * k, size.x * k, size.y * k),
+                                     image.texture, image.uvRect, 0, 0, 0, 0);
+            }
+            GL.PopMatrix();
+            frame.ReadPixels(new Rect(0, 0, w, h), 0, 0); frame.Apply();
+            RenderTexture.active = was;
+            File.WriteAllBytes(Path.Combine(Output, file + "-own-card.png"), frame.EncodeToPNG());
+            Object.DestroyImmediate(frame);
+        }
+#endif
     }
 }

@@ -60,9 +60,9 @@ MonoBehaviour:
     Road: ""
     MetadataJson: "{\"rig\":\"YardIso\",\"cell\":4,\"why\":\"the woodpile, tarped\"}"
   FenceSummary:
-    Panels: 27
+    Panels: 24
     Posts: 6
     Gates: 1
     Offcuts: 0
-    OffcutMetres: 0.0
-    Metres: 57.13
+    OffcutMetres: 0.00
+    Metres: 46.70

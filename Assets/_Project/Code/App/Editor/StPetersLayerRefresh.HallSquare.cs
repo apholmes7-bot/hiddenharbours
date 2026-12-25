@@ -86,8 +86,7 @@ namespace HiddenHarbours.App.Editor
             scene = berth.Seal(scene).Apply(scene);
             foreach (var patch in MoveVillageBuildings(scene, ReadVillageMoves(true), true))
                 scene = patch.Apply(scene);
-            scene = VillageYardBoundaries(scene, ReadVillageYards(), new EditorVillageBoundaryAssets()).Apply(scene);
-            scene = HomesteadYardBoundaries(scene, ReadHomesteadYards(), new EditorVillageBoundaryAssets()).Apply(scene);
+            scene = RefreshYards(scene);
             var data = StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters");
             scene = VillageLights(scene, data.LightIds.Select(StPetersVillageYards.Read<LightPostDef>).ToArray(),
                 new EditorVillageLightAssets()).Apply(scene);
