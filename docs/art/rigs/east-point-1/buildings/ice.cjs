@@ -20,7 +20,7 @@ function stair(L, o) { const d = L.day, { xl, xr, zL, N, tw, n0, n1 } = o, rise 
   const H = 24, post = (q, z) => { d.rect(q, yf(z) - H, 3, H + 2, c('white', 3)); d.rect(q + 2, yf(z) - H, 1, H + 2, c('white', 1)); }, run = o.every || 4; post(xl, zL); post(xr - 3, zL); for (let k = run; k < N; k += run) post(xr + k * tw - 2, zL - k * rise); post(end - 4, rise * .4);
   d.rect(xl, yf(zL) - H, xr - xl, 3, c('white', 4)); d.rect(xl, yf(zL) - H + 2, xr - xl, 1, c('white', 2)); for (let i = 0; i < N * tw; i++) { const y = yf(zL - (i / tw) * rise) - H; d.rect(xr + i, y, 1, 2, c('white', 4)); d.rect(xr + i, y + 2, 1, 1, c('white', 2)); } L.snow.rect(xl, yf(zL) - H - 2, xr - xl, 2, c('snow', 5)); }
 /* letters brushed on boards long ago: every board has kept its paint in its own way */
-function brushed(L, x0, y0, s, o) { const d = L.day, w = K.textWidth(s, o.lw, o.gap), tmp = new K.Canvas(L.w, L.h), R = rng(o.key), col = {}; K.text(tmp, x0, y0, s, 1, o.lw, o.lh, o.gap, o.t); for (let y = y0 - 1; y < y0 + o.lh + 2; y++) for (let x = x0 - 2; x < x0 + w + o.t; x++) { if (!tmp.d[y * L.w + x]) continue; const q = Math.floor((x - o.grid) / o.pitch); if (!(q in col)) col[q] = [R.i(0, 9), R.i(20, 80) / 100 * o.lh, R.ok(.5)]; const [k, cut, low] = col[q], gone = k > 7 && (low ? y - y0 > cut : y - y0 < cut * .5), groove = (x - o.grid) % o.pitch === 0; d.set(x, y, c(o.ramp, gone ? o.step - 2 : groove ? o.step - 2 : k > 4 ? o.step - 1 : o.step)); } return w; }
+function brushed(L, x0, y0, s, o) { const d = L.day, w = B.spelt(s, o.lw, o.gap, o.t), tmp = new K.Canvas(L.w, L.h), R = rng(o.key), col = {}; B.spell(tmp, x0, y0, s, 1, o.lw, o.lh, o.gap, o.t); for (let y = y0 - 1; y < y0 + o.lh + 2; y++) for (let x = x0 - 2; x < x0 + w + o.t; x++) { if (!tmp.d[y * L.w + x]) continue; const q = Math.floor((x - o.grid) / o.pitch); if (!(q in col)) col[q] = [R.i(0, 9), R.i(20, 80) / 100 * o.lh, R.ok(.5)]; const [k, cut, low] = col[q], gone = k > 7 && (low ? y - y0 > cut : y - y0 < cut * .5), groove = (x - o.grid) % o.pitch === 0; d.set(x, y, c(o.ramp, gone ? o.step - 2 : groove ? o.step - 2 : k > 4 ? o.step - 1 : o.step)); } return w; }
 /* a big lamp on an arm, for the top of a tower: returns its light point */
 function towerLamp(L, x, y) { const d = L.day; d.rect(x - 1, y - 12, 3, 16, c('ink', 3)); d.rect(x - 1, y - 13, 3, 1, c('ink', 4)); d.rect(x - 4, y + 3, 9, 3, c('ink', 3)); d.poly([[x - 5, y + 6], [x + 6, y + 6], [x + 12, y + 13], [x - 11, y + 13]], c('brine', 2)); d.poly([[x - 5, y + 6], [x, y + 6], [x - 4, y + 13], [x - 11, y + 13]], c('brine', 4)); d.rect(x - 11, y + 13, 23, 2, c('ink', 2)); d.rect(x - 5, y + 15, 11, 3, c('cream', 5)); L.night.rect(x - 5, y + 15, 11, 3, c('warm', 6)); L.night.rect(x - 9, y + 13, 19, 2, c('warm', 4)); L.snow.poly([[x - 5, y + 4], [x + 6, y + 4], [x + 11, y + 10], [x - 10, y + 10]], c('snow', 4)); return [x, y + 17]; }
 /* the kit's gooseneck, its glass lit at night */
@@ -36,13 +36,12 @@ function iceHouse() {
   const right = wing.x1;
   F.patch(L, wing.x0 + 175, wing.eave - 66, 39, 44, { ramp: 'galv', step: 6 }); F.patch(L, wing.x0 + 97, wing.ridge + 18, 26, 34, { ramp: 'coat', step: 4 });
   F.skylight(L, wing.x0 + 118, wing.eave - 92, 39, 70, { lit: true });
-  /* the tower throws its shadow over the wing: up the slope to the ridge and beyond */
-  L.shadow([[wing.x0, wing.far - 2], [wing.x0 + 78, wing.far + 44], [wing.x0 + 78, wing.eave + 2], [wing.x0, wing.eave + 2]], -1);
   F.fanUnit(L, wing.x0 + 104, wing.ridge + 6, 116, 30, 36, { pipe: true }); F.stack(L, wing.x0 + 246, wing.eave - 30, 6, 40, { run: 18 });
   /* the pipe that brings the cold from the cooler to the tower */
   L.front(5); { const y = wing.ridge - 9; d.rect(wing.x0 + 30, y, 76, 5, c('galv', 5)); d.rect(wing.x0 + 30, y + 4, 76, 1, c('galv', 2)); for (const q of [48, 76]) d.rect(wing.x0 + q, y - 1, 4, 7, c('galv', 3)); L.snow.rect(wing.x0 + 30, y - 2, 76, 3, c('snow', 5)); }
   /* ---- the wing's wall */
-  const w = B.wall(L, { x0: -.9, x1: 7.5, n0: .7, z1: 4.7 }); B.shoreWall(L, w, { key: 'icw', tar: 26, foot: 9, step: 4, footRamp: 'stone' }); d.shadeRect(w.x, w.y, 58, w.h, -1); F.gutter(L, wing.x0, wing.eave - 1, right - wing.x0, 'galv', 4); F.downpipe(L, w.x + w.w - 9, w.y + 2, w.h - 8, 'galv', 3);
+  const w = B.wall(L, { x0: -.9, x1: 7.5, n0: .7, z1: 4.7 }), hid = Math.max(0, wing.eave + 1 - w.y); w.y += hid; w.h -= hid;   // the wall ends behind the gutter, not over the roof
+  B.shoreWall(L, w, { key: 'icw', tar: 26, foot: 9, step: 4, footRamp: 'stone' }); F.gutter(L, wing.x0, wing.eave - 1, right - wing.x0, 'galv', 4); F.downpipe(L, w.x + w.w - 9, w.y + 4, w.h - 10, 'galv', 3);
   F.eaveSnow(L, wing.x0, wing.eave - 2, right - wing.x0, { ice: 15 });
   /* the thick door: bevelled like an ice box, three long hinges, a lever; frost creeping out of its seams */
   { const W = 66, H = 62, x = L.at(5.1)[0] - W / 2, y = w.foot - H - 3; d.rect(x - 6, y - 7, W + 12, H + 7, c('white', 3)); d.rect(x - 6, y - 7, W + 12, 2, c('white', 4)); d.rect(x + W + 4, y - 7, 2, H + 7, c('white', 1)); d.rect(x - 6, y - 1, W + 12, 1, c('white', 1)); d.rect(x, y, W, H, c('brine', 1)); d.rect(x + 2, y + 2, W - 4, H - 4, c('brine', 4)); d.rect(x + W - 7, y + 2, 5, H - 4, c('brine', 1)); d.rect(x + 2, y + H - 8, W - 4, 6, c('brine', 1)); d.rect(x + 7, y + 7, W - 14, H - 15, c('brine', 3)); for (let i = x + 18; i < x + W - 10; i += 11) d.rect(i, y + 8, 1, H - 17, c('brine', 2));
@@ -51,24 +50,24 @@ function iceHouse() {
     d.rect(x - 10, w.foot - 3, W + 20, 6, c('conc', 5)); d.rect(x - 10, w.foot + 1, W + 20, 6, c('conc', 3)); F.lying(L, x - 10, w.foot - 5, W + 20, 9, 'lr');
     L.lamp('lamp.epw_ice_1', neck(L, x + W / 2, y - 22), { heightM: 3.4, what: 'over the ice house door' }); T.wreath(L, x + W / 2 + 4, y + 21, 8); }
   /* the ice man's own room: one small warm window, and a slate of the day's tons beside it */
-  { const x = L.at(2.1)[0], y = w.y + 28; G.window(L, x, y, 44, 30, { t: 3, frame: ['brine', 4], cols: 2, bar: 2, scene: S.office, key: 'iceman' }); }
+  { const x = L.at(2.1)[0], y = w.y + 28 - hid; G.window(L, x, y, 44, 30, { t: 3, frame: ['brine', 4], cols: 2, bar: 2, scene: S.office, key: 'iceman' }); }
   /* ---- the tower's roof, its head, and the head's own small roof */
   const near = { kind: 'seam', ramp: 'galv', step: 4, laps: 1, pitch: 13 }, R1 = B.roofNS(L, { x: TOWER, half: half(TE), n0: 0, depth: 7, eave: TE, ridge: TR, over: .38, end: .35, key: 'icT', near });
   { const h = 1.62, n0 = 1.3, E = 17.7, RZ = 19, zAt = (x) => TR - Math.abs(x) * (TR - TE) / half(TE); L.shadow([[tx + h * PX, L.at(0, n0 + 4.4, zAt(h))[1]], [tx + h * PX + 46, L.at(0, n0 + 4.4, zAt(h))[1] + 34], [tx + h * PX + 46, L.at(0, n0, zAt(h + 1.4))[1]], [tx + h * PX, L.at(0, n0, zAt(h))[1]]], -2);
     L.day.rect(tx - 2, R1.top, 4, R1.ridge - R1.top, c('galv', 6)); L.snow.rect(tx - 3, R1.top, 6, R1.ridge - R1.top, c('snow', 5));
     const R2 = B.roofNS(L, { x: TOWER, half: h, n0, depth: 4.4, eave: E, ridge: RZ, over: .32, end: .3, key: 'icH', near: { kind: 'seam', ramp: 'galv', step: 5, laps: 1, pitch: 13 } }); L.day.rect(tx - 2, R2.top, 4, R2.ridge - R2.top, c('galv', 7)); L.snow.rect(tx - 3, R2.top, 6, R2.ridge - R2.top, c('snow', 5));
-    L.front(n0); const a = L.at(TOWER - h, n0, zAt(h)), b = L.at(TOWER + h, n0, zAt(h)), e = L.at(0, n0, E)[1], r = L.at(TOWER, n0, RZ), m = L.at(TOWER, n0, TR); L.clip(L.mask(t => t.poly([[a[0], e], r, [b[0], e], b, m, a], 1))); upright(L, a[0], r[1], b[0] - a[0], a[1] - r[1], 'cedar', 5, { key: 'head', first: 3 }); d.shade([[a[0], e], r, [b[0], e], [b[0], e + 6], [r[0], r[1] + 8], [a[0], e + 6]], -2); L.clip(null);
+    L.front(n0); const a = L.at(TOWER - h, n0, zAt(h)), b = L.at(TOWER + h, n0, zAt(h)), e = L.at(0, n0, E)[1], r = L.at(TOWER, n0, RZ), m = L.at(TOWER, n0, TR), ef = L.at(0, n0 - .3, E)[1], rf = L.at(TOWER, n0 - .3, RZ); /* the wall begins at the roof's edge */ L.clip(L.mask(t => t.poly([[a[0], ef], rf, [b[0], ef], b, m, a], 1))); upright(L, a[0], r[1], b[0] - a[0], a[1] - r[1], 'cedar', 5, { key: 'head', first: 3 }); d.shade([[a[0], ef], rf, [b[0], ef], [b[0], ef + 7], [rf[0], rf[1] + 8], [a[0], ef + 7]], -2); L.clip(null);
     louvre(L, tx - 14, e - 6, 28, 25, {}); B.barge(L, R2, 'white', 3, 4); R2.x = tx; }
   /* ---- the tower's front: tar below, silver shingle, a belt, then upright boards with the word */
-  const foot = L.at(0)[1], X = (z, s) => tx + s * half(z) * PX, Yz = (z) => L.at(0, 0, z)[1], out = [[X(0, -1), foot], [X(TE, -1), Yz(TE)], [tx, Yz(TR)], [X(TE, 1), Yz(TE)], [X(0, 1), foot]]; L.face([0, -1, .02], [0, 0, 0]); L.clip(L.mask(t => t.poly(out, 1)));
+  const foot = L.at(0)[1], X = (z, s) => tx + s * half(z) * PX, Yz = (z) => L.at(0, 0, z)[1], /* the wall ends at the roof's edge */ ye = L.at(0, -.35, TE)[1], yr = L.at(0, -.35, TR)[1], ze = TE - (ye - Yz(TE)) / K.UZ, out = [[X(0, -1), foot], [X(ze, -1), ye], [tx, yr], [X(ze, 1), ye], [X(0, 1), foot]]; L.face([0, -1, .02], [0, 0, 0]); L.clip(L.mask(t => t.poly(out, 1)));
   const x0 = tx - 112, W = 224, belt = Yz(10.2); upright(L, x0, Yz(TR), W, belt - Yz(TR), 'cedar', 5, { key: 'icU', first: 2 }); F.boards(L, x0, belt, W, foot - belt - 66, 'cedar', 4, { shingled: true, course: 7, key: 'icL', under: 0, damp: 0 });
   /* two bands where new shingles were let in, and the cold that stains them pale */
   d.shadeRect(x0, belt + 49, 62, 21, 1); d.shadeRect(x0 + 13, belt + 70, 41, 14, 1); d.shadeRect(x0 + 160, belt + 28, 64, 14, -1); d.shadeRect(x0 + 173, belt + 42, 51, 14, -1);
   F.boards(L, x0, foot - 66, W, 56, 'tarred', 3, { course: 9, key: 'icTar', under: 0, damp: 0 }); d.rect(x0, foot - 67, W, 3, c('tarred', 5)); F.blocks(L, x0, foot - 11, W, 11, 'stone', 3, { key: 'icF', bw: 24, bh: 11, damp: 3 });
   d.rect(x0, belt - 3, W, 6, c('white', 3)); d.rect(x0, belt - 3, W, 1, c('white', 4)); d.rect(x0, belt + 3, W, 3, c('cedar', 1));
-  d.shade([[X(TE, -1), Yz(TE)], [tx, Yz(TR)], [X(TE, 1), Yz(TE)], [X(TE, 1), Yz(TE) + 9], [tx, Yz(TR) + 11], [X(TE, -1), Yz(TE) + 9]], -2); L.clip(null);
-  for (const s of [-1, 1]) { d.poly([[X(0, s) - (s > 0 ? 5 : 0), foot], [X(TE, s) - (s > 0 ? 5 : 0), Yz(TE)], [X(TE, s) + (s < 0 ? 5 : 0), Yz(TE)], [X(0, s) + (s < 0 ? 5 : 0), foot]], c('white', s < 0 ? 4 : 3)); }
-  { const lw = 58, lh = 88, gap = 19, t = 15, wd = K.textWidth('ICE', lw, gap) + t - 2, gx = Math.round(tx - wd / 2); brushed(L, gx, Yz(14.35), 'ICE', { lw, lh, gap, t, key: 'iceW', ramp: 'white', step: 5, grid: x0 + 2, pitch: 11 }); }
+  d.shade([[X(ze, -1), ye], [tx, yr], [X(ze, 1), ye], [X(ze, 1), ye + 8], [tx, yr + 9], [X(ze, -1), ye + 8]], -2); L.clip(null);
+  for (const s of [-1, 1]) { d.poly([[X(0, s) - (s > 0 ? 5 : 0), foot], [X(ze, s) - (s > 0 ? 5 : 0), ye], [X(ze, s) + (s < 0 ? 5 : 0), ye], [X(0, s) + (s < 0 ? 5 : 0), foot]], c('white', s < 0 ? 4 : 3)); }
+  { const lw = 58, lh = 88, gap = 19, t = 15, wd = B.spelt('ICE', lw, gap, t), gx = Math.round(tx - wd / 2); brushed(L, gx, Yz(14.35), 'ICE', { lw, lh, gap, t, key: 'iceW', ramp: 'white', step: 5, grid: x0 + 2, pitch: 11 }); }
   B.barge(L, R1, 'white', 3, 5);
   L.lamp('lamp.epw_ice_2', towerLamp(L, tx, Yz(15.95)), { heightM: 15.2, what: 'high on the tower, over the word: the last lamp seen going out and the first coming home' });
   /* the hatch where the gallery leaves: a dark opening, a deep frame, two doors folded back */
@@ -77,14 +76,12 @@ function iceHouse() {
   /* on the tar by the corner: the long saw, the tongs and the pike they once cut the pond with. Nobody has the heart to take them down */
   { const y = foot - 58, q = x0 + 12; d.rect(q, y, 58, 4, c('wood', 5)); d.rect(q, y + 3, 58, 1, c('wood', 2)); d.rect(q + 3, y + 5, 12, 3, c('wood', 6)); d.rect(q + 7, y + 8, 5, 36, c('galv', 5)); d.rect(q + 7, y + 8, 2, 36, c('galv', 7)); for (let j = 10; j < 42; j += 4) d.rect(q + 12, y + j, 2, 2, c('galv', 5)); d.poly([[q + 7, y + 44], [q + 12, y + 44], [q + 7, y + 48]], c('galv', 5));
     for (const m of [0, 1]) { const e = m ? 1 : -1, x = q + 30; d.line(x + e * 3, y + 4, x - e * 2, y + 17, c('galv', 4), 2); d.line(x - e * 2, y + 17, x + (m ? 8 : -9), y + 27, c('galv', m ? 3 : 5), 2); d.line(x + (m ? 8 : -9), y + 27, x + (m ? 4 : -4), y + 36, c('galv', m ? 3 : 5), 2); } d.rect(q + 47, y - 26, 3, 72, c('wood', 5)); d.rect(q + 49, y - 26, 1, 72, c('wood', 3)); d.rect(q + 46, y - 33, 3, 8, c('galv', 5)); d.rect(q + 49, y - 30, 5, 3, c('galv', 5)); }
-  /* the gallery that leaves here throws its shadow on the wall beside it */
-  d.shade([[tx + 30, Yz(HATCH) + 6], [tx + 50, Yz(HATCH) + 20], [tx + 58, foot], [tx + 30, foot]], -1);
   /* small louvres that let the tower breathe */
   louvre(L, x0 + 37, Yz(6.1), 20, 24); frost(L, x0 + 35, Yz(6.1) + 28, 24, 34, 'l1');  
   /* ---- the stair: treads seen from above, the front stringer, a rail; it climbs to a small door on a landing */
   { const zL = 2.9, n = -1.0, xl = tx + 60, xr = xl + 48, dx = L.at(0)[0] - 40; L.front(0); T.door(L, xl + 8, Yz(zL + 2.1), 37, 52, 'brine', 3, { frame: ['white', 3], glass: true, scene: S.office, worn: true }); L.doors.push([xl + 8, Yz(zL + 2.1), 37, 52]);
     stair(L, { xl, xr, zL, N: 14, tw: 8, n0: -.1, n1: -.95 }); }
-  T.garland(L, wing.x0 + 60, w.y + 9, w.x + w.w - 14 - wing.x0 - 60, 3, { sag: 8 }); L.strings.push({ id: 'lights.epw_ice_w', fromPx: [tx - 114, R1.eave + 3], toPx: [tx, R1.ridge + 4], bulbs: 12 }, { id: 'lights.epw_ice_e', fromPx: [tx, R1.ridge + 4], toPx: [tx + 114, R1.eave + 3], bulbs: 12 });
+  T.garland(L, wing.x0 + 60, w.y - hid + 9, w.x + w.w - 14 - wing.x0 - 60, 3, { sag: 8 }); L.strings.push({ id: 'lights.epw_ice_w', fromPx: [tx - 114, R1.eave + 3], toPx: [tx, R1.ridge + 4], bulbs: 12 }, { id: 'lights.epw_ice_e', fromPx: [tx, R1.ridge + 4], toPx: [tx + 114, R1.eave + 3], bulbs: 12 });
   L.info = { lot: 'lot.epw_ice', metres: [15, 13, 19], what: 'the ice house: its tower, its head and its low wing' }; return L; }
 
 /* ---------------------------------------------------------------- the chute.
@@ -99,7 +96,7 @@ function chute() {
   trestle(4.4, 0, true); trestle(0, 0, false);
   /* the platform where the man stands who swings the spout, on the west side: planks, a rail, a ladder to the quay */
   const zp = 4.85, xa = X(-2.3), xb = X(-.9), yN = Y(2.5, zp), yS = Y(S1, zp);
-  L.front(0); d.line(xa + 5, yS + 5, X(-1.05), Y(0, 3.5), c('galv', 2), 3); L.flat(zp); d.rect(xa, yN, xb - xa + 6, yS - yN, c('plank', 5)); for (let y = yN + 6; y < yS; y += 6) d.rect(xa, y, xb - xa + 6, 1, c('plank', 3)); d.rect(xa, yN + 25, xb - xa, 5, c('plank', 6)); d.shadeRect(xb - 7, yN, 14, yS - yN, -2); L.snow.rect(xa + 2, yN + 2, 14, yS - yN - 6, c('snow', 4)); L.snow.rect(xa + 14, yN + 2, 5, yS - yN - 24, c('snow', 3));
+  L.front(0); d.line(xa + 5, yS + 5, X(-1.05), Y(0, 3.5), c('galv', 2), 3); L.flat(zp); d.rect(xa, yN, xb - xa + 6, yS - yN, c('plank', 5)); for (let y = yN + 6; y < yS; y += 6) d.rect(xa, y, xb - xa + 6, 1, c('plank', 3)); d.rect(xa, yN + 25, xb - xa, 5, c('plank', 6)); L.snow.rect(xa + 2, yN + 2, 14, yS - yN - 6, c('snow', 4)); L.snow.rect(xa + 14, yN + 2, 5, yS - yN - 24, c('snow', 3));
   L.front(S1); d.rect(xa, yS, xb - xa + 6, 6, c('galv', 3)); d.rect(xa, yS, xb - xa + 6, 1, c('galv', 6)); d.rect(xa, yS + 5, xb - xa + 6, 1, c('galv', 0));
   /* ---- the roof: two long narrow slopes of sheet iron with a ridge between */
   const top = 2.36, eav = 2.02, hw = 34, n1 = S1 - .35, yR0 = Y(NT, FLOOR(NT) + top), yE0 = Y(NT, FLOOR(NT) + eav), yR1 = Y(n1, FLOOR(n1) + top), long = yR1 - yR0, rise = (top - eav) / (hw / PX), g = 2.6 / NT;

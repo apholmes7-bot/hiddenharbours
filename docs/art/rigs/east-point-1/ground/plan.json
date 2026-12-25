@@ -59,8 +59,8 @@
   ],
   "neighbours": {
    "west": "region.east_water",
-   "north": "region.harbour_mouth for the western 380 m, then the strait, undrawn",
-   "south": "nobody",
+   "north": "region.harbour_mouth for the western 380 m, then region.strait_west, not drawn yet",
+   "south": "region.smother, shut: cliffs and no landing",
    "east": "nobody: the rest of the island"
   },
   "frame": {
@@ -82,33 +82,54 @@
     1900,
     100
    ],
-   "strait_west": {
-    "proposed": [
-     2280,
-     60,
-     3320,
-     1300
+   "strait_west": [
+    2280,
+    60,
+    3520,
+    1100
+   ],
+   "strait_east": [
+    3320,
+    -1180,
+    4360,
+    60
+   ],
+   "smother": [
+    1900,
+    -1480,
+    3320,
+    -460
+   ],
+   "ship_lane": {
+    "id": "lane of the great ships, Harbour Mouth to New Scotland",
+    "world": [
+     [
+      2280,
+      179
+     ],
+     [
+      2400,
+      179
+     ],
+     [
+      3380,
+      90
+     ],
+     [
+      3401.6,
+      60
+     ],
+     [
+      4180,
+      -1022
+     ],
+     [
+      4360,
+      -1022
+     ]
     ],
-    "on_the_world_chart": [
-     2280,
-     -742,
-     3320,
-     498
-    ]
-   },
-   "strait_east": {
-    "proposed": [
-     3320,
-     -680,
-     4360,
-     560
-    ],
-    "on_the_world_chart": [
-     3320,
-     -1212,
-     4360,
-     28
-    ]
+    "metres": 2654,
+    "uses": "tankers, and two ferries a day"
    }
   }
  },
@@ -319,15 +340,15 @@
     160
    ],
    [
-    -243,
-    134
+    -240,
+    132
    ],
    [
-    -248,
+    -242.5,
     108
    ],
    [
-    -241,
+    -240,
     84
    ],
    [
@@ -364,11 +385,11 @@
     "id": "cliff.epw_point",
     "line": [
      [
-      -248,
+      -242.5,
       108
      ],
      [
-      -241,
+      -240,
       84
      ],
      [
@@ -780,8 +801,8 @@
       -34
      ],
      "shows": "red",
-     "side": "to starboard coming in from the sea",
-     "note": "see buoyage in the document: red to starboard coming home"
+     "side": "to starboard coming in",
+     "flash": "red, two seconds lit and two dark (proposed)"
     },
     {
      "id": "light.epw_gap_green",
@@ -790,7 +811,8 @@
       34
      ],
      "shows": "green",
-     "side": "to port coming in"
+     "side": "to port coming in",
+     "flash": "green, two seconds lit and two dark (proposed)"
     }
    ],
    "gap": {
@@ -1169,56 +1191,133 @@
      -233,
      93.4
     ],
-    "sound": "one blast of three seconds every half minute (proposed)"
+    "sound": "one blast of three seconds every half minute (proposed)",
+    "heard": 460
    },
-   "seen": "from both sea doors; nothing on the point stands before it"
+   "seen": "from both sea doors and from the ships' lane in the strait, 270 m and more to the north; nothing on the point stands before it"
   },
   "floats": [
    {
-    "id": "float.epw_1",
-    "x": [
-     98,
-     144
+    "id": "float.epw_main",
+    "at": [
+     106,
+     23.9
     ],
-    "y": 0,
-    "w": 2.6
+    "along": "x",
+    "length": 36,
+    "width": 3,
+    "what": "three floats of 12 m, end to end; the gangway lands on the middle one"
    },
    {
-    "id": "float.epw_2",
-    "x": [
-     98,
-     144
+    "id": "float.epw_finger_1",
+    "at": [
+     91,
+     19.1
     ],
-    "y": -14,
-    "w": 2.6
+    "along": "y",
+    "length": 12,
+    "width": 3,
+    "what": "a finger, a berth on each side"
+   },
+   {
+    "id": "float.epw_finger_2",
+    "at": [
+     106,
+     19.1
+    ],
+    "along": "y",
+    "length": 12,
+    "width": 3,
+    "what": "a finger, a berth on each side"
+   },
+   {
+    "id": "float.epw_finger_3",
+    "at": [
+     121,
+     19.1
+    ],
+    "along": "y",
+    "length": 12,
+    "width": 3,
+    "what": "a finger, a berth on each side"
    }
   ],
-  "jetty": {
-   "id": "jetty.epw_small",
-   "what": "a plank jetty on piles and a gangway down to the floats",
-   "pts": [
-    [
-     174,
-     -7
-    ],
-    [
-     145,
-     -7
-    ]
+  "gangway": {
+   "id": "gangway.epw_floats",
+   "hinge": [
+    106,
+    30
    ],
-   "width": 2.6,
    "top": 3.4,
-   "joins": [
-    [
-     143,
-     2
+   "length": 10.2,
+   "width": 1.3,
+   "lands": [
+    106,
+    23.9
+   ],
+   "what": "from the quay's lip down to the main float; steep at low water, nearly level at high"
+  },
+  "marks": [
+   {
+    "id": "mark.epw_bell",
+    "what": "bell buoy",
+    "piece": "bell_buoy",
+    "at": [
+     -330,
+     40
     ],
-    [
-     143,
-     -16
-    ]
-   ]
-  }
+    "keep": "to port",
+    "colour": "green",
+    "light": "one green flash every four seconds (proposed)",
+    "of": "the foul ground off the point"
+   },
+   {
+    "id": "mark.epw_nun_outer",
+    "what": "nun",
+    "piece": "nun_red",
+    "at": [
+     -272,
+     -24
+    ],
+    "keep": "to starboard",
+    "colour": "red"
+   },
+   {
+    "id": "mark.epw_can_outer",
+    "what": "can",
+    "piece": "can_green",
+    "at": [
+     -270,
+     22
+    ],
+    "keep": "to port",
+    "colour": "green"
+   },
+   {
+    "id": "mark.epw_nun_gap",
+    "what": "nun",
+    "piece": "nun_red",
+    "at": [
+     -228.5,
+     -34.5
+    ],
+    "keep": "to starboard",
+    "colour": "red",
+    "of": "the foot of the south head"
+   },
+   {
+    "id": "mark.epw_can_gap",
+    "what": "can",
+    "piece": "can_green",
+    "at": [
+     -212.5,
+     31
+    ],
+    "keep": "to port",
+    "colour": "green",
+    "of": "the foot of the north head"
+   }
+  ]
  },
  "slip": {
   "id": "slip.epw",
@@ -1795,26 +1894,26 @@
    },
    {
     "id": "berth.epw_own",
-    "what": "the player's own berth",
+    "what": "the player's own berth, at the gangway's foot",
     "x": [
-     100,
-     116
+     107.5,
+     112.9
     ],
-    "y": 0,
-    "heading": "E",
+    "y": 22.6,
+    "heading": "N",
     "abreast": 1,
     "maxLength": 14.6,
     "maxDraught": 1.45,
-    "side": "S",
-    "float": "float.epw_1",
+    "side": "E",
+    "float": "float.epw_finger_2",
     "own": true,
     "boats": 1,
     "beam": 5,
     "water_box": [
-     100,
-     116,
-     -5.315,
-     -0.5
+     107.5,
+     112.9,
+     12.912,
+     22.3
     ],
     "bed": -4.2,
     "water": {
@@ -1829,23 +1928,23 @@
     "id": "berth.epw_float_a",
     "what": "a visitor",
     "x": [
-     118,
-     132
+     99.1,
+     104.5
     ],
-    "y": 0,
-    "heading": "E",
+    "y": 22.6,
+    "heading": "N",
     "abreast": 1,
     "maxLength": 13,
     "maxDraught": 1.4,
-    "side": "S",
-    "float": "float.epw_1",
+    "side": "W",
+    "float": "float.epw_finger_2",
     "boats": 1,
     "beam": 5,
     "water_box": [
-     118,
-     132,
-     -5.315,
-     -0.5
+     99.1,
+     104.5,
+     13.941,
+     22.3
     ],
     "bed": -4.2,
     "water": {
@@ -1860,23 +1959,23 @@
     "id": "berth.epw_float_b",
     "what": "a local lobster boat",
     "x": [
-     100,
-     114
+     92.5,
+     97.9
     ],
-    "y": 0,
-    "heading": "E",
+    "y": 22.6,
+    "heading": "N",
     "abreast": 1,
     "maxLength": 13,
     "maxDraught": 1.4,
-    "side": "N",
-    "float": "float.epw_1",
+    "side": "E",
+    "float": "float.epw_finger_1",
     "boats": 1,
     "beam": 5,
     "water_box": [
-     100,
-     114,
-     0.5,
-     5.315
+     92.5,
+     97.9,
+     13.941,
+     22.3
     ],
     "bed": -4.2,
     "water": {
@@ -1891,23 +1990,23 @@
     "id": "berth.epw_float_c",
     "what": "a local lobster boat",
     "x": [
-     116,
-     130
+     84.1,
+     89.5
     ],
-    "y": 0,
-    "heading": "E",
+    "y": 22.6,
+    "heading": "N",
     "abreast": 1,
     "maxLength": 13,
     "maxDraught": 1.4,
-    "side": "N",
-    "float": "float.epw_1",
+    "side": "W",
+    "float": "float.epw_finger_1",
     "boats": 1,
     "beam": 5,
     "water_box": [
-     116,
-     130,
-     0.5,
-     5.315
+     84.1,
+     89.5,
+     13.941,
+     22.3
     ],
     "bed": -4.2,
     "water": {
@@ -1922,23 +2021,23 @@
     "id": "berth.epw_float_d",
     "what": "a local lobster boat",
     "x": [
-     100,
-     114
+     114.1,
+     119.5
     ],
-    "y": -14,
-    "heading": "E",
+    "y": 22.6,
+    "heading": "N",
     "abreast": 1,
     "maxLength": 13,
     "maxDraught": 1.4,
-    "side": "S",
-    "float": "float.epw_2",
+    "side": "W",
+    "float": "float.epw_finger_3",
     "boats": 1,
     "beam": 5,
     "water_box": [
-     100,
-     114,
-     -19.315,
-     -14.5
+     114.1,
+     119.5,
+     13.941,
+     22.3
     ],
     "bed": -4.2,
     "water": {
@@ -1953,23 +2052,23 @@
     "id": "berth.epw_float_e",
     "what": "skiffs and dories",
     "x": [
-     116,
-     142
+     122.5,
+     126.9
     ],
-    "y": -14,
-    "heading": "E",
+    "y": 22.6,
+    "heading": "N",
     "abreast": 1,
-    "maxLength": 7.2,
-    "maxDraught": 0.5,
-    "side": "S",
-    "float": "float.epw_2",
+    "maxLength": 9,
+    "maxDraught": 0.9,
+    "side": "E",
+    "float": "float.epw_finger_3",
     "boats": 1,
     "beam": 2.6,
     "water_box": [
-     116,
-     142,
-     -17.772,
-     -14.5
+     122.5,
+     126.9,
+     16.513,
+     22.3
     ],
     "bed": -4.2,
     "water": {
@@ -1978,7 +2077,7 @@
      "mean": 4.2,
      "spring_high": 6.4
     },
-    "under_keel_at_lowest": 1.5
+    "under_keel_at_lowest": 1.1
    }
   ]
  },
@@ -2038,28 +2137,49 @@
    "width": 5.8,
    "pts": [
     [
-     210,
-     97
+     268,
+     98
+    ],
+    [
+     244,
+     97.6
+    ],
+    [
+     230,
+     95
+    ],
+    [
+     226.2,
+     92.2
+    ],
+    [
+     219,
+     87
     ],
     [
      214,
-     86
+     75
+    ],
+    [
+     214,
+     69.4
     ],
     [
      214,
      60
-    ],
-    [
-     214,
-     48
     ]
    ],
    "z": [
-    7,
-    6.5,
-    3.6,
-    3.5
-   ]
+    7.2,
+    7.15,
+    7.06,
+    6.98,
+    6.02,
+    4.7,
+    4.1,
+    3.9
+   ],
+   "note": "leaves the island road before the street begins, so nothing heavy drives past the shops"
   },
   {
    "id": "road.epw.back",
@@ -2070,19 +2190,27 @@
    "pts": [
     [
      214,
-     48
-    ],
-    [
-     206,
-     56
-    ],
-    [
-     194,
      66
     ],
     [
-     178,
-     74
+     210,
+     56
+    ],
+    [
+     201,
+     50
+    ],
+    [
+     190,
+     51
+    ],
+    [
+     180,
+     58
+    ],
+    [
+     170,
+     68
     ],
     [
      160,
@@ -2113,7 +2241,21 @@
      36.5
     ]
    ],
-   "z": 3.45
+   "z": [
+    4.1,
+    3.78,
+    3.5,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45,
+    3.45
+   ]
   },
   {
    "id": "road.epw.quay",
@@ -2167,6 +2309,10 @@
    "pts": [
     [
      214,
+     60
+    ],
+    [
+     214,
      48
     ],
     [
@@ -2207,6 +2353,7 @@
     ]
    ],
    "z": [
+    3.9,
     3.5,
     3.5,
     3.5,
@@ -2771,24 +2918,25 @@
      -140
     ],
     [
-     58,
-     -148
+     64,
+     -150
     ],
     [
-     55,
-     -155
+     70,
+     -158
     ],
     [
-     53,
-     -162
+     71,
+     -166
     ]
    ],
    "z": [
     4.2,
-    3.6,
-    2.7,
-    1.5
-   ]
+    3.1,
+    1.2,
+    -0.7
+   ],
+   "note": "its foot is under water from half tide up"
   },
   {
    "id": "path.epw_field",
@@ -2819,16 +2967,20 @@
    "width": 1.4,
    "pts": [
     [
-     -3,
-     152
+     -2.4,
+     154.4
     ],
     [
      4,
-     170
+     163
     ],
     [
-     20,
-     184
+     16,
+     172
+    ],
+    [
+     34,
+     181
     ],
     [
      80,
@@ -2850,6 +3002,17 @@
      336,
      140
     ]
+   ],
+   "z": [
+    13.6,
+    11.4,
+    8.2,
+    4.8,
+    3.6,
+    3.2,
+    3.5,
+    3.8,
+    9.2
    ]
   },
   {
@@ -5357,10 +5520,10 @@
      260
     ]
    ],
-   "to": null,
+   "to": "region.strait_west",
    "bed": -10,
    "shut": true,
-   "note": "the strait: the fleet goes out here. No region is drawn there yet, so the edge holds the mover; the boats that go fishing leave and come back by it"
+   "note": "the strait: the fleet goes out here, and past it run the great ships. No region is drawn there yet, so the edge holds the mover; the boats that go fishing leave and come back by it"
   },
   {
    "id": "door.epw_island_road",
@@ -5386,8 +5549,8 @@
     "id": "keyscene.epw_landfall",
     "name": "landfall in fog",
     "box": [
-     -254,
-     -229,
+     -254.5,
+     -229.5,
      107.2,
      121.2
     ],
@@ -5398,10 +5561,10 @@
     "id": "keyscene.epw_gap",
     "name": "the gap in the breakwater",
     "box": [
-     -250.5,
-     -225.5,
-     -33.6,
-     -19.6
+     -245.5,
+     -220.5,
+     -38.5,
+     -24.5
     ],
     "hour": "day"
    },
@@ -5446,8 +5609,8 @@
     "id": "keyscene.epw_street",
     "name": "the street in summer",
     "box": [
-     -66.5,
-     -41.5,
+     -80.5,
+     -55.5,
      95,
      109
     ],
@@ -5470,10 +5633,10 @@
     "id": "keyscene.epw_storm",
     "name": "a storm day, the whole fleet in",
     "box": [
-     -8.5,
-     16.5,
-     -54,
-     -40
+     33.5,
+     58.5,
+     -58,
+     -44
     ],
     "hour": "storm"
    },
@@ -5892,26 +6055,26 @@
   "waterShare": {
    "spring_low": 0.545,
    "mean": 0.579,
-   "spring_high": 0.596
+   "spring_high": 0.597
   },
   "paintM2": {
-   "Silt": 174179.75,
-   "Grass": 123497.5,
-   "Shelf": 55039,
+   "Silt": 174311.75,
+   "Grass": 123375.25,
+   "Shelf": 55177.5,
    "Dirt": 32060.25,
-   "Heath": 28566.25,
-   "Eelgrass": 28455.75,
-   "Ripple": 14230.25,
-   "Talus": 10889,
-   "Ledge": 5153.75,
-   "Rockweed": 5102.75,
-   "Irishmoss": 4849,
+   "Heath": 28532.25,
+   "Eelgrass": 28485.5,
+   "Ripple": 14202,
+   "Talus": 10889.25,
+   "Ledge": 5087.25,
+   "Rockweed": 5074.75,
+   "Irishmoss": 4852.25,
    "Path": 3001.5,
-   "Shingle": 2897.25,
+   "Shingle": 2832.5,
    "Lawn": 2513.5,
-   "Foreshore": 2244,
-   "Sand": 2042.25,
-   "Marram": 1931.75,
+   "Foreshore": 2211.5,
+   "Sand": 2078.5,
+   "Marram": 1968,
    "Woodsfloor": 1656.5,
    "Tilled": 890
   }
@@ -5921,9 +6084,9 @@
    "file": "EastPointSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1920 x 1040",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 2301099,
-   "fileSha256": "04690e11862f42eb6c5c4a941645287c58078695343bd2b74932f52c4196adf0",
-   "pixelsSha256": "3b1d1e6ce580128257f2f07e7dffa18bace04a90e00f20e111909356577b8cfc"
+   "fileBytes": 2299507,
+   "fileSha256": "0eeaeb2cd6891451674e6e40d45db758cb53c34df1bfac94d54d68971aacb113",
+   "pixelsSha256": "5ac2a3bd17da72e49b4c11bd5cbf38e5c2e158dad0a5e0221127a0469c0be981"
   },
   "still": {
    "file": "EastPointSeabed_StillTex_plan.png",
@@ -5937,49 +6100,49 @@
    "file": "EastPointSplatA.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 91904,
-   "fileSha256": "b490a7bfa3a3ce8ef9bb1ca8d00f4a29ab2203dfe4f7bd7311a1ecd7ba095686",
-   "pixelsSha256": "ab91d662722e952ef1085e14ccd6fd3691d270f5605b720f6e52b7e2dfdeec82"
+   "fileBytes": 91558,
+   "fileSha256": "8e25eddd93de857426c1be404c7cf63f1cddcbf999324f4d034eed41061429b0",
+   "pixelsSha256": "08705d01d6dbcf86060ecf7247179fe9be3a5cf32e1a70684f8886b8f3a5fff5"
   },
   "splatB": {
    "file": "EastPointSplatB.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 135041,
-   "fileSha256": "d76e5a0a3c6caf3db513f755628ecf764fbe2983f9194fd504acf65aae220c9f",
-   "pixelsSha256": "b4b25ba227c9f939b1becce9b69e9eb7fcf09dd160645ae6ddc074a99296485e"
+   "fileBytes": 135216,
+   "fileSha256": "b5895c0c84d6f2f4a365dbab9653ed9685896891bafebbecf14c9c4355bd09a9",
+   "pixelsSha256": "a003135f477589345016b9d3e1ef3f3c50ff666275fc40ec2e7c075d81262d67"
   },
   "splatC": {
    "file": "EastPointSplatC.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Marsh, Sedge, Foreshore, Talus",
-   "fileBytes": 15327,
-   "fileSha256": "d1c803d7cdec2ec313ccbb236b85948ef6d8fcc28d71207f8cb3dc4fe6b01578",
-   "pixelsSha256": "edaf91ea5ceb70bd5eb2d147b5339792bff8e76b32c49f5ef341f9a689da460c"
+   "fileBytes": 15232,
+   "fileSha256": "407eacd693c01ca0d3a6e0c22412edd83d9642211de987fcd6046e27162b3f78",
+   "pixelsSha256": "038cc31f10c777ff8176f1a0618a333cc7757278b3c7ad23abec467344ea4a17"
   },
   "splatD": {
    "file": "EastPointSplatD.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 22164,
-   "fileSha256": "159b1c05703bb9731e52c2d1403223e4257be9e324ca2de12fd75be8babaf0ec",
-   "pixelsSha256": "015f76c263a8da6a90c31542ecafa732bf3179b05be682a23325aa12a15307ed"
+   "fileBytes": 21862,
+   "fileSha256": "d3ec2ff80f9c0a8c410930775417b639fe74456b79a71866762f46c04e15b94e",
+   "pixelsSha256": "2b6758b1ba0094f223089a20945aef4abcc7069f4e088c8dd053db3a9eba710e"
   },
   "splatE": {
    "file": "EastPointSplatE.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 52637,
-   "fileSha256": "d0bd68e94db66ea05aef30da8344253889a5028fa6cbd83b5fa7c01f7ac347a6",
-   "pixelsSha256": "30e8ebe774009af6438f3a92b73264c441fa7916cd9f4739289b49e86418cb93"
+   "fileBytes": 52695,
+   "fileSha256": "7bffdf9ee6b6e9dedfa95da9a0dffef919c301aa061d74e64eb0c02bf3fc85eb",
+   "pixelsSha256": "979a263544766cc21ccc0b3fabe54ef5e099568e05f48231bb2661e72f764f62"
   },
   "splatF": {
    "file": "EastPointSplatF.png",
    "format": "8-bit RGBA, straight, 1920 x 1040",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 40563,
-   "fileSha256": "76a36523b87e06094640e82f58e4e611a5cada0c3a950a3268b77c7bccd54a49",
-   "pixelsSha256": "4880e5aa12995de4ca03bec24b3816713e8902d2b7312ba93813c6da9b593155"
+   "fileBytes": 40500,
+   "fileSha256": "7dd815b30b64856a11bafe28b2378b7f588ec08825e4e42a3d8a08f43a05168b",
+   "pixelsSha256": "9d18a102891242d2b6affce2d2220a349f13c3242de90374b1bf803ac2beb908"
   }
  }
 }

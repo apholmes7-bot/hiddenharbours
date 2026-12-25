@@ -7,14 +7,14 @@ module.exports = { name: 'auction_hall', lot: 'lot.epw_auction', draw() {
   const L = A.piece('auction_hall', 1860, 660, { px: 930, py: 630 }), d = L.day, R = rng('hall');
   /* the main roof, and through it the lantern */
   const main = B.roofEW(L, { x0: -28, x1: 28, depth: 17, eave: 4.5, ridge: 7.8, key: 'ahM', near: { kind: 'seam', ramp: 'galv', step: 4, laps: 2, pitch: 13 }, cap: ['galv', 6] });
-  F.patch(L, main.x0 + 212, main.eave - 74, 65, 58, { ramp: 'galv', step: 6 }); F.patch(L, main.x0 + 1462, main.eave - 120, 52, 44, { ramp: 'galv', step: 2 }); F.patch(L, main.x0 + 1254, main.eave - 60, 39, 34, { ramp: 'coat', step: 4 });
+  F.patch(L, main.x0 + 212, main.eave - 74, 65, 58, { ramp: 'galv', step: 6 }); F.patch(L, main.x0 + 1462, main.eave - 120, 52, 44, { ramp: 'galv', step: 2 }); F.patch(L, main.x0 + 1560, main.eave - 64, 39, 34, { ramp: 'coat', step: 4 });
   for (const [x, w, l] of [[118, 26, 80], [402, 14, 60], [980, 26, 96], [1330, 13, 70], [1640, 26, 84]]) F.track(L, main.x0 + x, main.ridge + 60, w, l, 'ah' + x);
   /* the place's own name, brushed on the sheets in white and half worn off; each letter follows the seams */
-  { const s = 'EAST POINT', lw = 78, lh = 84, gap = 34, t = 15, w = K.textWidth(s, lw, gap) , x0 = Math.round(L.px - w / 2) + 6, y0 = main.eave - 104, tmp = new K.Canvas(L.w, L.h); K.text(tmp, x0, y0, s, 1, lw, lh, gap, t); const worn = rng('worn'); const col = {}; L.flush(() => { for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { if (!tmp.d[y * L.w + x]) continue; const q = Math.floor((x - main.x0) / 13); if (!(q in col)) col[q] = worn.i(0, 9); const seam = (x - main.x0) % 13 === 12, gone = col[q] > 7 && y > y0 + 40 + col[q] * 3; d.set(x, y, c('white', gone ? 1 : seam ? 2 : col[q] > 5 ? 3 : 4)); } }); }
+  { const s = 'EAST POINT', lw = 78, lh = 84, gap = 34, t = 15, w = B.spelt(s, lw, gap, t), x0 = Math.round(L.px - w / 2), y0 = main.eave - 130, tmp = new K.Canvas(L.w, L.h); B.spell(tmp, x0, y0, s, 1, lw, lh, gap, t); const worn = rng('worn'); const col = {}; L.flush(() => { for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { if (!tmp.d[y * L.w + x]) continue; const q = Math.floor((x - main.x0) / 13); if (!(q in col)) col[q] = worn.i(0, 9); const seam = (x - main.x0) % 13 === 12, gone = col[q] > 7 && y > y0 + 40 + col[q] * 3; d.set(x, y, c('white', gone ? 1 : seam ? 2 : col[q] > 5 ? 3 : 4)); } }); }
   /* the lantern: a row of small panes, its own low roof */
-  const lw = B.wall(L, { x0: -24, x1: 24, n0: 5.6, z0: 6.55, z1: 8.7 }); F.boards(L, lw.x, lw.y, lw.w, lw.h, 'brine', 2, { course: 60, key: 'lan', under: 3, damp: 3 });
+  const lw = B.wall(L, { x0: -24, x1: 24, n0: 5.6, z0: 6.55, z1: 8.7 }); B.only(L, lw.x, lw.y, lw.w, lw.h, () => F.boards(L, lw.x, lw.y, lw.w, lw.h, 'brine', 2, { course: 60, key: 'lan', under: 3, damp: 3 }));
   for (let k = 0; k < 24; k++) { const x = lw.x + 8 + k * 64; G.window(L, x, lw.y + 8, 50, lw.h - 15, { t: 2, frame: ['white', 3], cols: 4, bar: 1, sill: false, light: 'warm', lit: !(k % 7 === 5), key: 'lan' + k }); }
-  L.slope(0, 4.5, 3.3 / 8.5); d.shadeRect(lw.x, lw.foot, lw.w, 3, -1);
+  L.slope(0, 4.5, 3.3 / 8.5); d.rect(lw.x - 2, lw.foot, lw.w + 4, 3, c('galv', 3)); d.rect(lw.x - 2, lw.foot, lw.w + 4, 1, c('galv', 6));   // the flashing at its foot
   const lan = B.roofEW(L, { x0: -24, x1: 24, n0: 5.6, depth: 5.8, eave: 8.7, ridge: 9.7, over: .5, end: .45, key: 'ahL', near: { kind: 'seam', ramp: 'galv', step: 5, laps: 1, pitch: 13 }, cap: ['galv', 7] });
   for (const x of [-18, -9, 9.5, 18]) F.ridgeVent(L, L.at(x)[0] - 22, lan.ridge + 14, 44);
   /* the clock and the bell: a square tower astride the lantern, boarded below, louvred above, a small hipped cap */
@@ -27,7 +27,7 @@ module.exports = { name: 'auction_hall', lot: 'lot.epw_auction', draw() {
   const r = B.wall(L, { x0: -28, x1: 28, z1: 4.5 }), run = []; if (r.y < main.eave + 1) { r.h -= main.eave + 1 - r.y; r.y = main.eave + 1; }   // under the roof's edge, not over it
   B.shoreWall(L, r, { key: 'ahw', tar: 24, foot: 7, step: 4 }); F.gutter(L, main.x0, main.eave - 1, main.x1 - main.x0, 'galv', 4);
   /* the board stands on the eave over the middle door, on two iron legs, clear of the painted name */
-  L.front(-.4); { const x = L.at(0)[0] - 72, y = main.eave - 33; for (const q of [18, 122]) { d.rect(x + q, y + 24, 3, 11, c('char', 3)); } T.board(L, x, y, 144, 26, 'AUCTION', { face: ['white', 4], ink: ['brine', 0], edge: ['brine', 2], lw: 12, lh: 16, gap: 5, wear: true }); d.shadeRect(x + 6, main.eave - 6, 140, 4, -1); } L.front(0);
+  L.front(-.4); { const x = L.at(0)[0] - 72, y = main.eave - 33; for (const q of [18, 122]) { d.rect(x + q, y + 24, 3, 11, c('char', 3)); } T.board(L, x, y, 144, 26, 'AUCTION', { face: ['white', 4], ink: ['brine', 0], edge: ['brine', 2], lw: 12, lh: 16, gap: 5, wear: true }); } L.front(0);
   const doorY = L.at(0, 0, H)[1], dh = r.foot - doorY - 3;
   d.rect(r.x + 6, doorY - 9, r.w - 12, 3, c('char', 5)); d.rect(r.x + 6, doorY - 7, r.w - 12, 1, c('char', 1));                  // the rail the doors hang from
   for (let k = 1; k <= DOORS; k++) { const cx = L.at((k - 5) * PITCH)[0], w = Math.round(W * 32), x = cx - w / 2, open = OPEN[k] || 0, gap = Math.round(w * open);

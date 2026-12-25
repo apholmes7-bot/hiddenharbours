@@ -19,7 +19,7 @@ const zline = (x, y, pts, z) => { let bd = 1e9, bz = 0, s = 0, bs = 0;
 const lineY = (l, x) => { for (let i = 1; i < l.length; i++) if (x <= l[i][0]) return lerp(l[i - 1][1], l[i][1], clamp((x - l[i - 1][0]) / (l[i][0] - l[i - 1][0]), 0, 1)); return l[l.length - 1][1]; };
 const near = (x, y, pts, m) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [a, b] of pts) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } return x > x0 - m && x < x1 + m && y > y0 - m && y < y1 + m; };
 
-const WAYS = P.roads.concat(P.lanes, P.paths.filter(p => p.z)), WALLS = P.quays, APRON = P.apron[0], BW = [P.breakwater.south, P.breakwater.north];
+const HILL = P.roads.filter(r => r.id === 'road.epw.hill'), WAYS = HILL.concat(P.roads.filter(r => !HILL.includes(r)), P.lanes, P.paths.filter(p => p.z)), WALLS = P.quays, APRON = P.apron[0], BW = [P.breakwater.south, P.breakwater.north];
 const wallD = (x, y) => { let d = 1e9; for (const w of WALLS) d = Math.min(d, segd(x, y, w.a, w.b)); return d; };
 
 function plateau(x, y) { // the country before anybody built on it: a low red back rising to the hill behind the street, falling away east and south
