@@ -99,6 +99,7 @@ namespace HiddenHarbours.Fishing
         /// the ones that lie here. Public so a test can drive it.</summary>
         public void OnRegionReported(RegionReported _)
         {
+            _spotsDue = true;
             for (int i = 0; i < _live.Count; i++)
                 if (_live[i] != null) Mark(_live[i], IsInThisWater(_live[i]));
         }
@@ -117,6 +118,86 @@ namespace HiddenHarbours.Fishing
                 _marked.Remove(trap.InstanceId);
                 EventBus.Publish(new TrapRemoved(trap.InstanceId));
             }
+        }
+
+        // ---- pots that lie where there is no water ----------------------------------------------
+
+        /// <summary>Frames a region's ground must stand unchanged before the pots in it are looked at, so a region
+        /// that is only half switched on is never read.</summary>
+        public const int SettleFrames = 30;
+        /// <summary>How much shoaler than the kind's least depth a spot must be, at the highest tide, to count as no
+        /// water: more than any rounding between the set and the look.</summary>
+        private const float ShoalMarginMeters = 0.1f;
+
+        private bool _spotsDue;
+        private int _settled;
+        private string _settlingRegion;
+        private ITidalTerrain _settlingGround;
+
+        private void Update() => TickSpots();
+
+        /// <summary>Once after each entry into a region or load: when its ground has stood still for
+        /// <see cref="SettleFrames"/> and the game is being played, look at the pots there. Public so a test can
+        /// step it.</summary>
+        public void TickSpots()
+        {
+            if (!_spotsDue) return;
+            string here = GameServices.CurrentRegionId;
+            ITidalTerrain ground = GameServices.TidalTerrain;
+            if (string.IsNullOrEmpty(here) || ground == null || ShellFlow.AtTitle) { _settled = 0; return; }
+            if (here != _settlingRegion || !ReferenceEquals(ground, _settlingGround))
+            {
+                _settlingRegion = here;
+                _settlingGround = ground;
+                _settled = 0;
+                return;
+            }
+            if (++_settled < SettleFrames) return;
+            _spotsDue = false;
+            _settled = 0;
+            _settlingRegion = null;
+            _settlingGround = null;
+            ReturnPotsOutOfTheWater();
+        }
+
+        /// <summary>
+        /// Older games wrote every pot down as St Peters', wherever it was set. Read there, such a pot can lie on
+        /// land, where nobody can haul it and it still counts as set. So a pot of THIS region whose spot has too
+        /// little water for its kind even at the highest tide goes back to the locker with its bait, and he is told
+        /// once. A spot any tide covers deep enough is never touched, so a pot he set himself stays: he could only
+        /// set it with that much water over the ground. Returns how many went back.
+        /// </summary>
+        public int ReturnPotsOutOfTheWater()
+        {
+            string here = GameServices.CurrentRegionId;
+            ITidalTerrain ground = GameServices.TidalTerrain;
+            IEnvironmentService env = GameServices.Environment;
+            List<PlacedTrapDto> rows = GameServices.Save?.Current?.PlacedTraps;
+            if (string.IsNullOrEmpty(here) || ground == null || env == null || rows == null) return 0;
+
+            TideProfile tide = env.ActiveTideProfile;
+            float highest = Mathf.Max(tide.MeanLevel + Mathf.Abs(tide.Amplitude),
+                                      env.WaterLevelAt(GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0));
+            int back = 0;
+            bool baited = false;
+            for (int i = _live.Count - 1; i >= 0; i--)
+            {
+                PlacedTrap trap = _live[i];
+                if (trap == null || trap.Trap == null || trap.RegionId != here) continue;
+                float depth = TidalExposure.WaterDepth(highest, ground.ElevationAt(trap.transform.position));
+                if (float.IsNaN(depth) || float.IsInfinity(depth)) continue;   // no ground to read: not a reason
+                if (depth + ShoalMarginMeters >= trap.Trap.MinSoakDepthMeters) continue;
+                int row = rows.FindIndex(d => d.InstanceId == trap.InstanceId);
+                if (row < 0) continue;
+                string bait = rows[row].BaitId;
+                RemoveTrap(trap);
+                back++;
+                if (string.IsNullOrEmpty(bait)) continue;
+                PutBaitBack(bait);
+                baited = true;
+            }
+            if (back > 0) EventBus.Publish(new DevNotice(FishingStrings.PotsBackFromDryGround(back, baited)));
+            return back;
         }
 
         private Transform Parent => _trapParent != null ? _trapParent : transform;
@@ -445,6 +526,8 @@ namespace HiddenHarbours.Fishing
         public void RestoreFromSave(SaveData data)
         {
             ClearLive();
+            _spotsDue = true;
+            _settled = 0;
             if (data?.PlacedTraps == null) return;
 
             for (int i = 0; i < data.PlacedTraps.Count; i++)

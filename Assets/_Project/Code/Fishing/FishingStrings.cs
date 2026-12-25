@@ -50,6 +50,12 @@ namespace HiddenHarbours.Fishing
         public static string PotPutAway(bool onTheStack)
             => onTheStack ? "The empty pot goes back on the stack." : "The empty pot goes back with your others.";
 
+        /// <summary>Pots of an older game that lay where there is no water are his again.</summary>
+        public static string PotsBackFromDryGround(int pots, bool baited)
+            => (pots == 1 ? "One of your pots had ended up out of the water. She's back with your others"
+                          : pots + " of your pots had ended up out of the water. They're back with your others")
+               + (baited ? ", bait and all." : ".");
+
         /// <summary>A keeper there is no room for, the first time he holds it.</summary>
         public const string NoRoomForKeeper =
             "No room for it — set a crate or a bucket close by, or HOLD again to let it go.";
