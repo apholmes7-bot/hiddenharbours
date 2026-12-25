@@ -54,7 +54,7 @@ The city is brick and does every trade. New Scotland is grey granite and moves c
 
 The last three stand where the world chart of 25 December puts them, and have a plan of their own now. None of them is in the game yet. The strait's bed meets ours: 10 m down to the centimetre along the flat, and within 16 cm on the slope at the west end.
 
-**The great ships pass by.** Cargo ships, a gas tanker among them, and two ferries a day sail a lane of 2,654 m through the strait, from Harbour Mouth's sea door at (2280, 179) to New Scotland. Nothing in East Point lies on it: the water along that edge is 10 m deep and holds no buoy, rock or net. The ships keep their course. Every boat out of East Point, yours or the fleet's, gives way and waits south of the lane. The lighthouse and the fog signal serve the lane as well as the harbour. The light stands 304 m from the lane at its nearest and nothing on the point stands before it; the horn is heard for 460 m.
+**The great ships pass by.** Cargo ships, a gas tanker among them, and two ferries a day sail a lane of 2,654 m through the strait, from Harbour Mouth's sea door at (2280, 179) to New Scotland. Nothing in East Point lies on it: the water along that edge is 10 m deep and holds no buoy, rock or net, and a ship at the cargo pier stays 42 m clear of it. The ships keep their course. Every boat out of East Point, yours or the fleet's, gives way and waits south of the lane. The lighthouse and the fog signal serve the lane as well as the harbour. The light stands 304 m from the lane at its nearest and nothing on the point stands before it; the horn is heard for 460 m.
 
 **There is no land between East Point and the city.** The road can only go east, to a part of the island nobody has drawn; a stand of the same low, bent spruce may show there from the sea.
 
@@ -117,6 +117,7 @@ Walls, by their faces: the **landing quay** is rusted steel sheet pile under a c
 | The yard's fitting-out berth | 1 | 28 m | 3.05 m | 1.95 m |
 | **Your own berth**, at the floats | 1 | 14.6 m | 1.45 m | 0.55 m |
 | The other float berths | 5 | 13 m, one of 9 m | 1.4 m | 0.6 m |
+| The cargo pier, now and then | 1 ship | 110 m | 6.5 m | 1.2 m |
 
 At half past nine on a summer evening 26 boats are in, at half past ten in the forenoon 14, your own among them. On a storm day all 30 that are afloat lie in: 15 big ones at the fleet wharf's south side, 9 on its north side, 5 at the floats and one fitting out at the yard. Two more stand ashore.
 
@@ -130,6 +131,7 @@ At half past nine on a summer evening 26 boats are in, at half past ten in the f
 - **The street** runs along the top of a red wall, 7 m up, one side only. The other side is a rail, a gravel walk, and the whole harbour under it. Two stairs go down. Behind the shops a lane runs past sheds, washing, woodpiles and pots.
 - **The hill** has a church and a small school, and the **row**: seven company houses built alike that have grown apart.
 - **The point** has the light, its keeper's house and the fog signal, and on the cliff above the outer basin a **memorial** to those lost at sea: a plain red stone, a flat place for flowers, a bench. No names.
+- **The cargo pier** stands by itself on the north shore, over the hill: a short wooden head with one red derrick, and most days no ship.
 - **Round it**: hay, a potato field, pasture, wire and no hedges; low red cliffs; the old ice pond; tide pools; and a beach with two hulls gone to ribs.
 
 46 buildings.
@@ -138,7 +140,7 @@ At half past nine on a summer evening 26 boats are in, at half past ten in the f
 
 Asphalt from the island becomes the street. One hill road leads down in two wide bends. A lorry comes down, goes west behind the hall, turns by the fuel, and comes back east along the quay **one way**, past the hall, the ice and the plant's court, and out. It never meets another lorry on the quay. Vehicles keep to the right. The walk before the shops is boards; there is no brick here and no kerb.
 
-The gear road goes on past the net loft to the yard and out along the south arm. On foot you can walk the whole of the breakwater, both heads.
+The gear road goes on past the net loft to the yard and out along the south arm. One lane of gravel leaves the hill road by the hay and goes down to the cargo pier; one lorry at a time, with a place to wait. On foot you can walk the whole of the breakwater, both heads.
 
 Checked by code: every door reached dry-shod from your berth, whole lorry trips from the island and back with no bend tighter than 11 m, a court 27 m deep before the plant, no road or lane under water at the highest tide (the foot of the beach path is, from half tide up).
 
@@ -156,6 +158,7 @@ Checked by code: every door reached dry-shod from your berth, whole lorry trips 
 | 21:30 | Lamps on the wharf, a fire in a drum, a few who talk, the rooming house lit, the light turning |
 
 **A storm day.** Nobody sails, nobody sells. The whole fleet lies in, three abreast, every line doubled, spray over the breakwater. There is no sale: the auction hall stands open and empty with its lamps lit, and people wait it out at the door of the fishermen's hall.
+**A ship day.** One day in nine a ship lies at the cargo pier from half past six in the morning to half past six in the evening. She does not come in a storm.
 **Winter.** The berths stay open. Ten boats that would sail in summer stay in. White roofs, white quays and a white hill, and every way people use trodden dark.
 
 The lamps burn from dusk to dawn, at the same hours in every season, and all day in a storm or a fog. Who stands where at each hour, and every lamp, are in `lists/people.json` and `lists/lamps.json`; four hours of it as maps:
@@ -183,6 +186,7 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 - the lightkeeper's log, with the weather of every bad night there has been
 - the memorial above the harbour, where there is nothing to do but stand
 - the seven houses of the row, and who changed what
+- the cargo pier over the hill: bare planks and gulls most days, and one morning a green ship more than four screens long
 
 **Reasons to come in each season.**
 
@@ -199,15 +203,19 @@ Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to
 
 **Which pillars it serves.** P1: the gap, the ledges, the storm day. P2: the step from one boat to a crew. P3: a port that works whether you are there or not. P4: you carry the boxes yourself until you can pay someone to. P5: warm windows behind a hard corner.
 
-## A cargo pier, if you want one
+## The cargo pier
 
-The world chart gives East Point a pier for the cargo roads: a ship of 110 m, a crane, a fuel pipe, lorries over the hill. It is offered here as a plan and a picture, in `docs/art/rigs/east-point-1/cargo-pier/`, and is in none of the lists.
+The world chart gives East Point a pier for the cargo roads. You took the small one, and it is built last: the port is whole without it. A plan and a picture are in `docs/art/rigs/east-point-1/cargo-pier/`.
 
-**Built to the full length the chart has for it, it would hurt.** A solid wall of 124 m is five screens of bare planks, empty on most days, on the one quiet side of the place. And a great ship under a crane is what New Scotland is for.
+![The pier with a ship in](../art/rigs/east-point-1/cargo-pier/cargo-pier.png)
 
-**So here is a smaller one for the same ship.** A short wooden head, 38 m, with one red derrick and a hut. Four posts in the water take her lines. One lane of gravel comes over the hill past the hay, and the pipe goes in the ground to two low tanks behind the net loft. The big ship is a tanker and brings only fuel. Salt, twine, rope and wood for boxes come in a smaller ship of 60 m, which lies at the same head and takes the frozen fish; the derrick and the lorries are for her. You would come on it by the cliff walk: most days a bare pier and gulls, now and then a green ship more than four screens long.
+**What it is.** A short wooden head, 38 m, with one red derrick, a winch house and a hut. Four posts in the water take the ship's lines. One lane of gravel comes over the hill past the hay, and the pipe goes in the ground to two low tanks behind the net loft. The chart's own length, 124 m of solid wall, would have been five screens of bare planks, and a great ship under a crane is what New Scotland is for.
 
-It stands clear of the ships' lane, the harbour and the way in, and you do not see it as you arrive. It costs the quiet of the cliff walk and the farm, and a quarter of one hay field. **My advice: take the small one, and build it last**, or leave it out; East Point does not need it to be East Point.
+**Who comes.** The big ship is a tanker, 110 m, and brings only the fleet's oil. Salt, twine, rope and wood for boxes come in a smaller ship of 60 m, which takes the frozen fish away; the derrick and the lorries are for her. They come by turns, one every ninth day.
+
+**Most days nobody.** One keeps the lamps and the ladders and has a fire in a drum, one mends the derrick, a boy fishes off the edge, and the gulls sit on the posts. You come on it by the cliff walk, and you do not see it as you arrive.
+
+It stands clear of the ships' lane, the harbour and the way in. It costs some of the quiet of the cliff walk and the farm, and a quarter of one hay field.
 
 ## Names, all of them proposals
 

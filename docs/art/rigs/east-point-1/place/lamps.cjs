@@ -7,4 +7,5 @@ for (const [i, [x, y]] of [[-90, 66], [-54, 70], [-10, 70], [24, 66], [58, 73.1]
 for (const [i, [x, y]] of [[168, -78.4], [204, -84], [198, -110], [150, -106]].entries()) L('lamp_yard', x, y, { id: 'lamp.epw_yard_post_' + (i + 1) });
 for (let x = -97, i = 1; x <= 196; x += 22, i++) L('lamp_street', x, 100.3, { id: 'lamp.epw_street_' + i });
 for (const [i, [x, y]] of [[-49.7, 82.6], [55, 82.6], [-2.8, 116], [2.4, 130.4], [48, 132.4], [92, 132.4], [147, 133], [-10, 151], [-206, 99.4], [232, 24.4], [282, 24.6], [330, 24.8], [108.6, 31.4]].entries()) L('lamp_street', x, y, { id: 'lamp.epw_way_' + (i + 1) });
+for (const [c, x, y, id] of require('./pier.cjs').lamps) L(c, x, y, { id: 'lamp.epw_' + id, part: 'cargo_pier', q: { z0: 3.4 } });
 module.exports = { list };

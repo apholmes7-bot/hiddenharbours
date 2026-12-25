@@ -65,6 +65,8 @@ const K = {
     notes: 'tow winch, swinging tow hook and towing bow aft; tyre fenders both sides, rope pudding round the stem; fire monitor on the bridge roof. rig: { tow, hook, doorOpen }' },
   coastal_packet: { boat: 'CoastalPacket', label: 'coastal packet', file: 'cargo-fleet-1/hull-rigs/coastalPacketIsoRig.js', g: 'CoastalPacketIso', draft: 1.9, own: 1, m: [60, 10.4], walk: 'cargo-fleet-1/gameplay/coastalPacketIsoRig.coastal_packet.walk.json',
     notes: 'one long hold with folding covers, a deck crane along the starboard coaming, a foremast derrick to port, a gangway. rig: { hold_1, crane, derrick, davits, gangway, doorOpen }' },
+  tanker: { boat: 'Tanker', label: 'tanker', file: 'cargo-fleet-1/hull-rigs/tankerIsoRig.js', g: 'TankerIso', draft: 2.47, own: 1, m: [110, 17.4], walk: 'cargo-fleet-1/gameplay/tankerIsoRig.tanker.walk.json',
+    notes: 'the longest ship there is: tanks and no hold, pipes and two hose cranes amidships, house aft. She brings fuel to the cargo pier' },
   dory: { boat: 'Dory', label: 'dory', file: 'doryIsoRig.js', g: 'DoryIso', asset: 'DoryIso', m: [4.5, 1.5], open: 1, walk: G + 'doryIsoRig.dory_iso.walk.json', notes: 'rowed; two pairs of tholes, three thwarts, bow painter. oars: resting (default, in the tholes, blades forward), row, trailing, or false for none',
     over: (o) => o.oars === false ? null : { call: (c, d) => c.DoryIso.renderOars(d, { state: o.oars || 'resting', outline: false }) } },
   punt: { boat: 'Punt', label: 'punt', file: FF + 'puntIsoRig.js', g: 'PuntIso', asset: 'PuntIso', own: 1, m: [5.2, 1.58], open: 1, walk: FG + 'puntIsoRig.punt_iso.walk.json', notes: 'oars laid across the thwarts (oars: false for none, row or trailing); rig: { motor: true } hangs her outboard on the stern board instead',

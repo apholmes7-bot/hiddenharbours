@@ -23,8 +23,9 @@ For whoever puts it into the game. Art and plan: `docs/art/rigs/east-point-1/`. 
 2. **The East Water stays 4 m deep, and the dug way with it.** Built that way here.
 3. **The lights' rhythms stand as proposed**, in `sea_lights` in `lists/lamps.json`, written the way the game's reader of lights takes them. The lighthouse is her own: one long white flash every eight seconds. No other light within sight of her may show a single long white flash, because the great ships in the strait steer by her too.
 4. **Heights are stored in one channel of two bytes; the normals stay at full size** until they have been judged in the game. See Memory.
+5. **The cargo pier is taken, the small one, and it is built last.** It is one part that can wait: see "The cargo pier" below.
 
-Taken as recommended where nobody has said otherwise: the big boats' berths at -7.2, the island road shut with a bar, every small name still a proposal. **Open: the cargo pier**, further down. Nothing else waits for it.
+Taken as recommended where nobody has said otherwise: the big boats' berths at -7.2, the island road shut with a bar, every small name still a proposal.
 
 ## What has to be built
 
@@ -47,6 +48,7 @@ Taken as recommended where nobody has said otherwise: the big boats' berths at -
 | Lamps by the sun | the lamps say `dusk to dawn, and all day in a storm or a fog`; the game's one sun decides the hour, the same in every season (up 05:30, down 21:30, full night at 22:00). The two fires in a drum have hours of their own, and are not lit in a storm. Their `night` layer is the fire itself: show it in the `lit` hours, by day too. A lamp on a thing that is not always there carries that thing's `when` |
 | Colliders | every lot has a footprint and a door in `plan.json`, and the door is where it is painted, not in the middle of the front; where a front has several, it is the one the player uses, and `bake/east-point.json` names them all; loose pieces have `metres`, across, deep and high: true metres, but for the floors (`deck_`, `walk_`, `floor_snow`), whose depth is metres of the map. The breakwater's top is walked on; its sides are not |
 | Birds | the rows show where they are seen, as still pictures. Living gulls can stand in for the gull rows: one `BirdHauntDef` each for the hall's quay and the fleet wharf, listed in `BirdHauntLibrary`; then leave the still gulls there out. The eiders, crows and herons of St Peters cannot come here yet: `CoastalFlock` knows only the region of the first place in its list. Until it asks each place for its region, the winter eiders at (-120, 40) stay a still picture |
+| The cargo pier | a deck to walk and drive on over the water, and ships that come now and then: see its own section |
 | Rooms | none is drawn |
 
 ## How it lies on the screen
@@ -74,9 +76,9 @@ Taken as recommended where nobody has said otherwise: the big boats' berths at -
 1. **Ground, water, doors, the light and the breakwater.** A place to sail to: ledges, bell, gap, still water behind it.
 2. **The landing quay**: auction hall, ice house, plant, fuel, harbour office, and rank 0 at the fleet wharf. Sell to the plant's buyer.
 3. **The street and the stairs**: cafe, rooms, outfitter. Somewhere to sleep.
-4. **People, by the hour.** 111 in all, at most 58 of them out at once (56 unless the tide is low), at about twenty to four in summer; or first the 28 who are at the hall's quay at five in the morning, one of them aboard.
+4. **People, by the hour.** 111 in all without the pier's five, at most 58 of them out at once (56 unless the tide is low), at about twenty to four in summer; or first the 28 who are at the hall's quay at five in the morning, one of them aboard.
 5. **The yard and its slip.** 6. **The net loft and the drying field.** 7. **The hill, the row, the farm, the beach.**
-8. **The auction.** 9. **The strait, and the fleet that comes and goes.**
+8. **The auction.** 9. **The strait, and the fleet that comes and goes.** 10. **The cargo pier.**
 
 ## Memory
 
@@ -84,39 +86,52 @@ Nothing compressed: four bytes a pixel for colour and normals, two for a height.
 
 | | MB |
 |---|---|
-| A summer day, colour only | 61 |
-| With normals and heights | 153 |
-| A summer night, everything on | 177 |
-| A winter night, everything on | 214 |
+| A summer day, colour only | 70 |
+| With normals and heights | 175 |
+| A summer night, everything on | 207 |
+| A winter night, everything on | 243 |
 | The ground maps | 53, and in winter 8 for the trodden picture |
 | The reused pieces, colour only | 12, with their winter 23 |
+
+**The cargo pier alone is 22 of the 175, and 29 of a winter night.** Until it is built, East Point needs 153 and 214.
 
 **Import the `_height` pictures as one channel of sixteen bits**, linear, not as colour and not compressed, like the ground's own heights. 0 is empty; any other code is millimetres above -10 m, counted from the ground at the piece's pivot. This took 30 MB off and lost nothing: every pixel was compared with the earlier form.
 
 It is still a lot for one region. Two ways further down, once the light on the normals has been judged in the game:
 
-- **Normals at half size**: 61 to 15 MB, saves 46, and makes a summer day 107. The light on shingles and planks gets a little coarser.
+- **Normals at half size**: 70 to 18 MB, saves 53, and makes a summer day 123. The light on shingles and planks gets a little coarser.
 - **Sheets split by quarter**, so that the farm and the row wait until you walk up the hill.
 
-On disk it is 2.8 MB, and half a megabyte for the reused pieces.
+On disk it is 3.3 MB, and half a megabyte for the reused pieces.
 
-## A cargo pier, offered and not built
+## The cargo pier
 
-Asked for after the rest was done: a pier on the strait side for a ship of 110 m, with one crane, a fuel pipe and a lorry road over the hill. It is in `cargo-pier/`: `cargo-pier-plan.png`, `cargo-pier.png`, the numbers in `offer.cjs`. **Nothing of it is in the plan, the lists or the bake.** Say yes, no, or smaller.
+Taken on 25 December, the small one, to be built last. On the strait side, over the hill: a short wooden head with one derrick, for a ship of 110 m that brings oil and one of 60 m that brings salt, rope, twine and box wood and takes frozen fish. `cargo-pier/cargo-pier-plan.png` and `cargo-pier/cargo-pier.png` show it. The numbers are `pier` and `shipLane` in `ground/plan.json`.
 
-**Built solid to the 124 m in the world chart's numbers, it would hurt the place.** That is five screens of bare planks, empty on most days, on the one quiet side: cliff walk, heath, farm. With a two-lane road and a rail crane, which the chart does not ask for, it would be New Scotland again. So this is smaller, for the same ship.
+**It is one part.** Every row of it, in every list, carries `part: cargo_pier`. Leave those rows out and the port is whole; a check holds that. Three things of it are in the ground already and do no harm alone: the gravel lane over the hill with a gap in the hay's fence, the short lane to the tanks, and a strip of the sea bed dug less than half a metre deeper.
 
 | | |
 |---|---|
-| The ship | The fleet's tanker, 110 m, 17.4 m wide, drawing 6.5; she has tanks and no hold. Dry goods and frozen fish go in the 60 m coastal packet, at the same head. The tanker's middle at own (312, 248), shared (2692, 48), bow east. All of her inside East Point's own rectangle |
-| Water | 7.7 m under every part of her at the lowest tide, after taking less than half a metre off a strip of the bed: x 254 to 370, y 242 to 248, down to -9.9 |
-| The head | 38 m long, deck at +3.4, on piles. One red derrick for five tonnes, a hut, two valves |
-| Her lines | two posts beside her on foot bridges, and two free posts 124 m apart; the harbour's skiff takes the lines out |
-| Trestle and lane | 33 m of trestle on the map, y 200 to 233, one lorry wide and one lorry at a time; 102 m of gravel, 4.2 m wide, with a passing place, off the hill road at (303, 98). Steepest one in ten; one cutting about a metre deep, just above the hill road |
-| Fuel | two pipes along the trestle, then in the ground to two low tanks at (262, 60) and (274, 60), behind the net loft |
-| Clear of | the ships' lane by 43 m, the fishing boats' dug way by 197 m, the nearest house by 16 m |
+| The ships | The tanker, 110 m, 17.4 m wide, drawing 6.5. The coastal packet, 60 m, drawing 5. One at a time, bow east. The game has both boats, `Tanker` and `CoastalPacket`; their rows name the colours of the rig, `moss-green` and `slate-ochre`, for which the game has no paint yet |
+| How often | `shipDays` in `placements.json`: day 5, then every ninth day, the tanker and the packet by turns. In at half past six in the morning, out at half past six in the evening. If it storms that day nobody comes and the turn is lost. Tune it as you like |
+| Water | 7.7 m along the whole berth at the lowest tide, 1.2 m under the tanker |
+| The head | 38 x 14 m in the world, 38 x 9 on the map, deck at +3.4, on piles. A derrick for five tonnes, a winch house, a hut, two valves |
+| Her lines | two posts beside her on foot bridges, and two that stand free, 124 m apart |
+| Trestle and lane | 34 m of trestle on the map, 6 m wide, one lorry at a time; then 102 m of gravel, 4.2 m wide, with a passing place, to the hill road at (303, 98). Steepest one in ten; at most a metre and a half of cut or fill |
+| Fuel | two pipes along the trestle, then in the ground to two low tanks at (262, 60) and (274, 60) behind the net loft. No pipe is drawn on land |
+| Clear of | the ships' lane by 42 m, the fishing boats' dug way by 197 m, the nearest house by 16 m |
 
-It touches neither harbour, street, fleet nor the first sight of the place. **It costs** the quiet of the cliff walk and the farm, and a quarter of one hay field. The wire fence at y 104.4 needs a gap where the lane goes through: the two lengths at x 298 and 306 go. `node cargo-pier/check.cjs --prove` holds these numbers. **Smaller still:** only the pipe on a narrow walkway and the four posts, no derrick and no lorries; it would do for fuel. If it is taken, build it last. It then needs its own pictures with normals and heights (these are painted for the offer only), a row for how often a ship lies there, and the two changes under "For others".
+What the game side needs for it:
+
+- **A deck over water.** `ground/` has the sea bed under the head, the trestle, the bridges and the tops of the posts. Give the boxes in `pier` a floor at +3.4 to stand on, and an edge.
+- **Order.** The ship lies on the north side, so it is as on the north side of the fleet wharf: she first, then the deck, which hides her near side. The wall row, the four floor rows and everything that stands on them have their `sortY`: wall 241.9, planks 241.8 and just under. The bents, the posts and the bridges carry `built`: they stand in the sea on legs of their own, and their `z` is the deck's.
+- **`ship` in a `when`**: `true` while a ship lies there, `false` while none does, `tanker` or `packet` only for that one, `!tanker` at any other time. It is asked first, with the weather and the season.
+- **`withShip`**: the picture to show while a ship is in. The derrick has two: hook at rest, and swung out over her.
+- **`byTide`**: hoses, gangway and brow run from a deck that stays to a ship that rides. Each has three pictures; take the one for the nearest height of the tide.
+- **She has gangways of her own**, but they hang too high for this deck, so the pier brings its own. Her pipes are 20.2 m behind her middle: that is where the hoses go.
+- **Bringing her in and out** is not drawn. Until the strait is a scene she can lie there in the morning and be gone at night, out of the player's sight.
+
+It touches neither harbour, street, fleet nor the first sight of the place. **It costs** some of the quiet of the cliff walk and the farm, and a quarter of one hay field. The chart's own size, a solid face of 124 m, would have been five screens of bare planks, empty on most days. `node checks/pier.cjs --prove` holds the numbers above.
 
 ## What is a stand-in
 
@@ -155,13 +170,15 @@ Written down here and changed nowhere.
 8. The ground east of us, x 2860 to 3320, is no gap: about 72 percent of it is land by its own heights, and our road runs into it. Do not widen Strait East over it.
 9. The four signs of a shut edge, as listed for that same side, reach across the lane, which runs only 35 to 77 m from it. There only the shore should hold you.
 
-**The world chart:** our light stands at (2148, -95) and the horn at (2147, -107), not at (2168, -94) and (2152, -102). If the cargo pier is taken: the ship's middle at (2692, 48), and a head of 38 m with posts 124 m apart in place of a face of 124 m. The strait then needs a call at East Point in one ship's round.
+**The world chart:** our light stands at (2148, -95) and the horn at (2147, -107), not at (2168, -94) and (2152, -102). The cargo pier: a head of 38 m and posts 124 m apart in place of a face of 124 m, with the tanker's middle at (2692, 48) and the packet's at (2684, 46).
+
+**The strait, for the pier:** a call at East Point in the round of the tanker and of the coastal packet, every ninth day by turns. In from the lane before half past six in the morning, out after half past six in the evening. Both leave the near side of the lane and come back to it; nothing else of the strait's needs to move.
 
 **The bell buoy and the two nearest of Harbour Mouth's lit green cans**, 357 and 373 m off, all flash green every four seconds, as every lit port-hand mark in the game does. The rhythms are settled, so she keeps hers, and her bell tells her. If they are mixed up when it is played, `Fl(2) G 6s` would be her own.
 
 ## Checked, and not checked
 
-Checked by code, and each check but the last shown to fail when its subject is spoilt: seams to the centimetre; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; no two boats, buildings or things in one another; nothing standing in a road, a lane or a path; doors reached dry-shod from your berth; whole lorry trips with no bend under 11 m; traffic on the right and off the boardwalk; nobody in two places at once, a third hidden behind something, or aboard a boat that is out; the same ship never at two berths; no boat coming or going in a storm; deck lights on before each boat sails and never two at once; roads that stay on their line however the curve is drawn, and no drop beside them; the trodden ways of winter all joined to one another; every mooring line on a bollard, a cleat or a neighbour's rail; the ships' lane clear and within reach of light and horn; no light without a lamp; no half-clear pixel; every reused piece has its picture; no outline shared with Nine Mile Creek; and last, everything drawn a second time and the same to the byte. That East Point cannot be taken for New Scotland or the city was judged by eye, on sheet 10.
+Checked by code, and each check but the last shown to fail when its subject is spoilt: seams to the centimetre; every boat afloat at the lowest tide in her berth, with the bed read under the whole of her; no two boats, buildings or things in one another; nothing standing in a road, a lane or a path; doors reached dry-shod from your berth; whole lorry trips with no bend under 11 m; traffic on the right and off the boardwalk; nobody in two places at once, a third hidden behind something, or aboard a boat that is out; the same ship never at two berths; no boat coming or going in a storm; deck lights on before each boat sails and never two at once; roads that stay on their line however the curve is drawn, and no drop beside them; the trodden ways of winter all joined to one another; every mooring line on a bollard, a cleat or a neighbour's rail; the ships' lane clear and within reach of light and horn; no light without a lamp; no half-clear pixel; every reused piece has its picture; no outline shared with Nine Mile Creek; the port whole with the pier left out, and both its ships afloat, on their lines and with every hose, gangway and gate where the pier meets them; and last, everything drawn a second time and the same to the byte. That East Point cannot be taken for New Scotland or the city was judged by eye, on sheet 10.
 
 The bed along the strait is checked against a strip of the strait's own heights, kept as `ground/neighbour_StraitWest_south_edge.png`. If the strait's plan changes at that wall, take the strip again.
 

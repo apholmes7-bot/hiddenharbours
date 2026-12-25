@@ -48,7 +48,8 @@ P.dredges = [ // polygons, dredged to bed with a side of 1 in 2.2 outside
   { id: 'dredge.epw_north', name: 'the inner basin, north side', poly: [[-100, 30], [84, 30], [84, -28], [-100, -28]], bed: -5.8 },
   { id: 'dredge.epw_small', name: 'the small boats\' corner', poly: [[60, 30], [122, 30], [142, 4], [142, -28], [60, -28]], bed: -4.2 },
   { id: 'dredge.epw_fleet', name: 'the fleet\'s water', poly: [[-100, -44], [145.5, -44], [145.5, -64], [130, -80], [-100, -92]], bed: -7.2 },
-  { id: 'dredge.epw_slip', name: 'the water off the slip', poly: [[60, -78], [112, -80], [112, -100], [60, -98]], bed: -5.8 }];
+  { id: 'dredge.epw_slip', name: 'the water off the slip', poly: [[60, -78], [112, -80], [112, -100], [60, -98]], bed: -5.8 },
+  { id: 'dredge.epw_pier', name: 'the strip along the cargo pier', poly: [[254, 242], [370, 242], [370, 248], [254, 248]], bed: -9.9 }];
 
 /* ---- the yard's slip: rails running east and west, so a hull on the cradle lies broadside to the player ---- */
 P.slip = { id: 'slip.epw', axis: 'east and west', y: -90, half: 2.7, foot: { x: 108, z: -4.6 }, head: { x: 206, z: 3.5 }, level: { from: 172, z: 3.5 }, cradle: 184, length: 98, slope: '1 in 7.9 from the foot to x 172, then level', takes: 'boats to 28 m and 3.1 m draught at the top of the tide', winch: [212, -90] };
@@ -85,7 +86,10 @@ P.lanes = [
   { id: 'lane.epw_back_west', name: 'and west of it, to the yard of the rooming house', surface: 'gravel', width: 2.8, pts: [[-3.1, 122.4], [-10, 122.8], [-30, 123.2], [-64, 122.4], [-91, 121]], z: [10, 9.1, 7.4, 7.1, 7.1] },
   { id: 'lane.epw_gear', name: 'before the net loft and the gear stores', surface: 'gravel', width: 3.6, pts: [[214, 22], [252, 22.4], [366, 23]], z: [3.5, 3.7, 4.3] },
   { id: 'lane.epw_east', name: 'to the hay barn', surface: 'gravel', width: 3, pts: [[424, 86.6], [430, 104], [436, 125]], z: [7.6, 8, 8.4] },
-  { id: 'lane.epw_farm', name: 'the farm lane', surface: 'gravel', width: 3, pts: [[330, 98], [334, 118], [336, 140]], z: [7.6, 8.4, 9.2] }];
+  { id: 'lane.epw_farm', name: 'the farm lane', surface: 'gravel', width: 3, pts: [[330, 98], [334, 118], [336, 140]], z: [7.6, 8.4, 9.2] },
+  { id: 'lane.epw_pier', name: 'over the hill to the cargo pier', surface: 'gravel', width: 4.2, pts: [[303, 98], [302.7, 101.6], [302.2, 105], [301.4, 112], [300, 128], [299.6, 146], [300, 164], [301.4, 182], [302, 200]], z: [7.43, 7.46, 7.75, 8.45, 8.3, 8.2, 6.9, 5.1, 3.4], note: 'one lorry wide; whoever comes up waits at the passing place' },
+  { id: 'lane.epw_pier_pass', name: 'its passing place', surface: 'gravel', width: 4, pts: [[299, 113], [297.6, 117], [297.4, 127], [298.6, 131]], z: [8.44, 8.4, 8.31, 8.28] },
+  { id: 'lane.epw_tanks', name: 'to the fuel tanks', surface: 'gravel', width: 3.4, pts: [[214, 54], [224, 51.6], [240, 50.6], [284, 50.6]], z: [3.7, 3.85, 4.1, 5.1], note: 'the oil lorry backs in' }];
 /* back yards, worn to earth where people work and hang and stack */
 P.yards = [[[-90, 113], [-66, 111], [-38, 112], [-8, 112], [-6, 121], [-40, 122.6], [-90, 121]], [[8, 115], [34, 112], [64, 112], [104, 111], [138, 113], [140, 121.6], [84, 122.6], [8, 122.6]], [[18, 140], [124, 140], [125, 151], [100, 157], [60, 155], [18, 156]]];
 P.paths = [
@@ -98,7 +102,7 @@ P.paths = [
   { id: 'path.epw_breakwater_s', name: 'the walk on the long arm', width: 1.6, pts: [[60, -140], [0, -138], [-44, -146], [-74, -152], [-110, -160], [-158, -160], [-200, -146], [-228, -116], [-240, -80], [-242, -38]], z: [4.2, 4.3, 4.5, 4.6, 4.6, 4.6, 4.6, 4.6, 4.6, 4.6] },
   { id: 'path.epw_beach', name: 'down to the old hulls', width: 1.6, pts: [[60, -140], [64, -150], [70, -158], [71, -166]], z: [4.2, 3.1, 1.2, -.7], note: 'its foot is under water from half tide up' },
   { id: 'path.epw_field', name: 'through the drying field', width: 1.6, pts: [[214, 14], [250, 6], [300, -4], [318, -22]] },
-  { id: 'path.epw_cliff', name: 'the cliff walk', width: 1.4, pts: [[-2.4, 154.4], [4, 163], [16, 172], [34, 181], [80, 184], [150, 192], [240, 190], [330, 194], [336, 140]], z: [13.6, 11.4, 8.2, 4.8, 3.6, 3.2, 3.5, 3.8, 9.2] },
+  { id: 'path.epw_cliff', name: 'the cliff walk', width: 1.4, pts: [[-2.4, 154.4], [4, 163], [16, 172], [34, 181], [80, 184], [150, 192], [240, 190], [301.7, 192.7], [330, 194], [336, 140]], z: [13.6, 11.4, 8.2, 4.8, 3.6, 3.2, 3.5, 4.09, 3.8, 9.2] },
   { id: 'path.epw_church', name: 'to the church and the school', width: 1.6, pts: [[-3, 152], [-18, 147], [-34, 148.6], [-62.5, 144.6]] }, { id: 'path.epw_light_door', name: 'to the light and the keeper\'s house', width: 1.4, pts: [[-232, 103.8], [-222, 101.6], [-206, 101], [-192, 106]] },
   { id: 'path.epw_farm', name: 'the farmyard', width: 1.6, pts: [[322, 144.6], [336, 140], [350, 146.6]] }, { id: 'path.epw_east_house', name: 'to the house by the road', width: 1.4, pts: [[404, 90], [404, 102.6]] },
   { id: 'path.epw_engine', name: 'to the engine shop', width: 2, pts: [[180, -134], [180, -123.4]] }, { id: 'path.epw_paint', name: 'to the paint store', width: 1.6, pts: [[156, -135], [156, -123.4]] },
@@ -140,7 +144,7 @@ P.light = { id: 'light.epw', at: [-232, 105], h: 19, flash: 'one long white flas
 P.woods = [{ id: 'wood.epw_row', kind: 'spruce, bent by the wind', poly: [[138, 140], [168, 136], [184, 150], [170, 164], [142, 160]] }, { id: 'wood.epw_farm', kind: 'spruce, bent by the wind', poly: [[364, 150], [392, 146], [398, 172], [370, 176]] }];
 P.heaths = [{ id: 'heath.epw_point', poly: [[-240, 134], [-176, 134], [-120, 120], [-104, 130], [-88, 186], [-150, 180], [-196, 174], [-226, 156]] }, { id: 'heath.epw_cliffs', poly: [[-88, 176], [0, 176], [40, 188], [104, 184], [170, 194], [236, 190], [300, 200], [360, 196], [420, 202], [480, 196], [480, 180], [300, 178], [180, 172], [60, 164], [0, 160], [-88, 164]] }, { id: 'heath.epw_south', poly: [[104, -166], [180, -188], [290, -186], [392, -190], [480, -196], [480, -160], [380, -150], [260, -152], [170, -156]] }];
 P.fields = [ // windswept: hay and pasture, no hedge; wire and a few posts
-  { id: 'field.epw_nets', kind: 'the drying field', use: 'grass kept short, trodden between the racks', poly: [[222, -36], [312, -30], [330, 18], [222, 20]] }, { id: 'field.epw_hay_a', kind: 'hay', poly: [[244, 106], [320, 106], [312, 140], [306, 172], [240, 168]] }, { id: 'field.epw_hay_b', kind: 'hay', poly: [[400, 118], [476, 114], [476, 172], [404, 174]] },
+  { id: 'field.epw_nets', kind: 'the drying field', use: 'grass kept short, trodden between the racks', poly: [[222, -36], [312, -30], [330, 18], [222, 20]] }, { id: 'field.epw_hay_a', kind: 'hay', poly: [[244, 106], [297, 106], [293, 114], [293, 130], [295.6, 146], [297, 171], [240, 168]] }, { id: 'field.epw_hay_b', kind: 'hay', poly: [[400, 118], [476, 114], [476, 172], [404, 174]] },
   { id: 'field.epw_potato', kind: 'tilled', poly: [[366, 104], [394, 108], [392, 138], [366, 140]] }, { id: 'field.epw_past_a', kind: 'pasture', poly: [[388, 20], [476, 14], [476, 78], [400, 78]] }, { id: 'field.epw_past_b', kind: 'pasture', poly: [[262, -120], [356, -126], [366, -60], [268, -56]] }, { id: 'field.epw_past_c', kind: 'pasture', poly: [[388, -140], [476, -140], [476, -20], [394, -26]] }];
 P.kept = [{ id: 'grass.epw_church', poly: [[-70, 145], [-64, 142.6], [-40, 143.2], [-16, 143.6], [-10, 146], [-9.6, 166], [-14, 171], [-44, 172], [-66, 171], [-71, 166]] }, { id: 'grass.epw_keeper', poly: [[-203, 101.6], [-199, 100], [-184, 99.6], [-179.4, 102], [-179, 120], [-182, 124], [-198, 124.6], [-202.6, 121]] }, { id: 'grass.epw_memorial', poly: Array.from({ length: 20 }, (_, i) => [+(-150 + 12.4 * Math.cos(i * Math.PI / 10)).toFixed(2), +(80.6 + 7.2 * Math.sin(i * Math.PI / 10)).toFixed(2)]) }];
 P.ponds = [{ id: 'pond.epw_ice', name: 'the old ice pond', c: [338, -34], r: [26, 15], surface: 4.4, bed: 2.6, what: 'ice was cut here before the ice house; skating in January' }];
@@ -164,6 +168,22 @@ P.gangway = { id: 'gangway.epw_floats', hinge: [106, 30], top: 3.4, length: 10.2
 const FL = (id, what, f, side, w, max, draught, o) => { const x = [91, 106, 121][f - 1], a = x + side * 1.5; return Object.assign(B(id, what, Math.min(a, a + side * w), Math.max(a, a + side * w), 22.6, 1, max, draught, { heading: 'N', side: side < 0 ? 'W' : 'E', float: 'float.epw_finger_' + f }), o); };
 P.berths.push(FL('own', 'the player\'s own berth, at the gangway\'s foot', 2, 1, 5.4, 14.6, 1.45, { own: true }), FL('float_a', 'a visitor', 2, -1, 5.4, 13, 1.4), FL('float_b', 'a local lobster boat', 1, 1, 5.4, 13, 1.4), FL('float_c', 'a local lobster boat', 1, -1, 5.4, 13, 1.4), FL('float_d', 'a local lobster boat', 3, -1, 5.4, 13, 1.4), FL('float_e', 'skiffs and dories', 3, 1, 4.4, 9, .9));
 
+/* ---- the cargo pier on the strait side. It is built last: the ground, the harbour and every list work without it. A short wooden head on piles, a trestle one lorry wide, four posts in the water for the ships' lines.
+   Its deck is a floor laid over the water, not ground: the height picture has the sea bed under it. Boxes [x0, x1, y0, y1] */
+P.pier = { id: 'pier.epw_cargo', name: 'the cargo pier', part: 'cargo_pier', what: 'for the ship that brings the fleet its oil and the smaller one that brings salt, rope and boxes and takes frozen fish', deck: 3.4, face: 242, root: [302, 200],
+  head: [284, 322, 233, 242], trestle: { box: [299, 305, 199.4, 233], carriage: 3.6, walk: 1.2, bents: 9 }, bridges: [{ from: 275.4, to: 284, y: 240.2 }, { from: 322, to: 342.6, y: 240.2 }],
+  posts: [{ id: 'post.epw_pier_1', at: [250, 236.6] }, { id: 'post.epw_pier_2', at: [274, 241.1], face: true }, { id: 'post.epw_pier_3', at: [344, 241.1], face: true }, { id: 'post.epw_pier_4', at: [374, 236.6] }], postTop: 4.35,
+  derrick: { at: [291.2, 238.4], mast: 11, boom: 19, slew: 16, lift: 52, rest: { slew: -84, lift: 33 }, lifts_t: 5 }, valves: [295.2, 240.4], hut: { at: [318.4, 236.8], size: [4, 3.6] },
+  pipe: { pts: [[295.2, 240.4], [300.1, 233], [300.1, 200], [298.4, 164], [295, 131], [295, 113], [299.2, 102.8], [282, 102.8], [282, 66], [274, 60]], what: 'two pipes on the west side of the trestle, then in the ground: beside the lane, under the hill road once, and down the low bank to the two tanks' },
+  tanks: [{ id: 'tank.epw_1', at: [262, 60], across: 9, high: 4.6 }, { id: 'tank.epw_2', at: [274, 60], across: 9, high: 4.6 }] };
+P.berths.push(B('pier', 'the cargo pier', 256.5, 367.5, 242, 1, 110, 6.5, { side: 'N', beam: 17.4, use: 'one ship at a time, now and then', bedNote: 'a strip along the face taken down by less than half a metre' }));
+/* who lies there, one at a time. middle: x of her middle; bow east, so her starboard side is to the pier. Her side is .4 m of map off the face */
+P.ships = { tanker: { id: 'boat.epw_ship_tanker', hull: 'tanker', scheme: 'moss-green', middle: 312, what: 'brings the oil: two hoses go over the derrick\'s hook to her pipes' }, packet: { id: 'boat.epw_ship_packet', hull: 'coastal_packet', scheme: 'slate-ochre', middle: 304.2, rig: { hold_1: 1 }, what: 'brings salt, rope, twine and box wood; takes frozen fish' } };
+/* decks laid over the water on piles: [x0, x1, y0, y1]. Whoever stands on one stands 3.4 m over mean water, whatever the height picture has under it */
+P.decks = [[-84, 146, -44, -28], P.pier.head, P.pier.trestle.box]; P.onDeck = (x, y) => P.decks.some(([a, b, c, d]) => x > a && x < b && y >= c && y <= d);
+/* the ships' lane in the strait, from that region's own plan, in world metres: its middle, and half its width */
+P.shipLane = { region: 'region.strait_west', middle: [[2400, 179], [3380, 90]], half: 45 };
+
 P.doors = [
   { id: 'door.epw_east_water', kind: 'sea', edge: 'west, the whole wall', span: [[-480, -220], [-480, 260]], to: 'region.east_water', bed: -4, note: 'shared from y -220 to 260 as East Water stands now (origin (1520, -160), 760 x 520); the last 40 m at the south meet nobody' },
   { id: 'door.epw_harbour_mouth', kind: 'sea', edge: 'north, x -480 to -100', span: [[-480, 260], [-100, 260]], to: 'region.harbour_mouth', bed: -4, note: 'open as soon as Harbour Mouth is a scene in the game; until then the edge holds the mover' },
@@ -178,6 +198,8 @@ P.tracks = [[[32.6, 40], [31, 36.4], [28.6, 33], [28, 30]], [[49, 36.5], [44, 34
 P.tracks.push([[160, 49], [168, 50.5], [180, 58]], [[132.55, 33], [126, 34.6], [117, 41]], [[192, -10.6], [201, -14.4], [214, -14]], [[190, 11], [201, 7.6], [214, 8]], [[-114.1, 47], [-103, 44.6]], [[-69.75, -32.4], [-67, -36.4]], [[176.5, -74], [180, -79.6], [187, -82.6], [201, -84.6], [213, -88], [229.4, -89]], [[215, -94.2], [213, -88]], ...P.lots.filter(l => /_row_\d$/.test(l.id)).map(l => [[l.door[0], l.at[1] - .4], [l.door[0], 134.8]]));
 /* the lorries' two ruts, from where each loads to its road: before the plant, and behind the hall */
 for (const [x, a, b] of [[88, 51, 37.4], [100, 51, 37.4], [106, 49, 37.4], [-36, 66, 75.4], [-28, 66, 75.4], [-16, 66, 75.4], [-4, 66, 75.4]]) for (const u of [-.95, .95]) P.tracks.push([[x + u, a], [x + u, b]]);
+/* the cargo pier: two ruts of the lorry, and the way on foot beside them; on the head to the derrick, the valves and the hut */
+P.tracks.push([[300.95, 200], [300.95, 236.4], [301.9, 237.8], [302.85, 236.4], [302.85, 200]], [[304.4, 200], [304.4, 234.4], [308, 238], [317.6, 236]], [[301.6, 237.8], [297.6, 236.6], [292.4, 234.2], [289, 234.9]], [[304.4, 234.4], [309, 240.6]]);
 P.scenes = [S(1, 'landfall', 'landfall in fog', -242, 114.2, 'fog'), S(2, 'gap', 'the gap in the breakwater', -233, -31.5, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 45.4, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 181.5, -87.4, 'day'),
   S(6, 'street', 'the street in summer', -68, 102, 'day'), S(7, 'net_field', 'nets in the field', 250, 20, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 46, -51, 'storm'), S(9, 'night', 'night, lamps on wet planks', 43, -36.6, 'night'), S(10, 'winter', 'a winter morning', 34, 35, 'winter')];
 /* the clock, the weather and the season of each, as the lists have them; the tide is that of all the pictures */

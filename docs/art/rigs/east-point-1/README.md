@@ -16,30 +16,30 @@ node kits.cjs                    the reused pieces as pictures, and bake/kits.js
 node lists/build.cjs             placements, lamps, people, sounds, memory                       1 s
 node checks/ground.cjs --prove   the plan, read back; each check is also shown to fail when its subject is spoilt
 node checks/art.cjs --prove      the pictures and lists, likewise; then everything is drawn again and compared, byte for byte
+node checks/pier.cjs --prove     the cargo pier against the ground, the houses and the ships' lane
 node chart.cjs                   the map
 node scenes/scenes.cjs all       the ten key scenes, 800 x 448, about 7 s each (longer the first time: the kits' pieces are drawn and kept)
-node scenes/aerial.cjs OUT x0 x1 y0 y1 [shrink] [hour] [season] [t] [weather]     any stretch, made smaller
+node scenes/aerial.cjs OUT x0 x1 y0 y1 [shrink] [hour] [season] [t] [weather] [ship]     any stretch, made smaller
 node scenes/aerial.cjs lib/cache/harbour.png -264 236 -184 161 10                 sheet 3 (15 minutes)
 node scenes/aerial.cjs lib/cache/winter.png -120 200 -60 50 5 day winter 11 day   sheet 3, winter
 node scenes/aerial.cjs lib/cache/gap.png -335 -175 -45 45 2                       sheet 4, both heads
 node review.cjs --day N          one panel of sheet 12, N from 0 to 7
 node review.cjs [2 to 12]        the review sheets, once those are drawn
-node cargo-pier/check.cjs --prove    the offered pier against the ground, the houses and the ships' lane
-node cargo-pier/pictures.cjs         its plan and its picture, 2 minutes
+node cargo-pier/pictures.cjs     the cargo pier's plan and its picture, a minute
 ```
 
 | Folder | What it is |
 |---|---|
 | `ground/` | `places.cjs` is the plan as data: coast, quays, roads, lots, berths, depths, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of. `neighbour_StraitWest_south_edge.png` is the strait's own bed along our wall, cut out of its plan. The rest is written: the trodden picture by `winter.cjs`, `cliffs.json` by `cliffs.cjs`, all else by `build.cjs`. Run all three after a change; no check notices an old `cliffs.json` |
 | `buildings/` | 49 pieces: the 46 buildings, the ice chute, the covered belt and the fuel pumps |
-| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`: 210 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
-| `place/` | where things, lamps, people, boats, floats and sounds are, and when |
+| `pieces/` | `breakwater`, `quays`, `wharf`, `goods`, `yard`, `shore`, `yards`, `pier`: 233 loose pieces. Drawn but not yet placed: `cradle_empty`, `timber_leaning`, `bw_parapet_45`, `bw_parapet_135` |
+| `place/` | where things, lamps, people, boats, floats and sounds are, and when. `pier.cjs` has all of the cargo pier's, and the days its ships come |
 | `lib/` | `painter.cjs` paints walls and roofs, `solid.cjs` draws small true solids, both keep a normal and a height for every pixel. `hulls`, `wharf`, `life2`, `groundKit`, `faces` read the repository's own kits and change nothing in them. `stage.cjs` puts a scene together. `cache/` is not committed |
 | `scenes/` | the world put together, the ten scenes |
-| `bake/` | the delivery: 312 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 199 reused pieces |
+| `bake/` | the delivery: 316 new pictures and `east-point.json`, which says where everything is; `kits/` and `kits.json`, the same for 205 reused pieces |
 | `lists/` | the delivery: where it all goes |
-| `checks/` | 25 checks of the plan, 47 of the pictures and lists |
-| `cargo-pier/` | an offer, and in nothing else here: a pier for a cargo ship on the strait side, as a plan, a picture and its own check |
+| `checks/` | 25 checks of the plan, 49 of the pictures and lists, 14 of the cargo pier |
+| `cargo-pier/` | two sheets that show the cargo pier: its plan and its picture |
 
 ## How the pictures are made
 

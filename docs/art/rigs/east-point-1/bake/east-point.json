@@ -7,9 +7,9 @@
   "height": "one channel of 16 bits: millimetres above -10 m, from the ground at the pivot; 0 is empty"
  },
  "totals": {
-  "pictures": 312,
-  "bytesOnDisk": 2807769,
-  "bytesInMemory": 225758920
+  "pictures": 316,
+  "bytesOnDisk": 3314647,
+  "bytesInMemory": 256472076
  },
  "pieces": {
   "auction_hall": {
@@ -11706,6 +11706,1900 @@
     0.45,
     1.6
    ]
+  },
+  "trestle_side": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1089,
+      1
+     ],
+     "w": 192,
+     "h": 386,
+     "pivotPx": [
+      96,
+      387
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.003
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1089,
+      1
+     ],
+     "w": 192,
+     "h": 386,
+     "pivotPx": [
+      96,
+      387
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.003
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1089,
+      1
+     ],
+     "w": 192,
+     "h": 386,
+     "pivotPx": [
+      96,
+      387
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.003
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1089,
+      1
+     ],
+     "w": 192,
+     "h": 382,
+     "pivotPx": [
+      96,
+      389
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.018
+     ]
+    }
+   },
+   "what": "a length of the trestle's sides: kerbs, two oil pipes on their feet, the rail of the walk",
+   "metres": [
+    6,
+    17.42,
+    1.15
+   ],
+   "pivotIs": "the middle of its south end, on the deck"
+  },
+  "trestle_bent": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      795,
+      764
+     ],
+     "w": 290,
+     "h": 160,
+     "pivotPx": [
+      145,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.006
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      795,
+      764
+     ],
+     "w": 290,
+     "h": 160,
+     "pivotPx": [
+      145,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.006
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      795,
+      764
+     ],
+     "w": 290,
+     "h": 160,
+     "pivotPx": [
+      145,
+      -1
+     ],
+     "pivotUnity": [
+      0.5,
+      1.006
+     ]
+    }
+   },
+   "what": "two raking piles that hold up the trestle, tarred, weed below",
+   "metres": [
+    9,
+    0.4,
+    6.4
+   ],
+   "pivotIs": "the deck above its middle"
+  },
+  "sea_post": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1,
+      764
+     ],
+     "w": 130,
+     "h": 296,
+     "pivotPx": [
+      65,
+      104
+     ],
+     "pivotUnity": [
+      0.5,
+      0.649
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1,
+      764
+     ],
+     "w": 130,
+     "h": 296,
+     "pivotPx": [
+      65,
+      104
+     ],
+     "pivotUnity": [
+      0.5,
+      0.649
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1,
+      764
+     ],
+     "w": 130,
+     "h": 296,
+     "pivotPx": [
+      65,
+      104
+     ],
+     "pivotUnity": [
+      0.5,
+      0.649
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      297,
+      761
+     ],
+     "w": 116,
+     "h": 119,
+     "pivotPx": [
+      58,
+      105
+     ],
+     "pivotUnity": [
+      0.5,
+      0.118
+     ]
+    },
+    "night": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1372,
+      920
+     ],
+     "w": 8,
+     "h": 8,
+     "pivotPx": [
+      -41,
+      98
+     ],
+     "pivotUnity": [
+      -5.125,
+      -11.25
+     ]
+    }
+   },
+   "what": "a post in the sea, for a ship's bow or stern line",
+   "metres": [
+    4.6,
+    4.4,
+    9.1
+   ],
+   "pivotIs": "the middle of the post at the height of the deck",
+   "lamps": [
+    {
+     "id": "lamp.epw_sea_post",
+     "type": "navigation",
+     "px": [
+      109,
+      10
+     ],
+     "eastM": 1.375,
+     "heightM": 2.93,
+     "colour": "#ffb040",
+     "what": "a small lamp on a post in the sea"
+    }
+   ]
+  },
+  "sea_post_face": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      132,
+      764
+     ],
+     "w": 130,
+     "h": 296,
+     "pivotPx": [
+      65,
+      104
+     ],
+     "pivotUnity": [
+      0.5,
+      0.649
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      132,
+      764
+     ],
+     "w": 130,
+     "h": 296,
+     "pivotPx": [
+      65,
+      104
+     ],
+     "pivotUnity": [
+      0.5,
+      0.649
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      132,
+      764
+     ],
+     "w": 130,
+     "h": 296,
+     "pivotPx": [
+      65,
+      104
+     ],
+     "pivotUnity": [
+      0.5,
+      0.649
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      414,
+      761
+     ],
+     "w": 116,
+     "h": 119,
+     "pivotPx": [
+      58,
+      105
+     ],
+     "pivotUnity": [
+      0.5,
+      0.118
+     ]
+    },
+    "night": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1381,
+      920
+     ],
+     "w": 8,
+     "h": 8,
+     "pivotPx": [
+      -41,
+      98
+     ],
+     "pivotUnity": [
+      -5.125,
+      -11.25
+     ]
+    }
+   },
+   "what": "a post in the sea with a timber face on its north side: a ship lies against it",
+   "metres": [
+    4.6,
+    4.4,
+    9.1
+   ],
+   "pivotIs": "the middle of the post at the height of the deck",
+   "lamps": [
+    {
+     "id": "lamp.epw_sea_post_face",
+     "type": "navigation",
+     "px": [
+      109,
+      10
+     ],
+     "eastM": 1.375,
+     "heightM": 2.93,
+     "colour": "#ffb040",
+     "what": "a small lamp on a post in the sea"
+    }
+   ]
+  },
+  "foot_bridge_west": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      661,
+      1061
+     ],
+     "w": 275,
+     "h": 63,
+     "pivotPx": [
+      0,
+      39
+     ],
+     "pivotUnity": [
+      0,
+      0.381
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      661,
+      1061
+     ],
+     "w": 275,
+     "h": 63,
+     "pivotPx": [
+      0,
+      39
+     ],
+     "pivotUnity": [
+      0,
+      0.381
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      661,
+      1061
+     ],
+     "w": 275,
+     "h": 63,
+     "pivotPx": [
+      0,
+      39
+     ],
+     "pivotUnity": [
+      0,
+      0.381
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1487,
+      761
+     ],
+     "w": 275,
+     "h": 56,
+     "pivotPx": [
+      0,
+      40
+     ],
+     "pivotUnity": [
+      0,
+      0.286
+     ]
+    }
+   },
+   "what": "a foot bridge of 8.6 m from the pier's head to a post",
+   "metres": [
+    8.6,
+    1.3,
+    1.5
+   ],
+   "pivotIs": "its west end, the middle of the walk, on the deck"
+  },
+  "foot_bridge_east": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1,
+      1061
+     ],
+     "w": 659,
+     "h": 63,
+     "pivotPx": [
+      0,
+      39
+     ],
+     "pivotUnity": [
+      0,
+      0.381
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1,
+      1061
+     ],
+     "w": 659,
+     "h": 63,
+     "pivotPx": [
+      0,
+      39
+     ],
+     "pivotUnity": [
+      0,
+      0.381
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1,
+      1061
+     ],
+     "w": 659,
+     "h": 63,
+     "pivotPx": [
+      0,
+      39
+     ],
+     "pivotUnity": [
+      0,
+      0.381
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      827,
+      761
+     ],
+     "w": 659,
+     "h": 56,
+     "pivotPx": [
+      0,
+      40
+     ],
+     "pivotUnity": [
+      0,
+      0.286
+     ]
+    }
+   },
+   "what": "a foot bridge of 20.6 m from the pier's head to a post",
+   "metres": [
+    20.6,
+    1.3,
+    1.5
+   ],
+   "pivotIs": "its west end, the middle of the walk, on the deck"
+  },
+  "derrick_rest": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      382,
+      1
+     ],
+     "w": 706,
+     "h": 451,
+     "pivotPx": [
+      516,
+      333
+     ],
+     "pivotUnity": [
+      0.731,
+      0.262
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      382,
+      1
+     ],
+     "w": 706,
+     "h": 451,
+     "pivotPx": [
+      516,
+      333
+     ],
+     "pivotUnity": [
+      0.731,
+      0.262
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      382,
+      1
+     ],
+     "w": 706,
+     "h": 451,
+     "pivotPx": [
+      516,
+      333
+     ],
+     "pivotUnity": [
+      0.731,
+      0.262
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      382,
+      1
+     ],
+     "w": 706,
+     "h": 448,
+     "pivotPx": [
+      516,
+      335
+     ],
+     "pivotUnity": [
+      0.731,
+      0.252
+     ]
+    },
+    "night": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1390,
+      920
+     ],
+     "w": 7,
+     "h": 6,
+     "pivotPx": [
+      77,
+      -69
+     ],
+     "pivotUnity": [
+      11,
+      12.5
+     ]
+    }
+   },
+   "what": "the red derrick: a mast on two stiff legs, a lattice boom, its winch house; the boom lies west, its hook tied back",
+   "metres": [
+    27,
+    8,
+    13
+   ],
+   "pivotIs": "the foot of the mast",
+   "lamps": [
+    {
+     "id": "lamp.epw_derrick",
+     "type": "incandescent",
+     "px": [
+      442,
+      405
+     ],
+     "eastM": -2.313,
+     "heightM": 1.75,
+     "what": "the lamp over the winch house door"
+    }
+   ]
+  },
+  "derrick_work": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 380,
+     "h": 762,
+     "pivotPx": [
+      190,
+      644
+     ],
+     "pivotUnity": [
+      0.5,
+      0.155
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 380,
+     "h": 762,
+     "pivotPx": [
+      190,
+      644
+     ],
+     "pivotUnity": [
+      0.5,
+      0.155
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 380,
+     "h": 762,
+     "pivotPx": [
+      190,
+      644
+     ],
+     "pivotUnity": [
+      0.5,
+      0.155
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 380,
+     "h": 759,
+     "pivotPx": [
+      190,
+      646
+     ],
+     "pivotUnity": [
+      0.5,
+      0.149
+     ]
+    },
+    "night": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1398,
+      920
+     ],
+     "w": 7,
+     "h": 6,
+     "pivotPx": [
+      77,
+      -69
+     ],
+     "pivotUnity": [
+      11,
+      12.5
+     ]
+    }
+   },
+   "what": "the red derrick: a mast on two stiff legs, a lattice boom, its winch house; the boom stands out over the ship",
+   "metres": [
+    11,
+    18,
+    17
+   ],
+   "pivotIs": "the foot of the mast",
+   "lamps": [
+    {
+     "id": "lamp.epw_derrick",
+     "type": "incandescent",
+     "px": [
+      116,
+      716
+     ],
+     "eastM": -2.313,
+     "heightM": 1.75,
+     "what": "the lamp over the winch house door"
+    }
+   ]
+  },
+  "hose_valves": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      937,
+      1061
+     ],
+     "w": 84,
+     "h": 56,
+     "pivotPx": [
+      42,
+      40
+     ],
+     "pivotUnity": [
+      0.5,
+      0.286
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      937,
+      1061
+     ],
+     "w": 84,
+     "h": 56,
+     "pivotPx": [
+      42,
+      40
+     ],
+     "pivotUnity": [
+      0.5,
+      0.286
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      937,
+      1061
+     ],
+     "w": 84,
+     "h": 56,
+     "pivotPx": [
+      42,
+      40
+     ],
+     "pivotUnity": [
+      0.5,
+      0.286
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1763,
+      761
+     ],
+     "w": 84,
+     "h": 56,
+     "pivotPx": [
+      42,
+      42
+     ],
+     "pivotUnity": [
+      0.5,
+      0.25
+     ]
+    }
+   },
+   "what": "where the oil pipes end: two valves with red wheels in a steel tray",
+   "metres": [
+    2.6,
+    1.6,
+    1.2
+   ],
+   "pivotIs": "its middle, on the deck"
+  },
+  "oil_hoses_low": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1428,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1428,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1428,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    }
+   },
+   "what": "two black hoses, from the valves over the derrick's hook to the ship's pipes",
+   "metres": [
+    4,
+    11,
+    8
+   ],
+   "pivotIs": "the valves they come from"
+  },
+  "oil_hoses_mid": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1574,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1574,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1574,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    }
+   },
+   "what": "two black hoses, from the valves over the derrick's hook to the ship's pipes",
+   "metres": [
+    4,
+    11,
+    8
+   ],
+   "pivotIs": "the valves they come from"
+  },
+  "oil_hoses_high": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1282,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1282,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1282,
+      1
+     ],
+     "w": 145,
+     "h": 345,
+     "pivotPx": [
+      128,
+      376
+     ],
+     "pivotUnity": [
+      0.883,
+      -0.09
+     ]
+    }
+   },
+   "what": "two black hoses, from the valves over the derrick's hook to the ship's pipes",
+   "metres": [
+    4,
+    11,
+    8
+   ],
+   "pivotIs": "the valves they come from"
+  },
+  "sling_pallet": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1386,
+      764
+     ],
+     "w": 42,
+     "h": 108,
+     "pivotPx": [
+      21,
+      197
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.824
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1386,
+      764
+     ],
+     "w": 42,
+     "h": 108,
+     "pivotPx": [
+      21,
+      197
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.824
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1386,
+      764
+     ],
+     "w": 42,
+     "h": 108,
+     "pivotPx": [
+      21,
+      197
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.824
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      274,
+      920
+     ],
+     "w": 40,
+     "h": 45,
+     "pivotPx": [
+      21,
+      138
+     ],
+     "pivotUnity": [
+      0.525,
+      -2.067
+     ]
+    }
+   },
+   "what": "a pallet of frozen fish in cartons, hung from the derrick's hook in four slings",
+   "metres": [
+    1.3,
+    1.1,
+    4
+   ],
+   "pivotIs": "straight under the hook, at the height of the deck"
+  },
+  "ship_gangway_low": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1120,
+      764
+     ],
+     "w": 265,
+     "h": 122,
+     "pivotPx": [
+      1,
+      112
+     ],
+     "pivotUnity": [
+      0.004,
+      0.082
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1120,
+      764
+     ],
+     "w": 265,
+     "h": 122,
+     "pivotPx": [
+      1,
+      112
+     ],
+     "pivotUnity": [
+      0.004,
+      0.082
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1120,
+      764
+     ],
+     "w": 265,
+     "h": 122,
+     "pivotPx": [
+      1,
+      112
+     ],
+     "pivotUnity": [
+      0.004,
+      0.082
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      531,
+      761
+     ],
+     "w": 264,
+     "h": 118,
+     "pivotPx": [
+      0,
+      113
+     ],
+     "pivotUnity": [
+      0,
+      0.042
+     ]
+    }
+   },
+   "what": "the gangway from the pier's head up to the tanker's rail",
+   "metres": [
+    8,
+    2.6,
+    6
+   ],
+   "pivotIs": "under its upper end, on the deck, 2.3 m south of the gate it hangs in"
+  },
+  "ship_gangway_mid": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      529,
+      764
+     ],
+     "w": 265,
+     "h": 161,
+     "pivotPx": [
+      1,
+      151
+     ],
+     "pivotUnity": [
+      0.004,
+      0.062
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      529,
+      764
+     ],
+     "w": 265,
+     "h": 161,
+     "pivotPx": [
+      1,
+      151
+     ],
+     "pivotUnity": [
+      0.004,
+      0.062
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      529,
+      764
+     ],
+     "w": 265,
+     "h": 161,
+     "pivotPx": [
+      1,
+      151
+     ],
+     "pivotUnity": [
+      0.004,
+      0.062
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1,
+      761
+     ],
+     "w": 264,
+     "h": 158,
+     "pivotPx": [
+      0,
+      152
+     ],
+     "pivotUnity": [
+      0,
+      0.038
+     ]
+    }
+   },
+   "what": "the gangway from the pier's head up to the tanker's rail",
+   "metres": [
+    8,
+    2.6,
+    6
+   ],
+   "pivotIs": "under its upper end, on the deck, 2.3 m south of the gate it hangs in"
+  },
+  "ship_gangway_high": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      263,
+      764
+     ],
+     "w": 265,
+     "h": 200,
+     "pivotPx": [
+      1,
+      190
+     ],
+     "pivotUnity": [
+      0.004,
+      0.05
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      263,
+      764
+     ],
+     "w": 265,
+     "h": 200,
+     "pivotPx": [
+      1,
+      190
+     ],
+     "pivotUnity": [
+      0.004,
+      0.05
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      263,
+      764
+     ],
+     "w": 265,
+     "h": 200,
+     "pivotPx": [
+      1,
+      190
+     ],
+     "pivotUnity": [
+      0.004,
+      0.05
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1593,
+      1
+     ],
+     "w": 264,
+     "h": 196,
+     "pivotPx": [
+      0,
+      191
+     ],
+     "pivotUnity": [
+      0,
+      0.026
+     ]
+    }
+   },
+   "what": "the gangway from the pier's head up to the tanker's rail",
+   "metres": [
+    8,
+    2.6,
+    6
+   ],
+   "pivotIs": "under its upper end, on the deck, 2.3 m south of the gate it hangs in"
+  },
+  "ship_brow_low": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1463,
+      764
+     ],
+     "w": 33,
+     "h": 65,
+     "pivotPx": [
+      16,
+      66
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.015
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1463,
+      764
+     ],
+     "w": 33,
+     "h": 65,
+     "pivotPx": [
+      16,
+      66
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.015
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1463,
+      764
+     ],
+     "w": 33,
+     "h": 65,
+     "pivotPx": [
+      16,
+      66
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.015
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      315,
+      920
+     ],
+     "w": 30,
+     "h": 44,
+     "pivotPx": [
+      16,
+      46
+     ],
+     "pivotUnity": [
+      0.533,
+      -0.045
+     ]
+    }
+   },
+   "what": "the packet's brow, from the pier's head to the gate in her rail",
+   "metres": [
+    1,
+    4.2,
+    3
+   ],
+   "pivotIs": "its foot on the deck"
+  },
+  "ship_brow_mid": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1429,
+      764
+     ],
+     "w": 33,
+     "h": 104,
+     "pivotPx": [
+      16,
+      105
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.01
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1429,
+      764
+     ],
+     "w": 33,
+     "h": 104,
+     "pivotPx": [
+      16,
+      105
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.01
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1429,
+      764
+     ],
+     "w": 33,
+     "h": 104,
+     "pivotPx": [
+      16,
+      105
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.01
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      796,
+      761
+     ],
+     "w": 30,
+     "h": 83,
+     "pivotPx": [
+      16,
+      85
+     ],
+     "pivotUnity": [
+      0.533,
+      -0.024
+     ]
+    }
+   },
+   "what": "the packet's brow, from the pier's head to the gate in her rail",
+   "metres": [
+    1,
+    4.2,
+    3
+   ],
+   "pivotIs": "its foot on the deck"
+  },
+  "ship_brow_high": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1086,
+      764
+     ],
+     "w": 33,
+     "h": 142,
+     "pivotPx": [
+      16,
+      144
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.014
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1086,
+      764
+     ],
+     "w": 33,
+     "h": 142,
+     "pivotPx": [
+      16,
+      144
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.014
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1086,
+      764
+     ],
+     "w": 33,
+     "h": 142,
+     "pivotPx": [
+      16,
+      144
+     ],
+     "pivotUnity": [
+      0.485,
+      -0.014
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      266,
+      761
+     ],
+     "w": 30,
+     "h": 122,
+     "pivotPx": [
+      16,
+      124
+     ],
+     "pivotUnity": [
+      0.533,
+      -0.016
+     ]
+    }
+   },
+   "what": "the packet's brow, from the pier's head to the gate in her rail",
+   "metres": [
+    1,
+    4.2,
+    3
+   ],
+   "pivotIs": "its foot on the deck"
+  },
+  "ship_gangway_lying": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1022,
+      1061
+     ],
+     "w": 274,
+     "h": 51,
+     "pivotPx": [
+      0,
+      40
+     ],
+     "pivotUnity": [
+      0,
+      0.216
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1022,
+      1061
+     ],
+     "w": 274,
+     "h": 51,
+     "pivotPx": [
+      0,
+      40
+     ],
+     "pivotUnity": [
+      0,
+      0.216
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1022,
+      1061
+     ],
+     "w": 274,
+     "h": 51,
+     "pivotPx": [
+      0,
+      40
+     ],
+     "pivotUnity": [
+      0,
+      0.216
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1,
+      920
+     ],
+     "w": 272,
+     "h": 47,
+     "pivotPx": [
+      0,
+      41
+     ],
+     "pivotUnity": [
+      0,
+      0.128
+     ]
+    }
+   },
+   "what": "the gangway lying on the head: no ship today",
+   "metres": [
+    8.6,
+    0.9,
+    1
+   ],
+   "pivotIs": "its west end"
+  },
+  "head_rail_west": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1,
+      1125
+     ],
+     "w": 480,
+     "h": 32,
+     "pivotPx": [
+      0,
+      32
+     ],
+     "pivotUnity": [
+      0,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1,
+      1125
+     ],
+     "w": 480,
+     "h": 32,
+     "pivotPx": [
+      0,
+      32
+     ],
+     "pivotUnity": [
+      0,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1,
+      1125
+     ],
+     "w": 480,
+     "h": 32,
+     "pivotPx": [
+      0,
+      32
+     ],
+     "pivotUnity": [
+      0,
+      0
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      891,
+      920
+     ],
+     "w": 480,
+     "h": 28,
+     "pivotPx": [
+      0,
+      33
+     ],
+     "pivotUnity": [
+      0,
+      -0.179
+     ]
+    }
+   },
+   "what": "the rail along the south edge of the pier's head, west of the trestle",
+   "metres": [
+    15,
+    0.3,
+    1.15
+   ],
+   "pivotIs": "its west end"
+  },
+  "head_rail_east": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1297,
+      1061
+     ],
+     "w": 544,
+     "h": 32,
+     "pivotPx": [
+      0,
+      32
+     ],
+     "pivotUnity": [
+      0,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1297,
+      1061
+     ],
+     "w": 544,
+     "h": 32,
+     "pivotPx": [
+      0,
+      32
+     ],
+     "pivotUnity": [
+      0,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1297,
+      1061
+     ],
+     "w": 544,
+     "h": 32,
+     "pivotPx": [
+      0,
+      32
+     ],
+     "pivotUnity": [
+      0,
+      0
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      346,
+      920
+     ],
+     "w": 544,
+     "h": 28,
+     "pivotPx": [
+      0,
+      33
+     ],
+     "pivotUnity": [
+      0,
+      -0.179
+     ]
+    }
+   },
+   "what": "the rail along the south edge of the pier's head, east of the trestle",
+   "metres": [
+    17,
+    0.3,
+    1.15
+   ],
+   "pivotIs": "its west end"
+  },
+  "fuel_tank": {
+   "drawnBy": "pieces/pier.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/pier_day.png",
+     "at": [
+      1720,
+      1
+     ],
+     "w": 310,
+     "h": 338,
+     "pivotPx": [
+      155,
+      320
+     ],
+     "pivotUnity": [
+      0.5,
+      0.053
+     ]
+    },
+    "normal": {
+     "file": "pieces/pier_normal.png",
+     "at": [
+      1720,
+      1
+     ],
+     "w": 310,
+     "h": 338,
+     "pivotPx": [
+      155,
+      320
+     ],
+     "pivotUnity": [
+      0.5,
+      0.053
+     ]
+    },
+    "height": {
+     "file": "pieces/pier_height.png",
+     "at": [
+      1720,
+      1
+     ],
+     "w": 310,
+     "h": 338,
+     "pivotPx": [
+      155,
+      320
+     ],
+     "pivotUnity": [
+      0.5,
+      0.053
+     ]
+    },
+    "snow": {
+     "file": "pieces/pier_over.png",
+     "at": [
+      1282,
+      1
+     ],
+     "w": 310,
+     "h": 306,
+     "pivotPx": [
+      155,
+      300
+     ],
+     "pivotUnity": [
+      0.5,
+      0.02
+     ]
+    }
+   },
+   "what": "a fuel tank, nine metres across: old white paint, rust at its seams, a stair round its side",
+   "metres": [
+    10.2,
+    9.6,
+    5.9
+   ],
+   "pivotIs": "the south side of its foot"
   },
   "quay_sheet_a": {
    "drawnBy": "pieces/quays.cjs",
@@ -24597,6 +26491,34 @@
    "bytes": 4985,
    "memory": 207648,
    "rgbaSha256": "9a0a19aa1bc8bbc3fdd07b0ce09c379847a88b833ef16f169befdc66c5a37fe7"
+  },
+  "pieces/pier_day.png": {
+   "w": 2031,
+   "h": 1158,
+   "bytes": 77324,
+   "memory": 9407592,
+   "rgbaSha256": "9bcd580e51a69449b3c931f1f08bce7a72fbad3c2e307e1134828e12d6780cd8"
+  },
+  "pieces/pier_height.png": {
+   "w": 2031,
+   "h": 1158,
+   "bytes": 298845,
+   "memory": 4703796,
+   "codesSha256": "2e66791a735dc6ec162284e7da032996bf6ce447cb425a0b7aa5e9810aaacb64"
+  },
+  "pieces/pier_normal.png": {
+   "w": 2031,
+   "h": 1158,
+   "bytes": 92721,
+   "memory": 9407592,
+   "rgbaSha256": "ad8c755d10b82217e45e00880c568150b1da8d097c098fc9a5ab06c124b848ac"
+  },
+  "pieces/pier_over.png": {
+   "w": 1858,
+   "h": 968,
+   "bytes": 37988,
+   "memory": 7194176,
+   "rgbaSha256": "a539b5ce5a77d77c8ee2e3f4dcdfd80146729175ea4973745f5f07d30d45c695"
   },
   "pieces/quays_day.png": {
    "w": 1967,

@@ -1,6 +1,6 @@
 {
  "schema": "east-point/sounds@1",
- "note": "sounds the region expects. at: a point or a line, region metres; reach: metres at which it is gone. when: the weather, or low tide (below -1.4 m), ! means not, a comma means and; hours and season as in placements.json. No file exists for any of them.",
+ "note": "sounds the region expects. at: a point or a line, region metres; reach: metres at which it is gone. when: the weather, or low tide (below -1.4 m), ! means not, a comma means and; hours, season, ship and part as in placements.json. No file exists for any of them.",
  "sounds": [
   {"id":"sound.epw_swell_breakwater","what":"the swell on the breakwater's back: a slow heave, a drag of water out of the stones","at":[[-110,-166],[-200,-150],[-246,-80],[-248,-34]],"reach":70,"loop":true,"louder":"with the sea; a boom and falling water in a storm"},
   {"id":"sound.epw_point_wash","what":"water working along the foot of the red cliffs","at":[[-250,110],[-241,84],[-204,60],[-150,58]],"reach":45,"loop":true},
@@ -47,6 +47,8 @@
   {"id":"sound.epw_pools","what":"drips and clicks in the weed at low water","at":[-34,-176],"reach":14,"loop":true,"when":"low tide"},
   {"id":"sound.epw_seals","what":"seals talking on the ledge","at":[-304,60],"reach":90,"when":"low tide, !storm"},
   {"id":"sound.epw_storm","what":"the whole harbour in a gale: a roar with a note in it, rain on iron roofs","at":"everywhere","reach":0,"when":"storm","loop":true},
-  {"id":"sound.epw_winter_shovels","what":"shovels on concrete, somewhere","at":[[-60,36],[60,36]],"reach":60,"season":"winter","hours":[[5.5,9]]}
+  {"id":"sound.epw_winter_shovels","what":"shovels on concrete, somewhere","at":[[-60,36],[60,36]],"reach":60,"season":"winter","hours":[[5.5,9]]},
+  {"id":"sound.epw_pier_empty","what":"wind in the derrick's wires, a hook tapping its boom, water among the piles","at":[303,238],"reach":45,"loop":true,"louder":"with the wind","part":"cargo_pier","ship":false},
+  {"id":"sound.epw_pier_ship","what":"a ship's generator, a winch taking up and letting go, the ship leaning on the timber","at":[[284,243],[322,243]],"reach":95,"loop":true,"hours":[[6.5,18.5]],"part":"cargo_pier","ship":true}
  ]
 }
