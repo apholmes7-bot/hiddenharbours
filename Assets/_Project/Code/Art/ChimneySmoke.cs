@@ -37,8 +37,9 @@ namespace HiddenHarbours.Art
         [Tooltip("How often (Hz) the smoke ticks. A slow plume reads fine at a handful of Hz.")]
         [Min(2f)] [SerializeField] private float _tickHz = 20f;
 
-        private const float Solid = 0.85f;            // one flat strength for every pixel of smoke
         private const float PuffPixelsPerSize = 20f;  // game pixels across for a puff of size 1
+        private const float EdgeLighter = 0.45f;      // how far the step around a puff goes toward white
+        private const float BehindTheBodies = 0.05f;  // every edge lies further off than any body
 
         private struct Puff
         {
@@ -50,8 +51,20 @@ namespace HiddenHarbours.Art
             public float Seed;
         }
 
+        /// <summary>One puff on screen: its shaded body, and behind it the paler step that shows around it.</summary>
+        private struct Drawn
+        {
+            public SpriteRenderer Body, Edge;
+
+            public void Show(bool body, bool edge)
+            {
+                if (Body.gameObject.activeSelf != body) Body.gameObject.SetActive(body);
+                if (Edge.gameObject.activeSelf != edge) Edge.gameObject.SetActive(edge);
+            }
+        }
+
         private Puff[] _pool;
-        private SpriteRenderer[] _renderers;
+        private Drawn[] _renderers;
         private SpriteRenderer _reference;   // the building the plume rises from (may be null)
         private int _appliedOrder = int.MinValue;
         private float _tickTimer;
@@ -81,7 +94,7 @@ namespace HiddenHarbours.Art
             if (want == _appliedOrder) return;
             _appliedOrder = want;
             for (int i = 0; i < _renderers.Length; i++)
-                if (_renderers[i] != null) _renderers[i].sortingOrder = want;
+                if (_renderers[i].Body != null) _renderers[i].Body.sortingOrder = _renderers[i].Edge.sortingOrder = want;
         }
 
         private void OnEnable() => _tickTimer = 0f;
@@ -93,17 +106,41 @@ namespace HiddenHarbours.Art
             float most = _config.EmitPerSecond * (1f + look.SmokeCrowd) * _config.Lifetime / (1f + look.SmokeHurry);
             int n = Mathf.Max(1, Mathf.Max(_config.MaxPuffs, Mathf.CeilToInt(most) + 1));
             _pool = new Puff[n];
-            _renderers = new SpriteRenderer[n];
-            for (int i = 0; i < n; i++)
-            {
-                var go = new GameObject("puff");
-                go.transform.SetParent(transform, false);
-                var sr = go.AddComponent<SpriteRenderer>();
-                go.SetActive(false);
-                _renderers[i] = sr;
-            }
+            _renderers = new Drawn[n];
+            for (int i = 0; i < n; i++) _renderers[i] = new Drawn { Body = Hidden("puff"), Edge = Hidden("puff edge") };
             SyncSortingOrder();   // seed it now; the tick keeps it right if the building sorts later
         }
+
+        private SpriteRenderer Hidden(string name)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(transform, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            go.SetActive(false);
+            return sr;
+        }
+
+        /// <summary>
+        /// How wide a puff is at a moment of its life, and how much of that is its body: game pixels, both even.
+        /// It swells as it rises and shrinks away to its end, and the paler edge takes up more and more of it till
+        /// the body is gone. Smoke thins this way and by puffs ending (each at its own time), never by fading.
+        /// </summary>
+        /// <param name="thick01">How thick the whole plume stands: the hour, the wind, the smoke itself.</param>
+        /// <param name="body">0 when only the paler step is left.</param>
+        public static int WidthAt(in ChimneySmokeConfig config, float sizeJitter, float life01, float thick01, out int body)
+        {
+            float grown = config.StartSize * sizeJitter * Mathf.Lerp(1f, Mathf.Max(1f, config.Spread), life01) * PuffPixelsPerSize;
+            float left = AmbientParticleMath.LifeEnvelope(life01, config.FadeIn, config.FadeOut);
+            bool going = life01 > config.FadeIn;
+            float full = grown * Mathf.Sqrt(Mathf.Clamp01(thick01));
+            int width = PixelPuffs.WidthOf(full * Mathf.Lerp(going ? 0.2f : 0.6f, 1f, left));
+            body = width - 2 * Mathf.Max(1, Mathf.RoundToInt(going ? 0.6f * width * (1f - left) : 0f));
+            if (body < PixelPuffs.Narrowest) body = going ? 0 : width;   // it leaves the flue whole
+            return width;
+        }
+
+        /// <summary>The share of the longest life one puff gets: most of the plume reaches half way, few the end.</summary>
+        public static float ShareOfLife(float hash01) => Mathf.Lerp(0.5f, 1f, hash01);
 
         private void Update()
         {
@@ -137,7 +174,8 @@ namespace HiddenHarbours.Art
 
             // In a gale it is torn off faster and lies flat and thick down the wind. And it stands out: the night's
             // shade over the picture darkens it once, not twice.
-            float gale = AmbientGlobals.Gale01, hurry = 1f + gale * GameServices.GaleLook.SmokeHurry;
+            // Steam the wind does not reach (a pot indoors) stands as it always does.
+            float gale = _config.WindResponse > 0f ? AmbientGlobals.Gale01 : 0f, hurry = 1f + gale * GameServices.GaleLook.SmokeHurry;
             dayOpacity = Mathf.Lerp(dayOpacity, 1f, gale);
             tint = Color.Lerp(tint, Color.white, gale);
 
@@ -147,43 +185,46 @@ namespace HiddenHarbours.Art
             if (toEmit > 0) _emitCarry -= toEmit;
             for (int k = 0; k < toEmit; k++) Emit(flue);
 
+            float thick = _config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * dayOpacity;
+            Color shade = _config.Color * tint, pale = Color.Lerp(_config.Color, Color.white, EdgeLighter) * tint;
+            shade.a = pale.a = 1f;
+
             // --- age + place each puff on the bent plume + render ---
             for (int i = 0; i < _pool.Length; i++)
             {
                 ref Puff p = ref _pool[i];
-                var sr = _renderers[i];
+                ref Drawn sr = ref _renderers[i];
                 if (!p.Alive)
                 {
-                    if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false);
+                    sr.Show(false, false);
                     continue;
                 }
 
                 p.Age += dt;
-                if (p.Age * hurry >= p.Lifetime) { p.Alive = false; sr.gameObject.SetActive(false); continue; }
+                if (p.Age * hurry >= p.Lifetime) { p.Alive = false; sr.Show(false, false); continue; }
 
                 Vector2 pos = AmbientParticleMath.SmokePosition(
                     p.Origin, p.Age, _config.RiseSpeed, wind, _config.WindResponse, _config.SwayAmp, p.Seed);
 
                 float life = AmbientParticleMath.Life01(p.Age * hurry, p.Lifetime);
-                float env01 = AmbientParticleMath.LifeEnvelope(life, _config.FadeIn, _config.FadeOut);
-                float size = _config.StartSize * p.SizeJit * Mathf.Lerp(1f, Mathf.Max(1f, _config.Spread), life);
-                float thick = Mathf.Clamp01(_config.MaxAlpha * Mathf.Lerp(1f, GameServices.GaleLook.SmokeThickness, gale) * env01 * dayOpacity);
-
-                // It thins by its pixels, in steps, not by fading: puffs that cross stay one plume of one tone.
-                int cover = Mathf.Min(PixelPuffs.Whole, Mathf.CeilToInt(thick / Solid * PixelPuffs.Whole - 0.25f));
-                bool drawn = shows && cover > 0;
-                if (sr.gameObject.activeSelf != drawn) sr.gameObject.SetActive(drawn);
-                if (!drawn) continue;
-                Sprite puff = PixelPuffs.Of(size * PuffPixelsPerSize, i, cover);
-                if (!ReferenceEquals(sr.sprite, puff)) sr.sprite = puff;
-                Vector2 low = PixelPuffs.Snap(pos, puff);
-                sr.transform.position = new Vector3(low.x, low.y, p.Age * 0.001f);   // the young in front of the old
-                Color col = _config.Color * tint;
-                col.a = Solid;
-                sr.color = col;
+                // It thins by its puffs, whole ones getting smaller and fewer, with a paler step around them. Solid
+                // tones: puffs that cross stay one plume and show no seam.
+                int width = WidthAt(in _config, p.SizeJit, life, thick, out int body);
+                sr.Show(shows && body > 0, shows);
+                if (!shows) continue;
+                Vector2 low = PixelPuffs.Snap(pos, width);
+                float far = p.Age * 0.001f;   // the young in front of the old
+                Put(sr.Edge, PixelPuffs.Flat(width, i), low, far + BehindTheBodies, pale);
+                if (body > 0) Put(sr.Body, PixelPuffs.Of(body, i), low + Vector2.one * ((width - body) / 2 / PixelPuffs.PixelsPerMetre), far, shade);
             }
         }
 
+        private static void Put(SpriteRenderer r, Sprite puff, Vector2 low, float far, Color colour)
+        {
+            if (!ReferenceEquals(r.sprite, puff)) r.sprite = puff;
+            r.transform.position = new Vector3(low.x, low.y, far);
+            r.color = colour;
+        }
         private void Emit(Vector2 flue)
         {
             int i = _emitCursor;
@@ -202,7 +243,7 @@ namespace HiddenHarbours.Art
                 Alive = true,
                 Origin = origin,
                 Age = 0f,
-                Lifetime = Mathf.Max(0.1f, _config.Lifetime),
+                Lifetime = Mathf.Max(0.1f, _config.Lifetime * ShareOfLife(AmbientParticleMath.Hash01(salt, 29))),
                 SizeJit = 1f + (hj - 0.5f) * 2f * _config.SizeJitter,
                 Seed = hseed,
             };

@@ -60,7 +60,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Shader.SetGlobalVector("_WindWorld", Vector4.zero);
         }
 
-        private List<SpriteRenderer> Puffs() => _chimney.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "puff").ToList();
+        private List<SpriteRenderer> Puffs() => _chimney.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name.StartsWith("puff")).ToList();
 
         private static IEnumerator Run(float seconds)
         {
@@ -98,16 +98,29 @@ namespace HiddenHarbours.Tests.PlayMode
                 foreach (SpriteRenderer r in puffs)
                 {
                     Assert.AreEqual(Vector3.one, r.transform.localScale, "stretched off the pixel grid");
-                    Vector3 low = r.bounds.min * 16f;
+                    Vector3 low = r.bounds.min * 32f;
                     Assert.AreEqual(Mathf.Round(low.x), low.x, 0.01f, "off the grid");
                     Assert.AreEqual(Mathf.Round(low.y), low.y, 0.01f, "off the grid");
                 }
-                Assert.LessOrEqual(puffs.Select(r => (Color32)r.color).Distinct().Count(), 1, "it fades by degrees instead of thinning in steps");
-                // Along the wind from the flue, each puff touches one before it.
+                Assert.AreEqual(2, puffs.Select(r => (Color32)r.color).Distinct().Count(), "its own tone and the paler step, and no others");
+                Assert.IsTrue(puffs.All(r => r.color.a == 1f), "it fades instead of thinning by its puffs");
+                // Along the wind from the flue each puff touches one before it, till they get few and part at the end.
+                float Wide(float lo, float hi)
+                {
+                    float x0 = puffs.Min(r => r.bounds.center.x), x1 = puffs.Max(r => r.bounds.center.x);
+                    return puffs.Where(r => (r.bounds.center.x - x0) / (x1 - x0) >= lo && (r.bounds.center.x - x0) / (x1 - x0) <= hi).Max(r => r.bounds.size.x);
+                }
+                Assert.Less(Wide(0.9f, 1f), Wide(0.2f, 0.6f), "it does not get smaller toward its end");
                 puffs.Sort((a, b) => a.bounds.center.x.CompareTo(b.bounds.center.x));
                 float reached = puffs[0].bounds.max.x, end = puffs[puffs.Count - 1].bounds.max.x, gap = 0f;
-                foreach (SpriteRenderer r in puffs) { gap = Mathf.Max(gap, r.bounds.min.x - reached); reached = Mathf.Max(reached, r.bounds.max.x); }
+                float body = Mathf.Lerp(puffs[0].bounds.min.x, end, 0.6f), tail = 0f;
+                foreach (SpriteRenderer r in puffs)
+                {
+                    if (r.bounds.min.x < body) gap = Mathf.Max(gap, r.bounds.min.x - reached); else tail = Mathf.Max(tail, r.bounds.min.x - reached);
+                    reached = Mathf.Max(reached, r.bounds.max.x);
+                }
                 Assert.LessOrEqual(gap, 0.1f, $"the plume comes apart ({gap:0.00} m)");
+                Assert.LessOrEqual(tail, 0.8f, $"a puff flies by itself at the end ({tail:0.00} m off)");
                 Assert.Greater(end - _chimney.transform.position.x, 3f, "it is not torn down the wind");
             }
         }
