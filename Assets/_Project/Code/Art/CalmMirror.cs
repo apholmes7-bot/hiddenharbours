@@ -67,7 +67,8 @@ namespace HiddenHarbours.Art
         /// <summary>
         /// The same packing, and each quad's UNDERSIDE (<see cref="IReflectedUnderside"/>): <paramref name="h"/>.y
         /// its fascia rows, <paramref name="h"/>.z 1 when it has one (0 = none: the face band and open gaps,
-        /// exactly as before), and in <paramref name="u"/> its cell (texels: x, y, width, height).
+        /// exactly as before), <paramref name="h"/>.w how far the deck's picture runs on past its outline
+        /// (<see cref="UndersideDef.DrawnPastDeckMetres"/>, 0 = not at all), and in <paramref name="u"/> its cell (texels: x, y, width, height).
         /// <paramref name="atlas"/> is the one sheet every laid underside shares: the one passed in, or else the
         /// first usable piece's; a piece on any other sheet is not laid. <paramref name="u"/> may be null (no
         /// undersides at all). No allocation.
@@ -96,7 +97,7 @@ namespace HiddenHarbours.Art
                 if (xMax < view.xMin || xMin > view.xMax || yMax < view.yMin || yMin > view.yMax) continue;
                 float face = Mathf.Max(0f, elevation[low] - waterLevel) * IsoGround.HeightScale;
                 Vector4 cell = Vector4.zero;
-                float fascia = 0f, laid = 0f;
+                float fascia = 0f, laid = 0f, runOn = 0f;
                 if (u != null && surfaces[s] is IReflectedUnderside reflected)
                 {
                     UndersideDef under = reflected.Underside;
@@ -106,6 +107,7 @@ namespace HiddenHarbours.Art
                         cell = new Vector4(under.Cell.x, under.Cell.y, under.Cell.width, under.Cell.height);
                         fascia = under.FasciaRows;
                         laid = 1f;
+                        runOn = Mathf.Max(0f, under.DrawnPastDeckMetres);
                     }
                 }
                 for (int i = 1; i + 1 < k && n < max; i += 2)
@@ -113,7 +115,7 @@ namespace HiddenHarbours.Art
                     int j = Mathf.Min(i + 2, k - 1);
                     a[n] = new Vector4(outline[0].x, outline[0].y, outline[i].x, outline[i].y);
                     b[n] = new Vector4(outline[i + 1].x, outline[i + 1].y, outline[j].x, outline[j].y);
-                    h[n] = new Vector4(face, fascia, laid, 0f);
+                    h[n] = new Vector4(face, fascia, laid, runOn);
                     if (u != null) u[n] = cell;
                     n++;
                 }

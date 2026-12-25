@@ -644,6 +644,7 @@ namespace HiddenHarbours.Tests.EditMode
             // The cosmetic swash off: the only thing that may move the drawn edge is the bore's run-up.
             block.SetFloat("_SwashAmplitude", 0f);
             block.SetFloat("_SwashEdgeShift", 0f);
+            block.SetVector("_WashLipLobes", Vector4.zero);
             // The shipped crest boost (1.6) and the 4-band posterize clamp the cover to 1 across most
             // of the zone, which hides every modulation the beat makes; the mechanism arms want cover =
             // alive * beat as a NUMBER, so they shoot at boost 1 and smooth bands.
@@ -671,6 +672,7 @@ namespace HiddenHarbours.Tests.EditMode
                 block.SetVector("_SurfJoin", Vector4.zero);
                 block.SetVector("_SurfOverlap", Vector4.zero);
                 block.SetVector("_SurfContrast", Vector4.zero);
+                block.SetVector("_SurfWeakCrest", Vector4.zero);
                 block.SetVector("_SurfBank", Vector4.zero);
                 block.SetVector("_SurfBankTaper", Vector4.zero);
                 block.SetVector("_WashBend", Vector4.zero);

@@ -79,7 +79,7 @@ namespace HiddenHarbours.Tests.EditMode
         // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
         // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
         // flat tones and scattered glints on calm water; no march, front, clock or height changed.
-        const string BaseWaterHash = "234ebcf3eb91aefe716a099081f81dc9b90a04ad7ba978b074110eec5ee4175b";
+        const string BaseWaterHash = "85b33f675391c1247efc04719b4b08ef1158e3967cdc8a556ca63803d420515b";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -607,6 +607,8 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n",
                                  "    - _RippleDitherWin: 0\n",
                                  "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
+                                 // _SlowBowBreak broadens a bigger hull's slow bow crest so it breaks into pieces. Never in the surf.
+                                 "    - _SlowBowBreak: {r: 0.13, g: 1.25, b: 1.4, a: 0.9}\n",
                                  "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n",
                                  "    - _ShelteredGrain: {r: 0.15, g: 0.66, b: 3.4, a: 0.36}\n",
                                  "    - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}\n",
@@ -616,11 +618,17 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  // _SurfEdgeBend stands neighbouring stretches of the drawn breaker further out, or not.
                                  "    - _SurfEdgeBend: {r: 0.38, g: 1.6, b: 0.7, a: 0.05}\n",
+                                 // _CapLife lets an open-sea whitecap stay and break up behind its crest. Never in the surf.
+                                 "    - _CapLife: {r: 1, g: 0.75, b: 0.08, a: 0.01}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
+                                 // _SurfWeakCrest: on a shore too steep for a lip a small crest lays no sheet, not loose lumps.
+                                 "    - _SurfWeakCrest: {r: 0.6, g: 0.75, b: 0, a: 0}\n",
                                  "    - _SurfArrivalCover: 0.47\n",
                                  "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
                                  "    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n",
                                  "    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n",
+                                 // _WashLipLobes breaks the still line's ruled stripes into lobes. Never offshore.
+                                 "    - _WashLipLobes: {r: 2.4, g: 0.1, b: 1, a: 0.4}\n",
                                  "    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}\n",
                                  "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
                     {

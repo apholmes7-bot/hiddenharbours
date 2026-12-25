@@ -433,6 +433,7 @@ Material:
     - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
     - _SunGlintGroups: {r: 1, g: 17, b: 3.8, a: 2.5}
     - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}
+    - _CapLife: {r: 1, g: 0.75, b: 0.08, a: 0.01}
     - _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}
     - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}
     - _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}
@@ -453,15 +454,18 @@ Material:
     - _SurfaceBreak: {r: 1, g: 1.2, b: 2.5, a: 1}
     - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}
     - _SlowBow: {r: 0.44, g: 1, b: 0.07, a: 0.34}
+    - _SlowBowBreak: {r: 0.13, g: 1.25, b: 1.4, a: 0.9}
     - _ShelteredGrain: {r: 0.15, g: 0.66, b: 3.4, a: 0.36}
     - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}
     - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}
     - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}
     - _SurfEdgeBend: {r: 0.38, g: 1.6, b: 0.7, a: 0.05}
     - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
+    - _SurfWeakCrest: {r: 0.6, g: 0.75, b: 0, a: 0}
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}
     - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}
     - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}
+    - _WashLipLobes: {r: 2.4, g: 0.1, b: 1, a: 0.4}
     - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}
     - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}
   m_BuildTextureStacks: []

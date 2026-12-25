@@ -64,6 +64,32 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>Twin of the shader's <c>hold</c>: <c>_CapLife</c>.y in the first breeze, none in a full storm.</summary>
+        public static float CrestHold(float roughness, Vector4 crest, Vector4 life)
+            => Mathf.Clamp01(life.y) * (1f - Smoothstep(crest.z, Mathf.Max(crest.w, crest.z + 1e-3f), Mathf.Clamp01(roughness)));
+
+        /// <summary>
+        /// Twin of THE FOAM STAYS BEHIND THE CREST (<c>_CapLife</c>.y): one train's crest value with its fall slowed
+        /// by <paramref name="hold"/>. "Since" runs 0 at the crest, 2 in the trough and 4 at the next crest; at hold
+        /// 0 the value is <paramref name="sin"/> itself. It never steps, and it meets the next crest's rise.
+        /// <paramref name="face"/> stays the crest's back for as long as the foam is held.
+        /// </summary>
+        public static float HeldCrest(float sin, float cos, float hold, out float face)
+        {
+            face = cos;
+            if (hold <= 0f) return sin;
+            float since = cos >= 0f ? 1f - sin : 3f + sin;
+            float held = 1f - (1f - hold) * since;
+            if (held <= sin) return sin;
+            face = Mathf.Max(cos, Mathf.Clamp01(since));
+            return held;
+        }
+
+        /// <summary>Twin of GROWN AND BROKEN UP (<c>_CapLife</c>.z/.w): the lip's tearing field, lowered as the lip
+        /// loses its height <paramref name="up"/>, so its edges close in instead of the whole lip switching.</summary>
+        public static float LifeField(float field, float up, float sea, Vector4 life)
+            => field + (life.w - life.z * (1f - up)) * (1f - sea);
+
         /// <summary>The crest breaks' noise levels (<c>CAP_BREAK_LO</c>/<c>_HI</c>): about half the sea broken.</summary>
         public const float BreakLo = 0.3f, BreakHi = 0.7f;
 

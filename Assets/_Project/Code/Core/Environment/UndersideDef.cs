@@ -38,6 +38,12 @@ namespace HiddenHarbours.Core
                  "reflection. The rows above them repeat.")]
         [Min(0)] public int FasciaRows;
 
+        [Tooltip("How far, in metres, the structure's PICTURE runs on past the ends of the deck you can stand on (its " +
+                 "end posts and trim). The calm mirror never shows a deck's top; without this it cannot know that the " +
+                 "last few columns of the picture are deck too, and hangs them down the water as a strip. 0 = the " +
+                 "picture ends where the deck does. Never read by walking.")]
+        [Min(0f)] public float DrawnPastDeckMetres;
+
         /// <summary>True when the piece can be laid: a sheet, a cell inside it, and rows left to repeat
         /// above the fascia.</summary>
         public bool IsUsable => Atlas != null && UndersideMath.CellFits(Cell, FasciaRows, Atlas.width, Atlas.height);

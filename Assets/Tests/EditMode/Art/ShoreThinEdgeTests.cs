@@ -256,7 +256,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int differ = IndexOf(src, "if (max(max(leeStep.x, leeStep.y), max(leeStep.z, leeStep.w)) > max(_BoreLeeFade.z, 0.0))");
             int env = IndexOf(src, "surfBoreEnv = FetchFactorAt(surfBoreFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));");
             int gate = IndexOf(src, "surfBreaking = SurfBreaking01(surfGateDepth, surfBoreEnv);");
-            int march = IndexOf(src, "SurfMarch(surfEvalXY, surfDir, surfBoreEnv, ageM, travelS);");
+            int march = IndexOf(src, "SurfMarch(surfEvalXY + surfDir * surfStepBendM, surfDir, surfBoreEnv, ageM, travelS);");
             int births = IndexOf(src, "surfFreqScale, surfBoreEnv, surfBoreFactors);");
             int reach = IndexOf(src, "float breakDepth = BreakerDepthAtEnv(_BreakerDepths.xyz, _BreakerDepths.w, surfFetchEnv);");
             // The cost pass: the step only marks the hard read as owed. The read is taken once the gate's depth is

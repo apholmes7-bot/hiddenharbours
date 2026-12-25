@@ -178,6 +178,41 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void SlowBow_OnABiggerHull_IsBroadEnoughToBreak_AndTheRowedDorysIsUntouched()
+        {
+            Vector4 bow = Water().GetVector("_SlowBow"), broad = Water().GetVector("_SlowBowBreak");
+            float Size(string hull)
+            {
+                var o = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/_Project/Data/Boats/HullMeshes/" + hull + "IsoHullMesh.asset"));
+                return Mathf.Sqrt(o.FindProperty("WatertightHalfBeamMeters").floatValue * o.FindProperty("WakeSternOffsetMeters").floatValue
+                                  * Mathf.Sin(o.FindProperty("ElevationDeg").floatValue * Mathf.Deg2Rad));
+            }
+            float Thin(float across) => 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Abs(across) / bow.z));
+            float Ridge(float across, float size)
+            {
+                float off = across / Mathf.Max(broad.x * size, bow.z);
+                float full = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(broad.y, broad.z, size));
+                return broad.x <= 0f ? Thin(across) : Mathf.Lerp(Thin(across), broad.w * Mathf.Clamp01(1f - off * off), full);
+            }
+            // How broad the crest is, in art pixels, where strong lace can still light it.
+            float Breadth(float size)
+            {
+                int lit = 0;
+                for (int i = -1000; i <= 1000; i++) if (Ridge(i * 0.001f, size) * 0.75f >= 0.46f) lit++;
+                return lit * 0.001f * 32f;
+            }
+            foreach (string hull in new[] { "OysterSkiff", "Console", "CapeIslander" })
+                Assert.GreaterOrEqual(Breadth(Size(hull)), 6f, hull + ": broader than one piece of the lace, so it breaks both ways and is no pencil line");
+            float dory = Size("Dory");
+            Assert.Less(dory, broad.y, "the rowed dory is below the start");
+            for (int i = -300; i <= 300; i++) Assert.AreEqual(Thin(i * 0.001f), Ridge(i * 0.001f, dory), "her approved bow ripple is as it was");
+            string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains("ridge = lerp(ridge, hhSlowBowBreak.w * saturate(1.0 - off * off),", shader);
+            StringAssert.Contains("hhSlowBowBreak = _SlowBowBreak;", shader);
+            StringAssert.Contains("w crest height\", Vector) = (0,0,0,0)", shader);
+        }
+
+        [Test]
         public void TheNightLampPatch_IsBrokenAndALittleDimmer()
         {
             var m = Water();

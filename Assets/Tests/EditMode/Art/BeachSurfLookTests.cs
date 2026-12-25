@@ -205,8 +205,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0f, WaterSurface.ShoreSurfLipCarry01(1f, -1f, 0f, 0f));
             string src = Src();
             int carry = IndexOf(src, "bool lipOnly = lipTravel > 0.0 && surfCover <= 0.001 && surfBarrel <= 0.001");
-            int limit = IndexOf(src, "&& surfFrontAgeS < 0.0 && leftFoamAgeS - lipLateS < _SurfSheetBuildSeconds;");
-            int fade = IndexOf(src, "surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS - lipLateS));");
+            int limit = IndexOf(src, "&& surfFrontAgeS < 0.0 && leftFoamAgeS < _SurfSheetBuildSeconds;");
+            int fade = IndexOf(src, "surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS));");
             int cap = IndexOf(src, "surfFresh = 0.0;");
             int draw = IndexOf(src, "|| (lipOnly && surfLip > 0.001))");
             Assert.That(carry < limit && limit < fade && fade < cap && cap < draw);
@@ -978,15 +978,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("float little = saturate(0.5 + 1.5 * (FoamValueNoise(root / max(_SurfEdgeBend.z, 0.1) + 17.3) - 0.5));", src);
             StringAssert.Contains("return floor(_SurfEdgeBend.x * share * (0.75 * wide + 0.25 * little) * ppu + 0.5) / ppu;", src);
             StringAssert.Contains("float rimFall = rimFrame.z * ShoreSurfEdgeBendM(worldXY + warp, rimFrame, depth, surfShoreX, surfShore, t);", src);
-            StringAssert.Contains("lipLateS = leftFoamAgeS - edgeSinceS;", src);
-            StringAssert.Contains("ageM += edgeShare * edgeStepM;", src);
+            StringAssert.Contains("sheetDelay += min(groundFrame.z * surfStepBendM / (max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3) * max(_SurfSheetSweepMps, 0.1)), sheetDelay);", src);
+            StringAssert.Contains("SurfMarch(surfEvalXY + surfDir * surfStepBendM, surfDir, surfBoreEnv, ageM, travelS);", src);
         }
 
         /// <summary>
         /// The twin of the bent lip's clock on a beach whose slope changes <paramref name="breakAt"/> metres out: the
         /// seconds the crest needs to reach each art pixel. Marches as SurfMarch does; the bend is at its fullest.
         /// </summary>
-        static float WorstSeawardRun(float near, float far, float breakAt, float full, float bend, bool readsTheTap)
+        static float WorstSeawardRun(float near, float far, float breakAt, float full, float bend, bool movesTheMarch)
         {
             const float step = 2f, g = 9.81f, reach = 1.139f;
             float Depth(float x) => x < breakAt ? near * x : near * breakAt + far * (x - breakAt);
@@ -997,13 +997,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 float x = (i + 0.5f) / 32f, d = Depth(x), slope = (Depth(x + 1.5f) - Depth(Mathf.Max(x - 1.5f, 0f))) / (x < 1.5f ? x + 1.5f : 3f);
                 float fall = slope * bend;
                 if (Mathf.Max(Gate(d), Gate(Mathf.Max(d - fall, 0.5f * d))) <= 0.002f) continue;
-                float age = 0f, seconds = 0f, whole = 1f;
-                for (int k = 1; k <= 16; k++) { float sd = Depth(x + step * k); whole *= Gate(sd); age += whole; seconds += whole * step / Mathf.Sqrt(g * Mathf.Max(sd, 0.02f)); }
-                float n = Mathf.Floor(age + 1e-3f), tap = d + slope * step * (n + 1f);
-                if (readsTheTap) tap = Mathf.Max(tap, Depth(x + step * (n + 1f)));
-                float share = Mathf.Max(Gate(Mathf.Max(tap - fall, 1e-3f)) - Gate(tap), 0f);
-                if (readsTheTap) share = Mathf.Min(share, Mathf.Clamp01(1f - (age - n)));
-                seconds += share * step / Mathf.Sqrt(g * Mathf.Max(tap, 0.02f));
+                float age = 0f, seconds = 0f, whole = 1f, from = movesTheMarch ? x - bend : x;
+                for (int k = 1; k <= 16; k++) { float sd = Depth(from + step * k); whole *= Gate(sd); age += whole; seconds += whole * step / Mathf.Sqrt(g * Mathf.Max(sd, 0.02f)); }
+                if (!movesTheMarch)     // the way not taken: the next step's share guessed from the slope here
+                {
+                    float n = Mathf.Floor(age + 1e-3f), tap = d + slope * step * (n + 1f);
+                    float share = Mathf.Max(Gate(Mathf.Max(tap - fall, 1e-3f)) - Gate(tap), 0f);
+                    seconds += share * step / Mathf.Sqrt(g * Mathf.Max(tap, 0.02f));
+                }
                 worst = Mathf.Max(worst, latest - seconds); latest = Mathf.Max(latest, seconds);
             }
             return worst;
@@ -1017,9 +1018,207 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (var bed in new[] { new Vector2(0.12f, 0.12f), new Vector2(0.12f, 0.18f), new Vector2(0.12f, 0.24f), new Vector2(0.1f, 0.2f), new Vector2(0.2f, 0.12f) })
                 foreach (float full in new[] { 0.6f, 0.9f, 1.3f })
                     Assert.LessOrEqual(WorstSeawardRun(bed.x, bed.y, 4f, full, bend, true), 0.06f, "bed " + bed + ", breaks at " + full + " m");
+        }
+
+        /// <summary>
+        /// The march counts whole steps, so the sheet's front stood about a second on the depth contour where it gains the
+        /// next one: one ruled line along the whole beach, whatever its slope. The march reads the bent ground now.
+        /// </summary>
+        [Test]
+        public void TheSheetsFront_NeverStandsOnTheMarchsStep()
+        {
+            var m = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath);
+            Vector4 dial = m.GetVector("_SurfEdgeBend");
+            float from = m.GetFloat("_SurfSheetSweepFromMetres"), speed = m.GetFloat("_SurfSheetSweepMps"), floor = m.GetFloat("_ShoreSlopeFloor");
+            const float step = 2f, g = 9.81f, reach = 1.139f, cell = 1f / 32f;
+            foreach (float slope in new[] { 0.05f, 0.13f, 0.235f })
+            foreach (float full in new[] { 0.33f, 0.43f, 0.7f })
+            {
+                float Gate(float d) { float s = Mathf.Clamp01((d - full) / (full * reach - full)); return d <= 0f ? 0f : 1f - s * s * (3f - 2f * s); }
+                float March(float x)
+                {
+                    float seconds = 0f, whole = 1f;
+                    for (int k = 1; k <= 16; k++) { float sd = slope * (x + step * k); whole *= Gate(sd); seconds += whole * step / Mathf.Sqrt(g * Mathf.Max(sd, 0.02f)); }
+                    return seconds;
+                }
+                // The outermost contour the march steps on, and the front's stand there with and without the bend.
+                float contour = full * reach / slope - step, ratio = slope / Mathf.Max(slope, floor);
+                if (contour * ratio < 0.75f) continue;       // inside the lip's join the bend fades to the still line
+                float Bend(float along, float x) => EdgeBendM(dial, 0.75f, along, 0.75f + x * ratio, 100f);
+                float Longest(bool bent)
+                {
+                    float half = 0.5f * March(contour - (full * reach - full) / slope - cell), lo = float.MaxValue, hi = float.MinValue, run = 0f, longest = 0f;
+                    for (float along = 0.01f; along < 60f; along += cell)
+                    {
+                        float x = contour + dial.x + cell;
+                        while (x > 0f && March(x - (bent ? Bend(along, x) : 0f)) < half) x -= cell;
+                        lo = Mathf.Min(lo, x); hi = Mathf.Max(hi, x);
+                        if (hi - lo > cell + 1e-4f) { lo = hi = x; run = 0f; }
+                        run += cell; longest = Mathf.Max(longest, run);
+                    }
+                    return longest;
+                }
+                string at = "slope " + slope + ", breaks at " + full + " m";
+                Assert.Greater(Longest(false), 59f, at + ": unbent, the front stands on one line from end to end");
+                Assert.Less(Longest(true), 4f, at + ": no piece of the stand is one straight line for metres");
+                for (float along = 0.01f; along < 60f; along += 0.5f)
+                {
+                    float before = -1f;
+                    for (float x = contour + 1f; x > 0f; x -= cell)     // from the sea to the waterline
+                    {
+                        float b = Bend(along, x), arrives = March(x - b) + Mathf.Max(from - x * ratio, 0f) / speed + b * ratio / speed;
+                        Assert.GreaterOrEqual(arrives, before - 1f / 60f, at + ", along " + along + ", " + x + " m out: the front only ever runs in");
+                        before = Mathf.Max(before, arrives);
+                    }
+                }
+            }
             string src = Src();
-            StringAssert.Contains("_WaterLevel - SeabedElevation(FetchPixelize(surfEvalXY - surfDir * (edgeStepM * (edgeSteps + 1.0)))));", src);
-            StringAssert.Contains("edgeShare = min(edgeShare, saturate(1.0 - (ageM / edgeStepM - edgeSteps)));", src);
+            int bend = IndexOf(src, "surfStepBendM = ShoreSurfEdgeBendM(worldXY + warp,");
+            int march = IndexOf(src, "SurfMarch(surfEvalXY + surfDir * surfStepBendM, surfDir, surfBoreEnv, ageM, travelS);");
+            int clock = IndexOf(src, "float sheetSince = SurfSecondsSinceCrest(borePhase, periodS);");
+            Assert.That(bend < march && march < clock, "the bend is known before the march, and the sheet's clock follows it");
+            StringAssert.Contains("max(_SurfJoin.x, 1.6 * _SurfEdgeBend.x) + surfShoreX, edgeKeep, t);", src);
+        }
+
+        [Test]
+        public void TheWavesFront_BendsWithTheEdge_AndNeverRunsBackOut()
+        {
+            var m = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath);
+            Vector4 dial = m.GetVector("_SurfEdgeBend");
+            float from = m.GetFloat("_SurfSheetSweepFromMetres"), speed = m.GetFloat("_SurfSheetSweepMps");
+            float Delay(float along, float x, bool bent)
+            {
+                float d = Mathf.Max(from - x, 0f) / speed;
+                return bent ? d + Mathf.Min(EdgeBendM(dial, 0.75f, along, 0.75f + x, 100f) / speed, d) : d;
+            }
+            float straight = 0f, most = 0f, least = float.MaxValue;
+            for (float along = 0.01f; along < 60f; along += 0.25f)
+            {
+                float before = -1f;
+                for (float x = from + 1f; x >= 0f; x -= 1f / 32f)       // from the sea to the waterline
+                {
+                    float d = Delay(along, x, true);
+                    Assert.GreaterOrEqual(d, before - 1f / 32f / speed, "along " + along + ", " + x + " m out: the front only ever runs in");
+                    before = d;
+                }
+                Assert.AreEqual(Delay(along, 0f, false), before, 0.01f, "it meets the waterline when it always did");
+                float at = Delay(along, 3f, true) - Delay(along, 3f, false);
+                most = Mathf.Max(most, at); least = Mathf.Min(least, at); straight = Mathf.Max(straight, at);
+            }
+            Assert.Greater((most - least) * speed, 0.5f * dial.x, "three metres out the front is not one line");
+            Assert.Less(straight, 0.1f, "and the rhythm does not change: under a tenth of a second");
+        }
+
+        // ---- the wash's edge and its lip stand in lobes ---------------------------------------------------------
+
+        static Vector2 LobeShift(double x, double y)
+        {
+            double a = System.Math.Sin(x * 127.1 + y * 311.7) * 43758.5453, b = System.Math.Sin(x * 269.5 + y * 183.3) * 43758.5453;
+            return new Vector2((float)(a - System.Math.Floor(a)), (float)(b - System.Math.Floor(b))) * 8f;
+        }
+
+        /// <summary>The twin of EvolvingField without a drift; <paramref name="z"/> is its boil clock.</summary>
+        static float LobeField(float x, float y, float scale, float z)
+        {
+            float px = Mathf.Floor(x * scale * 32f) / 32f, py = Mathf.Floor(y * scale * 32f) / 32f;
+            float Pair(float at, double row)
+            {
+                float zi = Mathf.Floor(at), f = at - zi;
+                f *= f * (3f - 2f * f);
+                Vector2 a = LobeShift(zi, row), b = LobeShift(zi + 1.0, row);
+                return Mathf.Lerp(EdgeNoise(px + a.x, py + a.y), EdgeNoise(px + b.x, py + b.y), f);
+            }
+            return 0.5f * (Pair(z, 37.2) + Pair(z + 0.5f, 91.7));
+        }
+
+        /// <summary>The twin of WashLipLobes on a straight shore: x = metres of level the edge stands up, y = the lip's
+        /// width over the line's.</summary>
+        static Vector2 WashLobe(Vector4 dial, float along, float slope, float z)
+        {
+            float root = Mathf.Floor(along * 32f) / 32f;
+            float body = Mathf.Clamp01(0.5f + 1.5f * (LobeField(root, 0f, 1f / Mathf.Max(dial.z, 0.1f), z)
+                                                      + LobeField(root + 17.3f, 17.3f, 1f / Mathf.Max(dial.w, 0.1f), z) - 1f));
+            return new Vector2(body * Mathf.Max(dial.y, 0f) * Mathf.Min(slope, 1f), Mathf.Clamp(1.5f * body - 0.3f, -0.05f, 1f) * dial.x);
+        }
+
+        [Test]
+        public void TheWashLip_StandsInUnevenLobes_NeverOneRuledStripe()
+        {
+            var m = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath);
+            Vector4 dial = m.GetVector("_WashLipLobes");
+            Assert.Greater(dial.x, 0f, "the base sea ships the lobes");
+            float line = m.GetFloat("_WashLineWidth");
+            const float slope = 0.135f;                                      // the beach in the picture that showed the stripes
+            foreach (float z in new[] { 0f, 0.5f, 1f, 3.3f })
+            {
+                int gaps = 0, widest = 0, run = 0, longest = 0, edgeRun = 0, longestEdge = 0, lastWidth = -1, lastEdge = -1;
+                float sum = 0f;
+                const int columns = 3840;                                   // 120 m of dead straight shore
+                for (int c = 0; c < columns; c++)
+                {
+                    Vector2 lobe = WashLobe(dial, c / 32f, slope, z);
+                    int width = Mathf.FloorToInt(Mathf.Max(lobe.y, 0f) * line * 32f + 0.5f), edge = Mathf.FloorToInt(lobe.x / slope * 32f);
+                    if (width == 0) gaps++;
+                    widest = Mathf.Max(widest, width); sum += width;
+                    run = width == lastWidth ? run + 1 : 1; longest = Mathf.Max(longest, run); lastWidth = width;
+                    edgeRun = edge == lastEdge ? edgeRun + 1 : 1; longestEdge = Mathf.Max(longestEdge, edgeRun); lastEdge = edge;
+                }
+                float share = gaps / (float)columns;
+                Assert.That(share, Is.InRange(0.05f, 0.35f), "the lip opens in places, at clock " + z);
+                Assert.GreaterOrEqual(sum / columns, 2.5f, "and is not taken away");
+                Assert.GreaterOrEqual(widest, 7, "a lobe's heart is broad");
+                Assert.Less(longest, 128, "no four metres of one width");
+                Assert.Less(longestEdge, 192, "the drawn edge never rests on one row for six metres");
+            }
+            Assert.AreEqual(0f, WashLobe(Vector4.zero, 3f, slope, 0f).x, "0 moves nothing");
+        }
+
+        [Test]
+        public void TheWashLip_StartsWhereTheFilmShows_AndTheFoamInsideTheEdgeKeepsTheSandsClock()
+        {
+            var m = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath);
+            float cut = m.GetFloat("_ShoreWetFilmCut");
+            float inset = 0.5f - Mathf.Sin(Mathf.Asin(1f - 2f * Mathf.Clamp01(cut)) / 3f);   // in film widths
+            Assert.AreEqual(cut, inset * inset * (3f - 2f * inset), 1e-4f, "the lip starts on the film's own cut: no bare strip between");
+            Assert.Less(inset, 0.5f, "which is nearer the sand than the old start");
+            string src = Src();
+            StringAssert.Contains("_WashLipLobes (\"Wash lip in lobes: x widest lobe over the line width (0 off), y edge stands up m, z broad lobe m, w small lobe m\", Vector) = (0,0,0,0)", src);
+            StringAssert.Contains("* (0.5 - sin(asin(1.0 - 2.0 * saturate(_ShoreWetFilmCut)) / 3.0)));", src);
+            StringAssert.Contains("if (_WashLipLobes.x > 0.0 && surfShoreX > 0.0) leftFoamSweptS = leftFoamAgeS;", src);
+            StringAssert.Contains("if (_WashLipLobes.x > 0.0) washLipWidth *= washLobe.y;", src);
+            int lerped = IndexOf(src, "edgeSwash = lerp(edgeSwash, boreEdgeShift, boreEdgeBlend);");
+            Assert.Greater(IndexOf(src, "edgeSwash += min(washLobe.x, max(saturate(_SwashMaxEdgeShift) - edgeSwash, 0.0)) * seaReach;"), lerped,
+                "the lobe is added to the finished edge and stays under the swash's own cap");
+        }
+
+        [Test]
+        public void ASmallCrestOnASteepShore_LaysNoLooseLumps_AndGentleShoresKeepTheirs()
+        {
+            Vector4 dial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath).GetVector("_SurfWeakCrest");
+            const float spilling = 0.5f, plunging = 3.3f;                    // Battjes' limits, as the breaker's own
+            float Step(float a, float b, float v) { float s = Mathf.Clamp01((v - a) / (b - a)); return s * s * (3f - 2f * s); }
+            float Plunge(float xi)
+            {
+                float half = (plunging - spilling) * 0.05f;
+                return Mathf.Clamp01(Step(spilling - half, spilling + half, xi) * (1f - Step(plunging - half, plunging + half, xi)));
+            }
+            float Kept(Vector4 d, float crest, float xi) => d.y > 0f && xi > 0.5f * (spilling + plunging)
+                ? Mathf.Lerp(1f, Step(Mathf.Min(d.x, d.y - 1e-3f), d.y, crest), 1f - Plunge(xi)) : 1f;
+            for (float crest = 0.3f; crest <= 1.001f; crest += 0.01f)
+            {
+                float steep = Kept(dial, crest, 4.1f);                       // the winter beach
+                if (crest <= 0.5f) Assert.AreEqual(0f, steep, "a crest of " + crest + " could only draw loose pieces there");
+                if (crest >= dial.y) Assert.AreEqual(1f, steep, 1e-6f, "a whole crest lays its whole sheet");
+                foreach (float xi in new[] { 0.1f, 0.3f, 0.45f, 1f, 1.8f })
+                    Assert.AreEqual(1f, Kept(dial, crest, xi), "a gentle or a lip-throwing beach keeps every crest, xi " + xi);
+                Assert.AreEqual(1f, Kept(Vector4.zero, crest, 4.1f), "0 is off");
+            }
+            string src = Src();
+            int cut = IndexOf(src, "surfCoverShore = smoothstep(thr - soft, thr + soft,");
+            int kept = IndexOf(src, "if (_SurfWeakCrest.y > 0.0 && depth > 0.0 && surfXi > 0.5 * (max(_BreakerAnatomy.z, 0.0) + _BreakerAnatomy.w))");
+            Assert.Greater(kept, cut, "after the cut: the sheet goes as one, never in pieces");
+            StringAssert.Contains("surfCrest = sheetBirth;", src);
+            StringAssert.Contains("surfShore * boreBeat * (1.0 - SurfPlunging01(surfXi)));", src);
         }
 
         [Test]

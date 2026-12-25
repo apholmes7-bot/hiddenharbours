@@ -187,6 +187,75 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "at full share the crest caps REPLACE the envelope lifecycle");
         }
 
+        // 3 m/s with the game's own gusts: 1.2 m/s and 10 degrees either way, a minute from gust to gust
+        sealed class GustyWind : HiddenHarbours.Core.IWaveWindSource
+        {
+            public HiddenHarbours.Core.WaveWindSample WaveWindAt(double t)
+            {
+                float g = Mathf.Sin((float)(t / 60.0 % 1.0) * 2f * Mathf.PI), a = (45f + 10f * g) * Mathf.Deg2Rad;
+                return new HiddenHarbours.Core.WaveWindSample(new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (3f + 1.2f * g), 0.36f);
+            }
+        }
+
+        static Vector4 LifeDial()
+            => UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(WaterMatPath).GetVector("_CapLife");
+
+        [Test]
+        public void ACap_StaysBehindItsCrest_AndNeverSteps()
+        {
+            // the breeze's steepest wave, 8.2 m long: 2.29 s from crest to crest; caps break above 0.4 of it
+            const float period = 2.29f, onset = 0.4f;
+            float hold = WhitecapCrestMath.CrestHold(Breeze, new Vector4(1f, 0.4f, 0.2f, 0.9f), LifeDial());
+            float stays = 0f, bare = 0f, last = 1f, step = 0f;
+            for (int i = 1; i <= 2290; i++)
+            {
+                float a = 2f * Mathf.PI * i / 2290f;            // the phase since the crest
+                float v = WhitecapCrestMath.HeldCrest(Mathf.Cos(a), Mathf.Sin(a), hold, out _);
+                step = Mathf.Max(step, Mathf.Abs(v - last));
+                last = v;
+                if (a < Mathf.PI * 1.5f && v > onset) stays = i / 2290f * period;
+                if (a < Mathf.PI && Mathf.Cos(a) > onset) bare = i / 2290f * period;
+            }
+            Assert.Less(bare, 0.45f, "with the crest alone the foam is gone in under half a second");
+            Assert.Greater(stays, 1f, "the foam a crest leaves stays at least a second");
+            Assert.Less(step, 0.01f, "it falls and meets the next crest without a step");
+            Assert.AreEqual(0f, WhitecapCrestMath.CrestHold(1f, new Vector4(1f, 0.4f, 0.2f, 0.9f), LifeDial()), 1e-6f,
+                "a full storm keeps its own count");
+            Assert.AreEqual(0.3f, WhitecapCrestMath.HeldCrest(0.3f, 0.95f, 0f, out _), 0f, "hold 0 is the crest itself");
+        }
+
+        [Test]
+        public void ACap_KeepsItsTear_WhenAnotherWaveStandsHigher_AndBreaksUpAsItSinks()
+        {
+            Vector4 life = LifeDial();
+            Assert.AreEqual(1f, life.x, 0f, "every lip torn along one line");
+            // the one line is slot 0's travel. The field is laid from the world's origin, about 200 m off, so a tenth
+            // of a degree a second already slides every cap a third of a metre a second: gusts may not turn it.
+            var field = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.GameConfig>(
+                "Assets/_Project/Data/Config/GameConfig.asset").WaveField;
+            var gusts = new GustyWind();
+            float tearTurns = 0f, shortWaveTurns = 0f;
+            for (int s = 0; s < 60; s++)
+            {
+                var now = HiddenHarbours.Core.WaveMemory.TrainsAt(gusts, 3600.0 + s, in field);
+                var next = HiddenHarbours.Core.WaveMemory.TrainsAt(gusts, 3601.0 + s, in field);
+                tearTurns = Mathf.Max(tearTurns, Vector2.Angle(now[0].Direction, next[0].Direction));
+                shortWaveTurns = Mathf.Max(shortWaveTurns, Vector2.Angle(now[5].Direction, next[5].Direction));
+            }
+            Assert.Less(tearTurns, 0.1f, "degrees a second: the tear line rides out the gusts");
+            Assert.Greater(shortWaveTurns, 0.3f, "the short waves' own line does not");
+            // the tear closes in as the lip sinks, so its edge cells go first and its thickest last
+            Assert.Greater(WhitecapCrestMath.LifeField(0.8f, 1f, 0f, life), WhitecapCrestMath.LifeField(0.8f, 0.2f, 0f, life) + 0.05f);
+
+            string src = File.ReadAllText(WaterShaderPath);
+            StringAssert.Contains("_CapLife               (\"Cap life (x one tear line, y slower fall, z break-up, w growth)\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float since = cosHere >= 0.0 ? 1.0 - sinHere : 3.0 + sinHere;", src);
+            StringAssert.Contains("float held = (1.0 - (1.0 - hold) * since) * (amplitude * k / steepest);", src);
+            StringAssert.Contains("if (held > crest) { crest = held; faceCos = max(cosHere, saturate(since)); crestDir = trains[j].xy; }", src);
+            StringAssert.Contains("crestDir = lerp(crestDir, trains[0].xy, saturate(_CapLife.x));", src);
+            StringAssert.Contains("f += (_CapLife.w - _CapLife.z * (1.0 - up)) * (1.0 - sea);", src);
+        }
+
         [Test]
         public void TheMaterialCarriesTheDialsTheseTestsRead()
         {

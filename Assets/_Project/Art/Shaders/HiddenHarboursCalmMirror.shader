@@ -63,7 +63,7 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
             #define HH_MAX_TOPS 24
             float4 _CalmMirrorTopA[HH_MAX_TOPS];   // corners 0, 1 of a deck top as drawn (world xy)
             float4 _CalmMirrorTopB[HH_MAX_TOPS];   // corners 2, 3
-            float4 _CalmMirrorTopH[HH_MAX_TOPS];   // x: the face under the front edge, height on screen (world units); y fascia rows, z 1 = has an underside
+            float4 _CalmMirrorTopH[HH_MAX_TOPS];   // x: the face under the front edge, height on screen (world units); y fascia rows, z 1 = has an underside, w how far the drawn art runs on past the outline (world units, 0 = none)
             float4 _CalmMirrorTops;                // x count, y snap (world), z feather (world), w face band share
             float4 _CalmMirrorBand;                // rgb: the face band colour, before the day/night tint
             // Undersides (UndersideDef): one sheet, each quad's cell in texels (x, y, w, h); _CalmMirrorUnder.x the share laid.
@@ -81,7 +81,8 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
             }
 
             // The span [lo, hi] of deck quad i down the column at world x; false where the column misses it.
-            bool TopColumn(int i, float x, out float lo, out float hi)
+            // `runOn` widens the quad's ends (world units): the deck's own drawn overhang, _CalmMirrorTopH.w.
+            bool TopColumnRunOn(int i, float x, float runOn, out float lo, out float hi)
             {
                 float2 p[4] = { _CalmMirrorTopA[i].xy, _CalmMirrorTopA[i].zw, _CalmMirrorTopB[i].xy, _CalmMirrorTopB[i].zw };
                 lo = 1e9; hi = -1e9;
@@ -93,13 +94,14 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
                     // the plain flip and mirrored the whole structure as a 1-pixel seam down the water (the Nine
                     // Mile Creek ramp's right edge).
                     float mn = min(a.x, b.x) - _CalmMirrorBand.w, mx = max(a.x, b.x) + _CalmMirrorBand.w;
-                    if (x < mn || x > mx) continue;
+                    if (x < mn - runOn || x > mx + runOn) continue;
                     float ya = a.y, yb = b.y;
                     if (mx - mn > 1e-5) { ya = lerp(a.y, b.y, saturate((x - a.x) / (b.x - a.x))); yb = ya; }
                     lo = min(lo, min(ya, yb)); hi = max(hi, max(ya, yb));
                 }
                 return hi >= lo;
             }
+            bool TopColumn(int i, float x, out float lo, out float hi) { return TopColumnRunOn(i, x, 0.0, lo, hi); }
 
             float4 Tap(float2 uv) { return SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_PointClamp, uv, 0); }
             float WaterShare(float a) { return saturate(1.0 - a * 4.0); }
@@ -269,12 +271,28 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
                         //    plain flip's sample reach into or past any deck top above the base?
                         float baseY = world.y + (basePx - 0.5 * axisEdge) * mPerPx;   // the base's lower edge
                         float flipY = _CalmMirrorRect.y + s.y * _CalmMirrorRect.w;
+                        float flipX = _CalmMirrorRect.x + s.x * _CalmMirrorRect.z;
                         float snap = _CalmMirrorTops.y;
                         int capI = -1; float capLo = 0.0, capWl = 0.0;
                         bool pastTop = false;
+                        float endFade = 1.0;
                         [loop] for (int ti = 0; ti < (int)_CalmMirrorTops.x; ti++)
                         {
                             float lo, hi;
+                            // A deck whose picture runs on past its outline: a column there misses the outline, took the
+                            // plain flip and hung the deck's TOP down the open water as a ruled strip (the head of the
+                            // St Peters pier). The top is looked for where the flip SAMPLES, ripple and all, out to the
+                            // drawn end; the face below the front edge keeps its flip and fades out as it does beneath the deck.
+                            float runOn = _CalmMirrorTopH[ti].w;
+                            if (runOn > 0.0)
+                            {
+                                float endLo, endHi;
+                                if (TopColumnRunOn(ti, flipX, runOn, endLo, endHi) && endHi >= baseY)
+                                {
+                                    endFade = min(endFade, saturate((endLo - flipY) / max(_CalmMirrorTops.z, 1e-4)));
+                                    if (endFade <= 0.0) pastTop = true;
+                                }
+                            }
                             if (!TopColumn(ti, world.x, lo, hi)) continue;
                             float wl = lo - _CalmMirrorTopH[ti].x;
                             // A base below the waterline inside the face's own band is a hanger cut by the water (a
@@ -327,7 +345,7 @@ Shader "Hidden/HiddenHarbours/CalmMirror"
                             }
                             float stand = IsMesh(m.a) ? 0.0 : StandShare(m.a);
                             float reach = 1.0 - smoothstep(_CalmMirrorReach.x, max(_CalmMirrorReach.y, _CalmMirrorReach.x + 1.0), reachD);
-                            float w = saturate(strength * water * stand * (1.0 - brk) * reach);
+                            float w = saturate(strength * water * stand * (1.0 - brk) * reach * endFade);
                             o = lerp(c.rgb, m.rgb * _CalmMirrorParams2.z, w);
                             shown = stand > 0.0;
                         }

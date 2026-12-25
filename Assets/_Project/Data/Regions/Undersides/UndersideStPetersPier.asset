@@ -19,3 +19,4 @@ MonoBehaviour:
   CellWidth: 96
   CellHeight: 26
   FasciaRows: 6
+  DrawnPastDeckMetres: 0.25
