@@ -1,0 +1,739 @@
+{
+ "key": "nmc_gardenCape",
+ "village": "NineMileCreek",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/NineMileCreek/Shore/NmcShore_gardenCape.png",
+ "cell": 4,
+ "w": 491,
+ "h": 379,
+ "pivot": {
+  "x": 190,
+  "y": 211,
+  "normalized": [0.386965, 0.443272]
+ },
+ "groundPoint": [190, 211],
+ "groundLine": 354,
+ "footprint": {
+  "e": [-4.92, 8.11],
+  "n": [-6.96, 3.92]
+ },
+ "door": {
+  "e": 0,
+  "n": -3.76,
+  "z": 0.52,
+  "width": 0.95,
+  "height": 2.08,
+  "at": [190, 276],
+  "seen": true
+ },
+ "smoke": [
+  {
+   "e": 0,
+   "n": 0,
+   "z": 8.15,
+   "at": [190, 11]
+  }
+ ],
+ "shut": {
+  "style": "batten",
+  "mat": "hwSilver",
+  "shutter": "hwNavy"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/nmc_gardenCape/boarded.png",
+   "night": null,
+   "snow": "homes/nmc_gardenCape/boarded_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [1.45, 1.65],
+     "n": [-7.83, -7.61]
+    }
+   ],
+   "yard": []
+  },
+  "boarded_winter": {
+   "file": "homes/nmc_gardenCape/boarded_winter.png",
+   "night": null,
+   "snow": "homes/nmc_gardenCape/boarded_winter_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [1.45, 1.65],
+     "n": [-7.83, -7.61]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/nmc_gardenCape/moving.png",
+   "night": null,
+   "snow": "homes/nmc_gardenCape/moving_snow.png",
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [5.8, 6.4],
+     "n": [-4.99, -4.74]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [6.48, 8.07],
+     "n": [-5.41, -4.93]
+    },
+    {
+     "what": "a crate",
+     "e": [-1.88, -1.12],
+     "n": [-4.61, -4.09]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": 2.6,
+     "n": -5.98
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/nmc_gardenCape/opened.png",
+   "night": "homes/nmc_gardenCape/opened_night.png",
+   "snow": "homes/nmc_gardenCape/opened_snow.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [6.37, 7.97],
+     "n": [-4.39, -3.91]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/nmc_gardenCape/lived_a.png",
+   "night": "homes/nmc_gardenCape/lived_a_night.png",
+   "snow": "homes/nmc_gardenCape/lived_a_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [107, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_begun",
+     "e": -7.37,
+     "n": -3.36
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/nmc_gardenCape/lived_b.png",
+   "night": "homes/nmc_gardenCape/lived_b_night.png",
+   "snow": "homes/nmc_gardenCape/lived_b_snow.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [273, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.98, 3.33],
+     "n": [-8.2, -7.1],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": 9.76,
+     "n": -3.36
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/nmc_gardenCape/lived_c.png",
+   "night": "homes/nmc_gardenCape/lived_c_night.png",
+   "snow": "homes/nmc_gardenCape/lived_c_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [107, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_begun",
+     "e": -6.82,
+     "n": -3.36
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/nmc_gardenCape/grown_a.png",
+   "night": "homes/nmc_gardenCape/grown_a_night.png",
+   "snow": "homes/nmc_gardenCape/grown_a_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [107, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -7.37,
+     "n": -3.36
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/nmc_gardenCape/grown_b.png",
+   "night": "homes/nmc_gardenCape/grown_b_night.png",
+   "snow": "homes/nmc_gardenCape/grown_b_snow.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [273, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.98, 3.33],
+     "n": [-8.2, -7.1],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_grown",
+     "e": 9.76,
+     "n": -3.36
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/nmc_gardenCape/grown_c.png",
+   "night": "homes/nmc_gardenCape/grown_c_night.png",
+   "snow": "homes/nmc_gardenCape/grown_c_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [107, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": -8.12,
+     "n": -3.36
+    }
+   ]
+  },
+  "winter_a": {
+   "file": "homes/nmc_gardenCape/winter_a.png",
+   "night": "homes/nmc_gardenCape/winter_a_night.png",
+   "snow": "homes/nmc_gardenCape/winter_a_snow.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [107, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -7.37,
+     "n": -3.36
+    }
+   ]
+  },
+  "winter_b": {
+   "file": "homes/nmc_gardenCape/winter_b.png",
+   "night": "homes/nmc_gardenCape/winter_b_night.png",
+   "snow": "homes/nmc_gardenCape/winter_b_snow.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [273, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.98, 3.33],
+     "n": [-8.2, -7.1],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": 9.76,
+     "n": -3.36
+    }
+   ]
+  },
+  "winter_c": {
+   "file": "homes/nmc_gardenCape/winter_c.png",
+   "night": "homes/nmc_gardenCape/winter_c_night.png",
+   "snow": "homes/nmc_gardenCape/winter_c_snow.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.9,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [129, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 1.9,
+     "n": -3.75,
+     "z": 2.05,
+     "at": [251, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.74,
+     "z": 2.05,
+     "at": [75, 238],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.6,
+     "n": -3.04,
+     "z": 4.38,
+     "at": [107, 166],
+     "strength": 0.6,
+     "what": "window"
+    },
+    {
+     "e": 0.82,
+     "n": -4,
+     "z": 2.34,
+     "at": [216, 236],
+     "strength": 1,
+     "what": "lamp"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [4.67, 8.07],
+     "n": [-5.31, -4.11],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": -8.12,
+     "n": -3.36
+    }
+   ]
+  }
+ }
+}
