@@ -92,20 +92,36 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void PointSample_TakesTheOnePixelAtEachCentre_NeverABlend()
+        public void Average_IsTheMeanOfWhatEachPixelCovers_WithTheSharedOnesByTheirShare()
         {
-            // 4 x 2, rows bottom to top: each 2 x 2 quarter a single colour.
-            var red = new Color32(200, 0, 0, 255);
-            var blue = new Color32(0, 0, 200, 255);
-            var source = new[] { red, red, blue, blue, red, red, blue, blue };
+            // 3 x 2 down to 2 x 1: each kept pixel covers one and a half columns of the source.
+            var a = new Color32(200, 0, 40, 255);
+            var b = new Color32(50, 100, 40, 255);
+            var c = new Color32(0, 200, 40, 255);
             var into = new Color32[2];
+            Assert.IsTrue(PhotoThumbnail.Average(new[] { a, b, c, a, b, c }, 3, 2, into, 2, 1));
+            Assert.AreEqual(new Color32(150, 33, 40, 255), into[0], "two parts of the first to one of the middle");
+            Assert.AreEqual(new Color32(17, 167, 40, 255), into[1]);
 
-            Assert.IsTrue(PhotoThumbnail.PointSample(source, 4, 2, into, 2, 1));
-            Assert.AreEqual(red, into[0]);
-            Assert.AreEqual(blue, into[1]);
-            Assert.IsFalse(PhotoThumbnail.PointSample(source, 4, 2, new Color32[1], 2, 1), "a short target");
+            Color32[] same = Pattern(5, 3), copy = new Color32[15];
+            Assert.IsTrue(PhotoThumbnail.Average(same, 5, 3, copy, 5, 3));
+            for (int i = 0; i < same.Length; i++) Assert.AreEqual((same[i].r, same[i].g, same[i].b), (copy[i].r, copy[i].g, copy[i].b));
+            Assert.IsFalse(PhotoThumbnail.Average(same, 5, 3, new Color32[1], 2, 1), "a short target");
         }
 
+        [Test]
+        public void Average_KeepsASmallPaleThing_WhereverItLies()
+        {
+            // One white pixel in nine dark ones: taking the middle pixel alone would lose it eight times in nine.
+            for (int at = 0; at < 9; at++)
+            {
+                var source = new Color32[9];
+                for (int i = 0; i < 9; i++) source[i] = i == at ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 255);
+                var into = new Color32[1];
+                Assert.IsTrue(PhotoThumbnail.Average(source, 3, 3, into, 1, 1));
+                Assert.AreEqual(28, into[0].r, "at " + at);
+            }
+        }
         // ---- the save -----------------------------------------------------------------------------------
 
         [Test]
@@ -258,20 +274,68 @@ namespace HiddenHarbours.Tests.EditMode
             StringAssert.Contains("thumbnail size", def.ValidationError());
         }
 
+        /// <summary>The shipped camera with the little cards' own picture size: the album lettered on ruled
+        /// paper, for a book without the drawn pages.</summary>
+        PhotoCameraDef LittleCards()
+        {
+            PhotoCameraDef def = Shipped();
+            def.ThumbnailWidthPx = 48;
+            def.ThumbnailHeightPx = 34;
+            return def;
+        }
+
         // ---- the album page -----------------------------------------------------------------------------
 
         [Test]
-        public void TheShippedCamera_Keeps48x34Pictures_InFourAndTwelveBorders_SixtyToAnAlbum()
+        public void TheShippedCamera_Keeps96x68Pictures_SixtyToAnAlbum()
         {
             PhotoCameraDef def = PhotoCameraDef.Load();
-            Assert.AreEqual(48, def.ThumbnailWidthPx);
-            Assert.AreEqual(34, def.ThumbnailHeightPx);
+            Assert.AreEqual(96, def.ThumbnailWidthPx);
+            Assert.AreEqual(68, def.ThumbnailHeightPx);
             Assert.AreEqual(4, def.PolaroidBorderPx);
             Assert.AreEqual(12, def.PolaroidBottomBorderPx);
             Assert.AreEqual(60, def.AlbumCapacity);
-            Assert.AreEqual(3266, PhotoThumbnail.ByteLength(48, 34));
-            Assert.AreEqual(4356, def.ThumbnailEncodedLength);
-            Assert.AreEqual(261360, def.AlbumCapacity * def.ThumbnailEncodedLength, "about 255 KiB a player");
+            Assert.AreEqual(13058, PhotoThumbnail.ByteLength(96, 68));
+            Assert.AreEqual(17412, def.ThumbnailEncodedLength);
+            Assert.AreEqual(1044720, def.AlbumCapacity * def.ThumbnailEncodedLength, "about 1 MB a player");
+        }
+
+        /// <summary>An album from before the prints grew, read, added to and written again: nothing of it is lost
+        /// or changed, and the version stays.</summary>
+        [Test]
+        public void AnOlderAlbum_LoadsWhole_AndGoesRoundWithTheLargerPicturesBesideIt()
+        {
+            const int Was = 48, High = 34;
+            var old = new List<string>();
+            var rows = new List<string>();
+            for (int i = 0; i < 5; i++)
+            {
+                Color32[] pixels = Pattern(Was, High);
+                pixels[i] = new Color32(255, 255, 255, 255);
+                old.Add(PhotoThumbnail.Encode(pixels, Was, High));
+                rows.Add(Row(i + 1, old[i]));
+            }
+            SaveData save = SaveSerialization.FromJson(
+                "{\"SchemaVersion\":" + SaveMigration.CurrentVersion + ",\"Money\":75,\"Photos\":[" + string.Join(",", rows) + "]}");
+            Assert.AreEqual(5, save.Photos.Count);
+            Assert.AreEqual(75, save.Money);
+
+            PhotoCameraDef def = PhotoCameraDef.Load();
+            int w = def.ThumbnailWidthPx, h = def.ThumbnailHeightPx;
+            string larger = PhotoThumbnail.Encode(Pattern(w, h), w, h);
+            Assert.IsNotNull(Add(save, Local, def.AlbumCapacity, larger));
+            string written = SaveSerialization.ToJson(save);
+            SaveData again = SaveSerialization.FromJson(written);
+            Assert.AreEqual(written, SaveSerialization.ToJson(again), "the mixed album goes round unchanged");
+            Assert.AreEqual(SaveMigration.CurrentVersion, again.SchemaVersion);
+            Assert.AreEqual(6, again.Photos.Count);
+            for (int i = 0; i < 5; i++)
+            {
+                Assert.AreEqual(old[i], again.Photos[i].Thumbnail, "picture " + (i + 1));
+                Assert.AreEqual(50, again.Photos[i].Score);
+            }
+            Assert.AreEqual(larger, again.Photos[5].Thumbnail);
+            Assert.AreEqual(6, NotebookPhotoPage.Entries(again, Local, def, 1200f).Count, "all six stand in the book");
         }
 
         [Test]
@@ -339,7 +403,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheGrid_FitsAsManyStraightCardsAsTheLaneHoldsWithAir_AtEveryBookWidth()
         {
-            NotebookPolaroidStyle s = NotebookPhotoPage.Style(PhotoCameraDef.Load());
+            NotebookPolaroidStyle s = NotebookPhotoPage.Style(LittleCards());
             for (int cols = NotebookKit.MinCols; cols <= NotebookKit.MaxCols; cols++)
             {
                 NotebookPhotoGrid g = NotebookPhotoGrid.For(s, cols);
@@ -388,7 +452,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheShippedWords_FitTheNarrowestSlot_WordByWord()
         {
-            PhotoCameraDef def = PhotoCameraDef.Load();
+            PhotoCameraDef def = LittleCards();
             NotebookPhotoGrid g = NotebookPhotoGrid.For(NotebookPhotoPage.Style(def), NotebookKit.MinCols);
             var texts = new List<string>();
             foreach (PhotoSubjectEntry s in def.Subjects)
@@ -408,7 +472,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void AlbumBlocks_AreRowsOfCards_EachTallEnoughForTheCardsAndTheirCaptions()
         {
-            PhotoCameraDef def = PhotoCameraDef.Load();
+            PhotoCameraDef def = LittleCards();
             NotebookPolaroidStyle s = NotebookPhotoPage.Style(def);
             var photos = new[] { Entry(3, s), Entry(2, s), Entry(1, s) };
             List<NotebookBlock> blocks = NotebookContent.PhotoBlocks(photos, 31);
@@ -435,7 +499,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void APageTurn_MovesWholeRowsOfCards()
         {
-            NotebookPolaroidStyle s = NotebookPhotoPage.Style(PhotoCameraDef.Load());
+            NotebookPolaroidStyle s = NotebookPhotoPage.Style(LittleCards());
             var photos = new List<NotebookPhotoEntry>();
             for (int n = 9; n >= 1; n--) photos.Add(Entry(n, s));
             List<NotebookBlock> blocks = NotebookContent.PhotoBlocks(photos, 31);
@@ -459,7 +523,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheFirstCaptionLine_IsWrittenOnTheStrip_CutByWholeWordsToFit()
         {
-            NotebookPolaroidStyle s = NotebookPhotoPage.Style(PhotoCameraDef.Load());
+            NotebookPolaroidStyle s = NotebookPhotoPage.Style(LittleCards());
             Assert.IsTrue(s.WritesOnTheCard, "a 12 px strip holds an 8 px line with clear pixels");
             Assert.AreEqual(9, s.OnCardCols, "inside the 4 px side borders of a 56 px card");
             Assert.AreEqual("10 seals", NotebookPhotoGrid.OnCardCaption(Entry(1, s, "10 grey seals")));
@@ -480,7 +544,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void WritingNeverTouchesACardEdge()
         {
-            NotebookPolaroidStyle s = NotebookPhotoPage.Style(PhotoCameraDef.Load());
+            NotebookPolaroidStyle s = NotebookPhotoPage.Style(LittleCards());
             int stripTop = s.HeightPx - s.BottomBorderPx;
             Assert.GreaterOrEqual(s.OnCardTextY, stripTop + 1, "clear of the picture above the strip");
             Assert.LessOrEqual(s.OnCardTextY + NotebookKit.GlyphHeight, s.HeightPx - 1, "clear of the card's foot");
@@ -495,7 +559,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void AtGameZoom_ALeafHoldsTwoRowsOfCards_FourToASpread()
         {
             // 1080p: the book fits at scale 6, 17 columns by 12 lines (the album plate's reading).
-            PhotoCameraDef def = PhotoCameraDef.Load();
+            PhotoCameraDef def = LittleCards();
             NotebookPolaroidStyle s = NotebookPhotoPage.Style(def);
             var photos = new List<NotebookPhotoEntry>();
             for (int n = 8; n >= 1; n--)

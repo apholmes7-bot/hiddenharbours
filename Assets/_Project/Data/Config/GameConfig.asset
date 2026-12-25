@@ -247,6 +247,9 @@ MonoBehaviour:
     MarginY: 16
     GrabRadiusPx: 30
     TillerDragFullDrivePx: 140
+    DashScreenHz: 6
+    DashChartSamplesPerFrame: 480
+    DryTankRevShare: 0.1
   DepthSounder:
     ReadIntervalSec: 0.25
     DefaultAlarmMetres: 3

@@ -333,6 +333,8 @@ namespace HiddenHarbours.UI
                                  in DepthSounderSettings sounder, in FishFinderSettings finder,
                                  Rect card)
         {
+            if (HelmPointer.StandsDown) return;
+
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {

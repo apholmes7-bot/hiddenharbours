@@ -45,7 +45,9 @@ namespace HiddenHarbours.Art
         private static readonly int IdAim    = Shader.PropertyToID("_HHBoatGlowAim");
         private static readonly int IdSurface = Shader.PropertyToID("_HHBoatGlowSurface");
         private static readonly int IdFalloff = Shader.PropertyToID("_HHBoatGlowFalloff");
-        private static readonly int IdFigure = Shader.PropertyToID("_HHBoatGlowFigure");
+        private static readonly int IdFigureCount = Shader.PropertyToID("_HHDeckFigureCount");
+        private static readonly int IdFigure = Shader.PropertyToID("_HHDeckFigure");
+        private static readonly int IdFigureLight = Shader.PropertyToID("_HHDeckFigureLight");
         private static readonly int IdOwner = Shader.PropertyToID("_HHBoatGlowOwner");
         private static readonly int IdDayNightTint = Shader.PropertyToID("_DayNightTint");
 
@@ -235,10 +237,75 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalFloat(IdScale, scale);
             Shader.SetGlobalVector(IdParams, new Vector4(look.Bands, look.LensRadiusMetres, look.LensGainMultiple, look.BandCurve));
             Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, 0f, 0f));
-            Shader.SetGlobalVector(IdFigure, new Vector4(look.FigureFootScanArtPixels, look.FigureSurfaceFloor, 0f, 0f));
             Shader.SetGlobalVector(IdSurface, new Vector4(look.SurfaceHueTakenOut, look.SurfaceFloor, look.TintHueCompensation,
                                                           HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre));
             Shader.SetGlobalFloat(IdCount, s_Count);
+            PublishFigures(look, ambient, plane, scale, eye);
+        }
+
+        /// <summary>The most people on lit decks the overlay reads: the shader's HH_DECK_FIGURE_MAX.</summary>
+        public const int MaxFigures = 32;
+        private static readonly Vector4[] s_Figure = new Vector4[MaxFigures];
+        private static readonly Vector4[] s_FigureLight = new Vector4[MaxFigures];
+        private static readonly float[] s_FigureDistSq = new float[MaxFigures];
+        private static int s_Figures;
+
+        /// <summary>How many people on lit decks the last frame handed the shader, and one of them: (feet x, feet y,
+        /// hull id / 255) and the light it takes. Tests.</summary>
+        public static int FigureCount => s_Figures;
+        public static Vector4 FigureAt(int i) => s_Figure[i];
+        public static Vector4 FigureLightAt(int i) => s_FigureLight[i];
+
+        // One light for each person aboard a boat with a lamp lit, nearest the camera first. No allocation.
+        private static void PublishFigures(BoatLampGlowLook look, float ambient, Vector4 plane, float scale, Vector2 eye)
+        {
+            s_Figures = 0;
+            IReadOnlyList<IsoCharacterFigureRenderer> all = HullMeshReflection.Figures;
+            for (int i = 0; s_Count > 0 && i < all.Count; i++)
+            {
+                IsoCharacterFigureRenderer figure = all[i];
+                IsoFacetHullRenderer hull = figure != null && figure.Visible && !figure.IsAshore ? figure.Hull : null;
+                if (hull == null) continue;
+                float id = hull.HullId / 255f;
+                Vector3 feet = figure.transform.position;
+                Vector3 light = Vector3.zero;
+                bool lit = false;
+                Vector3 point = LightMath.HullPoint(feet.x, feet.y, feet.z, plane, scale);
+                for (int k = 0; k < s_Count; k++)
+                {
+                    if (Mathf.Abs(s_Owner[k].x - id) * 255f >= 0.5f) continue;
+                    lit = true;
+                    light += (Vector3)s_Color[k] * (s_Color[k].w * LevelAt(point, Vector3.forward, s_Lamp[k], s_Aim[k], look));
+                }
+                if (!lit) continue;
+                light = FigureLight(light, ambient, look.FigureMostLight);
+
+                float distSq = ((Vector2)feet - eye).sqrMagnitude;
+                int at = s_Figures;
+                while (at > 0 && s_FigureDistSq[at - 1] > distSq) at--;
+                if (at >= MaxFigures) continue;
+                for (int k = Mathf.Min(s_Figures, MaxFigures - 1); k > at; k--)
+                {
+                    s_Figure[k] = s_Figure[k - 1];
+                    s_FigureLight[k] = s_FigureLight[k - 1];
+                    s_FigureDistSq[k] = s_FigureDistSq[k - 1];
+                }
+                s_Figure[at] = new Vector4(feet.x, feet.y, id, 0f);
+                s_FigureLight[at] = light;
+                s_FigureDistSq[at] = distSq;
+                if (s_Figures < MaxFigures) s_Figures++;
+            }
+            Shader.SetGlobalVectorArray(IdFigure, s_Figure);
+            Shader.SetGlobalVectorArray(IdFigureLight, s_FigureLight);
+            Shader.SetGlobalFloat(IdFigureCount, s_Figures);
+        }
+
+        /// <summary>The lamps' summed light on one person, held under <paramref name="most"/> of full day once the
+        /// night (<paramref name="ambient"/>) has multiplied it: dimmed whole, so its colour holds.</summary>
+        public static Vector3 FigureLight(Vector3 light, float ambient, float most)
+        {
+            float strongest = Mathf.Max(light.x, Mathf.Max(light.y, light.z)) * Mathf.Max(ambient, 0f);
+            return strongest > most ? light * (most / strongest) : light;
         }
 
         /// <summary>A direction on her, from <paramref name="from"/> toward <paramref name="toward"/> (both world),

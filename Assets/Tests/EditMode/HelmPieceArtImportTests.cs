@@ -37,6 +37,9 @@ namespace HiddenHarbours.Tests.EditMode
         // The two tiller cards (their own cell sizes, drawn beside the band, not in it).
         private static readonly string[] Cards = { "helm_piece.dory_tiller", "helm_piece.punt_tiller" };
 
+        // What only the tiller card draws, straight from the sheets.
+        private static readonly HashSet<string> CardArt = new HashSet<string> { "DoryTiller", "PuntTiller", "PortableTank" };
+
         // The end cap and the paper chart are a housing only: a body and an overlay, nothing that moves.
         private static readonly HashSet<string> PartlessPieces = new HashSet<string> { "helm_piece.cap", "helm_piece.paper_chart" };
 
@@ -45,7 +48,7 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the sheets -------------------------------------------------------------------------------
 
         [Test]
-        public void EveryInstrumentSheet_KeepsTheImportLock_AndIsReadable()
+        public void EveryInstrumentSheet_KeepsTheImportLock_AndOnlyTheStripsAreReadable()
         {
             string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { ArtFolder });
             Assert.AreEqual(134, guids.Length, "the sheets of all thirty pieces of the art set");
@@ -61,7 +64,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsFalse(imp.mipmapEnabled, path + ": no mip maps");
                 Assert.AreEqual(TextureImporterNPOTScale.None, imp.npotScale, path + ": never resampled");
                 Assert.AreEqual(TextureWrapMode.Clamp, imp.wrapMode, path + ": clamp");
-                Assert.IsTrue(imp.isReadable, path + ": Read/Write, the band copies its cells");
+                Assert.AreEqual(!CardArt.Contains(Path.GetFileName(Path.GetDirectoryName(path))), imp.isReadable,
+                    path + ": Read/Write where the strip copies its cells, off for the tiller card's own (it is held twice)");
                 foreach (string platform in new[] { "Standalone", "iPhone", "Android" })
                 {
                     TextureImporterPlatformSettings ps = imp.GetPlatformTextureSettings(platform);
@@ -123,7 +127,7 @@ namespace HiddenHarbours.Tests.EditMode
                     bool pivoted = p.PivotEach != null && p.PivotEach.Length > 0;
                     if (pivoted) Assert.AreEqual(p.Frames, p.PivotEach.Length, at + ": a pivot for every frame");
                 }
-                if (!card) Assert.IsTrue(HelmPieceBlit.TryPrepare(def, def.Size.x), def.Id + ": the band can draw it");
+                if (!card && def.Id != "helm_piece.portable_tank") Assert.IsTrue(HelmPieceBlit.TryPrepare(def, def.Size.x), def.Id + ": the band can draw it");
             }
         }
 

@@ -78,6 +78,20 @@ namespace HiddenHarbours.UI
             return new Rect(PieceX(band, index, screenW, k), 0f, p.W * k, HelmBandGeometry.H * k);
         }
 
+        /// <summary>
+        /// How far, px, a strip moves sideways so that a screen too narrow for it still shows the lever: as far
+        /// as the lever is over the edge, and never so far that the wheel leaves on the other side.
+        /// </summary>
+        public static int SlideX(HelmBand band, int screenW, int screenH)
+        {
+            int drive = band.IndexOf(HelmBandPieceKind.Drive);
+            if (drive < 0 || band.WheelIndex < 0) return 0;
+            Rect lever = PieceRect(band, drive, screenW, screenH), wheel = PieceRect(band, band.WheelIndex, screenW, screenH);
+            if (lever.xMax > screenW) return -(int)Mathf.Min(lever.xMax - screenW, Mathf.Max(0f, wheel.xMin));
+            if (lever.xMin < 0f) return (int)Mathf.Min(-lever.xMin, Mathf.Max(0f, screenW - wheel.xMax));
+            return 0;
+        }
+
         /// <summary>A screen point in a piece's own px (origin top-left, y down, unscaled). The point
         /// is mapped whether or not it lies inside, so a drag that leaves the piece still tracks;
         /// the return says whether it is inside.</summary>

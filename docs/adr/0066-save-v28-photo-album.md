@@ -53,17 +53,16 @@ repair, `SaveMigrationV28Tests`, and the reflection round trip.
 | `PhotoRecordDto.Thumbnail` | `string` (Base64: width byte, height byte, RGB565 little-endian, rows bottom to top) | `""` |
 
 Ids and numbers, and one thumbnail. The thumbnail's size is the camera def's (`ThumbnailWidthPx`,
-`ThumbnailHeightPx`, shipped 48 x 34: 3,266 bytes, 4,356 Base64 characters; 24 x 17 was tried and read as a
-blur), and it is carried in the header, so a later retune never breaks an old picture. It is taken once per kept
-shutter: the frame rendered at the art grid (32 px a metre) and point-sampled down, never blended. The album draws
-it one kit pixel per thumbnail pixel inside a straight Polaroid card (`PolaroidBorderPx` 4, the wider
-`PolaroidBottomBorderPx` 12, `PolaroidFrameColour`), point filtered, the cards in rows with `PolaroidMinGapPx`
-of air. What and how many is written on the card's wide bottom strip, one line clipped to the card by whole
-words ("10 grey seals" reads "10 seals"); the day and place sit under the card `PolaroidCaptionGapPx` (1) clear
-of its edge, wrapped at spaces only. A row is then 6 ruled lines, so a 12-line leaf holds two rows
-(`AlbumAirRows` 0).
-Worst case: `AlbumCapacity` (60) x 4,356 = 261,360 characters of thumbnail per player (about 255 KiB), plus the
-record rows. Every size and colour is a camera def tunable. Names, pose words, quality words and place names come from the camera def, so a retune
+`ThumbnailHeightPx`, shipped 96 x 68: 13,058 bytes, 17,412 Base64 characters; 48 x 34 until 2026-12-24, in which
+a seal on dark rock could not be found; 24 x 17 was tried before that and read as a blur), and it is carried in the
+header, so a retune never breaks an old picture and needs no save version. It is taken once per kept shutter: the
+frame rendered at the art grid (32 px a metre) and averaged down, one flat colour a pixel, read back from the
+graphics card a frame or two after the press so the press does not wait. The album has one print to a leaf, drawn at
+a whole number of pixels, with what and how many, the day and the place under it; an older 48 x 34 picture stands in
+the same print at twice its size. A book too small for the print shows it at half, squares of four pixels averaged.
+A book with no drawn pages letters its album on ruled paper as straight Polaroid cards (`PolaroidBorderPx`,
+`PolaroidBottomBorderPx`, `PolaroidFrameColour`, `PolaroidMinGapPx`).
+Worst case: `AlbumCapacity` (60) x 17,412 = 1,044,720 characters of thumbnail per player (about 1 MB), plus therecord rows. Every size and colour is a camera def tunable. Names, pose words, quality words and place names come from the camera def, so a retune
 or a reword moves every save with it. Per-player rows (`PlayerKey`) so co-op adds rows, not a version.
 
 ### 2. Migration and repair

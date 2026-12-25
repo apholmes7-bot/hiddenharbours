@@ -418,11 +418,9 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   what was in frame and how good a picture it was; the ONE image is `Thumbnail` (owner 2026-11-26: "yes
 >   photoalbum should save small pictures as little poloraids"): Base64 of a two-byte size header and RGB565
 >   pixels (`PhotoThumbnail`), its size the camera def's `ThumbnailWidthPx` x `ThumbnailHeightPx` (shipped
->   48 x 34 = 4,356 characters a picture; 60 to an album, about 255 KiB a player at the cap), empty when
->   none was taken. The PHOTO tab lays them out as an album: straight Polaroid cards (`PolaroidBorderPx`,
->   the wider `PolaroidBottomBorderPx`, `PolaroidFrameColour`) in rows, `PolaroidMinGapPx` of air between,
->   point filtered, what and how many written on each card's bottom strip (whole words, clipped to the
->   card) and the day and place under it (`PolaroidCaptionGapPx` clear), wrapped at spaces only. A
+>   96 x 68 = 17,412 characters a picture; 60 to an album, about 1 MB a player at the cap; the size stands in each picture, so older 48 x 34 ones stay as they are), empty when
+>   none was taken. The PHOTO tab is an album with one print to a leaf, at a whole number of pixels, with what and
+>   how many, the day and the place under it. A
 >   thumbnail that does not decode is cleared on load and the record kept. `Number` is the album number,
 >   unique across the list, never reused (`PhotoAlbumRows.NextNumber` = highest + 1). The album is capped per
 >   player by the camera def (`AlbumCapacity`); a full album keeps nothing new. Helper: `PhotoAlbumRows`

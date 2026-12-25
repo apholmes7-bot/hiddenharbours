@@ -106,6 +106,11 @@ namespace HiddenHarbours.Core
         /// band without reaching into the Boats module (rule 4); never saved.</summary>
         public readonly HelmBandLayoutDef BandLayout;
 
+        /// <summary>This fit drawn with another band layout: a hull's own dash lays out the same instruments
+        /// in its own places.</summary>
+        public HelmFit WithBandLayout(HelmBandLayoutDef layout)
+            => new HelmFit(Rig, Sounder, Compass, Radar, Gps, Wind, Loran, layout);
+
         /// <summary>A Loran-C receiver is fitted (instrument.loran): two time differences and the
         /// numbers it remembers, read through <see cref="LoranReceiver"/>. False on every fit built
         /// without one.</summary>

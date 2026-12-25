@@ -102,30 +102,45 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Point-sample <paramref name="source"/> (<paramref name="sourceWidth"/> by
-        /// <paramref name="sourceHeight"/>, rows bottom to top) down to <paramref name="width"/> by
-        /// <paramref name="height"/> into <paramref name="into"/>: each thumbnail pixel takes the one source
-        /// pixel at its centre, never a blend (no mixels). False, writing nothing, on a bad size or a short
-        /// array.
+        /// Average <paramref name="source"/> (<paramref name="sourceWidth"/> by <paramref name="sourceHeight"/>,
+        /// rows bottom to top) down to <paramref name="width"/> by <paramref name="height"/> into
+        /// <paramref name="into"/>: each pixel is the plain mean of the source it covers, a source pixel that lies
+        /// across an edge counted by the part of it inside. One flat colour a pixel, and a small pale thing is not
+        /// lost between two samples. False, writing nothing, on a bad size or a short array.
         /// </summary>
-        public static bool PointSample(Color32[] source, int sourceWidth, int sourceHeight,
-                                       Color32[] into, int width, int height)
+        public static bool Average(Color32[] source, int sourceWidth, int sourceHeight,
+                                   Color32[] into, int width, int height)
         {
             if (source == null || into == null || sourceWidth < 1 || sourceHeight < 1 || width < 1 || height < 1)
                 return false;
             if (source.Length < sourceWidth * sourceHeight || into.Length < width * height) return false;
+            // Lengths in parts of a source pixel: one source pixel is width (height) long, one kept pixel is
+            // sourceWidth (sourceHeight) long, so every overlap is a whole number.
+            long all = (long)sourceWidth * sourceHeight;
             for (int y = 0; y < height; y++)
             {
-                int sy = Mathf.Min(sourceHeight - 1, (int)((y + 0.5f) * sourceHeight / height));
+                int y0 = y * sourceHeight, y1 = y0 + sourceHeight;
                 for (int x = 0; x < width; x++)
                 {
-                    int sx = Mathf.Min(sourceWidth - 1, (int)((x + 0.5f) * sourceWidth / width));
-                    into[y * width + x] = source[sy * sourceWidth + sx];
+                    int x0 = x * sourceWidth, x1 = x0 + sourceWidth;
+                    long r = all / 2, g = r, b = r;
+                    for (int sy = y0 / height; sy * height < y1; sy++)
+                    {
+                        long tall = Mathf.Min(y1, (sy + 1) * height) - Mathf.Max(y0, sy * height);
+                        for (int sx = x0 / width; sx * width < x1; sx++)
+                        {
+                            long part = tall * (Mathf.Min(x1, (sx + 1) * width) - Mathf.Max(x0, sx * width));
+                            Color32 c = source[sy * sourceWidth + sx];
+                            r += c.r * part;
+                            g += c.g * part;
+                            b += c.b * part;
+                        }
+                    }
+                    into[y * width + x] = new Color32((byte)(r / all), (byte)(g / all), (byte)(b / all), 255);
                 }
             }
             return true;
         }
-
         private static byte[] Bytes(string stored)
         {
             if (string.IsNullOrEmpty(stored)) return null;

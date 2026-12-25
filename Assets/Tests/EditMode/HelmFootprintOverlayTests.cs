@@ -158,6 +158,32 @@ namespace HiddenHarbours.Tests.EditMode
                 "so their overlap persists at every size; the toast must clear it at every size too");
         }
 
+        // ===== a hull's own tiller card ==============================================================
+
+        [Test]
+        public void EverySurface_StandsClearOfAHullsOwnCard_AtEveryScreen()
+        {
+            GameConfig cfg = Shipped();
+            var failures = new List<string>();
+            foreach (HelmDashDef dash in HelmOwnTillerTests.OwnCards())
+            foreach (Vector2Int s in Screens)
+            {
+                HelmFootprintArea card = HelmOwnTillerTests.Footprint(dash, cfg, s);
+                string at = $"{dash.Id} at {Name(s)}";
+                if (Meets(in card, ToastPlaced(in card, s))) failures.Add(at + ": the toast is on it");
+                if (Meets(in card, PopupPlaced(in card, s))) failures.Add(at + ": the popup is on it");
+                for (int rows = 1; rows <= QuestPanelLayout.MaxLines; rows++)
+                {
+                    QuestPanelFit fit = QuestPanelLayout.Fit(rows, s.x, s.y);
+                    if (Meets(in card, NotePlaced(in fit, in card, s))) failures.Add($"{at}: the note of {rows} is on it");
+                }
+                NavClusterPlacement p = HelmHudSuppression.NavCluster(true, HelmControlStyle.Tiller, HelmFit.None,
+                                                                      in card, s.x, s.y);
+                if (Meets(in card, NavPlaced(p, in card, s))) failures.Add(at + ": the heading and wind texts are on it");
+            }
+            CollectionAssert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
         // ===== the interact popup ====================================================================
 
         [Test]

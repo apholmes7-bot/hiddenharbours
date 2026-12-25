@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: BlueMussel
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.blue_mussel
+  SubjectId: fish.blue_mussel
+  Name: 'Blue Mussel'
+  Chapter: 1
+  Order: 4
+  GrownCm: 0
+  CmAtOneKg: 26.2
+  Measure: 1
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'On the rocks.'
+  - 'Pick by hand.'
+  LongText:
+  - 'Thick on the rocks at low water.'
+  - 'Twist them off by hand.'
+  Plates:
+  - Key: NotebookPages/ShellPlate_blue_mussel_large
+    Drawn:
+      x: 21
+      y: 21
+      width: 118
+      height: 54
+  - Key: NotebookPages/ShellPlate_blue_mussel_small
+    Drawn:
+      x: 45
+      y: 32
+      width: 71
+      height: 32
+  Icon:
+    Key: NotebookPages/ShellIcon_blue_mussel
+    Drawn:
+      x: 1
+      y: 1
+      width: 31
+      height: 12

@@ -60,7 +60,7 @@ namespace HiddenHarbours.World
                     caption,
                     CaptionWhen(def, p.GameTimeSeconds, p.RegionId, secondsPerDay),
                     PhotoThumbnail.IsValid(p.Thumbnail) ? p.Thumbnail : "",
-                    style, stripPose));
+                    style, stripPose, OwnPose(def, best)));
             }
             return entries;
         }
@@ -72,6 +72,14 @@ namespace HiddenHarbours.World
                 : new NotebookPolaroidStyle(def.PolaroidWidthPx, def.PolaroidHeightPx, def.PolaroidBorderPx,
                                             def.PolaroidBottomBorderPx, def.PolaroidFrameColour,
                                             def.PolaroidMinGapPx, def.AlbumAirRows, def.PolaroidCaptionGapPx);
+
+        /// <summary>The word a kind has of its own for what it was doing, or empty: the album's general words
+        /// ("resting") are not written under a print.</summary>
+        static string OwnPose(PhotoCameraDef def, PhotoSubjectDto best)
+        {
+            string[] own = best != null ? def.Subject(best.SubjectId)?.PoseWords : null;
+            return own != null && best.Pose >= 0 && best.Pose < own.Length ? Capitalised(own[best.Pose] ?? "") : "";
+        }
 
         /// <summary>The first line under a Polaroid: the kind it holds most of, counted ("4 grey seals",
         /// "Grey seal"); the first listed wins a tie. A picture naming nothing is captioned by its quality.</summary>

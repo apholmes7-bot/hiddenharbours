@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 using HiddenHarbours.Core;
 
@@ -10,19 +11,35 @@ namespace HiddenHarbours.UI
     /// rotated or scaled at run time). A cell is copied where its alpha is set and leaves the surface
     /// alone where it is clear; the art's palette has only 0 and 255 alpha.
     ///
-    /// <para>The sheets' pixels are read once per texture (<see cref="Texture2D.GetPixels32()"/>, which
-    /// needs Read/Write on) and kept top-down, so a band repaint copies arrays and allocates nothing.
+    /// <para>The sheets' pixels are read where Unity keeps them (<see cref="Texture2D.GetPixelData{T}(int, int)"/>,
+    /// which needs Read/Write on), so a band repaint allocates nothing and no second copy is held; only a
+    /// sheet in another format than RGBA32 is copied, once.
     /// <see cref="TryPrepare"/> is the gate: a piece whose sheets are missing, unreadable or smaller than
     /// its frame table says is refused, and the band keeps its rig-drawn piece.</para>
     /// </summary>
     public static class HelmPieceBlit
     {
-        // Top-down copies of each sheet's pixels, keyed by texture (read once, on a layout change).
-        private static Dictionary<Texture2D, Color32[]> s_pixels;
+        // The sheets that may be drawn from, and bottom-up copies of those that cannot be read in place.
+        private static HashSet<Texture2D> s_held;
+        private static Dictionary<Texture2D, Color32[]> s_copies;
+        private static Color32[] s_line = new Color32[256];      // one line of a cell, grown to the widest drawn
+
+        /// <summary>How many sheets have been made ready since the game started (test seam).</summary>
+        public static int Reads { get; private set; }
+
+        /// <summary>How many sheets are held ready.</summary>
+        public static int Held => s_held != null ? s_held.Count : 0;
+
+        /// <summary>How many of them had to be copied (test seam: the game's own sheets need none).</summary>
+        public static int Copies => s_copies != null ? s_copies.Count : 0;
 
         /// <summary>Forget the cached pixels (domain reload off, or a test that made its own sheets).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void ResetCache() => s_pixels = null;
+        public static void ResetCache()
+        {
+            s_held = null;
+            s_copies = null;
+        }
 
         /// <summary>
         /// Can <paramref name="def"/> be drawn into a <paramref name="maxW"/>×<see cref="HelmBandGeometry.H"/>
@@ -59,14 +76,39 @@ namespace HiddenHarbours.UI
 
         private static void Cache(Texture2D t)
         {
-            if (s_pixels == null) s_pixels = new Dictionary<Texture2D, Color32[]>();
-            if (s_pixels.ContainsKey(t)) return;
-            Color32[] bottomUp = t.GetPixels32();
-            int w = t.width, h = t.height;
-            var topDown = new Color32[bottomUp.Length];
-            for (int y = 0; y < h; y++)
-                System.Array.Copy(bottomUp, (h - 1 - y) * w, topDown, y * w, w);
-            s_pixels[t] = topDown;
+            if (s_held == null) s_held = new HashSet<Texture2D>();
+            if (!s_held.Add(t)) return;
+            if (t.format != TextureFormat.RGBA32)
+            {
+                if (s_copies == null) s_copies = new Dictionary<Texture2D, Color32[]>();
+                s_copies[t] = t.GetPixels32();
+            }
+            Reads++;
+        }
+
+        /// <summary>Let go of one sheet's pixels, when the sheet itself is about to be freed.</summary>
+        public static void Forget(Texture2D sheet)
+        {
+            if (s_held == null || ReferenceEquals(sheet, null)) return;
+            s_held.Remove(sheet);
+            if (s_copies != null) s_copies.Remove(sheet);
+        }
+
+        /// <summary>Let go of every sheet the first <paramref name="count"/> pieces of <paramref name="art"/>
+        /// do not draw from. For a new strip: it allocates.</summary>
+        public static void KeepOnly(HelmPieceDef[] art, int count)
+        {
+            if (s_held == null) return;
+            var drop = new HashSet<Texture2D>(s_held);
+            for (int i = 0; i < count; i++)
+            {
+                HelmPieceDef def = art[i];
+                if (def == null) continue;
+                drop.Remove(def.Body);
+                drop.Remove(def.Overlay);
+                for (int p = 0; def.Parts != null && p < def.Parts.Length; p++) drop.Remove(def.Parts[p].Sheet);
+            }
+            foreach (Texture2D sheet in drop) Forget(sheet);
         }
 
         /// <summary>The body cell for <paramref name="state"/>, at <paramref name="dx"/> in the surface.</summary>
@@ -109,21 +151,34 @@ namespace HiddenHarbours.UI
         /// </summary>
         public static void Copy(DrawSurface dst, int dx, int dy, Texture2D sheet, int sx, int sy, int w, int h)
         {
-            if (dst == null || sheet == null || s_pixels == null
-                || !s_pixels.TryGetValue(sheet, out Color32[] src)) return;
+            if (dst != null) CopyWithin(dst, new RectInt(0, 0, dst.Width, dst.Height), dx, dy, sheet, sx, sy, w, h);
+        }
+
+        /// <summary><see cref="Copy"/>, kept inside <paramref name="glass"/> (surface px): what a drawn screen
+        /// shows never runs over its own rim.</summary>
+        public static void CopyWithin(DrawSurface dst, RectInt glass, int dx, int dy, Texture2D sheet, int sx, int sy,
+                                      int w, int h)
+        {
+            if (dst == null || sheet == null || s_held == null || !s_held.Contains(sheet)) return;
             int sw = sheet.width, sh = sheet.height;
+            int from = Mathf.Max(Mathf.Max(0, -sx), Mathf.Max(0, glass.xMin) - dx);
+            int count = Mathf.Min(Mathf.Min(w, sw - sx), Mathf.Min(dst.Width, glass.xMax) - dx) - from;
+            if (count <= 0) return;
+            int top = Mathf.Max(0, glass.yMin), bottom = Mathf.Min(dst.Height, glass.yMax);
+            Color32[] copy = null;
+            bool copied = s_copies != null && s_copies.TryGetValue(sheet, out copy);
+            NativeArray<Color32> kept = copied ? default : sheet.GetPixelData<Color32>(0);
+            if (s_line.Length < count) s_line = new Color32[count];
+            Color32[] line = s_line;
             for (int y = 0; y < h; y++)
             {
                 int ty = dy + y, fy = sy + y;
-                if (ty < 0 || ty >= dst.Height || fy < 0 || fy >= sh) continue;
-                int dRow = ty * dst.Width, sRow = fy * sw;
-                for (int x = 0; x < w; x++)
-                {
-                    int tx = dx + x, fx = sx + x;
-                    if (tx < 0 || tx >= dst.Width || fx < 0 || fx >= sw) continue;
-                    Color32 c = src[sRow + fx];
-                    if (c.a != 0) dst.Pixels[dRow + tx] = c;
-                }
+                if (ty < top || ty >= bottom || fy < 0 || fy >= sh) continue;
+                int at = (sh - 1 - fy) * sw + sx + from;      // a texture's lines lie bottom up
+                if (copied) System.Array.Copy(copy, at, line, 0, count);
+                else NativeArray<Color32>.Copy(kept, at, line, 0, count);
+                int d = ty * dst.Width + dx + from;
+                for (int x = 0; x < count; x++) if (line[x].a != 0) dst.Pixels[d + x] = line[x];
             }
         }
 

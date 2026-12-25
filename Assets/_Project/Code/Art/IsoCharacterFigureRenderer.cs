@@ -1585,6 +1585,7 @@ namespace HiddenHarbours.Art
                 DrawContacts();
             }
             RoomAmbient.SetFigureLight(_props, p);
+            _props.SetFloat(IsoFacetFigureShaderIds.FigureOverlay, 1f);
             _overlayRenderer.SetPropertyBlock(_props);
 
             if (_sortSource == null) return;
@@ -1774,6 +1775,10 @@ namespace HiddenHarbours.Art
         /// <summary>The v9 variant of <c>HiddenHarbours/IsoFacet</c>. A <c>multi_compile_local</c>
         /// keyword, set on the figure's own material instance.</summary>
         public const string FigureKeyword = "HH_FIGURE";
+
+        /// <summary>1 on the overlay of a figure on her own feet (<c>_HHFigureOverlay</c>): the lamps light her
+        /// as they light the ground she stands on, not face by face as they light a hull.</summary>
+        public static readonly int FigureOverlay = Shader.PropertyToID("_HHFigureOverlay");
 
         /// <summary><c>float4[32]</c>, per material <c>(len, off, lo, hi)</c>.</summary>
         public static readonly int RampMetaFigure = Shader.PropertyToID("_RampMetaFigure");

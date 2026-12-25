@@ -415,6 +415,9 @@ namespace HiddenHarbours.Art
         /// <summary>1 while THIS camera's resolve has published <see cref="HullDepthTex"/> and
         /// <see cref="HullScreenTex"/> for this frame, 0 everywhere else (lowered at the top of every camera).</summary>
         public static readonly int HullDepthLive = Shader.PropertyToID("_HHHullDepthLive");
+        /// <summary>1 while THIS camera's facet pass has published <see cref="HullCausticTex"/> for this frame: its
+        /// alpha is under 0.5 on a figure's pixels and 0.5 or more on a hull's.</summary>
+        public static readonly int HullMarksLive = Shader.PropertyToID("_HHHullMarksLive");
         /// <summary>The displaced water surface's resolved screen texture (ADR 0023 phase 2) —
         /// written by the feature's water pass, sampled by the in-scene WaterOverlay quad.</summary>
         public static readonly int WaterScreenTex = Shader.PropertyToID("_HHWaterScreenTex");
