@@ -1,0 +1,436 @@
+{
+ "key": "nmc_creek2",
+ "village": "NineMileCreek",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/NmcCreek_creekHouse_d4_99235fda.png",
+ "cell": 4,
+ "w": 591,
+ "h": 584,
+ "pivot": {
+  "x": 231,
+  "y": 241,
+  "normalized": [0.390863, 0.587329]
+ },
+ "groundPoint": [231, 241],
+ "groundLine": 493,
+ "footprint": {
+  "e": [-6.12, 10.31],
+  "n": [-12.24, 5.88]
+ },
+ "door": {
+  "e": 0,
+  "n": 4.21,
+  "z": 0,
+  "width": 0.95,
+  "height": 2.1,
+  "at": [231, 154],
+  "seen": false
+ },
+ "smoke": [
+  {
+   "e": 0,
+   "n": 1,
+   "z": 8.5,
+   "at": [231, 12]
+  }
+ ],
+ "shut": {
+  "style": "batten",
+  "mat": "hwSilver",
+  "shutter": "hwRed"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/nmc_creek2/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [1.45, 1.65],
+     "n": [-5.34, -5.12]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/nmc_creek2/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [-4.63, -4.03],
+     "n": [-5.29, -5.04]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [-6.12, -4.52],
+     "n": [-5.71, -5.23]
+    },
+    {
+     "what": "a crate",
+     "e": [1.12, 1.88],
+     "n": [-5.23, -4.71]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": -2.1,
+     "n": -14.14
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/nmc_creek2/opened.png",
+   "night": "homes/nmc_creek2/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [8.67, 10.27],
+     "n": [-3.74, -3.26]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/nmc_creek2/lived_a.png",
+   "night": "homes/nmc_creek2/lived_a_night.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [154, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.49,
+     "z": 4.68,
+     "at": [231, 198],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.12, -2.72],
+     "n": [-5.81, -4.61],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [4.7, 6.05],
+     "n": [-5.01, -4.53]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_begun",
+     "e": -8.01,
+     "n": 4.61
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/nmc_creek2/lived_b.png",
+   "night": "homes/nmc_creek2/lived_b_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [154, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.49,
+     "z": 4.68,
+     "at": [231, 198],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.12, -2.72],
+     "n": [-5.81, -4.61],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_begun",
+     "e": 11.96,
+     "n": 4.61
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/nmc_creek2/lived_c.png",
+   "night": "homes/nmc_creek2/lived_c_night.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [154, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.49,
+     "z": 4.68,
+     "at": [116, 198],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.12, -2.72],
+     "n": [-5.81, -4.61],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [2.72, 6.12],
+     "n": [-5.81, -4.61],
+     "soft": true
+    },
+    {
+     "what": "a bench",
+     "e": [8.81, 10.33],
+     "n": [-3.88, -3.4]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_begun",
+     "e": -7.62,
+     "n": 4.61
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/nmc_creek2/grown_a.png",
+   "night": "homes/nmc_creek2/grown_a_night.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [154, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.49,
+     "z": 4.68,
+     "at": [231, 198],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.12, -2.72],
+     "n": [-5.81, -4.61],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [4.7, 6.05],
+     "n": [-5.01, -4.53]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": -9.32,
+     "n": 4.61
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/nmc_creek2/grown_b.png",
+   "night": "homes/nmc_creek2/grown_b_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [154, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.49,
+     "z": 4.68,
+     "at": [231, 198],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.12, -2.72],
+     "n": [-5.81, -4.61],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_grown",
+     "e": 12.46,
+     "n": 4.61
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/nmc_creek2/grown_c.png",
+   "night": "homes/nmc_creek2/grown_c_night.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [308, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -4.19,
+     "z": 1.55,
+     "at": [154, 289],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.6,
+     "n": -3.49,
+     "z": 4.68,
+     "at": [116, 198],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.12, -2.72],
+     "n": [-5.81, -4.61],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [2.72, 6.12],
+     "n": [-5.81, -4.61],
+     "soft": true
+    },
+    {
+     "what": "a bench",
+     "e": [8.81, 10.33],
+     "n": [-3.88, -3.4]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_grown",
+     "e": -8.01,
+     "n": 4.61
+    }
+   ]
+  }
+ }
+}

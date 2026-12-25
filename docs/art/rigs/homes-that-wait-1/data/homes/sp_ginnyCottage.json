@@ -1,0 +1,394 @@
+{
+ "key": "sp_ginnyCottage",
+ "village": "StPeters",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/Buildings/Ginny/Village_ginnyCottage.png",
+ "cell": 6,
+ "w": 428,
+ "h": 372,
+ "pivot": {
+  "x": 244,
+  "y": 264,
+  "normalized": [0.570093, 0.290323]
+ },
+ "groundPoint": [244, 264],
+ "groundLine": 340,
+ "footprint": {
+  "e": [-6.53, 4.71],
+  "n": [-3.65, 3.78]
+ },
+ "door": {
+  "e": -4.57,
+  "n": 0,
+  "z": 0.55,
+  "width": 1,
+  "height": 2.1,
+  "at": [98, 251],
+  "seen": false
+ },
+ "smoke": [
+  {
+   "e": 2.55,
+   "n": 0,
+   "z": 10.32,
+   "at": [326, 11]
+  },
+  {
+   "e": -1.9,
+   "n": -1.2,
+   "z": 9.35,
+   "at": [183, 59]
+  }
+ ],
+ "shut": {
+  "style": "panel",
+  "mat": "hwGreen",
+  "shutter": "hwYellow"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/sp_ginnyCottage/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-4.23, -4.03],
+     "n": [-4.55, -4.33]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/sp_ginnyCottage/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [-0.55, 0.05],
+     "n": [-4.78, -4.53]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [0.4, 2],
+     "n": [-5.2, -4.72]
+    },
+    {
+     "what": "a crate",
+     "e": [-7.56, -6.8],
+     "n": [-1.46, -0.94]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": -3.58,
+     "n": -5.61
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/sp_ginnyCottage/opened.png",
+   "night": "homes/sp_ginnyCottage/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [3.01, 4.61],
+     "n": [-4.13, -3.65]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/sp_ginnyCottage/lived_a.png",
+   "night": "homes/sp_ginnyCottage/lived_a_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [244, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.31, 4.71],
+     "n": [-5.03, -3.83],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_begun",
+     "e": 6.36,
+     "n": -2.31
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/sp_ginnyCottage/lived_b.png",
+   "night": "homes/sp_ginnyCottage/lived_b_night.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [244, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.31, 4.71],
+     "n": [-5.03, -3.83],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [-6.13, -4.54],
+     "n": [-5.05, -3.85],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_begun",
+     "e": -8.03,
+     "n": -2.31
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/sp_ginnyCottage/lived_c.png",
+   "night": "homes/sp_ginnyCottage/lived_c_night.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [244, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.31, 4.71],
+     "n": [-4.93, -3.83],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [-5.96, -4.61],
+     "n": [-4.25, -3.77]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_begun",
+     "e": 6.36,
+     "n": -2.31
+    },
+    {
+     "piece": "wash_begun",
+     "e": -9.13,
+     "n": -2.31
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/sp_ginnyCottage/grown_a.png",
+   "night": "homes/sp_ginnyCottage/grown_a_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [244, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.31, 4.71],
+     "n": [-5.03, -3.83],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_grown",
+     "e": 6.86,
+     "n": -2.31
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/sp_ginnyCottage/grown_b.png",
+   "night": "homes/sp_ginnyCottage/grown_b_night.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [244, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.31, 4.71],
+     "n": [-5.03, -3.83],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [-6.13, -4.54],
+     "n": [-5.05, -3.85],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_grown",
+     "e": -8.43,
+     "n": -2.31
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/sp_ginnyCottage/grown_c.png",
+   "night": "homes/sp_ginnyCottage/grown_c_night.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -3.03,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [147, 286],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.62,
+     "z": 2.13,
+     "at": [244, 286],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.31, 4.71],
+     "n": [-4.93, -3.83],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [-5.96, -4.61],
+     "n": [-4.25, -3.77]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_grown",
+     "e": 6.36,
+     "n": -2.31
+    },
+    {
+     "piece": "wash_grown",
+     "e": -9.73,
+     "n": -2.31
+    }
+   ]
+  }
+ }
+}

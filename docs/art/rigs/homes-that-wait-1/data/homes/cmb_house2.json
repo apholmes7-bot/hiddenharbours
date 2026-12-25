@@ -1,0 +1,442 @@
+{
+ "key": "cmb_house2",
+ "village": "Cumberland",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/Cumberland/Houses/CmbHouses_House_2.png",
+ "cell": 0,
+ "w": 483,
+ "h": 397,
+ "pivot": {
+  "x": 287,
+  "y": 225,
+  "normalized": [0.594203, 0.433249]
+ },
+ "groundPoint": [287, 225],
+ "groundLine": 372,
+ "footprint": {
+  "e": [-7.91, 5.12],
+  "n": [-7.16, 5.06]
+ },
+ "door": {
+  "e": 0,
+  "n": 4.45,
+  "z": 0.52,
+  "width": 0.95,
+  "height": 2.08,
+  "at": [287, 121],
+  "seen": false
+ },
+ "smoke": [
+  {
+   "e": 4,
+   "n": -1.6,
+   "z": 8.55,
+   "at": [415, 48]
+  },
+  {
+   "e": 4,
+   "n": -1.98,
+   "z": 8.2,
+   "at": [415, 65]
+  }
+ ],
+ "shut": {
+  "style": "batten",
+  "mat": "hwPine",
+  "shutter": "hwBlue"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/cmb_house2/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-1.65, -1.45],
+     "n": [-8.03, -7.81]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/cmb_house2/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [0.24, 0.84],
+     "n": [-5.25, -5]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [1.17, 2.77],
+     "n": [-5.67, -5.19]
+    },
+    {
+     "what": "a crate",
+     "e": [-1.88, -1.12],
+     "n": [-7.92, -7.4]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": 2.1,
+     "n": -9.06
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/cmb_house2/opened.png",
+   "night": "homes/cmb_house2/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [3.38, 4.97],
+     "n": [-5.03, -4.55]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/cmb_house2/lived_a.png",
+   "night": "homes/cmb_house2/lived_a_night.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.5,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [175, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0.77,
+     "n": -4.05,
+     "z": 4.46,
+     "at": [312, 199],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.68, 5.08],
+     "n": [-5.95, -4.76],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [-7.91, -5.32],
+     "n": [-3.96, -2.86],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": -9.81,
+     "n": 4.85
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/cmb_house2/lived_b.png",
+   "night": "homes/cmb_house2/lived_b_night.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.5,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [175, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.32,
+     "n": -4.05,
+     "z": 4.46,
+     "at": [361, 199],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.68, 5.08],
+     "n": [-5.95, -4.76],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_begun",
+     "e": 7.57,
+     "n": 4.85
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/cmb_house2/lived_c.png",
+   "night": "homes/cmb_house2/lived_c_night.png",
+   "household": "youngFamily",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.5,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [175, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.32,
+     "n": -4.05,
+     "z": 4.46,
+     "at": [361, 199],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.68, 5.08],
+     "n": [-5.95, -4.76],
+     "soft": true
+    },
+    {
+     "what": "a bicycle",
+     "e": [-7.94, -6.18],
+     "n": [-3.06, -2.82]
+    },
+    {
+     "what": "a bicycle",
+     "e": [-7.36, -6.09],
+     "n": [-3.34, -3.09]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "washSmall_begun",
+     "e": -10.51,
+     "n": 4.85
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/cmb_house2/grown_a.png",
+   "night": "homes/cmb_house2/grown_a_night.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.5,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [175, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0.77,
+     "n": -4.05,
+     "z": 4.46,
+     "at": [312, 199],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.68, 5.08],
+     "n": [-5.95, -4.76],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [-7.91, -5.32],
+     "n": [-3.96, -2.86],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_grown",
+     "e": -9.81,
+     "n": 4.85
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/cmb_house2/grown_b.png",
+   "night": "homes/cmb_house2/grown_b_night.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.5,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [175, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.32,
+     "n": -4.05,
+     "z": 4.46,
+     "at": [361, 199],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.68, 5.08],
+     "n": [-5.95, -4.76],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": 7.57,
+     "n": 4.85
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/cmb_house2/grown_c.png",
+   "night": "homes/cmb_house2/grown_c_night.png",
+   "household": "youngFamily",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [351, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -3.5,
+     "n": -4.45,
+     "z": 2.05,
+     "at": [175, 266],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.32,
+     "n": -4.05,
+     "z": 4.46,
+     "at": [361, 199],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [1.68, 5.08],
+     "n": [-5.95, -4.76],
+     "soft": true
+    },
+    {
+     "what": "a bicycle",
+     "e": [-7.94, -6.18],
+     "n": [-3.06, -2.82]
+    },
+    {
+     "what": "a bicycle",
+     "e": [-7.36, -6.09],
+     "n": [-3.34, -3.09]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "washSmall_grown",
+     "e": -11.11,
+     "n": 4.85
+    }
+   ]
+  }
+ }
+}

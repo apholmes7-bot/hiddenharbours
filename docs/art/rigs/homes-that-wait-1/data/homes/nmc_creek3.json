@@ -1,0 +1,477 @@
+{
+ "key": "nmc_creek3",
+ "village": "NineMileCreek",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/NmcCreek_creekHouse_d4_b3899673.png",
+ "cell": 4,
+ "w": 802,
+ "h": 521,
+ "pivot": {
+  "x": 367,
+  "y": 243,
+  "normalized": [0.457606, 0.533589]
+ },
+ "groundPoint": [367, 243],
+ "groundLine": 493,
+ "footprint": {
+  "e": [-10.28, 12.65],
+  "n": [-8.88, 4.75]
+ },
+ "door": {
+  "e": 0,
+  "n": 4.71,
+  "z": 0,
+  "width": 0.95,
+  "height": 2.1,
+  "at": [367, 146],
+  "seen": false
+ },
+ "smoke": [],
+ "shut": {
+  "style": "panel",
+  "mat": "hwBlue",
+  "shutter": "hwBlue"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/nmc_creek3/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [1.45, 1.65],
+     "n": [-9.75, -9.53]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/nmc_creek3/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [-1.6, -1],
+     "n": [-5.77, -5.52]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [-5.14, -3.54],
+     "n": [-6.57, -6.09]
+    },
+    {
+     "what": "a crate",
+     "e": [1.12, 1.88],
+     "n": [-9.64, -9.12]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": -2.1,
+     "n": -9.85
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/nmc_creek3/opened.png",
+   "night": "homes/nmc_creek3/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [7.76, 9.36],
+     "n": [-8.32, -7.84]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/nmc_creek3/lived_a.png",
+   "night": "homes/nmc_creek3/lived_a_night.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 3.3,
+     "n": -4.7,
+     "z": -2.45,
+     "at": [473, 400],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 1.55,
+     "at": [540, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0.8,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [393, 234],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [3.62, 6.96],
+     "n": [-8.04, -6.84],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.87, 3.46],
+     "n": [-10.12, -9.02],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": 14.3,
+     "n": 5.11
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/nmc_creek3/lived_b.png",
+   "night": "homes/nmc_creek3/lived_b_night.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 3.3,
+     "n": -4.7,
+     "z": -2.45,
+     "at": [473, 400],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 1.55,
+     "at": [540, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0.8,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [393, 234],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [3.62, 6.96],
+     "n": [-8.04, -6.84],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_begun",
+     "e": -12.73,
+     "n": 5.11
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/nmc_creek3/lived_c.png",
+   "night": "homes/nmc_creek3/lived_c_night.png",
+   "household": "youngFamily",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 3.3,
+     "n": -4.7,
+     "z": -2.45,
+     "at": [473, 400],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 1.55,
+     "at": [540, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 4.3,
+     "at": [540, 234],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [3.62, 6.96],
+     "n": [-8.04, -6.84],
+     "soft": true
+    },
+    {
+     "what": "a bicycle",
+     "e": [1.73, 3.49],
+     "n": [-9.22, -8.98]
+    },
+    {
+     "what": "a bicycle",
+     "e": [2.32, 3.58],
+     "n": [-9.5, -9.26]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "washSmall_begun",
+     "e": 15.25,
+     "n": 5.11
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/nmc_creek3/grown_a.png",
+   "night": "homes/nmc_creek3/grown_a_night.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 3.3,
+     "n": -4.7,
+     "z": -2.45,
+     "at": [473, 400],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 1.55,
+     "at": [540, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0.8,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [393, 234],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [3.62, 6.96],
+     "n": [-8.04, -6.84],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [1.87, 3.46],
+     "n": [-10.12, -9.02],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_grown",
+     "e": 14.3,
+     "n": 5.11
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/nmc_creek3/grown_b.png",
+   "night": "homes/nmc_creek3/grown_b_night.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 3.3,
+     "n": -4.7,
+     "z": -2.45,
+     "at": [473, 400],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 1.55,
+     "at": [540, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0.8,
+     "n": -4.69,
+     "z": 4.3,
+     "at": [393, 234],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [3.62, 6.96],
+     "n": [-8.04, -6.84],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": -12.73,
+     "n": 5.11
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/nmc_creek3/grown_c.png",
+   "night": "homes/nmc_creek3/grown_c_night.png",
+   "household": "youngFamily",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -1.6,
+     "n": -4.69,
+     "z": 1.55,
+     "at": [316, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 3.3,
+     "n": -4.7,
+     "z": -2.45,
+     "at": [473, 400],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 1.55,
+     "at": [540, 302],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 5.4,
+     "n": -4.7,
+     "z": 4.3,
+     "at": [540, 234],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [3.62, 6.96],
+     "n": [-8.04, -6.84],
+     "soft": true
+    },
+    {
+     "what": "a bicycle",
+     "e": [1.73, 3.49],
+     "n": [-9.22, -8.98]
+    },
+    {
+     "what": "a bicycle",
+     "e": [2.32, 3.58],
+     "n": [-9.5, -9.26]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "washSmall_grown",
+     "e": 15.85,
+     "n": 5.11
+    }
+   ]
+  }
+ }
+}

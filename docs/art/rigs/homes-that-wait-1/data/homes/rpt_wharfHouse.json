@@ -1,0 +1,338 @@
+{
+ "key": "rpt_wharfHouse",
+ "village": "RicePoint",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/RicePoint/Road/RptRoad_wharfHouse.png",
+ "cell": 4,
+ "w": 303,
+ "h": 413,
+ "pivot": {
+  "x": 149,
+  "y": 288,
+  "normalized": [0.491749, 0.302663]
+ },
+ "groundPoint": [149, 288],
+ "groundLine": 389,
+ "footprint": {
+  "e": [-3.59, 3.69],
+  "n": [-4.9, 4.07]
+ },
+ "door": {
+  "e": -2.25,
+  "n": -3.98,
+  "z": 0.5,
+  "width": 0.88,
+  "height": 2,
+  "at": [77, 358],
+  "seen": true
+ },
+ "smoke": [
+  {
+   "e": 0,
+   "n": 2.25,
+   "z": 8.7,
+   "at": [149, 28]
+  }
+ ],
+ "shut": {
+  "style": "panel",
+  "mat": "hwSilver",
+  "shutter": "hwGreen"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/rpt_wharfHouse/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-0.8, -0.6],
+     "n": [-5.03, -4.81]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/rpt_wharfHouse/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [2, 2.6],
+     "n": [-5.09, -4.84]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [0, 1.6],
+     "n": [-5.51, -5.03]
+    },
+    {
+     "what": "a crate",
+     "e": [-4.13, -3.37],
+     "n": [-4.9, -4.38]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": -0.15,
+     "n": -6.8
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/rpt_wharfHouse/opened.png",
+   "night": "homes/rpt_wharfHouse/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [1.97, 3.57],
+     "n": [-4.66, -4.18]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/rpt_wharfHouse/lived_a.png",
+   "night": "homes/rpt_wharfHouse/lived_a_night.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2,
+     "n": -3.93,
+     "z": 4.25,
+     "at": [85, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [],
+   "yard": [
+    {
+     "piece": "boat_begun",
+     "e": 6.14,
+     "n": -3.58
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/rpt_wharfHouse/lived_b.png",
+   "night": "homes/rpt_wharfHouse/lived_b_night.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2,
+     "n": -3.93,
+     "z": 4.25,
+     "at": [85, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "a bench",
+     "e": [2.11, 3.63],
+     "n": [-4.63, -4.15]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_begun",
+     "e": -5.49,
+     "n": -3.58
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/rpt_wharfHouse/lived_c.png",
+   "night": "homes/rpt_wharfHouse/lived_c_night.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 4.25,
+     "at": [149, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "stacked firewood",
+     "e": [2.25, 3.6],
+     "n": [-4.61, -4.13]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_begun",
+     "e": 5.59,
+     "n": -3.58
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/rpt_wharfHouse/grown_a.png",
+   "night": "homes/rpt_wharfHouse/grown_a_night.png",
+   "household": "rowers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2,
+     "n": -3.93,
+     "z": 4.25,
+     "at": [85, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [],
+   "yard": [
+    {
+     "piece": "boat_grown",
+     "e": 6.14,
+     "n": -3.58
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/rpt_wharfHouse/grown_b.png",
+   "night": "homes/rpt_wharfHouse/grown_b_night.png",
+   "household": "oldGardeners",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2,
+     "n": -3.93,
+     "z": 4.25,
+     "at": [85, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "a bench",
+     "e": [2.11, 3.63],
+     "n": [-4.63, -4.15]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "barrow_grown",
+     "e": -5.49,
+     "n": -3.58
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/rpt_wharfHouse/grown_c.png",
+   "night": "homes/rpt_wharfHouse/grown_c_night.png",
+   "household": "carpenter",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 1.7,
+     "at": [149, 327],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 0,
+     "n": -3.94,
+     "z": 4.25,
+     "at": [149, 265],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "stacked firewood",
+     "e": [2.25, 3.6],
+     "n": [-4.61, -4.13]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "sawhorses_grown",
+     "e": 5.59,
+     "n": -3.58
+    }
+   ]
+  }
+ }
+}

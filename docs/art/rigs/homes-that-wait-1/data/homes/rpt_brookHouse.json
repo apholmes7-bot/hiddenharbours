@@ -1,0 +1,386 @@
+{
+ "key": "rpt_brookHouse",
+ "village": "RicePoint",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/RicePoint/Road/RptRoad_brookHouse.png",
+ "cell": 4,
+ "w": 289,
+ "h": 408,
+ "pivot": {
+  "x": 147,
+  "y": 274,
+  "normalized": [0.508651, 0.328431]
+ },
+ "groundPoint": [147, 274],
+ "groundLine": 389,
+ "footprint": {
+  "e": [-3.57, 3.5],
+  "n": [-5.6, 5.07]
+ },
+ "door": {
+  "e": -2.25,
+  "n": -4.98,
+  "z": 0.45,
+  "width": 0.88,
+  "height": 2,
+  "at": [75, 365],
+  "seen": true
+ },
+ "smoke": [
+  {
+   "e": -1.25,
+   "n": 3,
+   "z": 7.7,
+   "at": [107, 24]
+  }
+ ],
+ "shut": {
+  "style": "batten",
+  "mat": "hwSilver",
+  "shutter": "hwNavy"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/rpt_brookHouse/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [-0.8, -0.6],
+     "n": [-5.91, -5.69]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/rpt_brookHouse/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [-0.85, -0.25],
+     "n": [-6.09, -5.84]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [-0.43, 1.17],
+     "n": [-6.51, -6.03]
+    },
+    {
+     "what": "a crate",
+     "e": [-4.13, -3.37],
+     "n": [-5.83, -5.31]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": -0.15,
+     "n": -7.5
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/rpt_brookHouse/opened.png",
+   "night": "homes/rpt_brookHouse/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [1.72, 3.32],
+     "n": [-4.64, -4.16]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/rpt_brookHouse/lived_a.png",
+   "night": "homes/rpt_brookHouse/lived_a_night.png",
+   "household": "netMender",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -1.25,
+     "n": -4.93,
+     "z": 4.6,
+     "at": [107, 263],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-1.17, 1.17],
+     "n": [-6.41, -5.21],
+     "soft": true
+    },
+    {
+     "what": "a bench",
+     "e": [1.86, 3.38],
+     "n": [-4.78, -4.3]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "nets_begun",
+     "e": 5.5,
+     "n": -4.58
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/rpt_brookHouse/lived_b.png",
+   "night": "homes/rpt_brookHouse/lived_b_night.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -1.25,
+     "n": -4.93,
+     "z": 4.6,
+     "at": [107, 263],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-1.17, 1.17],
+     "n": [-6.31, -5.21],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [2, 3.35],
+     "n": [-4.76, -4.28]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_begun",
+     "e": -5.87,
+     "n": -4.58
+    },
+    {
+     "piece": "wash_begun",
+     "e": 6.1,
+     "n": -4.58
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/rpt_brookHouse/lived_c.png",
+   "night": "homes/rpt_brookHouse/lived_c_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -1.25,
+     "n": -4.93,
+     "z": 4.6,
+     "at": [107, 263],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-1.17, 1.17],
+     "n": [-6.41, -5.21],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_begun",
+     "e": 5.15,
+     "n": -4.58
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/rpt_brookHouse/grown_a.png",
+   "night": "homes/rpt_brookHouse/grown_a_night.png",
+   "household": "netMender",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -1.25,
+     "n": -4.93,
+     "z": 4.6,
+     "at": [107, 263],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-1.17, 1.17],
+     "n": [-6.41, -5.21],
+     "soft": true
+    },
+    {
+     "what": "a bench",
+     "e": [1.86, 3.38],
+     "n": [-4.78, -4.3]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "nets_grown",
+     "e": 6.6,
+     "n": -4.58
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/rpt_brookHouse/grown_b.png",
+   "night": "homes/rpt_brookHouse/grown_b_night.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -1.25,
+     "n": -4.93,
+     "z": 4.6,
+     "at": [107, 263],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-1.17, 1.17],
+     "n": [-6.31, -5.21],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [2, 3.35],
+     "n": [-4.76, -4.28]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_grown",
+     "e": -6.67,
+     "n": -4.58
+    },
+    {
+     "piece": "wash_grown",
+     "e": 6.7,
+     "n": -4.58
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/rpt_brookHouse/grown_c.png",
+   "night": "homes/rpt_brookHouse/grown_c_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": -0.25,
+     "n": -4.94,
+     "z": 1.65,
+     "at": [139, 335],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -1.25,
+     "n": -4.93,
+     "z": 4.6,
+     "at": [107, 263],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-1.17, 1.17],
+     "n": [-6.41, -5.21],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_grown",
+     "e": 5.65,
+     "n": -4.58
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,446 @@
+{
+ "key": "rpt_strandHouse",
+ "village": "RicePoint",
+ "takesOverFrom": "Assets/_Project/Art/Sprites/RicePoint/Road/RptRoad_strandHouse.png",
+ "cell": 4,
+ "w": 452,
+ "h": 342,
+ "pivot": {
+  "x": 230,
+  "y": 226,
+  "normalized": [0.50885, 0.339181]
+ },
+ "groundPoint": [230, 226],
+ "groundLine": 321,
+ "footprint": {
+  "e": [-6.07, 6.07],
+  "n": [-4.6, 4.07]
+ },
+ "door": {
+  "e": 0,
+  "n": -3.98,
+  "z": 0.45,
+  "width": 0.88,
+  "height": 2,
+  "at": [230, 297],
+  "seen": true
+ },
+ "smoke": [
+  {
+   "e": 0,
+   "n": 1,
+   "z": 7.7,
+   "at": [230, 17]
+  }
+ ],
+ "shut": {
+  "style": "plank",
+  "mat": "hwSilver",
+  "shutter": "hwBlue"
+ },
+ "steps": {
+  "boarded": {
+   "file": "homes/rpt_strandHouse/boarded.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": false,
+   "blocks": [
+    {
+     "what": "the board’s post",
+     "e": [1.45, 1.65],
+     "n": [-5.41, -5.19]
+    }
+   ],
+   "yard": []
+  },
+  "moving": {
+   "file": "homes/rpt_strandHouse/moving.png",
+   "night": null,
+   "household": null,
+   "smoke": false,
+   "lamps": [],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the ladder’s foot",
+     "e": [-4.8, -4.2],
+     "n": [-3.09, -2.84]
+    },
+    {
+     "what": "the pile of boards",
+     "e": [-6.07, -4.47],
+     "n": [-3.51, -3.03]
+    },
+    {
+     "what": "a crate",
+     "e": [1.12, 1.88],
+     "n": [-5.3, -4.78]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "cart",
+     "e": 2.1,
+     "n": -6.5
+    }
+   ]
+  },
+  "opened": {
+   "file": "homes/rpt_strandHouse/opened.png",
+   "night": "homes/rpt_strandHouse/opened_night.png",
+   "household": null,
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the pile of boards",
+     "e": [4.47, 6.07],
+     "n": [-2.49, -2.01]
+    }
+   ],
+   "yard": []
+  },
+  "lived_a": {
+   "file": "homes/rpt_strandHouse/lived_a.png",
+   "night": "homes/rpt_strandHouse/lived_a_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [165, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.4,
+     "n": -1.04,
+     "z": 5.18,
+     "at": [307, 120],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.07, -3.73],
+     "n": [-3.41, -2.21],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_begun",
+     "e": 7.72,
+     "n": -3.58
+    }
+   ]
+  },
+  "lived_b": {
+   "file": "homes/rpt_strandHouse/lived_b.png",
+   "night": "homes/rpt_strandHouse/lived_b_night.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [165, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -1.04,
+     "z": 5.18,
+     "at": [153, 120],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.07, -3.73],
+     "n": [-3.41, -2.21],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [3.83, 6.17],
+     "n": [-3.41, -2.21],
+     "soft": true
+    },
+    {
+     "what": "a bench",
+     "e": [-3.53, -2.01],
+     "n": [-4.98, -4.5]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_begun",
+     "e": -7.57,
+     "n": -3.58
+    }
+   ]
+  },
+  "lived_c": {
+   "file": "homes/rpt_strandHouse/lived_c.png",
+   "night": "homes/rpt_strandHouse/lived_c_night.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [165, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.4,
+     "n": -1.04,
+     "z": 5.18,
+     "at": [307, 120],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.07, -3.73],
+     "n": [-3.31, -2.21],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [4.75, 6.1],
+     "n": [-2.61, -2.13]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_begun",
+     "e": 7.72,
+     "n": -3.58
+    },
+    {
+     "piece": "wash_begun",
+     "e": -8.67,
+     "n": -3.58
+    }
+   ]
+  },
+  "grown_a": {
+   "file": "homes/rpt_strandHouse/grown_a.png",
+   "night": "homes/rpt_strandHouse/grown_a_night.png",
+   "household": "potFisher",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [165, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.4,
+     "n": -1.04,
+     "z": 5.18,
+     "at": [307, 120],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.07, -3.73],
+     "n": [-3.41, -2.21],
+     "soft": true
+    }
+   ],
+   "yard": [
+    {
+     "piece": "pots_grown",
+     "e": 8.22,
+     "n": -3.58
+    }
+   ]
+  },
+  "grown_b": {
+   "file": "homes/rpt_strandHouse/grown_b.png",
+   "night": "homes/rpt_strandHouse/grown_b_night.png",
+   "household": "beeKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [165, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.4,
+     "n": -1.04,
+     "z": 5.18,
+     "at": [153, 120],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.07, -3.73],
+     "n": [-3.41, -2.21],
+     "soft": true
+    },
+    {
+     "what": "the garden bed",
+     "e": [3.83, 6.17],
+     "n": [-3.41, -2.21],
+     "soft": true
+    },
+    {
+     "what": "a bench",
+     "e": [-3.53, -2.01],
+     "n": [-4.98, -4.5]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hives_grown",
+     "e": -7.97,
+     "n": -3.58
+    }
+   ]
+  },
+  "grown_c": {
+   "file": "homes/rpt_strandHouse/grown_c.png",
+   "night": "homes/rpt_strandHouse/grown_c_night.png",
+   "household": "henKeepers",
+   "smoke": true,
+   "lamps": [
+    {
+     "e": 2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [295, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": -2.02,
+     "n": -3.94,
+     "z": 1.63,
+     "at": [165, 267],
+     "strength": 1,
+     "what": "window"
+    },
+    {
+     "e": 2.4,
+     "n": -1.04,
+     "z": 5.18,
+     "at": [307, 120],
+     "strength": 0.6,
+     "what": "window"
+    }
+   ],
+   "enter": true,
+   "blocks": [
+    {
+     "what": "the garden bed",
+     "e": [-6.07, -3.73],
+     "n": [-3.31, -2.21],
+     "soft": true
+    },
+    {
+     "what": "stacked firewood",
+     "e": [4.75, 6.1],
+     "n": [-2.61, -2.13]
+    }
+   ],
+   "yard": [
+    {
+     "piece": "hens_grown",
+     "e": 7.72,
+     "n": -3.58
+    },
+    {
+     "piece": "wash_grown",
+     "e": -9.27,
+     "n": -3.58
+    }
+   ]
+  }
+ }
+}
