@@ -102,11 +102,14 @@ holds (`DeckWorkDef.cs`) are shorter: `BandSeconds` 0.7 fits one claw, frames 8 
 5. **Animals by size, not one picture for all**, with the cut points of `docs/art/sea-life-2-intake.md`, which never cross the gauge: lobster 62 up to 82, 83 up to 93, 105 up to 121, 140 above; rock crab 70 up to 101, 102 up to 115, 130 above. The green crab has 45 and 80: change at 62. `catch_lies` in `data/stations.json` says where each lies; for the crate `catch_lies_by_number` has one list for up to 6 animals and one for 7 or 8, and n animals take the first n places.
 6. **At true size, scale 1.** The neighbours take their animals from `FishArtLibrary.HeldCatchSprite` and `LaidCatchSprite`; the player's deck work takes `LobsterDeck.png` and the crab pictures through `PotDeckWork.asset`. Both should end at the same animals. `CatchDrawScale` is no longer read by anything.
 7. **Crawling, rearing and defending** are drawn already, at true size: `sea-life-2/sheets/Crust2_*_walk.png`, `_rear.png`, `_defend.png`.
-8. **The deck's reserves** (`LobsterInshoreHardtopNorthumberlandPotStowage.asset`): `rail` and `bait` lie in reserves that exist. `sort` stands in the strip kept clear before the door, in the lane along the starboard side and in the hauler's own reserve; the way to the door is then inboard of it, x below 0.66. `band`, `keep` and `stack` stand where the packer puts pots today: see question 2.
+8. **The deck's reserves** (`LobsterInshoreHardtopNorthumberlandPotStowage.asset`): `rail` and `bait` lie in reserves that exist. `sort` stands in the strip kept clear before the door, in the lane along the starboard side and in the hauler's own reserve; the way to the door is then inboard of it, x below 0.66. `band`, `keep` and `stack` stand where the packer puts pots today: see item 14.
 9. **How high to stack.** Four pots for a shoulder of 1.3 m or more. Monique Landry (1.18 m) misses the fourth by 0.35 m: three when she stacks alone. There is no clip for a fifth. Children can not do `deckPick`, `deckLand` or the third pot.
 10. **Crates.** The live crate is the open one of `catch-storage-1`, drawn for the landing. The game shows shut crates so far, and Monique's keepers go by size into three of them, in a row down the middle of the deck (`GradeBreaksMm`, `CrateStepLocalMeters`), where the workers of the new stations stand. Here one open crate shows up to 8. Advice: keep counting the three sizes, draw one crate on deck, and sort at the landing. `NpcPotLanding.cs` lifts the three crates from those same places, so it changes too.
 11. **The skipper at the rail** and the sternman at the sorting table are not in `crew-roles-and-trip-limits.md`. With two aboard, one of each has to do it.
 12. **The way in.** The player's hands go through the same clips as the crew's. No second set.
+13. **The wheelhouse opens over deck work** (settled, section 6). While anyone, the player or one of the crew, works at a station on deck and she shows SE, S or SW, she wears the cut she already has for going inside; in the other five headings she stays shut. Let it close again only a few degrees past the edge of those headings, or it will flicker when she yaws there.
+14. **Pots first, then tables** (settled, section 6). She leaves with her 20 pots, the rail and the bait table. The sorting table, the banding table and the crate come out when four pots are left. By `DeckPotPacker.Fill` her piles empty in the order y -1.02, -3.21, -1.75, -2.48. The first and the third stand on the banding table or its worker, the third and the fourth on the crate or its worker, the second and the fourth on the stack's place. So at four left those four are carried from y -2.48 to the station's place, lengthwise, and then everything has room. The sorting table would have room from the start, but it narrows the way to the door and nothing is measured before there is a crate. When pots come aboard to stay, it goes the other way round: the tables are put away before a fifth pot is stacked.
+15. **The close view while measuring** (settled, section 6). It shows the animal and the measure large while the brass is on the shell, frames 7 to 11 of `deckMeasure`, and nothing on the deck grows. It should show a hen's eggs too, which are three dark pixels on the deck. It is not drawn in this folder; the bodies of `DeckCatch.mesh` in the pose `held` and `DeckStations.thing('gauge')` are true to size and can be drawn at any scale.
 
 ## 4. What reads wrong, or not well
 
@@ -128,7 +131,7 @@ holds (`DeckWorkDef.cs`) are shorter: `BandSeconds` 0.7 fits one claw, frames 8 
 - In the pictures here the opened wheelhouse still leaves her mast, aerials and rail in the air. Pull request 2018 lifts them with the roof, so nothing is left to do.
 - **A lobster of 62 mm is 7 pixels.** One sees that something small lies there, not what it is. Side on, even the middle ones look like little fish.
 - Olive shells on her olive-grey deck stand out little. They are drawn a tone lighter there, and the tables are pale green so that they show.
-- The hen's eggs show from every side, but as three dark pixels at true size. Whoever has to notice them needs the closer view of question 3.
+- The hen's eggs show from every side, but as three dark pixels at true size. Whoever has to notice them needs the close view, item 15.
 - The loop of rope on the wheel is hardly seen.
 - While a pot goes down on the pile, light shows through the gap in small specks for three frames.
 - No shadow is drawn under the tables; the game's deck furniture gets its own.
@@ -145,8 +148,10 @@ reads, and the sheets pixel by pixel. The palms are measured against the point t
 
 Not checked: anything in the game or the editor; the frame rate; any hull without a list in `data/boats/`; two people walking past each other; the clips while the boat rolls.
 
-## 6. Open questions
+## 6. Settled
 
-1. **May the wheelhouse open while someone works on deck and the boat's bow is towards us?** Advice: yes, for SE, S and SW, with the cut she already has for going inside. Straight S still hides the sorting table; that one heading can stay as it is.
-2. **Tables or pots?** Today four piles of up to five stand on her deck, 20 pots (`LobsterPotStack.asset`, `StpLandryMoniquePotDay.asset`). With all stations out there is room for one pile of four: the other three stand where the banding table, the crates or their workers are. This one pile lies lengthwise; the game's own last pile stands further forward, partly where the crate is, so the last pots move to the station's place before the crate comes out. Advice: she leaves with the pots and only rail and bait table; the other tables come out as the piles go over the side.
-3. **May the player see an animal close up while measuring it?** On the deck 80 and 83 mm have different drawings, 7 and 10 pixels long, but nobody should have to count them. Advice: true size on the deck, always, and a small close view of shell and measure while the measure is on it.
+Three things were open when this was drawn. The owner has settled them:
+
+1. **The wheelhouse opens while someone works on deck and her bow is towards us**, at SE, S and SW, with the cut she already has for going inside. Straight S still hides the sorting table; that one heading stays as it is. For the game side: section 3, item 13.
+2. **She leaves with the pots, and only rail and bait table are out. The other tables come out as the piles go over the side.** With all stations out there is room for one pile of four, lying lengthwise; today four piles of up to five stand on her deck, 20 pots (`LobsterPotStack.asset`, `StpLandryMoniquePotDay.asset`). Item 14 says when each has room.
+3. **An animal is drawn at true size on the deck, always, and a small close view shows shell and measure while the measure is on it.** On the deck 80 and 83 mm have different drawings, 7 and 10 pixels long, but nobody has to count them. Item 15.

@@ -40,6 +40,11 @@ loop of rope (a becket) over one spoke holds it for a moment, and nobody is ther
 The rail and the wheel are what the boat has already: only the line, the pot and the loop of rope are drawn for them. The live crate is the open crate that was
 drawn for the landing; in the game a crate is still always shut. A boat with a live well can use the well's lid as this station.
 
+**Not everything is out at once.** She leaves the wharf with her pots aboard, and only the rail and the bait table are ready. When the piles have gone over the side and
+four pots are left, the sorting table, the banding table and the crate come out.
+
+**One can always see the work.** While someone works on deck and her bow is towards us, her wheelhouse is drawn open, as it is when one goes inside.
+
 ## Who stands where
 
 The jobs belong to roles that exist: see [crew roles](crew-roles-and-trip-limits.md). Nothing here adds a role.
@@ -86,9 +91,10 @@ True size, always: 32 pixels are a metre for them as for everyone else.
 | 105 | 0.42 m | 13 pixels |
 | 140 | 0.70 m | 22 pixels |
 
-A rock crab of 130 mm is 0.16 m, 5 pixels. The player is 50 pixels tall. So the small ones are small. What they are and how large is told by three things that do
-not depend on the drawing being larger than life: a grown lobster's claws grow far faster than its shell, a keeper wears red bands, and a hand, a table or a
-measure is always beside it. If the player has to judge a size, bring the view closer or show the animal in a panel. Do not draw it larger on the deck.
+A rock crab of 130 mm is 0.16 m, 5 pixels. The player is 50 pixels tall. So the small ones are small. What they are and how large is told by three things that
+do not depend on the drawing being larger than life: a grown lobster's claws grow far faster than its shell, a keeper wears red bands, and a hand, a table or
+a measure is always beside it. While the measure is on a shell, a small close view shows animal and measure large. On the deck nothing is ever drawn larger
+than it is.
 
 ## Movements
 

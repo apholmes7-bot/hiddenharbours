@@ -5,7 +5,7 @@ Seven places to work on the deck of a pot boat, the lobsters and crabs that lie 
 **Nothing in this folder has been run in the game.** The boat in the pictures is the finished one of `fleet-finish-1`. She comes into the game with pull request
 2018; the boat in the game today has the hauler, but no pot table and no davit.
 
-What each station is for: `docs/design/pot-boat-stations.md`. What the game side has to do, and the open questions: `docs/art/pot-boat-stations-1-intake.md`.
+What each station is for: `docs/design/pot-boat-stations.md`. What the game side has to do, and what the owner has settled: `docs/art/pot-boat-stations-1-intake.md`.
 
 ## Look first
 
