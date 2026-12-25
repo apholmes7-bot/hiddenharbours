@@ -15,7 +15,7 @@ P.WATERS = [ // the five waters every shore piece and wharf is drawn for
   { id: 'falling', name: 'Falling', z: 3.0, say: 'the marsh has come out; the ladders begin to show' },
   { id: 'half', name: 'Half', z: 0, say: 'the high flats are bare; there is still water at the wharf' },
   { id: 'last', name: 'The last of it', z: -1.3, say: 'knee deep at the wharf; the boats have sat down' },
-  { id: 'empty', name: 'Empty', z: -5.0, say: 'nothing but mud, and the brook' }];
+  { id: 'empty', name: 'Empty', z: -5.0, say: 'mud and the brook, and ships afloat in the Hole' }];
 
 /* ---- the mud's edge: the foot of the banks, at about +2. The harbour lies inside this line and opens to the east ---- */
 P.basin = [
@@ -88,7 +88,7 @@ P.crib = { id: 'wharf.phg_creek', deck: [[-136, 86], [-110, 86], [-110, 96], [-1
 /* ---- floating stages, on poles; and the brow, a long stair on wheels, from the wharf down to them ---- */
 P.stages = [
   { id: 'stage.phg_visitors', name: 'the visitors\' stage', at: [-83, 63.2], size: [18, 3.4], deck: .55, poles: [-91, -83, -75], poleTop: 7.4, rests: -1.8, what: 'for visitors who want no ladder: it goes up and down with the water and sits on the mud between' },
-  { id: 'stage.phg_small', name: 'the small boats\' stage', at: [-104, 66.4], size: [12, 3], deck: .5, poles: [-109, -99], poleTop: 7.2, rests: -1.5, what: 'skiffs and the weir boat' }];
+  { id: 'stage.phg_small', name: 'the small boats\' stage', at: [-104, 66.4], size: [12, 3], deck: .5, poles: [-109, -99], poleTop: 7.2, rests: -1.5, what: 'skiffs and punts' }];
 P.brow = { id: 'brow.phg', hinge: [-60, 74.5, 5.8], length: 19.7, width: 1.3, lands: 'stage.phg_visitors', what: 'a stair on wheels: nearly level at the top of the tide, as steep as a roof at the bottom' };
 
 /* ---- the yard: she sits on timbers and you work until the water is back ---- */
@@ -184,7 +184,7 @@ B('tide', 'the tide berth, for cargo boats', [2, 58], 70, 46, 3.4, { dries: true
 B('grid', 'the yard\'s timbers', [64, 88], 76, 20, 2.9, { dries: true, bed: -1.4, side: 'S', gear: 'posts to lean on, staging, the tar house' }); B('creek', 'the creek wharf: scows and hay boats', [-134, -112], 86, 12, .8, { dries: true, bed: -.9, side: 'S', gear: 'a gin pole' });
 B('small', 'the small boats\' stage', [-110, -98], 64.7, 7, .55, { dries: true, bed: -1.5, at: 'stage.phg_small' });
 B('hole', 'the Hole: the ships\' anchorage', [262, 350], -22, 75, 5.0, { dries: false, bed: -11.2, swing: 'moored fore and aft between two buoys', cargo: true, gear: 'her own derricks into the port\'s scow, which goes up to the tide berth on the flood', ships: 'the coastal packet (60 m, 5.0) and the refrigerated ship (74 m, 4.9)' });
-P.moorings = [[-52, 34], [-30, 26], [-4, 32], [20, 24], [-74, 36], [96, 40], [118, 34]].map((at, i) => ({ id: 'mooring.phg_' + (i + 1), at, takes: i < 5 ? 'boats to 13 m' : 'the weir boats', waiting: i > 4 || undefined, dries: true }));
+P.moorings = [[-52, 34], [-30, 26], [-4, 32], [20, 24], [-74, 36], [96, 40], [118, 34]].map((at, i) => ({ id: 'mooring.phg_' + (i + 1), at, takes: i < 5 ? 'boats to 15 m' : 'the weir boats', waiting: i > 4 || undefined, dries: true }));
 P.hole_buoys = [[262, -22], [350, -22]];
 P.WATER_RULE = { afloat: 'only the Hole keeps a ship afloat on every tide. Everywhere else a boat floats in, sits down upright on the ebb and floats off on the flood', under_keel: .45 };
 

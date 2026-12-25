@@ -51,7 +51,7 @@
     "id": "empty",
     "name": "Empty",
     "z": -5,
-    "say": "nothing but mud, and the brook"
+    "say": "mud and the brook, and ships afloat in the Hole"
    }
   ],
   "note": "far greater than at home (4.4 m there). The game runs one tide everywhere today; the intake says what that asks for"
@@ -5011,7 +5011,7 @@
      -52,
      34
     ],
-    "takes": "boats to 13 m",
+    "takes": "boats to 15 m",
     "dries": true
    },
    {
@@ -5020,7 +5020,7 @@
      -30,
      26
     ],
-    "takes": "boats to 13 m",
+    "takes": "boats to 15 m",
     "dries": true
    },
    {
@@ -5029,7 +5029,7 @@
      -4,
      32
     ],
-    "takes": "boats to 13 m",
+    "takes": "boats to 15 m",
     "dries": true
    },
    {
@@ -5038,7 +5038,7 @@
      20,
      24
     ],
-    "takes": "boats to 13 m",
+    "takes": "boats to 15 m",
     "dries": true
    },
    {
@@ -5047,7 +5047,7 @@
      -74,
      36
     ],
-    "takes": "boats to 13 m",
+    "takes": "boats to 15 m",
     "dries": true
    },
    {
@@ -5375,7 +5375,7 @@
    ],
    "poleTop": 7.2,
    "rests": -1.5,
-   "what": "skiffs and the weir boat"
+   "what": "skiffs and punts"
   }
  ],
  "brow": {

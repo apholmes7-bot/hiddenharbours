@@ -23,7 +23,7 @@ About two hundred people live here. They are farmers who fish and fishers who fa
 | Falling | +3 | The marsh is out, the ladders begin to show |
 | Half | 0 | The high flats are bare; there is still water at the wharf |
 | The last of it | -1.3 | Knee deep at the wharf; the boats have sat down |
-| Empty | -5 | Nothing but mud, and the brook |
+| Empty | -5 | Mud and the brook, and ships afloat in the Hole |
 
 The foot of the wharf stands at -1.8, so **the harbour dries at every low water of the year**: for 4.8 hours of every turn on the biggest tides, for 2.5 on the smallest. At the top of a big tide 54 percent of the map is water. At the bottom it is 4 percent.
 
@@ -71,7 +71,7 @@ Every berth but one goes dry. That is the port. So each berth promises two thing
 
 ## The place, from the water in
 
-- **Twelve withies**, cut saplings with a rag of colour, mark the channel: red on your right coming in, green on your left. A few bare ones stand between them for the port's own boats. At high water they are twigs in a wide brown lake, their rags still clear of it. At low water you walk past most of them on dry ground, and they are as high as a house.
+- **Twelve withies**, cut saplings with a rag of colour, mark the channel: red on your right coming in, green on your left. A few bare ones stand between them for the port's own boats. At high water they are twigs in a wide brown lake, only their heads still clear of it. At low water you walk past most of them on dry ground, and they are as high as a house.
 - **The Hole** is the one deep place left, with Dulse Ledge along its north side.
 - **The weir** stands on the flats to the east: stakes, brush and net, with a long fence to the shore. A cart goes out to it when the water is gone. *It waits for a reader's answer; see below.*
 - **The long wharf**, 120 m, on 41 rows of piles, weed to the high mark. On it the salt house, the twine shed, the fish house, the tide office and the freight shed. Under it, at low water, a place to walk.
@@ -138,7 +138,7 @@ The forge, the shops, the school and the church keep to the clock. Nothing else 
 
 ## With care
 
-People have lived on such a shore for thousands of years: this is home to the Mi'kmaq and the Wolastoqiyik. A weir of stakes and brush is far older than any port here. **Nothing in these pictures shows or names a community, clothing, boat or custom of theirs, and nothing was made up to fill the gap.** The weir is drawn as plainly as it can be, a working fence, and it is marked *waiting* in the lists, with everything that goes with it: the fence, its cart and the ruts to it, its boat, four people's work, one of the ten scenes, and some of the herring. Leave those rows out and the flats are whole; the port has its living without them. Its store on the shore can stay, as a net store. Two people at the brook, where the shad run, and the dip nets beside them wait for the same answer.
+People have lived on such a shore for thousands of years: this is home to the Mi'kmaq and the Wolastoqiyik. A weir of stakes and brush is far older than any port here. **Nothing in these pictures shows or names a community, clothing, boat or custom of theirs, and nothing was made up to fill the gap.** The weir is drawn as plainly as it can be, a working fence, and it is marked *waiting* in the lists, with everything that goes with it: the fence, its cart and the ruts to it, its boat, four people's work, one of the ten scenes, and some of the herring. The weir boat also lies in the two pictures of the wharf. Leave those rows out and the flats are whole; the port has its living without them. Its store on the shore can stay, as a net store. Two people at the brook, where the shad run, and the dip nets beside them wait for the same answer.
 
 What a Mi'kmaw reader and a Wolastoqey reader should be asked, before any of this goes into the game:
 
