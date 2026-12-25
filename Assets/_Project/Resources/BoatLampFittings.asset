@@ -803,7 +803,7 @@ MonoBehaviour:
     Kind: 1
     Reason: 'A dory carries no wiring: a lantern on a short post on her middle thwart,
       behind the rower''s back, near enough to light him.'
-    ReachMetres: 0
+    ReachMetres: 3.2
     StationShare: 0.6
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
