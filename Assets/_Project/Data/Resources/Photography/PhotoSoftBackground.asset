@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: photo_soft_background.box_camera
   Look: 2
   BlurMetres: 0.12
-  LightSteps: 32
+  LightSteps: 64
   SoftAtTheAnimal: 0.25
   GroundColour: 0.7
   GroundLight: 0.82

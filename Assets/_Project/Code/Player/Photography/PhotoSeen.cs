@@ -15,7 +15,8 @@ namespace HiddenHarbours.Player
     /// <para>What could stand before an animal is gathered when the camera is raised, a little in each frame. An
     /// animal with nothing drawn over it is seen, and that is all it costs. For the others only they and what lies
     /// over them are drawn, small, once with the animals and once without: an animal is seen where the two differ.
-    /// While he aims the answer comes a frame or two later; at the press it is waited for.</para>
+    /// While he aims the answer comes a frame or two later; at the press it is there already, and waited for only
+    /// when an animal has just come or moved.</para>
     ///
     /// <para>Two animals one behind the other are seen together. Fog and darkness hide nothing, nor do boats and
     /// people that are drawn by a pass of their own. Without a graphics card everything in the frame counts.</para>
@@ -29,6 +30,8 @@ namespace HiddenHarbours.Player
         private const float OutAgain = 0.5f;
         /// <summary>What the gathering may take of one frame, milliseconds.</summary>
         private const double GatherMs = 0.4;
+        /// <summary>How many of the things gathered are read again in a frame.</summary>
+        private const int ReadAgain = 48;
         /// <summary>The gathering is done again when he has gone so far, metres, or after so long, seconds.</summary>
         private const float GatherAfterMetres = 8f, GatherAfterSeconds = 30f;
 
@@ -54,6 +57,10 @@ namespace HiddenHarbours.Player
         {
             public Renderer Picture;
             public SortingGroup Group;
+            // As they were when last read; a few are read again in every frame.
+            public Rect At;
+            public long Order;
+            public bool Stands;
         }
 
         private static readonly Renderer[] Pictures = new Renderer[Most * 4];
@@ -67,15 +74,20 @@ namespace HiddenHarbours.Player
         private static readonly Stopwatch Clock = new Stopwatch();
         private static CommandBuffer _commands;
         private static Renderer[] _all;
-        private static int _next;
+        private static int _next, _read;
         private static Vector2 _gatheredAt;
         private static float _gatheredWhen = float.NegativeInfinity;
         private static int _asked, _known;
         private static bool _waiting;
-        private static float _again, _soonest;
+        private static float _again, _soonest, _knownWhen = float.NegativeInfinity;
         private static int _least;
         private static Rect _frame;
-        private static AsyncGPUReadbackRequest _request;
+        // One small target to draw in and one that holds both drawings, kept for the next look.
+        private static RenderTexture _one, _both;
+        // A drawing not yet handed to the card, and answers on their way that nobody waits for any more.
+        private static bool _toDraw, _hooked;
+        private static int _stale;
+        private static readonly Action<AsyncGPUReadbackRequest> Answer = OnAnswer;
 
         private static bool Can(PhotoCameraDef def) => def != null && def.LeastSeenPixels > 0 && Application.isPlaying
             && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null && SystemInfo.supportsAsyncGPUReadback;
@@ -85,12 +97,31 @@ namespace HiddenHarbours.Player
         public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count)
         {
             if (count == 0 || sightings == null || !Can(def)) return count;
+            bool known = Time.unscaledTime - _knownWhen <= def.LookAgainSeconds + 1f;
+            for (int i = 0; i < count && known; i++) known = !Judged(def, frame, sightings[i]) || Stands(sightings[i]);
+            return known ? Left(sightings, count) : LookNow(def, standingAt, frame, sightings, count);
+        }
+
+        private static int LookNow(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count)
+        {
             Gather(def, standingAt, Time.unscaledTime, true);
+            for (int i = 0; i < Near.Count; i++) Read(i);
+            // This answer is wanted now; one still on its way is out of date.
+            if (_waiting && !_toDraw) _stale++;
+            _toDraw = _waiting = false;
             if (Ask(def, frame, sightings, count))
             {
-                _request.WaitForCompletion();
-                Answered();
+                Graphics.ExecuteCommandBuffer(_commands);
+                _toDraw = _waiting = false;
+                AsyncGPUReadbackRequest read = AsyncGPUReadback.Request(_both, 0, TextureFormat.RGBA32);
+                read.WaitForCompletion();
+                Answered(read);
             }
+            return Left(sightings, count);
+        }
+
+        private static int Left(WildlifeSighting[] sightings, int count)
+        {
             int kept = 0;
             for (int i = 0; i < count; i++)
                 if (Seen(sightings[i], true)) sightings[kept++] = sightings[i];
@@ -102,8 +133,9 @@ namespace HiddenHarbours.Player
         public static int WhileAiming(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
         {
             if (sightings == null || !Can(def)) return count;
-            if (_waiting && _request.done) Answered();
-            if (Gather(def, standingAt, now, false) && !_waiting && count > 0)
+            bool gathered = Gather(def, standingAt, now, false);
+            if (gathered) for (int i = Mathf.Min(ReadAgain, Near.Count); i > 0; i--) Read(_read = (_read + 1) % Near.Count);
+            if (gathered && !_waiting && count > 0)
             {
                 bool strange = false;
                 for (int i = 0; i < count && !strange; i++) strange = Judged(def, frame, sightings[i]) && Strange(sightings[i]);
@@ -111,7 +143,8 @@ namespace HiddenHarbours.Player
                 {
                     _again = now + def.LookAgainSeconds;
                     _soonest = now + Mathf.Min(Apart, def.LookAgainSeconds);
-                    Ask(def, frame, sightings, count);
+                    // Drawn with the next view, so that the game does not stop for the card.
+                    if (Ask(def, frame, sightings, count)) _commands.RequestAsyncReadback(_both, 0, TextureFormat.RGBA32, Answer);
                 }
             }
             int kept = 0;
@@ -127,7 +160,14 @@ namespace HiddenHarbours.Player
         private static bool Strange(in WildlifeSighting s)
         {
             int at = Index(s);
-            return at < 0 || (!Known[at].Seen && (Known[at].Stood - s.WorldPosition).sqrMagnitude > OutAgain * OutAgain);
+            return at < 0 || (!Known[at].Seen && !Stands(s));
+        }
+
+        /// <summary>Looked up, and where it was then.</summary>
+        private static bool Stands(in WildlifeSighting s)
+        {
+            int at = Index(s);
+            return at >= 0 && (Known[at].Stood - s.WorldPosition).sqrMagnitude <= OutAgain * OutAgain;
         }
 
         private static bool Judged(PhotoCameraDef def, Rect frame, in WildlifeSighting s)
@@ -154,6 +194,7 @@ namespace HiddenHarbours.Player
                 bool fresh = (standingAt - _gatheredAt).sqrMagnitude < GatherAfterMetres * GatherAfterMetres
                              && now >= _gatheredWhen && now < _gatheredWhen + GatherAfterSeconds;
                 if (fresh) return true;
+                if (_waiting && !atOnce) return true;   // one thing at a time
                 _all = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None);
                 _next = 0;
                 _gatheredAt = standingAt;
@@ -171,10 +212,29 @@ namespace HiddenHarbours.Player
                 Bounds b = r.bounds;
                 if (!about.Overlaps(Flatten(b)) || r.sharedMaterial == null || PassOf(r.sharedMaterial.shader) < 0) continue;
                 Near.Add(new Thing { Picture = r, Group = r.GetComponentInParent<SortingGroup>() });
+                Read(Near.Count - 1);
             }
             _all = null;
             _gatheredWhen = now;
             return true;
+        }
+
+        /// <summary>Where a thing is now and how it is ordered. The veils over the whole view (WorldTint and above)
+        /// hide nothing.</summary>
+        private static void Read(int i)
+        {
+            Thing t = Near[i];
+            Renderer r = t.Picture;
+            t.Stands = r != null && r.enabled && r.gameObject.activeInHierarchy && r.sharedMaterial != null;
+            if (t.Stands)
+            {
+                bool grouped = t.Group != null && t.Group.isActiveAndEnabled;
+                int order = grouped ? t.Group.sortingOrder : r.sortingOrder;
+                t.Stands = order < SortingBands.WorldTint;
+                t.Order = OrderOf(grouped ? t.Group.sortingLayerID : r.sortingLayerID, order);
+                t.At = Flatten(r.bounds);
+            }
+            Near[i] = t;
         }
 
         private static Rect Flatten(Bounds b) => new Rect(b.min.x, b.min.y, b.size.x, b.size.y);
@@ -222,21 +282,18 @@ namespace HiddenHarbours.Player
                 Asked[_asked++] = a;
             }
 
-            // What lies over any of them. The veils over the whole view (WorldTint and above) hide nothing.
+            // What lies over any of them.
             int animals = drawn;
             for (int k = 0; k < Near.Count && animals > 0; k++)
             {
-                Renderer r = Near[k].Picture;
-                if (r == null || !r.enabled || r.sharedMaterial == null) continue;
-                SortingGroup group = Near[k].Group;
-                bool grouped = group != null && group.isActiveAndEnabled;
-                int order = grouped ? group.sortingOrder : r.sortingOrder;
-                if (order >= SortingBands.WorldTint) continue;
-                Rect at = Flatten(r.bounds);
-                if (!at.Overlaps(all) || !r.gameObject.activeInHierarchy) continue;
-                long whole = OrderOf(grouped ? group.sortingLayerID : r.sortingLayerID, order);
+                if (!Near[k].Stands || !Near[k].At.Overlaps(all)) continue;
+                Read(k);
+                Thing thing = Near[k];
+                Renderer r = thing.Picture;
+                Rect at = thing.At;
+                long whole = thing.Order;
                 bool over = false;
-                for (int i = 0; i < _asked; i++) over |= whole > Asked[i].Order && at.Overlaps(Asked[i].Body);
+                for (int i = 0; i < _asked && thing.Stands; i++) over |= whole > Asked[i].Order && at.Overlaps(Asked[i].Body);
                 if (!over || IsAnimal(r, animals)) continue;
                 if (drawn == MostDrawn) break;
                 for (int i = 0; i < _asked; i++) Asked[i].Covered |= whole > Asked[i].Order && at.Overlaps(Asked[i].Body);
@@ -275,8 +332,8 @@ namespace HiddenHarbours.Player
                 for (; j >= 0 && List[j].Order > d.Order; j--) List[j + 1] = List[j];
                 List[j + 1] = d;
             }
-            RenderTexture one = RenderTexture.GetTemporary(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
-            RenderTexture both = RenderTexture.GetTemporary(w, h * 2, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            Make(ref _one, w, h, 24);
+            Make(ref _both, w, h * 2, 0);
             _commands ??= new CommandBuffer { name = "HH Photo Seen" };
             _commands.Clear();
             // From two hundred metres before the picture, straight at it.
@@ -287,7 +344,7 @@ namespace HiddenHarbours.Player
             Matrix4x4 project = Matrix4x4.Ortho(-frame.width * 0.5f, frame.width * 0.5f, -frame.height * 0.5f, frame.height * 0.5f, 0.01f, 400f);
             for (int half = 0; half < 2; half++)
             {
-                _commands.SetRenderTarget(one);
+                _commands.SetRenderTarget(_one);
                 _commands.ClearRenderTarget(true, true, Color.magenta);
                 _commands.SetViewProjectionMatrices(view, project);
                 for (int i = 0; i < drawn; i++)
@@ -295,21 +352,40 @@ namespace HiddenHarbours.Player
                     if (half == 1 && List[i].IsAnimal) continue;
                     if (List[i].Pass >= 0) _commands.DrawRenderer(List[i].Picture, List[i].Picture.sharedMaterial, 0, List[i].Pass);
                 }
-                _commands.CopyTexture(one, 0, 0, 0, 0, w, h, both, 0, 0, 0, half * h);
+                _commands.CopyTexture(_one, 0, 0, 0, 0, w, h, _both, 0, 0, 0, half * h);
             }
-            Graphics.ExecuteCommandBuffer(_commands);
             _least = def.LeastSeenPixels;
             _frame = frame;
-            _waiting = true;
-            _request = AsyncGPUReadback.Request(both, 0, TextureFormat.RGBA32);
-            RenderTexture.ReleaseTemporary(one);
-            RenderTexture.ReleaseTemporary(both);
+            _waiting = _toDraw = true;
+            if (_hooked) return;
+            _hooked = true;
+            RenderPipelineManager.beginCameraRendering += WithTheView;
         }
 
-        private static void Answered()
+        private static void Make(ref RenderTexture texture, int w, int h, int depth)
+        {
+            if (texture != null && texture.width == w && texture.height == h) return;
+            if (texture != null) Object.Destroy(texture);
+            texture = new RenderTexture(w, h, depth, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear)
+            { name = "HH Photo Seen", hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Point };
+        }
+
+        private static void WithTheView(ScriptableRenderContext context, Camera camera)
+        {
+            if (!_toDraw) return;
+            _toDraw = false;
+            context.ExecuteCommandBuffer(_commands);
+        }
+
+        private static void OnAnswer(AsyncGPUReadbackRequest read)
+        {
+            if (_stale > 0) _stale--;
+            else if (_waiting) Answered(read);
+        }
+
+        private static void Answered(AsyncGPUReadbackRequest read)
         {
             _waiting = false;
-            AsyncGPUReadbackRequest read = _request;
             var px = read.hasError ? default : read.GetData<Color32>();
             for (int i = 0; i < _asked; i++)
                 if (!Asked[i].Seen) Asked[i].Seen = read.hasError || Differs(px, Asked[i].Body, read.width, read.height / 2);
@@ -320,6 +396,7 @@ namespace HiddenHarbours.Player
         {
             Array.Copy(Asked, Known, _asked);
             _known = _asked;
+            _knownWhen = Time.unscaledTime;
         }
 
         private static bool Differs(Unity.Collections.NativeArray<Color32> px, Rect body, int w, int h)
@@ -342,11 +419,17 @@ namespace HiddenHarbours.Player
         private static void ResetForPlay()
         {
             _asked = _known = 0;
-            _waiting = false;
+            _waiting = _toDraw = false;
+            _stale = 0;
             _again = _soonest = 0f;
+            RenderPipelineManager.beginCameraRendering -= WithTheView;
+            _hooked = false;
             _all = null;
-            _gatheredWhen = float.NegativeInfinity;
+            _gatheredWhen = _knownWhen = float.NegativeInfinity;
             Near.Clear();
+            // Made ready now, not in the frame he first lifts the camera in.
+            foreach (System.Reflection.MethodInfo m in typeof(PhotoSeen).GetMethods(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.DeclaredOnly))
+                System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(m.MethodHandle);
         }
     }
 }

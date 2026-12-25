@@ -335,6 +335,14 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>Without a window the main camera draws only when it is given something to draw in.</summary>
+        void Screen()
+        {
+            var target = new RenderTexture(W, H, 24);
+            _made.Add(target);
+            _camera.targetTexture = target;
+        }
+
         /// <summary>A gull behind the widest building of the island, where it does not show past.</summary>
         SpriteRenderer Gull(out SpriteRenderer wall)
         {
@@ -365,6 +373,8 @@ namespace HiddenHarbours.Tests.PlayMode
                             && r.bounds.size.x > .8f && r.bounds.size.y > .8f && r.bounds.size.x < 30f)
                 .OrderBy(r => r.bounds.center.x * 7919f % 1f).ThenBy(r => r.bounds.center.y).Take(150).ToArray();
             int both = 0, neither = 0, only = 0, missed = 0;
+            var press = new List<double>();
+            var clock = new System.Diagnostics.Stopwatch();
             foreach (Renderer thing in things)
             {
                 Bounds b = thing.bounds;
@@ -385,7 +395,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 bool really = differ >= _photo.LeastSeenPixels;
                 Rect frame = FrameOn(at);
                 int n = WildlifePresences.CopyInFrame(frame, _scratch, _seen);
+                clock.Restart();
                 int left = PhotoSeen.AtThePress(_photo, at, frame, _seen, n);
+                press.Add(clock.Elapsed.TotalMilliseconds);
                 bool told = _seen.Take(left).Any(s => s.Key == 777);
                 if (really && told) both++;
                 else if (!really && !told) neither++;
@@ -396,6 +408,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
             Debug.Log($"[seen agree] {things.Length} places: seen by both {both}, hidden to both {neither}, told seen but hidden {only}, told hidden but seen {missed}");
+            press.Sort();
+            Debug.Log($"[seen cost] a press on an animal just come: middle {press[press.Count / 2]:0.0}, longest {press[press.Count - 1]:0.0} ms of {press.Count}");
             Assert.Greater(both, 10);
             Assert.Greater(neither, 5);
             Assert.LessOrEqual(missed, things.Length / 25, "it must not lose an animal he sees");
@@ -407,6 +421,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator APictureHoldsOnlyWhatCanBeSeen()
         {
             yield return Island();
+            Screen();
             SpriteRenderer bird = Gull(out SpriteRenderer wall);
             GameObject go = bird.gameObject;
             Vector2 at = go.transform.position;
@@ -650,7 +665,8 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (ProfilingSampler timer in PhotoSoftBackgroundFeature.Timers) timer.enableRecording = false;
 
             // Which animals can be seen: twenty seconds of aiming at the seals and at a gull behind the cannery, and presses.
-            var bird = Gull(out SpriteRenderer wall);
+            Screen();
+            SpriteRenderer bird = Gull(out _);
             foreach (Vector2 at in new[] { seal, (Vector2)bird.transform.position })
             {
                 Look(at);
