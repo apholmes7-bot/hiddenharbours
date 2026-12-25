@@ -538,8 +538,9 @@ Shader "HiddenHarbours/Water"
         // across its whole _SurfLipWidth and broken only on the churn _WashSurfEven had already evened): x = its width
         // under the surf look worn off the beach (bars, ledges; beside a beach it keeps its width) over _SurfLipWidth
         // (1 = as wide), y = how much of the churn's own tear it keeps, read
-        // before the evening (0 = the evened break alone, bit-exact). z, w unused.
-        _SurfShoreLip      ("Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused", Vector) = (1, 0, 0, 0)
+        // before the evening (0 = the evened break alone, bit-exact), z = the share of a
+        // bank below which its tears are one thin tone (0 = off, bit-exact). w unused.
+        _SurfShoreLip      ("Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w unused", Vector) = (1, 0, 0, 0)
         // THE SHORE SURF'S OPENINGS (the blind verdict of 12-17: the torn lip's holes were round soft grey stains, the
         // sheet behind an even milky veil): water opens through the shore surf where a ragged churn read falls under a
         // threshold that grows with the foam's age, as a hard step on the art grid, so the holes are irregular, flat
@@ -7957,6 +7958,8 @@ Shader "HiddenHarbours/Water"
                 float surfShoreX = 0.0;
                 // This stretch's lobe of the wash's edge (WashLipLobes): x = level the edge stands up, y = the lip's width share.
                 float2 washLobe = float2(0.0, 0.0);
+                // How far this stretch holds the breaker's white off the still line: 0 in a lobe's heart, 1 in a gap.
+                float lipStand01 = 0.0;
                 float2 surfFrontSlope = float2(0.0, 0.0);
                 // ADR 0040 rev 3: with the run-up dial up, the BEACH BAND - the metres of level the wash can
                 // reach above the still-water line - is evaluated too, or the drawn edge could never move
@@ -7979,7 +7982,17 @@ Shader "HiddenHarbours/Water"
                     groundDir = groundFrame.xy;
                     surfShoreX = depth / max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
                     [branch] if (_WashLipLobes.x > 0.0 && depth < _WashSeawardDepth)
+                    {
                         washLobe = WashLipLobes(worldXY + warp, groundFrame, depth, t);
+                        // The breaker's white stands off the still line where the wash's lip is narrow, and meets it in a
+                        // lobe's heart. On a flat shore surfShoreX counts short metres, so the share falls with the slope. On a
+                        // steep one the whole break is a metre or so wide, so it falls again there and the white keeps its body.
+                        if (_SurfEdgeBend.x > 0.0)
+                        {
+                            float steep = groundFrame.z / max(saturate(_ShoreSlopeFloor), 1e-3);
+                            lipStand01 = (1.0 - saturate(washLobe.y / _WashLipLobes.x)) * min(steep, 1.0 / max(steep, 1e-3));
+                        }
+                    }
                     if (depth <= 0.0)
                     {
                         // v8 (the editor look of f07a839): projected from the point the depth was READ at
@@ -9480,7 +9493,14 @@ Shader "HiddenHarbours/Water"
                     float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3))
                                  * surfLook * (1.0 - saturate(2.0 * surfBank));
                     float patches = 0.4 * FoamValueNoise(q) + 0.25 * FoamValueNoise(uv * 0.5) + 0.35 * drainField;
-                    patches = saturate(0.5 + 3.0 * (patches - 0.5));
+                    // THE OPENINGS CLOSE UNEVENLY TOWARD THE SHORE. Clamped at 0, the whole deep middle of a wide opening was
+                    // open the moment afloat left 0, so it ended on the join's own depth contour: a ruled top with square
+                    // corners. Kept below 0, and raised toward the join over the edge bend's own reach, the pattern closes
+                    // there on its own uneven depth, as it does at the sides. Off a bank, from _SurfEdgeBend.x metres outside the
+                    // join on, every opening is what it was, so a steep beach, whose surf is a metre wide, keeps its holes.
+                    // Nothing more is read. _SurfEdgeBend.x 0 = clamped at 0, bit for bit. Twin: BeachSurfLookTests.RaftOpening.
+                    float shut = saturate(_SurfEdgeBend.x / max(_SurfJoin.x, 1e-3));
+                    patches = clamp(0.5 + 3.0 * (patches - 0.5), -shut, 1.0) + max(shut - afloat, 0.0);
                     float opened = _SurfRafts.z * afloat;
                     float gaps = patches < opened ? 1.0 : patches < opened * (1.0 + 3.0 * _SurfUndertone.z / max(_SurfRafts.z, 1e-4)) ? 0.5 : 0.0;
                     // The leading-edge coordinate is also zero outside the lip.
@@ -10096,6 +10116,8 @@ Shader "HiddenHarbours/Water"
                     float washBeach = saturate(washPresence) * saturate(-depth / max(_WashAnatomyFade, 1e-3));
                     surfBarrel *= 1.0 - washBeach;
                     surfLip    *= 1.0 - washBeach;
+                    // The strip on the sand ends in the same lobes, not on one level: only ever sooner.
+                    if (lipStand01 > 0.0) surfLip *= saturate(1.0 - 1.5 * lipStand01 * washBeach);
                     float3 washUnder = col.rgb;   // the ground as the wash finds it, for the cap below
                     // v8: the shore surf's share (0 on open water and behind a bar: every line below is then the
                     // open breaker's, bit for bit). washThin: where the wash's smooth, unbanded language is drawn.
@@ -10201,6 +10223,17 @@ Shader "HiddenHarbours/Water"
                     // The lip's openings: small at its leading edge, larger behind (_SurfShoreOpen.y 0 = untouched).
                     if (_SurfShoreOpen.y > 0.0) lip *= lerp(1.0, surfLipOpen, shoreSurf);
                     if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);
+                    // A TEAR IN A WHOLE CREST IS ONE THIN TONE (the beach, 12-25: dark spots with soft, burnt rims in the white
+                    // front). The tear is a smooth field, so the ladder above drew every hole as a ring of tones round bare
+                    // water. The crest's floor below (ShoreCrestUnderlay) closes such holes, but it stops at the least trace of
+                    // a bank, and the last metre of a plain beach reads one: four metres out it is still shallow. Below z of a
+                    // bank, a cell under the edge tone takes the thin tone at once, so the crest is white, edge and thin only.
+                    // Before the cuts and the lip's drain, which still open it, with hard edges. The same on the sand, which
+                    // reads the still line's bank: the lip there wears the same rings, and a hole on the still line would keep
+                    // its dark half. A real bank keeps its tears. z 0 = bit-exact. Twin: BeachSurfLookTests.TornLip.
+                    if (_SurfShoreLip.z > 0.0 && surfShore > 0.0 && surfBank < _SurfShoreLip.z && _SurfLipTones.y > 0.0
+                        && _SurfBeatStrength > 0.001 && washLip > 0.0 && washLip >= _ShoreFoamCut && lip < strength * saturate(_ShoreFoamEdgeTone))
+                        lip = strength * min(saturate(_ShoreFoamEdgeTone), saturate(_SurfLipTones.w));
                     // Only limit the thrown white, never refill a tear or cut the swept sheet underneath.
                     // Twin: WaterSurface.ShoreSurfLipTone01. Zero back cut leaves the original lip intact.
                     if (_SurfLipTones.y > 0.0 && _SurfShoreOpen.y > 0.0 && shoreSurf > 0.0 && depth > 0.0)
@@ -10229,18 +10262,37 @@ Shader "HiddenHarbours/Water"
                     // distance falls and surfLipBehind rises even before the swept sheet clock resets.
                     // Carry the cut across the still line only as the last lip fades after a reset.
                     // Twins: WaterSurface.ShoreSurfLipRelease01 and ShoreSurfSandLip01.
+                    // The sand's cut used to begin on the still line itself while the wave ran in, so the solid white
+                    // ended on that one level contour: a ruled line. Let the cut reach out over the water, whole at the
+                    // still line (the join is unmoved) and gone lipStandM metres out, a different reach on each stretch
+                    // (WashLipLobes). It is longest under the lip's front and closes in behind it. _SurfEdgeBend.x 0 or
+                    // _WashLipLobes.x 0 = no reach, bit for bit. Twins: ShoreSurfLipStandM and ShoreSurfLipStand01.
+                    float lipStandM = 0.0;
+                    if (lipStand01 > 0.0 && depth > 0.0 && _WashDrainPatches.y > 0.0 && _SurfShoreOpen.y > 0.0
+                        && _SurfShoreAge.x > 0.0)
+                        lipStandM = 2.0 * _SurfEdgeBend.x * lipStand01 * (1.5 - surfLipBehind);
                     if (_SurfLipDrain.x > 0.0 && lip > 0.0 && shoreSurf > 0.0 && _SurfBeatStrength > 0.001
                         && _WashDrainPatches.z > 0.0 && (depth <= 0.0 || (lipOnly && surfShoreX < _SurfJoin.x
-                            && _WashDrainPatches.y > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfShoreAge.x > 0.0)))
+                            && _WashDrainPatches.y > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfShoreAge.x > 0.0)
+                            || surfShoreX < lipStandM))
                     {
                         float release = depth <= 0.0 ? 1.0 : smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS)
                                       * (1.0 - smoothstep(0.0, _SurfJoin.x, surfShoreX));
+                        float bareShare = release;
+                        // The larger of the two, so nothing jumps as the crest resets and the last carry takes over. The bare
+                        // cut gives way sooner than the thin tones: it notches the edge, it opens no dark spots behind it.
+                        if (lipStandM > 0.0 && surfShoreX < lipStandM)
+                        {
+                            float stand = 1.0 - smoothstep(0.0, lipStandM, surfShoreX);
+                            release = max(lipOnly ? release : 0.0, stand);
+                            bareShare = max(lipOnly ? bareShare : 0.0, stand * stand);
+                        }
                         float drainSample = depth <= 0.0 ? WashDrainField(worldXY, t) : drainField;
                         float cut = _SurfLipDrain.x + max(_SurfLipDrain.y, 0.0) * surfLipBehind
                                   + max(_SurfLipDrain.z, 0.0) * washBeach;
                         float edge = saturate(_SurfLipDrain.w);
                         float sandTone = release < 1.0 && drainSample >= release ? 1.0
-                                       : drainSample < release * cut ? 0.0
+                                       : drainSample < bareShare * cut ? 0.0
                                        : drainSample < release * (cut + saturate(_SurfLipTones.z))
                                        ? min(edge, saturate(_SurfLipTones.w)) : edge;
                         lip = min(lip, strength * sandTone);

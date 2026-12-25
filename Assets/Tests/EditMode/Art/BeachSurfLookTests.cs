@@ -154,7 +154,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int evening = IndexOf(src, "churnShore = lerp(churnShore, 0.5, saturate(_WashSurfEven));");
             Assert.Less(tear, evening, "the tear reads the churn before it is evened");
             StringAssert.Contains("if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);", src);
-            StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z w unused\", Vector) = (1, 0, 0, 0)", src);
+            StringAssert.Contains("_SurfShoreLip      (\"Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w unused\", Vector) = (1, 0, 0, 0)", src);
         }
 
         [Test]
@@ -812,7 +812,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             Assert.AreEqual(1f, WaterSurface.ShoreSurfLipRelease01(0f, false, 0f, 0f, 0f, 0f));
             Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.01f, false, 0.1f, 0.75f, 0.2f, 0.3f),
-                "the incoming breaker over water keeps its full lip");
+                "with no stand-off the incoming breaker over water keeps its full lip");
             Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.75f, 0.75f, 0.2f, 0.3f));
             Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.2f, 0.75f, 0f, 0.3f));
             Assert.AreEqual(0.25f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.375f, 0.75f, 0.15f, 0.3f), 1e-6f);
@@ -1109,6 +1109,106 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.Less(straight, 0.1f, "and the rhythm does not change: under a tenth of a second");
         }
 
+        // ---- the openings in the beach's foam -------------------------------------------------------------------
+
+        static Vector4 MatVector(string name)
+        {
+            var m = Regex.Match(Mat(), "\n    - " + name + ": \\{r: ([^,]+), g: ([^,]+), b: ([^,]+), a: ([^}]+)\\}\n");
+            Assert.IsTrue(m.Success, name + " is not on the water material");
+            float Part(int i) => float.Parse(m.Groups[i].Value, System.Globalization.CultureInfo.InvariantCulture);
+            return new Vector4(Part(1), Part(2), Part(3), Part(4));
+        }
+
+        /// <summary>The twin of WashDrainField with its two scales; <paramref name="z"/> is its boil clock.</summary>
+        static float DrainNoise(Vector4 patches, Vector4 detail, float x, float y, float z)
+        {
+            float bendX = EdgeNoise(x / detail.z, y / detail.z) - 0.5f, bendY = EdgeNoise(-y / detail.z, x / detail.z) - 0.5f;
+            float c = 1f + Mathf.Sqrt(2f), n = Mathf.Sqrt(c * c + 1f);
+            float Pair(float u, float v, float at, double row)
+            {
+                float zi = Mathf.Floor(at), f = at - zi;
+                f *= f * (3f - 2f * f);
+                Vector2 a = LobeShift(zi, row), b = LobeShift(zi + 1.0, row);
+                return Mathf.Lerp(EdgeNoise(u + a.x, v + a.y), EdgeNoise(u + b.x, v + b.y), f);
+            }
+            return 0.5f * (Pair(x / detail.x + bendX * patches.w, y / detail.x + bendY * patches.w, z, 37.2)
+                         + Pair((x * c + y) / n / detail.y - bendY * detail.w, (y * c - x) / n / detail.y + bendX * detail.w, z + 0.5f, 91.7));
+        }
+
+        /// <summary>The twin of raftKeep's openings away from a bank: 1 = open water, 0.5 = its rim, 0 = foam, at a place
+        /// <paramref name="shoreX"/> metres out from the still line. <paramref name="shut"/> 0 = clamped at 0, as it was.</summary>
+        static float RaftOpening(Vector4 rafts, float feather, float join, float shut, float x, float y, float shoreX, float drain)
+        {
+            if (shoreX <= join) return 0f;
+            float qx = x / rafts.x, qy = y / rafts.x, r2 = Mathf.Sqrt(2f), r3 = Mathf.Sqrt(3f);
+            float p = 0.4f * EdgeNoise(qx, qy) + 0.25f * EdgeNoise(0.5f * (qx + r2 * qy) / r3, 0.5f * (qy - r2 * qx) / r3) + 0.35f * drain;
+            float afloat = Mathf.Clamp01((shoreX - join) / join), opened = rafts.z * afloat;
+            p = Mathf.Clamp(0.5f + 3f * (p - 0.5f), -shut, 1f) + Mathf.Max(shut - afloat, 0f);
+            return p < opened ? 1f : p < opened * (1f + 3f * feather / Mathf.Max(rafts.z, 1e-4f)) ? 0.5f : 0f;
+        }
+
+        /// <summary>
+        /// The big hole at the left of the beach kept a ruler-straight top with square corners in every wave. The openings'
+        /// pattern was clamped at 0, so its whole deep middle opened together where the openings begin, on one depth contour.
+        /// </summary>
+        [Test]
+        public void AnOpeningInTheFoam_NeverEndsOnOneStraightLineAlongTheShore()
+        {
+            string src = Src();
+            Vector4 rafts = MatVector("_SurfRafts"), patches = MatVector("_WashDrainPatches"), detail = MatVector("_WashDrainDetail");
+            float join = MatVector("_SurfJoin").x, feather = MatVector("_SurfUndertone").z, bend = MatVector("_SurfEdgeBend").x;
+            // The shader in hand: a pattern still clamped at 0 closes nothing toward the shore.
+            bool cured = src.Contains("patches = clamp(0.5 + 3.0 * (patches - 0.5), -shut, 1.0) + max(shut - afloat, 0.0);");
+            float shut = cured ? Mathf.Clamp01(bend / Mathf.Max(join, 1e-3f)) : 0f;
+            const float cell = 1f / 32f;
+            float ruled = 0f, longest = 0f, level = 0f;
+            int onLine = 0, stillNear = 0;
+            foreach (float line in new[] { -82.6f, -82.2f, -81.8f, -81.4f, -81f, -80.6f, 3.3f, 40.1f })   // the still line as the tide moves it
+            foreach (float z in new[] { 0f, 133.2f, 137.4f })
+            {
+                float was = 0f, now = 0f;
+                int from = -9, run = 0;                                       // the first open cell out from the join, column by column
+                for (int c = 0; c < 1280; c++)                               // 40 m of dead straight shore
+                {
+                    float x = (c + 0.5f) * cell, first = join + 0.5f * cell;
+                    float drain = DrainNoise(patches, detail, x, line - first, z);
+                    bool open = RaftOpening(rafts, feather, join, 0f, x, line - first, first, drain) >= 1f;
+                    was = open ? was + cell : 0f; ruled = Mathf.Max(ruled, was);
+                    now = RaftOpening(rafts, feather, join, shut, x, line - first, first, drain) >= 1f ? now + cell : 0f;
+                    longest = Mathf.Max(longest, now);
+                    if (z == 0f)                                             // nor may the line only be moved further out
+                    {
+                        int k = 0, reach = Mathf.CeilToInt(bend / cell) + 1;
+                        while (k < reach && RaftOpening(rafts, feather, join, shut, x, line - first - k * cell, first + k * cell, DrainNoise(patches, detail, x, line - first - k * cell, z)) < 1f) k++;
+                        if (k < reach && Mathf.Abs(k - from) <= 1) run++;
+                        else { from = k < reach ? k : -9; run = k < reach ? 1 : 0; }
+                        level = Mathf.Max(level, run * cell);
+                    }
+                    if (open && c % 4 == 0)                                  // and the opening is moved in places, not taken away
+                    {
+                        onLine++;
+                        for (float sx = first; sx < join + bend + cell; sx += cell)
+                            if (RaftOpening(rafts, feather, join, shut, x, line - sx, sx, DrainNoise(patches, detail, x, line - sx, z)) >= 1f) { stillNear++; break; }
+                    }
+                    if (c % 8 == 0)
+                        for (float sx = join + bend + 0.5f * cell; sx < 4f * join; sx += 5f * cell)
+                        {
+                            float d = DrainNoise(patches, detail, x, line - sx, z);
+                            Assert.AreEqual(RaftOpening(rafts, feather, join, 0f, x, line - sx, sx, d), RaftOpening(rafts, feather, join, shut, x, line - sx, sx, d),
+                                "past the edge bend's reach from the join every opening is what it was");
+                        }
+                }
+            }
+            Assert.Greater(ruled, 1.4f, "clamped at 0, a wide opening ends on one straight line");
+            Assert.Less(longest, 0.4f, "no opening ends on the join's line for more than a dozen art pixels");
+            Assert.Less(level, 0.5f * ruled, "and the straight line is broken, not moved further out");
+            Assert.Greater(stillNear, onLine / 2, "most of those openings still begin within the edge bend's reach");
+
+            StringAssert.Contains("float shut = saturate(_SurfEdgeBend.x / max(_SurfJoin.x, 1e-3));", src);
+            int pattern = IndexOf(src, "+ 0.35 * drainField;"), closed = IndexOf(src, "+ max(shut - afloat, 0.0);");
+            Assert.That(pattern < closed && closed < IndexOf(src, "float gaps = patches < opened ? 1.0"), "the pattern closes before it is cut");
+        }
+
         // ---- the wash's edge and its lip stand in lobes ---------------------------------------------------------
 
         static Vector2 LobeShift(double x, double y)
@@ -1191,6 +1291,88 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "the lobe is added to the finished edge and stays under the swash's own cap");
         }
 
+        /// <summary>The metres over which the sand's cut reaches out from the still line at a place along a straight shore:
+        /// the wash's own lobe there (WashLobe, the twin of WashLipLobes) through WaterSurface.ShoreSurfLipStandM.</summary>
+        static float LipStandM(Vector4 bend, Vector4 lobes, float slopeFloor, float along, float slope, float behind, float z)
+            => lobes.x <= 0f ? 0f
+             : WaterSurface.ShoreSurfLipStandM(bend.x, WashLobe(lobes, along, slope, z).y / lobes.x, slope, slopeFloor, behind);
+
+        [Test]
+        public void TheIncomingBreakersWhite_NeverEndsOnTheStillLineAsOneRuledLine_AndTheJoinStaysWhole()
+        {
+            var m = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath);
+            Vector4 bend = m.GetVector("_SurfEdgeBend"), lobes = m.GetVector("_WashLipLobes"), drain = m.GetVector("_SurfLipDrain"),
+                    tones = m.GetVector("_SurfLipTones");
+            float floor = m.GetFloat("_ShoreSlopeFloor");
+            string src = Src();
+            // The arithmetic below is the shader's only where the shader has it. Without it the reach is 0, the cut starts on the
+            // still line, and the first check fails with every column of the shore on one line, as the picture showed.
+            bool reaches = src.Contains("lipStandM = 2.0 * _SurfEdgeBend.x * lipStand01 * (1.5 - surfLipBehind);")
+                        && src.Contains("release = max(lipOnly ? release : 0.0, stand);");
+            const float slope = 0.135f, cell = 1f / 32f;                     // the beach in the picture
+            const int columns = 3840;                                        // 120 m of dead straight shore
+            foreach (float behind in new[] { 0.25f, 0.35f, 0.5f })           // the front on the line, and running up over it
+                foreach (float z in new[] { 0f, 0.5f, 3.3f })
+                {
+                    int onLine = 0, run = 0, longest = 0, level = -9;
+                    float sum = 0f;
+                    for (int c = 0; c < columns; c++)
+                    {
+                        float along = c * cell, stand = reaches ? LipStandM(bend, lobes, floor, along, slope, behind, z) : 0f;
+                        Assert.That(stand, Is.InRange(0f, 3f * bend.x), "metres of reach");
+                        Assert.LessOrEqual(Mathf.Abs(stand - (reaches ? LipStandM(bend, lobes, floor, along, slope, behind, z + 0.1f / 60f) : 0f)), cell,
+                            "a sixtieth of a second moves it less than one art pixel");
+                        // Walk out from the sand to the first cell of solid white.
+                        int white = 0;
+                        for (; white < 64; white++)
+                        {
+                            float x = (white + 0.5f) * cell;
+                            float field = 0.5f * (EdgeNoise(along / 0.36f, x / 0.36f) + EdgeNoise(along / 0.17f + 9f, x / 0.17f + 9f));
+                            float release = WaterSurface.ShoreSurfLipRelease01(x * slope, false, x, 0.75f, 0f, 0.3f, stand);
+                            if (release <= 0f || WaterSurface.ShoreSurfSandLip01(1f, 1f, field, behind, 0f, drain, tones, release, release * release) >= 1f) break;
+                        }
+                        if (white <= 1) onLine++;                            // within two art pixels of the still line
+                        run = Mathf.Abs(white - level) <= 1 ? run + 1 : 1; if (run == 1) level = white;
+                        longest = Mathf.Max(longest, run); sum += white * cell;
+                    }
+                    Assert.Less(onLine / (float)columns, 0.3f, "the white ends on the still line itself over most of the shore: a ruled line");
+                    Assert.Less(longest * cell, 2.5f, "and it never keeps one level for two and a half metres, there or further out");
+                    Assert.That(sum / columns, Is.InRange(0.05f, 0.4f), "metres: it hangs back a little, it does not leave the beach");
+                }
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipRelease01(0f, false, 0f, 0.75f, 0f, 0.3f, 0.6f), "the sand's cut is whole at the still line");
+            Assert.AreEqual(1f, WaterSurface.ShoreSurfLipRelease01(1e-4f, false, 0.001f, 0.75f, 0f, 0.3f, 0.6f), 1e-4f,
+                "and the same just seaward of it: no gap and no step");
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfLipRelease01(0.08f, false, 0.6f, 0.75f, 0f, 0.3f, 0.6f),
+                "beyond its reach the incoming breaker keeps its full lip");
+            Assert.AreEqual(0.25f, WaterSurface.ShoreSurfLipRelease01(0.1f, true, 0.375f, 0.75f, 0.15f, 0.3f, 0.2f), 1e-6f,
+                "the last carry goes on past the reach as it did: the larger of the two");
+            // Where the reach is half spent the bare cut is already a quarter: patches of thin tone, no dark spots behind the edge.
+            Assert.AreEqual(0.27f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 0.2f, 0.5f, 0f, drain, tones, 0.5f, 0.25f), 1e-6f);
+            Assert.AreEqual(0f, WaterSurface.ShoreSurfSandLip01(1f, 1f, 0.2f, 0.5f, 0f, drain, tones, 0.5f), "the last carry still drains to bare sand");
+            Assert.AreEqual(0f, LipStandM(Vector4.zero, lobes, floor, 3f, slope, 0.3f, 0f), "either dial at 0 is off");
+            Assert.AreEqual(0f, LipStandM(bend, Vector4.zero, floor, 3f, slope, 0.3f, 0f), "either dial at 0 is off");
+            float beach = WaterSurface.ShoreSurfLipStandM(bend.x, 0f, floor, floor, 0.3f);
+            Assert.Less(WaterSurface.ShoreSurfLipStandM(bend.x, 0f, floor / 3f, floor, 0.3f), 0.34f * beach, "a flat shore's metres are short");
+            Assert.Less(WaterSurface.ShoreSurfLipStandM(bend.x, 0f, floor * 3f, floor, 0.3f), 0.34f * beach, "a steep shore's break is narrow and keeps its white");
+
+            int none = IndexOf(src, "float lipStand01 = 0.0;");
+            int lobe = IndexOf(src, "washLobe = WashLipLobes(worldXY + warp, groundFrame, depth, t);");
+            int dial = IndexOf(src, "if (_SurfEdgeBend.x > 0.0)\n                        {\n                            float steep = groundFrame.z / max(saturate(_ShoreSlopeFloor), 1e-3);");
+            int share = IndexOf(src, "lipStand01 = (1.0 - saturate(washLobe.y / _WashLipLobes.x)) * min(steep, 1.0 / max(steep, 1e-3));");
+            int strip = IndexOf(src, "if (lipStand01 > 0.0) surfLip *= saturate(1.0 - 1.5 * lipStand01 * washBeach);");
+            int off = IndexOf(src, "float lipStandM = 0.0;\n                    if (lipStand01 > 0.0 && depth > 0.0 ");
+            int reach = IndexOf(src, "lipStandM = 2.0 * _SurfEdgeBend.x * lipStand01 * (1.5 - surfLipBehind);");
+            int gate = IndexOf(src, "|| surfShoreX < lipStandM))");
+            int only = IndexOf(src, "if (lipStandM > 0.0 && surfShoreX < lipStandM)");
+            int larger = IndexOf(src, "release = max(lipOnly ? release : 0.0, stand);");
+            int bare = IndexOf(src, "bareShare = max(lipOnly ? bareShare : 0.0, stand * stand);");
+            int tone = IndexOf(src, "float sandTone = release < 1.0 && drainSample >= release ? 1.0");
+            int notch = IndexOf(src, ": drainSample < bareShare * cut ? 0.0");
+            Assert.That(none < lobe && lobe < dial && dial < share && share < strip && strip < off && off < reach && reach < gate && gate < only
+                && only < larger && larger < bare && bare < tone && tone < notch);
+            Assert.AreEqual(1, Regex.Matches(src, @"\bWashLipLobes\(worldXY").Count, "the lobes are read once: no new noise");
+        }
+
         [Test]
         public void ASmallCrestOnASteepShore_LaysNoLooseLumps_AndGentleShoresKeepTheirs()
         {
@@ -1219,6 +1401,71 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.Greater(kept, cut, "after the cut: the sheet goes as one, never in pieces");
             StringAssert.Contains("surfCrest = sheetBirth;", src);
             StringAssert.Contains("surfShore * boreBeat * (1.0 - SurfPlunging01(surfXi)));", src);
+        }
+
+        // ---- a tear in a whole crest is one thin tone ------------------------------------------------------------
+
+        /// <summary>The lip's tone where its crest is whole, as the shader draws it: the churn's two tears, the shore's tone
+        /// ladder, the one thin tone (_SurfShoreLip.z, here <paramref name="belowBank"/>), then the crest's floor off a bank.</summary>
+        static float TornLip(Material m, float belowBank, float churn, float bank)
+        {
+            float even = m.GetFloat("_WashSurfEven"), thr = m.GetFloat("_SurfThreshold"), soft = m.GetFloat("_SurfThresholdSoft");
+            float cut = m.GetFloat("_ShoreFoamCut"), edge = m.GetFloat("_ShoreFoamEdgeTone"), thin = m.GetVector("_SurfLipTones").w;
+            float lip = WaterSurface.ShoreSurfLipTear01(churn, even, 0f, thr, soft)
+                      * WaterSurface.ShoreSurfLipTear01(churn, even, m.GetVector("_SurfShoreLip").y, thr, soft);
+            lip = WaterSurface.ShoreToneDrain01(lip, m.GetFloat("_ShoreFoamTones"), cut, m.GetFloat("_ShoreFoamEdgeCut"), edge,
+                m.GetFloat("_WashLeftFoamDrainTones"), m.GetVector("_WashLeftFoamDrainCuts"), m.GetVector("_WashLeftFoamDrainLevels"));
+            if (belowBank > 0f && bank < belowBank && lip < edge) lip = Mathf.Min(edge, thin);
+            return bank <= 0f ? WaterSurface.ShoreCrestUnderlay(lip, 1f, cut, 1f, m.GetVector("_SurfContrast").w, thin) : lip;
+        }
+
+        [Test]
+        public void ATornCrestOnAPlainBeach_HasNoDarkSpots_AndItsTearsAreOneFlatTone()
+        {
+            var m = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(MatPath);
+            Vector4 bankDial = m.GetVector("_SurfBank");
+            float below = m.GetVector("_SurfShoreLip").z, edge = m.GetFloat("_ShoreFoamEdgeTone"), thin = m.GetVector("_SurfLipTones").w;
+            int traces = 0, spots = 0;
+            // the water four metres out from the beach's last metre, in the pictures that showed the spots
+            for (float out4 = 0.38f; out4 <= 0.4801f; out4 += 0.01f)
+            {
+                float bank = WaterSurface.ShoreSurfBank01(0f, -out4, -out4, Vector2.up, 1f, bankDial);
+                Assert.Less(bank, 0.3f, "a plain beach is no bank");
+                if (bank > 0f) traces++;
+                for (float churn = 0f; churn <= 1.0001f; churn += 0.005f)
+                {
+                    float was = TornLip(m, 0f, churn, bank), now = TornLip(m, below, churn, bank);
+                    if (was < 0.01f) spots++;
+                    Assert.That(now == 1f || now == edge || now == thin, "the front is white, edge or thin, never a ring of tones round bare water: "
+                        + now + " at churn " + churn + ", bank " + bank);
+                    if (was >= edge) Assert.AreEqual(was, now, "the white and its edge keep their shape");
+                }
+            }
+            Assert.Greater(traces, 5, "the last metre of water reads a trace of a bank, and that takes the crest's own floor away");
+            Assert.Greater(spots, 0, "without the rule its tears go to bare water");
+            Assert.LessOrEqual(below, 0.5f, "a real bank keeps its tears, as it does for the crest's other cuts");
+            for (float churn = 0f; churn <= 1.0001f; churn += 0.05f)
+                Assert.AreEqual(TornLip(m, 0f, churn, 0.5f), TornLip(m, below, churn, 0.5f), "a real bank");
+            // On the sand the lip's drain still opens the tear's tone, in one hard step: the thin tone or bare sand.
+            int opened = 0;
+            for (float field = 0f; field <= 1.0001f; field += 0.02f)
+            {
+                float sand = WaterSurface.ShoreSurfSandLip01(TornLip(m, below, 0f, 0.14f), 1f, field, 0.5f, 0f,
+                    m.GetVector("_SurfLipDrain"), m.GetVector("_SurfLipTones"), 1f);
+                Assert.That(sand == 0f || sand == thin, "a torn place on the sand is the thin tone or bare sand: " + sand + " at field " + field);
+                if (sand == 0f) opened++;
+            }
+            Assert.That(opened, Is.InRange(5, 45), "the sand's own openings stay");
+
+            string src = Src();
+            int ladder = IndexOf(src, "if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);");
+            int rule = IndexOf(src, "if (_SurfShoreLip.z > 0.0 && surfShore > 0.0 && surfBank < _SurfShoreLip.z && _SurfLipTones.y > 0.0");
+            int white = IndexOf(src, "float whiteCut = lerp(saturate(_SurfLipTones.x), saturate(_SurfLipTones.y), surfLipTrail);");
+            int drain = IndexOf(src, "if (_SurfLipDrain.x > 0.0 && lip > 0.0 && shoreSurf > 0.0");
+            int broken = IndexOf(src, "lip *= brokenCover;");
+            Assert.That(ladder < rule && rule < white && white < drain && drain < broken, "after the ladder, before every cut that opens the crest");
+            StringAssert.Contains("&& washLip > 0.0 && washLip >= _ShoreFoamCut && lip < strength * saturate(_ShoreFoamEdgeTone))\n"
+                + "                        lip = strength * min(saturate(_ShoreFoamEdgeTone), saturate(_SurfLipTones.w));", src);
         }
 
         [Test]
@@ -1250,7 +1497,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "drain through connected gaps on water and freeze separate remnants per crest on sand");
             StringAssert.Contains("\n    - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}\n", mat,
                 "split large rounded openings into smaller irregular gaps on sand and water");
-            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0, a: 0}\n", mat,
+            StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 0}\n", mat,
                 "a narrower, torn lip: the 12-20 look asked for roughly half the solid mid-tide foam and a rough seaward edge");
             StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat,
                 "wider openings (12-20 sweep) stopped the swept front tracking the bore at site 2; these stay");

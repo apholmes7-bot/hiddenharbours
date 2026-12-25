@@ -47,7 +47,7 @@ namespace HiddenHarbours.Tests.EditMode
             new[] { "    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}\n", "    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}\n" },
             new[] { "    - _EnvelopeBandDitherWin: 0\n", "" },
             new[] { "    - _SurfArrivalCover: 0.1\n", "    - _SurfArrivalCover: 0.47\n" },
-            new[] { "    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0, a: 0}\n", "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n" },
+            new[] { "    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 0}\n", "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n" },
             new[] { "    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}\n", "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n" },
             new[] { "    - _BeamLitStrength: 1.2\n", "    - _BeamLitStrength: 1.6\n" },
             new[] { "    - _BeamReliefMaxGain: 2\n", "    - _BeamReliefMaxGain: 2.5\n" },
@@ -79,7 +79,7 @@ namespace HiddenHarbours.Tests.EditMode
         // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
         // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
         // flat tones and scattered glints on calm water; no march, front, clock or height changed.
-        const string BaseWaterHash = "85b33f675391c1247efc04719b4b08ef1158e3967cdc8a556ca63803d420515b";
+        const string BaseWaterHash = "063c1e8a7a1245ede4b1e229bf3eac18728405056e163e0abf57da40094f460f";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -917,7 +917,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // The beach arrival adds ShoreArrivalLip and ShoreArrivalWash for the crest tones and the
                 // release of the new wash in patches. The _SurfArrivalCover default keeps the older arithmetic.
                 // The bare film row (feat/water-pass-6-1): LeftFoamDrawn also covers the row where the wet film is under its cut; the pinned source includes it.
-                Is.EqualTo("fd26fb13ac62e1f04557ff9e36e48399cd9ea1ba48ece56ec51f7fcb3f363ef2"));
+                // The landing breaker (feat/water-pass-6-1): ShoreSurfLipStandM and ShoreSurfLipStand01, and optional inputs on ShoreSurfLipRelease01 and
+                // ShoreSurfSandLip01 that give the older results when left out; twins of drawn foam only, read by tests; the pinned source includes it.
+                Is.EqualTo("2a088ece373bd3c97b9151bf916844ca52bea41c930d90824f688bae18621bd9"));
         }
 
         static void RequireGpu()

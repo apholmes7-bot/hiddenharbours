@@ -3127,22 +3127,41 @@ namespace HiddenHarbours.Art
                               Mathf.Clamp01(travel.x) * beat * look * inner * agreement);
         }
 
-        /// <summary>On the water side only drain the lip carried across a reset within the shore join.</summary>
+        /// <summary>Metres out from the still line over which the flooded sand's cut still thins the incoming breaker's
+        /// white, on a stretch whose wash lobe is <paramref name="lobe01"/> of the widest: none in a lobe's heart, the most
+        /// in a gap, less on a flat shore (short metres) and on a steep one (a narrow break). A dial at 0 = 0.</summary>
+        public static float ShoreSurfLipStandM(float bendM, float lobe01, float slope, float slopeFloor, float behind)
+        {
+            float steep = slope / Mathf.Max(Mathf.Clamp01(slopeFloor), 1e-3f);
+            return 2f * Mathf.Max(bendM, 0f) * (1f - Mathf.Clamp01(lobe01)) * Mathf.Min(steep, 1f / Mathf.Max(steep, 1e-3f))
+                 * (1.5f - behind);
+        }
+
+        /// <summary>That cut's share in the water: whole at the still line, gone <paramref name="standM"/> metres out.</summary>
+        public static float ShoreSurfLipStand01(float shoreX, float standM)
+            => standM > 0f && shoreX < standM ? 1f - HlslSmoothStep(0f, standM, shoreX) : 0f;
+
+        /// <summary>On the water side drain the lip carried across a reset within the shore join, and the incoming one
+        /// within <paramref name="standM"/> metres of the still line (<see cref="ShoreSurfLipStandM"/>; 0 = it keeps its
+        /// full lip). The larger of the two.</summary>
         public static float ShoreSurfLipRelease01(float depth, bool lipOnly, float shoreX, float reach,
-                                                  float age, float build)
-            => depth <= 0f ? 1f : lipOnly && shoreX < reach && build > 0f
-                ? HlslSmoothStep(0f, build, age) * (1f - HlslSmoothStep(0f, reach, shoreX)) : 0f;
+                                                  float age, float build, float standM = 0f)
+            => depth <= 0f ? 1f : Mathf.Max(ShoreSurfLipStand01(shoreX, standM), lipOnly && shoreX < reach && build > 0f
+                ? HlslSmoothStep(0f, build, age) * (1f - HlslSmoothStep(0f, reach, shoreX)) : 0f);
 
         /// <summary>Cap the projected lip on flooded sand with the drainage field. The caller supplies
-        /// the lip after its opening and tone cuts, on a beating shore with drain patches enabled.</summary>
+        /// the lip after its opening and tone cuts, on a beating shore with drain patches enabled.
+        /// <paramref name="bareShare"/> is the bare cut's own share where the incoming lip stands off the still line (the
+        /// square of its release, so it notches the edge and opens no spots behind it); below 0 = the release.</summary>
         public static float ShoreSurfSandLip01(float lip, float strength, float field, float behind, float beach,
-                                               Vector4 drain, Vector4 tones, float release)
+                                               Vector4 drain, Vector4 tones, float release, float bareShare = -1f)
         {
+            if (bareShare < 0f) bareShare = release;
             if (drain.x <= 0f || lip <= 0f) return lip;
             float cut = drain.x + Mathf.Max(drain.y, 0f) * behind + Mathf.Max(drain.z, 0f) * beach;
             float edge = Mathf.Clamp01(drain.w);
             float sandTone = release < 1f && field >= release ? 1f
-                           : field < release * cut ? 0f
+                           : field < bareShare * cut ? 0f
                            : field < release * (cut + Mathf.Clamp01(tones.z))
                            ? Mathf.Min(edge, Mathf.Clamp01(tones.w)) : edge;
             return Mathf.Min(lip, strength * sandTone);
