@@ -408,8 +408,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
             Debug.Log($"[seen agree] {things.Length} places: seen by both {both}, hidden to both {neither}, told seen but hidden {only}, told hidden but seen {missed}");
+            int first = press.IndexOf(press.Max());
             press.Sort();
-            Debug.Log($"[seen cost] a press on an animal just come: middle {press[press.Count / 2]:0.0}, longest {press[press.Count - 1]:0.0} ms of {press.Count}");
+            Debug.Log($"[seen cost] number {first + 1} was the longest; the next {string.Join(" ", press.Skip(press.Count - 6).Take(5).Select(v => v.ToString("0.0")))}. A press on an animal just come: middle {press[press.Count / 2]:0.0}, longest {press[press.Count - 1]:0.0} ms of {press.Count}");
             Assert.Greater(both, 10);
             Assert.Greater(neither, 5);
             Assert.LessOrEqual(missed, things.Length / 25, "it must not lose an animal he sees");

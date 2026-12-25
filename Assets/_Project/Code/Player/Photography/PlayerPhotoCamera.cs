@@ -37,6 +37,7 @@ namespace HiddenHarbours.Player
             var go = new GameObject("PlayerPhotoCamera");
             DontDestroyOnLoad(go);
             go.AddComponent<PlayerPhotoCamera>().Configure(def, null);
+            PhotoSeen.Ready(def);
         }
 
         /// <summary>The installed camera, or null.</summary>

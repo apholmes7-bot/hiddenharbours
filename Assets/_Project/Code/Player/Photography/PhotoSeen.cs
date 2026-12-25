@@ -31,6 +31,8 @@ namespace HiddenHarbours.Player
         /// <summary>How many pictures are looked over in a frame while the things about him are gathered; one that is
         /// near counts for <see cref="NearCounts"/> of those that only have to be passed by.</summary>
         private const int GatherInAFrame = 768, NearCounts = 4;
+        /// <summary>An answer that has not come after so long is not waited for: they count as seen.</summary>
+        private const float LongestWait = 1f;
         /// <summary>How many of the things gathered are read again in a frame.</summary>
         private const int ReadAgain = 48;
         /// <summary>The gathering is done again when he has gone so far, metres, or after so long, seconds.</summary>
@@ -95,6 +97,24 @@ namespace HiddenHarbours.Player
         private static bool Can(PhotoCameraDef def) => def != null && def.LeastSeenPixels > 0 && Application.isPlaying
             && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null && SystemInfo.supportsAsyncGPUReadback;
 
+        /// <summary>What is slow the first time is done here, while the game loads, and not in the frame he first
+        /// lifts the camera in. Nothing of it is kept but the two targets.</summary>
+        public static void Ready(PhotoCameraDef def)
+        {
+            if (!Can(def)) return;
+            Rect frame = PhotoScoring.FrameAt(def, Vector2.zero);
+            Gather(def, Vector2.zero, 0f, true);
+            WildlifePresences.CopyPictures(string.Empty, 0, Pictures, 0);
+            int one = Mathf.Min(1, Near.Count);
+            if (one > 0) List[0] = new Drawn { Picture = Near[0].Picture, Order = Near[0].Order, Pass = PassOf(Near[0].Picture.sharedMaterial.shader) };
+            Draw(def, frame, one);
+            _commands.Clear();
+            Array.Clear(List, 0, one);
+            Near.Clear();
+            _waiting = _toDraw = false;
+            _gatheredWhen = float.NegativeInfinity;
+        }
+
         /// <summary>Leaves out of <paramref name="sightings"/> what cannot be seen in <paramref name="frame"/> from
         /// <paramref name="standingAt"/>, and returns how many are left.</summary>
         public static int AtThePress(PhotoCameraDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] sightings, int count, float now)
@@ -141,6 +161,7 @@ namespace HiddenHarbours.Player
             if (Make(ref _one, frame, 1, 24) || Make(ref _both, frame, 2, 0)) return Left(sightings, count, def, frame);
             bool gathered = Gather(def, standingAt, now, false);
             if (gathered) for (int i = Mathf.Min(ReadAgain, Near.Count); i > 0; i--) Read(_read = (_read + 1) % Near.Count);
+            if (_waiting && (now > _askedWhen + LongestWait || now < _askedWhen)) GiveUp();
             if (gathered && !_waiting && count > 0)
             {
                 bool strange = false;
@@ -426,6 +447,15 @@ namespace HiddenHarbours.Player
             var px = read.hasError ? default : read.GetData<Color32>();
             for (int i = 0; i < _asked; i++)
                 if (!Asked[i].Seen) Asked[i].Seen = read.hasError || Differs(px, Asked[i].Body, read.width, read.height / 2);
+            Keep();
+        }
+
+        /// <summary>No answer came, as when the view is not being drawn: nothing is held to be hidden.</summary>
+        private static void GiveUp()
+        {
+            if (!_toDraw) _stale++;
+            _toDraw = _waiting = false;
+            for (int i = 0; i < _asked; i++) Asked[i].Seen = true;
             Keep();
         }
 
