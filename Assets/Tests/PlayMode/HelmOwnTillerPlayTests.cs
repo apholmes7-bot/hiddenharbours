@@ -281,8 +281,13 @@ namespace HiddenHarbours.Tests.PlayMode
         private static void StaysUnderAFrame(Longest most, string file) =>
             Assert.Less(most.Most, WholeFrameMs, $"{file}: the helm took {most.Most:0.0} ms of one frame ({most.Sweeps} memory sweeps in it)");
 
-        // What the engine spends in a frame on putting loaded pictures in place, theirs who ever asked.
-        private const string PuttingInPlace = "IntegrateAllThreadedObjects";
+        // What the engine spends in a frame on putting loaded pictures in place, whoever asked for them.
+        private const string PuttingInPlace = "Loading.UpdatePreloading";
+        // And what this thread waits while the loader opens files: any script that asks after a missing object waits so.
+        // In the editor each of her pictures is a file of its own and the first time that can be 80 to 150 ms; in a
+        // built game they lie together in one file that is open already, and the wait measured there, in a development
+        // build over eight boats, was under 1 ms. So it is told here by itself, and is not held against her.
+        private const string WaitingForFiles = "Loading.LockPersistentManager";
         private const int FramesWithoutHer = 20;
         private const int FramesToBeReady = 60;      // from her dash's coming: room, places, screens, paint, a picture each
 
@@ -325,6 +330,20 @@ namespace HiddenHarbours.Tests.PlayMode
             finally { _host.enabled = true; }
             Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.Band), $"{file}: up in {MostFramesToShow} frame(s)");
             StaysUnderAFrame(_wheel, file);
+        }
+
+        private static Unity.Profiling.ProfilerRecorder Counting(string marker, Unity.Profiling.ProfilerRecorderOptions also)
+        {
+            var all = new List<Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle>();
+            Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetAvailable(all);
+            foreach (var one in all)
+                if (Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetDescription(one).Name == marker)
+                    return new Unity.Profiling.ProfilerRecorder(one, 1, also
+                        | Unity.Profiling.ProfilerRecorderOptions.SumAllSamplesInFrame
+                        | Unity.Profiling.ProfilerRecorderOptions.WrapAroundWhenCapacityReached
+                        | Unity.Profiling.ProfilerRecorderOptions.StartImmediately);
+            Assert.Fail("premise: the engine still counts " + marker);
+            return default;
         }
 
         private const int MostTries = 3;
@@ -442,12 +461,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 GameServices.Helm.SetBoatAtHand(_boat);          // on the wharf, near her
                 float from = Time.realtimeSinceStartup;
                 int frames = 0, sweeps = System.GC.CollectionCount(0);
-                double longest = 0, hers = 0, last2 = 0;
+                double longest = 0, hers = 0, last2 = 0, waited = 0;
                 _host.enabled = false;                           // its frames are run and timed here
-                using (var placed = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Loading, PuttingInPlace, 1,
-                           Unity.Profiling.ProfilerRecorderOptions.SumAllSamplesInFrame | Unity.Profiling.ProfilerRecorderOptions.WrapAroundWhenCapacityReached))
+                using (var placed = Counting(PuttingInPlace, Unity.Profiling.ProfilerRecorderOptions.None))
+                using (var files = Counting(WaitingForFiles, Unity.Profiling.ProfilerRecorderOptions.CollectOnlyOnCurrentThread))
                 {
-                    Assert.IsTrue(placed.Valid, "premise: the engine still counts " + PuttingInPlace);
+                    Assert.IsTrue(placed.Valid && files.Valid, "premise: both are counted");
                     do
                     {
                         whole.Restart();
@@ -459,6 +478,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         longest = System.Math.Max(longest, whole.Elapsed.TotalMilliseconds);
                         // The count is of the frame that ended last, which may be this one or the one before.
                         hers = System.Math.Max(hers, System.Math.Max(helm, last2) + placed.LastValue / 1e6);
+                        waited = System.Math.Max(waited, files.LastValue / 1e6);
                         last2 = helm;
                         frames++;
                     }
@@ -466,7 +486,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 _host.enabled = true;
                 float seconds = Time.realtimeSinceStartup - from;
-                Debug.Log($"[walking up] {file}, try {Tries(boats.GetRange(0, n + 1), file)}: the longest whole frame {longest:0.0} ms, of it hers at most {hers:0.0} ms; without her dash {without:0.0} ms; {System.GC.CollectionCount(0) - sweeps} memory sweeps");
+                Debug.Log($"[walking up] {file}, try {Tries(boats.GetRange(0, n + 1), file)}: the longest whole frame {longest:0.0} ms, of it hers at most {hers:0.0} ms, waiting for the editor's files {waited:0.0} ms; without her dash {without:0.0} ms; {System.GC.CollectionCount(0) - sweeps} memory sweeps");
                 // The first time is the one he feels: no try may go over.
                 Assert.Less(hers, OneMissedFrameMs, file + ": what her dash takes of one frame while he walks up");
                 Assert.IsTrue(_host.HelmReady, file + ": ready while he is still on the wharf");
