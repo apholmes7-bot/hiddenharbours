@@ -28,20 +28,22 @@ MonoBehaviour:
     Holding:
     - 'But you can''t see far in this. Leave the dory be till you can.'
     Building:
-    - 'Freshens after noon, but not past what a dory can stand.'
+    - 'Comes up a bit by afternoon, and you can''t see far in this. Leave the dory be till you can.'
     Easing:
     - 'But you can''t see far in this. Leave the dory be till you can.'
     HomeEarly:
-    - 'Comes up hard later on. Go out early if you go, and don''t be late back.'
+    - 'You can''t see far in this, and by afternoon the wind''s too much for a dory. Leave her be today.'
   InWinter:
     Holding:
     - 'That water''s bitter cold now, mind. Stay close in, and don''t be out long.'
     Building:
-    - 'Comes up a bit by afternoon, but nothing a dory can''t take. Mind the row home.'
-    - 'Freshens after noon, but not past what a dory can stand.'
+    - 'Comes up a bit by afternoon, and that water''s bitter cold. Stay close in, and mind the row home.'
+    - 'Freshens after noon, and the water''s bitter cold. Stay close in, and keep your bow to it.'
     Easing:
-    - 'Lies down after noon. You''ll have it easy coming home.'
-    HomeEarly: []
+    - 'Lies down after noon, but that water''s bitter cold. Stay close in, and don''t be out long.'
+    HomeEarly:
+    - 'But it builds by afternoon, too much for a dory then, and the water''s bitter cold. Be home by noon.'
+    - 'Won''t last. By afternoon it''s no day for a dory, and that water''s bitter cold. Be home by noon.'
   CompassWords:
   - north
   - nor'east
