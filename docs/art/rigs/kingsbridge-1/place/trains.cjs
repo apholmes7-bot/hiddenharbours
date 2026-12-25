@@ -1,10 +1,36 @@
 'use strict';
-/* Which train stands where, and when. LONG: length over the couplers in metres, from pieces/trains.cjs. head: metres along the track to the nose of the first car, way 1 along the track (east) or -1 against it (west) */
-const LONG = require('../pieces/trains.cjs').over;
-const list = [], R = (id, track, way, head, cars, o) => list.push(Object.assign({ id: 'train.kbr_' + id, track, way, head, cars: cars.split(' ') }, o)), X = (x) => x + 48.919;
-/* the grain freight, made up and leaving: her engine by the shed, her tail out on the pier */
-R('grain_out', 'grain_3', -1, X(66), 'engine_freight tender graincar_a graincar_b boxcar_brown graincar_a boxcar_grey graincar_b caboose', { t: [[9.6, 11.2], [18.4, 21]], day_of: 'work' });
-/* what the yard engine has set on the second track, and the cars being emptied in the shed */
-R('shed_1', 'grain_1', 1, X(80), 'graincar_b graincar_a boxcar_open'); R('shed_2', 'grain_2', 1, X(70), 'graincar_a graincar_b');
-R('pier_2', 'grain_2', 1, X(196), 'boxcar_green flat_rolls boxcar_brown', { dark: true });
-module.exports = { list, LONG };
+/* Which train stands where, and when. head: metres along the track to the nose of the first car; way 1 along the track (east) or -1 against it (west). LONG: lengths over the couplers in metres, from pieces/trains.cjs.
+   Cars that stand (dark) have no lamp and no smoke; cold: an engine without a fire. A train that runs is written here where it stands or where a scene catches it; how it runs is one line in RUNS_FIRST: along one track, and nothing more */
+const P = require('../ground/places.cjs'), LONG = require('../pieces/trains.cjs').over, TR = Object.fromEntries(P.tracks.map(t => [t.id.slice(10), t]));
+/* metres along a track at a map x */
+const X = (track, x) => { const p = TR[track].pts; for (let i = 1; i < p.length; i++) if (p[i][0] >= x) return p[i][3]; return p[p.length - 1][3]; };
+const list = [], R = (id, track, way, x, cars, o) => list.push(Object.assign({ id: 'train.kbr_' + id, track, way, head: +X(track, x).toFixed(1), cars: cars.split(' ') }, o));
+const DARK = { dark: true }, WORK = { day_of: 'work' }, ga = 'graincar_a', gb = 'graincar_b';
+/* ---- the grain side. The grain freight, made up and leaving: her engine by the shed, her tail out on the pier; then over the elevator crossing, with the gates down */
+const GRAIN = `engine_freight ${ga} ${gb} boxcar_brown ${ga} boxcar_grey ${gb} boxcar_green caboose`;
+R('grain_out', 'grain_3', -1, 52.5, GRAIN, Object.assign({ t: [[9.6, 11.2], [18.4, 21]] }, WORK)); R('grain_going', 'grain_3', -1, 4, GRAIN, Object.assign({ t: [[11.2, 11.5]] }, WORK));
+R('shed_1', 'grain_1', 1, 80, `${gb} ${ga} boxcar_open`, DARK); R('shed_2', 'grain_2', 1, 71, `${ga} ${gb}`, DARK); R('pier_2', 'grain_2', 1, 196, 'boxcar_green flat_rolls boxcar_brown', DARK); R('pier_1', 'grain_1', 1, 244, `${gb} ${ga}`, DARK);
+/* ---- the yard: some tracks full, some empty, so that there is something to look for; the middle is left clear for whatever comes */
+R('yard_a', 'up_1', 1, -112, `boxcar_brown ${ga} boxcar_green boxcar_brown flat_timber`, DARK); R('yard_b', 'up_2', 1, -150, `${ga} ${ga} ${gb} ${ga} ${gb} ${gb} ${ga}`, DARK); R('yard_c', 'up_3', 1, -222, 'gondola_coal gondola_coal boxcar_grey tankcar tankcar', DARK); R('yard_d', 'up_4', 1, -176, 'flat_machine boxcar_green flat_empty', DARK); R('yard_e', 'up_5', 1, -262, `boxcar_brown boxcar_grey ${gb}`, DARK);
+R('yard_f', 'down_1', 1, -118, `${gb} ${ga} ${gb} boxcar_grey`, DARK); R('yard_g', 'down_2', 1, -196, 'logcar logcar logcar flat_timber', DARK); R('yard_h', 'down_3', 1, -300, 'boxcar_green boxcar_brown caboose', DARK);
+/* the rush: every track in the yard has wheat on it */
+R('rush_a', 'up_1', 1, -232, `${ga} ${gb} ${ga} ${gb} ${ga} ${gb}`, { dark: true, part: 'rush' }); R('rush_b', 'up_5', 1, -160, `${gb} ${ga} ${gb} ${ga} ${gb} ${ga}`, { dark: true, part: 'rush' }); R('rush_c', 'down_1', 1, -240, `${ga} ${gb} ${ga} ${ga} ${gb} ${ga}`, { dark: true, part: 'rush' });
+/* ---- the yard engine: the busiest thing in town. She is somewhere else every two hours */
+R('switch_1', 'down_1', 1, -106, 'engine_yard', Object.assign({ t: [[6.4, 8.8]] }, WORK)); R('switch_2', 'main', -1, -136, 'engine_yard boxcar_brown boxcar_green', Object.assign({ t: [[8.8, 11.6]] }, WORK)); R('switch_3', 'freight', 1, 84, 'boxcar_grey boxcar_brown engine_yard', Object.assign({ t: [[13, 15.4]] }, WORK)); R('switch_4', 'up_1', -1, -100, 'engine_yard', Object.assign({ t: [[15.4, 17.6]] }, WORK));
+/* ---- twice a week: the passenger train, and the only steam left on the line. Two old sisters take turns with her: one brings the train in at ten to eleven with her nose to the buffers; the other, coaled and watered since seven, backs on at the
+   west end, where the platform is open to the sky and half the town stands to look, and is off again at half past two. The first one gets her coal then, and her sister's place in the shed */
+R('passenger_in', 'platform', 1, -150, 'engine_steam tender baggage_coach coach coach', { t: [[10.8, 11.6]], day_of: 'train' }); R('passenger', 'platform', 1, -166, 'coach coach baggage_coach tender engine_steam', { t: [[11.6, 14.5]], day_of: 'train', turned: [3, 4] }); R('milk', 'platform', 1, -118, 'baggage_coach', { t: [[5, 9.4]], dark: true });
+R('coal_out', 'engines', 1, -366, 'engine_steam tender', { t: [[7, 9.4]], day_of: 'train' }); R('coal_in', 'engines', 1, -366, 'engine_steam tender', { t: [[12.2, 14.4]], day_of: 'train' }); R('steam_ready', 'ready', 1, -276, 'engine_steam tender', { t: [[9.4, 11.4]], day_of: 'train' }); R('steam_sunday', 'ready', 1, -276, 'engine_steam tender', { t: [[13, 17]], day_of: 'sunday', cold: true });
+/* ---- the night freight: she comes in after ten with her lamp down the line, stands in the middle track, and is gone before the bakery's first bread. Two engines, back to back: she is the longest train of the day */
+R('night', 'main', 1, -118, `engine_freight engine_freight boxcar_brown boxcar_green ${ga} ${ga} ${gb} gondola_coal tankcar boxcar_grey logcar logcar caboose`, { t: [[22.2, 24], [0, 4.6]], turned: [1], q: {} });
+/* the evening freight: two cars for the next day's shops, and she waits at the platform for the mail */
+R('evening', 'platform', -1, -254, 'engine_freight baggage_coach boxcar_green caboose', { t: [[19.8, 21.2]], day_of: 'work' });
+/* ---- the freight engines at the roundhouse: taking oil, and one warm on the ready track */
+R('oiling', 'engines', 1, -384, 'engine_freight', Object.assign({ t: [[5.4, 6.8], [16.8, 19]] }, WORK)); R('ready', 'ready', 1, -276, 'engine_freight', { t: [[7.2, 9.2], [21, 24], [0, 5]] });
+/* ---- the freight pier, the paper pier and the mill */
+R('freight_a', 'freight', 1, 214, 'boxcar_brown flat_machine boxcar_green gondola_coal', DARK); R('freight_b', 'freight_2', 1, 268, 'tankcar tankcar tankcar', DARK); R('paper_a', 'paper', 1, 206, 'boxcar_grey boxcar_open boxcar_grey', DARK); R('paper_b', 'paper_2', 1, 252, 'flat_timber flat_timber flat_empty', DARK);
+R('mill_logs', 'mill', 1, 232, 'logcar logcar logcar', DARK); R('mill_coal', 'mill_2', 1, 296, 'gondola_coal gondola_coal', DARK); R('mill_out', 'mill_2', 1, 446, 'boxcar_brown boxcar_open boxcar_brown', DARK); R('house', 'paper', 1, -14 - 4, 'boxcar_green', DARK);
+/* the first train that should run in the game: it only goes along one track and comes back */
+const RUNS_FIRST = { id: 'run.kbr_grain', cars: GRAIN.split(' '), track: 'track.kbr_grain_3', from: +X('grain_3', 200).toFixed(1), to: 0, metres_a_second: 2.4, leaves: 11.2, gates: 'crossing.kbr_elevators', next: ['track.kbr_down_3', 'track.kbr_main'] };
+module.exports = { list, LONG, RUNS_FIRST, X };
+if (require.main === module) { /* do any two stand in each other? */ const W = require('../scenes/world.cjs'); for (const part of ['open', 'rush']) for (const day of ['work', 'train']) for (let t = .2; t < 24; t += .4) { const c = list.filter(r => W.on(r, { t, day, part, season: 'summer' })).flatMap(r => W.rake(r).map(k => ({ ...k, id: r.id, L: LONG[r.cars[k.i]] }))); for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) if (c[i].id !== c[j].id && Math.abs(c[i].y - c[j].y) < 2.6 && Math.abs(c[i].x - c[j].x) < (c[i].L + c[j].L) / 2 + .3) console.log(t.toFixed(1), part, day, c[i].id, c[j].id, c[i].x.toFixed(0), c[j].x.toFixed(0)); } }

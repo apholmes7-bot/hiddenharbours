@@ -108,7 +108,7 @@ So this is when the trains matter most: they are the only thing on this whole co
 ## 3. What a player does here
 
 **The voyage.** Kingsbridge is far. By the chart's own figures it is about half an hour from Nine Mile Creek in a boat of your own, an hour and twenty minutes from Finnigan's Landing in the packet, and an hour and
-a half in the biggest ship. You see it before you see land: a pale block standing straight out of the sea, and a thread of steam. Then the mill's stack. Then, low down, a line of roofs that never seems to
+a half in the biggest ship. You see it before you see land: a pale block standing straight out of the sea. Then the mill's stack with its thread of white. Then, low down, a line of roofs that never seems to
 end. You steer for two green lamps, one above the other, and the stone arms take you in.
 
 **Waiting your turn.** In autumn there are ships ahead of you. You drop anchor in Timber Bay, and the harbour master puts you on a list. You can wait on board, or take the small boat in, sell some fish, eat
@@ -122,7 +122,11 @@ below shovel it into the corners. Do it badly and she lists, and you wait while 
 them. Later you may drive her yourself, at a walking pace, along one track.
 
 **Something to find.** The king's bridge, on the old road, with letters cut under the arch where only a dory at high water or a wet pair of boots can reach them. And the lookout: children
-come there after school to wave at the engine, and if you wave too, long enough, the driver answers with the whistle.
+come there after school to wave at the engine, and if you wave too, long enough, the driver answers with the horn. Twice a week it is the old whistle, and then even the grown-ups wave.
+
+**The old engine.** Freight here is pulled by plain hard-worked diesels. But twice a week the passenger train comes in behind steam: one of two old sisters the railway could never bring itself to
+part with. From half past eleven to half past two she stands at the open end of the platform. The driver polishes her brass, the teacher brings the class, and a man who fired her at sixteen tells you what
+he told you last time. On Sundays she is washed at the roundhouse by whoever wants to help, and that can be you.
 
 **A reason in every season.**
 
@@ -133,7 +137,7 @@ come there after school to wave at the engine, and if you wave too, long enough,
 | Autumn | The harvest. Trains day and night, ships waiting in the bay, the best freights of the year for whoever has a big hold |
 | Winter | Steam and ice. The trains carry frozen fish inland, the rink is full, and any ship that gets in is news |
 
-**The week.** The passenger train comes twice. The night freight goes through when the lamps are lit. At noon the mill's whistle goes and the whole city stops for its dinner.
+**The week.** The passenger train comes twice, with the old steam engine. The evening freight stops at the platform for the mail, and the night freight comes in after ten. At noon the mill's whistle goes and the whole city stops for its dinner.
 
 ### The three cities
 
@@ -170,6 +174,16 @@ Four other places in the chart name Kingsbridge, and would read differently:
 | 7, memory | 113 MB | about 77 MB, counted the same way |
 | 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
 
+### Which engine does what
+
+| Engine | Work | Where she sleeps |
+|---|---|---|
+| The freight diesel, blue-green and dusty with wheat | Grain, general freight, the long night train (two of her, back to back) | The roundhouse, or warm on the track beside it |
+| The yard diesel, small and yellow | Puts cars in order, all day long | Wherever she stopped |
+| The old steam engine, one of two sisters | The passenger train, twice a week | The roundhouse, always with a fire in one of them |
+
+White steam comes from the old engine, the mill, the laundry and the noon whistle. A diesel gives a short dark breath when she pulls. The coal stage and the water tower are small, for two engines only; the diesels fill at an oil stand.
+
 ## 4. Names
 
 Only *Kingsbridge* is decided. It stands on the station and on the harbour board. The others are proposals, and none is painted on anything: Main Street, Water Street, Harbour Road, Union Street, Second to
@@ -189,3 +203,15 @@ communities concerned should be asked:
 5. Is the story of the name, a king's road and a king's bridge, one they would want answered in the game?
 
 Kingsbridge is based on no real city. No real skyline, landmark, street or place name was used.
+
+## 6. Questions we answered ourselves
+
+These were open. We took the answer we would recommend, and drew it. Each can still be changed.
+
+| Question | What we did | Why |
+|---|---|---|
+| Do the diesels carry a colour of their own? | Yes: blue-green for freight, yellow for the yard. No name, number or badge | You can tell them apart across the yard |
+| Is there one old steam engine or two? | Two sisters who take turns | One can be warm in the roundhouse while the other is out, so there is always one to find |
+| Which clock hands does the station show? | Four pictures of the hands, at 6:30, 10:40, noon and 8:40 in the evening | Enough for pictures. The game should turn two hands of its own |
+| Can the player ride the passenger train out? | No. It comes, it stands, it leaves | There is nothing drawn beyond the forest, and a train that never takes you is better than one that takes you nowhere |
+| Does the road from the west ever open? | No | The same reason |
