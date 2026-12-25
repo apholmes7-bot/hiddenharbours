@@ -8,7 +8,7 @@ const made = (x, y) => near(x, y, F.MADE, 0) && inside(x, y, F.MADE) ? (y < 86 &
 /* packed grey gravel, worn pale where wheels go, thin grass where nothing passes */
 const trodden = (x, y, n, n2, n3) => { const w = vn(x / 9, y / 2.6, 87) * .6 + n2 * .4, q = vn(x / 3.4, y / 2.3, 83); return n3 > .8 ? ['Grass', 60] : w > .69 ? ['Path', 60] : q < .4 ? ['Dirt', 20] : q > .76 ? ['Dirt', 250] : ['Dirt', 130]; };
 function kindAt(x, y, z, slope) {
-  const n = vn(x / 5, y / 4, 71) - .5, n2 = bl(x, y, 13, 10, 73), n3 = bl(x, y, 8, 6, 79), m = made(x, y); if (m) return trodden(x, y, n, n2, n3);
+  const n = vn(x / 5, y / 4, 71) - .5, n2 = bl(x, y, 13, 10, 73), n3 = bl(x, y, 8, 6, 79), m = made(x, y); if (m) { if (m === 'gravel') for (const g of P.greens) if (near(x, y, g.poly, 1) && sdf(x, y, g.poly) < -.4 + n * 3.4) return n3 > .74 ? ['Dirt', 130] : ['Grass', n2 > .5 ? 60 : 118]; return trodden(x, y, n, n2, n3); }
   const led = near(x, y, P.ledge.poly, 10) ? sdf(x, y, P.ledge.poly) : 99;
   if (led < 3 + n * 6 && z < .4 && z > -6) return z > -1.7 + n ? (n3 > .55 ? ['Rockweed', 230] : ['Ledge', 200]) : z > -3.6 ? (n3 > .42 ? ['Irishmoss', 230] : ['Ledge', 255]) : ['Ledge', 255];
   for (const r of P.rocks) if (Math.hypot(x - r.at[0], (y - r.at[1]) * 1.3) < r.r + n * 4) return z < 1.6 + n ? ['Rockweed', 230] : ['Ledge', 230];

@@ -15,6 +15,12 @@ const run = (f, edits) => { let s = fs.readFileSync(path.join(RIGS, f), 'utf8');
 
 for (const f of ['pixelLanguage', 'pxKit', 'pxKit2', 'weatherSky', 'terrainLight4', 'pxKit8', 'terrainLight5']) run('road-path-kit-v4/lib/' + f + '.js');
 run('terrain/pass9/terrainLight6.js', [
+  /* Port Harding's silt: hollows fill grey-brown; mud keeps no glitter of its own, its wet shine is drawn (o.dull), in colours given for the hour (o.raw), and it is never let go black (o.least) */
+  ["DEEP = '#234b58', SHOAL = '#3a6a6c'", "DEEP = '#6f6a5d', SHOAL = '#878376'"],
+  ['let c = cache.get(key); if (c) return c;', 'let c = cache.get(key); if (c) return c; if (o.raw && o.raw[pid]) { cache.set(key, c = o.raw[pid][bi]); return c; }'],
+  ['pid = t.pal[i]; bi = G.band0[i] + db;', 'pid = t.pal[i]; bi = G.band0[i] + (o.least ? Math.max(db, o.least(c, pid, lvl)) : db);'],
+  ['if (wetT > 0.3 && C.gloss > 0.3) {', 'if (wetT > 0.3 && C.gloss > 0.3 && !(o.dull && o.dull[c])) {'],
+  ['if (sheen && !spc) spc = 3;', 'if (sheen && !spc) { if (o.glaze && c === CL.MUD) { if (vn(X / 44 + 1.3 * vn(X / 21, Y / 9, 78), Y / 6.5, 79) > .46) { pid = o.glaze; bi = vn(X / 30, Y / 3, 80) > .62 ? 3 : 2; } } else if (o.glaze === undefined) spc = 3; }'],
   ['hash2(k || i, 3, 17)', '(k ? hash2(k, 3, 17) : vn(X / 9, Y / 3.5, 17))'],
   ['if (sw.back || e < front + 0.035) sheen = 1;', 'if (e < front + 0.045) sheen = 1;'],
   /* the lit tip of a mark, sought within a square metre: two stones that drew the same number are two stones, and a slab wider than a window's margin is no trouble */
@@ -32,6 +38,9 @@ run('road-path-kit-v4/roadPathRig4.js', [
   ['function splat(q, g, W, H) {', 'function splat(q, g, W, H, X0, Y0) {'],
   ['x0 = Math.max(0, Math.floor(x0 - reach)); y0 = Math.max(0, Math.floor(y0 - reach)); x1 = Math.min(W - 1, Math.ceil(x1 + reach)); y1 = Math.min(H - 1, Math.ceil(y1 + reach));', 'x0 = Math.max(0, Math.floor(x0 - reach) - X0); y0 = Math.max(0, Math.floor(y0 - reach) - Y0); x1 = Math.min(W - 1, Math.ceil(x1 + reach) - X0); y1 = Math.min(H - 1, Math.ceil(y1 + reach) - Y0);'],
   ['const px = x + 0.5, py = y + 0.5;', 'const px = x + X0 + 0.5, py = y + Y0 + 0.5;'],
+  /* only the stretches of a long road that pass the window are looked at, the answer is the same */
+  ['const X = sp.x, Y = sp.y;\n', 'const X = sp.x, Y = sp.y, NC = []; for (let c = 0; c < nc - 1; c++) { const u = reach + 13; let a = 1e9, b = 1e9, e = -1e9, h = -1e9; for (let k = cx[c]; k <= cx[c + 1]; k++) { a = Math.min(a, X[k]); b = Math.min(b, Y[k]); e = Math.max(e, X[k]); h = Math.max(h, Y[k]); } if (a - u < X0 + W && e + u > X0 && b - u < Y0 + H && h + u > Y0) NC.push(c); }\n'],
+  ['for (let c = 0; c < nc - 1; c++) {\n        const ax = X[cx[c]]', 'for (const c of NC) {\n        const ax = X[cx[c]]'],
   ['function network(routes, o) {\n    o = o || {};\n    const W = o.w | 0, H = o.h | 0, N = W * H, seed = o.seed || 7;', 'function lay(routes, seed) {'],
   ['g.fillet = Math.max(g.fillet, (q.fillet || 0) * PPM); }', `g.fillet = Math.max(g.fillet, (q.fillet || 0) * PPM); }
     for (const q of R) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < q.sp.n; k++) { a = Math.min(a, q.sp.x[k]); b = Math.min(b, q.sp.y[k]); c = Math.max(c, q.sp.x[k]); d = Math.max(d, q.sp.y[k]); } q.box = [a - q.reach, b - q.reach, c + q.reach, d + q.reach]; }

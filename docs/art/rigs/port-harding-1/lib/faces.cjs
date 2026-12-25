@@ -1,6 +1,7 @@
 'use strict';
-/* What stands up out of home's ground, in red sandstone: cliff faces and earth banks under a turf lip, the pieces that break a long wall, and loose rocks. All of it is coast-11's own art
-   (stone11, soil11, lip11, joins11, rocks11), cut to a length and a height and made whole-pixel solid. 32 px to the metre along, 24.51 up.
+/* What stands up out of Port Harding's ground: the cut banks of the marsh and the creeks in brown mud under hanging sod, ledges of grey slate, the pieces that break a long wall, and loose rocks. The shapes are
+   coast-11's own (stone11, soil11, lip11, joins11, rocks11), cut to a length and a height and made whole-pixel solid; the colours are this port's, given here: nothing is red. 32 px to the metre along, 24.51 up.
+   o.sod says what hangs over the lip: 'marsh' (gold-green salt hay) | 'grass' | 'none' (bare mud, only a wet edge). A place's banks come from ground/banks.cjs.
 
      const F = require('./faces.cjs');
      F.face(kind, dir, lengthM, heightM, o)   a strip as a cell.            kind 'red' 'tan' 'soil' · dir S SE SW E W N
@@ -12,8 +13,14 @@
    Paint walls straight after the ground and before anything that stands: nothing on top of a cliff reaches over its lip. */
 const path = require('path'), K = require('./groundKit.cjs'), { hash2 } = K.PxLang, vn = K.TerrainLight6.vn, C = K.CoastRig11, M = 32, UP = 24.51, md = (a, n) => ((a % n) + n) % n, clamp = (v, a, b) => v < a ? a : v > b ? b : v, FL = Math.floor, RD = Math.round;
 const L11 = require(path.join(K.RIGS, 'coast-11/light11.js')), png = require(path.join(K.RIGS, 'new-scotland-1/lib/png.cjs'));
-const lut = (n) => { const p = png.read(path.join(K.REPO, 'Assets/_Project/Art/Terrain/CliffPx', n)); return { w: p.w, h: p.h, d: p.px }; };   /* needs: git lfs pull --include="Assets/_Project/Art/Terrain/CliffPx/**" */
-if (!C.LUT) { C.LUT = { red: lut('CliffPx_palette.png'), tan: lut('CliffPx_palette_board_bedded.png') }; C.LUT.soil = C.LUT.red; }
+/* the colour tables: 8 bands wide, 32 rows; six rows to a family, dark to light, five bands across. No palette file is read */
+const hex = (s) => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), rampOf = (s) => s.split(' ').map(hex), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const lut = (F) => { const d = new Uint8ClampedArray(8 * 32 * 4); for (let r = 0; r < 32; r++) for (let b = 0; b < 8; b++) { const u = clamp((r % 6) * .62 + (Math.min(b, 4) - 2) * .95 + .7, 0, 5), k = FL(u), q = blend(F[k], F[Math.min(5, k + 1)], u - k), i = (r * 8 + b) * 4; d[i] = q[0]; d[i + 1] = q[1]; d[i + 2] = q[2]; d[i + 3] = 255; } return { w: 8, h: 32, d }; };
+const SLATE = rampOf('#37332b #4b4841 #5c5951 #6e6b62 #817d73 #948f84'), MUD = rampOf('#30281d #433829 #564936 #695a42 #7e6e51 #948464');
+C.LUT = { red: lut(SLATE), tan: lut(SLATE), soil: lut(MUD) };
+/* what hangs over the lip, dark to light, by season */
+const SOD = { marsh: { summer: '#3d3a1e #565026 #736a30 #90833c #a99a4c', spring: '#3f3a22 #58502c #746838 #8f8148 #a89a5c', autumn: '#4a3d20 #675529 #836d33 #a08742 #baa35a', winter: '#4a4030 #655843 #837356 #9f8e6c #b7a785' }, grass: { summer: '#2c3a1f #3c4d28 #506234 #667842 #7f8f52', spring: '#2f3c22 #41502c #576838 #6f7f47 #889758', autumn: '#3b3a20 #514e2a #6a6335 #837843 #9b8d53', winter: '#443d30 #5b5241 #756a55 #8d816a #a59981' } }, EARTH = rampOf('#2b2218 #3c3023 #4f402e #62503a #76634a');
+for (const k in SOD) for (const s in SOD[k]) SOD[k][s] = rampOf(SOD[k][s]);
 /* the dusk every scene piece is graded to (new-scotland-1/lib/faces.cjs) */
 const dusk = (px) => { const o = new Uint8ClampedArray(px); for (let i = 0; i < o.length; i += 4) if (o[i + 3]) { o[i] = o[i] * .4417 + 27.94; o[i + 1] = o[i + 1] * .4431 + 27.77; o[i + 2] = o[i + 2] * .4368 + 40.89; } return o; };
 const SNOW = [[176, 192, 206], [205, 216, 225], [226, 233, 238], [239, 243, 245]], mem = new Map(), memo = (k, f) => { let v = mem.get(k); if (!v) mem.set(k, v = f()); return v; };
@@ -23,10 +30,12 @@ const lipOf = (name, season) => memo('l' + name + season, () => { const s = C.li
 const green = (d, i) => d[i + 3] && d[i + 1] >= d[i] - 26 && d[i] + d[i + 1] + d[i + 2] > 90 && d[i + 1] > d[i + 2] + 8 && d[i] < d[i + 1] * 1.22;
 const RUN = { S: 0, SE: -.643, SW: .643, E: -3, W: 3, N: 0 }, ASP = { S: 'S', SE: 'SE', SW: 'SW', E: 'E', W: 'W', N: 'S' };
 
+/* the lip's own colours put into ours: grass by its brightness, the red earth under it to brown */
+const sodden = (d, j, o, season) => { const v = d[j] + d[j + 1] + d[j + 2], R = green(d, j) ? (SOD[o.sod] || SOD.grass)[season] || SOD.grass.summer : EARTH, k = v < 120 ? 0 : v < 190 ? 1 : v < 265 ? 2 : v < 345 ? 3 : 4; return R[k]; };
 /* n columns; lipAt(x) the lip's row and tall(x) the wall's height in pixels; X0 where the pattern starts */
 function hang(n, lipAt, tall, o) {
-  o = Object.assign({ kind: 'red', asp: 'S', seed: 1, season: 'summer', slope: 'wall', lip: true, foot: 'dry', tide: 0, snow: true, jag: 1, back: false, X0: 0 }, o); const ys = [], hs = [], run = [], seed = o.seed * 101 + 7;
-  for (let x = 0, r = 0; x < n; r++) { const s = Math.abs(lipAt(Math.min(n - 1, x + 4)) - lipAt(x)) / 4, w = s > 1.2 ? 3 + FL(hash2(r, 1, seed) * 5) : s > .25 ? 6 + FL(hash2(r, 1, seed) * 11) : 10 + FL(hash2(r, 1, seed) * 24), xm = Math.min(n - 1, x + (w >> 1)), jag = (hash2(r, 2, seed) - .5) * (s > 1.2 ? 3 : 8) * o.jag; for (let k = 0; k < w && x < n; k++, x++) { ys.push(RD(lipAt(xm) + jag)); hs.push(Math.max(0, RD(tall(xm) + (hash2(r, 3, seed) - .5) * 5 * o.jag))); run.push(r); } }
+  o = Object.assign({ kind: 'red', asp: 'S', seed: 1, season: 'summer', slope: 'wall', lip: true, foot: 'dry', tide: 0, snow: true, jag: 1, back: false, X0: 0, fine: 1 }, o); const ys = [], hs = [], run = [], seed = o.seed * 101 + 7;
+  for (let x = 0, r = 0; x < n; r++) { const s = Math.abs(lipAt(Math.min(n - 1, x + 4)) - lipAt(x)) / 4, w = Math.ceil((s > 1.2 ? 3 + FL(hash2(r, 1, seed) * 5) : s > .25 ? 6 + FL(hash2(r, 1, seed) * 11) : 10 + FL(hash2(r, 1, seed) * 24)) * o.fine), xm = Math.min(n - 1, x + (w >> 1)), jag = (hash2(r, 2, seed) - .5) * (s > 1.2 ? 3 : 8) * o.jag; for (let k = 0; k < w && x < n; k++, x++) { ys.push(RD(lipAt(xm) + jag)); hs.push(Math.max(0, RD(tall(xm) + (hash2(r, 3, seed) - .5) * 5 * o.jag))); run.push(r); } }
   const big = Math.max(...hs), nm = o.lip === true ? (o.kind === 'soil' || big < 40 ? 'TurfLip' : 'TurfLip') : o.lip, sm = nm ? lipOf(nm, o.season) : null, wi = nm ? lipOf(nm, 'winter') : null, line = sm ? sm.line : 0, top = Math.min(...ys) - line - 6, H = Math.max(...ys.map((y, i) => y + hs[i])) - top + 4, day = new Uint8ClampedArray(n * H * 4), win = new Uint8ClampedArray(n * H * 4), f = wall(o.kind, o.asp, o.slope);
   const put = (b, x, y, r, g, u) => { y -= top; if (y < 0 || y >= H) return; const i = (y * n + x) * 4; b[i] = r; b[i + 1] = g; b[i + 2] = u; b[i + 3] = 255; }, lum = (x, v) => { const i = (md(v, 288) * 384 + md(x, 384)) * 4; return f.d[i] + f.d[i + 1] + f.d[i + 2]; };
   /* winter: snow lies along the ledges, on the lit edges of the beds, never in crumbs shorter than five pixels */
@@ -39,7 +48,7 @@ function hang(n, lipAt, tall, o) {
     if (!sm) continue;
     /* the lip. On a low wall its earth is drawn in, so rock still shows: the last rows are its own ragged edge, brought up */
     const lx = md(X, sm.w), end = sm.end[lx], keep = o.back ? line + 2 : o.kind === 'soil' ? line + 4 : Math.min(end, line + RD((end - line) * clamp(h / 190, .28, 1)), line + Math.max(3, h - 8));
-    for (let v = 0; v <= end; v++) { let j = (v * sm.w + lx) * 4; const gr = green(sm.d, j); if (v > keep && !gr || o.back && v > line + 7) continue; if (v > line + h - 4) break; if (!gr && v > keep - 3) j = ((end - (keep - v)) * sm.w + lx) * 4; if (!sm.d[j + 3]) continue; put(day, x, y0 - line + v, sm.d[j], sm.d[j + 1], sm.d[j + 2]); put(win, x, y0 - line + v, wi.d[j], wi.d[j + 1], wi.d[j + 2]); }
+    for (let v = 0; v <= end; v++) { let j = (v * sm.w + lx) * 4; const gr = green(sm.d, j); if (v > keep && !gr || o.back && v > line + 7) continue; if (v > line + h - 4) break; if (!gr && v > keep - 3) j = ((end - (keep - v)) * sm.w + lx) * 4; if (!sm.d[j + 3]) continue; put(day, x, y0 - line + v, ...sodden(sm.d, j, o, o.season)); if (wi.d[j + 3]) put(win, x, y0 - line + v, ...sodden(wi.d, j, o, 'winter')); }
     if (o.snow) { const d = 3 + FL(vn(X / 17, 1, seed + 21) * 9 + vn(X / 5, 2, seed + 22) * 3); for (let v = -line; v < Math.min(d, h - 3); v++) { const j = ((v + line) * sm.w + lx) * 4; if (v < -3 && !sm.d[j + 3]) continue; const tip = v > 0 && green(sm.d, j) && hash2(X >> 1, 7, seed + 23) < .3 && vn(X / 14, 3, seed + 24) > .62; if (!tip) put(win, x, y0 + v, ...SNOW[v > d - 3 ? 0 : v > d - 5 ? 1 : v < -2 ? 2 : 3]); } } }
   return { w: n, h: H, top, day, winter: win, ys, hs }; }
 const cell = (name, r, px, py, x) => Object.assign({ name, w: r.w, h: r.h, px, py, day: r.day, dusk: dusk(r.day), glow: null, winter: r.winter, shadow: null, lamps: [] }, x);

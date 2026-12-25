@@ -198,6 +198,8 @@ function read(dir, name) { const f = path.join(dir, name); if (!fs.existsSync(f 
 function cached(kind, heading, o, dir) { dir = dir || CELLS; o = o || {}; if (o.extra && !o.name) throw Error('a boat with extra faces needs a name to be kept'); const n = o.name || nameOf(kind, heading, o), c = process.env.FORCE ? null : read(dir, n); if (c) return c; const t = Date.now(), d = makeHull(kind, heading, Object.assign({}, o, { name: n })); d.ms = Date.now() - t; return save(dir, d); }
 /* what the plan needs: length, beam, the draught the game grounds on, the drawn draft, deck above water, and whether she can be drawn worn */
 function facts(kind, variant) { const k = get(kind), v = Object.assign({}, k.o, variant), a = typeof k.asset === 'function' ? k.asset(v) : k.asset, w = walkOf(k, v), dr = k.draft != null ? k.draft : HH().hullData(a).draft; return { kind, label: k.label, L: w.loa_m || k.m[0], beam: w.beam_m || k.m[1], draught: deep(k, v), drawnDraft: dr, wear: !!api(k).WEAR, deckAboveWater: +(w.cockpitZ - dr).toFixed(2), schemes: schemes(kind), rig: k.file, notes: k.notes }; }
+/* the cargo boat that sits on the bed of the tide berth: 36 m, and 2.9 m deep when the game grounds her */
+K.island_coaster = { label: 'island coaster', file: 'cargo-fleet-1/hull-rigs/islandCoasterIsoRig.js', g: 'IslandCoasterIso', draft: 1.1, own: 1, m: [36, 7.6], walk: 'cargo-fleet-1/gameplay/islandCoasterIsoRig.island_coaster.walk.json', notes: '', deep: 2.9 };
 module.exports = { makeHull, cached, read, save, nameOf, kinds: () => Object.keys(K), schemes, facts, at, dirOf, DIR, BOW, KINDS: K, LIT, CELLS, HH, RIGS };
 
 if (require.main === module) { const [, , cmd, ...a] = process.argv;

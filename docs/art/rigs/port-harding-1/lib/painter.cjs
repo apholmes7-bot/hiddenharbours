@@ -1,6 +1,6 @@
 'use strict';
-/* painter.cjs: the hand that paints East Point's buildings and pieces. It is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
-     1. more colours of this place: silver shingle, tarred boards, red sandstone, salt planks, sheet pile, oilskin, twine;
+/* painter.cjs: the hand that paints Port Harding's buildings and pieces. It came from East Point's folder; its base is nmc-outskirts-1's painter, read from its own folder and never edited there, with three things added:
+     1. more colours of this place: silver shingle, grey barn boards, tarred boards, field stone, salt planks, tide-stained timber, brown mud, marsh hay, oilskin, twine. No red earth, no red stone;
      2. room for them (that painter counts its colours in one byte; this one in two);
      3. for every pixel, which surface it belongs to, so that a normal and a height can be written beside the picture.
    const A = require('./painter.cjs'); const L = A.piece('auction_hall', 1840, 720, { px: 900, py: 700 });
@@ -13,9 +13,9 @@ const MORE = {
   tarred: ['1f2022', '2a2a2b', '353433', '413e3b', '4e4a45', '5d5750'],                          // boards tarred against the wet
   plank: ['4f4840', '665d51', '7c7263', '918676', 'a39887', 'b3a896', 'c3b9a7', 'd1c8b8'],        // decks bleached by salt
   wet: ['2e2c2b', '3c3936', '4b4742', '5b564f', '6d675e', '807a70'],                              // the same planks wet
-  stone: ['562f27', '6b4034', '815244', '946553', 'a67965', 'b78d78', 'c8a28c', 'd6b7a2'],                  // red sandstone, cut
-  block: ['553931', '6b493d', '825b4a', '966c58', 'a87f69', 'b9947d', 'c9aa94', 'd6bfab'],                  // breakwater blocks, salted and bleached
-  pile: ['3b2723', '52332b', '6c4334', '86563f', '9b6a4e', 'ad8062'],                             // sheet pile between the tides
+  stone: ['3d3f3d', '50524e', '64655f', '787870', '8c8b81', 'a09e92', 'b4b1a4', 'c8c5b8'], // grey field stone, laid
+  block: ['474641', '5a5851', '6d6a61', '817d72', '959084', 'a9a497', 'bdb8ab', 'd0cbbf'], // squared stone, warmer and salted
+  pile: ['2c2620', '3b332a', '4c4236', '5f5344', '736553', '897a66'], // timber that stands in the tide, brown
   weed: ['2b3222', '3a4329', '4b5531', '5f683b', '757c4a'],
   oil: ['7a5a12', 'a57a14', 'cf9e1c', 'e8bd34', 'f6d766'],                                         // oilskin
   twine: ['14433a', '1c5c4c', '27775f', '3f9274', '6cb093'],                                       // green net
@@ -26,6 +26,17 @@ const MORE = {
   sage: ['3e4a3f', '51604f', '667761', '7f9078', '9aa991', 'b6c1ab'],
   plum: ['3a2a35', '4e3947', '644b5b', '7c6272', '95808d'],
   ice: ['6f93a6', '8fb0bf', 'b0cad4', 'cde0e5', 'e5f0f1', 'f6fafa'],
+  board: ['43423f', '565450', '6a6761', '7e7a72', '928d83', 'a69f93', 'b9b2a5', 'ccc5b8'], // barn boards never painted, warm grey
+  slime: ['1d1f1a', '292c22', '363a2b', '454a34', '565c40', '696f4e'], // black-green growth just under the high mark
+  mud: ['2f281d', '3f3526', '5a4c37', '75654c', '90806a', 'ab9d86', 'bdb8a9'], // brown mud, wet at the bottom of the ramp
+  hay: ['5f4f24', '7d6a33', '9a8543', 'b49e55', 'cbb76d', 'ddcd8b'], // salt hay and marsh grass, cut
+  straw: ['6b5d3b', '8a7a50', 'a79667', 'c1b183', 'd8caa1', 'ebe1c2'], // stubble, staves, new baskets
+  slate: ['2f3a42', '3e4c55', '4f5f69', '64757e', '7d8d94', '9aa7ab'], // a blue-grey paint, this port's own trim
+  bottle: ['15261f', '1f362b', '2b483a', '3a5c4a', '4f7460', '6e907c'], // bottle green paint, doors
+  butter: ['7a6838', '98834a', 'b79f60', 'd0ba7c', 'e2d19c', 'f0e5c0'], // buttermilk paint, faded
+  moss: ['33391f', '454c28', '596133', '6f7742', '878e57'], // moss on old shingles
+  apple: ['4a1a16', '6d2620', '8f352a', 'ac4c36', 'c56e48', 'd8986a'], // apples only; never a wall
+  withy: ['3a2d20', '503f2c', '68533a', '826a4b', '9c8461', 'b69f7c'], // cut brush and stakes
   mesh: ['1d2322', '2a3230', '39423f', '4b5551'],                                                  // tarred twine
 };
 const cache = {};

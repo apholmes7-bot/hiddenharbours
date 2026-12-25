@@ -5381,7 +5381,7 @@
    74.5,
    5.8
   ],
-  "length": 15.6,
+  "length": 19.7,
   "width": 1.3,
   "lands": "stage.phg_own",
   "what": "a stair on wheels: nearly level at the top of the tide, as steep as a roof at the bottom"
@@ -5409,11 +5409,11 @@
   "bed": [
    [
     63,
-    63
+    65
    ],
    [
     89,
-    63
+    65
    ],
    [
     89,
@@ -5575,6 +5575,27 @@
    108.6
   ],
   "sill": 3.6,
+  "run": {
+   "poly": [
+    [
+     -144.9,
+     101.3
+    ],
+    [
+     -130,
+     101.3
+    ],
+    [
+     -130,
+     108.6
+    ],
+    [
+     -144.9,
+     108.6
+    ]
+   ],
+   "note": "its ditch to the creek is a picture with the water in it; nobody walks there"
+  },
   "what": "a gate hung in the bank: the ditch runs out at low water, and the flood shuts it"
  },
  "berths": {
@@ -6716,6 +6737,386 @@
      -237
     ]
    ]
+  },
+  {
+   "id": "path.phg_door_dulse",
+   "name": "to the door of the dulse shed, with its drying racks",
+   "width": 1.2,
+   "pts": [
+    [
+     160,
+     145.9
+    ],
+    [
+     159.67,
+     140.25
+    ],
+    [
+     167.9,
+     134.6
+    ]
+   ],
+   "door": "lot.phg_dulse"
+  },
+  {
+   "id": "path.phg_door_bridge_house",
+   "name": "to the door of the house by the bridge",
+   "width": 1.2,
+   "pts": [
+    [
+     -128.28,
+     119.7
+    ],
+    [
+     -128.61,
+     116.95
+    ],
+    [
+     -129.38,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_bridge_house"
+  },
+  {
+   "id": "path.phg_door_house_a",
+   "name": "to the door of a shingled house with a long back roof",
+   "width": 1.2,
+   "pts": [
+    [
+     -99.97,
+     120.9
+    ],
+    [
+     -99.64,
+     117.55
+    ],
+    [
+     -98.87,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_house_a"
+  },
+  {
+   "id": "path.phg_door_post",
+   "name": "to the door of the post office",
+   "width": 1.2,
+   "pts": [
+    [
+     -79,
+     118.7
+    ],
+    [
+     -78.7,
+     116.45
+    ],
+    [
+     -78.01,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_post"
+  },
+  {
+   "id": "path.phg_door_rooms",
+   "name": "to the door of the rooming house",
+   "width": 1.2,
+   "pts": [
+    [
+     -57.16,
+     119.5
+    ],
+    [
+     -56.83,
+     116.85
+    ],
+    [
+     -56.06,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_rooms"
+  },
+  {
+   "id": "path.phg_door_meals",
+   "name": "to the door of the eating house",
+   "width": 1.2,
+   "pts": [
+    [
+     -34.28,
+     118.5
+    ],
+    [
+     -34,
+     116.35
+    ],
+    [
+     -33.33,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_meals"
+  },
+  {
+   "id": "path.phg_door_hall",
+   "name": "to the door of the hall",
+   "width": 1.8,
+   "pts": [
+    [
+     -10,
+     121.5
+    ],
+    [
+     -10.33,
+     117.85
+    ],
+    [
+     -11.1,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_hall"
+  },
+  {
+   "id": "path.phg_door_feed",
+   "name": "to the door of the feed and seed store",
+   "width": 1.2,
+   "pts": [
+    [
+     6.02,
+     118.6
+    ],
+    [
+     5.73,
+     116.4
+    ],
+    [
+     5.05,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_feed"
+  },
+  {
+   "id": "path.phg_door_house_b",
+   "name": "to the door of a house with a porch",
+   "width": 1.2,
+   "pts": [
+    [
+     37.5,
+     122.3
+    ],
+    [
+     37.17,
+     118.25
+    ],
+    [
+     36.4,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_house_b"
+  },
+  {
+   "id": "path.phg_door_house_c",
+   "name": "to the door of a small shingled house",
+   "width": 1.2,
+   "pts": [
+    [
+     60,
+     120.3
+    ],
+    [
+     59.67,
+     117.25
+    ],
+    [
+     58.9,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_house_c"
+  },
+  {
+   "id": "path.phg_door_house_d",
+   "name": "to the door of a tall narrow house",
+   "width": 1.2,
+   "pts": [
+    [
+     80.37,
+     119.1
+    ],
+    [
+     80.69,
+     116.65
+    ],
+    [
+     81.45,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_house_d"
+  },
+  {
+   "id": "path.phg_door_house_e",
+   "name": "to the door of a house and its shop",
+   "width": 1.2,
+   "pts": [
+    [
+     109.14,
+     120.9
+    ],
+    [
+     109.47,
+     117.55
+    ],
+    [
+     110.24,
+     114.2
+    ]
+   ],
+   "door": "lot.phg_house_e"
+  },
+  {
+   "id": "path.phg_door_house_f",
+   "name": "to the door of a house on the lane",
+   "width": 1.2,
+   "pts": [
+    [
+     -103.55,
+     147.3
+    ],
+    [
+     -103.22,
+     144.75
+    ],
+    [
+     -102.45,
+     142.19
+    ]
+   ],
+   "door": "lot.phg_house_f"
+  },
+  {
+   "id": "path.phg_door_house_g",
+   "name": "to the door of a long house",
+   "width": 1.2,
+   "pts": [
+    [
+     -80.56,
+     148.9
+    ],
+    [
+     -80.23,
+     145.76
+    ],
+    [
+     -79.46,
+     142.62
+    ]
+   ],
+   "door": "lot.phg_house_g"
+  },
+  {
+   "id": "path.phg_door_house_h",
+   "name": "to the door of a house with two dormers",
+   "width": 1.2,
+   "pts": [
+    [
+     -57.94,
+     147.1
+    ],
+    [
+     -57.67,
+     145.05
+    ],
+    [
+     -57.04,
+     143
+    ]
+   ],
+   "door": "lot.phg_house_h"
+  },
+  {
+   "id": "path.phg_door_school",
+   "name": "to the door of the school",
+   "width": 1.8,
+   "pts": [
+    [
+     -31.06,
+     148.4
+    ],
+    [
+     -31.39,
+     145.7
+    ],
+    [
+     -32.16,
+     143
+    ]
+   ],
+   "door": "lot.phg_school"
+  },
+  {
+   "id": "path.phg_door_house_i",
+   "name": "to the door of the teacher's house",
+   "width": 1.2,
+   "pts": [
+    [
+     -2.81,
+     149.9
+    ],
+    [
+     -3.14,
+     146.45
+    ],
+    [
+     -3.91,
+     143
+    ]
+   ],
+   "door": "lot.phg_house_i"
+  },
+  {
+   "id": "path.phg_door_house_j",
+   "name": "to the door of a house on the lane",
+   "width": 1.2,
+   "pts": [
+    [
+     46,
+     150.5
+    ],
+    [
+     45.67,
+     147.22
+    ],
+    [
+     44.9,
+     143.94
+    ]
+   ],
+   "door": "lot.phg_house_j"
+  },
+  {
+   "id": "path.phg_door_house_k",
+   "name": "to the door of the house below the church",
+   "width": 1.2,
+   "pts": [
+    [
+     69,
+     150.3
+    ],
+    [
+     69.28,
+     148.15
+    ],
+    [
+     69.95,
+     146
+    ]
+   ],
+   "door": "lot.phg_house_k"
   }
  ],
  "lots": {
@@ -7078,6 +7479,10 @@
     "z": 6.8,
     "group": "shore",
     "sign": "DULSE",
+    "door": [
+     160,
+     146
+    ],
     "footprint": [
      [
       154.5,
@@ -7095,10 +7500,6 @@
       154.5,
       149.858
      ]
-    ],
-    "door": [
-     160,
-     145.2
     ]
    },
    {
@@ -7116,6 +7517,10 @@
     "z": 7,
     "group": "street",
     "kind": "house",
+    "door": [
+     -128.28,
+     119.8
+    ],
     "footprint": [
      [
       -129.5,
@@ -7133,10 +7538,6 @@
       -129.5,
       123.658
      ]
-    ],
-    "door": [
-     -126,
-     119
     ]
    },
    {
@@ -7154,6 +7555,10 @@
     "z": 5.8,
     "group": "yards",
     "sign": "FORGE",
+    "door": [
+     -42.8,
+     95
+    ],
     "footprint": [
      [
       -47.5,
@@ -7171,10 +7576,6 @@
       -47.5,
       100.144
      ]
-    ],
-    "door": [
-     -43,
-     94.2
     ]
    },
    {
@@ -7192,6 +7593,10 @@
     "z": 7,
     "group": "street",
     "kind": "house",
+    "door": [
+     -99.97,
+     121
+    ],
     "footprint": [
      [
       -105.2,
@@ -7209,10 +7614,6 @@
       -105.2,
       126.144
      ]
-    ],
-    "door": [
-     -101,
-     120.2
     ]
    },
    {
@@ -7230,6 +7631,10 @@
     "z": 7,
     "group": "street",
     "sign": "POST",
+    "door": [
+     -79,
+     118.8
+    ],
     "footprint": [
      [
       -82.7,
@@ -7247,10 +7652,6 @@
       -82.7,
       122.979
      ]
-    ],
-    "door": [
-     -79,
-     118
     ]
    },
    {
@@ -7268,6 +7669,10 @@
     "z": 7,
     "group": "street",
     "sign": "ROOMS",
+    "door": [
+     -57.16,
+     119.6
+    ],
     "footprint": [
      [
       -63.5,
@@ -7285,10 +7690,6 @@
       -63.5,
       125.387
      ]
-    ],
-    "door": [
-     -57,
-     118.8
     ]
    },
    {
@@ -7306,6 +7707,10 @@
     "z": 7,
     "group": "street",
     "sign": "MEALS",
+    "door": [
+     -34.28,
+     118.6
+    ],
     "footprint": [
      [
       -40,
@@ -7323,10 +7728,6 @@
       -40,
       123.744
      ]
-    ],
-    "door": [
-     -35,
-     117.8
     ]
    },
    {
@@ -7344,6 +7745,10 @@
     "z": 7,
     "group": "street",
     "sign": "HALL",
+    "door": [
+     -10,
+     121.6
+    ],
     "footprint": [
      [
       -15.5,
@@ -7361,10 +7766,6 @@
       -15.5,
       131.888
      ]
-    ],
-    "door": [
-     -10,
-     120.8
     ]
    },
    {
@@ -7382,6 +7783,10 @@
     "z": 7,
     "group": "street",
     "sign": "FEED",
+    "door": [
+     6.02,
+     118.7
+    ],
     "footprint": [
      [
       5,
@@ -7399,10 +7804,6 @@
       5,
       124.487
      ]
-    ],
-    "door": [
-     10,
-     117.9
     ]
    },
    {
@@ -7420,6 +7821,10 @@
     "z": 7,
     "group": "street",
     "kind": "house",
+    "door": [
+     37.5,
+     122.4
+    ],
     "footprint": [
      [
       34,
@@ -7437,10 +7842,6 @@
       34,
       126.901
      ]
-    ],
-    "door": [
-     38,
-     121.6
     ]
    },
    {
@@ -7458,6 +7859,10 @@
     "z": 5.8,
     "group": "yards",
     "sign": "NETS",
+    "door": [
+     23.59,
+     94.4
+    ],
     "footprint": [
      [
       13.5,
@@ -7475,10 +7880,6 @@
       13.5,
       99.222
      ]
-    ],
-    "door": [
-     20,
-     93.6
     ]
    },
    {
@@ -7496,6 +7897,10 @@
     "z": 7,
     "group": "street",
     "kind": "house",
+    "door": [
+     60,
+     120.4
+    ],
     "footprint": [
      [
       56.5,
@@ -7513,10 +7918,6 @@
       56.5,
       124.579
      ]
-    ],
-    "door": [
-     60,
-     119.6
     ]
    },
    {
@@ -7534,6 +7935,10 @@
     "z": 7,
     "group": "street",
     "kind": "house",
+    "door": [
+     80.37,
+     119.2
+    ],
     "footprint": [
      [
       79.7,
@@ -7551,10 +7956,6 @@
       79.7,
       124.344
      ]
-    ],
-    "door": [
-     83,
-     118.4
     ]
    },
    {
@@ -7572,6 +7973,10 @@
     "z": 7,
     "group": "street",
     "kind": "house",
+    "door": [
+     109.14,
+     121
+    ],
     "footprint": [
      [
       104.5,
@@ -7589,10 +7994,6 @@
       104.5,
       125.501
      ]
-    ],
-    "door": [
-     109,
-     120.2
     ]
    },
    {
@@ -7610,6 +8011,10 @@
     "z": 9.8,
     "group": "lane",
     "kind": "house",
+    "door": [
+     -103.55,
+     147.4
+    ],
     "footprint": [
      [
       -105,
@@ -7627,10 +8032,6 @@
       -105,
       151.901
      ]
-    ],
-    "door": [
-     -101,
-     146.6
     ]
    },
    {
@@ -7648,6 +8049,10 @@
     "z": 9.9,
     "group": "lane",
     "kind": "house",
+    "door": [
+     -80.56,
+     149
+    ],
     "footprint": [
      [
       -84.5,
@@ -7665,10 +8070,6 @@
       -84.5,
       153.501
      ]
-    ],
-    "door": [
-     -79,
-     148.2
     ]
    },
    {
@@ -7686,6 +8087,10 @@
     "z": 9.9,
     "group": "lane",
     "kind": "house",
+    "door": [
+     -57.94,
+     147.2
+    ],
     "footprint": [
      [
       -61.5,
@@ -7703,10 +8108,6 @@
       -61.5,
       152.022
      ]
-    ],
-    "door": [
-     -57,
-     146.4
     ]
    },
    {
@@ -7724,6 +8125,10 @@
     "z": 10,
     "group": "lane",
     "sign": "SCHOOL",
+    "door": [
+     -31.06,
+     148.5
+    ],
     "footprint": [
      [
       -34.5,
@@ -7741,10 +8146,6 @@
       -34.5,
       154.287
      ]
-    ],
-    "door": [
-     -28,
-     147.7
     ]
    },
    {
@@ -7762,6 +8163,10 @@
     "z": 10,
     "group": "lane",
     "kind": "house",
+    "door": [
+     -2.81,
+     150
+    ],
     "footprint": [
      [
       -7.7,
@@ -7779,10 +8184,6 @@
       -7.7,
       154.501
      ]
-    ],
-    "door": [
-     -4,
-     149.2
     ]
    },
    {
@@ -7800,6 +8201,10 @@
     "z": 10.2,
     "group": "lane",
     "kind": "house",
+    "door": [
+     46,
+     150.6
+    ],
     "footprint": [
      [
       41.8,
@@ -7817,10 +8222,6 @@
       41.8,
       155.101
      ]
-    ],
-    "door": [
-     46,
-     149.8
     ]
    },
    {
@@ -7838,6 +8239,10 @@
     "z": 10.6,
     "group": "lane",
     "kind": "house",
+    "door": [
+     69,
+     150.4
+    ],
     "footprint": [
      [
       65,
@@ -7855,10 +8260,6 @@
       65,
       154.901
      ]
-    ],
-    "door": [
-     69,
-     149.6
     ]
    },
    {
@@ -7875,6 +8276,10 @@
     "h": 5,
     "z": 14,
     "group": "lane",
+    "door": [
+     101,
+     160
+    ],
     "footprint": [
      [
       95,
@@ -7892,10 +8297,6 @@
       95,
       170.931
      ]
-    ],
-    "door": [
-     100,
-     159.2
     ]
    },
    {
@@ -8509,6 +8910,138 @@
    ]
   }
  ],
+ "greens": [
+  {
+   "id": "green.phg_boats",
+   "name": "where the boats are hauled up",
+   "poly": [
+    [
+     -117.5,
+     100.5
+    ],
+    [
+     -101,
+     100.5
+    ],
+    [
+     -99.6,
+     104.8
+    ],
+    [
+     -84,
+     104.8
+    ],
+    [
+     -66,
+     105
+    ],
+    [
+     -59,
+     109.2
+    ],
+    [
+     -117.5,
+     109.2
+    ]
+   ]
+  },
+  {
+   "id": "green.phg_nets",
+   "name": "the drying green",
+   "poly": [
+    [
+     -18.4,
+     98
+    ],
+    [
+     6.4,
+     97.4
+    ],
+    [
+     12,
+     103
+    ],
+    [
+     12,
+     109.2
+    ],
+    [
+     -18.4,
+     109.2
+    ]
+   ]
+  },
+  {
+   "id": "green.phg_loft",
+   "name": "behind the loft",
+   "poly": [
+    [
+     28,
+     99
+    ],
+    [
+     46.4,
+     98.4
+    ],
+    [
+     46.4,
+     109.2
+    ],
+    [
+     30,
+     109.2
+    ]
+   ]
+  },
+  {
+   "id": "green.phg_carters",
+   "name": "by the carters' way",
+   "poly": [
+    [
+     54,
+     95.4
+    ],
+    [
+     65,
+     95
+    ],
+    [
+     75.6,
+     99.6
+    ],
+    [
+     75.6,
+     109.2
+    ],
+    [
+     54,
+     109.2
+    ]
+   ]
+  },
+  {
+   "id": "green.phg_yard",
+   "name": "behind the yard",
+   "poly": [
+    [
+     83,
+     101
+    ],
+    [
+     110,
+     101.6
+    ],
+    [
+     106,
+     110
+    ],
+    [
+     83,
+     109.4
+    ]
+   ]
+  }
+ ],
  "pastures": [
   {
    "id": "field.phg_church",
@@ -8756,8 +9289,8 @@
   {
    "id": "staddle.phg_2",
    "at": [
-    -308,
-    34
+    -307.4,
+    36.2
    ],
    "across": 3.4,
    "state": "full"
@@ -8765,8 +9298,8 @@
   {
    "id": "staddle.phg_3",
    "at": [
-    -284,
-    40
+    -289.4,
+    40.4
    ],
    "across": 4,
    "state": "half"
@@ -9594,13 +10127,13 @@
     "name": "The wharf, high water",
     "at": [
      -22,
-     69
+     67
     ],
     "box": [
      -34.5,
      -9.5,
-     62,
-     76
+     60,
+     74
     ],
     "tide": 5,
     "hour": "day",
@@ -9612,13 +10145,13 @@
     "name": "The same wharf, low water",
     "at": [
      -22,
-     69
+     67
     ],
     "box": [
      -34.5,
      -9.5,
-     62,
-     76
+     60,
+     74
     ],
     "tide": -5,
     "hour": "day",
@@ -9629,14 +10162,14 @@
     "id": "scene.phg_weir",
     "name": "The weir at dusk",
     "at": [
-     203,
-     37
+     198.4,
+     35
     ],
     "box": [
-     190.5,
-     215.5,
-     30,
-     44
+     185.9,
+     210.9,
+     28,
+     42
     ],
     "tide": -5,
     "hour": "dusk",
@@ -9665,16 +10198,16 @@
     "id": "scene.phg_fog",
     "name": "Fog coming up the channel",
     "at": [
-     172,
-     -14
+     177.5,
+     -2.5
     ],
     "box": [
-     159.5,
-     184.5,
-     -21,
-     -7
+     165,
+     190,
+     -9.5,
+     4.5
     ],
-    "tide": 0,
+    "tide": -2.2,
     "hour": "fog",
     "season": "summer"
    },
@@ -9756,13 +10289,13 @@
     "name": "Ice cakes on the mud",
     "at": [
      -84,
-     67
+     63.5
     ],
     "box": [
      -96.5,
      -71.5,
-     60,
-     74
+     56.5,
+     70.5
     ],
     "tide": -5,
     "hour": "winter",
@@ -9773,14 +10306,14 @@
     "id": "scene.phg_night",
     "name": "A night flood, lamps on black water",
     "at": [
-     26,
-     69
+     -91,
+     95.5
     ],
     "box": [
-     13.5,
-     38.5,
-     62,
-     76
+     -103.5,
+     -78.5,
+     88.5,
+     102.5
     ],
     "tide": 3,
     "hour": "night",
@@ -10260,14 +10793,14 @@
    "empty": 0.036
   },
   "paintM2": {
-   "Grass": 116839.5,
+   "Grass": 117766,
    "Ripple": 89808.5,
    "Woodsfloor": 71312,
    "Silt": 57070.25,
    "Mud": 37927.25,
    "Marsh": 37063.75,
    "Shingle": 8942.25,
-   "Dirt": 7797.75,
+   "Dirt": 6921.25,
    "Shelf": 4895.75,
    "Heath": 3335.25,
    "Ledge": 3131.5,
@@ -10275,7 +10808,7 @@
    "Sedge": 2372.5,
    "Lawn": 1426.25,
    "Rockweed": 1224.5,
-   "Path": 1205,
+   "Path": 1155,
    "Irishmoss": 585,
    "Tilled": 539,
    "Marram": 90.75
@@ -10302,17 +10835,17 @@
    "file": "PortHardingSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 93912,
-   "fileSha256": "98704642834d42d2049832b912b7130256245016ba1787a324bf9c774bac657e",
-   "pixelsSha256": "40dbe4f52233a5334124db6cb0862c50c991e33aaf12cc1f4aaed55c0ff08536"
+   "fileBytes": 94590,
+   "fileSha256": "93fc4bd92c64639bb966b54386c99193afd8d33f541f2ad187614caec851bdfd",
+   "pixelsSha256": "5c79b4b53418ffc840b81742e794c63d2f17823c900ba1d4818242f5b441b7ad"
   },
   "splatB": {
    "file": "PortHardingSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 143794,
-   "fileSha256": "75ab76641e25d3e299472b0657b2ce656bc1807363b2a203c8f068b075cc9074",
-   "pixelsSha256": "c78d342e4e14667a3db5769e421433b4dbace1d14e903ea4bcb610a3b68608b3"
+   "fileBytes": 143508,
+   "fileSha256": "5c5156aee5127694d42da390d36cb26143aa838a0fc37ef6bafc6ee501982335",
+   "pixelsSha256": "5e23b1ade5a192d6b83ed91aa617d50d5cbfcf3795256a629bd59fe3f2f69543"
   },
   "splatC": {
    "file": "PortHardingSplatC.png",
@@ -10342,9 +10875,9 @@
    "file": "PortHardingSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 27964,
-   "fileSha256": "0b69f57eee4dd87e1393eca2f4c1989c8e66738c21a2a0c2389d293ef6074b15",
-   "pixelsSha256": "73291954e275e10c1691889f90720ca0aed9d563d389ba1d53e66f73cf7b5739"
+   "fileBytes": 27865,
+   "fileSha256": "f0be5d134d52b4a475c836a6ceb366cf8a4a3accbb329e5f7540b0869799c527",
+   "pixelsSha256": "4962054918018eb752a93258b9ac1b392cc9756c37aec9b7b2d267e79ad6093d"
   }
  }
 }
