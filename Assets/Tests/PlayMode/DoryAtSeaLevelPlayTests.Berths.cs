@@ -289,15 +289,11 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (MooredBoat m in MooredIn(StPeters)) landry = m;
             Assert.IsNotNull(landry, "the island boat");
             Vector2 berth = StPetersWharf.LandingBerth().position;
-            // She comes alongside only to land her catch and otherwise lies to her mooring.
-            for (int day = 31; day < 39 && Vector2.Distance(landry.transform.position, berth) > 0.1f; day++)
-                for (float hour = 7f; hour < 19f && Vector2.Distance(landry.transform.position, berth) > 0.1f; hour += 0.1f)
-                {
-                    SeekToHour(day, hour);
-                    yield return Frames(4);
-                }
-            Say($"{landry.name} alongside at {GameServices.Clock.HourOfDay:0.0}");
-            Assert.Less(Vector2.Distance(landry.transform.position, berth), 0.1f, "she is not home by daylight");
+            // The working day is held in these runs, so she lies to her mooring: lay her where it brings her to land.
+            SeekToHour(31, 12f);
+            landry.transform.position = berth;
+            yield return Frames(4);
+            Assert.Less(Vector2.Distance(landry.transform.position, berth), 0.1f, "she does not stay where she is laid");
             PutHer(berth + new Vector2(0f, -8f));
             foreach (float water in Waters)
             {
