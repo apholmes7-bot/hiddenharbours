@@ -89,15 +89,22 @@ namespace HiddenHarbours.World
 
             // A morning whose own words say it blows hard needs no others while it does, and must not say so once
             // it has stopped, or before it has begun.
-            bool morningSaysSo = !nightTalk && Read(def, wind, day, secondsPerDay).NowBand >= WindBand.TooMuch;
+            Reading morning = nightTalk ? default : Read(def, wind, day, secondsPerDay);
+            bool morningSaysSo = !nightTalk && morning.NowBand >= WindBand.TooMuch;
 
             if (now >= WindBand.TooMuch)
             {
                 if (nightTalk && ahead > now) return Say(def.NightLines(ahead), aheadWind);
                 return morningSaysSo ? DayLine() : Say(def.BlowingLines(now), nowWind);
             }
-            if (ahead >= WindBand.TooMuch && (nightTalk || morningSaysSo))
+            if (ahead >= WindBand.TooMuch)
             {
+                // The day's own words name it already (row early, home by noon), so long as the morning itself is
+                // fit to row in. Every other hard wind due before dark he names himself: a man told nothing goes out.
+                double noon = today + 12.0 * perHour;
+                if (!nightTalk && morning.Outlook == WeatherOutlook.HomeEarly
+                    && Hardest(def, wind, totalSeconds, System.Math.Max(totalSeconds, noon), step, out _) < WindBand.TooMuch)
+                    return DayLine();
                 bool beforeDusk = !evening && (!nightTalk
                     || Hardest(def, wind, totalSeconds, dusk, step, out _) >= WindBand.TooMuch);
                 return Say(beforeDusk ? def.LaterTodayLines : def.NightLines(ahead), aheadWind);

@@ -118,6 +118,12 @@ namespace HiddenHarbours.Tests.EditMode
                     bool hard = Hard(basil).Any(l => Fits(l, line)), dayBlows = !hard && OpensWith(basil, line, WindBand.TooMuch, WindBand.Gale);
                     float much = basil.TooMuchFrom, gale = basil.GaleFrom;
                     if (now > much + slack && !hard && !dayBlows) wrong.Add("silent about what is here: " + asked);
+                    // The warning that does not come is the worst of them: a hard wind due before dark, from the morning
+                    // on, and one due before tomorrow, from noon.
+                    bool early = basil.HomeEarlyLines.Any(l => line.EndsWith(l, StringComparison.Ordinal));
+                    if (hour >= basil.MorningFromHour && Mathf.Max(dusk, hour >= 12 ? ahead : 0f) > much + slack && !hard && !dayBlows && !early)
+                        wrong.Add("leaves out what is coming: " + asked);
+                    if (early && hour < 12 && Puff(service, day, hour, 12) > much + slack) wrong.Add("sends him out to row into it: " + asked);
                     if (dayBlows && now < much - slack) wrong.Add("says it blows when it does not: " + asked);
                     if (Among(basil.BlowingHardLines) && (now < much - slack || now > gale + slack)) wrong.Add("says it blows hard now: " + asked);
                     if (Among(basil.BlowingGaleLines) && now < gale - slack) wrong.Add("says the gale is here: " + asked);
