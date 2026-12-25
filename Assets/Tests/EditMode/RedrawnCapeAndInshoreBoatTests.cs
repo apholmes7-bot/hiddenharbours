@@ -79,6 +79,7 @@ namespace HiddenHarbours.Tests.EditMode
                                                                 out Vector2 seat, out _, out _, out _, out _);
             Assert.GreaterOrEqual(room, 0, "she is stood on the deck, not in the house");
             Assert.AreEqual("house_sole", cabin.Levels[room].Id);
+            Assert.IsTrue(BoatCabinWalkMath.IsStandable(cabin.Levels[room], seat), $"she is left on no floor, at {seat}");
             Assert.Less(Vector2.Distance(seat, deck.HelmStationLocalMeters), 0.3f, "beside the chair at the farthest: a chair with no room before it is left sideways");
         }
 

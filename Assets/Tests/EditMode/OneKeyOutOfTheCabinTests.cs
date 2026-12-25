@@ -89,6 +89,20 @@ namespace HiddenHarbours.Tests.EditMode
                                  string.Join("; ", held.Take(6)));
         }
 
+        /// <summary>The wheel stands on the floor of the house and the chair is a thing on that floor: were it cut out of
+        /// the floor's edge, the wheel would stand in no room and the doorway could not carry her past the chair.</summary>
+        [Test]
+        public void TheWheelStandsInTheHouse_AndTheChairOnItsFloor([ValueSource(nameof(RedrawnHouses))] string name)
+        {
+            BoatInteriorDef def = Load(name);
+            BoatInteriorLevel house = House(def);
+            var deck = AssetDatabase.LoadAssetAtPath<BoatDeckDef>($"Assets/_Project/Data/Boats/Decks/{name}.asset");
+            Assert.IsTrue(DeckAreaMath.Contains(house.Outline, deck.HelmStationLocalMeters), "the wheel");
+            BoatInteriorAnchor chair = def.Anchors.Single(a => a.Action == "sit");
+            Assert.IsTrue(DeckAreaMath.Contains(house.Outline, chair.FurniturePoint), "the chair");
+            Assert.IsTrue(house.Obstructions.Any(o => o.Treatment == "wall" && DeckAreaMath.Contains(o.Footprint, chair.FurniturePoint)));
+        }
+
         /// <summary>A long frame may not carry her through furniture: wherever a slow frame's step ends, short frames
         /// walking the same key as long end within a stride of it.</summary>
         [Test]

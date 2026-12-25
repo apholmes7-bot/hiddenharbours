@@ -403,7 +403,7 @@
         hy1=(hyCon<hyFwd && hw(hyCon)<=Math.min(-U.console.x0,U.console.x1)+R)?q3(hyCon-0.05):hyFwd, /* no floor ahead of a console nobody can pass */ hr=rowsOf(hy0,hy1,8).map(q3);
       const D=door, D0=q3(D.x0+R), D1=q3(D.x1-R), lim=hw(hy0), g=(o)=>grow(o.x0,o.y0,o.x1,o.y1), sG=grow(V.seat[0]-0.05,V.seat[1]-0.05,V.seat[0]+0.05,V.seat[1]+0.05), cG=g(U.console), wall=hy1+R, ahead=[];
       // a crack between the chair and the console is no floor: nobody stands in it, and a long step could leave him there
-      if(!V.jumpSeat && cG[0][1]>sG[2][1] && cG[0][1]-sG[2][1]<0.10) ahead.push(rect(sG[0][0],sG[2][1]-0.01,sG[2][0],cG[0][1]+0.01));
+      if(!V.jumpSeat && cG[0][1]>sG[2][1] && cG[0][1]-sG[2][1]<0.10) sG[2][1]=sG[3][1]=q3(cG[0][1]+0.01);
       // nor is what is left before the console, where the way below does not start from there
       if(CUD && V.cuddy.x1-R<=cG[0][0]) ahead.push(rect(cG[0][0],U.console.y1,hw(hy1)+R,wall));
       const house={ id:'house', cut:'house', z:DECK, headroom:q3(CEIL-DECK), poly:hr.map((y)=>[hw(y),y]).concat(hr.slice().reverse().map((y)=>[-hw(y),y])), holes:[g(U.console)].concat(ahead,V.jumpSeat?[]:[sG],[g(U.stove),g(U.locker),g(U.cooler)]).concat(U.bunk?[g(U.bunk)]:[],U.berth?[grow(-HX,U.berth.y0,HX,U.berth.y1)]:[]),

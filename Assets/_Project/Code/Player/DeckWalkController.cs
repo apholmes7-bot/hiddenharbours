@@ -288,8 +288,8 @@ namespace HiddenHarbours.Player
         {
             if (level == null || !level.IsUsable()) return wanted;
             Vector2 centre = BoatCabinWalkMath.CentroidOf(level.Outline);
-            return BoatCabinWalkMath.ClampToSole(level, wanted,
-                                                 BoatCabinWalkMath.IsStandable(level, centre) ? centre : wanted);
+            Vector2 near = BoatCabinWalkMath.ClampToSole(level, wanted, wanted);
+            return !BoatCabinWalkMath.IsStandable(level, near) && BoatCabinWalkMath.IsStandable(level, centre) ? centre : near;
         }
 
         /// <summary>

@@ -166,7 +166,29 @@ namespace HiddenHarbours.Boats
 
             // Still wedged. Keep what we had: a walker who cannot be placed is a walker who does not move,
             // and there is no arrangement of furniture in which that is worse than standing in a locker.
-            return IsStandable(level, fallback) ? fallback : p;
+            if (IsStandable(level, fallback)) return fallback;
+            // Nor was she anywhere before (got down from a wheel whose chair stands against the console): out by the
+            // nearest side of a piece that has floor beside it.
+            Vector2 best = p;
+            float bestSqr = float.PositiveInfinity;
+            foreach (BoatInteriorObstruction piece in level.Obstructions)
+            {
+                if (!Blocks(piece)) continue;
+                Vector2 middle = CentroidOf(piece.Footprint);
+                for (int i = 0; i < piece.Footprint.Length; i++)
+                {
+                    Vector2 a = piece.Footprint[i], b = piece.Footprint[(i + 1) % piece.Footprint.Length];
+                    Vector2 side = DeckAreaMath.ClosestPointOnSegment(a, b, wanted), along = (b - a).normalized;
+                    Vector2 outward = new Vector2(-along.y, along.x);
+                    if (Vector2.Dot(outward, side - middle) < 0f) outward = -outward;
+                    Vector2 beside = side + outward * ClearEpsilonMetres;
+                    float sqr = (beside - wanted).sqrMagnitude;
+                    if (sqr >= bestSqr || !IsStandable(level, beside)) continue;
+                    best = beside;
+                    bestSqr = sqr;
+                }
+            }
+            return best;
         }
 
         /// <summary>
@@ -229,7 +251,13 @@ namespace HiddenHarbours.Boats
         private static Vector2 PushClearOf(Vector2[] footprint, Vector2 inside)
         {
             Vector2 edge = DeckAreaMath.ClosestPointOnOutline(footprint, inside, out float sqr);
-            if (sqr <= 1e-12f) return edge;   // already on the boundary: nothing to point away along
+            if (sqr <= 1e-12f)
+            {
+                // On the face itself there is no way back to point along, and left there she would be refused every
+                // step the same way. Off it, then, from the middle of the piece.
+                Vector2 off = edge - CentroidOf(footprint);
+                return off.sqrMagnitude <= 1e-12f ? edge : edge + off.normalized * ClearEpsilonMetres;
+            }
             return edge + (edge - inside).normalized * ClearEpsilonMetres;
         }
 
