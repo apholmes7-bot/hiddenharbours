@@ -1,4 +1,4 @@
-'use strict';
+'use strict'; require('./fast.cjs');
 /* node lib/cells2.cjs <outDir> <i>/<n> <scene.json | name...>   draws every cell asked for that is not there yet (FORCE=1 draws them again). New cells come from this kit's modules (lib/cells/*.cjs, each { list(), make(name) }),
    all others from New Scotland's own, unchanged. A name another process has begun is left to it. */
 const fs = require('fs'), path = require('path'), K1 = path.join(__dirname, '../../new-scotland-1/lib/'), { write } = require(K1 + 'cells.cjs'), png = require(K1 + 'png.cjs'), home1 = require(K1 + 'cellsRun.cjs').home;

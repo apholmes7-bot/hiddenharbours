@@ -103,12 +103,13 @@ The yard's whistle and the ferry are its clock. It blows at seven, at noon, at o
 
 ## The place
 
-122 buildings in the two regions together: 46 stand today, 76 are new. No house stands twice.
+123 buildings in the two regions together: 46 stand today, 77 are new. A row of three houses under one line of roof counts as one, so the new part has 162 front doors. No house stands twice.
+That is a quarter fewer buildings than Finnigan's Landing's 162, on an eighth less ground.
 
 | Place | What it is |
 |---|---|
 | **The great yard** | the slip with its ship, plate shop, foundry with the whistle, mould loft, joiners' shed, a hammerhead crane 34 m high; beside them today's dry dock |
-| **The warehouse row** | seven granite warehouses of four to six floors on the shore road, with cart doors, hoists and iron bridges from floor to floor |
+| **The warehouse row** | seven granite warehouses of four to six floors on the shore road, with cart doors, hoists and iron bridges from floor to floor; one more bridge goes from the tram street into the loft of the rope works |
 | **Office Street** | customs house, two shipping offices, chart maker, telegraph, seamen's bank, the time ball on its tower |
 | **The tram** | 283 m of rope, 37 m of climb, about one in six where it is steepest; a station at the quay, an engine house at the top |
 | **Halfway** | a tea room on a landing, where the cars pass |

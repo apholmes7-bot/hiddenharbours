@@ -1,4 +1,4 @@
-'use strict';
+'use strict'; require('./fast.cjs');
 /* How this kit turns a drawn thing into a cell. The builders, their light and their passes are the ones New Scotland already uses, loaded and never edited; what is new here:
      - the day picture is flat: every face has its own tone from the light in the upper left, and no cast shadow or sky shade is painted in. The shadow it throws on the ground stays a mask of its own.
      - normal and height pictures come with it (lib/maps.cjs).
