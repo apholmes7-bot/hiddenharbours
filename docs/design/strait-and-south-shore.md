@@ -73,7 +73,7 @@ seen, heard and done, are in [`plan/timeline.md`](../art/rigs/strait-and-south-s
 A tanker's crossing is 19 hours by the clock, so it is never only a day trip or only a night one. Leave the Harbour Mouth at five in the morning and
 you have daylight to buoy 3; the dark comes down at the landfall bell, and the first thing it shows you is New Scotland's light.
 
-**The two ferries** pass each other every day at 12:20, 809 m from the Harbour Mouth, just past the far-end gate, on the tide line. That is
+**The two ferries** pass each other every day at 12:20, 807 m from the Harbour Mouth, just past the far-end gate, on the tide line. That is
 the best place on the lane to stop and look.
 
 ## 4. Burnt Point Shore
@@ -91,3 +91,101 @@ that tongue, north of the water, and face the player across the pool. The forest
 - **The burnt point** was struck by lightning, long ago. Its old trunks stand silver and black in moss and fireweed, with young birch coming up between them.
 - **The wood road** goes in under the trees beside the house, bends twice, and stops at a spruce that stands in the middle of the ruts and is older than the road.
 - **The brook** comes out of the forest on the south side, brown as tea.
+
+![The landing drawn, and its four seasons](../art/rigs/strait-and-south-shore-1/review/07-the-landing.png)
+
+**At the ends of the shore.** In the east the brown rock turns to grey granite and the fog lies on it. In the west a wooded head stands in a race. Between them 1,900 m
+of trees: spruce and fir down to grey rock, a black line where the tide stops, mist between the trunks. Nothing in it threatens. It simply goes on, and does not look at you.
+
+**Four seasons.** Early spring: brown moss, the first green, much water in the brook. High summer: fireweed in flower all over the burnt point, the least fog in the afternoon. The
+Turn: red berry leaves, tamarack and birch gone yellow against black spruce. Hard winter: snow to the tide line and no farther, one shovelled path from door to slip, and the same window lit.
+
+## 5. Bell Bank
+
+![The fog bank](../art/rigs/strait-and-south-shore-1/review/09-bell-bank-fog.png)
+
+A fishing bank under a fog that never quite lifts. The fog is a place, not weather: it stands there with a face you can sail along.
+
+| How far | What you see | What you hear |
+|---|---|---|
+| 70 m before the face | flat streaks of white on the water; the birds have left you | your engine, as always |
+| At the face | a white wall, 18 m high in the morning; 35 m of sight | a short high whistle: the edge buoy |
+| Inside, at dawn | 18 m of sight | one deep bell, every 6 to 20 seconds, whenever the sea likes |
+| Inside, two in the afternoon | 60 m of sight, a pale sun | the same bell, and further off the two notes of the cold hole |
+
+What comes out of it, in order from the lane: the edge buoy, four flags on a net somebody set, the bell, the whistle over the cold hole, a ship's grey side if you have wandered on to the
+outside road, and last the tops of black trees. **Good fishing is the reason to go in; the bell is the way out.**
+
+## 6. The edges of the world
+
+![Four sides](../art/rigs/strait-and-south-shore-1/review/10-the-edges.png)
+
+No wall, no line, no boat harmed. Four signs come in the same order on every open side, 400, 300, 200 and 100 m before it:
+
+1. **The swell grows and the birds leave.** "The gulls have gone back without me."
+2. **Fog comes and the Loran numbers fade.** "That is the second number gone. I would not call this a position any more."
+3. **A voice on the radio,** plain and kind. "Vessel to the outside: are you lost out there? There is nothing for you that way tonight."
+4. **Weather she cannot stand,** and your own skipper puts the wheel over. "No. Not in this. Home."
+
+The words are first thoughts, for a writer. What changes from side to side is the reason:
+
+| Side | What turns you | What it feels like |
+|---|---|---|
+| **North** | ice; the leads close one by one, slowly | You see it long before it is shut. In summer it is cold fog and a few late floes |
+| **East** | the open ocean: every hundred metres the swell is longer and higher; a weather ship you never see reads the forecast | Too big for you, and in no hurry |
+| **West** | an empty coast: fog, shoals, short steep seas | Nobody, and nothing new, until you turn by yourself |
+| **South** | the forest. By boat: no landing but the slip, poor holding, ledges that bare in the last hour of the ebb. On foot: thick, then wet, and your boots fill | The keeper says it plainly: "Past the big spruce there is only more of it." |
+
+**One place needs a decision.** Behind East Point's far end lies a gap, 460 x 520 m, that belongs to no region (x 2860 to 3320, y -460 to 60). Here it is kept shut by foul ground and a tide race.
+
+## 7. What a player does there
+
+- **Crosses.** First as a passenger or in a small boat on a fair day, later as the one who steers a tanker at night by five lights and two bells.
+- **Fishes.** Cod, herring, mackerel and pollock in the lane's water, haddock farther out, haddock and cod on Bell Bank, lobster, crab and small shore fish along the ledges.
+- **Photographs.** Whales, porpoise, seals and the bird rock. The boat keeps off: 9.5 m from the big whale, or she goes down. Nothing here can be hunted, fed or touched.
+- **Learns the marks.** Red on the right hand going home. After ten crossings you no longer need the chart, and that is the reward.
+- **Brings the mail** to the light vessel, and takes theirs. Six people live there and one of them cooks well.
+- **Follows a ship.** Eight days of comings and goings that repeat. You begin to know them, and to notice when the waiting ground is empty.
+- **Lands on Burnt Point Shore.** Hauls out on the slip, sits with the keeper, walks a road that ends. There is nothing to win there. One window is lit for you.
+
+## 8. What lives there
+
+Gannets on the wide tops of the bird rock, murres on the narrow ledges, kittiwakes at the lips, May to September: 381 birds, and a white, silent rock in hard winter. Grey seals on its low ledges. A humpback from high summer,
+minke and pilot whales now and then, porpoise most days. In the wood you hear more than you see: a raven, a loon at dusk, one knock far off.
+
+## 9. Ten scenes, and seven more
+
+1 last sight of East Point · 2 the light vessel close to · 3 two ferries meeting · 4 a tanker at night from a small boat · 5 fog with a bell · 6 birds on the rock · 7 a whale to photograph ·
+8 a gale in the lane · 9 the cove by day · 10 the cove at night with one window. From farther up: 11 where the roads part · 12 the cove at the Turn · 13 the fog wall. The four sides of the world: 14 north · 15 east · 16 west · 17 south.
+All in `docs/art/rigs/strait-and-south-shore-1/scenes/`; as sheets for a phone in `review/`, 01 to 12.
+
+## 10. With care: this shore and the people it is like
+
+This shore lies on a coast like one that has been home to the Mi'kmaq for thousands of years. **We show and name no community, no boat of theirs and no custom, and we have invented nothing to fill that gap.** The gap
+is left open on purpose, and it should not stay ours to judge. Before this shore goes into the game, please ask a Mi'kmaw reader, paid for the work:
+
+1. We drew a wood that is uneasy and beautiful. Does "a dark shore nobody quite trusts" repeat an old hurt about whose land it is and who is thought to be frightening in it? What would you change?
+2. The shore looks empty but for one keeper. Is that wrong to show, and how should the game say that it was never empty, without us making something up?
+3. All names here are English. Should there be a name that is yours? Who may give it, and how is that person thanked and named?
+4. The point was burnt by lightning, long ago. Is there anything in that, or in the raven, the loon and the knock in the wood, that we should not use as mood?
+5. Whales, seals and birds are only watched. Is anything in how we show them careless?
+6. Nothing can be dug up, found or taken from this shore, and there are no graves, stones set up or old camps. Is that the right line, and does any piece look like one of these by accident? The bit of low stone wall with moss on it is meant as the keeper's own.
+7. Should this place be in the game at all in this form?
+
+## 11. Other names, if you want them
+
+Only plain old kinds of names, none made up as words, and only as proposals:
+
+| Now | Could be |
+|---|---|
+| Bell Bank ("The Smother") | The Smother alone; Mist Bank |
+| the bird rock | White Rock; The Hen, with The Chickens for its low ledges |
+| the waiting ground | Tide Roads |
+| the landing | Slip Cove; Snug Cove |
+| the wood road | The Stub Road |
+| the light vessel | she needs no name: everybody says "the Light" |
+
+## 12. What is a stand-in
+
+The fleet's boats, the ferries, the cargo ships, whales, single birds and most trees come out of kits the project has already. The cargo ships' eight days are a proposal, no other paper has them. The words at the edges and the keeper's line wait for a
+writer. North and east are drawn on our own water, because those sides lie beyond these regions. Sounds are a list; there is no file for any of them.
