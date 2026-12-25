@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/landing-sites@1",
- "status": "proposals: one spot for each region; the director may move any of them",
+ "status": "proposals: one spot each for seven regions; the owner may move any of them",
  "note": "atM is the middle of the circle in the region's own metres, x east, y north, (0, 0) the middle of the region. kind is a place in landing-places.json. Every distance is from the middle to the nearest edge of the thing, or to its own point where it has no drawn outline. readFrom says which files the numbers came from.",
  "rule": "A spot is safe when 16 x 16 m lies level and open: not on a road, a house, a crop or a nest, with nothing tall within 12.2 m of the middle.",
  "sites": [

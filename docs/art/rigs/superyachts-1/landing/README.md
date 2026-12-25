@@ -15,7 +15,7 @@ Sheet 9 of the kit (`review/09-landing-places.png`) shows all three with people 
 | File | What |
 |---|---|
 | `landing-places.json` | everything the game needs: sizes, pivots, the clear circle, what may stand where and how high, lamps, foot boxes, sorting lines |
-| `sites.json` | one safe spot proposed for each region, with what it was read from |
+| `sites.json` | a safe spot proposed for seven regions, with what it was read from |
 | `png/ground` | the grounds, snow for each, and the blown ground, six frames |
 | `png/things` | sock, edge light, fences and gates, bench, board, buckets, reel, ring; `_lit` and `_snow` lie over the day picture |
 | `src`, `plan.mjs` | the drawings, and the plan of where each thing stands |
@@ -43,7 +43,7 @@ node landing/look.mjs             judging pictures, into landing/review (not kep
 
 ## Still to do or to choose
 
-- Spots for the water regions, Coddle Cove and Harbour Mouth are left to be placed by hand. No spot has been walked in the game.
+- Coddle Cove and Harbour Mouth are left to be placed by hand; the waters need none; the six far ports have none yet, because their plans are still open. No spot has been walked in the game.
 - The height of the ground was measured only at Finnigan's Landing, New Scotland and West River; elsewhere the sheets are not in the repository.
 - Snow covers the place itself, not the field round it: that is the game's own snow.
 - The quay's face and the water in the review sheets are stand-ins.
