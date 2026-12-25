@@ -23,7 +23,7 @@ Nothing here is a finished region and nothing is wired into the game. The words 
 | `tables.cjs` | writes the tables of the design page from the same data |
 | `checks/world.cjs` | what can be proved without a game; `--prove` breaks each rule once to see that it notices |
 | `checks/race.cjs` | the tide race guards the drowned lands: there is no deeper way round it |
-| `checks/pictures.cjs` | every piece is see-through or solid, every stored scene is what the code draws today, and the review sheets are in order; name a part (`cove`, `outport`, `sands`, `tides`, `river`) to run only that |
+| `checks/pictures.cjs` | every piece is see-through or solid, every stored scene is what the code draws today, and the review sheets are in order; name a part (`cove`, `outport`, `sands`, `tides`, `river`, `waters`) to run only that |
 
 **The pieces carry no light and no shadow.** The mood pictures add them, and say so on the sheet. Every piece is a concept: the artist who builds a
 port draws it again, properly, from here.
