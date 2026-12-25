@@ -586,6 +586,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var clock = new System.Diagnostics.Stopwatch();
             List<double> press = new List<double>(), after = new List<double>(), frames = new List<double>(), known = new List<double>();
             SaveData album = GameServices.Save.Current;
+            int hidden = 0;
             for (int turn = 0; turn < 20; turn++)
             {
                 bool shows = turn % 2 == 0;
@@ -608,12 +609,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 Rect frame = camera.Model.FrameFor(InteractActorProbe.Current.Position);
                 Assert.IsTrue(frame.Contains(at), $"{frame} holds {at}");
                 yield return null;
+                // The gull behind the cannery may have flown: with nothing in the frame there is nothing to look up.
+                int there = _seen.Take(WildlifePresences.CopyInFrame(frame, _scratch, _seen))
+                    .Count(s => s.Visible && frame.Contains(s.WorldPosition) && _photo.Knows(s.SubjectId));
                 held.PressShutter();
                 clock.Restart();
                 update();
-                press.Add(clock.Elapsed.TotalMilliseconds);
+                double pressed = clock.Elapsed.TotalMilliseconds;
                 held.Release();
-                Assert.IsTrue(camera.Model.IsLooking, "taken, and not yet named");
+                Assert.AreEqual(there > 0, camera.Model.IsLooking, $"taken, and not yet named: turn {turn}, {there} in the frame");
+                if (there > 0) press.Add(pressed);
+                if (there > 0 && !shows) hidden++;
                 Assert.AreEqual(had, album.Photos?.Count ?? 0);
                 int took = 0;
                 while (camera.Model.IsLooking && took < 300)
@@ -624,7 +630,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     update();
                     after.Add(clock.Elapsed.TotalMilliseconds);
                 }
-                frames.Add(took);
+                if (there > 0) frames.Add(took);
                 Assert.IsFalse(camera.Model.IsLooking);
                 for (int i = 0; i < 5; i++) yield return null;
                 int seals = _seen.Take(WildlifePresences.CopyInFrame(frame, _scratch, _seen)).Count();
@@ -656,6 +662,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return new WaitForSecondsRealtime(_photo.ShutterCooldownSeconds + 0.1f);
             }
             camera.enabled = true;
+            Assert.Greater(hidden, 0, "the gull behind the cannery was looked up at least once");
             double first = press[0];
             known.Sort();
             press.Sort();

@@ -105,7 +105,8 @@ namespace HiddenHarbours.Player
         {
             if (_model == null || _model.Def == null) return;
             PhotoCameraDef def = _model.Def;
-            float now = _now = Time.unscaledTime;
+            float now = Time.unscaledTime;
+            _now = now;
             Settle(false);
 
             bool present = InteractActorProbe.Has;
