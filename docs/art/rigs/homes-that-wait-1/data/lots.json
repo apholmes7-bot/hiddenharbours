@@ -10,6 +10,18 @@
    "metres": [16, 14],
    "whole": {
     "file": "lots/shore_small.png",
+    "snow": "lots/shore_small_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/shore_small_winter.png",
+    "snow": "lots/shore_small_winter_snow.png",
     "w": 540,
     "h": 384,
     "pivot": {
@@ -20,6 +32,7 @@
    },
    "ground": {
     "file": "lots/shore_small_ground.png",
+    "snow": "lots/shore_small_ground_snow.png",
     "w": 540,
     "h": 316,
     "pivot": {
@@ -165,12 +178,25 @@
      "e": 7.75,
      "n": -6.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "shore_middle": {
    "metres": [28, 20],
    "whole": {
     "file": "lots/shore_middle.png",
+    "snow": "lots/shore_middle_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/shore_middle_winter.png",
+    "snow": "lots/shore_middle_winter_snow.png",
     "w": 924,
     "h": 507,
     "pivot": {
@@ -181,6 +207,7 @@
    },
    "ground": {
     "file": "lots/shore_middle_ground.png",
+    "snow": "lots/shore_middle_ground_snow.png",
     "w": 924,
     "h": 439,
     "pivot": {
@@ -371,12 +398,25 @@
      "e": 13.75,
      "n": -9.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "shore_large": {
    "metres": [44, 26],
    "whole": {
     "file": "lots/shore_large.png",
+    "snow": "lots/shore_large_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/shore_large_winter.png",
+    "snow": "lots/shore_large_winter_snow.png",
     "w": 1436,
     "h": 631,
     "pivot": {
@@ -387,6 +427,7 @@
    },
    "ground": {
     "file": "lots/shore_large_ground.png",
+    "snow": "lots/shore_large_ground_snow.png",
     "w": 1436,
     "h": 563,
     "pivot": {
@@ -652,12 +693,25 @@
      "e": 21.75,
      "n": -12.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "town_small": {
    "metres": [16, 14],
    "whole": {
     "file": "lots/town_small.png",
+    "snow": "lots/town_small_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/town_small_winter.png",
+    "snow": "lots/town_small_winter_snow.png",
     "w": 540,
     "h": 384,
     "pivot": {
@@ -668,6 +722,7 @@
    },
    "ground": {
     "file": "lots/town_small_ground.png",
+    "snow": "lots/town_small_ground_snow.png",
     "w": 540,
     "h": 316,
     "pivot": {
@@ -793,12 +848,25 @@
      "e": 7.75,
      "n": -6.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "town_middle": {
    "metres": [28, 20],
    "whole": {
     "file": "lots/town_middle.png",
+    "snow": "lots/town_middle_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/town_middle_winter.png",
+    "snow": "lots/town_middle_winter_snow.png",
     "w": 924,
     "h": 507,
     "pivot": {
@@ -809,6 +877,7 @@
    },
    "ground": {
     "file": "lots/town_middle_ground.png",
+    "snow": "lots/town_middle_ground_snow.png",
     "w": 924,
     "h": 439,
     "pivot": {
@@ -999,12 +1068,25 @@
      "e": 13.75,
      "n": -9.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "town_large": {
    "metres": [44, 26],
    "whole": {
     "file": "lots/town_large.png",
+    "snow": "lots/town_large_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/town_large_winter.png",
+    "snow": "lots/town_large_winter_snow.png",
     "w": 1436,
     "h": 631,
     "pivot": {
@@ -1015,6 +1097,7 @@
    },
    "ground": {
     "file": "lots/town_large_ground.png",
+    "snow": "lots/town_large_ground_snow.png",
     "w": 1436,
     "h": 563,
     "pivot": {
@@ -1270,12 +1353,25 @@
      "e": 21.75,
      "n": -12.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "farm_small": {
    "metres": [16, 14],
    "whole": {
     "file": "lots/farm_small.png",
+    "snow": "lots/farm_small_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/farm_small_winter.png",
+    "snow": "lots/farm_small_winter_snow.png",
     "w": 540,
     "h": 384,
     "pivot": {
@@ -1286,6 +1382,7 @@
    },
    "ground": {
     "file": "lots/farm_small_ground.png",
+    "snow": "lots/farm_small_ground_snow.png",
     "w": 540,
     "h": 316,
     "pivot": {
@@ -1421,12 +1518,25 @@
      "e": 7.75,
      "n": -6.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "farm_middle": {
    "metres": [28, 20],
    "whole": {
     "file": "lots/farm_middle.png",
+    "snow": "lots/farm_middle_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/farm_middle_winter.png",
+    "snow": "lots/farm_middle_winter_snow.png",
     "w": 924,
     "h": 507,
     "pivot": {
@@ -1437,6 +1547,7 @@
    },
    "ground": {
     "file": "lots/farm_middle_ground.png",
+    "snow": "lots/farm_middle_ground_snow.png",
     "w": 924,
     "h": 439,
     "pivot": {
@@ -1617,12 +1728,25 @@
      "e": 13.75,
      "n": -9.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   },
   "farm_large": {
    "metres": [44, 26],
    "whole": {
     "file": "lots/farm_large.png",
+    "snow": "lots/farm_large_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/farm_large_winter.png",
+    "snow": "lots/farm_large_winter_snow.png",
     "w": 1436,
     "h": 631,
     "pivot": {
@@ -1633,6 +1757,7 @@
    },
    "ground": {
     "file": "lots/farm_large_ground.png",
+    "snow": "lots/farm_large_ground_snow.png",
     "w": 1436,
     "h": 563,
     "pivot": {
@@ -1893,12 +2018,14 @@
      "e": 21.75,
      "n": -12.75
     }
-   ]
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
   }
  },
  "ways": {
   "shore_s": {
    "file": "lots/way_shore_s.png",
+   "snow": "lots/way_shore_s_snow.png",
    "w": 125,
    "h": 152,
    "pivot": {
@@ -1914,6 +2041,7 @@
   },
   "shore_n": {
    "file": "lots/way_shore_n.png",
+   "snow": "lots/way_shore_n_snow.png",
    "w": 125,
    "h": 152,
    "pivot": {
@@ -1929,6 +2057,7 @@
   },
   "shore_e": {
    "file": "lots/way_shore_e.png",
+   "snow": "lots/way_shore_e_snow.png",
    "w": 227,
    "h": 86,
    "pivot": {
@@ -1944,6 +2073,7 @@
   },
   "shore_w": {
    "file": "lots/way_shore_w.png",
+   "snow": "lots/way_shore_w_snow.png",
    "w": 227,
    "h": 86,
    "pivot": {
@@ -1959,6 +2089,7 @@
   },
   "town_s": {
    "file": "lots/way_town_s.png",
+   "snow": "lots/way_town_s_snow.png",
    "w": 125,
    "h": 152,
    "pivot": {
@@ -1974,6 +2105,7 @@
   },
   "town_n": {
    "file": "lots/way_town_n.png",
+   "snow": "lots/way_town_n_snow.png",
    "w": 125,
    "h": 152,
    "pivot": {
@@ -1989,6 +2121,7 @@
   },
   "town_e": {
    "file": "lots/way_town_e.png",
+   "snow": "lots/way_town_e_snow.png",
    "w": 227,
    "h": 86,
    "pivot": {
@@ -2004,6 +2137,7 @@
   },
   "town_w": {
    "file": "lots/way_town_w.png",
+   "snow": "lots/way_town_w_snow.png",
    "w": 227,
    "h": 86,
    "pivot": {
@@ -2019,6 +2153,7 @@
   },
   "farm_s": {
    "file": "lots/way_farm_s.png",
+   "snow": "lots/way_farm_s_snow.png",
    "w": 125,
    "h": 152,
    "pivot": {
@@ -2034,6 +2169,7 @@
   },
   "farm_n": {
    "file": "lots/way_farm_n.png",
+   "snow": "lots/way_farm_n_snow.png",
    "w": 125,
    "h": 152,
    "pivot": {
@@ -2049,6 +2185,7 @@
   },
   "farm_e": {
    "file": "lots/way_farm_e.png",
+   "snow": "lots/way_farm_e_snow.png",
    "w": 227,
    "h": 86,
    "pivot": {
@@ -2064,6 +2201,7 @@
   },
   "farm_w": {
    "file": "lots/way_farm_w.png",
+   "snow": "lots/way_farm_w_snow.png",
    "w": 227,
    "h": 86,
    "pivot": {
@@ -2081,6 +2219,7 @@
  "pieces": {
   "post_shore": {
    "file": "lots/pieces/post_shore.png",
+   "snow": "lots/pieces/post_shore_snow.png",
    "w": 10,
    "h": 34,
    "pivot": {
@@ -2095,6 +2234,7 @@
   },
   "post_town": {
    "file": "lots/pieces/post_town.png",
+   "snow": "lots/pieces/post_town_snow.png",
    "w": 10,
    "h": 35,
    "pivot": {
@@ -2109,6 +2249,7 @@
   },
   "post_farm": {
    "file": "lots/pieces/post_farm.png",
+   "snow": "lots/pieces/post_farm_snow.png",
    "w": 8,
    "h": 30,
    "pivot": {
@@ -2123,6 +2264,7 @@
   },
   "board_shore": {
    "file": "lots/pieces/board_shore.png",
+   "snow": "lots/pieces/board_shore_snow.png",
    "w": 58,
    "h": 40,
    "pivot": {
@@ -2137,6 +2279,7 @@
   },
   "board_town": {
    "file": "lots/pieces/board_town.png",
+   "snow": "lots/pieces/board_town_snow.png",
    "w": 62,
    "h": 39,
    "pivot": {
@@ -2151,6 +2294,7 @@
   },
   "board_farm": {
    "file": "lots/pieces/board_farm.png",
+   "snow": "lots/pieces/board_farm_snow.png",
    "w": 58,
    "h": 40,
    "pivot": {
@@ -2165,6 +2309,7 @@
   },
   "stones_shore": {
    "file": "lots/pieces/stones_shore.png",
+   "snow": "lots/pieces/stones_shore_snow.png",
    "w": 44,
    "h": 26,
    "pivot": {
@@ -2179,6 +2324,7 @@
   },
   "stone_shore": {
    "file": "lots/pieces/stone_shore.png",
+   "snow": "lots/pieces/stone_shore_snow.png",
    "w": 21,
    "h": 19,
    "pivot": {
@@ -2193,6 +2339,7 @@
   },
   "stones_town": {
    "file": "lots/pieces/stones_town.png",
+   "snow": "lots/pieces/stones_town_snow.png",
    "w": 44,
    "h": 26,
    "pivot": {
@@ -2207,6 +2354,7 @@
   },
   "stone_town": {
    "file": "lots/pieces/stone_town.png",
+   "snow": "lots/pieces/stone_town_snow.png",
    "w": 21,
    "h": 19,
    "pivot": {
@@ -2221,6 +2369,7 @@
   },
   "stones_farm": {
    "file": "lots/pieces/stones_farm.png",
+   "snow": "lots/pieces/stones_farm_snow.png",
    "w": 44,
    "h": 26,
    "pivot": {
@@ -2235,6 +2384,7 @@
   },
   "stone_farm": {
    "file": "lots/pieces/stone_farm.png",
+   "snow": "lots/pieces/stone_farm_snow.png",
    "w": 21,
    "h": 19,
    "pivot": {
@@ -2249,6 +2399,7 @@
   },
   "log_shore": {
    "file": "lots/pieces/log_shore.png",
+   "snow": "lots/pieces/log_shore_snow.png",
    "w": 81,
    "h": 23,
    "pivot": {
@@ -2263,6 +2414,7 @@
   },
   "rocks_farm": {
    "file": "lots/pieces/rocks_farm.png",
+   "snow": "lots/pieces/rocks_farm_snow.png",
    "w": 57,
    "h": 33,
    "pivot": {
@@ -2277,6 +2429,7 @@
   },
   "grass_shore_a": {
    "file": "lots/pieces/grass_shore_a.png",
+   "snow": "lots/pieces/grass_shore_a_snow.png",
    "w": 58,
    "h": 25,
    "pivot": {
@@ -2288,6 +2441,7 @@
   },
   "grass_shore_b": {
    "file": "lots/pieces/grass_shore_b.png",
+   "snow": "lots/pieces/grass_shore_b_snow.png",
    "w": 44,
    "h": 23,
    "pivot": {
@@ -2299,6 +2453,7 @@
   },
   "grass_town_a": {
    "file": "lots/pieces/grass_town_a.png",
+   "snow": "lots/pieces/grass_town_a_snow.png",
    "w": 55,
    "h": 18,
    "pivot": {
@@ -2310,6 +2465,7 @@
   },
   "grass_town_b": {
    "file": "lots/pieces/grass_town_b.png",
+   "snow": "lots/pieces/grass_town_b_snow.png",
    "w": 31,
    "h": 14,
    "pivot": {
@@ -2321,6 +2477,7 @@
   },
   "grass_farm_a": {
    "file": "lots/pieces/grass_farm_a.png",
+   "snow": "lots/pieces/grass_farm_a_snow.png",
    "w": 61,
    "h": 28,
    "pivot": {
@@ -2332,6 +2489,79 @@
   },
   "grass_farm_b": {
    "file": "lots/pieces/grass_farm_b.png",
+   "snow": "lots/pieces/grass_farm_b_snow.png",
+   "w": 38,
+   "h": 22,
+   "pivot": {
+    "x": 16,
+    "y": 19,
+    "normalized": [0.421053, 0.136364]
+   },
+   "blocks": null
+  },
+  "grass_shore_a_winter": {
+   "file": "lots/pieces/grass_shore_a_winter.png",
+   "snow": "lots/pieces/grass_shore_a_winter_snow.png",
+   "w": 58,
+   "h": 25,
+   "pivot": {
+    "x": 28,
+    "y": 20,
+    "normalized": [0.482759, 0.2]
+   },
+   "blocks": null
+  },
+  "grass_shore_b_winter": {
+   "file": "lots/pieces/grass_shore_b_winter.png",
+   "snow": "lots/pieces/grass_shore_b_winter_snow.png",
+   "w": 44,
+   "h": 23,
+   "pivot": {
+    "x": 20,
+    "y": 20,
+    "normalized": [0.454545, 0.130435]
+   },
+   "blocks": null
+  },
+  "grass_town_a_winter": {
+   "file": "lots/pieces/grass_town_a_winter.png",
+   "snow": "lots/pieces/grass_town_a_winter_snow.png",
+   "w": 55,
+   "h": 18,
+   "pivot": {
+    "x": 24,
+    "y": 13,
+    "normalized": [0.436364, 0.277778]
+   },
+   "blocks": null
+  },
+  "grass_town_b_winter": {
+   "file": "lots/pieces/grass_town_b_winter.png",
+   "snow": "lots/pieces/grass_town_b_winter_snow.png",
+   "w": 31,
+   "h": 14,
+   "pivot": {
+    "x": 14,
+    "y": 11,
+    "normalized": [0.451613, 0.214286]
+   },
+   "blocks": null
+  },
+  "grass_farm_a_winter": {
+   "file": "lots/pieces/grass_farm_a_winter.png",
+   "snow": "lots/pieces/grass_farm_a_winter_snow.png",
+   "w": 61,
+   "h": 28,
+   "pivot": {
+    "x": 28,
+    "y": 23,
+    "normalized": [0.459016, 0.178571]
+   },
+   "blocks": null
+  },
+  "grass_farm_b_winter": {
+   "file": "lots/pieces/grass_farm_b_winter.png",
+   "snow": "lots/pieces/grass_farm_b_winter_snow.png",
    "w": 38,
    "h": 22,
    "pivot": {

@@ -78,6 +78,28 @@
     "roof_tin": "shed/8m_south/roof_tin.png",
     "room": "shed/8m_south/room.png"
    },
+   "snow": {
+    "0_lot": "shed/8m_south/0_lot_snow.png",
+    "1_stakes": "shed/8m_south/1_stakes_snow.png",
+    "2_footing": "shed/8m_south/2_footing_snow.png",
+    "3_frame": "shed/8m_south/3_frame_snow.png",
+    "4_half_red": "shed/8m_south/4_half_red_snow.png",
+    "5_done_red": "shed/8m_south/5_done_red_snow.png",
+    "5_open_red": "shed/8m_south/5_open_red_snow.png",
+    "near_red": "shed/8m_south/near_red_snow.png",
+    "roof_red": "shed/8m_south/roof_red_snow.png",
+    "4_half_sea": "shed/8m_south/4_half_sea_snow.png",
+    "5_done_sea": "shed/8m_south/5_done_sea_snow.png",
+    "5_open_sea": "shed/8m_south/5_open_sea_snow.png",
+    "near_sea": "shed/8m_south/near_sea_snow.png",
+    "roof_sea": "shed/8m_south/roof_sea_snow.png",
+    "4_half_tin": "shed/8m_south/4_half_tin_snow.png",
+    "5_done_tin": "shed/8m_south/5_done_tin_snow.png",
+    "5_open_tin": "shed/8m_south/5_open_tin_snow.png",
+    "near_tin": "shed/8m_south/near_tin_snow.png",
+    "roof_tin": "shed/8m_south/roof_tin_snow.png",
+    "room": "shed/8m_south/room_snow.png"
+   },
    "stages": {
     "0_lot": {
      "enter": false,
@@ -225,6 +247,28 @@
     "roof_tin": "shed/8m_east/roof_tin.png",
     "room": "shed/8m_east/room.png"
    },
+   "snow": {
+    "0_lot": "shed/8m_east/0_lot_snow.png",
+    "1_stakes": "shed/8m_east/1_stakes_snow.png",
+    "2_footing": "shed/8m_east/2_footing_snow.png",
+    "3_frame": "shed/8m_east/3_frame_snow.png",
+    "4_half_red": "shed/8m_east/4_half_red_snow.png",
+    "5_done_red": "shed/8m_east/5_done_red_snow.png",
+    "5_open_red": "shed/8m_east/5_open_red_snow.png",
+    "near_red": "shed/8m_east/near_red_snow.png",
+    "roof_red": "shed/8m_east/roof_red_snow.png",
+    "4_half_sea": "shed/8m_east/4_half_sea_snow.png",
+    "5_done_sea": "shed/8m_east/5_done_sea_snow.png",
+    "5_open_sea": "shed/8m_east/5_open_sea_snow.png",
+    "near_sea": "shed/8m_east/near_sea_snow.png",
+    "roof_sea": "shed/8m_east/roof_sea_snow.png",
+    "4_half_tin": "shed/8m_east/4_half_tin_snow.png",
+    "5_done_tin": "shed/8m_east/5_done_tin_snow.png",
+    "5_open_tin": "shed/8m_east/5_open_tin_snow.png",
+    "near_tin": "shed/8m_east/near_tin_snow.png",
+    "roof_tin": "shed/8m_east/roof_tin_snow.png",
+    "room": "shed/8m_east/room_snow.png"
+   },
    "stages": {
     "0_lot": {
      "enter": false,
@@ -370,6 +414,28 @@
     "near_tin": "shed/12m_south/near_tin.png",
     "roof_tin": "shed/12m_south/roof_tin.png",
     "room": "shed/12m_south/room.png"
+   },
+   "snow": {
+    "0_lot": "shed/12m_south/0_lot_snow.png",
+    "1_stakes": "shed/12m_south/1_stakes_snow.png",
+    "2_footing": "shed/12m_south/2_footing_snow.png",
+    "3_frame": "shed/12m_south/3_frame_snow.png",
+    "4_half_red": "shed/12m_south/4_half_red_snow.png",
+    "5_done_red": "shed/12m_south/5_done_red_snow.png",
+    "5_open_red": "shed/12m_south/5_open_red_snow.png",
+    "near_red": "shed/12m_south/near_red_snow.png",
+    "roof_red": "shed/12m_south/roof_red_snow.png",
+    "4_half_sea": "shed/12m_south/4_half_sea_snow.png",
+    "5_done_sea": "shed/12m_south/5_done_sea_snow.png",
+    "5_open_sea": "shed/12m_south/5_open_sea_snow.png",
+    "near_sea": "shed/12m_south/near_sea_snow.png",
+    "roof_sea": "shed/12m_south/roof_sea_snow.png",
+    "4_half_tin": "shed/12m_south/4_half_tin_snow.png",
+    "5_done_tin": "shed/12m_south/5_done_tin_snow.png",
+    "5_open_tin": "shed/12m_south/5_open_tin_snow.png",
+    "near_tin": "shed/12m_south/near_tin_snow.png",
+    "roof_tin": "shed/12m_south/roof_tin_snow.png",
+    "room": "shed/12m_south/room_snow.png"
    },
    "stages": {
     "0_lot": {
@@ -517,6 +583,28 @@
     "near_tin": "shed/12m_east/near_tin.png",
     "roof_tin": "shed/12m_east/roof_tin.png",
     "room": "shed/12m_east/room.png"
+   },
+   "snow": {
+    "0_lot": "shed/12m_east/0_lot_snow.png",
+    "1_stakes": "shed/12m_east/1_stakes_snow.png",
+    "2_footing": "shed/12m_east/2_footing_snow.png",
+    "3_frame": "shed/12m_east/3_frame_snow.png",
+    "4_half_red": "shed/12m_east/4_half_red_snow.png",
+    "5_done_red": "shed/12m_east/5_done_red_snow.png",
+    "5_open_red": "shed/12m_east/5_open_red_snow.png",
+    "near_red": "shed/12m_east/near_red_snow.png",
+    "roof_red": "shed/12m_east/roof_red_snow.png",
+    "4_half_sea": "shed/12m_east/4_half_sea_snow.png",
+    "5_done_sea": "shed/12m_east/5_done_sea_snow.png",
+    "5_open_sea": "shed/12m_east/5_open_sea_snow.png",
+    "near_sea": "shed/12m_east/near_sea_snow.png",
+    "roof_sea": "shed/12m_east/roof_sea_snow.png",
+    "4_half_tin": "shed/12m_east/4_half_tin_snow.png",
+    "5_done_tin": "shed/12m_east/5_done_tin_snow.png",
+    "5_open_tin": "shed/12m_east/5_open_tin_snow.png",
+    "near_tin": "shed/12m_east/near_tin_snow.png",
+    "roof_tin": "shed/12m_east/roof_tin_snow.png",
+    "room": "shed/12m_east/room_snow.png"
    },
    "stages": {
     "0_lot": {

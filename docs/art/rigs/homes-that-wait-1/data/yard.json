@@ -1,6 +1,7 @@
 {
  "cart": {
   "file": "yard/cart.png",
+  "snow": "yard/cart_snow.png",
   "w": 99,
   "h": 63,
   "pivot": {
@@ -15,6 +16,7 @@
  },
  "cart_blue": {
   "file": "yard/cart_blue.png",
+  "snow": "yard/cart_blue_snow.png",
   "w": 99,
   "h": 63,
   "pivot": {
@@ -29,6 +31,7 @@
  },
  "washSmall_begun": {
   "file": "yard/washSmall_begun.png",
+  "snow": "yard/washSmall_begun_snow.png",
   "w": 132,
   "h": 54,
   "pivot": {
@@ -43,6 +46,7 @@
  },
  "washSmall_grown": {
   "file": "yard/washSmall_grown.png",
+  "snow": "yard/washSmall_grown_snow.png",
   "w": 170,
   "h": 54,
   "pivot": {
@@ -57,6 +61,7 @@
  },
  "wash_begun": {
   "file": "yard/wash_begun.png",
+  "snow": "yard/wash_begun_snow.png",
   "w": 132,
   "h": 54,
   "pivot": {
@@ -71,6 +76,7 @@
  },
  "wash_grown": {
   "file": "yard/wash_grown.png",
+  "snow": "yard/wash_grown_snow.png",
   "w": 170,
   "h": 54,
   "pivot": {
@@ -85,6 +91,7 @@
  },
  "nets_begun": {
   "file": "yard/nets_begun.png",
+  "snow": "yard/nets_begun_snow.png",
   "w": 90,
   "h": 44,
   "pivot": {
@@ -99,6 +106,7 @@
  },
  "nets_grown": {
   "file": "yard/nets_grown.png",
+  "snow": "yard/nets_grown_snow.png",
   "w": 158,
   "h": 45,
   "pivot": {
@@ -113,6 +121,7 @@
  },
  "pots_begun": {
   "file": "yard/pots_begun.png",
+  "snow": "yard/pots_begun_snow.png",
   "w": 68,
   "h": 32,
   "pivot": {
@@ -127,6 +136,7 @@
  },
  "pots_grown": {
   "file": "yard/pots_grown.png",
+  "snow": "yard/pots_grown_snow.png",
   "w": 98,
   "h": 45,
   "pivot": {
@@ -141,6 +151,7 @@
  },
  "barrow_begun": {
   "file": "yard/barrow_begun.png",
+  "snow": "yard/barrow_begun_snow.png",
   "w": 69,
   "h": 51,
   "pivot": {
@@ -155,6 +166,7 @@
  },
  "barrow_grown": {
   "file": "yard/barrow_grown.png",
+  "snow": "yard/barrow_grown_snow.png",
   "w": 69,
   "h": 41,
   "pivot": {
@@ -169,6 +181,7 @@
  },
  "sawhorses_begun": {
   "file": "yard/sawhorses_begun.png",
+  "snow": "yard/sawhorses_begun_snow.png",
   "w": 78,
   "h": 36,
   "pivot": {
@@ -183,6 +196,7 @@
  },
  "sawhorses_grown": {
   "file": "yard/sawhorses_grown.png",
+  "snow": "yard/sawhorses_grown_snow.png",
   "w": 120,
   "h": 37,
   "pivot": {
@@ -197,6 +211,7 @@
  },
  "boat_begun": {
   "file": "yard/boat_begun.png",
+  "snow": "yard/boat_begun_snow.png",
   "w": 114,
   "h": 44,
   "pivot": {
@@ -211,6 +226,7 @@
  },
  "boat_grown": {
   "file": "yard/boat_grown.png",
+  "snow": "yard/boat_grown_snow.png",
   "w": 114,
   "h": 51,
   "pivot": {
@@ -225,6 +241,7 @@
  },
  "hives_begun": {
   "file": "yard/hives_begun.png",
+  "snow": "yard/hives_begun_snow.png",
   "w": 50,
   "h": 36,
   "pivot": {
@@ -239,6 +256,7 @@
  },
  "hives_grown": {
   "file": "yard/hives_grown.png",
+  "snow": "yard/hives_grown_snow.png",
   "w": 78,
   "h": 36,
   "pivot": {
@@ -253,6 +271,7 @@
  },
  "hens_begun": {
   "file": "yard/hens_begun.png",
+  "snow": "yard/hens_begun_snow.png",
   "w": 86,
   "h": 74,
   "pivot": {
@@ -267,6 +286,7 @@
  },
  "hens_grown": {
   "file": "yard/hens_grown.png",
+  "snow": "yard/hens_grown_snow.png",
   "w": 118,
   "h": 74,
   "pivot": {
@@ -281,6 +301,7 @@
  },
  "longGrass_a": {
   "file": "yard/longGrass_a.png",
+  "snow": "yard/longGrass_a_snow.png",
   "w": 79,
   "h": 42,
   "pivot": {
@@ -292,6 +313,7 @@
  },
  "longGrass_b": {
   "file": "yard/longGrass_b.png",
+  "snow": "yard/longGrass_b_snow.png",
   "w": 66,
   "h": 40,
   "pivot": {
@@ -303,6 +325,43 @@
  },
  "longGrass_c": {
   "file": "yard/longGrass_c.png",
+  "snow": "yard/longGrass_c_snow.png",
+  "w": 106,
+  "h": 41,
+  "pivot": {
+   "x": 52,
+   "y": 32,
+   "normalized": [0.490566, 0.219512]
+  },
+  "blocks": null
+ },
+ "longGrass_a_winter": {
+  "file": "yard/longGrass_a_winter.png",
+  "snow": "yard/longGrass_a_winter_snow.png",
+  "w": 79,
+  "h": 42,
+  "pivot": {
+   "x": 40,
+   "y": 31,
+   "normalized": [0.506329, 0.261905]
+  },
+  "blocks": null
+ },
+ "longGrass_b_winter": {
+  "file": "yard/longGrass_b_winter.png",
+  "snow": "yard/longGrass_b_winter_snow.png",
+  "w": 66,
+  "h": 40,
+  "pivot": {
+   "x": 32,
+   "y": 30,
+   "normalized": [0.484848, 0.25]
+  },
+  "blocks": null
+ },
+ "longGrass_c_winter": {
+  "file": "yard/longGrass_c_winter.png",
+  "snow": "yard/longGrass_c_winter_snow.png",
   "w": 106,
   "h": 41,
   "pivot": {
@@ -314,6 +373,7 @@
  },
  "goods_1": {
   "file": "yard/goods_1.png",
+  "snow": "yard/goods_1_snow.png",
   "w": 52,
   "h": 24,
   "pivot": {
@@ -328,6 +388,7 @@
  },
  "goods_2": {
   "file": "yard/goods_2.png",
+  "snow": "yard/goods_2_snow.png",
   "w": 97,
   "h": 35,
   "pivot": {
@@ -342,6 +403,7 @@
  },
  "goods_3": {
   "file": "yard/goods_3.png",
+  "snow": "yard/goods_3_snow.png",
   "w": 160,
   "h": 57,
   "pivot": {
