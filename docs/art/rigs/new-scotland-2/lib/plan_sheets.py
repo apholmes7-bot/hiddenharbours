@@ -107,14 +107,18 @@ def sheet3():
     g.rectangle([X2(-362) + 1, Y2(0), W, Y2(-40) + 2], fill=PAPER); col = H[:, 0]; pts = [(X2(559.75 - j / 2 - 932), Y2(col[j])) for j in range(0, 660, 4) if 559.75 - j / 2 - 932 >= -700]; [g.ellipse([a - 3, b - 3, a + 3, b + 3], fill=GOLD) for a, b in pts]
     for w, z in [(-652, -20), (-572, -19.02), (-522, -21.93), (-452, -26.51), (-372, -33.23)]: g.text((X2(w), Y2(z) - 18), '%.0f m' % -z, font=font(26), fill=PAPER, anchor='mb'); g.text((X2(w), Y2(-40) + 6), 'y %d' % w, font=font(22, 0), fill=INK, anchor='mt')
     wrap(g, (36, 1452), 'Brown: the strait\'s own bed on x 4360. Gold: the edge of the new ground. They agree to a millimetre.', font(24, 0), 1500); I.save(OUT + '03-climb-and-soundings.png', optimize=True)
+# today's street lamps that stay
+GONE = {tuple(q['at']) for q in json.load(open(R + '/lists/placements.json'))['goes'] if q['piece'] == 's_lamp_post'}
+OLD = [l['at'] for l in json.load(open(R + '/../new-scotland-1/scenes/lamps.json'))['lamps'] if l['kind'] == 'street lamp' and tuple(l['at']) not in GONE]
 def sheet4():
     W = 1600; I = Image.new('RGB', (W, 1640), PAPER); g = ImageDraw.Draw(I); title(g, 'Who is where, through one day', 'Each dot is a person the plan names. The yard\'s whistle and the ferry move the crowd; the lamps climb the hill a street at a time.', W); c = city(2); hrs = [(6.8, 'ten to seven: the crews come down'), (12, 'noon: the time ball falls'), (17.4, 'twenty past five: the ferry is in'), (19.4, 'half past seven: lamps on')]
     for i, (h, n) in enumerate(hrs):
         m = c.copy()
+        if h < 7 or h > 17.23: ferry(ImageDraw.Draw(m), lambda x, y: T((x, y)))   # berthed at 17:14, she sleeps here and leaves at 07:00
         if h > 18: m = Image.blend(m, Image.new('RGB', m.size, (20, 26, 44)), .62)
         gg = ImageDraw.Draw(m)
-        if 17 < h < 18: ferry(gg, lambda x, y: T((x, y)))
         if h > 18:
+            for p in OLD: X, Y = T(p); gg.ellipse([X - 4, Y - 4, X + 4, Y + 4], fill=(255, 222, 120))
             for q in P['lamps']:
                 if q['on'] <= 5:
                     for p in q['at']: X, Y = T(p); gg.ellipse([X - 4, Y - 4, X + 4, Y + 4], fill=(255, 222, 120))

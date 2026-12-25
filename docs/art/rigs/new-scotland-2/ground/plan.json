@@ -83,7 +83,7 @@
  "seam": {
   "y": 280,
   "world_y": -652,
-  "rule": "both height files are one function of x and y, so the ground is continuous across it; the tram street, the Long Stair, one close, the hill's flight, Quarry Road and the brook cross it"
+  "rule": "both height files are one function of x and y, so the ground is continuous across it; the tram street, the Long Stair, one close, the hill's flight, Quarry Road, the brook and three narrow paths to doors in the walls (x 38, 88 and 170) cross it"
  },
  "tram": {
   "id": "tram.nsc",
@@ -2452,12 +2452,8 @@
      297.6
     ],
     [
-     392,
-     293.6
-    ],
-    [
-     378,
-     293
+     398.6,
+     296.2
     ]
    ],
    "width": 9,
@@ -6896,7 +6892,7 @@
    "width": 1.8,
    "pts": [
     [
-     146.8,
+     146,
      252.4
     ],
     [
@@ -6923,11 +6919,15 @@
    "width": 1.8,
    "pts": [
     [
-     147.2,
-     249.2
+     145.2,
+     248.9
     ],
     [
-     146.4,
+     145.4,
+     250.6
+    ],
+    [
+     145.8,
      254
     ],
     [
@@ -13358,10 +13358,6 @@
     [
      438.2,
      292.6
-    ],
-    [
-     414,
-     298
     ]
    ]
   },
@@ -18389,8 +18385,8 @@
     "Grass": 74716.75,
     "Dirt": 74141.25,
     "Woodsfloor": 35656,
-    "Shelf": 24231.75,
-    "Heath": 20453,
+    "Shelf": 24227,
+    "Heath": 20456,
     "Talus": 9627.5,
     "Irishmoss": 4182.25,
     "Mud": 3813.5,
@@ -18398,7 +18394,7 @@
     "Tilled": 2560,
     "Ledge": 2099.5,
     "Lawn": 1828.25,
-    "Path": 1424.75,
+    "Path": 1426.5,
     "Shingle": 570.25
    }
   },
@@ -18471,7 +18467,7 @@
     1920,
     1120
    ],
-   "fileSha256": "f19724d2f6c79d102f44d053ef006f7a5d2a956173ceb75e77c005874f5b5907",
+   "fileSha256": "b31fbc1582fa503b6b0367c4445ea10292d5bd3d57507adb57b1b8eb6d9a649a",
    "kinds": [
     "Ripple",
     "Shelf",
@@ -18531,7 +18527,7 @@
     1920,
     1120
    ],
-   "fileSha256": "48c0d37af6540b7a806fe126c50132bb8889ac7d7544fc1b8add3932166551cb",
+   "fileSha256": "f1837299eb31d2ea1b2046978f2c74be6a793a834a63294c7860250604bbdf1b",
    "kinds": [
     "Path",
     "Woodsfloor",

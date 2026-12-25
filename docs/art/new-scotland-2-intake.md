@@ -44,7 +44,7 @@ Smallest first version named in each row.
 | What | Smallest first version | Later |
 |---|---|---|
 | Region record and scene for the upper city | the scene with ground, colliders and the shared edge | its own market list and people |
-| **The shared edge on foot and by lorry**, 960 m. Its west 120 m is open sea, 20 m deep, and the brook crosses it once | five crossings: the tram street's stairs, the Long Stair, the steps from the hill, the close from Long Row to High Street, Quarry Road; three narrow paths to doors in the walls (x 37, 89 and 169) can be closed at first; the sea part closed to boats | the whole edge open |
+| **The shared edge on foot and by lorry**, 960 m. Its west 120 m is open sea, 20 m deep, and the brook crosses it once | five crossings: the tram street's stairs, the Long Stair, the steps from the hill, the close from Long Row to High Street, Quarry Road; three narrow paths to doors in the walls (x 38, 88 and 170) can be closed at first; the sea part closed to boats | the whole edge open |
 | The harbour's yard wall, moved out 11 to 35 m round the slip | new height and colliders from `ground/` | |
 | **The tram** | two cars on one rope: one number from 0 to 1 and back, the second car is always 1 minus the first; two minutes a way (2.2 m a second), every quarter of an hour. The player steps on, the screen follows, they step off | bell, brake man, tickets, people getting on |
 | **Walls the player walks behind** | terraces are true steps in the height file: a collider along each top edge, stairs as openings | |
