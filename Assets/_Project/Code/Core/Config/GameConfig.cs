@@ -449,6 +449,9 @@ namespace HiddenHarbours.Core
         [Tooltip("Every new game draws a seed: how long the first week's written weather blows, and what the " +
                  "weather after it must hold for a seed to be taken.")]
         public WorldSeedSettings WorldSeed = WorldSeedSettings.Default;
+        [Tooltip("What each season makes of the wind, the storms and the fog, after the first week.")]
+        public SeasonWeatherSettings SeasonWeather = new SeasonWeatherSettings();
+        public WeatherYear WeatherYear => new WeatherYear(SeasonWeather, StartDayOfYear, DaysPerSeason);
 
         [Header("On-foot / Wading")]
         [Tooltip("Deepest water still WALKABLE on foot (m). At/under this the player wades — walkable but " +

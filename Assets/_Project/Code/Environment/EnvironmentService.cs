@@ -71,7 +71,8 @@ namespace HiddenHarbours.Environment
         private WeatherSeeds WeatherOf(int seed)
         {
             WorldSeedSettings s = _config != null ? _config.WorldSeed : WorldSeedSettings.Default;
-            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours);
+            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours,
+                                    _config != null ? _config.WeatherYear : default);
         }
 
         /// <summary>The first seed, from <paramref name="drawn"/> on, whose weather will do for a new game

@@ -4,16 +4,20 @@ namespace HiddenHarbours.Environment
 {
     /// <summary>
     /// What a seed's weather holds over the seasons ahead, read off the same law that blows it: how many days
-    /// running a dory is kept in, and whether every season has its gale. Pure in (seeds, law, settings).
+    /// running a dory is kept in, whether a season that must have a gale has one, and how far apart they come in
+    /// the first month. Pure in (seeds, law, settings).
     /// </summary>
     public static class SeedWeather
     {
         /// <summary>Looks per in-game hour. The gusts turn over in 0.4 h.</summary>
         public const int LooksPerHour = 2;
+        /// <summary>The same where the space between two gales counts, so that no short one is missed.</summary>
+        public const int FirstMonthLooksPerHour = 4;
 
         /// <summary>Will this weather do for a new game? Stops at the first fault.</summary>
         public static bool WillDo(in WeatherSeeds seeds, in WindProfile law, in WorldSeedSettings s, int daysPerSeason)
         {
+            if (!GalesComeApart(s.GaleAt, in seeds, in law)) return false;
             int inRunning = 0, days = daysPerSeason * s.SeasonsJudged;
             bool gale = false;
             for (int day = 0; day < days; day++)
@@ -22,8 +26,25 @@ namespace HiddenHarbours.Environment
                 if (inRunning > s.MostDaysIn) return false;
                 gale = gale || Blows(day, s.GaleAt, in seeds, in law);
                 if ((day + 1) % daysPerSeason != 0) continue;
-                if (!gale) return false;
+                if (!gale && seeds.Year.MustBlow(day)) return false;
                 gale = false;
+            }
+            return true;
+        }
+
+        /// <summary>Do the first month's gales come as far apart as the seasons' settings ask?</summary>
+        public static bool GalesComeApart(float galeAt, in WeatherSeeds seeds, in WindProfile law)
+        {
+            SeasonWeatherSettings year = seeds.Year.Settings;
+            if (year == null) return true;
+            double last = double.NegativeInfinity;
+            for (int look = 0; look < year.FirstMonthToDay * 24 * FirstMonthLooksPerHour; look++)
+            {
+                double hour = look / (double)FirstMonthLooksPerHour;
+                if (WeatherModel.WindStrength(hour, in seeds, in law) < galeAt) continue;
+                double since = hour - last;
+                if (since > year.GaleIsOverAfterHours && since < year.FirstMonthDaysBetweenGales * 24.0) return false;
+                last = hour;
             }
             return true;
         }

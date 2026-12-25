@@ -58,6 +58,9 @@ namespace HiddenHarbours.Tests.EditMode
         bool _openedHere;
         RoutineStations _stations;
         RoutineLanes _lanes;
+        /// <summary>Drawn numbers spread evenly. A sample that walks by <see cref="WorldSeeds.After"/> meets the seeds
+        /// that walk ends at a second time, and counts those games twice.</summary>
+        const int BetweenDraws = 19_937;
         EnvironmentService _env;
         SerializedObject _envData;
         Object _windBefore;
@@ -250,6 +253,9 @@ namespace HiddenHarbours.Tests.EditMode
         float Sea(int day, double hour) => _env.TideHeightAt(T(day, hour));
         float View(int day, double hour) => _env.VisibilityAt(T(day, hour));
         float Blow(int day, double hour) => _env.WaveWindAt(T(day, hour)).Wind.magnitude;
+
+        float Rain(int day, double hour) => Mathf.InverseLerp(_set.RainSeaFrom, _set.RainSeaFull, _env.SeaState01At(T(day, hour)))
+                                            * Mathf.InverseLerp(_set.RainViewNone, _set.RainViewFull, View(day, hour));
 
         readonly Dictionary<int, float> _lows = new Dictionary<int, float>();
         float LowOf(int day)
@@ -482,7 +488,7 @@ namespace HiddenHarbours.Tests.EditMode
             int drawn = 1000;
             for (int game = 0; game < 40; game++)
             {
-                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
                 foreach (NeighbourTalkDef t in _talks)
                     for (int i = 0; i < t.Lines.Length; i++)
                     {
@@ -506,7 +512,7 @@ namespace HiddenHarbours.Tests.EditMode
             int drawn = 1000;
             for (int game = 0; game < 500; game++)
             {
-                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
                 int day = game % 7;
                 for (int i = 0; i < walkers.Length; i++)
                     Assert.AreEqual(authored[i][day], Stops(PlanOf(walkers[i], day)), $"seed {_env.WorldSeed}, day {day + 1}: {walkers[i].Routine.Id}");
@@ -861,7 +867,7 @@ namespace HiddenHarbours.Tests.EditMode
             int drawn = 1000;
             for (int game = 0; game < 500; game++)
             {
-                InTheGameOf(_env.FairSeed(drawn = WorldSeeds.After(drawn)));
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
                 foreach (ConversationDef c in talks)
                     if (!Enumerable.Range(0, 7).Any(d => PlaysOn(c, d)))
                     {
@@ -897,6 +903,35 @@ namespace HiddenHarbours.Tests.EditMode
             _made.Add(moved);
             moved.EarliestHour = 3f; moved.LatestHour = 3.2f;
             Assert.IsFalse(Enumerable.Range(0, 7).Any(d => PlaysOn(moved, d)), "at three in the morning they are in bed, and this must see it");
+        }
+
+        /// <summary>The overheard talks that speak of the sky or the wind, at every tenth of an hour of a year at which
+        /// one may begin.</summary>
+        [Test]
+        public void EveryTalkOverheard_SpeaksOfWeatherThatIsThere_AllTheYearRound(
+            [Values(WorldSeeds.Authored, 1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(drawn == WorldSeeds.Authored ? drawn : _env.FairSeed(drawn));
+            int said = 0;
+            var save = new NeighbourTalkFakes.Save();
+            foreach (ConversationDef c in Resources.Load<ConversationLibrary>("ConversationLibrary").Conversations
+                         .Where(c => c != null && c.RegionId == Here && (c.When.Wind != 0 || c.When.Sky != 0)))
+            {
+                Assert.That(c.When.Wind, Is.EqualTo((TalkWind)0).Or.EqualTo(TalkWind.Blowing), c.Id + " asks for a wind no sum here checks");
+                Assert.That(c.When.Sky, Is.EqualTo((TalkSky)0).Or.EqualTo(TalkSky.DryToday), c.Id + " asks for a sky no sum here checks");
+                for (int day = 0; day < Year; day++)
+                    for (float h = c.EarliestHour; h <= c.LatestHour; h += 0.1f)
+                    {
+                        (_clock.Day, _clock.Hour) = (day, h);
+                        if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
+                        said++;
+                        string at = $"{c.Id}, seed {_env.WorldSeed}, day {day + 1} at {h:0.0}: ";
+                        if (c.When.Wind != 0) Assert.IsTrue(IsSo("blowing", day, h, save), at + "it is not blowing");
+                        if (c.When.Sky != 0) Assert.IsFalse(AnyIn(day, 0, h, x => Rain(day, x) >= _set.RainFrom), at + "it has rained since midnight");
+                    }
+            }
+            Assert.Greater(said, 0, "and the written Saturday at the least has one");
         }
 
         [Test]

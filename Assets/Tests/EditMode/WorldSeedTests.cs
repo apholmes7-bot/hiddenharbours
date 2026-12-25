@@ -22,12 +22,15 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>Every game its own seed.</b> A New Game draws one and its save keeps it; a load brings it back; no game
     /// leaves its seed to the next. The first week blows the weather it was written on in all of them, the game's
-    /// own from the eighth day without a jump, and no game is given weather that keeps a dory in for long or a
-    /// season without a gale.
+    /// own from the eighth day without a jump, and no game is given weather that keeps a dory in for long or an
+    /// autumn or winter without a gale. The seasons themselves: <see cref="SeasonWeatherTests"/>.
     /// </summary>
     public class WorldSeedTests
     {
         const int Games = 500, Year = 4 * GameConfig.DefaultDaysPerSeason;
+        /// <summary>Drawn numbers spread evenly. A sample that walks by <see cref="WorldSeeds.After"/> meets the seeds
+        /// that walk ends at a second time, and counts those games twice.</summary>
+        const int BetweenDraws = 19_937;
         const string Island = "region.st_peters", Creek = "region.nine_mile_creek";
 
         readonly List<Object> _made = new List<Object>();
@@ -110,14 +113,14 @@ namespace HiddenHarbours.Tests.EditMode
         static WeatherSeeds WeatherOf(int seed)
         {
             WorldSeedSettings s = Config().WorldSeed;
-            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours);
+            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours, Config().WeatherYear);
         }
 
         /// <summary>The seeds of so many new games: drawn numbers, each taken through the game's own judgement.</summary>
         static List<int> GameSeeds(EnvironmentService world, int count)
         {
             var seeds = new List<int>(count);
-            for (int drawn = 1000; seeds.Count < count;) seeds.Add(world.FairSeed(drawn = WorldSeeds.After(drawn)));
+            for (int drawn = 1000; seeds.Count < count;) seeds.Add(world.FairSeed(drawn += BetweenDraws));
             return seeds;
         }
 
@@ -431,7 +434,7 @@ namespace HiddenHarbours.Tests.EditMode
             int unfit = 0;
             for (int i = 0, drawn = 1000; i < Games; i++)
             {
-                drawn = WorldSeeds.After(drawn);
+                drawn += BetweenDraws;
                 if (!SeedWeather.WillDo(WeatherOf(drawn), in law, in s, GameConfig.DefaultDaysPerSeason)) unfit++;
             }
             string[] seasons = { "high summer", "the turn (autumn)", "hard winter", "early spring" };
@@ -469,7 +472,7 @@ namespace HiddenHarbours.Tests.EditMode
                         }
                         if (foggy >= 3 * Looks) fogNow++;
                     }
-                    Assert.GreaterOrEqual(galesNow, 1, $"seed {seed}: {seasons[q]} has no weather");
+                    if (q == 0 || q == 2) Assert.GreaterOrEqual(galesNow, 1, $"seed {seed}: {seasons[q]} has no weather");
                     gales[q].Add(galesNow); work[q].Add(workNow); fog[q].Add(fogNow); mean[q].Add(sum / (28 * 24 * Looks));
                     all += galesNow;
                 }
@@ -485,7 +488,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(unfit, 0, "the judgement turns some away");
             Assert.That(Row(work[0]), Is.Not.Empty);
             Assert.Greater(work.Min(q => q.Min()), 20, "every month leaves a dory three weeks of work");
-            Assert.Less(Math.Abs(gales[1].Average() - gales[3].Average()), 0.5, "the law has no seasons of its own: spring blows as autumn does");
+            Assert.Greater(gales[1].Average(), gales[3].Average() + 1.0, "autumn blows harder than spring");
         }
 
         [Test]

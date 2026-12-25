@@ -130,9 +130,12 @@ namespace HiddenHarbours.Core
         public readonly double AuthoredHours;
         /// <summary>In-game hours after them over which the ocean swell turns to the game's own.</summary>
         public readonly double SwellHours;
+        /// <summary>The seasons the game's own weather runs through.</summary>
+        public readonly WeatherYear Year;
 
-        public WeatherSeeds(int own, int authored, double authoredHours, double swellHours)
+        public WeatherSeeds(int own, int authored, double authoredHours, double swellHours, WeatherYear year = default)
         {
+            Year = year;
             Own = own;
             Authored = authored;
             AuthoredHours = authoredHours;
@@ -143,6 +146,11 @@ namespace HiddenHarbours.Core
 
         /// <summary>One weather from first to last: no change-over to make.</summary>
         public bool AllOwn => Own == Authored || AuthoredHours <= 0.0;
+
+        /// <summary>What the season makes of the weather at an in-game hour. The authored weather has none, so a
+        /// game older than the draw, which holds the authored seed, blows to its end as it always did.</summary>
+        public SeasonWeather SeasonAt(double hours) =>
+            Own == Authored ? SeasonWeather.None : Year.At(hours, AuthoredHours);
 
         /// <summary>
         /// The seed of noise point <paramref name="index"/> on a channel whose authored days end at

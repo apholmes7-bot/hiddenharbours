@@ -32,7 +32,7 @@ namespace HiddenHarbours.Environment
             // Fog is an independent slow channel (unchanged), kept biasable from config.
             double hours = totalSeconds / secondsPerHour;
             float fogN = Channel(hours, Mathf.Max(0.1f, cfg.WeatherChangeHours), 911.0f, in seed) * 0.5f + 0.5f; // 0..1
-            float fog = Mathf.Clamp01(cfg.BaseFogBias + (fogN - 0.5f));
+            float fog = Mathf.Clamp01(cfg.BaseFogBias + seed.SeasonAt(hours).Fog + (fogN - 0.5f));
             visibility = 1f - fog;
         }
 
@@ -91,10 +91,11 @@ namespace HiddenHarbours.Environment
                          + dirN  * p.DirectionWanderDeg * Mathf.Deg2Rad
                          + gustN * p.GustVeerDeg        * Mathf.Deg2Rad;
 
-            float strength = p.MeanStrength
+            SeasonWeather season = seed.SeasonAt(hours);
+            float strength = (p.MeanStrength
                            + strN  * p.StrengthVariability
-                           + gustN * p.GustStrength
-                           + systemFactor * Mathf.Max(0f, p.SystemStrength);
+                           + gustN * p.GustStrength) * season.Wind
+                           + systemFactor * Mathf.Max(0f, p.SystemStrength) * season.Storm;
             // The ceiling is a RAIL, not the tuning (see WindProfile.CalmMaxStrength): the law's own
             // amplitudes are what decide the weather. Through M1 this clamp never once bound.
             strength = Mathf.Clamp(strength, 0f,
