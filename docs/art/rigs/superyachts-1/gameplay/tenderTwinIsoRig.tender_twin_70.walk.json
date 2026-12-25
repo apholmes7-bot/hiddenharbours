@@ -5,7 +5,7 @@
  "hull": "tender_twin_70",
  "label": "Twin-hulled fast boat, 7.0 m",
  "kind": "open",
- "derivedFromRigSha256": "94869f4ec12fb814785dccfe0b4170ea6499e5303b9d72937dd72cb60fc4a4ff",
+ "derivedFromRigSha256": "2f10586de212e901d129a0b0ac3896da24d8591f2ee9dccd2c381936dd74552e",
  "authoring": "Written by the rig: TenderTwinIso.byId('tender_twin_70').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -320,20 +320,12 @@
       2.69
      ],
      [
-      -0.62,
-      2.82
-     ],
-     [
-      -0.8,
-      2.86
-     ],
-     [
-      -0.86,
+      -0.24,
       2.74
      ],
      [
-      -0.36,
-      2.67
+      -0.26,
+      2.61
      ]
     ],
     "note": "the flat deck from bow to bow"
@@ -1096,8 +1088,8 @@
  ],
  "rock": {
   "frames": 8,
-  "rollA": 2.2,
-  "pitchA": 2,
+  "rollA": 2,
+  "pitchA": 1.4,
   "heaveA": 1.4,
   "period": 2.4
  },
