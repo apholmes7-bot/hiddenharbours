@@ -95,11 +95,12 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 ### For the airports and strips (section 12 of the design page)
 
 - **A proposal only.** Nothing here is on the player's sea chart, no airport is drawn, and no region's rectangle moves. The places are in `air.cjs`; `checks/air.cjs` tests them.
-- **Four pieces of new ground**, if the director says yes, each a row for `docs/architecture/world-frame.md`: 1,000 x 200 m north of the city, 1,000 x 200 m south-east of New
-  Scotland's harbour, 1,000 x 180 m south of Kingsbridge, 560 x 140 m north of Hollett's Harbour. The first three each open by one road, the last by a path.
-- **Kingsbridge's** new ground lies inside the room this chart still shows for the city, in the part its artist gave back. If the airport is taken, that room must shrink to
-  the artist's own rectangle first, or two regions overlap.
-- **A fifth, small piece at Port Harding:** the first 90 m of the grass strip lie west of the plan, a corner of 120 x 90 m. The port's artist has level meadow right up to that edge. This chart's own
+- **Three pieces of new ground**, if the director says yes, each a row for `docs/architecture/world-frame.md`: 1,000 x 200 m north of the city, 1,000 x 200 m south-east of New
+  Scotland's harbour, 560 x 140 m north of Hollett's Harbour. The first two each open by one road, the last by a path.
+- **Kingsbridge** needs no new ground: its artist keeps a field for 900 x 30 m free along the plan's south edge (`plan.json`, `reserved.airfield`, on that artist's branch). The runway's clear side
+  reaches 40 m beyond the plan, so whoever draws the country south of it keeps the trees low there.
+- **New Scotland's** artist keeps a second place in mind, on the tops north of the city (`plan.json`, `airfield`, on that artist's branch). This chart's coast would have to move some 200 m north for it.
+- **A fourth, small piece at Port Harding:** the first 90 m of the grass strip lie west of the plan, a corner of 120 x 90 m. The port's artist has level meadow right up to that edge. This chart's own
   ground still shows the low end of an old inlet just outside it, so the corner must be drawn from the port's plan, not from this chart. The port's west edge is shut today: it would open along
   the corner, y -1670 to -1580, and the corner's own three outer sides are shut instead. The strip lies so far west to keep clear of the
   tidal creek, whose head lies 30 m beyond its east end.

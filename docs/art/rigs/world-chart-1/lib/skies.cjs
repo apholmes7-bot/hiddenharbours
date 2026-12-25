@@ -3,9 +3,9 @@
 const F = require('./frame.cjs'), A = require('../air.cjs'), C = require('../cargo.cjs');
 const axis = p => { const h = p.heading * Math.PI / 180; return [Math.sin(h), Math.cos(h)]; };
 /** a runway's ground, or the ground it needs clear about it, as four corners */
-function ground(p, ends = 0, sides = 0) { const k = A.KINDS[p.kind], [u, v] = axis(p), a = k.L / 2 + ends, b = k.W / 2 + sides; return [[-a, -b], [a, -b], [a, b], [-a, b]].map(([s, t]) => [p.at[0] + s * u + t * v, p.at[1] + s * v - t * u]); }
+function ground(p, ends = 0, sides = 0) { const k = A.KINDS[p.kind], [u, v] = axis(p), a = (p.L || k.L) / 2 + ends, b = k.W / 2 + sides; return [[-a, -b], [a, -b], [a, b], [-a, b]].map(([s, t]) => [p.at[0] + s * u + t * v, p.at[1] + s * v - t * u]); }
 /** every place on that ground, so many metres apart */
-function each(p, ends, sides, step, f) { const k = A.KINDS[p.kind], [u, v] = axis(p), a = k.L / 2 + ends, b = k.W / 2 + sides; for (let s = -a; s <= a; s += step) for (let t = -b; t <= b; t += step) f(p.at[0] + s * u + t * v, p.at[1] + s * v - t * u, s, t); }
+function each(p, ends, sides, step, f) { const k = A.KINDS[p.kind], [u, v] = axis(p), a = (p.L || k.L) / 2 + ends, b = k.W / 2 + sides; for (let s = -a; s <= a; s += step) for (let t = -b; t <= b; t += step) f(p.at[0] + s * u + t * v, p.at[1] + s * v - t * u, s, t); }
 const far = (a, b) => Math.hypot(A.PLACES[a].at[0] - A.PLACES[b].at[0], A.PLACES[a].at[1] - A.PLACES[b].at[1]);
 const fly = (a, b) => far(a, b) / A.PLANE.v / 60 + A.PLANE.extra;
 /* the packet's roads as one net: every bend a knot, and a knot too wherever another road's bend lies on the line, or within a dozen metres of it: that is the same road */

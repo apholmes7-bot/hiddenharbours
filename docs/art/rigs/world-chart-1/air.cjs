@@ -6,7 +6,8 @@
 
 /* No paper in the project has a plane. Both numbers are our own guess, for the director to change: not quite twice the speed of the game's fastest road car (the sedan, 13.75 m/s),
    some ten times a boat's; and one minute more for every flight, to run, climb, turn in and stop.
-   The strips' 450 by 18 m were asked for. The airports' 700 by 30 m are our own guess too: enough for a propeller plane of some fifty seats that is built for short runways. */
+   The strips' 450 by 18 m were asked for. The airports' 700 by 30 m are our own guess too: enough for a propeller plane of some fifty seats that is built for short runways.
+   Kingsbridge's own artist has kept ground for 900 by 30 m (L): that is theirs, read from their plan. */
 const PLANE = { v: 24, extra: 1 };
 /* what each kind needs. ends, sides: metres of clear, dry ground beyond the ends and beside the edges */
 const KINDS = {
@@ -24,9 +25,9 @@ const PLACES = {
   NSN: { n: 2, region: 'NSC', kind: 'airport', name: 'New Scotland', at: [5450, -1330], heading: 90, room: [4900, -1412, 5900, -1212], floor: 'paved', where: 'the low woods south-east of the harbour, just south of its plan',
     why: 'the city on the far side of the strait. The city itself is too steep, up to 50 m, but the shore across the harbour is low. Planes come in from the sea, just south of the harbour', short: 'Low woods across the harbour. The city itself is too steep.',
     land: 'trees felled, and the new country kept low, about 5 m, as the drawn corner beside it is. A road round the head of the harbour', landShort: 'trees felled, a new road round the harbour head.', who: 'New Scotland\'s artist: some 350 m of new road down the east side of the harbour. For 80 m of it the small beach reaches the plan\'s edge, so there it needs a low bank, or runs just outside the plan' },
-  KNG: { n: 3, region: 'KNG', kind: 'airport', name: 'Kingsbridge', at: [-3800, -900], heading: 90, room: [-4300, -980, -3300, -800], floor: 'paved', where: 'the forest just south of the city\'s plan',
-    why: 'the city farthest away by sea. One airport serves the west: Port St. Aubin lies over the river from it, and Port Harding is the next bay', short: 'Forest south of the last street. It serves the whole west.',
-    land: 'trees felled. At the plan\'s edge, 85 m from the runway, the ground falls 4 m from west to east. If the new country goes on like that, the runway can lie on it as it is', landShort: 'trees felled. A gentle slope can stay.', who: 'Kingsbridge\'s artist: Bridge Street goes on 60 m, to the south edge of the plan' },
+  KNG: { n: 3, region: 'KNG', kind: 'airport', name: 'Kingsbridge', at: [-3570, -780], heading: 90, L: 900, floor: 'paved', where: 'along the south edge of the city\'s own plan: its artist keeps the ground free for an airfield',
+    why: 'the city farthest away by sea. One airport serves the west: Port St. Aubin lies over the river from it, and Port Harding is the next bay', short: 'Ground its artist keeps free. It serves the whole west.',
+    land: 'nothing: the ground is level already, and falls 4 m from west to east. South of it, where nobody has drawn, the forest stays low for 40 m', landShort: 'nothing. The ground is level already.', who: 'none, the ground is Kingsbridge\'s own. Its artist warns: 36 m behind the last houses, one end only, over the bay, so small planes, by day. Bigger planes would need the empty forest 120 m farther south' },
   OUT: { n: 4, region: 'OUT', kind: 'strip', name: 'Hollett\'s Harbour', at: [4040, 2830], heading: 90, room: [3760, 2760, 4320, 2900], floor: 'gravel', where: 'the bare rock behind the village, just north of its plan',
     why: 'the place farthest north. In Hard Winter and until day 14 of Early Spring no cargo ship calls, for ice. The plane can bring the mail, the doctor and what the shop has run out of', short: 'Bare rock behind the village. Ice stops the cargo ships.',
     land: 'the most work of all: a level shelf cut and filled in the rock, with gravel on it. The drawn rock at the plan\'s edge, 60 m away, goes up and down between 10 and 15 m. No drawn ground changes', landShort: 'a level shelf in the rock, with gravel.', who: 'the harbour\'s artist: a path of some 50 m from the graveyard to the north edge' },
