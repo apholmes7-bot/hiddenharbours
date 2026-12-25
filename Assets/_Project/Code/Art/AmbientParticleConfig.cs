@@ -18,7 +18,7 @@ namespace HiddenHarbours.Art
         public Vector2 AreaHalfSize;
 
         [Header("Density & spawn")]
-        [Tooltip("Baseline mist intensity on a clear, glassy day (0..1) — the faint ambient shimmer that's always there.")]
+        [Tooltip("Baseline mist intensity (0..1) once the weather allows mist at all: at or above ClearVisibility there is none.")]
         [Range(0f, 1f)] public float BaselineIntensity;
         [Tooltip("How much LOW visibility (fog) thickens the mist (added to baseline).")]
         [Range(0f, 2f)] public float FogWeight;

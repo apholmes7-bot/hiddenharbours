@@ -79,6 +79,9 @@ namespace HiddenHarbours.Tests.EditMode
         // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
         // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
         // flat tones and scattered glints on calm water; no march, front, clock or height changed.
+        // The changes after that do move the breaker as drawn: its march step and sheet front bend by _SurfEdgeBend, the wash
+        // lip stands in lobes (_WashLipLobes), a weak crest on a steep shore lays no sheet (_SurfWeakCrest), and old foam keeps
+        // a least wash share at the breaker's outer edge (_SurfShoreResidue.w). Each dial at 0 is the arithmetic before it.
         const string BaseWaterHash = "7cb4defe754babefe225325fe730384beba4e1e20d1c8e83b71f65c804bb935f";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the

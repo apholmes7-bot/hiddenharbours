@@ -50,9 +50,9 @@ The whole point is that the coast moves **together**:
 ### 1. Sea mist / shore spray — `SeaMistEmitter` (self-installing)
 Pooled soft wisps drifting low over the water, kept centred on the camera so a small fixed pool always
 covers what the player sees. **Density** is `AmbientParticleMath.MistIntensity(visibility, seaState, …)`:
-a small `BaselineIntensity` always-on shimmer, **more** when visibility is low (fog) and **more** when
-sea-state is up (spray off the whitecaps) — the same linear sea-state scale the boat wake uses, so mist
-thickens exactly when the sea does. Wisps fade in/out over a soft life envelope and drift on the shared
+nothing at all while visibility is at `ClearVisibility` (0.7) or above. Below that it eases in, reaching its full
+amount at `FogVisibility`: a small `BaselineIntensity`, **more** when visibility is low (fog) and a little **more**
+when sea-state is up. A clear day has no mist, however rough the sea. Wisps fade in/out over a soft life envelope and drift on the shared
 wind. Subtle by default (low `MaxAlpha`).
 
 ### 2. Chimney smoke — `ChimneySmoke` (drop-on + builder hook)
