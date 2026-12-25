@@ -60,7 +60,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private FishingState _rod;
         private int _caught, _sentBack;
         private bool _autoBindWas;
-        private bool _wroteASave;
+        private static string _ownSave;   // the file this class made for itself, when it was given none
         // The canvases that live on between cases, as they were before a picture was taken of them.
         private readonly List<(Canvas Canvas, int Order, int Layer, float Distance)> _overlays =
             new List<(Canvas, int, int, float)>();
@@ -112,7 +112,15 @@ namespace HiddenHarbours.Tests.PlayMode
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) _out = null;
             if (!string.IsNullOrEmpty(_out)) Directory.CreateDirectory(_out);
             _autoBindWas = NpcPotBoats.AutoBind;
-            _wroteASave = false;
+            // Never the player's own file: with no redirect given, this class makes its own.
+            if (SaveStore.ActivePath == SaveStore.DefaultPath)
+            {
+                _ownSave = Path.Combine(Application.temporaryCachePath, "fishing-as-a-new-player", "savegame.json");
+                System.Environment.SetEnvironmentVariable(SaveStore.TestRunSaveVariable, _ownSave);
+                foreach (SaveService running in Object.FindObjectsByType<SaveService>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    running.Open(SaveStore.ActivePath);   // one already up would write where it was opened
+            }
+            Assert.AreNotEqual(SaveStore.DefaultPath, SaveStore.ActivePath, "this class never touches the player's save");
             CastActionClaim.Reset();
             EventBus.Subscribe<DevNotice>(OnNotice);
             EventBus.Subscribe<InnerVoiceCue>(OnVoice);
@@ -171,7 +179,8 @@ namespace HiddenHarbours.Tests.PlayMode
             QuestNoteFootprint.Reset();
             InteractionGate.Reset();
             GameServices.Reset();
-            if (_wroteASave && File.Exists(SaveStore.DefaultPath)) File.Delete(SaveStore.DefaultPath);   // none was there before
+            // A redirect this class made stays for the rest of the run: the quit writes too.
+            if (_ownSave != null && File.Exists(_ownSave)) File.Delete(_ownSave);
             LogAssert.ignoreFailingMessages = false;
             yield return null;
         }
@@ -339,7 +348,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(300_000)]
         public IEnumerator FromTheDory_WithNoBaitLeft_ThePotIsPutAwayEmpty()
         {
-            yield return Begin(onTheSlip: false, wantsItsOwnSave: false);
+            yield return Begin(onTheSlip: false);
             yield return BoardHer();
             yield return PutHerInDeepWater();
             _save.Current.BaitStock.RemoveAll(b => b.BaitId == "bait.fish_scrap");
@@ -409,6 +418,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Frames(10);
             Say($"at her berth: the key offers {InteractVerb.CurrentCandidateId}");
             yield return Shoot("40-at-her-berth", _player.position);
+            yield return Tap(Key.E);
+            Assert.IsTrue(InteractChooser.IsOpen, "with the rod in his hand the press asks: aboard, or set it down here");
+            Assert.AreEqual(2, InteractChooser.Rows.Count);
+            StringAssert.Contains("down", InteractChooser.Rows[1].Label, "and setting it down is one of the two");
+            yield return Shoot("40b-aboard-or-down", _player.position);
             yield return Tap(Key.E);
             yield return Frames(200);
             boats.TryGetBoat(def.Id, out _, out hull, out pose);
@@ -574,15 +588,10 @@ namespace HiddenHarbours.Tests.PlayMode
 
         // ---- the world --------------------------------------------------------------------------------
 
-        private IEnumerator Begin(bool onTheSlip, bool wantsItsOwnSave = true)
+        private IEnumerator Begin(bool onTheSlip)
         {
             LogAssert.ignoreFailingMessages = true;   // the region logs decor complaints of its own
-            if (SaveStore.ActivePath == SaveStore.DefaultPath)
-            {
-                if (wantsItsOwnSave || File.Exists(SaveStore.DefaultPath))
-                    Assert.Ignore("SKIPPED: HH_TEST_RUN_SAVE is not set, and this case leaves the title.");
-                _wroteASave = true;
-            }
+
             yield return SceneSettle.Load(StPeters, LoadSceneMode.Single);
             yield return Frames(4);
             foreach (ArrivalOpening o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsInactive.Include, FindObjectsSortMode.None)) o.enabled = false;
