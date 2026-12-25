@@ -10,24 +10,29 @@ P.seam = { x0: edge.x0, step: edge.step, bed: edge.bed };
 
 /* ---- the lip of the land. From the west edge along the open cliffs, in through the gap, round the bowl, back by the Black Wall, and east ---- */
 P.coast = [
-  [-401, 28], [-372, 22], [-352, 30], [-330, 18], [-306, 4], [-284, 8], [-268, 24], [-250, 36], [-226, 30], [-210, 14], [-190, 0], [-164, -6], [-140, 2], [-124, 16], [-104, 21], [-86, 9], [-62, -4], [-36, -9], [-10, -13], [14, -13], [28, -15.6], [40, -15], [47.6, -12.4],
-  /* the gap, west side; the inside corner; the back of the west head, which shows its top only */
-  [51.2, -7], [52.2, 0], [51.4, 6], [49.6, 12], [47.8, 18], [44.2, 26.6], [34, 33], [20, 39], [6, 46], [-8, 55], [-18, 62], [-24, 69], [-32, 80], [-46, 88], [-64, 90], [-86, 88], [-106, 92], [-124, 96], [-144, 97], [-152, 100],
+  [-401, 28], [-372, 22], [-352, 30], [-330, 18], [-306, 4], [-284, 8], [-268, 24], [-250, 36], [-226, 30], [-210, 14], [-190, 0], [-164, -6], [-140, 2], [-124, 16], [-104, 21], [-86, 9], [-62, -4], [-36, -9], [-10, -13], [14, -13], [28, -13.8], [40, -13.2], [46.4, -12.2],
+  /* the gap, west side: a low buttress, the wall behind it, a wet cleft, and the next buttress in it: each overlaps the one behind, so a face is always in the picture. Then the inside corner,
+     and the back of the west head, which shows its top only */
+  [47, -8.6], [52.3, -5.4], [52.6, 2], [52, 6.6], [48, 8.4], [43.2, 9.6], [43.4, 20], [47, 22.6], [45, 26], [34, 33], [20, 39], [6, 46], [-8, 55], [-18, 62], [-24, 69], [-32, 80], [-46, 88], [-64, 90], [-86, 88], [-106, 92], [-124, 96], [-144, 97], [-152, 100],
   /* the village shore, west to east */
   [-152, 117.5], [-138, 119], [-126, 121.5], [-124, 134.4], [-112, 136.6], [-104, 138], [-102, 151], [-88, 155], [-72, 161], [-54, 167], [-38, 170], [-18, 173], [2, 174.5], [40, 174.5], [72, 174], [82, 168], [90, 158],
   /* the east end of the bowl and the back of the Black Wall */
   [88, 148], [80, 138], [64, 130], [48, 126], [30, 122], [16, 119], [6, 116], [-3, 114], [-9, 110],
   /* the corner: low rock, then the wall itself */
   [-10.4, 104], [-10, 96.4], [-5, 91.4], [3, 88.6], [12, 87], [22, 81.6], [38, 75.6], [54, 71], [70, 66], [84, 59], [92, 50],
-  /* the elbow's east side and the gap's */
-  [91, 41], [84, 31], [75.6, 23.4], [73.4, 14], [73.4, 4], [73.6, -6], [74.4, -14], [79.4, -22], [88, -27], [102, -28.6], [126, -20], [148, -8], [170, -4], [196, -12], [220, -22], [246, -18], [268, 0], [290, 10], [316, 4], [340, -10], [366, -14], [384, -2], [401, 4],
+  /* the elbow's east side and the gap's, broken the same way */
+  [91, 41], [84, 31], [75, 25.6], [71.8, 20.8], [71.8, 16.4], [79.6, 13.6], [79.8, 4.6], [72.4, 3.4], [72.4, -6], [72, -11.6], [79.4, -15.8], [81, -20], [88, -27], [102, -28.6], [126, -20], [148, -8], [170, -4], [196, -12], [220, -22], [246, -18], [268, 0], [290, 10], [316, 4], [340, -10], [366, -14], [384, -2], [401, 4],
   [401, 281], [-401, 281]];
+P.gate = [[34, -34], [94, -34], [94, 32], [34, 32]];
 P.village = [[-196, 96], [-196, 248], [112, 248], [112, 112], [30, 112], [30, 84], [-16, 84], [-60, 92]];
 
 /* ---- the shelves: flat rock, where the rock allows a house. z: how high; later ones win ---- */
 P.shelves = [
   /* the west head, for the light */
-  { id: 'shelf.hol_light', poly: [[0, -11.4], [14, -11], [28, -13.4], [39, -12.8], [47, -10], [50, -5], [50.6, 2], [48, 8], [24, 14], [0, 10]], z: 14 },
+  { id: 'shelf.hol_light', shore: true, poly: [[0, -11.4], [14, -11], [28, -12.6], [39, -12.2], [46.6, -11.4], [46.8, 1], [55, 3.6], [55, 9], [24, 14], [0, 10]], z: 14 },
+  /* the buttresses of the gap */
+  { id: 'shelf.hol_tooth_w', shore: true, poly: [[46.4, -10], [55, -8], [55, 3.6], [46.8, 1]], z: 6.6 }, { id: 'shelf.hol_tooth_w2', shore: true, poly: [[38, 18], [44, 16], [50, 20], [49, 27], [42, 31], [37, 26]], z: 11.4 },
+  { id: 'shelf.hol_tooth_e', shore: true, poly: [[69, -8], [82, -18], [82, -6.4], [69, -.6]], z: 8 }, { id: 'shelf.hol_tooth_e2', shore: true, poly: [[69, -.6], [82, -6.4], [88, -6], [88, 5.4], [69, 5.4]], z: 15 }, { id: 'shelf.hol_tooth_e3', shore: true, poly: [[69, 17], [80, 12.4], [90, 12], [90, 27], [74, 28]], z: 12.4 },
   /* at the water */
   { id: 'shelf.hol_yard', poly: [[-186, 102], [-176, 100.6], [-150, 97], [-146, 113], [-149, 131], [-152, 140], [-170, 140], [-184, 130], [-191, 116]], shore: true, z: 3.4, rough: .16 },
   { id: 'shelf.hol_shore_a', shore: true, poly: [[-156, 112], [-138, 114], [-120, 116], [-118, 130], [-120, 134], [-122, 144], [-142, 142], [-157, 139], [-160, 130]], z: 3.4, rough: .2 },
@@ -107,7 +112,7 @@ P.walks = [
 /* footpaths worn into the rock and the moss, a stake or a painted stone where they are hard to see */
 const F = (id, name, width, pts, z, o) => Object.assign({ id: 'path.hol_' + id, name, width, pts, z }, o);
 P.paths = [
-  F('light', 'round the harbour to the light', 1.3, [[-160, 124.4], [-179, 124.4], [-189, 116], [-196, 106], [-190, 92], [-166, 82], [-128, 79], [-92, 72], [-62, 58], [-40, 38], [-18, 16], [4, -2], [20, -6.6], [44.4, -5]], [3.5, 3.5, 4.2, 6.8, 9.6, 11, 11.4, 11.8, 12.2, 12.6, 13.4, 14, 14, 14]),
+  F('light', 'round the harbour to the light', 1.3, [[-160, 124.4], [-179, 124.4], [-189, 116], [-196, 106], [-190, 92], [-166, 82], [-128, 79], [-92, 72], [-62, 58], [-40, 38], [-18, 16], [4, -2], [20, -6.6], [38, -7], [43.4, -1], [46.6, 3.2]], [3.5, 3.5, 4.2, 6.8, 9.6, 11, 11.4, 11.8, 12.2, 12.6, 13.4, 14, 14, 14, 14, 14]),
   F('corner', 'round the east end to the corner', 1.3, [[84, 180], [102, 178], [110, 164], [108, 146], [98, 130], [82, 120], [60, 112], [40, 106.6], [20, 107.4]], [3.4, 3.6, 6, 8.4, 9.6, 10.4, 10.6, 9.6, 8.1]),
   F('lookout', 'to the lookout over the ice', 1.2, [[110, 164], [134, 170], [160, 160], [180, 134], [188, 104], [200, 78], [196, 46], [184, 20], [178, 6]], [6, 9.4, 13.4, 17.6, 21.4, 25, 21, 16.4, 14.6]),
   F('high', 'along the upper shelf', 1.3, [[13, 210], [2, 209.4], [-20, 207.2], [-42, 203.8], [-51, 202.4], [-60, 200.4], [-76, 195], [-92, 189.4], [-106, 186], [-118, 178.4], [-124, 172], [-126, 164], [-134, 159], [-141, 157.4], [-168, 157]], 12.4),
@@ -122,7 +127,7 @@ P.paths = [
    posts: how far the floor stands out over the drop, true metres; the posts go down to the rock below ---- */
 const L = (id, what, x, y, w, d, h, z, o) => Object.assign({ id: 'lot.hol_' + id, what, at: [x, y], size: [w, d], h, z, faces: 'S' }, o);
 P.lots = [
-  L('light', 'the light', 47, -3.4, 3.6, 3.6, 8.6, 14, { group: 'head' }), L('keeper', 'the light keeper\'s house', 30, -4.6, 8.2, 6, 6.4, 14, { group: 'head' }),
+  L('light', 'the light', 49.6, 4, 3.6, 3.6, 8.6, 14, { group: 'head' }), L('keeper', 'the light keeper\'s house', 30, -4.6, 8.2, 6, 6.4, 14, { group: 'head' }),
   L('yard', 'the yard\'s one shed, on the rock', -172, 116, 11, 8, 6.2, 3.4, { group: 'yard' }),
   ...Object.entries(STAGE).map(([k, [x, y]], i) => L(k, 'a fishing stage: its shed', x - 1.1, y, 5.4, 5, 4.4, 3.3, { group: 'stages', posts: 6 })),
   L('store_a', 'a store: nets and twine', -146.4, 126.4, 6.4, 5, 4.2, 3.6, { group: 'stores' }), L('store_b', 'a store: salt and barrels', -116.4, 143.2, 6, 5, 4.2, 3.6, { group: 'stores' }), L('store_c', 'a store, two storeys: twine loft over salt', -92, 161.4, 6.2, 5.4, 6.2, 3.6, { group: 'stores' }), L('store_d', 'a store: boat gear', -25.6, 180, 7, 5, 4.4, 3.6, { group: 'stores' }),
@@ -151,7 +156,7 @@ P.quays = [{ id: 'wall.hol_wharf', a: [4, 168], b: [76, 168], top: 3.4, name: 't
 P.slip = { id: 'slip.hol', axis: 'east and west', y: 107, half: 1.9, foot: { x: -138, z: -2.4 }, head: { x: -166, z: 3.4 }, level: { from: -166, z: 3.4 }, cradle: -160, length: 28, slope: '1 in 4.8', takes: 'open boats to 10 m, up to 1.2 m draught, at the top of the tide', winch: [-180, 107] };
 const B = (id, what, x0, x1, y, max, draught, o) => Object.assign({ id: 'berth.hol_' + id, what, x: [x0, x1], y, heading: 'E', abreast: 1, maxLength: max, maxDraught: draught }, o);
 P.berths = [
-  B('packet', 'the coastal packet, on her day', 7, 71, 168, 60, 5, { beam: 10.4, use: 'one day in the week; the rest of the week it is anybody\'s' }),
+  B('packet', 'the coastal packet, on her day', 7, 71, 168, 60, 5, { beam: 10.4, heading: 'W', use: 'one day in the week; the rest of the week it is anybody\'s' }),
   B('wharf_a', 'the wharf, west end', 6, 26, 168, 15, 1.45, { beam: 5, not_when: 'packet' }), B('own', 'your own berth: the middle of the wharf', 27, 47, 168, 15, 1.45, { beam: 5, own: true, not_when: 'packet', note: 'on the packet\'s day you lie at the lighter\'s mooring, or outside her' }), B('wharf_b', 'the wharf, east end', 48, 75, 168, 25, 2.9, { beam: 7, not_when: 'packet' }),
   B('lighter', 'the lighter, at the wharf\'s west end', -8.4, 3, 167.6, 9, .9, { beam: 3.6, use: 'lies along the rock on two rings' }),
   B('stage_1', 'the first stage\'s head', -143, -135, 113.8, 8.4, .8, { beam: 2.6 }), B('stage_2', 'the second stage\'s head', -115.4, -107.4, 131, 8.4, .8, { beam: 2.6 }), B('stage_3', 'the third stage\'s head', -94, -86, 149.2, 8.4, .8, { beam: 2.6 }), B('stage_4', 'the fourth stage\'s head', -73, -65, 155.8, 8.4, .8, { beam: 2.6 }), B('stage_5', 'the fifth stage\'s head', -50, -42, 163.4, 8.4, .8, { beam: 2.6 }), B('stage_6', 'the corner stage\'s head', -3.5, 4.5, 84.4, 8.4, .8, { beam: 2.6 })];
@@ -160,7 +165,7 @@ P.marks = [
   { id: 'mark.hol_white', what: 'the white mark: a square of whitewash on the Black Wall, renewed every spring', at: [60, 65.6], z: 6, seen: 'from the sea through the middle of the gap, and from nowhere else' },
   { id: 'mark.hol_cairn', what: 'the cairn over the east head', at: [92, -14], z: 14, seen: 'from the south, 2 km' },
   { id: 'mooring.hol_outer', what: 'the big mooring buoy', at: [262, -160], z: 0, light: 'white, quick flash (proposed)' }];
-P.light = { id: 'light.hol', at: [47, -3.4], ground: 14, h: 8.6, shows: 'white to seaward, red over the sunker (proposed)', flash: 'two short, one long, every ten seconds (proposed)' };
+P.light = { id: 'light.hol', at: [49.6, 4], ground: 14, h: 8.6, shows: 'white to seaward, red over the sunker (proposed)', flash: 'two short, one long, every ten seconds (proposed)' };
 
 /* ---- land use ---- */
 P.flakes = [ // fish drying on boughs. at: the middle of the front edge; size: true metres; the poles are cut to the rock, so the rock may be uneven
@@ -178,7 +183,7 @@ P.doors = [{ id: 'door.hol_gannet_head', kind: 'sea', edge: 'south, the whole wa
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.hol_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
-P.scenes = [S(1, 'ice', 'the ice outside', 58, -92, 'day', { season: 'spring' }), S(2, 'gap', 'the gap', 62.4, -10, 'day'), S(3, 'opening', 'the bowl opening', -1, 98, 'day'), S(4, 'stages', 'stages at work', -72, 162, 'day'), S(5, 'flakes', 'fish on the flakes', -48, 177, 'day'),
+P.scenes = [S(1, 'ice', 'the ice outside', 58, -92, 'day', { season: 'spring' }), S(2, 'gap', 'the gap', 60.6, 4.4, 'day'), S(3, 'opening', 'the bowl opening', -1, 98, 'day'), S(4, 'stages', 'stages at work', -72, 162, 'day'), S(5, 'flakes', 'fish on the flakes', -48, 177, 'day'),
   S(6, 'packet', 'the shop on the packet\'s day', 26, 176, 'day'), S(7, 'berries', 'berries on the barrens', -197, 209, 'day', { season: 'autumn' }), S(8, 'fog', 'the fog lifting', -111, 136, 'fog'), S(9, 'storm', 'a storm, the lines doubled', 40, 168, 'storm', { season: 'autumn' }), S(10, 'winter', 'a winter night', -100, 172, 'night', { season: 'winter' })];
 
 
@@ -203,6 +208,6 @@ P.stands = [
   /* nets, the walks, the houses */
   N('store_a', 'net mender', -148, 125, 13, 17, 'all', 'in the lee of the store; inside in winter'), N('store_d', 'boat owner', -29, 179, 13, 16, 'sp', 'painting oars'), N('wash', 'neighbour', -157, 145, 9, 11, 'all', 'at the line, on a dry day'), N('house_13', 'neighbour', -77, 180, 15, 17, 'all', 'on the step, knitting'), N('hens', 'neighbour', -100.6, 173.8, 7, 7.5, 'all', 'feeding hens'), N('water_a', 'child', -61.4, 210, 7.5, 8, 'all', 'two pails and a hoop, from the well pond'), N('wood', 'neighbour', -152, 158.8, 15, 17, 'au wi', 'at the woodpile'), N('garden', 'gardener', -186, 135, 16, 19, 'sp su', 'among the potatoes'), N('garden_b', 'gardener', 23, 211.6, 16, 19, 'sp su', 'the same, behind the hall'),
   /* the hill */
-  N('school', 'teacher', -31, 207.8, 8.5, 15.5, 'sp au wi', 'at the door with the bell; inside after'), N('school_a', 'child', -26, 206.6, 12, 13, 'sp au wi', 'at play'), N('school_b', 'child', -23.6, 207.2, 12, 13, 'sp au wi', 'at play'), N('school_c', 'child', -36.6, 206.4, 12, 13, 'sp au wi', 'at play'), N('church', 'sexton', -3, 225, 9, 10, 'all', 'sweeping the step; rings on Sunday and in fog'), N('goats', 'goat keeper', -150, 219.4, 6.5, 8, 'all', 'milking, and again at six'), N('berries_a', 'picker', -196, 207.4, 10, 16, 'au', 'with a pail'), N('berries_b', 'picker', -202, 209.6, 10, 16, 'au', 'with a pail and an opinion'), N('berries_c', 'child', -192, 209.6, 10, 16, 'au', 'eating more than it picks'), N('lookout', 'watcher', 178, 7, 6, 18, 'sp', 'somebody is always at the lookout when the ice is in'), N('light', 'light keeper', 43.6, -4.4, 17, 18, 'all', 'lighting up; also at dawn'), N('light_b', 'light keeper', 27, -5.8, 11, 12, 'all', 'at the house'),
+  N('school', 'teacher', -31, 207.8, 8.5, 15.5, 'sp au wi', 'at the door with the bell; inside after'), N('school_a', 'child', -26, 206.6, 12, 13, 'sp au wi', 'at play'), N('school_b', 'child', -23.6, 207.2, 12, 13, 'sp au wi', 'at play'), N('school_c', 'child', -36.6, 206.4, 12, 13, 'sp au wi', 'at play'), N('church', 'sexton', -3, 225, 9, 10, 'all', 'sweeping the step; rings on Sunday and in fog'), N('goats', 'goat keeper', -150, 219.4, 6.5, 8, 'all', 'milking, and again at six'), N('berries_a', 'picker', -196, 207.4, 10, 16, 'au', 'with a pail'), N('berries_b', 'picker', -202, 209.6, 10, 16, 'au', 'with a pail and an opinion'), N('berries_c', 'child', -192, 209.6, 10, 16, 'au', 'eating more than it picks'), N('lookout', 'watcher', 178, 7, 6, 18, 'sp', 'somebody is always at the lookout when the ice is in'), N('light', 'light keeper', 46.2, 3, 17, 18, 'all', 'lighting up; also at dawn'), N('light_b', 'light keeper', 27, -5.8, 11, 12, 'all', 'at the house'),
   /* evening */
   N('fiddle', 'fiddler', -3, 194.2, 19, 23, 'wi au', 'in the hall on a Saturday; on the step in summer'), N('hall', 'neighbour', 2, 194.2, 19, 23, 'wi au', 'out for air'), N('hall_b', 'neighbour', 3.4, 193.9, 19, 23, 'wi au', 'the same')];

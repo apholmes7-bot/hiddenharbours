@@ -162,39 +162,51 @@
    ],
    [
     28,
-    -15.6
+    -13.8
    ],
    [
     40,
-    -15
+    -13.2
    ],
    [
-    47.6,
-    -12.4
+    46.4,
+    -12.2
    ],
    [
-    51.2,
-    -7
+    47,
+    -8.6
    ],
    [
-    52.2,
-    0
+    52.3,
+    -5.4
    ],
    [
-    51.4,
-    6
+    52.6,
+    2
    ],
    [
-    49.6,
-    12
+    52,
+    6.6
    ],
    [
-    47.8,
-    18
+    48,
+    8.4
    ],
    [
-    44.2,
-    26.6
+    43.2,
+    9.6
+   ],
+   [
+    43.4,
+    20
+   ],
+   [
+    47,
+    22.6
+   ],
+   [
+    45,
+    26
    ],
    [
     34,
@@ -409,28 +421,44 @@
     31
    ],
    [
-    75.6,
-    23.4
+    75,
+    25.6
    ],
    [
-    73.4,
-    14
+    71.8,
+    20.8
    ],
    [
-    73.4,
-    4
+    71.8,
+    16.4
    ],
    [
-    73.6,
+    79.6,
+    13.6
+   ],
+   [
+    79.8,
+    4.6
+   ],
+   [
+    72.4,
+    3.4
+   ],
+   [
+    72.4,
     -6
    ],
    [
-    74.4,
-    -14
+    72,
+    -11.6
    ],
    [
     79.4,
-    -22
+    -15.8
+   ],
+   [
+    81,
+    -20
    ],
    [
     88,
@@ -504,6 +532,7 @@
   "shelves": [
    {
     "id": "shelf.hol_light",
+    "shore": true,
     "poly": [
      [
       0,
@@ -515,27 +544,27 @@
      ],
      [
       28,
-      -13.4
+      -12.6
      ],
      [
       39,
-      -12.8
+      -12.2
      ],
      [
-      47,
-      -10
+      46.6,
+      -11.4
      ],
      [
-      50,
-      -5
+      46.8,
+      1
      ],
      [
-      50.6,
-      2
+      55,
+      3.6
      ],
      [
-      48,
-      8
+      55,
+      9
      ],
      [
       24,
@@ -547,6 +576,137 @@
      ]
     ],
     "z": 14
+   },
+   {
+    "id": "shelf.hol_tooth_w",
+    "shore": true,
+    "poly": [
+     [
+      46.4,
+      -10
+     ],
+     [
+      55,
+      -8
+     ],
+     [
+      55,
+      3.6
+     ],
+     [
+      46.8,
+      1
+     ]
+    ],
+    "z": 6.6
+   },
+   {
+    "id": "shelf.hol_tooth_w2",
+    "shore": true,
+    "poly": [
+     [
+      38,
+      18
+     ],
+     [
+      44,
+      16
+     ],
+     [
+      50,
+      20
+     ],
+     [
+      49,
+      27
+     ],
+     [
+      42,
+      31
+     ],
+     [
+      37,
+      26
+     ]
+    ],
+    "z": 11.4
+   },
+   {
+    "id": "shelf.hol_tooth_e",
+    "shore": true,
+    "poly": [
+     [
+      69,
+      -8
+     ],
+     [
+      82,
+      -18
+     ],
+     [
+      82,
+      -6.4
+     ],
+     [
+      69,
+      -0.6
+     ]
+    ],
+    "z": 8
+   },
+   {
+    "id": "shelf.hol_tooth_e2",
+    "shore": true,
+    "poly": [
+     [
+      69,
+      -0.6
+     ],
+     [
+      82,
+      -6.4
+     ],
+     [
+      88,
+      -6
+     ],
+     [
+      88,
+      5.4
+     ],
+     [
+      69,
+      5.4
+     ]
+    ],
+    "z": 15
+   },
+   {
+    "id": "shelf.hol_tooth_e3",
+    "shore": true,
+    "poly": [
+     [
+      69,
+      17
+     ],
+     [
+      80,
+      12.4
+     ],
+     [
+      90,
+      12
+     ],
+     [
+      90,
+      27
+     ],
+     [
+      74,
+      28
+     ]
+    ],
+    "z": 12.4
    },
    {
     "id": "shelf.hol_yard",
@@ -2408,8 +2568,8 @@
   "light": {
    "id": "light.hol",
    "at": [
-    47,
-    -3.4
+    49.6,
+    4
    ],
    "ground": 14,
    "h": 8.6,
@@ -2486,7 +2646,7 @@
      71
     ],
     "y": 168,
-    "heading": "E",
+    "heading": "W",
     "abreast": 1,
     "maxLength": 60,
     "maxDraught": 5,
@@ -3827,8 +3987,16 @@
      -6.6
     ],
     [
-     44.4,
-     -5
+     38,
+     -7
+    ],
+    [
+     43.4,
+     -1
+    ],
+    [
+     46.6,
+     3.2
     ]
    ],
    "z": [
@@ -3843,6 +4011,8 @@
     12.2,
     12.6,
     13.4,
+    14,
+    14,
     14,
     14,
     14
@@ -4225,8 +4395,8 @@
     "id": "lot.hol_light",
     "what": "the light",
     "at": [
-     47,
-     -3.4
+     49.6,
+     4
     ],
     "size": [
      3.6,
@@ -4239,25 +4409,25 @@
     "art": "new",
     "footprint": [
      [
-      45.2,
-      -3.4
+      47.8,
+      4
      ],
      [
-      48.8,
-      -3.4
+      51.4,
+      4
      ],
      [
-      48.8,
-      -1.085
+      51.4,
+      6.315
      ],
      [
-      45.2,
-      -1.085
+      47.8,
+      6.315
      ]
     ],
     "door": [
-     47,
-     -4.2
+     49.6,
+     3.2
     ]
    },
    {
@@ -7228,8 +7398,8 @@
     "id": "stand.hol_light",
     "job": "light keeper",
     "at": [
-     43.6,
-     -4.4
+     46.2,
+     3
     ],
     "hours": [
      17,
@@ -7342,10 +7512,10 @@
     "id": "keyscene.hol_gap",
     "name": "the gap",
     "box": [
-     49.9,
-     74.9,
-     -17,
-     -3
+     48.1,
+     73.1,
+     -2.6,
+     11.4
     ],
     "hour": "day"
    },
@@ -7794,7 +7964,7 @@
  "stats": {
   "texels": 1792000,
   "heightRange": [
-   -40.494,
+   -40.523,
    26.013
   ],
   "waterShare": {
@@ -7803,16 +7973,16 @@
    "spring_high": 0.537
   },
   "paintM2": {
-   "Silt": 222080.75,
-   "Ledge": 101579.5,
-   "Heath": 98051.5,
-   "Shelf": 8833.5,
-   "Irishmoss": 6305.5,
+   "Silt": 222075.75,
+   "Ledge": 101664.5,
+   "Heath": 98003,
+   "Shelf": 8828,
+   "Irishmoss": 6283.75,
    "Woodsfloor": 4312,
-   "Rockweed": 2467.5,
-   "Grass": 2081.25,
+   "Rockweed": 2490,
+   "Grass": 2051.25,
    "Sedge": 1397.75,
-   "Dirt": 396.75,
+   "Dirt": 400,
    "Shingle": 248.75,
    "Tilled": 245.25
   }
@@ -7822,9 +7992,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2734974,
-   "fileSha256": "fab95182f91a8ac35a463010693b17913e3ff3a084e6381f8fec629137458dae",
-   "pixelsSha256": "243c09378f6a3f92223406cdf7a9b2237509d9ece149f11ad7e36ca013383e84"
+   "fileBytes": 2734518,
+   "fileSha256": "80113e959b43fd6fbe6d3a462a81ed8ba97d36a0ec36dfae0d9b8525be6b10c1",
+   "pixelsSha256": "f5735eb9005a4f1f3d383b2ba76ab51ee2f3928b897cc0b132f82df6a8dc3d8b"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -7838,17 +8008,17 @@
    "file": "HollettsHarbourSplatA.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Grass, Marram, Sand, Shingle",
-   "fileBytes": 13188,
-   "fileSha256": "3f87a766e398e7c0da4d038240c605e201d68a715ced8104594db8bcaa0cbcde",
-   "pixelsSha256": "66859965c823fb24f781d3705a9bd51329ede222e07cd6890f654a6517642a3e"
+   "fileBytes": 13164,
+   "fileSha256": "38fc735b908a0e8f476b44b8f7e4569990417c7acbf04b71feb508abba43d659",
+   "pixelsSha256": "a19cd7947af00a9f401746fe4acf88f9a2cc1c86d9ccb5421313dc4dbfa70418"
   },
   "splatB": {
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19491,
-   "fileSha256": "22ba4e9ffd18eb4dcf907547d9849815f5cf98ea0e3cb976c2a1b7b08a953c66",
-   "pixelsSha256": "27f7985847a63626f6499f193fb9c3e3fec8ad1bddddf0ad6fba2c99bc5c5cee"
+   "fileBytes": 19499,
+   "fileSha256": "5e09093c71ab62567bfa7cdcc4d57d65a15b8ad3a6bb79b596d83fe7dbd483f1",
+   "pixelsSha256": "5c16e5456e3cc66e076d86525380d1244631484559f5904c34829523db222d3f"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -7862,25 +8032,25 @@
    "file": "HollettsHarbourSplatD.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ledge, Rockweed, Musselbed, Oysterreef",
-   "fileBytes": 79348,
-   "fileSha256": "c3af19bbe9d62df638fd48e2877a10de3c1f48b9ee5e8c5d300e8c1605df673f",
-   "pixelsSha256": "c91ff6146b8059e0fc8eb036fc590879b71702c44ce68cee7c3ff03a73dc5a5f"
+   "fileBytes": 79356,
+   "fileSha256": "41ea1061917c564934d440174937f69623dc4948745225baf7e45464fe62e322",
+   "pixelsSha256": "761445c632270aae943f155d1090b6461c757ad8a95031d2b3bdb8dd84f785b0"
   },
   "splatE": {
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17514,
-   "fileSha256": "d41258f905d9c641014e804266819a7161004587fe3501b3074da525308fca62",
-   "pixelsSha256": "86084e6973e279e60322e500b7909fe70844580ed47a67c69bd20d6c3d3323f5"
+   "fileBytes": 17535,
+   "fileSha256": "5667af90c8378b663816bab3c0cf343c608fd9ae6d3b0d0a3277759b23ea1599",
+   "pixelsSha256": "754cf604169a565a6673c9ed348c2d3391771c29cab8a7018327165bac97eda4"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Path, Woodsfloor, Heath, Tilled",
-   "fileBytes": 138345,
-   "fileSha256": "24894157f17e0441e9a081578cc2755b7c19ab9ab6ece3006562315228accf20",
-   "pixelsSha256": "94fa02c26bd81c50decb9ecbfeba9913a1e569718a814839c588d86ea0391c6e"
+   "fileBytes": 138212,
+   "fileSha256": "55690c4f336804a65f538850fab95d759956e353c1419acca9de484ce664ec07",
+   "pixelsSha256": "ff01c2394bed0243c3bec5ca1f214389a8ec841d73023e97f5c3e96c356a2b04"
   }
  }
 }

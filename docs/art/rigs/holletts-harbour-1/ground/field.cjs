@@ -47,7 +47,7 @@ const seam = (x) => { const s = P.seam, i = clamp((x - s.x0) / s.step, 0, s.bed.
 /* ---- the land as laid out: country, then the shelves, sheer at every edge ---- */
 const warp = (x, y, a) => [x + (vn(x / 9, y / 8, 31) - .5) * a * 1.3, y + (vn(x / 4.6, y / 5.4, 32) - .5) * a + (vn(x / 1.6, y / 1.8, 34) - .5) * a * .34];
 function target(x, y) {
-  const w = warp(x, y, 3.2), v = warp(x, y, 1.5), quiet = near(x, y, P.village, 0) && inside(x, y, P.village), c = quiet ? v : w; let on = inside(c[0], c[1], P.coast), z = null;
+  const w = warp(x, y, 3.2), v = warp(x, y, 1.5), quiet = near(x, y, P.village, 0) && inside(x, y, P.village) || near(x, y, P.gate, 0), c = quiet ? v : w; let on = inside(c[0], c[1], P.coast), z = null;
   for (const s of P.shelves) if ((!s.shore || on) && near(v[0], v[1], s.poly, 0) && inside(v[0], v[1], s.poly)) { z = s.z + (vn(x / 6, y / 5, 37) - .5) * (s.rough == null ? .3 : s.rough); if (s.fall) z += (y - s.fall.y) * s.fall.per; on = on || s.z > 0; }
   if (z == null) { if (!on) return null; z = country(x, y); const e = -sdfCoast(x, y); if (e < 7) z -= (1 - e / 7) * (1.4 + 2.4 * vn(x / 11, y / 9, 25)); z = Math.max(z, 1.2); }
   /* footpaths: a level bed worn into the rock, its sides let down */
