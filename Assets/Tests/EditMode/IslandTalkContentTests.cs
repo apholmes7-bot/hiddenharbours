@@ -254,6 +254,9 @@ namespace HiddenHarbours.Tests.EditMode
         float View(int day, double hour) => _env.VisibilityAt(T(day, hour));
         float Blow(int day, double hour) => _env.WaveWindAt(T(day, hour)).Wind.magnitude;
 
+        float Rain(int day, double hour) => Mathf.InverseLerp(_set.RainSeaFrom, _set.RainSeaFull, _env.SeaState01At(T(day, hour)))
+                                            * Mathf.InverseLerp(_set.RainViewNone, _set.RainViewFull, View(day, hour));
+
         readonly Dictionary<int, float> _lows = new Dictionary<int, float>();
         float LowOf(int day)
         {
@@ -915,15 +918,17 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (ConversationDef c in Resources.Load<ConversationLibrary>("ConversationLibrary").Conversations
                          .Where(c => c != null && c.RegionId == Here && (c.When.Wind != 0 || c.When.Sky != 0)))
             {
-                Assert.AreEqual(TalkWind.Blowing, c.When.Wind, c.Id + " asks for a wind no sum here checks");
-                Assert.AreEqual((TalkSky)0, c.When.Sky, c.Id + " asks for a sky no sum here checks");
+                Assert.That(c.When.Wind, Is.EqualTo((TalkWind)0).Or.EqualTo(TalkWind.Blowing), c.Id + " asks for a wind no sum here checks");
+                Assert.That(c.When.Sky, Is.EqualTo((TalkSky)0).Or.EqualTo(TalkSky.DryToday), c.Id + " asks for a sky no sum here checks");
                 for (int day = 0; day < Year; day++)
                     for (float h = c.EarliestHour; h <= c.LatestHour; h += 0.1f)
                     {
                         (_clock.Day, _clock.Hour) = (day, h);
                         if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
                         said++;
-                        Assert.IsTrue(IsSo("blowing", day, h, save), $"{c.Id}, seed {_env.WorldSeed}, day {day + 1} at {h:0.0}: it is not blowing");
+                        string at = $"{c.Id}, seed {_env.WorldSeed}, day {day + 1} at {h:0.0}: ";
+                        if (c.When.Wind != 0) Assert.IsTrue(IsSo("blowing", day, h, save), at + "it is not blowing");
+                        if (c.When.Sky != 0) Assert.IsFalse(AnyIn(day, 0, h, x => Rain(day, x) >= _set.RainFrom), at + "it has rained since midnight");
                     }
             }
             Assert.Greater(said, 0, "and the written Saturday at the least has one");
