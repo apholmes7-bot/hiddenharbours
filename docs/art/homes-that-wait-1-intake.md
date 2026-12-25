@@ -27,7 +27,7 @@ in the house pictures the game has.
 ## The smallest first version
 
 `sp_laneCape` at (-32, 21.5): agreed as the first house, with one household. Household `a` there is the rowers: oars by the
-door, a boat on trestles. Summer and winter with yard things and snow masks: 48 pictures, 9.51 MB plain, 2.38 MB packed. All three households: 72 pictures, 19.46 and 4.86 MB.
+door, a boat on trestles. Summer and winter with yard things and snow masks: 40 pictures, 9.41 MB plain, 2.35 MB packed. All three households: 72 pictures, 19.46 and 4.86 MB.
 
 1. Import `sprites/homes/sp_laneCape/`, and from `sprites/yard/` its cart, its household's things and the `longGrass` pieces with their winter twins. Point filter, 32 px per unit, no mip maps, pivots from the data.
 2. Stand `boarded` at (-32, 21.5) with the long grass round it. Lay the footpath from `manifest.json`, `places.StPeters[0].footpath`.

@@ -153,4 +153,4 @@ Plain is four bytes for a pixel, packed is one byte for a pixel.
 | Proposed homes at Cumberland, one household each | 54 | 38.57 | 9.64 |
 | Proposed homes at Rice Point, one household each | 36 | 12.3 | 3.08 |
 | First version: one house, all its steps and yard things | 72 | 19.46 | 4.86 |
-| The same with one household only | 48 | 9.51 | 2.38 |
+| The same with one household only | 40 | 9.41 | 2.35 |

@@ -224,9 +224,9 @@
   "smaller": {
    "say": "one household only",
    "memory": {
-    "pictures": 48,
-    "plainMB": 9.51,
-    "packedMB": 2.38
+    "pictures": 40,
+    "plainMB": 9.41,
+    "packedMB": 2.35
    }
   }
  },
