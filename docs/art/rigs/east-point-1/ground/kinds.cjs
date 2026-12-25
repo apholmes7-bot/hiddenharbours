@@ -25,6 +25,7 @@ function kindAt(x, y, z, slope) {
   if (inn(P.kept, x, y)) return ['Lawn', 200]; const f = inn(P.fields, x, y);
   if (f) return f.kind === 'tilled' ? ['Tilled', 255] : f.kind === 'the drying field' ? (n3 > .74 ? ['Dirt', 200] : ['Grass', 70]) : f.kind === 'hay' ? ['Grass', 230] : n3 > .86 ? ['Heath', 180] : ['Grass', 120];
   if (inn(P.woods, x, y)) return ['Woodsfloor', 255]; if (inn(P.heaths, x, y)) return n2 > .3 ? ['Heath', 230] : ['Grass', 90];
+  if (n3 > .5 && P.yards.some(p => near(x, y, p, 0) && inside(x, y, p) && sdf(x, y, p) < -1.5 * n2)) return ['Dirt', n3 > .7 ? 150 : 70];
   { const l = P.lots.reduce((m, l) => { const a = Math.max(0, Math.abs(x - l.at[0]) - l.size[0] / 2), b = Math.max(0, l.at[1] - y, y - l.at[1] - l.size[1] * .643); return Math.min(m, Math.hypot(a, b * 1.3)); }, 99); if (l < 3.4 && n3 > .34 + l * .12) return ['Dirt', 60]; if (l < 7) return ['Grass', n3 > .5 ? 60 : 118]; }
   return n3 > .8 ? ['Heath', 200] : ['Grass', n2 > .62 ? 60 : n2 < .28 ? 190 : 118]; }
 module.exports = { NAMES, K: Object.fromEntries(NAMES.map((n, i) => [n, i])), kindAt, made };

@@ -76,9 +76,13 @@ P.lanes = [
   { id: 'lane.epw_light', name: 'the lane to the light', surface: 'gravel', width: 3.2, pts: [[-92, 97], [-128, 102], [-164, 102], [-190, 100], [-206, 101]], z: [7, 7.6, 8, 8.5, 8.6] },
   { id: 'lane.epw_church', name: 'the hill lane', surface: 'gravel', width: 3.6, pts: [[0, 97], [0, 112], [0, 127], [-1, 131], [-1, 136], [-3, 152]], z: [7, 8.2, 10.9, 11.3, 11.3, 13.6] },
   { id: 'lane.epw_row', name: 'the row', surface: 'gravel', width: 3.4, pts: [[-1, 133], [14, 134.5], [130, 134.5], [150, 130], [160, 116], [160, 97]], z: [11.3, 11.2, 11.2, 10, 8, 7] },
+  { id: 'lane.epw_back_east', name: 'the lane behind the shops, east of the hill lane', surface: 'gravel', width: 2.8, pts: [[3.1, 122.4], [10, 122.8], [28, 123.4], [84, 123.6], [126, 122.8], [142, 121.4], [152.2, 120.6]], z: [10, 9.2, 7.9, 7.8, 7.7, 7.9, 8.8] },
+  { id: 'lane.epw_back_west', name: 'and west of it, to the yard of the rooming house', surface: 'gravel', width: 2.8, pts: [[-3.1, 122.4], [-10, 122.8], [-30, 123.2], [-64, 122.4], [-91, 121]], z: [10, 9.1, 7.4, 7.1, 7.1] },
   { id: 'lane.epw_gear', name: 'before the net loft and the gear stores', surface: 'gravel', width: 3.6, pts: [[214, 22], [252, 22.4], [366, 23]], z: [3.5, 3.7, 4.3] },
   { id: 'lane.epw_east', name: 'to the hay barn', surface: 'gravel', width: 3, pts: [[424, 86.6], [430, 104], [436, 125]], z: [7.6, 8, 8.4] },
   { id: 'lane.epw_farm', name: 'the farm lane', surface: 'gravel', width: 3, pts: [[330, 98], [334, 118], [336, 140]], z: [7.6, 8.4, 9.2] }];
+/* back yards, worn to earth where people work and hang and stack */
+P.yards = [[[-90, 113], [-66, 111], [-38, 112], [-8, 112], [-6, 121], [-40, 122.6], [-90, 121]], [[8, 115], [34, 112], [64, 112], [104, 111], [138, 113], [140, 121.6], [84, 122.6], [8, 122.6]], [[18, 140], [124, 140], [125, 151], [100, 157], [60, 155], [18, 156]]];
 P.paths = [
   { id: 'path.epw_walk_north', name: 'the boardwalk before the shops', surface: 'plank', width: 3, pts: [[-92, 102], [150, 102]] },
   { id: 'path.epw_walk_south', name: 'the walk along the rail, over the harbour', surface: 'gravel', width: 2.6, pts: [[-100, 92.2], [190, 92.2]] },
@@ -157,5 +161,5 @@ P.doors = [
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.epw_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
-P.scenes = [S(1, 'landfall', 'landfall in fog', -241.5, 112.6, 'fog'), S(2, 'gap', 'the gap in the breakwater', -238, -26.6, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 45.4, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 181.5, -87.4, 'day'),
+P.scenes = [S(1, 'landfall', 'landfall in fog', -241.5, 114.2, 'fog'), S(2, 'gap', 'the gap in the breakwater', -238, -26.6, 'day'), S(3, 'dawn_sale', 'the dawn sale', -22, 45.4, 'dawn'), S(4, 'fleet_wharf', 'the fleet wharf by day', -26, -45.5, 'day'), S(5, 'yard', 'the yard', 181.5, -87.4, 'day'),
   S(6, 'street', 'the street in summer', -54, 102, 'day'), S(7, 'net_field', 'nets in the field', 250, 20, 'day'), S(8, 'storm', 'a storm day, the whole fleet in', 4, -47, 'storm'), S(9, 'night', 'night, lamps on wet planks', 43, -36.6, 'night'), S(10, 'winter', 'a winter morning', 34, 35, 'winter')];

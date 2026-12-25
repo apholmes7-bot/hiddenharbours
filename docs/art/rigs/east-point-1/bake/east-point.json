@@ -7,9 +7,9 @@
   "height": "R x 256 + G = millimetres above -10 m, from the ground at the pivot"
  },
  "totals": {
-  "pictures": 304,
-  "bytesOnDisk": 2446702,
-  "bytesInMemory": 246579576
+  "pictures": 308,
+  "bytesOnDisk": 2473488,
+  "bytesInMemory": 249590296
  },
  "pieces": {
   "auction_hall": {
@@ -4485,6 +4485,19 @@
      40,
      54
     ]
+   ],
+   "lamps": [
+    {
+     "id": "lamp.epw_row_7_kitchen",
+     "type": "incandescent",
+     "px": [
+      181,
+      304
+     ],
+     "eastM": 1.594,
+     "heightM": 2.5,
+     "what": "the kitchen lamp, behind the window"
+    }
    ]
   },
   "fishermens_hall": {
@@ -19472,6 +19485,780 @@
     0.5,
     1.1
    ]
+  },
+  "fence_board": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      887,
+      1
+     ],
+     "w": 256,
+     "h": 44,
+     "pivotPx": [
+      128,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.023
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      887,
+      1
+     ],
+     "w": 256,
+     "h": 44,
+     "pivotPx": [
+      128,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.023
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      887,
+      1
+     ],
+     "w": 256,
+     "h": 44,
+     "pivotPx": [
+      128,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.023
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      774,
+      1
+     ],
+     "w": 256,
+     "h": 34,
+     "pivotPx": [
+      128,
+      46
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.353
+     ]
+    }
+   },
+   "what": "eight metres of board fence gone silver; repeats",
+   "metres": [
+    8,
+    0.3,
+    1.6
+   ]
+  },
+  "fence_board_old": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      1144,
+      1
+     ],
+     "w": 256,
+     "h": 44,
+     "pivotPx": [
+      128,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.023
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      1144,
+      1
+     ],
+     "w": 256,
+     "h": 44,
+     "pivotPx": [
+      128,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.023
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      1144,
+      1
+     ],
+     "w": 256,
+     "h": 44,
+     "pivotPx": [
+      128,
+      45
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.023
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      1031,
+      1
+     ],
+     "w": 256,
+     "h": 34,
+     "pivotPx": [
+      128,
+      46
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.353
+     ]
+    }
+   },
+   "what": "the same with a gap in it and two boards leaning",
+   "metres": [
+    8,
+    0.3,
+    1.5
+   ]
+  },
+  "fence_board_green": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      1401,
+      1
+     ],
+     "w": 192,
+     "h": 41,
+     "pivotPx": [
+      96,
+      42
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.024
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      1401,
+      1
+     ],
+     "w": 192,
+     "h": 41,
+     "pivotPx": [
+      96,
+      42
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.024
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      1401,
+      1
+     ],
+     "w": 192,
+     "h": 41,
+     "pivotPx": [
+      96,
+      42
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.024
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      516,
+      1
+     ],
+     "w": 192,
+     "h": 38,
+     "pivotPx": [
+      96,
+      43
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.132
+     ]
+    }
+   },
+   "what": "six metres of board fence that was green once, a gate in it",
+   "metres": [
+    6,
+    0.3,
+    1.5
+   ]
+  },
+  "wood_pile": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      754,
+      1
+     ],
+     "w": 132,
+     "h": 52,
+     "pivotPx": [
+      54,
+      53
+     ],
+     "pivotUnity": [
+      0.409,
+      -0.019
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      754,
+      1
+     ],
+     "w": 132,
+     "h": 52,
+     "pivotPx": [
+      54,
+      53
+     ],
+     "pivotUnity": [
+      0.409,
+      -0.019
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      754,
+      1
+     ],
+     "w": 132,
+     "h": 52,
+     "pivotPx": [
+      54,
+      53
+     ],
+     "pivotUnity": [
+      0.409,
+      -0.019
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      387,
+      1
+     ],
+     "w": 128,
+     "h": 48,
+     "pivotPx": [
+      54,
+      54
+     ],
+     "pivotUnity": [
+      0.422,
+      -0.125
+     ]
+    }
+   },
+   "what": "a winter's wood, split and stacked, old roofing iron over it",
+   "metres": [
+    3.4,
+    1,
+    1.5
+   ]
+  },
+  "shed_yard_a": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      74,
+      1
+     ],
+     "w": 114,
+     "h": 121,
+     "pivotPx": [
+      57,
+      118
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      74,
+      1
+     ],
+     "w": 114,
+     "h": 121,
+     "pivotPx": [
+      57,
+      118
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      74,
+      1
+     ],
+     "w": 114,
+     "h": 121,
+     "pivotPx": [
+      57,
+      118
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 114,
+     "h": 122,
+     "pivotPx": [
+      57,
+      119
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    }
+   },
+   "what": "a shingled shed in a back yard: buoys on its wall, a window",
+   "metres": [
+    3.4,
+    2.4,
+    2.7
+   ]
+  },
+  "shed_yard_b": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      189,
+      1
+     ],
+     "w": 78,
+     "h": 121,
+     "pivotPx": [
+      39,
+      118
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      189,
+      1
+     ],
+     "w": 78,
+     "h": 121,
+     "pivotPx": [
+      39,
+      118
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      189,
+      1
+     ],
+     "w": 78,
+     "h": 121,
+     "pivotPx": [
+      39,
+      118
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      116,
+      1
+     ],
+     "w": 78,
+     "h": 122,
+     "pivotPx": [
+      39,
+      119
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    }
+   },
+   "what": "a narrow tarred shed, gear hung on its door",
+   "metres": [
+    2.4,
+    2.2,
+    2.9
+   ]
+  },
+  "smoke_house": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 72,
+     "h": 122,
+     "pivotPx": [
+      36,
+      119
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 72,
+     "h": 122,
+     "pivotPx": [
+      36,
+      119
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      1,
+      1
+     ],
+     "w": 72,
+     "h": 122,
+     "pivotPx": [
+      36,
+      119
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      195,
+      1
+     ],
+     "w": 32,
+     "h": 119,
+     "pivotPx": [
+      16,
+      116
+     ],
+     "pivotUnity": [
+      0.5,
+      0.025
+     ]
+    }
+   },
+   "what": "a small smokehouse for herring, its vents dark",
+   "metres": [
+    2.2,
+    2.2,
+    3.6
+   ]
+  },
+  "boat_covered": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      493,
+      1
+     ],
+     "w": 195,
+     "h": 65,
+     "pivotPx": [
+      96,
+      78
+     ],
+     "pivotUnity": [
+      0.492,
+      -0.2
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      493,
+      1
+     ],
+     "w": 195,
+     "h": 65,
+     "pivotPx": [
+      96,
+      78
+     ],
+     "pivotUnity": [
+      0.492,
+      -0.2
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      493,
+      1
+     ],
+     "w": 195,
+     "h": 65,
+     "pivotPx": [
+      96,
+      78
+     ],
+     "pivotUnity": [
+      0.492,
+      -0.2
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      228,
+      1
+     ],
+     "w": 158,
+     "h": 60,
+     "pivotPx": [
+      72,
+      79
+     ],
+     "pivotUnity": [
+      0.456,
+      -0.317
+     ]
+    }
+   },
+   "what": "a small boat on blocks under a tied cover, bow east",
+   "metres": [
+    6.4,
+    2.6,
+    2.1
+   ]
+  },
+  "garden_rows": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      268,
+      1
+     ],
+     "w": 224,
+     "h": 95,
+     "pivotPx": [
+      112,
+      95
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      268,
+      1
+     ],
+     "w": 224,
+     "h": 95,
+     "pivotPx": [
+      112,
+      95
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      268,
+      1
+     ],
+     "w": 224,
+     "h": 95,
+     "pivotPx": [
+      112,
+      95
+     ],
+     "pivotUnity": [
+      0.5,
+      0
+     ]
+    }
+   },
+   "what": "a kitchen garden in five rows",
+   "metres": [
+    7,
+    4.6,
+    0.4
+   ],
+   "lies": "on the ground, before everything that stands"
+  },
+  "oil_tank": {
+   "drawnBy": "pieces/yards.cjs",
+   "layers": {
+    "day": {
+     "file": "pieces/yards_day.png",
+     "at": [
+      689,
+      1
+     ],
+     "w": 64,
+     "h": 54,
+     "pivotPx": [
+      32,
+      56
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.037
+     ]
+    },
+    "normal": {
+     "file": "pieces/yards_normal.png",
+     "at": [
+      689,
+      1
+     ],
+     "w": 64,
+     "h": 54,
+     "pivotPx": [
+      32,
+      56
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.037
+     ]
+    },
+    "height": {
+     "file": "pieces/yards_height.png",
+     "at": [
+      689,
+      1
+     ],
+     "w": 64,
+     "h": 54,
+     "pivotPx": [
+      32,
+      56
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.037
+     ]
+    },
+    "snow": {
+     "file": "pieces/yards_over.png",
+     "at": [
+      709,
+      1
+     ],
+     "w": 64,
+     "h": 38,
+     "pivotPx": [
+      32,
+      57
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.5
+     ]
+    }
+   },
+   "what": "a stove oil tank on its legs",
+   "metres": [
+    2.2,
+    0.9,
+    1.9
+   ]
   }
  },
  "pictures": {
@@ -21602,6 +22389,34 @@
    "bytes": 15976,
    "memory": 2331552,
    "rgbaSha256": "c8d755c8a7b439728d75ece8b9bedc9b01a7d888027367eb3b5cb3ded8a15d29"
+  },
+  "pieces/yards_day.png": {
+   "w": 1594,
+   "h": 124,
+   "bytes": 6410,
+   "memory": 790624,
+   "rgbaSha256": "d9249c71a24b10ff7dd6a52f2a99966cdeecd87b4eb789e13f78b1602529c9d3"
+  },
+  "pieces/yards_height.png": {
+   "w": 1594,
+   "h": 124,
+   "bytes": 11149,
+   "memory": 790624,
+   "rgbaSha256": "e294954aec502ad6793be2af7f6e37fe03811096bb335ef288070201b7740ce7"
+  },
+  "pieces/yards_normal.png": {
+   "w": 1594,
+   "h": 124,
+   "bytes": 3993,
+   "memory": 790624,
+   "rgbaSha256": "b41770779ca8eac3e19626927e2b9bce10af9fc4a458af00d4fce3f3b416d7f4"
+  },
+  "pieces/yards_over.png": {
+   "w": 1288,
+   "h": 124,
+   "bytes": 5234,
+   "memory": 638848,
+   "rgbaSha256": "e1a627aac83dfff9571ff98673f1fb84cc80b493be8aa7b1c1099b59a6c67c87"
   }
  }
 }

@@ -141,7 +141,7 @@ function six(L) { const X = -.8, N = 1.5, xl = -4.5, xr = 4.5, zE = 2.56, zT = 3
   }
 
 /* 7: as it was built. An old person's house: the good chair, the tin of flowers, the cat */
-function seven(L) { house(L, { no: 7, lot: 'epw_row_7', key: 'r7', step: 5, col: ['cream', 3], doorStep: 2, trim: 4, roof: { ramp: 'cedar', step: 3 }, onRoof: (q) => { mend(q, 1.2, 2.3, 1.2, 2.6, 'cedar', 5); moss(q, 2.95, 5.3, 4, 16, 1); moss(q, 3.2, 1.7, 3, 11, 2); }, up: [{ lit: false }, { scene: SC.lace }], window: { scene: SC.cat }, door: { lit: false }, onWall: (q) => { chair(L, q.door.x + 30, L.py + 6, 'wood', 4, ['blue', 4]); flowerTin(L, q.door.x - 45, L.py + 7, 18, 'galv', 4, ['red', 'cream'], 'tin7'); L.front(0); T.wreath(L, q.door.x, q.door.y + 15, 7); } }); }
+function seven(L) { house(L, { no: 7, lot: 'epw_row_7', key: 'r7', step: 5, col: ['cream', 3], doorStep: 2, trim: 4, roof: { ramp: 'cedar', step: 3 }, onRoof: (q) => { mend(q, 1.2, 2.3, 1.2, 2.6, 'cedar', 5); moss(q, 2.95, 5.3, 4, 16, 1); moss(q, 3.2, 1.7, 3, 11, 2); }, up: [{ lit: false }, { scene: SC.lace }], window: { scene: SC.cat }, door: { lit: false }, onWall: (q) => { chair(L, q.door.x + 30, L.py + 6, 'wood', 4, ['blue', 4]); flowerTin(L, q.door.x - 45, L.py + 7, 18, 'galv', 4, ['red', 'cream'], 'tin7'); L.lamp('lamp.epw_row_7_kitchen', [q.X(WINX), q.Y(2.55)], { heightM: 2.5, reachM: 2.5, what: 'the kitchen lamp, behind the window' }); L.front(0); T.wreath(L, q.door.x, q.door.y + 15, 7); } }); }
 
 module.exports = { list: [
   mk(1, Wd, Hd, [7.4, 8, 8], 'a company house: oilskins and floats', one),

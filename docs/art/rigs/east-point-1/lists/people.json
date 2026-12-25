@@ -55,7 +55,7 @@
   {"id":"worker.epw_plant_c","job":"breaks for tea","day":[{"from":9.8,"to":10.4,"picture":"ep_plant_smoke","at":[78,55.8]},{"from":14.8,"to":15.4,"picture":"ep_plant_smoke","at":[78,55.8]}]},
   {"id":"worker.epw_plant_d","job":"loads the lorries","day":[{"from":6,"to":15,"picture":"ep_plant_stack","at":[91.6,55.6]}]},
   {"id":"worker.epw_driver_a","job":"waits for his load","day":[{"from":5,"to":9,"picture":"ep_lean_driver","at":[98,50.6]},{"from":13,"to":15,"picture":"ep_lean_driver","at":[98,50.6]}]},
-  {"id":"worker.epw_bait_woman","job":"sells bait","day":[{"from":4,"to":8,"picture":"ep_bait_woman","at":[131.6,32]},{"from":9,"to":15,"picture":"ep_bait_woman","at":[140,4]}]},
+  {"id":"worker.epw_bait_woman","job":"sells bait","day":[{"from":4,"to":8,"picture":"ep_bait_woman","at":[131.6,32]},{"from":9,"to":15,"picture":"ep_bait_woman","at":[172.4,-5.6]}]},
   {"id":"worker.epw_yard_master","job":"runs the yard","weather":"!storm","day":[{"from":7.5,"to":12,"picture":"ep_skipper","at":[191.6,-94.6]},{"from":13,"to":17,"picture":"ep_skipper","at":[191.6,-94.6]}]},
   {"id":"worker.epw_painter_a","job":"paints her bottom","weather":"!storm","day":[{"from":7.5,"to":12,"picture":"ep_painter","at":[181.4,-92.9]},{"from":13,"to":17,"picture":"ep_painter","at":[181.4,-92.9]}]},
   {"id":"worker.epw_painter_b","job":"paints her boot top","weather":"!storm","day":[{"from":7.5,"to":12,"picture":"ep_painter_low","at":[176,-92.7]},{"from":13,"to":17,"picture":"ep_painter_low","at":[176,-92.7]}]},
@@ -78,11 +78,11 @@
   {"id":"worker.epw_teacher","job":"rings the school in","season":"autumn|winter|spring","day":[{"from":8.6,"to":9.1,"picture":"ep_teacher","at":[-58,144.4]}]},
   {"id":"worker.epw_grocer","job":"at her crates","day":[{"from":7,"to":12,"picture":"q_by_baker","at":[58.6,102.6]},{"from":13,"to":18,"picture":"q_by_baker","at":[58.6,102.6]}]},
   {"id":"worker.epw_paper","job":"reads the paper","day":[{"from":7,"to":12,"picture":"q_hector_paper","at":[-70,101.8]},{"from":14,"to":17,"picture":"q_hector_paper","at":[-68.8,101.7]}]},
-  {"id":"worker.epw_visitor","job":"came by the road, looks up","season":"summer","day":[{"from":10,"to":12,"picture":"q_by_visitor","at":[-20,95.2]},{"from":14,"to":16,"picture":"q_by_visitor","at":[-45.8,100.4]}]},
+  {"id":"worker.epw_visitor","job":"came by the road, looks up","season":"summer","day":[{"from":10,"to":12,"picture":"q_by_visitor","at":[-20,95.2]},{"from":14,"to":16,"picture":"q_by_visitor","at":[-47.4,101.4]}]},
   {"id":"worker.epw_keeper","job":"keeps the light and the signal","day":[{"from":4.5,"to":8,"picture":"ep_harbour_master","at":[-229.4,91.6]},{"from":9,"to":16,"picture":"q_marie_mop","at":[-207.6,102]},{"from":18,"to":22,"picture":"ep_skipper","at":[-206,103]}]},
   {"id":"worker.epw_mourner","job":"comes most days","day":[{"from":15,"to":16.4,"picture":"ep_memorial","at":[-150,74.4]},{"from":7,"to":7.6,"picture":"ep_memorial","at":[-150,74.4]}]},
-  {"id":"worker.epw_pool_child","job":"looks into the pools","season":"summer","weather":"!storm","day":[{"from":13,"to":17,"picture":"ep_kid_pool","at":[-27,-177.4]}]},
-  {"id":"worker.epw_stone_boy","job":"skims stones","season":"summer|autumn","weather":"!storm","day":[{"from":13,"to":17,"picture":"ep_kid_stone","at":[58,-174]}]},
+  {"id":"worker.epw_pool_child","job":"looks into the pools","season":"summer","weather":"!storm","tide":"low","day":[{"from":13,"to":17,"picture":"ep_kid_pool","at":[-27,-177.4]}]},
+  {"id":"worker.epw_stone_boy","job":"skims stones","season":"summer|autumn","weather":"!storm","day":[{"from":13,"to":17,"picture":"ep_kid_stone","at":[58,-165]}]},
   {"id":"worker.epw_farmer","job":"in his field","weather":"!storm","day":[{"from":6,"to":11,"picture":"q_lionel_barrow","at":[334,142]},{"from":13,"to":18,"picture":"q_lionel_barrow","at":[380,116]}]}
  ]
 }
