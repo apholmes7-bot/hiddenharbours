@@ -141,6 +141,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (hers) own++; else shared++;
                     Assert.AreEqual(hers ? 0.1875f : look.For(kind).HaloRadiusMetres, light.Range, 1e-6f, $"{path} {kind} glow");
                     Assert.AreEqual(hers ? 0.09375f : look.For(kind).SafeCoreRadiusMetres, light.CoreRadiusMetres, 1e-6f, $"{path} {kind} middle");
+                    // A sidelight also dims as her side turns from the camera; that rule has its own tests.
+                    if (kind == HullLampKind.PortSidelight || kind == HullLampKind.StarboardSidelight) continue;
                     Assert.AreEqual(look.For(kind).Intensity * boat.Lamps.Lamps[i].SafeIntensityScale, light.Intensity, 1e-5f, $"{path} {kind} brightness");
                 }
             }

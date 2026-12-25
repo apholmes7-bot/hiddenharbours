@@ -82,6 +82,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             RequireAGraphicsDevice();
             BuildTheStage();
+            // As the game draws: held pools share one quad, whose lift passes 2 where they stack, and an 8-bit
+            // frame would clip every channel of that alike.
+            _cam.allowHDR = true;
             var pools = _system.gameObject.AddComponent<LampPoolSystem>();
             for (int i = 0; i < count; i++)
             {
