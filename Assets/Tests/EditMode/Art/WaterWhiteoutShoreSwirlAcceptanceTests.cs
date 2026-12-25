@@ -570,13 +570,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             mat.SetFloat("_SunGlitterStrength", 0f);
 
             // MOON DOWN (published state: below the horizon — a real pre-moonrise dusk).
-            // Its bar was measured at cloud strength 0.5, like the control below: at today's fainter clouds the
-            // old veil would pass under it, so this one frame is judged at the strength the bar belongs to.
-            float shippedClouds = mat.GetFloat("_CloudStrength");
-            mat.SetFloat("_CloudStrength", 0.5f);
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 0f, 0f));
             float moonDown = CloudImprint(scene, mat, c, "moon_down");
-            mat.SetFloat("_CloudStrength", shippedClouds);
 
             // MOON UP + FULL: the faint moonlit share must survive.
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 1f, 1f));
@@ -603,14 +598,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
             mat.SetFloat("_CloudStrength", 0.5f);
             float legacyVeil = CloudImprint(scene, mat, c, "legacy_veil");
             Debug.Log($"[white-out] dusk cloud imprint: moonDown {moonDown:F4}, moonUp {moonUp:F4}, " +
-                      $"legacy veil {legacyVeil:F4}, sun down {sunDown:F4}");
+                      $"ungated {ungated:F4}, legacy veil {legacyVeil:F4}, sun down {sunDown:F4}");
 
             // #1349 ("no moon or stars while the sun is up") moves the clouds' share into the DAY
             // bucket while the sun is above _NightSunCutoff, so at this frame's sun elevation (0.06)
             // a moonless dusk now carries a day-sky cloud reflection: 0.0244 to 0.0252 measured across
             // runs on 2026-11-24 (it was under 0.01 before #1349). The bar bounds that look with an
             // 11-15 % margin; the legacy full-strength night share (0.066-0.068) still trips it.
-            Assert.Less(moonDown, 0.028f,
+            // 2026-12-25: the shipped clouds are fainter now (_CloudStrength 0.15, was 0.5) and a moonless dusk measures
+            // 0.0104 to 0.0105, so 0.028 could no longer see a veil. The bar follows the clouds down to 0.015, and the same
+            // clouds without the moon gate must still stand above it.
+            Assert.Greater(ungated, 0.015f,
+                $"SABOTAGE NOT DETECTED — the shipped clouds without the moon gate ({ungated:F4}) do not exceed the " +
+                "moonless-dusk bar, so that bar cannot see a veil at the strength the sea wears.");
+            Assert.Less(moonDown, 0.015f,
                 $"on a MOONLESS dusk the cloud share painted a {moonDown:F4} mean-|ΔL| veil over " +
                 "the sea, above the day-sky reflection #1349 chose (~0.025) — unlit clouds must not " +
                 "glow (the 2026-07-23 white-veil defect).");
