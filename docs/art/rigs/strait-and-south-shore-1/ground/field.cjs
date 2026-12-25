@@ -36,7 +36,7 @@ function land(x, y, din) { const top = 5.2 + 3.4 * sm(12, 90, din) + (vn(x / 17,
 function water(x, y, d) { let z = prof([[0, 2.2], [1.1, 1.2], [2.6, -.2], [5, -1.7], [10, -3], [22, -4.2], [60, -6.6], [130, -9.5], [300, -15]], d) + (vn(x / 9, y / 8, 53) - .5) * 1.1 * sm(1, 8, d) + (vn(x / 3, y / 2.6, 54) - .5) * .5 * sm(.5, 3, d);
   /* inside the hook the bottom is mud and gravel, and the brook has laid a small bar of stones at its mouth */
   if (x < 1350 && y < -1812) z = Math.max(z, prof([[0, 2.2], [2, 1], [5, -.6], [9, -2.6], [14, -3.9], [40, -4.4]], d) + (vn(x / 6, y / 6, 55) - .5) * .35);
-  { const q = Math.hypot(x - 1319, (y + 1847) * 1.25); if (q < 13) z = Math.max(z, prof([[0, .9], [5, .1], [9, -1.8], [13, -5]], q) + (vn(x / 2.4, y / 2.2, 57) - .5) * .4); }
+  { const q = Math.hypot((x - 1324) / 2.3, (y + 1850) * 1.05) + (vn(x / 5.5, y / 4, 57) - .5) * 4.4; if (q < 12) z = Math.max(z, prof([[0, 1.7], [3.4, .8], [6.4, -.7], [12, -4.6]], q) + (vn(x / 2.4, y / 2.2, 56) - .5) * .3); }
   { const q = Math.hypot((x - 1346) * .8, y + 1800); if (q < 9) z = Math.max(z, prof([[0, .4], [3, -.6], [6, -2.6], [9, -6]], q)); }   // the ledge the perch stands on
   return z; }
 const dug = (x, y, z) => { const w = lined(x, y, C.way.pts); if (w < 40) { const c = C.way.bed + Math.max(0, w - C.way.half) / C.way.side + (vn(x / 12, y / 12, 58) - .5) * .2; z = Math.min(z, c + 9 * sm(-2.2, -.9, c)); } return z; };   // it cuts the sea floor only, never the rock that dries

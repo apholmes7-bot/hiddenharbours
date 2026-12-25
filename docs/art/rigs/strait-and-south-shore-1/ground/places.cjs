@@ -97,7 +97,7 @@ P.cove = { id: 'cove.bps', window: [1180, -1960, 1460, -1720], sayWidth: 'the po
   tip: [1342, -1806], pool: [1312, -1833],
   /* the way in, dug by the brook when the sea stood lower */
   way: { pts: [[1332, -1560], [1336, -1690], [1350, -1762], [1354, -1802], [1343, -1828], [1312, -1834], [1288, -1834]], half: 6, bed: -4.4, side: 2.2 },
-  brook: { id: 'brook.bps', pts: [[1320, -1851], [1325, -1870], [1335, -1892], [1327, -1916], [1312, -1940], [1310, -1962]], width: 2.6, z: [.2, 1.6, 3, 4, 4.8, 5.4], says: 'brown as tea, and never dry' },
+  brook: { id: 'brook.bps', pts: [[1320, -1851], [1325, -1870], [1335, -1892], [1327, -1916], [1312, -1940], [1310, -1962]], width: 2.6, z: [2.3, 2.9, 3.7, 4.4, 5, 5.5], says: 'brown as tea, and never dry' },
   slip: { id: 'slip.bps', head: [1296, -1812.5], foot: [1296, -1832], width: 3.4, top: 2.9, low: -2.5, says: 'spruce poles on a rock bed; any boat to 12 m may be winched up it, and a skiff finds water at its foot at the lowest tide' },
   mooring: { id: 'mooring.bps', at: [1322, -1833], bed: -4.4, takes: 'one boat to 14 m' },
   house: { id: 'lot.bps_keeper', what: 'the keeper\'s house: one and a half rooms, squared logs, one lit window', at: [1280, -1806.5], size: [7.2, 5.2], z: 3.6, door: [1281.4, -1806.5] },
