@@ -124,7 +124,7 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>The small button of an instrument that got no place of its own (<see cref="Pack"/>), band px.</summary>
-        public const int CardButtonW = 28, CardButtonH = 32;
+        public const int CardButtonW = 28, CardButtonH = 28;
         private const int CardButtonGap = 2;
 
         /// <summary>Where such a button stands: in a lower corner of the wheel's place, where her rim leaves the

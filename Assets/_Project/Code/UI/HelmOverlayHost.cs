@@ -103,6 +103,8 @@ namespace HiddenHarbours.UI
         private bool _dragIsTiller;
 
         // The band (H2): painter + per-piece interaction.
+        private const int AheadPaints = 2;          // the steps before the painting: her places, her screens
+        private int _aheadStep;                     // how far she is, while she is made ready ahead of the wheel
         private string _coming;                      // the hull whose dash is being loaded ahead (null = none)
         private float _helmSeconds;                 // how long she has been steered: the drawn screens' own clock
         private readonly HelmBandController _bandCtl = new HelmBandController();
@@ -309,6 +311,7 @@ namespace HiddenHarbours.UI
             if (string.Equals(hullId, _dashHull, System.StringComparison.Ordinal)) return;
             LeaveDash();
             _dashHull = hullId;
+            _aheadStep = 0;
             _dash = HelmDashLibrary.Load(hullId);
             _tillerCard.Bind(_dash);
             _ownStrip.Bind(_dash, hullId);
@@ -335,7 +338,7 @@ namespace HiddenHarbours.UI
 
         // Lay the band out for this fit, read what it shows and paint what changed.
         private void PaintBand(IHelmControl helm, IHelmInstruments seat, in HelmFit fit, bool own, int sw, int sh,
-                               in HelmOverlaySettings cfg)
+                               in HelmOverlaySettings cfg, int sentAtMost = int.MaxValue)
         {
             _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
             if (!ReferenceEquals(_bandCtl.Band, _appliedBand)) _bandCtl.KeepOnlyItsArt();
@@ -348,13 +351,15 @@ namespace HiddenHarbours.UI
             if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
             _helmSeconds += Time.deltaTime;
             if (own) _bandCtl.ReadScreens(seat, in fit, heading, _helmSeconds, in cfg);
-            _bandCtl.MostSentAFrame = own ? cfg.PicturesSentAFrame : 0;
+            _bandCtl.MostSentAFrame = own ? Mathf.Min(sentAtMost, cfg.PicturesSentAFrame) : 0;
             _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
         }
 
         // Her own strip, painted, sent and laid out out of sight while he walks up to her or stands on her deck, so
-        // that the frame he takes the wheel in asks for no new memory and sends only what changed. Once it is done a
-        // frame costs a few compares, until the panel lights or the screen change. True when nothing is left to do.
+        // that the frame he takes the wheel in asks for no new memory and sends only what changed. One thing a frame,
+        // for nobody waits for it: the places, the screens, the painting, then its pictures one by one, because a busy
+        // graphics card can hold up a whole frame over a single one. Once it is done a frame costs a few compares,
+        // until the panel lights or the screen change. True when nothing is left to do.
         private bool PaintedAhead(HelmSlot slot)
         {
             HelmBandLayoutDef layout = _ownStrip.Layout;
@@ -367,7 +372,13 @@ namespace HiddenHarbours.UI
             fit = fit.WithBandLayout(layout);
             HelmOverlaySettings cfg = GameServices.HelmOverlay;
             CrossTo(true, helm);
-            PaintBand(helm, seat, in fit, true, sw, sh, in cfg);
+            if (_aheadStep < AheadPaints)
+            {
+                _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
+                if (_aheadStep++ > 0) _bandCtl.ReadScreens(seat, in fit, SampleHeadingDegrees(out _), _helmSeconds, in cfg);
+                return false;
+            }
+            PaintBand(helm, seat, in fit, true, sw, sh, in cfg, sentAtMost: 1);
             if (!_bandCtl.Whole) return false;
             ApplyBand(sw, sh, true);
             _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown, seat);
