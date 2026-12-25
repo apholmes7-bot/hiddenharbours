@@ -5,7 +5,7 @@
  "hull": "tender_launch_88",
  "label": "Covered launch, 8.8 m",
  "kind": "open",
- "derivedFromRigSha256": "3fc2749a6f07f8124bc77043966d44f8317bfe21cefe3acabc46119d4031f26d",
+ "derivedFromRigSha256": "25b024c7472fcd8ca2b0634e52355eb46720713cf6e4ff4cd235bd7d9944ef25",
  "authoring": "Written by the rig: TenderLaunchIso.byId('tender_launch_88').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -341,7 +341,8 @@
      0
     ],
     "colour": "red",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_star",
@@ -356,7 +357,8 @@
      0
     ],
     "colour": "green",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_mast",
@@ -371,7 +373,8 @@
      0
     ],
     "colour": "white",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "nav_stern",
@@ -386,7 +389,8 @@
      0
     ],
     "colour": "white",
-    "reach": 0.8
+    "reach": 0.8,
+    "pool": false
    },
    {
     "id": "foot_port1",
@@ -401,7 +405,8 @@
      -0.4
     ],
     "colour": "warm",
-    "reach": 1
+    "reach": 1,
+    "pool": true
    },
    {
     "id": "foot_port2",
@@ -416,7 +421,8 @@
      -0.4
     ],
     "colour": "warm",
-    "reach": 1
+    "reach": 1,
+    "pool": true
    },
    {
     "id": "foot_star1",
@@ -431,7 +437,8 @@
      -0.4
     ],
     "colour": "warm",
-    "reach": 1
+    "reach": 1,
+    "pool": true
    },
    {
     "id": "foot_star2",
@@ -446,7 +453,8 @@
      -0.4
     ],
     "colour": "warm",
-    "reach": 1
+    "reach": 1,
+    "pool": true
    }
   ],
   "nav": {
