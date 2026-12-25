@@ -156,7 +156,7 @@ namespace HiddenHarbours.Tests.EditMode
             MethodInfo select = builder.GetMethod("ScenePaths", BindingFlags.Public | BindingFlags.Static);
             var full = (string[])select.Invoke(null, new object[] { false });
             var demo = (string[])select.Invoke(null, new object[] { true });
-            Assert.AreEqual(6, full.Length);
+            Assert.AreEqual(7, full.Length);
             CollectionAssert.AreEqual(new[] { "Assets/_Project/Scenes/StPeters.unity",
                 "Assets/_Project/Scenes/EastWater.unity" }, demo);
             CollectionAssert.AreEqual(DemoBuild.ScenePaths(), demo);

@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/expeditionYacht120IsoRig.expedition_yacht_120.walk.json
   SourceInteriorRig: docs/art/rigs/expeditionYacht120IsoRig.js
   SourceHullRig: docs/art/rigs/expeditionYacht120IsoRig.js
-  InteriorRigSha256: 68aa6c9708aba508647f537d3ca9a3d81299275bdb37a8fc39a14620a3967f3b
-  HullRigSha256: 68aa6c9708aba508647f537d3ca9a3d81299275bdb37a8fc39a14620a3967f3b
+  InteriorRigSha256: 4d42e668f2c2a8fe1383e5e15e6e9cfec5f89b835e4332e1a1405fafc2cf75da
+  HullRigSha256: 4d42e668f2c2a8fe1383e5e15e6e9cfec5f89b835e4332e1a1405fafc2cf75da
   PixelsPerMetre: 32
   CellPixels: {x: 1232, y: 948}
   PivotPixels: {x: 616, y: 602}

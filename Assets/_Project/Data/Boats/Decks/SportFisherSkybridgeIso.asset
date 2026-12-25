@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.sport_fisher_skybridge_iso
   SourceSidecar: docs/art/rigs/gameplay/sportFisherIsoRig2.skybridge.walk.json
   SourceRig: docs/art/rigs/sportFisherIsoRig2.js
-  DerivedFromRigSha256: 69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6
+  DerivedFromRigSha256: 8f3d04eb5ad25bb167e894c318bff804f0149f52747abb3219efebc9056078f6
   LoaMeters: 27.4
   Areas:
   - Id: cockpit

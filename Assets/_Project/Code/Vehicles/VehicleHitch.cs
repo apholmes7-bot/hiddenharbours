@@ -145,7 +145,7 @@ namespace HiddenHarbours.Vehicles
 
             // ⭐ The drive model learns she is loaded. Not a lookup the other way: what it needs is a
             // LOAD and a length, and the hitch is the one thing that knows a pin went in.
-            if (_controller != null) _controller.SetTow(body.Kingpin);
+            if (_controller != null) _controller.SetTow(body.Kingpin, body);
 
             // Seat her: place the trailer so her pin is exactly on the plate, keeping her heading.
             body.FollowKingpin(CouplingPointWorld, HeadingDegrees, 0f, JackknifeCapDegrees);
