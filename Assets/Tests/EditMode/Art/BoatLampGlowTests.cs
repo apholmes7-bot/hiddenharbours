@@ -143,18 +143,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
             Assert.IsNotNull(look);
-            // A standing figure is about 1.8 m: the scan down its column must be able to reach its boots.
-            Assert.GreaterOrEqual(look.FigureFootScanArtPixels, Mathf.CeilToInt(1.8f * FigurePixelGrid.ArtPixelsPerMetre),
-                                  "the foot scan must reach a standing figure's boots");
-            Assert.GreaterOrEqual(look.FigureSurfaceFloor, look.SurfaceFloor,
-                                  "dark clothes on a lit deck answer the light at least as a dark plank does");
+            Assert.Greater(look.FigureMostLight, 0.5f, "somebody under a deck light is plainly lit");
+            Assert.LessOrEqual(look.FigureMostLight, 1f, "and never past their own colours by day, where a white shirt burns out");
+
+            // Held under the most, whole: the colour of the light does not turn as it is dimmed.
+            var strong = new Vector3(40f, 30f, 20f);
+            Vector3 held = BoatLampGlowSystem.FigureLight(strong, 0.05f, 1f);
+            Assert.AreEqual(1f, held.x * 0.05f, 1e-4f);
+            Assert.AreEqual(strong.y / strong.x, held.y / held.x, 1e-4f);
+            var weak = new Vector3(4f, 3f, 2f);
+            Assert.AreEqual(weak, BoatLampGlowSystem.FigureLight(weak, 0.05f, 1f), "a faint light is left as it is");
             string path = Path.Combine(Application.dataPath, "_Project/Art/Shaders/HiddenHarboursIsoFacetOverlay.shader");
             string text = File.ReadAllText(path);
-            StringAssert.Contains("bool HHFigureFoot(", text, "a figure pixel finds the deck at its feet");
-            StringAssert.Contains("if (HHFigureFoot(i.positionCS.xy, footP))", text, "and the overlay uses it");
-            StringAssert.Contains("footP, footId,", text, "the figure takes the light the deck at its feet takes");
-            Assert.IsTrue(Regex.IsMatch(text, @"for \(int k = 1; k <= 256; k\+\+\)"),
-                          "the scan's loop bound covers the look's largest scan");
+            StringAssert.Contains("c.rgb += c.rgb * HHFigureGlow(i.worldXY, c.a);", text, "a figure is its own paint times one light");
+            StringAssert.Contains("#define HH_DECK_FIGURE_MAX " + BoatLampGlowSystem.MaxFigures, text);
         }
 
         [Test]
