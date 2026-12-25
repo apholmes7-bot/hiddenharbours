@@ -254,7 +254,8 @@ namespace HiddenHarbours.App
             IEnvironmentService env = GameServices.Environment;
             double now = clock.TotalSeconds;
             double secondsPerDay = GameServices.SecondsPerDay;
-            int seed = env.WorldSeed;
+            WeatherSeeds seeds = env.WeatherSeeds;
+            int seed = seeds.Own;
             int dayIndex = NpcPotDay.DayIndexOf(now, secondsPerDay);
 
             float level = 0f;
@@ -275,9 +276,9 @@ namespace HiddenHarbours.App
                     GameConfig config = GameServices.Config;
                     int daysPerSeason = config != null ? config.DaysPerSeason : GameConfig.DefaultDaysPerSeason;
                     int startDayOfYear = config != null ? config.StartDayOfYear : GameConfig.DefaultDaysPerSeason;
-                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear);
-                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear);
-                    boat.Catch = NpcPotDayCatch.Build(boat.Def, seed, boat.Today, boat.Yesterday, clock.Season,
+                    boat.Today = NpcPotDay.Build(boat.Def, seeds, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear);
+                    boat.Yesterday = NpcPotDay.Build(boat.Def, seeds, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear);
+                    boat.Catch = NpcPotDayCatch.Build(boat.Def, seeds, boat.Today, boat.Yesterday, clock.Season,
                                                       env.WaterLevelAt, secondsPerDay);
                     boat.Landing = NpcPotLanding.Build(boat.Def, boat.Today, boat.Catch);
                     boat.Seed = seed;

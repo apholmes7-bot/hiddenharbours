@@ -33,7 +33,7 @@ function decode(buf) {
     p += 12 + len;
   }
   const nc = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[ct], raw = zlib.inflateSync(Buffer.concat(id));
-  if (bits !== 8 && !(ct === 3 || ct === 0)) throw new Error('PNG depth ' + bits);
+  if (bits !== 8 && !(ct === 3 || ct === 0) || bits === 16 && ct) throw new Error('PNG depth ' + bits);
   const bpp = Math.max(1, (nc * bits) >> 3), stride = Math.ceil(w * nc * bits / 8), out = new Uint8ClampedArray(w * h * 4);
   let prev = new Uint8Array(stride), cur = new Uint8Array(stride), q = 0;
   for (let y = 0; y < h; y++) {
@@ -47,6 +47,7 @@ function decode(buf) {
     }
     for (let x = 0; x < w; x++) {
       const o = (y * w + x) * 4;
+      if (bits === 16) { out[o] = cur[x * 2]; out[o + 1] = cur[x * 2 + 1]; out[o + 3] = 255; continue; }        /* 16-bit grey: high byte in red, low byte in green */
       const s = (k) => bits === 8 ? cur[x * nc + k] : (cur[(x * bits) >> 3] >> (8 - bits - ((x * bits) & 7))) & ((1 << bits) - 1);
       if (ct === 6) { out[o] = s(0); out[o + 1] = s(1); out[o + 2] = s(2); out[o + 3] = s(3); }
       else if (ct === 2) { out[o] = s(0); out[o + 1] = s(1); out[o + 2] = s(2); out[o + 3] = 255; }
