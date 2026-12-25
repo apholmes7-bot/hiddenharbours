@@ -57,6 +57,22 @@ namespace HiddenHarbours.Art
                  "weak at night in a linear project).")]
         [SerializeField] private bool _poolAmbientInFrameSpace;
 
+        [Tooltip("The most all the pools TOGETHER may lift the ground, as a share of full day. 0 = no limit: " +
+                 "overlapping pools multiply one another and can burn the ground out. 1 = ground and props under " +
+                 "them never pass their own colours by day.")]
+        [Range(0f, 2f)] [SerializeField] private float _poolHoldAt;
+
+        [Tooltip("Turn one lamp's ground pool down without touching the scene: the lamp object's name and a share " +
+                 "of its pool (1 = as built).")]
+        [SerializeField] private PoolTrim[] _poolTrims = System.Array.Empty<PoolTrim>();
+
+        [System.Serializable]
+        public struct PoolTrim
+        {
+            public string Lamp;
+            [Range(0f, 1f)] public float Share;
+        }
+
         [Tooltip("Pools only for lamps whose pool reaches the camera's view. Off-screen lamps then take no " +
                  "slot, so the slots go to the lamps you can see.")]
         [SerializeField] private bool _poolsOnlyInView;
@@ -252,6 +268,23 @@ namespace HiddenHarbours.Art
         public int MaxPools { get => _maxPools; set => _maxPools = Mathf.Clamp(value, 0, 32); }
         /// <summary>The ceiling on a pool's multiply (dst x (1 + gain)).</summary>
         public float PoolMaxGain { get => _poolMaxGain; set => _poolMaxGain = Mathf.Max(1f, value); }
+        public float PoolHoldAt { get => _poolHoldAt; set => _poolHoldAt = Mathf.Clamp(value, 0f, 2f); }
+
+        /// <summary>The share of its pool the lamp called <paramref name="lamp"/> keeps; 1 when it is not listed.</summary>
+        public float PoolShareOf(string lamp)
+        {
+            for (int i = 0; _poolTrims != null && i < _poolTrims.Length; i++)
+                if (_poolTrims[i].Lamp == lamp) return Mathf.Clamp01(_poolTrims[i].Share);
+            return 1f;
+        }
+
+        public void SetPoolShare(string lamp, float share)
+        {
+            for (int i = 0; _poolTrims != null && i < _poolTrims.Length; i++)
+                if (_poolTrims[i].Lamp == lamp) { _poolTrims[i].Share = share; return; }
+            System.Array.Resize(ref _poolTrims, (_poolTrims?.Length ?? 0) + 1);
+            _poolTrims[_poolTrims.Length - 1] = new PoolTrim { Lamp = lamp, Share = share };
+        }
         /// <summary>Measure a pool's gain against the tint as the frame holds it (linear in a linear project)?</summary>
         public bool PoolAmbientInFrameSpace { get => _poolAmbientInFrameSpace; set => _poolAmbientInFrameSpace = value; }
         /// <summary>Only lamps whose pool reaches the camera's view take a slot?</summary>

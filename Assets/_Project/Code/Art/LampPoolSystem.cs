@@ -88,6 +88,8 @@ namespace HiddenHarbours.Art
         private static readonly int IdPoolRoomTex = Shader.PropertyToID("_PoolRoomTex");
         private static readonly int IdHullPlane = Shader.PropertyToID("_HHLampHullPlane");
         private static readonly int IdFaceCount = Shader.PropertyToID("_HHLampFaceCount");
+        private static readonly int IdHoldCount = Shader.PropertyToID("_HHPoolHoldCount");
+        private static readonly int IdHold = Shader.PropertyToID("_HHPoolHold");
         private static readonly int IdFaceScale = Shader.PropertyToID("_HHLampFaceScale");
         private static readonly int IdFaceColor = Shader.PropertyToID("_HHLampFaceColor");
         private static readonly int IdFaceLamp  = Shader.PropertyToID("_HHLampFaceLamp");
@@ -122,6 +124,8 @@ namespace HiddenHarbours.Art
             // How far this lamp's ground stands above the still sea when it lights a mesh face (0 for a lamp
             // carried by a hull, the profile's shore lift otherwise). Decided when the lamp takes the slot.
             public float SeaLift;
+            // The lamp object's name, read once when it takes the slot (reading it allocates): LampShadowProfile.PoolShareOf.
+            public string Lamp;
         }
 
         private static LampPoolSystem s_Instance;
@@ -322,6 +326,7 @@ namespace HiddenHarbours.Art
                 if (free < 0) continue;   // waits for a fading pool to finish
                 ref Slot slot = ref _slots[free];
                 slot.Light = light;
+                slot.Lamp = light.name;
                 slot.Wanted = true;
                 slot.Weight = snap ? 1f : 0f;
                 slot.SeaLift = light.GetComponentInParent<IsoFacetHullRenderer>() != null ? 0f : shoreLift;
@@ -446,7 +451,8 @@ namespace HiddenHarbours.Art
                 // flicker; every other lamp's pool is steady, as it always was (SceneLight.PoolFlickers).
                 float poolIntensity = light.Intensity * light.PoolFlickerNow();
                 float gain = LightMath.PoolBaseGain(p.PoolStrength, poolIntensity, gate, ambient,
-                                 SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight;
+                                 SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight
+                             * p.PoolShareOf(slot.Lamp);
 
                 // A lamp standing in a lit room (RoomAmbient): INSIDE the room's rectangle the frame under
                 // its pool holds the room's ambient, not the evening, so there the hue correction and the
@@ -531,6 +537,9 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVectorArray(IdFaceWall, s_FaceWall);
             Shader.SetGlobalFloat(IdFaceScale, HiddenHarbours.Core.IsoGround.HeightScale);
             Shader.SetGlobalFloat(IdFaceCount, faces ? Mathf.Min(drawn, MaxFaceLamps) : 0f);
+            Shader.SetGlobalFloat(IdHoldCount, p.PoolHoldAt > 0f ? Mathf.Min(drawn, MaxFaceLamps) : 0f);
+            Shader.SetGlobalVector(IdHold, LightMath.PoolHold(tint, p.PoolHoldAt,
+                                                              QualitySettings.activeColorSpace == ColorSpace.Linear));
         }
 
         /// <summary>The world Z the pool quads sit at: <see cref="PoolDepthOffset"/> in front of the camera,
