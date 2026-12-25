@@ -82,16 +82,27 @@ def sheet1():
 def ferry(g, U, r=1):   # in her berth, bow to the west; the ramp behind her
     hull = [(-159, 40), (-154, 44.6), (-140, 47), (-115, 47), (-101, 44.6), (-96, 40), (-101, 35.4), (-115, 33), (-140, 33), (-154, 35.4)]
     a, b = U(-97, 42), U(-60, 38); g.rectangle([*a, *b], fill=(120, 122, 126), outline=INK); g.polygon([U(*p) for p in hull], fill=(214, 206, 186), outline=INK); a, b = U(-139, 45), U(-116, 35); g.rectangle([*a, *b], fill=(236, 230, 214), outline=INK)
+def yachts(g, U, s):   # room for yachts: the quay with one ship of 104 m, the marina's rows, the path; marked, not drawn
+    Y = P['yachts']; GO, DK = (238, 200, 104), (92, 72, 20); w = lambda m: max(1, round(m * s)); bx = lambda x, y, **o: g.rectangle([*U(x[0], y[1]), *U(x[1], y[0])], **o)
+    g.line([U(*p) for p in Y['path']['pts']], fill=GO, width=w(2.4), joint='curve'); M = Y['marina']; bx(M['jetty']['x'], M['jetty']['y'], fill=GO); bx(M['bridge']['x'], M['bridge']['y'], fill=GO); bx(M['screen']['x'], M['screen']['y'], fill=GO)
+    for p in M['piers']: bx(p['x'], p['y'], fill=GO)
+    for r in M['rows']:
+        for i in range(r['n']):
+            x = r['x0'] + (i + .5) * r['slot']; b = r['boats'] * .125; lo, hi = r['y']; lo, hi = lo + r['boats'] * .04, hi - r['boats'] * .04; g.polygon([U(*q) for q in ((x - b, lo), (x + b, lo), (x + b, lo + (hi - lo) * .6), (x, hi), (x - b, lo + (hi - lo) * .6))], fill=PAPER)
+    (ax, ay), (bx_, by) = Y['quay']['face']; L = Y['quay']['length']; u = ((bx_ - ax) / L, (by - ay) / L); n = (-u[1], u[0]); at = lambda a, b: U(ax + u[0] * a + n[0] * b, ay + u[1] * a + n[1] * b); d = Y['quay']['deck']
+    for q in Y['quay']['bridges']: g.line([U(*p) for p in q], fill=GO, width=w(4))
+    g.polygon([at(0, 0), at(L, 0), at(L, -d), at(0, -d)], fill=GO, outline=DK); g.polygon([at(*q) for q in ((8, 9.5), (22, 3), (60, 1.2), (108, 1.6), (112, 4), (112, 15), (108, 17.4), (60, 17.8), (22, 16))], fill=PAPER, outline=DK); g.polygon([at(*q) for q in ((44, 5), (96, 5), (96, 14), (44, 14))], outline=DK)
 def sheet2():
-    k = 2; c = city(k); I = Image.new('RGB', (1600, 1674), PAPER); g0 = ImageDraw.Draw(I); y = title(g0, 'New Scotland, the city: the map', '%d buildings: today\'s %d in light grey, and %d new. Dashed: where the two regions join. Gold: plots kept empty.' % (P['lots']['count']['all'], P['lots']['count']['today'], P['lots']['count']['new']), 1600)
+    k = 2; c = city(k); I = Image.new('RGB', (1600, 1674), PAPER); g0 = ImageDraw.Draw(I); y = title(g0, 'New Scotland, the city: the map', '%d buildings: today\'s %d in light grey, and %d new. Dashed: where the two regions join. Gold: room kept empty.' % (P['lots']['count']['all'], P['lots']['count']['today'], P['lots']['count']['new']), 1600)
     x0 = 160; m = c.crop((x0, 0, x0 + 1600 + 160, 1680)).resize((1600, int(1680 * 1600 / 1760)), Image.LANCZOS); I.paste(m, (0, y + 14)); g = ImageDraw.Draw(I); S = 1600 / 1760; U = lambda x, yy: ((T((x, yy))[0] - x0) * S, T((x, yy))[1] * S + y + 14); f = font(25)
     for x in range(-400, 480, 16): g.line([U(x, 280), U(x + 8, 280)], fill=PAPER, width=4)
     a, b = U(242.7, 74.9), U(267.7, 62.5); g.rectangle([*a, *b], fill=(120, 126, 124), outline=INK); [g.ellipse([p[0] - q, p[1] - q, p[0] + q, p[1] + q], fill=(172, 182, 171), outline=INK) for p, q in ((U(249.2, 69), 4.8), (U(261.9, 69.4), 3.8))]; a, b = U(269.3, 66.7), U(273.4, 62.5); g.rectangle([*a, *b], fill=(190, 178, 140), outline=INK)
     for q in P['keptEmpty']:
         x, x2, yy, y2 = q['box']; a, b = U(x, y2), U(x2, yy); g.rectangle([*a, *b], fill=(226, 190, 96), outline=INK, width=2); g.text(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), q['letter'], font=font(28), fill=INK, anchor='mm')
-    ferry(g, U)
+    ferry(g, U); yachts(g, U, k * S)
+    tag(g, U(345, -248), 'room for yachts: a quay and a marina', f)
     tag(g, U(372, 546), 'beyond: room for an airfield', f)
-    for t, p, to in [('the light', (-250, 60), (-338, 130)), ('ferry', (-196, 14), (-150, 38)), ('Main Street', (-20, 125), (40, 170)), ('cargo quay', (150, 10), None), ('oil store', (262, 14), (256, 58)), ('the great yard, a ship on the slip', (240, -80), (380, -72)), ('hammerhead crane', (350, -118), (437, -54)), ('dry dock', (300, -37), (346, -37)), ('warehouse row', (322, 160), (284, 112)), ('Office Street', (76, 184), (112, 162)), ('market hall', (174, 84), (142, 112)), ('time ball', (160, 186), (187, 162)),
+    for t, p, to in [('the light', (-250, 60), (-338, 130)), ('ferry', (-196, 14), (-150, 38)), ('Main Street', (-20, 125), (40, 170)), ('cargo quay', (150, 10), None), ('oil store', (262, 14), (256, 58)), ('the great yard, a ship on the slip', (240, -80), (380, -72)), ('hammerhead crane', (388, -13), (437, -54)), ('dry dock', (300, -37), (346, -37)), ('warehouse row', (322, 160), (284, 112)), ('Office Street', (76, 184), (112, 162)), ('market hall', (174, 84), (142, 112)), ('time ball', (160, 186), (187, 162)),
                      ('works quarter', (398, 140), (370, 108)), ('the hill', (106, 254), (150, 250)), ('the tram', (196, 486), (196, 380)), ('tea room', (238, 268), (184, 262)), ('the Long Stair', (-30, 274), (57, 270)), ('High Street', (-150, 262), (-40, 292)), ('hospital', (-140, 334), (-94, 314)), ('the crescent', (115, 362), (139, 328)), ('church', (-40, 372), (12, 344)), ('school', (-80, 352), (-34, 334)), ('round church', (330, 366), (307, 336)), ('look-out', (120, 470), (160, 406)), ('allotments', (252, 446), None), ('quarry', (410, 398), (410, 340)), ('Quarry Road', (405, 230), (460, 220)), ('library, concert hall', (-10, 420), (80, 306)), ('sea walk', (-230, 300), (-226, 322)), ('the strait', (-345, 470), None)]:
         tag(g, U(*p), t, f, to=U(*to) if to else None)
     I.save(OUT + '02-map.png', optimize=True)

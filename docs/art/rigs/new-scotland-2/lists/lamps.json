@@ -519,7 +519,6 @@
 {"id":"lamp.nsc_lamp_street_238","piece":"n2_lamp_street","at":[455.4,271.6],"up":3.14,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":2,"street":"Quarry Road","part":"high_street"},
 {"id":"lamp.nsc_lamp_street_239","piece":"n2_lamp_street","at":[447.4,283.4],"up":3.14,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":2,"street":"Quarry Road","part":"high_street"},
 {"id":"lamp.nsc_lamp_street_240","piece":"n2_lamp_street","at":[438.2,292.6],"up":3.14,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":2,"street":"Quarry Road","part":"high_street"},
-{"id":"lamp.nsc_lamp_street_241","piece":"n2_lamp_street","at":[414,298],"up":3.14,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":2,"street":"Quarry Road","part":"high_street"},
 {"id":"lamp.nsc_s_lamp_post_1","piece":"s_lamp_post","at":[-53.4,65],"up":2.73,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":0,"street":"today's streets","part":"hill"},
 {"id":"lamp.nsc_s_lamp_post_2","piece":"s_lamp_post","at":[-41,64.8],"up":2.73,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":0,"street":"today's streets","part":"hill"},
 {"id":"lamp.nsc_s_lamp_post_3","piece":"s_lamp_post","at":[36,95.2],"up":2.73,"kind":"street","color":"#ffd9a0","reach":5,"burnsAllNight":true,"lit":0,"street":"today's streets","part":"hill"},

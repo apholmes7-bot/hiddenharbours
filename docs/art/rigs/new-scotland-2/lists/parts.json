@@ -1,6 +1,6 @@
 {
  "schema": "new-scotland-2/parts@1",
- "note": "in the order in which they can be built; givesWay: how many things of today go with it; a piece is counted in the first part that needs it; memory as whole RGBA pictures, day only",
+ "note": "in the order in which they can be built; givesWay: how many things of today go with it; a piece is counted in the first part that needs it, the brook's five with the hill; the hull on the slip is not counted, memory.json has her by stages; memory as whole RGBA pictures, day only",
  "ground": {
   "hill": "both height files, both files of still water and all the paint, but for the yard's piece",
   "yard": "the harbour's files south of y 61 and east of x 230. Along that line nothing of today's ground is changed, so either piece can lie beside today's"
@@ -24,11 +24,11 @@
    "what": "the ground of both regions, but for the yard's, with all terrace walls, streets, stairs and the brook; the tram with its two stations and both cars, the tea room at Halfway, the look-out. Today's houses stand among the new walls; today's spruce grows on the plots until their houses come",
    "buildings": 3,
    "frontDoors": 3,
-   "things": 444,
-   "newPieces": 166,
-   "givesWay": 414,
+   "things": 445,
+   "newPieces": 171,
+   "givesWay": 415,
    "paving": 134,
-   "newPicturesMB": 30.03
+   "newPicturesMB": 30.13
   },
   {
    "id": "warehouses",
@@ -36,7 +36,7 @@
    "what": "seven warehouses, the lane behind, the iron bridges; the oil store on the quay",
    "buildings": 7,
    "frontDoors": 15,
-   "things": 147,
+   "things": 146,
    "newPieces": 22,
    "givesWay": 42,
    "paving": 10,
@@ -85,10 +85,10 @@
    "buildings": 5,
    "frontDoors": 5,
    "things": 81,
-   "newPieces": 42,
+   "newPieces": 41,
    "givesWay": 22,
    "paving": 3,
-   "newPicturesMB": 46.52
+   "newPicturesMB": 32.88
   },
   {
    "id": "high_street",
@@ -96,7 +96,7 @@
    "what": "shops, library, concert hall, hospital, the park; the lamps of Quarry Road, which makes it a street for lorries",
    "buildings": 12,
    "frontDoors": 35,
-   "things": 167,
+   "things": 166,
    "newPieces": 37,
    "givesWay": 0,
    "paving": 8,

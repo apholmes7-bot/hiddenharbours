@@ -13663,6 +13663,266 @@
   },
   "approach": "from the west over the strait, from the east over forest; the church's spire (71 m over the sea), the crane and every mast at the quay stand 230 m and more south of the runway's line"
  },
+ "yachts": {
+  "id": "room.nsc_yachts",
+  "status": "room only: nothing is drawn, the ground is not changed, and the shore's trees and stones stand there until it is built",
+  "lowestTide": -2.2,
+  "quay": {
+   "id": "quay.nsc_yachts",
+   "face": [
+    [
+     220,
+     -199.2
+    ],
+    [
+     337,
+     -171.8
+    ]
+   ],
+   "length": 120.2,
+   "top": 3.4,
+   "berth": {
+    "out": 20,
+    "length": 120,
+    "draught": 5,
+    "spare": 1,
+    "bed": -8.2
+   },
+   "takes": "one ship of up to 104 m, or two of up to 52 m",
+   "deck": 12,
+   "behind": "24 to 46 m of water between the face and the dry shore: a deck of 12 m on piles with two bridges first, filled ground later",
+   "bridges": [
+    [
+     [
+      328,
+      -203
+     ],
+     [
+      328,
+      -186.2
+     ]
+    ],
+    [
+     [
+      252,
+      -235
+     ],
+     [
+      252,
+      -204
+     ]
+    ]
+   ]
+  },
+  "marina": {
+   "id": "marina.nsc_town",
+   "box": [
+    343,
+    420,
+    -173,
+    -108
+   ],
+   "screen": {
+    "x": [
+     343,
+     347
+    ],
+    "y": [
+     -146,
+     -108
+    ],
+    "what": "a floating breakwater against the west, the only open side"
+   },
+   "gate": {
+    "x": 345,
+    "y": [
+     -160,
+     -146
+    ]
+   },
+   "piers": [
+    {
+     "x": [
+      350,
+      418
+     ],
+     "y": [
+      -136.25,
+      -133.75
+     ]
+    },
+    {
+     "x": [
+      350,
+      386
+     ],
+     "y": [
+      -172.75,
+      -170.25
+     ]
+    }
+   ],
+   "jetty": {
+    "x": [
+     418,
+     471
+    ],
+    "y": [
+     -136.25,
+     -133.75
+    ],
+    "what": "fixed, on posts, over the flat that falls dry"
+   },
+   "bridge": {
+    "x": [
+     366,
+     368
+    ],
+    "y": [
+     -195.5,
+     -172.75
+    ]
+   },
+   "rows": [
+    {
+     "boats": 25,
+     "n": 4,
+     "slot": 7.6,
+     "x0": 351,
+     "y": [
+      -133.75,
+      -108.75
+     ],
+     "draught": 3.2
+    },
+    {
+     "boats": 15,
+     "n": 6,
+     "slot": 5.6,
+     "x0": 382,
+     "y": [
+      -133.75,
+      -118.75
+     ],
+     "draught": 2.4
+    },
+    {
+     "boats": 10,
+     "n": 16,
+     "slot": 4.1,
+     "x0": 351,
+     "y": [
+      -146.25,
+      -136.25
+     ],
+     "draught": 1.7
+    },
+    {
+     "boats": 10,
+     "n": 8,
+     "slot": 4.1,
+     "x0": 351,
+     "y": [
+      -170.25,
+      -160.25
+     ],
+     "draught": 1.7
+    }
+   ],
+   "berths": 34,
+   "spare": 0.5,
+   "more": "up to 50 if the flat east of x 418 is dug out"
+  },
+  "path": {
+   "width": 3,
+   "from": "the shore road's east end",
+   "pts": [
+    [
+     469.5,
+     67
+    ],
+    [
+     470.5,
+     40
+    ],
+    [
+     470,
+     10
+    ],
+    [
+     470,
+     -30
+    ],
+    [
+     471,
+     -60
+    ],
+    [
+     472.5,
+     -74
+    ],
+    [
+     472,
+     -90
+    ],
+    [
+     471,
+     -112
+    ],
+    [
+     471,
+     -138
+    ],
+    [
+     462,
+     -154
+    ],
+    [
+     446,
+     -167
+    ],
+    [
+     420,
+     -178
+    ],
+    [
+     390,
+     -190
+    ],
+    [
+     364,
+     -196
+    ],
+    [
+     346,
+     -199
+    ],
+    [
+     330,
+     -203
+    ],
+    [
+     290,
+     -218
+    ],
+    [
+     246,
+     -238
+    ]
+   ],
+   "boards": {
+    "y": [
+     -150,
+     -72
+    ],
+    "z": 3.4,
+    "what": "boards on posts along the foot of the shore, over the flat"
+   },
+   "what": "on foot; east of the brook, outside the yard's wall"
+  },
+  "way": "in past the light on the ferry's line, round in the harbour's own turning circle and on eastward; clear of the ferry's berth by 390 m and of the cargo berths by 120 m",
+  "mind": "on a launch day the hull goes by 20 m north of the marina, which must lie empty of moving boats; a ship at the quay lies open to wind and sea from the west"
+ },
  "day": [
   {
    "who": "yard gangs",

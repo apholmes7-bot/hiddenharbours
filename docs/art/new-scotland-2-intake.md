@@ -37,6 +37,18 @@ keeps for this city: a region of its own, 1,280 x 280 m, world x 4360 to 5640, y
 Planes come in from the west over the strait or from the east over forest. The spire, 71 m over the sea, stands 300 m south of the runway's line, and the crane and every mast at the quay stand further off. The shore of that
 region must lie west of x 4690, so that the runway's west end stands on rock.
 
+**Yachts have a place in the bay south of the great yard**, marked in gold on sheet 2 and not drawn. Land lies south and east of it, the yard north; only the west is open. The bed there is deep enough as it is today, and nothing
+of today's moves for it but some thirty trees on the path. In `ground/plan.json` under `yachts`; the check `room_for_yachts` holds it clear of the ferry, the cargo berths, the turning circle and the launch.
+
+| What | Region x and y | World x and y |
+|---|---|---|
+| the yacht quay, a face of 120 m with the water on its north side; 6.4 m of water or more at the lowest tide, 20 m out. One ship of up to 104 m, or two of up to 52 m | from (220, -199.2) to (337, -171.8) | from (5060, -1131.2) to (5177, -1103.8) |
+| the town marina, 34 berths: four for 25 m, six for 15 m, twenty-four for 10 m; 50 if the flat beside it is dug out | 343 to 420, -173 to -108 | 5183 to 5260, -1105 to -1040 |
+| its floating breakwater, against the west | 343 to 347, -146 to -108 | 5183 to 5187, -1078 to -1040 |
+| the path, 3 m wide, on foot only: about 300 m from the shore road's east end to the quay, 80 m of it on boards over the flat | from (469.5, 67) south to (330, -203) | from (5309.5, -865) to (5170, -1135) |
+
+A ship at that quay lies open to a westerly blow; whether that is too much, only the game's own waves can tell. On a launch day the hull goes by about 20 m north of the marina.
+
 ## What has to be built
 
 Smallest first version named in each row.
@@ -93,13 +105,13 @@ that is not there yet. A piece is counted in the first part that needs it. The M
 | Order | Part | Buildings | Things set down | New pieces | MiB | Why here |
 |---:|---|---:|---:|---:|---:|---|
 | 0 | today's harbour | 46 | as today | 0 | 0 | see `new-scotland-1-intake.md` |
-| 1 | the hill and its tram | 3 | 444 | 171 | 7.9 | the ground of both regions with every wall, street and stair; the tram, Halfway, the look-out, and the lamps along these, along today's streets and along the paths to the walls' doors. The lamps of every other street come with its houses. The way up, and the picture people will remember. Where a later part will build, today's spruce stands until then |
-| 2 | the warehouse row | 7 | 147 | 22 | 4.7 | the quay side of the city, and the oil store the cargo rounds need |
+| 1 | the hill and its tram | 3 | 445 | 171 | 7.9 | the ground of both regions with every wall, street and stair; the tram, Halfway, the look-out, and the lamps along these, along today's streets and along the paths to the walls' doors. The lamps of every other street come with its houses. The way up, and the picture people will remember. Where a later part will build, today's spruce stands until then |
+| 2 | the warehouse row | 7 | 146 | 22 | 4.7 | the quay side of the city, and the oil store the cargo rounds need |
 | 3 | Office Street and the garden | 8 | 109 | 25 | 3.2 | one wall, its stair starts at the market |
 | 4 | the rows east of the tram, and the gaps in today's streets | 19 | 253 | 50 | 9.0 | fills the hill between today's streets and High Street; can be split by row |
 | 5 | the works by the brook | 5 | 42 | 25 | 1.8 | small sheds on today's road out |
 | 6 | the great yard | 5 | 81 | 41 | 7.2 | brings its own piece of ground, with the south wall moved out. The hull is one picture at a time |
-| 7 | High Street and the crescent | 12 | 167 | 37 | 11.6 | Quarry Road makes it a street for lorries |
+| 7 | High Street and the crescent | 12 | 166 | 37 | 11.6 | Quarry Road makes it a street for lorries |
 | 8 | Church Street | 8 | 75 | 25 | 5.6 | two churches, the school |
 | 9 | Upper Row, Top Row and the allotments | 8 | 192 | 13 | 4.0 | the last rows, and the gardens under the wood |
 | 10 | the quarry | 2 | 34 | 17 | 1.1 | its road is there already |
@@ -108,7 +120,7 @@ The ten parts bring 426 of the 507 pieces. Of the others, 34 belong to one seaso
 
 **The ground goes in twice.** With part 1: everything but the yard's piece. With part 6: the harbour's files south of y 61 and east of x 230. Along that line nothing of today's ground is changed, so either piece can lie beside today's.
 
-`lists/placements.json` names the part of every thing, so a part can be switched on by its name. It also lists 876 things of today that give way, each with the part that needs its place: loose stacks, boulders, spruce, the yard's
+`lists/placements.json` names the part of every thing, so a part can be switched on by its name. It also lists 877 things of today that give way, each with the part that needs its place: loose stacks, boulders, spruce, the yard's
 old edge. The woods, 2,904 trees among 3,722 wild things, are in `lists/wild.json` and come with part 1. They are all today's own trees and stones, but for the 16 pieces of the new brook.
 
 ## Lists
@@ -117,9 +129,9 @@ All in `docs/art/rigs/new-scotland-2/lists/`, in metres of today's region: its m
 
 | File | What is in it |
 |---|---|
-| `placements.json` | 1,544 things set down by hand, each with a name of its own that stays: piece, place, height of the ground, region, part, lot. `moment` marks what belongs to one scene of the day and not to every hour; for people, `people.json` decides who is where and when |
+| `placements.json` | 1,543 things set down by hand, each with a name of its own that stays: piece, place, height of the ground, region, part, lot. `moment` marks what belongs to one scene of the day and not to every hour; for people, `people.json` decides who is where and when |
 | `wild.json` | trees, shrubs and stones, one row a kind |
-| `lamps.json` | 604 lights, each at a fitting that is drawn: street lamps with the order in which they come on, yard masts, lamps at doors and on walls, shop lamps, the tram's lamps. The lights of lorries and cars are not in it, they belong to the vehicles |
+| `lamps.json` | 603 lights, each at a fitting that is drawn: street lamps with the order in which they come on, yard masts, lamps at doors and on walls, shop lamps, the tram's lamps. The lights of lorries and cars are not in it, they belong to the vehicles |
 | `people.json` | who, how many, from when to when, where, and what they do; the yard's whistle; the time ball |
 | `sounds.json` | 25 sounds: where, how far one hears them, what they are. None is recorded |
 | `paving.json` | the 176 paved ways: what they are paved with, their line and width, their part |
