@@ -52,16 +52,20 @@ the ideas; draw every ground and building anew.
 ### For the cargo roads (section 10 of the design page)
 
 - **East Point** needs a cargo pier on its strait side: a face of 124 m near 2711, 62, with 7.7 m at low water. Its own artist decides.
-- **Wharves that are not in the scenes yet:** Hollett's Harbour, 66 m along x 4072, y 2462 to 2528; Martin Islands, along x 2770, y 1898 to
-  1984, with a hole beside it dug to 5.4 m at low water; Port St. Aubin, 82 m along y 112, x -3591 to -3509, on piles from the shore.
+- **Wharves that are not in the scenes yet:** Hollett's Harbour, 66 m along x 4072, y 2462 to 2528, with an arm to the shore; Martin Islands, along x 2770, y 1898 to
+  1998, with a hole beside it dug to 5.4 m at low water; Port St. Aubin, 82 m along y 112, x -3591 to -3509, on piles from the shore.
 - **Port Harding's gut** is dug to dry out level at low water, from the channel at -3420, -1545 to the wharf. Without it no carrier gets in.
-- **Fuel for ships.** Only the city's Long Quay has tanks and loading arms. The game has no way yet for a big ship to take fuel; an oil store at
-  Port St. Aubin is offered here as the second place.
-- **The island coaster** (`cargo-fleet-1`) has no speed, tank or anchor in any paper. Here she borrows the packet's speed, and lies to a mooring at
-  Nine Mile Creek.
+- **Rice Point:** the coaster's berth is the face trawler's. She uses it while the trawler is at sea, and lies outside her at other times.
+- **St Peters:** the coaster lies across the end of the landing as it was lengthened, at x 999. Nothing there has to be built.
+- **The ice** is proposed to leave Hollett's bay on day 14 of Early Spring. The director may move the day.
+- **Fuel for ships.** Only the city's Long Quay has tanks and loading arms. The game has no way yet for a big ship to take fuel; stores at New Scotland, at East Point's pier and
+  at Port St. Aubin are offered here. On the ranges of `docs/design/fuel-and-refuelling.md` (9.6.2) the packet cannot do the northern round without one.
+- **The island coaster** (`cargo-fleet-1`) has no speed, tank or anchor in any paper. Here she borrows the packet's speed, and lies to a mooring at Nine Mile Creek
+  that keeps her 40 m from the wall. The lobster carrier, used as the lighter, borrows the same speed.
 - **Cumberland's marina** has a float three metres wide and no crane, so sacks go by hand cart. A small derrick there would help.
 - **Nine Mile Creek:** the canon and `docs/design/world-and-regions.md` speak of a bulk terminal there for deep ships. The harbour that is
   built has about two metres at low water, and its own paper says it is not a deep berth. Here the big ships stop off Rice Point instead. One of
   the two papers should change.
-- **New to the game, as far as the papers show:** a voyage with many calls, lighters, loading that takes time, room for one ship at a berth, and
+- **New to the game, as far as the papers show:** a voyage with many calls, lighters, oil and gas in drums and bottles, loading
+  that takes time, room for one ship at a berth, and
   ports that shut with the season. Freight belongs to a later phase of the roadmap, so none of this is asked for now.

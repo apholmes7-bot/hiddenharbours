@@ -169,7 +169,7 @@ floats at high. "A day at the oars" is more than one game day each way.
 up to 110 m long and cannot turn inside any of the four far ports, so she lies off and boats come out to her. Section 5 gives the biggest boat
 that goes in.
 
-The places not in the table are minutes from the wharf. St Peters' dock has about 0.6 m at low water: the dory and the skiffs. Nine Mile
+The places not in the table are minutes from the wharf. St Peters' wharf has 1.6 to 1.8 m at low water at its outer end: up to the lobster and Cape boats. Nine Mile
 Creek has about 1.6 m: up to the lobster and Cape boats. The city takes every ship.
 
 Bell Bank is near, but it is blind. A boat without compass and sounder can get in and not find her way out, so it is a late water. The
@@ -491,11 +491,11 @@ that can take her.
 - **Who:** farmers who fish and fishers who farm. They cut hay by the moon and mend the weir between two tides.
 - **Boat yard:** the mud. She sits on timbers by the wharf at low water, and you work on her until the tide is back; up to twenty metres.
 - **Best season:** the Turn, for apples and hay. **Biggest boat:** the small island coaster, 36 m, sitting on the mud.
-- **Cargo:** a tide berth, dry at low water, for ships of 36 m at most. Bigger ships lie in Timber Bay, and lighters cross the flats at high water.
+- **Cargo:** a tide berth, dry at low water, for ships of 36 m at most. Bigger ships lie in Timber Bay, and lighters take two tides to come in.
 
 **25. Port St. Aubin** (960 by 560 m, 4,460 m from the home wharf). Up the brown river: grey stone quays, tin roofs that turn up at the eaves, one silver spire.
 
-- **Buys:** salt cod, barrel herring, salt, coal, fuel oil, rope, sugar, tea. **Sells:** squared timber and sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, small wooden ships.
+- **Buys:** salt cod, barrel herring, salt, coal, fuel oil, wool, rope, sugar, tea. **Sells:** squared timber and sawn planks, maple syrup and sugar, cheese, iron stoves, wool cloth, small wooden ships.
 - **Why come twice:** in autumn you load timber under red maples; in deep winter no boat gets in and you walk over the ice; in spring the sap runs, and the log booms open.
 - **Who:** some four hundred people, most of them French speaking. Sawyers, bakers, boat yard hands, and a farmer to every strip.
 - **Boat yard:** the biggest of the four, a shed, a slip and a wooden coaster in frame; up to thirty metres.
@@ -506,7 +506,8 @@ that can take her.
 **The land and the light of each.**
 
 - **Hollett's Harbour:** bare dark rock with a skin of moss and crowberry, no soil, stunted fir in the
-  hollows. Hard, clean, low light; long blue shadows in the snow; fog that lifts like a blind. Ice in the bay until late spring.
+  hollows. Hard, clean, low light; long blue shadows in the snow; fog that lifts like a blind. Ice in the bay
+  until the middle of Early Spring.
 - **The Martin Islands:** low red sandstone, soft enough to dig, under round grey-green hills with grass to the top; pale bars, marram, a warm
   green lagoon. No trees at all, so the light is wide and the wind seldom stops. Thin cloud goes over fast.
 - **Port Harding:** brown mud with a wet shine, grey shingle, wide gold-green salt marsh, dyked meadow, then birch, maple, spruce and old apple
@@ -649,10 +650,12 @@ One voyage, many calls. The picture is [sheet 12](../art/rigs/world-chart-1/revi
 
 - the **island coaster**, 36 m, draws 2.9 m: the small carrier, and the only one for home;
 - the **coastal packet**, 60 m, draws 5.0 m;
-- the **tanker**, 110 m, draws 6.5 m: the biggest hull there is.
+- the **tanker**, 110 m, draws 6.5 m: the biggest hull there is, so the roads are worked out for her. The fleet has drawn her as a gas ship. The oil
+  itself goes in the fleet's oil products ship, 92 m, which draws 5.9 m and fits wherever the tanker does. So "the tanker" below means either.
 
 All minutes are minutes of play at the ship's own steady speed, with no help from tide or wind. One tide, high water to high water, is 15.5 of
-them. The coaster has no speed in any paper yet, so she borrows the packet's.
+them. The coaster has no speed in any paper yet, so she borrows the packet's. A ship's way on one tank is the game's own figure for half a hold and a
+moderate sea: 17.7 km for the packet, 18.4 km for the tanker. Section 2.4 counts with a light ship on flat water, which goes farther.
 
 ### 10.1 How every port takes cargo
 
@@ -669,47 +672,52 @@ lighters, nothing more.
 | **Hollett's Harbour** | deep berth | 7.1 | 60 | On a wharf inside the gap, at any tide; she swings round on a line, with five metres to spare | 4067, 2495 | The ship's own crane; barrows along the plank road |
 | **Port St. Aubin** | deep berth | 6.0 | 74 | At the end of a long plank wharf that reaches the deep of the river, at any tide | -3550, 106 | The ship's own crane, and rafts of timber alongside |
 | **Martin Islands** | tide berth | 5.4, but 3.6 in the channel | 60 | On a long wharf below the town, in a hole dug for her; the packet comes in on one tide and leaves on another, the small coaster at any tide | 2776, 1931 | The ship's own crane; tractors and hay wagons along the sand |
-| **Port Harding** | tide berth | dry | 36 | At the wharf: in on the flood, down on the mud, away on the next | -3568, -1413 | At deck height at high water, by hand and cart; barrels are rolled |
-| **Rice Point** | deep berth | 4.8 | 36 | On the wharf's east face, at any tide | -810, -211 | The derrick on the wharf head, and small trucks |
+| **Port Harding** | tide berth | dry | 36 | At the wharf: in on the flood, down on the mud, away on the next | -3576, -1413 | At deck height at high water, by hand and cart; barrels are rolled |
+| **Rice Point** | deep berth | 4.8 | 36 | On the wharf's east face while the harbour's own trawler is at sea, from early morning to early afternoon; outside her at other times | -810, -211 | The derrick on the wharf head, and small trucks |
 | **Cumberland** | deep berth | 3.8 | 36 | On the south side of the marina's outer float, at any tide | 227, 397 | Her own derrick; sacks by hand cart, the pier is narrow |
-| **Nine Mile Creek** | anchorage with lighters | 3.8 | 36 | At a mooring in the bay, 170 m east of the fleet quay | 250, 110 | The harbour's deck barge and skiffs carry it in to the crane quay; the wharf crane lifts a tonne at a time |
-| **St Peters** | tide berth | 1.8 | 36 | Across the end of the east wharf: in on the tide, down on the bottom at low water if she stays | 978, -214 | Her own derrick, then hand carts and the island's quads |
+| **Nine Mile Creek** | anchorage with lighters | 3.8 | 36 | At a mooring in the bay, 195 m east of the fleet quay | 275, 110 | Lighters and skiffs carry it in to the crane quay; the wharf crane lifts a tonne at a time |
+| **St Peters** | tide berth | 1.6 | 36 | Across the end of the east wharf: in on the tide, down on the bottom at low water if she stays | 999, -214 | Her own derrick, then hand carts and the island's quads |
 | **West River** | anchorage with lighters | 1.7 | 14 | No ship comes up the river; its own mussel boats run down to the city's Long Quay | 120, 1054 | A hand crane on the landing |
 <!-- end table: cargo -->
 
-Three of these need a word.
+Four of these need a word.
 
 - **East Point's own harbour takes a boat of 39 m**, no more. So the big berth is offered as a new pier on the north side, facing the strait,
   where the cliff already has a path. It is clear of the lane and in the lee of the bad winds. The harbour is another artist's, so this is a
   request to them, and nothing of theirs was changed.
-- **Port St. Aubin's river allows the packet at any tide, but not the tanker.** She draws 6.5 m and the river has 6.0 m at low water. We advise
-  against digging: the tanker lies well in Timber Bay, and the river keeps its own size.
-- **Port Harding dries.** The little gut up to its wharf is dug here, about three metres deeper than we first drew it, so that the coaster can come in at high
-  water and sit on the mud. On the smallest tides of the month she only just clears the bottom. Bigger ships lie in Timber Bay.
+- **Port St. Aubin's river allows the packet at any tide, but not the tanker.** She draws 6.5 m and the river has 6.0 m at low water. She could come
+  up on the tide, but she would sit on the bottom when it leaves, and the river there is hardly wide enough to turn her. We advise against digging:
+  the tanker lies well in Timber Bay, and the river keeps its own size.
+- **Port Harding dries.** The little gut up to its wharf is dug here, about three metres deeper than we first drew it, so that the
+  coaster can come in at high water and sit on the mud. On the smallest tides of the month she only just clears the bottom. Bigger ships lie in Timber Bay.
+- **Rice Point's wharf already has a boat**, the harbour's trawler, which sails early and is home by early afternoon. The coaster uses the wharf
+  while she is out.
 
-Where a ship lies off, this is the lighters' road. The lighter is the harbour deck barge the game already has.
+Where a ship lies off, this is the lighters' road. The lighter is the game's own lobster carrier: 14 m, with an engine, and she draws 2.1 m. The
+harbour deck barge would need towing, and the harbour tug draws too much for Port Harding. The carrier borrows the packet's speed too. Oil and gas go
+ashore in drums and bottles, filled on board the ship.
 
 <!-- table: lighters -->
-| From the ship | To the wharf at | Way, m | Least water at low tide, m | Open for a loaded barge |
+| From the ship | To the wharf at | Way, m | Least water at low tide, m | When a loaded lighter may set out |
 |---|---|---|---|---|
-| at her mooring | Nine Mile Creek | 295 | 2.1 | 12 minutes or more of every 15.5 |
+| at her mooring | Nine Mile Creek | 304 | 2.1 | 12 minutes of every 15.5 |
 | off Rice Point | Rice Point | 435 | 4.8 | at any tide |
 | off the bar | Martin Islands | 982 | 3.1 | at any tide |
-| below the gap | Hollett's Harbour | 799 | 10.0 | at any tide |
-| Timber Bay, the outer | Port Harding | 2,266 | dry | 6 minutes or more of every 15.5 |
-| Timber Bay, the inner | Port Harding | 2,673 | dry | 6 minutes or more of every 15.5 |
+| below the gap | Hollett's Harbour | 799 | 10.1 | at any tide |
+| Timber Bay, the outer | Port Harding | 2,268 | dry | two tides: 6 minutes of every 15.5 to cross the flats, a wait afloat in the channel, then 4 minutes of every 15.5 to go up to the wharf |
+| Timber Bay, the inner | Port Harding | 2,712 | dry | two tides: 7 minutes of every 15.5 to cross the flats, a wait afloat in the channel, then 4 minutes of every 15.5 to go up to the wharf |
 | Timber Bay, the outer | Port St. Aubin | 1,663 | 6.0 | at any tide |
 <!-- end table: lighters -->
 
 ### 10.2 What each port sends, and what it wants
 
-Every want below is sent by some other port, and everything sent is wanted somewhere. The four far ports' lists are those of section 5; stove
-oil and fuel are new, so that the tanker has a reason to go.
+Every want below is sent by some other port, and everything sent is wanted somewhere. The four far ports' lists are those of section 5, where stove oil,
+fuel oil and wool are new, so that the tanker has a reason to go and Cumberland's wool has a buyer.
 
 <!-- table: goods -->
 | Port | Sends | Wants |
 |---|---|---|
-| **The city** | Flour, salt, coal, fuel (by the tanker), heating oil (in drums), sugar and tea, groceries, boots, hardware, machine parts, twine, paint, barrels, home potatoes, home firewood, home fish | Granite, sawn wood, salt cod, smoked herring, cheese, maple syrup and sugar, wool cloth, iron stoves, apples and cider, berries, knitted mitts, lamb, salt hay (it packs ice and stone), dulse, shad, potatoes, grain, firewood, frozen and canned fish, iced fish, mussels and oysters, clams, lobster |
+| **The city** | Flour, salt, coal, oil and gas (by ship), heating oil (in drums), sugar and tea, groceries, boots, hardware, machine parts, twine, paint, barrels, home potatoes, home firewood, home fish | Granite, sawn wood, salt cod, smoked herring, cheese, maple syrup and sugar, wool cloth, iron stoves, apples and cider, berries, knitted mitts, lamb, salt hay (it packs ice and stone), dulse, shad, potatoes, grain, firewood, frozen and canned fish, iced fish, mussels and oysters, clams, lobster |
 | **New Scotland** | Granite, sawn spruce, rope | Fish, salt cod, potatoes, fuel, flour, hardware |
 | **East Point** | Frozen fish, iced fish | Salt, twine, rope, fuel, herring for bait, wood for boxes |
 | **Hollett's Harbour** | Dry salt cod, barrel herring, berries, knitted mitts | Flour, salt, lumber, coal, apples, boots, stove oil |
@@ -726,26 +734,31 @@ oil and fuel are new, so that the tanker has a reason to go.
 ### 10.3 Four rounds
 
 <!-- table: rounds -->
-| Round | Calls in order | Ship | Way, m | Minutes under way | Tides to wait for | Longest way on one tank, m |
+| Round | Calls in order | Ship | Way, m | Minutes under way | Tides to wait for | Longest way between fuel stops, of what one tank gives, m |
 |---|---|---|---|---|---|---|
-| **The home round** | The city, Cumberland, Nine Mile Creek, Rice Point, St Peters, The city | Island coaster | 7,178 | 54 | the bar off the home bay: open 8 minutes or more of every 15.5, and she waits 8 at most; the shoal water round St Peters: open 9 minutes or more of every 15.5, and she waits 11 at most | her tank is not in any paper |
-| **The northern round** | The city, New Scotland, Martin Islands, Hollett's Harbour, The city | Coastal packet | 18,372 | 138 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 18,372 of 24,140 |
-|  |  | Tanker | 14,656 | 134 | none | 14,656 of 25,150 |
-| **The western round** | The city, Port Harding, Port St. Aubin, The city | Coastal packet | 22,536 | 169 | none | 11,415 of 24,140 |
-|  |  | Tanker | 19,903 | 182 | none | 9,952 of 25,150 |
-| **The grand tour** | The city, East Point, New Scotland, Martin Islands, Hollett's Harbour, The city, Rice Point, Port Harding, Port St. Aubin, The city | Coastal packet | 40,967 | 308 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 18,400 of 24,140 |
-|  |  | Tanker | 34,619 | 317 | none | 14,685 of 25,150 |
+| **The home round** | The city, Cumberland, Nine Mile Creek, Rice Point, St Peters, The city | Island coaster | 7,157 | 54 | the bar off the home bay: open 8 minutes or more of every 15.5, and she waits 8 at most; the shoal water round St Peters: open 8 minutes or more of every 15.5, and she waits 10 at most | her tank is not in any paper |
+| **The northern round** | The city, New Scotland, Martin Islands, Hollett's Harbour, The city | Coastal packet | 18,397 | 138 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 13,169 of 17,700 |
+|  |  | Tanker | 14,682 | 134 | none | 9,486 of 18,400 |
+| **The western round** | The city, Port Harding, Port St. Aubin, The city | Coastal packet | 22,827 | 171 | none | 11,707 of 17,700 |
+|  |  | Tanker | 19,903 | 182 | none | 15,221 of 18,400 |
+| **The grand tour** | The city, East Point, New Scotland, Martin Islands, Hollett's Harbour, The city, Rice Point, Port Harding, Port St. Aubin, The city | Coastal packet | 41,283 | 310 | the channel into Martin Islands: open 8 minutes or more of every 15.5, and she waits 12 at most | 13,169 of 17,700 |
+|  |  | Tanker | 34,644 | 317 | none | 15,251 of 18,400 |
 
-- **The home round.** Open all year. If the home bay is ever let freeze, she waits for the thaw. Fuel: at the city.
-- **The northern round.** Shut in Hard Winter, and in Early Spring until the ice is out of Hollett's bay. Fuel: at the city. One tank does the round.
-- **The western round.** Shut in Hard Winter: the river is frozen. Fuel: the city, and a store offered at Port St. Aubin.
-- **The grand tour.** Open from the day the ice leaves Hollett's bay to the end of the Turn. Fuel: the city, twice, and Port St. Aubin.
+- **The home round.** Open all year. If the home bay ever freezes, she waits for the thaw. Fuel: at the city.
+- **The northern round.** Shut in Hard Winter and the first half of Early Spring, until the ice leaves Hollett's bay. Fuel: the city, and a store offered at New Scotland.
+- **The western round.** Shut in Hard Winter: the river is frozen. Fuel: the city; the packet at Port St. Aubin, the tanker at East Point's pier as she passes. Both stores are offers.
+- **The grand tour.** Open from the middle of Early Spring, when the ice leaves Hollett's bay, to the end of the Turn. Fuel: the city twice, and offered stores at East Point's pier, New Scotland and, for the packet, Port St. Aubin.
 <!-- end table: rounds -->
 
+The longest wait is longer than the time the water is too low, because she does not start in unless she can also get through.
+
+**Fuel.** Today only the city can fill a big ship. One tank is not enough for the packet's northern round, nor for either ship's western one. So three
+stores are offered: at New Scotland, at East Point's new pier, and at Port St. Aubin. The tanker brings the oil to all three, which gives her work.
+
 **The long way round.** The home waters are too shallow for the packet, so the western round must first go east, round East Point, and then
-back along the whole south: about ten kilometres before the first call. There is a shorter way, and we lean to it. The ship **starts and ends off
-Rice Point**, and the coaster brings the goods out to her there. Then the western round is 44 minutes for the packet and 28 for the tanker,
-and the small carrier has work that matters.
+back along the whole south: about ten kilometres before the first call. There is a shorter way, and we lean to it. The packet **starts and ends off
+Rice Point**, and the coaster brings the goods out to her there. Then the western round is 46 minutes, and the small carrier has work that matters:
+five or six trips fill the packet. The tanker loads only at the city, so she still goes the long way.
 
 **The grand tour is five hours at the wheel.** It is a voyage for many evenings, not one. Every call on it is a place to stop, and no
 stretch between two calls is longer than about an hour and a half. A crew who can sail a known leg on their own would suit it well, later.
@@ -767,38 +780,38 @@ What is in the hold on every stretch:
 
 | From | To | Coastal packet, minutes | Tanker, minutes | In the packet's hold |
 |---|---|---|---|---|
-| The city | New Scotland | 39 | 48 | Potatoes, hardware, paint, firewood, flour, boots, coal; the tanker: fuel |
-| New Scotland | Martin Islands | 32 | 29 | Paint, firewood, flour, boots, coal, sawn spruce, granite; the tanker: fuel |
-| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, boots, coal, sawn spruce, granite, smoked herring, lamb; the tanker: fuel |
+| The city | New Scotland | 39 | 48 | Potatoes, hardware, paint, firewood, flour, boots, coal; the tanker: oil and gas |
+| New Scotland | Martin Islands | 33 | 30 | Paint, firewood, flour, boots, coal, sawn spruce, granite; the tanker: oil and gas |
+| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, boots, coal, sawn spruce, granite, smoked herring, lamb; the tanker: oil and gas |
 | Hollett's Harbour | The city | 40 | 44 | Granite, smoked herring, lamb, dry salt cod, knitted mitts; the tanker comes home empty |
 
 **The western round**
 
 | From | To | Coastal packet, minutes | Tanker, minutes | In the packet's hold |
 |---|---|---|---|---|
-| The city | Port Harding | 76 | 91 | Barrels, machine parts, salt, coal, sugar and tea; the tanker: fuel |
-| Port Harding | Port St. Aubin | 10 | same anchorage | Coal, sugar and tea, apples and cider, dulse, salt hay; the tanker: fuel |
+| The city | Port Harding | 76 | 91 | Barrels, machine parts, salt, coal, sugar and tea; the tanker: oil and gas |
+| Port Harding | Port St. Aubin | 12 | same anchorage | Coal, sugar and tea, apples and cider, dulse, salt hay; the tanker: oil and gas |
 | Port St. Aubin | The city | 83 | 91 | Apples and cider, dulse, salt hay, squared timber and planks, cheese, iron stoves, wool cloth; the tanker comes home empty |
 
 **The grand tour**
 
 | From | To | Coastal packet, minutes | Tanker, minutes | In the packet's hold |
 |---|---|---|---|---|
-| The city | East Point | 17 | 22 | Twine, salt, hardware, flour, coal; the tanker: fuel |
-| East Point | New Scotland | 22 | 26 | Hardware, frozen fish, flour, coal; the tanker: fuel |
-| New Scotland | Martin Islands | 32 | 29 | Sawn spruce, flour, coal, rope; the tanker: fuel |
-| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, coal, rope, smoked herring, sawn spruce; the tanker: fuel |
+| The city | East Point | 17 | 22 | Twine, salt, hardware, flour, coal; the tanker: oil and gas |
+| East Point | New Scotland | 22 | 26 | Hardware, frozen fish, flour, coal; the tanker: oil and gas |
+| New Scotland | Martin Islands | 33 | 30 | Sawn spruce, flour, coal, rope; the tanker: oil and gas |
+| Martin Islands | Hollett's Harbour | 26 | 13 | Flour, coal, rope, smoked herring, sawn spruce; the tanker: oil and gas |
 | Hollett's Harbour | The city | 40 | 44 | Rope, smoked herring, dry salt cod, barrel herring, sawn spruce; the tanker comes home empty |
-| The city | Rice Point | 63 | 77 | Rope, dry salt cod, barrel herring, salt, sawn spruce, machine parts, barrels; the tanker: fuel |
-| Rice Point | Port Harding | 13 | 14 | Rope, dry salt cod, barrel herring, machine parts, barrels; the tanker: fuel |
-| Port Harding | Port St. Aubin | 10 | same anchorage | Rope, dry salt cod, barrel herring, apples and cider, salt hay; the tanker: fuel |
+| The city | Rice Point | 63 | 77 | Rope, dry salt cod, barrel herring, salt, sawn spruce, machine parts, barrels; the tanker: oil and gas |
+| Rice Point | Port Harding | 14 | 14 | Rope, dry salt cod, barrel herring, machine parts, barrels; the tanker: oil and gas |
+| Port Harding | Port St. Aubin | 12 | same anchorage | Rope, dry salt cod, barrel herring, apples and cider, salt hay; the tanker: oil and gas |
 | Port St. Aubin | The city | 83 | 91 | Apples and cider, salt hay, squared timber and planks, maple syrup and sugar, cheese; the tanker comes home empty |
 <!-- end table: legs -->
 
 ### 10.4 Room to wait, meet and turn
 
-One ship to each of these. The circle is what her anchor lets her swing, with half her own length added; it is clear of every other circle and
-of every cargo road but her own.
+One ship to each of these. The circle is what her anchor lets her swing, with half her own length added; it is clear of every other circle and of
+every cargo road but her own.
 
 <!-- table: rooms -->
 | Where | In | Middle, x, y | For | Room she swings in, m across | Water, m | What it is for |
@@ -809,10 +822,11 @@ of every cargo road but her own.
 | **Below the gap** | Gannet Head | 4310, 1800 | the tanker | 445 | 66 | The tanker works Hollett's Harbour from here; one waits while another is in the gap |
 | **Off Rice Point** | South Water | -900, -620 | the tanker | 452 | 56 | The big ships' stop for home: the coaster and lighters come out from Rice Point and Nine Mile Creek |
 | **Timber Bay, the outer** | Timber Bay | -2290, -690 | the tanker | 466 | 27 | The tanker works Port Harding and Port St. Aubin from here |
-| **Timber Bay, the inner** | Timber Bay | -2620, -420 | the coastal packet | 319 | 10 | The packet works Port Harding from here, and waits for the river |
+| **Timber Bay, the inner** | Timber Bay | -2620, -420 | the coastal packet | 319 | 10 | The packet works Port Harding from here, and waits here for her turn at the wharf |
 <!-- end table: rooms -->
 
-Everywhere else on these roads two such ships can pass. In these places they cannot, so one waits:
+Everywhere else on these roads two such ships can pass, but for the last hundred metres to a berth, which belong to the ship that is using it. In
+these places they cannot, so one waits:
 
 <!-- table: narrow -->
 | Where two cannot pass | For | Where the other waits |
@@ -825,8 +839,9 @@ Everywhere else on these roads two such ships can pass. In these places they can
 | The gap at Hollett's Harbour, and the harbour | the coastal packet | Below the gap |
 <!-- end table: narrow -->
 
-No road crosses less water than its ship needs at the lowest tide, but at the three places named under "Tides to wait for". Those are open for
-long enough, even on the smallest tides, for her to get through before the water leaves.
+No road crosses less water than its ship needs at the lowest tide, but at the three places named under "Tides to wait for". Those are
+open for long enough, even on the smallest tides, for her to get through before the water leaves. What she needs is her draught and 35 cm more,
+the least that keeps her off the bottom. The fleet's own paper asks for a whole metre at a berth; the wharf at Martin Islands has 40 cm.
 
 `node docs/art/rigs/world-chart-1/checks/cargo.cjs --prove` works all this out again from the depths of the chart: water under every road,
 the berths, the circles, the narrow places, fuel, and that no stretch is sailed with nothing in the hold that the next ports want. Only the
@@ -834,7 +849,7 @@ tanker comes home empty.
 
 ### 10.5 The far ports' plans
 
-Each plan (sheets 8 to 11) now shows the cargo berth with a white ship in it, at her true size, and nothing stands in her way. Three have a new
-wharf for it: a short one inside the gap at Hollett's Harbour, a long one below the town on Martin Islands with a hole dug beside it, and a
+Each plan (sheets 8 to 11) now shows the cargo berth with a white ship in it, at her true size, and no house, road or weir stands
+in her way. Three have a new wharf for it: a short one inside the gap at Hollett's Harbour, a long one below the town on Martin Islands with a hole dug beside it, and a
 plank wharf reaching into the river at Port St. Aubin. At Port Harding she uses the wharf that was there. The outer anchorages lie beyond the
 edge of the plans; sheet 12 shows them.
