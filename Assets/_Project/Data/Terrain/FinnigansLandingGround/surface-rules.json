@@ -1,0 +1,31 @@
+{
+ "schema": "hidden-harbours/finnigans-surface-rules@1",
+ "order": "TerrainSplatSurface.cs: splat A r g b a, then B .. F",
+ "kinds": [
+  "grass",
+  "marram",
+  "sand",
+  "shingle",
+  "ripple",
+  "shelf",
+  "silt",
+  "dirt",
+  "marsh",
+  "sedge",
+  "foreshore",
+  "talus",
+  "ledge",
+  "rockweed",
+  "musselbed",
+  "oysterreef",
+  "eelgrass",
+  "irishmoss",
+  "lawn",
+  "mud",
+  "path",
+  "woodsfloor",
+  "heath",
+  "tilled"
+ ],
+ "note": "one kind a texel at full weight; streets and walks are the road floor, not paint"
+}

@@ -52,8 +52,8 @@ namespace HiddenHarbours.Tools.Editor
                     File.Exists(path) && DemoPayload.Excluded(path))
                     SetAside(path);
 
-            const string roads = "Assets/StreamingAssets/RoadFloor/NineMileCreek";
-            if (Directory.Exists(roads)) SetAside(roads);
+            foreach (string roads in PlayerBuild.RoadFloors)
+                if (Directory.Exists(roads)) SetAside(roads);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         }
 

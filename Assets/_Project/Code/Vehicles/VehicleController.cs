@@ -53,7 +53,7 @@ namespace HiddenHarbours.Vehicles
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [DisallowMultipleComponent]
-    public class VehicleController : MonoBehaviour
+    public partial class VehicleController : MonoBehaviour, IRegionBoundVehicle
     {
         [SerializeField] private VehicleDef _vehicle;
 
@@ -164,7 +164,8 @@ namespace HiddenHarbours.Vehicles
         /// <summary>Take a body onto the plate, or (with an unpublished pin) let one go. Called by
         /// <see cref="VehicleHitch"/> only.</summary>
         internal BallHitch Ball { get; set; }
-        public void SetTow(in VehicleKingpin pin) => Towing = pin;
+        public void SetTow(in VehicleKingpin pin, TowedBody body = null) { Towing = pin; Towed = body; }
+        internal TowedBody Towed { get; private set; }
 
         /// <summary>What the pedals mean right now — her afloat envelope while she is swimming, her
         /// land one otherwise, NARROWED by whatever is on the plate and whatever is on her forks. The
@@ -339,6 +340,7 @@ namespace HiddenHarbours.Vehicles
         public void StepPhysics(float deltaTime)
         {
             if (_vehicle == null || deltaTime <= 0f) return;
+            ComeInsideOnce();
 
             // THE MEDIUM FIRST, because everything below is read in it: which envelope the pedals
             // mean, which spin rate the stick means, and whether the land gate is her rule at all.
@@ -352,6 +354,7 @@ namespace HiddenHarbours.Vehicles
 
             _speed = StepSpeed(_speed, Throttle, Brake, in envelope, deltaTime);
             _speed = GroundSpeed(_speed, in envelope);
+            _speed = EdgeSpeed(_speed, in envelope);
             if (Ball != null && Ball.Hold(_speed)) _speed = 0f;
 
             // THE WALLS LAST, once everything else has had its say about how fast she goes: her speed after
@@ -368,6 +371,7 @@ namespace HiddenHarbours.Vehicles
             {
                 _rb.linearVelocity = contact.Shift / deltaTime;
                 _rb.angularVelocity = contact.TurnDegrees / deltaTime;
+                HoldInside(deltaTime);
                 return;
             }
 
@@ -376,6 +380,7 @@ namespace HiddenHarbours.Vehicles
                 ? RearSteerBodyVelocity(_vehicle.Mesh, yaw)
                 : (Vector2)transform.up * _speed;
             _rb.angularVelocity = yaw;
+            HoldInside(deltaTime);
         }
 
         /// <summary>

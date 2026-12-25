@@ -446,6 +446,12 @@ namespace HiddenHarbours.Core
         public float WeatherChangeHours = 6f;
         [Tooltip("Base fog tendency for the world (0..1). Regions add their own bias later.")]
         [Range(0f, 1f)] public float BaseFogBias = 0.15f;
+        [Tooltip("Every new game draws a seed: how long the first week's written weather blows, and what the " +
+                 "weather after it must hold for a seed to be taken.")]
+        public WorldSeedSettings WorldSeed = WorldSeedSettings.Default;
+        [Tooltip("What each season makes of the wind, the storms and the fog, after the first week.")]
+        public SeasonWeatherSettings SeasonWeather = new SeasonWeatherSettings();
+        public WeatherYear WeatherYear => new WeatherYear(SeasonWeather, StartDayOfYear, DaysPerSeason);
 
         [Header("On-foot / Wading")]
         [Tooltip("Deepest water still WALKABLE on foot (m). At/under this the player wades — walkable but " +
@@ -1984,6 +1990,13 @@ namespace HiddenHarbours.Core
                  "ever moving them. Small: it is a stretch of the old scene's empty margin you travel " +
                  "through before the new scene appears.")]
         [Min(0f)] public float RegionCrossingHysteresisMetres = DefaultRegionCrossingHysteresisMetres;
+
+        /// <summary>Shipped room at a region's edge for a driven vehicle (m), also the fallback for a rig with no GameConfig.</summary>
+        public const float DefaultVehicleRegionEdgeMetres = 1.25f;
+
+        [Tooltip("How far (m) inside a region's edge the body of a vehicle the player drives is stopped. It leaves the " +
+                 "driver room to step out on the inside, whichever side the door is on.")]
+        [Min(0f)] public float VehicleRegionEdgeMetres = DefaultVehicleRegionEdgeMetres;
 
         /// <summary>Shipped preload distance (m), also the fallback for a rig with no GameConfig.</summary>
         public const float DefaultRegionPreloadDistanceMetres = 40f;

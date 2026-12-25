@@ -72,10 +72,12 @@ namespace HiddenHarbours.Tests.EditMode
             public int Seed, StartingMoney, Capacity, BaitLotSize;
             public float SupplyPerSale, Demand, PriceLevel;
             public double HungerRate;
+            /// <summary>When set, the water is asked of this world, as the flats ask it in play.</summary>
+            public EnvironmentService World;
             public double BedHour => HoursPerDay + Config.WakeHour - Config.SleepMaxHours;
             public double Seconds(double hour) => hour * Config.SecondsPerDay / HoursPerDay;
-            public float Water(double hour) => TideModel.Height(Seconds(hour), Tide, Config);
-            public long Cycle(double hour) => TideModel.CycleIndex(Seconds(hour), Tide, Config);
+            public float Water(double hour) => World != null ? World.TideHeightAt(Seconds(hour)) : TideModel.Height(Seconds(hour), Tide, Config);
+            public long Cycle(double hour) => World != null ? World.TideCycleIndexAt(Seconds(hour)) : TideModel.CycleIndex(Seconds(hour), Tide, Config);
         }
 
         sealed class Window
@@ -583,6 +585,37 @@ namespace HiddenHarbours.Tests.EditMode
             var first = ReadInputs(); var second = ReadInputs();
             Assert.That(second.Seed, Is.EqualTo(first.Seed));
             Assert.That(Render(second), Is.EqualTo(Render(first)));
+        }
+
+        /// <summary>The whole page again, every day table and purchase, with the water of a game on another seed: only
+        /// the line that names the seed may read otherwise.</summary>
+        [Test]
+        public void Every_game_has_the_same_first_week_of_money([Values(1, 42, 2026, 900001, 7654321)] int seed)
+        {
+            var data = ReadInputs();
+            string authored = Render(data);
+            var host = new GameObject("first week world");
+            host.SetActive(false);
+            try
+            {
+                var world = host.AddComponent<EnvironmentService>();
+                var fields = new SerializedObject(world);
+                fields.FindProperty("_config").objectReferenceValue = data.Config;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                world.ActiveTideProfile = data.Tide;
+                var save = new NeighbourTalkFakes.Save();
+                save.Data.WorldSeed = seed;
+                GameServices.Save = save;
+                Assert.That(world.WorldSeed, Is.EqualTo(seed));
+                data.World = world;
+                data.Seed = seed;
+                Assert.That(Render(data), Is.EqualTo(authored.Replace("World seed " + WorldSeeds.Authored + ";", "World seed " + seed + ";")));
+            }
+            finally
+            {
+                GameServices.Reset();
+                UnityEngine.Object.DestroyImmediate(host);
+            }
         }
 
         [Test]

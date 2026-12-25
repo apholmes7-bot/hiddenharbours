@@ -146,6 +146,9 @@ namespace HiddenHarbours.App.Editor
             public float TideMean;
             public float TideAmplitude;
             public float TidePhaseHours;
+            // The START region's wind, joined to the EnvironmentService as an asset. Null leaves the
+            // service's own inline wind blowing (every scene but St Peters today).
+            public WindProfileDef Wind;
         }
 
         /// <summary>The pieces a scene builder still needs after the core is built — to position region
@@ -209,6 +212,7 @@ namespace HiddenHarbours.App.Editor
             // The live tide the EnvironmentService runs (it reads _activeTideProfile directly). The start
             // scene authors its region's tide here so the bar/water actually swing on that region's curve.
             SetTideProfile(env, p.TideMean, p.TideAmplitude, p.TidePhaseHours);
+            if (p.Wind != null) SetRef(env, "_windProfileAsset", p.Wind);
             SetRef(gameRoot, "_clock", clock);
             SetRef(gameRoot, "_environment", env);
             SetRef(gameRoot, "_wallet", wallet);

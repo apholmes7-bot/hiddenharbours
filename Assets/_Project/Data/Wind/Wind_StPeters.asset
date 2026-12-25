@@ -25,3 +25,4 @@ MonoBehaviour:
     GustChangeHours: 0.4
     CalmMaxStrength: 24
     SystemStrength: 13.5
+  OnlyInRegionId: region.st_peters

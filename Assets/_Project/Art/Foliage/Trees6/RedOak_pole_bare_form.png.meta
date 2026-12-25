@@ -1,0 +1,2470 @@
+fileFormatVersion: 2
+guid: 74be832b09a6dbe4fbf7fa9d14bb6f0b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6198544864516798024
+    second: RedOak_pole_bare_form_0
+  - first:
+      213: -2789233882251463799
+    second: RedOak_pole_bare_form_1
+  - first:
+      213: -8203165463890755688
+    second: RedOak_pole_bare_form_2
+  - first:
+      213: -4086919478292921976
+    second: RedOak_pole_bare_form_3
+  - first:
+      213: -1507543568847742505
+    second: RedOak_pole_bare_form_4
+  - first:
+      213: 2755394186174214198
+    second: RedOak_pole_bare_form_5
+  - first:
+      213: 2499943044644380556
+    second: RedOak_pole_bare_form_6
+  - first:
+      213: -3962059469624069969
+    second: RedOak_pole_bare_form_7
+  - first:
+      213: -4276513871879038910
+    second: RedOak_pole_bare_form_8
+  - first:
+      213: 5152954413701333556
+    second: RedOak_pole_bare_form_9
+  - first:
+      213: -765152271045491317
+    second: RedOak_pole_bare_form_10
+  - first:
+      213: -3749273524983534206
+    second: RedOak_pole_bare_form_11
+  - first:
+      213: -57651122661835700
+    second: RedOak_pole_bare_form_12
+  - first:
+      213: 6370761441605606387
+    second: RedOak_pole_bare_form_13
+  - first:
+      213: 4492540246976191739
+    second: RedOak_pole_bare_form_14
+  - first:
+      213: 2403528373368806987
+    second: RedOak_pole_bare_form_15
+  - first:
+      213: -7967336017110728752
+    second: RedOak_pole_bare_form_16
+  - first:
+      213: 4991277137289507864
+    second: RedOak_pole_bare_form_17
+  - first:
+      213: 7611758814584064754
+    second: RedOak_pole_bare_form_18
+  - first:
+      213: 94493173496869889
+    second: RedOak_pole_bare_form_19
+  - first:
+      213: -1918178920642629045
+    second: RedOak_pole_bare_form_20
+  - first:
+      213: 494552445093277604
+    second: RedOak_pole_bare_form_21
+  - first:
+      213: -6404913572149100872
+    second: RedOak_pole_bare_form_22
+  - first:
+      213: -3531584270153880033
+    second: RedOak_pole_bare_form_23
+  - first:
+      213: -7722311058173961246
+    second: RedOak_pole_bare_form_24
+  - first:
+      213: -8975802894078774337
+    second: RedOak_pole_bare_form_25
+  - first:
+      213: 6528172092638725665
+    second: RedOak_pole_bare_form_26
+  - first:
+      213: 1771875386800540018
+    second: RedOak_pole_bare_form_27
+  - first:
+      213: -2014495810042135236
+    second: RedOak_pole_bare_form_28
+  - first:
+      213: -4521900178908462889
+    second: RedOak_pole_bare_form_29
+  - first:
+      213: -9202344196902228549
+    second: RedOak_pole_bare_form_30
+  - first:
+      213: 3014525996502206902
+    second: RedOak_pole_bare_form_31
+  - first:
+      213: -5658244522117178236
+    second: RedOak_pole_bare_form_32
+  - first:
+      213: -805473691850586027
+    second: RedOak_pole_bare_form_33
+  - first:
+      213: -7083449140827650571
+    second: RedOak_pole_bare_form_34
+  - first:
+      213: -3537397656765526427
+    second: RedOak_pole_bare_form_35
+  - first:
+      213: -6152407272086598039
+    second: RedOak_pole_bare_form_36
+  - first:
+      213: -4750300928406357660
+    second: RedOak_pole_bare_form_37
+  - first:
+      213: -7021790462926497076
+    second: RedOak_pole_bare_form_38
+  - first:
+      213: 5547255906595965886
+    second: RedOak_pole_bare_form_39
+  - first:
+      213: -4918435191440801077
+    second: RedOak_pole_bare_form_40
+  - first:
+      213: -3058701012858778130
+    second: RedOak_pole_bare_form_41
+  - first:
+      213: -6529920465597853369
+    second: RedOak_pole_bare_form_42
+  - first:
+      213: 1515951519126293296
+    second: RedOak_pole_bare_form_43
+  - first:
+      213: 3844885975645912480
+    second: RedOak_pole_bare_form_44
+  - first:
+      213: 6699960693414340183
+    second: RedOak_pole_bare_form_45
+  - first:
+      213: -8999312726504522848
+    second: RedOak_pole_bare_form_46
+  - first:
+      213: 8448169407695162594
+    second: RedOak_pole_bare_form_47
+  - first:
+      213: -5142405619720381979
+    second: RedOak_pole_bare_form_48
+  - first:
+      213: -4103187349674941440
+    second: RedOak_pole_bare_form_49
+  - first:
+      213: 7210788395811063123
+    second: RedOak_pole_bare_form_50
+  - first:
+      213: -1727579984108564858
+    second: RedOak_pole_bare_form_51
+  - first:
+      213: -1194627678433749966
+    second: RedOak_pole_bare_form_52
+  - first:
+      213: -7873587746464062070
+    second: RedOak_pole_bare_form_53
+  - first:
+      213: 7072857110938289311
+    second: RedOak_pole_bare_form_54
+  - first:
+      213: 8693809035025256186
+    second: RedOak_pole_bare_form_55
+  - first:
+      213: 717302740715139255
+    second: RedOak_pole_bare_form_56
+  - first:
+      213: -6146946267275789127
+    second: RedOak_pole_bare_form_57
+  - first:
+      213: -5099292467722760086
+    second: RedOak_pole_bare_form_58
+  - first:
+      213: 6592312503549642352
+    second: RedOak_pole_bare_form_59
+  - first:
+      213: 2080828497845282401
+    second: RedOak_pole_bare_form_60
+  - first:
+      213: 4331023461752098732
+    second: RedOak_pole_bare_form_61
+  - first:
+      213: 4312301435663776955
+    second: RedOak_pole_bare_form_62
+  - first:
+      213: -7129535333043801440
+    second: RedOak_pole_bare_form_63
+  - first:
+      213: -7292798194776194467
+    second: RedOak_pole_bare_form_64
+  - first:
+      213: 227639353009029555
+    second: RedOak_pole_bare_form_65
+  - first:
+      213: 3846293886256616466
+    second: RedOak_pole_bare_form_66
+  - first:
+      213: 936997990262981960
+    second: RedOak_pole_bare_form_67
+  - first:
+      213: -7574365260642575985
+    second: RedOak_pole_bare_form_68
+  - first:
+      213: -6413250597051999565
+    second: RedOak_pole_bare_form_69
+  - first:
+      213: 7425192653595821579
+    second: RedOak_pole_bare_form_70
+  - first:
+      213: -565508099536193351
+    second: RedOak_pole_bare_form_71
+  - first:
+      213: 8679791188877263998
+    second: RedOak_pole_bare_form_72
+  - first:
+      213: -7140258703128771555
+    second: RedOak_pole_bare_form_73
+  - first:
+      213: 8748324125080904216
+    second: RedOak_pole_bare_form_74
+  - first:
+      213: 1616425935273079048
+    second: RedOak_pole_bare_form_75
+  - first:
+      213: -5974189367713586720
+    second: RedOak_pole_bare_form_76
+  - first:
+      213: -744324233154528982
+    second: RedOak_pole_bare_form_77
+  - first:
+      213: 6672792043189425057
+    second: RedOak_pole_bare_form_78
+  - first:
+      213: 4940204534517746102
+    second: RedOak_pole_bare_form_79
+  - first:
+      213: -2543270166769604096
+    second: RedOak_pole_bare_form_80
+  - first:
+      213: -2834135491369567734
+    second: RedOak_pole_bare_form_81
+  - first:
+      213: 8140813191396056775
+    second: RedOak_pole_bare_form_82
+  - first:
+      213: -8012376948916649514
+    second: RedOak_pole_bare_form_83
+  - first:
+      213: -4321991633158191268
+    second: RedOak_pole_bare_form_84
+  - first:
+      213: -8333811772721253063
+    second: RedOak_pole_bare_form_85
+  - first:
+      213: 7917188952269949488
+    second: RedOak_pole_bare_form_86
+  - first:
+      213: -8844472257033669133
+    second: RedOak_pole_bare_form_87
+  - first:
+      213: 4868534386467432919
+    second: RedOak_pole_bare_form_88
+  - first:
+      213: -546858347565355943
+    second: RedOak_pole_bare_form_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_0
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 194
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9872a79485af9a0800000000000000
+      internalID: -6198544864516798024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_1
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 185
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983fae4ef86aa49d0800000000000000
+      internalID: -2789233882251463799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_2
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 186
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ff90b0970882e80800000000000000
+      internalID: -8203165463890755688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_3
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 185
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881c9be43685847c0800000000000000
+      internalID: -4086919478292921976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_4
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 186
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9d7678c11241be0800000000000000
+      internalID: -1507543568847742505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_5
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 185
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6303713e9602d3620800000000000000
+      internalID: 2755394186174214198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_6
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 186
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f9cbe24f491b220800000000000000
+      internalID: 2499943044644380556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_7
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 192
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0b51e77efe309c0800000000000000
+      internalID: -3962059469624069969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_8
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 192
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2489e9d9a45c6a4c0800000000000000
+      internalID: -4276513871879038910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_9
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 173
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432037cdcb8f28740800000000000000
+      internalID: 5152954413701333556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_10
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 171
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85004d3012a165f0800000000000000
+      internalID: -765152271045491317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_11
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 166
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d6491f797e7fbc0800000000000000
+      internalID: -3749273524983534206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_12
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 173
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cb6d00c9e233ff0800000000000000
+      internalID: -57651122661835700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_13
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 171
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb58a307cd796850800000000000000
+      internalID: 6370761441605606387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_14
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 170
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc59285d85b85e30800000000000000
+      internalID: 4492540246976191739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_15
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 173
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e5836325c0b5120800000000000000
+      internalID: 2403528373368806987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_16
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 173
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df70fdea165e6190800000000000000
+      internalID: -7967336017110728752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_17
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 171
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8147ba78c14944540800000000000000
+      internalID: 4991277137289507864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_18
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 166
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa4b33205662a960800000000000000
+      internalID: 7611758814584064754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_19
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 166
+        width: 51
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104faf76a05bf4100800000000000000
+      internalID: 94493173496869889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_20
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 180
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4234734f624165e0800000000000000
+      internalID: -1918178920642629045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_21
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 159
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4afe59c14d00dd600800000000000000
+      internalID: 494552445093277604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_22
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 157
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be79f27a0d2d17a0800000000000000
+      internalID: -6404913572149100872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_23
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 158
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1eee1341da4dfec0800000000000000
+      internalID: -3531584270153880033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_24
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 145
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb5874d107d4d490800000000000000
+      internalID: -7722311058173961246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_25
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 161
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3f28cd2da8f6380800000000000000
+      internalID: -8975802894078774337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_26
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 159
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12689563ee9b89a50800000000000000
+      internalID: 6528172092638725665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_27
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 158
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2790188c647f69810800000000000000
+      internalID: 1771875386800540018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_28
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 159
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dfce8ebb21b04e0800000000000000
+      internalID: -2014495810042135236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_29
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 159
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0c26ecebbfe31c0800000000000000
+      internalID: -4521900178908462889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_30
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 147
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbde3c285b4ba4080800000000000000
+      internalID: -9202344196902228549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_31
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 167
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9c1b31c6fb5d920800000000000000
+      internalID: 3014525996502206902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_32
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 158
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48cd7e6f590e971b0800000000000000
+      internalID: -5658244522117178236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_33
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 167
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558c251e1f162d4f0800000000000000
+      internalID: -805473691850586027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_34
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 159
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f50c60498882bd90800000000000000
+      internalID: -7083449140827650571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_35
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 159
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e0137b293a8eec0800000000000000
+      internalID: -3537397656765526427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_36
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 145
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e8fb1de224e9aa0800000000000000
+      internalID: -6152407272086598039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_37
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 158
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469712a497a831eb0800000000000000
+      internalID: -4750300928406357660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_38
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 165
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca5a0ae6c69d8e90800000000000000
+      internalID: -7021790462926497076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_39
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 144
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb07de3bdfcbfc40800000000000000
+      internalID: 5547255906595965886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_40
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 151
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2046b90453ebbb0800000000000000
+      internalID: -4918435191440801077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_41
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 122
+        width: 37
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eedcc6e62af4d85d0800000000000000
+      internalID: -3058701012858778130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_42
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 151
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7419c7cfeef0165a0800000000000000
+      internalID: -6529920465597853369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_43
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 145
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b8c32ffddb90510800000000000000
+      internalID: 1515951519126293296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_44
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 144
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad714c7c67cb5530800000000000000
+      internalID: 3844885975645912480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_45
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 151
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756aa04b0ca0bfc50800000000000000
+      internalID: 6699960693414340183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_46
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 151
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abbb0271c40c1380800000000000000
+      internalID: -8999312726504522848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_47
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 155
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec0ef3e05ded3570800000000000000
+      internalID: 8448169407695162594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_48
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 144
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e91891a55182a8b0800000000000000
+      internalID: -5142405619720381979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_49
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 152
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004afb758dc8e07c0800000000000000
+      internalID: -4103187349674941440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_50
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 122
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355c3d277ddd11460800000000000000
+      internalID: 7210788395811063123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_51
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 143
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e422658276608e0800000000000000
+      internalID: -1727579984108564858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_52
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 122
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2345b14b474db6fe0800000000000000
+      internalID: -1194627678433749966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_53
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 148
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85242029a56bb290800000000000000
+      internalID: -7873587746464062070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_54
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 122
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94829c9116d72260800000000000000
+      internalID: 7072857110938289311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_55
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 143
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe03cd614d96a870800000000000000
+      internalID: 8693809035025256186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_56
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 129
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b07db0da0f54f900800000000000000
+      internalID: 717302740715139255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_57
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 122
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bcfc9510f8a1baa0800000000000000
+      internalID: -6146946267275789127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_58
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 131
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a605f8f848cab39b0800000000000000
+      internalID: -5099292467722760086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_59
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 124
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076417e5b499c7b50800000000000000
+      internalID: 6592312503549642352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_60
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 130
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166e39c7e7690ec10800000000000000
+      internalID: 2080828497845282401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_61
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 116
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cafcd9744e2ea1c30800000000000000
+      internalID: 4331023461752098732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_62
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 124
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc7525ee4f58db30800000000000000
+      internalID: 4312301435663776955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_63
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 125
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2f354736dce0d90800000000000000
+      internalID: -7129535333043801440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_64
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 117
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5241c54ea6caca90800000000000000
+      internalID: -7292798194776194467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_65
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 110
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1c00519ccb82300800000000000000
+      internalID: 227639353009029555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_66
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 129
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214151839e7c06530800000000000000
+      internalID: 3846293886256616466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_67
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 131
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84541ec25b2e00d00800000000000000
+      internalID: 936997990262981960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_68
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 116
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8917581de272e690800000000000000
+      internalID: -7574365260642575985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_69
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 124
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba57239f8e8ff6a0800000000000000
+      internalID: -6413250597051999565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_70
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 108
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b064b6ac0659b0760800000000000000
+      internalID: 7425192653595821579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_71
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 108
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8f9813169e628f0800000000000000
+      internalID: -565508099536193351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_72
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 115
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7448994910d47870800000000000000
+      internalID: 8679791188877263998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_73
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 98
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d144e9b4a84b8ec90800000000000000
+      internalID: -7140258703128771555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_74
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 110
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8126d6fe07a486970800000000000000
+      internalID: 8748324125080904216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_75
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 108
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8013eade2d2be6610800000000000000
+      internalID: 1616425935273079048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_76
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 115
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e124843c6a671da0800000000000000
+      internalID: -5974189367713586720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_77
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 110
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a29fb15bd01aba5f0800000000000000
+      internalID: -744324233154528982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_78
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 117
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3db5262058a9c50800000000000000
+      internalID: 6672792043189425057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_79
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 108
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b944bd89d12f8440800000000000000
+      internalID: 4940204534517746102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_80
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 110
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a69d5124d74bcd0800000000000000
+      internalID: -2543270166769604096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_81
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 108
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0af69759c02ba8d0800000000000000
+      internalID: -2834135491369567734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_82
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 115
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ced9f7377af9f070800000000000000
+      internalID: 8140813191396056775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_83
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 117
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d18b49cd915ec090800000000000000
+      internalID: -8012376948916649514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_84
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 96
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57456f22833504c0800000000000000
+      internalID: -4321991633158191268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_85
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 96
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9353bfdd85a585c80800000000000000
+      internalID: -8333811772721253063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_86
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 95
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a82bfa7618fdd60800000000000000
+      internalID: 7917188952269949488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_87
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 101
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5f5bd975f124580800000000000000
+      internalID: -8844472257033669133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_88
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 89
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d96a2ada32809340800000000000000
+      internalID: 4868534386467432919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedOak_pole_bare_form_89
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 87
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ce8e2fa3b2968f0800000000000000
+      internalID: -546858347565355943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RedOak_pole_bare_form_0: -6198544864516798024
+      RedOak_pole_bare_form_1: -2789233882251463799
+      RedOak_pole_bare_form_10: -765152271045491317
+      RedOak_pole_bare_form_11: -3749273524983534206
+      RedOak_pole_bare_form_12: -57651122661835700
+      RedOak_pole_bare_form_13: 6370761441605606387
+      RedOak_pole_bare_form_14: 4492540246976191739
+      RedOak_pole_bare_form_15: 2403528373368806987
+      RedOak_pole_bare_form_16: -7967336017110728752
+      RedOak_pole_bare_form_17: 4991277137289507864
+      RedOak_pole_bare_form_18: 7611758814584064754
+      RedOak_pole_bare_form_19: 94493173496869889
+      RedOak_pole_bare_form_2: -8203165463890755688
+      RedOak_pole_bare_form_20: -1918178920642629045
+      RedOak_pole_bare_form_21: 494552445093277604
+      RedOak_pole_bare_form_22: -6404913572149100872
+      RedOak_pole_bare_form_23: -3531584270153880033
+      RedOak_pole_bare_form_24: -7722311058173961246
+      RedOak_pole_bare_form_25: -8975802894078774337
+      RedOak_pole_bare_form_26: 6528172092638725665
+      RedOak_pole_bare_form_27: 1771875386800540018
+      RedOak_pole_bare_form_28: -2014495810042135236
+      RedOak_pole_bare_form_29: -4521900178908462889
+      RedOak_pole_bare_form_3: -4086919478292921976
+      RedOak_pole_bare_form_30: -9202344196902228549
+      RedOak_pole_bare_form_31: 3014525996502206902
+      RedOak_pole_bare_form_32: -5658244522117178236
+      RedOak_pole_bare_form_33: -805473691850586027
+      RedOak_pole_bare_form_34: -7083449140827650571
+      RedOak_pole_bare_form_35: -3537397656765526427
+      RedOak_pole_bare_form_36: -6152407272086598039
+      RedOak_pole_bare_form_37: -4750300928406357660
+      RedOak_pole_bare_form_38: -7021790462926497076
+      RedOak_pole_bare_form_39: 5547255906595965886
+      RedOak_pole_bare_form_4: -1507543568847742505
+      RedOak_pole_bare_form_40: -4918435191440801077
+      RedOak_pole_bare_form_41: -3058701012858778130
+      RedOak_pole_bare_form_42: -6529920465597853369
+      RedOak_pole_bare_form_43: 1515951519126293296
+      RedOak_pole_bare_form_44: 3844885975645912480
+      RedOak_pole_bare_form_45: 6699960693414340183
+      RedOak_pole_bare_form_46: -8999312726504522848
+      RedOak_pole_bare_form_47: 8448169407695162594
+      RedOak_pole_bare_form_48: -5142405619720381979
+      RedOak_pole_bare_form_49: -4103187349674941440
+      RedOak_pole_bare_form_5: 2755394186174214198
+      RedOak_pole_bare_form_50: 7210788395811063123
+      RedOak_pole_bare_form_51: -1727579984108564858
+      RedOak_pole_bare_form_52: -1194627678433749966
+      RedOak_pole_bare_form_53: -7873587746464062070
+      RedOak_pole_bare_form_54: 7072857110938289311
+      RedOak_pole_bare_form_55: 8693809035025256186
+      RedOak_pole_bare_form_56: 717302740715139255
+      RedOak_pole_bare_form_57: -6146946267275789127
+      RedOak_pole_bare_form_58: -5099292467722760086
+      RedOak_pole_bare_form_59: 6592312503549642352
+      RedOak_pole_bare_form_6: 2499943044644380556
+      RedOak_pole_bare_form_60: 2080828497845282401
+      RedOak_pole_bare_form_61: 4331023461752098732
+      RedOak_pole_bare_form_62: 4312301435663776955
+      RedOak_pole_bare_form_63: -7129535333043801440
+      RedOak_pole_bare_form_64: -7292798194776194467
+      RedOak_pole_bare_form_65: 227639353009029555
+      RedOak_pole_bare_form_66: 3846293886256616466
+      RedOak_pole_bare_form_67: 936997990262981960
+      RedOak_pole_bare_form_68: -7574365260642575985
+      RedOak_pole_bare_form_69: -6413250597051999565
+      RedOak_pole_bare_form_7: -3962059469624069969
+      RedOak_pole_bare_form_70: 7425192653595821579
+      RedOak_pole_bare_form_71: -565508099536193351
+      RedOak_pole_bare_form_72: 8679791188877263998
+      RedOak_pole_bare_form_73: -7140258703128771555
+      RedOak_pole_bare_form_74: 8748324125080904216
+      RedOak_pole_bare_form_75: 1616425935273079048
+      RedOak_pole_bare_form_76: -5974189367713586720
+      RedOak_pole_bare_form_77: -744324233154528982
+      RedOak_pole_bare_form_78: 6672792043189425057
+      RedOak_pole_bare_form_79: 4940204534517746102
+      RedOak_pole_bare_form_8: -4276513871879038910
+      RedOak_pole_bare_form_80: -2543270166769604096
+      RedOak_pole_bare_form_81: -2834135491369567734
+      RedOak_pole_bare_form_82: 8140813191396056775
+      RedOak_pole_bare_form_83: -8012376948916649514
+      RedOak_pole_bare_form_84: -4321991633158191268
+      RedOak_pole_bare_form_85: -8333811772721253063
+      RedOak_pole_bare_form_86: 7917188952269949488
+      RedOak_pole_bare_form_87: -8844472257033669133
+      RedOak_pole_bare_form_88: 4868534386467432919
+      RedOak_pole_bare_form_89: -546858347565355943
+      RedOak_pole_bare_form_9: 5152954413701333556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
