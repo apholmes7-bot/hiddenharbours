@@ -63,8 +63,8 @@ MonoBehaviour:
       Seasons: 0
       FirstDay: 0
       LastDay: 0
-      FromHour: 13.2667
-      ToHour: 13.55
+      FromHour: 13
+      ToHour: 13.8
       Tide: 0
       Sky: 0
       Wind: 0

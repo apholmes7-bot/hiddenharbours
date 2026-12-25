@@ -267,7 +267,8 @@ namespace HiddenHarbours.Art
             {
                 var bed = _beds[i];
                 if (!bed.Active) continue;
-                if (slowTick) SlowTickBed(bed, now);
+                if (slowTick && bed.Seed != SeaweedMath.BedSeed(env.WorldSeed, bed.Def.Id)) ActivateBed(bed);   // a new game
+                else if (slowTick) SlowTickBed(bed, now);
                 UpdateBed(bed, dt, now, flow, wind, tint, trains.TotalAmplitude);
             }
         }
