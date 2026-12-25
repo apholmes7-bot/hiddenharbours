@@ -22,6 +22,26 @@ MonoBehaviour:
   TooMuchFrom: 8
   GaleFrom: 11
   ChangeAtLeast: 1.5
+  AirFromDay: 8
+  ThickBelow: 0.65
+  InThickAir:
+    Holding:
+    - 'But you can''t see far in this. Leave the dory be till you can.'
+    Building:
+    - 'Freshens after noon, but not past what a dory can stand.'
+    Easing:
+    - 'But you can''t see far in this. Leave the dory be till you can.'
+    HomeEarly:
+    - 'Comes up hard later on. Go out early if you go, and don''t be late back.'
+  InWinter:
+    Holding:
+    - 'That water''s bitter cold now, mind. Stay close in, and don''t be out long.'
+    Building:
+    - 'Comes up a bit by afternoon, but nothing a dory can''t take. Mind the row home.'
+    - 'Freshens after noon, but not past what a dory can stand.'
+    Easing:
+    - 'Lies down after noon. You''ll have it easy coming home.'
+    HomeEarly: []
   CompassWords:
   - north
   - nor'east

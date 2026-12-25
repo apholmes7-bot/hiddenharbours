@@ -59,6 +59,20 @@ namespace HiddenHarbours.World
                  "building or easing; anything less and he says it will hold.")]
         [Min(0f)] public float ChangeAtLeast = 1.5f;
 
+        [Header("When the wind is fair but the day is not")]
+        [Tooltip("From this day of a game he minds the air too. 8 = the first week keeps the words it was written with.")]
+        [Min(1)] public int AirFromDay = 8;
+
+        [Tooltip("Below this view (0 thick, 1 clear) at the moment he is asked it is thick: fog, or rain or snow that " +
+                 "hides as much. The number the neighbours' talk calls fog.")]
+        [Range(0f, 1f)] public float ThickBelow = 0.65f;
+
+        [Tooltip("Outlook lines for thick air, in place of the usual ones. An empty pool keeps the usual.")]
+        public FairWindLines InThickAir = new FairWindLines();
+
+        [Tooltip("Outlook lines for a winter day, in place of the usual ones. An empty pool keeps the usual.")]
+        public FairWindLines InWinter = new FairWindLines();
+
         [Header("Compass words, the eight points clockwise from north")]
         [Tooltip("The word for where the wind comes FROM, in order: N, NE, E, SE, S, SW, W, NW.")]
         public string[] CompassWords =
@@ -116,6 +130,15 @@ namespace HiddenHarbours.World
             return pool ?? Array.Empty<string>();
         }
 
+        /// <summary>The pool for an outlook in this air: its own words where it has them, else the usual. A day
+        /// the wind already keeps him in needs no others.</summary>
+        public string[] OutlookLines(WeatherOutlook outlook, WeatherAir air)
+        {
+            FairWindLines own = air == WeatherAir.Thick ? InThickAir : air == WeatherAir.Winter ? InWinter : null;
+            string[] pool = own?.Of(outlook);
+            return pool != null && pool.Length > 0 ? pool : OutlookLines(outlook);
+        }
+
         /// <summary>The band a wind speed falls in, by this asset's edges.</summary>
         public WindBand BandOf(float metresPerSecond)
         {
@@ -129,6 +152,39 @@ namespace HiddenHarbours.World
         /// <summary>True when the band edges climb in order (a content check, and the guard the read relies on).</summary>
         public bool BandsAscend =>
             ModerateFrom > 0f && FreshFrom > ModerateFrom && TooMuchFrom > FreshFrom && GaleFrom > TooMuchFrom;
+    }
+
+    /// <summary>What the air does to a day the wind would call fair.</summary>
+    public enum WeatherAir
+    {
+        Usual = 0,
+        /// <summary>A short view: fog, or rain or snow as thick.</summary>
+        Thick,
+        /// <summary>A clear enough day of Hard Winter.</summary>
+        Winter,
+    }
+
+    /// <summary>Outlook lines for the days the wind is fair at the morning look.</summary>
+    [Serializable]
+    public sealed class FairWindLines
+    {
+        [TextArea] public string[] Holding = Array.Empty<string>();
+        [TextArea] public string[] Building = Array.Empty<string>();
+        [TextArea] public string[] Easing = Array.Empty<string>();
+        [TextArea] public string[] HomeEarly = Array.Empty<string>();
+
+        /// <summary>The pool for an outlook; null for the days the wind keeps him in.</summary>
+        public string[] Of(WeatherOutlook outlook)
+        {
+            switch (outlook)
+            {
+                case WeatherOutlook.Holding: return Holding;
+                case WeatherOutlook.Building: return Building;
+                case WeatherOutlook.Easing: return Easing;
+                case WeatherOutlook.HomeEarly: return HomeEarly;
+                default: return null;
+            }
+        }
     }
 
     /// <summary>How hard the wind blows, in the words a dory man would sort it into.</summary>

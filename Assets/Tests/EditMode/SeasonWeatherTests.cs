@@ -357,6 +357,37 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- what is said of it ------------------------------------------------------------------------
 
+        /// <summary>Asked at any hour of the day, in fog or in winter he never calls it a day for the dory; on a clear
+        /// day of the other seasons, and all the first week, he says what he always said.</summary>
+        [Test]
+        public void Basil_CallsNoThickAirAndNoWinterDayFair_AndTheFirstWeekKeepsItsWords([Values(1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            string[] fair = { "Fair for", "good day to row", "enjoy it", "lovely row", "fit for rowing" };
+            string[] sendsHimOut = { "Row early", "get your rowing done" };
+            var save = new NeighbourTalkFakes.Save();
+            EnvironmentService world = World(save);
+            save.Data.WorldSeed = world.FairSeed(drawn);
+            var clock = new NeighbourTalkFakes.Clock { Config = Config() };
+            GameServices.Clock = clock;
+            var basil = Load<WeatherReadDef>("NPCs/Dialogue/BasilWeatherRead.asset");
+            int thick = 0, winter = 0, usual = 0;
+            for (clock.Day = 0; clock.Day < Year; clock.Day++)
+                for (clock.Hour = 5f; clock.Hour <= 21f; clock.Hour += 1f)
+                {
+                    string said = WeatherRead.TodayLine(basil);
+                    string always = WeatherRead.LineFor(basil, world, world.WorldSeed, clock.Day, Config().SecondsPerDay);
+                    string where = $"seed {world.WorldSeed} day {clock.Day + 1} hour {clock.Hour}: '{said}'";
+                    bool fog = world.VisibilityAt(clock.TotalSeconds) < FogBelow, cold = clock.Season == Season.HardWinter;
+                    if (clock.Day < 7 || (!fog && !cold)) { usual++; Assert.AreEqual(always, said, where); continue; }
+                    if (fog) thick++; else winter++;
+                    foreach (string word in fair) StringAssert.DoesNotContain(word, said, where);
+                    if (fog) foreach (string word in sendsHimOut) StringAssert.DoesNotContain(word, said, where);
+                }
+            Assert.Greater(thick, 200);
+            Assert.Greater(winter, 100);
+            Assert.Greater(usual, 200);
+        }
+
         /// <summary>Basil names the wind of the hour he speaks for and how the day turns: every morning of two years,
         /// in other games than the authored, against the world as it stands at those hours.</summary>
         [Test]

@@ -58,17 +58,26 @@ namespace HiddenHarbours.World
             IEnvironmentService env = GameServices.Environment;
             IGameClock clock = GameServices.Clock;
             if (!(env is IWaveWindSource wind) || clock == null) return null;
-            return LineFor(def, wind, env.WorldSeed, clock.DayIndex, GameServices.SecondsPerDay);
+            return LineFor(def, wind, env.WorldSeed, clock.DayIndex, GameServices.SecondsPerDay, AirNow(def, env, clock));
+        }
+
+        /// <summary>What the air does to a fair wind at the moment he is asked: a short view comes before the
+        /// winter's cold. Usual before <see cref="WeatherReadDef.AirFromDay"/>.</summary>
+        public static WeatherAir AirNow(WeatherReadDef def, IEnvironmentService env, IGameClock clock)
+        {
+            if (clock.DayIndex + 1 < def.AirFromDay) return WeatherAir.Usual;
+            if (env is IVisibilitySource sky && sky.VisibilityAt(clock.TotalSeconds) < def.ThickBelow) return WeatherAir.Thick;
+            return clock.Season == Season.HardWinter ? WeatherAir.Winter : WeatherAir.Usual;
         }
 
         /// <summary>The line for a given day, from any wind source. Null when the asset has no words for
         /// the reading it got (the content tests forbid that).</summary>
         public static string LineFor(WeatherReadDef def, IWaveWindSource wind, int worldSeed, int day,
-                                     float secondsPerDay)
+                                     float secondsPerDay, WeatherAir air = WeatherAir.Usual)
         {
             if (def == null || wind == null) return null;
             Reading reading = Read(def, wind, day, secondsPerDay);
-            return Compose(def, in reading, worldSeed, day);
+            return Compose(def, in reading, worldSeed, day, air);
         }
 
         /// <summary>Read the day's wind: the morning look, the later look, and the outlook between them.</summary>
@@ -132,10 +141,11 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>The words for a reading: one now line and one outlook line, each picked by (seed, day).</summary>
-        public static string Compose(WeatherReadDef def, in Reading reading, int worldSeed, int day)
+        public static string Compose(WeatherReadDef def, in Reading reading, int worldSeed, int day,
+                                     WeatherAir air = WeatherAir.Usual)
         {
             string[] nowPool = def.NowLines(reading.NowBand);
-            string[] outlookPool = def.OutlookLines(reading.Outlook);
+            string[] outlookPool = def.OutlookLines(reading.Outlook, air);
             if (nowPool.Length == 0 || outlookPool.Length == 0) return null;
 
             string now = nowPool[Pick(worldSeed, day, NowSalt, nowPool.Length)];

@@ -312,6 +312,39 @@ namespace HiddenHarbours.Tests.EditMode
                     }
         }
 
+        [Test]
+        public void BasilsRead_InThickAirAndWinter_NamesNoDirection_AndCallsThickWhatTheNeighboursCallFog()
+        {
+            var def = Basil();
+            var talk = Resources.Load<NeighbourTalkSettings>(NeighbourTalkSettings.ResourcesPath);
+            Assert.AreEqual(talk.FogBelow, def.ThickBelow, 1e-6f);
+            foreach (WeatherAir air in new[] { WeatherAir.Thick, WeatherAir.Winter })
+                foreach (WeatherOutlook outlook in Enum.GetValues(typeof(WeatherOutlook)))
+                {
+                    string[] pool = def.OutlookLines(outlook, air);
+                    Assert.IsNotEmpty(pool, air + " " + outlook);
+                    foreach (string line in pool)
+                    {
+                        Assert.IsFalse(string.IsNullOrWhiteSpace(line), air + " " + outlook + " has a blank line");
+                        Assert.IsFalse(line.Contains("{from}"), line);
+                        foreach (string word in def.CompassWords) Assert.IsFalse(NamesWord(line, word), line);
+                    }
+                    if (outlook >= WeatherOutlook.StayIn) Assert.AreSame(def.OutlookLines(outlook), pool, "a day the wind keeps him in");
+                }
+        }
+
+        [Test]
+        public void ADefWithNoWordsForTheAir_KeepsItsUsualOnes()
+        {
+            var def = Tagged();
+            var wind = new MorningAfternoonWind(Toward(45f, 4f), Toward(45f, 4f));
+            Assert.AreEqual("MODERATE sou'west. HOLDING", WeatherRead.LineFor(def, wind, 1, 1, SecondsPerDay, WeatherAir.Thick));
+            def.InThickAir.Holding = new[] { "THICK" };
+            Assert.AreEqual("MODERATE sou'west. THICK", WeatherRead.LineFor(def, wind, 1, 1, SecondsPerDay, WeatherAir.Thick));
+            Assert.AreEqual("MODERATE sou'west. HOLDING", WeatherRead.LineFor(def, wind, 1, 1, SecondsPerDay, WeatherAir.Winter));
+            UnityEngine.Object.DestroyImmediate(def);
+        }
+
         // ---- independent arithmetic ---------------------------------------------------------------
 
         private static Vector2 Mean(IWaveWindSource wind, double centre, WeatherReadDef def, double sph)
