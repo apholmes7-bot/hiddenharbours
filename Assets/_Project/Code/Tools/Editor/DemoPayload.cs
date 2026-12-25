@@ -73,6 +73,10 @@ namespace HiddenHarbours.Tools.Editor
             if (path.StartsWith("Data/Resources/Catalog/Shipwright/", StringComparison.Ordinal))
                 return path != "Data/Resources/Catalog/Shipwright/DamagedDoryOffer.asset" &&
                        path != "Data/Resources/Catalog/Shipwright/DoryOutboardOffer.asset";
+            // One dash is seen in the demo: the outboard dory's, found through the index.
+            if (path.StartsWith("Data/Resources/Boats/HelmDashes/", StringComparison.Ordinal))
+                return path != "Data/Resources/Boats/HelmDashes/index.txt" &&
+                       path != "Data/Resources/Boats/HelmDashes/HelmDashOutboardDory.asset";
             return OtherRegions.Any(r => path.IndexOf(r, StringComparison.OrdinalIgnoreCase) >= 0) ||
                    path.StartsWith("Resources/BoatInteriorCells/", StringComparison.Ordinal) ||
                    path.StartsWith("Data/Resources/Catalog/Vehicles/", StringComparison.Ordinal) ||

@@ -115,6 +115,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.DashPieceDef", new[] { "dash_piece" } },
             { "HiddenHarbours.Core.VehicleDashDef", new[] { "vehicle_dash" } },
             { "HiddenHarbours.Core.HelmPieceDef", new[] { "helm_piece" } },
+            { "HiddenHarbours.Core.HelmDashDef", new[] { "helm_dash" } },
             { "HiddenHarbours.Core.HullMeshDef", new[] { "hullmesh" } },
             { "HiddenHarbours.Core.HullPaintSchemeDef", new[] { "paint" } },
             { "HiddenHarbours.Core.HullPropMeshDef", new[] { "hullprop", "vehicleprop" } },
