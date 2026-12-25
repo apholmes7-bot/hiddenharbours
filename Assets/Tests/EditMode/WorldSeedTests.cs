@@ -22,8 +22,8 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>Every game its own seed.</b> A New Game draws one and its save keeps it; a load brings it back; no game
     /// leaves its seed to the next. The first week blows the weather it was written on in all of them, the game's
-    /// own from the eighth day without a jump, and no game is given weather that keeps a dory in for long or a
-    /// season without a gale.
+    /// own from the eighth day without a jump, and no game is given weather that keeps a dory in for long or an
+    /// autumn or winter without a gale. The seasons themselves: <see cref="SeasonWeatherTests"/>.
     /// </summary>
     public class WorldSeedTests
     {
@@ -110,7 +110,7 @@ namespace HiddenHarbours.Tests.EditMode
         static WeatherSeeds WeatherOf(int seed)
         {
             WorldSeedSettings s = Config().WorldSeed;
-            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours);
+            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours, Config().WeatherYear);
         }
 
         /// <summary>The seeds of so many new games: drawn numbers, each taken through the game's own judgement.</summary>
@@ -469,7 +469,7 @@ namespace HiddenHarbours.Tests.EditMode
                         }
                         if (foggy >= 3 * Looks) fogNow++;
                     }
-                    Assert.GreaterOrEqual(galesNow, 1, $"seed {seed}: {seasons[q]} has no weather");
+                    if (q == 0 || q == 2) Assert.GreaterOrEqual(galesNow, 1, $"seed {seed}: {seasons[q]} has no weather");
                     gales[q].Add(galesNow); work[q].Add(workNow); fog[q].Add(fogNow); mean[q].Add(sum / (28 * 24 * Looks));
                     all += galesNow;
                 }
@@ -485,7 +485,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(unfit, 0, "the judgement turns some away");
             Assert.That(Row(work[0]), Is.Not.Empty);
             Assert.Greater(work.Min(q => q.Min()), 20, "every month leaves a dory three weeks of work");
-            Assert.Less(Math.Abs(gales[1].Average() - gales[3].Average()), 0.5, "the law has no seasons of its own: spring blows as autumn does");
+            Assert.Greater(gales[1].Average(), gales[3].Average() + 1.0, "autumn blows harder than spring");
         }
 
         [Test]
