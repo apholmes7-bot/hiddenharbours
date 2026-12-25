@@ -185,6 +185,8 @@ namespace HiddenHarbours.Art
                     BoatLampGlowLook.Glow g = look.ForWork(work[w].Kind, out Color wc);
                     float ownReach = hull.WorkLightReach(w);   // the owner's table, per hull (0 = the look's)
                     if (ownReach > 0f) g.ReachMetres = ownReach;
+                    float ownStrength = hull.WorkLightStrength(w);
+                    if (ownStrength > 0f) g.Strength = ownStrength;
                     float wgate = LightMath.NightGateWithFallback(luma, look.WorkGateThreshold, look.WorkGateSoftness, cycleActive, 1f);
                     // A deck light's and a pole flood's pools are drawn out aft (rig -y) along her length; a lantern's is round.
                     Vector3 lens = posed.TransformPoint(work[w].LensMetres);
