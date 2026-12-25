@@ -126,6 +126,8 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             float4 _HHLampFaceCone[HH_LAMP_FACE_MAX];    // the pool's _PoolCone
             float4 _HHLampFaceSea[HH_LAMP_FACE_MAX];     // x the fitting's height above the still sea, y/z its throw (m)
             float4 _HHLampFaceWall[HH_LAMP_FACE_MAX];    // the pool's _PoolWall
+            float  _HHPoolHoldCount;     // the pools are held together (0 = the hold is off)
+            float4 _HHPoolHold;          // rgb the lift at the hold, per channel; w the ease past it
 
             // The pool's own term, RESTATED LINE FOR LINE from HiddenHarboursLampPool.shader (LampPoolTests
             // holds the two copies equal): the edge, the cone and the wall, given the incidence.
@@ -156,6 +158,18 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 }
                 float gain = incidence * edge * cone * wall * gainCeiling;
                 return gain <= 1e-4 ? 0.0 : gain;
+            }
+
+            // The pool's own rule for the hold, the same text again (LampPoolTests).
+            float3 HHHeldFactor(float3 own, float3 all)
+            {
+                float3 over = all - 1.0;
+                float3 room = max(_HHPoolHold.rgb - 1.0, 0.0) / max(over, 1e-4);
+                float share = min(1.0, min(room.r, min(room.g, room.b)));
+                if (share >= 1.0) return own;
+                share *= 1.0 - _HHPoolHold.w * log(max(share, 1e-4));
+                // Each pool gives up the same share of its logarithm, so their product is the held light exactly.
+                return pow(own, log(1.0 + over * share) / max(log(all), 1e-4));
             }
 
             // One neighbour tap: in the target, on the same mesh (its id within half a step), and its depth.
@@ -191,7 +205,9 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             }
 
             // What this pixel of her must carry so that the ceiling's GROUND multiply leaves her lit by her
-            // FACE: the product over the pools of (1 + colour·faceGain) / (1 + colour·groundGain). Exactly 1
+            // FACE: the product over the pools of (1 + colour·faceGain) over that of (1 + colour·groundGain), each
+            // held as the ground is: the pools multiply the ground by the HELD product, so a face turned away from
+            // three lamps, divided by the whole of it, went to a quarter of plain night. Exactly 1
             // where no pool reaches her or her face cannot be read, so she is then lit as ground, as before.
             float3 HHLampFaceRatio(float2 world, float2 stepX, float2 stepY, int2 p, float id)
             {
@@ -213,6 +229,7 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 n = nl > 1e-8 ? n / nl : float3(0, 0, 1);
                 if (dot(n, view) > 0.0) n = -n;
                 float3 pt = HullPoint(world, z);
+                float3 onFace = ratio, onGround = ratio;
 
                 int count = (int)min(_HHLampFaceCount, (float)HH_LAMP_FACE_MAX);
                 for (int k = 0; k < HH_LAMP_FACE_MAX; k++)
@@ -246,9 +263,15 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                         f *= smoothstep(S.y, S.z, dot(toF, ax));
                     }
                     float3 col = _HHLampFaceColor[k].rgb;
-                    ratio *= (1.0 + col * f) / (1.0 + col * g);
+                    onFace   *= 1.0 + col * f;
+                    onGround *= 1.0 + col * g;
                 }
-                return ratio;
+                if (_HHPoolHoldCount > 0.5)
+                {
+                    onFace   = HHHeldFactor(onFace, onFace);
+                    onGround = HHHeldFactor(onGround, onGround);
+                }
+                return onFace / onGround;
             }
 
             // ---- A BOAT'S OWN LAMPS LIGHT HER (owner, 2026-12-15: "should boat lights iluminate the hull/mesh
