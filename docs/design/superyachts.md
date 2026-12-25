@@ -26,12 +26,12 @@ Each has five colourways. Her boats and her helicopter are painted to match, so 
 
 There are four ways, and each is drawn:
 
-1. **From a wharf:** a gate in the rail amidships and a gangway.
+1. **From a wharf:** a gate in the rail abreast of the after deck, on either side, and a gangway.
 2. **From a small boat:** the side stairs come down to a small stage just above the water, on either side.
 3. **From the water:** the swim platform at the stern has a ladder under water and a warm shower.
 4. **From the air:** the pad on the foredeck.
 
-When someone lies at a side whose tender door is open, that side's stairs stay up. The two would meet.
+Stairs and gangway of one side share a gate, so it is one or the other. On the 78 those on her port side hang in front of her tender door, so while the launch is going out both stay up. On the other two nothing meets.
 
 ## What there is to do
 
@@ -61,6 +61,8 @@ A tender leaves in five beats. The player can watch it from the deck or do it fr
 4. The boat goes out along them on her cradle, roof lowered.
 5. She is let down until she floats, and the roof goes up.
 
+Two boats leave more simply. The 58’s slides down a slip in the stern and is afloat when she reaches the end of it. The 104’s saloon launch and her dinghy have no roof to lower; the dinghy goes out with her mast laid down.
+
 Coming home is the same, backwards. The door and beams must be closed before the yacht may get under way. The check in the kit moves each boat out in small steps and tries her against every part of the yacht; the sizes left over are in its output.
 
 ## The helicopter
@@ -68,7 +70,16 @@ Coming home is the same, backwards. The door and beams must be closed before the
 The rule, in the owner's words, is that it can land at most places within a certain distance, on certain yachts, that each region has one safe spot, and that it can always go back to any yacht the player owns. Worked out:
 
 - **It lives on one yacht** and leaves from her pad. It is hers: a unique machine for each.
-- **How far:** proposed as a number per machine, set by the owner in data, not here. The largest flies farthest.
+- **How far:** proposed as one number for each machine, kept in data for the owner to change:
+
+  | | Flies out to | What that reaches |
+  |---|---|---|
+  | The light one | 2.5 km | From the anchorage in the South Water: all five landing places of today’s game and West River |
+  | The middle one | 3.8 km | The next coast along. From that anchorage: Kingsbridge, Port St. Aubin, Port Harding. From the city: Martin Islands, East Point, Hollett’s Harbour |
+  | The large one | 6 km | From the city: every place on the world chart. Never from one end of the chart to the other: New Scotland to Kingsbridge is over 8 km |
+
+  Measured in a straight line on the world chart (pull request 2005), from the pad to the landing place. The yacht carries the circle with her: to reach farther, move the ship first. At 20 m a second, a little slower than the plane the chart reckons with, the longest flights take two, three and five minutes. The distance limits only the way out.
+- **First by sea:** the chart has settled that a plane ticket can only be bought to a place the player has already reached by sea. The same rule is proposed for the helicopter, for the same reason: first you earn the way, then you may skip it.
 - **Where it can land:** the one marked place in each region (below), or the pad of any yacht the player owns.
 - **It can always go home.** If the yacht has moved, it finds her. A player is never stranded by a yacht that was towed, seized by the tide or sailed by a crew.
 - **The 58 takes only her own.** Each pad has a free circle, and the check proves it for every machine on every yacht. The smallest helicopter may land on all three yachts. The other two may land on the 78 and the 104, never on the 58: her house stands 5.8 m from the middle of the pad and they need 6.0 and 6.6 m.
@@ -86,11 +97,11 @@ The rotor is three separate layers: still, turning slowly, and at speed as a few
 
 ## Landing places ashore
 
-One marked place in each region, 16 x 16 m, in three kinds: a mown field, raked gravel, and a corner of a quay. All carry the same mark as the yachts’ own pads, a ring and an H, so a player learns it once. The same few things stand on all of them: a wind sock, low edge lights, a small gate, a bench. It should be quiet enough for a fishing harbour that a visitor could mistake it for a field with a wind sock, because that is what it is.
+The rule is one marked place in each region, 16 x 16 m, in three kinds: a mown field, raked gravel, and a corner of a quay. All carry the same mark as the yachts’ own pads, a ring and an H, so a player learns it once. The same few things stand on all of them: a wind sock, low edge lights, a small gate, a bench. It should be quiet enough for a fishing harbour that a visitor could mistake it for a field with a wind sock, because that is what it is.
 
 It must lie clear of roofs, trees, wires and boats' masts, and a player must be able to walk from the gate to the road.
 
-A spot is proposed for each region that has land. The reasons, and what is still to be looked at, are in `docs/art/rigs/superyachts-1/landing/sites.json`. None has been walked in the game.
+Seven spots are proposed so far, five of them in the game as it is. Coddle Cove and Harbour Mouth are still to choose. The six far ports (East Point, Martin Islands, Hollett’s Harbour, Port Harding, Port St. Aubin, Kingsbridge) have none yet, because their plans are still open; where the world chart puts a runway, the end of it will do. The reasons, and what is still to be looked at, are in `docs/art/rigs/superyachts-1/landing/sites.json`. None has been walked in the game.
 
 | Region | Kind | Middle of the circle | Where |
 |---|---|---|---|
@@ -101,7 +112,7 @@ A spot is proposed for each region that has land. The reasons, and what is still
 | St Peters Island | field | (-12, -24) | the meadow between the Storm Pond and the Heath Path; not in a south-west gale |
 | New Scotland (planned) | gravel | (-153, 147) | the west heath above the shore road, clear of the city plan too |
 | West River (planned) | field | (4, 8) | the mill field |
-| Harbour Mouth (planned), Coddle Cove | - | by hand | nothing to measure yet, or only crops |
+| Harbour Mouth (planned), Coddle Cove | - | still to choose | nothing to measure yet, or only crops |
 | The three waters | - | none | open sea: she lands on a yacht |
 
 No region needs the quay corner yet. It is drawn for a port that has no field.
@@ -120,12 +131,12 @@ She needs a quay a tenth longer than herself and one metre more water than she d
 
 | Place | The 58 | The 78 | The 104 |
 |---|---|---|---|
-| Finnigan’s Landing, Long Quay (222 m, 8.1 m of water) | yes | yes, while the 60 m packet is away | yes, while the tanker is away |
-| Finnigan’s Landing, Passenger Mole, south side (176 m, 8.1 m) | while the liner is away | while the liner is away | while the liner is away |
-| Finnigan’s Landing, outer face of the great marina (126 m, 5.6 m) | while the 75 m yacht is away | while both large yachts are away | on paper only: 0.2 m to spare |
+| Finnigan’s Landing, Long Quay (222 m, 8.0 m of water) | while the packet or the tanker is away | while the 60 m packet is away | while the tanker is away |
+| Finnigan’s Landing, Passenger Mole, south side (176 m, 8.0 m) | while the liner is away | while the liner is away | while the liner is away |
+| Finnigan’s Landing, outer face of the great marina (126 m, 5.5 m) | while the 75 m yacht is away | while both large yachts are away | on paper only: 0.1 m to spare |
 | Rice Point, trawler face (38 m, 4.8 m) | no, too short | no, too short | no, too short |
 | Cumberland, marina (42 m, 3.8 m) | no | no | no |
-| Nine Mile Creek, north wall (84 m, about 2 m) | no, too shallow | no | no |
+| Nine Mile Creek, north wall (84 m, 1.6 m) | no, too shallow | no | no |
 | St Peters, east wharf (1.8 m) | no, too shallow | no | no |
 
 So today she lies alongside in one port only. Finnigan’s Landing cannot be reached by sea in the game yet, so until it can, **she always lies at anchor and the player goes in by tender.** That suits her.
@@ -137,20 +148,21 @@ So today she lies alongside in one port only. Finnigan’s Landing cannot be rea
 | Rice Point, Cumberland, Nine Mile Creek | South Water, just outside the channel, about (15, 580) in that region | about 18 m |
 | Cumberland | the bay floor holds only 3.8 m: the 58 floats, the 78 touches at the lowest tide, the 104 is aground | 3.8 m |
 | Nine Mile Creek | the same as Cumberland, and the bar keeps all three out of the creek | 3.8 m |
-| St Peters | the shelf east of the island, 3 to 5.8 m with 1.8 m around it: in and out near high water only, and only for the 58 | 3 to 5.8 m |
+| St Peters | the shelf east of the island, 3 to 5.8 m with 1.8 m around it: in and out near high water only, and only for the 58: the larger two have no room to swing between the shoals | 3 to 5.8 m |
 
 **Harbours that are planned**
 
-- **New Scotland, cargo quay** (225 m, 8.2 m): all three. The 104 is 4 m over its marked 110 m place, so the marks would have to move.
-- **New Scotland, a yacht quay** (pull request 2021, still open): 120 m with about 6 m of water, made for one ship of up to 104 m. This is her natural home port. It is only room on a plan so far.
-- **Kingsbridge freight berth** (pull request 2022, open) and **East Point cargo pier** (pull request 2004, open): all three by their numbers. Both are working berths.
-- **Hollett’s Harbour** (2014), **Port St. Aubin** (2008): the 58 only. **Harbour Mouth:** only the 58, and only while the ferry is out. **West River, Martin Islands, Port Harding:** none.
+- **New Scotland, a yacht quay** (pull request 2021, still open): 120 m with 6.4 m of water, for one ship of up to 104 m. It is only room on a plan so far. **This is the home port proposed for her:** all three can lie there as it is planned. Her cargo quay (225 m, 8.2 m) takes all three as well, but the 104 is 4 m over its marked 110 m place.
+- **Kingsbridge, a yacht quay** (pull request 2022, open): 120 m with 5.3 m of water, for the 58 and the 78. For the 104 a piece of the harbour has to be dug first, and its plan waits with that until a yacht of 104 m is drawn. Now she is, and she needs less than the plan reckons with: she draws 4.4 m and not 5, and is 15.2 m broad and not 16. So 5.4 m of water are enough where the plan digs for 6.
+- **Kingsbridge’s freight berth** and **East Point’s cargo pier** (pull request 2004, open): all three by their numbers, but both are working berths.
+- **Port St. Aubin** (2008): the 58, for a night at the long quay. **Port Harding** (2009): the 58, between the two buoys of the deep pool, and over the flats only in the upper half of the tide. **Hollett’s Harbour** (2014): the 58; the others lie at the ships’ buoy outside the gap. **Harbour Mouth:** only the 58, and only while the ferry is out. **West River, Martin Islands:** none.
+- The world chart (pull request 2005) lists more places to anchor along these coasts, with the room she needs to swing, for yachts of just these lengths. Its guesses for beam and draught are all a little larger than what is drawn here, so every place it gives her holds.
 
 The depths come from the ground plans and tide data in the repository, and some were worked out rather than read. No boat has been sailed to any of these places to try them.
 
 ## By night
 
-She should be the warmest thing on a dark coast: rooms glowing behind glass, a lit edge to every deck, and blue light in the water along her hull. The lamps in her data are few and broad on purpose. No view of 25 x 14 m needs more than nineteen pools of light, which the kit checks. The game lights the water with four lights at a time, and a yacht has far more than four lamps under her, so **the light in the water must be one drawn layer for each yacht**, not real lamps. Their places are in her data.
+She should be the warmest thing on a dark coast: rooms glowing behind glass, a lit edge to every deck, and blue light in the water along her hull. The lamps in her data are few and broad on purpose. No view of 25 x 14 m needs more than 19 pools of light on her decks and in her rooms, in any heading, with any deck laid open; the kit checks all of them. The lamps under water are not in that count. The game lights the water with four lights at a time, and a yacht has far more than four lamps under her, so **the light in the water must be one drawn layer for each yacht**, not real lamps. Counted as well, the fullest view would have 25. Their places are in her data.
 
 ## The smallest first version
 
