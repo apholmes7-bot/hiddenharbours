@@ -51,7 +51,7 @@ From the light to the wharf is about 230 metres of steering. With the camera clo
 
 A full hold of flour in November makes you a friend for life.
 
-**A berth.** Yours is the middle of the wharf: 20 m of it, for boats up to 15 m, with more than 6 m of water at the lowest tide. A dragger takes the east end, a trawler the packet's face on any day but hers, and anything longer lies at the outer buoy. On the packet's day the packet needs the whole wharf, and you lie at the visitors' mooring or outside her.
+**A berth.** Yours is the middle of the wharf: 20 m of it, for boats up to 15 m, with more than 6 m of water at the lowest tide. A dragger takes the east end, a trawler or a packet of your own the packet's face on any day but hers, and only a tanker lies at the outer buoy. On the packet's day she needs the whole wharf: you lie outside her once she is fast, or, in a boat under 10 m, at the second visitors' mooring.
 
 **The yard.** One shed on the rock, one slip, and nothing over ten metres. The builder mends open boats and small decked ones, and will teach you to do the simple jobs. The paint left over from your boat is what the houses are painted with; if yours is a new colour, look at the houses next year.
 

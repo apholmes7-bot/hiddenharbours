@@ -90,7 +90,7 @@ P.shoals = [
   { id: 'rock.hol_sunker', name: 'the sunker', at: [-52, -70], r: [9, 6], top: -2.7, foot: -22, what: 'never dry; it breaks in any swell and says where it is' }];
 
 /* ---- the way in ---- */
-P.way = { id: 'way.hol_in', what: 'from Gannet Head\'s water to the wharf', bed: -7.6, half: 9, pts: [[60.8, -281], [60.8, -120], [61.2, -40], [60.8, -12], [59.6, .4], [58, 14.6], [52.8, 27.9], [44.4, 39.3], [33.3, 48], [20, 55.6], [6, 63.4], [-7, 72.4], [-18, 84], [-27, 98], [-33, 112], [-39, 126.5]] };
+P.way = { id: 'way.hol_in', what: 'from Gannet Head\'s water to the wharf', bed: -7.6, pts: [[60.8, -281], [60.8, -120], [61.2, -40], [60.8, -12], [59.6, .4], [58, 14.6], [52.8, 27.9], [44.4, 39.3], [33.3, 48], [20, 55.6], [6, 63.4], [-7, 72.4], [-18, 84], [-27, 98], [-33, 112], [-39, 126.5]] };
 P.anchorage = { id: 'anchorage.hol_outer', at: [262, -160], swing: 118, buoy: 'mooring.hol_outer', what: 'ships that do not fit: they lie to the big buoy, or to their own anchor beside it, and wait for the lighters. Open to the south: nobody lies here in a gale from that side' };
 
 /* ---- built floors. A deck is level; a boardwalk runs square, in lengths of 2 and 4 m, with stairs where it climbs ---- */
@@ -163,10 +163,10 @@ P.slip = { id: 'slip.hol', axis: 'east and west', y: 107, half: 1.9, foot: { x: 
 const B = (id, what, x0, x1, y, max, draught, o) => Object.assign({ id: 'berth.hol_' + id, what, x: [x0, x1], y, heading: 'E', abreast: 1, maxLength: max, maxDraught: draught }, o);
 P.berths = [
   B('packet', 'the coastal packet, on her day', 7, 71, 168, 60, 5, { beam: 10.4, heading: 'W', use: 'one day in the week; the rest of the week it is anybody\'s' }),
-  B('wharf_a', 'the wharf, west end', 6, 26, 168, 15, 1.45, { beam: 5, not_when: 'packet' }), B('own', 'your own berth: the middle of the wharf', 27, 47, 168, 15, 1.45, { beam: 5, own: true, not_when: 'packet', note: 'on the packet\'s day you lie at the second visitors\' mooring, mooring.hol_6, or outside her' }), B('wharf_b', 'the wharf, east end', 48, 75, 168, 25, 2.9, { beam: 7, not_when: 'packet' }),
+  B('wharf_a', 'the wharf, west end', 6, 26, 168, 15, 1.45, { beam: 5, not_when: 'packet' }), B('own', 'your own berth: the middle of the wharf', 27, 47, 168, 15, 1.45, { beam: 5, own: true, not_when: 'packet', note: 'on the packet\'s day you lie outside her, once she is fast; a boat under 10 m may take the second visitors\' mooring, mooring.hol_6, instead' }), B('wharf_b', 'the wharf, east end', 48, 75, 168, 25, 2.9, { beam: 7, not_when: 'packet' }),
   B('lighter', 'the lighter, at the wharf\'s west end', -8.4, 3, 169.4, 9, .9, { beam: 3.6, use: 'lies along the rock on two rings' }),
   B('stage_1', 'the first stage\'s head', -143, -135, 113.8, 8.4, .8, { beam: 2.6 }), B('stage_2', 'the second stage\'s head', -115.4, -107.4, 131, 8.4, .8, { beam: 2.6 }), B('stage_3', 'the third stage\'s head', -94, -86, 149.2, 8.4, .8, { beam: 2.6 }), B('stage_4', 'the fourth stage\'s head', -73, -65, 155.8, 8.4, .8, { beam: 2.6 }), B('stage_5', 'the fifth stage\'s head', -50, -42, 163.4, 8.4, .8, { beam: 2.6 }), B('stage_6', 'the corner stage\'s head', -3.5, 4.5, 84.4, 8.4, .8, { beam: 2.6 })];
-P.moorings = [{ id: 'mooring.hol_1', at: [-112, 112], for: 8.4, draught: .8 }, { id: 'mooring.hol_2', at: [-84, 130], for: 8.4, draught: .8 }, { id: 'mooring.hol_3', at: [-94, 114], for: 8.4, draught: .8 }, { id: 'mooring.hol_4', at: [-122, 108], for: 5, draught: .5 }, { id: 'mooring.hol_5', at: [44, 140], for: 10, draught: 1.4, what: 'a visitor' }, { id: 'mooring.hol_6', at: [66, 148], for: 10, draught: 1.4, what: 'a visitor' }];
+P.moorings = [{ id: 'mooring.hol_1', at: [-112, 112], for: 8.4, draught: .8 }, { id: 'mooring.hol_2', at: [-84, 130], for: 8.4, draught: .8 }, { id: 'mooring.hol_3', at: [-94, 114], for: 8.4, draught: .8 }, { id: 'mooring.hol_4', at: [-122, 108], for: 5, draught: .5 }, { id: 'mooring.hol_5', at: [44, 140], for: 10, draught: 1.4, what: 'a visitor' }, { id: 'mooring.hol_6', at: [10, 137], for: 10, draught: 1.4, what: 'a visitor' }];
 P.marks = [
   { id: 'mark.hol_white', what: 'the second white mark: a square of whitewash on the Black Wall, renewed every spring. It shows where the way in turns', at: [60, 65.6], z: 6, seen: 'from the sea through the middle of the gap, and from nowhere else' },
   { id: 'mark.hol_mouth', what: 'the white mark at the mouth: a tall square of whitewash on the east tooth, over against the light. Steer between the two', at: [72.4, -32.4], z: 6.6, seen: 'from the south, 1 km' },
@@ -190,7 +190,7 @@ P.doors = [{ id: 'door.hol_gannet_head', kind: 'sea', edge: 'south, the whole wa
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.hol_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);
-P.scenes = [S(1, 'ice', 'the ice outside', 58, -92, 'day', { season: 'spring' }), S(2, 'gap', 'the gap', 61.4, -25.2, 'day'), S(3, 'opening', 'the bowl opening', 0, 96.4, 'day'), S(4, 'stages', 'stages at work', -72, 159.8, 'day'), S(5, 'flakes', 'fish on the flakes', -48, 178.2, 'day'),
+P.scenes = [S(1, 'ice', 'the ice outside', 64.5, -92, 'day', { season: 'spring' }), S(2, 'gap', 'the gap', 60.6, -27, 'day'), S(3, 'opening', 'the bowl opening', 0, 96.4, 'day'), S(4, 'stages', 'stages at work', -72, 159.8, 'day'), S(5, 'flakes', 'fish on the flakes', -48, 178.2, 'day'),
   S(6, 'packet', 'the shop on the packet\'s day', 26, 176, 'day'), S(7, 'berries', 'berries on the barrens', -197, 209, 'day', { season: 'autumn' }), S(8, 'fog', 'the fog lifting', -111, 136, 'fog'), S(9, 'storm', 'a storm, the lines doubled', 40, 168, 'storm', { season: 'autumn' }), S(10, 'winter', 'a winter night', -100, 172, 'night', { season: 'winter' })];
 
 

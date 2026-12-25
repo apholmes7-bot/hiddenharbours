@@ -97,7 +97,7 @@ New pictures only, four bytes a pixel, nothing compressed; `lists/memory.json` h
 | Everything, with snow and night | 252 |
 | The ground: height, still water, six splats | 48 |
 
-- **The ice is the largest part (78 MB) and is needed in Early Spring, a few pieces of it in Hard Winter.** Load it as a set of its own. The buildings are next (59 MB), then the rock faces and the flakes (24 each).
+- **The ice is the largest part (79 MB) and is needed in Early Spring, a few pieces of it in Hard Winter.** Load it as a set of its own. The buildings are next (59 MB), then the rock faces and the flakes (24 each).
 - On disk the bake is 6.1 MB and the ground 3 MB.
 - People, boats and birds come from the kits (254 pictures of them are asked for) and are not counted.
 

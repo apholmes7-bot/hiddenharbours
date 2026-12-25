@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 504,
-  "bytesOnDisk": 6103034,
-  "bytesInMemory": 264108460
+  "bytesOnDisk": 6012842,
+  "bytesInMemory": 264308040
  },
  "pieces": {
   "church": {
@@ -43020,8 +43020,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1433,
-      2518
+      1288,
+      2519
      ],
      "w": 122,
      "h": 80,
@@ -43037,8 +43037,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1433,
-      2518
+      1288,
+      2519
      ],
      "w": 122,
      "h": 80,
@@ -43054,8 +43054,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1433,
-      2518
+      1288,
+      2519
      ],
      "w": 122,
      "h": 80,
@@ -43071,7 +43071,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1629,
+      1382,
       1769
      ],
      "w": 90,
@@ -43099,8 +43099,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1,
-      2518
+      529,
+      2519
      ],
      "w": 106,
      "h": 89,
@@ -43116,8 +43116,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1,
-      2518
+      529,
+      2519
      ],
      "w": 106,
      "h": 89,
@@ -43133,8 +43133,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1,
-      2518
+      529,
+      2519
      ],
      "w": 106,
      "h": 89,
@@ -43150,7 +43150,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1373,
+      1126,
       1769
      ],
      "w": 74,
@@ -43178,8 +43178,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      334,
-      2608
+      261,
+      2617
      ],
      "w": 132,
      "h": 69,
@@ -43195,8 +43195,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      334,
-      2608
+      261,
+      2617
      ],
      "w": 132,
      "h": 69,
@@ -43212,8 +43212,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      334,
-      2608
+      261,
+      2617
      ],
      "w": 132,
      "h": 69,
@@ -43229,8 +43229,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      354,
-      1838
+      79,
+      1839
      ],
      "w": 98,
      "h": 38,
@@ -43257,8 +43257,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1556,
-      2518
+      1411,
+      2519
      ],
      "w": 118,
      "h": 80,
@@ -43274,8 +43274,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1556,
-      2518
+      1411,
+      2519
      ],
      "w": 118,
      "h": 80,
@@ -43291,8 +43291,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1556,
-      2518
+      1411,
+      2519
      ],
      "w": 118,
      "h": 80,
@@ -43308,7 +43308,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1900,
+      1653,
       1769
      ],
      "w": 80,
@@ -43336,8 +43336,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      508,
-      2518
+      636,
+      2519
      ],
      "w": 114,
      "h": 84,
@@ -43353,8 +43353,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      508,
-      2518
+      636,
+      2519
      ],
      "w": 114,
      "h": 84,
@@ -43370,8 +43370,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      508,
-      2518
+      636,
+      2519
      ],
      "w": 114,
      "h": 84,
@@ -43387,7 +43387,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1448,
+      1201,
       1769
      ],
      "w": 87,
@@ -43415,8 +43415,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1111,
-      2608
+      1038,
+      2617
      ],
      "w": 98,
      "h": 66,
@@ -43432,8 +43432,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1111,
-      2608
+      1038,
+      2617
      ],
      "w": 98,
      "h": 66,
@@ -43449,8 +43449,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1111,
-      2608
+      1038,
+      2617
      ],
      "w": 98,
      "h": 66,
@@ -43466,8 +43466,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      630,
-      1838
+      355,
+      1839
      ],
      "w": 64,
      "h": 37,
@@ -43494,8 +43494,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      388,
-      2395
+      232,
+      2396
      ],
      "w": 190,
      "h": 119,
@@ -43511,8 +43511,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      388,
-      2395
+      232,
+      2396
      ],
      "w": 190,
      "h": 119,
@@ -43528,8 +43528,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      388,
-      2395
+      232,
+      2396
      ],
      "w": 190,
      "h": 119,
@@ -43545,7 +43545,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      788,
+      530,
       1677
      ],
      "w": 156,
@@ -43573,7 +43573,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1,
+      148,
       2258
      ],
      "w": 178,
@@ -43590,7 +43590,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1,
+      148,
       2258
      ],
      "w": 178,
@@ -43607,7 +43607,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1,
+      148,
       2258
      ],
      "w": 178,
@@ -43624,7 +43624,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1702,
+      1824,
       1569
      ],
      "w": 140,
@@ -43652,8 +43652,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1708,
-      2395
+      1816,
+      2396
      ],
      "w": 202,
      "h": 100,
@@ -43669,8 +43669,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1708,
-      2395
+      1816,
+      2396
      ],
      "w": 202,
      "h": 100,
@@ -43686,8 +43686,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1708,
-      2395
+      1816,
+      2396
      ],
      "w": 202,
      "h": 100,
@@ -43703,7 +43703,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      497,
+      383,
       1769
      ],
      "w": 172,
@@ -43731,7 +43731,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      917,
+      1208,
       2258
      ],
      "w": 184,
@@ -43748,7 +43748,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      917,
+      1208,
       2258
      ],
      "w": 184,
@@ -43765,7 +43765,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      917,
+      1208,
       2258
      ],
      "w": 184,
@@ -43782,7 +43782,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      945,
+      687,
       1677
      ],
      "w": 151,
@@ -43810,8 +43810,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      993,
-      2395
+      1095,
+      2396
      ],
      "w": 172,
      "h": 105,
@@ -43827,8 +43827,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      993,
-      2395
+      1095,
+      2396
      ],
      "w": 172,
      "h": 105,
@@ -43844,8 +43844,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      993,
-      2395
+      1095,
+      2396
      ],
      "w": 172,
      "h": 105,
@@ -43861,7 +43861,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1415,
+      1671,
       1677
      ],
      "w": 136,
@@ -43889,7 +43889,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      180,
+      327,
       2258
      ],
      "w": 200,
@@ -43906,7 +43906,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      180,
+      327,
       2258
      ],
      "w": 200,
@@ -43923,7 +43923,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      180,
+      327,
       2258
      ],
      "w": 200,
@@ -43940,7 +43940,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      860,
+      982,
       1569
      ],
      "w": 164,
@@ -44651,7 +44651,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1255,
+      1535,
       1432
      ],
      "w": 287,
@@ -44730,7 +44730,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1025,
+      1147,
       1569
      ],
      "w": 244,
@@ -44758,7 +44758,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1265,
+      1556,
       2258
      ],
      "w": 218,
@@ -44775,7 +44775,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1265,
+      1556,
       2258
      ],
      "w": 218,
@@ -44792,7 +44792,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1265,
+      1556,
       2258
      ],
      "w": 218,
@@ -44809,7 +44809,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1525,
+      1647,
       1569
      ],
      "w": 176,
@@ -44837,7 +44837,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1102,
+      1393,
       2258
      ],
      "w": 162,
@@ -44854,7 +44854,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1102,
+      1393,
       2258
      ],
      "w": 162,
@@ -44871,7 +44871,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1102,
+      1393,
       2258
      ],
      "w": 162,
@@ -44888,7 +44888,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      656,
+      398,
       1677
      ],
      "w": 131,
@@ -44916,8 +44916,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      579,
-      2395
+      681,
+      2396
      ],
      "w": 234,
      "h": 116,
@@ -44933,8 +44933,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      579,
-      2395
+      681,
+      2396
      ],
      "w": 234,
      "h": 116,
@@ -44950,8 +44950,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      579,
-      2395
+      681,
+      2396
      ],
      "w": 234,
      "h": 116,
@@ -44967,7 +44967,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1097,
+      1482,
       1677
      ],
      "w": 188,
@@ -44995,8 +44995,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      814,
-      2395
+      916,
+      2396
      ],
      "w": 178,
      "h": 106,
@@ -45012,8 +45012,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      814,
-      2395
+      916,
+      2396
      ],
      "w": 178,
      "h": 106,
@@ -45029,8 +45029,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      814,
-      2395
+      916,
+      2396
      ],
      "w": 178,
      "h": 106,
@@ -45046,8 +45046,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1873,
-      1677
+      1,
+      1769
      ],
      "w": 147,
      "h": 69,
@@ -45074,8 +45074,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      623,
-      2518
+      751,
+      2519
      ],
      "w": 122,
      "h": 84,
@@ -45091,8 +45091,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      623,
-      2518
+      751,
+      2519
      ],
      "w": 122,
      "h": 84,
@@ -45108,8 +45108,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      623,
-      2518
+      751,
+      2519
      ],
      "w": 122,
      "h": 84,
@@ -45125,8 +45125,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1,
-      1838
+      1734,
+      1769
      ],
      "w": 97,
      "h": 48,
@@ -45153,8 +45153,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      659,
-      2608
+      586,
+      2617
      ],
      "w": 110,
      "h": 68,
@@ -45170,8 +45170,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      659,
-      2608
+      586,
+      2617
      ],
      "w": 110,
      "h": 68,
@@ -45187,8 +45187,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      659,
-      2608
+      586,
+      2617
      ],
      "w": 110,
      "h": 68,
@@ -45204,8 +45204,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      276,
-      1838
+      1,
+      1839
      ],
      "w": 77,
      "h": 39,
@@ -45944,7 +45944,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       1,
-      2395
+      2396
      ],
      "w": 230,
      "h": 122,
@@ -45961,7 +45961,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       1,
-      2395
+      2396
      ],
      "w": 230,
      "h": 122,
@@ -45978,7 +45978,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       1,
-      2395
+      2396
      ],
      "w": 230,
      "h": 122,
@@ -46022,7 +46022,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      381,
+      528,
       2258
      ],
      "w": 244,
@@ -46039,7 +46039,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      381,
+      528,
       2258
      ],
      "w": 244,
@@ -46056,7 +46056,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      381,
+      528,
       2258
      ],
      "w": 244,
@@ -46073,7 +46073,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      640,
+      504,
       1569
      ],
      "w": 219,
@@ -46101,7 +46101,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      626,
+      917,
       2258
      ],
      "w": 290,
@@ -46118,7 +46118,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      626,
+      917,
       2258
      ],
      "w": 290,
@@ -46135,7 +46135,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      626,
+      917,
       2258
      ],
      "w": 290,
@@ -46152,7 +46152,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1270,
+      1392,
       1569
      ],
      "w": 254,
@@ -46180,8 +46180,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1911,
-      2395
+      267,
+      2519
      ],
      "w": 132,
      "h": 96,
@@ -46197,8 +46197,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1911,
-      2395
+      267,
+      2519
      ],
      "w": 132,
      "h": 96,
@@ -46214,8 +46214,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1911,
-      2395
+      267,
+      2519
      ],
      "w": 132,
      "h": 96,
@@ -46231,7 +46231,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      862,
+      748,
       1769
      ],
      "w": 108,
@@ -46259,8 +46259,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1782,
-      2608
+      1717,
+      2617
      ],
      "w": 68,
      "h": 42,
@@ -46276,8 +46276,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1782,
-      2608
+      1717,
+      2617
      ],
      "w": 68,
      "h": 42,
@@ -46293,8 +46293,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1782,
-      2608
+      1717,
+      2617
      ],
      "w": 68,
      "h": 42,
@@ -46310,8 +46310,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1195,
-      1838
+      917,
+      1839
      ],
      "w": 28,
      "h": 15,
@@ -46338,8 +46338,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      74,
-      2608
+      1,
+      2617
      ],
      "w": 170,
      "h": 75,
@@ -46355,8 +46355,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      74,
-      2608
+      1,
+      2617
      ],
      "w": 170,
      "h": 75,
@@ -46372,8 +46372,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      74,
-      2608
+      1,
+      2617
      ],
      "w": 170,
      "h": 75,
@@ -46389,8 +46389,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      940,
-      1838
+      665,
+      1839
      ],
      "w": 67,
      "h": 26,
@@ -46417,7 +46417,7 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1484,
+      1775,
       2258
      ],
      "w": 244,
@@ -46434,7 +46434,7 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1484,
+      1775,
       2258
      ],
      "w": 244,
@@ -46451,7 +46451,7 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1484,
+      1775,
       2258
      ],
      "w": 244,
@@ -46468,8 +46468,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1072,
-      1838
+      797,
+      1839
      ],
      "w": 65,
      "h": 23,
@@ -46496,77 +46496,77 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1210,
-      2608
+      1137,
+      2617
      ],
-     "w": 140,
-     "h": 59,
+     "w": 148,
+     "h": 61,
      "pivotPx": [
-      77,
-      24
+      76,
+      26
      ],
      "pivotUnity": [
-      0.55,
-      0.593
+      0.514,
+      0.574
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1210,
-      2608
+      1137,
+      2617
      ],
-     "w": 140,
-     "h": 59,
+     "w": 148,
+     "h": 61,
      "pivotPx": [
-      77,
-      24
+      76,
+      26
      ],
      "pivotUnity": [
-      0.55,
-      0.593
+      0.514,
+      0.574
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1210,
-      2608
+      1137,
+      2617
      ],
-     "w": 140,
-     "h": 59,
+     "w": 148,
+     "h": 61,
      "pivotPx": [
-      77,
-      24
+      76,
+      26
      ],
      "pivotUnity": [
-      0.55,
-      0.593
+      0.514,
+      0.574
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1172,
-      1838
+      897,
+      1839
      ],
-     "w": 22,
-     "h": 20,
+     "w": 19,
+     "h": 19,
      "pivotPx": [
       36,
-      23
+      25
      ],
      "pivotUnity": [
-      1.636,
-      -0.15
+      1.895,
+      -0.316
      ]
     }
    },
-   "what": "two smooth heads of one growler",
+   "what": "a growler with a broken back: high at one end, two low humps after it",
    "metres": [
-    3.7,
-    1.5,
-    0.72
+    3.87,
+    1.55,
+    0.78
    ]
   },
   "ice_mountain": {
@@ -46863,7 +46863,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1543,
+      1823,
       1432
      ],
      "w": 155,
@@ -46891,8 +46891,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      467,
-      2608
+      394,
+      2617
      ],
      "w": 108,
      "h": 68,
@@ -46908,8 +46908,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      467,
-      2608
+      394,
+      2617
      ],
      "w": 108,
      "h": 68,
@@ -46925,8 +46925,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      467,
-      2608
+      394,
+      2617
      ],
      "w": 108,
      "h": 68,
@@ -46942,7 +46942,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1536,
+      1289,
       1769
      ],
      "w": 92,
@@ -46970,8 +46970,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      901,
-      2608
+      828,
+      2617
      ],
      "w": 110,
      "h": 66,
@@ -46987,8 +46987,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      901,
-      2608
+      828,
+      2617
      ],
      "w": 110,
      "h": 66,
@@ -47004,8 +47004,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      901,
-      2608
+      828,
+      2617
      ],
      "w": 110,
      "h": 66,
@@ -47021,7 +47021,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1720,
+      1473,
       1769
      ],
      "w": 96,
@@ -47049,8 +47049,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1012,
-      2608
+      939,
+      2617
      ],
      "w": 98,
      "h": 66,
@@ -47066,8 +47066,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1012,
-      2608
+      939,
+      2617
      ],
      "w": 98,
      "h": 66,
@@ -47083,8 +47083,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1012,
-      2608
+      939,
+      2617
      ],
      "w": 98,
      "h": 66,
@@ -47100,7 +47100,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1817,
+      1570,
       1769
      ],
      "w": 82,
@@ -47128,8 +47128,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      746,
-      2518
+      874,
+      2519
      ],
      "w": 206,
      "h": 82,
@@ -47145,8 +47145,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      746,
-      2518
+      874,
+      2519
      ],
      "w": 206,
      "h": 82,
@@ -47162,8 +47162,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      746,
-      2518
+      874,
+      2519
      ],
      "w": 206,
      "h": 82,
@@ -47179,7 +47179,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1681,
+      1808,
       1677
      ],
      "w": 191,
@@ -47207,8 +47207,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1226,
-      2518
+      1081,
+      2519
      ],
      "w": 206,
      "h": 80,
@@ -47224,8 +47224,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1226,
-      2518
+      1081,
+      2519
      ],
      "w": 206,
      "h": 80,
@@ -47241,8 +47241,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1226,
-      2518
+      1081,
+      2519
      ],
      "w": 206,
      "h": 80,
@@ -47258,7 +47258,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      134,
+      149,
       1769
      ],
      "w": 191,
@@ -47286,8 +47286,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1675,
-      2518
+      1530,
+      2519
      ],
      "w": 206,
      "h": 79,
@@ -47303,8 +47303,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1675,
-      2518
+      1530,
+      2519
      ],
      "w": 206,
      "h": 79,
@@ -47320,8 +47320,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1675,
-      2518
+      1530,
+      2519
      ],
      "w": 206,
      "h": 79,
@@ -47337,7 +47337,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      670,
+      556,
       1769
      ],
      "w": 191,
@@ -47366,7 +47366,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       1,
-      2685
+      2693
      ],
      "w": 138,
      "h": 41,
@@ -47383,7 +47383,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       1,
-      2685
+      2693
      ],
      "w": 138,
      "h": 41,
@@ -47400,7 +47400,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       1,
-      2685
+      2693
      ],
      "w": 138,
      "h": 41,
@@ -47416,8 +47416,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      695,
-      1838
+      420,
+      1839
      ],
      "w": 123,
      "h": 30,
@@ -47444,8 +47444,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1351,
-      2608
+      1286,
+      2617
      ],
      "w": 192,
      "h": 54,
@@ -47461,8 +47461,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1351,
-      2608
+      1286,
+      2617
      ],
      "w": 192,
      "h": 54,
@@ -47478,8 +47478,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1351,
-      2608
+      1286,
+      2617
      ],
      "w": 192,
      "h": 54,
@@ -47495,8 +47495,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      99,
-      1838
+      1832,
+      1769
      ],
      "w": 176,
      "h": 42,
@@ -47523,8 +47523,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      576,
-      2608
+      503,
+      2617
      ],
      "w": 82,
      "h": 68,
@@ -47540,8 +47540,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      576,
-      2608
+      503,
+      2617
      ],
      "w": 82,
      "h": 68,
@@ -47557,8 +47557,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      576,
-      2608
+      503,
+      2617
      ],
      "w": 82,
      "h": 68,
@@ -47574,7 +47574,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1305,
+      1058,
       1769
      ],
      "w": 67,
@@ -47602,8 +47602,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      245,
-      2608
+      172,
+      2617
      ],
      "w": 88,
      "h": 72,
@@ -47619,8 +47619,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      245,
-      2608
+      172,
+      2617
      ],
      "w": 88,
      "h": 72,
@@ -47636,8 +47636,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      245,
-      2608
+      172,
+      2617
      ],
      "w": 88,
      "h": 72,
@@ -47653,7 +47653,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1231,
+      984,
       1769
      ],
      "w": 73,
@@ -47681,8 +47681,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1965,
-      2518
+      1820,
+      2519
      ],
      "w": 56,
      "h": 78,
@@ -47698,8 +47698,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1965,
-      2518
+      1820,
+      2519
      ],
      "w": 56,
      "h": 78,
@@ -47715,8 +47715,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1965,
-      2518
+      1820,
+      2519
      ],
      "w": 56,
      "h": 78,
@@ -47732,7 +47732,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      326,
+      341,
       1769
      ],
      "w": 41,
@@ -47760,8 +47760,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1629,
-      2395
+      1473,
+      2396
      ],
      "w": 78,
      "h": 102,
@@ -47777,8 +47777,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1629,
-      2395
+      1473,
+      2396
      ],
      "w": 78,
      "h": 102,
@@ -47794,8 +47794,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1629,
-      2395
+      1473,
+      2396
      ],
      "w": 78,
      "h": 102,
@@ -47811,7 +47811,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1843,
+      1965,
       1569
      ],
      "w": 64,
@@ -47839,8 +47839,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1,
-      2608
+      1877,
+      2519
      ],
      "w": 72,
      "h": 76,
@@ -47856,8 +47856,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1,
-      2608
+      1877,
+      2519
      ],
      "w": 72,
      "h": 76,
@@ -47873,8 +47873,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1,
-      2608
+      1877,
+      2519
      ],
      "w": 72,
      "h": 76,
@@ -47890,7 +47890,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1171,
+      924,
       1769
      ],
      "w": 59,
@@ -47918,8 +47918,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1882,
-      2518
+      1737,
+      2519
      ],
      "w": 82,
      "h": 79,
@@ -47935,8 +47935,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1882,
-      2518
+      1737,
+      2519
      ],
      "w": 82,
      "h": 79,
@@ -47952,8 +47952,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1882,
-      2518
+      1737,
+      2519
      ],
      "w": 82,
      "h": 79,
@@ -47969,7 +47969,7 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1104,
+      857,
       1769
      ],
      "w": 66,
@@ -47997,8 +47997,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1544,
-      2608
+      1479,
+      2617
      ],
      "w": 192,
      "h": 52,
@@ -48014,8 +48014,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1544,
-      2608
+      1479,
+      2617
      ],
      "w": 192,
      "h": 52,
@@ -48031,8 +48031,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1544,
-      2608
+      1479,
+      2617
      ],
      "w": 192,
      "h": 52,
@@ -48048,8 +48048,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      453,
-      1838
+      178,
+      1839
      ],
      "w": 176,
      "h": 37,
@@ -48076,69 +48076,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      953,
-      2518
+      1,
+      2519
      ],
      "w": 128,
-     "h": 81,
+     "h": 97,
      "pivotPx": [
       64,
-      32
+      46
      ],
      "pivotUnity": [
       0.5,
-      0.605
+      0.526
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      953,
-      2518
+      1,
+      2519
      ],
      "w": 128,
-     "h": 81,
+     "h": 97,
      "pivotPx": [
       64,
-      32
+      46
      ],
      "pivotUnity": [
       0.5,
-      0.605
+      0.526
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      953,
-      2518
+      1,
+      2519
      ],
      "w": 128,
-     "h": 81,
+     "h": 97,
      "pivotPx": [
       64,
-      32
+      46
      ],
      "pivotUnity": [
       0.5,
-      0.605
+      0.526
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      368,
-      1769
+      1353,
+      1677
      ],
      "w": 128,
-     "h": 65,
+     "h": 77,
      "pivotPx": [
       64,
-      32
+      46
      ],
      "pivotUnity": [
       0.5,
-      0.508
+      0.403
      ]
     }
    },
@@ -48146,7 +48146,7 @@
    "metres": [
     4,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_b": {
@@ -48155,69 +48155,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      237,
-      2518
+      400,
+      2519
      ],
      "w": 128,
-     "h": 87,
+     "h": 95,
      "pivotPx": [
       64,
-      38
+      48
      ],
      "pivotUnity": [
       0.5,
-      0.563
+      0.495
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      237,
-      2518
+      400,
+      2519
      ],
      "w": 128,
-     "h": 87,
+     "h": 95,
      "pivotPx": [
       64,
-      38
+      48
      ],
      "pivotUnity": [
       0.5,
-      0.563
+      0.495
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      237,
-      2518
+      400,
+      2519
      ],
      "w": 128,
-     "h": 87,
+     "h": 95,
      "pivotPx": [
       64,
-      38
+      48
      ],
      "pivotUnity": [
       0.5,
-      0.563
+      0.495
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1286,
+      1224,
       1677
      ],
      "w": 128,
-     "h": 72,
+     "h": 79,
      "pivotPx": [
       64,
-      38
+      48
      ],
      "pivotUnity": [
       0.5,
-      0.472
+      0.392
      ]
     }
    },
@@ -48225,7 +48225,7 @@
    "metres": [
     4,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_c": {
@@ -48234,69 +48234,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      108,
-      2518
+      1552,
+      2396
      ],
      "w": 128,
-     "h": 88,
+     "h": 100,
      "pivotPx": [
       64,
-      39
+      49
      ],
      "pivotUnity": [
       0.5,
-      0.557
+      0.51
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      108,
-      2518
+      1552,
+      2396
      ],
      "w": 128,
-     "h": 88,
+     "h": 100,
      "pivotPx": [
       64,
-      39
+      49
      ],
      "pivotUnity": [
       0.5,
-      0.557
+      0.51
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      108,
-      2518
+      1552,
+      2396
      ],
      "w": 128,
-     "h": 88,
+     "h": 100,
      "pivotPx": [
       64,
-      39
+      49
      ],
      "pivotUnity": [
       0.5,
-      0.557
+      0.51
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1552,
+      839,
       1677
      ],
      "w": 128,
-     "h": 71,
+     "h": 81,
      "pivotPx": [
       64,
-      38
+      49
      ],
      "pivotUnity": [
       0.5,
-      0.465
+      0.395
      ]
     }
    },
@@ -48304,7 +48304,7 @@
    "metres": [
     4,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_down": {
@@ -48313,69 +48313,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1371,
-      2395
+      423,
+      2396
      ],
      "w": 128,
-     "h": 103,
+     "h": 118,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.573
+      0.517
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1371,
-      2395
+      423,
+      2396
      ],
      "w": 128,
-     "h": 103,
+     "h": 118,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.573
+      0.517
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1371,
-      2395
+      423,
+      2396
      ],
      "w": 128,
-     "h": 103,
+     "h": 118,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.573
+      0.517
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      398,
-      1677
+      853,
+      1569
      ],
      "w": 128,
-     "h": 88,
+     "h": 97,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.5
+      0.412
      ]
     }
    },
@@ -48383,7 +48383,7 @@
    "metres": [
     4,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_up": {
@@ -48392,69 +48392,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1500,
-      2395
+      552,
+      2396
      ],
      "w": 128,
-     "h": 103,
+     "h": 117,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.573
+      0.513
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1500,
-      2395
+      552,
+      2396
      ],
      "w": 128,
-     "h": 103,
+     "h": 117,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.573
+      0.513
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1500,
-      2395
+      552,
+      2396
      ],
      "w": 128,
-     "h": 103,
+     "h": 117,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.573
+      0.513
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      527,
-      1677
+      724,
+      1569
      ],
      "w": 128,
-     "h": 88,
+     "h": 98,
      "pivotPx": [
       64,
-      44
+      57
      ],
      "pivotUnity": [
       0.5,
-      0.5
+      0.418
      ]
     }
    },
@@ -48462,7 +48462,7 @@
    "metres": [
     4,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_corner_w": {
@@ -48471,69 +48471,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1729,
+      773,
       2258
      ],
-     "w": 148,
-     "h": 123,
+     "w": 143,
+     "h": 134,
      "pivotPx": [
-      84,
-      38
+      79,
+      47
      ],
      "pivotUnity": [
-      0.568,
-      0.691
+      0.552,
+      0.649
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1729,
+      773,
       2258
      ],
-     "w": 148,
-     "h": 123,
+     "w": 143,
+     "h": 134,
      "pivotPx": [
-      84,
-      38
+      79,
+      47
      ],
      "pivotUnity": [
-      0.568,
-      0.691
+      0.552,
+      0.649
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1729,
+      773,
       2258
      ],
-     "w": 148,
-     "h": 123,
+     "w": 143,
+     "h": 134,
      "pivotPx": [
-      84,
-      38
+      79,
+      47
      ],
      "pivotUnity": [
-      0.568,
-      0.691
+      0.552,
+      0.649
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1699,
+      1395,
       1432
      ],
-     "w": 135,
-     "h": 108,
+     "w": 139,
+     "h": 114,
      "pivotPx": [
-      71,
-      38
+      75,
+      47
      ],
      "pivotUnity": [
-      0.526,
-      0.648
+      0.54,
+      0.588
      ]
     }
    },
@@ -48541,7 +48541,7 @@
    "metres": [
     3.9,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_corner_e": {
@@ -48550,69 +48550,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      232,
-      2395
+      1,
+      2258
      ],
-     "w": 155,
-     "h": 121,
+     "w": 146,
+     "h": 137,
      "pivotPx": [
       64,
-      34
+      48
      ],
      "pivotUnity": [
-      0.413,
-      0.719
+      0.438,
+      0.65
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      232,
-      2395
+      1,
+      2258
      ],
-     "w": 155,
-     "h": 121,
+     "w": 146,
+     "h": 137,
      "pivotPx": [
       64,
-      34
+      48
      ],
      "pivotUnity": [
-      0.413,
-      0.719
+      0.438,
+      0.65
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      232,
-      2395
+      1,
+      2258
      ],
-     "w": 155,
-     "h": 121,
+     "w": 146,
+     "h": 137,
      "pivotPx": [
       64,
-      34
+      48
      ],
      "pivotUnity": [
-      0.413,
-      0.719
+      0.438,
+      0.65
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      504,
-      1569
+      1255,
+      1432
      ],
-     "w": 135,
-     "h": 104,
+     "w": 139,
+     "h": 115,
      "pivotPx": [
       64,
-      34
+      48
      ],
      "pivotUnity": [
-      0.474,
-      0.673
+      0.46,
+      0.583
      ]
     }
    },
@@ -48620,7 +48620,7 @@
    "metres": [
     3.9,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_end_w": {
@@ -48629,69 +48629,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      366,
-      2518
+      1681,
+      2396
      ],
-     "w": 141,
-     "h": 84,
+     "w": 134,
+     "h": 100,
      "pivotPx": [
-      77,
-      35
+      70,
+      50
      ],
      "pivotUnity": [
-      0.546,
-      0.583
+      0.522,
+      0.5
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      366,
-      2518
+      1681,
+      2396
      ],
-     "w": 141,
-     "h": 84,
+     "w": 134,
+     "h": 100,
      "pivotPx": [
-      77,
-      35
+      70,
+      50
      ],
      "pivotUnity": [
-      0.546,
-      0.583
+      0.522,
+      0.5
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      366,
-      2518
+      1681,
+      2396
      ],
-     "w": 141,
-     "h": 84,
+     "w": 134,
+     "h": 100,
      "pivotPx": [
-      77,
-      35
+      70,
+      50
      ],
      "pivotUnity": [
-      0.546,
-      0.583
+      0.522,
+      0.5
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1,
-      1769
+      968,
+      1677
      ],
-     "w": 132,
-     "h": 68,
+     "w": 126,
+     "h": 81,
      "pivotPx": [
-      68,
-      35
+      62,
+      50
      ],
      "pivotUnity": [
-      0.515,
-      0.485
+      0.492,
+      0.383
      ]
     }
    },
@@ -48699,7 +48699,7 @@
    "metres": [
     3.6,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ballicatter_end_e": {
@@ -48708,69 +48708,69 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1082,
-      2518
+      130,
+      2519
      ],
-     "w": 143,
-     "h": 81,
+     "w": 136,
+     "h": 96,
      "pivotPx": [
       64,
-      32
+      48
      ],
      "pivotUnity": [
-      0.448,
-      0.605
+      0.471,
+      0.5
      ]
     },
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1082,
-      2518
+      130,
+      2519
      ],
-     "w": 143,
-     "h": 81,
+     "w": 136,
+     "h": 96,
      "pivotPx": [
       64,
-      32
+      48
      ],
      "pivotUnity": [
-      0.448,
-      0.605
+      0.471,
+      0.5
      ]
     },
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1082,
-      2518
+      130,
+      2519
      ],
-     "w": 143,
-     "h": 81,
+     "w": 136,
+     "h": 96,
      "pivotPx": [
       64,
-      32
+      48
      ],
      "pivotUnity": [
-      0.448,
-      0.605
+      0.471,
+      0.5
      ]
     },
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      971,
-      1769
+      1095,
+      1677
      ],
-     "w": 132,
-     "h": 63,
+     "w": 128,
+     "h": 80,
      "pivotPx": [
       64,
-      32
+      48
      ],
      "pivotUnity": [
-      0.485,
-      0.492
+      0.5,
+      0.4
      ]
     }
    },
@@ -48778,7 +48778,7 @@
    "metres": [
     3.6,
     1.5,
-    1.9
+    1.7
    ]
   },
   "ice_new_a": {
@@ -49104,7 +49104,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       729,
-      2685
+      2693
      ],
      "w": 64,
      "h": 16,
@@ -49121,7 +49121,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       729,
-      2685
+      2693
      ],
      "w": 64,
      "h": 16,
@@ -49138,7 +49138,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       729,
-      2685
+      2693
      ],
      "w": 64,
      "h": 16,
@@ -49166,7 +49166,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       664,
-      2685
+      2693
      ],
      "w": 64,
      "h": 19,
@@ -49183,7 +49183,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       664,
-      2685
+      2693
      ],
      "w": 64,
      "h": 19,
@@ -49200,7 +49200,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       664,
-      2685
+      2693
      ],
      "w": 64,
      "h": 19,
@@ -49228,7 +49228,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       794,
-      2685
+      2693
      ],
      "w": 128,
      "h": 13,
@@ -49245,7 +49245,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       794,
-      2685
+      2693
      ],
      "w": 128,
      "h": 13,
@@ -49262,7 +49262,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       794,
-      2685
+      2693
      ],
      "w": 128,
      "h": 13,
@@ -49290,7 +49290,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       535,
-      2685
+      2693
      ],
      "w": 128,
      "h": 23,
@@ -49307,7 +49307,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       535,
-      2685
+      2693
      ],
      "w": 128,
      "h": 23,
@@ -49324,7 +49324,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       535,
-      2685
+      2693
      ],
      "w": 128,
      "h": 23,
@@ -49352,7 +49352,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       221,
-      2685
+      2693
      ],
      "w": 72,
      "h": 34,
@@ -49369,7 +49369,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       221,
-      2685
+      2693
      ],
      "w": 72,
      "h": 34,
@@ -49386,7 +49386,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       221,
-      2685
+      2693
      ],
      "w": 72,
      "h": 34,
@@ -49402,8 +49402,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1234,
-      1838
+      956,
+      1839
      ],
      "w": 71,
      "h": 3,
@@ -49430,8 +49430,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      770,
-      2608
+      697,
+      2617
      ],
      "w": 130,
      "h": 67,
@@ -49447,8 +49447,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      770,
-      2608
+      697,
+      2617
      ],
      "w": 130,
      "h": 67,
@@ -49464,8 +49464,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      770,
-      2608
+      697,
+      2617
      ],
      "w": 130,
      "h": 67,
@@ -49481,8 +49481,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1306,
-      1838
+      1028,
+      1839
      ],
      "w": 128,
      "h": 3,
@@ -49510,7 +49510,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       470,
-      2685
+      2693
      ],
      "w": 64,
      "h": 32,
@@ -49527,7 +49527,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       470,
-      2685
+      2693
      ],
      "w": 64,
      "h": 32,
@@ -49544,7 +49544,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       470,
-      2685
+      2693
      ],
      "w": 64,
      "h": 32,
@@ -49572,7 +49572,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       294,
-      2685
+      2693
      ],
      "w": 128,
      "h": 34,
@@ -49589,7 +49589,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       294,
-      2685
+      2693
      ],
      "w": 128,
      "h": 34,
@@ -49606,7 +49606,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       294,
-      2685
+      2693
      ],
      "w": 128,
      "h": 34,
@@ -49633,8 +49633,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1851,
-      2608
+      1786,
+      2617
      ],
      "w": 138,
      "h": 42,
@@ -49650,8 +49650,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1851,
-      2608
+      1786,
+      2617
      ],
      "w": 138,
      "h": 42,
@@ -49667,8 +49667,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1851,
-      2608
+      1786,
+      2617
      ],
      "w": 138,
      "h": 42,
@@ -49684,8 +49684,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      819,
-      1838
+      544,
+      1839
      ],
      "w": 120,
      "h": 29,
@@ -49713,7 +49713,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       140,
-      2685
+      2693
      ],
      "w": 80,
      "h": 37,
@@ -49730,7 +49730,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       140,
-      2685
+      2693
      ],
      "w": 80,
      "h": 37,
@@ -49747,7 +49747,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       140,
-      2685
+      2693
      ],
      "w": 80,
      "h": 37,
@@ -49763,8 +49763,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1008,
-      1838
+      733,
+      1839
      ],
      "w": 63,
      "h": 24,
@@ -49791,8 +49791,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1166,
-      2395
+      1268,
+      2396
      ],
      "w": 204,
      "h": 104,
@@ -49808,8 +49808,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1166,
-      2395
+      1268,
+      2396
      ],
      "w": 204,
      "h": 104,
@@ -49825,8 +49825,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1166,
-      2395
+      1268,
+      2396
      ],
      "w": 204,
      "h": 104,
@@ -49870,8 +49870,8 @@
     "day": {
      "file": "pieces/ice_day.png",
      "at": [
-      1737,
-      2608
+      1672,
+      2617
      ],
      "w": 44,
      "h": 42,
@@ -49887,8 +49887,8 @@
     "normal": {
      "file": "pieces/ice_normal.png",
      "at": [
-      1737,
-      2608
+      1672,
+      2617
      ],
      "w": 44,
      "h": 42,
@@ -49904,8 +49904,8 @@
     "height": {
      "file": "pieces/ice_height.png",
      "at": [
-      1737,
-      2608
+      1672,
+      2617
      ],
      "w": 44,
      "h": 42,
@@ -49921,8 +49921,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1224,
-      1838
+      946,
+      1839
      ],
      "w": 9,
      "h": 6,
@@ -49950,7 +49950,7 @@
      "file": "pieces/ice_day.png",
      "at": [
       423,
-      2685
+      2693
      ],
      "w": 46,
      "h": 33,
@@ -49967,7 +49967,7 @@
      "file": "pieces/ice_normal.png",
      "at": [
       423,
-      2685
+      2693
      ],
      "w": 46,
      "h": 33,
@@ -49984,7 +49984,7 @@
      "file": "pieces/ice_height.png",
      "at": [
       423,
-      2685
+      2693
      ],
      "w": 46,
      "h": 33,
@@ -50000,8 +50000,8 @@
     "snow": {
      "file": "pieces/ice_over.png",
      "at": [
-      1138,
-      1838
+      863,
+      1839
      ],
      "w": 33,
      "h": 21,
@@ -50974,14 +50974,14 @@
       1
      ],
      "w": 215,
-     "h": 390,
+     "h": 403,
      "pivotPx": [
       107,
       369
      ],
      "pivotUnity": [
       0.498,
-      0.054
+      0.084
      ]
     }
    },
@@ -67681,23 +67681,23 @@
   "pieces/gear_day.png": {
    "w": 1997,
    "h": 179,
-   "bytes": 65322,
+   "bytes": 65298,
    "memory": 1429852,
-   "rgbaSha256": "8ffa84ba6c6b42188b1c11f432e56febfc792b3dd2a81fa913e275e0c7ed6141"
+   "rgbaSha256": "9807f66ac34fca6eb26193b91e8a3b960bb1bcf235f4ac7bd5ee46244104a3f0"
   },
   "pieces/gear_height.png": {
    "w": 1997,
    "h": 179,
-   "bytes": 75466,
+   "bytes": 75470,
    "memory": 1429852,
-   "rgbaSha256": "64983cee1736a2784b8bf4c4c55949d252fd1c14912fed009bf706f726dadadd"
+   "rgbaSha256": "45696619907c693ceabca2a5b2959b2e8a38d597d4abf65e3a7fd65e6f3357d7"
   },
   "pieces/gear_normal.png": {
    "w": 1997,
    "h": 179,
-   "bytes": 50895,
+   "bytes": 50885,
    "memory": 1429852,
-   "rgbaSha256": "b44d866eac1d736e3a7295b4a768c796484fd031ce5323fa04a0332263f450aa"
+   "rgbaSha256": "19e639402d24f8bba063cfa42c254f788600246e35bafb381174f054eb429c73"
   },
   "pieces/gear_over.png": {
    "w": 2043,
@@ -67736,38 +67736,38 @@
   },
   "pieces/ice_day.png": {
    "w": 2048,
-   "h": 2727,
-   "bytes": 375445,
-   "memory": 22339584,
-   "rgbaSha256": "0946ac09225185f325bc50718737689092eb105df0378ad6c51640a084699d27"
+   "h": 2735,
+   "bytes": 370799,
+   "memory": 22405120,
+   "rgbaSha256": "9b5376064ec957d16faefba8e4e7074384260e5202a575add505bbcd3944060e"
   },
   "pieces/ice_height.png": {
    "w": 2048,
-   "h": 2727,
-   "bytes": 644093,
-   "memory": 22339584,
-   "rgbaSha256": "4233223e588dbdc2a7297e33a97f915be634552c74371d3f19ef7e43a98d5071"
+   "h": 2735,
+   "bytes": 639102,
+   "memory": 22405120,
+   "rgbaSha256": "a98aaf50778a486e0bc208d593276e42b7261cc58146806b930807b766134145"
   },
   "pieces/ice_normal.png": {
    "w": 2048,
-   "h": 2727,
-   "bytes": 395002,
-   "memory": 22339584,
-   "rgbaSha256": "90ef817af058f7515dc764fcd2ab0d85fdb8ea38b3a81b5d5f52e686c57e0129"
+   "h": 2735,
+   "bytes": 304940,
+   "memory": 22405120,
+   "rgbaSha256": "bf51f5cfb139f74599cca2d763802e25184e1e31642ac8e23c3a81cac3a49246"
   },
   "pieces/ice_over.png": {
-   "w": 2021,
-   "h": 1887,
-   "bytes": 122360,
-   "memory": 15254508,
-   "rgbaSha256": "678814df60e63048d788fff6018758ee321d02624eac045e06eea83dc0091901"
+   "w": 2030,
+   "h": 1879,
+   "bytes": 120968,
+   "memory": 15257480,
+   "rgbaSha256": "8f2462357b0ed8122dfe98089815070e9f430293f4269414109599b8e7cfa165"
   },
   "pieces/rock_day.png": {
    "w": 1998,
    "h": 822,
-   "bytes": 100808,
+   "bytes": 105363,
    "memory": 6569424,
-   "rgbaSha256": "f934f54b985453f28e82322e45c6c12a777c090ff326dd3ae3a6f5093c32e430"
+   "rgbaSha256": "6f2f8675df666f5c3462cf379eaed86c81ee1c23404e1375938b828053cea584"
   },
   "pieces/rock_height.png": {
    "w": 1998,
@@ -67779,16 +67779,16 @@
   "pieces/rock_normal.png": {
    "w": 1998,
    "h": 822,
-   "bytes": 104189,
+   "bytes": 109348,
    "memory": 6569424,
-   "rgbaSha256": "b21e1e04375b5667100deb92a8af8d7a1d9d1cdee11851690188c8d9a72c0b7f"
+   "rgbaSha256": "ce78751ca9cc029f433abc593fe1f7626a88e127f83e174884c27a52cd9829be"
   },
   "pieces/rock_over.png": {
    "w": 1935,
    "h": 693,
-   "bytes": 35243,
+   "bytes": 36464,
    "memory": 5363820,
-   "rgbaSha256": "517203ec85f11e578ed5b69f4ac09c07791f385c25fc2b37f0864f44dd651d18"
+   "rgbaSha256": "edc0358594499263260fa1e081b61398a7e8b267c85f41c9d7b7e55d706a2ef4"
   },
   "pieces/stagegear_day.png": {
    "w": 855,
@@ -67877,9 +67877,9 @@
   "pieces/wharf_day.png": {
    "w": 2022,
    "h": 406,
-   "bytes": 39190,
+   "bytes": 39184,
    "memory": 3283728,
-   "rgbaSha256": "3989ee3fb6a8cf604d09aa3c320533b040aa57759857f352b91c2bd6234c1334"
+   "rgbaSha256": "1dcb551105ccc64018d78b935132aa56e3653e7f6c4726224f196391379d46c1"
   },
   "pieces/wharf_height.png": {
    "w": 2022,

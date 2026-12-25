@@ -30,7 +30,7 @@
   {"id":"sound.hol_barrels","what":"a barrel rolled on planks","at":[[16,172],[68,171.6]],"reach":34,"hours":[[9,16]],"when":"packet"},
   {"id":"sound.hol_hoist","what":"the hand hoist: a pawl on its ratchet","at":[47.2,169.3],"reach":28,"hours":[[9,16]],"when":"packet"},
   {"id":"sound.hol_shop_bell","what":"the bell on the shop's door; scales; a drawer","at":[25,180],"reach":14,"hours":[[8,18]],"every":"with each customer"},
-  {"id":"sound.hol_bench","what":"two old hands who do not agree","at":[12.8,178.6],"reach":9,"hours":[[10,12],[13.5,16.5]],"when":"!storm"},
+  {"id":"sound.hol_bench","what":"two old hands who do not agree","at":[12.8,178.6],"reach":9,"hours":[[10,12],[13.5,16.5]],"when":"!storm","season":"!spring"},
   {"id":"sound.hol_mallet","what":"a caulking mallet: two notes, an even beat; the cliff has it half a beat later","at":[-168,113],"reach":150,"hours":[[7,12],[13,17]],"season":"spring|summer|autumn","when":"!storm"},
   {"id":"sound.hol_plane","what":"a plane along a plank","at":[-172,118],"reach":24,"hours":[[8,12],[13,17]]},
   {"id":"sound.hol_kettle","what":"tar at a slow boil, and a fire","at":[-180.6,111.8],"reach":10,"hours":[[10,12]],"season":"spring","when":"!storm"},

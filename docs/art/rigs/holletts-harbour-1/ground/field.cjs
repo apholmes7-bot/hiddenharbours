@@ -70,10 +70,13 @@ function column(i) { let c = COL.get(i); if (c) return c; const x = P.X0 + i / P
     z[j] = v; }
   c = { z, f }; COL.set(i, c); return c; }
 const NX = P.SIZE[0] * PER + 1, at = (x, y) => [clamp(Math.round((x - P.X0) * PER), 0, NX - 1), clamp(Math.round((P.Y1 - y) * PER), 0, ROWS - 1)];
+/* where a face is let down beside open water its side is as straight as the column it hangs in. There the edge wanders by a hand or two, in steps a foot long; in the gap it only gives, so no ship loses water by it */
+const SIDES = Array.from({ length: ROWS }, (_, j) => { const y = P.Y1 - j / PER; return NS.filter(b => y >= b[2] - 10 && y <= b[3] + .5).map(b => [b[0], b[1]]); });
+const frayed = (x, y) => { const s = SIDES[clamp(Math.round((P.Y1 - y) * PER), 0, ROWS - 1)]; if (!s.some(b => x > b[0] && x < b[1])) return 0; const k = Math.round((.6 * vn(3.7, y / .52, 38) + .4 * vn(7.1, y / 1.7, 39)) * 9) / 9; return near(x, y, P.gate, 0) ? (x < 62 ? 1 : -1) * k * .42 : (k - .5) * .5; };
 /* the rock itself, without anything built on it */
-const rock = (x, y) => { const [i, j] = at(x, y); return column(i).z[j]; };
+const rock = (x, y) => { const [i, j] = at(x + frayed(x, y), y); return column(i).z[j]; };
 /* true where the ground at this point is the face of a drop to the south */
-const face = (x, y) => { const [i, j] = at(x, y); return column(i).f[j] === 1; };
+const face = (x, y) => { const [i, j] = at(x + frayed(x, y), y); return column(i).f[j] === 1; };
 
 /* ---- what is built: floors, decks, stairs. The height there is the floor's own ---- */
 const MADE = []; { const r = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
