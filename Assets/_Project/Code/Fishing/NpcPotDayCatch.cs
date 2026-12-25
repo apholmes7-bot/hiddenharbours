@@ -110,7 +110,7 @@ namespace HiddenHarbours.Fishing
         /// Resolves the day's catch. <paramref name="tideHeightAt"/> is the water level at a clock second
         /// (itself a function of seed and time); <paramref name="season"/> is the season of the day.
         /// </summary>
-        public static NpcPotDayCatch Build(NpcPotDayDef def, int worldSeed, NpcPotDay today, NpcPotDay yesterday,
+        public static NpcPotDayCatch Build(NpcPotDayDef def, WeatherSeeds seeds, NpcPotDay today, NpcPotDay yesterday,
                                            Season season, Func<double, float> tideHeightAt, double secondsPerDay)
         {
             var result = new NpcPotDayCatch { DayIndex = today != null ? today.DayIndex : 0 };
@@ -120,6 +120,7 @@ namespace HiddenHarbours.Fishing
             // Setting day: the pots go over empty, nothing soaked overnight, so nothing comes up.
             bool soaked = !today.SettingDay && yesterday.Fishing;
 
+            int worldSeed = seeds.OnDay(today.DayIndex);
             TrapDef trap = def.Trap;
             int n = today.PotCount;
             result._pots = new NpcPotAnimal[n][];

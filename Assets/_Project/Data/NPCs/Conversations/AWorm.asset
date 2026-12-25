@@ -33,7 +33,7 @@ MonoBehaviour:
   StationId: station.st_peters.flats_dig_b
   RadiusMetres: 3
   EarliestHour: 15.9167
-  LatestHour: 16.8333
+  LatestHour: 16.3333
   When:
     Days: 0
     Seasons: 0

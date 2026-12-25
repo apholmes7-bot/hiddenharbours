@@ -112,6 +112,7 @@ namespace HiddenHarbours.Core
             _path = path;
             var loaded = SaveStore.Read(_path);                           // null when no save on disk yet
             LoadedExistingSave = loaded != null;
+            if (loaded != null) loaded.WorldSeed = WorldSeeds.OrAuthored(loaded.WorldSeed);
             Current = loaded ?? SaveMigration.NewGame();                  // load on launch (or new game)
             _unreadableOnDisk = loaded == null && File.Exists(_path);
         }
@@ -213,7 +214,10 @@ namespace HiddenHarbours.Core
             SaveStore.KeepReplaced(_path);
             _unreadableOnDisk = false;
 
-            Current = SaveMigration.NewGame();
+            // The new game's own seed, drawn here and nowhere else: from this line every read of the world is on it.
+            SaveData fresh = SaveMigration.NewGame();
+            fresh.WorldSeed = WorldSeeds.Draw(GameServices.Environment);
+            Current = fresh;
             LoadedExistingSave = false;
             SaveStore.Write(Current, _path);
         }

@@ -31,7 +31,7 @@ namespace HiddenHarbours.Core
         {
             var climate = SwellClimate;
             if (climate == null) return wind;
-            return SwellMath.Compose(in wind, climate.Climate, Environment != null ? Environment.WorldSeed : 0,
+            return SwellMath.Compose(in wind, climate.Climate, Environment != null ? Environment.WeatherSeeds : 0,
                 time, SecondsPerDay, gravity);
         }
         public static IWallet Wallet { get; set; }
@@ -1399,7 +1399,7 @@ namespace HiddenHarbours.Core
             float reach = SeaReach.IsActive ? SeaReach.FactorAt(worldPos, environment.WaterLevelAt(clock.TotalSeconds)) : 1f;
             var climate = SwellClimate;
             if (climate == null) return wind.WithSeaReach(reach);
-            var direction = SwellMath.Direction(climate.Climate, environment.WorldSeed, clock.TotalSeconds, SecondsPerDay);
+            var direction = SwellMath.Direction(climate.Climate, environment.WeatherSeeds, clock.TotalSeconds, SecondsPerDay);
             return wind.WithSwell(SwellMath.ShelterAt(worldPos, direction,
                 environment.WaterLevelAt(clock.TotalSeconds), TidalTerrain, climate.Climate, SwellShelter))
                        .WithSeaReach(reach);
