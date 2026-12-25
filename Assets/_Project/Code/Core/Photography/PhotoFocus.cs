@@ -134,24 +134,40 @@ namespace HiddenHarbours.Core
             CopyPictures();
         }
 
+        /// <summary>Is the rest wholly soft and every animal held here wholly sharp?</summary>
+        public static bool IsWhole
+        {
+            get
+            {
+                for (int i = 0; i < _animals; i++)
+                    if ((Animals[i].Counts || Animals[i].Near) && Animals[i].Sharp < 1f) return false;
+                return Amount >= 1f;
+            }
+        }
+
         /// <summary>A photograph taken before the background has gone soft: until <see cref="EndPrint"/> all of
-        /// <paramref name="seen"/> that are near enough are in focus and the rest is wholly soft, for the print
-        /// alone. False when there is nothing to soften. With <paramref name="apart"/> each animal has a sharpness of
+        /// <paramref name="seen"/> (the animals of <see cref="ReadFrame"/>) that are near enough are in focus and the
+        /// rest is wholly soft, for the print alone. As in the view, one cut by the edge of the frame or going under is
+        /// sharp as well, but keeps nothing soft. False when there is nothing to soften. With <paramref name="apart"/> each animal has a sharpness of
         /// its own, <see cref="PrintSharp"/>, the foremost the highest, so that one that turns out to be hidden can be
         /// told from the others in the print; <see cref="CopyPrinted"/> says which is which.</summary>
-        public static bool BeginPrint(PhotoCameraDef camera, PhotoSoftBackgroundDef def, Vector2 standingAt, WildlifeSighting[] seen, int count, bool apart = false)
+        public static bool BeginPrint(PhotoCameraDef camera, PhotoSoftBackgroundDef def, Vector2 standingAt, Rect frame, WildlifeSighting[] seen, int count, bool apart = false)
         {
             if (camera == null || def == null || !def.IsOn || seen == null || _printing) return false;
             int had = PictureCount, to = 0;
             _printed = 0;
             bool any = false, dark = true;
+            Rect edge = ReadFrame(def, frame);
             for (int i = 0; i < Mathf.Min(count, seen.Length); i++)
             {
                 WildlifeSighting s = seen[i];
-                if (!s.Visible || !camera.Knows(s.SubjectId) ||
+                if (!camera.Knows(s.SubjectId) || !edge.Contains(s.WorldPosition) ||
                     (s.WorldPosition - standingAt).sqrMagnitude > def.FocusWithinMetres * def.FocusWithinMetres) continue;
-                any = true;
-                dark &= def.IsDark(s.SubjectId);
+                if (s.Visible && frame.Contains(s.WorldPosition))
+                {
+                    any = true;
+                    dark &= def.IsDark(s.SubjectId);
+                }
                 int from = to;
                 to = WildlifePresences.CopyPictures(s.SubjectId, s.Key, Pictures, to);
                 if (_printed == Printed.Length) continue;

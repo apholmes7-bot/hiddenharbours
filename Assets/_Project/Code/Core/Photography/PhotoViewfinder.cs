@@ -29,7 +29,8 @@ namespace HiddenHarbours.Core
 
     /// <summary>
     /// Raised at the press when a picture is taken but not yet named, so that the shutter is heard at once. The
-    /// <see cref="PhotoTaken"/> that follows says so. Never for a press that is refused, by an album that is full too.
+    /// <see cref="PhotoTaken"/> that follows says so. Never for a press that is refused, by an album that is full too. Such a press can click and then find
+    /// nothing in the frame, when the only animal in it turns out to be hidden: then no <see cref="PhotoTaken"/> follows.
     /// </summary>
     public readonly struct PhotoShutterClicked { }
 

@@ -40,6 +40,7 @@ namespace HiddenHarbours.Player
         private readonly WildlifeSighting[] _scratch;
         private readonly WildlifeSighting[] _inFrame;
         private readonly WildlifeSighting[] _pressed;
+        private readonly WildlifeSighting[] _wide;
         private readonly PhotoSubjectResult[] _results;
         private Vector2 _lastFacing = Vector2.right;
         private float _readyAt;
@@ -59,6 +60,7 @@ namespace HiddenHarbours.Player
             _scratch = new WildlifeSighting[read];
             _inFrame = new WildlifeSighting[read];
             _pressed = new WildlifeSighting[read];
+            _wide = new WildlifeSighting[read];
             _results = new PhotoSubjectResult[def != null ? Mathf.Max(1, def.MaxSubjectsPerPhoto) : 1];
         }
 
@@ -129,20 +131,30 @@ namespace HiddenHarbours.Player
         /// them can be seen they are told apart in it.</summary>
         public void FocusPressed(PhotoSoftBackgroundDef soft)
         {
-            if (IsLooking) PhotoFocus.BeginPrint(_def, soft, _pressedFrom, _pressed, _pressedCount, true);
-            else PhotoFocus.BeginPrint(_def, soft, _shotFrom, _inFrame, _shotCount);
+            if (soft == null) return;
+            Vector2 from = IsLooking ? _pressedFrom : _shotFrom;
+            Rect frame = IsLooking ? PressedFrame : FrameFor(from);
+            // Those at the edge too, as in the view.
+            int n = WildlifePresences.CopyInFrame(PhotoFocus.ReadFrame(soft, frame), _scratch, _wide, true), left = 0;
+            for (int i = 0; i < n; i++)
+                if (IsLooking || AtTheEdge(_wide[i], frame) || Has(_inFrame, _shotCount, _wide[i])) _wide[left++] = _wide[i];
+            PhotoFocus.BeginPrint(_def, soft, from, frame, _wide, left, IsLooking);
+        }
+
+        private static bool AtTheEdge(in WildlifeSighting s, Rect frame) => !s.Visible || !frame.Contains(s.WorldPosition);
+
+        private static bool Has(WildlifeSighting[] all, int count, in WildlifeSighting animal)
+        {
+            for (int i = 0; i < count; i++)
+                if (all[i].Key == animal.Key && string.Equals(all[i].SubjectId, animal.SubjectId, StringComparison.Ordinal)) return true;
+            return false;
         }
 
         /// <summary>Is there room in this album for one more?</summary>
         public bool HasRoom(SaveData save, string playerKey) => save != null && _def != null && PhotoAlbumRows.Count(save, playerKey) < _def.AlbumCapacity;
 
-        /// <summary>Was this animal seen in the picture <see cref="Settle"/> named last?</summary>
-        public bool SawPressed(in WildlifeSighting animal)
-        {
-            for (int i = 0; i < _pressedCount; i++)
-                if (_pressed[i].Key == animal.Key && string.Equals(_pressed[i].SubjectId, animal.SubjectId, StringComparison.Ordinal)) return true;
-            return false;
-        }
+        /// <summary>Was this animal seen in the picture <see cref="Settle"/> named last? One at the edge is not looked up.</summary>
+        public bool SawPressed(in WildlifeSighting animal) => AtTheEdge(animal, PressedFrame) || Has(_pressed, _pressedCount, animal);
 
         /// <summary>The patch of world the picture takes in, for a camera at <paramref name="standingAt"/>.</summary>
         public Rect FrameFor(Vector2 standingAt) => PhotoScoring.FrameAt(_def, standingAt + Aim);

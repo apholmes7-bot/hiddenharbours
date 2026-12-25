@@ -195,8 +195,8 @@ namespace HiddenHarbours.Player
             {
                 // The album's little Polaroid: rendered before the viewfinder flash is drawn, once per shutter.
                 int number = _model.LastKept.Number;
-                // Just known, and the background still going soft: in the print it is.
-                if (PhotoFocus.Amount < 1f) _model.FocusPressed(PhotoSoftBackgroundDef.Load());
+                // The background still going soft, or one just come not yet sharp: in the print they are.
+                if (!PhotoFocus.IsWhole) _model.FocusPressed(PhotoSoftBackgroundDef.Load());
                 try
                 {
                     PhotoThumbnailCapture.TakeLater(def, _model.FrameFor(actor.Position), _model.LastResults[0],

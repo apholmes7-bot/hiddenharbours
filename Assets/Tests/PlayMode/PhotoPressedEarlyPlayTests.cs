@@ -369,6 +369,74 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(1, _heard);
         }
 
+        // Chequered in his own colours, so that it shows whether he is sharp.
+        SpriteRenderer Second(float x, int key)
+        {
+            SpriteRenderer second = Box("second", new Vector2(x, 9f), Vector2.one, 6, default, true);
+            WildlifePresences.Register(new Herd { Pictures = new Renderer[] { second }, Key = key });
+            return second;
+        }
+
+        [UnityTest]
+        public IEnumerator OneThatHasJustComeIsSharpInThePrint()
+        {
+            NeedsACard();
+            _held.PressRaise();
+            yield return null;
+            _held.Release();
+            for (int i = 0; i < 6000 && !PhotoFocus.IsWhole; i++) yield return null;
+            Assert.IsTrue(PhotoFocus.IsWhole, "all is in focus");
+            SpriteRenderer second = Second(-1f, 6);
+            for (int i = 0; i < 6000 && !PhotoFocus.Holds(Fox, 6); i++) yield return null;
+            Assert.IsTrue(PhotoFocus.Holds(Fox, 6));
+            Assert.AreEqual(1f, PhotoFocus.Amount, "the rest is soft already");
+            Assert.IsFalse(PhotoFocus.IsWhole, "and the new one not yet sharp");
+            _held.PressShutter();
+            yield return null;
+            _held.Release();
+            Assert.IsFalse(_photo.Model.IsLooking, "known already");
+            Assert.AreEqual(2, _service.Current.Photos[0].Subjects[0].Count);
+            yield return Printed();
+            Color32[] px = PhotoThumbnail.Decode(_service.Current.Photos[0].Thumbnail, out int w, out int _);
+            Rect print = PhotoThumbnailCapture.AlbumFrame(PhotoCameraDef.Load(), _photo.Model.FrameFor(Vector2.zero), _photo.Model.LastResults[0]);
+            int x = Mathf.RoundToInt((second.transform.position.x - print.center.x) * 32f) + w / 2;
+            int rough = Rough(px, w, Mathf.Max(1, x - 12), Mathf.Min(w, x + 12), 14, 34);
+            Debug.Log($"[early come] largest step in the one just come {rough}");
+            Assert.Greater(rough, 90, "as sharp as he is (110 apart)");
+        }
+
+        [UnityTest]
+        public IEnumerator OneCutByTheEdgeIsSharpInAnEarlyPrintToo([Values(true, false)] bool near)
+        {
+            NeedsACard();
+            Rect frame = PhotoScoring.FrameAt(PhotoCameraDef.Load(), new Vector2(0f, 9f));
+            // The first by the edge with room for the second, whose middle is outside; or farther out than the view keeps.
+            _fox.transform.position = new Vector3(frame.xMin + 1f, 9f, 0f);
+            _wall.transform.position = new Vector3(frame.xMin + 3.4f, 9f, 0f);
+            Second(frame.xMin - 0.2f, 6);
+            if (!near) PhotoSoftBackgroundDef.Load().EdgeMetres = 0f;
+            float keep = PhotoSoftBackgroundDef.Load().KeepMarginMetres;
+            if (!near) PhotoSoftBackgroundDef.Load().KeepMarginMetres = 0f;
+            try
+            {
+                yield return Press();
+                Assert.IsTrue(_photo.Model.IsLooking, "taken, and not yet named");
+                yield return Named();
+                Assert.AreEqual(1, _service.Current.Photos[0].Subjects[0].Count, "it is not counted");
+                yield return Printed();
+            }
+            finally
+            {
+                PhotoSoftBackgroundDef.Load().EdgeMetres = 1.5f;
+                PhotoSoftBackgroundDef.Load().KeepMarginMetres = keep;
+            }
+            Color32[] px = PhotoThumbnail.Decode(_service.Current.Photos[0].Thumbnail, out int w, out int _);
+            int rough = Rough(px, w, 1, 9, 14, 34);
+            Debug.Log($"[early edge] near {near}: largest step in the one at the edge {rough}");
+            if (near) Assert.Greater(rough, 90, "sharp, as in the view");
+            else Assert.Less(rough, 45, "ground like the rest");
+        }
+
         [UnityTest]
         public IEnumerator WhenTheCameraGoesItsTargetsGo()
         {

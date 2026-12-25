@@ -137,6 +137,7 @@ namespace HiddenHarbours.Player
                 {
                     if (!seen(held.Animals[i])) continue;
                     held.Sharp[PhotoFocus.PrintSharp(i)] = 255;
+                    if (!held.Animals[i].Visible || !held.Frame.Contains(held.Animals[i].WorldPosition)) continue;   // at the edge
                     any = true;
                     dark &= held.Soft.IsDark(held.Animals[i].SubjectId);
                 }
