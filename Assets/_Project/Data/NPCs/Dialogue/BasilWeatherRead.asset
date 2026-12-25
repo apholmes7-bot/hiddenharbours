@@ -42,7 +42,7 @@ MonoBehaviour:
     Easing:
     - 'Lies down after noon, but that water''s bitter cold. Stay close in, and don''t be out long.'
     HomeEarly:
-    - 'But it builds by afternoon, too much for a dory then, and the water''s bitter cold. Be home by noon.'
+    - 'But it builds by afternoon, too much for a dory then, and that water''s cold. Be home by noon.'
     - 'Won''t last. By afternoon it''s no day for a dory, and that water''s bitter cold. Be home by noon.'
   CompassWords:
   - north
