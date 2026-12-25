@@ -136,3 +136,55 @@ Checked by code: every door reached dry from your berth, no bend for a lorry und
 
 **A storm day.** Nobody sails. The whole fleet is in, three abreast, every line doubled, spray over the breakwater. The hall is shut and the fishermen's hall is full.
 **Winter.** The berths stay open. White roofs and a white hill, and every way people use trodden dark.
+
+# What a player does here
+
+Nine Mile Creek taught you to sell a few boxes. East Point is where you learn to do it for a living. You need nothing new to come in: the water lets you in by its depth, and the first time you will only watch.
+
+**Sell at the auction.** The buyer at Nine Mile Creek pays at once and a little under. Here you put your boxes in the rows before dawn, chalk your boat's mark on them, and wait for the bell. The sale walks down the rows; a buyer looks, lifts a gill, nods. Big lots, fine fish and well iced boxes do best. A poor morning is possible: a glut, a wet floor of the same fish, three buyers instead of nine. Then you may take what is bid, carry the boxes to the plant next door, which always takes fish and never pays for beauty, or ice them and try tomorrow. So the whole day before it matters: what you fished for, how soon it was on ice, and whether you were at the wall by half past four.
+
+**Get in on the sale first.** Nobody sells here on the first visit. The trade seal of the older story, or a word from a skipper you have worked for, puts your name on the slate.
+
+**Gear and boats of the middle size.** The outfitter has oilskins and boots, the electrics shop a better sounder and a radio that reaches, the net loft hangs and mends nets, the gear stores have doors, wire and floats. The yard hauls you out, paints your bottom, looks at your engine and has a used Cape Islander or two standing ashore, for sale if you go and look at them. Lobster and crab licences are not sold here, nor anywhere, over a counter.
+
+**A berth of your own.** Float one, the first berth you come to, 14.6 m long. You can lie there at the lowest tide, leave gear in a locker with your own mark on its door, sleep aboard or take a room up the street, and be at the sale without crossing the East Water in the dark. When you have a dragger she moves to the fleet wharf and lies in the ranks with the others: that is the day you belong here.
+
+**Crew.** You find people where they are: at the cafe at half past four, on the net field in the forenoon, at the fishermen's hall when it blows. They look at your boat before they look at you. A side dragger wants five and has bunks for four.
+
+**Work on others' boats.** Before you have a big boat you can go out in one. Skippers short of a hand say so on the board in the cafe. A day on deck teaches you the ground, the gear and the skipper's opinion of you. Ashore there is always a day's work: mending twine, icing boxes, scraping a hull, driving the forklift, and handling lines on a storm day, which nobody forgets.
+
+**Things to find.**
+- the two old hulls on the beach, and what the sand uncovers after a gale
+- the tide pools under the south bank, at low water on a big tide only
+- the seals on the ledges, and in summer a whale off the point: to watch and to photograph, never more
+- the lightkeeper's log, which has the weather of every bad night there has been
+- the memorial. Nothing to do there but stand. After a time someone tells you why a certain cup is never used in the cafe
+- the seven houses of the row, and who changed what, and why the seventh never did
+- the half-worn letters on the hall roof, which only make a word from the sea or from the church steps
+
+**Reasons to come in each season.**
+
+| Season | What brings you |
+|---|---|
+| Spring | The yard is full. Boats go down the slip one after another, and everybody is short of hands and of paint |
+| Summer | Longest days, biggest landings, fog in the mornings: the horn and the bell bring you in. Nets all over the field. Cheapest fish and most boats to sail on |
+| Autumn | The best fish and the worst weather. The strongest sales of the year; a hall full of people on the days nobody can go |
+| Winter | The berths stay open when home is frozen in. Few boats go, so what is landed is wanted. The white hill, dark trodden ways, lamps at three in the afternoon, a dance in the fishermen's hall |
+
+**What it asks of you (P5).** The way in is narrow and the sea is on the corner. In fog you steer by the horn and the bell. In a gale from the south-east the gap breaks, and the right thing is to have been in since yesterday.
+
+**Which pillars it serves.** P1: the gap, the ledges, the storm day. P2: the step from one boat to a crew. P3: a port that works whether you are there or not. P4: you carry the boxes yourself until you can pay someone to. P5: warm windows behind a hard corner.
+
+## Names, all of them proposals
+
+Only EAST POINT is settled. No sign carries any of these. In the document and the lists they are plain descriptions so that you can change them freely.
+
+| Thing | Called here | A name to consider |
+|---|---|---|
+| The dug way | the way | the Cut |
+| The ledges | the ledges | the Washboards |
+| The beach with the hulls | the beach of old hulls | Ribs Beach |
+| The row | the row | the Seven |
+| The buoy | the ledge buoy | Old Sexton, because she tolls |
+
+None of them is a real place on this coast that I know of. That could not be checked against a chart from here, so check before you settle one.
