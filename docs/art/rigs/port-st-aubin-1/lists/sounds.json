@@ -51,7 +51,7 @@
   {"id":"sound.psa_sap_drip","what":"sap falling into a tin pail: one drop, one note, higher as it fills; a whole hill of them","at":"every pail","reach":9,"loop":true,"when":"sap, by day"},
   {"id":"sound.psa_sugar_pans","what":"pans at the boil, a fire that eats a cord a day","at":[-149,206],"reach":24,"loop":true,"when":"sap","hours":[[7,22]]},
   {"id":"sound.psa_taffy","what":"children told to wait, and not waiting","at":[-139,205.4],"reach":30,"when":"sap !storm","hours":[[13,18]]},
-  {"id":"sound.psa_sleigh_bells","what":"harness bells, before you see the sleigh","at":"each sleigh","reach":120,"hours":[[8,16.4]],"when":"ice work !storm"},
+  {"id":"sound.psa_sleigh_bells","what":"harness bells, before you see the sleigh","at":"each sleigh","reach":120,"hours":[[8,16.4]],"when":"winter work !storm"},
   {"id":"sound.psa_ice_boom","what":"the river ice settling on the ebb: a long low note that runs from bank to bank","at":[[-300,-60],[0,-20],[300,-60]],"reach":500,"every":"4 to 20 min","when":"ice","tide":"on the fall"},
   {"id":"sound.psa_ice_saw","what":"a long saw in ice","at":[31,22.6],"reach":60,"hours":[[8,12],[13,16]],"when":"ice work !storm"},
   {"id":"sound.psa_skates","what":"skates on the mill pond","at":[-227,171],"reach":50,"hours":[[13,17.4]],"when":"ice !storm"},

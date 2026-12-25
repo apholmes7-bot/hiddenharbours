@@ -25,7 +25,7 @@ node review.cjs [3 to 12]        the review sheets, once those are drawn. Sheet 
 
 | Folder | What it is |
 |---|---|
-| `ground/` | `places.cjs` is the plan as data: coast, channel, quays, streets, lots, berths, depths, ice, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of, `neighbours.json` the bed Timber Bay is planned to have. The rest is written by `build.cjs` |
+| `ground/` | `places.cjs` is the plan as data: coast, channel, quays, streets, lots, berths, depths, ice, doors, scenes. `field.cjs` gives the height at a point, `kinds.cjs` what the ground is made of, `neighbours.json` the bed Timber Bay is planned to have. The rest is written by `build.cjs`, and `cliffs.json` by `cliffs.cjs` |
 | `buildings/` | 51 pictures for the 63 buildings, and one more for the sugar cabin when it is shut: a farmhouse, a barn or a hill house may stand two to four times |
 | `pieces/` | `quay`, `stone`, `yard`, `river`, `boats`, `ice`, `town`, `farm`, `sugar`, `ways`: the loose pieces. Drawn but not placed: see the intake |
 | `place/` | where things, trees, lamps, people, vehicles, birds, boats, floats and sounds are, and when. `calendar.cjs` says when the river is open, frozen, or at its sugar |
@@ -42,4 +42,4 @@ Everything is seeded by name: the same pictures every time.
 
 A **normal** is in view space: x right, y up, z to the camera, `(n x .5 + .5) x 255`; empty is 128, 128, 255. A **height** is `R x 256 + G`, millimetres above -10 m, counted from the ground at the piece's own pivot.
 
-To add a building: copy the shape of a file in `buildings/`, give it a lot in `ground/places.cjs`; build, bake, lists, checks. To move a thing: change its numbers in `place/`, then `lists/build.cjs` and the checks.
+To add a building: copy the shape of a file in `buildings/`, give it a lot in `ground/places.cjs`; build, cliffs, bake, lists, checks. To move a thing: change its numbers in `place/`, then `lists/build.cjs` and the checks.

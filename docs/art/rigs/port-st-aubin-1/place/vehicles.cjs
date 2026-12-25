@@ -8,7 +8,7 @@ const PICKUP = 'road-fleet-kit-2/pickup, regular_long, ', VAN = 'road-fleet-kit-
 V('van_bread', 'the bakery\'s and the store\'s van, one between them', VAN + 'white', 'van', VV, [[4.8, 6.6, -36.2, 77.9, 'e'], [7, 9.2, 20, 72, 'e'], [9.4, 12, -8, 75.8, 'w'], [13, 16.4, -8, 75.8, 'w'], [17, 4.6, -55.4, 88.2, 's']], WORK);
 V('van_post', 'the post, over from the packet', VAN + 'blue', 'van_blue', VV, [[8, 9.6, 8.6, 78.1, 'w'], [10, 15.4, 32, 100.2, 'w'], [16, 8, 15.2, 78.2, 'w']], WORK);
 V('pickup_foundry', 'the foundry\'s pickup', PICKUP + 'greyShingle', 'pickup', P, [[6.6, 9.4, -121.4, 75.8, 'e'], [10, 12.4, -209, 60.2, 'e'], [13, 17.6, 58, 75.8, 'e'], [18.4, 6, -209, 60.2, 'e']], WORK);
-V('pickup_farm', 'a farm\'s pickup, in for the market with its crates', PICKUP + 'blue', 'pickup_boxes', P, [[6.6, 14, -78.9, 89.1, 'w']], MARKET);
+V('pickup_farm', 'a farm\'s pickup, in for the market with its crates', PICKUP + 'blue', 'pickup_boxes', P, [[6.6, 14, -78.1, 89.1, 'w']], MARKET);
 V('pickup_yard', 'the yard\'s pickup', PICKUP + 'red', 'pickup_red', P, [[6.4, 18.2, 171, 74.6, 'w'], [19, 23.6, -155.9, 79.7, 'w']], WORK);
 V('flatbed', 'a flatbed, in for deals when the tide has brought none', 'road-fleet-kit-2/stake, flat, red', 'flat_empty', [8.4, 2.4], [[7, 11, 30, 71.6, 'e'], [12.6, 16, 66, 74.6, 'e']], WORK);
 V('bicycles_square', 'three bicycles at the rail by the stair', 'main-street msProp bikes', 'bikes', [1.8, 2], [[6.6, 19.6, -75, 88.4, '']], Object.assign({ season: '!winter' }, FAIR));

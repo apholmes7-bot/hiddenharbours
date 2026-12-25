@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 308,
-  "bytesOnDisk": 3775516,
-  "bytesInMemory": 268956220
+  "bytesOnDisk": 3774906,
+  "bytesInMemory": 268948004
  },
  "pieces": {
   "foundry": {
@@ -8460,7 +8460,8 @@
       0.056
      ]
     }
-   }
+   },
+   "solid": false
   },
   "row_potato_b": {
    "drawnBy": "pieces/farm.cjs",
@@ -8516,7 +8517,8 @@
       0.063
      ]
     }
-   }
+   },
+   "solid": false
   },
   "row_potato_c": {
    "drawnBy": "pieces/farm.cjs",
@@ -8572,7 +8574,8 @@
       0.059
      ]
     }
-   }
+   },
+   "solid": false
   },
   "oats_a": {
    "drawnBy": "pieces/farm.cjs",
@@ -8628,7 +8631,8 @@
       0
      ]
     }
-   }
+   },
+   "solid": false
   },
   "oats_b": {
    "drawnBy": "pieces/farm.cjs",
@@ -8684,7 +8688,8 @@
       0
      ]
     }
-   }
+   },
+   "solid": false
   },
   "stook": {
    "drawnBy": "pieces/farm.cjs",
@@ -8740,7 +8745,8 @@
       0.024
      ]
     }
-   }
+   },
+   "solid": false
   },
   "farm_gate_e": {
    "drawnBy": "pieces/farm.cjs",
@@ -9819,14 +9825,14 @@
       1
      ],
      "w": 38,
-     "h": 148,
+     "h": 122,
      "pivotPx": [
       19,
-      156
+      130
      ],
      "pivotUnity": [
       0.5,
-      -0.054
+      -0.066
      ]
     }
    },
@@ -9897,14 +9903,14 @@
       1
      ],
      "w": 38,
-     "h": 85,
+     "h": 60,
      "pivotPx": [
       19,
       119
      ],
      "pivotUnity": [
       0.5,
-      -0.4
+      -0.983
      ]
     }
    },
@@ -10619,6 +10625,7 @@
     }
    },
    "what": "greased runners from the stack to the lip, rollers on them, the grease pot",
+   "solid": false,
    "metres": [
     3,
     5.4,
@@ -16751,6 +16758,7 @@
     }
    },
    "what": "the great stair: stone, two flights and a landing, iron rails",
+   "solid": false,
    "metres": [
     5.9,
     4.4,
@@ -16830,6 +16838,7 @@
     }
    },
    "what": "the bakers' stair, a mossy gutter beside it",
+   "solid": false,
    "metres": [
     3.1,
     4.4,
@@ -16909,6 +16918,7 @@
     }
    },
    "what": "the east stair: plank treads on stone, a timber rail",
+   "solid": false,
    "metres": [
     2.9,
     4.4,
@@ -16988,6 +16998,7 @@
     }
    },
    "what": "the river steps, let into the quay, down to the west",
+   "solid": false,
    "metres": [
     7.2,
     2.4,
@@ -20813,6 +20824,7 @@
      ]
     }
    },
+   "solid": false,
    "metres": [
     1.7,
     0.4,
@@ -22280,6 +22292,7 @@
     }
    },
    "what": "the plank bridge over the brook",
+   "solid": false,
    "metres": [
     8,
     8.4,
@@ -25267,16 +25280,16 @@
   "buildings/boom_day.png": {
    "w": 284,
    "h": 223,
-   "bytes": 7761,
+   "bytes": 7729,
    "memory": 253328,
-   "rgbaSha256": "de433abe120aabc57418c4e7fb4de25ef5db6807b096dba93c4cd62ba2cd51d9"
+   "rgbaSha256": "427e77222e49db2c355493fb565d3a8978af5ce14f573b1922ffb6d44c0439e5"
   },
   "buildings/boom_height.png": {
    "w": 284,
    "h": 223,
-   "bytes": 5353,
+   "bytes": 5346,
    "memory": 253328,
-   "rgbaSha256": "63d59f88c2dc4461218a788ee9d96ec2df23acf29d7be22a101cdf67cfb2b389"
+   "rgbaSha256": "777ccdc364c3246aed3a4aaf013b3d62defb1b64036f001af57b042c811ef54a"
   },
   "buildings/boom_night.png": {
    "w": 106,
@@ -25295,9 +25308,9 @@
   "buildings/boom_winter.png": {
    "w": 279,
    "h": 209,
-   "bytes": 3202,
+   "bytes": 3206,
    "memory": 233244,
-   "rgbaSha256": "3269e083a4d008f237a99a5d4d91856581dcd2ea60e7fb4c27a4ce72a46ac234"
+   "rgbaSha256": "0f2fcd30eb7a9150f6c50a1a00ac8c94266633a348fa2043f1f9179c2bb5bae8"
   },
   "buildings/cabin_day.png": {
    "w": 338,
@@ -27052,9 +27065,9 @@
   "pieces/farm_over.png": {
    "w": 2044,
    "h": 330,
-   "bytes": 24501,
+   "bytes": 24175,
    "memory": 2698080,
-   "rgbaSha256": "476c47c32694501d7569b7b40106b5bb80193ee68edeb9927b85734c35ec1109"
+   "rgbaSha256": "0c88f263b98b8b9823194530085e32a891ce76703fa747d0a4c80e358397c006"
   },
   "pieces/ice_day.png": {
    "w": 79,
@@ -27079,10 +27092,10 @@
   },
   "pieces/ice_over.png": {
    "w": 79,
-   "h": 150,
-   "bytes": 1333,
-   "memory": 47400,
-   "rgbaSha256": "1244b7cf63e0dd2bdc8f1d50b217cf965c1522a5178718582aaa84bccf9c282a"
+   "h": 124,
+   "bytes": 1084,
+   "memory": 39184,
+   "rgbaSha256": "5763232f630315123315f5f3c3d5d4bf52ad74f3d5e68d3363c3c12674dadbb4"
   },
   "pieces/quay_day.png": {
    "w": 2017,
