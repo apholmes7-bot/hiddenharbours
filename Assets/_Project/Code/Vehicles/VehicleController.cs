@@ -164,7 +164,8 @@ namespace HiddenHarbours.Vehicles
         /// <summary>Take a body onto the plate, or (with an unpublished pin) let one go. Called by
         /// <see cref="VehicleHitch"/> only.</summary>
         internal BallHitch Ball { get; set; }
-        public void SetTow(in VehicleKingpin pin) => Towing = pin;
+        public void SetTow(in VehicleKingpin pin, TowedBody body = null) { Towing = pin; Towed = body; }
+        internal TowedBody Towed { get; private set; }
 
         /// <summary>What the pedals mean right now — her afloat envelope while she is swimming, her
         /// land one otherwise, NARROWED by whatever is on the plate and whatever is on her forks. The

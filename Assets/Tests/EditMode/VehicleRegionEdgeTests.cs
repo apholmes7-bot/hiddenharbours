@@ -129,6 +129,52 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void PutBackWhereABuildingStands_SheIsStoodBesideIt()
+        {
+            var wall = new GameObject("building") { hideFlags = HideFlags.DontSave };
+            _spawned.Add(wall);
+            wall.transform.position = new Vector2(Yard.xMin + 5f, Yard.center.y);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(12f, 9f);
+            var m = Machine(Machines[0], new Vector2(Yard.xMin - 4f, Yard.center.y), 90f);
+            Tick(m, 0f);
+            Assert.That(Out(m, Yard), Is.LessThan(Hair));
+            Physics2D.SyncTransforms();
+            var mesh = m.Vehicle.Mesh;
+            Vector2 middle = m.transform.TransformPoint((mesh.ColliderMinMeters + mesh.ColliderMaxMeters) * 0.5f);
+            Assert.That(wall.GetComponent<Collider2D>().OverlapPoint(middle), Is.False, "she stands in the building");
+            Assert.That(Mathf.Abs(m.transform.position.y - Yard.center.y), Is.InRange(5f, 9f), "the nearest clear place");
+        }
+
+        [Test]
+        public void BackingUp_WhatSheTowsStopsAtTheEdge_AndSheMayAlwaysPullAhead()
+        {
+            var m = Machine(Machines[0], Yard.center, 0f);
+            var trailer = new GameObject("trailer") { hideFlags = HideFlags.DontSave };
+            _spawned.Add(trailer);
+            var body = trailer.AddComponent<TowedBody>();
+            body.Configure(AssetDatabase.LoadAssetAtPath<VehicleMeshDef>("Assets/_Project/Data/Vehicles/Meshes/TrailerReefer53VehicleMesh.asset"));
+            float behind = 16f, worst = float.NegativeInfinity;
+            void Follow()
+            {
+                trailer.transform.SetPositionAndRotation(m.transform.position - m.transform.up * behind, m.transform.rotation);
+                m.SetTow(body.Kingpin, body);
+            }
+            Follow();
+            var outline = new Vector2[VehicleFootprint.CornerCount];
+            for (int i = 0; i < 1500; i++)
+            {
+                Tick(m, -1f);
+                Follow();
+                VehicleFootprint.Write(body.Mesh.ColliderMinMeters, body.Mesh.ColliderMaxMeters, 0f, trailer.transform.up, outline);
+                foreach (Vector2 corner in outline) worst = Mathf.Max(worst, Yard.yMin - corner.y - trailer.transform.position.y);
+            }
+            Assert.That(worst, Is.InRange(-0.6f, 0.1f), "her tail comes to the side and stops there");
+            float stood = m.transform.position.y;
+            for (int i = 0; i < 200; i++) { Tick(m, 1f); Follow(); }
+            Assert.That(m.transform.position.y, Is.GreaterThan(stood + 1.5f), "she pulls it away again");
+        }
+
+        [Test]
         public void LeftAtSpeed_SheIsHeldUntilSheRests_AndOneNobodyDrivesIsNeverHeld()
         {
             var m = Machine(Machines[0], new Vector2(Yard.xMin + 12f, Yard.center.y), 90f);

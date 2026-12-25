@@ -32,12 +32,28 @@ namespace HiddenHarbours.Vehicles
         private float EdgeSpeed(float speed, in DriveEnvelope envelope)
         {
             if (_bounded && _letGo && speed == 0f) _bounded = false;
+            if (_rb == null) _rb = GetComponent<Rigidbody2D>();
             if (!_bounded || _rb == null || !_rb.simulated) return speed;
             PutBack(_bounds, PutBackMetres);
             Vector2 nose = transform.up;
             float cap = VehicleEdgeHold.SpeedCap(VehicleEdgeHold.RootRoom(_vehicle.Mesh, nose, _bounds), _rb.position,
                 speed < 0f ? -nose : nose, envelope.CeilingFor(speed), envelope.BrakingMetersPerSecondSquared, _vehicle.WallStopDegrees);
-            return Mathf.Clamp(speed, -cap, cap);
+            return Mathf.Clamp(speed, speed < 0f ? -Mathf.Min(cap, TowedCap(in envelope)) : -cap, cap);
+        }
+
+        // Backing up, what she tows reaches the side first. Going ahead it follows her, and wherever it stands she may pull it in.
+        private float TowedCap(in DriveEnvelope envelope)
+        {
+            VehicleMeshDef mesh = null;
+            Transform towed = null;
+            if (Ball != null && Ball.Trailer != null) { mesh = Ball.Trailer.Body; towed = Ball.Trailer.transform; }
+            else if (Towed != null) { mesh = Towed.Mesh; towed = Towed.transform; }
+            if (mesh == null) return float.PositiveInfinity;
+            Rect room = VehicleEdgeHold.RootRoom(mesh, towed.up, _bounds);
+            Vector2 at = towed.position, way = -towed.up;
+            Vector2 past = at - VehicleEdgeHold.Inside(room, at);
+            if (Vector2.Dot(past, way) > 1e-3f) return 0f;
+            return VehicleEdgeHold.SpeedCap(room, at, way, envelope.CeilingFor(-1f), envelope.BrakingMetersPerSecondSquared, _vehicle.WallStopDegrees);
         }
 
         // Where this step would leave her, turn included: any corner over a side moves her in by that much, no bounce, no spin.
@@ -66,20 +82,50 @@ namespace HiddenHarbours.Vehicles
             _speed = 0f;
         }
 
-        // The nearest place along the edge she came over where both her axles stand dry; the nearest place at all if none does.
+        // The nearest place along the edge she came over where both her axles stand dry and no building stands; if there is none,
+        // the nearest dry place; the nearest place at all if none is dry.
         private Vector2 DryAlong(Rect room, Vector2 was, Vector2 at)
         {
-            if (Kind == VehicleKind.AmphibiousVehicle || StandsDry(at)) return at;
+            bool Dry(Vector2 there) => Kind == VehicleKind.AmphibiousVehicle || StandsDry(there);
+            if (Along(room, was, at, there => Dry(there) && StandsClear(there), out Vector2 clear)) return clear;
+            return Along(room, was, at, Dry, out Vector2 dry) ? dry : at;
+        }
+
+        private static bool Along(Rect room, Vector2 was, Vector2 at, System.Func<Vector2, bool> good, out Vector2 found)
+        {
+            found = at;
+            if (good(at)) return true;
             Vector2 along = Mathf.Abs(was.x - at.x) > Mathf.Abs(was.y - at.y) ? Vector2.up : Vector2.right;
             float reach = Mathf.Max(room.width, room.height);
             for (float d = LookMetres; d <= reach; d += LookMetres)
                 foreach (int side in s_sides)
                 {
                     Vector2 there = at + along * (d * side);
-                    if (VehicleEdgeHold.Inside(room, there) == there && StandsDry(there)) return there;
+                    if (VehicleEdgeHold.Inside(room, there) != there || !good(there)) continue;
+                    found = there;
+                    return true;
                 }
-            return at;
+            return false;
         }
+
+        // Nothing that stands still, a wall or a building, inside her solid box there.
+        private bool StandsClear(Vector2 at)
+        {
+            VehicleMeshDef mesh = _vehicle.Mesh;
+            if (mesh == null || !mesh.HasCollider) return true;
+            Vector2 low = mesh.ColliderMinMeters, high = mesh.ColliderMaxMeters;
+            Vector2 middle = at + (Vector2)(transform.rotation * ((low + high) * 0.5f));
+            var filter = new ContactFilter2D { useTriggers = false };
+            int found = Physics2D.OverlapBox(middle, high - low, transform.eulerAngles.z, filter, s_standing);
+            for (int i = 0; i < found; i++)
+            {
+                Rigidbody2D body = s_standing[i].attachedRigidbody;
+                if (body == null || (body != _rb && body.bodyType == RigidbodyType2D.Static)) return false;
+            }
+            return true;
+        }
+
+        private static readonly Collider2D[] s_standing = new Collider2D[16];
 
         private static readonly int[] s_sides = { 1, -1 };
 
