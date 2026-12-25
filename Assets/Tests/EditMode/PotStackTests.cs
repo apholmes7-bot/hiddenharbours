@@ -222,6 +222,21 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(1, stowages.Count(s => s.Deck == d), $"{d.name}: one stowage");
         }
 
+        /// <summary>The editor reads a file that names a field twice without a word and keeps one of them.</summary>
+        [Test]
+        public void NoStowageFileListsAFieldTwice()
+        {
+            string[] files = Directory.GetFiles(StowageFolder, "*.asset");
+            Assert.GreaterOrEqual(files.Length, 20);
+            foreach (string file in files)
+            {
+                string[] twice = File.ReadLines(file)
+                    .Select(l => System.Text.RegularExpressions.Regex.Match(l, @"^  (\w+):")).Where(m => m.Success)
+                    .GroupBy(m => m.Groups[1].Value).Where(g => g.Count() > 1).Select(g => g.Key).ToArray();
+                Assert.IsEmpty(twice, $"{file} lists {string.Join(", ", twice)} twice");
+            }
+        }
+
         [Test]
         public void EveryStackStandsInsideItsDeckAndClearOfTheReserves()
         {
