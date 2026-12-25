@@ -2,7 +2,7 @@
  "schema": "hh.helm-dash/1",
  "id": "helm_dash.lobster_inshore_open_b",
  "no": 3.03,
- "name": "Lobster boat, painted steel under an ochre cap, a fat small wheel, the lever to port",
+ "name": "Lobster boat, off-white under an ochre cap, steel plates, a fat small wheel, the lever to port",
  "kind": "band",
  "hulls": [
   "boat.lobster_inshore_open_fundy"
@@ -15,7 +15,7 @@
   "spokesFrom": "her own",
   "lever": "left"
  },
- "tells": "painted steel under an ochre cap, a fat small wheel, the lever to port",
+ "tells": "off-white under an ochre cap, steel plates, a fat small wheel, the lever to port",
  "paint": "ochre",
  "panel": {
   "sheet": "sheets/dashes/03_lobster_inshore_open_b_panel.png",

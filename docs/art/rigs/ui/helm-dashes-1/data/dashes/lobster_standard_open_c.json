@@ -2,7 +2,7 @@
  "schema": "hh.helm-dash/1",
  "id": "helm_dash.lobster_standard_open_c",
  "no": 3.1,
- "name": "Lobster boat, black, bolted steel, guard wires, an old galvanised wheel",
+ "name": "Lobster boat, off-white with one black panel to port, bolted steel, guard wires, an old galvanised wheel",
  "kind": "band",
  "hulls": [
   "boat.lobster_standard_open_newfoundland"
@@ -15,7 +15,7 @@
   "spokesFrom": "her own",
   "lever": "right"
  },
- "tells": "black, bolted steel, guard wires, an old galvanised wheel",
+ "tells": "off-white with one black panel to port, bolted steel, guard wires, an old galvanised wheel",
  "paint": "tarblack",
  "panel": {
   "sheet": "sheets/dashes/03_lobster_standard_open_c_panel.png",

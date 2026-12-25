@@ -83,7 +83,7 @@ A plain rim looks the same at every angle, so it stands in the body and only the
 | 1 | Outboard dory | bare weathered planks, a narrow tombstone transom, an oak cap worn pale; nothing else |
 | 2 | Punt | a wide square painted transom with its own motor board, square knees and a bench; the upgraded one varnished, with a chrome handle |
 | 2 b | Punt, upgraded | the same transom, varnished and trued, a chrome handle and a cleat pad |
-| 3.01 to 3.19 | Lobster boats, a dash each | one table, `B` in `dashes/03-lobster.cjs`: panel stuff, wheel, lever and its side, gauge order, trim, ledge. Inshore fewer dials, offshore the fuller set |
+| 3.01 to 3.19 | Lobster boats, a dash each | one table, `B` in `dashes/03-lobster.cjs`: panel stuff, wheel, lever and its side, gauge order, trim, ledge. Inshore fewer dials, offshore the fuller set. The base comes from the boat: the cabins' plywood, the house's off-white, wood or her trim; her strong colour is an accent |
 | 4 | Cape boat | a cork board in a dark wood frame, red breakers, a worn steel wheel with a wooden knob, the lever hard by it, a patch where something was taken out |
 | 5 | Console skiff | a plain white box standing on bare boards in the open, a stripe across it, a low screen, one lever on its side |
 | 6 | Sport skiff | one smooth grey face, leaning in at the shoulders, chrome legs at each side, a drilled chrome wheel; two levers on the twin |

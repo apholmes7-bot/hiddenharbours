@@ -2,7 +2,7 @@
  "schema": "hh.helm-dash/1",
  "id": "helm_dash.lobster_inshore_a",
  "no": 3.05,
- "name": "Lobster boat, wheelhouse green with a gold line, three small lights over the wheel, the lever to port",
+ "name": "Lobster boat, the cabin plywood with green plates and a gold line, three small lights over the wheel, the lever to port",
  "kind": "band",
  "hulls": [
   "boat.lobster_inshore_hardtop_northumberland"
@@ -15,7 +15,7 @@
   "spokesFrom": "her own",
   "lever": "left"
  },
- "tells": "wheelhouse green with a gold line, three small lights over the wheel, the lever to port",
+ "tells": "the cabin plywood with green plates and a gold line, three small lights over the wheel, the lever to port",
  "paint": "pearl",
  "panel": {
   "sheet": "sheets/dashes/03_lobster_inshore_a_panel.png",
