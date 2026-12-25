@@ -3,8 +3,8 @@
  "note": "every light of the night comes from one of these fittings, or from a boat, or from a lantern somebody carries. at: where the lamp hangs, region metres on the map; heightM above the ground there; on: what it hangs on, by its id in the plan or in placements.json; reachM and colour as the pictures use them, for the game side to tune. All of them burn oil: there is no electric light in the place, and incandescent is only the game's word for a warm light. The bowl beyond the houses is dark, and that is meant.",
  "kinds": {"incandescent":128,"light":1,"navigation":1},
  "sea_lights": [
-  {"id":"light.hol","what":"the small light on the west head of the gap","at":[50,-25.8],"ground":13.2,"character":"two short, one long, every ten seconds (proposed)","shows":"white to seaward, red over the sunker (proposed)","lit":"dusk to dawn, and in fog"},
-  {"id":"mooring.hol_outer","what":"the big mooring buoy","at":[262,-160],"character":"white, quick flash (proposed)","lit":"dusk to dawn, and in fog"}
+  {"id":"light.hol","what":"the small light on the west head of the gap","at":[50,-25.8],"ground":13.2,"character":"two short, one long, every ten seconds","shows":"white all round; later red over the hidden rock","lit":"dusk to dawn, and in fog"},
+  {"id":"mooring.hol_outer","what":"the big mooring buoy","at":[262,-160],"character":"white, quick flash","lit":"dusk to dawn, and in fog"}
  ],
  "lamps": [
   {"id":"lamp.hol_light_stair","type":"incandescent","at":[49.56,-25.41],"heightM":3,"reachM":1.2,"colour":"#ffcd80","on":"building.hol_light","what":"the stair of the light","lit":"dusk to dawn, and in fog"},

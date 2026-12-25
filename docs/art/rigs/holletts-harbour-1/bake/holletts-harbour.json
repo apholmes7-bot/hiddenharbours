@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 504,
-  "bytesOnDisk": 6014190,
-  "bytesInMemory": 264533748
+  "bytesOnDisk": 6015973,
+  "bytesInMemory": 264484668
  },
  "pieces": {
   "church": {
@@ -8810,7 +8810,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       114,
-      395
+      393
      ],
      "w": 13,
      "h": 11,
@@ -8827,7 +8827,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       114,
-      395
+      393
      ],
      "w": 13,
      "h": 11,
@@ -8844,7 +8844,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       114,
-      395
+      393
      ],
      "w": 13,
      "h": 11,
@@ -8872,7 +8872,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       800,
-      369
+      367
      ],
      "w": 48,
      "h": 21,
@@ -8889,7 +8889,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       800,
-      369
+      367
      ],
      "w": 48,
      "h": 21,
@@ -8906,7 +8906,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       800,
-      369
+      367
      ],
      "w": 48,
      "h": 21,
@@ -8951,7 +8951,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1088,
-      298
+      296
      ],
      "w": 62,
      "h": 35,
@@ -8968,7 +8968,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1088,
-      298
+      296
      ],
      "w": 62,
      "h": 35,
@@ -8985,7 +8985,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1088,
-      298
+      296
      ],
      "w": 62,
      "h": 35,
@@ -9030,7 +9030,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1489,
-      193
+      191
      ],
      "w": 108,
      "h": 48,
@@ -9047,7 +9047,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1489,
-      193
+      191
      ],
      "w": 108,
      "h": 48,
@@ -9064,7 +9064,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1489,
-      193
+      191
      ],
      "w": 108,
      "h": 48,
@@ -9109,7 +9109,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       358,
-      193
+      191
      ],
      "w": 105,
      "h": 55,
@@ -9126,7 +9126,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       358,
-      193
+      191
      ],
      "w": 105,
      "h": 55,
@@ -9143,7 +9143,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       358,
-      193
+      191
      ],
      "w": 105,
      "h": 55,
@@ -9187,8 +9187,8 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1751,
-      117
+      1745,
+      115
      ],
      "w": 173,
      "h": 57,
@@ -9204,8 +9204,8 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1751,
-      117
+      1745,
+      115
      ],
      "w": 173,
      "h": 57,
@@ -9221,8 +9221,8 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1751,
-      117
+      1745,
+      115
      ],
      "w": 173,
      "h": 57,
@@ -9267,7 +9267,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      193
+      191
      ],
      "w": 130,
      "h": 57,
@@ -9284,7 +9284,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      193
+      191
      ],
      "w": 130,
      "h": 57,
@@ -9301,7 +9301,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      193
+      191
      ],
      "w": 130,
      "h": 57,
@@ -9346,7 +9346,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       400,
-      117
+      115
      ],
      "w": 133,
      "h": 70,
@@ -9363,7 +9363,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       400,
-      117
+      115
      ],
      "w": 133,
      "h": 70,
@@ -9380,7 +9380,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       400,
-      117
+      115
      ],
      "w": 133,
      "h": 70,
@@ -9425,7 +9425,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1830,
-      369
+      367
      ],
      "w": 81,
      "h": 13,
@@ -9442,7 +9442,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1830,
-      369
+      367
      ],
      "w": 81,
      "h": 13,
@@ -9459,7 +9459,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1830,
-      369
+      367
      ],
      "w": 81,
      "h": 13,
@@ -9504,7 +9504,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1912,
-      369
+      367
      ],
      "w": 34,
      "h": 13,
@@ -9521,7 +9521,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1912,
-      369
+      367
      ],
      "w": 34,
      "h": 13,
@@ -9538,7 +9538,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1912,
-      369
+      367
      ],
      "w": 34,
      "h": 13,
@@ -9583,7 +9583,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       360,
-      395
+      393
      ],
      "w": 13,
      "h": 6,
@@ -9600,7 +9600,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       360,
-      395
+      393
      ],
      "w": 13,
      "h": 6,
@@ -9617,7 +9617,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       360,
-      395
+      393
      ],
      "w": 13,
      "h": 6,
@@ -9662,7 +9662,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       289,
-      369
+      367
      ],
      "w": 29,
      "h": 24,
@@ -9679,7 +9679,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       289,
-      369
+      367
      ],
      "w": 29,
      "h": 24,
@@ -9696,7 +9696,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       289,
-      369
+      367
      ],
      "w": 29,
      "h": 24,
@@ -9741,7 +9741,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1874,
-      337
+      335
      ],
      "w": 42,
      "h": 25,
@@ -9758,7 +9758,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1874,
-      337
+      335
      ],
      "w": 42,
      "h": 25,
@@ -9775,7 +9775,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1874,
-      337
+      335
      ],
      "w": 42,
      "h": 25,
@@ -9820,7 +9820,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1965,
-      298
+      296
      ],
      "w": 33,
      "h": 32,
@@ -9837,7 +9837,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1965,
-      298
+      296
      ],
      "w": 33,
      "h": 32,
@@ -9854,7 +9854,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1965,
-      298
+      296
      ],
      "w": 33,
      "h": 32,
@@ -9899,7 +9899,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       374,
-      395
+      393
      ],
      "w": 4,
      "h": 4,
@@ -9916,7 +9916,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       374,
-      395
+      393
      ],
      "w": 4,
      "h": 4,
@@ -9933,7 +9933,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       374,
-      395
+      393
      ],
      "w": 4,
      "h": 4,
@@ -9961,7 +9961,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       379,
-      395
+      393
      ],
      "w": 4,
      "h": 4,
@@ -9978,7 +9978,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       379,
-      395
+      393
      ],
      "w": 4,
      "h": 4,
@@ -9995,7 +9995,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       379,
-      395
+      393
      ],
      "w": 4,
      "h": 4,
@@ -10023,7 +10023,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       457,
-      369
+      367
      ],
      "w": 37,
      "h": 23,
@@ -10040,7 +10040,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       457,
-      369
+      367
      ],
      "w": 37,
      "h": 23,
@@ -10057,7 +10057,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       457,
-      369
+      367
      ],
      "w": 37,
      "h": 23,
@@ -10102,7 +10102,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       356,
-      369
+      367
      ],
      "w": 57,
      "h": 24,
@@ -10119,7 +10119,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       356,
-      369
+      367
      ],
      "w": 57,
      "h": 24,
@@ -10136,7 +10136,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       356,
-      369
+      367
      ],
      "w": 57,
      "h": 24,
@@ -10181,7 +10181,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1388,
-      298
+      296
      ],
      "w": 58,
      "h": 34,
@@ -10198,7 +10198,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1388,
-      298
+      296
      ],
      "w": 58,
      "h": 34,
@@ -10215,7 +10215,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1388,
-      298
+      296
      ],
      "w": 58,
      "h": 34,
@@ -10260,7 +10260,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       404,
-      337
+      335
      ],
      "w": 83,
      "h": 30,
@@ -10277,7 +10277,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       404,
-      337
+      335
      ],
      "w": 83,
      "h": 30,
@@ -10294,7 +10294,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       404,
-      337
+      335
      ],
      "w": 83,
      "h": 30,
@@ -10339,7 +10339,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1769,
-      251
+      249
      ],
      "w": 100,
      "h": 40,
@@ -10356,7 +10356,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1769,
-      251
+      249
      ],
      "w": 100,
      "h": 40,
@@ -10373,7 +10373,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1769,
-      251
+      249
      ],
      "w": 100,
      "h": 40,
@@ -10418,7 +10418,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1598,
-      193
+      191
      ],
      "w": 99,
      "h": 48,
@@ -10435,7 +10435,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1598,
-      193
+      191
      ],
      "w": 99,
      "h": 48,
@@ -10452,7 +10452,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1598,
-      193
+      191
      ],
      "w": 99,
      "h": 48,
@@ -10497,7 +10497,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1405,
-      369
+      367
      ],
      "w": 26,
      "h": 17,
@@ -10514,7 +10514,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1405,
-      369
+      367
      ],
      "w": 26,
      "h": 17,
@@ -10531,7 +10531,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1405,
-      369
+      367
      ],
      "w": 26,
      "h": 17,
@@ -10576,7 +10576,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1698,
-      369
+      367
      ],
      "w": 13,
      "h": 14,
@@ -10593,7 +10593,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1698,
-      369
+      367
      ],
      "w": 13,
      "h": 14,
@@ -10610,7 +10610,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1698,
-      369
+      367
      ],
      "w": 13,
      "h": 14,
@@ -10638,7 +10638,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1590,
-      369
+      367
      ],
      "w": 27,
      "h": 15,
@@ -10655,7 +10655,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1590,
-      369
+      367
      ],
      "w": 27,
      "h": 15,
@@ -10672,7 +10672,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1590,
-      369
+      367
      ],
      "w": 27,
      "h": 15,
@@ -10700,7 +10700,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       143,
-      337
+      335
      ],
      "w": 51,
      "h": 30,
@@ -10717,7 +10717,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       143,
-      337
+      335
      ],
      "w": 51,
      "h": 30,
@@ -10734,7 +10734,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       143,
-      337
+      335
      ],
      "w": 51,
      "h": 30,
@@ -10779,7 +10779,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       638,
-      337
+      335
      ],
      "w": 51,
      "h": 29,
@@ -10796,7 +10796,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       638,
-      337
+      335
      ],
      "w": 51,
      "h": 29,
@@ -10813,7 +10813,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       638,
-      337
+      335
      ],
      "w": 51,
      "h": 29,
@@ -10858,7 +10858,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1705,
-      337
+      335
      ],
      "w": 59,
      "h": 25,
@@ -10875,7 +10875,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1705,
-      337
+      335
      ],
      "w": 59,
      "h": 25,
@@ -10892,7 +10892,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1705,
-      337
+      335
      ],
      "w": 59,
      "h": 25,
@@ -10937,7 +10937,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       349,
-      298
+      296
      ],
      "w": 66,
      "h": 37,
@@ -10954,7 +10954,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       349,
-      298
+      296
      ],
      "w": 66,
      "h": 37,
@@ -10971,7 +10971,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       349,
-      298
+      296
      ],
      "w": 66,
      "h": 37,
@@ -11016,7 +11016,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1509,
-      251
+      249
      ],
      "w": 84,
      "h": 40,
@@ -11033,7 +11033,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1509,
-      251
+      249
      ],
      "w": 84,
      "h": 40,
@@ -11050,7 +11050,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1509,
-      251
+      249
      ],
      "w": 84,
      "h": 40,
@@ -11095,7 +11095,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       905,
-      298
+      296
      ],
      "w": 86,
      "h": 35,
@@ -11112,7 +11112,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       905,
-      298
+      296
      ],
      "w": 86,
      "h": 35,
@@ -11129,7 +11129,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       905,
-      298
+      296
      ],
      "w": 86,
      "h": 35,
@@ -11174,7 +11174,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1025,
-      251
+      249
      ],
      "w": 115,
      "h": 43,
@@ -11191,7 +11191,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1025,
-      251
+      249
      ],
      "w": 115,
      "h": 43,
@@ -11208,7 +11208,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1025,
-      251
+      249
      ],
      "w": 115,
      "h": 43,
@@ -11253,7 +11253,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       557,
-      251
+      249
      ],
      "w": 109,
      "h": 44,
@@ -11270,7 +11270,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       557,
-      251
+      249
      ],
      "w": 109,
      "h": 44,
@@ -11287,7 +11287,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       557,
-      251
+      249
      ],
      "w": 109,
      "h": 44,
@@ -11332,7 +11332,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1698,
-      193
+      191
      ],
      "w": 105,
      "h": 47,
@@ -11349,7 +11349,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1698,
-      193
+      191
      ],
      "w": 105,
      "h": 47,
@@ -11366,7 +11366,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1698,
-      193
+      191
      ],
      "w": 105,
      "h": 47,
@@ -11411,7 +11411,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1329,
-      193
+      191
      ],
      "w": 106,
      "h": 48,
@@ -11428,7 +11428,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1329,
-      193
+      191
      ],
      "w": 106,
      "h": 48,
@@ -11445,7 +11445,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1329,
-      193
+      191
      ],
      "w": 106,
      "h": 48,
@@ -11490,7 +11490,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1083,
-      193
+      191
      ],
      "w": 104,
      "h": 49,
@@ -11507,7 +11507,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1083,
-      193
+      191
      ],
      "w": 104,
      "h": 49,
@@ -11524,7 +11524,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1083,
-      193
+      191
      ],
      "w": 104,
      "h": 49,
@@ -11569,7 +11569,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       965,
-      193
+      191
      ],
      "w": 117,
      "h": 49,
@@ -11586,7 +11586,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       965,
-      193
+      191
      ],
      "w": 117,
      "h": 49,
@@ -11603,7 +11603,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       965,
-      193
+      191
      ],
      "w": 117,
      "h": 49,
@@ -11648,7 +11648,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       748,
-      117
+      115
      ],
      "w": 182,
      "h": 64,
@@ -11665,7 +11665,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       748,
-      117
+      115
      ],
      "w": 182,
      "h": 64,
@@ -11682,7 +11682,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       748,
-      117
+      115
      ],
      "w": 182,
      "h": 64,
@@ -11727,7 +11727,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      117
+      115
      ],
      "w": 174,
      "h": 75,
@@ -11744,7 +11744,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      117
+      115
      ],
      "w": 174,
      "h": 75,
@@ -11761,7 +11761,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      117
+      115
      ],
      "w": 174,
      "h": 75,
@@ -11806,7 +11806,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1000,
-      117
+      115
      ],
      "w": 178,
      "h": 63,
@@ -11823,7 +11823,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1000,
-      117
+      115
      ],
      "w": 178,
      "h": 63,
@@ -11840,7 +11840,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1000,
-      117
+      115
      ],
      "w": 178,
      "h": 63,
@@ -11884,8 +11884,8 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1444,
-      117
+      1438,
+      115
      ],
      "w": 176,
      "h": 60,
@@ -11901,8 +11901,8 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1444,
-      117
+      1438,
+      115
      ],
      "w": 176,
      "h": 60,
@@ -11918,8 +11918,8 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1444,
-      117
+      1438,
+      115
      ],
      "w": 176,
      "h": 60,
@@ -11964,7 +11964,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       464,
-      193
+      191
      ],
      "w": 165,
      "h": 54,
@@ -11981,7 +11981,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       464,
-      193
+      191
      ],
      "w": 165,
      "h": 54,
@@ -11998,7 +11998,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       464,
-      193
+      191
      ],
      "w": 165,
      "h": 54,
@@ -12043,7 +12043,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       132,
-      193
+      191
      ],
      "w": 171,
      "h": 56,
@@ -12060,7 +12060,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       132,
-      193
+      191
      ],
      "w": 171,
      "h": 56,
@@ -12077,7 +12077,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       132,
-      193
+      191
      ],
      "w": 171,
      "h": 56,
@@ -12121,7 +12121,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1389,
+      1359,
       1
      ],
      "w": 141,
@@ -12138,7 +12138,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1389,
+      1359,
       1
      ],
      "w": 141,
@@ -12155,7 +12155,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1389,
+      1359,
       1
      ],
      "w": 141,
@@ -12200,7 +12200,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1113,
+      1083,
       1
      ],
      "w": 139,
@@ -12217,7 +12217,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1113,
+      1083,
       1
      ],
      "w": 139,
@@ -12234,7 +12234,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1113,
+      1083,
       1
      ],
      "w": 139,
@@ -12279,7 +12279,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1253,
+      1223,
       1
      ],
      "w": 135,
@@ -12296,7 +12296,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1253,
+      1223,
       1
      ],
      "w": 135,
@@ -12313,7 +12313,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1253,
+      1223,
       1
      ],
      "w": 135,
@@ -12359,7 +12359,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      298
+      296
      ],
      "w": 99,
      "h": 38,
@@ -12376,7 +12376,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      298
+      296
      ],
      "w": 99,
      "h": 38,
@@ -12393,7 +12393,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      298
+      296
      ],
      "w": 99,
      "h": 38,
@@ -12438,7 +12438,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       992,
-      298
+      296
      ],
      "w": 95,
      "h": 35,
@@ -12455,7 +12455,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       992,
-      298
+      296
      ],
      "w": 95,
      "h": 35,
@@ -12472,7 +12472,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       992,
-      298
+      296
      ],
      "w": 95,
      "h": 35,
@@ -12517,7 +12517,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1447,
-      298
+      296
      ],
      "w": 92,
      "h": 33,
@@ -12534,7 +12534,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1447,
-      298
+      296
      ],
      "w": 92,
      "h": 33,
@@ -12551,7 +12551,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1447,
-      298
+      296
      ],
      "w": 92,
      "h": 33,
@@ -12596,7 +12596,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       953,
-      369
+      367
      ],
      "w": 57,
      "h": 20,
@@ -12613,7 +12613,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       953,
-      369
+      367
      ],
      "w": 57,
      "h": 20,
@@ -12630,7 +12630,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       953,
-      369
+      367
      ],
      "w": 57,
      "h": 20,
@@ -12675,7 +12675,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1815,
-      298
+      296
      ],
      "w": 72,
      "h": 32,
@@ -12692,7 +12692,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1815,
-      298
+      296
      ],
      "w": 72,
      "h": 32,
@@ -12709,7 +12709,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1815,
-      298
+      296
      ],
      "w": 72,
      "h": 32,
@@ -12737,7 +12737,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1765,
-      337
+      335
      ],
      "w": 78,
      "h": 25,
@@ -12754,7 +12754,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1765,
-      337
+      335
      ],
      "w": 78,
      "h": 25,
@@ -12771,7 +12771,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1765,
-      337
+      335
      ],
      "w": 78,
      "h": 25,
@@ -12799,7 +12799,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1984,
-      369
+      367
      ],
      "w": 25,
      "h": 12,
@@ -12816,7 +12816,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1984,
-      369
+      367
      ],
      "w": 25,
      "h": 12,
@@ -12833,7 +12833,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1984,
-      369
+      367
      ],
      "w": 25,
      "h": 12,
@@ -12878,7 +12878,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1283,
-      369
+      367
      ],
      "w": 23,
      "h": 18,
@@ -12895,7 +12895,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1283,
-      369
+      367
      ],
      "w": 23,
      "h": 18,
@@ -12912,7 +12912,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1283,
-      369
+      367
      ],
      "w": 23,
      "h": 18,
@@ -12957,7 +12957,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1804,
-      369
+      367
      ],
      "w": 25,
      "h": 13,
@@ -12974,7 +12974,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1804,
-      369
+      367
      ],
      "w": 25,
      "h": 13,
@@ -12991,7 +12991,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1804,
-      369
+      367
      ],
      "w": 25,
      "h": 13,
@@ -13019,7 +13019,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1211,
-      369
+      367
      ],
      "w": 45,
      "h": 19,
@@ -13036,7 +13036,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1211,
-      369
+      367
      ],
      "w": 45,
      "h": 19,
@@ -13053,7 +13053,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1211,
-      369
+      367
      ],
      "w": 45,
      "h": 19,
@@ -13098,7 +13098,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1162,
-      369
+      367
      ],
      "w": 48,
      "h": 19,
@@ -13115,7 +13115,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1162,
-      369
+      367
      ],
      "w": 48,
      "h": 19,
@@ -13132,7 +13132,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1162,
-      369
+      367
      ],
      "w": 48,
      "h": 19,
@@ -13177,7 +13177,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       414,
-      369
+      367
      ],
      "w": 42,
      "h": 23,
@@ -13194,7 +13194,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       414,
-      369
+      367
      ],
      "w": 42,
      "h": 23,
@@ -13211,7 +13211,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       414,
-      369
+      367
      ],
      "w": 42,
      "h": 23,
@@ -13256,7 +13256,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1382,
-      337
+      335
      ],
      "w": 69,
      "h": 26,
@@ -13273,7 +13273,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1382,
-      337
+      335
      ],
      "w": 69,
      "h": 26,
@@ -13290,7 +13290,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1382,
-      337
+      335
      ],
      "w": 69,
      "h": 26,
@@ -13335,7 +13335,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       734,
-      337
+      335
      ],
      "w": 70,
      "h": 28,
@@ -13352,7 +13352,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       734,
-      337
+      335
      ],
      "w": 70,
      "h": 28,
@@ -13369,7 +13369,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       734,
-      337
+      335
      ],
      "w": 70,
      "h": 28,
@@ -13414,7 +13414,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       923,
-      337
+      335
      ],
      "w": 75,
      "h": 27,
@@ -13431,7 +13431,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       923,
-      337
+      335
      ],
      "w": 75,
      "h": 27,
@@ -13448,7 +13448,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       923,
-      337
+      335
      ],
      "w": 75,
      "h": 27,
@@ -13493,7 +13493,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       334,
-      251
+      249
      ],
      "w": 121,
      "h": 45,
@@ -13510,7 +13510,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       334,
-      251
+      249
      ],
      "w": 121,
      "h": 45,
@@ -13527,7 +13527,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       334,
-      251
+      249
      ],
      "w": 121,
      "h": 45,
@@ -13572,7 +13572,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       667,
-      251
+      249
      ],
      "w": 108,
      "h": 44,
@@ -13589,7 +13589,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       667,
-      251
+      249
      ],
      "w": 108,
      "h": 44,
@@ -13606,7 +13606,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       667,
-      251
+      249
      ],
      "w": 108,
      "h": 44,
@@ -13651,7 +13651,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1141,
-      251
+      249
      ],
      "w": 94,
      "h": 43,
@@ -13668,7 +13668,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1141,
-      251
+      249
      ],
      "w": 94,
      "h": 43,
@@ -13685,7 +13685,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1141,
-      251
+      249
      ],
      "w": 94,
      "h": 43,
@@ -13730,7 +13730,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1527,
-      369
+      367
      ],
      "w": 26,
      "h": 16,
@@ -13747,7 +13747,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1527,
-      369
+      367
      ],
      "w": 26,
      "h": 16,
@@ -13764,7 +13764,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1527,
-      369
+      367
      ],
      "w": 26,
      "h": 16,
@@ -13809,7 +13809,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       849,
-      369
+      367
      ],
      "w": 53,
      "h": 21,
@@ -13826,7 +13826,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       849,
-      369
+      367
      ],
      "w": 53,
      "h": 21,
@@ -13843,7 +13843,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       849,
-      369
+      367
      ],
      "w": 53,
      "h": 21,
@@ -13888,7 +13888,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1199,
-      337
+      335
      ],
      "w": 63,
      "h": 27,
@@ -13905,7 +13905,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1199,
-      337
+      335
      ],
      "w": 63,
      "h": 27,
@@ -13922,7 +13922,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1199,
-      337
+      335
      ],
      "w": 63,
      "h": 27,
@@ -13967,7 +13967,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1312,
-      251
+      249
      ],
      "w": 107,
      "h": 43,
@@ -13984,7 +13984,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1312,
-      251
+      249
      ],
      "w": 107,
      "h": 43,
@@ -14001,7 +14001,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1312,
-      251
+      249
      ],
      "w": 107,
      "h": 43,
@@ -14046,7 +14046,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       324,
-      395
+      393
      ],
      "w": 18,
      "h": 8,
@@ -14063,7 +14063,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       324,
-      395
+      393
      ],
      "w": 18,
      "h": 8,
@@ -14080,7 +14080,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       324,
-      395
+      393
      ],
      "w": 18,
      "h": 8,
@@ -14125,7 +14125,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       312,
-      395
+      393
      ],
      "w": 11,
      "h": 8,
@@ -14142,7 +14142,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       312,
-      395
+      393
      ],
      "w": 11,
      "h": 8,
@@ -14159,7 +14159,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       312,
-      395
+      393
      ],
      "w": 11,
      "h": 8,
@@ -14204,7 +14204,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1263,
-      337
+      335
      ],
      "w": 50,
      "h": 27,
@@ -14221,7 +14221,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1263,
-      337
+      335
      ],
      "w": 50,
      "h": 27,
@@ -14238,7 +14238,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1263,
-      337
+      335
      ],
      "w": 50,
      "h": 27,
@@ -14283,7 +14283,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1112,
-      369
+      367
      ],
      "w": 49,
      "h": 20,
@@ -14300,7 +14300,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1112,
-      369
+      367
      ],
      "w": 49,
      "h": 20,
@@ -14317,7 +14317,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1112,
-      369
+      367
      ],
      "w": 49,
      "h": 20,
@@ -14362,7 +14362,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1731,
-      298
+      296
      ],
      "w": 83,
      "h": 33,
@@ -14379,7 +14379,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1731,
-      298
+      296
      ],
      "w": 83,
      "h": 33,
@@ -14396,7 +14396,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1731,
-      298
+      296
      ],
      "w": 83,
      "h": 33,
@@ -14441,7 +14441,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1645,
-      298
+      296
      ],
      "w": 85,
      "h": 33,
@@ -14458,7 +14458,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1645,
-      298
+      296
      ],
      "w": 85,
      "h": 33,
@@ -14475,7 +14475,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1645,
-      298
+      296
      ],
      "w": 85,
      "h": 33,
@@ -14520,7 +14520,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1920,
-      193
+      191
      ],
      "w": 113,
      "h": 47,
@@ -14537,7 +14537,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1920,
-      193
+      191
      ],
      "w": 113,
      "h": 47,
@@ -14554,7 +14554,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1920,
-      193
+      191
      ],
      "w": 113,
      "h": 47,
@@ -14599,7 +14599,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       776,
-      251
+      249
      ],
      "w": 107,
      "h": 44,
@@ -14616,7 +14616,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       776,
-      251
+      249
      ],
      "w": 107,
      "h": 44,
@@ -14633,7 +14633,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       776,
-      251
+      249
      ],
      "w": 107,
      "h": 44,
@@ -14678,7 +14678,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1206,
-      298
+      296
      ],
      "w": 40,
      "h": 35,
@@ -14695,7 +14695,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1206,
-      298
+      296
      ],
      "w": 40,
      "h": 35,
@@ -14712,7 +14712,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1206,
-      298
+      296
      ],
      "w": 40,
      "h": 35,
@@ -14757,7 +14757,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       773,
-      298
+      296
      ],
      "w": 68,
      "h": 36,
@@ -14774,7 +14774,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       773,
-      298
+      296
      ],
      "w": 68,
      "h": 36,
@@ -14791,7 +14791,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       773,
-      298
+      296
      ],
      "w": 68,
      "h": 36,
@@ -14836,7 +14836,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1680,
-      251
+      249
      ],
      "w": 88,
      "h": 40,
@@ -14853,7 +14853,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1680,
-      251
+      249
      ],
      "w": 88,
      "h": 40,
@@ -14870,7 +14870,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1680,
-      251
+      249
      ],
      "w": 88,
      "h": 40,
@@ -14915,7 +14915,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       878,
-      337
+      335
      ],
      "w": 44,
      "h": 28,
@@ -14932,7 +14932,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       878,
-      337
+      335
      ],
      "w": 44,
      "h": 28,
@@ -14949,7 +14949,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       878,
-      337
+      335
      ],
      "w": 44,
      "h": 28,
@@ -14994,7 +14994,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       753,
-      369
+      367
      ],
      "w": 46,
      "h": 22,
@@ -15011,7 +15011,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       753,
-      369
+      367
      ],
      "w": 46,
      "h": 22,
@@ -15028,7 +15028,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       753,
-      369
+      367
      ],
      "w": 46,
      "h": 22,
@@ -15073,7 +15073,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       326,
-      337
+      335
      ],
      "w": 77,
      "h": 30,
@@ -15090,7 +15090,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       326,
-      337
+      335
      ],
      "w": 77,
      "h": 30,
@@ -15107,7 +15107,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       326,
-      337
+      335
      ],
      "w": 77,
      "h": 30,
@@ -15152,7 +15152,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       842,
-      298
+      296
      ],
      "w": 62,
      "h": 36,
@@ -15169,7 +15169,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       842,
-      298
+      296
      ],
      "w": 62,
      "h": 36,
@@ -15186,7 +15186,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       842,
-      298
+      296
      ],
      "w": 62,
      "h": 36,
@@ -15231,7 +15231,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       456,
-      251
+      249
      ],
      "w": 100,
      "h": 45,
@@ -15248,7 +15248,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       456,
-      251
+      249
      ],
      "w": 100,
      "h": 45,
@@ -15265,7 +15265,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       456,
-      251
+      249
      ],
      "w": 100,
      "h": 45,
@@ -15310,7 +15310,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1804,
-      193
+      191
      ],
      "w": 115,
      "h": 47,
@@ -15327,7 +15327,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1804,
-      193
+      191
      ],
      "w": 115,
      "h": 47,
@@ -15344,7 +15344,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1804,
-      193
+      191
      ],
      "w": 115,
      "h": 47,
@@ -15389,7 +15389,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       704,
-      369
+      367
      ],
      "w": 48,
      "h": 22,
@@ -15406,7 +15406,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       704,
-      369
+      367
      ],
      "w": 48,
      "h": 22,
@@ -15423,7 +15423,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       704,
-      369
+      367
      ],
      "w": 48,
      "h": 22,
@@ -15468,7 +15468,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       656,
-      369
+      367
      ],
      "w": 47,
      "h": 22,
@@ -15485,7 +15485,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       656,
-      369
+      367
      ],
      "w": 47,
      "h": 22,
@@ -15502,7 +15502,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       656,
-      369
+      367
      ],
      "w": 47,
      "h": 22,
@@ -15547,7 +15547,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       805,
-      337
+      335
      ],
      "w": 72,
      "h": 28,
@@ -15564,7 +15564,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       805,
-      337
+      335
      ],
      "w": 72,
      "h": 28,
@@ -15581,7 +15581,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       805,
-      337
+      335
      ],
      "w": 72,
      "h": 28,
@@ -15626,7 +15626,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       246,
-      337
+      335
      ],
      "w": 79,
      "h": 30,
@@ -15643,7 +15643,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       246,
-      337
+      335
      ],
      "w": 79,
      "h": 30,
@@ -15660,7 +15660,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       246,
-      337
+      335
      ],
      "w": 79,
      "h": 30,
@@ -15705,7 +15705,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       846,
-      193
+      191
      ],
      "w": 118,
      "h": 52,
@@ -15722,7 +15722,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       846,
-      193
+      191
      ],
      "w": 118,
      "h": 52,
@@ -15739,7 +15739,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       846,
-      193
+      191
      ],
      "w": 118,
      "h": 52,
@@ -15784,7 +15784,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       630,
-      193
+      191
      ],
      "w": 107,
      "h": 53,
@@ -15801,7 +15801,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       630,
-      193
+      191
      ],
      "w": 107,
      "h": 53,
@@ -15818,7 +15818,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       630,
-      193
+      191
      ],
      "w": 107,
      "h": 53,
@@ -15863,7 +15863,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1844,
-      337
+      335
      ],
      "w": 29,
      "h": 25,
@@ -15880,7 +15880,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1844,
-      337
+      335
      ],
      "w": 29,
      "h": 25,
@@ -15897,7 +15897,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1844,
-      337
+      335
      ],
      "w": 29,
      "h": 25,
@@ -15942,7 +15942,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1454,
-      369
+      367
      ],
      "w": 30,
      "h": 17,
@@ -15959,7 +15959,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1454,
-      369
+      367
      ],
      "w": 30,
      "h": 17,
@@ -15976,7 +15976,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1454,
-      369
+      367
      ],
      "w": 30,
      "h": 17,
@@ -16021,7 +16021,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1618,
-      369
+      367
      ],
      "w": 28,
      "h": 15,
@@ -16038,7 +16038,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1618,
-      369
+      367
      ],
      "w": 28,
      "h": 15,
@@ -16055,7 +16055,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1618,
-      369
+      367
      ],
      "w": 28,
      "h": 15,
@@ -16100,7 +16100,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       690,
-      337
+      335
      ],
      "w": 43,
      "h": 29,
@@ -16117,7 +16117,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       690,
-      337
+      335
      ],
      "w": 43,
      "h": 29,
@@ -16134,7 +16134,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       690,
-      337
+      335
      ],
      "w": 43,
      "h": 29,
@@ -16179,7 +16179,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       245,
-      369
+      367
      ],
      "w": 43,
      "h": 24,
@@ -16196,7 +16196,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       245,
-      369
+      367
      ],
      "w": 43,
      "h": 24,
@@ -16213,7 +16213,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       245,
-      369
+      367
      ],
      "w": 43,
      "h": 24,
@@ -16258,7 +16258,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1452,
-      337
+      335
      ],
      "w": 45,
      "h": 26,
@@ -16275,7 +16275,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1452,
-      337
+      335
      ],
      "w": 45,
      "h": 26,
@@ -16292,7 +16292,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1452,
-      337
+      335
      ],
      "w": 45,
      "h": 26,
@@ -16337,7 +16337,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1236,
-      251
+      249
      ],
      "w": 75,
      "h": 43,
@@ -16354,7 +16354,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1236,
-      251
+      249
      ],
      "w": 75,
      "h": 43,
@@ -16371,7 +16371,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1236,
-      251
+      249
      ],
      "w": 75,
      "h": 43,
@@ -16416,7 +16416,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1888,
-      298
+      296
      ],
      "w": 76,
      "h": 32,
@@ -16433,7 +16433,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1888,
-      298
+      296
      ],
      "w": 76,
      "h": 32,
@@ -16450,7 +16450,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1888,
-      298
+      296
      ],
      "w": 76,
      "h": 32,
@@ -16495,7 +16495,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1571,
-      298
+      296
      ],
      "w": 73,
      "h": 33,
@@ -16512,7 +16512,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1571,
-      298
+      296
      ],
      "w": 73,
      "h": 33,
@@ -16529,7 +16529,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1571,
-      298
+      296
      ],
      "w": 73,
      "h": 33,
@@ -16574,7 +16574,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1779,
-      369
+      367
      ],
      "w": 24,
      "h": 14,
@@ -16591,7 +16591,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1779,
-      369
+      367
      ],
      "w": 24,
      "h": 14,
@@ -16608,7 +16608,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1779,
-      369
+      367
      ],
      "w": 24,
      "h": 14,
@@ -16653,7 +16653,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       96,
-      395
+      393
      ],
      "w": 17,
      "h": 12,
@@ -16670,7 +16670,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       96,
-      395
+      393
      ],
      "w": 17,
      "h": 12,
@@ -16687,7 +16687,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       96,
-      395
+      393
      ],
      "w": 17,
      "h": 12,
@@ -16732,7 +16732,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1586,
-      337
+      335
      ],
      "w": 48,
      "h": 26,
@@ -16749,7 +16749,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1586,
-      337
+      335
      ],
      "w": 48,
      "h": 26,
@@ -16766,7 +16766,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1586,
-      337
+      335
      ],
      "w": 48,
      "h": 26,
@@ -16811,7 +16811,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       903,
-      369
+      367
      ],
      "w": 49,
      "h": 21,
@@ -16828,7 +16828,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       903,
-      369
+      367
      ],
      "w": 49,
      "h": 21,
@@ -16845,7 +16845,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       903,
-      369
+      367
      ],
      "w": 49,
      "h": 21,
@@ -16890,7 +16890,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1870,
-      251
+      249
      ],
      "w": 67,
      "h": 40,
@@ -16907,7 +16907,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1870,
-      251
+      249
      ],
      "w": 67,
      "h": 40,
@@ -16924,7 +16924,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1870,
-      251
+      249
      ],
      "w": 67,
      "h": 40,
@@ -16969,7 +16969,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       67,
-      337
+      335
      ],
      "w": 75,
      "h": 31,
@@ -16986,7 +16986,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       67,
-      337
+      335
      ],
      "w": 75,
      "h": 31,
@@ -17003,7 +17003,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       67,
-      337
+      335
      ],
      "w": 75,
      "h": 31,
@@ -17048,7 +17048,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1917,
-      337
+      335
      ],
      "w": 27,
      "h": 25,
@@ -17065,7 +17065,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1917,
-      337
+      335
      ],
      "w": 27,
      "h": 25,
@@ -17082,7 +17082,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1917,
-      337
+      335
      ],
      "w": 27,
      "h": 25,
@@ -17127,7 +17127,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       319,
-      369
+      367
      ],
      "w": 25,
      "h": 24,
@@ -17144,7 +17144,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       319,
-      369
+      367
      ],
      "w": 25,
      "h": 24,
@@ -17161,7 +17161,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       319,
-      369
+      367
      ],
      "w": 25,
      "h": 24,
@@ -17206,7 +17206,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1542,
-      337
+      335
      ],
      "w": 43,
      "h": 26,
@@ -17223,7 +17223,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1542,
-      337
+      335
      ],
      "w": 43,
      "h": 26,
@@ -17240,7 +17240,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1542,
-      337
+      335
      ],
      "w": 43,
      "h": 26,
@@ -17285,7 +17285,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1498,
-      337
+      335
      ],
      "w": 43,
      "h": 26,
@@ -17302,7 +17302,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1498,
-      337
+      335
      ],
      "w": 43,
      "h": 26,
@@ -17319,7 +17319,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1498,
-      337
+      335
      ],
      "w": 43,
      "h": 26,
@@ -17364,7 +17364,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       343,
-      395
+      393
      ],
      "w": 16,
      "h": 7,
@@ -17381,7 +17381,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       343,
-      395
+      393
      ],
      "w": 16,
      "h": 7,
@@ -17398,7 +17398,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       343,
-      395
+      393
      ],
      "w": 16,
      "h": 7,
@@ -17443,7 +17443,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       221,
-      395
+      393
      ],
      "w": 17,
      "h": 8,
@@ -17460,7 +17460,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       221,
-      395
+      393
      ],
      "w": 17,
      "h": 8,
@@ -17477,7 +17477,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       221,
-      395
+      393
      ],
      "w": 17,
      "h": 8,
@@ -17522,7 +17522,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1947,
-      369
+      367
      ],
      "w": 24,
      "h": 13,
@@ -17539,7 +17539,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1947,
-      369
+      367
      ],
      "w": 24,
      "h": 13,
@@ -17556,7 +17556,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1947,
-      369
+      367
      ],
      "w": 24,
      "h": 13,
@@ -17601,7 +17601,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1712,
-      369
+      367
      ],
      "w": 23,
      "h": 14,
@@ -17618,7 +17618,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1712,
-      369
+      367
      ],
      "w": 23,
      "h": 14,
@@ -17635,7 +17635,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1712,
-      369
+      367
      ],
      "w": 23,
      "h": 14,
@@ -17680,7 +17680,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1307,
-      369
+      367
      ],
      "w": 40,
      "h": 18,
@@ -17697,7 +17697,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1307,
-      369
+      367
      ],
      "w": 40,
      "h": 18,
@@ -17714,7 +17714,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1307,
-      369
+      367
      ],
      "w": 40,
      "h": 18,
@@ -17759,7 +17759,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1485,
-      369
+      367
      ],
      "w": 41,
      "h": 16,
@@ -17776,7 +17776,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1485,
-      369
+      367
      ],
      "w": 41,
      "h": 16,
@@ -17793,7 +17793,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1485,
-      369
+      367
      ],
      "w": 41,
      "h": 16,
@@ -17838,7 +17838,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       41,
-      395
+      393
      ],
      "w": 21,
      "h": 12,
@@ -17855,7 +17855,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       41,
-      395
+      393
      ],
      "w": 21,
      "h": 12,
@@ -17872,7 +17872,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       41,
-      395
+      393
      ],
      "w": 21,
      "h": 12,
@@ -17917,7 +17917,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1972,
-      369
+      367
      ],
      "w": 11,
      "h": 13,
@@ -17934,7 +17934,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1972,
-      369
+      367
      ],
      "w": 11,
      "h": 13,
@@ -17951,7 +17951,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1972,
-      369
+      367
      ],
      "w": 11,
      "h": 13,
@@ -17996,7 +17996,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1647,
-      369
+      367
      ],
      "w": 34,
      "h": 15,
@@ -18013,7 +18013,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1647,
-      369
+      367
      ],
      "w": 34,
      "h": 15,
@@ -18030,7 +18030,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1647,
-      369
+      367
      ],
      "w": 34,
      "h": 15,
@@ -18075,7 +18075,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       63,
-      395
+      393
      ],
      "w": 32,
      "h": 12,
@@ -18092,7 +18092,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       63,
-      395
+      393
      ],
      "w": 32,
      "h": 12,
@@ -18109,7 +18109,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       63,
-      395
+      393
      ],
      "w": 32,
      "h": 12,
@@ -18154,7 +18154,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1682,
-      369
+      367
      ],
      "w": 15,
      "h": 15,
@@ -18171,7 +18171,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1682,
-      369
+      367
      ],
      "w": 15,
      "h": 15,
@@ -18188,7 +18188,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1682,
-      369
+      367
      ],
      "w": 15,
      "h": 15,
@@ -18233,7 +18233,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1554,
-      369
+      367
      ],
      "w": 35,
      "h": 16,
@@ -18250,7 +18250,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1554,
-      369
+      367
      ],
      "w": 35,
      "h": 16,
@@ -18267,7 +18267,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1554,
-      369
+      367
      ],
      "w": 35,
      "h": 16,
@@ -18312,7 +18312,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       266,
-      395
+      393
      ],
      "w": 45,
      "h": 8,
@@ -18329,7 +18329,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       266,
-      395
+      393
      ],
      "w": 45,
      "h": 8,
@@ -18346,7 +18346,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       266,
-      395
+      393
      ],
      "w": 45,
      "h": 8,
@@ -18392,7 +18392,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      395
+      393
      ],
      "w": 39,
      "h": 12,
@@ -18409,7 +18409,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      395
+      393
      ],
      "w": 39,
      "h": 12,
@@ -18426,7 +18426,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      395
+      393
      ],
      "w": 39,
      "h": 12,
@@ -18472,7 +18472,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       345,
-      369
+      367
      ],
      "w": 10,
      "h": 24,
@@ -18489,7 +18489,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       345,
-      369
+      367
      ],
      "w": 10,
      "h": 24,
@@ -18506,7 +18506,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       345,
-      369
+      367
      ],
      "w": 10,
      "h": 24,
@@ -18552,7 +18552,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       150,
-      395
+      393
      ],
      "w": 70,
      "h": 9,
@@ -18569,7 +18569,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       150,
-      395
+      393
      ],
      "w": 70,
      "h": 9,
@@ -18586,7 +18586,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       150,
-      395
+      393
      ],
      "w": 70,
      "h": 9,
@@ -18632,7 +18632,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1075,
-      369
+      367
      ],
      "w": 36,
      "h": 20,
@@ -18649,7 +18649,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1075,
-      369
+      367
      ],
      "w": 36,
      "h": 20,
@@ -18666,7 +18666,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1075,
-      369
+      367
      ],
      "w": 36,
      "h": 20,
@@ -18712,7 +18712,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       2010,
-      369
+      367
      ],
      "w": 30,
      "h": 12,
@@ -18729,7 +18729,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       2010,
-      369
+      367
      ],
      "w": 30,
      "h": 12,
@@ -18746,7 +18746,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       2010,
-      369
+      367
      ],
      "w": 30,
      "h": 12,
@@ -18792,7 +18792,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1736,
-      369
+      367
      ],
      "w": 42,
      "h": 14,
@@ -18809,7 +18809,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1736,
-      369
+      367
      ],
      "w": 42,
      "h": 14,
@@ -18826,7 +18826,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1736,
-      369
+      367
      ],
      "w": 42,
      "h": 14,
@@ -18872,7 +18872,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       128,
-      395
+      393
      ],
      "w": 21,
      "h": 9,
@@ -18889,7 +18889,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       128,
-      395
+      393
      ],
      "w": 21,
      "h": 9,
@@ -18906,7 +18906,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       128,
-      395
+      393
      ],
      "w": 21,
      "h": 9,
@@ -18952,7 +18952,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       239,
-      395
+      393
      ],
      "w": 26,
      "h": 8,
@@ -18969,7 +18969,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       239,
-      395
+      393
      ],
      "w": 26,
      "h": 8,
@@ -18986,7 +18986,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       239,
-      395
+      393
      ],
      "w": 26,
      "h": 8,
@@ -19032,7 +19032,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1348,
-      369
+      367
      ],
      "w": 56,
      "h": 18,
@@ -19049,7 +19049,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1348,
-      369
+      367
      ],
      "w": 56,
      "h": 18,
@@ -19066,7 +19066,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1348,
-      369
+      367
      ],
      "w": 56,
      "h": 18,
@@ -19112,7 +19112,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1635,
-      337
+      335
      ],
      "w": 69,
      "h": 26,
@@ -19129,7 +19129,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1635,
-      337
+      335
      ],
      "w": 69,
      "h": 26,
@@ -19146,7 +19146,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1635,
-      337
+      335
      ],
      "w": 69,
      "h": 26,
@@ -19191,7 +19191,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       241,
-      298
+      296
      ],
      "w": 107,
      "h": 38,
@@ -19208,7 +19208,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       241,
-      298
+      296
      ],
      "w": 107,
      "h": 38,
@@ -19225,7 +19225,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       241,
-      298
+      296
      ],
      "w": 107,
      "h": 38,
@@ -19270,7 +19270,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       884,
-      251
+      249
      ],
      "w": 140,
      "h": 44,
@@ -19287,7 +19287,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       884,
-      251
+      249
      ],
      "w": 140,
      "h": 44,
@@ -19304,7 +19304,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       884,
-      251
+      249
      ],
      "w": 140,
      "h": 44,
@@ -19349,7 +19349,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       189,
-      369
+      367
      ],
      "w": 55,
      "h": 25,
@@ -19366,7 +19366,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       189,
-      369
+      367
      ],
      "w": 55,
      "h": 25,
@@ -19383,7 +19383,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       189,
-      369
+      367
      ],
      "w": 55,
      "h": 25,
@@ -19428,7 +19428,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       488,
-      337
+      335
      ],
      "w": 78,
      "h": 30,
@@ -19445,7 +19445,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       488,
-      337
+      335
      ],
      "w": 78,
      "h": 30,
@@ -19462,7 +19462,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       488,
-      337
+      335
      ],
      "w": 78,
      "h": 30,
@@ -19507,7 +19507,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1228,
-      193
+      191
      ],
      "w": 100,
      "h": 49,
@@ -19524,7 +19524,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1228,
-      193
+      191
      ],
      "w": 100,
      "h": 49,
@@ -19541,7 +19541,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1228,
-      193
+      191
      ],
      "w": 100,
      "h": 49,
@@ -19585,8 +19585,8 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1621,
-      117
+      1615,
+      115
      ],
      "w": 129,
      "h": 58,
@@ -19602,8 +19602,8 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1621,
-      117
+      1615,
+      115
      ],
      "w": 129,
      "h": 58,
@@ -19619,8 +19619,8 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1621,
-      117
+      1615,
+      115
      ],
      "w": 129,
      "h": 58,
@@ -19664,7 +19664,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1531,
+      1501,
       1
      ],
      "w": 147,
@@ -19681,7 +19681,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1531,
+      1501,
       1
      ],
      "w": 147,
@@ -19698,7 +19698,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1531,
+      1501,
       1
      ],
      "w": 147,
@@ -19743,7 +19743,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1679,
+      1649,
       1
      ],
      "w": 113,
@@ -19760,7 +19760,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1679,
+      1649,
       1
      ],
      "w": 113,
@@ -19777,7 +19777,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1679,
+      1649,
       1
      ],
      "w": 113,
@@ -19822,7 +19822,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      616,
+      586,
       1
      ],
      "w": 197,
@@ -19839,7 +19839,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      616,
+      586,
       1
      ],
      "w": 197,
@@ -19856,7 +19856,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      616,
+      586,
       1
      ],
      "w": 197,
@@ -19901,7 +19901,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      391,
+      361,
       1
      ],
      "w": 224,
@@ -19918,7 +19918,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      391,
+      361,
       1
      ],
      "w": 224,
@@ -19935,7 +19935,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      391,
+      361,
       1
      ],
      "w": 224,
@@ -19980,7 +19980,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      1793,
+      1763,
       1
      ],
      "w": 174,
@@ -19997,7 +19997,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      1793,
+      1763,
       1
      ],
      "w": 174,
@@ -20014,7 +20014,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      1793,
+      1763,
       1
      ],
      "w": 174,
@@ -20059,7 +20059,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      928,
+      898,
       1
      ],
      "w": 184,
@@ -20076,7 +20076,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      928,
+      898,
       1
      ],
      "w": 184,
@@ -20093,7 +20093,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      928,
+      898,
       1
      ],
      "w": 184,
@@ -20139,7 +20139,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1420,
-      251
+      249
      ],
      "w": 41,
      "h": 42,
@@ -20156,7 +20156,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1420,
-      251
+      249
      ],
      "w": 41,
      "h": 42,
@@ -20173,7 +20173,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1420,
-      251
+      249
      ],
      "w": 41,
      "h": 42,
@@ -20218,7 +20218,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       304,
-      193
+      191
      ],
      "w": 53,
      "h": 56,
@@ -20235,7 +20235,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       304,
-      193
+      191
      ],
      "w": 53,
      "h": 56,
@@ -20252,7 +20252,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       304,
-      193
+      191
      ],
      "w": 53,
      "h": 56,
@@ -20297,7 +20297,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       534,
-      117
+      115
      ],
      "w": 53,
      "h": 66,
@@ -20314,7 +20314,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       534,
-      117
+      115
      ],
      "w": 53,
      "h": 66,
@@ -20331,7 +20331,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       534,
-      117
+      115
      ],
      "w": 53,
      "h": 66,
@@ -20376,7 +20376,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1179,
-      117
+      115
      ],
      "w": 61,
      "h": 63,
@@ -20393,7 +20393,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1179,
-      117
+      115
      ],
      "w": 61,
      "h": 63,
@@ -20410,7 +20410,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1179,
-      117
+      115
      ],
      "w": 61,
      "h": 63,
@@ -20455,7 +20455,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1999,
-      298
+      296
      ],
      "w": 45,
      "h": 31,
@@ -20472,7 +20472,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1999,
-      298
+      296
      ],
      "w": 45,
      "h": 31,
@@ -20489,7 +20489,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1999,
-      298
+      296
      ],
      "w": 45,
      "h": 31,
@@ -20534,7 +20534,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1188,
-      193
+      191
      ],
      "w": 39,
      "h": 49,
@@ -20551,7 +20551,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1188,
-      193
+      191
      ],
      "w": 39,
      "h": 49,
@@ -20568,7 +20568,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1188,
-      193
+      191
      ],
      "w": 39,
      "h": 49,
@@ -20613,7 +20613,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       197,
-      298
+      296
      ],
      "w": 43,
      "h": 38,
@@ -20630,7 +20630,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       197,
-      298
+      296
      ],
      "w": 43,
      "h": 38,
@@ -20647,7 +20647,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       197,
-      298
+      296
      ],
      "w": 43,
      "h": 38,
@@ -20692,7 +20692,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1432,
-      369
+      367
      ],
      "w": 21,
      "h": 17,
@@ -20709,7 +20709,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1432,
-      369
+      367
      ],
      "w": 21,
      "h": 17,
@@ -20726,7 +20726,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1432,
-      369
+      367
      ],
      "w": 21,
      "h": 17,
@@ -20771,7 +20771,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1540,
-      298
+      296
      ],
      "w": 30,
      "h": 33,
@@ -20788,7 +20788,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1540,
-      298
+      296
      ],
      "w": 30,
      "h": 33,
@@ -20805,7 +20805,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1540,
-      298
+      296
      ],
      "w": 30,
      "h": 33,
@@ -20850,7 +20850,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       661,
-      298
+      296
      ],
      "w": 46,
      "h": 36,
@@ -20867,7 +20867,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       661,
-      298
+      296
      ],
      "w": 46,
      "h": 36,
@@ -20884,7 +20884,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       661,
-      298
+      296
      ],
      "w": 46,
      "h": 36,
@@ -20929,7 +20929,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1436,
-      193
+      191
      ],
      "w": 52,
      "h": 48,
@@ -20946,7 +20946,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1436,
-      193
+      191
      ],
      "w": 52,
      "h": 48,
@@ -20963,7 +20963,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1436,
-      193
+      191
      ],
      "w": 52,
      "h": 48,
@@ -21008,7 +21008,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      251
+      249
      ],
      "w": 72,
      "h": 46,
@@ -21025,7 +21025,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      251
+      249
      ],
      "w": 72,
      "h": 46,
@@ -21042,7 +21042,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      251
+      249
      ],
      "w": 72,
      "h": 46,
@@ -21087,7 +21087,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       310,
-      117
+      115
      ],
      "w": 89,
      "h": 71,
@@ -21104,7 +21104,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       310,
-      117
+      115
      ],
      "w": 89,
      "h": 71,
@@ -21121,7 +21121,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       310,
-      117
+      115
      ],
      "w": 89,
      "h": 71,
@@ -21165,7 +21165,7 @@
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
-      814,
+      784,
       1
      ],
      "w": 113,
@@ -21182,7 +21182,7 @@
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
-      814,
+      784,
       1
      ],
      "w": 113,
@@ -21199,7 +21199,7 @@
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
-      814,
+      784,
       1
      ],
      "w": 113,
@@ -21245,7 +21245,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       176,
-      117
+      115
      ],
      "w": 133,
      "h": 74,
@@ -21262,7 +21262,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       176,
-      117
+      115
      ],
      "w": 133,
      "h": 74,
@@ -21279,7 +21279,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       176,
-      117
+      115
      ],
      "w": 133,
      "h": 74,
@@ -21324,7 +21324,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       931,
-      117
+      115
      ],
      "w": 68,
      "h": 64,
@@ -21341,7 +21341,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       931,
-      117
+      115
      ],
      "w": 68,
      "h": 64,
@@ -21358,7 +21358,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       931,
-      117
+      115
      ],
      "w": 68,
      "h": 64,
@@ -21403,7 +21403,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       708,
-      298
+      296
      ],
      "w": 64,
      "h": 36,
@@ -21420,7 +21420,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       708,
-      298
+      296
      ],
      "w": 64,
      "h": 36,
@@ -21437,7 +21437,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       708,
-      298
+      296
      ],
      "w": 64,
      "h": 36,
@@ -21482,7 +21482,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       195,
-      337
+      335
      ],
      "w": 50,
      "h": 30,
@@ -21499,7 +21499,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       195,
-      337
+      335
      ],
      "w": 50,
      "h": 30,
@@ -21516,7 +21516,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       195,
-      337
+      335
      ],
      "w": 50,
      "h": 30,
@@ -21561,7 +21561,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       74,
-      251
+      249
      ],
      "w": 88,
      "h": 46,
@@ -21578,7 +21578,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       74,
-      251
+      249
      ],
      "w": 88,
      "h": 46,
@@ -21595,7 +21595,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       74,
-      251
+      249
      ],
      "w": 88,
      "h": 46,
@@ -21640,7 +21640,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       163,
-      251
+      249
      ],
      "w": 124,
      "h": 46,
@@ -21657,7 +21657,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       163,
-      251
+      249
      ],
      "w": 124,
      "h": 46,
@@ -21674,7 +21674,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       163,
-      251
+      249
      ],
      "w": 124,
      "h": 46,
@@ -21719,7 +21719,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       588,
-      117
+      115
      ],
      "w": 159,
      "h": 66,
@@ -21736,7 +21736,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       588,
-      117
+      115
      ],
      "w": 159,
      "h": 66,
@@ -21753,7 +21753,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       588,
-      117
+      115
      ],
      "w": 159,
      "h": 66,
@@ -21798,7 +21798,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      337
+      335
      ],
      "w": 65,
      "h": 31,
@@ -21815,7 +21815,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      337
+      335
      ],
      "w": 65,
      "h": 31,
@@ -21832,7 +21832,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      337
+      335
      ],
      "w": 65,
      "h": 31,
@@ -21877,7 +21877,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1247,
-      298
+      296
      ],
      "w": 50,
      "h": 35,
@@ -21894,7 +21894,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1247,
-      298
+      296
      ],
      "w": 50,
      "h": 35,
@@ -21911,7 +21911,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1247,
-      298
+      296
      ],
      "w": 50,
      "h": 35,
@@ -21956,7 +21956,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1298,
-      298
+      296
      ],
      "w": 89,
      "h": 35,
@@ -21973,7 +21973,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1298,
-      298
+      296
      ],
      "w": 89,
      "h": 35,
@@ -21990,7 +21990,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1298,
-      298
+      296
      ],
      "w": 89,
      "h": 35,
@@ -22035,7 +22035,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       101,
-      298
+      296
      ],
      "w": 95,
      "h": 38,
@@ -22052,7 +22052,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       101,
-      298
+      296
      ],
      "w": 95,
      "h": 38,
@@ -22069,7 +22069,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       101,
-      298
+      296
      ],
      "w": 95,
      "h": 38,
@@ -22114,7 +22114,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1087,
-      337
+      335
      ],
      "w": 111,
      "h": 27,
@@ -22131,7 +22131,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1087,
-      337
+      335
      ],
      "w": 111,
      "h": 27,
@@ -22148,7 +22148,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1087,
-      337
+      335
      ],
      "w": 111,
      "h": 27,
@@ -22193,7 +22193,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1945,
-      337
+      335
      ],
      "w": 86,
      "h": 25,
@@ -22210,7 +22210,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1945,
-      337
+      335
      ],
      "w": 86,
      "h": 25,
@@ -22227,7 +22227,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1945,
-      337
+      335
      ],
      "w": 86,
      "h": 25,
@@ -22272,7 +22272,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1,
-      369
+      367
      ],
      "w": 101,
      "h": 25,
@@ -22289,7 +22289,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1,
-      369
+      367
      ],
      "w": 101,
      "h": 25,
@@ -22306,7 +22306,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1,
-      369
+      367
      ],
      "w": 101,
      "h": 25,
@@ -22351,7 +22351,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       103,
-      369
+      367
      ],
      "w": 85,
      "h": 25,
@@ -22368,7 +22368,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       103,
-      369
+      367
      ],
      "w": 85,
      "h": 25,
@@ -22385,7 +22385,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       103,
-      369
+      367
      ],
      "w": 85,
      "h": 25,
@@ -22430,7 +22430,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1462,
-      251
+      249
      ],
      "w": 46,
      "h": 42,
@@ -22447,7 +22447,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1462,
-      251
+      249
      ],
      "w": 46,
      "h": 42,
@@ -22464,7 +22464,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1462,
-      251
+      249
      ],
      "w": 46,
      "h": 42,
@@ -22509,7 +22509,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       288,
-      251
+      249
      ],
      "w": 45,
      "h": 46,
@@ -22526,7 +22526,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       288,
-      251
+      249
      ],
      "w": 45,
      "h": 46,
@@ -22543,7 +22543,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       288,
-      251
+      249
      ],
      "w": 45,
      "h": 46,
@@ -22588,7 +22588,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       501,
-      298
+      296
      ],
      "w": 82,
      "h": 37,
@@ -22605,7 +22605,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       501,
-      298
+      296
      ],
      "w": 82,
      "h": 37,
@@ -22622,7 +22622,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       501,
-      298
+      296
      ],
      "w": 82,
      "h": 37,
@@ -22667,7 +22667,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       416,
-      298
+      296
      ],
      "w": 84,
      "h": 37,
@@ -22684,7 +22684,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       416,
-      298
+      296
      ],
      "w": 84,
      "h": 37,
@@ -22701,7 +22701,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       416,
-      298
+      296
      ],
      "w": 84,
      "h": 37,
@@ -22746,7 +22746,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       584,
-      298
+      296
      ],
      "w": 76,
      "h": 37,
@@ -22763,7 +22763,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       584,
-      298
+      296
      ],
      "w": 76,
      "h": 37,
@@ -22780,7 +22780,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       584,
-      298
+      296
      ],
      "w": 76,
      "h": 37,
@@ -22825,7 +22825,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1938,
-      251
+      249
      ],
      "w": 81,
      "h": 39,
@@ -22842,7 +22842,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1938,
-      251
+      249
      ],
      "w": 81,
      "h": 39,
@@ -22859,7 +22859,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1938,
-      251
+      249
      ],
      "w": 81,
      "h": 39,
@@ -22904,7 +22904,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1314,
-      337
+      335
      ],
      "w": 67,
      "h": 26,
@@ -22921,7 +22921,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1314,
-      337
+      335
      ],
      "w": 67,
      "h": 26,
@@ -22938,7 +22938,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1314,
-      337
+      335
      ],
      "w": 67,
      "h": 26,
@@ -22984,7 +22984,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1594,
-      251
+      249
      ],
      "w": 85,
      "h": 40,
@@ -23001,7 +23001,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1594,
-      251
+      249
      ],
      "w": 85,
      "h": 40,
@@ -23018,7 +23018,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1594,
-      251
+      249
      ],
      "w": 85,
      "h": 40,
@@ -23064,7 +23064,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       738,
-      193
+      191
      ],
      "w": 107,
      "h": 52,
@@ -23081,7 +23081,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       738,
-      193
+      191
      ],
      "w": 107,
      "h": 52,
@@ -23098,7 +23098,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       738,
-      193
+      191
      ],
      "w": 107,
      "h": 52,
@@ -23144,7 +23144,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       999,
-      337
+      335
      ],
      "w": 87,
      "h": 27,
@@ -23161,7 +23161,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       999,
-      337
+      335
      ],
      "w": 87,
      "h": 27,
@@ -23178,7 +23178,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       999,
-      337
+      335
      ],
      "w": 87,
      "h": 27,
@@ -23223,7 +23223,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1011,
-      369
+      367
      ],
      "w": 63,
      "h": 20,
@@ -23240,7 +23240,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1011,
-      369
+      367
      ],
      "w": 63,
      "h": 20,
@@ -23257,7 +23257,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1011,
-      369
+      367
      ],
      "w": 63,
      "h": 20,
@@ -23302,7 +23302,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1151,
-      298
+      296
      ],
      "w": 54,
      "h": 35,
@@ -23319,7 +23319,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1151,
-      298
+      296
      ],
      "w": 54,
      "h": 35,
@@ -23336,7 +23336,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1151,
-      298
+      296
      ],
      "w": 54,
      "h": 35,
@@ -23381,7 +23381,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       536,
-      369
+      367
      ],
      "w": 119,
      "h": 22,
@@ -23398,7 +23398,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       536,
-      369
+      367
      ],
      "w": 119,
      "h": 22,
@@ -23415,7 +23415,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       536,
-      369
+      367
      ],
      "w": 119,
      "h": 22,
@@ -23460,7 +23460,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       495,
-      369
+      367
      ],
      "w": 40,
      "h": 22,
@@ -23477,7 +23477,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       495,
-      369
+      367
      ],
      "w": 40,
      "h": 22,
@@ -23494,7 +23494,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       495,
-      369
+      367
      ],
      "w": 40,
      "h": 22,
@@ -23539,7 +23539,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       567,
-      337
+      335
      ],
      "w": 70,
      "h": 29,
@@ -23556,7 +23556,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       567,
-      337
+      335
      ],
      "w": 70,
      "h": 29,
@@ -23573,7 +23573,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       567,
-      337
+      335
      ],
      "w": 70,
      "h": 29,
@@ -23618,7 +23618,7 @@
      "file": "pieces/barrens_day.png",
      "at": [
       1257,
-      369
+      367
      ],
      "w": 25,
      "h": 18,
@@ -23635,7 +23635,7 @@
      "file": "pieces/barrens_normal.png",
      "at": [
       1257,
-      369
+      367
      ],
      "w": 25,
      "h": 18,
@@ -23652,7 +23652,7 @@
      "file": "pieces/barrens_height.png",
      "at": [
       1257,
-      369
+      367
      ],
      "w": 25,
      "h": 18,
@@ -23690,62 +23690,62 @@
     0.25
    ]
   },
-  "sunker_fair": {
+  "hidden_rock_fair": {
    "drawnBy": "pieces/barrens.cjs",
    "layers": {
     "day": {
      "file": "pieces/barrens_day.png",
      "at": [
       1241,
-      117
+      115
      ],
-     "w": 202,
+     "w": 196,
      "h": 62,
      "pivotPx": [
-      97,
-      27
+      114,
+      22
      ],
      "pivotUnity": [
-      0.48,
-      0.565
+      0.582,
+      0.645
      ]
     },
     "normal": {
      "file": "pieces/barrens_normal.png",
      "at": [
       1241,
-      117
+      115
      ],
-     "w": 202,
+     "w": 196,
      "h": 62,
      "pivotPx": [
-      97,
-      27
+      114,
+      22
      ],
      "pivotUnity": [
-      0.48,
-      0.565
+      0.582,
+      0.645
      ]
     },
     "height": {
      "file": "pieces/barrens_height.png",
      "at": [
       1241,
-      117
+      115
      ],
-     "w": 202,
+     "w": 196,
      "h": 62,
      "pivotPx": [
-      97,
-      27
+      114,
+      22
      ],
      "pivotUnity": [
-      0.48,
-      0.565
+      0.582,
+      0.645
      ]
     }
    },
-   "what": "the sunker on a fair day: green water, one white curl, a little foam",
+   "what": "the hidden rock on a fair day: green water, one white curl, a little foam",
    "metres": [
     8.4,
     5.4,
@@ -23753,7 +23753,7 @@
    ],
    "lies": "on the ground, before everything that stands"
   },
-  "sunker_gale": {
+  "hidden_rock_gale": {
    "drawnBy": "pieces/barrens.cjs",
    "layers": {
     "day": {
@@ -23762,15 +23762,15 @@
       1,
       1
      ],
-     "w": 389,
-     "h": 115,
+     "w": 359,
+     "h": 113,
      "pivotPx": [
-      181,
+      178,
       51
      ],
      "pivotUnity": [
-      0.465,
-      0.557
+      0.496,
+      0.549
      ]
     },
     "normal": {
@@ -23779,15 +23779,15 @@
       1,
       1
      ],
-     "w": 389,
-     "h": 115,
+     "w": 359,
+     "h": 113,
      "pivotPx": [
-      181,
+      178,
       51
      ],
      "pivotUnity": [
-      0.465,
-      0.557
+      0.496,
+      0.549
      ]
     },
     "height": {
@@ -23796,19 +23796,19 @@
       1,
       1
      ],
-     "w": 389,
-     "h": 115,
+     "w": 359,
+     "h": 113,
      "pivotPx": [
-      181,
+      178,
       51
      ],
      "pivotUnity": [
-      0.465,
-      0.557
+      0.496,
+      0.549
      ]
     }
    },
-   "what": "the sunker in a gale: the sea breaks on it from end to end",
+   "what": "the hidden rock in a gale: the sea breaks on it from end to end",
    "metres": [
     14,
     9,
@@ -67596,24 +67596,24 @@
   },
   "pieces/barrens_day.png": {
    "w": 2045,
-   "h": 408,
-   "bytes": 276768,
-   "memory": 3337440,
-   "rgbaSha256": "74a91318c6bd84d49a86761aba15f53f7f0a9fce4617b94dac1e695c42049118"
+   "h": 406,
+   "bytes": 276896,
+   "memory": 3321080,
+   "rgbaSha256": "c4d5f9e60cfd9f69b2cd96c94cda1f70310a1db6b9333e6d4773f5897eece9cc"
   },
   "pieces/barrens_height.png": {
    "w": 2045,
-   "h": 408,
-   "bytes": 347098,
-   "memory": 3337440,
-   "rgbaSha256": "d8678b9c81307e1ad9978f3d368964a1ff629a512487ee6be499b251b3ac6978"
+   "h": 406,
+   "bytes": 348388,
+   "memory": 3321080,
+   "rgbaSha256": "a3a06ffd31e4a419a93fdb1bc3de0f0bae7788b14cc320e643c3144a338220d8"
   },
   "pieces/barrens_normal.png": {
    "w": 2045,
-   "h": 408,
-   "bytes": 305656,
-   "memory": 3337440,
-   "rgbaSha256": "f4211b90be48093ef3650738004eadc24fda4a6047507094db929b6134359a57"
+   "h": 406,
+   "bytes": 306021,
+   "memory": 3321080,
+   "rgbaSha256": "6b34613d6b20725e37911ce31245c425f0ec500874dd0c8603899e0bbf3526f9"
   },
   "pieces/barrens_over.png": {
    "w": 2036,

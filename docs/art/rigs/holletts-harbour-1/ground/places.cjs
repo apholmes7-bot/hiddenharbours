@@ -6,7 +6,11 @@
 const P = module.exports = {}, edge = require('./gannet-head-edge.json');
 P.SIZE = [800, 560]; P.X0 = -400; P.Y1 = 280; P.PER = 2; P.RANGE = [-64, 64]; P.TIDE = 2.2; P.PICTURE_TIDE = 1.1; P.ORIGIN = [4040, 2480]; P.DEPTH = 0.643; P.UP = 0.766;
 P.frame = { rect: [3640, 2200, 4440, 2760], gannet_head: [3320, 1100, 4720, 2200] };
-P.seam = { x0: edge.x0, step: edge.step, bed: edge.bed };
+/* the bed along the sea door is the world chart's own row, but for one stretch: from x -262 to -168 the chart has the foot of a shore that is not there in this plan. It would lie along the line as a shoal
+   with two metres over it, so there the bed is let down to 12 m */
+P.seam = { x0: edge.x0, step: edge.step, let_down: { x: [-262, -168], above: -16, by: .34 } }; P.seam.bed = edge.bed.map((z, i) => { const x = edge.x0 + i * edge.step, q = P.seam.let_down; return x > q.x[0] && x < q.x[1] && z > q.above ? Math.round((q.above + (z - q.above) * q.by) * 1e3) / 1e3 : z; });
+/* where the swell does not come, in the game's own terms: the middle and the half size of a box, and how far outside it the swell takes to be whole again. All the water behind the gap lies in it and none of the open coast */
+P.shelter = { middle: [-34, 100], half: [128, 74], share: 0, feather: 30 };
 
 /* ---- the lip of the land. From the west edge along the open cliffs, in through the gap, round the bowl, back by the Black Wall, and east ---- */
 P.coast = [
@@ -87,7 +91,7 @@ P.waters = [
 P.shoals = [
   { id: 'rock.hol_seal', name: 'the seal rock', at: [134, -64], r: [13, 7], top: 1.9, foot: -24, what: 'dry but at the highest tides and in a storm; the swell goes white on it' },
   { id: 'rock.hol_sister', name: 'its sister', at: [156, -76], r: [7, 4], top: .7, foot: -24, what: 'covers at half tide' },
-  { id: 'rock.hol_sunker', name: 'the sunker', at: [-52, -70], r: [9, 6], top: -2.7, foot: -22, what: 'never dry; it breaks in any swell and says where it is' }];
+  { id: 'rock.hol_hidden_rock', name: 'the hidden rock', at: [-52, -70], r: [9, 6], top: -2.7, foot: -22, what: 'never dry; it breaks in any swell and says where it is' }];
 
 /* ---- the way in ---- */
 P.way = { id: 'way.hol_in', what: 'from Gannet Head\'s water to the wharf', bed: -7.6, pts: [[60.8, -281], [60.8, -120], [61.2, -40], [60.8, -12], [59.6, .4], [58, 14.6], [52.8, 27.9], [44.4, 39.3], [33.3, 48], [20, 55.6], [6, 63.4], [-7, 72.4], [-18, 84], [-27, 98], [-33, 112], [-39, 126.5]] };
@@ -171,8 +175,8 @@ P.marks = [
   { id: 'mark.hol_white', what: 'the second white mark: a square of whitewash on the Black Wall, renewed every spring. It shows where the way in turns', at: [60, 65.6], z: 6, seen: 'from the sea through the middle of the gap, and from nowhere else' },
   { id: 'mark.hol_mouth', what: 'the white mark at the mouth: a tall square of whitewash on the east tooth, over against the light. Steer between the two', at: [72.4, -32.4], z: 6.6, seen: 'from the south, 1 km' },
   { id: 'mark.hol_cairn', what: 'the cairn over the east head', at: [92, -14], z: 14, seen: 'from the south, 2 km' },
-  { id: 'mooring.hol_outer', what: 'the big mooring buoy', at: [262, -160], z: 0, light: 'white, quick flash (proposed)' }];
-P.light = { id: 'light.hol', at: [50, -25.8], ground: 13.2, h: 8.6, shows: 'white to seaward, red over the sunker (proposed)', flash: 'two short, one long, every ten seconds (proposed)' };
+  { id: 'mooring.hol_outer', what: 'the big mooring buoy', at: [262, -160], z: 0, light: 'white, quick flash' }];
+P.light = { id: 'light.hol', at: [50, -25.8], ground: 13.2, h: 8.6, shows: 'white all round; later red over the hidden rock', flash: 'two short, one long, every ten seconds' };
 
 /* ---- land use ---- */
 P.flakes = [ // fish drying on boughs. at: the middle of the front edge; size: true metres; the poles are cut to the rock, so the rock may be uneven
@@ -186,7 +190,7 @@ P.cellars = [{ id: 'cellar.hol_1', at: [-182, 153.6] }, { id: 'cellar.hol_2', at
 P.barrens = [{ id: 'barrens.hol_west', poly: [[-400, 60], [-200, 60], [-200, 280], [-400, 280]] }, { id: 'barrens.hol_east', poly: [[112, 40], [400, 40], [400, 280], [112, 280]] }];
 P.lookout = { id: 'lookout.hol', at: [178, -4], z: 3.4, what: 'a low shelf under the cliff, a bench of driftwood and a cairn; in spring the ice grinds along the edge of it' };
 
-P.doors = [{ id: 'door.hol_gannet_head', kind: 'sea', edge: 'south, the whole wall', span: [[-400, -280], [400, -280]], to: 'region.gannet_head', bed: 'as Gannet Head has it, -4.4 to -40.3 (seams.json)', note: 'the only way in' }];
+P.doors = [{ id: 'door.hol_gannet_head', kind: 'sea', edge: 'south, the whole wall', span: [[-400, -280], [400, -280]], to: 'region.gannet_head', bed: 'seams.json; deep enough everywhere for every boat there is, at any tide', note: 'the only way in' }];
 
 /* ---- the cameras. 25 x 14 m each, 800 x 448 px ---- */
 const S = (n, id, name, cx, cy, hour, o) => Object.assign({ n, id: 'keyscene.hol_' + id, name, box: [cx - 12.5, cx + 12.5, cy - 7, cy + 7], hour }, o);

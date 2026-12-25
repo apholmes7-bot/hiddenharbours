@@ -3,7 +3,7 @@
  "note": "sounds the region expects. at: a point or a line, region metres, or a word for what moves; reach: metres at which it is gone, none where it is everywhere. hours: pairs, 0 to 24; lit: with the light; season: a|b, ! means not; when: weather, or packet for her day, in the same words; day: a day of the week. loop: it goes on as long as it is true; every: how often else; louder: what brings it up; note: anything more. No file exists for any of them.",
  "sounds": [
   {"id":"sound.hol_swell_heads","what":"long swell on the open side of the black heads: a heave, then water falling back out of the cracks","at":[[-130,-8],[20,-26],[48,-40],[86,-42],[250,-34]],"reach":110,"loop":true,"louder":"with the sea; a boom in a gale"},
-  {"id":"sound.hol_sunker","what":"the sunker breaking: one hiss, long after the wave has passed you","at":[-52,-70],"reach":90,"every":"by the sea: 6 to 20 s","louder":"at low water"},
+  {"id":"sound.hol_hidden_rock","what":"the sea breaking on the hidden rock: one hiss, long after the wave has passed you","at":[-52,-70],"reach":90,"every":"by the sea: 6 to 20 s","louder":"at low water"},
   {"id":"sound.hol_gap_in","what":"the swell shut out behind you: every sound of your own boat comes back off the rock","at":[[61,-40],[59,22]],"reach":40,"loop":true,"note":"a change of room, not a sound: outside, an open one; in the gap, a hard short echo; in the bowl, a wide soft one"},
   {"id":"sound.hol_gap_drip","what":"water running down the Black Wall","at":[60,65.6],"reach":34,"loop":true},
   {"id":"sound.hol_fog_horn","what":"a hand horn at the light: two short, one long","at":[50,-25.8],"reach":700,"when":"fog","every":"60 s"},

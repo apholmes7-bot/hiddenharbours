@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/hol-ground-plan@1",
  "id": "terrain_plan.hol",
  "name": "Hollett's Harbour, the ground",
- "status": "proposed; no game file reads it yet",
+ "status": "the way in, the light and the first version are settled, the rest is proposed; no game file reads it yet",
  "date": "2026-12-25",
  "units": {
   "position": "the region's own metres: centre (0, 0), 800 x 560 m (x -400..400, y -280..280); x east, y north",
@@ -2771,8 +2771,8 @@
     "what": "covers at half tide"
    },
    {
-    "id": "rock.hol_sunker",
-    "name": "the sunker",
+    "id": "rock.hol_hidden_rock",
+    "name": "the hidden rock",
     "at": [
      -52,
      -70
@@ -2924,8 +2924,8 @@
    ],
    "ground": 13.2,
    "h": 8.6,
-   "shows": "white to seaward, red over the sunker (proposed)",
-   "flash": "two short, one long, every ten seconds (proposed)"
+   "shows": "white all round; later red over the hidden rock",
+   "flash": "two short, one long, every ten seconds"
   },
   "marks": [
    {
@@ -2966,9 +2966,21 @@
      -160
     ],
     "z": 0,
-    "light": "white, quick flash (proposed)"
+    "light": "white, quick flash"
    }
-  ]
+  ],
+  "shelter": {
+   "middle": [
+    -34,
+    100
+   ],
+   "half": [
+    128,
+    74
+   ],
+   "share": 0,
+   "feather": 30
+  }
  },
  "slip": {
   "id": "slip.hol",
@@ -7856,7 +7868,7 @@
     ]
    ],
    "to": "region.gannet_head",
-   "bed": "as Gannet Head has it, -4.4 to -40.3 (seams.json)",
+   "bed": "seams.json; deep enough everywhere for every boat there is, at any tide",
    "note": "the only way in"
   }
  ],
@@ -8173,7 +8185,7 @@
    "plan": -27.346,
    "texture": -27.345,
    "tol": 0.005,
-   "what": "the bed at the sea door, as Gannet Head has it"
+   "what": "the bed at the sea door"
   },
   {
    "id": "edge.hol_gannet_head_w220",
@@ -8181,10 +8193,10 @@
     -220.25,
     -279.75
    ],
-   "plan": -4.419,
-   "texture": -4.419,
+   "plan": -12.062,
+   "texture": -12.062,
    "tol": 0.005,
-   "what": "the bed at the sea door, as Gannet Head has it"
+   "what": "the bed at the sea door"
   },
   {
    "id": "edge.hol_gannet_head_e0",
@@ -8195,7 +8207,7 @@
    "plan": -40.203,
    "texture": -40.203,
    "tol": 0.005,
-   "what": "the bed at the sea door, as Gannet Head has it"
+   "what": "the bed at the sea door"
   },
   {
    "id": "edge.hol_gannet_head_e60",
@@ -8206,7 +8218,7 @@
    "plan": -32.883,
    "texture": -32.882,
    "tol": 0.005,
-   "what": "the bed at the sea door, as Gannet Head has it"
+   "what": "the bed at the sea door"
   },
   {
    "id": "edge.hol_gannet_head_e400",
@@ -8217,7 +8229,7 @@
    "plan": -25.903,
    "texture": -25.904,
    "tol": 0.005,
-   "what": "the bed at the sea door, as Gannet Head has it"
+   "what": "the bed at the sea door"
   },
   {
    "id": "way.hol_gap",
@@ -8342,11 +8354,11 @@
    "spring_high": 0.536
   },
   "paintM2": {
-   "Silt": 221647,
+   "Silt": 222399.75,
    "Ledge": 102003.25,
    "Heath": 98252.5,
-   "Shelf": 8836,
-   "Irishmoss": 6249.25,
+   "Shelf": 8347.25,
+   "Irishmoss": 5985.25,
    "Woodsfloor": 4312,
    "Rockweed": 2476.25,
    "Grass": 1934,
@@ -8361,9 +8373,9 @@
    "file": "HollettsHarbourSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 1600 x 1120",
    "decode": "height = -64 + 128 x code / 65535",
-   "fileBytes": 2740403,
-   "fileSha256": "0aa35e66d88b3863a947f42400a62183e0076b4f49163d853a5705b6808c460e",
-   "pixelsSha256": "9f10334fa9dcf257ff71a2a28d9d8ab7bfcfaf80f9df1735cd74dfdbd0321637"
+   "fileBytes": 2737304,
+   "fileSha256": "a842245705edbe2259f25102043036da648ea7f7b37455c6b79f77974386c55b",
+   "pixelsSha256": "dcc39dc015fc9596d5b180e006c97c724827c07fd3cf247a4aafc8f88547cb14"
   },
   "still": {
    "file": "HollettsHarbourSeabed_StillTex_plan.png",
@@ -8385,9 +8397,9 @@
    "file": "HollettsHarbourSplatB.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Ripple, Shelf, Silt, Dirt",
-   "fileBytes": 19607,
-   "fileSha256": "5aaa03e8c54cb8fd0f0a7434eaf358e4e3981672a6bf2ddf7594166747361445",
-   "pixelsSha256": "d556fe25f6c8a7efe324179940d1471e2f3766716eccc87f5878172e2a99782c"
+   "fileBytes": 19135,
+   "fileSha256": "060281fb7c4bc362ffc54878881dae0b403019bdb458cb1eef4c414cffadd17c",
+   "pixelsSha256": "2e8d8ecfccc0e3e2d1222d5579dcd922292de2a2ed228f9ddef0379331244922"
   },
   "splatC": {
    "file": "HollettsHarbourSplatC.png",
@@ -8409,9 +8421,9 @@
    "file": "HollettsHarbourSplatE.png",
    "format": "8-bit RGBA, straight, 1600 x 1120",
    "decode": "R G B A = Eelgrass, Irishmoss, Lawn, Mud",
-   "fileBytes": 17562,
-   "fileSha256": "cb49d072028fc1740309b0df276e86e7581046604b2e287256453eb6bf5c1c42",
-   "pixelsSha256": "5a77caa00f972c25cc73339d0c75de4e6c57a42ae504c047ad69fadecf1fc66a"
+   "fileBytes": 17185,
+   "fileSha256": "1b592579cdc5c06d72a40a230241a80f89534617b751c940201bc829912f2da7",
+   "pixelsSha256": "9c9566a4fd168a2ad824b73ba211f982f42fd4c439295f32db2b9d64389a4cac"
   },
   "splatF": {
    "file": "HollettsHarbourSplatF.png",

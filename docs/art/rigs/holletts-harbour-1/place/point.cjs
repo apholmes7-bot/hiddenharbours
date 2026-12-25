@@ -21,8 +21,8 @@ put('keeper_line_wash', 20.6, -3.5, { season: WARM, wx: '!storm', t: [[8, 17]] }
 { const p = P.paths.find(q => q.id === 'path.hol_light'), q = p.pts.slice(-4), off = p.width / 2 + .45; let acc = 12.4, k = 0; for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; for (; acc < l - (i === q.length - 2 ? 4.6 : 0); acc += 1.75, k++) put('lime_stone_' + 'abcab'[k % 5], a[0] + u[0] * acc + u[1] * off, a[1] + u[1] * acc - u[0] * off); acc -= l; } }
 /* ---- the marks */
 { const w = mark('mark.hol_white'); put('mark_white', w.at[0], w.at[1], { q: { lift: w.z, shadow: false } }); const m = mark('mark.hol_mouth'); put('mark_white', m.at[0], m.at[1], { q: { lift: m.z, shadow: false } }); const k = mark('mark.hol_cairn'); put('cairn', k.at[0], k.at[1] - .82 * .9 * DEEP); }
-/* the water over the sunker: a curl or two on a fair day, all of it white in a gale */
-{ const [x, y] = P.shoals.find(q => q.id === 'rock.hol_sunker').at, q = { flat: true, shadow: false }; put('sunker_fair', x, y, { wx: '!storm', w: 5, q }); put('sunker_gale', x, y, { wx: 'storm', w: 8, q }); }
+/* the water over the hidden rock: a curl or two on a fair day, all of it white in a gale */
+{ const [x, y] = P.shoals.find(q => q.id === 'rock.hol_hidden_rock').at, q = { flat: true, shadow: false }; put('hidden_rock_fair', x, y, { wx: '!storm', w: 5, q }); put('hidden_rock_gale', x, y, { wx: 'storm', w: 8, q }); }
 put('bench_lookout', P.lookout.at[0] - 2.5, P.lookout.at[1] + .3); put('cairn_small', P.lookout.at[0] + 2.4, P.lookout.at[1] + .5);
 /* ---- a stake about every fourteen metres where the path has no other mark: red for the light, white for the lookout, yellow for the hill. In snow you see one from the next */
 const STAKES = { red: [[-165, 123.2], [-179.8, 125.4], [-188.5, 114.5], [-196.1, 103], [-188.1, 92.6], [-176.2, 84.9], [-162.4, 83], [-148.7, 79.4], [-134.5, 80.8], [-121, 76.4], [-106.8, 76.1], [-93.5, 71], [-80, 67.8], [-68.3, 59.6], [-55.5, 53.8], [-46.9, 42.5], [-35, 34.7], [-26.8, 23.1], [-15.1, 15.2], [-5.8, 4.4], [6.6, -1.4]],

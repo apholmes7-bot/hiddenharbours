@@ -6,7 +6,7 @@
  "pushes": {"brash, pan_3":"gives way","pan_5, growler_sheep, growler_twin":"gives way slowly; the boat slows","pan_8, raft, growler_boat":"stops a boat under 8 m","pan_12, pan_18, growler_house, bergy":"stops anything here, and hurts the boat that hits it at speed","berg, mountain":"aground; never moves; hurts as they do"},
  "leads": [
   {"id":"lead.hol_main","half":7.75,"open":15.05,"ship":true,"door":60.29,"pts":[[60.8,-304],[59.6,-276],[47,-238],[28,-196],[40,-150],[61.5,-112],[65.9,-92],[65.4,-76],[62.2,-48],[61.2,-18]]},
-  {"id":"lead.hol_sunker","half":4.5,"open":9.36,"pts":[[28,-196],[8,-176],[-16,-150],[-22,-124],[-16,-98],[2,-78],[20,-63],[41,-55],[62,-47]]},
+  {"id":"lead.hol_hidden_rock","half":4.5,"open":9.36,"pts":[[28,-196],[8,-176],[-16,-150],[-22,-124],[-16,-98],[2,-78],[20,-63],[41,-55],[62,-47]]},
   {"id":"lead.hol_seal","half":4.6,"open":9.97,"door":201.66,"pts":[[206,-304],[200,-276],[178,-246],[186,-206],[168,-170],[132,-146],[113,-120],[107,-96],[90,-78],[65.2,-70]]},
   {"id":"lead.hol_west","half":4.4,"open":9.24,"blind":true,"pts":[[29,-204],[-30,-216],[-92,-200],[-150,-206],[-206,-198],[-262,-186]]},
   {"id":"lead.hol_buoy","half":4.8,"open":14.7,"blind":true,"pts":[[181,-190],[214,-188],[244,-174],[292,-172],[344,-160]]},

@@ -8,7 +8,7 @@ const DANCE = require('../place/people.cjs').DANCE, list = [], S = (id, what, at
 const FAIR = '!storm', WARM = 'spring|summer|autumn';
 /* ---- coming in */
 S('swell_heads', 'long swell on the open side of the black heads: a heave, then water falling back out of the cracks', [[-130, -8], [20, -26], [48, -40], [86, -42], [250, -34]], 110, { loop: true, louder: 'with the sea; a boom in a gale' });
-S('sunker', 'the sunker breaking: one hiss, long after the wave has passed you', at(by(P.shoals, 'rock.hol_sunker')), 90, { every: 'by the sea: 6 to 20 s', louder: 'at low water' });
+S('hidden_rock', 'the sea breaking on the hidden rock: one hiss, long after the wave has passed you', at(by(P.shoals, 'rock.hol_hidden_rock')), 90, { every: 'by the sea: 6 to 20 s', louder: 'at low water' });
 S('gap_in', 'the swell shut out behind you: every sound of your own boat comes back off the rock', [[61, -40], [59, 22]], 40, { loop: true, note: 'a change of room, not a sound: outside, an open one; in the gap, a hard short echo; in the bowl, a wide soft one' });
 S('gap_drip', 'water running down the Black Wall', at(by(P.marks, 'mark.hol_white')), 34, { loop: true });
 S('fog_horn', 'a hand horn at the light: two short, one long', P.light.at, 700, { when: 'fog', every: '60 s' }); S('light_clockwork', 'the light\'s clockwork, only at its foot', P.light.at, 7, { loop: true, lit: 'dusk to dawn' });
