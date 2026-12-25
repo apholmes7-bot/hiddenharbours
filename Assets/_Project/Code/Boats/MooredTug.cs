@@ -38,6 +38,7 @@ namespace HiddenHarbours.Boats
         private MeshHullDriver _mesh;
         private HullPresence _hull;
         private HullTideRide _ride;
+        private BerthChart _berths;
         private readonly MooringRoom _room = new MooringRoom();
         private double _seconds, _lookAt;   // her own running time: it stops when the game does
         private float _weight;
@@ -72,8 +73,8 @@ namespace HiddenHarbours.Boats
         /// too.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void HearWhereHeStands()
-            s_aboard = false;
         {
+            s_aboard = false;
             EventBus.Unsubscribe<ControlModeChanged>(OnControlMode);
             EventBus.Subscribe<ControlModeChanged>(OnControlMode);
         }
@@ -116,9 +117,10 @@ namespace HiddenHarbours.Boats
                 if (_seconds >= _lookAt)
                 {
                     _lookAt = _seconds + LookAgainSeconds;
-                    _room.Look(lies, 2f * look.BoatSurgeMetres + ReachMarginMetres, _hull,
+                    float near = 2f * look.BoatSurgeMetres + ReachMarginMetres;
+                    _room.Look(lies, near, _hull,
                                env != null ? env.WaterLevelAt(clock.TotalSeconds) : 0f);
-                    KeepOffHerBerth();
+                    KeepOffHerBerth(lies, near);
                 }
             }
 
@@ -130,12 +132,13 @@ namespace HiddenHarbours.Boats
             Place(shift, yaw);
         }
 
-        /// <summary>At one of the player's berths the wall is known, wherever it is drawn.</summary>
-        private void KeepOffHerBerth()
+        /// <summary>At a berth, his or a neighbour's beside it, the wall is known from the berth itself, wherever it
+        /// is drawn.</summary>
+        private void KeepOffHerBerth(in HullFootprint lies, float near)
         {
-            if (_boat == null || _boat.Berths == null) return;
-            PlayerBerth slot = _boat.Berths.At(_boat.BerthRegionId, transform.position);
-            if (slot != null) _room.KeepOff(slot.NorthHead ? Vector2.right : Vector2.down);
+            string region = _boat != null ? _boat.BerthRegionId : _neighbour != null ? _neighbour.RegionId : null;
+            _berths ??= _boat != null && _boat.Berths != null ? _boat.Berths : new BerthChart();
+            if (_berths.TryWallBeside(region, lies, near, out Vector2 away)) _room.KeepOff(away);
         }
 
         /// <summary>Is she lying at a line with nobody aboard, and which way may the wind throw her?</summary>
@@ -154,8 +157,8 @@ namespace HiddenHarbours.Boats
                 return true;
             }
 
-            if (_mooring == null) TryGetComponent(out _mooring);
             if (s_aboard) return false;
+            if (_mooring == null) TryGetComponent(out _mooring);
             if (_boat == null) TryGetComponent(out _boat);
             if (_mooring == null || (_boat != null && _boat.enabled)) return false;
             if (!_mooring.HasLineOut || _mooring.IsHeld)

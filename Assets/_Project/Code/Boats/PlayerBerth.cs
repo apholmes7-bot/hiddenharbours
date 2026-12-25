@@ -32,6 +32,17 @@ namespace HiddenHarbours.Boats
                 : Face + Vector2.down * side;
         }
 
+        /// <summary>From this berth's own wall out over the water, a unit step.</summary>
+        public Vector2 AwayFromWall => NorthHead ? Vector2.right : Vector2.down;
+
+        /// <summary>Metres of water between a hull lying here and this berth's wall.</summary>
+        public float WallClearance(in HullFootprint hull)
+        {
+            float reach = float.NegativeInfinity;
+            for (int i = 0; i < 4; i++) reach = Mathf.Max(reach, -Vector2.Dot(hull.Corner(i) - hull.Center, AwayFromWall));
+            return Vector2.Dot(hull.Center - Face, AwayFromWall) - reach;
+        }
+
         public static void Refuse() => EventBus.Publish(new DevNotice("Too big for this berth. Try open water.", true));
 
         // Arrival and save restoration cannot discard a player's hull. Leave it outside
@@ -85,6 +96,26 @@ namespace HiddenHarbours.Boats
             foreach (var slot in Slots)
                 if (slot.RegionId == region && slot.Approach.Contains(position)) return slot;
             return null;
+        }
+
+        /// <summary>
+        /// Which way is off the wall a hull lies at, as the berth itself says: at a player's mark always, and in the
+        /// water that wall keeps for the local boats when she lies within <paramref name="near"/> metres of it. The
+        /// berth knows its wall where no ground or deck shows it, since a quay is drawn away from its plan.
+        /// </summary>
+        public bool TryWallBeside(string region, in HullFootprint hull, float near, out Vector2 away)
+        {
+            away = default;
+            if (string.IsNullOrEmpty(region)) return false;
+            foreach (var slot in Slots)
+            {
+                if (slot.RegionId != region) continue;
+                if (!slot.Approach.Contains(hull.Center)
+                    && !(slot.Working.Contains(hull.Center) && slot.WallClearance(hull) < near)) continue;
+                away = slot.AwayFromWall;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>

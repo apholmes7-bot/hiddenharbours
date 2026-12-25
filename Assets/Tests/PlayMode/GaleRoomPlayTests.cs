@@ -162,6 +162,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Seek(tide);
                 var fleet = Fleet.Select(b => b.GetComponent<MooredTug>()).Where(t => t != null).ToArray();
                 Assert.Greater(fleet.Length, 4, "the fleet lies at its lines");
+                foreach (MooredTug tug in fleet)
+                    Assert.AreEqual("region.nine_mile_creek", tug.GetComponent<MooredBoat>().RegionId, "she does not know whose wall she lies at");
                 wrong.AddRange(GaleRoomProof.Blow(fleet, log, ref unguarded));
                 yield return null;
             }
