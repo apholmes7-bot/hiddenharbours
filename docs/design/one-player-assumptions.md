@@ -385,6 +385,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|UI/TidePanel.cs|TidePanel.BuildHeader|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|UI/WardrobePicker.cs|WardrobePicker.AnchorFallback|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|UI/WardrobePicker.cs|WardrobePicker.PlayerHasLeft|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|World/Bridges/WalkerHold.cs|WalkerHold.Find|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/BuildingInterior.cs|BuildingInterior.ResolveOccupant|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.FindStanding|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Step|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.

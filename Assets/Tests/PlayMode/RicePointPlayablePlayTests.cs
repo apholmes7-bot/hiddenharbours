@@ -61,10 +61,12 @@ namespace HiddenHarbours.Tests.PlayMode
             InteractionGate.Reset();
         }
 
+        protected virtual LandScenePlanDef ScenePlan() => RicePointBuilder.LoadPlan();
+
         protected IEnumerator LoadDirect()
         {
             Assert.That(GameServices.Ready, Is.False, "Direct Play must begin without a core.");
-            Plan = RicePointBuilder.LoadPlan();
+            Plan = ScenePlan();
             Assert.That(File.Exists(Plan.ScenePath), Is.True, "CREATE must precede this launch.");
             long allocatedBefore = Profiler.GetTotalAllocatedMemoryLong();
             string before = MemorySnapshot("before_load");

@@ -312,6 +312,100 @@ namespace HiddenHarbours.Tests.EditMode
                     }
         }
 
+        [Test]
+        public void BasilsRead_InThickAirAndWinter_NamesNoDirection_AndCallsThickWhatTheNeighboursCallFog()
+        {
+            var def = Basil();
+            var talk = Resources.Load<NeighbourTalkSettings>(NeighbourTalkSettings.ResourcesPath);
+            Assert.AreEqual(talk.FogBelow, def.ThickBelow, 1e-6f);
+            foreach (WeatherAir air in new[] { WeatherAir.Thick, WeatherAir.Winter })
+                foreach (WeatherOutlook outlook in Enum.GetValues(typeof(WeatherOutlook)))
+                {
+                    string[] pool = def.OutlookLines(outlook, air);
+                    Assert.IsNotEmpty(pool, air + " " + outlook);
+                    foreach (string line in pool)
+                    {
+                        Assert.IsFalse(string.IsNullOrWhiteSpace(line), air + " " + outlook + " has a blank line");
+                        Assert.IsFalse(line.Contains("{from}"), line);
+                        foreach (string word in def.CompassWords) Assert.IsFalse(NamesWord(line, word), line);
+                    }
+                    if (outlook >= WeatherOutlook.StayIn) Assert.AreSame(def.OutlookLines(outlook), pool, "a day the wind keeps him in");
+                }
+        }
+
+        /// <summary>What a line for a fair wind leaves out that its air or its afternoon asks for; null when it says
+        /// it all. Short view: that he can't see far, and to leave the dory. Winter: the cold. A wind that comes up
+        /// to too much for a dory: just that. The usual pool may also say "comes up hard", as it always did.</summary>
+        internal static string LeavesOut(string line, WeatherOutlook outlook, WeatherAir air)
+        {
+            if (outlook >= WeatherOutlook.StayIn) return null;
+            bool Says(string pattern) => Regex.IsMatch(line, pattern, RegexOptions.IgnoreCase);
+            if (air == WeatherAir.Thick && !Says(@"\bcan't see far\b")) return "the short view";
+            if (air == WeatherAir.Thick && !Says(@"\bleave (the dory|her) be\b")) return "to leave the dory";
+            if (air == WeatherAir.Winter && !Says(@"\bcold\b")) return "the cold";
+            if (outlook == WeatherOutlook.HomeEarly && !Says(@"\btoo much for a dory\b|\bno day for a dory\b") &&
+                !(air == WeatherAir.Usual && Says(@"\bcomes up hard\b"))) return "that the wind will be too much";
+            return null;
+        }
+
+        private static List<string> Faults(WeatherReadDef def)
+        {
+            var faults = new List<string>();
+            foreach (WeatherAir air in Enum.GetValues(typeof(WeatherAir)))
+                foreach (WeatherOutlook outlook in Enum.GetValues(typeof(WeatherOutlook)))
+                    foreach (string line in def.OutlookLines(outlook, air))
+                        if (LeavesOut(line, outlook, air) is string missing) faults.Add($"{air} {outlook} leaves out {missing}: {line}");
+            return faults;
+        }
+
+        [Test]
+        public void BasilsRead_SaysTheShortView_TheCold_AndTheWindThatIsComing()
+            => Assert.IsEmpty(Faults(Basil()));
+
+        /// <summary>The words he had before, which sent a man out in fog under a rising wind.</summary>
+        [Test]
+        public void TheWordsThatSentHimOutInFog_AreCaught()
+        {
+            var def = UnityEngine.Object.Instantiate(Basil());
+            def.InThickAir.Building = new[] { "Freshens after noon, but not past what a dory can stand." };
+            def.InThickAir.HomeEarly = new[] { "Comes up hard later on. Go out early if you go, and don't be late back." };
+            def.InWinter.Building = new[]
+            {
+                "Comes up a bit by afternoon, but nothing a dory can't take. Mind the row home.",
+                "Freshens after noon, but not past what a dory can stand.",
+            };
+            def.InWinter.Easing = new[] { "Lies down after noon. You'll have it easy coming home." };
+            def.InWinter.HomeEarly = Array.Empty<string>();
+            List<string> faults = Faults(def);
+            UnityEngine.Object.DestroyImmediate(def);
+            TestContext.WriteLine(string.Join("\n", faults));
+            Assert.AreEqual(8, faults.Count, "two in thick air, and all six of a clear winter day");
+        }
+
+        /// <summary>The bubble has always held his longest words for a day in harbour; none of these is longer.</summary>
+        [Test]
+        public void BasilsRead_InThickAirAndWinter_IsNoLongerThanWhatHisBubbleHolds()
+        {
+            var def = Basil();
+            int now = Enum.GetValues(typeof(WindBand)).Cast<WindBand>().Where(b => b < WindBand.TooMuch).SelectMany(def.NowLines).Max(l => l.Length);
+            int holds = def.GaleLines.Max(l => l.Length) + def.StayInEasingLines.Max(l => l.Length);
+            foreach (WeatherAir air in new[] { WeatherAir.Thick, WeatherAir.Winter })
+                for (WeatherOutlook o = WeatherOutlook.Holding; o < WeatherOutlook.StayIn; o++)
+                    foreach (string line in def.OutlookLines(o, air)) Assert.LessOrEqual(now + line.Length, holds, line);
+        }
+
+        [Test]
+        public void ADefWithNoWordsForTheAir_KeepsItsUsualOnes()
+        {
+            var def = Tagged();
+            var wind = new MorningAfternoonWind(Toward(45f, 4f), Toward(45f, 4f));
+            Assert.AreEqual("MODERATE sou'west. HOLDING", WeatherRead.LineFor(def, wind, 1, 1, SecondsPerDay, WeatherAir.Thick));
+            def.InThickAir.Holding = new[] { "THICK" };
+            Assert.AreEqual("MODERATE sou'west. THICK", WeatherRead.LineFor(def, wind, 1, 1, SecondsPerDay, WeatherAir.Thick));
+            Assert.AreEqual("MODERATE sou'west. HOLDING", WeatherRead.LineFor(def, wind, 1, 1, SecondsPerDay, WeatherAir.Winter));
+            UnityEngine.Object.DestroyImmediate(def);
+        }
+
         // ---- independent arithmetic ---------------------------------------------------------------
 
         private static Vector2 Mean(IWaveWindSource wind, double centre, WeatherReadDef def, double sph)

@@ -253,6 +253,10 @@ try {
         if (!$Demo -and !$ReuseBakedAssets) {
             & node (Join-Path $box 'tools/nmc-roads/bake-chunks.cjs') $roads *> $roadLog
             if ($LASTEXITCODE -ne 0) { throw "STOP: road bake failed; see $roadLog" }
+            $cityRoads = Join-Path $box 'Assets/StreamingAssets/RoadFloor/FinnigansLanding'
+            $cityNetwork = Join-Path $box 'Assets/_Project/Data/Terrain/FinnigansLandingRoads/FinnigansLandingRoadNetwork.json'
+            & node (Join-Path $box 'tools/nmc-roads/bake-chunks.cjs') $cityRoads --network $cityNetwork --window 5 *>> $roadLog
+            if ($LASTEXITCODE -ne 0) { throw "STOP: city road bake failed; see $roadLog" }
         }
         $null = Invoke-Keeper @('keep', '--lease', $leaseId)
         Assert-Disk

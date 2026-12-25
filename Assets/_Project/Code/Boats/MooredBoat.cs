@@ -271,6 +271,9 @@ namespace HiddenHarbours.Boats
             if (_owner.Skipper == null || _owner.AboardCount() <= 0) return;
             if (_rig.Visual == null) return;
 
+            // Switched off and on again with her region: the one from before still stands there.
+            if (_skipper != null) Destroy(_skipper.gameObject);
+
             var child = new GameObject(SkipperChildName);
             child.transform.SetParent(_rig.Visual, worldPositionStays: false);
             // At the visual's own origin — the hull's pivot, which is her waterline amidships. The ONE

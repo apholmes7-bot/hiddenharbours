@@ -16,9 +16,6 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// </summary>
     public class RoadFloorManifestTests
     {
-        const string CommittedBake = "Assets/StreamingAssets/RoadFloor/NineMileCreek/RoadFloor.json";
-        const string Network = "Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json";
-
         static RoadFloorManifest.Chunk NewChunk(int cx, int cy, int palettes = 2) => new RoadFloorManifest.Chunk
         {
             name = $"c{cx}_{cy}", cx = cx, cy = cy, covered = 10, faces = 0, blank = 0,
@@ -88,15 +85,18 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.IsNotNull(RoadFloorMaps.PackRampRow(c, new Color[w], 1), "a row past the ramp's end was packed");
         }
 
-        [Test]
-        public void TheCommittedBake_ParsesWithoutProblems_AndIsTheNetworksBake()
+        [TestCase("NineMileCreek")]
+        [TestCase("FinnigansLanding")]
+        public void TheCommittedBake_ParsesWithoutProblems_AndIsTheNetworksBake(string region)
         {
-            Assert.IsTrue(File.Exists(CommittedBake), "The committed road-floor manifest is required.");
-            RoadFloorManifest m = RoadFloorManifest.Parse(File.ReadAllText(CommittedBake));
+            string committedBake = $"Assets/StreamingAssets/RoadFloor/{region}/RoadFloor.json";
+            string network = $"Assets/_Project/Data/Terrain/{region}Roads/{region}RoadNetwork.json";
+            Assert.IsTrue(File.Exists(committedBake), "The committed road-floor manifest is required.");
+            RoadFloorManifest m = RoadFloorManifest.Parse(File.ReadAllText(committedBake));
             CollectionAssert.IsEmpty(m.Problems(), "the committed bake would be refused by the streamer");
             string sha;
             using (var h = System.Security.Cryptography.SHA256.Create())
-                sha = string.Concat(h.ComputeHash(File.ReadAllBytes(Network)).Select(b => b.ToString("x2")));
+                sha = string.Concat(h.ComputeHash(File.ReadAllBytes(network)).Select(b => b.ToString("x2")));
             Assert.AreEqual(sha, m.networkSha256,
                 "the committed bake is not the committed network's: re-run tools/nmc-roads/bake-chunks.cjs");
         }

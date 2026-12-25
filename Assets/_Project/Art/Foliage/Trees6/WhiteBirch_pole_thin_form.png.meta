@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 6853b1e6340f17445b82d79ac5236dcb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8943942321110207546
+    second: WhiteBirch_pole_thin_form_0
+  - first:
+      213: -7360040035778836896
+    second: WhiteBirch_pole_thin_form_1
+  - first:
+      213: -5231971801466380140
+    second: WhiteBirch_pole_thin_form_2
+  - first:
+      213: -2413420295811806261
+    second: WhiteBirch_pole_thin_form_3
+  - first:
+      213: -3564532385472050262
+    second: WhiteBirch_pole_thin_form_4
+  - first:
+      213: -7066439756383921607
+    second: WhiteBirch_pole_thin_form_5
+  - first:
+      213: -464877149150463365
+    second: WhiteBirch_pole_thin_form_6
+  - first:
+      213: -8869423589594745441
+    second: WhiteBirch_pole_thin_form_7
+  - first:
+      213: -566285263483909501
+    second: WhiteBirch_pole_thin_form_8
+  - first:
+      213: 1110084106192976159
+    second: WhiteBirch_pole_thin_form_9
+  - first:
+      213: 298266950073465175
+    second: WhiteBirch_pole_thin_form_10
+  - first:
+      213: 8810090263843932365
+    second: WhiteBirch_pole_thin_form_11
+  - first:
+      213: 458305107004475328
+    second: WhiteBirch_pole_thin_form_12
+  - first:
+      213: -7104898560914037619
+    second: WhiteBirch_pole_thin_form_13
+  - first:
+      213: -2415455260191466485
+    second: WhiteBirch_pole_thin_form_14
+  - first:
+      213: 7892157388434307874
+    second: WhiteBirch_pole_thin_form_15
+  - first:
+      213: -7230373484120693197
+    second: WhiteBirch_pole_thin_form_16
+  - first:
+      213: -4190086645967457178
+    second: WhiteBirch_pole_thin_form_17
+  - first:
+      213: 7951202034444981165
+    second: WhiteBirch_pole_thin_form_18
+  - first:
+      213: 3527622499846625596
+    second: WhiteBirch_pole_thin_form_19
+  - first:
+      213: 2108803526073154898
+    second: WhiteBirch_pole_thin_form_20
+  - first:
+      213: -8273845862488955734
+    second: WhiteBirch_pole_thin_form_21
+  - first:
+      213: -395931588836256096
+    second: WhiteBirch_pole_thin_form_22
+  - first:
+      213: 8779125408967461248
+    second: WhiteBirch_pole_thin_form_23
+  - first:
+      213: -6133273260954890170
+    second: WhiteBirch_pole_thin_form_24
+  - first:
+      213: 7578884344032827821
+    second: WhiteBirch_pole_thin_form_25
+  - first:
+      213: -5883310510834023749
+    second: WhiteBirch_pole_thin_form_26
+  - first:
+      213: -7151729990410381299
+    second: WhiteBirch_pole_thin_form_27
+  - first:
+      213: 1159795472891388601
+    second: WhiteBirch_pole_thin_form_28
+  - first:
+      213: -460647726586905454
+    second: WhiteBirch_pole_thin_form_29
+  - first:
+      213: 5621186372900843537
+    second: WhiteBirch_pole_thin_form_30
+  - first:
+      213: -2830879043706185671
+    second: WhiteBirch_pole_thin_form_31
+  - first:
+      213: -594442783881698426
+    second: WhiteBirch_pole_thin_form_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 130
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3b4a298dbb0e380800000000000000
+      internalID: -8943942321110207546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 131
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066cfb62592ebd990800000000000000
+      internalID: -7360040035778836896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 138
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4906cb2ed5d4467b0800000000000000
+      internalID: -5231971801466380140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_3
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 136
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb4b6e170fc18ed0800000000000000
+      internalID: -2413420295811806261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_4
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 138
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab009d5eac388ec0800000000000000
+      internalID: -3564532385472050262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_5
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 140
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ad90e2b76feed90800000000000000
+      internalID: -7066439756383921607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_6
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 103
+        width: 76
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ab0b422bc6c89f0800000000000000
+      internalID: -464877149150463365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_7
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 131
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f953cbbcc3a79e480800000000000000
+      internalID: -8869423589594745441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_8
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 139
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ac08c9d862428f0800000000000000
+      internalID: -566285263483909501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_9
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 126
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f197074fc9fc76f00800000000000000
+      internalID: 1110084106192976159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_10
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 132
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7593e57f538a32400800000000000000
+      internalID: 298266950073465175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_11
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 80
+        width: 88
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc88b87ca6ab34a70800000000000000
+      internalID: 8810090263843932365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_12
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 140
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7cfbd011a3c5600800000000000000
+      internalID: 458305107004475328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_13
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 138
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84e887f664566d90800000000000000
+      internalID: -7104898560914037619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_14
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 107
+        width: 59
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c507d0d349a7ed0800000000000000
+      internalID: -2415455260191466485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_15
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 128
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22bf9119453968d60800000000000000
+      internalID: 7892157388434307874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 103
+        width: 72
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3362595df9d88ab90800000000000000
+      internalID: -7230373484120693197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_17
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 129
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66470014562d9d5c0800000000000000
+      internalID: -4190086645967457178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_18
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 94
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3d4708f18585e60800000000000000
+      internalID: 7951202034444981165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_19
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 83
+        width: 33
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39980539f1a4f030800000000000000
+      internalID: 3527622499846625596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_20
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 97
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d7ea052a9f34d10800000000000000
+      internalID: 2108803526073154898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_21
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 89
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4a20856056d2d80800000000000000
+      internalID: -8273845862488955734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_22
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 82
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a61f04515e518af0800000000000000
+      internalID: -395931588836256096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_23
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 81
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0898c10bb08b5d970800000000000000
+      internalID: 8779125408967461248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_24
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 97
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640d162f67c32eaa0800000000000000
+      internalID: -6133273260954890170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_25
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 82
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da998dff72b9d2960800000000000000
+      internalID: 7578884344032827821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_26
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 91
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb28a62f2484a5ea0800000000000000
+      internalID: -5883310510834023749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_27
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 82
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08d4181773ffbc90800000000000000
+      internalID: -7151729990410381299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_28
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 91
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b22cc576db681010800000000000000
+      internalID: 1159795472891388601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_29
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 86
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c323255537b99f0800000000000000
+      internalID: -460647726586905454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_30
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 70
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110750d4937720e40800000000000000
+      internalID: 5621186372900843537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_31
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 87
+        width: 18
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9389bc52282b6b8d0800000000000000
+      internalID: -2830879043706185671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_thin_form_32
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 80
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683ef63007d10c7f0800000000000000
+      internalID: -594442783881698426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WhiteBirch_pole_thin_form_0: -8943942321110207546
+      WhiteBirch_pole_thin_form_1: -7360040035778836896
+      WhiteBirch_pole_thin_form_10: 298266950073465175
+      WhiteBirch_pole_thin_form_11: 8810090263843932365
+      WhiteBirch_pole_thin_form_12: 458305107004475328
+      WhiteBirch_pole_thin_form_13: -7104898560914037619
+      WhiteBirch_pole_thin_form_14: -2415455260191466485
+      WhiteBirch_pole_thin_form_15: 7892157388434307874
+      WhiteBirch_pole_thin_form_16: -7230373484120693197
+      WhiteBirch_pole_thin_form_17: -4190086645967457178
+      WhiteBirch_pole_thin_form_18: 7951202034444981165
+      WhiteBirch_pole_thin_form_19: 3527622499846625596
+      WhiteBirch_pole_thin_form_2: -5231971801466380140
+      WhiteBirch_pole_thin_form_20: 2108803526073154898
+      WhiteBirch_pole_thin_form_21: -8273845862488955734
+      WhiteBirch_pole_thin_form_22: -395931588836256096
+      WhiteBirch_pole_thin_form_23: 8779125408967461248
+      WhiteBirch_pole_thin_form_24: -6133273260954890170
+      WhiteBirch_pole_thin_form_25: 7578884344032827821
+      WhiteBirch_pole_thin_form_26: -5883310510834023749
+      WhiteBirch_pole_thin_form_27: -7151729990410381299
+      WhiteBirch_pole_thin_form_28: 1159795472891388601
+      WhiteBirch_pole_thin_form_29: -460647726586905454
+      WhiteBirch_pole_thin_form_3: -2413420295811806261
+      WhiteBirch_pole_thin_form_30: 5621186372900843537
+      WhiteBirch_pole_thin_form_31: -2830879043706185671
+      WhiteBirch_pole_thin_form_32: -594442783881698426
+      WhiteBirch_pole_thin_form_4: -3564532385472050262
+      WhiteBirch_pole_thin_form_5: -7066439756383921607
+      WhiteBirch_pole_thin_form_6: -464877149150463365
+      WhiteBirch_pole_thin_form_7: -8869423589594745441
+      WhiteBirch_pole_thin_form_8: -566285263483909501
+      WhiteBirch_pole_thin_form_9: 1110084106192976159
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

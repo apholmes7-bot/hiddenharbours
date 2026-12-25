@@ -40,6 +40,9 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>The folder under the project's Temp that holds each run's save folder.</summary>
         public const string RunsFolder = "TestRunSaves";
 
+        /// <summary>Set beside the fixed seed when this hook fixed it, so only then does it free it.</summary>
+        private const string SeedIsOurs = "HH_WORLD_SEED_BY_TEST_RUN";
+
         /// <summary><c>&lt;project&gt;/Temp/TestRunSaves</c>, as a full path.</summary>
         public static string RunsRoot =>
             Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Temp", RunsFolder));
@@ -52,6 +55,14 @@ namespace HiddenHarbours.Tests.PlayMode
             string run = Path.Combine(RunsRoot, Guid.NewGuid().ToString("N"));
             System.Environment.SetEnvironmentVariable(SaveStore.TestRunSaveVariable,
                                                Path.Combine(run, SaveStore.DefaultFileName));
+
+            // Every New Game of the run is on the authored seed, so the same test sees the same world each time.
+            // A launch that fixed one itself (a film) keeps it.
+            if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable(WorldSeeds.FixedSeedVariable)))
+            {
+                System.Environment.SetEnvironmentVariable(WorldSeeds.FixedSeedVariable, WorldSeeds.Authored.ToString());
+                System.Environment.SetEnvironmentVariable(SeedIsOurs, "1");
+            }
         }
 
         public void Cleanup(TestData testData) => Disarm();
@@ -63,6 +74,12 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         public static void Disarm()
         {
+            if (!string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable(SeedIsOurs)))
+            {
+                System.Environment.SetEnvironmentVariable(WorldSeeds.FixedSeedVariable, null);
+                System.Environment.SetEnvironmentVariable(SeedIsOurs, null);
+            }
+
             string save = System.Environment.GetEnvironmentVariable(SaveStore.TestRunSaveVariable);
             if (string.IsNullOrEmpty(save)) return;
             System.Environment.SetEnvironmentVariable(SaveStore.TestRunSaveVariable, null);

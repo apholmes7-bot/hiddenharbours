@@ -1,0 +1,3667 @@
+{
+ "schema": "hidden-harbours/finnigans-buildings@1",
+ "source": "tools/finnigans-landing/buildings.cjs",
+ "note": "as FinnigansBuildings.json, but at is the middle of a piece's foot. trees: the game's own, by species, stage and variant",
+ "pictures": {
+  "Bollard": {
+   "file": "FinnigansBollard.png",
+   "w": 16,
+   "h": 26,
+   "px": 8,
+   "py": 21,
+   "metres": null,
+   "rig": "wharf-rig-kit-v2/wharfRig2 catwalk part bollard"
+  },
+  "LifeRing": {
+   "file": "FinnigansLifeRing.png",
+   "w": 32,
+   "h": 46,
+   "px": 16,
+   "py": 44,
+   "metres": [
+    0.96,
+    0.51,
+    1.7
+   ],
+   "rig": "nmc-set-pieces-kit NmcSetPieces"
+  },
+  "RopeCoils": {
+   "file": "FinnigansRopeCoils.png",
+   "w": 48,
+   "h": 33,
+   "px": 24,
+   "py": 15,
+   "metres": [
+    1.46,
+    1.26,
+    0.28
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso rope runs, rig 12 painter"
+  },
+  "NetPile": {
+   "file": "FinnigansNetPile.png",
+   "w": 74,
+   "h": 35,
+   "px": 37,
+   "py": 20,
+   "metres": [
+    2.27,
+    1.36,
+    0.63
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "Lumber": {
+   "file": "FinnigansLumber.png",
+   "w": 40,
+   "h": 30,
+   "px": 20,
+   "py": 19,
+   "metres": [
+    1.02,
+    1.2,
+    0.54
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "Sacks": {
+   "file": "FinnigansSacks.png",
+   "w": 52,
+   "h": 24,
+   "px": 26,
+   "py": 20,
+   "metres": [
+    1.58,
+    0.98,
+    0.42
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "FishTubs": {
+   "file": "FinnigansFishTubs.png",
+   "w": 82,
+   "h": 41,
+   "px": 41,
+   "py": 30,
+   "metres": [
+    2.53,
+    1.08,
+    0.75
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "CratesStack": {
+   "file": "FinnigansCratesStack.png",
+   "w": 60,
+   "h": 40,
+   "px": 30,
+   "py": 33,
+   "metres": [
+    1.84,
+    1.24,
+    1.05
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "Barrels": {
+   "file": "FinnigansBarrels.png",
+   "w": 42,
+   "h": 37,
+   "px": 21,
+   "py": 29,
+   "metres": [
+    1.26,
+    0.76,
+    0.86
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "PalletsPair": {
+   "file": "FinnigansPalletsPair.png",
+   "w": 72,
+   "h": 58,
+   "px": 36,
+   "py": 42,
+   "metres": [
+    2.18,
+    1.32,
+    1.34
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "TrapsLow": {
+   "file": "FinnigansTrapsLow.png",
+   "w": 112,
+   "h": 33,
+   "px": 56,
+   "py": 26,
+   "metres": [
+    3.45,
+    0.69,
+    0.94
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "TrapsStack": {
+   "file": "FinnigansTrapsStack.png",
+   "w": 76,
+   "h": 54,
+   "px": 38,
+   "py": 47,
+   "metres": [
+    2.29,
+    0.69,
+    1.8
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "PalletTotes": {
+   "file": "FinnigansPalletTotes.png",
+   "w": 34,
+   "h": 58,
+   "px": 17,
+   "py": 44,
+   "metres": [
+    1.02,
+    1.22,
+    1.34
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "BuoyRack": {
+   "file": "FinnigansBuoyRack.png",
+   "w": 68,
+   "h": 51,
+   "px": 34,
+   "py": 42,
+   "metres": [
+    2.06,
+    0.79,
+    1.63
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "NetFrame": {
+   "file": "FinnigansNetFrame.png",
+   "w": 88,
+   "h": 55,
+   "px": 44,
+   "py": 53,
+   "metres": [
+    2.7,
+    0.66,
+    2.1
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "LampPost": {
+   "file": "FinnigansLampPost.png",
+   "w": 12,
+   "h": 81,
+   "px": 6,
+   "py": 78,
+   "metres": [
+    0.34,
+    0.34,
+    3.08
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit",
+   "glass": {
+    "file": "FinnigansLampPostGlass.png",
+    "w": 6,
+    "h": 7,
+    "px": 3,
+    "py": 68
+   }
+  },
+  "PalletsEmpty": {
+   "file": "FinnigansPalletsEmpty.png",
+   "w": 34,
+   "h": 45,
+   "px": 17,
+   "py": 31,
+   "metres": [
+    1.02,
+    1.22,
+    0.7
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "Anchor": {
+   "file": "FinnigansAnchor.png",
+   "w": 50,
+   "h": 62,
+   "px": 25,
+   "py": 60,
+   "metres": [
+    1.54,
+    0.83,
+    2.02
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "Floodmast": {
+   "file": "FinnigansFloodmast.png",
+   "w": 112,
+   "h": 331,
+   "px": 56,
+   "py": 323,
+   "metres": {
+    "w": 3.5,
+    "d": 0.8,
+    "h": 13
+   },
+   "rig": "main-port-city-kit/scene/cityHarbour.js on plaza-stores/nmcStores.js",
+   "glass": {
+    "file": "FinnigansFloodmastGlass.png",
+    "w": 108,
+    "h": 11,
+    "px": 54,
+    "py": 306
+   }
+  },
+  "StallFish": {
+   "file": "FinnigansStallFish.png",
+   "w": 96,
+   "h": 112,
+   "px": 48,
+   "py": 82,
+   "metres": [
+    2.96,
+    2.35,
+    2.5
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStallFishGlass.png",
+    "w": 58,
+    "h": 3,
+    "px": 29,
+    "py": 31
+   }
+  },
+  "StallProduce": {
+   "file": "FinnigansStallProduce.png",
+   "w": 96,
+   "h": 111,
+   "px": 48,
+   "py": 82,
+   "metres": [
+    2.96,
+    2.32,
+    2.5
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStallProduceGlass.png",
+    "w": 58,
+    "h": 4,
+    "px": 29,
+    "py": 32
+   }
+  },
+  "StallBread": {
+   "file": "FinnigansStallBread.png",
+   "w": 84,
+   "h": 98,
+   "px": 42,
+   "py": 82,
+   "metres": [
+    2.56,
+    1.8,
+    2.5
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStallBreadGlass.png",
+    "w": 50,
+    "h": 4,
+    "px": 25,
+    "py": 32
+   }
+  },
+  "StallWares": {
+   "file": "FinnigansStallWares.png",
+   "w": 96,
+   "h": 98,
+   "px": 48,
+   "py": 82,
+   "metres": [
+    2.96,
+    1.8,
+    2.5
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStallWaresGlass.png",
+    "w": 58,
+    "h": 4,
+    "px": 29,
+    "py": 32
+   }
+  },
+  "IceChest": {
+   "file": "FinnigansIceChest.png",
+   "w": 60,
+   "h": 57,
+   "px": 30,
+   "py": 48,
+   "metres": [
+    1.8,
+    0.84,
+    1.6
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "Bench": {
+   "file": "FinnigansBench.png",
+   "w": 60,
+   "h": 36,
+   "px": 30,
+   "py": 30,
+   "metres": [
+    1.8,
+    0.54,
+    0.9
+   ],
+   "rig": "nmc-set-pieces-kit NmcSetPieces"
+  },
+  "PlanterBench": {
+   "file": "FinnigansPlanterBench.png",
+   "w": 92,
+   "h": 41,
+   "px": 43,
+   "py": 32,
+   "metres": [
+    2.8,
+    0.8,
+    1.09
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "StallFlowers": {
+   "file": "FinnigansStallFlowers.png",
+   "w": 90,
+   "h": 100,
+   "px": 45,
+   "py": 82,
+   "metres": [
+    2.76,
+    1.8,
+    2.5
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStallFlowersGlass.png",
+    "w": 54,
+    "h": 4,
+    "px": 27,
+    "py": 32
+   }
+  },
+  "StallProduce2": {
+   "file": "FinnigansStallProduce2.png",
+   "w": 110,
+   "h": 111,
+   "px": 55,
+   "py": 82,
+   "metres": [
+    3.36,
+    2.32,
+    2.5
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStallProduce2Glass.png",
+    "w": 68,
+    "h": 4,
+    "px": 34,
+    "py": 32
+   }
+  },
+  "Kiosk": {
+   "file": "FinnigansKiosk.png",
+   "w": 98,
+   "h": 78,
+   "px": 49,
+   "py": 75,
+   "metres": [
+    3,
+    1,
+    2.95
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "BedHydrangea": {
+   "file": "FinnigansBedHydrangea.png",
+   "w": 88,
+   "h": 33,
+   "px": 45,
+   "py": 23,
+   "metres": [
+    2.68,
+    0.9,
+    0.72
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "BusShelter": {
+   "file": "FinnigansBusShelter.png",
+   "w": 137,
+   "h": 98,
+   "px": 56,
+   "py": 96,
+   "metres": [
+    4.22,
+    1.77,
+    2.8
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "Bunting": {
+   "file": "FinnigansBunting.png",
+   "w": 164,
+   "h": 87,
+   "px": 82,
+   "py": 85,
+   "metres": [
+    5.07,
+    0.07,
+    3.4
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs"
+  },
+  "StringLights": {
+   "file": "FinnigansStringLights.png",
+   "w": 196,
+   "h": 82,
+   "px": 98,
+   "py": 80,
+   "metres": [
+    6.07,
+    0.09,
+    3.2
+   ],
+   "rig": "plaza-stores/nmcStores.js parts, arranged in life.cjs",
+   "glass": {
+    "file": "FinnigansStringLightsGlass.png",
+    "w": 146,
+    "h": 10,
+    "px": 73,
+    "py": 73
+   }
+  },
+  "Bollards": {
+   "file": "FinnigansBollards.png",
+   "w": 98,
+   "h": 27,
+   "px": 49,
+   "py": 24,
+   "metres": [
+    3.02,
+    0.22,
+    0.85
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "PlantTotes": {
+   "file": "FinnigansPlantTotes.png",
+   "w": 84,
+   "h": 61,
+   "px": 42,
+   "py": 50,
+   "metres": [
+    2.54,
+    1.04,
+    1.56
+   ],
+   "rig": "nmc-fish-plant-kit NmcFishPlant"
+  },
+  "Hydrant": {
+   "file": "FinnigansHydrant.png",
+   "w": 22,
+   "h": 31,
+   "px": 11,
+   "py": 25,
+   "metres": [
+    0.6,
+    0.65,
+    0.96
+   ],
+   "rig": "iso-rig-pack/utility-iso/utilityIsoRig.js"
+  },
+  "LampBasket": {
+   "file": "FinnigansLampBasket.png",
+   "w": 33,
+   "h": 100,
+   "px": 26,
+   "py": 95,
+   "metres": [
+    0.98,
+    0.51,
+    3.92
+   ],
+   "rig": "nmc-set-pieces-kit NmcSetPieces",
+   "glass": {
+    "file": "FinnigansLampBasketGlass.png",
+    "w": 8,
+    "h": 8,
+    "px": 4,
+    "py": 84
+   }
+  },
+  "CratesFew": {
+   "file": "FinnigansCratesFew.png",
+   "w": 61,
+   "h": 31,
+   "px": 46,
+   "py": 24,
+   "metres": [
+    1.85,
+    0.65,
+    0.7
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "PalletCartons": {
+   "file": "FinnigansPalletCartons.png",
+   "w": 34,
+   "h": 52,
+   "px": 17,
+   "py": 38,
+   "metres": [
+    1.02,
+    1.22,
+    1.02
+   ],
+   "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "HandTruck": {
+   "file": "FinnigansHandTruck.png",
+   "w": 30,
+   "h": 43,
+   "px": 15,
+   "py": 39,
+   "metres": [
+    0.87,
+    0.56,
+    1.38
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "NewsBoxes": {
+   "file": "FinnigansNewsBoxes.png",
+   "w": 56,
+   "h": 35,
+   "px": 28,
+   "py": 33,
+   "metres": [
+    1.68,
+    0.41,
+    1.15
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "Bikes": {
+   "file": "FinnigansBikes.png",
+   "w": 60,
+   "h": 57,
+   "px": 31,
+   "py": 43,
+   "metres": [
+    1.8,
+    2,
+    1.04
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "Sandwich": {
+   "file": "FinnigansSandwich.png",
+   "w": 22,
+   "h": 30,
+   "px": 11,
+   "py": 25,
+   "metres": [
+    0.64,
+    0.42,
+    0.95
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "ProduceBins": {
+   "file": "FinnigansProduceBins.png",
+   "w": 60,
+   "h": 41,
+   "px": 30,
+   "py": 32,
+   "metres": [
+    1.82,
+    0.84,
+    0.95
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "CafePlain": {
+   "file": "FinnigansCafePlain.png",
+   "w": 50,
+   "h": 33,
+   "px": 25,
+   "py": 28,
+   "metres": [
+    1.52,
+    0.66,
+    0.92
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "CafeNavy": {
+   "file": "FinnigansCafeNavy.png",
+   "w": 64,
+   "h": 72,
+   "px": 32,
+   "py": 67,
+   "metres": [
+    1.94,
+    1.94,
+    2.48
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "NoticeBoard": {
+   "file": "FinnigansNoticeBoard.png",
+   "w": 50,
+   "h": 48,
+   "px": 25,
+   "py": 47,
+   "metres": [
+    1.49,
+    0.29,
+    1.88
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "PostBox": {
+   "file": "FinnigansPostBox.png",
+   "w": 22,
+   "h": 45,
+   "px": 11,
+   "py": 41,
+   "metres": [
+    0.6,
+    0.55,
+    1.4
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "PlanterSquare": {
+   "file": "FinnigansPlanterSquare.png",
+   "w": 22,
+   "h": 42,
+   "px": 11,
+   "py": 35,
+   "metres": [
+    0.6,
+    0.6,
+    1.15
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "HedgeTallNs": {
+   "file": "FinnigansHedgeTallNs.png",
+   "w": 38,
+   "h": 110,
+   "px": 19,
+   "py": 68,
+   "metres": [
+    0.72,
+    4.7,
+    1
+   ],
+   "rig": "tavern-street-kit/tavernStreet.js"
+  },
+  "LampAcorn": {
+   "file": "FinnigansLampAcorn.png",
+   "w": 20,
+   "h": 131,
+   "px": 10,
+   "py": 124,
+   "metres": [
+    0.56,
+    0.56,
+    4.98
+   ],
+   "rig": "iso-rig-pack/utility-iso/utilityIsoRig.js",
+   "glass": {
+    "file": "FinnigansLampAcornGlass.png",
+    "w": 14,
+    "h": 17,
+    "px": 7,
+    "py": 121
+   }
+  },
+  "PowerPoleTx": {
+   "file": "FinnigansPowerPoleTx.png",
+   "w": 82,
+   "h": 231,
+   "px": 41,
+   "py": 227,
+   "metres": [
+    2.48,
+    2.83,
+    9.11
+   ],
+   "rig": "iso-rig-pack/utility-iso/utilityIsoRig.js"
+  },
+  "PowerPole": {
+   "file": "FinnigansPowerPole.png",
+   "w": 82,
+   "h": 231,
+   "px": 41,
+   "py": 227,
+   "metres": [
+    2.48,
+    2.83,
+    9.11
+   ],
+   "rig": "iso-rig-pack/utility-iso/utilityIsoRig.js"
+  },
+  "Bandstand": {
+   "file": "FinnigansBandstand.png",
+   "w": 198,
+   "h": 230,
+   "px": 99,
+   "py": 147,
+   "metres": [
+    6.15,
+    6.82,
+    5.75
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "Fountain": {
+   "file": "FinnigansFountain.png",
+   "w": 116,
+   "h": 104,
+   "px": 58,
+   "py": 64,
+   "metres": [
+    3.53,
+    3.53,
+    2.55
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "BedRose": {
+   "file": "FinnigansBedRose.png",
+   "w": 72,
+   "h": 37,
+   "px": 36,
+   "py": 26,
+   "metres": [
+    2.2,
+    1,
+    0.65
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "BedPerennial": {
+   "file": "FinnigansBedPerennial.png",
+   "w": 72,
+   "h": 37,
+   "px": 36,
+   "py": 26,
+   "metres": [
+    2.2,
+    1,
+    0.65
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "Flagpole": {
+   "file": "FinnigansFlagpole.png",
+   "w": 58,
+   "h": 188,
+   "px": 5,
+   "py": 185,
+   "metres": [
+    1.74,
+    0.25,
+    7.42
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  },
+  "OilskinLine": {
+   "file": "FinnigansOilskinLine.png",
+   "w": 84,
+   "h": 50,
+   "px": 42,
+   "py": 47,
+   "metres": [
+    2.56,
+    0.47,
+    1.86
+   ],
+   "rig": "iso-rig-pack/wharf-decor-iso/wharfDecorRig.js"
+  },
+  "HedgeLowEw": {
+   "file": "FinnigansHedgeLowEw.png",
+   "w": 125,
+   "h": 33,
+   "px": 63,
+   "py": 23,
+   "metres": [
+    4,
+    0.72,
+    0.5
+   ],
+   "rig": "tavern-street-kit/tavernStreet.js"
+  },
+  "Bins": {
+   "file": "FinnigansBins.png",
+   "w": 38,
+   "h": 38,
+   "px": 19,
+   "py": 32,
+   "metres": [
+    1.14,
+    0.54,
+    1.02
+   ],
+   "rig": "plaza-stores/nmcStores.js + nmc-main-street-plaza-kit"
+  }
+ },
+ "rows": [
+  {
+   "prefab": "FinnigansLamps",
+   "buildings": [
+    {
+     "id": "street.finnigans_lamp_post_1",
+     "picture": "LampPost",
+     "at": [
+      -147.6,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_2",
+     "picture": "LampPost",
+     "at": [
+      -136.6,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_3",
+     "picture": "LampPost",
+     "at": [
+      -116,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_4",
+     "picture": "LampPost",
+     "at": [
+      -107.4,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_5",
+     "picture": "LampPost",
+     "at": [
+      -92.4,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_6",
+     "picture": "LampPost",
+     "at": [
+      -83.4,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_7",
+     "picture": "LampPost",
+     "at": [
+      -73,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_8",
+     "picture": "LampPost",
+     "at": [
+      -59,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_post_9",
+     "picture": "LampPost",
+     "at": [
+      -48.4,
+      34.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 2.73,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampPostGlass.png",
+      "w": 6,
+      "h": 7,
+      "px": 3,
+      "py": 68
+     }
+    },
+    {
+     "id": "street.finnigans_floodmast_1",
+     "picture": "Floodmast",
+     "at": [
+      -6.6,
+      36.2
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "mast",
+       "x": -1.41,
+       "y": -0.28,
+       "z": 12.64,
+       "ground": false
+      },
+      {
+       "kind": "mast",
+       "x": -0.47,
+       "y": -0.28,
+       "z": 12.64,
+       "ground": false
+      },
+      {
+       "kind": "mast",
+       "x": 0.47,
+       "y": -0.28,
+       "z": 12.64,
+       "ground": true
+      },
+      {
+       "kind": "mast",
+       "x": 1.41,
+       "y": -0.28,
+       "z": 12.64,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansFloodmastGlass.png",
+      "w": 108,
+      "h": 11,
+      "px": 54,
+      "py": 306
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_1",
+     "picture": "LampBasket",
+     "at": [
+      -142.6,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_2",
+     "picture": "LampBasket",
+     "at": [
+      -132.4,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_3",
+     "picture": "LampBasket",
+     "at": [
+      -123.8,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_4",
+     "picture": "LampBasket",
+     "at": [
+      -111,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_5",
+     "picture": "LampBasket",
+     "at": [
+      -93.8,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_6",
+     "picture": "LampBasket",
+     "at": [
+      -78,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_7",
+     "picture": "LampBasket",
+     "at": [
+      -67,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_8",
+     "picture": "LampBasket",
+     "at": [
+      -56.6,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_basket_9",
+     "picture": "LampBasket",
+     "at": [
+      -44.6,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 3.26,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampBasketGlass.png",
+      "w": 8,
+      "h": 8,
+      "px": 4,
+      "py": 84
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_1",
+     "picture": "LampAcorn",
+     "at": [
+      -124,
+      66.7
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_2",
+     "picture": "LampAcorn",
+     "at": [
+      -114.8,
+      66.7
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_3",
+     "picture": "LampAcorn",
+     "at": [
+      -150.8,
+      67
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_4",
+     "picture": "LampAcorn",
+     "at": [
+      -90,
+      67
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_5",
+     "picture": "LampAcorn",
+     "at": [
+      -81.2,
+      67
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_6",
+     "picture": "LampAcorn",
+     "at": [
+      -64.6,
+      67
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_7",
+     "picture": "LampAcorn",
+     "at": [
+      -40,
+      67
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    },
+    {
+     "id": "street.finnigans_power_pole_tx_1",
+     "picture": "PowerPoleTx",
+     "at": [
+      -37,
+      67.2
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_power_pole_1",
+     "picture": "PowerPole",
+     "at": [
+      -21.4,
+      67.2
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_lamp_acorn_8",
+     "picture": "LampAcorn",
+     "at": [
+      -10.4,
+      75.6
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "post",
+       "x": 0,
+       "y": 0,
+       "z": 4.57,
+       "ground": true
+      }
+     ],
+     "glass": {
+      "file": "FinnigansLampAcornGlass.png",
+      "w": 14,
+      "h": 17,
+      "px": 7,
+      "py": 121
+     }
+    }
+   ]
+  },
+  {
+   "prefab": "FinnigansMarket",
+   "buildings": [
+    {
+     "id": "street.finnigans_stall_fish_1",
+     "picture": "StallFish",
+     "at": [
+      -125,
+      36.3
+     ],
+     "solid": [
+      [
+       -1.48,
+       -0.76,
+       1.48,
+       0.76
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -0.88,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 1.22,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0.88,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStallFishGlass.png",
+      "w": 58,
+      "h": 3,
+      "px": 29,
+      "py": 31
+     }
+    },
+    {
+     "id": "street.finnigans_stall_produce_1",
+     "picture": "StallProduce",
+     "at": [
+      -145.4,
+      36.4
+     ],
+     "solid": [
+      [
+       -1.48,
+       -0.75,
+       1.48,
+       0.75
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -0.88,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 1.22,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0.88,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStallProduceGlass.png",
+      "w": 58,
+      "h": 4,
+      "px": 29,
+      "py": 32
+     }
+    },
+    {
+     "id": "street.finnigans_stall_bread_1",
+     "picture": "StallBread",
+     "at": [
+      -141.6,
+      36.4
+     ],
+     "solid": [
+      [
+       -1.28,
+       -0.58,
+       1.28,
+       0.58
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -0.72,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 1.22,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0.72,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStallBreadGlass.png",
+      "w": 50,
+      "h": 4,
+      "px": 25,
+      "py": 32
+     }
+    },
+    {
+     "id": "street.finnigans_stall_wares_1",
+     "picture": "StallWares",
+     "at": [
+      -134.6,
+      36.4
+     ],
+     "solid": [
+      [
+       -1.48,
+       -0.58,
+       1.48,
+       0.58
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -0.88,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 1.22,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0.88,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStallWaresGlass.png",
+      "w": 58,
+      "h": 4,
+      "px": 29,
+      "py": 32
+     }
+    },
+    {
+     "id": "street.finnigans_ice_chest_1",
+     "picture": "IceChest",
+     "at": [
+      -128.1,
+      36.4
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.27,
+       0.9,
+       0.27
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_stall_flowers_1",
+     "picture": "StallFlowers",
+     "at": [
+      -66.6,
+      36.4
+     ],
+     "solid": [
+      [
+       -1.38,
+       -0.58,
+       1.38,
+       0.58
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -0.81,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 1.22,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0.81,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStallFlowersGlass.png",
+      "w": 54,
+      "h": 4,
+      "px": 27,
+      "py": 32
+     }
+    },
+    {
+     "id": "street.finnigans_stall_produce2_1",
+     "picture": "StallProduce2",
+     "at": [
+      -56.6,
+      36.4
+     ],
+     "solid": [
+      [
+       -1.68,
+       -0.75,
+       1.68,
+       0.75
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -1,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 1.22,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 1,
+       "y": 0,
+       "z": 1.22,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStallProduce2Glass.png",
+      "w": 68,
+      "h": 4,
+      "px": 34,
+      "py": 32
+     }
+    },
+    {
+     "id": "street.finnigans_bunting_1",
+     "picture": "Bunting",
+     "at": [
+      -138.1,
+      37.1
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_string_lights_1",
+     "picture": "StringLights",
+     "at": [
+      -61.6,
+      37.1
+     ],
+     "solid": [],
+     "lamps": [
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -2.25,
+       "y": 0,
+       "z": 2.9,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -1.5,
+       "y": 0,
+       "z": 2.73,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": -0.75,
+       "y": 0,
+       "z": 2.65,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0,
+       "y": 0,
+       "z": 2.61,
+       "ground": true
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 0.75,
+       "y": 0,
+       "z": 2.65,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 1.5,
+       "y": 0,
+       "z": 2.73,
+       "ground": false
+      },
+      {
+       "kind": "lamp #ffcf8a",
+       "x": 2.25,
+       "y": 0,
+       "z": 2.9,
+       "ground": false
+      }
+     ],
+     "glass": {
+      "file": "FinnigansStringLightsGlass.png",
+      "w": 146,
+      "h": 10,
+      "px": 73,
+      "py": 73
+     }
+    },
+    {
+     "id": "street.finnigans_produce_bins_1",
+     "picture": "ProduceBins",
+     "at": [
+      -133.6,
+      49
+     ],
+     "solid": [
+      [
+       -0.91,
+       -0.27,
+       0.91,
+       0.27
+      ]
+     ],
+     "lamps": []
+    }
+   ]
+  },
+  {
+   "prefab": "FinnigansWaterside",
+   "buildings": [
+    {
+     "id": "street.finnigans_bollard_1",
+     "picture": "Bollard",
+     "at": [
+      -148.6,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_2",
+     "picture": "Bollard",
+     "at": [
+      -137,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_3",
+     "picture": "Bollard",
+     "at": [
+      -120.4,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_4",
+     "picture": "Bollard",
+     "at": [
+      -84,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_5",
+     "picture": "Bollard",
+     "at": [
+      -72.4,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_6",
+     "picture": "Bollard",
+     "at": [
+      -53.6,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_7",
+     "picture": "Bollard",
+     "at": [
+      -42.4,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_8",
+     "picture": "Bollard",
+     "at": [
+      -20.4,
+      32
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_9",
+     "picture": "Bollard",
+     "at": [
+      -6,
+      32.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollard_10",
+     "picture": "Bollard",
+     "at": [
+      -0.4,
+      32.1
+     ],
+     "solid": [
+      [
+       -0.25,
+       -0.16,
+       0.25,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_life_ring_1",
+     "picture": "LifeRing",
+     "at": [
+      -103,
+      32.4
+     ],
+     "solid": [
+      [
+       -0.48,
+       -0.16,
+       0.48,
+       0.16
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_rope_coils_1",
+     "picture": "RopeCoils",
+     "at": [
+      -138.4,
+      32.5
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_net_pile_1",
+     "picture": "NetPile",
+     "at": [
+      -121.4,
+      32.8
+     ],
+     "solid": [
+      [
+       -1.14,
+       -0.44,
+       1.14,
+       0.44
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_lumber_1",
+     "picture": "Lumber",
+     "at": [
+      -65.6,
+      32.8
+     ],
+     "solid": [
+      [
+       -0.51,
+       -0.39,
+       0.51,
+       0.39
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_sacks_1",
+     "picture": "Sacks",
+     "at": [
+      -45.4,
+      32.8
+     ],
+     "solid": [
+      [
+       -0.79,
+       -0.31,
+       0.79,
+       0.31
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_fish_tubs_1",
+     "picture": "FishTubs",
+     "at": [
+      -135,
+      33
+     ],
+     "solid": [
+      [
+       -1.26,
+       -0.35,
+       1.26,
+       0.35
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_crates_stack_1",
+     "picture": "CratesStack",
+     "at": [
+      -69.4,
+      33
+     ],
+     "solid": [
+      [
+       -0.92,
+       -0.4,
+       0.92,
+       0.4
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_barrels_1",
+     "picture": "Barrels",
+     "at": [
+      -56.6,
+      33
+     ],
+     "solid": [
+      [
+       -0.63,
+       -0.24,
+       0.63,
+       0.24
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_pallets_pair_1",
+     "picture": "PalletsPair",
+     "at": [
+      -51,
+      33
+     ],
+     "solid": [
+      [
+       -1.09,
+       -0.42,
+       1.09,
+       0.42
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_rope_coils_2",
+     "picture": "RopeCoils",
+     "at": [
+      -3,
+      33
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_traps_low_1",
+     "picture": "TrapsLow",
+     "at": [
+      -145.6,
+      33.1
+     ],
+     "solid": [
+      [
+       -1.73,
+       -0.22,
+       1.73,
+       0.22
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_traps_stack_1",
+     "picture": "TrapsStack",
+     "at": [
+      -149.4,
+      33.2
+     ],
+     "solid": [
+      [
+       -1.15,
+       -0.22,
+       1.15,
+       0.22
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_pallet_totes_1",
+     "picture": "PalletTotes",
+     "at": [
+      -127.4,
+      33.2
+     ],
+     "solid": [
+      [
+       -0.51,
+       -0.39,
+       0.51,
+       0.39
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_buoy_rack_1",
+     "picture": "BuoyRack",
+     "at": [
+      -141.6,
+      33.3
+     ],
+     "solid": [
+      [
+       -1.03,
+       -0.25,
+       1.03,
+       0.25
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_net_frame_1",
+     "picture": "NetFrame",
+     "at": [
+      -131.4,
+      33.4
+     ],
+     "solid": [
+      [
+       -1.35,
+       -0.21,
+       1.35,
+       0.21
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_pallets_empty_1",
+     "picture": "PalletsEmpty",
+     "at": [
+      -38.4,
+      34.6
+     ],
+     "solid": [
+      [
+       -0.51,
+       -0.39,
+       0.51,
+       0.39
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_anchor_1",
+     "picture": "Anchor",
+     "at": [
+      -87,
+      35
+     ],
+     "solid": [
+      [
+       -0.77,
+       -0.27,
+       0.77,
+       0.27
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_pallets_pair_2",
+     "picture": "PalletsPair",
+     "at": [
+      -13.4,
+      36
+     ],
+     "solid": [
+      [
+       -1.09,
+       -0.42,
+       1.09,
+       0.42
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_pallet_totes_2",
+     "picture": "PalletTotes",
+     "at": [
+      -10.6,
+      36
+     ],
+     "solid": [
+      [
+       -0.51,
+       -0.39,
+       0.51,
+       0.39
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bollards_1",
+     "picture": "Bollards",
+     "at": [
+      -39.8,
+      37.6
+     ],
+     "solid": [
+      [
+       -1.51,
+       -0.07,
+       1.51,
+       0.07
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_barrels_2",
+     "picture": "Barrels",
+     "at": [
+      -37.6,
+      38
+     ],
+     "solid": [
+      [
+       -0.63,
+       -0.24,
+       0.63,
+       0.24
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_plant_totes_1",
+     "picture": "PlantTotes",
+     "at": [
+      -27.8,
+      40.4
+     ],
+     "solid": [
+      [
+       -1.27,
+       -0.33,
+       1.27,
+       0.33
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_crates_few_1",
+     "picture": "CratesFew",
+     "at": [
+      -12.2,
+      47.4
+     ],
+     "solid": [
+      [
+       -0.93,
+       -0.21,
+       0.93,
+       0.21
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_pallet_cartons_1",
+     "picture": "PalletCartons",
+     "at": [
+      -24.6,
+      47.6
+     ],
+     "solid": [
+      [
+       -0.51,
+       -0.39,
+       0.51,
+       0.39
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_hand_truck_1",
+     "picture": "HandTruck",
+     "at": [
+      -37.2,
+      48
+     ],
+     "solid": [
+      [
+       -0.43,
+       -0.18,
+       0.43,
+       0.18
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_sacks_2",
+     "picture": "Sacks",
+     "at": [
+      -38.4,
+      55
+     ],
+     "solid": [
+      [
+       -0.79,
+       -0.31,
+       0.79,
+       0.31
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_barrels_3",
+     "picture": "Barrels",
+     "at": [
+      -42.4,
+      83
+     ],
+     "solid": [
+      [
+       -0.63,
+       -0.24,
+       0.63,
+       0.24
+      ]
+     ],
+     "lamps": []
+    }
+   ]
+  },
+  {
+   "prefab": "FinnigansSquare",
+   "buildings": [
+    {
+     "id": "street.finnigans_bench_1",
+     "picture": "Bench",
+     "at": [
+      -95,
+      36.4
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.17,
+       0.9,
+       0.17
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_planter_bench_1",
+     "picture": "PlanterBench",
+     "at": [
+      -77.6,
+      36.4
+     ],
+     "solid": [
+      [
+       -1.4,
+       -0.26,
+       1.4,
+       0.26
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_kiosk_1",
+     "picture": "Kiosk",
+     "at": [
+      -114,
+      36.6
+     ],
+     "solid": [
+      [
+       -1.5,
+       -0.32,
+       1.5,
+       0.32
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bed_hydrangea_1",
+     "picture": "BedHydrangea",
+     "at": [
+      -108.2,
+      36.6
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bed_hydrangea_2",
+     "picture": "BedHydrangea",
+     "at": [
+      -92,
+      36.6
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bus_shelter_1",
+     "picture": "BusShelter",
+     "at": [
+      -74.6,
+      37
+     ],
+     "solid": [
+      [
+       -2.11,
+       -0.57,
+       2.11,
+       0.57
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_hydrant_1",
+     "picture": "Hydrant",
+     "at": [
+      -114.6,
+      47.2
+     ],
+     "solid": [
+      [
+       -0.3,
+       -0.21,
+       0.3,
+       0.21
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_news_boxes_1",
+     "picture": "NewsBoxes",
+     "at": [
+      -58.8,
+      48.6
+     ],
+     "solid": [
+      [
+       -0.84,
+       -0.13,
+       0.84,
+       0.13
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bikes_1",
+     "picture": "Bikes",
+     "at": [
+      -42.6,
+      48.6
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.64,
+       0.9,
+       0.64
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_sandwich_1",
+     "picture": "Sandwich",
+     "at": [
+      -140,
+      48.7
+     ],
+     "solid": [
+      [
+       -0.32,
+       -0.13,
+       0.32,
+       0.13
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bench_2",
+     "picture": "Bench",
+     "at": [
+      -69.4,
+      48.8
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.17,
+       0.9,
+       0.17
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_cafe_plain_1",
+     "picture": "CafePlain",
+     "at": [
+      -108.8,
+      49.3
+     ],
+     "solid": [
+      [
+       -0.76,
+       -0.21,
+       0.76,
+       0.21
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_cafe_navy_1",
+     "picture": "CafeNavy",
+     "at": [
+      -112.4,
+      49.4
+     ],
+     "solid": [
+      [
+       -0.97,
+       -0.62,
+       0.97,
+       0.62
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_cafe_navy_2",
+     "picture": "CafeNavy",
+     "at": [
+      -95.8,
+      49.4
+     ],
+     "solid": [
+      [
+       -0.97,
+       -0.62,
+       0.97,
+       0.62
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_cafe_navy_3",
+     "picture": "CafeNavy",
+     "at": [
+      -92.2,
+      49.4
+     ],
+     "solid": [
+      [
+       -0.97,
+       -0.62,
+       0.97,
+       0.62
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_notice_board_1",
+     "picture": "NoticeBoard",
+     "at": [
+      -79.4,
+      49.8
+     ],
+     "solid": [
+      [
+       -0.74,
+       -0.09,
+       0.74,
+       0.09
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_post_box_1",
+     "picture": "PostBox",
+     "at": [
+      -115.9,
+      51
+     ],
+     "solid": [
+      [
+       -0.3,
+       -0.18,
+       0.3,
+       0.18
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_planter_square_1",
+     "picture": "PlanterSquare",
+     "at": [
+      -81.9,
+      51.8
+     ],
+     "solid": [
+      [
+       -0.3,
+       -0.19,
+       0.3,
+       0.19
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_hedge_tall_ns_1",
+     "picture": "HedgeTallNs",
+     "at": [
+      -64.8,
+      54
+     ],
+     "solid": [
+      [
+       -0.36,
+       -1.51,
+       0.36,
+       1.51
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_planter_square_2",
+     "picture": "PlanterSquare",
+     "at": [
+      -89.4,
+      54.8
+     ],
+     "solid": [
+      [
+       -0.3,
+       -0.19,
+       0.3,
+       0.19
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_planter_square_3",
+     "picture": "PlanterSquare",
+     "at": [
+      -81.9,
+      57.8
+     ],
+     "solid": [
+      [
+       -0.3,
+       -0.19,
+       0.3,
+       0.19
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_planter_square_4",
+     "picture": "PlanterSquare",
+     "at": [
+      -89.4,
+      60.4
+     ],
+     "solid": [
+      [
+       -0.3,
+       -0.19,
+       0.3,
+       0.19
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bandstand_1",
+     "picture": "Bandstand",
+     "at": [
+      -85.65,
+      73.4
+     ],
+     "solid": [
+      [
+       -3.08,
+       -2.19,
+       3.08,
+       2.19
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bench_3",
+     "picture": "Bench",
+     "at": [
+      -90.8,
+      73.7
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.17,
+       0.9,
+       0.17
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_fountain_1",
+     "picture": "Fountain",
+     "at": [
+      -63.4,
+      74
+     ],
+     "solid": [
+      [
+       -1.76,
+       -1.13,
+       1.76,
+       1.13
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bed_rose_1",
+     "picture": "BedRose",
+     "at": [
+      -88.8,
+      77.8
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bed_perennial_1",
+     "picture": "BedPerennial",
+     "at": [
+      -82.4,
+      77.8
+     ],
+     "solid": [],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_flagpole_1",
+     "picture": "Flagpole",
+     "at": [
+      -90,
+      78.6
+     ],
+     "solid": [
+      [
+       -0.87,
+       -0.08,
+       0.87,
+       0.08
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_oilskin_line_1",
+     "picture": "OilskinLine",
+     "at": [
+      -144.8,
+      79.1
+     ],
+     "solid": [
+      [
+       -1.28,
+       -0.15,
+       1.28,
+       0.15
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_hedge_low_ew_1",
+     "picture": "HedgeLowEw",
+     "at": [
+      -133.4,
+      79.4
+     ],
+     "solid": [
+      [
+       -2,
+       -0.36,
+       2,
+       0.36
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bikes_2",
+     "picture": "Bikes",
+     "at": [
+      -76.6,
+      83
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.64,
+       0.9,
+       0.64
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bins_1",
+     "picture": "Bins",
+     "at": [
+      -123,
+      83.6
+     ],
+     "solid": [
+      [
+       -0.57,
+       -0.17,
+       0.57,
+       0.17
+      ]
+     ],
+     "lamps": []
+    }
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -157,
+    37.8
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -150.4,
+    95
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -146,
+    95
+   ]
+  },
+  {
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -141.4,
+    95
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -136.6,
+    95
+   ]
+  },
+  {
+   "species": "RedSpruce",
+   "stage": "mature",
+   "variant": 2,
+   "at": [
+    -132.4,
+    95
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -113.4,
+    95
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -109,
+    95
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -96.8,
+    95
+   ]
+  },
+  {
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -63.4,
+    95
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -44.2,
+    95
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -10.8,
+    69.6
+   ]
+  },
+  {
+   "species": "AppleTree",
+   "stage": "mature",
+   "variant": 3,
+   "at": [
+    -136.6,
+    77.4
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -63.4,
+    77.8
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -91.1,
+    76.6
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -78.6,
+    77
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -79,
+    69.2
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -60.4,
+    77.2
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -61.4,
+    67.6
+   ]
+  },
+  {
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "variant": 0,
+   "at": [
+    -65,
+    59.4
+   ]
+  },
+  {
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "variant": 3,
+   "at": [
+    -80.4,
+    51
+   ]
+  },
+  {
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "variant": 2,
+   "at": [
+    -65.8,
+    51
+   ]
+  },
+  {
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -149.4,
+    37.9
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -139.2,
+    37.9
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -129.4,
+    37.9
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -119,
+    37.9
+   ]
+  },
+  {
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -109.6,
+    37.9
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -90.8,
+    37.9
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -80.6,
+    37.9
+   ]
+  },
+  {
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -70.8,
+    37.9
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -60.6,
+    37.9
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -50.4,
+    37.9
+   ]
+  },
+  {
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 3,
+   "at": [
+    -42.6,
+    37.7
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -100,
+    37.9
+   ]
+  },
+  {
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -153.2,
+    70.2
+   ]
+  },
+  {
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -101.372,
+    99.843
+   ]
+  },
+  {
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "variant": 3,
+   "at": [
+    -90.228,
+    99.796
+   ]
+  }
+ ]
+}

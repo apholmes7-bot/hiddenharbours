@@ -90714,6 +90714,7 @@ MonoBehaviour:
     ChangeHours: 6
     GustChangeHours: 0.4
     CalmMaxStrength: 5.7
+  _windProfileAsset: {fileID: 11400000, guid: 3dfe5856dda1456591c2b406aeef12e1, type: 2}
   _channelAxis: {x: 1, y: 0}
   _currentFactor: 25
   _activeCurrentProfile:

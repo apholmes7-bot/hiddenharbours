@@ -225,7 +225,8 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class WorldLayoutTests
     {
         const string Nmc = "region.nine_mile_creek", StP = "region.st_peters", Rp = "region.rice_point",
-                     Ew = "region.east_water", Cmb = "region.cumberland", Sw = "region.south_water";
+                     Ew = "region.east_water", Cmb = "region.cumberland", Sw = "region.south_water",
+                     Fin = "region.finnigans_landing";
 
         static WorldMap Map()
         {
@@ -237,11 +238,11 @@ namespace HiddenHarbours.Tests.EditMode
         static WorldFrame Built() => Map().BuildFrame();
 
         [Test]
-        public void TheMap_ListsTheSixPlayableRegions_EachWithAUsableExtent()
+        public void TheMap_ListsTheSevenPlayableRegions_EachWithAUsableExtent()
         {
             WorldMap map = Map();
             Assert.That(map.Regions.All(r => r != null && r.HasUsableExtent), Is.True);
-            Assert.That(map.Regions.Select(r => r.Id), Is.EquivalentTo(new[] { Nmc, StP, Rp, Ew, Cmb, Sw }));
+            Assert.That(map.Regions.Select(r => r.Id), Is.EquivalentTo(new[] { Nmc, StP, Rp, Ew, Cmb, Sw, Fin }));
         }
 
         [Test]
@@ -257,6 +258,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 { Key(Nmc, StP), 340f }, { Key(Nmc, Rp), 360f }, { Key(Nmc, Cmb), 760f }, { Key(Nmc, Sw), 760f },
                 { Key(Rp, Sw), 760f }, { Key(StP, Ew), 480f }, { Key(StP, Sw), 180f },
+                { Key(Cmb, Fin), 342f },
             };
             var actual = Built().Seams().ToDictionary(s => Key(s.RegionA, s.RegionB), s => s.Length);
             Assert.That(actual.Keys, Is.EquivalentTo(expected.Keys));
@@ -348,7 +350,11 @@ namespace HiddenHarbours.Tests.EditMode
             Expect(Rp, RegionEdge.North, false);
             Expect(Cmb, RegionEdge.South, true);  // the creek's north beach
             Expect(Cmb, RegionEdge.West, false);
-            Expect(Cmb, RegionEdge.East, false);
+            Expect(Cmb, RegionEdge.East, true);   // the city: Rocky Point's road and the water under the river bridge
+            Expect(Fin, RegionEdge.West, true);   // Cumberland
+            Expect(Fin, RegionEdge.South, false); // Harbour Mouth is not on the map yet
+            Expect(Fin, RegionEdge.East, false);
+            Expect(Fin, RegionEdge.North, false);
             Expect(Cmb, RegionEdge.North, false);
         }
 

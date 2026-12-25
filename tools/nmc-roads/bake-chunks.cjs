@@ -1,6 +1,6 @@
 /* NMC roads (H4): bake the road floor's chunks from road / path kit v4, through the kit's public API only.
 
-     node tools/nmc-roads/bake-chunks.cjs <outDir> [--window <chunks>] [--only <cx0>,<cy0>,<cx1>,<cy1>] [--measure] [--albedo]
+     node tools/nmc-roads/bake-chunks.cjs <outDir> [--network <file>] [--window <chunks>] [--part i/n | --join n] [--only <cx0>,<cy0>,<cx1>,<cy1>] [--measure] [--albedo]
 
    The owner's ruling (Q1 a): bake v4's chunks with the kit as is, stream the ones the camera sees. The kit
    is loaded byte for byte from docs/art/rigs/road-path-kit-v4/ and run as its own scenes run it
@@ -49,11 +49,14 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = req
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const KIT = path.join(ROOT, 'docs/art/rigs/road-path-kit-v4');
-const NETWORK = path.join(ROOT, 'Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json');
+// --network <file> bakes another region's streets; its file then says where its grid lies (frame: {origin, grid})
+const OTHER = process.argv.includes('--network') ? path.resolve(process.argv[process.argv.indexOf('--network') + 1]) : null;
+const NETWORK = OTHER || path.join(ROOT, 'Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json');
+const FRAME = OTHER ? JSON.parse(fs.readFileSync(OTHER, 'utf8')).frame : { origin: { x: -380, y: 280 }, grid: { w: 95, h: 70 } };
 const LOAD = ['lib/pixelLanguage.js', 'lib/pxKit.js', 'lib/pxKit2.js', 'lib/weatherSky.js', 'lib/terrainLight4.js', 'lib/pxKit8.js', 'lib/terrainLight5.js', 'roadPathRig4.js'];
 
 // G3's ground grid (tools/nmc-walls/g3.cjs: 1520 x 1120 texels at 2 a metre, x from -380, rows from y 280)
-const ORIGIN = { x: -380, y: 280 }, CHUNK_M = 8, GRID = { w: 95, h: 70 };
+const ORIGIN = FRAME.origin, CHUNK_M = 8, GRID = FRAME.grid;
 const PPM = 32, SIZE = CHUNK_M * PPM, SEED = 7;
 const TUNABLES = {
   windowChunks: 8,       // a window's owned chunks per side at most (memory: about 2.3 GB a window at 8)
@@ -72,12 +75,35 @@ const NEAR_METRES = (REACH + LIFT_PX) / PPM;   // a chunk the relight reads lies
 const FACE = 170, FACE_AIR = 85;    // the role (light G) of a face, and of one under a deck (floor 255, none 0)
 
 // ---- the kit ------------------------------------------------------------------------------------------------
+/* The kit's splat tries every chord of a route for every texel, which is most of a bake. Here each 32 px tile first drops the chords that
+   cannot be nearest to any texel in it, and the kit's own loop runs over the rest in the kit's own order: the same nearest chord, so the
+   same bytes. The kit's file is read and hashed as it is. */
+function prune(src) {
+  const put = (a, b) => { if (src.split(a).length !== 2) throw new Error('the kit changed under the pruned splat: ' + a); src = src.replace(a, () => b); };
+  put("    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {\n      const px = x + 0.5, py = y + 0.5;\n      let best = 1e18, bc = 0;\n      for (let c = 0; c < nc - 1; c++) {",
+    `    const near = new Float64Array(nc), keep = new Int32Array(nc), T = 32, HALF = T * Math.SQRT1_2 + 1;
+    for (let ty0 = y0; ty0 <= y1; ty0 += T) for (let tx0 = x0; tx0 <= x1; tx0 += T) {
+      const mx = tx0 + T / 2, my = ty0 + T / 2; let least = 1e18, nk = 0;
+      for (let c = 0; c < nc - 1; c++) {
+        const ax = X[cx[c]], ay = Y[cx[c]], dx = X[cx[c + 1]] - ax, dy = Y[cx[c + 1]] - ay, L2 = dx * dx + dy * dy || 1e-6;
+        let t = ((mx - ax) * dx + (my - ay) * dy) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t; near[c] = Math.hypot(ax + dx * t - mx, ay + dy * t - my); if (near[c] < least) least = near[c];
+      }
+      if (least > reach + 13 + HALF) continue;
+      for (let c = 0; c < nc - 1; c++) if (near[c] <= least + 2 * HALF) keep[nk++] = c;
+    for (let y = ty0; y <= Math.min(y1, ty0 + T - 1); y++) for (let x = tx0; x <= Math.min(x1, tx0 + T - 1); x++) {
+      const px = x + 0.5, py = y + 0.5;
+      let best = 1e18, bc = 0;
+      for (let m = 0; m < nk; m++) { const c = keep[m];`);
+  put("  /* round union of two signed fields", "  /* round union of two signed fields"); const end = src.indexOf('  /* round union of two signed fields'), tail = '    }\n  }\n';
+  if (src.slice(end - tail.length, end) !== tail) throw new Error('the kit changed under the pruned splat: its end');
+  return src.slice(0, end - tail.length) + '    } }\n  }\n' + src.slice(end);
+}
 function loadKit() {
   const rigSha256 = {};
   for (const f of LOAD) {
     const file = path.join(KIT, f), src = fs.readFileSync(file);
     rigSha256[f] = crypto.createHash('sha256').update(src).digest('hex');
-    vm.runInThisContext(src.toString('utf8'), { filename: file });
+    vm.runInThisContext(f === 'roadPathRig4.js' ? prune(src.toString('utf8')) : src.toString('utf8'), { filename: file });
   }
   const g = globalThis, kit = { RK: g.RoadKit4, K8: g.PxKit8, TL: g.TerrainLight5, K: g.PxKit, rigSha256 };
   if (!kit.RK || !kit.K8 || !kit.TL || !kit.K) throw new Error('the kit did not load');
@@ -122,7 +148,7 @@ function checkCarriageways(RK, net, routes, wx, wy) {
 // Q4, 10-24) follow the routes, so a route's index in the kit, and with it its seed, is the same with or without them
 // The fuel stop's lot (NMC H9, the owner's 11-14) follows them too, its routes overriding their class's group, priority,
 // strength, lift, wear, rag, camber and marks. Public roads and flares may also override priority.
-const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks'];
+const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks', 'crosswalk', 'crown', 'ruts', 'zone', 'stop', 'walkSurf'];
 // the lot's groups the paint lands on: its asphalt and its flush concrete (not the raised islands or the kerbed walk)
 const FORECOURT_PAINTED = new Set(['fc_asphalt', 'fc_slab']);
 const FORECOURT_MARK0 = 57000;      // the paint's mark ids: past the kit's own (edge 1.., centre 20001.., crosswalk 50000.., stop 56000..)
@@ -458,8 +484,19 @@ function main() {
   console.log(`network ${networkSha256.slice(0, 12)}: ${routes.length} routes; ${roadChunks} chunks within a route's reach; ${wins.length} windows of ${TUNABLES.windowChunks} chunks at most`);
   const albedo = args.includes('--albedo');
   fs.mkdirSync(albedo ? path.join(outDir, 'albedo') : outDir, { recursive: true });
+  // --part i/n bakes every n-th window from the i-th (from 0) and writes RoadFloor.part-i.json; --join n puts the parts' rows back in the windows' order
+  const [part, parts] = arg('--part') ? arg('--part').split('/').map(Number) : [0, 1], join = +arg('--join') || 0;
   const rows = [], measure = args.includes('--measure'), owned = new Map(), aprons = new Map();
-  for (let wi = 0; wi < wins.length; wi++) {
+  if (join) {
+    const read = [...Array(join)].map((_, i) => JSON.parse(fs.readFileSync(path.join(outDir, `RoadFloor.part-${i}.json`), 'utf8')));
+    if (read.some((r) => r.networkSha256 !== networkSha256 || r.windows !== wins.length)) throw new Error('the parts are not of this network and these windows');
+    if (new Set(read.flatMap((r) => r.done)).size !== wins.length) throw new Error('a window was not baked');
+    for (const [, row] of read.flatMap((r) => r.rows).sort((a, b) => a[0] - b[0])) rows.push(row);
+  }
+  const tagged = [], done = [];
+  for (let wi = 0; wi < wins.length && !join; wi++) {
+    if (wi % parts !== part) continue;
+    done.push(wi);
     const win = wins[wi], r = bakeWindow(kit, routes, win, { verifyTips: args.includes('--verify-tips'), apron: measure });
     if (measure) {
       for (const c of r.chunks) owned.set(`${c.cx},${c.cy}`, { win: wi, albedo: c.maps.albedo });
@@ -473,10 +510,11 @@ function main() {
         if (kind !== 'albedo' || albedo) fs.writeFileSync(kind === 'albedo' ? path.join(outDir, 'albedo', name + '.png') : path.join(outDir, name + '_' + kind + '.png'), b);
         row.sha256[kind] = sha(a);
       }
-      rows.push(row);
+      rows.push(row); tagged.push([wi, row]);
     }
     console.log(`window ${win.join(',')} ${r.W}x${r.H}: stubs ${r.stubs}, palettes ${r.palettes}, chunks ${r.chunks.length}; build ${r.tBuild} ms, maps ${r.tBake} ms, chunks ${r.tChunks} ms; rss ${r.rssMB} MB, buffers ${r.abMB} MB`);
   }
+  if (parts > 1) { fs.writeFileSync(path.join(outDir, `RoadFloor.part-${part}.json`), JSON.stringify({ networkSha256, windows: wins.length, done, rows: tagged }) + '\n'); console.log(`part ${part} of ${parts}: ${done.length} windows, ${rows.length} chunks`); return; }
   const out = {
     kit: 'Hidden Harbours road floor (road / path kit v4)', version: 1, driver: 'tools/nmc-roads/bake-chunks.cjs', rigSha256: kit.rigSha256,
     network: path.relative(ROOT, NETWORK).replace(/\\/g, '/'), networkSha256, seed: SEED, size: SIZE, metresPerChunk: CHUNK_M, origin: ORIGIN, grid: GRID, tunables: TUNABLES,

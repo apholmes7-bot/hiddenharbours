@@ -11,6 +11,15 @@ namespace HiddenHarbours.Core
     {
         int WorldSeed { get; }
 
+        /// <summary>The seeds the weather is made from. Every read of wind, fog, sea or swell that takes a seed
+        /// takes this one, so the authored first days are the same for all of them; by default a world has one
+        /// weather, its seed's.</summary>
+        WeatherSeeds WeatherSeeds => WorldSeed;
+
+        /// <summary>The seed a new game takes when <paramref name="drawn"/> came up: itself, or the next whose
+        /// weather is fit to play. A pure function of the number. By default any will do.</summary>
+        int FairSeed(int drawn) => drawn;
+
         /// <summary>The tide profile of the active region. Set when a region is entered.</summary>
         TideProfile ActiveTideProfile { get; set; }
 

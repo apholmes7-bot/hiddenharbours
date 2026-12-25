@@ -1,0 +1,1679 @@
+{
+ "schema": "hidden-harbours/finnigans-buildings@1",
+ "source": "tools/finnigans-landing/buildings.cjs",
+ "note": "at: the foot of the front wall in the region's metres. px, py: that foot in the picture, from the top left. solid, spills, lamps: metres from that foot, x east, y north, z up",
+ "pictures": {
+  "QuayCrane": {
+   "file": "FinnigansQuayCrane.png",
+   "w": 591,
+   "h": 724,
+   "px": 386,
+   "py": 427,
+   "metres": {
+    "w": 10.8,
+    "d": 9.4,
+    "h": 20.5
+   },
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+  },
+  "PublicHouse": {
+   "file": "FinnigansPublicHouse.png",
+   "w": 336,
+   "h": 400,
+   "px": 168,
+   "py": 390,
+   "metres": {
+    "w": 10,
+    "d": 10,
+    "h": 10.95
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs"
+  },
+  "GeneralStore": {
+   "file": "FinnigansGeneralStore.png",
+   "w": 305,
+   "h": 387,
+   "px": 152,
+   "py": 377,
+   "metres": {
+    "w": 9,
+    "d": 9,
+    "h": 10.95
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs"
+  },
+  "Hardware": {
+   "file": "FinnigansHardware.png",
+   "w": 284,
+   "h": 413,
+   "px": 142,
+   "py": 403,
+   "metres": {
+    "w": 8,
+    "d": 9,
+    "h": 9.05
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs"
+  },
+  "FreightShed": {
+   "file": "FinnigansFreightShed.png",
+   "w": 913,
+   "h": 457,
+   "px": 479,
+   "py": 408,
+   "metres": {
+    "w": 26,
+    "d": 13,
+    "h": 9.7
+   },
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+  },
+  "HarbourHotel": {
+   "file": "FinnigansHarbourHotel.png",
+   "w": 776,
+   "h": 731,
+   "px": 388,
+   "py": 680,
+   "metres": {
+    "w": 24,
+    "d": 14,
+    "h": 19.8
+   },
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+  },
+  "Chapel": {
+   "file": "FinnigansChapel.png",
+   "w": 472,
+   "h": 858,
+   "px": 236,
+   "py": 815,
+   "metres": {
+    "w": 14,
+    "d": 22,
+    "h": 31.05
+   },
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+  },
+  "Exchange": {
+   "file": "FinnigansExchange.png",
+   "w": 670,
+   "h": 719,
+   "px": 335,
+   "py": 637,
+   "metres": {
+    "w": 20,
+    "d": 12,
+    "h": 20.9
+   },
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+  },
+  "PostOffice": {
+   "file": "FinnigansPostOffice.png",
+   "w": 298,
+   "h": 390,
+   "px": 149,
+   "py": 379,
+   "metres": {
+    "w": 8.5,
+    "d": 9,
+    "h": 11.4
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "Chandlery": {
+   "file": "FinnigansChandlery.png",
+   "w": 288,
+   "h": 385,
+   "px": 144,
+   "py": 374,
+   "metres": {
+    "w": 8.6,
+    "d": 9,
+    "h": 11.4
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "CornerGrocer": {
+   "file": "FinnigansCornerGrocer.png",
+   "w": 365,
+   "h": 531,
+   "px": 181,
+   "py": 520,
+   "metres": {
+    "w": 11,
+    "d": 11,
+    "h": 13.1
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "ChartShop": {
+   "file": "FinnigansChartShop.png",
+   "w": 332,
+   "h": 613,
+   "px": 167,
+   "py": 602,
+   "metres": {
+    "w": 10,
+    "d": 11,
+    "h": 15.9
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "CustomsHouse": {
+   "file": "FinnigansCustomsHouse.png",
+   "w": 398,
+   "h": 538,
+   "px": 199,
+   "py": 527,
+   "metres": {
+    "w": 12,
+    "d": 10.5,
+    "h": 14.7
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "RopeWarehouse": {
+   "file": "FinnigansRopeWarehouse.png",
+   "w": 436,
+   "h": 576,
+   "px": 218,
+   "py": 565,
+   "metres": {
+    "w": 13,
+    "d": 12,
+    "h": 12.7
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "LampWick": {
+   "file": "FinnigansLampWick.png",
+   "w": 202,
+   "h": 508,
+   "px": 101,
+   "py": 497,
+   "metres": {
+    "w": 6,
+    "d": 10,
+    "h": 13
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "SaltWarehouse": {
+   "file": "FinnigansSaltWarehouse.png",
+   "w": 492,
+   "h": 420,
+   "px": 246,
+   "py": 409,
+   "metres": {
+    "w": 15,
+    "d": 11,
+    "h": 11.7
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "NetLoft": {
+   "file": "FinnigansNetLoft.png",
+   "w": 300,
+   "h": 415,
+   "px": 150,
+   "py": 404,
+   "metres": {
+    "w": 9,
+    "d": 9.5,
+    "h": 12.4
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "BrickTerrace": {
+   "file": "FinnigansBrickTerrace.png",
+   "w": 662,
+   "h": 370,
+   "px": 331,
+   "py": 357,
+   "metres": {
+    "w": 20,
+    "d": 9,
+    "h": 10.7
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "GableFlats": {
+   "file": "FinnigansGableFlats.png",
+   "w": 252,
+   "h": 508,
+   "px": 126,
+   "py": 497,
+   "metres": {
+    "w": 7,
+    "d": 9.5,
+    "h": 12.5
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "RowNavy": {
+   "file": "FinnigansRowNavy.png",
+   "w": 184,
+   "h": 367,
+   "px": 92,
+   "py": 354,
+   "metres": {
+    "w": 5.4,
+    "d": 8.5,
+    "h": 8.4
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "RowOchre": {
+   "file": "FinnigansRowOchre.png",
+   "w": 186,
+   "h": 354,
+   "px": 93,
+   "py": 341,
+   "metres": {
+    "w": 5.4,
+    "d": 8.5,
+    "h": 10.2
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "RowRose": {
+   "file": "FinnigansRowRose.png",
+   "w": 184,
+   "h": 433,
+   "px": 92,
+   "py": 420,
+   "metres": {
+    "w": 5.4,
+    "d": 8.5,
+    "h": 11.1
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "RowTeal": {
+   "file": "FinnigansRowTeal.png",
+   "w": 186,
+   "h": 381,
+   "px": 93,
+   "py": 368,
+   "metres": {
+    "w": 5.4,
+    "d": 8.5,
+    "h": 9.8
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "StairFlats": {
+   "file": "FinnigansStairFlats.png",
+   "w": 362,
+   "h": 571,
+   "px": 181,
+   "py": 560,
+   "metres": {
+    "w": 11,
+    "d": 10,
+    "h": 16.3
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "DryGoods": {
+   "file": "FinnigansDryGoods.png",
+   "w": 270,
+   "h": 457,
+   "px": 135,
+   "py": 446,
+   "metres": {
+    "w": 7.5,
+    "d": 10,
+    "h": 10.9
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "DoubleShop": {
+   "file": "FinnigansDoubleShop.png",
+   "w": 426,
+   "h": 507,
+   "px": 213,
+   "py": 496,
+   "metres": {
+    "w": 13,
+    "d": 10,
+    "h": 12.95
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "BakerRow": {
+   "file": "FinnigansBakerRow.png",
+   "w": 268,
+   "h": 398,
+   "px": 134,
+   "py": 387,
+   "metres": {
+    "w": 8,
+    "d": 9,
+    "h": 11.6
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "HarbourPrint": {
+   "file": "FinnigansHarbourPrint.png",
+   "w": 302,
+   "h": 448,
+   "px": 151,
+   "py": 437,
+   "metres": {
+    "w": 9,
+    "d": 10,
+    "h": 11.45
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "ChandlersRow": {
+   "file": "FinnigansChandlersRow.png",
+   "w": 304,
+   "h": 464,
+   "px": 152,
+   "py": 453,
+   "metres": {
+    "w": 9,
+    "d": 9,
+    "h": 14.6
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  },
+  "Library": {
+   "file": "FinnigansLibrary.png",
+   "w": 506,
+   "h": 511,
+   "px": 253,
+   "py": 447,
+   "metres": {
+    "w": 15,
+    "d": 11,
+    "h": 12.8
+   },
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+  }
+ },
+ "rows": [
+  {
+   "prefab": "FinnigansFrontRow",
+   "buildings": [
+    {
+     "id": "building.finnigans_quay_crane",
+     "picture": "QuayCrane",
+     "at": [
+      -22,
+      37
+     ],
+     "solid": [
+      [
+       -5.5,
+       -3.12,
+       -4.3,
+       -2.12
+      ],
+      [
+       -5.5,
+       2.12,
+       -4.3,
+       3.12
+      ],
+      [
+       4.3,
+       -3.12,
+       5.5,
+       -2.12
+      ],
+      [
+       4.3,
+       2.12,
+       5.5,
+       3.12
+      ]
+     ],
+     "sort": -3.02,
+     "glass": {
+      "file": "FinnigansQuayCraneGlass.png",
+      "w": 177,
+      "h": 80,
+      "px": 84,
+      "py": 300
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "work lamp",
+       "x": -1.53,
+       "y": -1.2,
+       "z": 11.8,
+       "ground": true
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_public_house",
+     "picture": "PublicHouse",
+     "at": [
+      -146.8,
+      50
+     ],
+     "solid": [
+      [
+       -5,
+       0,
+       5,
+       6.43
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansPublicHouseGlass.png",
+      "w": 299,
+      "h": 141,
+      "px": 150,
+      "py": 168
+     },
+     "spills": [
+      {
+       "x": -2.36,
+       "glass": 1.5
+      },
+      {
+       "x": 2.3,
+       "glass": 1.5
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "wall lamp",
+       "x": -2.5,
+       "y": -0.36,
+       "z": 4.31,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 2.5,
+       "y": -0.36,
+       "z": 4.31,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_general_store",
+     "picture": "GeneralStore",
+     "at": [
+      -137,
+      50
+     ],
+     "solid": [
+      [
+       -4.5,
+       0,
+       4.5,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansGeneralStoreGlass.png",
+      "w": 268,
+      "h": 212,
+      "px": 134,
+      "py": 239
+     },
+     "spills": [
+      {
+       "x": 0.03,
+       "glass": 2.19
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "wall lamp",
+       "x": -2.25,
+       "y": -0.36,
+       "z": 4.31,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 2.25,
+       "y": -0.36,
+       "z": 4.31,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_hardware",
+     "picture": "Hardware",
+     "at": [
+      -128.2,
+      50
+     ],
+     "solid": [
+      [
+       -4,
+       0,
+       4,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansHardwareGlass.png",
+      "w": 235,
+      "h": 132,
+      "px": 117,
+      "py": 159
+     },
+     "spills": [
+      {
+       "x": 0,
+       "glass": 8.88
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "wall lamp",
+       "x": -2,
+       "y": -0.36,
+       "z": 4.31,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 2,
+       "y": -0.36,
+       "z": 4.31,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_freight_shed",
+     "picture": "FreightShed",
+     "at": [
+      -22.6,
+      51
+     ],
+     "solid": [
+      [
+       -13,
+       0,
+       13,
+       8.24
+      ],
+      [
+       -14.97,
+       -1.5,
+       12.66,
+       0
+      ]
+     ],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -12.44,
+       "y": -0.51,
+       "z": 4.67,
+       "ground": true
+      },
+      {
+       "kind": "gooseneck",
+       "x": -7.25,
+       "y": -0.51,
+       "z": 4.67,
+       "ground": true
+      },
+      {
+       "kind": "gooseneck",
+       "x": -2.06,
+       "y": -0.51,
+       "z": 4.67,
+       "ground": true
+      },
+      {
+       "kind": "gooseneck",
+       "x": 3.16,
+       "y": -0.51,
+       "z": 4.67,
+       "ground": true
+      },
+      {
+       "kind": "gooseneck",
+       "x": 8.34,
+       "y": -0.51,
+       "z": 4.67,
+       "ground": true
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_harbour_hotel",
+     "picture": "HarbourHotel",
+     "at": [
+      -102.4,
+      52
+     ],
+     "solid": [
+      [
+       -12,
+       0,
+       12,
+       7.24
+      ],
+      [
+       -4,
+       -1.56,
+       3.97,
+       0
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansHarbourHotelGlass.png",
+      "w": 718,
+      "h": 519,
+      "px": 359,
+      "py": 536
+     },
+     "spills": [
+      {
+       "x": -7.52,
+       "glass": 6.36
+      },
+      {
+       "x": -0.02,
+       "glass": 3.05
+      },
+      {
+       "x": 7.48,
+       "glass": 6.36
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "wall lamp",
+       "x": -6,
+       "y": -0.23,
+       "z": 2.5,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 6,
+       "y": -0.23,
+       "z": 2.5,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": -9,
+       "y": -0.23,
+       "z": 2.5,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 9,
+       "y": -0.23,
+       "z": 2.5,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_chapel",
+     "picture": "Chapel",
+     "at": [
+      -73.4,
+      52
+     ],
+     "solid": [
+      [
+       -7,
+       0,
+       7,
+       7.24
+      ],
+      [
+       -7.34,
+       -1.31,
+       7.31,
+       0
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansChapelGlass.png",
+      "w": 360,
+      "h": 276,
+      "px": 180,
+      "py": 305
+     },
+     "spills": [
+      {
+       "x": -5.17,
+       "glass": 1.33
+      },
+      {
+       "x": 5.14,
+       "glass": 1.33
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "wall lamp",
+       "x": -3.34,
+       "y": -0.23,
+       "z": 2.75,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 3.34,
+       "y": -0.23,
+       "z": 2.75,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_exchange",
+     "picture": "Exchange",
+     "at": [
+      -50.6,
+      52
+     ],
+     "solid": [
+      [
+       -10,
+       0,
+       10,
+       7.24
+      ],
+      [
+       -4.59,
+       -2.53,
+       4.56,
+       0
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansExchangeGlass.png",
+      "w": 564,
+      "h": 409,
+      "px": 282,
+      "py": 436
+     },
+     "spills": [
+      {
+       "x": -6.82,
+       "glass": 3.2
+      },
+      {
+       "x": -0.02,
+       "glass": 1.11
+      },
+      {
+       "x": 6.78,
+       "glass": 3.2
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "wall lamp",
+       "x": -2.16,
+       "y": -0.23,
+       "z": 2.55,
+       "ground": false
+      },
+      {
+       "kind": "wall lamp",
+       "x": 2.16,
+       "y": -0.23,
+       "z": 2.55,
+       "ground": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefab": "FinnigansUpperStreet",
+   "buildings": [
+    {
+     "id": "building.finnigans_post_office",
+     "picture": "PostOffice",
+     "at": [
+      -147.55,
+      68.5
+     ],
+     "solid": [
+      [
+       -4.25,
+       0,
+       4.25,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansPostOfficeGlass.png",
+      "w": 219,
+      "h": 146,
+      "px": 111,
+      "py": 170
+     },
+     "spills": [
+      {
+       "x": -1.05,
+       "glass": 4.66
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -1.03,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 1.03,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_chandlery",
+     "picture": "Chandlery",
+     "at": [
+      -138.8,
+      68.5
+     ],
+     "solid": [
+      [
+       -4.3,
+       0,
+       4.3,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansChandleryGlass.png",
+      "w": 254,
+      "h": 198,
+      "px": 128,
+      "py": 225
+     },
+     "spills": [
+      {
+       "x": -0.04,
+       "glass": 9.2
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -1.97,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 1.97,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_corner_grocer",
+     "picture": "CornerGrocer",
+     "at": [
+      -129,
+      68.5
+     ],
+     "solid": [
+      [
+       -5.5,
+       0,
+       5.5,
+       7.07
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansCornerGrocerGlass.png",
+      "w": 309,
+      "h": 219,
+      "px": 161,
+      "py": 246
+     },
+     "spills": [
+      {
+       "x": -4.55,
+       "glass": 0.22
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -3.75,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 1.34,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_chart_shop",
+     "picture": "ChartShop",
+     "at": [
+      -109.8,
+      68.5
+     ],
+     "solid": [
+      [
+       -5,
+       0,
+       5,
+       7.07
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansChartShopGlass.png",
+      "w": 205,
+      "h": 291,
+      "px": 152,
+      "py": 315
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -0.97,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_customs_house",
+     "picture": "CustomsHouse",
+     "at": [
+      -98.4,
+      68.5
+     ],
+     "solid": [
+      [
+       -6,
+       0,
+       6,
+       6.75
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansCustomsHouseGlass.png",
+      "w": 347,
+      "h": 284,
+      "px": 172,
+      "py": 314
+     },
+     "spills": [],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_rope_warehouse",
+     "picture": "RopeWarehouse",
+     "at": [
+      -52.8,
+      68.5
+     ],
+     "solid": [
+      [
+       -6.5,
+       0,
+       6.5,
+       7.71
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansRopeWarehouseGlass.png",
+      "w": 378,
+      "h": 210,
+      "px": 188,
+      "py": 237
+     },
+     "spills": [
+      {
+       "x": -3.36,
+       "glass": 1.13
+      }
+     ],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_lamp_wick",
+     "picture": "LampWick",
+     "at": [
+      -43,
+      68.5
+     ],
+     "solid": [
+      [
+       -3,
+       0,
+       3,
+       6.43
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansLampWickGlass.png",
+      "w": 171,
+      "h": 215,
+      "px": 85,
+      "py": 242
+     },
+     "spills": [
+      {
+       "x": 0,
+       "glass": 6.54
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -2.34,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 2.34,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_salt_warehouse",
+     "picture": "SaltWarehouse",
+     "at": [
+      -28.6,
+      68.5
+     ],
+     "solid": [
+      [
+       -7.5,
+       0,
+       7.5,
+       7.07
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansSaltWarehouseGlass.png",
+      "w": 456,
+      "h": 137,
+      "px": 228,
+      "py": 164
+     },
+     "spills": [
+      {
+       "x": -6.64,
+       "glass": 1.13
+      },
+      {
+       "x": -0.02,
+       "glass": 2.51
+      },
+      {
+       "x": 5.75,
+       "glass": 2.26
+      }
+     ],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_net_loft",
+     "picture": "NetLoft",
+     "at": [
+      -16.4,
+      68.5
+     ],
+     "solid": [
+      [
+       -4.5,
+       0,
+       4.5,
+       6.11
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansNetLoftGlass.png",
+      "w": 216,
+      "h": 102,
+      "px": 108,
+      "py": 226
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -2.53,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 2.53,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefab": "FinnigansBackRow",
+   "buildings": [
+    {
+     "id": "building.finnigans_brick_terrace",
+     "picture": "BrickTerrace",
+     "at": [
+      -141.6,
+      84.5
+     ],
+     "solid": [
+      [
+       -10,
+       0,
+       10,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansBrickTerraceGlass.png",
+      "w": 547,
+      "h": 203,
+      "px": 296,
+      "py": 211
+     },
+     "spills": [
+      {
+       "x": -8.31,
+       "glass": 1.48
+      },
+      {
+       "x": -0.02,
+       "glass": 2.96
+      },
+      {
+       "x": 6.08,
+       "glass": 0.64
+      }
+     ],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_gable_flats",
+     "picture": "GableFlats",
+     "at": [
+      -127.7,
+      84.5
+     ],
+     "solid": [
+      [
+       -3.5,
+       0,
+       3.5,
+       6.11
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansGableFlatsGlass.png",
+      "w": 153,
+      "h": 232,
+      "px": 84,
+      "py": 265
+     },
+     "spills": [],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_row_navy",
+     "picture": "RowNavy",
+     "at": [
+      -112.1,
+      84.5
+     ],
+     "solid": [
+      [
+       -2.7,
+       0,
+       2.7,
+       5.46
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_row_ochre",
+     "picture": "RowOchre",
+     "at": [
+      -106.7,
+      84.5
+     ],
+     "solid": [
+      [
+       -2.7,
+       0,
+       2.7,
+       5.46
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansRowOchreGlass.png",
+      "w": 44,
+      "h": 24,
+      "px": 22,
+      "py": 205
+     },
+     "spills": [],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_row_rose",
+     "picture": "RowRose",
+     "at": [
+      -101.3,
+      84.5
+     ],
+     "solid": [
+      [
+       -2.7,
+       0,
+       2.7,
+       5.46
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansRowRoseGlass.png",
+      "w": 129,
+      "h": 160,
+      "px": 64,
+      "py": 205
+     },
+     "spills": [],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_row_teal",
+     "picture": "RowTeal",
+     "at": [
+      -95.9,
+      84.5
+     ],
+     "solid": [
+      [
+       -2.7,
+       0,
+       2.7,
+       5.46
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansRowTealGlass.png",
+      "w": 115,
+      "h": 154,
+      "px": 65,
+      "py": 199
+     },
+     "spills": [],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_stair_flats",
+     "picture": "StairFlats",
+     "at": [
+      -72.1,
+      84.5
+     ],
+     "solid": [
+      [
+       -5.5,
+       0,
+       5.5,
+       6.43
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansStairFlatsGlass.png",
+      "w": 264,
+      "h": 268,
+      "px": 132,
+      "py": 298
+     },
+     "spills": [
+      {
+       "x": -3.67,
+       "glass": 1.29
+      },
+      {
+       "x": 3.64,
+       "glass": 1.24
+      }
+     ],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_dry_goods",
+     "picture": "DryGoods",
+     "at": [
+      -62.55,
+      84.5
+     ],
+     "solid": [
+      [
+       -3.75,
+       0,
+       3.75,
+       6.43
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansDryGoodsGlass.png",
+      "w": 24,
+      "h": 39,
+      "px": -68,
+      "py": 163
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -1.97,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 1.97,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_double_shop",
+     "picture": "DoubleShop",
+     "at": [
+      -52,
+      84.5
+     ],
+     "solid": [
+      [
+       -6.5,
+       0,
+       6.5,
+       6.43
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansDoubleShopGlass.png",
+      "w": 378,
+      "h": 210,
+      "px": 198,
+      "py": 242
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -5.59,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": -2,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 2.56,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 5.03,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_baker_row",
+     "picture": "BakerRow",
+     "at": [
+      -41.2,
+      84.5
+     ],
+     "solid": [
+      [
+       -4,
+       0,
+       4,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansBakerRowGlass.png",
+      "w": 231,
+      "h": 204,
+      "px": 113,
+      "py": 231
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -1.22,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 1.22,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_harbour_print",
+     "picture": "HarbourPrint",
+     "at": [
+      -32.4,
+      84.5
+     ],
+     "solid": [
+      [
+       -4.5,
+       0,
+       4.5,
+       6.43
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansHarbourPrintGlass.png",
+      "w": 268,
+      "h": 205,
+      "px": 134,
+      "py": 232
+     },
+     "spills": [
+      {
+       "x": -0.02,
+       "glass": 9.72
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -2.72,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 2.72,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_chandlers_row",
+     "picture": "ChandlersRow",
+     "at": [
+      -23.1,
+      84.5
+     ],
+     "solid": [
+      [
+       -4.5,
+       0,
+       4.5,
+       5.79
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansChandlersRowGlass.png",
+      "w": 194,
+      "h": 184,
+      "px": 85,
+      "py": 308
+     },
+     "spills": [],
+     "lamps": [
+      {
+       "kind": "gooseneck",
+       "x": -2.34,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      },
+      {
+       "kind": "gooseneck",
+       "x": 2.34,
+       "y": 0,
+       "z": 3.83,
+       "ground": false
+      }
+     ]
+    },
+    {
+     "id": "building.finnigans_row_ochre2",
+     "picture": "RowOchre",
+     "at": [
+      -15.6,
+      84.5
+     ],
+     "solid": [
+      [
+       -2.7,
+       0,
+       2.7,
+       5.46
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansRowOchre2Glass.png",
+      "w": 86,
+      "h": 197,
+      "px": 22,
+      "py": 205
+     },
+     "spills": [
+      {
+       "x": 0.94,
+       "glass": 1.46
+      }
+     ],
+     "lamps": []
+    },
+    {
+     "id": "building.finnigans_library",
+     "picture": "Library",
+     "at": [
+      -85.65,
+      84.9
+     ],
+     "solid": [
+      [
+       -7.5,
+       0,
+       7.5,
+       7.07
+      ],
+      [
+       -2.97,
+       -1.94,
+       2.94,
+       0
+      ]
+     ],
+     "glass": {
+      "file": "FinnigansLibraryGlass.png",
+      "w": 433,
+      "h": 151,
+      "px": 219,
+      "py": 181
+     },
+     "spills": [
+      {
+       "x": -5.06,
+       "glass": 3.12
+      }
+     ],
+     "lamps": [
+      {
+       "kind": "porch",
+       "x": 0,
+       "y": 0,
+       "z": 3.22,
+       "ground": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

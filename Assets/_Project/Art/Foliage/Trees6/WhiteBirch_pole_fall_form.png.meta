@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: 4c1e3b741efbe9d438439fe2230ed179
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 279367993074393255
+    second: WhiteBirch_pole_fall_form_0
+  - first:
+      213: 6956091443648764480
+    second: WhiteBirch_pole_fall_form_1
+  - first:
+      213: -5941434008472800351
+    second: WhiteBirch_pole_fall_form_2
+  - first:
+      213: -3269824924323030568
+    second: WhiteBirch_pole_fall_form_3
+  - first:
+      213: -1575818802971709628
+    second: WhiteBirch_pole_fall_form_4
+  - first:
+      213: 450978507047329359
+    second: WhiteBirch_pole_fall_form_5
+  - first:
+      213: -6135940351892917621
+    second: WhiteBirch_pole_fall_form_6
+  - first:
+      213: 2976402114530751081
+    second: WhiteBirch_pole_fall_form_7
+  - first:
+      213: 974126210013787976
+    second: WhiteBirch_pole_fall_form_8
+  - first:
+      213: -6654504754354466290
+    second: WhiteBirch_pole_fall_form_9
+  - first:
+      213: 7426688748242287677
+    second: WhiteBirch_pole_fall_form_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 120
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a020d4a5b380e300800000000000000
+      internalID: 279367993074393255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_1
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 80
+        width: 74
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a91d32050098060800000000000000
+      internalID: 6956091443648764480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_2
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 118
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3bd849f39cb8da0800000000000000
+      internalID: -5941434008472800351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_3
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 121
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9d10c3e8f3f92d0800000000000000
+      internalID: -3269824924323030568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_4
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 75
+        width: 48
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f6d72d521912ae0800000000000000
+      internalID: -1575818802971709628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_5
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 110
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e54e11092324600800000000000000
+      internalID: 450978507047329359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_6
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 79
+        width: 56
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82ff6272c2c8daa0800000000000000
+      internalID: -6135940351892917621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_7
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 83
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962b35914fd4e4920800000000000000
+      internalID: 2976402114530751081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_8
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 77
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847f44a70aac48d00800000000000000
+      internalID: 974126210013787976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_9
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 75
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02dd88de2376a3a0800000000000000
+      internalID: -6654504754354466290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WhiteBirch_pole_fall_form_10
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 68
+        width: 63
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c3f587116e01760800000000000000
+      internalID: 7426688748242287677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WhiteBirch_pole_fall_form_0: 279367993074393255
+      WhiteBirch_pole_fall_form_1: 6956091443648764480
+      WhiteBirch_pole_fall_form_10: 7426688748242287677
+      WhiteBirch_pole_fall_form_2: -5941434008472800351
+      WhiteBirch_pole_fall_form_3: -3269824924323030568
+      WhiteBirch_pole_fall_form_4: -1575818802971709628
+      WhiteBirch_pole_fall_form_5: 450978507047329359
+      WhiteBirch_pole_fall_form_6: -6135940351892917621
+      WhiteBirch_pole_fall_form_7: 2976402114530751081
+      WhiteBirch_pole_fall_form_8: 974126210013787976
+      WhiteBirch_pole_fall_form_9: -6654504754354466290
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

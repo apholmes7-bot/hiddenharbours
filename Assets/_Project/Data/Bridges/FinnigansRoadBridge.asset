@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 014faf0c8a6d9e38886d8a237c9f7967, type: 3}
+  m_Name: FinnigansRoadBridge
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoadBridgeDef
+  Id: bridge.finnigans_road
+  HalfLength: 84
+  HalfWidth: 4.1
+  StandingReach: 0.8
+  StreetElevation: 3.2
+  Rise:
+  - {x: 0, y: 0}
+  - {x: 2, y: 0.03125}
+  - {x: 4, y: 0.09375}
+  - {x: 71, y: 4.28125}
+  - {x: 75, y: 4.40625}
+  - {x: 79, y: 4.46875}
+  - {x: 84, y: 4.46875}
+  DrawnPerMetreOfHeight: 0.766
+  OpenSpanHalf: 11.6

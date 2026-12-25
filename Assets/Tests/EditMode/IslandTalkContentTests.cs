@@ -58,6 +58,9 @@ namespace HiddenHarbours.Tests.EditMode
         bool _openedHere;
         RoutineStations _stations;
         RoutineLanes _lanes;
+        /// <summary>Drawn numbers spread evenly. A sample that walks by <see cref="WorldSeeds.After"/> meets the seeds
+        /// that walk ends at a second time, and counts those games twice.</summary>
+        const int BetweenDraws = 19_937;
         EnvironmentService _env;
         SerializedObject _envData;
         Object _windBefore;
@@ -139,8 +142,25 @@ namespace HiddenHarbours.Tests.EditMode
             InteractOffer.Reset();
             InteractActorProbe.Reset();
             GameServices.Reset();
+            ForgetTheDays();
             foreach (Object o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
+        }
+
+        /// <summary>Another game: its seed is in its save, as it is in play. What was worked out for the last one goes.</summary>
+        void InTheGameOf(int seed)
+        {
+            var save = new NeighbourTalkFakes.Save();
+            save.Data.WorldSeed = seed;
+            GameServices.Save = save;
+            Assert.AreEqual(seed != 0 ? seed : WorldSeeds.Authored, _env.WorldSeed);
+            ForgetTheDays();
+        }
+
+        void ForgetTheDays()
+        {
+            _stood.Clear();
+            foreach (Person p in _people.Values) p.Days.Clear();
         }
 
         /// <summary>Swap the wind in memory; the scene is never saved.</summary>
@@ -234,6 +254,9 @@ namespace HiddenHarbours.Tests.EditMode
         float View(int day, double hour) => _env.VisibilityAt(T(day, hour));
         float Blow(int day, double hour) => _env.WaveWindAt(T(day, hour)).Wind.magnitude;
 
+        float Rain(int day, double hour) => Mathf.InverseLerp(_set.RainSeaFrom, _set.RainSeaFull, _env.SeaState01At(T(day, hour)))
+                                            * Mathf.InverseLerp(_set.RainViewNone, _set.RainViewFull, View(day, hour));
+
         readonly Dictionary<int, float> _lows = new Dictionary<int, float>();
         float LowOf(int day)
         {
@@ -300,7 +323,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Every quarter of an hour from <paramref name="days"/> at which the line may be said.</summary>
         IEnumerable<(int day, float hour, NeighbourTalkFakes.Save save)> Moments(NeighbourTalkDef who, int index, int days,
-            Func<int, NeighbourTalkFakes.Save> saveOn = null)
+            Func<int, NeighbourTalkFakes.Save> saveOn = null, float step = Step)
         {
             NeighbourLine line = who.Lines[index];
             string id = who.Npc.Id;
@@ -309,7 +332,7 @@ namespace HiddenHarbours.Tests.EditMode
                 if (line.When.Days != 0 && ((int)line.When.Days & (1 << (day % 7))) == 0) continue;
                 NeighbourTalkFakes.Save save = saveOn != null ? saveOn(day) : SaveFor(line, id, day);
                 var him = new NeighbourTalk.Listener("p1", save, save, _perDay);
-                for (float hour = 0f; hour < 24f; hour += Step)
+                for (float hour = 0f; hour < 24f; hour += step)
                 {
                     Stand at = Where(id, day, hour);
                     if (!at.Present) continue;
@@ -435,6 +458,65 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(Year, 56);
             List<string> wrong = _talks.SelectMany(t => Untruths(t, Year)).ToList();
             Assert.AreEqual(0, wrong.Count, wrong.Count + " untrue moments in a year\n" + First(wrong));
+        }
+
+        [Test]
+        public void NoLineIsUntrue_AllTheYearRound_InOtherGames([Values(1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(_env.FairSeed(drawn));
+            Assert.AreNotEqual(WorldSeeds.Authored, _env.WorldSeed);
+            List<string> wrong = _talks.SelectMany(t => Untruths(t, Year)).ToList();
+            Assert.AreEqual(0, wrong.Count, $"seed {_env.WorldSeed}: {wrong.Count} untrue moments in a year\n" + First(wrong));
+        }
+
+        [Test]
+        public void EveryLineOfTheFirstWeek_CanBeHeard_InOtherGames([Values(1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(_env.FairSeed(drawn));
+            string[] silent = _talks.SelectMany(t => Enumerable.Range(0, t.Lines.Length)
+                .Where(i => !Moments(t, i, 7, step: 0.05f).Any()).Select(i => t.Lines[i].Id)).ToArray();
+            CollectionAssert.IsEmpty(silent, $"seed {_env.WorldSeed}: never to be heard in the first week");
+        }
+
+        [Test]
+        public void EveryLineOfTheFirstWeek_CanBeHeard_InFortyGames()
+        {
+            _env.StandIn(Here);
+            var silent = new Dictionary<string, List<int>>();
+            int drawn = 1000;
+            for (int game = 0; game < 40; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
+                foreach (NeighbourTalkDef t in _talks)
+                    for (int i = 0; i < t.Lines.Length; i++)
+                    {
+                        if (Moments(t, i, 7, step: 0.05f).Any()) continue;
+                        if (!silent.TryGetValue(t.Lines[i].Id, out List<int> games)) silent[t.Lines[i].Id] = games = new List<int>();
+                        games.Add(_env.WorldSeed);
+                    }
+            }
+            CollectionAssert.IsEmpty(silent.Select(n => $"{n.Key}: not in {n.Value.Count} of 40 games, as seed {n.Value[0]}"));
+        }
+
+        /// <summary>A seed sets when a neighbour leaves, never where he goes: in 500 games everyone has his day, with
+        /// the same stops in the same order as in the authored one.</summary>
+        [Test]
+        public void NoVillagerIsLost_InFiveHundredGames()
+        {
+            string Stops(RoutinePlan plan) => plan == null ? "none" : string.Join(" > ", (string[])StationIds.GetValue(plan));
+            Person[] walkers = _people.Values.Where(p => p.Keeper == null).ToArray();
+            Assert.Greater(walkers.Length, 15);
+            var authored = walkers.Select(p => Enumerable.Range(0, 7).Select(d => Stops(PlanOf(p, d))).ToArray()).ToArray();
+            int drawn = 1000;
+            for (int game = 0; game < 500; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
+                int day = game % 7;
+                for (int i = 0; i < walkers.Length; i++)
+                    Assert.AreEqual(authored[i][day], Stops(PlanOf(walkers[i], day)), $"seed {_env.WorldSeed}, day {day + 1}: {walkers[i].Routine.Id}");
+            }
         }
 
         [Test]
@@ -760,25 +842,52 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        bool PlaysOn(ConversationDef c, int day)
+        {
+            (_clock.Day, _clock.Hour) = (day, ConversationSchedule.StartHourFor(_env.WorldSeed, day, c.Id, c.EarliestHour, c.LatestHour));
+            for (; _clock.Hour <= c.LatestHour + Tiny; _clock.Hour += 1f / 60f)
+            {
+                if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
+                if (!_stations.TryFind(c.StationId, out RoutineStationEntry s)) return false;
+                if (c.Participants.All(p => { Stand at = Where(p.Id, day, _clock.Hour); return at.Present && Vector2.Distance(at.At, s.Position) <= c.RadiusMetres; }))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>A game sets the minute a talk may begin and the minutes its two people come and go. In none may the
+        /// first week pass without it.</summary>
         [Test]
-        public void EveryTalkOverheard_FindsBothPeopleStandingThere_OnSomeDayOfTheWeek()
+        public void EveryTalkOverheard_CanBeHeardInTheFirstWeek_OfFiveHundredGames()
+        {
+            _env.StandIn(Here);
+            ConversationDef[] talks = Resources.Load<ConversationLibrary>("ConversationLibrary").Conversations.Where(c => c != null && c.RegionId == Here).ToArray();
+            Assert.Greater(talks.Length, 22);
+            var never = new Dictionary<string, List<int>>();
+            int drawn = 1000;
+            for (int game = 0; game < 500; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
+                foreach (ConversationDef c in talks)
+                    if (!Enumerable.Range(0, 7).Any(d => PlaysOn(c, d)))
+                    {
+                        if (!never.TryGetValue(c.Id, out List<int> games)) never[c.Id] = games = new List<int>();
+                        games.Add(_env.WorldSeed);
+                    }
+            }
+            CollectionAssert.IsEmpty(never.Select(n => $"{n.Key}: not in {n.Value.Count} of 500 games, as seed {n.Value[0]}"));
+        }
+
+        [Test]
+        public void EveryTalkOverheard_FindsBothPeopleStandingThere_OnSomeDayOfTheWeek(
+            [Values(WorldSeeds.Authored, 1, 42, 2026, 900001, 7654321)] int drawn)
         {
             MeantWind();
+            _env.StandIn(Here);
+            InTheGameOf(drawn == WorldSeeds.Authored ? drawn : _env.FairSeed(drawn));
             var library = Resources.Load<ConversationLibrary>("ConversationLibrary");
             ConversationDef[] talks = library.Conversations.Where(c => c != null && c.RegionId == Here).ToArray();
             Assert.Greater(talks.Length, 22);
-            bool PlaysOn(ConversationDef c, int day)
-            {
-                (_clock.Day, _clock.Hour) = (day, ConversationSchedule.StartHourFor(_env.WorldSeed, day, c.Id, c.EarliestHour, c.LatestHour));
-                for (; _clock.Hour <= c.LatestHour + Tiny; _clock.Hour += 1f / 60f)
-                {
-                    if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
-                    if (!_stations.TryFind(c.StationId, out RoutineStationEntry s)) return false;
-                    if (c.Participants.All(p => { Stand at = Where(p.Id, day, _clock.Hour); return at.Present && Vector2.Distance(at.At, s.Position) <= c.RadiusMetres; }))
-                        return true;
-                }
-                return false;
-            }
             var table = new StringBuilder("OVERHEARD, days of the first week it can play\n");
             var never = new List<string>();
             foreach (ConversationDef c in talks.OrderBy(c => c.Id))
@@ -794,6 +903,35 @@ namespace HiddenHarbours.Tests.EditMode
             _made.Add(moved);
             moved.EarliestHour = 3f; moved.LatestHour = 3.2f;
             Assert.IsFalse(Enumerable.Range(0, 7).Any(d => PlaysOn(moved, d)), "at three in the morning they are in bed, and this must see it");
+        }
+
+        /// <summary>The overheard talks that speak of the sky or the wind, at every tenth of an hour of a year at which
+        /// one may begin.</summary>
+        [Test]
+        public void EveryTalkOverheard_SpeaksOfWeatherThatIsThere_AllTheYearRound(
+            [Values(WorldSeeds.Authored, 1, 42, 2026, 900001, 7654321)] int drawn)
+        {
+            _env.StandIn(Here);
+            InTheGameOf(drawn == WorldSeeds.Authored ? drawn : _env.FairSeed(drawn));
+            int said = 0;
+            var save = new NeighbourTalkFakes.Save();
+            foreach (ConversationDef c in Resources.Load<ConversationLibrary>("ConversationLibrary").Conversations
+                         .Where(c => c != null && c.RegionId == Here && (c.When.Wind != 0 || c.When.Sky != 0)))
+            {
+                Assert.That(c.When.Wind, Is.EqualTo((TalkWind)0).Or.EqualTo(TalkWind.Blowing), c.Id + " asks for a wind no sum here checks");
+                Assert.That(c.When.Sky, Is.EqualTo((TalkSky)0).Or.EqualTo(TalkSky.DryToday), c.Id + " asks for a sky no sum here checks");
+                for (int day = 0; day < Year; day++)
+                    for (float h = c.EarliestHour; h <= c.LatestHour; h += 0.1f)
+                    {
+                        (_clock.Day, _clock.Hour) = (day, h);
+                        if (!new TalkMoment(_clock, _env, _perDay, _set).Fits(c.When)) continue;
+                        said++;
+                        string at = $"{c.Id}, seed {_env.WorldSeed}, day {day + 1} at {h:0.0}: ";
+                        if (c.When.Wind != 0) Assert.IsTrue(IsSo("blowing", day, h, save), at + "it is not blowing");
+                        if (c.When.Sky != 0) Assert.IsFalse(AnyIn(day, 0, h, x => Rain(day, x) >= _set.RainFrom), at + "it has rained since midnight");
+                    }
+            }
+            Assert.Greater(said, 0, "and the written Saturday at the least has one");
         }
 
         [Test]

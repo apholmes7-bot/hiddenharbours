@@ -11,7 +11,9 @@ namespace HiddenHarbours.Environment
     public class EnvironmentService : MonoBehaviour, IEnvironmentService, IWaveWindSource, IVisibilitySource
     {
         [SerializeField] private GameConfig _config;
-        [SerializeField] private int _worldSeed = 12345;
+        [Tooltip("The seed of a world with no saved game of its own (a scene played directly, a save that states " +
+                 "none). A game's own seed is drawn at New Game and lives in its save.")]
+        [SerializeField] private int _worldSeed = WorldSeeds.Authored;
         [SerializeField] private TideProfile _activeTideProfile = TideProfile.CoddleCove;
         [SerializeField] private WindProfile _activeWindProfile = WindProfile.CoddleCove;   // VS-05
         [Tooltip("This region's wind, as DATA (owner ruling 2026-09-09). When assigned it wins " +
@@ -42,6 +44,7 @@ namespace HiddenHarbours.Environment
         [Range(0f, 1f)] [SerializeField] private float _devSeaState01 = 1f;
 
         private IGameClock _clock;
+        private string _regionHere;   // the region last reported; null until one is (then the home scene's)
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>Dev-only runtime access to the storm override (mirrors the Inspector fields), so a
@@ -51,7 +54,39 @@ namespace HiddenHarbours.Environment
         public float DevSeaState01 { get => _devSeaState01; set => _devSeaState01 = Mathf.Clamp01(value); }
 #endif
 
-        public int WorldSeed => _worldSeed;
+        /// <summary>The seed of the game on the table, read from its save every time: the moment a New Game or a
+        /// load puts another save there, every read is that game's, and nothing of the last one is kept.</summary>
+        public int WorldSeed
+        {
+            get
+            {
+                SaveData game = GameServices.Save?.Current;
+                return game != null && game.WorldSeed != 0 ? game.WorldSeed : _worldSeed;
+            }
+        }
+
+        /// <summary>The seeds the weather is made from: the authored days first, then this game's own.</summary>
+        public WeatherSeeds WeatherSeeds => WeatherOf(WorldSeed);
+
+        private WeatherSeeds WeatherOf(int seed)
+        {
+            WorldSeedSettings s = _config != null ? _config.WorldSeed : WorldSeedSettings.Default;
+            return new WeatherSeeds(seed, WorldSeeds.Authored, s.AuthoredWeatherDays * 24.0, s.SwellChangeOverHours,
+                                    _config != null ? _config.WeatherYear : default);
+        }
+
+        /// <summary>The first seed, from <paramref name="drawn"/> on, whose weather will do for a new game
+        /// (<see cref="SeedWeather"/>): judged on this scene's own wind, the one the game begins in. When none of
+        /// <see cref="WorldSeedSettings.MostTries"/> will do, the authored seed, unjudged.</summary>
+        public int FairSeed(int drawn)
+        {
+            if (_config == null) return drawn;
+            WindProfile law = _windProfileAsset != null ? _windProfileAsset.Profile : _activeWindProfile;
+            WorldSeedSettings s = _config.WorldSeed;
+            for (int i = 0; i < s.MostTries; i++, drawn = WorldSeeds.After(drawn))
+                if (SeedWeather.WillDo(WeatherOf(drawn), in law, in s, _config.DaysPerSeason)) return drawn;
+            return WorldSeeds.Authored;
+        }
         public TideProfile ActiveTideProfile { get => _activeTideProfile; set => _activeTideProfile = value; }
         /// <summary>
         /// The wind this region actually blows. Resolved LIVE at the query rather than cached in
@@ -62,11 +97,21 @@ namespace HiddenHarbours.Environment
         /// </summary>
         public WindProfile ActiveWindProfile
         {
-            get => _windProfileAsset != null
+            get => WindAssetBlowsHere
                  ? WindProfileDef.Resolve(_windProfileAsset, name)
                  : _activeWindProfile;
             set => _activeWindProfile = value;
         }
+        /// <summary>The joined asset, unless it names another region than the one standing: this service is
+        /// carried across regions, and a region's own wind must not follow it over the water.</summary>
+        private bool WindAssetBlowsHere =>
+            _windProfileAsset != null && _windProfileAsset.BlowsIn(_regionHere);
+
+        /// <summary>The wind law every read at an ARBITRARY time samples, the same one <see cref="Sample"/>
+        /// blows. Reading the asset directly avoids fetching the component name at every tap; an
+        /// unauthored one is healed by <see cref="WeatherModel.SampleWind"/>.</summary>
+        private WindProfile WindLaw => WindAssetBlowsHere ? _windProfileAsset.Profile : _activeWindProfile;
+
         public CurrentProfile ActiveCurrentProfile { get => _activeCurrentProfile; set => _activeCurrentProfile = value; }
 
         private void Awake()
@@ -75,12 +120,21 @@ namespace HiddenHarbours.Environment
                 Debug.LogError("[EnvironmentService] No GameConfig assigned.", this);
         }
 
+        private void OnEnable() => EventBus.Subscribe<RegionReported>(OnRegionReported);
+        private void OnDisable() => EventBus.Unsubscribe<RegionReported>(OnRegionReported);
+        private void OnRegionReported(RegionReported r) => StandIn(r.RegionId);
+
+        /// <summary>Answer for this region from now on: its wind, not the last one's.</summary>
+        public void StandIn(string regionId) => _regionHere = regionId;
+
         private IGameClock Clock => _clock ??= GameServices.Clock;
 
         public EnvironmentSample Sample()
         {
             double t = Clock?.TotalSeconds ?? 0.0;
-            WeatherModel.Sample(t, _worldSeed, _config, ActiveWindProfile, out Vector2 wind, out SeaState sea, out float vis);
+            // The law itself, not ActiveWindProfile: that one names this component in case the asset is empty, and a
+            // name is a new string at every read.
+            WeatherModel.Sample(t, WeatherSeeds, _config, WindLaw, out Vector2 wind, out SeaState sea, out float vis);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             // ---- DEV SEA-STATE OVERRIDE (ADR 0027 P0) — editor/dev builds only, default OFF ----------
@@ -110,7 +164,7 @@ namespace HiddenHarbours.Environment
             // rate — deterministic from (seed, time), nothing saved (CLAUDE.md rule 5).
             float rate = TideModel.Rate(t, _activeTideProfile, _config);
             Vector2 current = CurrentModel.SampleCurrent(
-                t, _worldSeed, _config.SecondsPerHour, _channelAxis, _currentFactor, rate, _activeCurrentProfile);
+                t, WeatherSeeds, _config.SecondsPerHour, _channelAxis, _currentFactor, rate, _activeCurrentProfile);
 
             return new EnvironmentSample(wind, current, tide, sea, vis, sea01);
         }
@@ -121,10 +175,7 @@ namespace HiddenHarbours.Environment
         {
             double secondsPerHour = _config != null
                 ? _config.SecondsPerDay / 24.0 : GameConfig.DefaultSecondsPerDay / 24.0;
-            // Reading the asset directly avoids fetching the component name at every tap.
-            WindProfile profile = _windProfileAsset != null
-                ? _windProfileAsset.Profile : _activeWindProfile;
-            Vector2 wind = WeatherModel.SampleWind(gameTimeSeconds, _worldSeed, secondsPerHour, profile);
+            Vector2 wind = WeatherModel.SampleWind(gameTimeSeconds, WeatherSeeds, secondsPerHour, WindLaw);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_devForceSeaState && DemoBuild.DevShortcutsAllowed)
             {
@@ -142,10 +193,7 @@ namespace HiddenHarbours.Environment
         public float VisibilityAt(double gameTimeSeconds)
         {
             if (_config == null) return 1f;
-            // Reading the asset directly avoids fetching the component name at every tap.
-            WindProfile profile = _windProfileAsset != null
-                ? _windProfileAsset.Profile : _activeWindProfile;
-            WeatherModel.Sample(gameTimeSeconds, _worldSeed, _config, profile, out _, out _, out float visibility);
+            WeatherModel.Sample(gameTimeSeconds, WeatherSeeds, _config, WindLaw, out _, out _, out float visibility);
             return visibility;
         }
 
@@ -183,8 +231,7 @@ namespace HiddenHarbours.Environment
             float secondsPerHour = _config != null
                 ? _config.SecondsPerHour
                 : GameConfig.DefaultSecondsPerDay / 24f;
-            Vector2 wind = WeatherModel.SampleWind(totalSeconds, _worldSeed, secondsPerHour,
-                                                   _activeWindProfile);
+            Vector2 wind = WeatherModel.SampleWind(totalSeconds, WeatherSeeds, secondsPerHour, WindLaw);
             return WeatherModel.SeaState01(wind.magnitude);
         }
     }

@@ -84,6 +84,14 @@ namespace HiddenHarbours.Tools.RigBaking
             EditorApplication.Exit(code);
         }
 
+        /// <summary>The street trees' own size, from the command line. The full-grown sheets are not touched.</summary>
+        [MenuItem(MenuRoot + "Bake street size")]
+        public static void BakeStreetSize()
+        {
+            TreePass6BakeResult r = Bake(TreeKit6Catalog.StreetSpecies, stages: new[] { TreeKit6Catalog.StreetStage });
+            Debug.Log($"[TreePass6Baker] street size: {r.Sheets.Count} sheets, {r.PngBytes / 1048576.0:F1} MB of PNG, {r.RawBytes / 1048576.0:F1} MB raw");
+        }
+
         [MenuItem(MenuRoot + "Dry run (list what the bake writes)")]
         private static void DryRunMenu()
         {
@@ -121,8 +129,11 @@ namespace HiddenHarbours.Tools.RigBaking
             return sb.ToString();
         }
 
-        public static TreePass6BakeResult Bake(IReadOnlyList<string> species = null, Action<string, float> progress = null)
+        public static TreePass6BakeResult Bake(IReadOnlyList<string> species = null, Action<string, float> progress = null,
+                                               IReadOnlyList<string> stages = null)
         {
+            bool whole = stages == null;
+            stages ??= TreeKit6Catalog.BakeStages;
             var total = Stopwatch.StartNew();
             string folder = TreeKit6Catalog.SheetsRoot.TrimEnd('/');
             if (string.Equals(folder, TreeKitCatalog.TreesRoot.TrimEnd('/'), StringComparison.Ordinal))
@@ -161,14 +172,14 @@ namespace HiddenHarbours.Tools.RigBaking
                 progress?.Invoke(def.SpeciesKey, (float)i / defs.Length);
                 // The glue makes every rig sheet (mask and snow too, which the clean-up reads and nothing imports) and
                 // the ramp table; the clean-up below makes the shadow caster.
-                var expected = new HashSet<string>(TreeKit6Catalog.BakeStages
+                var expected = new HashSet<string>(stages
                                                        .SelectMany(st => def.Shapes.SelectMany(sh => TreeKit6Catalog.Channels
                                                            .Select(r => TreeKit6Catalog.StemFor(def.SpeciesKey, st, sh, r.Channel))))
                                                        .Append(TreeKit6Catalog.RampStem(def.SpeciesKey))
                                                        .Select(TreeKit6Catalog.SheetPath),
                                                    StringComparer.Ordinal);
                 string listJson = host.EvaluateString(
-                    $"{G}.species({Js(def.SpeciesKey)}, {JsArray(TreeKit6Catalog.BakeStages)})");
+                    $"{G}.species({Js(def.SpeciesKey)}, {JsArray(stages)})");
                 var pending = new List<(string path, int w, int h, byte[] rgba)>();
                 foreach (object o in (List<object>)MiniJson.Parse(listJson))
                 {
@@ -184,8 +195,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
                 if (expected.Count > 0)
                     throw new InvalidOperationException($"The glue did not make {string.Join(", ", expected)}; nothing of {def.Id} was written.");
-                CleanUp(def, pending, result);
-                var written = new HashSet<string>(TreeKit6Catalog.BakeSheetStems(def).Select(TreeKit6Catalog.SheetPath),
+                CleanUp(def, pending, result, stages);
+                var written = new HashSet<string>(TreeKit6Catalog.BakeSheetStems(def, stages).Select(TreeKit6Catalog.SheetPath),
                                                   StringComparer.Ordinal);
                 foreach (var p in pending)
                 {
@@ -197,11 +208,11 @@ namespace HiddenHarbours.Tools.RigBaking
             }
 
             result.ContractPath = TreeKit6Catalog.SheetsRoot + TreeKit6Catalog.ContractFileName;
-            File.WriteAllText(Path.Combine(RigCatalog.RepoRoot, result.ContractPath), host.EvaluateString($"{G}.json()"));
+            if (whole) File.WriteAllText(Path.Combine(RigCatalog.RepoRoot, result.ContractPath), host.EvaluateString($"{G}.json()"));
 
             AssetDatabase.Refresh();
             foreach (TreeSpeciesDef def in defs)
-                foreach (string stem in TreeKit6Catalog.BakeSheetStems(def))
+                foreach (string stem in TreeKit6Catalog.BakeSheetStems(def, stages))
                     TreeKit6Import.ImportLock(TreeKit6Catalog.SheetPath(stem), def);
 
             total.Stop();
@@ -212,10 +223,10 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>The clean-up (<see cref="TreeSheetCleanup"/>) on each shape's five sheets, in place, then its shadow
         /// caster added to what is written.</summary>
         private static void CleanUp(TreeSpeciesDef def, List<(string path, int w, int h, byte[] rgba)> pending,
-                                    TreePass6BakeResult result)
+                                    TreePass6BakeResult result, IReadOnlyList<string> stages)
         {
             var byPath = pending.ToDictionary(p => p.path, StringComparer.Ordinal);
-            foreach (string stage in TreeKit6Catalog.BakeStages)
+            foreach (string stage in stages)
             {
                 TreeStageRow row = def.Stage(stage);
                 foreach (string shape in def.Shapes)

@@ -84,6 +84,16 @@ namespace HiddenHarbours.Fishing
         public PlacedTrap PlaceTrap(TrapDef trapDef, BaitDef bait, Vector2 position, string regionId)
             => PlaceTrap(trapDef, bait, position, regionId, consumeBait: true);
 
+        /// <summary>The seed of the game in play. The world's; with no world up, the one its save already holds, so
+        /// a pot set then neither wipes the game's seed nor lands a different catch after a load. Never 0.</summary>
+        private static int SeedInPlay()
+        {
+            int world = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+            if (world != 0) return world;
+            SaveData save = GameServices.Save?.Current;
+            return WorldSeeds.OrAuthored(save != null ? save.WorldSeed : 0);
+        }
+
         /// <summary>The one placement body, with the bait-consumption switch: the ordinary drop consumes
         /// one bait from stock (the abstract at-placement model); a Build-7 PRE-BAITED deck pot already
         /// consumed its bait during the deck's re-bait, so setting it must not charge twice.</summary>
@@ -93,7 +103,7 @@ namespace HiddenHarbours.Fishing
             if (trapDef == null) { Debug.LogWarning("[PlacedTrapService] No trap def to place."); return null; }
 
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0;
-            int worldSeed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+            int worldSeed = SeedInPlay();
             string instanceId = MintInstanceId(trapDef.Id);
 
             PlacedTrap trap = SpawnTrap(trapDef, bait, instanceId, regionId, now, worldSeed, position);

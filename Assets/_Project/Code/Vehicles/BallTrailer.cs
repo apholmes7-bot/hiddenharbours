@@ -17,6 +17,7 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] float _unitKg;
         [SerializeField] bool _secured;
         public TrailerRating Rating => _rating;
+        internal VehicleMeshDef Body => _body;
         public BallHitch Owner { get; internal set; }
         public bool JackDown => Owner == null && _jack != null && _jack.Openness("gear") == 0;
         public bool JackRaised => _jack != null && _jack.Openness("gear") >= 1;

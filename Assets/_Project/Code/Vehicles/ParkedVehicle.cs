@@ -62,6 +62,7 @@ namespace HiddenHarbours.Vehicles
         private bool _paintResolved;
         private string _resolvedKey;
         private VehiclePaintSchemeDef _wornPaint;
+        private int _paintSeed;
         private Coroutine _seedWait;
 
         // The row rule (owner 2026-12-05): a pick that equals a nearby same-model vehicle's scheme takes the
@@ -162,6 +163,7 @@ namespace HiddenHarbours.Vehicles
         private void OnEnable()
         {
             Skin();
+            EventBus.Subscribe<GameLoaded>(RepaintForTheGame);
             if (!_drivable || string.IsNullOrEmpty(_instanceId) || string.IsNullOrEmpty(_region)) return;
             if (!_hasHome)
             {
@@ -172,6 +174,14 @@ namespace HiddenHarbours.Vehicles
             EventBus.Subscribe<GameLoaded>(RestorePose);
             EventBus.Subscribe<SaveSnapshotting>(WritePose);
             if (GameServices.Save?.Current != null) RestorePose(default);
+        }
+
+        /// <summary>The world she was painted in at the title may not be the game's: a New Game draws its own
+        /// seed, and her pick is made again from that.</summary>
+        private void RepaintForTheGame(GameLoaded _)
+        {
+            IEnvironmentService world = GameServices.Environment;
+            if (world != null && world.WorldSeed != _paintSeed && NeedsWorldSeed(_vehicle, _paint)) Skin();
         }
 
         private void RestorePose(GameLoaded _)
@@ -187,6 +197,7 @@ namespace HiddenHarbours.Vehicles
             body.rotation = angle.eulerAngles.z;
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0;
+            if (here) Controller.ComeInside(_region);   // an older save can hold her past an edge, out of anyone's reach
         }
 
         internal void WritePose(SaveSnapshotting _)
@@ -266,6 +277,7 @@ namespace HiddenHarbours.Vehicles
             }
 
             int seed = environment != null ? environment.WorldSeed : 0;   // unread unless a pick is made
+            _paintSeed = seed;
             _wornPaint = PaintInRow(seed);
             _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller, _wornPaint);
             SetDrawn(true);
@@ -365,6 +377,7 @@ namespace HiddenHarbours.Vehicles
 
         private void OnDisable()
         {
+            EventBus.Unsubscribe<GameLoaded>(RepaintForTheGame);
             if (_hasHome)
             {
                 EventBus.Unsubscribe<GameLoaded>(RestorePose);

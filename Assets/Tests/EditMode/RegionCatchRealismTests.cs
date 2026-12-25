@@ -54,6 +54,7 @@ namespace HiddenHarbours.Tests.EditMode
                 ["region.nine_mile_creek"] = () => Painted("NineMileCreekSeabed.asset"),
                 ["region.rice_point"] = () => Painted("RicePointGround/RicePointSeabed.asset"),
                 ["region.cumberland"] = () => Painted("CumberlandGround/CumberlandSeabed.asset"),
+                ["region.finnigans_landing"] = () => Painted("FinnigansLandingGround/FinnigansLandingSeabed.asset"),
                 ["region.east_water"] = () => EastWaterPlan.BayFloorElevation,
                 ["region.south_water"] = () => SouthWaterPlan.DeepFloorElevation,
                 ["region.coddle_cove"] = () => GreyboxBuilder.CoveDeepElevation,

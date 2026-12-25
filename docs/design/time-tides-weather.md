@@ -13,6 +13,7 @@
 The world must feel like a place with **moods that you learn to read**, never a place that punishes you with dice. Three principles flow from that:
 
 1. **Everything is deterministic from `(worldSeed, gameTime)`.** Tide, sun, moon, wind, fog and storms are all computed from the clock and a fixed seed — never from live RNG that can't be reproduced. This is what makes the sea *readable* (you can forecast it) and *save-friendly* (no extra state to serialize; a save is just a timestamp + seed). See [§9 Implementation](#9-implementation-notes).
+   **Every game has its own seed.** A New Game draws it once and the save keeps it (`WorldSeeds`, `SaveData.WorldSeed`); a load brings it back. Days 1 to 7 blow the weather the first week was written on in every game; from day 8 the wind, fog, sea, current and swell pass smoothly to the game's own. A drawn seed that would keep a dory in more than three days running (two in the first month), give an autumn or a winter without a gale, or put two gales within a week in the first month, is drawn again by a fixed rule. Its first five years are judged; the years after them are not. The numbers are in `GameConfig` > World Seed. No seed moves the tide. The neighbours' pot boats keep the authored seed through the first week too, because their landings set the price at the Creek. Tests and films fix a seed with `WorldSeeds.Fix` or `HH_WORLD_SEED` (editor only).
 2. **The signs come before the event.** A storm is preceded by a falling barometer, a greasy swell, and a radio warning. Fog rolls in with a dewpoint cue. Spring tides are flagged by the moon phase. **Reading the signs is the skill** (P1); the forecast tools (tide table, barometer, harbourmaster, radio) are how the player *earns* foresight.
 3. **The same cove is a different place** at high vs low tide and calm vs gale. This is the anti-pillar made concrete: no static water.
 
@@ -95,7 +96,7 @@ black yet. A rest that will not move the clock (a held hour) raises no cover.
 
 ## 2. The four seasons
 
-North Atlantic / Sablewick Banks flavor: cold, fog-prone, big weather. Seasons change **fish availability and tree snow**, with seasonal water temperature and weather odds remaining design targets — never just a palette swap (P1).
+North Atlantic / Sablewick Banks flavor: cold, fog-prone, big weather. Seasons change **fish availability, tree snow, wind and fog**, with seasonal water temperature remaining a design target — never just a palette swap (P1).
 
 ### 2.1 Calendar structure
 
@@ -462,6 +463,11 @@ A region's weather at time `t` is a small struct, all derived from `(worldSeed, 
 - **Gusts:** a higher-frequency, lower-amplitude noise term adds short-lived gusts on top of `baseSpeed` (matters for sail craft and broaching — see `boats-and-navigation.md`).
 - **Prevailing wind** per region gives each place character (e.g. Ironbound's prevailing nor'wester; sou'westers in High Summer). Fronts (§4.5) temporarily override/boost it (e.g. a nor'easter ahead of a storm).
 
+- **Where each region's wind comes from (2026-12-24).** The St Peters scene's `EnvironmentService` holds
+  `Data/Wind/Wind_StPeters.asset` (up to 24 m/s, 13.5 of it for passing weather), joined by the named step
+  `StPetersLayerRefresh.IslandWind` and by `StPetersBuilder`. The asset names St Peters in `OnlyInRegionId`, because the
+  service is carried along when the player sails: in every other region the scene's inline wind (5.7 m/s at most) still
+  blows. In the first week that gives one blow: over 8 m/s from Saturday 20:00 to Sunday 06:00, 15.5 at the peak.
 ### 4.3 Sea state scale (named tiers — canon "calm→gale")
 
 We use a Beaufort-flavored, **Maritime-named** scale. `seaState` is driven mostly by sustained `windSpeed` (with fetch/region modifiers; offshore builds bigger seas than a sheltered cove for the same wind):
@@ -543,6 +549,21 @@ Rather than rolling weather purely per-tick, we model **fronts**: discrete weath
   - **High Summer:** most settled spells, but **afternoon advection fog** common; occasional thunder/heat-driven squalls.
   - **The Turn:** the first real **gales**; great visibility on clear days, dramatic light.
   - **Hard Winter:** **storm season** — frequent, severe gales; cold, dry, often *clear-but-vicious*; fog less common than summer.
+
+> **As built (one bias for the whole world, `GameConfig` > Season Weather).** Each season has three numbers: one
+> multiplies the everyday wind, one multiplies the storms, one is added to the fog tendency. They hold at the
+> middle of the season and pass smoothly to the next one's, so no day is the day the season changes. The noise
+> underneath is untouched: a game has the same storms on the same days, stronger or weaker by the season. The
+> seasons come in over the day after the first week. In the first year the storms of days 10 to 28 are a little
+> stronger, which gives about one game in three a gale there, never within a week of the last. Tide and swell
+> have no seasons. Rain follows by itself, since it needs both thick air and wind.
+>
+> **Games older than the drawn seed** hold the authored one, and that one has no seasons: their weather stays as it
+> was to the last hour, and nothing about it is saved.
+>
+> **Only St Peters has gales.** Its wind asset blows there and nowhere else. In every other region the wind is the
+> plain one kept in the island's scene, which never passes 5.7 m/s: no gale and no day too rough for a dory, in any
+> season. Fog and its seasons are the same everywhere.
 
 ### 4.7 Forecasting weather (the player's tools — P1)
 
