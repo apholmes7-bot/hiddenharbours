@@ -1,7 +1,7 @@
 {
  "schema": "martin-islands/lamps@2",
  "note": "Every light of the night comes from one of these fittings, or from a boat. `fields` explains every key. The lights of the bell and the range marks are under sea_lights and only there, for they move with the bar. The islands have few lights: the dark between the houses is meant, and it is how one house is told from the next.",
- "kinds": {"ember":4,"incandescent":97,"fire":2,"sea light":5},
+ "kinds": {"ember":4,"incandescent":99,"fire":2,"sea light":5},
  "fields": {
   "id": "a stable name, a proposal",
   "type": {"what":"the kind of light","ember":"coals, seen through a door or a hatch: low and red","fire":"an open fire under a kettle or a boiler","incandescent":"a warm bulb or an oil lamp"},
@@ -131,6 +131,8 @@
   {"id":"lamp.mis_church","type":"incandescent","at":[-14.01,398.53],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_church","what":"a warm bulb under a tin shade","lit":"dusk to dawn, and all day in fog and storm"},
   {"id":"lamp.mis_west_stage","type":"incandescent","at":[-268.31,40.23],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_west_stage","what":"a warm bulb under a tin shade","lit":"dusk to dawn, and all day in fog and storm"},
   {"id":"lamp.mis_east_stage","type":"incandescent","at":[221.49,137.43],"heightM":2.78,"reachM":7.5,"colour":"#ffcd80","on":"lamp.mis_east_stage","what":"a warm bulb under a tin shade","lit":"dusk to dawn, and all day in fog and storm"},
+  {"id":"lamp.mis_landing_boom_1","type":"incandescent","at":[-19.43,248.58],"heightM":2.52,"reachM":7.5,"colour":"#ffcd80","on":"place.mis_landing_boom_1","what":"a working lamp under a tin shade on the landing boom, over the boat","lit":"dusk to dawn","when":{"season":"spring|early summer"}},
+  {"id":"lamp.mis_landing_boom_2","type":"incandescent","at":[-0.73,248.58],"heightM":2.52,"reachM":7.5,"colour":"#ffcd80","on":"place.mis_landing_boom_2","what":"a working lamp under a tin shade on the landing boom, over the boat","lit":"dusk to dawn","when":{"season":"spring|early summer"}},
   {"id":"lamp.mis_steam_box_1","type":"fire","at":[105.78,285.61],"heightM":0.15,"reachM":5,"colour":"#ff9646","on":"place.mis_steam_box_1","what":"the fire under the boiler","lit":"dusk to dawn","when":{"season":"!winter"}},
   {"id":"lamp.mis_tar_kettle_1","type":"fire","at":[118.6,273.57],"heightM":0.15,"reachM":5,"colour":"#ff9646","on":"place.mis_tar_kettle_1","what":"the fire under the tar","lit":"dusk to dawn","when":{"season":"!winter"}}
  ]

@@ -5,7 +5,7 @@ A whole region: three green hills on a ring of sand, the nearest far port, as pl
 
 Look first at `review/`, twelve numbered sheets made to be read on a phone.
 
-Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need the `playwright` package with a browser, to set the words on the sheets. The kits' pictures must be there, not their pointers: `git lfs pull` first.
+Run from this folder. Node 18 or later; nothing to install for the pictures, the lists and the checks. Only `chart.cjs` and `review.cjs` need one more package and a browser, to set the words on the sheets; they say which when it is missing. The kits' pictures must be there, not their pointers: `git lfs pull` first.
 
 ```
 node ground/cliffs.cjs           the lines of the cliffs and banks, worked out from the plan

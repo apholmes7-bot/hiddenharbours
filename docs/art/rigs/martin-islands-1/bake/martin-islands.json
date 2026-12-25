@@ -8,8 +8,8 @@
  },
  "totals": {
   "pictures": 315,
-  "bytesOnDisk": 3816689,
-  "bytesInMemory": 149687456
+  "bytesOnDisk": 3818733,
+  "bytesInMemory": 149551224
  },
  "pieces": {
   "church": {
@@ -8582,15 +8582,45 @@
       0.505,
       0.111
      ]
+    },
+    "night": {
+     "file": "pieces/boats_over.png",
+     "at": [
+      1715,
+      300
+     ],
+     "w": 4,
+     "h": 4,
+     "pivotPx": [
+      -49,
+      49
+     ],
+     "pivotUnity": [
+      -12.25,
+      -11.25
+     ]
     }
    },
-   "what": "herring boat, white with a red band and a turquoise foot, the waist heaped with herring, a dip net standing in it",
+   "what": "herring boat, white with a red band and a turquoise foot, the waist heaped with herring, a dip net standing in it, a lantern over them",
    "metres": [
     8.4,
     2.5,
     2.6
    ],
-   "pivotIs": "amidships on the centreline, at the waterline"
+   "pivotIs": "amidships on the centreline, at the waterline",
+   "lamps": [
+    {
+     "id": "lamp.mis_herring_a_e_full_1",
+     "type": "incandescent",
+     "px": [
+      197,
+      30
+     ],
+     "eastM": 1.594,
+     "heightM": 2,
+     "what": "the lantern on the mast"
+    }
+   ]
   },
   "herring_a_e_empty": {
    "drawnBy": "pieces/boats.cjs",
@@ -8742,15 +8772,45 @@
       0.505,
       0.111
      ]
+    },
+    "night": {
+     "file": "pieces/boats_over.png",
+     "at": [
+      1730,
+      300
+     ],
+     "w": 4,
+     "h": 4,
+     "pivotPx": [
+      -49,
+      49
+     ],
+     "pivotUnity": [
+      -12.25,
+      -11.25
+     ]
     }
    },
-   "what": "herring boat, yellow with a dark blue band, the waist heaped with herring, a dip net standing in it",
+   "what": "herring boat, yellow with a dark blue band, the waist heaped with herring, a dip net standing in it, a lantern over them",
    "metres": [
     8.4,
     2.5,
     2.6
    ],
-   "pivotIs": "amidships on the centreline, at the waterline"
+   "pivotIs": "amidships on the centreline, at the waterline",
+   "lamps": [
+    {
+     "id": "lamp.mis_herring_b_e_full_1",
+     "type": "incandescent",
+     "px": [
+      197,
+      30
+     ],
+     "eastM": 1.594,
+     "heightM": 2,
+     "what": "the lantern on the mast"
+    }
+   ]
   },
   "herring_b_e_empty": {
    "drawnBy": "pieces/boats.cjs",
@@ -8902,15 +8962,45 @@
       0.505,
       0.111
      ]
+    },
+    "night": {
+     "file": "pieces/boats_over.png",
+     "at": [
+      1740,
+      300
+     ],
+     "w": 4,
+     "h": 4,
+     "pivotPx": [
+      -49,
+      49
+     ],
+     "pivotUnity": [
+      -12.25,
+      -11.25
+     ]
     }
    },
-   "what": "herring boat, sea green with a white band, the waist heaped with herring, a dip net standing in it",
+   "what": "herring boat, sea green with a white band, the waist heaped with herring, a dip net standing in it, a lantern over them",
    "metres": [
     8.4,
     2.5,
     2.6
    ],
-   "pivotIs": "amidships on the centreline, at the waterline"
+   "pivotIs": "amidships on the centreline, at the waterline",
+   "lamps": [
+    {
+     "id": "lamp.mis_herring_c_e_full_1",
+     "type": "incandescent",
+     "px": [
+      197,
+      30
+     ],
+     "eastM": 1.594,
+     "heightM": 2,
+     "what": "the lantern on the mast"
+    }
+   ]
   },
   "herring_c_e_empty": {
    "drawnBy": "pieces/boats.cjs",
@@ -9146,7 +9236,7 @@
     "night": {
      "file": "pieces/boats_over.png",
      "at": [
-      1720,
+      1725,
       300
      ],
      "w": 4,
@@ -9256,7 +9346,7 @@
     "night": {
      "file": "pieces/boats_over.png",
      "at": [
-      1725,
+      1735,
       300
      ],
      "w": 4,
@@ -9366,7 +9456,7 @@
     "night": {
      "file": "pieces/boats_over.png",
      "at": [
-      1715,
+      1720,
       300
      ],
      "w": 4,
@@ -9971,14 +10061,14 @@
       1563,
       351
      ],
-     "w": 147,
+     "w": 129,
      "h": 31,
      "pivotPx": [
       65,
       21
      ],
      "pivotUnity": [
-      0.442,
+      0.504,
       0.323
      ]
     },
@@ -9988,14 +10078,14 @@
       1563,
       351
      ],
-     "w": 147,
+     "w": 129,
      "h": 31,
      "pivotPx": [
       65,
       21
      ],
      "pivotUnity": [
-      0.442,
+      0.504,
       0.323
      ]
     },
@@ -10005,14 +10095,14 @@
       1563,
       351
      ],
-     "w": 147,
+     "w": 129,
      "h": 31,
      "pivotPx": [
       65,
       21
      ],
      "pivotUnity": [
-      0.442,
+      0.504,
       0.323
      ]
     },
@@ -10034,7 +10124,7 @@
      ]
     }
    },
-   "what": "a small flat boat for eels: a spear on a plain pole, a shoving pole, two pails",
+   "what": "a small flat boat for eels: a shoving pole, two pails",
    "metres": [
     4.6,
     1.15,
@@ -10116,7 +10206,7 @@
     "night": {
      "file": "pieces/boats_over.png",
      "at": [
-      1735,
+      1750,
       300
      ],
      "w": 4,
@@ -10226,7 +10316,7 @@
     "night": {
      "file": "pieces/boats_over.png",
      "at": [
-      1730,
+      1745,
       300
      ],
      "w": 4,
@@ -17379,7 +17469,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      984,
+      930,
       253
      ],
      "w": 21,
@@ -17458,7 +17548,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      158,
+      104,
       253
      ],
      "w": 40,
@@ -17537,7 +17627,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1678,
+      1667,
       1
      ],
      "w": 55,
@@ -17565,7 +17655,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1808,
+      1798,
       1
      ],
      "w": 123,
@@ -17582,7 +17672,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1808,
+      1798,
       1
      ],
      "w": 123,
@@ -17599,7 +17689,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1808,
+      1798,
       1
      ],
      "w": 123,
@@ -17616,7 +17706,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1376,
+      1365,
       1
      ],
      "w": 122,
@@ -17647,14 +17737,14 @@
       1383,
       1
      ],
-     "w": 139,
-     "h": 88,
+     "w": 129,
+     "h": 89,
      "pivotPx": [
-      50,
-      89
+      41,
+      90
      ],
      "pivotUnity": [
-      0.36,
+      0.318,
       -0.011
      ]
     },
@@ -17664,14 +17754,14 @@
       1383,
       1
      ],
-     "w": 139,
-     "h": 88,
+     "w": 129,
+     "h": 89,
      "pivotPx": [
-      50,
-      89
+      41,
+      90
      ],
      "pivotUnity": [
-      0.36,
+      0.318,
       -0.011
      ]
     },
@@ -17681,14 +17771,14 @@
       1383,
       1
      ],
-     "w": 139,
-     "h": 88,
+     "w": 129,
+     "h": 89,
      "pivotPx": [
-      50,
-      89
+      41,
+      90
      ],
      "pivotUnity": [
-      0.36,
+      0.318,
       -0.011
      ]
     },
@@ -17698,19 +17788,19 @@
       1036,
       1
      ],
-     "w": 130,
-     "h": 89,
+     "w": 119,
+     "h": 90,
      "pivotPx": [
-      41,
-      90
+      31,
+      91
      ],
      "pivotUnity": [
-      0.315,
+      0.261,
       -0.011
      ]
     }
    },
-   "what": "the same with a load on, roped, its shafts on a prop, a fork left in it",
+   "what": "the same with a load on, roped, unhitched and down on its shafts, a fork left in it",
    "metres": [
     4,
     2.2,
@@ -17723,7 +17813,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1590,
+      1580,
       1
      ],
      "w": 35,
@@ -17740,7 +17830,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1590,
+      1580,
       1
      ],
      "w": 35,
@@ -17757,7 +17847,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1590,
+      1580,
       1
      ],
      "w": 35,
@@ -17774,7 +17864,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1734,
+      1723,
       1
      ],
      "w": 34,
@@ -17853,7 +17943,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1429,
+      1375,
       253
      ],
      "w": 64,
@@ -17932,7 +18022,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      778,
+      724,
       253
      ],
      "w": 12,
@@ -18890,7 +18980,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1523,
+      1513,
       1
      ],
      "w": 66,
@@ -18907,7 +18997,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1523,
+      1513,
       1
      ],
      "w": 66,
@@ -18924,7 +19014,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1523,
+      1513,
       1
      ],
      "w": 66,
@@ -18941,7 +19031,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1167,
+      1156,
       1
      ],
      "w": 66,
@@ -19020,7 +19110,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1006,
+      952,
       253
      ],
      "w": 20,
@@ -19099,7 +19189,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1235,
+      1181,
       253
      ],
      "w": 193,
@@ -19179,7 +19269,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1234,
+      1223,
       1
      ],
      "w": 7,
@@ -19259,7 +19349,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      55,
+      1,
       253
      ],
      "w": 102,
@@ -19338,7 +19428,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1242,
+      1231,
       1
      ],
      "w": 133,
@@ -19417,7 +19507,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      392,
+      338,
       253
      ],
      "w": 192,
@@ -19497,7 +19587,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      199,
+      145,
       253
      ],
      "w": 192,
@@ -19577,7 +19667,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      585,
+      531,
       253
      ],
      "w": 192,
@@ -19658,7 +19748,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      791,
+      737,
       253
      ],
      "w": 192,
@@ -19739,7 +19829,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1769,
+      1758,
       1
      ],
      "w": 82,
@@ -19818,8 +19908,8 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1,
-      253
+      1994,
+      1
      ],
      "w": 53,
      "h": 36,
@@ -19959,7 +20049,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1852,
+      1841,
       1
      ],
      "w": 99,
@@ -20038,7 +20128,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1494,
+      1440,
       253
      ],
      "w": 207,
@@ -20117,7 +20207,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1702,
+      1648,
       253
      ],
      "w": 207,
@@ -20196,7 +20286,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1027,
+      973,
       253
      ],
      "w": 207,
@@ -20275,7 +20365,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1952,
+      1941,
       1
      ],
      "w": 52,
@@ -20303,7 +20393,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1626,
+      1616,
       1
      ],
      "w": 69,
@@ -20320,7 +20410,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1626,
+      1616,
       1
      ],
      "w": 69,
@@ -20337,7 +20427,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1626,
+      1616,
       1
      ],
      "w": 69,
@@ -20354,7 +20444,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1611,
+      1600,
       1
      ],
      "w": 66,
@@ -20461,7 +20551,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1696,
+      1686,
       1
      ],
      "w": 111,
@@ -20478,7 +20568,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1696,
+      1686,
       1
      ],
      "w": 111,
@@ -20495,7 +20585,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1696,
+      1686,
       1
      ],
      "w": 111,
@@ -20512,7 +20602,7 @@
     "snow": {
      "file": "pieces/farm_over.png",
      "at": [
-      1499,
+      1488,
       1
      ],
      "w": 111,
@@ -20603,7 +20693,7 @@
     "day": {
      "file": "pieces/farm_day.png",
      "at": [
-      1932,
+      1922,
       1
      ],
      "w": 73,
@@ -20620,7 +20710,7 @@
     "normal": {
      "file": "pieces/farm_normal.png",
      "at": [
-      1932,
+      1922,
       1
      ],
      "w": 73,
@@ -20637,7 +20727,7 @@
     "height": {
      "file": "pieces/farm_height.png",
      "at": [
-      1932,
+      1922,
       1
      ],
      "w": 73,
@@ -26431,7 +26521,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      178,
+      193,
       386
      ],
      "w": 192,
@@ -26448,7 +26538,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      178,
+      193,
       386
      ],
      "w": 192,
@@ -26465,7 +26555,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      178,
+      193,
       386
      ],
      "w": 192,
@@ -26482,8 +26572,8 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1842,
-      1
+      1,
+      241
      ],
      "w": 192,
      "h": 103,
@@ -26511,7 +26601,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      371,
+      386,
       386
      ],
      "w": 192,
@@ -26528,7 +26618,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      371,
+      386,
       386
      ],
      "w": 192,
@@ -26545,7 +26635,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      371,
+      386,
       386
      ],
      "w": 192,
@@ -26562,7 +26652,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1,
+      194,
       241
      ],
      "w": 192,
@@ -26962,7 +27052,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      607,
+      800,
       241
      ],
      "w": 384,
@@ -27041,7 +27131,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      992,
+      1185,
       241
      ],
      "w": 384,
@@ -27120,7 +27210,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1377,
+      1570,
       241
      ],
      "w": 384,
@@ -27278,7 +27368,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1717,
+      1725,
       393
      ],
      "w": 192,
@@ -27701,7 +27791,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      126,
+      141,
       386
      ],
      "w": 51,
@@ -27718,7 +27808,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      126,
+      141,
       386
      ],
      "w": 51,
@@ -27735,7 +27825,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      126,
+      141,
       386
      ],
      "w": 51,
@@ -27752,7 +27842,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      1793,
+      1807,
       1
      ],
      "w": 48,
@@ -27810,7 +27900,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      592,
+      607,
       386
      ],
      "w": 30,
@@ -27827,7 +27917,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      592,
+      607,
       386
      ],
      "w": 30,
@@ -27844,7 +27934,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      592,
+      607,
       386
      ],
      "w": 30,
@@ -27861,7 +27951,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      463,
+      656,
       241
      ],
      "w": 27,
@@ -27999,7 +28089,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      623,
+      638,
       386
      ],
      "w": 84,
@@ -28016,7 +28106,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      623,
+      638,
       386
      ],
      "w": 84,
@@ -28033,7 +28123,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      623,
+      638,
       386
      ],
      "w": 84,
@@ -28050,7 +28140,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      194,
+      387,
       241
      ],
      "w": 77,
@@ -28082,14 +28172,14 @@
       1,
       386
      ],
-     "w": 124,
+     "w": 139,
      "h": 117,
      "pivotPx": [
-      10,
+      25,
       93
      ],
      "pivotUnity": [
-      0.081,
+      0.18,
       0.205
      ]
     },
@@ -28099,14 +28189,14 @@
       1,
       386
      ],
-     "w": 124,
+     "w": 139,
      "h": 117,
      "pivotPx": [
-      10,
+      25,
       93
      ],
      "pivotUnity": [
-      0.081,
+      0.18,
       0.205
      ]
     },
@@ -28116,14 +28206,14 @@
       1,
       386
      ],
-     "w": 124,
+     "w": 139,
      "h": 117,
      "pivotPx": [
-      10,
+      25,
       93
      ],
      "pivotUnity": [
-      0.081,
+      0.18,
       0.205
      ]
     },
@@ -28133,25 +28223,55 @@
       1689,
       1
      ],
-     "w": 103,
+     "w": 117,
      "h": 116,
      "pivotPx": [
-      10,
+      24,
       95
      ],
      "pivotUnity": [
-      0.097,
+      0.205,
       0.181
+     ]
+    },
+    "night": {
+     "file": "pieces/wharf_over.png",
+     "at": [
+      1717,
+      393
+     ],
+     "w": 7,
+     "h": 5,
+     "pivotPx": [
+      20,
+      46
+     ],
+     "pivotUnity": [
+      2.857,
+      -8.2
      ]
     }
    },
-   "what": "the landing boom: a post, a light pole swung to the south-east, a dip net of herring on its fall",
+   "what": "the landing boom: a post, a light pole swung to the south-east, a dip net of herring on its fall, a working lamp held out over the boat",
    "metres": [
     3.6,
     3,
     4.3
    ],
-   "pivotIs": "the foot of the post"
+   "pivotIs": "the foot of the post",
+   "lamps": [
+    {
+     "id": "lamp.mis_landing_boom_1",
+     "type": "incandescent",
+     "px": [
+      8,
+      48
+     ],
+     "eastM": -0.531,
+     "heightM": 2.52,
+     "what": "a working lamp under a tin shade on the landing boom, over the boat"
+    }
+   ]
   },
   "wharf_ladder": {
    "drawnBy": "pieces/wharf.cjs",
@@ -28319,7 +28439,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1155,
+      1170,
       386
      ],
      "w": 76,
@@ -28336,7 +28456,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1155,
+      1170,
       386
      ],
      "w": 76,
@@ -28353,7 +28473,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1155,
+      1170,
       386
      ],
      "w": 76,
@@ -28399,7 +28519,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1578,
+      1593,
       386
      ],
      "w": 70,
@@ -28416,7 +28536,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1578,
+      1593,
       386
      ],
      "w": 70,
@@ -28433,7 +28553,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1578,
+      1593,
       386
      ],
      "w": 70,
@@ -28479,7 +28599,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1232,
+      1247,
       386
      ],
      "w": 68,
@@ -28496,7 +28616,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1232,
+      1247,
       386
      ],
      "w": 68,
@@ -28513,7 +28633,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1232,
+      1247,
       386
      ],
      "w": 68,
@@ -28559,7 +28679,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      777,
+      792,
       386
      ],
      "w": 100,
@@ -28576,7 +28696,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      777,
+      792,
       386
      ],
      "w": 100,
@@ -28593,7 +28713,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      777,
+      792,
       386
      ],
      "w": 100,
@@ -28610,7 +28730,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      368,
+      561,
       241
      ],
      "w": 94,
@@ -28717,7 +28837,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      925,
+      940,
       386
      ],
      "w": 70,
@@ -28734,7 +28854,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      925,
+      940,
       386
      ],
      "w": 70,
@@ -28751,7 +28871,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      925,
+      940,
       386
      ],
      "w": 70,
@@ -28768,7 +28888,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      491,
+      684,
       241
      ],
      "w": 68,
@@ -29112,7 +29232,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1301,
+      1316,
       386
      ],
      "w": 79,
@@ -29129,7 +29249,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1301,
+      1316,
       386
      ],
      "w": 79,
@@ -29146,7 +29266,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1301,
+      1316,
       386
      ],
      "w": 79,
@@ -29191,7 +29311,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1649,
+      1664,
       386
      ],
      "w": 144,
@@ -29208,7 +29328,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1649,
+      1664,
       386
      ],
      "w": 144,
@@ -29225,7 +29345,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1649,
+      1664,
       386
      ],
      "w": 144,
@@ -29270,7 +29390,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1870,
+      1885,
       386
      ],
      "w": 82,
@@ -29287,7 +29407,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1870,
+      1885,
       386
      ],
      "w": 82,
@@ -29304,7 +29424,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1870,
+      1885,
       386
      ],
      "w": 82,
@@ -29428,7 +29548,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1794,
+      1809,
       386
      ],
      "w": 75,
@@ -29445,7 +29565,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1794,
+      1809,
       386
      ],
      "w": 75,
@@ -29462,7 +29582,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1794,
+      1809,
       386
      ],
      "w": 75,
@@ -29507,7 +29627,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      708,
+      723,
       386
      ],
      "w": 68,
@@ -29524,7 +29644,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      708,
+      723,
       386
      ],
      "w": 68,
@@ -29541,7 +29661,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      708,
+      723,
       386
      ],
      "w": 68,
@@ -29558,7 +29678,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      299,
+      492,
       241
      ],
      "w": 68,
@@ -29586,7 +29706,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      878,
+      893,
       386
      ],
      "w": 46,
@@ -29603,7 +29723,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      878,
+      893,
       386
      ],
      "w": 46,
@@ -29620,7 +29740,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      878,
+      893,
       386
      ],
      "w": 46,
@@ -29637,7 +29757,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      560,
+      753,
       241
      ],
      "w": 46,
@@ -29744,7 +29864,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1128,
+      1143,
       386
      ],
      "w": 26,
@@ -29761,7 +29881,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1128,
+      1143,
       386
      ],
      "w": 26,
@@ -29778,7 +29898,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1128,
+      1143,
       386
      ],
      "w": 26,
@@ -29981,7 +30101,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      1381,
+      1396,
       386
      ],
      "w": 196,
@@ -29998,7 +30118,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      1381,
+      1396,
       386
      ],
      "w": 196,
@@ -30015,7 +30135,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      1381,
+      1396,
       386
      ],
      "w": 196,
@@ -30297,7 +30417,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      564,
+      579,
       386
      ],
      "w": 27,
@@ -30314,7 +30434,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      564,
+      579,
       386
      ],
      "w": 27,
@@ -30331,7 +30451,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      564,
+      579,
       386
      ],
      "w": 27,
@@ -30348,7 +30468,7 @@
     "snow": {
      "file": "pieces/wharf_over.png",
      "at": [
-      272,
+      465,
       241
      ],
      "w": 26,
@@ -30377,7 +30497,7 @@
     "day": {
      "file": "pieces/wharf_day.png",
      "at": [
-      996,
+      1011,
       386
      ],
      "w": 131,
@@ -30394,7 +30514,7 @@
     "normal": {
      "file": "pieces/wharf_normal.png",
      "at": [
-      996,
+      1011,
       386
      ],
      "w": 131,
@@ -30411,7 +30531,7 @@
     "height": {
      "file": "pieces/wharf_height.png",
      "at": [
-      996,
+      1011,
       386
      ],
      "w": 131,
@@ -44799,9 +44919,9 @@
   "buildings/salt_2_height.png": {
    "w": 237,
    "h": 234,
-   "bytes": 3778,
+   "bytes": 3478,
    "memory": 221832,
-   "rgbaSha256": "a8f0e567d5952d3f792bb8b5118c32d948c901d1941a847554ee181f70320f65"
+   "rgbaSha256": "1a5ac4f65381e052cf7a799f762630cd29ea3bba8d5f0bd21ed686a2504d0356"
   },
   "buildings/salt_2_night.png": {
    "w": 5,
@@ -44813,9 +44933,9 @@
   "buildings/salt_2_normal.png": {
    "w": 237,
    "h": 234,
-   "bytes": 1361,
+   "bytes": 1254,
    "memory": 221832,
-   "rgbaSha256": "cd13451c2352bced13a6d73ae858a1ae6dde6a1367c79b7c7d18b07639bce378"
+   "rgbaSha256": "ab58b9b46c4bb975cf79abd67db72f50fe6012053bc0b1cc38a3ec81bfdae795"
   },
   "buildings/salt_2_snow.png": {
    "w": 238,
@@ -45247,30 +45367,30 @@
   "pieces/boats_day.png": {
    "w": 2042,
    "h": 423,
-   "bytes": 84515,
+   "bytes": 84673,
    "memory": 3455064,
-   "rgbaSha256": "6a457745ab12ba29eb06d76a0885c55f064be275d7c771cbda96bc49fcb24e67"
+   "rgbaSha256": "f74b04622fe0b030addf687123d387b1ee6d1dc5c6ff20b52ad6ce02c0b658a6"
   },
   "pieces/boats_height.png": {
    "w": 2042,
    "h": 423,
-   "bytes": 166302,
+   "bytes": 166072,
    "memory": 3455064,
-   "rgbaSha256": "e4c41b0f821d1f818717a66d393027bcf9c32faed8cff17e132c8c0e19406f06"
+   "rgbaSha256": "47849460903ed03a41bcfb34cb9318f3b02342aa1830f3df0f748aaeef66fc01"
   },
   "pieces/boats_normal.png": {
    "w": 2042,
    "h": 423,
-   "bytes": 121589,
+   "bytes": 121660,
    "memory": 3455064,
-   "rgbaSha256": "ad22fa23b9a0406fc33b60d14509e953fd12c1c4475e5cc68848f84f3ff32df9"
+   "rgbaSha256": "4c2ff3dcfdf589a8ed5c65beca429ed70dd3662cc5e62e2bea02f1df09838d98"
   },
   "pieces/boats_over.png": {
    "w": 2042,
    "h": 355,
-   "bytes": 31208,
+   "bytes": 31379,
    "memory": 2899640,
-   "rgbaSha256": "30ca31bfb770d0d2a8f98414d496a113f9a99da577f70147226e5d32f790da80"
+   "rgbaSha256": "8a6ee34532e8e1b44af422015bcc617ec622c221b4b7ee6d1066930548687cd0"
   },
   "pieces/cliffs_day.png": {
    "w": 1988,
@@ -45331,30 +45451,30 @@
   "pieces/farm_day.png": {
    "w": 2029,
    "h": 348,
-   "bytes": 84639,
+   "bytes": 84865,
    "memory": 2824368,
-   "rgbaSha256": "98c26fb083504435eb52683a3b576e4099113dcf05b4d60e3644efba3de16b10"
+   "rgbaSha256": "2ddde41f95fc6c941e13b7dfce0d1986dd101997539bdafbc6182f635f9db08e"
   },
   "pieces/farm_height.png": {
    "w": 2029,
    "h": 348,
-   "bytes": 155025,
+   "bytes": 155114,
    "memory": 2824368,
-   "rgbaSha256": "50a28130eee09f4a7d69045fa29bc11f3f3173542b9370063fb1a19f35600346"
+   "rgbaSha256": "c502043e959eb7e1c245f1fb7574308f9659ebfc29f389765e70a9f4d2c98fc4"
   },
   "pieces/farm_normal.png": {
    "w": 2029,
    "h": 348,
-   "bytes": 91104,
+   "bytes": 91472,
    "memory": 2824368,
-   "rgbaSha256": "5b430cdf0d5c73f76b3a4439a83548e551f7614c255fc68ee70cd901316ba7fa"
+   "rgbaSha256": "abf1f2b5f0149eda9784bbe36175d68d60f9f4c572adf76e86a940cb61237b7f"
   },
   "pieces/farm_over.png": {
-   "w": 2005,
-   "h": 290,
-   "bytes": 25401,
-   "memory": 2325800,
-   "rgbaSha256": "f441d00bf49b09d26ce5c48671c51de8a16be0e406c3a7739a20f2dc9e23739c"
+   "w": 2048,
+   "h": 284,
+   "bytes": 25767,
+   "memory": 2326528,
+   "rgbaSha256": "fc39041224f59a15e9adc767a5dc004aaa12953eb418d1439006c972b2aff0c7"
   },
   "pieces/ice_day.png": {
    "w": 2024,
@@ -45436,30 +45556,30 @@
   "pieces/wharf_day.png": {
    "w": 1971,
    "h": 560,
-   "bytes": 110952,
+   "bytes": 111248,
    "memory": 4415040,
-   "rgbaSha256": "a559a5a6e7873c2de64ff713da097b7576b536efd79447f41a3b68bfb0f055ee"
+   "rgbaSha256": "08593b80a4829523f9328bf409b851df4dc31bf869284dabc16c86f3c521087b"
   },
   "pieces/wharf_height.png": {
    "w": 1971,
    "h": 560,
-   "bytes": 75448,
+   "bytes": 76013,
    "memory": 4415040,
-   "rgbaSha256": "9bbb411514fd20622c77c02ed85db7af81717d6a9b6abcb9066b75fc71ec7ea8"
+   "rgbaSha256": "bc50b4f53e67b04b01efd23c3dda36cbf05287ba7797cd598c172969626603eb"
   },
   "pieces/wharf_normal.png": {
    "w": 1971,
    "h": 560,
-   "bytes": 46002,
+   "bytes": 46479,
    "memory": 4415040,
-   "rgbaSha256": "b02d4aa50948561e12a2ae22c495e5c4e90735d7730f3890650f8e9b21e72be7"
+   "rgbaSha256": "6f285143d1de10b9e97e37865f233893810833ff5e8e7ad8a9f8964340b02670"
   },
   "pieces/wharf_over.png": {
-   "w": 2035,
+   "w": 1955,
    "h": 428,
-   "bytes": 23288,
-   "memory": 3483920,
-   "rgbaSha256": "a935d5a078d03d77af7aa946785920ca8eb27bd1b00e2009a8df99d9c7f1f28c"
+   "bytes": 23182,
+   "memory": 3346960,
+   "rgbaSha256": "7f51bf47c14ccdd41d8f609244c7dccc99083e9f0ad3a9af394e6da6d8d6cef3"
   },
   "pieces/yard_day.png": {
    "w": 2010,

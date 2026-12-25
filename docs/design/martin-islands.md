@@ -28,7 +28,7 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 
 - 1,040 by 1,200 m. World x 2,280 to 3,320, y 1,100 to 2,300 in the shared frame. The strait lies south along the whole edge; Gannet Head lies east along the southern 1,100 m; nobody lies north or west.
 - 85 percent is water at mean tide, 69 percent at the lowest.
-- The hills stand 17 to 22 m high; the sea goes down to 24 m at the south-east corner.
+- The hills stand 18 to 22 m high; the sea goes down to 25 m at the south-east corner.
 
 ![The way in, three states of the bar, and the wharf](../art/rigs/martin-islands-1/review/02-the-way-in.png)
 
@@ -37,7 +37,7 @@ Three round hills stand on a ring of sand with a warm green lagoon inside it. No
 1. **The bar bell.** A red and white buoy with a bell that the swell rings, 100 m outside the surf.
 2. **The line of surf.** The sea breaks on the outer bar in long white lines. There is one dark gap in them.
 3. **The range marks.** Two marks on the middle ground, a low one before a tall one. When they stand one over the other you are on the line. The channel runs due north on them. They are further off than one screen reaches, so the game has to show them to you from afar: a small look-ahead card while you are on the leg.
-4. **The stakes.** Brush stakes on both hands, one every twenty metres or so on each: to starboard the brush is tied down to a cone and carries a red rag, to port it stands open like a broom and carries a green one. Beside them the water goes pale at once.
+4. **The stakes.** Brush stakes on both hands, one every twenty-five metres or so on each: to starboard the brush is tied down to a cone and carries a red rag, to port it stands open like a broom and carries a green one. Beside them the water goes pale at once.
 5. **The turn.** Close under the front mark, to port, into the lagoon; two more marks at the wharf lead you up it.
 
 **The bar moves.** The plan holds three states of it: after the spring dredging, after the autumn gales, 24 m east of where it was dug; after the ice, 46 m back to the west. The stakes and the two outer marks are set again each time. A player who steers by memory touches sand at low water, and one who comes in after the ice by the autumn's line touches it at half tide too. One who looks for the marks does not.
@@ -98,8 +98,8 @@ The herring boats come in at five with the night's fish; the smokehouse fires ar
 
 ## The year on the ground
 
-- **Fields say what time of year it is.** Hay stands tall in July, lies cut in August, and is stubble and stacks after. Potatoes are hilled in June and lifted in October. The salt grass goes from green through gold to rust.
-- **Mown lawn only round the church and the school.** Everything else is hay, grazed turf, salt grass or blown sand. The salt grass lies on the lagoon side of all three bars, with small winding guts in it, and some thirty sheep on it.
+- **Fields say what time of year it is.** Hay stands tall in July, lies cut in August, and is stubble and stacks after. Potatoes are hilled in June and lifted from August to October. The salt grass goes from green through gold to rust.
+- **Mown lawn only round the church and the school.** Everything else is hay, grazed turf, salt grass or blown sand. The salt grass lies on the lagoon side of the two bars that join the hills, and of the west spit, with small winding guts in it, and some forty sheep on it.
 - **No cobble and no paving.** Cart tracks, trodden paths and planks.
 
 ## Names: proposals only
@@ -125,4 +125,4 @@ Such islands have been known and used by the Mi'kmaq for thousands of years. Not
 4. Is there something that should not be shown, or not be collected by a player: shells, bones or worked stone on a beach that is washing away?
 5. Would they want people of theirs to be seen here, living in the present, and if so, who should write and draw them?
 
-Until someone has answered, the player finds no old things in the sand here, and eels are fished by the island's own people with a plain pot.
+Until someone has answered, the player finds no old things in the sand here, and eels are fished by the island's own people from a plain flat boat; how they are caught is not shown.

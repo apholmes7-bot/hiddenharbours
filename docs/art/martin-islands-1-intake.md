@@ -37,6 +37,7 @@ Smallest first version in the right-hand column.
 | **Smoke that leans with the wind** | three pictures each for a west and an east wind, and three for a calm, at every vent. Where the vents are: `vents` of the piece in `bake/martin-islands.json`. Which building smokes, and when: `smokes` in `placements.json` | the calm ones, always |
 | **Barracks' roofs** | the roof stands higher as the hay comes in: pictures at 2.6, 3.3 and 3.9 m, called by the season | one picture for each barrack, as placed for late summer |
 | **Mown hay on the ground** | a state of a field: standing, lying in rows, stubble. `lib/hay.cjs` draws the rows for the scenes only | the field's plain grass, with the haycocks on it |
+| **A bright and a dim side on the hills** | in sunlight the turf of a hill is lifted a little on the side the sun is on and dimmed on the other, in three broad flat steps. `fall` in `lib/land.cjs` does it for the pictures, with `tilt` in `ground/field.cjs`; nothing of it is in the ground's textures | leave it out: the paler crown and the heather at the foot are in the ground itself. Or one small mask over the hills, for a sun in the west-north-west |
 | **Ice** | ice as a ground that is there in one season and can be walked on. `lib/ice.cjs` draws it for the scenes only | none: see above |
 | **The mail over the ice** | a boat that is hauled and rowed | the boat lies on the beach in winter |
 | **Goods that are not in the game** | smoked herring and lamb out; lumber, firewood, potatoes, salt and paint in | smoked herring as one new good; lumber if it is there already |
@@ -48,7 +49,7 @@ Smallest first version in the right-hand column.
 | **Blown sand** | a weather: a haze a hand high over the bars in a gale | none |
 | **A boat to school** | three calls at the town's small berth and the hill stages, as listed; two children leave the west stage at half past eight and are home before half past three. In winter, when no boat runs, they walk the bar track | they stand on the stage at those hours |
 | **The yard on the beach** | the player's boat goes up on rollers, the capstan is walked round, and she is mended in the open | the yard's ordinary menu at the capstan; the boat stays in the water |
-| **Seals that see you** | heads go up when a boat comes near, and they slide off when it does not stop | the game's own haul-out at the place in `plan.json` under `land.seals`, below half tide; nobody nearer than 9 m |
+| **Seals that see you** | heads go up when a boat comes near, and they slide off when it does not stop | the game's own haul-out at the place in `plan.json` under `seals`, below half tide; nobody nearer than 9 m |
 | **Terns that scold** | two or three go up when somebody comes within 30 m, and settle again | they sit |
 | **Supper for a hand in the hay; the bench in the hall in bad weather** | an hour's work and a meal; a place to wait out a gale | the hall is one of the game's ordinary places to wait; the hay has none |
 
@@ -58,12 +59,12 @@ Smallest first version in the right-hand column.
 - **Walls.** The wharf's face hangs from its lip at y 248. The pieces are listed under `walls`; the last piece of a run is cut.
 - **Boats beside a wall.** The sea is lower than the deck, so a boat is drawn `(3 - tide) x 0.766` m south of her place on the chart, and rides up and down by that rule. At the two hill stages the deck is 2.8 m.
 - **Marks and piles that stand in the water** are placed by their foot at mean sea level (`z` 0). Their lower part is drawn wet and dark to the sea floor; the game's water covers it to the tide.
-- **What hangs on a cliff**, swallow holes, turf lips, undercuts, is placed on the lip or on the foot line of `ground/cliffs.json`, with that height in `z`.
-- **Arches, stacks and ribs** stand on the ledge, each at the height of the ground under it, 0.9 to 1.6 m below mean water: `z` in `placements.json`. Their legs reach down to it. Above mean water the openings end at 3.85 m (the large arch), 1.4 m (the low one), 2.95 and 2.2 m (the east arch); the floor of the large arch's opening is at about -1.0 m. A player may walk through when it is dry; the holes are open in the picture.
+- **What hangs on a cliff or leans against it**, swallow holes, turf lips, undercuts, ribs of rock, is placed on the lip or on the foot line of `ground/cliffs.json`, with that height in `z`.
+- **Arches and stacks** stand on the ledge, each at the height of the ground under it, 1.0 to 1.6 m below mean water: `z` in `placements.json`. Their legs reach down to it. Above mean water the openings end at 3.85 m (the large arch), 1.4 m (the low one), 2.95 and 2.2 m (the east arch); the floor of the large arch's opening is at about -1.0 m. A player may walk through when it is dry; the holes are open in the picture.
 - **Order on the ground:** splat, planks, what is marked `flat`, then everything that stands, by its `sortY` where one is given and by its y where none is.
 - **In winter** the ground is white except where people and wheels go. The scenes use the lists `RUTS`, `TRODDEN` and `BEFORE` in `lib/land.cjs`.
 - **Stages.** The two hill stages stand on piles. Their faces are cut off below where the ground is, for the shore ends stand over the beach, and no foam runs along them.
-- **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. Of 103 lights 71 stand indoors (`indoors: true`): they show as a lit window and reach only the step and the path before it, never the wall they stand behind. In the pictures no lamp lifts a thing above its own day colour. `night` is lit glass and lamp heads only, from dusk. The dark between the houses is meant.
+- **Lamps.** No light is painted on the ground. `lamps.json` gives place, height, kind, colour and reach. Of 105 lights 71 stand indoors (`indoors: true`): they show as a lit window and reach only the step and the path before it, never the wall they stand behind. In the pictures no lamp lifts a thing above its own day colour. `night` is lit glass and lamp heads only, from dusk. The dark between the houses is meant.
 - **Sheep, hens and gulls** are placed still. The game's own flock may walk instead of them.
 
 ## An order that is whole at each step
@@ -71,7 +72,7 @@ Smallest first version in the right-hand column.
 1. **Ground, water, the channel with its marks and the bell.** A place to find your way into.
 2. **The wharf**, the freight shed, the store, your berth. Something to sell to.
 3. **The smokehouse row** and the smell of the place: smoke, racks, the stringers.
-4. **The middle hill**: church, school, hall, fifteen houses, paths.
+4. **The north hill**: church, school, hall, fifteen houses, paths.
 5. **The west and the east hill**, their stages, barracks, sheep, fields.
 6. **The cliffs, the dunes, the long beach, the station, the wreck.**
 7. **People by the hour**, the herring boats, the packet.
@@ -114,6 +115,6 @@ Two ways down: normals at half size, and heights in one channel of two bytes. No
 
 ## Checked, and not checked
 
-Checked by code, and each check shown to fail when its subject is spoilt: both seams against the neighbours' soundings; the least water in every berth, pocket and metre of the channel at the lowest tide, for all three places of the bar; the marks on the channel's line and the stakes at its edges, each time; no two boats, buildings or things in one another; nothing standing on a path or a track; doors reached on dry ground; nobody inside a thing, in another person, or aboard a boat that is out; nobody at work on a ship that is not there; every special word in the lists known and explained; smoke in the lists and in the pictures at the same hours; no light without a lamp; no half-clear pixel; no house like another; every picture the same bytes twice. That the islands cannot be taken for another port was judged by eye, on sheet 11.
+Checked by code, and each check shown to fail when its subject is spoilt: both seams against the neighbours' soundings; the least water in every berth, pocket and metre of the channel at the lowest tide, for all three places of the bar; the marks on the channel's line and the stakes at its edges, each time; no two boats, buildings or things in one another; nothing standing on a path or a track; doors reached on dry ground; nobody inside a thing, in another person, or aboard a boat that is out; nobody at work on a ship that is not there; every special word in the lists known and explained; smoke in the lists and in the pictures at the same hours; no light without a lamp; no half-clear pixel; no house like another; every picture the same bytes twice. That the islands cannot be taken for another port was judged by eye, on sheet 11, against East Point, St Peters, Nine Mile Creek and New Scotland. Hollett's Harbour, Port Harding and Port St. Aubin are only sketched so far, on the world chart, and were not set beside this: whoever draws them should hold them against sheet 11.
 
 **Not checked, because it cannot be from here:** anything in the engine. Frame rate, sorting by the game's own rules, colliders, real light on the normals, how the channel feels in a sea, whether the marks can be found in fog, how long it takes to walk.
