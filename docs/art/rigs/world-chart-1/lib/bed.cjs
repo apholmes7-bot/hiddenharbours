@@ -71,7 +71,7 @@ const HELD = []; for (const e of F.edges()) { for (const [a, b, side] of [[e.a, 
 const edgeZ = (h, x, y) => { const c = Math.max(h.from, Math.min(h.end, h.side === 'e' || h.side === 'w' ? y : x)), i = .25; return h.side === 'e' ? K.known(h.id, h.at - i, c) : h.side === 'w' ? K.known(h.id, h.at + i, c) : h.side === 'n' ? K.known(h.id, c, h.at - i) : K.known(h.id, c, h.at + i); };
 /** the floor of a new region at a place in the shared frame */
 function bed(x, y) { let s = 1, t = 0, n = 0; for (const h of HELD) { const up = h.side === 'e' || h.side === 'w', out = up ? (h.side === 'e' ? x - h.at : h.at - x) : (h.side === 'n' ? y - h.at : h.at - y); const c = up ? y : x, side = Math.max(0, h.from - c, c - h.end), d = Math.hypot(out, side); if (d >= h.far) continue; const w = 1 - ss(0, h.far, d); s *= 1 - w; const g = w / (1 - w + 1e-6); t += g * edgeZ(h, x, y); n += g; }
-  const z = n ? (own(x, y) * s + t) / (s + n) : own(x, y); return shore(x, y) > 0 ? barZ(x, y, z) : z; }
+  const z = n ? (own(x, y) * s + t) / (s + n) : own(x, y); return shore(x, y) > 0 || z < BAR[2] ? barZ(x, y, z) : z; }                    // under water it is laid everywhere: the north side of Keating's Island is washed out by that bend, and a gap 45 m deep was left there
 /** the height anywhere: a standing region's own, else the new floor */
 function world(x, y) { for (const r of F.list) if (K.has(r.id) && F.inside(r, x, y)) return K.known(r.id, x, y); return bed(x, y); }
 module.exports = { bed, world, shore, HELD, FLOOR, RISES, CUTS };
