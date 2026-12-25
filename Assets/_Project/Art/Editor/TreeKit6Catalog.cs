@@ -56,6 +56,11 @@ namespace HiddenHarbours.Art.Editor
         /// <summary>The full-grown stage: the only one baked into Assets for now.</summary>
         public const string MatureStage = "mature";
 
+        /// <summary>A tree kept to the size of a street: seven to nine metres, under a town's eaves. Baked on its own for
+        /// <see cref="StreetSpecies"/> only.</summary>
+        public const string StreetStage = "pole";
+        public static readonly string[] StreetSpecies = { "RedMaple", "RedOak", "WhiteBirch" };
+
         /// <summary>The stages the bake writes into <see cref="SheetsRoot"/>. Mature only (about 106 MB of sheets
         /// instead of 184 for all four); the Defs keep every stage's rows, so adding one later is a bake, not a
         /// data change.</summary>
@@ -178,9 +183,12 @@ namespace HiddenHarbours.Art.Editor
         /// <summary>Every sheet stem the bake writes into Assets for one species: <see cref="BakeStages"/> only,
         /// each shape it has, each channel it imports (the rig's but the mask, and the shadow caster), then its ramp
         /// table.</summary>
-        public static IEnumerable<string> BakeSheetStems(TreeSpeciesDef def)
+        public static IEnumerable<string> BakeSheetStems(TreeSpeciesDef def) => BakeSheetStems(def, BakeStages);
+
+        /// <summary>The same for the stages named.</summary>
+        public static IEnumerable<string> BakeSheetStems(TreeSpeciesDef def, IReadOnlyList<string> stages)
         {
-            foreach (string stage in BakeStages)
+            foreach (string stage in stages)
                 foreach (string shape in def.Shapes)
                     foreach (ChannelRule rule in AllChannels.Where(r => r.Imported))
                         yield return StemFor(def.SpeciesKey, stage, shape, rule.Channel);

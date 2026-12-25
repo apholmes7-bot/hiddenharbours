@@ -37,8 +37,17 @@ namespace HiddenHarbours.Core
         public static int OrderFor(Vector2 waterlinePivot, IHullSortingInput input)
         {
             if (input != null && input.TryOrderAt(waterlinePivot, out int decided)) return decided;
+            for (int i = 0; i < s_overhead.Count; i++)
+                if (s_overhead[i].TryOrderAt(waterlinePivot, out int under)) return under;
             return OrderAt(waterlinePivot.y);
         }
+
+        // Decks that are drawn above the water a hull can lie on: each decides for the hulls beneath it.
+        static readonly System.Collections.Generic.List<IHullSortingInput> s_overhead = new();
+
+        /// <summary>A bridge: while it is registered, a hull it answers for sorts behind its deck.</summary>
+        public static void AddOverhead(IHullSortingInput deck) { if (deck != null && !s_overhead.Contains(deck)) s_overhead.Add(deck); }
+        public static void RemoveOverhead(IHullSortingInput deck) => s_overhead.Remove(deck);
 
         /// <summary>
         /// Lets <paramref name="go"/>'s renderers escape a boat's sorting group (ADR 0059 decision 2): a
