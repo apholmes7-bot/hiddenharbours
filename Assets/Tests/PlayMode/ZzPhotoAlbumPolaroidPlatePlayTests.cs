@@ -290,7 +290,7 @@ namespace HiddenHarbours.Tests.PlayMode
             held.PressShutter();
             yield return null;
             held.Release();
-            PhotoThumbnailCapture.Finish();   // the game put away in the very frame of the press
+            camera.SendMessage("OnApplicationPause", true);   // the game put away in the very frame of the press
             Assert.IsTrue(PhotoThumbnail.IsValid(save.Current.Photos.Single().Thumbnail), "the picture is not lost");
             yield return null;
             SaveData data = save.Current;
@@ -335,6 +335,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (k == 0) held.Release();
                     pressed[k] = Milliseconds(from);
                 }
+                for (int k = 0; k < 600 && camera.Model.IsLooking; k++) yield return null;
                 System.Array.Sort(ordinary);
                 Debug.Log($"[shutter] ordinary frame {ordinary[ordinary.Length / 2]:0.0} ms, slowest of {ordinary.Length} {ordinary[ordinary.Length - 1]:0.0}; " +
                           $"the press {pressed[0]:0.0}, then {string.Join(", ", pressed.Skip(1).Select(m => m.ToString("0.0")))}");

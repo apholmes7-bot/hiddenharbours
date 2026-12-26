@@ -88,6 +88,10 @@ namespace HiddenHarbours.Art
         private static readonly int IdPoolRoomTex = Shader.PropertyToID("_PoolRoomTex");
         private static readonly int IdHullPlane = Shader.PropertyToID("_HHLampHullPlane");
         private static readonly int IdFaceCount = Shader.PropertyToID("_HHLampFaceCount");
+        private static readonly int IdHoldCount = Shader.PropertyToID("_HHPoolHoldCount");
+        private static readonly int IdHoldColor = Shader.PropertyToID("_HHPoolHoldColor");
+        private static readonly int IdPoolAll = Shader.PropertyToID("_PoolAll");
+        private static readonly int IdHold = Shader.PropertyToID("_HHPoolHold");
         private static readonly int IdFaceScale = Shader.PropertyToID("_HHLampFaceScale");
         private static readonly int IdFaceColor = Shader.PropertyToID("_HHLampFaceColor");
         private static readonly int IdFaceLamp  = Shader.PropertyToID("_HHLampFaceLamp");
@@ -104,6 +108,7 @@ namespace HiddenHarbours.Art
         // where she is SEEN (ADR 0016, "lamps light what they can see"). Fixed length, allocated once: the
         // array size a shader global takes is fixed by its first upload, and a per-frame array is garbage.
         private static readonly Vector4[] s_FaceColor = new Vector4[MaxFaceLamps];
+        private static readonly Vector4[] s_HoldColor = new Vector4[MaxFaceLamps];
         private static readonly Vector4[] s_FaceLamp  = new Vector4[MaxFaceLamps];
         private static readonly Vector4[] s_FaceCone  = new Vector4[MaxFaceLamps];
         private static readonly Vector4[] s_FaceSea   = new Vector4[MaxFaceLamps];
@@ -122,6 +127,8 @@ namespace HiddenHarbours.Art
             // How far this lamp's ground stands above the still sea when it lights a mesh face (0 for a lamp
             // carried by a hull, the profile's shore lift otherwise). Decided when the lamp takes the slot.
             public float SeaLift;
+            // The lamp object's name, read once when it takes the slot (reading it allocates): LampShadowProfile.PoolShareOf.
+            public string Lamp;
         }
 
         private static LampPoolSystem s_Instance;
@@ -129,6 +136,8 @@ namespace HiddenHarbours.Art
         private static Material s_Material;
 
         private Slot[] _slots = new Slot[0];
+        // With the hold on, one quad over all the outdoor pools: each pixel is worked out once, not once a pool.
+        private Slot _held;
         private readonly List<SceneLight> _chosen = new List<SceneLight>(8);
         private readonly List<float> _chosenDistSq = new List<float>(8);
         // The slots drawn this frame, nearest lamp first (indices into _slots). Sized with the pool.
@@ -255,8 +264,10 @@ namespace HiddenHarbours.Art
         /// <summary>Stand every pool down (the dial at zero, a disabled system, a stopped session).</summary>
         public void DisableAll()
         {
+            SetEnabled(ref _held, false);
             _active = 0;
             Shader.SetGlobalFloat(IdFaceCount, 0f);   // no pool, so no face of hers to light
+            Shader.SetGlobalFloat(IdHoldCount, 0f);   // and none to hold
             for (int i = 0; i < _slots.Length; i++)
             {
                 SetEnabled(ref _slots[i], false);
@@ -322,6 +333,7 @@ namespace HiddenHarbours.Art
                 if (free < 0) continue;   // waits for a fading pool to finish
                 ref Slot slot = ref _slots[free];
                 slot.Light = light;
+                slot.Lamp = light.name;
                 slot.Wanted = true;
                 slot.Weight = snap ? 1f : 0f;
                 slot.SeaLift = light.GetComponentInParent<IsoFacetHullRenderer>() != null ? 0f : shoreLift;
@@ -399,6 +411,8 @@ namespace HiddenHarbours.Art
                 else if (!_slots[s].Wanted) _order[n++] = s;
             }
 
+            bool together = p.PoolHoldAt > 0f && n <= MaxFaceLamps;
+            Vector2 heldMin = new Vector2(float.MaxValue, float.MaxValue), heldMax = -heldMin;
             int drawn = 0;
             for (int j = 0; j < n; j++)
             {
@@ -446,7 +460,8 @@ namespace HiddenHarbours.Art
                 // flicker; every other lamp's pool is steady, as it always was (SceneLight.PoolFlickers).
                 float poolIntensity = light.Intensity * light.PoolFlickerNow();
                 float gain = LightMath.PoolBaseGain(p.PoolStrength, poolIntensity, gate, ambient,
-                                 SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight;
+                                 SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight
+                             * p.PoolShareOf(slot.Lamp);
 
                 // A lamp standing in a lit room (RoomAmbient): INSIDE the room's rectangle the frame under
                 // its pool holds the room's ambient, not the evening, so there the hue correction and the
@@ -458,6 +473,7 @@ namespace HiddenHarbours.Art
                 Texture roomSheet = Texture2D.whiteTexture;
                 float roomCut = 0f;
                 Color roomColor = new Color(c.r, c.g, c.b, gain);
+                bool ownQuad = !together;               // a pool in a lit room keeps its own quad: the room is its own
                 if (light.Indoor && RoomAmbient.TryRoomAt(lamp, out RoomAmbient lit))
                 {
                     Color roomTint = lit.AmbientTint;
@@ -478,6 +494,7 @@ namespace HiddenHarbours.Art
                         roomUv = lit.SheetUv;
                     }
                     roomCut = lit.MaskCutoff;
+                    ownQuad = true;
                 }
 
                 slot.Renderer.GetPropertyBlock(_mpb);
@@ -506,20 +523,30 @@ namespace HiddenHarbours.Art
                 if (drawn < MaxFaceLamps)
                 {
                     s_FaceColor[drawn] = new Vector4(c.r, c.g, c.b, gain);
+                    // A colour property is made linear on its way to the shader and an array is not, so the one
+                    // shared quad is handed the colour as a pool's own quad gets it.
+                    Color own = linear ? c.linear : c;
+                    s_HoldColor[drawn] = new Vector4(own.r, own.g, own.b, gain);
                     s_FaceLamp[drawn]  = new Vector4(lamp.x, lamp.y, light.LampHeightMeters, reach);
                     s_FaceCone[drawn]  = new Vector4(p.PoolEdgeSoftness, cosHalf, axis.x, axis.y);
                     s_FaceSea[drawn]   = new Vector4(light.LampHeightMeters + seaLift, light.ThrowStartMetres,
-                                                     light.ThrowFullMetres, 0f);
+                                                     light.ThrowFullMetres, ownQuad ? 1f : 0f);
                     s_FaceWall[drawn]  = new Vector4(wall.x, wall.y, light.WallBackMetres, light.WallSoftMetres);
                 }
 
                 slot.Renderer.sortingOrder = SceneLight.MaxSortingOrder;
                 slot.Group.sortingOrder = SceneLight.MaxSortingOrder;
-                SetEnabled(ref slot, true);
+                SetEnabled(ref slot, ownQuad);
+                if (!ownQuad)
+                {
+                    heldMin = Vector2.Min(heldMin, lamp - new Vector2(reach, reach));
+                    heldMax = Vector2.Max(heldMax, lamp + new Vector2(reach, reach));
+                }
                 _drawn[drawn] = i;
                 drawn++;
             }
             _active = drawn;
+            PoseHeld(together, heldMin, heldMax, z);
 
             // Every slot of the arrays goes up each frame (a shader global's length is fixed by its first
             // upload); the count says how many are live. No faces (the switch off, or no sea frame to read
@@ -531,6 +558,33 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVectorArray(IdFaceWall, s_FaceWall);
             Shader.SetGlobalFloat(IdFaceScale, HiddenHarbours.Core.IsoGround.HeightScale);
             Shader.SetGlobalFloat(IdFaceCount, faces ? Mathf.Min(drawn, MaxFaceLamps) : 0f);
+            if (together) Shader.SetGlobalVectorArray(IdHoldColor, s_HoldColor);
+            Shader.SetGlobalFloat(IdHoldCount, p.PoolHoldAt > 0f ? Mathf.Min(drawn, MaxFaceLamps) : 0f);
+            Vector4 hold = LightMath.PoolHold(tint, p.PoolHoldAt, QualitySettings.activeColorSpace == ColorSpace.Linear);
+            hold.w = p.PoolHoldEase;
+            Shader.SetGlobalVector(IdHold, hold);
+        }
+
+        /// <summary>The one quad over every held pool; off when there is none.</summary>
+        private void PoseHeld(bool together, Vector2 min, Vector2 max, float z)
+        {
+            bool any = together && max.x > min.x;
+            if (any && _held.T == null)
+            {
+                _held = MakeQuad("LampPool_held");
+                var one = new MaterialPropertyBlock();
+                one.SetFloat(IdPoolAll, 1f);
+                _held.Renderer.SetPropertyBlock(one);
+                _held.Renderer.sortingOrder = SceneLight.MaxSortingOrder;
+                _held.Group.sortingOrder = SceneLight.MaxSortingOrder;
+            }
+            if (any)
+            {
+                _held.T.position = new Vector3((min.x + max.x) * .5f, (min.y + max.y) * .5f, z);
+                _held.T.rotation = Quaternion.identity;
+                _held.T.localScale = new Vector3((max.x - min.x) * .5f, (max.y - min.y) * .5f, 1f);
+            }
+            SetEnabled(ref _held, any);
         }
 
         /// <summary>The world Z the pool quads sit at: <see cref="PoolDepthOffset"/> in front of the camera,
@@ -582,27 +636,32 @@ namespace HiddenHarbours.Art
             {
                 if (i < _slots.Length && _slots[i].T != null) { grown[i] = _slots[i]; continue; }
 
-                var go = new GameObject($"LampPool_{i}") { hideFlags = HideFlags.HideAndDontSave };
-                go.transform.SetParent(transform, worldPositionStays: false);
-                var mf = go.AddComponent<MeshFilter>();
-                mf.sharedMesh = UnitQuad();
-                var mr = go.AddComponent<MeshRenderer>();
-                mr.shadowCastingMode = ShadowCastingMode.Off;
-                mr.receiveShadows = false;
-                mr.lightProbeUsage = LightProbeUsage.Off;
-                mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
-                mr.sharedMaterial = s_Material;
-                mr.enabled = false;
-                // Sort as 2D, for the reason SceneLight documents: a MeshRenderer does not sort against
-                // SpriteRenderers by order alone in the URP 2D renderer without it.
-                var group = go.AddComponent<SortingGroup>();
-                group.sortAtRoot = true;
-                grown[i] = new Slot { T = go.transform, Renderer = mr, Group = group };
+                grown[i] = MakeQuad($"LampPool_{i}");
             }
             _slots = grown;
             _drawn = new int[want];
             _order = new int[want];
             _active = 0;
+        }
+
+        private Slot MakeQuad(string called)
+        {
+            var go = new GameObject(called) { hideFlags = HideFlags.HideAndDontSave };
+            go.transform.SetParent(transform, worldPositionStays: false);
+            var mf = go.AddComponent<MeshFilter>();
+            mf.sharedMesh = UnitQuad();
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            mr.lightProbeUsage = LightProbeUsage.Off;
+            mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            mr.sharedMaterial = s_Material;
+            mr.enabled = false;
+            // Sort as 2D, for the reason SceneLight documents: a MeshRenderer does not sort against
+            // SpriteRenderers by order alone in the URP 2D renderer without it.
+            var group = go.AddComponent<SortingGroup>();
+            group.sortAtRoot = true;
+            return new Slot { T = go.transform, Renderer = mr, Group = group };
         }
 
         /// <summary>The shared CENTRED unit quad (X,Y ∈ [−1,1]), so a localScale of <c>reach</c> spans

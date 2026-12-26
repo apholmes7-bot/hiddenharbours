@@ -75,7 +75,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void Setup()
         {
             _prevCfg = GameServices.Config;
-            _cfg = ScriptableObject.CreateInstance<GameConfig>();
+            _cfg = ClearGround.NewConfig();
             _cfg.HullKeylineFlood = false;      // ADR 0031: the mesh fleet ships the keyline off
             GameServices.Config = _cfg;
             Shader.SetGlobalFloat("_HHLevelShown", 0f);

@@ -517,19 +517,6 @@
    ],
    "rig": "nmc-fish-plant-kit NmcFishPlant"
   },
-  "Hydrant": {
-   "file": "FinnigansHydrant.png",
-   "w": 22,
-   "h": 31,
-   "px": 11,
-   "py": 25,
-   "metres": [
-    0.6,
-    0.65,
-    0.96
-   ],
-   "rig": "iso-rig-pack/utility-iso/utilityIsoRig.js"
-  },
   "LampBasket": {
    "file": "FinnigansLampBasket.png",
    "w": 33,
@@ -562,6 +549,19 @@
     0.7
    ],
    "rig": "fleet-cargo-kit/fleetCargoIsoRig.js"
+  },
+  "Hydrant": {
+   "file": "FinnigansHydrant.png",
+   "w": 22,
+   "h": 31,
+   "px": 11,
+   "py": 25,
+   "metres": [
+    0.6,
+    0.65,
+    0.96
+   ],
+   "rig": "iso-rig-pack/utility-iso/utilityIsoRig.js"
   },
   "PalletCartons": {
    "file": "FinnigansPalletCartons.png",
@@ -2690,7 +2690,7 @@
      "id": "street.finnigans_barrels_2",
      "picture": "Barrels",
      "at": [
-      -37.6,
+      -36.7,
       38
      ],
      "solid": [
@@ -2755,10 +2755,27 @@
      "lamps": []
     },
     {
+     "id": "street.finnigans_sacks_2",
+     "picture": "Sacks",
+     "at": [
+      -35.3,
+      47.9
+     ],
+     "solid": [
+      [
+       -0.79,
+       -0.31,
+       0.79,
+       0.31
+      ]
+     ],
+     "lamps": []
+    },
+    {
      "id": "street.finnigans_hand_truck_1",
      "picture": "HandTruck",
      "at": [
-      -37.2,
+      -36.9,
       48
      ],
      "solid": [
@@ -2772,28 +2789,11 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_sacks_2",
-     "picture": "Sacks",
-     "at": [
-      -38.4,
-      55
-     ],
-     "solid": [
-      [
-       -0.79,
-       -0.31,
-       0.79,
-       0.31
-      ]
-     ],
-     "lamps": []
-    },
-    {
      "id": "street.finnigans_barrels_3",
      "picture": "Barrels",
      "at": [
       -42.4,
-      83
+      83.9
      ],
      "solid": [
       [
@@ -2903,7 +2903,7 @@
      "picture": "Hydrant",
      "at": [
       -114.6,
-      47.2
+      47.48
      ],
      "solid": [
       [
@@ -3293,23 +3293,6 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_bikes_2",
-     "picture": "Bikes",
-     "at": [
-      -76.6,
-      83
-     ],
-     "solid": [
-      [
-       -0.9,
-       -0.64,
-       0.9,
-       0.64
-      ]
-     ],
-     "lamps": []
-    },
-    {
      "id": "street.finnigans_bins_1",
      "picture": "Bins",
      "at": [
@@ -3322,6 +3305,23 @@
        -0.17,
        0.57,
        0.17
+      ]
+     ],
+     "lamps": []
+    },
+    {
+     "id": "street.finnigans_bikes_2",
+     "picture": "Bikes",
+     "at": [
+      -76.6,
+      84.1
+     ],
+     "solid": [
+      [
+       -0.9,
+       -0.64,
+       0.9,
+       0.64
       ]
      ],
      "lamps": []

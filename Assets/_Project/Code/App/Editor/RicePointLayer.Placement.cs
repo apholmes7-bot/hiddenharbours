@@ -41,6 +41,7 @@ namespace HiddenHarbours.App.Editor
             Place(root, "Landing", "fish_landing");
             Place(root, "Road", "road_in");
             Place(root, "Point", "point_ledges");
+            PlaceRoads(root.parent, plan);
             if (!EditorSceneManager.SaveScene(scene)) throw new IOException(plan.ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log("RPT: refreshed " + root.GetComponentsInChildren<SpriteRenderer>(true).Length + " pictures");

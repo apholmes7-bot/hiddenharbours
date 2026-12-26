@@ -8,8 +8,11 @@ work (M2-37..39).
 (`sternTrawlerIsoRig.stern_trawler.walk.json`, the first of the working ships, and
 `sternTrawlerMk2IsoRig.stern_trawler_mk2.walk.json`), the side dragger
 (`sideDraggerIsoRig.side_dragger.walk.json`), the sport skiff
-(`sportSkiffIsoRig.sport_skiff_iso.walk.json`) and the dory
-(`doryIsoRig.dory_iso.walk.json`), use one generated
+(`sportSkiffIsoRig.sport_skiff_iso.walk.json`), the dory
+(`doryIsoRig.dory_iso.walk.json`), the redrawn Cape Islander
+(`capeIslanderIsoRig.cape_islander.walk.json`) and the first of the redrawn lobster boats
+(`lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json`, drawn by
+`fleet-finish-1/src/lobsterBoatVariantsIsoRig.js`), use one generated
 `<rig stem>.<hull id>.walk.json` per hull. `HullWalkSidecarReader` reads it and
 `HullWalkSidecarImporter` creates its deck and, when authored, room Defs; the mesh bake reads the
 same hull through its global's `byId`. `LayoutSchema` and `NoHullReadsBothLayoutsTests` keep this
@@ -76,7 +79,7 @@ error). Never invent a section to fill a gap.
   (art-director charter rule 2). The importer enforces this: a mismatch is a loud refusal
   and that hull keeps the greybox rectangle — it never silently imports polygons cut from a
   different boat.
-  - ⚠️ **Four of the six SHAs below are CRLF hashes** (cape, packet, lobster,
+  - ⚠️ **Three of the five SHAs below are CRLF hashes** (packet, lobster,
     tanker) — they were derived from working copies with
     Windows line endings, and the repo stores the rigs with LF. The importer accepts a match
     on either convention and says so on every run, because a line ending cannot move a
@@ -145,18 +148,20 @@ stay known:
 - coastalPacket, sternTrawlerMk2 and tanker apply `flareExp` inside their deck-width
   functions; sternTrawler (mk1) and sideDragger do not.
 
-## Current set (6 single-hull rigs + the lobster generator's 18)
+## Current set (5 single-hull rigs + the lobster generator's 16)
 
 | hull | LOA | DECK | WASHBOARD | CLEATS |
 |---|---|---|---|---|
 | punt | 5.2 m | bilge floor (3d) | — open boat | stem-head ring bolt + port-quarter ring (modelled, 2026-07-25) |
 | console | 7.0 m | cockpit sole | — open skiff | bow cleat |
-| capeIslander | 12.8 m | cockpit + whaleback foredeck (3d) | both sides, 0.42 m (full run to the foredeck; narrows past the house) | bow bitt + 2 stern |
 | lobsterBoat | 12.0 m | cockpit + foredeck (3d) | both sides, 0.44 m (full length) | bow samson + 2 stern |
 | coastalPacket | 60 m | aft deck, house alleys, hold walkways, gaps, foc'sle (3d) | — merchant rails | 2 bow + 2 quarter bollards |
 | tanker | 110 m | poop, alleys, tank lanes, fore deck, catwalk, foc'sle (3d) | — bulwarks | centre bitt + 2 bow + 2 quarter + 2 stern bollards |
 
 ### The lobster generator's eighteen (2026-08-15, ADR 0022 phase 8)
+
+Sixteen of these sidecars remain: `inshore/hardtop/northumberland` and `inshore/open/northumberland` are
+redrawn and have walks.
 
 `lobsterBoatVariantsIsoRig.js` → **3 sizes × 2 styles × 3 regions**, one sidecar each, all
 generated. Every cell has the same section shape — cockpit (flat, 24 pts) + foredeck (3d, 14

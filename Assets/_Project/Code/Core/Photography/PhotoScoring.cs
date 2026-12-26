@@ -59,14 +59,22 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>How sharp an animal <paramref name="distance"/> metres away is (0..1).</summary>
-        public static float DistanceQuality(PhotoCameraDef def, float distance)
+        public static float DistanceQuality(PhotoCameraDef def, float distance) => DistanceQuality(def, null, distance);
+
+        /// <summary>The same for one kind: a crow is a speck where a seal is still a picture.</summary>
+        public static float DistanceQuality(PhotoCameraDef def, string subjectId, float distance)
         {
             if (def == null) return 0f;
-            if (distance <= def.FullQualityDistanceMetres) return 1f;
-            if (distance >= def.FarDistanceMetres) return def.FarQuality;
-            float t = (distance - def.FullQualityDistanceMetres) /
-                      (def.FarDistanceMetres - def.FullQualityDistanceMetres);
-            return Mathf.Lerp(1f, def.FarQuality, t);
+            float near = def.FullQualityDistanceMetres, far = def.FarDistanceMetres;
+            PhotoSubjectEntry own = string.IsNullOrEmpty(subjectId) ? null : def.Subject(subjectId);
+            if (own != null && own.FarDistanceMetres > 0f)
+            {
+                near = own.FullQualityDistanceMetres;
+                far = own.FarDistanceMetres;
+            }
+            if (distance <= near) return 1f;
+            if (distance >= far) return def.FarQuality;
+            return Mathf.Lerp(1f, def.FarQuality, (distance - near) / (far - near));
         }
 
         /// <summary>How much an animal at <paramref name="at"/> keeps for where it stands in the frame: 1 in
@@ -85,7 +93,7 @@ namespace HiddenHarbours.Core
         {
             if (def == null || !s.Visible) return 0f;
             return def.QualityOf(s)
-                   * DistanceQuality(def, Vector2.Distance(cameraAt, s.WorldPosition))
+                   * DistanceQuality(def, s.SubjectId, Vector2.Distance(cameraAt, s.WorldPosition))
                    * CentreQuality(def, frame, s.WorldPosition);
         }
 

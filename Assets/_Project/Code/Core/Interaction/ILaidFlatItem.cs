@@ -9,7 +9,7 @@ namespace HiddenHarbours.Core
     /// <see cref="IDeckSetDownItem.ShowDeckHeading"/>. Lifting the thing again (<see cref="ICarriable.OnLifted"/>)
     /// gives the held look back.</para>
     ///
-    /// <para><b>Not saved.</b> A thing set down is session-local; the bearing is not kept across a load.</para>
+    /// <para>The bearing is kept with the thing's place across a load (<see cref="GroundItemDto"/>).</para>
     /// </summary>
     public interface ILaidFlatItem
     {

@@ -116,6 +116,14 @@ namespace HiddenHarbours.Tests.EditMode
                     else
                     {
                         var talk = yaml.ComponentsOf(go).Where(c => NpcScript(c, "Interactable")).ToArray();
+                        var day = AssetDatabase.LoadAssetAtPath<RoutineDef>(AssetDatabase.GUIDToAssetPath(NpcGuid(doc.Field("_routine"))));
+                        if (day != null && day.Npc != null && day.Npc.PasserBy)
+                        {
+                            Assert.That(talk, Is.Empty, location + ": a passer-by has nothing to press");
+                            scene.Placements.Add((location, NpcAssetReference(day.Npc)));
+                            scene.Walkers.Add((location, NpcReference(doc.Field("_routine")), NpcAssetReference(day.Npc)));
+                            continue;
+                        }
                         Assert.That(talk.Length, Is.EqualTo(1), location + ": walker needs one NPC Interactable");
                         scene.Walkers.Add((location, NpcReference(doc.Field("_routine")), NpcReference(talk[0].Field("_npc"))));
                     }
@@ -194,6 +202,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
             declared["region.nine_mile_creek"].Add(NmcRoutineStationsPatch.BarLandingId);
             declared["region.nine_mile_creek"].Add(NmcRoutineStationsPatch.FuelStopId);
+            declared["region.finnigans_landing"].UnionWith(FinnigansLandingLife.StationIds());
             var scenes = NpcScenes();
             foreach (var region in regions)
             {

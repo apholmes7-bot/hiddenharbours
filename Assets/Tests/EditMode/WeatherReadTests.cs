@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -346,6 +346,53 @@ namespace HiddenHarbours.Tests.EditMode
             if (outlook == WeatherOutlook.HomeEarly && !Says(@"\btoo much for a dory\b|\bno day for a dory\b") &&
                 !(air == WeatherAir.Usual && Says(@"\bcomes up hard\b"))) return "that the wind will be too much";
             return null;
+        }
+
+        /// <summary>What he leaves out in thick air of the night, of a wind that is here or of one that is past, beside
+        /// what he says of it in clear air: null when the wind's words are whole and the short view is said.</summary>
+        internal static string LeavesOutTonight(WeatherReadDef def, string thick, string clear)
+        {
+            bool Has(string line, string pattern) => Regex.IsMatch(line, pattern, RegexOptions.IgnoreCase);
+            const string keptIn = @"\bkeep (the|your) dory\b|\bleave the dory on her line\b";
+            if (!Has(thick, @"\bcan't see far\b")) return "the short view";
+            if (Has(clear, keptIn)) return thick.StartsWith(clear + " ", StringComparison.Ordinal) ? null : "a part of the wind's warning";
+            if (!Has(thick, @"\bleave the dory be\b")) return "to leave the dory";
+            if (Has(thick, keptIn)) return "that no hard wind is coming";
+            bool fair = def.NightLines(WindBand.Light).Any(l => clear.StartsWith(l.Substring(0, l.IndexOf("{from}", StringComparison.Ordinal)), StringComparison.Ordinal));
+            if (!fair && !thick.StartsWith(clear + " ", StringComparison.Ordinal)) return "a part of what he says of the wind";
+            return def.CompassWords.Any(w => NamesWord(thick, w) && NamesWord(clear, w)) ? null : "where the wind is from";
+        }
+
+        [Test]
+        public void BasilsNightWords_InThickAir_SayTheShortView_AndFitHisBubble()
+        {
+            var def = Basil();
+            int holds = def.GaleLines.Max(l => l.Length) + def.StayInEasingLines.Max(l => l.Length);
+            string[] calm = def.NightLines(WindBand.Light, WeatherAir.Thick).Concat(def.NightLines(WindBand.Fresh, WeatherAir.Thick))
+                .Concat(def.BlowingFreshLines).Concat(def.BlownByLines).ToArray();
+            string[] hard = def.NightLines(WindBand.TooMuch).Concat(def.NightLines(WindBand.Gale))
+                .Concat(def.BlowingHardLines).Concat(def.BlowingGaleLines).Concat(def.LaterTodayLines).ToArray();
+            foreach ((string[] pool, bool keptIn) in new[] { (calm, false), (hard, true) })
+            {
+                string[] added = def.AddedInThickAir(WeatherAir.Thick, keptIn);
+                Assert.IsNotEmpty(added);
+                foreach (string line in pool)
+                    foreach (string more in added)
+                    {
+                        string all = line.Replace("{from}", "sou'west") + " " + more;
+                        StringAssert.Contains("can't see far", all);
+                        Assert.AreEqual(!keptIn, all.ToLowerInvariant().Contains("leave the dory be"), all);
+                        Assert.LessOrEqual(all.Length, holds, all);
+                        StringAssert.DoesNotContain("Nothing in the sky", all);
+                    }
+            }
+            foreach (WeatherAir air in new[] { WeatherAir.Usual, WeatherAir.Winter })
+            {
+                Assert.IsEmpty(def.AddedInThickAir(air, true));
+                Assert.IsEmpty(def.AddedInThickAir(air, false));
+                foreach (WindBand band in Enum.GetValues(typeof(WindBand))) Assert.AreSame(def.NightLines(band), def.NightLines(band, air));
+            }
+            foreach (WindBand band in new[] { WindBand.Fresh, WindBand.TooMuch, WindBand.Gale }) Assert.AreSame(def.NightLines(band), def.NightLines(band, WeatherAir.Thick));
         }
 
         private static List<string> Faults(WeatherReadDef def)

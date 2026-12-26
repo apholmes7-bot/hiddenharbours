@@ -693,3 +693,52 @@ MonoBehaviour:
   - {fileID: 21300890, guid: 110b2257dd6a52de2df46b47b08216c2, type: 3}
   - {fileID: 21300892, guid: 110b2257dd6a52de2df46b47b08216c2, type: 3}
   - {fileID: 21300894, guid: 110b2257dd6a52de2df46b47b08216c2, type: 3}
+  Photo:
+  - State: fly
+    Pose: 2
+    Moment: moment.eagle_over
+  - State: glide
+    Pose: 2
+    Moment: moment.eagle_glide
+  - State: launch
+    Pose: 2
+    Moment:
+  - State: carry
+    Pose: 2
+    Moment:
+  - State: land
+    Pose: 2
+    Moment:
+  - State: snatch
+    Pose: 2
+    Moment:
+  - State: perch
+    Pose: 0
+    Moment:
+  - State: look_down
+    Pose: 0
+    Moment:
+  - State: preen
+    Pose: 0
+    Moment:
+  - State: call
+    Pose: 0
+    Moment:
+  - State: stretch
+    Pose: 0
+    Moment:
+  - State: settle
+    Pose: 0
+    Moment:
+  - State: sleep
+    Pose: 0
+    Moment:
+  - State: alert
+    Pose: 1
+    Moment:
+  - State: crouch
+    Pose: 1
+    Moment:
+  - State: alarm
+    Pose: 1
+    Moment:

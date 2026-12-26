@@ -5,7 +5,7 @@
  "hull": "expedition_yacht_120",
  "label": "EXPEDITION YACHT 120",
  "kind": "ship",
- "derivedFromRigSha256": "68aa6c9708aba508647f537d3ca9a3d81299275bdb37a8fc39a14620a3967f3b",
+ "derivedFromRigSha256": "4d42e668f2c2a8fe1383e5e15e6e9cfec5f89b835e4332e1a1405fafc2cf75da",
  "authoring": "Written by the rig: ExpeditionYacht120Iso.byId('expedition_yacht_120').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

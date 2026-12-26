@@ -205,7 +205,7 @@ namespace HiddenHarbours.Tests.EditMode
                             kind.FaceClearanceMetres, $"{s.Id}: the string at {s.x} crowds {l.id}");
                 }
             }
-            Assert.AreEqual(14, checkedCount, "St Peters' two ladders, Nine Mile Creek's nine and Rice Point's two outer face ladders and end ladder");
+            Assert.AreEqual(15, checkedCount, "St Peters' two ladders, Nine Mile Creek's nine and Rice Point's three outer face ladders and end ladder");
         }
 
         [Test]

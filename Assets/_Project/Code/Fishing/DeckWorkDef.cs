@@ -100,17 +100,55 @@ namespace HiddenHarbours.Fishing
         [Min(0f)]
         [Tooltip("How far (m) the returned animal arcs from the deck to the water. Visual only.")]
         public float SplashOutDistanceMeters = 1.6f;
+        [Min(0f)]
+        [Tooltip("How high (m) the arc goes for the heaviest animal; a light one flies higher. Visual only.")]
+        public float SplashArcHeightMeters = 0.35f;
+
+        [Header("Weight and rhythm (a big one takes both hands, a crab a flick)")]
+        [Range(0.1f, 1f)]
+        [Tooltip("The share of every hand time (pick, band, throw) the smallest of a kind takes; the biggest " +
+                 "takes all of it. 1 = every animal the same.")]
+        public float LightHandling01 = 0.6f;
+        [Range(0f, 0.5f)]
+        [Tooltip("How much quicker each pick or band goes when it follows the last without a pause. 0 = no rhythm.")]
+        public float RhythmStep01 = 0.1f;
+        [Range(0.1f, 1f)]
+        [Tooltip("The quickest a run of work gets, as a share of the ordinary time.")]
+        public float RhythmFloor01 = 0.7f;
+        [Min(0f)]
+        [Tooltip("How long (s) the hands may be empty before the run is broken. A nip breaks it at once.")]
+        public float RhythmWindowSeconds = 1.2f;
+        [Min(0f)]
+        [Tooltip("How long (s) a picked keeper takes from the pot down to its place on the deck. Visual only: the " +
+                 "hands are free at once.")]
+        public float SetDownSeconds = 0.2f;
+        [Min(0f)]
+        [Tooltip("How long (s) a banded keeper takes from the deck into his hands and away. Visual only.")]
+        public float StowSeconds = 0.18f;
+
+        [Header("When she cannot be worked on (nothing ever stands in the way for good)")]
+        [Min(0.05f)]
+        [Tooltip("How long (s) a hold puts an empty pot away when there is no bait aboard for her.")]
+        public float StowPotSeconds = 0.6f;
+        [Min(0.05f)]
+        [Tooltip("How long (s) a second hold on a keeper there is no room for lets it go over the side. Longer " +
+                 "than banding, so it is never an accident.")]
+        public float LetGoSeconds = 1.0f;
 
         [Header("Deck layout (where the work sits on the boat — world-axis offsets from the boat root)")]
         [Tooltip("Where the hauled pot lands on the deck, as an offset (m) from the boat's position. Keep " +
                  "its magnitude inside the deck's shortest half-extent so it reads on the hull at every " +
                  "drawn heading (the snap-directional deck turns; a small offset stays aboard).")]
         public Vector2 PotDeckOffset = new Vector2(0f, 0.55f);
-        [Tooltip("Where the FIRST picked keeper waits for banding, as an offset (m) from the pot.")]
+        [Tooltip("Where the FIRST picked keeper waits for banding, as an offset (m) from the pot in the boat's own " +
+                 "frame: x across the deck toward her middle, y along the deck (minus = toward her middle).")]
         public Vector2 KeeperRowOffset = new Vector2(0.45f, -0.25f);
         [Min(0f)]
-        [Tooltip("Spacing (m) between waiting keepers along the row.")]
+        [Tooltip("Spacing (m) between waiting keepers when the row runs up the screen, one behind another.")]
         public float KeeperSpacingMeters = 0.3f;
+        [Min(0f)]
+        [Tooltip("Spacing (m) between waiting keepers when the row runs across the screen, head to tail.")]
+        public float KeeperLengthMeters = 0.5f;
 
         [Header("Species sort rules (the honest fishery — data, not code)")]
         [Tooltip("One rule per species this pot can land. An animal with no rule is always a keeper " +
@@ -204,5 +242,47 @@ namespace HiddenHarbours.Fishing
         [Tooltip("The DEFEND pose, claws up and gaping (the deck sheet's frame 7) — flashed at the pot when " +
                  "a rushed grab gets NIPPED (the recoil beat). Empty = the still AnimalSprite / silhouette.")]
         public Sprite DefendSprite;
+
+        [Min(0f)]
+        [Tooltip("How long this kind takes in the hand against the ruleset's times (a crab is quicker than a " +
+                 "lobster). 0 = 1.")]
+        public float HandlingScale;
+
+        [Tooltip("The kind's art by size, true to the ruled size. The row with the largest FromSizeMm at or under " +
+                 "the size he is told is worn; never a row that starts on the other side of the gauge. Empty = the " +
+                 "one look above.")]
+        public SizedDeckArt[] Sizes;
+
+        /// <summary>The art row for an animal shown at <paramref name="shownMm"/>, a berried hen's own row when
+        /// there is one. False with no row (the rule's own sprites are worn).</summary>
+        public bool TryGetArt(int shownMm, bool berried, out SizedDeckArt art)
+        {
+            art = default;
+            bool found = false;
+            for (int i = 0; Sizes != null && i < Sizes.Length; i++)
+            {
+                SizedDeckArt row = Sizes[i];
+                if (row.Still == null || row.FromSizeMm > shownMm || (row.Berried && !berried)) continue;
+                bool better = !found || row.FromSizeMm > art.FromSizeMm ||
+                              (row.FromSizeMm == art.FromSizeMm && row.Berried == berried);
+                if (better) { art = row; found = true; }
+            }
+            return found;
+        }
+    }
+
+    /// <summary>One size's look on the deck (a row of <see cref="SpeciesDeckRule.Sizes"/>).</summary>
+    [System.Serializable]
+    public struct SizedDeckArt
+    {
+        [Tooltip("The smallest size (mm, as he is told it) that wears this row.")]
+        public int FromSizeMm;
+        [Tooltip("A hen carrying eggs: worn only by a berried animal.")]
+        public bool Berried;
+        public Sprite Still;
+        [Tooltip("The crawl loop, in order.")]
+        public Sprite[] Crawl;
+        public Sprite Rear;
+        public Sprite Defend;
     }
 }

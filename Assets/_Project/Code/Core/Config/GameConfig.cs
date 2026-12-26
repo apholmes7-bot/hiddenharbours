@@ -489,6 +489,9 @@ namespace HiddenHarbours.Core
                  "boat lying a little off her lines — while staying small enough that it never invents " +
                  "a step across open water to a pier you are not actually alongside.")]
         [Min(0.1f)] public float StepAshoreReachMetres = 1.5f;
+        [Tooltip("How far inside the DRAWN edge of a wharf a fisher is put down when he steps ashore, in metres. " +
+                 "Some wharves are drawn above their plan, so the first plank by plan is the wall's face on screen.")]
+        [Min(0f)] public float StepAshoreInsideEdgeMetres = 0.5f;
         [Tooltip("How wide the arc must be, in DEGREES of full width centred on the way she is looking, " +
                  "for a press on deck to mean 'step ashore' (owner playtest 2026-09-07: 'im also close " +
                  "to the dock so i understand why it happens but this will be an everyday occurance " +
@@ -1639,7 +1642,7 @@ namespace HiddenHarbours.Core
                  "St Peters fisher once the dory is mended (Resources/Arrangements), fished under his licence.")]
         public PotStarterEntry[] StarterPotKit =
         {
-            new PotStarterEntry("trap.crab", 1),
+            new PotStarterEntry("trap.crab", 1, "bait.fish_scrap", 6),
         };
 
         [Header("Player zoom (the wheel is the player's eye — owner ruling 2026-08-19)")]
@@ -2124,6 +2127,12 @@ namespace HiddenHarbours.Core
                  "flushes, the player climbs into the bath, and suds froth while a soaped wash runs. The " +
                  "picture only; nothing here is saved. Read through WashVisualsSettings.Current.")]
         public WashVisualsSettings WashVisuals = WashVisualsSettings.Default;
+
+        [Header("A hard wind (the look, not the sea)")]
+        [Tooltip("From a fresh breeze up to a gale: plants lie over and shake, smoke is torn, boats jerk at their " +
+                 "lines, spray blows through the lamps by the water. Pictures only; nothing under its start wind. " +
+                 "Read through GameServices.GaleLook.")]
+        public GaleLookSettings GaleLook = GaleLookSettings.Default;
 
         public float SecondsPerHour => SecondsPerDay / 24f;
         public float SecondsPerWeek => SecondsPerDay * DaysPerWeek;
@@ -3510,10 +3519,19 @@ namespace HiddenHarbours.Core
         [Tooltip("How many of this pot the starter kit grants. 0 disables the entry.")]
         public int Count;
 
-        public PotStarterEntry(string trapDefId, int count)
+        [Tooltip("The bait that comes with the pot, by BaitDef id: the one she takes. Empty = none.")]
+        public string BaitId;
+
+        [Min(0)]
+        [Tooltip("How many of that bait.")]
+        public int BaitCount;
+
+        public PotStarterEntry(string trapDefId, int count, string baitId = "", int baitCount = 0)
         {
             TrapDefId = trapDefId;
             Count = count;
+            BaitId = baitId;
+            BaitCount = baitCount;
         }
     }
 

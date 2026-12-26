@@ -376,8 +376,20 @@ namespace HiddenHarbours.Boats
             _rode.startWidth = RodeWidth; _rode.endWidth = RodeWidth;
             _rode.startColor = c; _rode.endColor = c;
             _rode.positionCount = 2;
-            _rode.SetPosition(0, new Vector3(transform.position.x, transform.position.y, 0f));
-            _rode.SetPosition(1, new Vector3(DropPoint.x, DropPoint.y, 0f));
+            // Drawn where things are drawn: her end on her picture, the far end where it enters the drawn sea.
+            // The drop point and the hold stay on the plan.
+            _rode.SetPosition(0, new Vector3(transform.position.x, transform.position.y + PictureRise, 0f));
+            _rode.SetPosition(1, new Vector3(DropPoint.x, DropPoint.y + TidalRide.SurfaceRiseNow(DropPoint), 0f));
+        }
+
+        private IHullPresence _presence;
+        private float PictureRise
+        {
+            get
+            {
+                if (_presence as Object == null) _presence = GetComponent<IHullPresence>();
+                return _presence as Object != null ? _presence.PictureRise : 0f;
+            }
         }
     }
 }

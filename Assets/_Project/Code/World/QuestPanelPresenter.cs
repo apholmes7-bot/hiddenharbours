@@ -19,7 +19,7 @@ namespace HiddenHarbours.World
     /// <para><b>It folds, and it hides</b> (owner asks 2026-11-16: "a way to minimize hide the current
     /// tasks ui", then "hide it entirely"). Three modes (<see cref="TasksNoteMode"/>, Core's
     /// <see cref="TasksNoteFold"/>): shown; a chip in the same corner reading "TASKS 1"; or hidden, with
-    /// nothing drawn at all. T or the pad's west button cycles them; a click on the head folds to the
+    /// nothing drawn at all. J or the pad's west button cycles them; a click on the head folds to the
     /// chip and a click on the chip opens it; the settings sheet sets any of the three. As a chip, a new or
     /// finished task flashes it gold for a moment (<see cref="QuestChipSignal"/>) and never opens the note
     /// by itself. Hidden, a task change is silent: no chip, no flash, no box stated, and the Notebook's

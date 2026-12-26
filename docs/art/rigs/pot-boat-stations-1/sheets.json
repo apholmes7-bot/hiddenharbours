@@ -1,0 +1,228 @@
+{
+  "about": "Every sheet of this kit. Cells and pivots in pixels, the pivot from the top left corner of the cell. 32 px = 1 m, seen from 40 degrees. Transparent or solid, nothing between.",
+  "files": [
+    {
+      "file": "sheets/Station_bait.png",
+      "what": "Bait table and tub",
+      "size": [448,256],
+      "cell": [56,64],
+      "pivot": [28,42],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "7a13a73e5809a164f31c2590717e79d4635192e0b6669377cd0c4c5bdb8bd0a8",
+      "rows": [{"state":"empty"},{"state":"worked"},{"state":"full"},{"state":"worked","option":"a second bag filled","faces_with":{"bags":2}}]
+    },
+    {
+      "file": "sheets/Station_rail.png",
+      "what": "Rail and pot hauler",
+      "size": [896,672],
+      "cell": [112,112],
+      "pivot": [56,72],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "46cdfdf86d97ae9909a6a0d2763c8ff478c67ce40a8d6f1e384b36703bd9c213",
+      "rows": [
+        {"state":"empty"},
+        {"state":"worked"},
+        {"state":"full"},
+        {"state":"worked","option":"the pot half out of the water","faces_with":{"drop":1}},
+        {"state":"worked","option":"the pot still far down","faces_with":{"noPot":true}},
+        {"state":"worked","option":"the warp is in someone’s hand","faces_with":{"noWarp":true}}
+      ]
+    },
+    {
+      "file": "sheets/Station_sort.png",
+      "what": "Sorting table and measure",
+      "size": [384,240],
+      "cell": [48,60],
+      "pivot": [24,42],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "84f5e2069c9b7aa27a4723b232f5a98cc7a557efbf8f8bc0a4473aeabf1fc092",
+      "rows": [
+        {"state":"empty"},
+        {"state":"worked","note":"without the animals: where they lie is catch_lies in data/stations.json"},
+        {"state":"full","note":"without the animals: where they lie is catch_lies in data/stations.json"},
+        {"state":"empty","option":"the measure is in someone’s hand","faces_with":{"noGauge":true}}
+      ]
+    },
+    {
+      "file": "sheets/Station_band.png",
+      "what": "Banding table",
+      "size": [384,240],
+      "cell": [48,60],
+      "pivot": [24,42],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "1534fb460006b3da3334f65ee1c2b9291b10eaf1b3dc12721598e22c92b30312",
+      "rows": [
+        {"state":"empty"},
+        {"state":"worked","note":"without the animals: where they lie is catch_lies in data/stations.json"},
+        {"state":"full","note":"without the animals: where they lie is catch_lies in data/stations.json"},
+        {"state":"empty","option":"the tool is in someone’s hand","faces_with":{"noTool":true}}
+      ]
+    },
+    {
+      "file": "sheets/Station_keep.png",
+      "what": "Live crates",
+      "size": [384,360],
+      "cell": [48,60],
+      "pivot": [24,42],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "5cdf0b4770ce49c0d8f115dd65d198500b896d848f94fc297ab2dcb65ca5e0c6",
+      "rows": [
+        {"state":"empty"},
+        {"state":"worked","note":"without the animals: where they lie is catch_lies in data/stations.json"},
+        {"state":"full","note":"without the animals: where they lie is catch_lies in data/stations.json"},
+        {"state":"empty","option":"the open crate on the deck, no shut one under it"},
+        {"state":"worked","option":"the open crate on the deck, no shut one under it"},
+        {"state":"full","option":"the open crate on the deck, no shut one under it"}
+      ]
+    },
+    {
+      "file": "sheets/Station_stack.png",
+      "what": "Stack of pots",
+      "size": [512,336],
+      "cell": [64,112],
+      "pivot": [32,84],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "5f06ba91b98429177b6f82490485c391db2cb014f8273873a50eea7cb59cd9f1",
+      "rows": [{"state":"empty"},{"state":"worked"},{"state":"full"}]
+    },
+    {
+      "file": "sheets/Station_wheel.png",
+      "what": "Wheel",
+      "size": [640,240],
+      "cell": [80,80],
+      "pivot": [40,56],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "a573aef7d595255021213bb1a1fb6fb904645673d998874af033fd1e7d667ba5",
+      "rows": [{"state":"empty","note":"nothing to draw: the wheel is the boat’s own"},{"state":"worked","note":"nothing to draw: the wheel is the boat’s own"},{"state":"full"}]
+    },
+    {
+      "file": "sheets/StackTiers.png",
+      "what": "The stack, pot by pot",
+      "size": [512,768],
+      "cell": [64,128],
+      "pivot": [32,100],
+      "pivot_is": "the deck under the middle of the footprint",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "33c512921af75d889f2c33376586c26d1497720086a137c60dc32a19cdd9dcb4",
+      "rows": [{"tiers":0},{"tiers":1},{"tiers":2},{"tiers":3},{"tiers":4},{"tiers":5}]
+    },
+    {
+      "file": "sheets/Things.png",
+      "what": "The things a hand holds",
+      "size": [448,384],
+      "cell": [56,48],
+      "pivot": [28,30],
+      "pivot_is": "the point it is held by; a pot: the middle of its foot",
+      "columns": "column k: turned k x 45 degrees clockwise seen from above; column 0 has the worker facing N (up the screen)",
+      "sha256": "4771b9b6cf4eaa4726cd56e83ab7052be3b4496010c9ce9e761c1d869189dd44",
+      "rows": [
+        {"thing":"herring"},
+        {"thing":"bag","full":false},
+        {"thing":"bag","full":true},
+        {"thing":"gauge"},
+        {"thing":"tool","band":false},
+        {"thing":"tool","band":true},
+        {"thing":"pot","wet":true},
+        {"thing":"pot","wet":false}
+      ]
+    },
+    {
+      "file": "sheets/Catch_lobster.png",
+      "what": "Lobsters on deck and in the hand",
+      "size": [384,1920],
+      "cell": [48,48],
+      "pivot": [24,26],
+      "pivot_is": "lying: the deck under its middle; held: the point the hand has it by",
+      "columns": "column k: the head points k x 45 degrees clockwise from N (up the screen)",
+      "sha256": "daeea1089080d345ff78fea73c45d8a89d3edd0afadb136ba869525eccd4a1e0",
+      "rows": [
+        {"size_mm":62,"pose":"out","bands":0},
+        {"size_mm":62,"pose":"out","bands":1},
+        {"size_mm":62,"pose":"out","bands":2},
+        {"size_mm":62,"pose":"tuck","bands":2},
+        {"size_mm":62,"pose":"held","bands":0,"frame":0},
+        {"size_mm":62,"pose":"held","bands":0,"frame":1},
+        {"size_mm":62,"pose":"held","bands":1},
+        {"size_mm":62,"pose":"held","bands":2},
+        {"size_mm":62,"pose":"out","bands":0,"hen":true},
+        {"size_mm":62,"pose":"held","bands":0,"hen":true},
+        {"size_mm":83,"pose":"out","bands":0},
+        {"size_mm":83,"pose":"out","bands":1},
+        {"size_mm":83,"pose":"out","bands":2},
+        {"size_mm":83,"pose":"tuck","bands":2},
+        {"size_mm":83,"pose":"held","bands":0,"frame":0},
+        {"size_mm":83,"pose":"held","bands":0,"frame":1},
+        {"size_mm":83,"pose":"held","bands":1},
+        {"size_mm":83,"pose":"held","bands":2},
+        {"size_mm":83,"pose":"out","bands":0,"hen":true},
+        {"size_mm":83,"pose":"held","bands":0,"hen":true},
+        {"size_mm":105,"pose":"out","bands":0},
+        {"size_mm":105,"pose":"out","bands":1},
+        {"size_mm":105,"pose":"out","bands":2},
+        {"size_mm":105,"pose":"tuck","bands":2},
+        {"size_mm":105,"pose":"held","bands":0,"frame":0},
+        {"size_mm":105,"pose":"held","bands":0,"frame":1},
+        {"size_mm":105,"pose":"held","bands":1},
+        {"size_mm":105,"pose":"held","bands":2},
+        {"size_mm":105,"pose":"out","bands":0,"hen":true},
+        {"size_mm":105,"pose":"held","bands":0,"hen":true},
+        {"size_mm":140,"pose":"out","bands":0},
+        {"size_mm":140,"pose":"out","bands":1},
+        {"size_mm":140,"pose":"out","bands":2},
+        {"size_mm":140,"pose":"tuck","bands":2},
+        {"size_mm":140,"pose":"held","bands":0,"frame":0},
+        {"size_mm":140,"pose":"held","bands":0,"frame":1},
+        {"size_mm":140,"pose":"held","bands":1},
+        {"size_mm":140,"pose":"held","bands":2},
+        {"size_mm":140,"pose":"out","bands":0,"hen":true},
+        {"size_mm":140,"pose":"held","bands":0,"hen":true}
+      ]
+    },
+    {
+      "file": "sheets/Catch_crab.png",
+      "what": "Rock crabs on deck and in the hand",
+      "size": [384,432],
+      "cell": [48,48],
+      "pivot": [24,26],
+      "pivot_is": "lying: the deck under its middle; held: the point the hand has it by",
+      "columns": "column k: the head points k x 45 degrees clockwise from N (up the screen)",
+      "sha256": "4691dde8fd470982fd3f7bb78297fb24c2dfd6ec1a9e76b9825a08283515968b",
+      "rows": [
+        {"size_mm":70,"pose":"out"},
+        {"size_mm":70,"pose":"tuck"},
+        {"size_mm":70,"pose":"held"},
+        {"size_mm":102,"pose":"out"},
+        {"size_mm":102,"pose":"tuck"},
+        {"size_mm":102,"pose":"held"},
+        {"size_mm":130,"pose":"out"},
+        {"size_mm":130,"pose":"tuck"},
+        {"size_mm":130,"pose":"held"}
+      ]
+    },
+    {
+      "file": "sheets/Catch_greencrab.png",
+      "what": "Green crabs on deck and in the hand",
+      "size": [384,288],
+      "cell": [48,48],
+      "pivot": [24,26],
+      "pivot_is": "lying: the deck under its middle; held: the point the hand has it by",
+      "columns": "column k: the head points k x 45 degrees clockwise from N (up the screen)",
+      "sha256": "3737ac3faf4913ff90381bb07b7b5824d9b22bbf5de51f24f6f803cec50e749d",
+      "rows": [
+        {"size_mm":45,"pose":"out"},
+        {"size_mm":45,"pose":"tuck"},
+        {"size_mm":45,"pose":"held"},
+        {"size_mm":80,"pose":"out"},
+        {"size_mm":80,"pose":"tuck"},
+        {"size_mm":80,"pose":"held"}
+      ]
+    }
+  ]
+}

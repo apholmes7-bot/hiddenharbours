@@ -458,7 +458,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(Island, GameServices.CurrentRegionId);
             Assert.AreEqual(ControlMode.OnFoot, Object.FindAnyObjectByType<ControlSwitcher>().Mode);
             Assert.Less(TidalWalkability.DepthNow(player.transform.position), player.WadeDepth, "He stands ashore");
-            Assert.IsFalse(notices.Any(n => n.Contains("Too big")));
+            Assert.IsFalse(notices.Contains(PlayerBerth.NoticeTooBig) || notices.Contains(PlayerBerth.NoticeAtTheRoads));
         }
 
         /// <summary>Walk her deck with the keys to a point in her own frame (x to starboard, y to the bow).</summary>

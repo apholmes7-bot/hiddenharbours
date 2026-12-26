@@ -140,7 +140,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var people = new List<NpcDef>();
             foreach (NpcDef npc in LoadAll<NpcDef>())
-                if (npc.Kind == InteractKind.Talk && !string.IsNullOrEmpty(npc.Id)) people.Add(npc);
+                if (npc.Kind == InteractKind.Talk && !npc.PasserBy && !string.IsNullOrEmpty(npc.Id)) people.Add(npc);
             return people;
         }
 

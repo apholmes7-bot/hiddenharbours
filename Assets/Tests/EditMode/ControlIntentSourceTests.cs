@@ -172,25 +172,27 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         /// <summary>
-        /// The TASKS fold's row (owner ask 2026-11-16): T on the keyboard and the pad's west button, in the
-        /// Hud map because the note shows in every control mode. T and the west button are each bound once
-        /// in the whole asset (swept 2026-11-16: T is polled raw only by the BoatRotationTestRig dev rig,
-        /// which no scene or prefab holds; the west button is read raw only by the character creator,
+        /// The TASKS fold's row (owner ask 2026-11-16): J on the keyboard and the pad's west button, in the
+        /// Hud map because the note shows in every control mode. J and the west button are each bound once
+        /// in the whole asset (J is polled raw by nothing; it was T until 2026-12-25, which is the pot key:
+        /// one press set a pot and folded the note. The west button is read raw only by the character creator,
         /// which holds InteractionGate while it is up, and the fold is deaf to that gate). The pointer
         /// rides on the UI map's Point and Click, and the pure map carries all of it through the HUD's
         /// two gates.
         /// </summary>
         [Test]
-        public void ToggleTasks_IsT_AndThePadsWest_InTheBindingsAsset()
+        public void ToggleTasks_IsJ_AndThePadsWest_InTheBindingsAsset()
         {
             InputAction toggle = ActionOf(InputBindings.HudMap, DeviceHudIntentSource.ToggleTasksAction);
             Assert.AreEqual(InputActionType.Button, toggle.type, "the fold is a press, not a value.");
-            CollectionAssert.AreEqual(new[] { "<Keyboard>/t" },
+            CollectionAssert.AreEqual(new[] { "<Keyboard>/j" },
                 PathsOf(toggle, b => (b.groups ?? "").Split(';').Contains(InputBindings.KeyboardMouseScheme)));
             CollectionAssert.AreEqual(new[] { "<Gamepad>/buttonWest" },
                 PathsOf(toggle, b => (b.groups ?? "").Split(';').Contains(InputBindings.GamepadScheme)));
 
-            foreach (string path in new[] { "<Keyboard>/t", "<Gamepad>/buttonWest" })
+            Assert.IsFalse(Asset().actionMaps.SelectMany(m => m.bindings).Any(b => b.path == "<Keyboard>/t"),
+                           "T is the pot key, read by DevTrapInput: nothing else may answer it.");
+            foreach (string path in new[] { "<Keyboard>/j", "<Gamepad>/buttonWest" })
             {
                 int n = Asset().actionMaps.SelectMany(m => m.bindings)
                     .Count(b => string.Equals(b.path, path, StringComparison.OrdinalIgnoreCase));
@@ -211,7 +213,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(stopped.ToggleTasks || stopped.Click, "a stopped world takes the press and the click.");
 
             HudIntents typing = DeviceHudIntentSource.Map(false, true, false, at, worldStopped: false, keysCaptured: true);
-            Assert.IsFalse(typing.ToggleTasks, "a T typed in a waypoint name is a letter.");
+            Assert.IsFalse(typing.ToggleTasks, "a J typed in a waypoint name is a letter.");
         }
 
         /// <summary>

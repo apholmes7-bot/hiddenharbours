@@ -245,7 +245,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("if (dot(n, view) > 0.0) n = -n;", shader);
             StringAssert.Contains("saturate(dot(n, toLamp) / dl)", shader);
             // what she carries is face over ground, so the pool's ground multiply leaves her lit by her face
-            StringAssert.Contains("ratio *= (1.0 + col * f) / (1.0 + col * g);", shader);
+            StringAssert.Contains("onFace   *= 1.0 + col * f;", shader);
+            StringAssert.Contains("onGround *= 1.0 + col * g;", shader);
+            StringAssert.Contains("return onFace / onGround;", shader);
             StringAssert.Contains("c.rgb *= HHLampFaceRatio(", shader);
             // never on a figure: the face read at its pixel belongs to whatever stands behind it
             StringAssert.Contains("if (room < 1.0 && !isFigure && _HHFigureOverlay < 0.5)", shader);
@@ -269,16 +271,18 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void ThePoolGainIsTheSameTextInThePoolAndTheOverlay()
         {
-            string Body(string s)
+            string Body(string s, string from, string to)
             {
-                int a = s.IndexOf("float HHLampPoolGain(", System.StringComparison.Ordinal);
-                Assert.GreaterOrEqual(a, 0, "HHLampPoolGain is missing");
-                int b = s.IndexOf("return gain <= 1e-4 ? 0.0 : gain;", a, System.StringComparison.Ordinal);
-                Assert.Greater(b, a, "HHLampPoolGain has no end");
+                int a = s.IndexOf(from, System.StringComparison.Ordinal);
+                Assert.GreaterOrEqual(a, 0, from + " is missing");
+                int b = s.IndexOf(to, a, System.StringComparison.Ordinal);
+                Assert.Greater(b, a, from + " has no end");
                 return s.Substring(a, b - a);
             }
-            Assert.AreEqual(Body(ShaderText("HiddenHarboursLampPool.shader")),
-                            Body(ShaderText("HiddenHarboursIsoFacetOverlay.shader")));
+            string pool = ShaderText("HiddenHarboursLampPool.shader"), overlay = ShaderText("HiddenHarboursIsoFacetOverlay.shader");
+            foreach ((string from, string to) in new[] { ("float HHLampPoolGain(", "return gain <= 1e-4 ? 0.0 : gain;"),
+                                                         ("float3 HHHeldFactor(", "/ max(log(all), 1e-4));") })
+                Assert.AreEqual(Body(pool, from, to), Body(overlay, from, to));
         }
 
         /// <summary>

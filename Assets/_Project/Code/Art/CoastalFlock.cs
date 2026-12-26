@@ -7,7 +7,7 @@ namespace HiddenHarbours.Art
 {
     /// <summary>Independent of the gull audio roster. Decisions are on a quarter-second grid,
     /// with only pose interpolation, clip playback and visibility on the render clock.</summary>
-    public sealed partial class CoastalFlock : MonoBehaviour, IBirdWorld
+    public sealed partial class CoastalFlock : MonoBehaviour, IBirdWorld, IWildlifePresence, IWildlifePictures
     {
         const double Tick = .25;
         sealed class Bird
@@ -22,6 +22,7 @@ namespace HiddenHarbours.Art
             public SpriteShadow Shadow;
             public double Release = double.NegativeInfinity;
             public Vector2 Drop;
+            public BirdPose Shown;
         }
 
         CoastalBirdLibrary _library;
@@ -108,7 +109,42 @@ namespace HiddenHarbours.Art
             if (_texture) Destroy(_texture);
         }
 
-        void OnDisable() => HideAll();
+        void OnDisable()
+        {
+            WildlifePresences.Unregister(this);
+            HideAll();
+        }
+
+        /// <summary>The birds drawn now, for a camera, where they are drawn: one on the wing is up in the picture, not
+        /// on the ground under it.</summary>
+        public int Count => VisibleCount;
+
+        public int CopySightings(WildlifeSighting[] into)
+        {
+            if (into == null || _birds == null) return 0;
+            int n = 0;
+            for (int i = 0; i <= _birds.Length && n < into.Length; i++)
+            {
+                Bird bird = i == _birds.Length ? _eagle : _birds[i];
+                if (!bird.Sprite.gameObject.activeSelf) continue;
+                BirdSpeciesDef species = i == _birds.Length ? _library.Eagle : bird.Place.Species;
+                into[n++] = BirdPhotoStates.Sight(species.Photo, bird.Shown.State, bird.Shown.Surface == "air", species.Id,
+                                                  bird.Sprite.transform.position, i);
+            }
+            return n;
+        }
+
+        /// <summary>The bird, and the shell it has let fall.</summary>
+        public int CopyPictures(string subjectId, int key, Renderer[] into, int count)
+        {
+            if (_birds == null || key < 0 || key > _birds.Length) return count;
+            Bird bird = key == _birds.Length ? _eagle : _birds[key];
+            BirdSpeciesDef species = key == _birds.Length ? _library.Eagle : bird.Place.Species;
+            if (!string.Equals(species.Id, subjectId, System.StringComparison.Ordinal)) return count;
+            if (count < into.Length && bird.Sprite.gameObject.activeSelf) into[count++] = bird.Sprite;
+            if (count < into.Length && bird.Shell && bird.Shell.gameObject.activeSelf) into[count++] = bird.Shell;
+            return count;
+        }
 
         void HideAll()
         {
@@ -199,6 +235,7 @@ namespace HiddenHarbours.Art
                 if (!double.IsNaN(_at)) HideAll();
                 return;
             }
+            WildlifePresences.Register(this);   // again after a new session has emptied the list
             double now = clock.TotalSeconds;
             double at = Floor(now/Tick)*Tick;
             bool reset = double.IsNaN(_at) || now < _lastFrame ||
@@ -266,6 +303,7 @@ namespace HiddenHarbours.Art
         static void Draw(Bird bird, BirdPose pose, Vector2 position, float lift, BirdSpeciesDef species)
         {
             var sr = bird.Sprite;
+            bird.Shown = pose;
             sr.transform.position = position;
             sr.color = AmbientGlobals.DayNightTint;
             var cell = species.Cell(pose);

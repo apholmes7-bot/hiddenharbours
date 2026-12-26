@@ -98,6 +98,33 @@ namespace HiddenHarbours.Core
         public static bool TryGetDeckElevationNow(Vector2 worldPos, out float deckElevation)
             => TryGetDeckElevation(Surfaces, worldPos, out deckElevation);
 
+        // ---- where the deck is drawn ----------------------------------------------------------
+
+        // Two decks this near in height are one floor to walk on (m).
+        private const float SameFloorMetres = 0.05f;
+
+        /// <summary>How far up the screen the deck you would stand on here is drawn from its plan
+        /// (<see cref="IStandableOutline.DrawnLiftAt"/>); zero off every deck. Where two decks of one height
+        /// overlap, the drawn one answers.</summary>
+        public static float DrawnLiftNow(Vector2 worldPos)
+        {
+            if (!TryGetDeckElevationNow(worldPos, out float top)) return 0f;
+            float lift = 0f;
+            for (int i = 0; i < Surfaces.Count; i++)
+                if (Surfaces[i] is IStandableOutline drawn && Surfaces[i].TryGetDeckElevation(worldPos, out float deck)
+                    && top - deck <= SameFloorMetres)
+                    lift = Mathf.Max(lift, drawn.DrawnLiftAt(worldPos));
+            return lift;
+        }
+
+        /// <summary>Is there deck DRAWN under someone standing here? A fisher ashore is drawn at his plan point
+        /// and a lifted deck above its own, so the strip nearest the water is standable and yet shows the
+        /// wall's face under his boots.</summary>
+        public static bool IsDrawnUnderfootNow(Vector2 worldPos)
+            => TryGetDeckElevationNow(worldPos, out float here)
+               && TryGetDeckElevationNow(worldPos + Vector2.down * DrawnLiftNow(worldPos), out float shown)
+               && Mathf.Abs(here - shown) <= SameFloorMetres;
+
         // ---- the composition ------------------------------------------------------------------
 
         /// <summary>

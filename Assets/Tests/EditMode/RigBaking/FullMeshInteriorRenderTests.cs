@@ -38,6 +38,23 @@ namespace HiddenHarbours.Tests.RigBaking
         const int ProbeLayer = 31;
         const string LevelGateKeyword = "HH_LEVEL_GATE";
 
+        GameConfig _prevConfig, _clearGround;
+
+        [SetUp]
+        public void HoldTheCalmMirrorOff()
+        {
+            _prevConfig = GameServices.Config;
+            GameServices.Config = _clearGround = ClearGround.NewConfig();
+        }
+
+        [TearDown]
+        public void RestoreTheConfig()
+        {
+            GameServices.Config = _prevConfig;
+            if (_clearGround != null) UnityEngine.Object.DestroyImmediate(_clearGround);
+            _clearGround = null;
+        }
+
         /// <summary>
         /// One converted hull, as a test case. <see cref="ToString"/> is what NUnit shows, so a red
         /// names the boat rather than a struct dump.
@@ -120,7 +137,7 @@ namespace HiddenHarbours.Tests.RigBaking
 
             foreach (FleetHull hull in HullMeshFleet.Hulls)
             {
-                if (!RigMeshAssetBaker.IsMeshInteriorHull(hull.GlobalName)) continue;
+                if (!RigMeshAssetBaker.IsMeshInteriorHull(hull)) continue;
                 if (!PackNames.TryGetValue(hull.Key, out string name))
                     throw new InvalidOperationException(
                         $"'{hull.Key}' ({hull.GlobalName}) is converted by RigMeshAssetBaker." +

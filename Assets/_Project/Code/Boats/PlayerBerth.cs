@@ -20,6 +20,11 @@ namespace HiddenHarbours.Boats
         public Rect Deck;
         [Tooltip("Water already allocated to the local fleet.")]
         public Rect Working;
+        [Tooltip("Which way that water runs along its width, in degrees clockwise from north. 90 = east and west.")]
+        public float WorkingBearing = 90f;
+        [Tooltip("Set where this wall is a neighbour's berth: he may make fast here himself, but a hull the game " +
+                 "lays goes to this other berth, and that berth's size limits are the ones in force.")]
+        public PlayerBerth LaidAt;
 
         [Tooltip("A quay face drawn below its lip: metres above chart datum of that lip. The hull then lies with " +
                  "her drawn side at the drawn foot of the wall, at every tide. 0 = lie on the plan line (Face, Gap).")]
@@ -72,7 +77,8 @@ namespace HiddenHarbours.Boats
             return -Seaward * Mathf.Clamp(2f * apart - Mathf.Abs(DrawnClearance(hull)), 0f, Mathf.Max(0f, apart));
         }
 
-        public bool Fits(BoatHullDef hull) => hull != null && hull.LengthMeters <= Length
+        public bool Fits(BoatHullDef hull) => LaidAt != null ? LaidAt.Fits(hull)
+            : hull != null && hull.LengthMeters <= Length
             && HullPresence.HalfBeamOf(hull) <= HalfBeam && hull.DraughtMeters <= Draught;
 
         public Vector2 Centre(BoatHullDef hull) => Centre(hull.LengthMeters, HullPresence.HalfBeamOf(hull));
@@ -89,17 +95,41 @@ namespace HiddenHarbours.Boats
                 : Face + Vector2.down * (Gap + halfBeamMetres);
         }
 
-        public static void Refuse() => EventBus.Publish(new DevNotice("Too big for this berth. Try open water.", true));
+        /// <summary>From this berth's own wall out over the water, a unit step.</summary>
+        public Vector2 AwayFromWall => HasDrawnWall ? Seaward : NorthHead ? Vector2.right : Vector2.down;
+
+        /// <summary>What a hull's depth is squashed by when it is measured against this berth's wall: 1 for a plan
+        /// line, the view's own scale for a drawn face.</summary>
+        public float WallDepthScale => HasDrawnWall ? IsoGround.GroundDepthScale : 1f;
+
+        /// <summary>Metres of water between a hull lying here and this berth's wall.</summary>
+        public float WallClearance(in HullFootprint hull)
+        {
+            if (HasDrawnWall) return DrawnClearance(hull);
+            float reach = float.NegativeInfinity;
+            for (int i = 0; i < 4; i++) reach = Mathf.Max(reach, -Vector2.Dot(hull.Corner(i) - hull.Center, AwayFromWall));
+            return Vector2.Dot(hull.Center - Face, AwayFromWall) - reach;
+        }
+
+        public const string NoticeTooBig = "She's a little too big for this berth. There's room for her in open water.";
+        public const string NoticeAtTheRoads = "No berth here is big enough for her, so she's lying safe out in deep water.";
+
+        public static void Refuse() => EventBus.Publish(new DevNotice(NoticeTooBig, true));
 
         // Arrival and save restoration cannot discard a player's hull. Leave it outside
         // the harbour if there is no suitable slot. A picker swap can simply be declined.
         public bool Place(Transform boat, BoatHullDef hull, bool canDecline)
         {
+            if (LaidAt != null) return LaidAt.Place(boat, hull, canDecline);
             bool fits = Fits(hull);
             if (!fits)
             {
-                Refuse();
-                if (canDecline) return false;
+                if (canDecline)
+                {
+                    Refuse();
+                    return false;
+                }
+                EventBus.Publish(new DevNotice(NoticeAtTheRoads, true));
             }
             boat.SetPositionAndRotation(fits ? Centre(hull) : Roads, Quaternion.Euler(0, 0, -Heading));
             return fits;
@@ -156,6 +186,24 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>
+        /// The berth whose wall a hull lies at, or null: at a player's mark always, and in the
+        /// water that wall keeps for the local boats when she lies within <paramref name="near"/> metres of it. The
+        /// berth knows its wall where no ground or deck shows it, since a quay is drawn away from its plan.
+        /// </summary>
+        public PlayerBerth WallBeside(string region, in HullFootprint hull, float near)
+        {
+            if (string.IsNullOrEmpty(region)) return null;
+            foreach (var slot in Slots)
+            {
+                if (slot.RegionId != region) continue;
+                if (!slot.Approach.Contains(hull.Center)
+                    && !(slot.Working.Contains(hull.Center) && slot.WallClearance(hull) < near)) continue;
+                return slot;
+            }
+            return null;
+        }
+
+        /// <summary>
         /// The berth a hull is laid at when the one at her mark is too small for her: the berth her offer
         /// names (<see cref="BoatDeliveries"/>). Null leaves her at her mark. Loads the offers, so ask only
         /// on a load.
@@ -184,13 +232,13 @@ namespace HiddenHarbours.Boats
                 if (slot.RegionId != region) continue;
                 if (slot.HasDrawnWall && slot.Approach.Contains(outline.Center) &&
                     slot.DrawnClearance(outline) < -tolerance) return true;
-                if (slot.Deck.width <= 0) continue;
                 if (slot.Working.width > 0)
                 {
-                    var reserved = HullFootprint.FromHeading(slot.Working.center, 90f,
+                    var reserved = HullFootprint.FromHeading(slot.Working.center, slot.WorkingBearing,
                         slot.Working.width, slot.Working.height * .5f);
                     if (outline.SignedGapTo(reserved) < slot.Gap - tolerance) return true;
                 }
+                if (slot.Deck.width <= 0) continue;
                 var deck = HullFootprint.FromHeading(slot.Deck.center, 90f, slot.Deck.width, slot.Deck.height * .5f);
                 if (outline.SignedGapTo(deck) < slot.Gap - tolerance) return true;
             }

@@ -10,7 +10,7 @@ namespace HiddenHarbours.Environment
     /// is drawn never leaves its spot except on foot: a warning pauses the timetable, everything else is
     /// walked back to along the proven ways. Runs after the clock and the walkers have moved.</summary>
     [DefaultExecutionOrder(50)]
-    public sealed class LandAnimalHost : MonoBehaviour, IWildlifePresence
+    public sealed class LandAnimalHost : MonoBehaviour, IWildlifePresence, IWildlifePictures
     {
         sealed class Animal
         {
@@ -140,6 +140,14 @@ namespace HiddenHarbours.Environment
             int n = Math.Min(Count, into?.Length ?? 0);
             if (n > 0) Array.Copy(_sightings, into, n);
             return n;
+        }
+
+        public int CopyPictures(string subjectId, int key, Renderer[] into, int count)
+        {
+            for (int i = 0; _pool != null && i < _pool.Length && count < into.Length; i++)
+                if (_pool[i].Key == key && _pool[i].Renderer && string.Equals(_pool[i].Species.Id, subjectId, StringComparison.Ordinal))
+                    into[count++] = _pool[i].Renderer;
+            return count;
         }
 
         public LandPhase Reaction(int index) => _pool[index].Mind.Phase;

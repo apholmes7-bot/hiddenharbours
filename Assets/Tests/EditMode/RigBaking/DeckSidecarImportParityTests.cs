@@ -111,20 +111,20 @@ namespace HiddenHarbours.Tests.RigBaking
 
             // ⚠️ ANTI-VACUITY. Nothing below this line would fail on an empty hull list.
             // The floor falls by one with each hull rebuilt off the old layout (her sidecar retires).
-            Assert.GreaterOrEqual(hulls.Length, 27,
+            Assert.GreaterOrEqual(hulls.Length, 24,
                 $"only {hulls.Length} hull sidecar(s) survived discovery out of {all.Length} files. " +
                 "The fleet is thirty-odd measured hulls; a number this low means the exclusion ate " +
                 "the corpus and every parity assertion below is passing on an empty list.");
 
             // Two named anchors, one for each shape a hull comes in. puntIsoRig DECLARES
-            // hidden-harbours/boat-gameplay-geometry@1; capeIslanderIsoRig declares NO schema at all,
+            // hidden-harbours/boat-gameplay-geometry@1; lobsterBoatIsoRig declares NO schema at all,
             // as eight of the committed hulls do. A positive "does it say boat?" filter keeps the
             // first and drops the second without a word — which is why the filter is negative.
             // (The declaring anchor was the dory until she was rebuilt to the hull layout and her
             // sidecar retired; the punt declares the same schema.)
             CollectionAssert.Contains(hulls, "puntIsoRig.gameplay.json",
                 "the schema-DECLARING anchor hull fell out of discovery");
-            CollectionAssert.Contains(hulls, "capeIslanderIsoRig.gameplay.json",
+            CollectionAssert.Contains(hulls, "lobsterBoatIsoRig.gameplay.json",
                 "the schema-LESS anchor hull fell out of discovery — a positive schema filter does " +
                 "exactly this, to eight hulls, in silence");
 

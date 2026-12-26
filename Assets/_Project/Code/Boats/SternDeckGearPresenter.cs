@@ -123,6 +123,10 @@ namespace HiddenHarbours.Boats
         private MaterialPropertyBlock _block;
         private Material _occluderMaterial;
         private IDeckOccupantSlots _heldSlots;   // the slot host every live claim belongs to
+        // How her picture is thrown at her line this Draw, and the heading it shows (DrawnHull). The order and the
+        // projected level point keep her true place, so a jerk never re-sorts the gear.
+        private float _shownHeading;
+        private Vector2 _thrown;
         private IBoatHullPresenter _drawnHull;   // this Draw's hull when her drawn attitude can be read, else null
         private Transform _pool;
 
@@ -235,6 +239,8 @@ namespace HiddenHarbours.Boats
             _heldSlots = slots;
 
             float heading = hull != null ? hull.DrawnHeadingDegrees() : 0f;
+            _shownHeading = DrawnHull.HeadingOf(hull);
+            _thrown = DrawnHull.RootOf(transform) - (Vector2)transform.position;
             float elevation = hull != null ? hull.BakeElevationDegrees : DeckAreaMath.PlanViewElevationDegrees;
             Vector3 boatPos = transform.position;
             // A hull with a continuous attitude (a mesh) is drawn rocked, heaved and bobbed, and the gear
@@ -433,9 +439,9 @@ namespace HiddenHarbours.Boats
             // picture's own origin, all read off her presenter. Level, it parted from the lobster boat's
             // drawn transom by 51 px at her hump. The ORDER stays the level point's, so a heave or a trim
             // never re-sorts the gear against the figures standing among it.
-            Vector3 world = level;
+            Vector3 world = level + new Vector3(_thrown.x, _thrown.y, 0f);
             if (_drawnHull != null &&
-                MountedRockPoseMath.TryDrawnPoint(_drawnHull.Visual.position, local, heading,
+                MountedRockPoseMath.TryDrawnPoint(_drawnHull.Visual.position, local, _shownHeading,
                                                   _drawnHull.AppliedRollDegrees, _drawnHull.AppliedPitchDegrees,
                                                   _drawnHull.AppliedHeaveMeters, elevation, out Vector2 drawn))
                 world = new Vector3(drawn.x, drawn.y, boatPos.z);

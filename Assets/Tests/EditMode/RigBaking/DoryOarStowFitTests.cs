@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
 using HiddenHarbours.Tools.RigBaking;
 
 namespace HiddenHarbours.Tests.RigBaking
@@ -143,6 +144,21 @@ namespace HiddenHarbours.Tests.RigBaking
             }
             Assert.That(lowestGap, Is.LessThanOrEqualTo(RestTolerance),
                 $"side {side}: the loom floats {lowestGap:F4} m over the thwarts instead of resting on them.");
+        }
+
+        [Test]
+        public void EachStowedOar_LiesClearOfTheLanternOnHerMiddleThwart([Values(-1, 1)] int side)
+        {
+            var set = AssetDatabase.LoadAssetAtPath<BoatLampFittingSet>(BoatLampFittingBaker.SetPath);
+            BoatLampFittingSet.WorkLight lantern = System.Array.Find(set.WorkLights,
+                w => w.HullId == _visual.HullMesh.Id && w.Kind == BoatLampFittingSet.WorkLightKind.Lantern);
+            Assert.IsTrue(set.TryWorkFitting(BoatLampFittingSet.WorkLightKind.Lantern, out var fit));
+            Vector3 lockPt = _visual.OarStow.LockLocalMeters(side);
+            Vector3 dir = DoryOarMeshPose.Direction(side, _visual.OarStow.SweepDegrees, _visual.OarStow.DipDegrees);
+            Vector3 p = lockPt + dir * ((lantern.LensMetres.y - lockPt.y) / dir.y);
+            double wide = System.Math.Max(N("O_TS"), N("O_BW"));
+            Assert.That(Mathf.Abs(p.x - lantern.LensMetres.x) - wide - fit.Mesh.Mesh.bounds.extents.x, Is.GreaterThan(0.0),
+                $"side {side}: the stowed oar lies through the lantern");
         }
 
         [Test]

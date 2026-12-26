@@ -582,6 +582,9 @@ namespace HiddenHarbours.Art
                 Vector3 c = _posed.TransformPoint(p.CentreMetres);
                 Vector3 nOut = _posed.TransformVector(p.Outward);
                 bool faces = on && FacesCamera(nOut);
+                // A window of a wall the cutaway has taken away has no glass to light; its light still
+                // falls outside, so only the pane is folded.
+                bool drawn = faces && !_hull.PaneLifted(i);
 
                 if (faces)
                 {
@@ -589,10 +592,14 @@ namespace HiddenHarbours.Art
                     Vector3 a1 = _posed.TransformPoint(p.Corner(+1f, -1f));
                     Vector3 a2 = _posed.TransformPoint(p.Corner(+1f, +1f));
                     Vector3 a3 = _posed.TransformPoint(p.Corner(-1f, +1f));
-                    _verts[v + 0] = new Vector3(a0.x, a0.y, 0f);
-                    _verts[v + 1] = new Vector3(a1.x, a1.y, 0f);
-                    _verts[v + 2] = new Vector3(a2.x, a2.y, 0f);
-                    _verts[v + 3] = new Vector3(a3.x, a3.y, 0f);
+                    if (drawn)
+                    {
+                        _verts[v + 0] = new Vector3(a0.x, a0.y, 0f);
+                        _verts[v + 1] = new Vector3(a1.x, a1.y, 0f);
+                        _verts[v + 2] = new Vector3(a2.x, a2.y, 0f);
+                        _verts[v + 3] = new Vector3(a3.x, a3.y, 0f);
+                    }
+                    else _verts[v + 0] = _verts[v + 1] = _verts[v + 2] = _verts[v + 3] = new Vector3(c.x, c.y, 0f);
                     var size = new Vector2(((Vector2)(a1 - a0)).magnitude, ((Vector2)(a3 - a0)).magnitude) * ppm;
                     _paneSizes[v + 0] = _paneSizes[v + 1] = _paneSizes[v + 2] = _paneSizes[v + 3] = size;
                     _paneDepths[v + 0] = new Vector2(a0.z, 1f);

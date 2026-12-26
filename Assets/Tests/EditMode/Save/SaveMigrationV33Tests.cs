@@ -13,7 +13,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void OldFileKeepsGroundPoseGoodsAndWorld()
         {
             var save = SaveSerialization.FromJson(V32);
-            Assert.AreEqual(33, save.SchemaVersion);
+            Assert.AreEqual(SaveMigration.CurrentVersion, save.SchemaVersion);
             Assert.AreEqual(77, save.Money);
             Assert.AreEqual(56, save.WorldSeed);
             Assert.IsEmpty(save.RoadVehicles);

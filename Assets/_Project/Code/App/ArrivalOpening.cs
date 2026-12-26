@@ -1943,6 +1943,7 @@ namespace HiddenHarbours.App
                                                        hull.LengthMeters));
             EventBus.Publish(new CarriedAboardChanged(true));
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+            SayHeIsAboardHer(true);
 
             // Both halves of "she is aboard" on the very first frame: where she stands, and how she is
             // drawn standing there. The spawn happens inside TryBegin, which may run before this
@@ -1970,6 +1971,7 @@ namespace HiddenHarbours.App
         {
             if (!_holding) return;
             _holding = false;
+            SayHeIsAboardHer(false);
 
             if (_walk != null) _walk.enabled = true;
             if (_playerBody != null) _playerBody.simulated = _playerWasSimulated;
@@ -1984,6 +1986,11 @@ namespace HiddenHarbours.App
 
             EventBus.Publish(new CarriedAboardChanged(false));
             EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+        }
+
+        private void SayHeIsAboardHer(bool aboard)
+        {
+            if (_boatRoot != null && _boatRoot.TryGetComponent(out MooredBoat hull)) hull.PlayerAboard = aboard;
         }
 
         /// <summary>Ride her deck — by POSITION, never by parenting. See the class note.

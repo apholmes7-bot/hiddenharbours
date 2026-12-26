@@ -49,7 +49,7 @@ namespace HiddenHarbours.World
         [Tooltip("Stable id, append-only (notebook_animal.snake_case).")]
         public string Id = "notebook_animal.";
 
-        [Tooltip("The animal as the records name it: a fish id (fish.atlantic_cod) or a camera subject (wildlife.grey_seal).")]
+        [Tooltip("The animal as the records name it: a fish id (fish.atlantic_cod) or a camera subject (wildlife.grey_seal, bird.american_crow).")]
         public string SubjectId = "";
 
         [Header("Page")]
@@ -57,6 +57,9 @@ namespace HiddenHarbours.World
         public string Name = "";
 
         public NotebookChapter Chapter;
+
+        [Tooltip("Seen animals only: the page waits for his first good picture (the camera's GoodScore), not just any.")]
+        public bool WaitsForAGoodPicture;
 
         [Tooltip("Place in the chapter, smallest first.")]
         public int Order;

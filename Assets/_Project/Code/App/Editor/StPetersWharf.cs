@@ -354,6 +354,27 @@ namespace HiddenHarbours.App.Editor
                 "the extension's head: it lights the ladder the player climbs and the bollards abreast of it"),
         };
 
+        /// <summary>
+        /// The two lanterns between the ends. The pier used to be dark in its middle on purpose; a player walking
+        /// out to a boat at night could not see the edge there, so the run is lit from root to head.
+        /// </summary>
+        public static IReadOnlyList<LampPosts.Site> MiddleLampPostSites() => new[]
+        {
+            LampPosts.OnDeck(LampPosts.DecorFamily, LampPosts.LanternPost,
+                new Vector2(MiddleLampX, LampRowY), MooringFaceHeadingDegrees, DeckFootprint(),
+                "the middle of the landing: the planks and the edge between the root lamp and the head lamp"),
+            LampPosts.OnDeck(LampPosts.DecorFamily, LampPosts.LanternPost,
+                new Vector2(ExtensionMiddleLampX, LampRowY), MooringFaceHeadingDegrees, ExtensionFootprint(),
+                "the middle of the extension: the walk out to the player's own ladder"),
+        };
+
+        // Clear of the landing's totes, cart and bait barrel, which stand on the same row.
+        const float MiddleLampX = 201.6f, ExtensionMiddleLampX = 221.7f;
+
+        /// <summary>Every lantern on the pier, in the order their names count: head, root, the extension's, the middle two.</summary>
+        public static List<LampPosts.Site> AllLampPostSites() =>
+            LampPostSites().Concat(ExtensionLampPostSites()).Concat(MiddleLampPostSites()).ToList();
+
         /// <summary>One placed fitting: which kit slice, and where on the deck it goes.</summary>
         public struct Fitting
         {
@@ -601,9 +622,7 @@ namespace HiddenHarbours.App.Editor
                       $"{Fittings().Count} fittings ({cleats} of them mooring cleats). The deck is FLOOR: " +
                       $"registered as standable surface '{SurfaceId}' with its deck measured at " +
                       $"{deckElevation:0.00} m above datum, so the on-foot sim stands on the planks and " +
-                      $"not in the -1.0 m slip beneath them. {lamps} lamp post(s) on the north row: the " +
-                      "pier is lit at both ends and dark in the middle, which is what a community wharf " +
-                      "looks like at two in the morning.");
+                      $"not in the -1.0 m slip beneath them. {lamps} lamp post(s) on the north row, root to head.");
             return placed;
         }
 

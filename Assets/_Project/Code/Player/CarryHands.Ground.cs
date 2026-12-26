@@ -1,0 +1,118 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using HiddenHarbours.Core;
+
+namespace HiddenHarbours.Player
+{
+    /// <summary>
+    /// <b>A thing he sets down ashore is where he left it after a load</b> (save v35,
+    /// <see cref="SaveData.GroundItems"/>, ADR 0071). The row is written the moment he lets go of it and removed
+    /// the moment he takes it up; a can's litres are read again just before a save.
+    ///
+    /// <para><b>Put back</b> once per thing, when the save, the region he is in or the set of loaded things
+    /// changes. A thing whose row names another region waits out of sight until he goes there, so it is never
+    /// also at its scene spot. A thing whose own region has not loaded yet is put down as soon as it is there.</para>
+    /// </summary>
+    public sealed partial class CarryHands
+    {
+        private static readonly IReadOnlyList<HeldCatchDto> NoCatch = Array.Empty<HeldCatchDto>();
+
+        private SaveData _groundSave;
+        private string _groundRegion;
+        private int _groundArrivals = -1;
+        private Transform _outOfSight;
+
+        private void NoteSetDownAshore(ICarriable thing, Vector2 at, float bearing)
+        {
+            string region = GameServices.CurrentRegionId;
+            if (!(thing is ISavedCarriable saved) || string.IsNullOrEmpty(saved.SaveInstanceId) ||
+                string.IsNullOrEmpty(region)) return;
+            SavedCarriables.MarkSetDown(saved, true);
+            GroundItemRows.Put(GameServices.Save?.Current, new GroundItemDto
+            {
+                RegionId = region, KindId = thing.DefId ?? "", InstanceId = saved.SaveInstanceId,
+                X = at.x, Y = at.y, Bearing = bearing, Litres = LitresIn(saved),
+            });
+        }
+
+        private static void NoteTakenUp(ICarriable thing)
+        {
+            if (!(thing is ISavedCarriable saved)) return;
+            SavedCarriables.MarkSetDown(saved, false);
+            GroundItemRows.Remove(GameServices.Save?.Current, saved.SaveInstanceId);
+        }
+
+        private static float LitresIn(ISavedCarriable thing)
+        {
+            if (thing is IHold) return 0f;
+            thing.SaveContents(null, out float litres);
+            return litres;
+        }
+
+        /// <summary>Bring the rows up to date with what stands there now. Public so a test drives it.</summary>
+        public void WriteGround(SaveData save)
+        {
+            if (save?.GroundItems == null) return;
+            for (int i = save.GroundItems.Count - 1; i >= 0; i--)
+            {
+                GroundItemDto row = save.GroundItems[i];
+                if (!SavedCarriables.TryGet(row.InstanceId, out ISavedCarriable thing)) continue;
+                if (thing.AwayFromItsSpot) save.GroundItems.RemoveAt(i);
+                else if (SavedCarriables.IsSetDown(thing)) row.Litres = LitresIn(thing);
+            }
+        }
+
+        /// <summary>Put back what the save says lies ashore, when something that matters has changed since the
+        /// last time. Called once a frame: three compares. Public so a test settles it without a frame.</summary>
+        public void KeepGround()
+        {
+            SaveData save = GameServices.Save?.Current;
+            string here = GameServices.CurrentRegionId;
+            if (save?.GroundItems == null || string.IsNullOrEmpty(here) || ShellFlow.AtTitle ||
+                !ReferenceEquals(GameServices.Hands, this)) return;
+            if (ReferenceEquals(save, _groundSave) && _groundArrivals == SavedCarriables.Arrivals &&
+                string.Equals(here, _groundRegion, StringComparison.Ordinal)) return;
+            if (!ReferenceEquals(save, _groundSave)) SavedCarriables.ClearSetDown();   // another game: lay everything again
+            _groundSave = save;
+            _groundRegion = here;
+            _groundArrivals = SavedCarriables.Arrivals;
+
+            for (int i = 0; i < save.GroundItems.Count; i++)
+            {
+                GroundItemDto row = save.GroundItems[i];
+                if (!SavedCarriables.TryGet(row.InstanceId, out ISavedCarriable thing) || thing.Transform == null ||
+                    thing.AwayFromItsSpot || SavedCarriables.IsSetDown(thing)) continue;
+                if (string.Equals(row.RegionId, here, StringComparison.Ordinal)) LayBack(thing, row);
+                else if (thing.Transform.parent != OutOfSight)
+                    thing.Transform.SetParent(OutOfSight, worldPositionStays: true);
+            }
+        }
+
+        private void LayBack(ISavedCarriable thing, GroundItemDto row)
+        {
+            Transform parent = thing.Transform.parent;
+            if (parent == null || !parent.gameObject.activeInHierarchy)
+            {
+                thing.Transform.SetParent(null, worldPositionStays: true);
+                LeaveInThisRegion(thing.Transform.gameObject);
+            }
+            thing.Transform.position = new Vector3(row.X, row.Y, thing.Transform.position.z);
+            if (!(thing is IHold)) thing.LoadContents(NoCatch, row.Litres);
+            if (thing is ILaidFlatItem laid) laid.LayFlat(row.Bearing);
+            SavedCarriables.MarkSetDown(thing, true);
+        }
+
+        private Transform OutOfSight
+        {
+            get
+            {
+                if (_outOfSight != null) return _outOfSight;
+                var go = new GameObject("Things left in another region");
+                go.SetActive(false);
+                go.transform.SetParent(transform, false);
+                return _outOfSight = go.transform;
+            }
+        }
+    }
+}

@@ -428,6 +428,16 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   with no subject dropped; empty key is `player.local`; a negative or non-finite time reads 0; counts under
 >   1 read 1; an unknown pose reads Diving; scores clamp to 0..100; a repeated or non-positive number is
 >   renumbered above the highest; rows are kept in number order. Never improves a picture.
+> - **The soft background** (`PhotoSoftBackgroundDef`, Resources `Photography/PhotoSoftBackground`, one asset): `Look` is
+>   Off, Soft, or SoftAndCalm (shipped); it works on the view while the camera is up and on the picture as it is
+>   kept. Nothing about it is saved. An animal is held sharp by its own outline when its producer also
+>   implements `IWildlifePictures`; one that does not goes soft with the rest,
+>   so every producer of the game does (a test says so). The same pictures tell what of it can be seen: one
+>   behind a building is neither counted, scored nor in focus (`PhotoSeen`, `LeastSeenPixels`);
+>   pressed before that is known, the picture is taken at once and named a few frames later, as things
+>   stood at the press. Any save finishes it first (`SaveSnapshotting`), so a quit never loses it. Animals darker than what they
+>   are seen against are listed in `DarkAnimals`: with only those in focus the ground goes greyer, no darker.
+>   In the kept picture the whole ground is lighter by up to `ApartMostSteps` steps when much of the animal is as dark as it.
 > - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and
 >   "does the album hold one that will do" is read from `Photos` (the `QuestDef` doctrine).
 >
@@ -588,6 +598,14 @@ the fallback if the support is missing or invalid. Goods remain on the same row.
 `X`, `Y` (world metres) and `Bearing` (Z rotation in degrees). One key per persistent placement
 across the world. The v32 upgrade starts the list empty, leaving each vehicle at its authored pose.
 An older build loses vehicle poses and returns supported pallets to the ground.
+
+### Save schema v35 (ADR 0071)
+
+`SaveData.GroundItems` contains `GroundItemDto` rows: `RegionId`; `KindId`; `InstanceId` (the placed thing's
+authored id); `X`, `Y` (that region's metres); `Bearing` (compass degrees); `Litres` (a can). At most 64 rows, one
+per thing set down ashore; no row means the thing is at its scene spot. A hand row or a deck row for the same thing
+wins. A container's catch stays in `StoredContainers`, keyed by the same id. The upgrade starts the list empty.
+v34 is kept for the notebook's conversations.
 
 ## 5. ID & naming conventions
 

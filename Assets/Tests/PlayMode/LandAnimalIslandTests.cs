@@ -184,7 +184,7 @@ namespace HiddenHarbours.Tests.PlayMode
         // The same animals through the register the camera reads.
         static int WildlifeCount(IEnumerable<WildlifeSighting> ours)
         {
-            var all = new WildlifeSighting[64];
+            var all = new WildlifeSighting[256];   // the whole island, its birds too
             int n = WildlifePresences.CopyInFrame(new Rect(-1000, -1000, 2000, 2000), new WildlifeSighting[64], all);
             return ours.Count(s => all.Take(n).Any(o => o.Key == s.Key && o.WorldPosition == s.WorldPosition));
         }

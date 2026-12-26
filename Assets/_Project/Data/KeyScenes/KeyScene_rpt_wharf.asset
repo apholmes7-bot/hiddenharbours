@@ -569,6 +569,38 @@ MonoBehaviour:
       Value: ref
     - Key: rpt.groundZ
       Value: -1.007
+  - Id: ladder.rpt_landing
+    Kind: setPiece
+    Owner: 
+    Kit: wharf-fender-kit
+    Piece: prop.wharf_ladder_nmc
+    State: 
+    At: {x: -55.5, y: -108.672}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[32,-7]'
+    - Key: rpt.sizeM
+      Value: '[0.6,0.3,6.2]'
+    - Key: rpt.reference
+      Value: as ladder.rpt_face_north
+    - Key: rpt.group
+      Value: ref
   - Id: ladder.rpt_end
     Kind: setPiece
     Owner: 
@@ -1853,6 +1885,7 @@ MonoBehaviour:
   - prop.rpt_bollard_end_2
   - ladder.rpt_face_north
   - ladder.rpt_face_south
+  - ladder.rpt_landing
   - ladder.rpt_end
   - ladder.rpt_inner
   - prop.rpt_wharf_lamp_1

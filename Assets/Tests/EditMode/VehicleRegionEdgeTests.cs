@@ -146,6 +146,44 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void PutBackWhereAnotherVehicleStands_SheIsStoodBesideIt()
+        {
+            var other = Machine(Machines[0], new Vector2(Yard.xMin + 5f, Yard.center.y), 90f, kept: false);
+            other.gameObject.hideFlags = HideFlags.None;   // as in a region: a search does not see what is not saved
+            var m = Machine(Machines[0], new Vector2(Yard.xMin - 4f, Yard.center.y), 90f);
+            Tick(m, 0f);
+            Assert.That(Out(m, Yard), Is.LessThan(Hair));
+            float wide = (m.Vehicle.Mesh.ColliderMaxMeters.x - m.Vehicle.Mesh.ColliderMinMeters.x) * IsoGround.GroundDepthScale;
+            Assert.That(Mathf.Abs(m.transform.position.y - other.transform.position.y), Is.InRange(wide, wide + 2f), "the nearest clear place, not on the other");
+        }
+
+        [Test]
+        public void BackingUp_ABallTrailerIsHeldAtTheEdgeToo()
+        {
+            const System.Reflection.BindingFlags Any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+            var m = Machine(Machines[0], Yard.center, 0f);
+            var go = new GameObject("ball trailer") { hideFlags = HideFlags.DontSave };
+            go.SetActive(false);
+            _spawned.Add(go);
+            var trailer = go.AddComponent<BallTrailer>();
+            var mesh = AssetDatabase.LoadAssetAtPath<VehicleMeshDef>("Assets/_Project/Data/Vehicles/Meshes/trailer_utility_shortVehicleMesh.asset");
+            typeof(BallTrailer).GetField("_body", Any).SetValue(trailer, mesh);
+            var hitch = m.gameObject.AddComponent<BallHitch>();
+            typeof(BallHitch).GetProperty("Trailer").SetValue(hitch, trailer);
+            typeof(VehicleController).GetProperty("Ball", Any).SetValue(m, hitch);
+            object envelope = typeof(VehicleController).GetProperty("Envelope", Any).GetValue(m);
+            float Cap(float tailFromTheSide)
+            {
+                float back = -mesh.ColliderMinMeters.y * IsoGround.GroundDepthScale;
+                go.transform.position = new Vector2(Yard.center.x, Yard.yMin + back + tailFromTheSide);
+                return (float)typeof(VehicleController).GetMethod("TowedCap", Any).Invoke(m, new[] { envelope });
+            }
+            Assert.That(Cap(20f), Is.GreaterThan(1f), "far from it she backs freely");
+            Assert.That(Cap(0.05f), Is.LessThan(1f).And.LessThan(Cap(2f)), "slower as the tail comes near");
+            Assert.That(Cap(-0.5f), Is.EqualTo(0f), "and no further");
+        }
+
+        [Test]
         public void BackingUp_WhatSheTowsStopsAtTheEdge_AndSheMayAlwaysPullAhead()
         {
             var m = Machine(Machines[0], Yard.center, 0f);

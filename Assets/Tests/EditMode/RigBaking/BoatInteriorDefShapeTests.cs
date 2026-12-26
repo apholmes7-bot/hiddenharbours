@@ -419,20 +419,20 @@ namespace HiddenHarbours.Tests.RigBaking
         /// from a name here.</para>
         /// </summary>
         [Test]
-        public void TheCapesEnclosedLevelsNameRoomsHerInteriorSidecarActuallyHas()
+        public void TheLobsterBoatsEnclosedLevelsNameRoomsHerInteriorSidecarActuallyHas()
         {
-            FleetHull cape = HullMeshFleet.Hulls.Single(h => h.Key == "capeIslander");
+            FleetHull boat = HullMeshFleet.Hulls.Single(h => h.Key == "lobsterBoat");
             RigMeshData data;
             using (IRigScriptHost host = RigScriptHostFactory.Create())
-                data = RigMeshExtractor.ExtractFrom(host, cape.ScriptPath, cape.GlobalName,
-                                                    hull: cape.Extraction);
+                data = RigMeshExtractor.ExtractFrom(host, boat.ScriptPath, boat.GlobalName,
+                                                    hull: boat.Extraction);
 
             Assert.IsNotEmpty(data.Levels.ToArray(),
                 "her rig published no levels at all — cutaway pass 4 has not landed, and every claim " +
                 "below would be about an empty list.");
 
             object interior = DeckSidecarJson.Parse(File.ReadAllText(
-                Path.Combine(RepoRoot, KitFolder, "capeIslanderIsoRig.interior.json")));
+                Path.Combine(RepoRoot, KitFolder, "lobsterBoatIsoRig.interior.json")));
             var rooms = new HashSet<string>(
                 DeckSidecarJson.AsObject(DeckSidecarJson.Member(interior, "WALKABLE")).Select(kv => kv.Key),
                 System.StringComparer.Ordinal);
@@ -454,7 +454,7 @@ namespace HiddenHarbours.Tests.RigBaking
 
             CollectionAssert.AreEquivalent(
                 new[] { "house -> house_sole", "cuddy -> cuddy_sole" }, enclosed,
-                "the cape's two enclosed levels are the wheelhouse and the cuddy below the whaleback. " +
+                "her two enclosed levels are the wheelhouse and the cuddy below the foredeck. " +
                 "A level joining or leaving this list is her rig changing shape and wants a look, not " +
                 "a wider assertion.");
 
@@ -612,7 +612,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 NormaliseLf(File.ReadAllBytes(Path.Combine(kit, "boatInteriorRig.js"))));
 
             string[] sidecars = Directory.GetFiles(kit, "*.interior.json", SearchOption.AllDirectories);
-            Assert.AreEqual(22, sidecars.Length, "27 kit sidecars minus the two retired sport fishers, both stern trawlers and the side dragger");
+            Assert.AreEqual(19, sidecars.Length, "27 kit sidecars minus the hulls rebuilt to the hull layout: both sport fishers, both stern trawlers, the side dragger, the Cape Islander and both inshore Northumberland boats");
             foreach (string path in sidecars)
             {
                 object root = DeckSidecarJson.Parse(File.ReadAllText(path));
@@ -692,7 +692,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     stamped++;
                 }
             }
-            Assert.AreEqual(22, stamped, "22 remaining sidecars, each with its own rig-stem pin");
+            Assert.AreEqual(19, stamped, "19 remaining sidecars, each with its own rig-stem pin");
             Assert.AreEqual(0, variantKeyed, "the two retired sport fishers carried the variant pins");
         }
 
@@ -752,8 +752,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.IsTrue(r.Ok, $"{hullStem}: {r.Error}");
                 ids.Add(BoatInteriorHullResolver.DefId(r.HullFileStem));
             }
-            Assert.AreEqual(22, ids.Count);
-            Assert.AreEqual(22, new HashSet<string>(ids).Count, "two hulls resolved to one def id");
+            Assert.AreEqual(19, ids.Count);
+            Assert.AreEqual(19, new HashSet<string>(ids).Count, "two hulls resolved to one def id");
         }
 
         static byte[] NormaliseLf(byte[] bytes)

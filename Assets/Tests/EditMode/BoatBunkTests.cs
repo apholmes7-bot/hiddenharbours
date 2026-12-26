@@ -169,6 +169,54 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(0, _notices.Count, "no refusal line on a rest");
         }
 
+        /// <summary>In a one-room house the shared reach would offer sleep at the door and at the wheel. There a berth
+        /// carries a reach of its own: he is offered it only beside it, whichever way she lies.</summary>
+        [Test]
+        public void ABerthsOwnReach_LeavesTheDoorAndTheWheelToThemselves_AtEveryCompassPoint()
+        {
+            var defs = AssetDatabase.FindAssets("t:BoatInteriorDef", new[] { "Assets/_Project/Data/Boats/Interiors" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<BoatInteriorDef>)
+                .Where(d => d != null && d.Anchors != null
+                            && d.Anchors.Any(a => a != null && a.Action == BoatBunk.SleepAction && a.ReachMetres > 0f)).ToArray();
+            Assert.GreaterOrEqual(defs.Length, 1, "premise: the inshore boat's berths have their own reach");
+            var faults = new List<string>();
+            foreach (BoatInteriorDef def in defs)
+            {
+                BoatInteriorInstaller installer = BuildInstallerFor(def, "Reach." + def.Id);
+                Transform root = installer.transform;
+                BoatVisualDef visual = root.GetComponent<BoatController>().Hull.Visual;
+                bool ccw = BoatInteriorInstaller.ExteriorAzimuthCounterClockwise(visual);
+                float elevation = BoatInteriorInstaller.BakeElevationDegrees(visual);
+                // The hand at the shut door, one stride inside, and he who has just let go of the wheel.
+                Vector2 sill = def.Door.ThresholdPoint;
+                Vector3 wheel = def.Anchors.Single(a => a != null && a.Id == "helm").ReachPoint;
+                var places = new[] { ("the door", new Vector3(sill.x, sill.y + 0.28f, wheel.z)), ("the wheel", wheel) };
+                var spot = new GameObject("spot").AddComponent<HullLocalAnchor>();
+                spot.transform.SetParent(root, false);
+                for (int step = 0; step < CompassPoints; step++)
+                {
+                    float heading = step * (360f / CompassPoints);
+                    root.rotation = Quaternion.Euler(0f, 0f, -heading);
+                    foreach (BoatBunk bunk in installer.Bunks)
+                    {
+                        HullLocalAnchor at = bunk.GetComponent<HullLocalAnchor>();
+                        at.Configure(root, at.RigLocalMetres, ccw, elevation);
+                        float own = def.Anchors.Single(a => bunk.Id.EndsWith("." + a.Id, System.StringComparison.Ordinal)).ReachMetres;
+                        if (!Mathf.Approximately(own, bunk.ReachMeters)) faults.Add($"{bunk.Id}: reach {bunk.ReachMeters}, her def says {own}");
+                        foreach (var (name, place) in places)
+                        {
+                            spot.Configure(root, place, ccw, elevation);
+                            float d = Vector2.Distance(spot.transform.position, bunk.WorldPosition);
+                            if (d <= bunk.ReachMeters)
+                                faults.Add($"{bunk.Id} @ {heading}: offered from {name}, {d:F2} m");
+                            Debug.Log($"[berth reach] {bunk.Id} @ {heading}: {d:F2} m from {name}");
+                        }
+                    }
+                }
+            }
+            Assert.IsEmpty(faults, string.Join("\n", faults));
+        }
+
         [Test]
         public void OnABoatThatIsNotYours_ItIsARefusal_NeverARest()
         {
@@ -479,15 +527,15 @@ namespace HiddenHarbours.Tests.EditMode
         /// each get their own.
         /// </summary>
         [Test]
-        public void EveryKitHullThatSleeps_GrowsTwoBunks_AndASleeperAtEachIsOfferedHisOwn()
+        public void EveryHullThatSleeps_GrowsTwoBunks_AndASleeperAtEachIsOfferedHisOwn()
         {
             var defs = AssetDatabase.FindAssets("t:BoatInteriorDef", new[] { "Assets/_Project/Data/Boats/Interiors" })
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<BoatInteriorDef>)
-                .Where(d => d != null && (d.SourceSidecar ?? "").StartsWith(KitSidecarFolder, System.StringComparison.Ordinal))
-                .Where(d => d.Anchors != null && d.Anchors.Any(a => a != null && a.Action == BoatBunk.SleepAction))
+                // The Go Fast lists a berth but no cabin was ever measured for her (HasInterior): nobody can go below.
+                .Where(d => d != null && d.HasInterior() && d.Anchors != null && d.Anchors.Any(a => a != null && a.Action == BoatBunk.SleepAction))
                 .OrderBy(d => d.Id, System.StringComparer.Ordinal)
                 .ToArray();
-            Assert.GreaterOrEqual(defs.Length, 22, "premise: the 22 kit hulls all sleep");
+            Assert.GreaterOrEqual(defs.Length, 22, "premise: at least the 22 hulls first fitted with berths sleep");
 
             var faults = new List<string>();
             foreach (BoatInteriorDef def in defs)
@@ -495,7 +543,7 @@ namespace HiddenHarbours.Tests.EditMode
                 BoatInteriorInstaller installer = BuildInstallerFor(def, "Installer." + def.Id);
                 if (installer == null) { faults.Add($"{def.Id}: no committed hull wears it"); continue; }
                 IReadOnlyList<BoatBunk> bunks = installer.Bunks;
-                if (bunks.Count < 2) { faults.Add($"{def.Id}: {bunks.Count} bunk(s)"); continue; }
+                if (bunks.Count < 2) { faults.Add($"{def.Id}: {bunks.Count} bunk(s), every boat one can sleep on has two or more"); continue; }
                 if (bunks.Select(b => b.Id).Distinct(System.StringComparer.Ordinal).Count() != bunks.Count)
                     faults.Add($"{def.Id}: two bunks share an id");
 
@@ -644,8 +692,6 @@ namespace HiddenHarbours.Tests.EditMode
                     $"'{bunk.Id}' is drawn through the presenter the host publishes now, not the one it was built against");
             }
         }
-
-        const string KitSidecarFolder = "docs/art/rigs/boat-interiors-kit/";
 
         /// <summary>The eight headings a sprite hull's art is drawn at; a mesh hull's are a subset of the
         /// continuum, so these are a fair sample of both.</summary>

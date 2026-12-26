@@ -124,7 +124,7 @@ namespace HiddenHarbours.Tests.RigBaking
                   ["oysterSkiff"] = "oyster_skiff", ["canoe"] = "canoe",
                   ["purseSeiner"] = "purse_seiner", ["coastGuardLifeboat"] = "coast_guard_lifeboat",
                   ["scallopDragger"] = "scallop_dragger", ["harbourTug"] = "harbour_tug", ["deckBarge"] = "deck_barge",
-                  ["musselBoat"] = "mussel_boat",
+                  ["musselBoat"] = "mussel_boat", ["capeIslander"] = "cape_islander",
                   ["lobsterCarrier"] = "lobster_carrier" };
             foreach (FleetHull hull in HullMeshFleet.OneHullPerRig)
             {
@@ -207,7 +207,8 @@ namespace HiddenHarbours.Tests.RigBaking
         public void EveryGeneratorCellInTheFleet_NamesTheVariantItMeans()
         {
             var variants = HullMeshFleet.Hulls.Where(h => h.IsVariant).ToList();
-            Assert.AreEqual(HullMeshFleet.Hulls.Count - HullMeshFleet.OneHullPerRig.Count,
+            int redrawn = LobsterVariantFleet.Redrawn.Length;   // one per boat through her own scope
+            Assert.AreEqual(HullMeshFleet.Hulls.Count - HullMeshFleet.OneHullPerRig.Count - redrawn,
                             variants.Count,
                             "Every hull is either one-per-rig or a generator cell; something is neither.");
 

@@ -264,6 +264,9 @@ namespace HiddenHarbours.App
             if (!_live.Contains(this)) _live.Add(this);
             WalkedPaths.Enter(this);
             WildlifePresences.OpenRegion(this, _regionId);
+            // The boats lying in this scene know whose harbour they lie in, and so which wall.
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+                foreach (Boats.MooredBoat boat in root.GetComponentsInChildren<Boats.MooredBoat>(true)) boat.RegionId = _regionId;
             if (!string.IsNullOrEmpty(_regionId))
             {
                 GameServices.CurrentRegionId = _regionId;

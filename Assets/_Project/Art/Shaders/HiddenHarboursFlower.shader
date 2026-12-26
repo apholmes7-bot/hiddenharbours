@@ -151,6 +151,7 @@ Shader "HiddenHarbours/FlowerWind"
             // GLOBAL sim/player inputs (set by the bridges; not per-material, so OUTSIDE the per-material CBUFFER).
             // _WindWorld = wind dir * normalized strength (0..1). Default (0,0,0,0): no wind.
             float4 _WindWorld;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             // _GrassTrail = the walkers' recent PATHS (GrassFootstep, via SetGlobalVectorArray), as WALKERS_N
             // fixed-stride SEGMENTS of POINTS_N points: xy = world pos, z = recency 0..1, w = the heading angle
             // (radians) that walker was moving when the footprint was laid. _GrassWalkers = one record per
@@ -250,12 +251,13 @@ Shader "HiddenHarbours/FlowerWind"
                 // Per flower smooth phase + the travelling gust, both off the ROOT so one flower is one phase.
                 float phase  = ValueNoise(root * max(_PhaseScale, 1e-3)) * TAU;
                 float travel = dot(root, wdir) * _GustScale;
-                float gust = sin(_Time.y * _SwaySpeed - travel + phase) * 0.6
-                           + sin(_Time.y * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
+                float gust = sin(_SwaySeconds * _SwaySpeed - travel + phase) * 0.6
+                           + sin(_SwaySeconds * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
 
                 float  swayMag = _IdleSway + windStr * _SwayAmount;
                 float  lean    = windStr * _WindLean;
                 float2 windOffset = wdir * ((lean + gust * _GustStrength) * swayMag);
+                windOffset += GaleBend(root, phase, _WindWorld, _GaleBend.xy * 0.5);
 
                 // ---- FOOTSTEP TRAIL ----
                 // Tested at the flower's ROOT (not per vertex) so a flower gives as a whole. Take the STRONGEST
@@ -314,7 +316,7 @@ Shader "HiddenHarbours/FlowerWind"
                 // a flower's drawn pose and its wind lean agree instead of fighting. floor() of a 0..1 fraction
                 // scaled by _Cols gives an integer 0.._Cols-1 that is IDENTICAL at all four vertices.
                 float poseRate  = _PoseIdleSpeed + windStr * _PoseWindSpeed;
-                float posePhase = _Time.y * poseRate - travel + phase;
+                float posePhase = _SwaySeconds * poseRate - travel + phase;
                 float k = floor(frac(posePhase / TAU) * max(_Cols, 1.0));
                 // Cells are exactly 1/_Cols apart in UV, so adding k/_Cols lands on pose c+k OF THE SAME ROW.
                 // uv.y is untouched, so the bloom stage never changes.

@@ -5,6 +5,7 @@
      joins11.js   standing pieces that cover a corner, a gully, a run's end, a slump, a rockfall
      floor11.js   the rock floor and the beach, in terrain pass 9's tile format
      rocks11.js   the ten placed rock forms, redrawn on their own shapes
+     banks11.js   low ground to high ground: banks from 2 to 9.5 m, a path's steps, a brook's ledges
 
    It EDITS NO KIT. In Node, require() this file: it runs the kits it stands on from their own folders,
    then the parts. In any other script host, run the kit files first (KITS below, in that order), then the
@@ -26,7 +27,7 @@
     'rock-px-kit/bake/pxKit.js', 'rock-px-kit/bake/pxKit2.js', 'rock-px-kit/bake/pxRockIso2.js',
     'terrain/pass9/lib/weatherSky.js', 'terrain/pass9/lib/terrainLight4.js', 'terrain/pass9/lib/pxKit8.js',
     'terrain/pass9/terrainLight5.js', 'terrain/pass9/terrainLight6.js'];
-  C.PARTS = ['stone11.js', 'block11.js', 'soil11.js', 'lip11.js', 'joins11.js', 'floor11.js', 'rocks11.js'];
+  C.PARTS = ['stone11.js', 'block11.js', 'soil11.js', 'lip11.js', 'joins11.js', 'floor11.js', 'rocks11.js', 'banks11.js'];
 
   if (typeof module === 'object' && module.exports) {
     const fs = require('fs'), path = require('path'), vm = require('vm');

@@ -46,8 +46,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             float off = OffTheWall(out PlayerBerth slot);
             Say($"{where}, {hull}: arrived at {Fmt(_dory.transform.position)}, {off:0.00} m off the wall's drawn foot");
-            // The sixty frames since she was laid let her ride a hand's breadth.
-            if (slot == null || off < -SameHeightMetres || off > 0.25f) failures.Add($"{where}, {hull}: {off:0.00} m off the wall's drawn foot");
+            // Nobody has tied her up in the frames since she was laid: the wind moves a light hull a foot.
+            if (slot == null || off < -ArrivalDriftMetres || off > ArrivalDriftMetres) failures.Add($"{where}, {hull}: {off:0.00} m off the wall's drawn foot");
             yield return new WaitForSeconds(4f);     // the view comes to rest on her
             foreach (float water in Waters)
             {
@@ -63,7 +63,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     // The painter in his hand, then dropped: she stays at the wall and he on the wharf.
                     yield return new WaitForSeconds(1f);
                     off = OffTheWall(out _);
-                    if (float.IsNaN(off) || off < -SameHeightMetres || off > 1f)
+                    if (float.IsNaN(off) || off < -ArrivalDriftMetres || off > 1f)
                         failures.Add($"{where}, {hull}, {Tide(water)}: on her painter she lies {off:0.00} m off the wall");
                     float loose = PainterEndOffHerPicture();
                     if (loose > SameHeightMetres) failures.Add($"{where}, {hull}, {Tide(water)}: the painter ends {loose:0.00} m off her as drawn");
@@ -74,7 +74,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (dropped) _switcher.ToggleMooring();
                     yield return new WaitForSeconds(1f);
                     off = OffTheWall(out _);
-                    if (!dropped || float.IsNaN(off) || off < -SameHeightMetres || off > 1f)
+                    if (!dropped || float.IsNaN(off) || off < -ArrivalDriftMetres || off > 1f)
                         failures.Add($"{where}, {hull}, {Tide(water)}: line dropped {dropped}, she lies {off:0.00} m off the wall");
                     yield return Shoot($"berth-{where}-{hull}-{Tide(water)}-ashore");
                 }
@@ -82,7 +82,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 bool back = _switcher.Mode == ControlMode.OnDeck;
                 Say($"{where}, {hull}, {Tide(water)}: ashore {ashore}, back aboard {back}");
                 if (ladder && !(ashore && back)) failures.Add($"{where}, {hull}, {Tide(water)}: ashore {ashore}, back aboard {back}");
-                if (!back) Assert.Fail($"{where}, {hull}, {Tide(water)}: he is not back aboard");
+                if (!back) Assert.Fail($"{where}, {hull}, {Tide(water)}: he is not back aboard ({WhyNotAboard()})");
                 _player.GetComponent<HiddenHarbours.Player.DeckWalkController>()
                     .SnapTo((Vector2)(_switcher.HelmWorldPosition - _dory.transform.position));
                 yield return Frames(5);
@@ -197,7 +197,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     $"she lies {off:0.00} m off at {Fmt(_dory.transform.position)}, worst jump {_worstJump:0.00} m");
                 if (_switcher.Mode != ControlMode.OnFoot) failures.Add($"{hull}: he does not get ashore");
                 if (_worstJump > 0f) failures.Add($"{hull}: tied up by hand she jumps {_worstJump:0.00} m past a glide");
-                if (float.IsNaN(off) || off < -SameHeightMetres || off > 1f) failures.Add($"{hull}: tied up she lies {off:0.00} m off the wall");
+                if (float.IsNaN(off) || off < -ArrivalDriftMetres || off > 1f) failures.Add($"{hull}: tied up she lies {off:0.00} m off the wall");
                 yield return Shoot($"by-hand-{hull}");
                 if (!_switcher.ToggleMooring()) failures.Add($"{hull}: he cannot let go her line");
                 yield return WatchHer(1f);

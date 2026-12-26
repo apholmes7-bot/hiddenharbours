@@ -149,6 +149,13 @@ namespace HiddenHarbours.App.Editor
                         "  _preset: " + Int((int)kind), "  _intensityScale: " + F(def.IntensityScale), "  _fittingWidthMetres: " + F(width),
                         "  _reachOverrideMetres: " + F(def.Reach), "  _fittingColour: " + colour,
                     }), name, "PreconfiguredLight"));
+                    if (def.OutAtHour > 0f)
+                    {
+                        long late = Next(name, "LampLateHours");
+                        components.Add(late);
+                        wanted.Add(Want(MonoBehaviourYaml(late, go, assets.ScriptFor(typeof(LampLateHours)),
+                            new[] { "  _outAtHour: " + F(def.OutAtHour) }), name, "LampLateHours"));
+                    }
                 }
                 wanted.Add(Want(GameObjectYaml(go, name, components), name, "GameObject"));
                 wanted.Add(Want(TransformYaml(tr, go, def.Position, postChildren, rootTr), name, "Transform"));

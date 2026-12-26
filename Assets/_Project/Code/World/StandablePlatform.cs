@@ -70,8 +70,10 @@ namespace HiddenHarbours.World
 
         /// <inheritdoc/>
         public int GetDrawnOutline(Vector2[] drawn, float[] deckElevation)
-            => StandableOutline.Rect(_footprint, _drawnLiftedByDeck ? StandableOutline.Lift(_deckElevation) : 0f,
-                                     _deckElevation, drawn, deckElevation);
+            => StandableOutline.Rect(_footprint, DrawnLiftAt(default), _deckElevation, drawn, deckElevation);
+
+        /// <inheritdoc/>
+        public float DrawnLiftAt(Vector2 plan) => _drawnLiftedByDeck ? StandableOutline.Lift(_deckElevation) : 0f;
 
         /// <summary>The world-space rectangle of standable deck (for tests / tooling / the validator).</summary>
         public Rect Footprint => _footprint;

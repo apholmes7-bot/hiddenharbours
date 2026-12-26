@@ -443,6 +443,61 @@ namespace HiddenHarbours.Tests.PlayMode
                 "regime's only live transition in the shipped game, and it is the one worth having.");
         }
 
+        private sealed class Night : IGameClock
+        {
+            public double TotalSeconds => 1000.0;
+            public GameTime Now => new GameTime(1000.0);
+            public Season Season => Season.HighSummer;
+            public int Year => 1;
+            public int DayIndex => 0;
+            public int DayOfSeason => 1;
+            public Weekday Weekday => default;
+            public bool IsMarketDay => false;
+            public float HourOfDay => 23f;
+            public float DayFraction => 0.95f;
+            public bool IsPaused { get; set; }
+            public float TimeScale { get; set; } = 1f;
+        }
+
+        private sealed class Blow : IEnvironmentService
+        {
+            public int WorldSeed => 1;
+            public TideProfile ActiveTideProfile { get; set; }
+            public EnvironmentSample Sample() => new EnvironmentSample(new Vector2(11f, 11f), Vector2.zero, 0f, SeaState.Gale, 1f);
+            public float TideHeightAt(double totalSeconds) => 0f;
+            public float WaterLevelAt(double totalSeconds) => 0f;
+        }
+
+        /// <summary>He is still aboard when her lines go fast: a gale must not throw her about under him, and does
+        /// throw the same boat with nobody on her.</summary>
+        [UnityTest]
+        public IEnumerator TiedUpInAGale_SheLiesStillUnderHim()
+        {
+            var opening = Build(hasRestAnchor: false, alreadyArrived: false);
+            Assert.IsTrue(opening.TryBegin(), "a fresh save must be brought in");
+            yield return new WaitForFixedUpdate();
+            var drawer = opening.Boat.GetComponent<MooredBoat>();
+            yield return Until(() => opening.CanStepAshore, "tied up and offered the planks");
+            GameServices.Clock = new Night();
+            GameServices.Environment = new Blow();
+            var tug = drawer.GetComponent<MooredTug>();
+            Assert.IsNotNull(tug, "harness: she is drawn");
+            float most = 0f;
+            for (float t = 0f; t < 5f; t += Time.deltaTime)
+            {
+                most = Mathf.Max(most, tug.Offset.magnitude + Mathf.Abs(tug.YawDegrees));
+                yield return null;
+            }
+            Assert.AreEqual(0f, most, 1e-5f, "the boat he came in on slides about under him");
+            drawer.PlayerAboard = false;
+            for (float t = 0f; t < 12f && most < 0.1f; t += Time.deltaTime)
+            {
+                most = Mathf.Max(most, tug.Offset.magnitude);
+                yield return null;
+            }
+            Assert.Greater(most, 0.1f, "control: empty, she would be thrown");
+        }
+
         [UnityTest]
         public IEnumerator SheTurnsLikeTheBoatThePlayerIsAboutToBeHanded()
         {

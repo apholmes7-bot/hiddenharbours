@@ -29,6 +29,7 @@ function pieces() {
   out['AskedFor.png'] = small(6, 16, (A) => K.asked(A, 0, 0));
   out['Now.png'] = small(5, 2, (A) => { A.rect(0, 0, 5, 1, K.P.stamp); A.rect(1, 1, 3, 1, K.P.stamp); });
   const seal = require('../sea-mammals-1/tools/plates.cjs').renderPlate('greySeal', 40, 110, 60), im = PX.image(110, 60); im.d.set(seal.rgba); out['GreySeal_plate_middle.png'] = PX.encode(im);
+  const own = require('./lib/animals.cjs').pictures(); for (const f in own) out[f] = PX.encode(own[f]);
   return out;
 }
 /* the book over a scene drawn with the game's own ground, water and boat */

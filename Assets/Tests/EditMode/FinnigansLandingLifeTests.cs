@@ -1,0 +1,216 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Vehicles;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Json = HiddenHarbours.App.Editor.KeySceneImport.Json;
+
+namespace HiddenHarbours.Tests.EditMode
+{
+    /// <summary>Parked vehicles keep to the carriageway's right-hand side and out of everything solid; the passers-by walk clear and are nobody we know.</summary>
+    public sealed class FinnigansLandingLifeTests
+    {
+        const float Shoulder = 0.25f, DefaultStreet = 5.8f, Gutter = 0.3f;
+        Scene _scene;
+        GameObject _life;
+
+        [OneTimeSetUp]
+        public void Open()
+        {
+            _scene = EditorSceneManager.OpenPreviewScene(FinnigansLandingBuilder.LoadPlan().ScenePath);
+            _life = _scene.GetRootGameObjects().Single(g => g.name == FinnigansLandingLife.Root);
+        }
+
+        [OneTimeTearDown]
+        public void Close() { if (_scene.IsValid()) EditorSceneManager.ClosePreviewScene(_scene); }
+
+        /// <summary>The boxes of everything solid that stands in the streets, by name. The buildings' and pieces' footprints lie square to the map.</summary>
+        List<(string name, Rect box)> Solids()
+        {
+            var all = new List<(string, Rect)>();
+            foreach (var root in _scene.GetRootGameObjects().Where(g => g.name == FinnigansLandingBuildings.Root || g.name == FinnigansLandingBuildings.StreetRoot))
+                foreach (var solid in root.GetComponentsInChildren<PolygonCollider2D>(true))
+                    for (int i = 0; i < solid.pathCount; i++)
+                    {
+                        var points = solid.GetPath(i).Select(p => (Vector2)solid.transform.TransformPoint(p + solid.offset)).ToArray();
+                        all.Add((solid.name, Rect.MinMaxRect(points.Min(p => p.x), points.Min(p => p.y), points.Max(p => p.x), points.Max(p => p.y))));
+                    }
+            Assert.That(all.Count, Is.GreaterThan(100), "the city's solids were found");
+            return all;
+        }
+
+        static Rect Box(ParkedVehicle vehicle)
+        {
+            var corners = vehicle.GetComponent<PolygonCollider2D>().GetPath(0).Select(p => (Vector2)vehicle.transform.TransformPoint(p)).ToArray();
+            return Rect.MinMaxRect(corners.Min(p => p.x), corners.Min(p => p.y), corners.Max(p => p.x), corners.Max(p => p.y));
+        }
+
+        [Test]
+        public void ParkedVehicles_StandClearOfEverythingAndOfEachOther_AndCannotBeDriven()
+        {
+            var parked = _life.GetComponentsInChildren<ParkedVehicle>(true);
+            Assert.That(parked.Length, Is.EqualTo(3));
+            var solids = Solids();
+            foreach (var vehicle in parked)
+            {
+                Rect box = Box(vehicle);
+                Assert.That(solids.Where(s => s.box.Overlaps(box)).Select(s => s.name), Is.Empty, vehicle.name);
+                Assert.That(parked.Where(o => o != vehicle && Box(o).Overlaps(box)).Select(o => o.name), Is.Empty, vehicle.name);
+                Assert.That(vehicle.PlayerMayDrive, Is.False, vehicle.name);
+            }
+        }
+
+        [Test]
+        public void ParkedVehicles_KeepToTheRight_AndNeverStandOnAWalk()
+        {
+            const string path = "Assets/_Project/Data/Terrain/FinnigansLandingRoads/FinnigansLandingRoadNetwork.json";
+            var routes = Json.Parse(File.ReadAllText(path), path).Get("routes").Items.Where(r => r.Get("cls").Text is "town" or "lane").ToArray();
+            foreach (var vehicle in _life.GetComponentsInChildren<ParkedVehicle>(true))
+            {
+                Rect box = Box(vehicle);
+                Vector2 at = vehicle.transform.position, nose = vehicle.transform.up;
+                bool low = false, high = false, right = false;   // a straight street may be drawn in two lengths
+                foreach (var route in routes)
+                {
+                    bool town = route.Get("cls").Text == "town";
+                    float half = (route.Has("w") ? route.Get("w").Float("a street") : DefaultStreet) / 2f + (town ? Gutter : 0f);
+                    var points = route.Get("pts").Items.Select(p => new Vector2(p.Items[0].Float("x"), p.Items[1].Float("y"))).ToArray();
+                    for (int i = 0; i + 1 < points.Length; i++)
+                    {
+                        Vector2 along = (points[i + 1] - points[i]).normalized, across = new(along.y, -along.x);
+                        if (Mathf.Abs(Vector2.Dot(along, nose)) < 0.99f && town) continue;
+                        float reach = Vector2.Distance(points[i], points[i + 1]);
+                        bool Inside(Vector2 p) { Vector2 d = p - points[i]; float a = Vector2.Dot(d, along); return a >= 0f && a <= reach && Mathf.Abs(Vector2.Dot(d, across)) <= half; }
+                        bool a0 = Inside(box.min), a1 = Inside(box.max);
+                        if (!a0 && !a1) continue;
+                        low |= a0; high |= a1;
+                        Vector2 hand = new(nose.y, -nose.x);
+                        right |= !town || Vector2.Dot(at - points[i], hand) > 0f;
+                    }
+                }
+                Assert.That(low && high, Is.True, vehicle.name + " stands wholly on one street or lane: " + box);
+                Assert.That(right, Is.True, vehicle.name + " is parked on the right for the way she faces");
+            }
+        }
+
+        [Test]
+        public void NoSolidPieceAndNoTree_StandsInARoadway()
+        {
+            const string path = "Assets/_Project/Data/Terrain/FinnigansLandingRoads/FinnigansLandingRoadNetwork.json";
+            string[] yards = { "lane.finnigans_apron", "lane.finnigans_apron_gate", "lane.finnigans_works_yard" };   // cargo stands about on these
+            const float Trunk = 0.3f;
+            var street = _scene.GetRootGameObjects().Single(g => g.name == FinnigansLandingBuildings.StreetRoot);
+            var trees = street.GetComponentsInChildren<HiddenHarbours.Art.TreeStateRenderer>(true).Select(t => (Vector2)t.transform.position).ToArray();
+            Assert.That(trees.Length, Is.EqualTo(37));
+            var all = Solids().Where(s => s.name.StartsWith("street.")).ToList();
+            all.AddRange(trees.Select(t => ("a tree at " + t, new Rect(t.x - Trunk, t.y - Trunk / 2f, Trunk * 2f, Trunk))));
+            var hit = new SortedSet<string>(StringComparer.Ordinal);
+            foreach (var route in Json.Parse(File.ReadAllText(path), path).Get("routes").Items.Where(r => r.Get("cls").Text is "town" or "lane" && !yards.Contains(r.Get("id").Text)))
+            {
+                float half = (route.Has("w") ? route.Get("w").Float("a street") : DefaultStreet) / 2f;
+                var points = route.Get("pts").Items.Select(p => new Vector2(p.Items[0].Float("x"), p.Items[1].Float("y"))).ToArray();
+                for (int i = 0; i + 1 < points.Length; i++)
+                    for (float d = 0f, long_ = Vector2.Distance(points[i], points[i + 1]); d <= long_; d += 0.1f)
+                    {
+                        Vector2 at = Vector2.MoveTowards(points[i], points[i + 1], d), side = (points[i + 1] - points[i]).normalized;
+                        side = new Vector2(side.y, -side.x) * (half - 0.02f);
+                        for (int k = -8; k <= 8; k++)
+                            foreach (var (name, box) in all) if (box.Contains(at + side * (k / 8f))) hit.Add(name + " in " + route.Get("id").Text);
+                    }
+            }
+            Assert.That(hit, Is.Empty);
+        }
+
+        [Test]
+        public void PassersBy_WalkClearOfEverythingSolid()
+        {
+            var solids = Solids();
+            solids.AddRange(_life.GetComponentsInChildren<ParkedVehicle>(true).Select(v => (v.name, Box(v))));
+            var lanes = _life.GetComponentInChildren<RoutineLanes>(true);
+            var stations = _life.GetComponentInChildren<RoutineStations>(true).Stations;
+            var hit = new SortedSet<string>(StringComparer.Ordinal);
+            void Walk(Vector2 a, Vector2 b, string what)
+            {
+                int steps = Mathf.CeilToInt(Vector2.Distance(a, b) / 0.1f);
+                for (int i = 0; i <= steps; i++)
+                {
+                    Vector2 p = Vector2.Lerp(a, b, steps == 0 ? 0f : i / (float)steps);
+                    foreach (var (name, box) in solids)
+                        if (p.x > box.xMin - Shoulder && p.x < box.xMax + Shoulder && p.y > box.yMin - Shoulder * 0.5f && p.y < box.yMax + Shoulder * 0.5f) hit.Add(what + " meets " + name);
+                }
+            }
+            for (int n = 0; n < lanes.NodeCount; n++)
+            {
+                int parent = lanes.NodeParents[n];
+                if (parent < 0) continue;
+                Vector2 at = lanes.NodePositions[n];
+                for (int v = 0; v < lanes.ViaCount[n]; v++) { Vector2 next = lanes.Via[lanes.ViaStart[n] + v]; Walk(at, next, lanes.NodeNames[n]); at = next; }
+                Walk(at, lanes.NodePositions[parent], lanes.NodeNames[n]);
+            }
+            foreach (var station in stations) Walk(lanes.NodePositions[lanes.IndexOfNode(station.LaneNodeName)], station.Position, station.Id);
+            Assert.That(hit, Is.Empty);
+        }
+
+        [Test]
+        public void PassersBy_AreNobodyWeKnow_HaveNothingToSay_AndGoHome()
+        {
+            var walkers = _life.GetComponentsInChildren<VillagerRoutine>(true);
+            Assert.That(walkers.Length, Is.EqualTo(5));
+            Assert.That(_life.GetComponentsInChildren<Interactable>(true), Is.Empty, "nobody here can be spoken to");
+            var ours = walkers.Select(w => w.Routine.Npc).ToArray();
+            var others = AssetDatabase.FindAssets("t:NpcDef", new[] { "Assets/_Project/Data" }).Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<NpcDef>).Where(n => n.Build != null && !ours.Contains(n)).ToArray();
+            var stations = _life.GetComponentInChildren<RoutineStations>(true).Stations;
+            foreach (var npc in ours)
+            {
+                Assert.That(others.Where(o => o.Build.Visual == npc.Build.Visual).Select(o => o.Id), Is.Empty, npc.Id + " wears a named neighbour's body");
+                Assert.That(npc.HasDialogue, Is.False, npc.Id);
+                Assert.That(HiddenHarbours.Art.HeronViewGolferColours.TryLook(npc.Build, out _, out string problem), Is.True, npc.Id + ": " + problem);
+            }
+            Assert.That(ours.Select(n => string.Join("|", n.Build.Preset, n.Build.Skin, n.Build.Hair, n.Build.Outfit, n.Build.Shirt, n.Build.HatCol)).Distinct().Count(), Is.EqualTo(ours.Length));
+            foreach (var walker in walkers)
+            {
+                var last = walker.Routine.Entries[^1];
+                Assert.That(last.Activity, Is.EqualTo(RoutineActivity.Home), walker.name);
+                Assert.That(stations.Single(s => s.Id == last.StationId).OutOfSight, Is.True, walker.name + " goes in at a door");
+            }
+            Assert.That(FinnigansLandingLife.Check(_scene), Is.EqualTo("3 parked vehicles, 5 passers-by"));
+        }
+
+        [Test]
+        public void ABuildingsUpperPart_IsLeftAloneByTheLamps_AndItsFrontAndTheStreetAreNot()
+        {
+            bool Unlit(SpriteRenderer r) => AssetDatabase.GetAssetPath(r.sharedMaterial) == FinnigansLandingBuildings.UnlitMaterial;
+            var root = _scene.GetRootGameObjects().Single(g => g.name == FinnigansLandingBuildings.Root);
+            var buildings = root.GetComponentsInChildren<PolygonCollider2D>(true).Select(c => c.GetComponent<SpriteRenderer>()).ToArray();
+            Assert.That(buildings.Length, Is.EqualTo(31));
+            int parted = 0;
+            foreach (var front in buildings)
+            {
+                bool crane = front.name.Contains("crane");
+                Assert.That(Unlit(front), Is.EqualTo(crane), front.name);
+                var upper = front.transform.Find("Upper");
+                if (upper == null) continue;
+                Assert.That(crane, Is.False);
+                parted++;
+                var above = upper.GetComponent<SpriteRenderer>();
+                Assert.That(Unlit(above), Is.True, front.name);
+                Assert.That(above.sortingOrder, Is.EqualTo(front.sortingOrder), front.name);
+                Assert.That(above.sprite.bounds.min.y, Is.EqualTo(front.sprite.bounds.max.y).Within(0.001f), front.name + ": the parts meet");
+                Assert.That(above.sprite.bounds.min.x, Is.EqualTo(front.sprite.bounds.min.x).Within(0.001f), front.name);
+            }
+            Assert.That(parted, Is.GreaterThan(3), "the roofs a street behind would light");
+            var street = _scene.GetRootGameObjects().Single(g => g.name == FinnigansLandingBuildings.StreetRoot);
+            Assert.That(street.GetComponentsInChildren<SpriteRenderer>(true).Any(Unlit), Is.False);
+        }
+    }
+}
+#endif

@@ -187,6 +187,8 @@ namespace HiddenHarbours.Art
                     BoatLampGlowLook.Glow g = look.ForWork(work[w].Kind, out Color wc);
                     float ownReach = hull.WorkLightReach(w);   // the owner's table, per hull (0 = the look's)
                     if (ownReach > 0f) g.ReachMetres = ownReach;
+                    float ownStrength = hull.WorkLightStrength(w);
+                    if (ownStrength > 0f) g.Strength = ownStrength;
                     float wgate = LightMath.NightGateWithFallback(luma, look.WorkGateThreshold, look.WorkGateSoftness, cycleActive, 1f);
                     // A deck light's and a pole flood's pools are drawn out aft (rig -y) along her length; a lantern's is round.
                     Vector3 lens = posed.TransformPoint(work[w].LensMetres);
@@ -196,7 +198,8 @@ namespace HiddenHarbours.Art
                         aim = PoolAxis(lens, posed.TransformPoint(work[w].LensMetres + Vector3.down), plane, scale, look.DeckLightAftStretch);
                     else if (work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.PoleFlood)
                         aim = PoolAxis(lens, posed.TransformPoint(work[w].LensMetres + Vector3.down), plane, scale, look.PoleFloodAftStretch);
-                    Add(g, wc, wgate, lens, aim, NoCone, look, ambient, plane, scale, eye);
+                    Add(g, wc, wgate, lens, aim, NoCone, look, ambient, plane, scale, eye,
+                        beside: work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.Lantern);
                 }
                 // A lit cabin's windows: warm light out of each glazed wall the camera sees, onto her side deck and
                 // rail below it, in the same steps; only out of the glass, so the wall it is set in takes none.
@@ -275,7 +278,9 @@ namespace HiddenHarbours.Art
                 {
                     if (Mathf.Abs(s_Owner[k].x - id) * 255f >= 0.5f) continue;
                     lit = true;
-                    light += (Vector3)s_Color[k] * (s_Color[k].w * LevelAt(point, Vector3.forward, s_Lamp[k], s_Aim[k], look));
+                    float level = s_Owner[k].w > 0.5f ? BesideLevelAt(point, s_Lamp[k], s_Aim[k], look)
+                                                      : LevelAt(point, Vector3.forward, s_Lamp[k], s_Aim[k], look);
+                    light += (Vector3)s_Color[k] * (s_Color[k].w * level);
                 }
                 if (!lit) continue;
                 light = FigureLight(light, ambient, look.FigureMostLight);
@@ -298,6 +303,15 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVectorArray(IdFigure, s_Figure);
             Shader.SetGlobalVectorArray(IdFigureLight, s_FigureLight);
             Shader.SetGlobalFloat(IdFigureCount, s_Figures);
+        }
+
+        /// <summary>What a lantern standing on a thwart gives somebody sitting along from it: it is no higher than
+        /// they are, so it lights their side, measured at the chest and square to the lamp. Measured as the deck at
+        /// their feet is, a lantern that low would leave them dark two metres off.</summary>
+        public static float BesideLevelAt(Vector3 feet, Vector4 lamp, Vector4 aim, BoatLampGlowLook look)
+        {
+            Vector3 chest = feet + new Vector3(0f, 0f, look.LanternChestMetres);
+            return LevelAt(chest, ((Vector3)lamp - chest).normalized, lamp, aim, look);
         }
 
         /// <summary>The lamps' summed light on one person, held under <paramref name="most"/> of full day once the
@@ -333,7 +347,7 @@ namespace HiddenHarbours.Art
         }
 
         private void Add(BoatLampGlowLook.Glow glow, Color c, float gate, Vector3 lensWorld, Vector4 aim, float cone,
-                         BoatLampGlowLook look, float ambient, Vector4 plane, float scale, Vector2 eye)
+                         BoatLampGlowLook look, float ambient, Vector4 plane, float scale, Vector2 eye, bool beside = false)
         {
             if (gate <= 0f || glow.Strength <= 0f || glow.ReachMetres <= 0f) return;
             float distSq = ((Vector2)lensWorld - eye).sqrMagnitude;
@@ -354,6 +368,7 @@ namespace HiddenHarbours.Art
             s_Color[at] = new Vector4(c.r, c.g, c.b, gain);
             s_Aim[at] = new Vector4(aim.x, aim.y, aim.z, cone);
             s_Owner[at] = s_BoatOwner;
+            s_Owner[at].w = beside ? 1f : 0f;   // the shader reads x, y and z; this is for the people (PublishFigures)
             s_DistSq[at] = distSq;
             if (s_Count < MaxLamps) s_Count++;
         }

@@ -212,7 +212,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// camera of their own, over black and over white, and laid on the way the screen lays them (the album
         /// plate's way).
         /// </summary>
-        private static IEnumerator Plate(Camera camera, NotebookPresenter book, Vector2Int size, int enlarge, string path)
+        internal static IEnumerator Plate(Camera camera, NotebookPresenter book, Vector2Int size, int enlarge, string path)
         {
             for (int i = 0; i < 3; i++) yield return null;
             RenderTexture previousTarget = camera.targetTexture;

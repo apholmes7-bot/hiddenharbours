@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.expedition_yacht120_iso
   SourceSidecar: docs/art/rigs/gameplay/expeditionYacht120IsoRig.expedition_yacht_120.walk.json
   SourceRig: docs/art/rigs/expeditionYacht120IsoRig.js
-  DerivedFromRigSha256: 68aa6c9708aba508647f537d3ca9a3d81299275bdb37a8fc39a14620a3967f3b
+  DerivedFromRigSha256: 4d42e668f2c2a8fe1383e5e15e6e9cfec5f89b835e4332e1a1405fafc2cf75da
   LoaMeters: 36.75
   Areas:
   - Id: swim_platform

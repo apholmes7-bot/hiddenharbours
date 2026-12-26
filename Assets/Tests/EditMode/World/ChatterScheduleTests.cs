@@ -8,6 +8,20 @@ namespace HiddenHarbours.Tests
     public class ChatterScheduleTests
     {
         [Test]
+        public void APasserBy_HasNoVoiceInTheChatter()
+        {
+            var npc = ScriptableObject.CreateInstance<NpcDef>();
+            try
+            {
+                Assert.IsTrue(ChatterSchedule.MayChat(npc));
+                npc.PasserBy = true;
+                Assert.IsFalse(ChatterSchedule.MayChat(npc));
+                Assert.IsFalse(ChatterSchedule.MayChat(null));
+            }
+            finally { Object.DestroyImmediate(npc); }
+        }
+
+        [Test]
         public void SeedTimeAndPairGiveTheSameSpeakerAndTopicInEitherRosterOrder()
         {
             var settings = Resources.Load<ChatterSettings>("ChatterSettings");

@@ -24,7 +24,7 @@ namespace HiddenHarbours.Player
     {
         public const string HideAllAction = "HideAll";
 
-        /// <summary>Fold / open the TASKS note (2026-11-16): T, and the pad's west button.</summary>
+        /// <summary>Fold / open the TASKS note (2026-11-16): J, and the pad's west button. (T sets a pot.)</summary>
         public const string ToggleTasksAction = "ToggleTasks";
 
         public const string PointAction = "Point";

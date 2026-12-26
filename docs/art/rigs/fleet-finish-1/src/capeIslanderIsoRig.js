@@ -795,7 +795,7 @@
       pen.span(hx+0.02,hx+0.16,hy-0.11,hy+0.11,z+0.03,z+0.25,'iron',0.6,0);                          // the hydraulic motor
       pen.prism([hx-0.05,hy,hz+0.02],[hx+0.03,hy,hz+0.02],0.17,10,'steel',0,0);                     // the two plates the line runs between
       pen.prism([hx-0.07,hy,hz+0.02],[hx-0.05,hy,hz+0.02],0.06,6,'iron',0.6,0);
-      if(V.davit){ const px=hx+0.22, py=hy-0.02, up=z+0.92; pen.at('rigging','rig');
+      if(V.davit){ const px=hx+0.22, py=hy-0.02, up=z+0.92; pen.at('hull','fit'); /* the hauler's own arm stands on the deck table: it stays when the roof and the mast on it lift */
         pen.bar([px,py,z],[px,py,up],0.036,'steel',0.6,0); pen.bar([px,py,up],[px+0.46,py,up+0.10],0.034,'steel',0.6,0); pen.block([px+0.46,py,up-0.02],[0.045,0.06,0.08],'iron',1.0,0); }
     })();
     V.gear(pen, { half, sheer, fdZ, wbZ, HX, washIn });
@@ -855,11 +855,18 @@
         const yp=lerp(s.y0,s.y1,0.80); pen.span(xm-0.16,xm+0.16,yp-0.11,yp+0.11,DECK+0.90,DECK+0.925,'joinery',1.6,0);
         pen.face([[s.x1+0.003,lerp(s.y0,s.y1,0.08),DECK+0.12],[s.x1+0.003,lerp(s.y0,s.y1,0.46),DECK+0.12],[s.x1+0.003,lerp(s.y0,s.y1,0.46),DECK+0.74],[s.x1+0.003,lerp(s.y0,s.y1,0.08),DECK+0.74]],'joinery',1.2,0.01,[1,0,0]); }
       // the locker to starboard, the cooler, the bunk
-      { const k=U.locker, x=k.x0-0.003, y=lerp(k.y0,k.y1,0.5); put(k,k.h,'joinery',0.2); pen.face([[x,y-0.015,DECK+0.08],[x,y+0.015,DECK+0.08],[x,y+0.015,DECK+k.h-0.08],[x,y-0.015,DECK+k.h-0.08]],'joinery',-1.6,0.01,[-1,0,0]); }
+      if(!U.locker.under){ const k=U.locker, x=k.x0-0.003, y=lerp(k.y0,k.y1,0.5); put(k,k.h,'joinery',0.2); pen.face([[x,y-0.015,DECK+0.08],[x,y+0.015,DECK+0.08],[x,y+0.015,DECK+k.h-0.08],[x,y-0.015,DECK+k.h-0.08]],'joinery',-1.6,0.01,[-1,0,0]); }
       { const k=U.cooler; put(k,0.36,'cushion',0.2); pen.span(k.x0-0.01,k.x1+0.01,k.y0-0.01,k.y1+0.01,DECK+0.36,DECK+0.43,'lining',0.4,0); }
-      if(U.bunk){ const k=U.bunk; put(k,0.36,'joinery',0); pen.span(k.x0+0.02,k.x1-0.02,k.y0+0.02,k.y1-0.02,DECK+0.36,DECK+0.46,'cushion',0.4,0); pen.span(k.x0+0.06,k.x1-0.06,k.y0+0.05,k.y0+0.34,DECK+0.46,DECK+0.53,'lining',0.8,0); }
+      if(U.bunk){ const k=U.bunk; put(k,0.36,'joinery',0); pen.span(k.x0+0.02,k.x1-0.02,k.y0+0.02,k.y1-0.02,DECK+0.36,DECK+0.46,'cushion',0.4,0); pen.span(k.x0+0.06,k.x1-0.06,k.y0+0.05,k.y0+0.34,DECK+0.46,DECK+0.53,'lining',0.8,0);
+        if(k.drawers){ const x=k.x0-0.003, m=(k.y0+U.cooler.y0)/2; for(const [a,b] of [[k.y0+0.05,m-0.03],[m+0.03,U.cooler.y0-0.05]]){ pen.face([[x,a,DECK+0.07],[x,b,DECK+0.07],[x,b,DECK+0.31],[x,a,DECK+0.31]],'joinery',1.2,0.01,[-1,0,0]); pen.face([[x-0.002,(a+b)/2-0.06,DECK+0.18],[x-0.002,(a+b)/2+0.06,DECK+0.18],[x-0.002,(a+b)/2+0.06,DECK+0.21],[x-0.002,(a+b)/2-0.06,DECK+0.21]],'joinery',-1.6,0.014,[-1,0,0]); } } }
+      // the second berth, across the house under the windscreen: a box to the hull's sides, a mattress, the pillow to port
+      if(U.berth){ const b=U.berth, zt=DECK+b.h, zb=ZF, P=(x,y,z)=>[x,y,z], A=(z)=>inner(b.y0,z), B=(z)=>inner(b.y1,z), zm=(zb+zt)/2;
+        for(const [z0,z1] of [[zb,zm],[zm,zt]]) pen.face([P(-A(z0),b.y0,z0),P(A(z0),b.y0,z0),P(A(z1),b.y0,z1),P(-A(z1),b.y0,z1)],'joinery',0,0,[0,-1,0]);
+        for(const x of [-0.30,0.30]) pen.face([P(x-0.24,b.y0-0.003,zb+0.10),P(x+0.24,b.y0-0.003,zb+0.10),P(x+0.24,b.y0-0.003,zt-0.08),P(x-0.24,b.y0-0.003,zt-0.08)],'joinery',1.2,0.01,[0,-1,0]);
+        const t=zt+0.10, a=Math.min(A(zt),A(t)), c=Math.min(B(zt),B(t)); pen.face([P(-a,b.y0,t),P(a,b.y0,t),P(c,b.y1,t),P(-c,b.y1,t)],'cushion',0.4,0,[0,0,1]); pen.face([P(-a,b.y0,zt),P(a,b.y0,zt),P(a,b.y0,t),P(-a,b.y0,t)],'cushion',0,0,[0,-1,0]);
+        pen.span(-c+0.02,-c+0.30,b.y0+0.08,b.y1-0.06,t,t+0.07,'lining',0.8,0); }
       // the cabin lamp on the deckhead
-      { const p=V.P.cabin; lens('cabin','cabin',p,'a brass gimbal screwed to a beam under the roof',()=>{ pen.span(-0.30,0.30,p[1]-0.035,p[1]+0.035,CEIL-0.06,CEIL-0.005,'joinery',0,0);
+      { const p=V.P.cabin; lens('cabin','cabin',p,'a brass gimbal screwed to a beam under the roof',()=>{ pen.at('top','fit'); /* it hangs from the roof and lifts with it */ pen.span(-0.30,0.30,p[1]-0.035,p[1]+0.035,CEIL-0.06,CEIL-0.005,'joinery',0,0);
           pen.span(-0.02,0.02,p[1]-0.02,p[1]+0.02,p[2]+0.05,CEIL-0.05,'steel',0,0); pen.prism([0,p[1],p[2]-0.05],[0,p[1],p[2]+0.05],0.08,8,'steel',2,0,0.05,{lit:LIT.cabin,lamp:'cabin'}); }); }
       // the cuddy, a step down forward: the Cape boat has a berth a side, the lobster boats one across the bow
       if(V.cuddy){ const O=V.cuddy, zf=O.soleZ, ya=O.y0+0.02, top=(y)=>fdZ(y)-0.06, hw=(y,z)=>half(y,z)-TH-0.012; pen.at('below','floor');
@@ -881,10 +888,10 @@
             const za=Math.max(zf,base(a)), zc=Math.max(zf,base(b)); if(zb-za>0.02 && !O.single) pen.face([P(a,inn(a),za),P(b,inn(b),Math.min(zc,zb)),P(b,inn(b),zb),P(a,inn(a),zb)],'joinery',0,0,[-side,0,0]); }
           { const z0=Math.max(zf,base(b0)), zz=rowsOf(z0,zb+0.08,5), X=(z)=>Math.max(inn(b0)+0.005,hw(b0,z)-0.01); for(let i=0;i<5;i++) pen.face([P(b0,inn(b0),zz[i]),P(b0,X(zz[i]),zz[i]),P(b0,X(zz[i+1]),zz[i+1]),P(b0,inn(b0),zz[i+1])],'joinery',0.2,0,[0,-1,0]); }
           const px=(inn(b0)+out(b0,zb))/2; if(!O.single) pen.span(side*px-0.19,side*px+0.19,b0+0.05,b0+0.32,zb+0.08,zb+0.15,'lining',0.9,0); else if(side>0) pen.span(-Math.min(0.24,px),Math.min(0.24,px),b0+0.04,b0+0.24,zb+0.08,zb+0.14,'lining',0.9,0);
-          const poly=r.map((y)=>[q3(side*inn(y)),q3(y)]), o2=r.slice().reverse().map((y)=>[q3(side*out(y,zb)),q3(y)]), ring=poly.concat(o2); berths.push({ side, poly: side<0?ring:ring.reverse(), at:[O.single?0:side*px,(b0+b1)/2-(O.single?0:0.2),zb+0.08] }); }
+          const poly=r.map((y)=>[q3(side*inn(y)),q3(y)]), o2=r.slice().reverse().map((y)=>[q3(side*out(y,zb)),q3(y)]), ring=poly.concat(o2); const ym=(b0+b1)/2-(O.single?0:0.2), xm=(inn(ym)+out(ym,zb))/2; berths.push({ side, poly: side<0?ring:ring.reverse(), corners:(side>0?[[inn(b0),b0],[out(b0,zb),b0],[out(b1,zb),b1],[inn(b1),b1]]:[[-out(b0,zb),b0],[-inn(b0),b0],[-inn(b1),b1],[-out(b1,zb),b1]]).map((p)=>p.map(q3)), at:[O.single?0:side*xm,ym,zb+0.08] }); }
         if(O.single) berths.length=1;
         pen.at('house','fit'); const rz=(DECK-zf)/2;                                       // the companionway's steps: one tread between the soles
-        pen.at('below','floor'); { const w=Math.min(O.x1-0.02,hw(Math.min(ye,ya+0.30),zf)-0.01); pen.span(-w,w,ya+0.02,Math.min(ye,ya+0.30),zf,zf+rz,'joinery',0.6,0); }
+        pen.at('below','floor'); { const w=hw(Math.min(ye,ya+0.30),zf)-0.01; pen.span(Math.max(O.x0+0.02,-w),Math.min(O.x1-0.02,w),ya+0.02,Math.min(ye,ya+0.30),zf,zf+rz,'joinery',0.6,0); }
         CUD={ ya, ye, hw, zf, zb:zb+0.08, berths, top:zf+rz, b0, headroom:q3(top(ya)-zf) }; }
       back();
     })();
@@ -924,9 +931,9 @@
         const e=(f.lv===LV.below) ? Math.max(Math.abs(p[0])-half(y,z), z-(zs-V.fdDrop), fair(uAt(y,0)).kz-z) : Math.max(Math.abs(p[0])-(z<zs?half(y,z):HXat(y)), Math.abs(p[0])-HXz(y,z), HYaft-y, y-yFront(z), DECK-z, z-HZ1);
         if(e>tol) outside++; if(e>worst){ worst=e; at=v3(p); } }
       return { tol, faces:RF.length, vertices:nv, outside, worst:q3(worst), worstAt:at }; }
-    const CUTAWAY={ ghost:{ deck:[], house:['top','house'] }, gate:{ deck:[], house:['top','house'] }, shows:{ deck:null, house:'house' },
-      note:'gate lists are complete lift sets in ghost’s vocabulary (whole levels). deck lifts nothing. house lifts the roof and the house; the rigging stays.' };
-    if(V.cuddy){ CUTAWAY.ghost.below=['top','house','foredeck']; CUTAWAY.gate.below=['top','house','foredeck']; CUTAWAY.shows.below='below'; CUTAWAY.note+=' below lifts the foredeck too, and shows the cuddy.'; }
+    const CUTAWAY={ ghost:{ deck:[], house:['top','house','rigging'] }, gate:{ deck:[], house:['top','house','rigging'] }, shows:{ deck:null, house:'house' },
+      note:'gate lists are complete lift sets in ghost’s vocabulary (whole levels). deck lifts nothing. house lifts the roof, the house and the mast and gear that stand on the roof.' };
+    if(V.cuddy){ CUTAWAY.ghost.below=['top','house','foredeck','rigging']; CUTAWAY.gate.below=['top','house','foredeck','rigging']; CUTAWAY.shows.below='below'; CUTAWAY.note+=' below lifts the foredeck too, and shows the cuddy.'; }
     const { render, renderCut }=layoutOf({ painter, CUTAWAY, faceList, doorFaces, interiorFaces, matsFor:tables.matsFor });
     function doorGeo(){ const D=door, w=D.x1-D.x0, z1=D.z1; const clearAt=q3(Math.min(1,Math.acos(Math.max(-1,Math.min(1,(w-2*R)/w)))/DEG/HINGE_DEG));
       const keep=[[q3(D.x0),q3(HYaft)]]; for(let k=0;k<=8;k++){ const a=k/8*HINGE_DEG*DEG; keep.push([q3(D.x0+w*Math.cos(a)),q3(HYaft-w*Math.sin(a))]); }
@@ -972,11 +979,20 @@
       for(let i=0;i<3;i++){ const a=mm(fhalf(fr[i])), b=mm(fhalf(fr[i+1])); if(fr[i+1]-fr[i]<0.02) continue;
         fore.push({ id:'foredeck'+(i?'_'+(i+1):''), cut:'deck', ramp:{ axis:'y', a0:fr[i], a1:fr[i+1], z0:q3(fdZ(fr[i])), z1:q3(fdZ(fr[i+1])) }, poly:[[-a,fr[i]],[a,fr[i]],[b,fr[i+1]],[-b,fr[i+1]]], holes:fhole(fr[i],fr[i+1]), note:'the foredeck, rising with the sheer; the hatch is walked over, the post is not' }); }
       // the wheelhouse
-      const hy0=q3(HYaft+LIN+R), hy1=q3(yIn(DECK+0.3)-R), hw=(y)=>mm(Math.min(inner(y,DECK+0.45)-R, half(y,DECK)-TH-0.03)), hr=rowsOf(hy0,hy1,8).map(q3);
-      const D=door, D0=q3(D.x0+R), D1=q3(D.x1-R), lim=hw(hy0), g=(o)=>grow(o.x0,o.y0,o.x1,o.y1), sG=grow(V.seat[0]-0.05,V.seat[1]-0.05,V.seat[0]+0.05,V.seat[1]+0.05);
-      const house={ id:'house', cut:'house', z:DECK, headroom:q3(CEIL-DECK), poly:hr.map((y)=>[hw(y),y]).concat(hr.slice().reverse().map((y)=>[-hw(y),y])), holes:[g(U.console)].concat(V.jumpSeat?[]:[sG],[g(U.stove),g(U.locker),g(U.cooler)]).concat(U.bunk?[g(U.bunk)]:[]),
-        note:'the wheelhouse sole, '+q3(CEIL-DECK)+' m under the roof. Holes: the console, '+(V.jumpSeat?'(no hole for the chair: it is carried on an arm from the counter and folds up against it)':'the post of the chair (it swings aside as he squeezes past)')+', the stove counter, the locker, the cooler'+(U.bunk?', the bunk.':'.') };
-      const doorway={ id:'doorway', cut:'deck', z:DECK, door:'wheelhouse_door', poly:rect(D0,yB,Math.max(D1,D0+0.04),hy0), holes:[], note:'through the wheelhouse door, open only when the leaf is clear (house.door.clearAt)' };
+      const hy0=q3(HYaft+LIN+R), hw=(y)=>mm(Math.min(inner(y,DECK+0.45)-R, half(y,DECK)-TH-0.03)), hyFwd=q3(yIn(DECK+0.3)-R), hyCon=U.console.y1+R,
+        hy1=(hyCon<hyFwd && hw(hyCon)<=Math.min(-U.console.x0,U.console.x1)+R)?q3(hyCon-0.05):hyFwd, /* no floor ahead of a console nobody can pass */ hr=rowsOf(hy0,hy1,8).map(q3);
+      const D=door, D0=q3(D.x0+R), D1=q3(D.x1-R), lim=hw(hy0), g=(o)=>grow(o.x0,o.y0,o.x1,o.y1), sG=grow(V.seat[0]-0.05,V.seat[1]-0.05,V.seat[0]+0.05,V.seat[1]+0.05), cG=g(U.console), wall=hy1+R, ahead=[];
+      // a crack between the chair and the console is no floor: nobody stands in it, and a long step could leave him there
+      if(!V.jumpSeat && cG[0][1]>sG[2][1] && cG[0][1]-sG[2][1]<0.10) sG[2][1]=sG[3][1]=q3(cG[0][1]+0.01);
+      // nor is what is left before the console, where the way below does not start from there
+      if(CUD && V.cuddy.x1-R<=cG[0][0]) ahead.push(rect(cG[0][0],U.console.y1,hw(hy1)+R,wall));
+      const house={ id:'house', cut:'house', z:DECK, headroom:q3(CEIL-DECK), poly:hr.map((y)=>[hw(y),y]).concat(hr.slice().reverse().map((y)=>[-hw(y),y])), holes:[g(U.console)].concat(ahead,V.jumpSeat?[]:[sG],[g(U.stove),g(U.locker),g(U.cooler)]).concat(U.bunk?[g(U.bunk)]:[],U.berth?[grow(-HX,U.berth.y0,HX,U.berth.y1)]:[]),
+        note:'the wheelhouse sole, '+q3(CEIL-DECK)+' m under the roof. Holes: the console, '+(V.jumpSeat?'(no hole for the chair: it is carried on an arm from the counter and folds up against it)':'the post of the chair (it swings aside as he squeezes past)')+', the stove counter, the locker, the cooler'+(U.bunk?', the bunk'+(U.berth?', the berth across the house.':'.'):'.') };
+      // the floor between the jambs; a man of radius R rounds a jamb's corner, so its mouths are cut back to the corner's tangent (0.586 R),
+      // no wider than the door's own band, a circle of half its width about the sill, or he slides past the jamb without ever having come in
+      const Dr=Math.max(D1,D0+0.04), mouth=(y)=>q3(Math.max(0,Math.min(R*0.586,Math.sqrt(Math.max(0,Math.pow((D.x1-D.x0)/2,2)-(y-HYaft)*(y-HYaft)))-0.015-(Dr-D0)/2))), cA=mouth(yB), cF=mouth(hy0),
+        dw=[[D0-cA,yB],[Dr+cA,yB],[Dr,yB+cA],[Dr,hy0-cF],[Dr+cF,hy0],[D0-cF,hy0],[D0,hy0-cF],[D0,yB+cA]].map((p)=>p.map(q3));
+      const doorway={ id:'doorway', cut:'deck', z:DECK, door:'wheelhouse_door', poly:dw, holes:[], note:'through the wheelhouse door, open only when the leaf is clear (house.door.clearAt)' };
       const areas=[cockpit,steps].concat(wash,fore,[doorway,house]);
       if(CUD){ const O=V.cuddy, y1=q3(CUD.ya+0.34), hwC=(y)=>mm(Math.min(CUD.hw(y,CUD.zf+0.35)-R, CUD.hw(y,CUD.zf))), yb=q3(CUD.b0-R);
         areas.push({ id:'companionway', kind:'stair', cut:'house', cutHi:'house', cutLo:'below', zMid:q3((DECK+CUD.zf)/2), ramp:{ axis:'y', a0:q3(hy1-0.02), a1:y1, z0:DECK, z1:q3(CUD.zf) }, poly:rect(O.x0+R,hy1-0.02,O.x1-R,y1), holes:[], headroom:q3(O.z1-CUD.zf), treads:1, note:'one step down through the bulkhead to the cuddy, '+q3(O.x1-O.x0)+' m wide: stoop' });
@@ -991,6 +1007,8 @@
         if(!best) throw new Error(V.id+': no free spot on '+id); return { x:q3(best[0]), y:q3(best[1]), z:zOf(a,best[0],best[1]) }; };
       const mid=(o,z)=>[(o.x0+o.x1)/2,(o.y0+o.y1)/2,z], H=V.P.hauler, at=(o)=>xyz(o);
       const table=[(P.x0+P.x1)/2,(P.ya+P.yb)/2,P.z], bait=V.P.bait, pots=V.P.pots;
+      // cupboard, stove, board and chair are taken from places 0.17 m apart, so the nearest prompt is never in doubt
+      const cy=[Math.max(hy0,lerp(U.stove.y0,U.stove.y1,0.2))]; for(const y of [lerp(U.stove.y0,U.stove.y1,0.34),lerp(U.stove.y0,U.stove.y1,0.80),V.seat[1]]) cy.push(Math.max(y,cy[cy.length-1]+0.17));
       const interact=[
         { id:'helm', action:'enter_helm', label:'Helm', prompt:'Take the wheel', at:at(V.hub), reach:near('house',V.P.helm[0],V.P.helm[1]), area:'house', seat:at(V.seat) },
         { id:'wheelhouse_door', action:'open_close', label:'Wheelhouse door', prompt:'Open · shut', state:'doorOpen', clearAt:doorGeo().clearAt, at:at([(D.x0+D.x1)/2,HYaft,DECK+1]), reach:near('cockpit',D.x1,HYaft-0.6), area:'cockpit' },
@@ -998,36 +1016,45 @@
         { id:'pot_table', action:'work_pot', label:'Pot table', prompt:'Empty · bait · band', at:at(table), reach:near('cockpit',table[0],table[1]), area:'cockpit' },
         { id:'bait', action:'bait', label:'Bait', prompt:'Take bait', at:at(bait), reach:near('cockpit',bait[0],bait[1]+0.7), area:'cockpit', note:'the bait bin and crates stand here when they are aboard; nothing of them is drawn into the hull' },
         { id:'stowed_pots', action:'stow', label:'Stowed pots', prompt:'Stow · take a pot', at:at(pots), reach:near('cockpit',pots[0]+0.7,pots[1]), area:'cockpit', note:'where the pot stack stands on the deck' },
-        { id:'stove', action:'cook', label:'Stove', prompt:'Cook', at:at([(U.stove.x0+U.stove.x1)/2,lerp(U.stove.y0,U.stove.y1,0.34),DECK+0.93]), reach:near('house',U.stove.x1+R,lerp(U.stove.y0,U.stove.y1,0.34)), area:'house' },
-        { id:'prep', action:'prep', label:'Prep board', prompt:'Prepare food', at:at([(U.stove.x0+U.stove.x1)/2,lerp(U.stove.y0,U.stove.y1,0.80),DECK+0.92]), reach:near('house',U.stove.x1+R,lerp(U.stove.y0,U.stove.y1,0.80)), area:'house' },
-        { id:'pantry_locker', action:'food_storage', label:'Cupboard', prompt:'Open', at:at([U.stove.x1,lerp(U.stove.y0,U.stove.y1,0.27),DECK+0.45]), reach:near('house',U.stove.x1+R,lerp(U.stove.y0,U.stove.y1,0.2)), area:'house' },
-        { id:'locker', action:'storage', label:'Locker', prompt:'Open the locker', at:at(mid(U.locker,DECK+1)), reach:near('house',U.locker.x0-R,(U.locker.y0+U.locker.y1)/2), area:'house' },
-        { id:'cooler', action:'food_storage', label:'Cooler', prompt:'Open', at:at(mid(U.cooler,DECK+0.43)), reach:near('house',U.cooler.x0-R,(U.cooler.y0+U.cooler.y1)/2), area:'house' },
-        { id:'chair', action:'sit', label:'Chair', prompt:'Sit', at:at(V.seat), reach:near('house',V.seat[0]-0.5,V.seat[1]), area:'house', waitsOn:['sit'] },
+        { id:'stove', action:'cook', label:'Stove', prompt:'Cook', at:at([(U.stove.x0+U.stove.x1)/2,lerp(U.stove.y0,U.stove.y1,0.34),DECK+0.93]), reach:near('house',U.stove.x1+R,cy[1]), area:'house' },
+        { id:'prep', action:'prep', label:'Prep board', prompt:'Prepare food', at:at([(U.stove.x0+U.stove.x1)/2,lerp(U.stove.y0,U.stove.y1,0.80),DECK+0.92]), reach:near('house',U.stove.x1+R,cy[2]), area:'house' },
+        { id:'pantry_locker', action:'food_storage', kitchen_storage:'kitchen_storage.pantry_locker', label:'Cupboard', prompt:'Open', at:at([U.stove.x1,lerp(U.stove.y0,U.stove.y1,0.27),DECK+0.45]), reach:near('house',U.stove.x1+R,cy[0]), area:'house' },
+        { id:'locker', action:'storage', label:'Locker', prompt:'Open the locker', at:at(mid(U.locker,DECK+(U.locker.under?0.2:1))), reach:near('house',U.locker.x0-R,U.locker.under?U.locker.y1-0.12:(U.locker.y0+U.locker.y1)/2), area:'house' },
+        { id:'cooler', action:'food_storage', kitchen_storage:'kitchen_storage.cooler', label:'Cooler', prompt:'Open', at:at(mid(U.cooler,DECK+0.43)), reach:near('house',U.cooler.x0-R,U.berth?Math.min((U.cooler.y0+U.cooler.y1)/2,U.console.y0-R-0.11):(U.cooler.y0+U.cooler.y1)/2), area:'house' },   // with a berth across the house: a step aft of the berth's own place
+        { id:'seat', action:'sit', furniture:rect(V.seat[0]-V.seatHalf,V.seat[1]-V.seatHalf,V.seat[0]+V.seatHalf,V.seat[1]+V.seatHalf).map((p)=>p.map(q3)), label:'Chair', prompt:'Sit', at:at(V.seat), reach:near('house',V.seat[0]-0.5,cy[3]), area:'house', waitsOn:['sit'] },
         { id:'anchor', action:'anchor', label:'Anchor', prompt:'Let go · weigh', at:at(bow), reach:near('foredeck',0,bow[1]-0.5), area:'foredeck' } ];
       const _excluded=[
         { id:'wheelhouse_roof', of:'area', z:roofTop, reason:'the wheelhouse roof: the mast, the lamps and the gear stand on it; no way up, not a standing surface.' },
         { id:'toe_rail', of:'area', z:q3(sheer(0)), reason:'the toe rail about her: stepped over to board, '+q3(sheer(0)-DWL)+' m over the water amidships. She has no ladder: a swimmer comes aboard over it (ladderOn).', waitsOn:['ladderOn'] },
         { id:'helm_chair', of:'seat', at:at(V.seat), reason:'the helm chair (interact.helm.seat): the helmsman’s place, sitting.' },
         { id:'fore_store', of:'room', reason:CUD?'forward of the berths the bow closes in: rope and spare warp.':'under the foredeck: a store for rope and spare warp, reached by the foredeck hatch. Too short and too low for a room: none is drawn.' } ];
-      const berths=[];
-      if(U.bunk){ const k=U.bunk; interact.push({ id:CUD?'bunk_bench':'bunk', action:'sleep', label:'Bench berth', prompt:'Sleep', at:at(mid(k,DECK+0.46)), reach:near('house',k.x0-R,(k.y0+k.y1)/2), area:'house', length_m:q3(k.y1-k.y0) }); }
-      if(CUD) CUD.berths.forEach((b)=>{ const id=b.side<0?'bunk':'bunk_starboard'; interact.push({ id, action:'sleep', label:'Berth', prompt:'Sleep', at:at(b.at), reach:near('cuddy',V.cuddy.single?0:b.side*0.3,CUD.b0-R), area:'cuddy' }); });
+      const berths=[], BERTH_REACH=0.3;   /* in one small room the shared arm's length would offer sleep at the door and the wheel too */
+      if(U.bunk){ const k=U.bunk, c=U.cooler, over=c&&c.x0<k.x1&&c.x1>k.x0&&c.y0<k.y1&&c.y1>k.y0;   // a berth over the cooler is taken from its after end: two prompts, two places
+        interact.push({ id:CUD||U.berth?'bunk_bench':'bunk', action:'sleep', label:'Bench berth', prompt:'Sleep', at:at(mid(k,DECK+0.46)), reach:near('house',k.x0-R,k.drawers?HYaft+0.55:over?k.y0-R:(k.y0+k.y1)/2), area:'house', length_m:q3(k.y1-k.y0) }); if(!CUD) interact[interact.length-1].reach_m=k.drawers?0.2:BERTH_REACH;   /* its side runs from the door to the wheel: the shorter reach keeps clear of both */ }
+      if(U.berth){ const b=U.berth, z=DECK+b.h+0.10, y=(b.y0+b.y1)/2; interact.push({ id:'bunk', action:'sleep', label:'Berth', prompt:'Sleep', at:at([0,y,z]), reach:near('house',U.stove.x1+R,U.console.y0-R-0.02), reach_m:BERTH_REACH, area:'house', length_m:q3(2*inner(y,z)), note:'across the house under the windscreen; he goes in past the console on its port side' }); }
+      if(CUD) CUD.berths.forEach((b)=>{ const id=b.side<0?'bunk':'bunk_starboard'; interact.push(Object.assign({ id, action:'sleep' }, V.cuddy.single?{}:{ mattress:true }, { label:'Berth', prompt:'Sleep', at:at(b.at), reach:near('cuddy',V.cuddy.single?0:b.side*0.3,CUD.b0-R), area:'cuddy' }));
+        if(!V.cuddy.single) berths.push({ id:id+'_mattress', interact:id, kind:'bow_berth', at:at(b.at), topZ:q3(b.at[2]), head:'aft', deckheadZ:q3(CUD.zf+CUD.headroom), poly:b.corners }); });
       const cleats=[ { id:'bow_1', type:'samson_post', pos:v3(bow), note:'the post on the foredeck: the bow line and the anchor rode' }, { id:'stern_port', type:'cleat', pos:v3(V.P.stern[0]), note:'on the covering board' }, { id:'stern_star', type:'cleat', pos:v3(V.P.stern[1]), note:'on the covering board' } ];
       const washboard=(side)=>{ const pts=[]; let pinch=Infinity, wide=0; for(let i=0;i<=10;i++){ const y=lerp(-HALF,FD0,i/10), o=half(y,sheer(y)), w=o-0.06-washIn(y); pts.push(v3([side*o,y,sheer(y)])); pinch=Math.min(pinch,w); wide=Math.max(wide,w); }
         return { side:side>0?'starboard':'port', width_m:q3(V.WB), pinch_m:q3(pinch), outer_edge:pts, note:'transom quarter to foredeck, '+q3(pinch)+' to '+q3(wide)+' m clear: the way forward, inside the toe rail' }; };
       const g2=geometry(), decks={}; for(const l of g2.levels){ const d={ deck:l.deck, kind:l.kind, soleZ:l.sole, ceilZ:l.ceil }; if(l.kind==='open') d.open=true; decks[l.id]=d; }
       const lampAt={}; for(const l of LAMPS) lampAt[l.id]=at(l.pos);
+      lampAt.searchlight=lampAt.search; lampAt.deckFloods=[lampAt.deck];
       return { schema:'hidden-harbours/hull-walk@1', rig:V.rig, exportSymbol:V.sym, hull:V.id, label:V.label, kind:'cabin', units:'metres', frame:FRAME,
         loa_m:q3(L), beam_m:q3(2*wsMax), draught_m:DWL, DWL, cockpitZ:DECK, cell:{ W:tables.W, H:tables.H, pivot:tables.pivot, pxPerM:PX, defaultElev:DEFAULT_ELEV, order:ORDER.slice() },
         tags:{ lv:Object.assign({},LV), ro:Object.assign({},RO), ghostRoles:GHOST_ROLES.slice() },
         walk:{ radius:R, stepTol:WALK.stepTol, rule:RULE, spawn:Object.assign(near('cockpit',-0.5,lerp(YSTERN,HYaft,0.55)),{area:'cockpit'}), areas },
         house:{ door:doorGeo(), levels:g2.levels.filter((l)=>l.kind==='hard').map((l)=>l.id), decks },
-        anchors:{ helm:at([V.P.helm[0],V.P.helm[1],V.P.helm[2]+0.02]), helmSeat:at(V.seat), helmStand:at(V.P.helm), wheel:at(V.hub), pilot:at(V.P.helm), hauler:at(H), haulerStation:near('cockpit',H[0],H[1]), potTable:at(table), bait:at(bait), stowedPots:at(pots), tubs:V.P.tubs.map((p)=>at(p)), nav:{ port:lampAt.port, star:lampAt.star, stern:lampAt.stern, mast:lampAt.mast }, lamps:lampAt, cabinGlow:at(V.P.glow), painter:at(bow), sternEyes:V.P.stern.map((p)=>at(p)) },
+        anchors:{ helm:at([V.P.helm[0],V.P.helm[1],V.P.helm[2]+0.02]), helmSeat:at(V.seat), helmStand:at(V.P.helm), wheel:at(V.hub), pilot:at(V.P.helm), hauler:at(H), haulerStation:near('cockpit',H[0],H[1]), potTable:at(table), bait:at(bait), stowedPots:at(pots), tubs:V.P.tubs.map((p)=>at(p)), nav:{ port:lampAt.port, star:lampAt.star, stern:lampAt.stern, mast:lampAt.mast }, lamps:lampAt, cabinGlow:at(V.P.glow), painter:at(bow), sternEyes:V.P.stern.map((p)=>at(p)), berths },
         interact, cleats, washboards:[washboard(-1),washboard(1)], _excluded, rock:Object.assign({},V.ROCK), qa:{ fitCheck:fitCheck() } };
     }
-    return { id:V.id, label:V.label, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor:tables.matsFor, walk, fitCheck, render, renderCut, GAIN, BIAS, LN, BAYER, PX, W:tables.W, H:tables.H, pivot:tables.pivot, defaultElev:DEFAULT_ELEV, KEYLINE_DEFAULT, KEY:tables.KEY,
+    // the house as the window and lamp probes read it: her own walls and glass, in one flat record
+    const HOUSE = { kind:'wheelhouse', soleZ:DECK, eaveZ:HZ1, roofZ:V.roof.top, yAft:HYaft, yFwd:V.FYb, hxAt:(y)=>HXat(y), door:{ x0:door.x0, x1:door.x1, z1:door.z1 },
+      front:{ yBot:yFront(DECK), yTop:yFront(HZ1), zBot:DECK, glass:{ z0:win.front.z0, z1:win.front.z1, panes:win.front.panes.map((p)=>p.slice()) } },
+      sideGlass:{ z0:win.sill, z1:win.head, runs:win.side.map((r)=>[r.y0,r.y1]) }, aftGlass:Object.assign({},win.aft) };
+    return { id:V.id, HOUSE, loft:{ L, TH, DECK, station:V.station, sheerZ:sheer, halfAtZ:half }, label:V.label, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor:tables.matsFor, walk, fitCheck, render, renderCut, GAIN, BIAS, LN, BAYER, PX, W:tables.W, H:tables.H, pivot:tables.pivot, defaultElev:DEFAULT_ELEV, KEYLINE_DEFAULT, KEY:tables.KEY,
       cell:{ W:tables.W, H:tables.H, pivot:tables.pivot, PX, defaultElev:DEFAULT_ELEV }, schemeIds:tables.schemeIds, defaultScheme:tables.defaultScheme, DWL, cockpitZ:DECK, loa:L, beam:2*wsMax, DIRS:8, order:ORDER.slice(), ROCK:V.ROCK, WHEEL_GEO, WHEEL_HUB:xyz(V.hub), HELM_SEAT:xyz(V.seat), LAMPS:lampRows(), LV, RO, GHOST_ROLES,
+      navMounts:(dir,o)=>{ const N=V.P.nav, at=(p)=>painter.at(p,dir,o); return { port:at(N.port), star:at([-N.port[0],N.port[1],N.port[2]]), stern:at(N.stern), mast:at(N.mast) }; },
       WEAR:tables.WEAR, wearFaces:()=>WF.slice(), wearMats:(id,wear)=>tables.matsFor({ scheme:id, wear:wear||{} }), halfAt:half, sheerAt:sheer, V, bandsAt };
   }
   const STEEL = ['#3a4148','#565f66','#7a858c','#9fabb1','#c3ced2','#e6edee'];
@@ -1056,12 +1083,15 @@
     const xl=c.x1-0.14; pen.bar([xl,y0-0.02,zt-0.24],[xl,y0-0.10,zt-0.02],0.02,'steel',0.6,0.01); pen.block([xl,y0-0.10,zt],[0.035,0.035,0.035],'joinery',1.4,0.01);
     pen.bar([0,hub[1]+0.02,hub[2]-0.01],[0,y0+0.02,hub[2]+0.03],0.03,'steel',0,0); }
 
+  // the engine casing on the working deck: its lid (what a thing stands on) and how far the lid hangs over the sides
+  const ENGINE_CASING={ x0:-0.66, x1:0.66, y0:-2.01, y1:-0.49, h:0.45, lid:0.05, over:0.04 };
   function gear(pen, K){ const t=ROOFZ+0.105, tube=(A,B,r,m,b,db)=>pen.bar(A,B,r,m,b,db||0);
     pen.at('main_deck','fit');                                                             // the engine casing, its lid, two hinges
-    pen.span(-0.62,0.62,-1.97,-0.53,DECK,DECK+0.40,'cream',-0.2,0); pen.span(-0.66,0.66,-2.01,-0.49,DECK+0.40,DECK+0.45,'wood',0.6,0);
+    const E=ENGINE_CASING; pen.span(E.x0+E.over,E.x1-E.over,E.y0+E.over,E.y1-E.over,DECK,DECK+E.h-E.lid,'cream',-0.2,0); pen.span(E.x0,E.x1,E.y0,E.y1,DECK+E.h-E.lid,DECK+E.h,'wood',0.6,0);
     pen.face([[-0.016,-2.01,DECK+0.453],[0.016,-2.01,DECK+0.453],[0.016,-0.49,DECK+0.453],[-0.016,-0.49,DECK+0.453]],'wood',-1,0.01,[0,0,1]);
     for(const y of [-1.65,-0.85]) pen.block([-0.67,y,DECK+0.41],[0.02,0.06,0.03],'iron',1.2,0.01);
     pen.face([[-0.40,-1.975,DECK+0.12],[0.40,-1.975,DECK+0.12],[0.40,-1.975,DECK+0.28],[-0.40,-1.975,DECK+0.28]],'iron',0.2,0.01,[0,-1,0]);    // its louvre
+    pen.at('rigging','rig');                                                               // the exhaust: it stands before the open house, so it lifts with the mast
     pen.prism([0.86,0.32,DECK],[0.86,0.32,2.40],0.085,8,'steel',-1.0,0); pen.prism([0.86,0.32,1.0],[0.86,0.32,1.9],0.115,8,'iron',0.8,0); pen.block([0.86,0.32,2.44],[0.11,0.11,0.03],'iron',1.0,0); tube([0.86,0.32,1.6],[0.86,0.50,1.6],0.02,'iron',0);
     pen.at('house','fit');                                                                 // the life ring on its bracket
     for(let i=0;i<LIFERING.n;i++){ const a0=2*Math.PI*i/16, a1=2*Math.PI*(i+1)/16, R=LIFERING, y=HY0-0.075, P=(r,a,yy)=>[R.x+r*Math.cos(a),yy,R.z+r*Math.sin(a)], m=(i%4===1)?'cream':'safe', am=(a0+a1)/2;
@@ -1088,13 +1118,16 @@
     P:{ bow:[0,5.55,station(0.965).kz+station(0.965).dep-0.05+0.05], stern:[[-(1.55-0.22),-6.05,1.42],[1.55-0.22,-6.05,1.42]], nav:{ port:[-0.3024,5.752,3.224], stern:[0,-6.35,1.49], mast:[0,2.36,4.46] }, search:[0,2.4,3.206],
       hauler:[HAULER.x,HAULER.y,HAULER.z], glow:[0,1.52,2.21], cabin:[0,1.52,2.72], helm:[0,1.35,DECK], tubs:TUBS.map((p)=>[p.x,p.y,p.z]), bait:[-1.05,-5.0,DECK], pots:[-0.25,-5.9,DECK] },
     seat:[0,1.18,DECK+0.51], hub:[0,1.60,DECK+0.79], seatHalf:0.21, mastMount:'the head of the mast on the wheelhouse roof',
-    solids:[[-0.66,-2.01,0.66,-0.49],[0.74,0.20,0.98,0.44]],
+    solids:[[ENGINE_CASING.x0,ENGINE_CASING.y0,ENGINE_CASING.x1,ENGINE_CASING.y1],[0.74,0.20,0.98,0.44]],
     fit:(inner)=>{ const w=(a,b)=>Math.min(inner(a,DECK+0.02),inner(b,DECK+0.02))-0.012, wn=w(1.58,2.40);
       return { console:{ x0:-0.50, x1:0.50, y0:1.70, y1:2.06, h:1.10 }, stove:{ x0:-w(0.60,1.18), x1:-w(0.60,1.18)+0.40, y0:0.60, y1:1.18 }, locker:{ x0:w(0.7,1.48)-0.40, x1:w(0.7,1.48), y0:0.70, y1:1.48, h:1.14 }, cooler:{ x0:wn-0.32, x1:wn, y0:1.56, y1:2.02 }, bunk:null }; },
-    cuddy:{ x0:-0.30, x1:0.30, z1:1.80, y0:FYb, y1:5.55, soleZ:0.30, single:false, b0:3.40, b1:5.30 },
+    /* the way below is clear of the console, ahead of the port aisle: a man coming up meets the stove if he walks straight aft, and passes it walking aft and to starboard */ cuddy:{ x0:-1.20, x1:-0.60, z1:1.80, y0:FYb, y1:5.55, soleZ:0.30, single:false, b0:3.40, b1:5.30 },
     drawConsole:corkConsole, gear };
 
-  const BOAT = cabinBoat(V, painter, TABLES), byId = (id)=>id===V.id?BOAT:null, _o=(o)=>(typeof o==='number'?{elev:o}:(o||{})), at=(P,dir,o)=>painter.at(P,dir,o), DOOR=BOAT.geometry().door;
+  const BOAT = cabinBoat(V, painter, TABLES), walkOf=BOAT.walk, mm=(v)=>Math.round(v*1000)/1000;
+  // what stands on the working deck and nothing may be stowed through; the lid must be free wherever the engine is ever opened
+  BOAT.walk=()=>Object.assign(walkOf(),{ casings:[{ id:'engine_casing', kind:'engine', min:[ENGINE_CASING.x0,ENGINE_CASING.y0,DECK], max:[ENGINE_CASING.x1,ENGINE_CASING.y1,mm(DECK+ENGINE_CASING.h)], note:'the engine under its lid: pots may stand on it, and it must be free if the engine is ever opened there' }] });
+  const byId = (id)=>id===V.id?BOAT:null, _o=(o)=>(typeof o==='number'?{elev:o}:(o||{})), at=(P,dir,o)=>painter.at(P,dir,o), DOOR=BOAT.geometry().door;
   root.CapeIslanderIso = Object.assign({}, BOAT, { DIRS:8, order:ORDER.slice(), HULL, BOOT, CREAM, WOOD, GLAS, GOLD, IRON, MOTO, KEY, SCHEMES, palette, rampFrom, chipWall, C_CAP,
     byId, hullIds:[V.id], defaultHull:V.id, rock:rockMotion, HELM, HAULER, TUBS, DOOR,
     helmSeat:(dir,o)=>at([HELM.x,HELM.y,HELM.z],dir,o), haulerMount:(dir,o)=>at([HAULER.x,HAULER.y,HAULER.z],dir,o), tubMounts:(dir,o)=>TUBS.map((p)=>at([p.x,p.y,p.z],dir,o)),

@@ -20,9 +20,9 @@
   const { hash2, fbmP, clamp } = P, FL = Math.floor, RD = Math.round;
   const SUMMER = ['#253832', '#334333', '#445338', '#565f40', '#707959'];
   const SOIL = ['#2a1c16', '#3d2a20', '#573b30', '#6c4c38', '#8b6a50'], ROCK = ['#2d2828', '#59382d', '#7c513a', '#955a3d', '#ad7856'];
-  const STONE = ['#4a4640', '#6e685d', '#8a8478'], SHADE = '#160d0a';
-  /* slots: 1-5 grass · 6-10 soil · 11-13 stone · 14-18 rock · 19 straw · 20 near shade (190) · 21 far shade (110) */
-  const G = (k) => 1 + k, S = (k) => 6 + k, ST = (k) => 11 + k, K = (k) => 14 + k, STRAW = 19, SH1 = 20, SH2 = 21;
+  const STONE = ['#4a4640', '#6e685d', '#8a8478'], SHADE = '#160d0a', RED = ['#2f2421', '#6e4232', '#96502f', '#a6583b', '#b36b4b', '#c08058'], PALE = ['#8f8878', '#a59d8b'];
+  /* slots: 1-5 grass · 6-10 soil · 11-13 stone · 14-18 rock · 19 straw · 20 near shade (190) · 21 far shade (110) · 22-27 red rock · 28-29 the lit edge of bare rock */
+  const G = (k) => 1 + k, S = (k) => 6 + k, ST = (k) => 11 + k, K = (k) => 14 + k, STRAW = 19, SH1 = 20, SH2 = 21, RE = (k) => 22 + k, PA = (k) => 28 + k;
   const STRIPS = {
     TurfLip: { w: 2048, h: 96, line: 10, seed: 9127, gap: [8, 52], wide: [15, 66], hang: [10, 42], rise: [2, 7], mat: [44, 110], sod: [1, 5], apron: [30, 55], stones: 30, roots: 26, slumps: 7 },
     TurfLip_Bank: { w: 2048, h: 128, line: 10, seed: 9137, gap: [8, 52], wide: [15, 66], hang: [10, 38], rise: [2, 7], mat: [44, 110], sod: [1, 5], apron: [22, 38], stones: 22, roots: 22, slumps: 5, riser: [40, 50] },
@@ -169,16 +169,72 @@
     }
     return { W, H, line, idx: px };
   }
+  /* ------------------------------------------------------------------------------------------ THE LIP OF A DROP WHOSE FACE IS HIDDEN
+     TurfLip_Away   a brow that faces up the screen
+     TurfLip_Side   a brow that runs up the screen, the drop on its right (mirrored, on its left)
+     ...Low         a step of a metre or two in a field.   ...High   a cliff of seven metres and more.   RockLip_...   an edge of bare rock, no turf on it
+
+     Nothing of the face can be seen, so the brow has to say it all, in one line that never breaks. Three rules, each learned from people who read the
+     picture the wrong way round:
+       the turf is palest where it bends over the edge, and nothing marks its near side: a shade there sets the foot of a bank on the lawn;
+       past it lies the dark at once, flat, and deepest at the edge;
+       it goes out in two flat steps of shade that let the low ground show, so that ground is seen to run in under the brow. Nothing pale lies past the dark, no lit
+       ledge and no rim: with one, the dark is taken for the face of a cliff that looks at you, and the lawn for the floor in front of it.
+     No bushes: heads that stand up out of a hollow make a hedge of it.
+
+     The two steps of shade are the only soft pixels here: one alpha each, 190 and 110. All else is 0 or 255.
+
+     Kept the way the game lays them (ShoreBrowLipMath): u runs along the brow, the rows run OUT over the drop, and `line` is the row of the brow.
+     It turns the first over (Facing.Up) and the second a quarter round (Facing.Right), so what stands up here, the grass, is drawn through
+     `up`, which knows which way up will be. Nothing is lying on its side on the screen */
+  /* dark: pixels of full dark, of the first shade, of the second. deep: metres, how far out it is drawn; nobody walks there */
+  const FAR = {}; for (const [n, h, line, dark, deep, seed, more] of [
+    ['TurfLip_%Low', 64, 24, [9, 8, 7], .8, 9341], ['TurfLip_%', 96, 26, [22, 15, 11], 1.5, 9203], ['TurfLip_%High', 128, 30, [42, 22, 14], 2.4, 9281],
+    ['RockLip_%Low', 64, 24, [8, 7, 6], .7, 9437, { bare: true }], ['RockLip_%', 96, 26, [20, 14, 11], 1.4, 9397, { bare: true }]]) {
+    FAR[n.replace('%', 'Away')] = Object.assign({ w: 2048, h, line, seed, dark, deep }, more); FAR[n.replace('%', 'Side')] = Object.assign({ w: 2048, h, line, seed: seed + 31, side: true, dark: dark.map(v => RD(v * .85)), deep: +(deep * .87).toFixed(1) }, more); }
+  function far(name) {
+    const o = FAR[name], { w: W, h: H, line, seed: R, side } = o, px = new Uint8Array(W * H), wx = (x) => ((x % W) + W) % W, rng = (a, b, s) => hash2(a, b, R + s);
+    const put = (u, k, v) => { const y = line + k; if (y >= 0 && y < H) px[y * W + wx(u)] = v; }, get = (x, y) => y < 0 || y >= H ? 0 : px[y * W + wx(x)];      /* k: pixels out over the drop */
+    const up = (u, k, dx, h, v) => side ? put(u + h, k + dx, v) : put(u + dx, k + h, v);                                                  /* a pixel dx right of, h above, a point of the brow */
+    const steps = (lo, hi, s) => { const a = new Float32Array(W); let x = 0, q = 0; while (x < W) { let len = lo + FL(rng(q, 1, s) * (hi - lo + 1)); if (W - x - len < lo) len = W - x; const v = rng(x + len >= W ? 0 : q, 2, s); for (let i = 0; i < len && x < W; i++) a[x++] = v; q++; } return a; };
+    /* no line jumps more than `m` pixels from one column to the next: a break is a short slope of whole pixels, not a square notch */
+    const ease = (a, m) => { for (let p = 0; p < 2; p++) { for (let x = 0; x < W; x++) a[x] = Math.min(a[x], a[wx(x - 1)] + m); for (let x = W - 1; x >= 0; x--) a[x] = Math.min(a[x], a[wx(x + 1)] + m); } return a; };
+    const run = (f, m) => ease(Int16Array.from({ length: W }, (_, x) => RD(f(x))), m);
+    const b1 = steps(9, 26, 1), b2 = steps(4, 9, 2), brow = run((x) => (b1[x] - .5) * 5 + (b2[x] - .5) * 2, 2);
+
+    /* 1 past the brow lies the dark, flat and deepest at the edge, and it goes out over the low ground in two flat steps of shade, so the ground is seen to run in under the brow.
+       Nothing pale at its far side: a lit rim out there turns it round, and the dark is taken for a face with its foot on the lawn */
+    const edge = (at, w, s) => { const a = steps(16, 52, s), b = steps(6, 17, s + 1), c = steps(3, 7, s + 2); return (x) => at + (a[x] - .5) * w + (b[x] - .5) * w * .6 + (c[x] - .5) * 3; }, [D, S1, S2] = o.dark, e0 = edge(D, D * .5, 11), e1 = edge(S1, S1 * .7, 14), e2 = edge(S2, S2 * .7, 17), q0 = run((x) => Math.max(6, e0(x)), 2), q1 = run((x) => q0[x] + Math.max(3, e1(x)), 3), q2 = run((x) => q1[x] + Math.max(2, e2(x)), 3);
+    for (let x = 0; x < W; x++) for (let k = -3; k <= q2[x]; k++) put(x, brow[x] + k, k <= q0[x] ? S(0) : k <= q1[x] ? SH1 : SH2);
+
+    /* 2 bare rock has no turf: a pale broken rim in blocks, each a pixel or two in or out of its neighbour, a lit edge where it catches the light and a joint here and there that runs back into the floor */
+    if (o.bare) { const e1 = steps(11, 38, 31), e2 = steps(4, 10, 32), t1 = steps(16, 52, 33), back = steps(9, 26, 34); for (let x = 0; x < W; x++) { const y0 = brow[x] + RD((e1[x] - .5) * 7 + (e2[x] - .5) * 3), d = 4 + RD(back[x] * 5), lit = e1[x] > .3; for (let k = 6; k > -d; k--) put(x, y0 + k, k > 3 ? S(0) : k > 1 ? ST(0) : k > 0 ? ST(lit ? 2 : 1) : k > -3 ? (lit ? PA(1) : ST(2)) : t1[x] > .62 ? PA(0) : ST(2)); if (e1[x] !== e1[wx(x + 1)] && t1[x] > .4) for (let k = 3, X = x; k > -d - 5; k--) { if (k % 4 === 0 && rng(x, k + 20, 35) < .5) X += rng(x, k + 40, 35) < .5 ? -1 : 1; put(X, y0 + k, ST(0)); } } }
+    /* 3 the turf: palest on the bend */
+    const u1 = steps(7, 19, 31), dn = steps(9, 28, 32), dn2 = steps(3, 7, 33), torn = steps(14, 46, 34), over = run((x) => 2 + u1[x] * 3, 1), deep = run((x) => 5 + dn[x] * 6 + dn2[x] * 3, 2);
+    if (!o.bare) for (let x = 0; x < W; x++) { const y0 = brow[x], a = over[x], d = deep[x], bare = torn[x] < .14; for (let k = -a; k < d; k++) { const c = k + a; if (bare && c < 6) put(x, y0 - k, c < 2 ? S(4) : S(3)); else put(x, y0 - k, c < 2 || (c < 4 && u1[x] > .4) ? G(4) : G(3)); } }
+    /* 4 long grass standing on it: fans of blades, tall ones in clumps, short ones between. Along a side they lean out over the drop */
+    if (!o.bare) for (let x = 4, i = 0; x < W - 12; i++) {
+      const big = rng(i, 1, 40) < .42, n = big ? 6 + FL(rng(i, 2, 40) * 6) : 3 + FL(rng(i, 2, 40) * 4), tall = big ? 13 + rng(i, 3, 40) * 9 : 6 + rng(i, 3, 40) * 5, wind = (side ? .3 : .10) + (rng(i, 4, 40) - .5) * .24, Y = brow[wx(x + n)] + (side ? -n - 1 : 0);
+      for (const back of [1, 0]) for (let k = back; k < n; k += 2) {
+        const c = n > 1 ? k / (n - 1) * 2 - 1 : 0, h = RD(tall * (1 - .42 * c * c) * (.72 + .5 * rng(i * 13 + k, 5, 40))), lean = c * .34 + wind;
+        for (let q = -4; q < h; q++) { const X = RD(k * 2 + lean * q + (q > h * .6 ? lean * (q - h * .6) * .8 : 0)), v = back ? (q > h * .5 ? 2 : 1) : q > h - 5 ? 4 : q > h * .35 ? 3 : 2; up(x, Y, X, q + 2, G(v)); if (q < h * .72) up(x, Y, X + 1, q + 2, G(back ? 1 : q > h * .35 ? 2 : 1)); }
+      }
+      x += (side ? 13 + n : n * 2) + (big ? 4 + FL(rng(i, 6, 40) * 20) : 3 + FL(rng(i, 6, 40) * 11));
+    }
+    for (let p = 0; p < 2; p++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = get(x, y), l = get(x - 1, y), r = get(x + 1, y), u = y ? get(x, y - 1) : -1, d = y < H - 1 ? get(x, y + 1) : -1; if (v !== l && v !== r && v !== u && v !== d) px[y * W + x] = l === r || l === u || l === d ? l : r === u || r === d ? r : u >= 0 && u === d ? u : l; }
+    return { W, H, line, idx: px };
+  }
+
   const cache = {};
   const seasonsOf = () => C.LIP_SEASONS || { summer: { grass: SUMMER, straw: '#9a8d58' } };
   function lip(name, season) {
-    const d = cache[name] || (cache[name] = draw(name)), se = seasonsOf()[season || 'summer'];
+    const d = cache[name] || (cache[name] = FAR[name] ? far(name) : draw(name)), se = seasonsOf()[season || 'summer'];
     if (!se) throw new Error('coast-11: no season ' + season);
-    const pal = [null, ...se.grass, ...SOIL, ...STONE, ...ROCK, se.straw, SHADE, SHADE].map(h => h && P.h2r(h)), rgba = new Uint8ClampedArray(d.W * d.H * 4);
+    const pal = [null, ...se.grass, ...SOIL, ...STONE, ...ROCK, se.straw, SHADE, SHADE, ...RED, ...PALE].map(h => h && P.h2r(h)), rgba = new Uint8ClampedArray(d.W * d.H * 4);
     for (let i = 0; i < d.idx.length; i++) { const v = d.idx[i]; if (!v) continue; const c = pal[v]; rgba[i * 4] = c[0]; rgba[i * 4 + 1] = c[1]; rgba[i * 4 + 2] = c[2]; rgba[i * 4 + 3] = v === SH1 ? 190 : v === SH2 ? 110 : 255; }
     return { W: d.W, H: d.H, line: d.line, rgba, idx: d.idx };
   }
   /* one tuft on its own, for the pieces. put(x, y, k) with k the grass colour, 0 darkest to 4 */
   function tuft(put, y0, w, h, seed) { tussock((x, y, k) => put(x, y, k), 0, y0, w, h, 5, (a, b) => hash2(a, b, seed)); }
-  C.LIP = { STRIPS, SUMMER, SOIL, ROCK, STONE, tuft, tussock }; C.lip = lip;
+  C.LIP = { STRIPS, FAR, SUMMER, SOIL, ROCK, STONE, tuft, tussock }; C.lip = lip;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

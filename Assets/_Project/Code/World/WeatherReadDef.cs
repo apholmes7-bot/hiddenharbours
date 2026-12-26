@@ -103,6 +103,87 @@ namespace HiddenHarbours.World
         [Tooltip("Too much for a dory now; it eases later, but not enough to trust the day.")]
         [TextArea] public string[] StayInEasingLines = Array.Empty<string>();
 
+        [Header("The evening look: the coming night")]
+        [Tooltip("From this hour he speaks of the coming night instead of the day that is over.")]
+        [Range(0f, 24f)] public float NightLookFromHour = 17f;
+
+        [Tooltip("From this hour he already speaks of the coming night if it will be too much for a dory. Set it " +
+                 "to the evening hour to have him wait.")]
+        [Range(0f, 24f)] public float NightWarnFromHour = 12f;
+
+        [Tooltip("The hour of the next morning his night runs to. Before it, he still speaks of the night he is " +
+                 "standing in only until his morning look begins.")]
+        [Range(0f, 12f)] public float NightEndHour = 7f;
+
+        [Tooltip("After midnight he keeps to the night's read until this hour; from it he reads the new day.")]
+        [Range(0f, 12f)] public float MorningFromHour = 4f;
+
+        [Tooltip("How far apart (game hours) he looks through the night for its hardest wind.")]
+        [Range(0.05f, 2f)] public float NightLookStepHours = 0.25f;
+
+        [Header("Night lines ({from} = where the night's hardest wind comes from)")]
+        [Tooltip("A night with nothing in it for a dory at her mooring to feel.")]
+        [TextArea] public string[] NightFairLines = Array.Empty<string>();
+        [Tooltip("Fresh in the night, but not past what a dory can stand.")]
+        [TextArea] public string[] NightFreshLines = Array.Empty<string>();
+        [Tooltip("Too much for a dory in the night.")]
+        [TextArea] public string[] NightTooMuchLines = Array.Empty<string>();
+        [Tooltip("A gale in the night.")]
+        [TextArea] public string[] NightGaleLines = Array.Empty<string>();
+
+        [Header("What is here, gone by, or due before dusk ({from} = where that wind comes from)")]
+        [Tooltip("Fresh at the hour he is asked, and no worse to come tonight.")]
+        [TextArea] public string[] BlowingFreshLines = Array.Empty<string>();
+        [Tooltip("Too much for a dory at the hour he is asked.")]
+        [TextArea] public string[] BlowingHardLines = Array.Empty<string>();
+        [Tooltip("A gale at the hour he is asked.")]
+        [TextArea] public string[] BlowingGaleLines = Array.Empty<string>();
+        [Tooltip("The hard wind is over, and no more of it is coming.")]
+        [TextArea] public string[] BlownByLines = Array.Empty<string>();
+        [Tooltip("Quiet at the hour he is asked, but a hard wind comes before dusk.")]
+        [TextArea] public string[] LaterTodayLines = Array.Empty<string>();
+
+        [Header("The same in thick air")]
+        [Tooltip("Night lines for a night with nothing in it, but thick now. Empty keeps the usual ones.")]
+        [TextArea] public string[] NightFairInThickAirLines = Array.Empty<string>();
+        [Tooltip("Put after what he says of a fair wind, or of one that is past, when it is thick at the hour he is asked. " +
+                 "Each says he can't see far and to leave the dory.")]
+        [TextArea] public string[] ThickAirLines = Array.Empty<string>();
+        [Tooltip("Put after a line that already keeps the dory in for the wind, when it is thick too. Each says he can't see far.")]
+        [TextArea] public string[] ThickAirInHardWindLines = Array.Empty<string>();
+
+        /// <summary>What he puts after a line about the wind in this air. Never null; empty in any but thick air.</summary>
+        public string[] AddedInThickAir(WeatherAir air, bool keptInByWind) =>
+            (air != WeatherAir.Thick ? null : keptInByWind ? ThickAirInHardWindLines : ThickAirLines) ?? Array.Empty<string>();
+
+        /// <summary>The night lines in this air: a fair night's own words when it is thick, else the usual.</summary>
+        public string[] NightLines(WindBand worst, WeatherAir air) =>
+            air == WeatherAir.Thick && worst < WindBand.Fresh && NightFairInThickAirLines != null && NightFairInThickAirLines.Length > 0
+                ? NightFairInThickAirLines : NightLines(worst);
+
+        /// <summary>The pool for a wind that is here at the hour he is asked. Never null; empty below fresh.</summary>
+        public string[] BlowingLines(WindBand now)
+        {
+            string[] pool = now == WindBand.Gale ? BlowingGaleLines : now == WindBand.TooMuch ? BlowingHardLines
+                          : now == WindBand.Fresh ? BlowingFreshLines : null;
+            return pool ?? Array.Empty<string>();
+        }
+
+        /// <summary>The pool of night lines for the night's hardest wind. Never null.</summary>
+        public string[] NightLines(WindBand worst)
+        {
+            string[] pool;
+            switch (worst)
+            {
+                case WindBand.Light:
+                case WindBand.Moderate: pool = NightFairLines; break;
+                case WindBand.Fresh: pool = NightFreshLines; break;
+                case WindBand.TooMuch: pool = NightTooMuchLines; break;
+                default: pool = NightGaleLines; break;
+            }
+            return pool ?? Array.Empty<string>();
+        }
+
         /// <summary>The pool of now lines for a band. Never null.</summary>
         public string[] NowLines(WindBand band)
         {

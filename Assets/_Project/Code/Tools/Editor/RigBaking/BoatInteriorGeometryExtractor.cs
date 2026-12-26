@@ -145,7 +145,8 @@ globalThis.__HHI = (function(){
   // resolve()'s opts.variant and on to hullEnv(). Null for a single-hull rig. A generator hull
   // whose triple is omitted or mis-shaped falls through to standard/hardtop/northumberland and
   // bakes a real, correct-looking room that is NOT hers (rig-variant-opts-two-spellings).
-  function extract(hull, variant){
+  // `floorIn`: her planks end inside her hull and keep their own depth (see FloorInsideHull).
+  function extract(hull, variant, floorIn){
     var levels = BI.levelsOf(hull), out = [], mats = {}, order = [];
     var hist = [0,0,0,0,0,0,0,0,0], lips = 0;
 
@@ -169,10 +170,12 @@ globalThis.__HHI = (function(){
           if (seen[key] != null) { if (lastDir[key] !== d) { count[key]++; lastDir[key] = d; } continue; }
           seen[key] = out.length; count[key] = 1; lastDir[key] = d;
 
+          var own = floorIn && f.mat === 'sole' && f.v.length > 4;
+          if (own) f = floorInside(f, env);
           var kind = f.tex ? kindOf(f.tex) : 0;
           var per  = (kind > 0) ? periodOf(f.tex, kind) : 0;
           out.push({ lvl: lvl, mat: f.mat, b: f.b || 0, db: f.db || 0,
-                     kind: kind, per: per, v: f.v, uv: (kind > 0 ? f.uv : null), key: key });
+                     own: own ? 1 : 0, kind: kind, per: per, v: f.v, uv: (kind > 0 ? f.uv : null), key: key });
         }
       }
       for (var kk in count) hist[Math.min(8, count[kk])]++;
@@ -180,10 +183,22 @@ globalThis.__HHI = (function(){
     return { faces: out, mats: mats, order: order, hist: hist, lips: lips, levels: levels };
   }
 
+  // The planks follow the plan of the house walls. Forward, the hull is narrower at the sole than the
+  // house is, so the corners are drawn in to the hull's own width there, less a wall.
+  function floorInside(f, env){
+    var v = [], uv = [];
+    for (var j = 0; j < f.v.length; j++){
+      var p = f.v[j], w = Math.max(0.06, env.L.halfAtZ(p[1], p[2]) - 0.07);
+      var x = Math.max(-w, Math.min(w, p[0]));
+      v.push([x, p[1], p[2]]); uv.push([x, p[1]]);
+    }
+    return { v: v, uv: f.uv ? uv : null, mat: f.mat, b: f.b, db: f.db, tex: f.tex };
+  }
+
   // A flat text protocol rather than JSON: no parser dependency on the C# side, and every number
   // crosses as its own token so a malformed row is a parse error rather than a plausible face.
-  function emit(hull, variant){
-    var r = extract(hull, variant), L = [];
+  function emit(hull, variant, floorIn){
+    var r = extract(hull, variant, floorIn), L = [];
     L.push('LEVELS ' + r.levels.join(' '));
     L.push('HIST ' + r.hist.slice(1).join(' '));   // k=1..8; index 0 is unused and would shift every column
     L.push('LIPS ' + r.lips);
@@ -194,7 +209,7 @@ globalThis.__HHI = (function(){
     for (var i = 0; i < r.faces.length; i++){
       var f = r.faces[i];
       L.push('F ' + f.lvl + ' ' + f.mat + ' ' + f.b + ' ' + f.db + ' ' + f.kind + ' ' + f.per
-             + ' ' + f.v.length);
+             + ' ' + f.v.length + ' ' + f.own);
       for (var j = 0; j < f.v.length; j++){
         var uv = f.uv ? f.uv[j] : null;
         L.push('V ' + f.v[j][0] + ' ' + f.v[j][1] + ' ' + f.v[j][2]
@@ -224,7 +239,7 @@ globalThis.__HHI = (function(){
         /// <c>variant</c>, which is where it reads it. Null or empty for a single-hull rig.</param>
         public static InteriorGeometry Extract(IRigScriptHost host, string interiorHullKey,
                                                RigMeshData hull, string interiorRigPath,
-                                               string variantLiteral = null)
+                                               string variantLiteral = null, bool floorInsideHull = false)
         {
             string variantJs = string.IsNullOrWhiteSpace(variantLiteral) ? "null" : variantLiteral;
             if (host == null) throw new ArgumentNullException(nameof(host));
@@ -248,7 +263,7 @@ globalThis.__HHI = (function(){
                     "around here — a room built off a different revision of the hull is a room that " +
                     "does not fit her.");
 
-            string payload = host.EvaluateString($"globalThis.__HHI.emit('{interiorHullKey}', {variantJs})");
+            string payload = host.EvaluateString($"globalThis.__HHI.emit('{interiorHullKey}', {variantJs}, {(floorInsideHull ? "true" : "false")})");
             return Parse(payload, hull, interiorHullKey);
         }
 
@@ -298,6 +313,7 @@ globalThis.__HHI = (function(){
                         int kind = int.Parse(t[5], inv);
                         double per = double.Parse(t[6], inv);
                         int nv = int.Parse(t[7], inv);
+                        bool ownDepth = t[8] == "1";
 
                         if (kind < 0)
                             throw new InvalidOperationException(
@@ -339,7 +355,9 @@ globalThis.__HHI = (function(){
                             V = verts,
                             Mat = matIndex,
                             B = b,
-                            Db = db + shift,
+                            // Planks held inside the hull stay at their own depth, so her near rail and side
+                            // stand in front of them. Everything on them keeps the shift.
+                            Db = ownDepth ? db : db + shift,
                             Level = level,
                             LevelName = lvl,
                             Interior = true,

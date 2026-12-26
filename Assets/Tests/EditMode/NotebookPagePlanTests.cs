@@ -126,7 +126,8 @@ namespace HiddenHarbours.Tests.World.EditMode
         public void OnlyWildAnimalsStandUnderSeen()
         {
             foreach (NotebookAnimalDef page in Shipped().Animals)
-                Assert.AreEqual(page.SubjectId.StartsWith("wildlife.", StringComparison.Ordinal),
+                Assert.AreEqual(page.SubjectId.StartsWith("wildlife.", StringComparison.Ordinal) ||
+                                page.SubjectId.StartsWith("bird.", StringComparison.Ordinal),
                                 page.Chapter == NotebookChapter.Seen, page.name);
         }
 
@@ -213,7 +214,8 @@ namespace HiddenHarbours.Tests.World.EditMode
             NotebookPageSource source = Shipped();
             var caught = source.Animals.Select(a => new CaughtSpeciesEntry(a.SubjectId, a.Name, 3, 0, 2f)).ToList();
             foreach (NotebookMet met in NotebookFieldGuide.Catches(caught, source.Animals))
-                Assert.IsFalse(met.SubjectId.StartsWith("wildlife.", StringComparison.Ordinal), met.SubjectId);
+                Assert.IsFalse(met.SubjectId.StartsWith("wildlife.", StringComparison.Ordinal) ||
+                               met.SubjectId.StartsWith("bird.", StringComparison.Ordinal), met.SubjectId);
             Assert.AreEqual(source.Animals.Count(a => a.Chapter != NotebookChapter.Seen),
                             NotebookFieldGuide.Catches(caught, source.Animals).Count);
         }

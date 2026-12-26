@@ -629,6 +629,10 @@ namespace HiddenHarbours.Core
 
         /// <summary>v33. World poses of keyed road placements. Absent means use the scene pose.</summary>
         public List<RoadVehicleRowDto> RoadVehicles = new();
+
+        /// <summary>v35. Things set down ashore away from their scene spot (<see cref="GroundItemRows"/>). No row
+        /// means the thing stands where its scene placed it.</summary>
+        public List<GroundItemDto> GroundItems = new();
     }
 
     /// <summary>

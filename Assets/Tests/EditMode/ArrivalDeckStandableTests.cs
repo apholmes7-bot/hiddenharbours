@@ -131,6 +131,7 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         var q = new Vector2(x, y);
                         if (!DeckAreaMath.Contains(a.Outline, a.Bounds, q)) continue;
+                        if (!DeckAreaMath.Contains(a, q)) continue;   // a fitting stands in it here
                         float h = DeckAreaMath.HeightAt(a.HeightPlane, q);
                         Vector2 world = Centre + DeckAreaMath.DeckToWorld(q, h, heading, _elevationDegrees);
                         tested++;

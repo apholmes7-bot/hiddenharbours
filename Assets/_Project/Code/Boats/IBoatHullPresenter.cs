@@ -55,6 +55,13 @@ namespace HiddenHarbours.Boats
         float DrawnHeadingDegrees();
 
         /// <summary>
+        /// Degrees her picture's head is thrown off <see cref="DrawnHeadingDegrees"/>, clockwise, by a hard wind at
+        /// her mooring. Read it through <see cref="DrawnHull.HeadingOf"/>, for pictures only. A sprite hull's cells
+        /// cannot swing a few degrees, so hers is 0.
+        /// </summary>
+        float ThrownYawDegrees => 0f;
+
+        /// <summary>
         /// The facing cell currently drawn, in [0, <see cref="FacingCount"/>). <b>Cell space, not heading
         /// space</b> — for counter-clockwise art this is the mirrored cell, which is the whole point (the
         /// overlay sheets are baked by the same rig and must mirror WITH the hull). 0 for a mesh hull.

@@ -13,7 +13,8 @@ namespace HiddenHarbours.Player
     /// systems that RAISE the messages (Fishing etc.) never reference this — or any — UI class (rule 4:
     /// cross-module talk through Core). Scaffolding only: the diegetic-UI direction replaces it wholesale.
     ///
-    /// One reusable label shows notices in arrival order. Only the visible message ages.
+    /// One reusable label shows notices in arrival order. Only the visible message ages,
+    /// and it gives way sooner when others wait, so the line on screen is about what he just did.
     /// A new boat selection supersedes the previous one, even if it was still waiting.
     /// A dialogue or chooser may cover its position, so leave its time intact until control returns.
     /// </summary>
@@ -24,6 +25,10 @@ namespace HiddenHarbours.Player
         [SerializeField] private float _visibleSeconds = 2.2f;
         [Tooltip("How long (s) the fade-out takes after the visible time.")]
         [SerializeField] private float _fadeSeconds = 0.8f;
+        [Tooltip("How long (s) a toast stays while another is WAITING behind it. Work with the hands tells him " +
+                 "two or three things a second apart; at the full time each, the line he read was about " +
+                 "the clam before last.")]
+        [SerializeField] private float _hurriedSeconds = 0.9f;
         [Tooltip("Initial queue capacity. Longer bursts grow on arrival without losing messages.")]
         [Min(1)][SerializeField] private int _maxMessages = 4;
         [Tooltip("Toast font size (greybox).")]
@@ -128,7 +133,8 @@ namespace HiddenHarbours.Player
             if (!visible) return;
 
             _age += Time.unscaledDeltaTime;
-            if (_age >= _visibleSeconds + _fadeSeconds)
+            bool hurried = _pending.Count > 0 && _age >= Mathf.Min(_hurriedSeconds, _visibleSeconds);
+            if (hurried || _age >= _visibleSeconds + _fadeSeconds)
             {
                 Next();
                 return;

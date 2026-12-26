@@ -132,6 +132,44 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>The Cape's full deck from four sides by day: as she was loaded through her engine casing, and as now.</summary>
+        [UnityTest, Timeout(1800000)]
+        public IEnumerator NineMileCreek_TheCapesFullDeck_BeforeAndNow()
+        {
+            PotStackDef pot = LoadStackDef();
+            yield return Open("NineMileCreek");
+            MooredBoat hull = HullOf("owner.gallant_marie");
+            float berth = hull.HeadingDegrees;
+            DeckLoad(hull, pot, out List<PotColumn> now, out DeckPotStowageDef stowage);
+            BoatDeckDef uncased = Object.Instantiate(hull.Visual.Deck);
+            _made.Add(uncased);
+            uncased.Casings = System.Array.Empty<DeckCasing>();
+            List<PotColumn> before = DeckPotPacker.Pack(uncased, stowage, pot);
+            foreach ((string tag, List<PotColumn> cols) in new[] { ("before", before), ("now", now) })
+            {
+                int full = DeckPotPacker.Capacity(cols);
+                Bolt(hull, pot, cols, DeckPotPacker.Fill(cols, stowage.HaulerLocalMeters, full), far: false, $"cape-{tag}");
+                foreach (float heading in new[] { 0f, 90f, 180f, 270f })
+                {
+                    Turn(hull, heading);
+                    yield return Frame(hull.transform.position);
+                    SaveCrop($"cape-{tag}-{heading:000}.png", _stage.Capture(), hull.transform.position, 15f, 15f);
+                }
+            }
+            // The lid stack by itself, so the casing under it is seen, and an empty deck beside it.
+            var lid = now.FindAll(c => c.OnLid);
+            Assert.AreEqual(1, lid.Count);
+            Bolt(hull, pot, lid, new[] { lid[0].MaxTiers }, far: false, "cape-lid");
+            foreach (float heading in new[] { 0f, 90f, 270f })
+            {
+                Turn(hull, heading);
+                yield return Frame(hull.transform.position);
+                SaveCrop($"cape-lid-{heading:000}.png", _stage.Capture(), hull.transform.position, 6f, 5f);
+            }
+            Turn(hull, berth);
+            HullMeshPresentation.Service.DetachProp(HostOf(hull), Slot);
+        }
+
         // ---- staging --------------------------------------------------------------------------------------
 
         private IEnumerator Open(string scene)

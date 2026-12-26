@@ -4,6 +4,7 @@ using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Art;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEditor;
@@ -66,6 +67,26 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        [Test]
+        public void TheRoadsAreMarkedByAMooringBuoyBesideTheHullLyingThere()
+        {
+            var plan = RicePointBuilder.LoadPlan();
+            var scene = EditorSceneManager.OpenScene(plan.ScenePath);
+            var land = scene.GetRootGameObjects().Single(g => g.name == "LandRegion").transform;
+            var berth = AssetDatabase.LoadAssetAtPath<PlayerBerth>("Assets/_Project/Data/Resources/PlayerBerths/RicePointEnd.asset");
+            var buoy = land.Find(RicePointLayer.RoadsRoot).GetComponentsInChildren<NavBuoyVisual>().Single();
+            Vector2 at = buoy.transform.position;
+            Assert.That(Vector2.Distance(at, RicePointLayer.RoadsMarkAt(berth)), Is.LessThan(.01f));
+            Assert.That(plan.Region.TideMeanLevel - plan.Region.TideAmplitude - plan.Ground.Field.ElevationAt(at), Is.GreaterThan(2f), "afloat");
+            foreach (string id in AssetDatabase.FindAssets("t:BoatHullDef", new[] { "Assets/_Project/Data/Boats" }))
+            {
+                var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(id));
+                if (berth.Fits(hull) || hull.LengthMeters > 45f) continue;
+                var her = HullFootprint.FromHeading(berth.Roads, berth.Heading, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+                Assert.That(her.SignedGapTo(HullFootprint.FromHeading(at, 0f, 2f, 1f)), Is.GreaterThan(1f), hull.Id);
+            }
+        }
+
         // Separating axes, including both sets of edge normals. A vertex-only check
         // misses a narrow lane crossing right through the middle of a building.
         static bool Separated(Vector2[] a, Vector2[] b, float gap = 0)
@@ -125,7 +146,7 @@ namespace HiddenHarbours.Tests.EditMode
             reserved.Add(("landing forklift", Strip(new(-97, -76), new(-110, -79.5f), 3)));
             reserved.Add(("truck reversing", Strip(new(-118.251f, -68), new(-118.251f, -78.4f), 2.2f)));
             var ladders = layer.GetComponentsInChildren<WharfLadder>();
-            Assert.That(ladders.Length, Is.EqualTo(4));
+            Assert.That(ladders.Length, Is.EqualTo(5));
             foreach (var ladder in ladders) reserved.Add((ladder.Id, Box(ladder.WorldPosition, Vector2.one * 1.6f)));
 
             Vector2[] Path(PolygonCollider2D shape, int i) =>

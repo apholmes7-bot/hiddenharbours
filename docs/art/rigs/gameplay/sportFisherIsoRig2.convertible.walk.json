@@ -5,7 +5,7 @@
  "hull": "convertible",
  "label": "53′ CONVERTIBLE",
  "kind": "cabin",
- "derivedFromRigSha256": "69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6",
+ "derivedFromRigSha256": "8f3d04eb5ad25bb167e894c318bff804f0149f52747abb3219efebc9056078f6",
  "authoring": "Written by the rig: SportFisherIso2.byId('convertible').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

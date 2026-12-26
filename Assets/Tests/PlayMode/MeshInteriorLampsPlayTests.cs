@@ -533,7 +533,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <c>FullMeshInteriorRenderTests.MeshWithoutTheRoom</c> builds it (TexCoord1.y is the flag).</summary>
         static Mesh MeshWithoutTheRoom(Mesh src, out int roomVerts, out int hullVerts)
         {
-            var tags = new List<Vector2>();
+            var tags = new List<Vector4>();   // level, room, role: the deck's shade reads the role too
             src.GetUVs(1, tags);
             var uv0 = new List<Vector4>();
             src.GetUVs(0, uv0);
@@ -543,7 +543,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var keepV = new List<Vector3>();
             var keepN = new List<Vector3>();
             var keepA = new List<Vector4>();
-            var keepL = new List<Vector2>();
+            var keepL = new List<Vector4>();
             var keepT = new List<int>();
             var remap = new int[v.Length];
             for (int i = 0; i < remap.Length; i++) remap[i] = -1;

@@ -121,7 +121,6 @@ namespace HiddenHarbours.Fishing
         private const string NoticePotSet = "Pot set";
         private const string NoticeTooShallow = "Too shallow here";
         private const string NoticeTooDeep = "Too deep for this pot";
-        private const string NoticeNoBait = "No bait aboard";
         private const string NoticeNotWired = "No trap gear aboard";
         // Pots-are-owned: a fresh set needs a SPARE owned pot — the cozy refusal names the fix.
         private const string NoticeNoPots = "No spare pots aboard — the boat yard sells them";
@@ -129,6 +128,10 @@ namespace HiddenHarbours.Fishing
         private const string NoticeDeckStillFull = "She's still full — pick her out first";
         private const string NoticeDeckUnbanded = "Band the keepers first";
         private const string NoticeDeckUnbaited = "Bait her first";
+
+        // The boat goes from region to region with this component on her: a pot belongs to the water it is set
+        // in. The authored region stands in until one has reported.
+        private string RegionHere => ShoreCatchHandOver.ActiveRegionOr(_regionId);
 
         /// <summary>Set a baited trap at the drop point through the real Build-4 depth+bait gate. Public so a
         /// test/tool can drive it without input. Returns the placement result. Every outcome raises a Core
@@ -150,13 +153,16 @@ namespace HiddenHarbours.Fishing
             var deck = DeckWork;
             if (deck != null && deck.HasPotAboard) return TrySetDeckPot(deck, pos);
 
-            var result = _service.TryPlaceGated(_trapDef, _bait, pos, _regionId, _setterKey, out _);
+            // The pot he HAS goes over, with the bait that kind takes: a new game's one pot is a crab pot.
+            TrapDef trap = _service.PotToSet(_trapDef, _setterKey);
+            BaitDef bait = trap == _trapDef ? _bait : _service.ResolveBait(trap.RequiredBaitId);
+            var result = _service.TryPlaceGated(trap, bait, pos, RegionHere, _setterKey, out _);
             EventBus.Publish(new DevNotice(result switch
             {
                 PlacedTrapService.PlaceResult.Placed => NoticePotSet,
                 PlacedTrapService.PlaceResult.TooShallow => NoticeTooShallow,
                 PlacedTrapService.PlaceResult.TooDeep => NoticeTooDeep,
-                PlacedTrapService.PlaceResult.NoBait => NoticeNoBait,
+                PlacedTrapService.PlaceResult.NoBait => FishingStrings.NoBaitFor(_service.BaitWord(trap), trap.DisplayName),
                 PlacedTrapService.PlaceResult.NoPotStock => NoticeNoPots,
                 _ => NoticeNotWired,
             }));
@@ -178,12 +184,13 @@ namespace HiddenHarbours.Fishing
                     EventBus.Publish(new DevNotice(NoticeDeckUnbanded));
                     return PlacedTrapService.PlaceResult.PotNotReady;
                 case PotDeckWorkController.DeckSetState.Unbaited:
-                    EventBus.Publish(new DevNotice(NoticeDeckUnbaited));
+                    EventBus.Publish(new DevNotice(_service.HasBaitFor(deck.Pot.Trap)
+                        ? NoticeDeckUnbaited : FishingStrings.NoBaitForDeckPot(_service.BaitWord(deck.Pot.Trap))));
                     return PlacedTrapService.PlaceResult.PotNotReady;
             }
 
             DeckPot pot = deck.Pot;
-            var result = _service.TryPlacePreBaited(pot.Trap, pot.LoadedBait, pos, _regionId, out _);
+            var result = _service.TryPlacePreBaited(pot.Trap, pot.LoadedBait, pos, RegionHere, out _);
             if (result == PlacedTrapService.PlaceResult.Placed)
             {
                 deck.ClearPot();   // she's back in the water — the deck is clear for the next haul

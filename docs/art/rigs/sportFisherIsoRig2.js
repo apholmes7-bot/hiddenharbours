@@ -438,8 +438,14 @@
     const at=(lv, ro)=>{ cLV=lv; cRO=ro; };
     const put=(f)=>{ const it=(TG===IF); if(!it){ const m=MATMAP[f.mat]; if(m){ f.mat=m[0]; f.b=(f.b||0)+m[1]; } }
       f.lv=LV[cLV]; f.ro=RO[cRO]; f.it=it; TG.push(f); };
+    // The painter and the mesh bake light a face by its first three corners. When those lie on one line they give no
+    // direction (the stern bands are cut straight along the topside), so such a face starts at its widest corner instead.
+    // Same outline, same winding; every other face keeps its corners as they were built.
+    function fromCorner(v){ const n=v.length, wide=(k)=>{ const a=v[k], u=v_sub(v[(k+1)%n],a), w=v_sub(v[(k+2)%n],a);
+        return Math.hypot(...v_cross(u,w))/((Math.hypot(...u)*Math.hypot(...w))||1); };
+      if(wide(0)>1e-6) return v; let b=0; for(let k=1;k<n;k++) if(wide(k)>wide(b)+1e-9) b=k; return v.slice(b).concat(v.slice(0,b)); }
     function Q(v,out,mat,b,db){ const n=newell(v); if(Math.hypot(n[0],n[1],n[2])<1e-7) return;
-      if(n[0]*out[0]+n[1]*out[1]+n[2]*out[2]<0) v=v.slice().reverse(); put({ v, mat, b:b||0, db:db||0 }); }
+      if(n[0]*out[0]+n[1]*out[1]+n[2]*out[2]<0) v=v.slice().reverse(); put({ v:fromCorner(v), mat, b:b||0, db:db||0 }); }
     function boxQ(x0,x1,y0,y1,z0,z1,mat,b,db,topMat){
       Q([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[0,0,1],topMat||mat,b,db);
       Q([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[0,0,-1],mat,(b||0)-1.2,db);

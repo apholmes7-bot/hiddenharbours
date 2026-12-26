@@ -139,7 +139,7 @@ Transform:
   m_GameObject: {fileID: 1070034502277126211}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -42.4, y: 83, z: 0}
+  m_LocalPosition: {x: -42.4, y: 83.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -192,7 +192,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 870
+  m_SortingOrder: 866
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0e2a5081633fcf8669aa3ad6da715015, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -826,8 +826,8 @@ Transform:
   - {fileID: 6228574229245404755}
   - {fileID: 4850209900400403788}
   - {fileID: 410316908357779110}
-  - {fileID: 8552137876286224289}
   - {fileID: 5339881967896776502}
+  - {fileID: 8552137876286224289}
   - {fileID: 310727385310478508}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2000,7 +2000,7 @@ Transform:
   m_GameObject: {fileID: 4522496492990433363}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -38.4, y: 55, z: 0}
+  m_LocalPosition: {x: -35.3, y: 47.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2053,7 +2053,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 982
+  m_SortingOrder: 1010
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 54bec3ea41aeb777d3302dff007e8135, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3793,7 +3793,7 @@ Transform:
   m_GameObject: {fileID: 6504176740059154816}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -37.6, y: 38, z: 0}
+  m_LocalPosition: {x: -36.7, y: 38, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5534,7 +5534,7 @@ Transform:
   m_GameObject: {fileID: 8622332189266398318}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -37.2, y: 48, z: 0}
+  m_LocalPosition: {x: -36.9, y: 48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

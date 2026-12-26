@@ -39,7 +39,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 string stem = Path.GetFileName(hull.MeshAssetPath).Replace("HullMesh.asset", "");
                 bool sheet = sheets.Any(s => string.Equals(DeckSidecarJson.String(DeckSidecarJson.Member(s, "hullFileStem")), stem, StringComparison.OrdinalIgnoreCase));
                 Assert.That(HullLayoutGuard.Check(hull.MeshId, HullLayoutJson.Text(matches[0], "schema"), def.LayoutSchema,
-                    false, RigMeshAssetBaker.MeshInteriorHulls.Contains(hull.GlobalName), sheet), Is.Empty);
+                    false, RigMeshAssetBaker.IsMeshInteriorHull(hull), sheet), Is.Empty);
             }
         }
 

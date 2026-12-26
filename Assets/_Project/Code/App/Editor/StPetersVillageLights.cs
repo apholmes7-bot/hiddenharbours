@@ -65,6 +65,7 @@ namespace HiddenHarbours.App.Editor
             preset.IntensityScale = def.IntensityScale;
             preset.FittingWidthMetres = width;
             preset.ReachOverrideMetres = def.Reach;
+            if (def.OutAtHour > 0f) go.AddComponent<LampLateHours>().OutAtHour = def.OutAtHour;
         }
 
         public static GameObject Place(IReadOnlyList<LightPostDef> defs)
