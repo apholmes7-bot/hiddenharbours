@@ -132,23 +132,24 @@ It fits, but not easily. Five things should be known before anybody builds it:
 | Middle, on the old coast road | 32 x 24 m | 13 x 24 m, two lorries and eight cars | Room behind it to grow. A cannery, a joinery. Lorries reach it; the long trucks do not |
 | Big, above the yard | 48 x 32 m | 10 x 32 m, three lorries and ten cars | A siding can reach it: three railway cars of your own beside the works, on a curve of 90 m that crosses no road. The lane to it is one lorry wide |
 
-**A quay and a small marina for private yachts,** off the park, on the quiet side of the harbour. The grain pier, the nearest quay for ships, is 97 m away. The fish quay is a nearer neighbour, 43 m to the west. Under the map on the plan there is a close look at the place. Nothing of it is drawn in the pictures.
+**A quay and a small marina for private yachts,** off the park, on the quiet side of the harbour. The grain pier, the nearest quay for ships, is 97 m away. The fish quay is a nearer neighbour, 44 m to the west. Under the map on the plan there is a close look at the place. Nothing of it is drawn in the pictures.
 
-*First, as the world chart settles it (its section 13):*
+The owner settled two things on 25 December 2026, when the three superyachts were drawn (pull request 2032, `docs/design/superyachts.md`). Their home port is the yacht quay planned at New Scotland, and Kingsbridge is their second port. And the digging for the largest, which had waited for her drawing, can go ahead.
 
-- **The yacht quay** is 120 m long. One yacht of up to 78 m lies on its outside, or two of up to 50 m. The water there is 5.3 m deep at the lowest tide. A yacht that draws 4 m has more than a metre under her.
+*First, a quay with a small marina, after section 13 of the world chart:*
+
+- **The yacht quay** is 120 m long. One yacht lies on its outside, and any of the three superyachts fits: 58, 78 or 104 m. Or two yachts of up to 50 m lie there. The great one of 104 m is 15.2 m broad and draws 4.4 m. She has 5.4 m of water at the lowest tide, at the berth and all the way in, so there is always a metre under her.
 - **A small marina** lies behind it: one row of 15 boats, eleven of up to 12 m and four of up to 8 m. They lie to a narrow float along the quay, for at the lowest tide the quay stands more than five metres above the water. The quay keeps the waves off, so it has to be built solid and not on open posts. Boats come in round its west end.
-- **Nothing is dug for this.** The harbour as it is drawn has the water already.
+- **Little is dug for this:** the great yacht's berth and her way into it, about 15 cm deeper than the basin was, some 900 cubic metres. It is in the height file already. The small boats need no digging.
 
 *Later, only if it is wanted:*
 
-- **A yacht of 104 m.** The digging for her waits until such a yacht is drawn. It is about 5,300 cubic metres.
-- **More berths:** 31 instead of 15, on three floats, six of them for boats of 25 m. That takes about 3,100 cubic metres more, and a narrow strip beside the fish quay, so that the fishing boats pass clear of the long yachts. The room for it is kept free.
+- **More berths:** 31 instead of 15, on three floats, six of them for boats of 25 m. That takes about 3,100 cubic metres of digging, and a narrow strip beside the fish quay, so that the fishing boats pass clear of the long yachts. The room for it is kept free.
 
 *For both:*
 
 - **On foot** the quay reaches the path through the park. From there it is about 500 m along lit ways to the foot of Main Street, round the tug basin. The quay gets its own lamps when it is built. A lane for stores and taxis can come from the shore road, east of the hospital.
-- **The fishing boats still get out.** They go round the west end of it, through the 43 m of water beside the fish quay. The tugs and the player's own boat pass north of it all.
+- **The fishing boats still get out.** They go round the west end of it, through the 44 m of water between it and the fish quay. The tugs and the player's own boat pass north of it all.
 
 One thing should be known: the back of the hospital and its garden look out over this water. A quiet marina suits them; music on deck at night does not.
 
@@ -256,7 +257,7 @@ The main places in the chart that name Kingsbridge would read differently:
 | 2.5 and 10.1, the berth | One long quay on the bay itself, along x -3170, with a dug pool before it, 8.0 m at low tide; the oil ship at (-3160, -640) | Three piers inside a harbour of its own, 8.2 m at low tide, room for three ships of 110 m. The oil ship loads at (-3439, -390), the grain ship lies at (-3441, -520) |
 | 2.1 and 2.5, the room | 1,280 x 820 m | 1,120 x 640 m |
 | 7, memory | 113 MB for the ground | about 77 MB for the ground alone, counted the same way |
-| 13 and its data, the pier for yachts | 120 x 8 m, its middle at world (-3334, -626), 15 boats of 12 m behind it | 120 x 10 m, its middle at world (-3320, -616), 14 m further east and 10 m further north. That leaves the fishing boats 44 m to pass instead of 30, and a bigger marina still fits behind it. Eleven boats of 12 m and four of 8 m, because the bed rises towards the east |
+| 13 and its data, the pier for yachts | 120 x 8 m, its middle at world (-3334, -626), 15 boats of 12 m behind it. For a yacht of 104 m, guessed at 16 m broad and drawing 5 m, 2,400 m3 are dug | 120 x 10 m, its middle at world (-3320, -616), 14 m further east and 10 m further north. That leaves the fishing boats 44 m to pass instead of 30, and a bigger marina still fits behind it. Eleven boats of 12 m and four of 8 m, because the bed rises towards the east. The yacht as she is drawn needs less water than was guessed, so 900 m3 are enough, for her berth and her way in |
 | 10.3, the rounds | The way ends at the old quay | About 280 m more each way: two minutes for the packet |
 | 2, 2.1, 2.4, 3.1, 3.2 and the note under 10.1 | The quay the chart first proposed; one door in the bay's west side; a way on foot to Cobb's Flats | Three piers in a harbour of our own, where ships turn; one can cross from Timber Bay along our whole east side, 640 m; the shore path stops at our edge, for no land reaches Cobb's Flats yet |
 
@@ -303,5 +304,5 @@ These were open. We took the answer we would recommend, and drew it. Each can st
 | Does the road from the west ever open? | No | The same reason |
 | When may planes fly? | By day only, small ones | The runway passes close behind Fifth Street, the church and the hospital |
 | How bright are the streets at eleven? | Bright enough to walk everywhere in town; country stays dark | A player who cannot see the way does not come back at night |
-| Where do private yachts lie? | Off the park, and only a place is kept. The small marina of the world chart comes first, with room for a bigger one | It is the one deep corner without grain dust, cranes or trains, and the path to town is lit already |
+| Where exactly does the yacht quay stand? | Off the park, 14 m further east and 10 m further north than on the world chart, with room behind it for a bigger marina | It is the one deep corner without grain dust, cranes or trains, and the path to town is lit already |
 | What are the lots sold as? | Bare ground, with a board and pegs. The siding is laid only when somebody pays for it | A track that leads to an empty field looks like a mistake |

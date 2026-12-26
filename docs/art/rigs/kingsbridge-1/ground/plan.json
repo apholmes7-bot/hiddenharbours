@@ -650,6 +650,33 @@
     "bed": -5.9
    },
    {
+    "id": "dredge.kbr_yachts",
+    "name": "the berth on the yacht quay's outside and the way into it, for the great yacht of 104 m: 5.4 m at the lowest tide",
+    "poly": [
+     [
+      242,
+      -131
+     ],
+     [
+      358,
+      -131
+     ],
+     [
+      358,
+      -106
+     ],
+     [
+      336,
+      -76
+     ],
+     [
+      242,
+      -76
+     ]
+    ],
+    "bed": -7.75
+   },
+   {
     "id": "pond.kbr_logs",
     "name": "the log pond",
     "poly": [
@@ -18089,7 +18116,7 @@
   ]
  },
  "reserved": {
-  "rule": "ground kept free and already level, and water kept free and not dug. Corners go round against the clock from the south-west, in map metres. Nothing may be put on it before its own works are built",
+  "rule": "ground kept free and already level, and water kept free. Corners go round against the clock from the south-west, in map metres. Nothing may be put on it before its own works are built",
   "airfield": {
    "id": "reserve.kbr_airfield",
    "name": "ground kept for an airfield",
@@ -18490,7 +18517,7 @@
   "yachts": {
    "id": "reserve.kbr_yachts",
    "name": "water kept for a yacht quay and a marina",
-   "status": "kept free; not drawn and not dug",
+   "status": "kept free and not drawn; the berth on the quay's outside is dug to its depth, the marina is not",
    "quay": {
     "id": "reserve.kbr_yacht_quay",
     "what": "the yacht quay, 120 x 10 m; one ship on its outside",
@@ -18571,31 +18598,60 @@
     ]
    },
    "first": {
-    "what": "to be built first, in the water as it is; nothing is dug",
+    "what": "to be built first",
     "ship": {
-     "longest": 78,
-     "beam": 13,
-     "draws": 4,
+     "longest": 104,
+     "beam": 15.2,
+     "draws": 4.4,
      "or": "two of up to 50.3 m",
+     "port": "the second port of the three superyachts; their home port is New Scotland",
+     "yachts": [
+      {
+       "id": "boat.superyacht_58",
+       "long": 58,
+       "beam": 10.2,
+       "draws": 3,
+       "berth": 64,
+       "water_at_lowest_tide": 4
+      },
+      {
+       "id": "boat.superyacht_78",
+       "long": 78,
+       "beam": 13,
+       "draws": 3.8,
+       "berth": 86,
+       "water_at_lowest_tide": 4.8
+      },
+      {
+       "id": "boat.superyacht_104",
+       "long": 104,
+       "beam": 15.2,
+       "draws": 4.4,
+       "berth": 115,
+       "water_at_lowest_tide": 5.4
+      }
+     ],
+     "dredge": "dredge.kbr_yachts",
      "water": [
       [
-       244,
+       242,
        -130.5
       ],
       [
-       356,
+       358,
        -130.5
       ],
       [
-       356,
+       358,
        -118
       ],
       [
-       244,
+       242,
        -118
       ]
      ],
-     "bed": -7.474
+     "bed": -7.624,
+     "cubic_metres": 900
     },
     "boats": {
      "what": "one row along the quay's south side, bow or stern to a narrow float, for the deck stands up to 5.6 m above the water",
@@ -18784,30 +18840,7 @@
     }
    },
    "later": {
-    "what": "only when a yacht of 104 m is drawn, or more berths are wanted: the floats take the place of the first row",
-    "ship": {
-     "longest": 104,
-     "beam": 16,
-     "draws": 5,
-     "water": [
-      [
-       244,
-       -130.5
-      ],
-      [
-       356,
-       -130.5
-      ],
-      [
-       356,
-       -118
-      ],
-      [
-       244,
-       -118
-      ]
-     ]
-    },
+    "what": "only when more berths are wanted: the floats take the place of the first row",
     "berths": 31,
     "floats": [
      {
@@ -19174,34 +19207,6 @@
      }
     ],
     "dig": [
-     {
-      "id": "dig.kbr_yacht_ship",
-      "what": "under the great yacht and her way in",
-      "poly": [
-       [
-        238,
-        -131
-       ],
-       [
-        368,
-        -131
-       ],
-       [
-        398,
-        -112
-       ],
-       [
-        380,
-        -60
-       ],
-       [
-        238,
-        -60
-       ]
-      ],
-      "bed": -8.4,
-      "cubic_metres": 5300
-     },
      {
       "id": "dig.kbr_yacht_marina",
       "what": "under the floats",
@@ -31502,9 +31507,9 @@
    "file": "KingsbridgeSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG, 2240 x 1280",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 3087264,
-   "fileSha256": "0dff32717a9c7b9794b2ff147eb20a7914fcc028e3ca44060f036ba22ca04455",
-   "pixelsSha256": "59a4084515eb3d06f3913ef2138973b22236bedd6f4dd6694b254996c5b79966"
+   "fileBytes": 3089125,
+   "fileSha256": "4853cce9b9ea37ffafa9413655358b33da15c5a0630d4350a65ff64c8e9bdb2f",
+   "pixelsSha256": "66a3e8ed150cc432e1fdc17f304850d083d69712d42108bb857e6d1a6e097ba4"
   },
   "still": {
    "file": "KingsbridgeSeabed_StillTex_plan.png",
