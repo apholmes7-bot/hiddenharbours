@@ -101,6 +101,46 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>The ladder berth at St Peters takes the 12 m lobster boats: they lie clear of the dory at the pier
+        /// head and of the island boat, each at her own place.</summary>
+        [Test]
+        public void TheLadderBerthAtStPeters_TakesTheLobsterBoat_ClearOfEveryNeighbour()
+        {
+            var slot = Resources.Load<PlayerBerth>("PlayerBerths/StPetersLadder");
+            var head = Resources.Load<PlayerBerth>("PlayerBerths/StPetersHead");
+            BoatHullDef Named(string file) => AssetDatabase.LoadAssetAtPath<BoatHullDef>($"Assets/_Project/Data/Boats/{file}.asset");
+            HullFootprint Lying(PlayerBerth at, BoatHullDef hull) =>
+                HullFootprint.FromHeading(at.Centre(hull), at.Heading, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+            Assert.IsTrue(slot.Fits(Named("LobsterBoat")), "the lobster boat");
+            Assert.IsTrue(slot.Fits(Named("CapeIslander")), "the cape islander");
+
+            var neighbours = new List<(string Name, HullFootprint Lies)> { ("the dory at the head", Lying(head, Named("Dory"))) };
+            foreach (var guid in AssetDatabase.FindAssets("t:NpcPotDayDef", new[] { "Assets/_Project/Data/Traps" }))
+            {
+                var day = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.NpcPotDayDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (day.RegionSceneName != "StPeters") continue;
+                foreach (var g in AssetDatabase.FindAssets("t:BoatOwnerDef", new[] { "Assets/_Project/Data/Boats" }))
+                {
+                    var owner = AssetDatabase.LoadAssetAtPath<BoatOwnerDef>(AssetDatabase.GUIDToAssetPath(g));
+                    if (owner.Id == day.OwnerId)
+                        neighbours.Add((owner.Id, HullFootprint.FromHeading(day.BerthPosition, day.BerthHeadingDegrees,
+                            owner.Boat.LengthMeters, HullPresence.HalfBeamOf(owner.Boat))));
+                }
+            }
+            Assert.AreEqual(2, neighbours.Count, "premise: the dory and one island boat");
+            foreach (var hull in Hulls())
+            {
+                if (!slot.Fits(hull)) continue;
+                var her = Lying(slot, hull);
+                foreach (var next in neighbours)
+                {
+                    float gap = her.SignedGapTo(next.Lies);
+                    TestContext.WriteLine($"{hull.Id}: {gap:0.00} m to {next.Name}");
+                    Assert.GreaterOrEqual(gap, slot.Gap, $"{hull.Id} and {next.Name}");
+                }
+            }
+        }
+
         [Test]
         public void WorkingBerthsStayReservedForTheLocalFleet()
         {

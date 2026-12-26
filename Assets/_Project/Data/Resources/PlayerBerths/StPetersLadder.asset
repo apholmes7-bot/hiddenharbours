@@ -25,6 +25,8 @@ MonoBehaviour:
   NorthHead: 0
   Heading: 270
   Length: 12.9
-  HalfBeam: 2.4
+  HalfBeam: 2.55
   Draught: 1.4
   Roads: {x: 315, y: 0}
+  SizeNote: 2.55 m to a side takes the 12 m lobster boats and the mussel boat. The pier, the bed at
+    spring low, the dory at the pier head and the island boat at the landing leave them their room.
