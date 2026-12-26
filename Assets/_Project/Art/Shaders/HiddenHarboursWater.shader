@@ -4225,7 +4225,10 @@ Shader "HiddenHarbours/Water"
                 float2 d = (dot(_OceanSwellDir.xy, _OceanSwellDir.xy) > 1e-6)
                              ? _OceanSwellDir.xy : _WindDir.xy;
                 float2 baseDir = normalize(d + float2(0, 1e-4));
-                return BiasTowardShore(baseDir, ShoreSteerDir(worldXY), ShorewardWeight(depth));
+                float shoreward = ShorewardWeight(depth);
+                [branch] if (shoreward > 1e-4)   // under it BiasTowardShore hands baseDir back: no height is read out there
+                    baseDir = BiasTowardShore(baseDir, ShoreSteerDir(worldXY), shoreward);
+                return baseDir;
             }
 
             // ---- ROLLING OCEAN SWELL (the cohesion keystone) -------------------------------------------------
@@ -4276,7 +4279,10 @@ Shader "HiddenHarbours/Water"
                 float2 current = normalize(_FlowDir.xy + float2(1e-4, 0));
                 float2 blend   = lerp(current, wind, saturate(_FoamDriftWindVsCurrent));
                 float2 baseDir = normalize(blend + float2(1e-4, 1e-4));
-                return BiasTowardShore(baseDir, ShoreSteerDir(worldXY), ShorewardWeight(depth));
+                float shoreward = ShorewardWeight(depth);
+                [branch] if (shoreward > 1e-4)   // under it BiasTowardShore hands baseDir back: no height is read out there
+                    baseDir = BiasTowardShore(baseDir, ShoreSteerDir(worldXY), shoreward);
+                return baseDir;
             }
 
             // ---- foam DENSITY: how solid/widespread the foam reads, driven by sea-state (wind/roughness) -------
@@ -5133,6 +5139,31 @@ Shader "HiddenHarbours/Water"
                 height = 0.0; slopeXY = float2(0.0, 0.0); crestF = 0.0; primaryCos = 0.0;
             }
 
+            // The sea one step to each side of this pixel (+x, -x, +y, -y), kept once worked out: the caustics'
+            // focus, the caps' pinch foam and the drift lines ask at the same four points. hhTapStep is the step
+            // they were taken at (0 = not yet), so two dials set apart still get their own samples.
+            static float  hhTapStep = 0.0;
+            static float4 hhTapH  = 0.0;   // heights
+            static float4 hhTapSx = 0.0;   // slopes, x
+            static float4 hhTapSy = 0.0;   // slopes, y
+            void WaveFieldTaps(float2 worldXY, float stepM, float freqScale, FetchFactors fetch)
+            {
+                [branch] if (hhTapStep != stepM)
+                {
+                    float height, crestF, primaryCos;
+                    float2 slope;
+                    WaveFieldSample(Pixelize(worldXY + float2(stepM, 0.0)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.x = height; hhTapSx.x = slope.x; hhTapSy.x = slope.y;
+                    WaveFieldSample(Pixelize(worldXY - float2(stepM, 0.0)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.y = height; hhTapSx.y = slope.x; hhTapSy.y = slope.y;
+                    WaveFieldSample(Pixelize(worldXY + float2(0.0, stepM)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.z = height; hhTapSx.z = slope.x; hhTapSy.z = slope.y;
+                    WaveFieldSample(Pixelize(worldXY - float2(0.0, stepM)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.w = height; hhTapSx.w = slope.x; hhTapSy.w = slope.y;
+                    hhTapStep = stepM;
+                }
+            }
+
             // Scalar entry for field-only diagnostic passes; the runtime reuses the factors above.
             void WaveFieldSample(float2 worldXY, float freqScale, float fetch01,
                                  out float height, out float2 slopeXY, out float crestF, out float primaryCos)
@@ -5240,16 +5271,26 @@ Shader "HiddenHarbours/Water"
                     {
                         float k = trains[j].z * fs;
                         float theta = k * dot(trains[j].xy, worldXY) + phis[j];
-                        float thetaS = phis[j] - k * shoreMetres;   // the turned copy, as WaveFieldSample
-                        float c = lerp(sin(theta), sin(thetaS), turned) * (amplitude * k / steepest);
-                        if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); crestDir = trains[j].xy; }
+                        float sinHere = sin(theta);
+                        float cosHere = cos(theta);
+                        [branch] if (turned > 0.0)
+                        {
+                            float thetaS = phis[j] - k * shoreMetres;   // the turned copy, as WaveFieldSample
+                            float c = lerp(sin(theta), sin(thetaS), turned) * (amplitude * k / steepest);
+                            if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); crestDir = trains[j].xy; }
+                            sinHere = lerp(sinHere, sin(thetaS), turned);
+                            cosHere = lerp(cosHere, cos(thetaS), turned);
+                        }
+                        else   // the open sea: the copy would weigh 0
+                        {
+                            float c = sinHere * (amplitude * k / steepest);
+                            if (c > crest) { crest = c; faceCos = cosHere; crestDir = trains[j].xy; }
+                        }
                         // THE FOAM STAYS BEHIND THE CREST (_CapLife.y; twin: WhitecapCrestMath.HeldCrest): since runs
                         // 0 at the crest, 2 in the trough, 4 at the next crest, and at hold 0 this is the sine itself.
                         // It meets the next crest's rise without a step, and its face stays the crest's back. 0 skips it.
                         [branch] if (hold > 0.0)
                         {
-                            float sinHere = lerp(sin(theta), sin(thetaS), turned);
-                            float cosHere = lerp(cos(theta), cos(thetaS), turned);
                             float since = cosHere >= 0.0 ? 1.0 - sinHere : 3.0 + sinHere;
                             float held = (1.0 - (1.0 - hold) * since) * (amplitude * k / steepest);
                             if (held > crest) { crest = held; faceCos = max(cosHere, saturate(since)); crestDir = trains[j].xy; }
@@ -5431,6 +5472,19 @@ Shader "HiddenHarbours/Water"
                 float jxy = q * hxy;
                 float J = jxx * jyy - jxy * jxy;
                 return saturate(1.0 - J);
+            }
+
+            // The surface's pinch at this pixel, for the caps' foam and the drift lines alike.
+            float WavePinch01(float2 worldXY, float freqScale, FetchFactors fetch)
+            {
+                float h = max(_FoamConvergenceStep, 1e-3);
+                WaveFieldTaps(worldXY, h, freqScale, fetch);
+                // central differences of the ANALYTIC slope -> the second derivatives
+                // (hxy averaged from its two estimates, so symmetric by construction).
+                float hxx = (hhTapSx.x - hhTapSx.y) / (2.0 * h);
+                float hyy = (hhTapSy.z - hhTapSy.w) / (2.0 * h);
+                float hxy = ((hhTapSy.x - hhTapSy.y) + (hhTapSx.z - hhTapSx.w)) / (4.0 * h);
+                return ConvergenceGate(hxx, hyy, hxy, _FoamConvergencePinch);
             }
 
             // Painted-texture UV: pixelize the world position to the PPU grid, then scale to tiles/unit.
@@ -6031,7 +6085,9 @@ Shader "HiddenHarbours/Water"
                 // Since the one foam sheet (2026-11-19) the lace, the age tear, the threshold and the bands
                 // are the sheet's shared steps below, the SAME steps the shore line, the caps, the surf, the
                 // storm streaks and the convergence foam take; the wake's arithmetic is unchanged by the move.
-                stored = FoamSheetTear(stored, FoamSheetLace(worldXY), 1.0 - freshness, _HHHullWaveFoamAge.z);
+                // It only takes foam away, and the cover below is 0 at or under the threshold: no lace is read there.
+                [branch] if (stored > saturate(_WakeFoamThreshold))
+                    stored = FoamSheetTear(stored, FoamSheetLace(worldXY), 1.0 - freshness, _HHHullWaveFoamAge.z);
 
                 // A trail's fringe holds a lot of very faint foam; drawn in full it reads as a grey wash
                 // over the sea rather than as churn. Threshold it, soften the edge, and band it: the
@@ -7471,6 +7527,12 @@ Shader "HiddenHarbours/Water"
                 float h = FoamHash21(float2(idx, 3.7));
                 float h2 = FoamHash21(float2(idx, 11.3));
                 float d = abs(frac(ph) - 0.5 - (h - 0.5) * STORM_LANE_JITTER);
+                // BETWEEN THE LANES, past the widest a piece can swell to, there is none; and where the trim below has the
+                // whole say (share 1) a dropped lane has none either. No piece noise is read there.
+                float kept = step(saturate(_StormLaneVary.w), FoamHash21(float2(idx, 23.9)));
+                float widest = STORM_LANE_HALF * (_StormLaneVary.x > 0.0 ? 1.0 + abs(_StormLaneVary.y) : 1.0) + 1e-5;
+                [branch] if (d >= widest || (_StormLaneVary.x >= 1.0 && kept <= 0.0))
+                    return lerp(ridge, 0.0, saturate(_StormFoamLaneForm.x));
                 float broken = saturate(_StormFoamLaneForm.z) - (h2 > STORM_LANE_LONG ? STORM_LANE_LONG_EASE : 0.0);
                 float s = FoamValueNoise(float2(laneAlong * max(_StormFoamLaneForm.y, 1e-3) + h2 * 17.0,
                                                 idx * 1.37 + t * _FoamEvolveSpeed));
@@ -7489,7 +7551,6 @@ Shader "HiddenHarbours/Water"
                     float pieceT = smoothstep(brokenT, brokenT + STORM_LANE_TAPER, sT);
                     float swell = FoamValueNoise(float2(laneAlong * pieces * STORM_LANE_SWELL_FREQ + h * 31.0, idx * 2.11));
                     float halfW = STORM_LANE_HALF * pieceT * lerp(1.0 - _StormLaneVary.y, 1.0 + _StormLaneVary.y, swell);
-                    float kept = step(saturate(_StormLaneVary.w), FoamHash21(float2(idx, 23.9)));
                     float trimmed = pow(saturate(1.0 - d / max(halfW, 1e-3)), 2.0) * pieceT
                                   * lerp(1.0 - STORM_LANE_VARY, 1.0, h) * kept;
                     lane = lerp(lane, trimmed, saturate(_StormLaneVary.x));
@@ -7512,6 +7573,11 @@ Shader "HiddenHarbours/Water"
                 else
                     blow = blow * blow;                      // ease-in: they belong to a real wind, not a breeze
                 if (blow <= 0.001)
+                    return 0.0;
+                // Where the one foam sheet alone draws the lanes (_FoamSheetStorm.x 1) it draws nothing at or under its
+                // threshold: a blow whose strongest lane would not pass it has none to work out.
+                [branch] if (_FoamSheetStorm.x >= 1.0
+                             && blow * saturate(_StormFoamLaneStrength) * _FoamSheetStorm.y <= saturate(_WakeFoamThreshold))
                     return 0.0;
 
                 // wind aniso basis (same idiom as the whitecaps): keep along-wind, compress cross-wind.
@@ -7657,21 +7723,7 @@ Shader "HiddenHarbours/Water"
                 // is unreachable at the shipped default.
                 if (_DriftLineConvergence > 0.001)
                 {
-                    float de = max(_FoamConvergenceStep, 1e-3);
-                    float dhpx, dhmx, dhpy, dhmy, dcrF, dprF;
-                    float2 dspx, dsmx, dspy, dsmy;
-                    WaveFieldSample(Pixelize(worldXY + float2(de, 0.0)), waveFreqScale, waveFetchFactors,
-                                    dhpx, dspx, dcrF, dprF);
-                    WaveFieldSample(Pixelize(worldXY - float2(de, 0.0)), waveFreqScale, waveFetchFactors,
-                                    dhmx, dsmx, dcrF, dprF);
-                    WaveFieldSample(Pixelize(worldXY + float2(0.0, de)), waveFreqScale, waveFetchFactors,
-                                    dhpy, dspy, dcrF, dprF);
-                    WaveFieldSample(Pixelize(worldXY - float2(0.0, de)), waveFreqScale, waveFetchFactors,
-                                    dhmy, dsmy, dcrF, dprF);
-                    float dHxx = (dspx.x - dsmx.x) / (2.0 * de);
-                    float dHyy = (dspy.y - dsmy.y) / (2.0 * de);
-                    float dHxy = ((dspx.y - dsmx.y) + (dspy.x - dsmy.x)) / (4.0 * de);
-                    float conv = ConvergenceGate(dHxx, dHyy, dHxy, _FoamConvergencePinch);
+                    float conv = WavePinch01(worldXY, waveFreqScale, waveFetchFactors);
                     lanes *= lerp(1.0, conv, saturate(_DriftLineConvergence));
                 }
 
@@ -7793,11 +7845,6 @@ Shader "HiddenHarbours/Water"
                 hhWorldDx /= max(_HHWaterStride, 1.0);
                 hhWorldDy /= max(_HHWaterStride, 1.0);
 
-                // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
-                // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the
-                // cost note on WaveFieldSample). Exactly 1, and not one texture tap, while the model is off.
-                float waveFetch01 = FetchMarch01(worldXY);
-                FetchFactors waveFetchFactors = FetchFactorsFrom(waveFetch01, SwellShelter01(worldXY));
                 // THE SEA'S REACH: a pool the falling tide has cut off gets none of the sea's swell. Zeroing
                 // the fetch factors zeroes every wave-field read below (lift, slope, crests, the swell read);
                 // the surf, the wash and the fringe are gated by name further down. Exactly 1 when unbound.
@@ -7805,16 +7852,6 @@ Shader "HiddenHarbours/Water"
             #if defined(HH_SHALLOWS_FLOOR)
                 hhPondTufts = seaReach == 0.0 ? saturate(_PondTuftDensity) : 0.0;
             #endif
-                waveFetchFactors.low *= seaReach;
-                waveFetchFactors.high *= seaReach;
-                float waveFetchEnv = FetchFactorAt(waveFetchFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));
-                // The SHORE's fetch: what the surf, the wash and the drawn edge read. It is this pixel's own
-                // envelope until the surf block below moves it to the probe point a bore was born near.
-                FetchFactors surfFetchFactors = waveFetchFactors;
-                float surfFetchEnv = waveFetchEnv;
-                // The BORE's fetch: the same read without the lee's ramp (the surf block below).
-                FetchFactors surfBoreFactors = waveFetchFactors;
-                float surfBoreEnv = waveFetchEnv;
 
                 // ---- layer 2 surface (computed first; warps the coords every other layer reads) -------------
                 // ADR 0027 #9: the octaves' shoal depth — ONE guarded, STILL (unwarped) seabed read. The
@@ -7872,6 +7909,27 @@ Shader "HiddenHarbours/Water"
                 float swashEdgeReach = max(saturate(_SwashMaxEdgeShift) * step(1e-6, saturate(_SwashEdgeShift)),
                                            saturate(_SwashMaxEdgeShift) * saturate(_SurfRunUpStrength));
                 clip(depth + swashEdgeReach + 1e-4);
+                // DRY GROUND STOPS HERE. The clip only throws the colour away: a card may still work through the whole
+                // fragment for a clipped pixel. So everything below runs on the same test, down to the return (the body
+                // is left where it stood, not indented). The marches wait for it too: nothing above reads them.
+                half4 shown = half4(0.0, 0.0, 0.0, 0.0);
+                [branch] if (depth + swashEdgeReach + 1e-4 >= 0.0)
+                {
+                // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
+                // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the
+                // cost note on WaveFieldSample). Exactly 1, and not one texture tap, while the model is off.
+                float waveFetch01 = FetchMarch01(worldXY);
+                FetchFactors waveFetchFactors = FetchFactorsFrom(waveFetch01, SwellShelter01(worldXY));
+                waveFetchFactors.low *= seaReach;
+                waveFetchFactors.high *= seaReach;
+                float waveFetchEnv = FetchFactorAt(waveFetchFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));
+                // The SHORE's fetch: what the surf, the wash and the drawn edge read. It is this pixel's own
+                // envelope until the surf block below moves it to the probe point a bore was born near.
+                FetchFactors surfFetchFactors = waveFetchFactors;
+                float surfFetchEnv = waveFetchEnv;
+                // The BORE's fetch: the same read without the lee's ramp (the surf block below).
+                FetchFactors surfBoreFactors = waveFetchFactors;
+                float surfBoreEnv = waveFetchEnv;
 
                 // ---- ORGANIC SHORE FRINGE (LOOK-ONLY prototype; cosmetic depthC — ADR 0012) ------------------
                 // A revertible, defaults-off wiggle so the visible water-meets-land edge reads like a natural
@@ -7884,7 +7942,9 @@ Shader "HiddenHarbours/Water"
                 float shoreEdge = 1.0 - smoothstep(0.0, max(_ShoreNoiseBand, 1e-3), abs(depth));  // 1 at edge -> 0 outside the band
                 // Pixel-grid-quantized value noise (organic SHAPE at the pixel scale, not sub-pixel smoothness —
                 // the pixelization principle, ADR 0010 (2)); reuse the existing Pixelize + ValueNoise helpers.
-                float shoreN = ValueNoise(Pixelize(worldXY) * max(_ShoreNoiseScale, 1e-3)) - 0.5;  // -0.5..0.5
+                float shoreN = 0.0;
+                [branch] if (shoreEdge > 0.0 || seaReach < 1.0)   // elsewhere both reads below multiply it by 0
+                    shoreN = ValueNoise(Pixelize(worldXY) * max(_ShoreNoiseScale, 1e-3)) - 0.5;  // -0.5..0.5
                 // ---- SLOPE-AWARE shore cosmetics (owner playtest 2026-07-23: "shoreline looks a bit
                 // swirly"). The fringe wiggle and the beach swash below offset a cosmetic DEPTH, so their
                 // VISIBLE contour excursion is amplitude ÷ the local beach slope — slope-blind constants
@@ -7897,8 +7957,9 @@ Shader "HiddenHarbours/Water"
                 // gradient taps don't run on open water.
                 float shoreCosmeticReach = max(max(_ShoreNoiseBand, 1e-3),
                                                max(_FoamWidth, 1e-3) * 2.0 + abs(_SwashAmplitude));
-                float shoreSlope = (depth < shoreCosmeticReach)
-                                       ? saturate(SeabedSlopeMag(worldXY)) : 1.0;
+                float shoreSlope = 1.0;
+                [branch] if (depth < shoreCosmeticReach)
+                    shoreSlope = saturate(SeabedSlopeMag(worldXY));
                 // ⚠️ The FRINGE NOISE keeps the RAW slope, deliberately. Flooring it here would put the
                 // 2026-07-23 "swirly shoreline" defect straight back on the flats: that defect was chaotic
                 // noise painting metres-wide worm tongues, and on a near-flat bar a floored slope is exactly
@@ -8742,6 +8803,10 @@ Shader "HiddenHarbours/Water"
                 // washEdgeQ: how far inside the DRAWN edge this pixel stands, in metres of level (>= 0 = wet).
                 float washEdgeQ  = depth + edgeSwash;
                 if (!leftFoamOnly) clip(depth + edgeSwash + 1e-4);   // a left-foam pixel has leftFoamQ >= 0
+                // THE DRAWN EDGE STOPS THE WORK TOO: the sand between the swash's reach and the edge ends here, on the
+                // clip's own test (not indented either, down to the return).
+                [branch] if (leftFoamOnly || depth + edgeSwash + 1e-4 >= 0.0)
+                {
 
                 // ---- THE RUN-UP WASH (owner clip review 2026-11-15) -------------------------------------
                 // On the sand the bore's run-up drew the whitewater as an OPAQUE posterized sheet: its low
@@ -9743,18 +9808,11 @@ Shader "HiddenHarbours/Water"
                     if (_CausticCurvatureBlend > 0.001)
                     {
                         float ce = max(_CausticCurvatureStep, 1e-3);
-                        float chx1 = 0.0, chx0 = 0.0, chy1 = 0.0, chy0 = 0.0, ccrestT, cprimT;
-                        float2 cslopeT;
+                        float chx1 = 0.0, chx0 = 0.0, chy1 = 0.0, chy0 = 0.0;
                         [branch] if (swellKeep > 0.0)   // at 0 the yield below makes all four 0
                         {
-                        WaveFieldSample(Pixelize(worldXY + float2(ce, 0.0)), waveFreqScale, waveFetchFactors,
-                                        chx1, cslopeT, ccrestT, cprimT);
-                        WaveFieldSample(Pixelize(worldXY - float2(ce, 0.0)), waveFreqScale, waveFetchFactors,
-                                        chx0, cslopeT, ccrestT, cprimT);
-                        WaveFieldSample(Pixelize(worldXY + float2(0.0, ce)), waveFreqScale, waveFetchFactors,
-                                        chy1, cslopeT, ccrestT, cprimT);
-                        WaveFieldSample(Pixelize(worldXY - float2(0.0, ce)), waveFreqScale, waveFetchFactors,
-                                        chy0, cslopeT, ccrestT, cprimT);
+                            WaveFieldTaps(worldXY, ce, waveFreqScale, waveFetchFactors);
+                            chx1 = hhTapH.x; chx0 = hhTapH.y; chy1 = hhTapH.z; chy0 = hhTapH.w;
                         }
                         // The taps read the SAME yielded field as the centre (waveHeight carries swellKeep):
                         // a raw tap around a yielded centre is a false curvature, and a raw field in the
@@ -9934,6 +9992,15 @@ Shader "HiddenHarbours/Water"
                 // shoreSlope (computed with the fringe above) turns the swash's depth amplitude into a
                 // CONTOUR excursion in metres — on a gently painted bar the run-up no longer sweeps a
                 // metres-wide worm tongue (the 2026-07-23 swirl defect); a steep edge keeps today's look.
+                // NOT WORKED OUT WHERE NONE OF IT IS LEFT: on a shore the wash owns and in a cut-off pool its cover is
+                // multiplied by exactly 0 below, and past the swash's reach, the bore's run-up and the dither together
+                // its band is empty. (A tone cut of 0 would draw a cover of 0, so with one it always runs. The body
+                // is left where it stood, not indented.)
+                float fringeFar = swashReach + max(surfRunUpM, 0.0) + abs(_FoamEdgeDither);
+                [branch] if (ShoreToneHard(0.0) > 0.0
+                             || (seaReach > 0.0 && depthC < fringeFar
+                                 && washPresenceSea * step(0.001, _WashLineOpacity) < 1.0))
+                {
                 // B1 FRINGE DEPTH BEGIN
                 // Reuse the EDGE's reference-depth domain: a local break gate leaves the wide
                 // offshore fringe white. Only foam moves here; the exact edge/clip above is settled.
@@ -10066,6 +10133,7 @@ Shader "HiddenHarbours/Water"
                     col.rgb = lerp(col.rgb, fringeFoam, foamCoverage * _FoamColor.a);
                     col.a = max(col.a, foamCoverage * _FoamColor.a);
                 }
+                }   // NOT WORKED OUT WHERE NONE OF IT IS LEFT
 
                 if (_HHCurlEnabled > 0.5)
                 {
@@ -10489,7 +10557,27 @@ Shader "HiddenHarbours/Water"
                 // drifts WITH the body (the foam drift blend, not a counter-scroll); and it is preferentially
                 // placed on the swell CRESTS so the foam rides the rolling swell. All col.rgb-only dressing.
                 // Every cap below ends in saturate(dt): where the depth key is 0 none can draw, so none is worked out.
-                [branch] if (_Roughness > 0.01 && dt > 0.0)
+                // NOR WHERE NONE CAN PASS THE SHEET. With the caps all in the one foam sheet (_FoamSheetCaps.x 1) a cap
+                // at or under its threshold draws exactly nothing. The most a whole cap can hand it is the wave gate
+                // times the depth key times capLift: the clumps raise it by a quarter of their strength at most, the
+                // sheet's amount scales it, and every other step only takes away. So a sea near glass, and the thin
+                // water at the edge, have no caps to work out at all.
+                bool capsAllSheet = _FoamSheetCaps.x >= 1.0;
+                float capLift = (1.0 + 0.25 * saturate(_FoamClumpStrength)) * max(_FoamSheetCaps.y, 0.0);
+                float capMost = smoothstep(_WhitecapOnsetAmp * 0.1, max(_WhitecapOnsetAmp, 1e-3), _WaveFieldParams.z)
+                              * saturate(dt) * capLift;
+                bool capsDraw = _Roughness > 0.01 && dt > 0.0
+                             && (!trainsLive || !capsAllSheet || capMost > saturate(_WakeFoamThreshold));
+                // THE PINCH IS ASKED FIRST. A wind at or under _CapCrest.z breaks no crest (`on` is 0 in CapOnCrest and
+                // CapLip), which leaves the pinch foam alone: where that is too faint too, the rest is not worked out.
+                float capPinch = 0.0;
+                [branch] if (capsDraw && trainsLive && _FoamConvergenceStrength > 0.001)
+                    capPinch = WavePinch01(worldXY, waveFreqScale, waveFetchFactors)
+                             * saturate(_FoamConvergenceStrength);
+                capsDraw = capsDraw && (!trainsLive || !capsAllSheet || _CapCrest.x < 1.0
+                                        || saturate(_Roughness) > _CapCrest.z
+                                        || capPinch * capMost > saturate(_WakeFoamThreshold));
+                [branch] if (capsDraw)
                 {
                     // wind-aligned anisotropic basis: keep the along-wind axis, COMPRESS the cross-wind axis
                     // by _FoamStreakStretch so a round noise cell reads as a streak stretched down the wind.
@@ -10567,32 +10655,6 @@ Shader "HiddenHarbours/Water"
                     // peak opacity ceiling for a NEWBORN cap (replaces the old hard 0.6); the milky residual
                     // sits below it.
                     float capPeak = saturate(_WhitecapPeakDensity);
-
-                    // ---- FOAM CLUMPING (owner mandate: rafts + windrows, not an even sprinkle) ----------------
-                    // A second, much BROADER and SLOWER evolving field REDISTRIBUTES the cap coverage so the
-                    // foam gathers into patches with bare water between, instead of speckling uniformly. It is
-                    // stretched along the WIND like the caps (windrows are wind-aligned lanes) and sampled on
-                    // the same drifted coord (wp = worldXY + capDrift) so the rafts TRAVEL with the foam and
-                    // reorient as the weather wanders. Evolves at 0.35x the foam boil rate — big rafts morph
-                    // slower than the flecks riding them (a documented shaping constant, like the lifecycle's
-                    // band edges). Reuses EvolvingField + Pixelize: no new noise machinery, pixel-art faithful
-                    // (§3). col.rgb/col.a foam dressing ONLY — never depth/clip()/dt/_WaterLevel/the sim
-                    // (P1 integrity, CLAUDE.md rule 5). _FoamClumpStrength = 0 is an EXACT passthrough.
-                    float clumpGate = 1.0;
-                    if (_FoamClumpStrength > 0.001)
-                    {
-                        float2 clumpAniso = float2(dot(wp, wdir), dot(wp, wperp) * max(_FoamClumpStretch, 1.0));
-                        float clumpField = EvolvingField(clumpAniso, float2(0, 0), max(_FoamClumpScale, 1e-4),
-                                                         _FoamEvolveSpeed * 0.35, t);
-                        // A soft patch mask around the evolving field's midline (its values centre on ~0.5, so
-                        // the 0.35..0.65 band yields roughly half patch coverage at full strength): high field
-                        // = a foam raft, low field = the clear lane between windrows.
-                        float patch = smoothstep(0.35, 0.65, clumpField);
-                        // REDISTRIBUTE rather than merely thin: in-patch coverage lifts x1.25 (denser hearts —
-                        // the caller saturates), between-patch coverage falls toward bare water, the whole gate
-                        // dialed by the master strength so 0 = today's even sprinkle.
-                        clumpGate = lerp(1.0, patch * 1.25, saturate(_FoamClumpStrength));
-                    }
 
                     float capOpacity;
                     // 0 = a fresh break (white), 1 = milky residual (walked toward the palette's blues).
@@ -10692,7 +10754,7 @@ Shader "HiddenHarbours/Water"
                             // local height kept every cap shut, so inside a patch w of the onset height is added to
                             // the local height too. x 0 skips it, bit-exact.
                             float ccLiftPatch = 0.0;
-                            [branch] if (_CapCrestLift.x > 0.0)
+                            [branch] if (_CapCrestLift.x > 0.0 && saturate(_Roughness) < max(_CapCrest.w, _CapCrest.z + 1e-3))
                             {
                                 ccLiftPatch = (1.0 - smoothstep(_CapCrest.z, max(_CapCrest.w, _CapCrest.z + 1e-3), saturate(_Roughness)))
                                             * smoothstep(saturate(_CapCrestLift.z), 1.0,
@@ -10735,24 +10797,7 @@ Shader "HiddenHarbours/Water"
                         }
                         if (_FoamConvergenceStrength > 0.001)
                         {
-                            float fe = max(_FoamConvergenceStep, 1e-3);
-                            float chpx, chmx, chpy, chmy, ccrF, cprF;
-                            float2 cspx, csmx, cspy, csmy;
-                            WaveFieldSample(Pixelize(worldXY + float2(fe, 0.0)), waveFreqScale, waveFetchFactors,
-                                            chpx, cspx, ccrF, cprF);
-                            WaveFieldSample(Pixelize(worldXY - float2(fe, 0.0)), waveFreqScale, waveFetchFactors,
-                                            chmx, csmx, ccrF, cprF);
-                            WaveFieldSample(Pixelize(worldXY + float2(0.0, fe)), waveFreqScale, waveFetchFactors,
-                                            chpy, cspy, ccrF, cprF);
-                            WaveFieldSample(Pixelize(worldXY - float2(0.0, fe)), waveFreqScale, waveFetchFactors,
-                                            chmy, csmy, ccrF, cprF);
-                            // central differences of the ANALYTIC slope -> the second derivatives
-                            // (hxy averaged from its two estimates — symmetric by construction).
-                            float convHxx = (cspx.x - csmx.x) / (2.0 * fe);
-                            float convHyy = (cspy.y - csmy.y) / (2.0 * fe);
-                            float convHxy = ((cspx.y - csmx.y) + (cspy.x - csmy.x)) / (4.0 * fe);
-                            float conv = ConvergenceGate(convHxx, convHyy, convHxy, _FoamConvergencePinch)
-                                       * saturate(_FoamConvergenceStrength);
+                            float conv = capPinch;   // taken before the block
                             float convPart = capMilkyT * conv;
                             // THE ONE FOAM SHEET (2026-11-19): the pinch says WHERE and HOW MUCH; its texture is
                             // the sheet's lace (the caps' sheet step below tears it), not the cap field's own
@@ -10793,6 +10838,36 @@ Shader "HiddenHarbours/Water"
                         float capMilkyOpacity = capMask * lerp(0.45, capPeak, capDens); // milky residual (scales gently with sea-state)
                         capOpacity = saturate(max(capMilkyOpacity, capMask * capSolid));
                     }
+
+                    // The same bound for the cap that stands here: one that cannot pass the threshold even in the heart
+                    // of a clump draws nothing, so its clumps, its lace and its colour are not worked out.
+                    [branch] if (!capsAllSheet || capOpacity * capLift > saturate(_WakeFoamThreshold))
+                    {
+                    // ---- FOAM CLUMPING (owner mandate: rafts + windrows, not an even sprinkle) ----------------
+                    // A second, much BROADER and SLOWER evolving field REDISTRIBUTES the cap coverage so the
+                    // foam gathers into patches with bare water between, instead of speckling uniformly. It is
+                    // stretched along the WIND like the caps (windrows are wind-aligned lanes) and sampled on
+                    // the same drifted coord (wp = worldXY + capDrift) so the rafts TRAVEL with the foam and
+                    // reorient as the weather wanders. Evolves at 0.35x the foam boil rate — big rafts morph
+                    // slower than the flecks riding them (a documented shaping constant, like the lifecycle's
+                    // band edges). Reuses EvolvingField + Pixelize: no new noise machinery, pixel-art faithful
+                    // (§3). col.rgb/col.a foam dressing ONLY — never depth/clip()/dt/_WaterLevel/the sim
+                    // (P1 integrity, CLAUDE.md rule 5). _FoamClumpStrength = 0 is an EXACT passthrough.
+                    float clumpGate = 1.0;
+                    if (_FoamClumpStrength > 0.001)
+                    {
+                        float2 clumpAniso = float2(dot(wp, wdir), dot(wp, wperp) * max(_FoamClumpStretch, 1.0));
+                        float clumpField = EvolvingField(clumpAniso, float2(0, 0), max(_FoamClumpScale, 1e-4),
+                                                         _FoamEvolveSpeed * 0.35, t);
+                        // A soft patch mask around the evolving field's midline (its values centre on ~0.5, so
+                        // the 0.35..0.65 band yields roughly half patch coverage at full strength): high field
+                        // = a foam raft, low field = the clear lane between windrows.
+                        float patch = smoothstep(0.35, 0.65, clumpField);
+                        // REDISTRIBUTE rather than merely thin: in-patch coverage lifts x1.25 (denser hearts —
+                        // the caller saturates), between-patch coverage falls toward bare water, the whole gate
+                        // dialed by the master strength so 0 = today's even sprinkle.
+                        clumpGate = lerp(1.0, patch * 1.25, saturate(_FoamClumpStrength));
+                    }
                     // FOAM CLUMPING: gather the coverage into the rafts/windrows (both paths; see the gate
                     // above). The saturate bounds the x1.25 in-patch lift so the lerp below never overshoots.
                     // ---- the SEAM fades the caps (ADR 0023 §"Whitecap salience retune") -------------------
@@ -10832,6 +10907,7 @@ Shader "HiddenHarbours/Water"
                     // col.rgb, the lit water under the cap (W4-1 C2).
                     col.rgb = lerp(col.rgb, FoamAgedColor(capAge01, _FoamColor.rgb, _CapAgeStrength, col.rgb),
                                    capOpacity);
+                    }   // the cap that can pass the threshold
                 }
 
                 // ---- ADVECTED FOAM BUFFER (ADR 0027 #6): the wake, as a mark left on the sea ----------------
@@ -11028,7 +11104,7 @@ Shader "HiddenHarbours/Water"
                     float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * hullKeep;
                     float stormJoin = saturate(_FoamSheetStorm.x);
                     col.rgb += _FoamColor.rgb * stormAmount * 0.25 * (1.0 - stormJoin);
-                    if (stormAmount > 0.0)
+                    [branch] if (stormAmount * _FoamSheetStorm.y > saturate(_WakeFoamThreshold))   // under it the sheet draws nothing
                     {
                         float stormAge01 = saturate(_FoamSheetStorm.z);
                         // the trimmed lanes' ages spread by z: a piece's thick heart younger, its tapered ends
@@ -11268,7 +11344,10 @@ Shader "HiddenHarbours/Water"
                 }
 
                 if (leftFoamOnly) col.a = leftFoamA * _SurfColor.a;
-                return col;
+                shown = col;
+                }   // the drawn edge
+                }   // DRY GROUND STOPS HERE
+                return shown;
             }
 
             // ==== THE DISPLACED VERTEX STAGE (ADR 0023) ===============================================
@@ -11517,6 +11596,8 @@ Shader "HiddenHarbours/Water"
             #pragma multi_compile_local _ _USE_HEIGHTTEX
             #pragma multi_compile_instancing
 
+            // One case is not the mesh's own: a trough on a steep bank with the land below it on the screen can lay
+            // wet sea behind dry ground, and here the nearest sheet is kept even if dry. No weather at hand has shown it.
             void fragGround(Varyings IN, out float4 ground : SV_Target0, out float4 steps : SV_Target1)
             {
                 float2 liftStep = ArtCellGradients(IN);

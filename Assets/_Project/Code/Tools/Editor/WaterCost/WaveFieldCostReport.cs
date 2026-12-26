@@ -32,11 +32,12 @@ namespace HiddenHarbours.Tools.Editor
 
         /// <summary>Fragment-side <c>WaveFieldSample()</c> call sites, counted from the shader by hand
         /// and re-counted by <see cref="CountCallSites"/> so this constant cannot rot silently:
-        /// 1 main sample + 4 caustic-curvature taps + 4 foam-convergence taps + 1 bore birth read
+        /// 1 main sample + 4 side samples shared by the caustics, the caps and the drift lines (4 more
+        /// where <c>_CausticCurvatureStep</c> and <c>_FoamConvergenceStep</c> differ) + 1 bore birth read
         /// (<c>WaveFieldSampleAt</c>, the time-shifted crest factor at the break line — ADR 0040
         /// revision 3; skipped at <c>BoreSetStrength 0</c>, but an unrolled train loop is paid for when
         /// its gate is open, so it is counted).</summary>
-        private const int ExpectedFragmentCallSites = 10;
+        private const int ExpectedFragmentCallSites = 6;
 
         [MenuItem("Hidden Harbours/Dev/Wave-field cost report", priority = 80)]
         public static void Run() => Debug.Log(BuildReport());
