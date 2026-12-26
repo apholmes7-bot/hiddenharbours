@@ -69,10 +69,11 @@ namespace HiddenHarbours.Tests.RigBaking
             finally { Object.DestroyImmediate(built.Mesh); }
         }
 
-        [Test]
-        public void MainHullWithoutRoles_KeepsTwoWideUvAndCommittedMeshBytes()
+        /// <summary>A boat baked with today's bake keeps every byte.</summary>
+        [TestCase("lobsterBoat")]
+        public void MainHullWithoutRoles_KeepsTwoWideUvAndCommittedMeshBytes(string key)
         {
-            var hull = HullMeshFleet.Get("coastalPacket");   // the cape carried this until her redraw gave her roles
+            var hull = Pass3Hulls.First(h => h.Key == key);
             var data = Extract(hull, out var host);
             using (host)
             {

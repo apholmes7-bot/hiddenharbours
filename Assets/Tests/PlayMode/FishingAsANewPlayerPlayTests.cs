@@ -1,0 +1,799 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+using HiddenHarbours.App;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
+using HiddenHarbours.Economy;
+using HiddenHarbours.Fishing;
+using HiddenHarbours.Player;
+using HiddenHarbours.World;
+using HiddenHarbours.Tests.Support;
+using Key = UnityEngine.InputSystem.Key;
+using Object = UnityEngine.Object;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>
+    /// <b>Every kind of fishing a new game offers at St Peters, worked with a test keyboard and mouse</b> in the
+    /// shipped scene: the shovel and the clams, a mussel bed, the rod from the dory, a pot set, hauled and worked,
+    /// and the things he puts down. Only the walking is skipped: he is stood where the work is. Everything after
+    /// that is a key or the mouse through the game's own reads.
+    ///
+    /// <para>The save is in memory. Pictures and film frames are written only when <c>HH_FISH_AUDIT</c> names a
+    /// folder and there is a graphics device; the checks run without either.</para>
+    /// </summary>
+    public class FishingAsANewPlayerPlayTests
+    {
+        private const string StPeters = "StPeters", NineMileCreek = "NineMileCreek";
+        private const string NineMileCreekId = "region.nine_mile_creek", StPetersId = "region.st_peters";
+        private const string RodId = "tool.st_peters.rod", ShovelId = "tool.st_peters.shovel", BucketId = "container.st_peters.bucket";
+        private const int ShotW = 1280, ShotH = 720;
+
+        private readonly HashSet<GameObject> _resident = new HashSet<GameObject>();
+        private readonly StringBuilder _log = new StringBuilder();
+        private readonly List<string> _said = new List<string>();
+        private Keyboard _keys;
+        private Mouse _mouse;
+        private InputSettings _savedSettings, _testSettings;
+        private MemorySave _save;
+        private Transform _player;
+        private ControlSwitcher _switcher;
+        private CarryHands _hands;
+        private Camera _cam;
+        private RenderTexture _rt;
+        private string _out;
+        private string _film;
+        private int _filmFrame, _filmTick;
+        private FishingState _rod;
+        private int _caught, _sentBack;
+        private bool _autoBound;
+        // The canvases that live on between cases, as they were before a picture was taken of them.
+        private readonly List<(Canvas Canvas, int Order, int Layer, float Distance)> _overlays =
+            new List<(Canvas, int, int, float)>();
+
+        private sealed class MemorySave : ISaveService
+        {
+            public MemorySave(SaveData data) { Current = data; }
+            public SaveData Current { get; }
+            public bool GetFlag(string key)
+            {
+                foreach (SaveFlag f in Current.OnboardingFlags) if (f.Key == key) return f.Value;
+                return false;
+            }
+            public void SetFlag(string key, bool value)
+            {
+                Current.OnboardingFlags.RemoveAll(f => f.Key == key);
+                Current.OnboardingFlags.Add(new SaveFlag(key, value));
+            }
+            public void Save() { }
+        }
+
+        private void OnNotice(DevNotice n) { _said.Add(n.Text); Say("  he is told: " + n.Text); }
+        private void OnVoice(InnerVoiceCue v) => Say($"  he thinks: {v.CueId} {v.Name}");
+        private void OnCaught(FishCaught e) { _caught++; Say($"  into a hold: {e.Item}"); }
+        private void OnHand(CatchLanded e) { _caught++; Say($"  into his hand: {e.Item}"); }
+        private void OnBack(UnlicensedCatchReleased e) { _sentBack++; Say($"  went back, no licence: {e.Item}"); }
+        private void OnRod(FishingStateChanged e)
+        {
+            if (e.State.Phase != _rod.Phase) Say($"  rod {_rod.Phase} -> {e.State.Phase} t {Time.time:0.0} {e.State.DisplayName} {e.State.WeightKg:0.00} kg");
+            _rod = e.State;
+        }
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            foreach (GameObject go in PersistentRoots()) _resident.Add(go);
+            // An unfocused editor drops key state; a runtime copy of the settings that ignores focus is put in
+            // for this test only and taken out again after.
+            _savedSettings = InputSystem.settings;
+            _testSettings = Object.Instantiate(_savedSettings);
+            _testSettings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            _testSettings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            InputSystem.settings = _testSettings;
+            _keys = InputSystem.AddDevice<Keyboard>();
+            _mouse = InputSystem.AddDevice<Mouse>();
+            _keys.MakeCurrent();
+            _mouse.MakeCurrent();
+            _out = System.Environment.GetEnvironmentVariable("HH_FISH_AUDIT");
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) _out = null;
+            if (!string.IsNullOrEmpty(_out)) Directory.CreateDirectory(_out);
+            EventBus.Subscribe<DevNotice>(OnNotice);
+            EventBus.Subscribe<InnerVoiceCue>(OnVoice);
+            EventBus.Subscribe<FishCaught>(OnCaught);
+            EventBus.Subscribe<CatchLanded>(OnHand);
+            EventBus.Subscribe<UnlicensedCatchReleased>(OnBack);
+            EventBus.Subscribe<FishingStateChanged>(OnRod);
+            yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Time.captureDeltaTime = 0f;
+            if (_autoBound) { NpcPotBoats.AutoBind = false; _autoBound = false; }
+            EventBus.Unsubscribe<DevNotice>(OnNotice);
+            EventBus.Unsubscribe<InnerVoiceCue>(OnVoice);
+            EventBus.Unsubscribe<FishCaught>(OnCaught);
+            EventBus.Unsubscribe<CatchLanded>(OnHand);
+            EventBus.Unsubscribe<UnlicensedCatchReleased>(OnBack);
+            EventBus.Unsubscribe<FishingStateChanged>(OnRod);
+            if (!string.IsNullOrEmpty(_out))
+                File.WriteAllText(Path.Combine(_out, TestContext.CurrentContext.Test.Name + ".txt"), _log.ToString());
+            _log.Clear(); _said.Clear(); _film = null; _rod = default; _caught = _sentBack = 0;
+            foreach ((Canvas canvas, int order, int layer, float distance) in _overlays)
+            {
+                if (canvas == null) continue;
+                canvas.worldCamera = null;
+                canvas.planeDistance = distance;
+                canvas.sortingLayerID = layer;
+                canvas.sortingOrder = order;
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            }
+            _overlays.Clear();
+            if (_cam != null) _cam.targetTexture = null;
+            if (_rt != null) { _rt.Release(); Object.Destroy(_rt); _rt = null; }
+            _cam = null; _player = null; _switcher = null; _hands = null;
+            InputSystem.RemoveDevice(_keys);
+            InputSystem.RemoveDevice(_mouse);
+            InputSystem.settings = _savedSettings;
+            Object.Destroy(_testSettings);
+            GameServices.PendingArrivalKey = null;
+            Scene clean = SceneManager.CreateScene("FishingCleanup" + Time.frameCount);
+            SceneManager.SetActiveScene(clean);
+            for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+            {
+                Scene s = SceneManager.GetSceneAt(i);
+                if (s.IsValid() && s != clean && !s.name.StartsWith("InitTestScene")) yield return SceneSettle.Unload(s);
+            }
+            foreach (GameObject go in PersistentRoots())
+                if (go != null && !_resident.Contains(go)) Object.DestroyImmediate(go);
+            _resident.Clear();
+            ShoppingBagContents.Clear();
+            TasksNoteFold.Reset();   // his keys and clicks may have folded the note
+            QuestNoteFootprint.Reset();
+            InteractionGate.Reset();
+            GameServices.Reset();
+            LogAssert.ignoreFailingMessages = false;
+            yield return null;
+        }
+
+        private static GameObject[] PersistentRoots()
+        {
+            var probe = new GameObject("__probe");
+            Object.DontDestroyOnLoad(probe);
+            Scene s = probe.scene;
+            Object.DestroyImmediate(probe);
+            return s.IsValid() ? s.GetRootGameObjects() : new GameObject[0];
+        }
+
+        // ---- the days ---------------------------------------------------------------------------------
+
+        /// <summary>The first morning ashore, his boat still broken on the slip.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator TheFirstMorning_ClamsMusselsAndTheRodInHisHand()
+        {
+            yield return Begin(onTheSlip: true);
+            Say($"new game: gear {string.Join(", ", _save.Current.OwnedGear)}; pots {string.Join(", ", _save.Current.PotStock.Select(p => p.TrapDefId + " x" + p.Count))}; " +
+                $"bait {string.Join(", ", _save.Current.BaitStock.Select(b => b.BaitId + " x" + b.Count))}; money {GameServices.Wallet.Money}");
+
+            // The rod and the bucket stand by the landing; one goes in each hand.
+            CarriableTool rod = Thing<CarriableTool>(RodId), shovel = Thing<CarriableTool>(ShovelId);
+            var bucket = Thing<CarriableBucket>(BucketId);
+            yield return Shoot("01-the-things-by-the-landing", rod.WorldPosition);
+            yield return PickUp(rod.Id, rod.WorldPosition);
+            yield return PickUp(bucket.Id, bucket.WorldPosition);
+            Say($"hands: {Held()}");
+            Assert.IsTrue(_hands.Slots.Holds(HandLoad.Tool) && _hands.Slots.Holds(HandLoad.Container), "a rod in one hand and a bucket in the other");
+            yield return Shoot("02-rod-and-bucket", _player.position);
+
+            // From the pier with the rod.
+            Rect deck = StPetersWharf.WholeFootprint();
+            yield return StandAt(new Vector2(deck.xMax - StPetersLandingLayout.StandingInset, deck.yMax - StPetersLandingLayout.StandingInset));
+            FishingController rig = Object.FindFirstObjectByType<FishingController>(FindObjectsInactive.Exclude);
+            Say($"on the pier with the rod: something reads the cast {rig != null}");
+            yield return Flick(Vector2.up);
+            yield return Frames(30);
+            Say($"after a flick from the pier: {_rod.Phase}");
+            yield return Shoot("03-casting-from-the-pier", _player.position);
+
+            // Both put down where he stands, then taken up again.
+            Vector2 lawn = new Vector2(StPetersBuilder.StartSpawnPos.x, StPetersBuilder.StartSpawnPos.y - 1.2f);
+            yield return StandAt(lawn);
+            yield return Tap(Key.E);
+            yield return Frames(40);
+            Say($"one press with both hands full: hands {Held()}");
+            yield return Tap(Key.E);
+            yield return Frames(40);
+            Say($"a second press: hands {Held()}");
+            yield return Shoot("04-put-down", _player.position);
+            while (_hands.Slots.FirstOf(HandLoad.Tool) != null || _hands.Slots.FirstOf(HandLoad.Container) != null)
+                Assert.AreEqual(CarryRefusal.None, _hands.TryPlace(), "what he holds goes down on the grass");
+
+            // Clams.
+            yield return PickUp(shovel.Id, shovel.WorldPosition);
+            yield return PickUp(bucket.Id, bucket.WorldPosition);
+            ClamDig[] holes = Holes();
+            yield return GoToWater(t => holes.Count(h => GameServices.TidalTerrain.ElevationAt(h.SpotPos) > GameServices.Environment.WaterLevelAt(t)) >= 3);
+            holes = holes.Where(h => h.IsExposedNow() && !h.Consumed).ToArray();
+            Say($"holes bare now: {holes.Length} of {Holes().Length}");
+            yield return StandAt(holes[0].SpotPos);
+            yield return Shoot("05-at-a-clam-hole", holes[0].SpotPos);
+            yield return Tap(Key.E);
+            yield return Frames(90);
+            Say($"dug without a licence: back {_sentBack}, kept {_caught}, hole spent {holes[0].Consumed}, hands {Held()}");
+            Assert.AreEqual(1, _sentBack, "no licence: the first clam goes back, in words");
+            yield return Shoot("06-dug-no-licence", _player.position);
+
+            GameServices.Licenses.Grant("license.clam");
+            for (int i = 1; i < 3; i++)
+            {
+                yield return StandAt(holes[i].SpotPos);
+                yield return Tap(Key.E);
+                yield return Frames(20);
+                if (i == 1) yield return Shoot("07-a-clam-in-hand", _player.position);
+                Say($"dug {i}: hands {Held()}, slung {(_hands.Slung != null ? _hands.Slung.DefId : "nothing")}, candidate {InteractVerb.CurrentCandidateId}");
+                yield return Frames(60);
+                yield return Tap(Key.E);
+                yield return Frames(40);
+                Say($"  then E again: bucket {bucket.UsedUnits}, belt pail {GameServices.PlayerHold?.UsedUnits}, hands {Held()}");
+            }
+            Assert.AreEqual(2, bucket.UsedUnits + (GameServices.PlayerHold?.UsedUnits ?? 0) + (_hands.Slots.Holds(HandLoad.Catch) ? 1 : 0),
+                            "two clams dug, two clams held somewhere");
+            yield return Shoot("08-clams-in-the-bucket", _player.position);
+
+            // Mussels.
+            PickingBedSite bed = Object.FindObjectsByType<PickingBedSite>(FindObjectsSortMode.None).OrderBy(b => b.Id).First(b => b.Id.Contains("mussel"));
+            yield return GoToWater(_ => bed.IsUncoveredNow(), step: true);
+            int had = Everything(bucket);
+            yield return StandAt((Vector2)bed.transform.position + Vector2.down * 0.5f);
+            Say($"at the mussels, hands {Held()}, candidate {InteractVerb.CurrentCandidateId}");
+            yield return Shoot("09-at-the-mussels", bed.transform.position);
+            for (int i = 0; i < 6; i++) { yield return Tap(Key.E); yield return Frames(45); Say($"  E {i + 1}: hands {Held()}, bucket {bucket.UsedUnits}, candidate {InteractVerb.CurrentCandidateId}"); }
+            yield return Shoot("10-mussels-picked", _player.position);
+            Say($"held in all {had} -> {Everything(bucket)}");
+            Assert.Greater(Everything(bucket), had, "the bed gives with a bucket and a shovel in his hands");
+        }
+
+        /// <summary>The dory mended and afloat: the rod from her deck, and what becomes of the fish.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator FromTheDory_ACastAStrikeAndAFish()
+        {
+            yield return Begin(onTheSlip: false);
+            GameServices.Licenses.Grant("license.cod");
+            CarriableTool rod = Thing<CarriableTool>(RodId);
+            yield return PickUp(rod.Id, rod.WorldPosition);
+            yield return BoardHer();
+            Say($"aboard: mode {_switcher.Mode}, hands {Held()}, deck {GameObject.Find("Dory").transform.position}");
+            yield return Shoot("20-aboard-with-the-rod", _player.position);
+            var hold = GameObject.Find("Dory").GetComponent<ShipHold>();
+            int landed = 0;
+            for (int cast = 0; cast < 10 && landed < 2; cast++)
+            {
+                if (landed == 0 && cast == 0) Film("rod");
+                int before = hold.UsedUnits;
+                yield return FishOnce(cast % 2 == 0 ? new Vector2(1f, -0.6f) : new Vector2(1f, 0.6f), landed == 0);
+                if (hold.UsedUnits > before) { landed++; yield return Shoot("21-landed-" + landed, _player.position); }
+                Say($"cast {cast + 1}: hold {before} -> {hold.UsedUnits} of {hold.CapacityUnits}, hands {Held()}");
+                if (landed == 1 || cast == 3) StopFilm();
+            }
+            Assert.Greater(landed, 0, "ten casts from her deck land a fish");
+
+            // The rod goes down on her deck and he takes it up again.
+            yield return Tap(Key.E);
+            yield return Frames(60);
+            Say($"E on her deck with the rod: mode {_switcher.Mode}, hands {Held()}, rod at {rod.WorldPosition}, candidate {InteractVerb.CurrentCandidateId}");
+            yield return Shoot("22-rod-down-on-deck", _player.position);
+        }
+
+        /// <summary>The one pot a new game gives him, and then a lobster pot worked from set to set again.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator FromTheDory_APotSetHauledAndWorked()
+        {
+            yield return Begin(onTheSlip: false);
+            yield return BoardHer();
+            yield return PutHerInDeepWater();
+
+            // As he starts: one crab pot, six herring, no fish scrap.
+            yield return Tap(Key.T);
+            yield return Frames(10);
+            Say($"T with the new game's kit: pots down {_save.Current.PlacedTraps.Count}");
+            _save.Current.BaitStock.Add(new BaitStock("bait.fish_scrap", 2));
+            yield return Tap(Key.T);
+            yield return Frames(20);
+            Say($"T with fish scrap aboard: pots down {_save.Current.PlacedTraps.Count}");
+            Assert.AreEqual(1, _save.Current.PlacedTraps.Count, "the pot he was given can be set");
+            Assert.AreEqual("trap.crab", _save.Current.PlacedTraps[0].TrapDefId);
+            yield return Shoot("30-crab-pot-set", _player.position);
+            yield return WorkAPot("crab", 1f);
+
+            // A lobster pot, with the paper to keep what is in it.
+            GameServices.Licenses.Grant("license.lobster");
+            PotLocker.AddOwned(_save.Current, "trap.lobster", 1);
+            _fishingSpot += Vector2.right * 25f;   // clear of the crab pot, which the haul key would pick first
+            yield return HoldHerStill();
+            yield return Tap(Key.T);
+            yield return Frames(20);
+            Say($"T with a lobster pot: pots down {string.Join(", ", _save.Current.PlacedTraps.Select(p => p.TrapDefId))}");
+            yield return WorkAPot("lobster", 2f);
+        }
+
+        /// <summary>A rod set down at one harbour stays at that harbour.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator ARodLeftAtTheCreek_IsNotAlsoAtStPeters()
+        {
+            yield return Begin(onTheSlip: false);
+            CarriableTool rod = Thing<CarriableTool>(RodId);
+            yield return PickUp(rod.Id, rod.WorldPosition);
+            yield return TravelTo(NineMileCreekId, NineMileCreek);
+            // On dry ground anywhere there: the set-down reads the ground under his feet.
+            _hands.transform.position = GroundNear(_player.position);
+            Physics2D.SyncTransforms();
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPlace(), "set down at the creek");
+            Assert.AreEqual(NineMileCreek, rod.gameObject.scene.name, "it is the creek's now");
+            Assert.IsTrue(rod.gameObject.activeInHierarchy);
+            yield return TravelTo(StPetersId, StPeters);
+            Say($"back at St Peters: the rod is showing {rod.gameObject.activeInHierarchy} in {rod.gameObject.scene.name}");
+            Assert.IsFalse(rod.gameObject.activeInHierarchy, "and is not lying at the same spot on St Peters");
+            yield return TravelTo(NineMileCreekId, NineMileCreek);
+            Assert.IsTrue(rod.gameObject.activeInHierarchy, "he finds it where he left it");
+        }
+
+        /// <summary>A morning on the island's lobster boat with him signed on: what he can put his hand to.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator AboardMoniquesBoat_WhatAHandCanDo()
+        {
+            yield return Begin(onTheSlip: false);
+            float dayLength = GameServices.Config.SecondsPerDay;
+            GameServices.Clock.SeekTo(dayLength * (1.0 + 5.6 / 24.0));
+            yield return Frames(60);
+            NpcPotDayDef def = AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(StPetersLayerRefresh.MoniqueDayPath);
+            NpcPotBoats boats = Object.FindFirstObjectByType<NpcPotBoats>();
+            Assert.IsNotNull(boats, "her boat is worked by the island's pot boats");
+            NpcPotBoats.AutoBind = true;   // held off for the other cases; the game always has it on
+            _autoBound = true;
+            yield return Frames(60);
+            Assert.IsTrue(GameServices.CrewAboard.SignOnPlayer(def.OwnerId, SavePlayerKeys.Local).Allowed);
+            yield return StandAt(def.LandingRoute[0]);
+            NpcPotBoatPose pose = default;
+            MooredBoat hull = null;
+            NpcPotBoatStage seen = (NpcPotBoatStage)(-1);
+            for (double hour = 3.0; hour < 7.0; hour += 0.05)
+            {
+                GameServices.Clock.SeekTo(dayLength * (1.0 + hour / 24.0));
+                yield return Frames(2);
+                boats.TryGetBoat(def.Id, out _, out hull, out pose);
+                if (pose.Stage != seen) { seen = pose.Stage; Say($"  {hour:0.00} h: {seen}"); }
+                if (pose.Stage == NpcPotBoatStage.AtBerth) break;
+            }
+            yield return Frames(10);
+            Say($"at her berth: the key offers {InteractVerb.CurrentCandidateId}");
+            yield return Shoot("40-at-her-berth", _player.position);
+            yield return Tap(Key.E);
+            yield return Frames(200);
+            boats.TryGetBoat(def.Id, out _, out hull, out pose);
+            Say($"after E: stage {pose.Stage}, he is {Vector2.Distance(_player.position, hull.transform.position):0.0} m from her middle");
+            yield return Shoot("41-aboard-her", _player.position);
+            float until = Time.time + 400f;
+            NpcPotBoatStage last = pose.Stage;
+            while (Time.time < until && pose.Stage != NpcPotBoatStage.Hauling)
+            {
+                yield return null;
+                boats.TryGetBoat(def.Id, out _, out _, out pose);
+                if (pose.Stage != last) { last = pose.Stage; Say($"  {GameServices.Clock.HourOfDay:0.00} h {last}"); }
+            }
+            VillagerRoutine ashore = Object.FindObjectsByType<VillagerRoutine>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(v => v.Routine != null && v.Routine.Id == "routine.monique_landry");
+            Film("hand");
+            float next = 0f, stop = Time.time + 50f;
+            while (Time.time < stop)
+            {
+                yield return null;
+                if (Time.time < next) continue;
+                next = Time.time + 6f;
+                boats.TryGetBoat(def.Id, out _, out _, out pose);
+                yield return Tap(Key.E);
+                Say($"  {GameServices.Clock.HourOfDay:0.00} h {pose.Stage}: E offers {InteractVerb.CurrentCandidateId ?? "nothing"}");
+            }
+            StopFilm();
+            yield return Shoot("42-hauling-beside-her", _player.position);
+            GameServices.Clock.SeekTo(dayLength * (1.0 + 8.0 / 24.0));
+            yield return Frames(60);
+            boats.TryGetBoat(def.Id, out _, out hull, out pose);
+            Say($"8 h: her boat is {pose.Stage} at {(Vector2)hull.transform.position}; ashore she is " +
+                (ashore == null ? "nowhere" : $"at {(Vector2)ashore.transform.position}, drawn {ashore.GetComponentsInChildren<Renderer>().Any(r => r.enabled && r.gameObject.activeInHierarchy)}, away {ashore.IsAway}"));
+        }
+        // ---- the work ---------------------------------------------------------------------------------
+
+        private IEnumerator WorkAPot(string name, float days)
+        {
+            GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + days * GameServices.Config.SecondsPerDay);
+            yield return Frames(30);
+            yield return HoldHerStill();
+            Say($"-- {name}: {days} days on, hour {GameServices.Clock.HourOfDay:0.0}");
+            Film("pot-" + name);
+            yield return Tap(Key.H);
+            var haul = Object.FindFirstObjectByType<TrapHaulController>();
+            Say($"H: hauling {haul.IsHauling}");
+            float began = Time.time;
+            Hold(Key.Space);
+            for (int i = 0; haul.IsHauling && Time.time < began + 90f; i++)
+            {
+                Hold(Key.Space);
+                if (i == 40) yield return Shoot($"31-{name}-hauling", _player.position);
+                yield return null;
+            }
+            Hold();
+            yield return Frames(10);
+            PotDeckWorkController deck = Object.FindFirstObjectByType<PotDeckWorkController>();
+            DeckPot pot = deck != null ? deck.Pot : null;
+            Say($"hauled in {Time.time - began:0.0} s of holding Space; pot aboard {pot != null}; in her: " +
+                (pot == null ? "nothing" : string.Join(", ", pot.Animals.Select(a => $"{a.Item.DisplayName} {a.SizeMm:0} mm keeper {a.Keeper} berried {a.Berried} fate {a.Fate}"))));
+            yield return Shoot($"32-{name}-aboard", _player.position);
+            if (pot == null) { StopFilm(); yield break; }
+            began = Time.time;
+            // Beside her: her place on his deck is data, and he walks to it.
+            var walk = _player.GetComponent<DeckWalkController>();
+            walk.SnapTo(pot.Def.PotDeckOffset);
+            yield return Frames(5);
+            for (int n = 0; n < 24 && !pot.ReadyToSet; n++)
+            {
+                PotDeckWorkController.DeckVerb verb = deck.ResolveVerb();
+                if (verb == PotDeckWorkController.DeckVerb.None && pot.OnDeckCount > 0)
+                {
+                    // The last of a full pot waits out of reach from beside her: he steps along to it.
+                    walk.SnapTo(pot.Def.PotDeckOffset + pot.Def.KeeperRowOffset + Vector2.right * pot.NextOnDeck().Index * pot.Def.KeeperSpacingMeters);
+                    yield return Frames(5);
+                    verb = deck.ResolveVerb();
+                    Say($"  stepped along to the last of them at {(Vector2)_player.position}: {verb}");
+                }
+                else if (verb == PotDeckWorkController.DeckVerb.None)
+                {
+                    walk.SnapTo(pot.Def.PotDeckOffset);   // and back beside her, to bait
+                    yield return Frames(5);
+                    verb = deck.ResolveVerb();
+                }
+                Hold(Key.Space);
+                float until = Time.time + 1.2f;
+                while (Time.time < until) { Hold(Key.Space); yield return null; }
+                Hold();
+                yield return Frames(35);
+                Say($"  held Space 1.2 s ({verb}): in her {pot.InPotCount}, on deck {pot.OnDeckCount}, banded {pot.BandedCount}, back {pot.ReturnedCount}, baited {pot.Baited}");
+                if (n == 0) yield return Shoot($"33-{name}-picking", _player.position);
+                if (verb == PotDeckWorkController.DeckVerb.None) break;
+            }
+            Say($"worked in {Time.time - began:0.0} s; ready to set {pot.ReadyToSet}");
+            yield return Shoot($"34-{name}-worked", _player.position);
+            int down = _save.Current.PlacedTraps.Count;
+            yield return Tap(Key.T);
+            yield return Frames(30);
+            Say($"T again: pots down {down} -> {_save.Current.PlacedTraps.Count}, aboard {deck.HasPotAboard}");
+            StopFilm();
+            Assert.IsFalse(deck.HasPotAboard, $"the {name} pot goes back over");
+        }
+
+        /// <summary>One cast played as a person plays it: wind back, flick, wait, strike on the take, hold while the
+        /// line is easy and let go while it is hard, leaning away from her run.</summary>
+        private IEnumerator FishOnce(Vector2 toward, bool pictures)
+        {
+            yield return Flick(toward);
+            float until = Time.time + 90f;
+            bool held = false, shotWait = false, shotFight = false;
+            while (Time.time < until)
+            {
+                Vector2 at = _player.position;
+                switch (_rod.Phase)
+                {
+                    case FishingPhase.Waiting:
+                        held = false;
+                        if (pictures && !shotWait) { shotWait = true; yield return Shoot("23-waiting", at); }
+                        break;
+                    case FishingPhase.Bite:
+                        held = !held;
+                        break;
+                    case FishingPhase.FightDeep:
+                    case FishingPhase.FightSurface:
+                    case FishingPhase.Fighting:
+                        held = _rod.Tension01 < (held ? 0.7f : 0.35f);
+                        if (pictures && !shotFight && _rod.Landing01 > 0.4f) { shotFight = true; yield return Shoot("24-fighting", at); }
+                        break;
+                    case FishingPhase.Idle:
+                        Point(at, false);
+                        yield return Frames(20);
+                        yield break;
+                    default: held = false; break;
+                }
+                Point(at - new Vector2(_rod.FishRunDirX, _rod.FishRunDirY) * 3f, held);
+                yield return null;
+            }
+            Say("  ninety seconds and still at it");
+            Point(_player.position, false);
+        }
+
+        private IEnumerator Flick(Vector2 toward)
+        {
+            toward.Normalize();
+            for (int i = 0; i <= 20; i++) { Point((Vector2)_player.position - toward * (3.5f * i / 20f), true); yield return null; }
+            for (int i = 0; i <= 8; i++) { Point((Vector2)_player.position + toward * Mathf.Lerp(-3.5f, 3f, i / 8f), true); yield return null; }
+            Point((Vector2)_player.position + toward * 3f, false);
+            yield return Frames(3);
+        }
+
+        // ---- the hands on the keys --------------------------------------------------------------------
+
+        private void Hold(params Key[] held) =>
+            InputSystem.QueueStateEvent(_keys, held.Length == 0 ? new KeyboardState() : new KeyboardState(held));
+
+        private void Point(Vector2 world, bool pressed)
+        {
+            Vector2 screen = Camera.main.WorldToScreenPoint(world);
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = screen }.WithButton(MouseButton.Left, pressed));
+        }
+
+        private IEnumerator Tap(Key key)
+        {
+            Hold(key);
+            yield return Frames(2);
+            Hold();
+            yield return Frames(2);
+        }
+
+        private IEnumerator PickUp(string id, Vector2 at)
+        {
+            yield return StandAt(at + Vector2.down * 0.4f);
+            string offered = InteractVerb.CurrentCandidateId;
+            yield return Tap(Key.E);
+            yield return Frames(40);
+            Say($"E at {id}: the key offered {offered}; hands {Held()}");
+        }
+
+        // ---- the world --------------------------------------------------------------------------------
+
+        private IEnumerator Begin(bool onTheSlip)
+        {
+            LogAssert.ignoreFailingMessages = true;   // the region logs decor complaints of its own
+            if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("HH_TEST_RUN_SAVE")))
+                Assert.Ignore("SKIPPED: HH_TEST_RUN_SAVE is not set, and this case leaves the title.");
+            yield return SceneSettle.Load(StPeters, LoadSceneMode.Single);
+            yield return Frames(4);
+            foreach (ArrivalOpening o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsInactive.Include, FindObjectsSortMode.None)) o.enabled = false;
+            GameServices.OpeningCinematicRunning = false;
+            _save = new MemorySave(SaveMigration.NewGame());
+            if (onTheSlip) SlipDoryStory.BeginForNewGame(_save);
+            else
+            {
+                if (!_save.Current.OwnedBoats.Contains("boat.dory")) _save.Current.OwnedBoats.Add("boat.dory");
+                _save.Current.RepairedBoats.Add("boat.dory");
+            }
+            GameServices.Save = _save;
+            // An earlier case may have cleared the services: put his licence wallet back, or nothing is gated.
+            LicenseService licences = Object.FindFirstObjectByType<LicenseService>();
+            if (licences == null) licences = new GameObject("Licences").AddComponent<LicenseService>();
+            licences.Register();
+            ShellFlow.Reset();
+            InteractionGate.Reset();
+            EventBus.Publish(new GameLoaded());
+            yield return Frames(10);
+            HiddenHarbours.UI.TitleScreen.CloseIfOpen();
+            ShellFlow.Reset();
+            GameServices.Clock.SeekTo(10.0 / 24.0 * GameServices.Config.SecondsPerDay);
+            GameServices.Clock.IsPaused = false;
+            _player = GameServices.PlayerTransform;
+            _switcher = Object.FindFirstObjectByType<ControlSwitcher>();
+            _hands = Object.FindFirstObjectByType<CarryHands>();
+            Time.captureDeltaTime = 1f / 30f;
+            yield return TakeTheCamera();
+            yield return Frames(30);
+            Hold(Key.F12);
+            yield return null;
+            bool lands = _keys.f12Key.isPressed;
+            Hold();
+            yield return null;
+            if (!lands) Assert.Ignore("SKIPPED: this editor drops the test keyboard's state, so nothing here would be a key press.");
+        }
+
+        private IEnumerator TakeTheCamera()
+        {
+            if (string.IsNullOrEmpty(_out)) yield break;
+            CameraFollow follow = Object.FindFirstObjectByType<CameraFollow>();
+            _cam = follow.GetComponent<Camera>();
+            _rt = new RenderTexture(ShotW, ShotH, 24, RenderTextureFormat.ARGB32);
+            _rt.Create();
+            _cam.targetTexture = _rt;
+            int top = SortingLayer.layers[SortingLayer.layers.Length - 1].id;
+            foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (!c.isRootCanvas || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                int order = c.sortingOrder;
+                _overlays.Add((c, order, c.sortingLayerID, c.planeDistance));
+                c.renderMode = RenderMode.ScreenSpaceCamera;
+                c.worldCamera = _cam;
+                c.planeDistance = Mathf.Max(_cam.nearClipPlane + 0.1f, 1f);
+                c.sortingLayerID = top;
+                c.sortingOrder = Mathf.Min(32000, 30000 + order);
+            }
+        }
+
+        private IEnumerator BoardHer()
+        {
+            Rect deck = StPetersWharf.WholeFootprint();
+            GameObject dory = GameObject.Find("Dory");
+            Assert.IsNotNull(dory, "his dory is afloat");
+            Say($"the dory lies at {dory.transform.position}; water {GameServices.Environment.WaterLevelAt(GameServices.Clock.TotalSeconds):0.00}");
+            yield return StandAt(new Vector2(deck.xMax - StPetersLandingLayout.StandingInset, deck.yMax - StPetersLandingLayout.StandingInset));
+            yield return Tap(Key.E);
+            float until = Time.time + 60f;
+            while (_switcher.Mode != ControlMode.OnDeck && Time.time < until) yield return null;
+            Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode, "one press at the pier head and he is aboard");
+            yield return Frames(40);
+        }
+
+        private IEnumerator PutHerInDeepWater()
+        {
+            Transform dory = GameObject.Find("Dory").transform;
+            Vector2 from = dory.position;
+            for (float r = 0f; r < 300f; r += 5f)
+                for (int k = 0; k < 24; k++)
+                {
+                    float a = k * Mathf.PI / 12f;
+                    Vector2 p = from + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                    if (GameServices.TidalTerrain.ElevationAt(p) > -6f || GameServices.TidalTerrain.ElevationAt(p) < -15f) continue;
+                    _fishingSpot = p;
+                    yield return HoldHerStill();
+                    Say($"she lies at {p}, ground {GameServices.TidalTerrain.ElevationAt(p):0.0}");
+                    yield break;
+                }
+            Assert.Fail("no water of six metres near St Peters");
+        }
+
+        private Vector2 _fishingSpot;
+
+        private IEnumerator HoldHerStill()
+        {
+            Transform dory = GameObject.Find("Dory").transform;
+            dory.position = new Vector3(_fishingSpot.x, _fishingSpot.y, dory.position.z);
+            var body = dory.GetComponent<Rigidbody2D>();
+            body.position = _fishingSpot;
+            body.linearVelocity = Vector2.zero;
+            yield return Frames(20);
+        }
+
+        private IEnumerator TravelTo(string regionId, string sceneName)
+        {
+            RegionDef destination = AssetDatabase.FindAssets("t:RegionDef")
+                .Select(g => AssetDatabase.LoadAssetAtPath<RegionDef>(AssetDatabase.GUIDToAssetPath(g))).First(r => r.Id == regionId);
+            Assert.IsTrue(Object.FindFirstObjectByType<RegionSceneLoader>().Travel(destination), "he travels to " + regionId);
+            float until = Time.realtimeSinceStartup + 240f;
+            while (SceneManager.GetActiveScene().name != sceneName && Time.realtimeSinceStartup < until) yield return null;
+            Assert.AreEqual(sceneName, SceneManager.GetActiveScene().name);
+            yield return Frames(60);
+        }
+
+        private static Vector2 GroundNear(Vector2 from)
+        {
+            for (float r = 0f; r < 300f; r += 3f)
+                for (int k = 0; k < 24; k++)
+                {
+                    Vector2 p = from + new Vector2(Mathf.Cos(k * Mathf.PI / 12f), Mathf.Sin(k * Mathf.PI / 12f)) * r;
+                    if (TidalWalkability.IsWalkableNow(p) && GameServices.TidalTerrain.ElevationAt(p) > 3f) return p;
+                }
+            Assert.Fail("no dry ground");
+            return from;
+        }
+
+        /// <summary>On to the next hour of daylight when the water suits.</summary>
+        private IEnumerator GoToWater(System.Func<double, bool> suits, bool step = false)
+        {
+            double hour = GameServices.Config.SecondsPerDay / 24.0, now = GameServices.Clock.TotalSeconds;
+            for (int i = 0; i < 24 * 4 * 6; i++)
+            {
+                double t = now + i * hour / 4.0, h = t / hour % 24.0;
+                if (h < 7.0 || h > 18.0) continue;
+                if (step) GameServices.Clock.SeekTo(t);
+                if (!suits(t)) continue;
+                GameServices.Clock.SeekTo(t);
+                yield return Frames(20);
+                Say($"-- day {GameServices.Clock.DayIndex + 1}, {GameServices.Clock.HourOfDay:0.0} h, water {GameServices.Environment.WaterLevelAt(t):0.00}");
+                yield break;
+            }
+            Assert.Fail("no such water in six days");
+        }
+
+        private IEnumerator StandAt(Vector2 at)
+        {
+            _player.position = new Vector3(at.x, at.y, _player.position.z);
+            var body = _player.GetComponent<Rigidbody2D>();
+            if (body != null) { body.position = at; body.linearVelocity = Vector2.zero; }
+            Physics2D.SyncTransforms();
+            yield return Frames(25);
+        }
+
+        private static ClamDig[] Holes() => Object.FindObjectsByType<ClamDig>(FindObjectsSortMode.None).OrderBy(h => h.Id).ToArray();
+
+        private static T Thing<T>(string id) where T : Component, IInteractable
+        {
+            T found = Object.FindObjectsByType<T>(FindObjectsSortMode.None).FirstOrDefault(t => t.Id == id);
+            Assert.IsNotNull(found, $"a new game stands {id} on St Peters");
+            return found;
+        }
+
+        private int Everything(CarriableBucket bucket) =>
+            bucket.UsedUnits + (GameServices.PlayerHold?.UsedUnits ?? 0) + (_hands.Slots.Holds(HandLoad.Catch) ? 1 : 0);
+
+        private string Held()
+        {
+            string One(ICarriable c) => c == null ? "-" : c.DefId;
+            return $"[left {One(_hands.Slots.Left)}, right {One(_hands.Slots.Right)}]";
+        }
+
+        private static IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
+
+        // ---- pictures ---------------------------------------------------------------------------------
+
+        private IEnumerator Shoot(string name, Vector2 _)
+        {
+            if (_rt == null) yield break;
+            yield return null;
+            File.WriteAllBytes(Path.Combine(_out, name + ".png"), Grab(false));
+            Say($"[{name}] view {_cam.transform.position} {_cam.orthographicSize * 2f:0.0} m tall; he is at {(Vector2)_player.position}");
+        }
+
+        private byte[] Grab(bool jpg)
+        {
+            _cam.Render();   // an unattended editor draws no frames of its own
+            RenderTexture before = RenderTexture.active;
+            RenderTexture.active = _rt;
+            var tex = new Texture2D(ShotW, ShotH, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, ShotW, ShotH), 0, 0);
+            tex.Apply();
+            RenderTexture.active = before;
+            byte[] bytes = jpg ? tex.EncodeToJPG(88) : tex.EncodeToPNG();
+            Object.Destroy(tex);
+            return bytes;
+        }
+
+        [DefaultExecutionOrder(32000)]
+        private sealed class FilmRunner : MonoBehaviour
+        {
+            public System.Action EachFrame;
+            private void LateUpdate() => EachFrame?.Invoke();
+        }
+
+        private FilmRunner _runner;
+
+        /// <summary>Every second frame of a thirty-frame second, for as long as the film runs.</summary>
+        private void Film(string name)
+        {
+            if (_rt == null) return;
+            _film = Path.Combine(_out, "film-" + name);
+            Directory.CreateDirectory(_film);
+            _filmFrame = _filmTick = 0;
+            if (_runner == null) _runner = new GameObject("FilmRunner").AddComponent<FilmRunner>();
+            _runner.EachFrame = () =>
+            {
+                if (_film == null || _filmTick++ % 2 != 0 || _filmFrame > 900) return;
+                File.WriteAllBytes(Path.Combine(_film, $"{_filmFrame++:0000}.jpg"), Grab(true));
+            };
+        }
+
+        private void StopFilm() => _film = null;
+
+        private void Say(string line)
+        {
+            _log.AppendLine(line);
+            Debug.Log("[fishing] " + line);
+        }
+    }
+}

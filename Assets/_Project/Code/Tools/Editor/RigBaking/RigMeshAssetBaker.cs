@@ -920,6 +920,19 @@ namespace HiddenHarbours.Tools.RigBaking
             "CoastalPacketIso",
         };
 
+        /// <summary>
+        /// <b>The converted hulls whose cabin floor ends inside the hull, behind her near rail and side.</b> The room is
+        /// drawn in front of the whole hull so that her near side does not hide it; the floor must not be, or it lies
+        /// across her rail like a board, and forward it reaches past her side. A rig global, and for a generator hull her
+        /// variant after it. Add a boat here when she is next baked; one left out keeps the floor she has.
+        /// </summary>
+        public static readonly string[] FloorInsideHull =
+        {
+            "LobsterBoatIso",
+            LobsterVariantFleet.GlobalName + " {size:'standard',style:'hardtop',region:'northumberland'}",
+            LobsterVariantFleet.GlobalName + " {size:'standard',style:'open',region:'fundy'}",
+        };
+
         /// <summary>Is this hull converted — is her rig family on the switch? One predicate for
         /// the bake, the fleet adjudicator and the fixtures.</summary>
         public static bool IsMeshInteriorHull(string globalName)
@@ -986,8 +999,9 @@ namespace HiddenHarbours.Tools.RigBaking
             // that is not hers, and nothing downstream would notice.
             string variantLiteral = extraction != null ? extraction.ViewOptions : null;
 
-            var room = BoatInteriorGeometryExtractor.Extract(host, interiorKey, data, interiorRig,
-                                                             variantLiteral);
+            string hullName = variantLiteral == null ? globalName : globalName + " " + variantLiteral;
+            var room = BoatInteriorGeometryExtractor.Extract(host, interiorKey, data, interiorRig, variantLiteral,
+                                                             FloorInsideHull.Contains(hullName, StringComparer.Ordinal));
             RigRoomExtraction.RequireInteriorRampsFit(globalName, room.Materials.Count);
 
             data.Faces.AddRange(room.Faces);

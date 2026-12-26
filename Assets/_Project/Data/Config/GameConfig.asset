@@ -60,6 +60,47 @@ MonoBehaviour:
   WindVariability: 5
   WeatherChangeHours: 6
   BaseFogBias: 0.15
+  WorldSeed:
+    AuthoredWeatherDays: 7
+    SwellChangeOverHours: 24
+    DoryStaysInAt: 8
+    GaleAt: 11
+    WorkFromHour: 6
+    WorkToHour: 20
+    WorkHoursTogether: 3
+    MostDaysIn: 3
+    MostDaysInEarly: 2
+    MostDaysInEarlyToDay: 28
+    SeasonsJudged: 20
+    MostTries: 32
+  SeasonWeather:
+    EarlySpring:
+      Wind: 0.95
+      Storm: 0.7
+      Fog: 0.12
+      MustBlow: 0
+    HighSummer:
+      Wind: 0.85
+      Storm: 0.45
+      Fog: 0.02
+      MustBlow: 0
+    TheTurn:
+      Wind: 1
+      Storm: 0.95
+      Fog: -0.06
+      MustBlow: 1
+    HardWinter:
+      Wind: 1.1
+      Storm: 1.4
+      Fog: -0.08
+      MustBlow: 1
+    ComeInOverHours: 24
+    FirstMonthStorm: 0.1
+    FirstMonthStormFromDay: 10
+    FirstMonthToDay: 28
+    FirstMonthEaseHours: 24
+    FirstMonthDaysBetweenGales: 7
+    GaleIsOverAfterHours: 12
   WadeDepth: 0.5
   SwimLimit: 2
   WadeSlowFactor: 0.6
@@ -1148,6 +1189,7 @@ MonoBehaviour:
   FreezerFishOriginMeters: {x: -0.26, y: 0.3}
   FreezerFishPitchMeters: {x: 0.52, y: 0.2}
   RegionCrossingHysteresisMetres: 0.25
+  VehicleRegionEdgeMetres: 1.25
   RegionPreloadDistanceMetres: 40
   RegionPreloadMinHeadingSpeed: 0.5
   RegionPreloadHeadingSeconds: 0.25

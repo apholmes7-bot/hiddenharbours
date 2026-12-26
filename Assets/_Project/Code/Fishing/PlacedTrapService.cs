@@ -84,6 +84,16 @@ namespace HiddenHarbours.Fishing
         public PlacedTrap PlaceTrap(TrapDef trapDef, BaitDef bait, Vector2 position, string regionId)
             => PlaceTrap(trapDef, bait, position, regionId, consumeBait: true);
 
+        /// <summary>The seed of the game in play. The world's; with no world up, the one its save already holds, so
+        /// a pot set then neither wipes the game's seed nor lands a different catch after a load. Never 0.</summary>
+        private static int SeedInPlay()
+        {
+            int world = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+            if (world != 0) return world;
+            SaveData save = GameServices.Save?.Current;
+            return WorldSeeds.OrAuthored(save != null ? save.WorldSeed : 0);
+        }
+
         /// <summary>The one placement body, with the bait-consumption switch: the ordinary drop consumes
         /// one bait from stock (the abstract at-placement model); a Build-7 PRE-BAITED deck pot already
         /// consumed its bait during the deck's re-bait, so setting it must not charge twice.</summary>
@@ -93,7 +103,7 @@ namespace HiddenHarbours.Fishing
             if (trapDef == null) { Debug.LogWarning("[PlacedTrapService] No trap def to place."); return null; }
 
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0;
-            int worldSeed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+            int worldSeed = SeedInPlay();
             string instanceId = MintInstanceId(trapDef.Id);
 
             PlacedTrap trap = SpawnTrap(trapDef, bait, instanceId, regionId, now, worldSeed, position);
@@ -192,9 +202,7 @@ namespace HiddenHarbours.Fishing
             // no stack at all); a pot standing on a wharf stack is not aboard and cannot be set from here.
             SaveData stockSave = GameServices.Save?.Current;
             bool stacks = PlayerPotStacks.Def != null && stockSave != null;
-            if (stacks
-                    ? PlayerPotStacks.SetSourceFor(stockSave, trapDef.Id, PlayerPotStacks.ActiveDeck(stockSave), actorKey) == PotSetSource.None
-                    : PotLocker.AvailableCount(stockSave, trapDef.Id, AboardPotCount(trapDef.Id)) <= 0)
+            if (!HasSparePot(trapDef.Id, actorKey))
             {
                 Debug.Log($"[PlacedTrapService] No spare {trapDef.DisplayName} in the locker — the shipwright sells them.");
                 return PlaceResult.NoPotStock;
@@ -227,6 +235,29 @@ namespace HiddenHarbours.Fishing
             if (placedTrap != null && from != PotSetSource.None)
                 PlayerPotStacks.TakeForSet(stockSave, trapDef.Id, PlayerPotStacks.ActiveDeck(stockSave), from, actorKey);
             return placedTrap != null ? PlaceResult.Placed : PlaceResult.NoTrap;
+        }
+
+        /// <summary>Is there a pot of this kind <paramref name="actorKey"/> could put over the side now: on his
+        /// deck, in his arms, or in the locker's remainder?</summary>
+        public bool HasSparePot(string trapDefId, string actorKey)
+        {
+            SaveData save = GameServices.Save?.Current;
+            return PlayerPotStacks.Def != null && save != null
+                ? PlayerPotStacks.SetSourceFor(save, trapDefId, PlayerPotStacks.ActiveDeck(save), actorKey) != PotSetSource.None
+                : PotLocker.AvailableCount(save, trapDefId, AboardPotCount(trapDefId)) > 0;
+        }
+
+        /// <summary>
+        /// Which kind of pot a fresh set puts over: <paramref name="usual"/> while he has one spare, else the first
+        /// registered kind he does have. With none of any kind it is still <paramref name="usual"/>, so the
+        /// refusal names the ordinary reason.
+        /// </summary>
+        public TrapDef PotToSet(TrapDef usual, string actorKey)
+        {
+            if (_trapRegistry == null || (usual != null && HasSparePot(usual.Id, actorKey))) return usual;
+            for (int i = 0; i < _trapRegistry.Length; i++)
+                if (_trapRegistry[i] != null && HasSparePot(_trapRegistry[i].Id, actorKey)) return _trapRegistry[i];
+            return usual;
         }
 
         /// <summary>
