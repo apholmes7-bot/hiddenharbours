@@ -240,6 +240,52 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(caught, Is.Empty);
         }
 
+        /// <summary>Two who stand at the same thing stand beside one another. Every minute of ordinary days, market days and either with a gale, the daily shift counted in.</summary>
+        [Test]
+        public void NobodyStandsInsideAnybodyElse()
+        {
+            const float Apart = 0.6f, Lead = 0.5f, Blows = 6f;
+            var config = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            float perHour = config.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            var lanes = _life.GetComponentInChildren<RoutineLanes>(true);
+            var stations = _life.GetComponentInChildren<RoutineStations>(true);
+            var routines = _life.GetComponentsInChildren<VillagerRoutine>(true).Select(w => w.Routine).ToArray();
+            var outside = stations.Stations.Where(s => !s.OutOfSight).ToArray();
+            for (int i = 0; i < outside.Length; i++)
+                for (int k = i + 1; k < outside.Length; k++)
+                    Assert.That(Vector2.Distance(outside[i].Position, outside[k].Position), Is.GreaterThanOrEqualTo(Apart), outside[i].Id + " and " + outside[k].Id);
+            var together = new SortedSet<string>(StringComparer.Ordinal);
+            int stood = 0;
+            foreach (int seed in new[] { 1, 1234, 98765 })
+                foreach (int day in new[] { 0, 1, config.MarketDayIndex, config.MarketDayIndex + config.DaysPerWeek })
+                    foreach (float gale in new[] { -1f, 11f, 16f })
+                    {
+                        var plans = routines.Select(routine =>
+                        {
+                            var entries = RoutineLegs.EntriesFor(routine, day, config.DaysPerWeek, out int weekly);
+                            var hours = new float[entries.Length];
+                            RoutineLegs.DepartureHours(routine, entries, weekly, day, seed, hours);
+                            var stops = RoutinePlanner.OwnRegionStops(routine, entries, hours, stations, out string problem);
+                            Assert.That(stops, Is.Not.Null, problem);
+                            if (gale >= 0f) stops = PassersByDays.HomeInAGale(stops, stops[^1], h => h >= gale && h < gale + Blows, Lead, PassersByDays.WalksOf(routine, lanes, perHour));
+                            var plan = RoutinePlanner.BuildFromStops(routine.Id, stops, lanes, routine.WalkSpeedMetresPerSecond, routine.CatchUpSpeedMetresPerSecond, out _, out problem, perHour);
+                            Assert.That(plan, Is.Not.Null, problem);
+                            return plan;
+                        }).ToArray();
+                        for (int minute = 0; minute < 24 * 60; minute++)
+                        {
+                            var here = plans.Select((p, i) => (pose: p.SampleAt(minute / 60f, perHour), who: routines[i].Id)).Where(p => !p.pose.Walking && p.pose.Shelter != RoutineShelter.OutOfSight).ToArray();
+                            stood += here.Length;
+                            for (int i = 0; i < here.Length; i++)
+                                for (int k = i + 1; k < here.Length; k++)
+                                    if (Vector2.Distance(here[i].pose.Position, here[k].pose.Position) < Apart)
+                                        together.Add(here[i].who + " and " + here[k].who + ", day " + day + (gale >= 0f ? " with a gale at " + gale : "") + ", " + minute / 60 + " o'clock");
+                        }
+                    }
+            Assert.That(stood, Is.GreaterThan(100000), "they were out");
+            Assert.That(together, Is.Empty);
+        }
+
         [Test]
         public void PassersBy_AreNobodyWeKnow_HaveNothingToSay_AndGoHome()
         {
@@ -279,7 +325,7 @@ namespace HiddenHarbours.Tests.EditMode
                 .Select(e => e[RoutineSchedule.BlockIndexAt(hour, e.Select(x => x.StartHour).ToArray())].StationId).Where(s => !hidden.Contains(s)).ToArray();
             for (float hour = 10f; hour < 18f; hour += 0.5f) Assert.That(Out(0, hour).Length, Is.InRange(11, 16), "by day, " + hour);
             for (float hour = 0f; hour < 6f; hour += 0.5f) Assert.That(Out(0, hour).Length, Is.LessThanOrEqualTo(1), "at night, " + hour);
-            int AtStalls(int day) => Enumerable.Range(20, 16).Sum(h => Out(day, h / 2f).Count(s => stalls.Any(s.EndsWith)));
+            int AtStalls(int day) => Enumerable.Range(20, 16).Sum(h => Out(day, h / 2f).Count(s => stalls.Any(s.Contains)));
             Assert.That(AtStalls(config.MarketDayIndex), Is.GreaterThan(AtStalls(0) * 2), "the market on its day");
             Assert.That(Out(0, 20.75f).Count(s => s.Contains("hotel") || s.Contains("rail_") || s.EndsWith("bus_stop")), Is.GreaterThanOrEqualTo(3), "the hotel and the harbour rail in the evening");
         }

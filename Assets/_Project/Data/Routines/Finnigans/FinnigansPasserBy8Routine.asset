@@ -17,9 +17,9 @@ MonoBehaviour:
   Npc: {fileID: 11400000, guid: 98db5004641e2bf9d11ed5d3de9c5c21, type: 2}
   Entries:
   - StartHour: 9
-    StationId: station.finnigans.stores_walk
+    StationId: station.finnigans.chandlery_window
     Activity: 3
-    Why: outside the general stores, watching the street
+    Why: at the chandlery window
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -57,7 +57,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 19
-    StationId: station.finnigans.tap_window
+    StationId: station.finnigans.tap_window_2
     Activity: 3
     Why: at the public house window
     Uninterruptible: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 19
-      StationId: station.finnigans.tap_window
+      StationId: station.finnigans.tap_window_2
       Activity: 3
       Why: at the public house window
       Uninterruptible: 0

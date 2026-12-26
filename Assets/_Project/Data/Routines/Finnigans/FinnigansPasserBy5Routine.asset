@@ -95,7 +95,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 10.5
-      StationId: station.finnigans.fish_stall
+      StationId: station.finnigans.fish_stall_2
       Activity: 2
       Why: at the fish stall
       Uninterruptible: 0

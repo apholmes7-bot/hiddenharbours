@@ -125,6 +125,55 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // ---- the pairing ----------------------------------------------------------------------------
 
+        /// <summary>A low lamp throws a tree's shadow far past its own light: walking off, the light leaves the view first.</summary>
+        [Test]
+        public void AShadowLongerThanItsLampsLight_StaysWhileItIsSeen_AndGoesWithoutAJump()
+        {
+            _cam.orthographicSize = 5.6f; _cam.aspect = 16f / 9f;
+            _system.Profile.PoolsOnlyInView = true; _system.Profile.PoolHandOverSeconds = 0.35f;
+            SceneLight lamp = Lamp(Vector2.zero, range: 4f);
+            lamp.LampHeightMeters = 1.2f;
+            Caster(new Vector2(1.5f, 0f), width: 1f, height: 4f);
+            const float Frame = 1f / 60f, Walk = 1.5f;
+            float halfWide = 5.6f * 16f / 9f, before = -1f, worst = 0f;
+            int seenPastTheLight = 0;
+            var block = new MaterialPropertyBlock();
+            _cam.transform.position = new Vector3(10f, 0f, -10f);
+            for (int i = 0; i < 60; i++) _system.Step(_cam, i % 6 == 0, Frame);
+            for (int i = 0; i < 1500; i++)
+            {
+                _cam.transform.position += new Vector3(Walk * Frame, 0f, 0f);
+                _system.Step(_cam, i % 6 == 0, Frame);
+                MeshRenderer drawn = _system.SlotRenderer(0);
+                float left = _cam.transform.position.x - halfWide, now = 0f;
+                if (drawn != null && drawn.enabled)
+                {
+                    drawn.GetPropertyBlock(block);
+                    now = block.GetColor("_ShadowColor").a;
+                    bool seen = drawn.transform.position.x + drawn.transform.localScale.x > left;
+                    if (seen && left > 4f) seenPastTheLight++;
+                }
+                if (before >= 0f) worst = Mathf.Max(worst, Mathf.Abs(now - before));
+                before = now;
+            }
+            Assert.That(seenPastTheLight, Is.GreaterThan(30), "the long end is still in the picture after the lamp's light has left it");
+            Assert.That(worst, Is.LessThanOrEqualTo(0.08f), "the largest change between two frames");
+            Assert.That(_system.ActiveShadowCount, Is.Zero, "and out of view its place is given back");
+        }
+
+        [Test]
+        public void ALampPutOutWhileItsShadowFades_GivesItsPlaceBack()
+        {
+            _system.Profile.PoolHandOverSeconds = 0.35f;
+            SceneLight lamp = Lamp(Vector2.zero);
+            Caster(new Vector2(3f, 0f));
+            for (int i = 0; i < 60; i++) _system.Step(_cam, i % 6 == 0, 1f / 60f);
+            Assert.That(_system.ActiveShadowCount, Is.EqualTo(1));
+            lamp.Intensity = 0f;
+            for (int i = 0; i < 12; i++) _system.Step(_cam, i % 6 == 0, 1f / 60f);
+            Assert.That(_system.ActiveShadowCount, Is.Zero);
+        }
+
         [Test]
         public void AStrongerLampOffTheScreen_TakesNoShadowFromTheOneInView()
         {
