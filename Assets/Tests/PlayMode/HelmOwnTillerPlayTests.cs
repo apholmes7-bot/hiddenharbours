@@ -374,8 +374,16 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(WholeFrameMs, Allowed(QuietSumMs * 50), 1e-9, "the hard top");
         }
 
+        private int PicturesUp()
+        {
+            int up = 0;
+            foreach (UnityEngine.UI.RawImage image in _host.GetComponentsInChildren<UnityEngine.UI.RawImage>())
+                if (image.isActiveAndEnabled && image.texture != null) up++;
+            return up;
+        }
+
         /// <summary>Straight to the wheel with nothing loaded: she steers from the first frame, the strip's room is hers
-        /// from the first frame, no frame waits for a picture, and the strip comes up whole.</summary>
+        /// from the first frame with the plain strip in it, no frame waits for a picture, and her own comes up whole.</summary>
         [UnityTest]
         public IEnumerator StraightToTheWheel_NoFrameWaits_AndTheStripComesUpWhole()
         {
@@ -404,6 +412,10 @@ namespace HiddenHarbours.Tests.PlayMode
                     do
                     {
                         most = Timed(update, most);
+                        bool hers = _host.CardKind == HelmOverlayHost.HelmCardKind.Band;
+                        Assert.AreEqual(!hers, _host.StandInShown, $"{file}, frame {frames}: the plain strip stands there till hers does");
+                        Assert.AreEqual(hers, _host.OwnStrip.Plates.gameObject.activeInHierarchy, $"{file}, frame {frames}: and never both");
+                        Assert.Greater(PicturesUp(), 0, $"{file}, frame {frames}: no hole at the wheel");
                         if (frames == 0)
                         {
                             Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.None), file + ": nothing half drawn");

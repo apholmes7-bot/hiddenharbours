@@ -15,6 +15,8 @@ namespace HiddenHarbours.Boats
         public bool NorthHead;
         public float Heading;
         public float Length, HalfBeam, Draught;
+        [Tooltip("Why the size limits above are what they are.")]
+        [TextArea] public string SizeNote;
         public Vector2 Roads;
         [Tooltip("Physical deck limits, including the working berths. One record per wharf supplies them.")]
         public Rect Deck;

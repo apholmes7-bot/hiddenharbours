@@ -58,14 +58,9 @@ namespace HiddenHarbours.Tests.EditMode
         private Blow _blow;
         private Quay _quay;
 
-        /// <summary>Out of play nothing starts by itself: she is told to listen as the start of play tells her.</summary>
-        private static void HearTheRealEvent() => typeof(MooredTug)
-            .GetMethod("HearWhereHeStands", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).Invoke(null, null);
-
         [SetUp]
         public void Wire()
         {
-            HearTheRealEvent();
             GameServices.Reset();
             GameServices.Clock = _clock = new HeldClock();
             GameServices.Environment = _blow = new Blow();
@@ -77,7 +72,6 @@ namespace HiddenHarbours.Tests.EditMode
         [TearDown]
         public void Unwire()
         {
-            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
             foreach (var o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
             HullPresences.Clear();
@@ -258,7 +252,7 @@ namespace HiddenHarbours.Tests.EditMode
             _blow.Wind = new Vector2(15f, 0f);
             Blowing(tug, 4f, () => { });
             while (tug.Offset.magnitude < 0.2f) tug.Tick(1f / 60f);
-            EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+            GameServices.Helm.SetPlayersBoat(tug.GetComponent<BoatMooring>());
             Vector2 last = tug.Offset;
             for (int i = 0; i < 60; i++)
             {
@@ -267,6 +261,71 @@ namespace HiddenHarbours.Tests.EditMode
                 last = tug.Offset;
             }
             Assert.AreEqual(0f, tug.Offset.magnitude, 1e-5f, "a second later she still moves under his feet");
+        }
+
+        /// <summary>Bow west in a west wind, on her own line: the gale throws her astern unless he is on her.</summary>
+        private MooredTug OnHerLine(Vector2 at)
+        {
+            MooredTug tug = Lay(5f, 0.8f, at, 90f, false);
+            tug.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            return tug;
+        }
+
+        private static float MostThrown(MooredTug tug, float seconds)
+        {
+            float most = 0f;
+            Blowing(tug, seconds, () => most = Mathf.Max(most, tug.Offset.magnitude));
+            return most;
+        }
+
+        /// <summary>What the game says when he goes from one boat onto another: his own boat by the helm slot, and the
+        /// word on the bus, which names no boat.</summary>
+        [Test]
+        public void FromHisBoatOntoANeighboursAndBack_OnlyTheOneHeStandsOnLiesStill()
+        {
+            MooredTug his = OnHerLine(Vector2.zero), hers = Lay(12f, 1.9f, new Vector2(60f, 0f), 90f);
+            var line = his.GetComponent<BoatMooring>();
+            var neighbour = hers.GetComponent<MooredBoat>();
+            for (int round = 0; round < 2; round++)
+            {
+                GameServices.Helm.SetPlayersBoat(line);
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+                MostThrown(his, 2f);     // she comes to rest under him
+                Assert.AreEqual(0f, MostThrown(his, 10f), 1e-5f, $"round {round}: he is on his own");
+                Assert.Greater(MostThrown(hers, 10f), 0.1f, $"round {round}: nobody is on hers");
+
+                GameServices.Helm.SetPlayersBoat(null);
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+                neighbour.PlayerAboard = true;
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+                MostThrown(hers, 2f);
+                Assert.AreEqual(0f, MostThrown(hers, 10f), 1e-5f, $"round {round}: he is on hers");
+                Assert.Greater(MostThrown(his, 10f), 0.1f, $"round {round}: his own lies at her line with nobody aboard");
+                neighbour.PlayerAboard = false;
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            }
+        }
+
+        /// <summary>A game loaded over one he left on his deck: the old boat goes with her scene, and he starts ashore
+        /// with no word said.</summary>
+        [Test]
+        public void AGameLoadedWhileHeWasAboard_LeavesTheNewBoatToTheGale()
+        {
+            MooredTug old = OnHerLine(Vector2.zero);
+            GameServices.Helm.SetPlayersBoat(old.GetComponent<BoatMooring>());
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+            Object.DestroyImmediate(old.gameObject);
+            HullPresences.Clear();   // out of play a destroyed hull does not take herself off
+            Assert.Greater(MostThrown(OnHerLine(Vector2.zero), 10f), 0.1f, "he is ashore, and the gale leaves her still");
+        }
+
+        /// <summary>Put aboard by a load, with no word on the bus: not one step of hers moves under him.</summary>
+        [Test]
+        public void AGameLoadedWithHimAboard_FindsHerStillFromTheFirstStep()
+        {
+            MooredTug tug = OnHerLine(Vector2.zero);
+            GameServices.Helm.SetPlayersBoat(tug.GetComponent<BoatMooring>());
+            Assert.AreEqual(0f, MostThrown(tug, 10f), 1e-5f, "she jerks under his feet");
         }
 
         // ---- spray -------------------------------------------------------------------------------------
