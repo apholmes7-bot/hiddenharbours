@@ -943,7 +943,7 @@ The director asked us to take our own advice on what was still open. This is wha
 
 **Settled by the director on 25 December 2026**, on our recommendation:
 
-1. **Marinas.** Section 13 is the plan: a pier with a small marina at Kingsbridge, a plain float at East Point, and five buoys. The digging at Kingsbridge waits until a yacht of 104 m is drawn.
+1. **Marinas.** Section 13 is the plan: a yacht quay with a small marina at Kingsbridge, a plain float at East Point, and five buoys. The yachts of 58, 78 and 104 m have been drawn since, so the director let the digging at Kingsbridge go ahead, and its artist has done it.
 2. **The great tide stays out of Kingsbridge's harbour.** Port Harding keeps its five metres up and down; Kingsbridge keeps the tide we have at home.
 3. **Port Harding gets a grass strip**, for private planes only, once its artist agrees. Freight comes by sea.
 4. **A ticket** can only be bought to a place the player has already reached by sea.
@@ -1056,22 +1056,22 @@ A piece of new ground is only in memory while the player is near it.
 ## 13. Marinas, and people in their own boats
 
 The director's word: more marinas, some large enough for private yachts of 58, 78 and 104 m, and people of the region cruising from one to the next in their own boats.
-The director chose this plan on 25 December 2026. Nothing new is built or drawn for it yet, and nothing of it is on the player's sea chart.
-Nobody has been asked yet: not the artists, and not the readers named in 13.3.
+The director chose this plan on 25 December 2026. No picture is drawn for it yet, and nothing of it is on the player's sea chart.
+The artists of New Scotland and Kingsbridge have taken their parts into their own plans, and this page follows them. The other artists have not been asked yet, and neither have the readers named in 13.3.
 
 ![The world plan with the marinas, the guest moorings, the anchorages and four rounds](../art/rigs/world-chart-1/chart/world-of-marinas.png)
 
 **In short:**
 
-- **Three harbours with a yacht quay:** Finnigan's Landing, New Scotland and Kingsbridge. At the first everything is drawn already. At the second its artist keeps the room. The third needs one new pier.
+- **Three harbours with a yacht quay:** Finnigan's Landing, New Scotland and Kingsbridge. At the first everything is drawn already. At the other two their artists keep the water free for it, and nothing is drawn yet.
 - **Two small marinas:** Cumberland Cove Marina, which is drawn, and a plain float for guests at East Point.
 - **Guest moorings only** in seven quiet places. Most of them are drawn already.
 - **None** in the other fifteen regions, St Peters first of all.
-- Together that is 144 places to lie: 77 are drawn, about three in four of them with a boat in them already, 35 are the room New Scotland's artist keeps, and 32 are new here: a pier and a small marina at Kingsbridge, the float at East Point, and five buoys.
+- Together that is 140 places to lie: 77 are drawn, about three in four of them with a boat in them already, 47 are planned at New Scotland and Kingsbridge, whose artists keep the water free for them, and 16 are new here: the float at East Point and five buoys.
 
 **Daylight decides where they go.** A day's light is twenty minutes of play, and at six knots a sailing boat covers 3.7 km in it. From the city to New Scotland it is 5 km, too far for one
 day. East Point lies between them, 11 minutes from the one and 19 from the other. So a plain float there does more for cruising than another big marina would.
-Westward it is longer than a day too: from Cumberland to Kingsbridge 4.4 km, 24 minutes at six knots. A slow boat sleeps on the way, at anchor in Timber Bay or on the buoy in
+Westward it is longer than a day too: from Cumberland to Kingsbridge 4.5 km, 24 minutes at six knots. A slow boat sleeps on the way, at anchor in Timber Bay or on the buoy in
 Fraser's Passage, each just within a day's light. A boat of eight knots makes it in one day.
 
 **What it gives the player:** somewhere to sleep aboard in every harbour, other people's boats that come and go with the season, and yachts to look at long before one can be owned. Charters wait until the player can hire, and
@@ -1088,14 +1088,14 @@ Each wind is looked at along three lines and the second longest counts, so a sin
 | 1 | **Finnigan's Landing** | Yacht quay and town marina | 50 boats, and two long berths for large yachts | All winds | Cumberland Cove Marina 1,330 m, 7 / 2; Harbour Mouth 1,474 m, 8 / 2 |
 | 2 | **Cumberland Cove Marina** | Small marina | 12 boats; the largest 37 m | All winds | Finnigan's Landing 1,330 m, 7 / 2; Harbour Mouth 1,866 m, 10 / 3 |
 | 3 | **East Point** | Small marina | 12 boats; the largest 20 m | All winds | Harbour Mouth 915 m, 5 / 1; Burnt Point Shore 2,088 m, 11 / 3 |
-| 4 | **New Scotland** | Yacht quay and town marina | 34 boats to 25 m, and one yacht to 104 m or two to 52 m | All but west | East Point 3,608 m, 19 / 6; Harbour Mouth 3,720 m, 20 / 6 |
-| 5 | **Kingsbridge** | Yacht quay and small marina | About 15 boats to 12 m, and one yacht to 78 m, or to 104 m once it is dug | All winds | Port St. Aubin 1,009 m, 5 / 2; Port Harding 1,627 m, 9 / 3 |
+| 4 | **New Scotland** | Yacht quay and town marina | 30 boats to 25 m, and one yacht to 104 m or two to 52 m | All but south-west and west | East Point 3,557 m, 19 / 6; Harbour Mouth 3,670 m, 20 / 6 |
+| 5 | **Kingsbridge** | Yacht quay and small marina | 15 boats to 12 m, and one yacht to 104 m or two to 50 m | All winds | Port St. Aubin 1,109 m, 6 / 2; Port Harding 1,736 m, 9 / 3 |
 | 6 | **The bight, Harbour Mouth** | Guest moorings | Two boats, 12 m and 9 m | All but east and south | East Point 915 m, 5 / 1; Finnigan's Landing 1,474 m, 8 / 2 |
 | 7 | **Martin Islands** | Guest moorings | Two or three boats; the largest 25 m | All but south | Harbour Mouth 2,010 m, 11 / 3; Hollett's Harbour 2,425 m, 13 / 4 |
 | 8 | **Hollett's Harbour** | Guest moorings | Three boats; the largest 25 m | All winds | Martin Islands 2,425 m, 13 / 4; Harbour Mouth 3,341 m, 18 / 5 |
-| 9 | **Port St. Aubin** | Guest moorings | Two boats to 14 m, and one yacht of 58 m for a night | All but east | Kingsbridge 1,009 m, 5 / 2; Port Harding 2,124 m, 11 / 3 |
-| 10 | **Fraser's Passage** | Guest moorings | One boat to 14 m | All but north, west and north-west | Port Harding 1,832 m, 10 / 3; Kingsbridge 2,292 m, 12 / 4 |
-| 11 | **Port Harding** | Guest moorings | One boat to 14 m, and one yacht to 58 m afloat outside | All but east | Kingsbridge 1,627 m, 9 / 3; Fraser's Passage 1,832 m, 10 / 3 |
+| 9 | **Port St. Aubin** | Guest moorings | Two boats to 14 m, and one yacht of 58 m for a night | All but east | Kingsbridge 1,109 m, 6 / 2; Port Harding 2,124 m, 11 / 3 |
+| 10 | **Fraser's Passage** | Guest moorings | One boat to 14 m | All but north, west and north-west | Port Harding 1,832 m, 10 / 3; Kingsbridge 2,399 m, 13 / 4 |
+| 11 | **Port Harding** | Guest moorings | One boat to 14 m, and one yacht to 58 m afloat outside | All but east | Kingsbridge 1,736 m, 9 / 3; Fraser's Passage 1,832 m, 10 / 3 |
 | 12 | **Burnt Point Shore** | Guest moorings | One boat to 12 m | All but north, north-east and north-west | East Point 2,088 m, 11 / 3; Harbour Mouth 2,220 m, 12 / 4 |
 <!-- end table: marinas -->
 
@@ -1108,8 +1108,8 @@ Measured in each artist's own height picture, at every half metre of the berth. 
 <!-- table: berths -->
 | Place | Berth | State | Boats | Takes up to | Water at the lowest tide, m |
 |---|---|---|---|---|---|
-| **Finnigan's Landing** | The ship pier's south side, on days without the liner | drawn | 1 | 104 m long, 5 m deep | 8.1 |
-|  | The outside of the great marina, 126 m for two boats together | drawn | 2 | 78 m long, 4 m deep | 5.6 |
+| **Finnigan's Landing** | The ship pier's south side, on days without the liner | drawn | 1 | 104 m long, 4.4 m deep | 8.1 |
+|  | The outside of the great marina, 126 m, when the two yachts drawn there are away: one yacht of 104 m, or two shorter ones together | drawn | 2 | 104 m long, 4.4 m deep | 5.6 |
 |  | Berths with the stern to the pier's north side | drawn | 17 | 50.3 m long, 2.8 m deep | 5.6 |
 |  | The great marina | drawn | 11 | 36.75 m long, 2.75 m deep | 5.6 |
 |  | The small marina | drawn | 22 | 12 m long, 1.9 m deep | 2.6 |
@@ -1119,13 +1119,13 @@ Measured in each artist's own height picture, at every half metre of the berth. 
 | **East Point** | A plain working float along the empty inner end of the fleet wharf | new here | 10 | 13 m long, 1.45 m deep | 2.0 |
 |  | Alongside, next to it | new here | 1 | 20 m long, 2.6 m deep | 3.6 |
 |  | The visitor's berth at the small boats' floats | drawn | 1 | 13 m long, 1.4 m deep | 2.0 |
-| **New Scotland** | A yacht quay of 120 m in the bay south of the great yard, for one yacht or for two of up to 52 m | room kept by its artist | 1 | 104 m long, 5 m deep | 6.3 |
-|  | A town marina beside it: four berths for 25 m | room kept by its artist | 4 | 25 m long, 3.2 m deep | 6.8 |
-|  | Six for 15 m | room kept by its artist | 6 | 15 m long, 2.4 m deep | 9.8 |
-|  | Sixteen for 10 m | room kept by its artist | 16 | 10 m long, 1.7 m deep | 7.4 |
-|  | Eight more for 10 m | room kept by its artist | 8 | 10 m long, 1.7 m deep | 3.0 |
-| **Kingsbridge** | One new pier of 120 m in the south basin; the yacht lies on its north side | new here | 1 | 78 m long, 4 m deep | 5.3 |
-|  | A small marina: one row along that pier's south side | new here | 15 | 12 m long, 1.9 m deep | 2.6 |
+| **New Scotland** | A yacht quay of 120 m beside the great yard, for one yacht or for two of up to 52 m | room kept by its artist | 1 | 104 m long, 4.4 m deep | 6.7 |
+|  | A town marina behind it: two berths for 25 m | room kept by its artist | 2 | 25 m long, 3.2 m deep | 10.7 |
+|  | Twelve for 12 m | room kept by its artist | 12 | 12 m long, 2.1 m deep | 10.2 |
+|  | Sixteen for 10 m | room kept by its artist | 16 | 10 m long, 1.7 m deep | 2.5 |
+| **Kingsbridge** | A yacht quay of 120 m off the park: one ship on its north side, or two yachts of up to 50 m | room kept by its artist | 1 | 104 m long, 4.4 m deep | 5.4 |
+|  | A small marina behind it, in one row: eleven berths for 12 m | room kept by its artist | 11 | 12 m long, 1.9 m deep | 3.7 |
+|  | Four for 8 m | room kept by its artist | 4 | 8 m long, 1.2 m deep | 3.8 |
 |  | The town quay at the foot of Main Street, the player's own, when it is free | drawn | 1 | 44 m long, 3.2 m deep | 5.4 |
 | **The bight, Harbour Mouth** | The inner buoy | drawn | 1 | 12 m long, 1.9 m deep | 2.5 |
 |  | The outer buoy | drawn | 1 | 9 m long, 1.5 m deep | 2.5 |
@@ -1176,17 +1176,17 @@ Kingsbridge's artist also draws a float of 24 m beside the fish quay for dories,
 
 **4. New Scotland.** *Why stop:* the grey city that climbs a hill: the yard where your own ship grows, the market hall, the tram on a rope, the walk out to the cliff.
 
-- **In by day:** the ships' lane due east, 70 m wide, through their turning circle, and on east into the bay.
+- **In by day:** the ships' lane due east, 70 m wide, through their turning circle, and on east into the bay; small boats go in round the quay's west end.
 - **By night:** the great light, two leading lamps, four lit buoys, a lamp on the breakwater's end; the bay itself needs a lamp.
-- **What it needs:** a path of 300 m on foot to the shore road, 80 m of it on boards, and a floating breakwater against the west.
-- **Who must agree:** its own artist, whose plan this is, and the Mi'kmaw reader who is asked before the first part of the city is built. On a launch day no boat may move in the marina: the hull goes by 20 m off.
+- **What it needs:** a path of 230 m on foot to the shore road, the first part on boards, and a floating breakwater against the west.
+- **Who must agree:** its own artist, whose plan this is, and the Mi'kmaw reader who is asked before the first part of the city is built. On a launch day no yacht may come in, turn or leave: the hull goes by 21 m north of her berth, straight through the water she turns in.
 
 **5. Kingsbridge.** *Why stop:* to lie across from a big ship under the grain spouts; Saturday market, the band in the park, the steam engine; the only city with a railway.
 
-- **In by day:** in from Timber Bay between two moles, 70 m wide; the pool where the big ships turn, then south-west into the basin.
+- **In by day:** in from Timber Bay between two moles, 70 m wide; the pool where the big ships turn, then south-west into the basin; small boats go in round the quay's west end.
 - **By night:** a lit buoy outside, a lamp on each mole, two green lamps one over the other.
-- **What it needs:** a way ashore between the park and the hospital's garden, a gate, a lamp and a pump for diesel. The pier must not touch the fish quay: the draggers go out round its west end, not by the way drawn today.
-- **Who must agree:** Kingsbridge's artist, and the First Nations reader who is asked whether this shore may be built over.
+- **What it needs:** the quay itself, built solid, for it keeps the waves off the small boats; a float along it, a way to the path through the park, a gate, a lamp and a pump for diesel. The berth is dug in its artist's ground already.
+- **Who must agree:** its own artist, who has taken this into the plan, and the First Nations reader who is asked whether this shore may be built over.
 
 **6. The bight, Harbour Mouth.** *Why stop:* to wait out a blow or a tide in the one calm corner, and watch the ships and ferries go by.
 
@@ -1240,25 +1240,29 @@ Kingsbridge's artist also draws a float of 24 m beside the fish quay for dories,
 
 ### 13.4 Large yachts
 
-No yacht of 58, 78 or 104 m is drawn anywhere in the project. Two come near: yachts of 75 and 50 m are drawn already, as scenery, on the outside of the city's great marina. The breadth and depth of the others are our guess: 10.5, 13 and 16 m broad, and 3.3, 4.0 and 5.0 m deep in the water. Where the table says yes, at least one metre of water is left under her keel at the lowest tide.
+The three yachts are drawn now; their page is `docs/design/superyachts.md`, on its artist's branch. They are 10.2, 13 and 15.2 m broad and 3.0, 3.8 and 4.4 m deep in the water. Their home port is New Scotland's quay, one at a time, and Kingsbridge is the second. That is the director's word of 25 December 2026. Only their speed, 12 knots, is our guess. Where the table says yes, at least one metre of water is left under her keel at the lowest tide. On the outside of the city's great marina the largest has only a hand's breadth more than that.
 
 <!-- table: yachts -->
 | Harbour | Berth | Water at the lowest tide, m | 58 m | 78 m | 104 m |
 |---|---|---|---|---|---|
 | **Finnigan's Landing** | The ship pier's south side, on days without the liner | 8.1 | yes | yes | yes |
-| **Finnigan's Landing** | The outside of the great marina, 126 m for two boats together | 5.6 | yes | yes | no, too shallow |
-| **New Scotland** | A yacht quay of 120 m in the bay south of the great yard, for one yacht or for two of up to 52 m | 6.3 | yes | yes | yes |
-| **Kingsbridge** | One new pier of 120 m in the south basin; the yacht lies on its north side | 5.3 | yes | yes | after 2,400 m³ are dug |
+| **Finnigan's Landing** | The outside of the great marina, 126 m, when the two yachts drawn there are away: one yacht of 104 m, or two shorter ones together | 5.6 | yes | yes | yes |
+| **New Scotland** | A yacht quay of 120 m beside the great yard, for one yacht or for two of up to 52 m | 6.7 | yes | yes | yes |
+| **Kingsbridge** | A yacht quay of 120 m off the park: one ship on its north side, or two yachts of up to 50 m | 5.4 | yes | yes | yes |
 | **Port St. Aubin** | The long quay's first berth, from noon until six the next morning, and all Sunday | 5.6 | yes | no, too long | no, too long |
 | **Port Harding** | The ships' deep pool, between its two buoys, when no ship lies there | 5.7 | yes | no, too long | no, too long |
 <!-- end table: yachts -->
 
-At Kingsbridge the digging is only for the largest. The pier can be built first, and the digging can wait until such a yacht is drawn. Until New Scotland's quay is built, the
+At Kingsbridge the berth for the largest needed some 900 m³ of digging. It is done in the ground its artist has drawn. Until New Scotland's quay is built, the
 south wall of today's landing takes a yacht of 78 m without any digging, once the fishing boat and the tug drawn there have another place.
 
-At Port Harding a yacht of 58 m lies afloat at every tide. But the way over the flats is deep enough for her only while the tide stands higher than about a metre below its middle, some seven hours in twelve.
+At Port Harding a yacht of 58 m lies afloat at every tide. But the way over the flats is deep enough for her only while the tide stands higher than about a metre and a half below its middle, some seven hours in twelve.
 
-Kingsbridge's depths are for the tide we have at home, for which its artist draws it. The director has settled that Port Harding's greater tide stays out of that harbour: it would take about 1.4 m from the pier and the small berths, too much for both. How it slopes off across Timber Bay is for the two artists to work out.
+The yacht of 58 m is about as large as the packet that serves Hollett's Harbour. So she could go in through the gap too and lie at the packet's berth on any day but hers. We leave that out of the table: she would stand over the whole village.
+
+The yachts' own page also names working quays that could take one while their ships are away, such as the city's Long Quay, and Harbour Mouth for the smallest while the ferry is out. We leave those to the working ships.
+
+Kingsbridge's depths are for the tide we have at home, for which its artist draws it. The director has settled that Port Harding's greater tide stays out of that harbour: it would take about 1.3 m from the quay's berths, too much for the two larger yachts. How it slopes off across Timber Bay is for the two artists to work out.
 
 Where she cannot lie, she anchors, and her tender takes people ashore. The room she wants is her own length and four times the depth at the highest tide.
 
@@ -1268,11 +1272,11 @@ Where she cannot lie, she anchors, and her tender takes people ashore. The room 
 | A | **The strait roads** | 2850, 575 | 104 m | 20.8 | 400 / 205 | South and west | the landing stage in the bight, but not at the lowest tides | To wait for a berth in the city. It is the cargo ships' own waiting place: one ship at a time, whoever comes first |
 | B | **The city's east bowl** | 1381, 657 | 36.75 m | 5.1 | 92 / 75 | North, north-east, east, south-east, south, west and north-west | the city's small marina, any tide | When the city's berths are full. Two fishing boats are drawn on moorings here, so a longer yacht waits in the strait roads |
 | C | **Cumberland bay** | 332, 192 | 36.75 m | 3.8 | 88 / 70 | North, north-east, south-east, south-west, west and north-west | the marina's outer float, any tide | Off the resort. A longer yacht has too little water here at the lowest tides and lies in the city |
-| D | **North of Governors Island** | 1640, -740 | 104 m | 15.5 | 200 / 184 | North-east | the island's north-east beach, any tide | A day and a night in settled weather. Nobody lives there, and nothing is to be built |
+| D | **North of Governors Island** | 1640, -740 | 104 m | 15.5 | 204 / 184 | North-east | the island's north-east beach, any tide | A day and a night in settled weather. Nobody lives there, and nothing is to be built |
 | E | **Close under Governors Island** | 1260, -720 | small boats | 8.3 | 80 / 63 | South, south-west and north-west | the island's north-east beach, any tide | The same island for small boats |
-| F | **Timber Bay, off Kingsbridge's shore** | -2660, -320 | 104 m | 10.0 | 168 / 163 | South-west, west and north-west | the visitors' float at Kingsbridge, any tide | For Port St. Aubin, 0.9 km by tender to the stone ramp at any tide, and Port Harding, 1.7 km to the visitors' stage when the flood is well up: a yacht longer than 58 m has no berth in either. And for 104 m at Kingsbridge until the digging is done |
-| G | **Timber Bay, under the hayfields** | -2480, 100 | 78 m | 9.9 | 256 / 135 | North-east, east and north-west | Port St. Aubin's stone ramp, any tide | When it blows from the north-east or east |
-| H | **Off the bar** | 2640, 1180 | 104 m | 9.4 | 172 / 159 | North, north-east, south-west and west | the skiffs' ladder on the long wharf, any tide, but not in a sea from the south | For Martin Islands: the lagoon has room for boats to 25 m |
+| F | **Timber Bay, off Kingsbridge's shore** | -2660, -320 | 104 m | 10.0 | 180 / 163 | South-west, west and north-west | the visitors' float at Kingsbridge, any tide | For Port St. Aubin, 0.9 km by tender to the stone ramp at any tide, and Port Harding, 1.7 km to the visitors' stage when the flood is well up: a yacht longer than 58 m has no berth in either |
+| G | **Timber Bay, under the hayfields** | -2480, 100 | 78 m | 9.9 | 260 / 135 | North-east, east and north-west | Port St. Aubin's stone ramp, any tide | When it blows from the north-east or east |
+| H | **Off the bar** | 2640, 1180 | 104 m | 9.4 | 176 / 159 | North, north-east, south-west and west | the skiffs' ladder on the long wharf, any tide, but not in a sea from the south | For Martin Islands: the lagoon has room for boats to 25 m |
 | I | **The ships' buoy below the gap** | 4302, 2320 | 104 m | 21.6 | 124 / 118, on the buoy | North, north-east, east, west and north-west | the wharf's ladders, any tide | For Hollett's Harbour: the gap is 15.5 m wide. Not in a southerly gale |
 | J | **Under New Scotland's headland** | 4300, -860 | 58 m | 17.4 | 164 / 145 | North-east and east | the cove's wharf, any tide | In easterly wind, when the quay is taken |
 <!-- end table: anchorages -->
@@ -1305,15 +1309,15 @@ One season has 28 days, and in High Summer the wind is kindest. The minutes are 
 |---|---|---|---|---|---|---|
 | **One long round** | Cumberland Cove Marina | Finnigan's Landing | 1,359 | 5.5 | 3 nights | The market, dinner at the hotel |
 |  | Finnigan's Landing | Martin Islands | 3,404 | 13.8 | 4 nights | The lagoon, swimming, the hay on the hills |
-|  | Martin Islands | New Scotland | 4,152 | 16.8 | 5 nights | The tram, the tea room, the long walk to the cliff |
-|  | New Scotland | East Point | 3,717 | 15.1 | 2 nights | Breakfast with the crews |
+|  | Martin Islands | New Scotland | 4,140 | 16.8 | 5 nights | The tram, the tea room, the long walk to the cliff |
+|  | New Scotland | East Point | 3,720 | 15.1 | 2 nights | Breakfast with the crews |
 |  | East Point | Cumberland Cove Marina | 2,472 | 10.0 | 3 nights | Letters, laundry, the garden |
-|  | Cumberland Cove Marina | Kingsbridge | 4,548 | 18.4 | 4 nights | The steam engine on Friday, the band in the park on Saturday |
-|  | Kingsbridge | Port St. Aubin | 1,191 | 4.8 | 3 nights | Bread, cheese, and somebody to talk French with |
+|  | Cumberland Cove Marina | Kingsbridge | 4,521 | 18.3 | 4 nights | The steam engine on Friday, the band in the park on Saturday |
+|  | Kingsbridge | Port St. Aubin | 1,164 | 4.7 | 3 nights | Bread, cheese, and somebody to talk French with |
 |  | Port St. Aubin | Port Harding | 2,156 | 8.7 | 2 nights | To see the sea go away |
 |  | Port Harding | Fraser's Passage | 1,842 | 7.5 | 1 night | To wait for slack water in the narrows |
 |  | Fraser's Passage | Cumberland Cove Marina | 3,565 | 14.4 | home |  |
-| **Together** |  |  | **28,404** | **115** | **27 nights** |  |
+| **Together** |  |  | **28,342** | **115** | **27 nights** |  |
 
 **The charter boat**, in a sport fishing boat of 16.2 m, 18 knots. High Summer and the Turn, the same week four times. A skipper, a mate and two to four guests. She has three bunks, so the guests sleep ashore, or two of them aboard.
 
@@ -1332,15 +1336,15 @@ One season has 28 days, and in High Summer the wind is kindest. The minutes are 
 
 |  | From | To | Metres | Minutes | Stays | What for |
 |---|---|---|---|---|---|---|
-| **One long round** | New Scotland | the strait roads | 2,904 | 7.8 | 1 night | At anchor until the liner has left |
-|  | the strait roads | Finnigan's Landing | 2,605 | 7.0 | 6 nights | The city from its best berth |
-|  | Finnigan's Landing | north of Governors Island | 4,995 | 13.5 | 1 night | An island nobody owns |
-|  | north of Governors Island | Timber Bay, off Kingsbridge's shore | 4,322 | 11.7 | 3 nights | By tender to Port St. Aubin, and with the tide to Port Harding |
-|  | Timber Bay, off Kingsbridge's shore | Kingsbridge | 634 | 1.7 | 5 nights | The grain ships by night, the Saturday market; once the digging of 13.4 is done |
-|  | Kingsbridge | off the bar | 8,246 | 22.3 | 2 nights | The lagoon by tender. She sails before dawn |
+| **One long round** | New Scotland | the strait roads | 2,966 | 8.0 | 1 night | At anchor until the liner has left |
+|  | the strait roads | Finnigan's Landing | 2,591 | 7.0 | 6 nights | The city from its best berth |
+|  | Finnigan's Landing | north of Governors Island | 4,981 | 13.4 | 1 night | An island nobody owns |
+|  | north of Governors Island | Timber Bay, off Kingsbridge's shore | 4,325 | 11.7 | 3 nights | By tender to Port St. Aubin, and with the tide to Port Harding |
+|  | Timber Bay, off Kingsbridge's shore | Kingsbridge | 704 | 1.9 | 5 nights | The grain ships by night, the Saturday market |
+|  | Kingsbridge | off the bar | 8,315 | 22.4 | 2 nights | The lagoon by tender. She sails before dawn |
 |  | off the bar | the ships' buoy below the gap | 2,016 | 5.4 | 1 night | The village behind the crack in the cliff |
-|  | the ships' buoy below the gap | New Scotland | 3,962 | 10.7 | 9 nights | Her own quay, and the yard |
-| **Together** |  |  | **29,685** | **80** | **28 nights** |  |
+|  | the ships' buoy below the gap | New Scotland | 4,024 | 10.9 | 9 nights | Her own quay, and the yard |
+| **Together** |  |  | **29,922** | **81** | **28 nights** |  |
 <!-- end table: cruises -->
 
 ### 13.6 Where none, and why
@@ -1373,8 +1377,8 @@ What fits next, in this order:
 | What | Where | What it costs |
 |---|---|---|
 | **Twelve berths more at East Point** | The bend of the long breakwater, 60 by 40 m | It takes a corner of the water where the trawlers turn, and guests walk 800 m to the street |
-| **Sixteen berths more at New Scotland** | In the same marina, 50 in all, as its artist has planned | The flat beside it, which falls dry, has to be dug out |
-| **Twelve more there** | Behind the breakwater, 60 by 40 m, nothing to dig | Its edge lies 29 m from the middle of the ferry's way |
+| **Sixteen berths more at Kingsbridge** | In water its artist keeps free: 31 in all, six of them for boats of 25 m | Some 3,200 m³ to dig, and three new floats take the place of the first row |
+| **Twelve berths more at New Scotland** | Behind the breakwater, 60 by 40 m, nothing to dig | Its edge lies 29 m from the middle of the ferry's way |
 | **A small marina at Martin Islands** | A third of the harbour, 60 by 40 m, nothing to dig | A row of lamps where the dark between the houses is meant. We advise against it |
 <!-- end table: moremarinas -->
 

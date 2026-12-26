@@ -104,7 +104,7 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
   ground still shows the low end of an old inlet just outside it, so the corner must be drawn from the port's plan, not from this chart. The port's west edge is shut today: it would open along
   the corner, y -1670 to -1580, and the corner's own three outer sides are shut instead. The strip lies so far west to keep clear of the
   tidal creek, whose head lies 30 m beyond its east end.
-- **What each artist would have to add** stands in the table of section 12.3: a road or a path to the edge of the plan, and at Port Harding five short pipes. Nobody has been asked yet.
+- **What each artist would have to add** stands in the table of section 12.3: a road or a path to the edge of the plan, and at Port Harding five short pipes. The two city artists have looked at their own ground; nobody else has been asked yet.
   Port Harding's artist comes first: their page keeps the south side empty on purpose.
 - **New to the game, as far as the papers show:** a plane, a flight, a ticket and a wind sock. At 24 m a second a plane crosses a piece of a thousand metres in 42 seconds, not quite twice as fast as the
   fastest car, so the pieces ahead must load that much sooner. A plane at height h stands 0.766 h higher in the picture than its shadow, so the view has to follow the plane, or it leaves the picture.
@@ -113,13 +113,14 @@ Listed for whoever owns them; none was changed. Line numbers are those of main a
 ### For the marinas (section 13 of the design page)
 
 - **Chosen by the director on 25 December 2026, not drawn yet.** Nothing is on the player's chart, no region's rectangle moves. The places are in `marinas.cjs`, `checks/marinas.cjs` tests them, `chart/world-of-marinas.png` shows them.
-- **Three things to draw**, each by the artist of the place. At Kingsbridge a pier of 120 x 8 m with its yacht on the north side (berth middle -3334, -612) and 15 berths of 12 m in one row along its south side (middle -3355, -636), with a gate, a lamp,
-  a pump and a way ashore. The draggers' way from the fish quay runs through that water today; it goes round the pier's west end instead. Between quay and pier lie 30 m, and a lane 12 m broad keeps the 3.4 m a dragger wants at the lowest tide. At East Point a working float along the inner end of the fleet wharf's north side (2492, -219.5), 56 x 16 m, with 2.0 m under it at the lowest tide, so nothing is dug. Five buoys: two at Martin Islands (2826, 1910
-  and 2852, 1906), two at Port St. Aubin (-3390, 25 and -3335, 22), one in Fraser's Passage (-1928, -1964). And four small ones for the stern lines: two at Harbour Mouth, two at Martin Islands.
-- **New Scotland's yacht quay and marina are its own artist's** (`plan.json`, `yachts`, on that artist's branch). This page only counts them in.
+- **Two things to draw**, each by the artist of the place. At East Point a working float along the inner end of the fleet wharf's north side (2492, -219.5), 56 x 16 m, with 2.0 m under it at the lowest tide, so
+  nothing is dug. Five buoys: two at Martin Islands (2826, 1910 and 2852, 1906), two at Port St. Aubin (-3390, 25 and -3335, 22), one in Fraser's Passage (-1928, -1964). And four small ones for the stern lines: two at
+  Harbour Mouth, two at Martin Islands.
+- **The yacht quays and marinas of New Scotland and Kingsbridge are their own artists'** (`plan.json`, `yachts` and `reserved.yachts`, on their branches). Both keep the room and have drawn no picture. This page follows them, as they stood
+  on 26 December 2026: 30 berths at New Scotland, 15 at Kingsbridge, where the berth for the largest yacht is dug in the ground already. The draggers from Kingsbridge's fish quay pass round the west end of the yacht quay, and the check tries it.
 - **Boats that are drawn where a guest would lie:** every berth of the city, both buoys at Harbour Mouth, one buoy at Hollett's Harbour, the stage and the pool at Port Harding, the south wall of New Scotland's landing (a tug and a Cape Islander). Section 13.3 says at each place what has to move; for New Scotland's landing it is in 13.4.
-- **What each artist would be asked** stands under "Who must agree" in section 13.3. Nobody has been asked yet.
-- **Boats for it are in the game already**: the Sloop 30, the 12 m lobster boats, the sport fisher, the larger motor yachts to 36.75 m, and a yacht tender. Yachts of 58, 78 and 104 m would be new. The nearest that are drawn are two pieces of scenery of 50 and 75 m.
+- **What each artist would be asked** stands under "Who must agree" in section 13.3. The artists of New Scotland and Kingsbridge have taken their parts into their plans. The other artists and the readers have not been asked yet.
+- **Boats for it are in the game already**: the Sloop 30, the 12 m lobster boats, the sport fisher, the larger motor yachts to 36.75 m, and a yacht tender. The yachts of 58, 78 and 104 m, with boats of their own, are drawn too (`docs/art/superyachts-1-intake.md`, on that artist's branch).
 
 ### Found while measuring, for the artists concerned
 
