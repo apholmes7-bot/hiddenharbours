@@ -8,6 +8,8 @@ const { at, plate, well, screw, blob, crack } = require('./mat.cjs');
 const W = require('./wheels.cjs');
 const SHARED = path.resolve(__dirname, '../../../../helm-instruments');
 const STATES = ['day', 'night', 'off', 'broken'], H = 144;
+// a lighter line round what is drawn, for a dark lever on a dark panel at night
+function edge(c, col) { const out = []; for (let i = 0; i < c.a.length; i++) { if (c.a[i] < 0) continue; const x = i % c.w, y = (i / c.w) | 0; if (x === 0 || y === 0 || x === c.w - 1 || y === c.h - 1 || c.a[i - 1] < 0 || c.a[i + 1] < 0 || c.a[i - c.w] < 0 || c.a[i + c.w] < 0) out.push(i); } for (const i of out) c.a[i] = col; return c; }
 const night = (c) => c.map((q) => NIGHT.has(q) ? NIGHT.get(q) : q);
 
 // ---- icons: the shared 9 x 9 pictograms, read out of the shared switch sheet's own source ----------------
@@ -17,7 +19,7 @@ function icon(c, name, cx, cy, col, k) { const g = ICONS[name]; k = k || 1; cons
 class Piece {
   constructor(id, name, w, o) { this.id = id; this.name = name; this.w = w; this.h = (o && o.h) || H; this.o = o || {}; this.body = {}; this.over = {}; for (const s of STATES) { this.body[s] = new Canvas(w, this.h); this.over[s] = new Canvas(w, this.h); } this.parts = []; this.hits = {}; this.meta = {}; }
   // draw the day body once; night, off and broken follow unless drawn apart
-  face(f) { for (const s of STATES) { let c = new Canvas(this.w, this.h); f(c, s); if (s === 'night') c = night(c); this.body[s] = c.clean(); } return this; }
+  face(f) { for (const s of STATES) { let c = new Canvas(this.w, this.h); f(c, s); if (s === 'night') { c = night(c); if (this.o.nightEdge) edge(c, this.o.nightEdge); } this.body[s] = c.clean(); } return this; }
   glow(f) { for (const s of STATES) { f(this.body[s], s); this.body[s].clean(); } return this; }
   part(name, frames, cell, o) { this.parts.push(Object.assign({ name, frames, cell }, o)); return this; }
   hit(name, x, y, w, h) { this.hits[name] = { x, y, w, h }; return this; }
@@ -80,7 +82,7 @@ const throwOf = (n, o) => Array.from({ length: n }, (_, i) => leverFrame(-1 + 2 
 // levers: [name, centre x, style]; base(c) draws her quadrant under them
 function leverPiece(id, name, w, levers, base, o) {
   const p = new Piece(id, name, w, Object.assign({ cls: 'lever' }, o)); p.face((c, s) => { base(c, s); for (const [, x, st] of levers) { well(c, x - 5, 12, 10, 92, 4, P.GRAPH, 1); } });
-  for (const [n, x, st] of levers) p.part(n, throwOf(9, st), LC, { at: [x - 18, 4], drive: 'frame = round((drive + 1) * 4): 0 full astern, 4 stopped, 8 full ahead', value: st.value || 'the engine order' });
+  for (const [n, x, st] of levers) p.part(n, throwOf(9, st).map((f) => (p.o.nightEdge ? [f, edge(night(f), p.o.nightEdge)] : f)), LC, { at: [x - 18, 4], drive: 'frame = round((drive + 1) * 4): 0 full astern, 4 stopped, 8 full ahead', value: st.value || 'the engine order' });
   if ((o || {}).lamps) { for (const [n, x] of o.lamps) p.part(n, ['up', 'minus', 'down'].map((ic, k) => { const f = new Canvas(16, 16); f.rrect(0, 0, 16, 16, 3, [P.GREEN[3], P.AMB[6], P.RED[3]][k]); icon(f, ic, 8, 8, [P.GREEN[0], P.AMB[1], P.RED[0]][k]); return f; }), [16, 16], { at: [x - 8, 116], rows: 1, drive: 'frame 0 ahead, 1 neutral, 2 astern', value: 'the gear' }); }
   p.hit('levers', Math.round((w - Math.min(w, o && o.hitW || w)) / 2), 8, Math.min(w, o && o.hitW || w), 128);
   p.over.broken = (() => { const c = new Canvas(w, H); const x = levers[levers.length - 1][1]; c.line(x - 9, 98, x + 11, 106, 3, P.RED[2]); c.line(x + 11, 106, x + 9, 126, 2, P.BRASS[2]); return c.clean(); })();
@@ -90,11 +92,22 @@ const quadrant = (ramp, b, w) => (c) => { plate(c, 6, 88, w - 12, 46, 5, ramp, b
 const LEVERS = [
   () => leverPiece('levers_red2', 'two red-knobbed engine levers on a steel quadrant', 88, [['lever_a', 28, redK], ['lever_b', 60, redK]], quadrant(M.ALLOY, 2, 88), { lamps: [['gear', 44]] }),
   () => leverPiece('levers_red3', 'three red-knobbed levers on a steel quadrant, one to each end and one for both', 112, [['lever_a', 24, redK], ['lever_b', 56, redK], ['lever_c', 88, redK]], quadrant(M.ALLOY, 2, 112), { lamps: [['gear', 40], ['gear_b', 72]] }),
-  () => leverPiece('lever_side', 'one side-mounted lever with a palm grip, black box', 72, [['lever_a', 36, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 8, sr: P.GRAPH }]], (c) => { plate(c, 10, 84, 52, 52, 8, P.GRAPH, 3, { edge: 3 }); c.rect(16, 90, 38, 2, P.GRAPH[5]); screw(c, 18, 130); screw(c, 52, 130); }, { lamps: [['gear', 36]] }),
+  () => leverPiece('lever_side', 'one side-mounted lever with a palm grip, black box', 72, [['lever_a', 36, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 8, sr: P.GRAPH }]], (c) => { plate(c, 10, 84, 52, 52, 8, P.GRAPH, 3, { edge: 3 }); c.rect(16, 90, 38, 2, P.GRAPH[5]); screw(c, 18, 130); screw(c, 52, 130); }, { nightEdge: P.GRAPH[4], lamps: [['gear', 36]] }),
   () => leverPiece('lever_brass1', 'one old brass lever with a wooden knob', 72, [['lever_a', 36, { ramp: M.KNOBW, style: 'ball', r: 11, sr: [P.BRASS[0], P.BRASS[0], P.BRASS[2], P.BRASS[3], P.BRASS[4]] }]], (c) => { plate(c, 12, 86, 48, 48, 4, P.BRASS, 2, { edge: 2 }); screw(c, 18, 92, P.BRASS.concat(P.BRASS[4])); screw(c, 52, 92, P.BRASS.concat(P.BRASS[4])); screw(c, 18, 128, P.BRASS.concat(P.BRASS[4])); screw(c, 52, 128, P.BRASS.concat(P.BRASS[4])); }, { lamps: [['gear', 36]] }),
+  () => leverPiece('lever_red1', 'one steel lever with a red ball, on a grey box', 72, [['lever_a', 36, { ramp: M.RUSTR, style: 'ball', r: 11 }]], (c) => { plate(c, 10, 86, 52, 48, 5, M.STEELG, 2, { edge: 3 }); c.rect(16, 90, 38, 2, M.STEELG[4]); screw(c, 18, 128); screw(c, 52, 128); }, { lamps: [['gear', 36]] }),
+  () => leverPiece('lever_cord1', 'one galvanised lever, its grip served in line', 72, [['lever_a', 36, { ramp: M.ROPE, style: 'ball', r: 12, sr: [P.STEEL[0], P.STEEL[1], P.STEEL[2], P.STEEL[3], P.STEEL[4]] }]], (c) => { plate(c, 10, 88, 52, 46, 2, M.OILED, 3, { edge: 2 }); screw(c, 17, 95); screw(c, 53, 95); screw(c, 17, 128); screw(c, 53, 128); }, { nightEdge: P.GRAPH[4], lamps: [['gear', 36]] }),
+  () => leverPiece('lever_white1', 'one chrome lever with a white ball, on a white box', 72, [['lever_a', 36, { ramp: P.WHT, style: 'ball', r: 11 }]], (c) => { plate(c, 10, 86, 52, 48, 12, M.GEL, 3, { edge: 3 }); c.rect(18, 90, 34, 2, M.GEL[6]); }, { lamps: [['gear', 36]] }),
   () => leverPiece('levers_sticks4', 'four tall sticks: two throttles, two shifts', 120, [['shift_a', 20, { ramp: P.RED.slice(1), r: 7, shaft: 4, reach: 30 }], ['shift_b', 46, { ramp: P.RED.slice(1), r: 7, shaft: 4, reach: 30 }], ['throttle_a', 74, { ramp: P.CHR, r: 8, shaft: 5, reach: 40 }], ['throttle_b', 100, { ramp: P.CHR, r: 8, shaft: 5, reach: 40 }]], (c) => { plate(c, 4, 90, 112, 44, 6, M.BLACKG, 2, { edge: 2 }); c.rect(8, 93, 102, 2, M.BLACKG[5]); screw(c, 12, 128); screw(c, 106, 128); c.rect(58, 96, 3, 34, M.BLACKG[0]); }),
   () => leverPiece('levers_chrome2', 'two chrome levers with black palm grips', 88, [['lever_a', 26, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 7 }], ['lever_b', 62, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 7 }]], (c) => { plate(c, 6, 90, 76, 44, 10, P.CHR, 3, { edge: 3 }); c.rect(14, 94, 58, 2, P.CHR[5]); }, { lamps: [['gear', 44]] }),
 ];
+
+// ---- a small rev counter: the speed log's case and ticks, the rev counter's own sign and red zone --------------------
+function smallTach(emit) {
+  let S0; const J = bare('speed', (n, q) => { S0 = q; return emit(n, q); }), rd = (n) => readCanvas(path.join(SHARED, 'sheets', n + '_body.png')), T = rd('tach'), c = S0.copy(); J.id = 'helm_piece.tach_small'; J.name = 'a small rev counter'; J.kind = 'the speed log with the rev counter sign and red zone'; J.reads = 'needle against the ticks, red zone at the top end, engine symbol on the face'; delete J.bare_of;
+  for (let s = 0; s < 4; s++) { const o = s * 88, t = s * 112, face = T.get(t + 56, 105), red = T.get(t + 97, 68); c.rect(o + 36, 80, 16, 11, face);
+    for (let y = 0; y < 11; y++) for (let x = 0; x < 14; x++) { const q = T.get(t + 49 + x, 85 + y); if (q >= 0) c.rect(o + 37 + x, 80 + y, 1, 1, q); }
+    for (let y = -31; y <= 31; y++) for (let x = -31; x <= 31; x++) { const d = Math.sqrt(x * x + y * y), a = Math.atan2(x, -y) * 180 / Math.PI; if (d >= 27.5 && d < 30.5 && a >= 82 && a <= 121) c.rect(o + 44 + x, 70 + y, 1, 1, red); } }
+  J.body.sheet = emit('tach_small_body', c.clean()); return J; }
 
 // ---- the old hull's red breakers: the shared rockers, their caps red ------------------------------------------
 function breakers(emit) {
@@ -156,4 +169,4 @@ const EXTRA = [phoneSwitches, sonar, roundRadar, orangeRadio,
   () => lampBank('panel_lamps', 'the light panel: navigation, deck and hold lights', 88, 3, 4, ['nav', 'deck', 'cabin'], { ramp: M.JOIN, b: 3, on: P.AMB[6], value: 'which lights burn' }),
   () => lampBank('tank_pumps', 'the live tanks: a lamp for each pump', 64, 2, 4, ['water'], { ramp: M.ALLOY, b: 3, value: 'the live-tank pumps' }),
 ];
-module.exports = { STATES, H, IDS, SHARED, ICONS, icon, Piece, record, bare, bareCell, PLATES, wheelPiece, LEVERS, EXTRA, breakers, night, leverFrame, CLASSOF };
+module.exports = { STATES, H, IDS, SHARED, ICONS, icon, Piece, record, bare, bareCell, PLATES, wheelPiece, LEVERS, EXTRA, breakers, smallTach, night, leverFrame, CLASSOF };

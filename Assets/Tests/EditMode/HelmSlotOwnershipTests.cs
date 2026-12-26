@@ -47,6 +47,31 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheBoatToMakeReady_IsTheOneAtHand_UntilHeIsAboardAnother()
+        {
+            _slot.Register(_playersDory, _dorysRelay, _dorysRelay);
+            _slot.Register(_skippersBoat, _skippersRelay, _skippersRelay);
+            Assert.AreEqual("", _slot.BoatToMakeReadyId, "by no boat");
+            _slot.SetBoatAtHand(_playersDory);
+            Assert.AreEqual("boat.dory", _slot.BoatToMakeReadyId);
+            Assert.AreEqual("", _slot.PlayersBoatId, "near her is not aboard her");
+            Assert.IsFalse(_slot.IsPlayersBoat(_playersDory), "and she is not his to work");
+            Assert.IsNull(_slot.Control);
+            Assert.IsTrue(_slot.TryHelmToMakeReady(out IHelmControl near, out IHelmInstruments glass));
+            Assert.AreSame(_dorysRelay, near, "her helm can be read before he takes it");
+            Assert.AreSame(_dorysRelay, glass);
+            Assert.IsNull(_slot.Control, "and reading it does not hand it to him");
+            _slot.SetPlayersBoat(_skippersBoat);
+            Assert.AreEqual("boat.skipper", _slot.BoatToMakeReadyId, "the boat under his feet comes first");
+            Assert.IsTrue(_slot.TryHelmToMakeReady(out near, out _));
+            Assert.AreSame(_skippersRelay, near);
+            _slot.SetPlayersBoat(null);
+            _slot.SetBoatAtHand(null);
+            Assert.AreEqual("", _slot.BoatToMakeReadyId);
+            Assert.IsFalse(_slot.TryHelmToMakeReady(out _, out _));
+        }
+
+        [Test]
         public void OccupiedHullIdNeverDereferencesADestroyedHullOrRelay()
         {
             var hull = ScriptableObject.CreateInstance<HelmSlotTestHull>();

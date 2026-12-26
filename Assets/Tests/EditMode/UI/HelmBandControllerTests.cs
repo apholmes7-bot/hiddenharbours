@@ -80,6 +80,56 @@ namespace HiddenHarbours.Tests.UI.EditMode
         private static Vector2 OnScreen(Rect piece, int k, Vector2 local)
             => new Vector2(piece.xMin + local.x * k, piece.yMax - local.y * k);
 
+        // ---- coming up -----------------------------------------------------------------------------
+
+        [Test]
+        public void ANewStrip_SendsAFewPicturesAFrame_AndIsWholeWhenEachWasSent()
+        {
+            const int few = 3;
+            var ctl = new HelmBandController { MostSentAFrame = few };
+            var helm = new BandHelm { Fit = Bare(ConsoleRigKind.Cape) };
+            try
+            {
+                ctl.Layout(ConsoleRigKind.Cape, 1920, 1080);
+                int frames = 0, before;
+                do
+                {
+                    before = ctl.UploadCount;
+                    Paint(ctl, helm, 10f * frames, HelmBandGlance.None);      // she turns all the while
+                    frames++;
+                    if (!ctl.Whole) Assert.AreEqual(few, ctl.UploadCount - before, "frame " + frames);
+                    else Assert.LessOrEqual(ctl.UploadCount - before, few, "the last of them");
+                }
+                while (!ctl.Whole && frames < 20);
+                Assert.IsTrue(ctl.Whole);
+                Assert.Greater(frames, 1, "premise: more pieces than go in one frame");
+                for (int i = 0; i < ctl.PieceCount; i++)
+                    if (ctl.SurfaceOf(i) != null) Assert.IsNotNull(ctl.TextureOf(i), "piece " + i + " was sent");
+
+                Paint(ctl, helm, 10f * frames, HelmBandGlance.None);
+                before = ctl.UploadCount;
+                Paint(ctl, helm, 10f * frames, HelmBandGlance.None);
+                Assert.AreEqual(before, ctl.UploadCount, "then only on a change");
+                helm.Steer = 0.5f;
+                Paint(ctl, helm, 10f * frames, HelmBandGlance.None);
+                Assert.AreEqual(before + 1, ctl.UploadCount, "and at once: the wheel alone");
+
+                // Much changes at once in a strip that is up: still a few a frame, and all of it in the end.
+                helm.Fit = new HelmFit(ConsoleRigKind.Cape, SounderKind.Fish, CompassMount.Dome, true, true);
+                int pieces = ctl.PieceCount, start = ctl.UploadCount;
+                for (int f = 0; f < pieces; f++)
+                {
+                    before = ctl.UploadCount;
+                    Paint(ctl, helm, 10f * frames, HelmBandGlance.None);
+                    Assert.IsTrue(ctl.Whole, "she stays up");
+                    Assert.LessOrEqual(ctl.UploadCount - before, few);
+                }
+                Assert.AreEqual(before, ctl.UploadCount, "and nothing is left over");
+                Assert.Greater(before - start, few, "premise: more than goes in one frame");
+            }
+            finally { ctl.ReleaseTextures(); }
+        }
+
         // ---- the wheel -----------------------------------------------------------------------------
 
         [Test]

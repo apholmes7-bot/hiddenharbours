@@ -65,7 +65,7 @@
  "hits": {},
  "replaces": "the band compass piece's blank plate (HelmBandPieceKind.Compass draws no compass)",
  "carried_by": "the wheelhouses: the Novi lobster boats, the Cape Islander, the sport fishers' lower helm, the draggers and the ships' bridge",
- "reads": "the heading is the card under the red lubber line: a filled red arrowhead is north, long heavy ticks the cardinals",
+ "reads": "the heading is the card under the red lubber line: the red arrow from the middle is north, long ticks the cardinals",
  "class": "housing",
  "bare_of": "helm_piece.compass"
 }

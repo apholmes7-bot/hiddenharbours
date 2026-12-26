@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceWheelCord3
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HelmPieceDef
+  Id: helm_piece.wheel_cord3
+  Size: {x: 256, y: 144}
+  Body: {fileID: 2800000, guid: ee378676ce09def498555eb67b62b7e0, type: 3}
+  Overlay: {fileID: 2800000, guid: a23c3dbc62df7824a944f1137049cce7, type: 3}
+  Screen:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  Parts:
+  - Name: spokes
+    Sheet: {fileID: 2800000, guid: 78f61ee95b052b04bbc074bba44eaf25, type: 3}
+    At: {x: 40, y: 56}
+    Cell: {x: 177, y: 88}
+    Frames: 32
+    Columns: 11
+    LinesPerState: 3
+    StateRows: 2
+    AtEach: []
+    PivotEach: []
+    FrameNames: []
+    Sockets: []
+    Tones: []
+  - Name: king
+    Sheet: {fileID: 2800000, guid: c87dada3ce8f7cc4b86264f86fe603cb, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 34, y: 34}
+    Frames: 96
+    Columns: 60
+    LinesPerState: 2
+    StateRows: 2
+    AtEach:
+    - {x: 111, y: 30}
+    - {x: 117, y: 30}
+    - {x: 124, y: 31}
+    - {x: 130, y: 32}
+    - {x: 136, y: 33}
+    - {x: 142, y: 35}
+    - {x: 148, y: 37}
+    - {x: 154, y: 40}
+    - {x: 160, y: 43}
+    - {x: 165, y: 46}
+    - {x: 170, y: 50}
+    - {x: 175, y: 54}
+    - {x: 180, y: 58}
+    - {x: 184, y: 63}
+    - {x: 188, y: 68}
+    - {x: 192, y: 73}
+    - {x: 195, y: 79}
+    - {x: 198, y: 84}
+    - {x: 201, y: 90}
+    - {x: 203, y: 96}
+    - {x: 205, y: 102}
+    - {x: 206, y: 108}
+    - {x: 207, y: 114}
+    - {x: 208, y: 121}
+    - {x: 208, y: 127}
+    - {x: 208, y: 133}
+    - {x: 207, y: 140}
+    - {x: 206, y: 146}
+    - {x: 205, y: 152}
+    - {x: 203, y: 158}
+    - {x: 201, y: 164}
+    - {x: 198, y: 170}
+    - {x: 195, y: 176}
+    - {x: 192, y: 181}
+    - {x: 188, y: 186}
+    - {x: 184, y: 191}
+    - {x: 180, y: 196}
+    - {x: 175, y: 200}
+    - {x: 170, y: 204}
+    - {x: 165, y: 208}
+    - {x: 160, y: 211}
+    - {x: 154, y: 214}
+    - {x: 148, y: 217}
+    - {x: 142, y: 219}
+    - {x: 136, y: 221}
+    - {x: 130, y: 222}
+    - {x: 124, y: 223}
+    - {x: 117, y: 224}
+    - {x: 111, y: 224}
+    - {x: 105, y: 224}
+    - {x: 98, y: 223}
+    - {x: 92, y: 222}
+    - {x: 86, y: 221}
+    - {x: 80, y: 219}
+    - {x: 74, y: 217}
+    - {x: 68, y: 214}
+    - {x: 63, y: 211}
+    - {x: 57, y: 208}
+    - {x: 52, y: 204}
+    - {x: 47, y: 200}
+    - {x: 42, y: 196}
+    - {x: 38, y: 191}
+    - {x: 34, y: 186}
+    - {x: 30, y: 181}
+    - {x: 27, y: 176}
+    - {x: 24, y: 170}
+    - {x: 21, y: 164}
+    - {x: 19, y: 158}
+    - {x: 17, y: 152}
+    - {x: 16, y: 146}
+    - {x: 15, y: 140}
+    - {x: 14, y: 133}
+    - {x: 14, y: 127}
+    - {x: 14, y: 121}
+    - {x: 15, y: 114}
+    - {x: 16, y: 108}
+    - {x: 17, y: 102}
+    - {x: 19, y: 96}
+    - {x: 21, y: 90}
+    - {x: 24, y: 84}
+    - {x: 27, y: 79}
+    - {x: 30, y: 73}
+    - {x: 34, y: 68}
+    - {x: 38, y: 63}
+    - {x: 42, y: 58}
+    - {x: 47, y: 54}
+    - {x: 52, y: 50}
+    - {x: 57, y: 46}
+    - {x: 63, y: 43}
+    - {x: 68, y: 40}
+    - {x: 74, y: 37}
+    - {x: 80, y: 35}
+    - {x: 86, y: 33}
+    - {x: 92, y: 32}
+    - {x: 98, y: 31}
+    - {x: 105, y: 30}
+    PivotEach: []
+    FrameNames: []
+    Sockets: []
+    Tones: []

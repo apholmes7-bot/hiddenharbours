@@ -15,11 +15,14 @@ namespace HiddenHarbours.UI
     /// </summary>
     public sealed class HelmOwnStrip
     {
-        private readonly SheetCuts _tile, _panel, _sill, _trim, _caps, _plates;
+        private readonly SheetCuts _tile, _panel, _sill, _trim, _line, _ledge, _caps, _plates;
+        private readonly SheetCuts[] _all;
 
         private HelmDashDef _dash;
         private HelmDashStrip _strip;
         private HelmBandLayoutDef _layout;
+        private string _owner;
+        private Color32 _paint;
         private int _w = -1, _h = -1, _night = -1, _empty = -1;
 
         /// <summary>Stand the strip's parts behind whatever <paramref name="band"/> holds from here on.</summary>
@@ -29,8 +32,11 @@ namespace HiddenHarbours.UI
             _panel = SheetCuts.New(band, "OwnPanel");
             _sill = SheetCuts.New(band, "OwnSill");
             _trim = SheetCuts.New(band, "OwnTrim");
+            _line = SheetCuts.New(band, "OwnHullLine");
+            _ledge = SheetCuts.New(band, "OwnLedge");
             _caps = SheetCuts.New(band, "OwnCaps");
             _plates = SheetCuts.New(band, "OwnPlates");
+            _all = new[] { _tile, _panel, _sill, _trim, _line, _ledge, _caps, _plates };
             Show(false);
         }
 
@@ -49,6 +55,12 @@ namespace HiddenHarbours.UI
         /// <summary>Her tiles' places on screen (test seam).</summary>
         public SheetCuts Tiles => _tile;
 
+        /// <summary>The line in the hull's own colour (test seam: its colour and place).</summary>
+        public SheetCuts HullLine => _line;
+
+        /// <summary>The things on the ledge (test seam: whose sheet).</summary>
+        public SheetCuts Ledge => _ledge;
+
         /// <summary>Take the strip <paramref name="hullId"/> draws from <paramref name="dash"/>; none leaves
         /// <see cref="Layout"/> null.</summary>
         public void Bind(HelmDashDef dash, string hullId)
@@ -65,7 +77,7 @@ namespace HiddenHarbours.UI
         public void Unbind()
         {
             Show(false);
-            foreach (SheetCuts c in new[] { _tile, _panel, _sill, _trim, _caps, _plates }) c.Begin(null);
+            foreach (SheetCuts c in _all) c.Begin(null);
             if (_layout != null)
             {
                 if (Application.isPlaying) Object.Destroy(_layout);
@@ -74,6 +86,8 @@ namespace HiddenHarbours.UI
             _layout = null;
             _dash = null;
             _strip = null;
+            _owner = null;
+            _paint = default;
             _w = _h = _night = _empty = -1;
         }
 
@@ -110,18 +124,24 @@ namespace HiddenHarbours.UI
         public void Show(bool on)
         {
             if (_panel == null || _panel.gameObject.activeSelf == on) return;
-            foreach (SheetCuts c in new[] { _tile, _panel, _sill, _trim, _caps, _plates }) c.gameObject.SetActive(on);
+            foreach (SheetCuts c in _all) c.gameObject.SetActive(on);
         }
 
-        /// <summary>Build what stands behind the pieces, if anything it shows has moved.</summary>
-        public void Draw(HelmBandController band, in HelmFit fit, int screenW, int screenH, bool night)
+        /// <summary>Build what stands behind the pieces, if anything it shows has moved. <paramref name="seat"/> says
+        /// whose boat she is and what she is painted (null = nobody's, and no line).</summary>
+        public void Draw(HelmBandController band, in HelmFit fit, int screenW, int screenH, bool night, IHelmInstruments seat = null)
         {
             if (_strip == null) return;
             Show(true);
             int empty = EmptyMounts(band, in fit);
             int n = night ? 1 : 0;
-            if (screenW == _w && screenH == _h && n == _night && empty == _empty) return;
-            _w = screenW; _h = screenH; _night = n; _empty = empty;
+            string owner = seat != null ? seat.OwnerId : null;
+            Color32 paint = default;                // clear = nobody can say, so there is no line
+            if (_strip.HullLine.IsSet && seat != null) seat.TryReadHullPaint(_strip.HullLineRamp, out paint);
+            if (screenW == _w && screenH == _h && n == _night && empty == _empty
+                && paint.r == _paint.r && paint.g == _paint.g && paint.b == _paint.b && paint.a == _paint.a
+                && string.Equals(owner, _owner, System.StringComparison.Ordinal)) return;
+            _w = screenW; _h = screenH; _night = n; _empty = empty; _paint = paint; _owner = owner;
             Builds++;
 
             int k = band.K;
@@ -129,6 +149,10 @@ namespace HiddenHarbours.UI
             Picture(_panel, in _strip.Panel, x0, k, n);
             Picture(_sill, in _strip.Sill, x0, k, n);
             Picture(_trim, in _strip.Trim, x0, k, n);
+            HelmDashPicture line = paint.a != 0 ? _strip.HullLine : default, ledge = _strip.LedgeFor(owner);
+            _line.color = paint;
+            Picture(_line, in line, x0, k, n);
+            Picture(_ledge, in ledge, x0, k, n);
             Tile(x0, screenW, k, n);
 
             HelmDashPicture caps = _dash.Caps;
@@ -142,7 +166,7 @@ namespace HiddenHarbours.UI
             _plates.Begin(_dash.PlateSheet);
             for (int i = 0; i < band.PieceCount; i++)
             {
-                if (!TrySlot(band, i, out HelmDashSlot slot)) continue;
+                if (!band.Shows(i) || !TrySlot(band, i, out HelmDashSlot slot)) continue;
                 bool blank = (empty & (1 << i)) != 0;
                 if (!blank && !slot.Seat) continue;
                 if (!_dash.TryPlate(slot.Plate, blank, out int x)) continue;

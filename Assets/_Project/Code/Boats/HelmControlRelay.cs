@@ -298,6 +298,17 @@ namespace HiddenHarbours.Boats
             }
         }
 
+        /// <inheritdoc/>
+        public string OwnerId
+            => TryGetComponent(out MooredBoat berth) && berth.Owner != null ? berth.Owner.Id : "";
+
+        /// <inheritdoc/>
+        public bool TryReadHullPaint(int ramp, out Color32 colour)
+        {
+            colour = default;
+            return TryGetComponent(out MeshHullDriver hull) && hull.TryPaint(ramp, out colour);
+        }
+
         /// <summary>
         /// The piloted hull's EFFECTIVE fit, resolved fresh from its console's authored default plus the
         /// instruments the player bought FOR THIS HULL (<see cref="InstrumentLocker"/>) — never stored

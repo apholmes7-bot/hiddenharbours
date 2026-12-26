@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
@@ -19,7 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
     public class HelmOwnTillerPlayTests
     {
         private const string BoatsFolder = "Assets/_Project/Data/Boats/";
-        private const float SettleSeconds = 1f;
+        private const float SettleSeconds = 10f;
 
         private sealed class NoonOrNight : IGameClock
         {
@@ -137,8 +138,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(1, LoadedTextures(firstArm), "premise: her tiller is loaded");
 
             _boat.SetHull(Hull("Punt"));
-            yield return null;
-            yield return null;
+            yield return Up();
             Assert.AreEqual("helm_dash.punt", _host.Dash.Id);
             Assert.IsTrue(first == null, "the first boat's dash is gone from memory");
             Assert.AreEqual(0, LoadedTextures(firstArm), "and her tiller's pictures");
@@ -146,8 +146,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             // And the same tiller art comes back whole for the next boat that has it.
             _boat.SetHull(Hull("OysterSkiff"));
-            yield return null;
-            yield return null;
+            yield return Up();
             Assert.AreEqual("helm_piece.dory_tiller_card", _host.Dash.Tiller.Id);
             Assert.IsTrue(_host.Dash.Tiller.Parts[0].Sheet != null, "read again from disk");
             Assert.IsTrue(_host.TillerCard.Up);
@@ -189,11 +188,9 @@ namespace HiddenHarbours.Tests.PlayMode
             int art = ArtPieces();
             Assert.Greater(art, 0, "premise: the console skiff's strip draws from the art");
             _boat.SetHull(Hull("DoryOutboard"));
-            yield return null;
-            yield return null;
+            yield return Up();
             _boat.SetHull(Hull("ConsoleSkiff"));
-            yield return null;
-            yield return null;
+            yield return Up();
             Assert.IsFalse(_host.TillerCard.Up, "no tiller over the strip");
             Assert.AreEqual(art, ArtPieces(), "the pixel copies were emptied and read again");
             int wheel = _host.BandController.Band.WheelIndex;
@@ -246,56 +243,330 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Less(HelmPieceBlit.Held, held, "and the copies of her pictures with it");
             GameServices.Helm.SetPlayersBoat(_boat);
             GameServices.Helm.SetPilotedHull(_boat);
-            yield return null;
-            yield return null;
+            yield return Up();
             Assert.IsNotNull(_host.OwnStrip.Strip, "back at her wheel her own strip is up");
             Assert.AreEqual(art, ArtPieces(), "every piece is drawn from art again");
             Assert.AreEqual(held, HelmPieceBlit.Held, "and no more is held than before");
         }
 
-        /// <summary>The frame she takes the wheel in, from the quay and from her deck, and what is held after.</summary>
+        private const double HalfAFrameMs = 8.0;
+        private const double WholeFrameMs = 16.0;
+
+        // How busy the machine is, told by a sum that is none of the helm's code: always the same sum, timed on the
+        // spot, against the time it takes here when nothing else runs. A slower helm cannot loosen its own test. The
+        // sum goes over more numbers than the processor keeps at hand, because the memory is what a busy machine is short of.
+        private const int SumNumbers = 1 << 20;
+        private const double QuietSumMs = 0.70;
+        private static readonly int[] _from = new int[SumNumbers], _to = new int[SumNumbers];
+
+        private static double SumMs()
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 0; i < SumNumbers; i++) _to[i] = _from[i] + i;
+            return clock.Elapsed.TotalMilliseconds;
+        }
+
+        /// <summary>Half a frame; on a busy machine as much more as the sum took longer, and never a whole frame.</summary>
+        private static double Allowed(double sumMs) =>
+            System.Math.Min(WholeFrameMs, HalfAFrameMs * System.Math.Max(1.0, sumMs / QuietSumMs));
+
+        // While she loads, or as he takes the wheel, no whole frame of the game may last longer than this: one missed
+        // frame at sixty a second.
+        private const double OneMissedFrameMs = 34.0;
+
+        // One frame of the helm, timed: the most of its allowance that any frame took so far, and the longest of all.
+        // An allowance is tried again; the longest is not (see StaysUnderAFrame).
+        private struct Longest { public double Ms, Allowed, Sum, Most; public int Sweeps; public bool Over => Ms > Allowed; }
+
+        // The first time is the one he feels, so no try of any boat may take the helm a whole frame.
+        private static void StaysUnderAFrame(Longest most, string file) =>
+            Assert.Less(most.Most, WholeFrameMs, $"{file}: the helm took {most.Most:0.0} ms of one frame ({most.Sweeps} memory sweeps in it)");
+
+        // What the engine spends in a frame on putting loaded pictures in place, whoever asked for them.
+        private const string PuttingInPlace = "Loading.UpdatePreloading";
+        // And what this thread waits while the loader opens files: any script that asks after a missing object waits so.
+        // In the editor each of her pictures is a file of its own and the first time that can be 80 to 150 ms; in a
+        // built game they lie together in one file that is open already, and the wait measured there, in a development
+        // build over eight boats, was under 1 ms. So it is told here by itself, and is not held against her.
+        private const string WaitingForFiles = "Loading.LockPersistentManager";
+        private const int FramesWithoutHer = 20;
+        private const int FramesToBeReady = 60;      // from her dash's coming: room, places, screens, paint, a picture each
+
+        // Ready before he takes the wheel, her dash is there in that very frame.
+        private const int MostFramesToShow = 1;
+
+        private Longest _wheel;
+        private int _shownAfter;
+        private double _wholeFrame;
+
+        // Every frame from the one the wheel is taken in to the one after her strip is up, timed; and in each no more
+        // pictures sent than the setting allows.
+        private IEnumerator TakeTheWheel(MethodInfo update, string file)
+        {
+            _wheel = default;
+            _shownAfter = 0;
+            _host.enabled = false;                 // its frames are run here, one each
+            GameServices.Helm.SetPilotedHull(_boat);
+            try
+            {
+                int most = GameServices.HelmOverlay.PicturesSentAFrame;
+                Assert.Greater(most, 0, "premise: the setting is on");
+                bool up = false, after = false;
+                _wholeFrame = 0;
+                while (!after && _shownAfter < MostFramesToShow)
+                {
+                    after = up;
+                    int sent = _host.BandController.UploadCount;
+                    _wheel = Timed(update, _wheel);
+                    Assert.LessOrEqual(_host.BandController.UploadCount - sent, most, file + ": pictures sent in one frame");
+                    Assert.AreEqual(HelmFootprintKind.Band, HelmFootprint.Current.Kind, file + ": the strip has its room from the start");
+                    up = _host.CardKind == HelmOverlayHost.HelmCardKind.Band;
+                    if (!up) _shownAfter++;
+                    var whole = System.Diagnostics.Stopwatch.StartNew();
+                    yield return null;
+                    _wholeFrame = System.Math.Max(_wholeFrame, whole.Elapsed.TotalMilliseconds);
+                }
+                _shownAfter++;
+            }
+            finally { _host.enabled = true; }
+            Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.Band), $"{file}: up in {MostFramesToShow} frame(s)");
+            StaysUnderAFrame(_wheel, file);
+        }
+
+        private static Unity.Profiling.ProfilerRecorder Counting(string marker, Unity.Profiling.ProfilerRecorderOptions also)
+        {
+            var all = new List<Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle>();
+            Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetAvailable(all);
+            foreach (var one in all)
+                if (Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetDescription(one).Name == marker)
+                    return new Unity.Profiling.ProfilerRecorder(one, 1, also
+                        | Unity.Profiling.ProfilerRecorderOptions.SumAllSamplesInFrame
+                        | Unity.Profiling.ProfilerRecorderOptions.WrapAroundWhenCapacityReached
+                        | Unity.Profiling.ProfilerRecorderOptions.StartImmediately);
+            Assert.Fail("premise: the engine still counts " + marker);
+            return default;
+        }
+
+        private const int MostTries = 3;
+        private static int Tries(List<string> boats, string file) => boats.FindAll(b => b == file).Count;
+
+        private Longest Timed(MethodInfo update, Longest most)
+        {
+            double sum = SumMs(), allowed = Allowed(sum);        // before her own work, which it must not feel
+            int sweeps = System.GC.CollectionCount(0);
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            update.Invoke(_host, null);
+            double ms = clock.Elapsed.TotalMilliseconds;
+            if (ms > most.Most) { most.Most = ms; most.Sweeps = System.GC.CollectionCount(0) - sweeps; }
+            if (most.Allowed > 0 && ms / allowed <= most.Ms / most.Allowed) return most;
+            most.Ms = ms;
+            most.Allowed = allowed;
+            most.Sum = sum;
+            return most;
+        }
+
+        [Test]
+        public void TheAllowance_IsHalfAFrame_StretchedOnlyByABusyMachine_AndNeverAWholeFrame()
+        {
+            Assert.AreEqual(HalfAFrameMs, Allowed(QuietSumMs * 0.5), 1e-9, "a faster machine gets no less");
+            Assert.AreEqual(HalfAFrameMs, Allowed(QuietSumMs), 1e-9);
+            Assert.AreEqual(HalfAFrameMs * 1.5, Allowed(QuietSumMs * 1.5), 1e-9);
+            Assert.AreEqual(WholeFrameMs, Allowed(QuietSumMs * 50), 1e-9, "the hard top");
+        }
+
+        /// <summary>Straight to the wheel with nothing loaded: she steers from the first frame, the strip's room is hers
+        /// from the first frame, no frame waits for a picture, and the strip comes up whole.</summary>
+        [UnityTest]
+        public IEnumerator StraightToTheWheel_NoFrameWaits_AndTheStripComesUpWhole()
+        {
+            MethodInfo update = typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+            yield return Aboard("ConsoleSkiff");          // what every strip shares is loaded and compiled
+            _host.enabled = false;                        // its frames are run and timed here
+            try
+            {
+                // A boat over her allowance is tried again: a hiccup of the machine passes, a slow helm does not.
+                var boats = new List<string> { "CapeIslander", "LobsterBoat", "LobsterOffshoreHardtopFundy", "MusselBoat" };
+                for (int n = 0; n < boats.Count; n++)
+                {
+                    string file = boats[n];
+                    GameServices.Helm.SetPilotedHull(null);
+                    GameServices.Helm.SetPlayersBoat(null);
+                    update.Invoke(_host, null);
+                    for (int i = 0; i < 3; i++) yield return null;
+                    Assert.IsNull(_host.Dash, "premise: nothing is held");
+                    _boat.SetHull(Hull(file));
+                    GameServices.Helm.SetPlayersBoat(_boat);
+                    GameServices.Helm.SetPilotedHull(_boat);
+                    int frames = 0;
+                    double longest = 0;
+                    Longest most = default;
+                    var whole = System.Diagnostics.Stopwatch.StartNew();
+                    do
+                    {
+                        most = Timed(update, most);
+                        if (frames == 0)
+                        {
+                            Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.None), file + ": nothing half drawn");
+                            Assert.AreEqual(HelmFootprintKind.Band, HelmFootprint.Current.Kind, file + ": the strip has its room from the start");
+                            _relay.DragDrive(0.5f);
+                            _relay.EndDrag();
+                            Assert.AreEqual(0.5f, _relay.Drive, 0.001f, file + ": and she answers");
+                        }
+                        frames++;
+                        yield return null;
+                        longest = System.Math.Max(longest, whole.Elapsed.TotalMilliseconds);
+                        whole.Restart();
+                    }
+                    while (_host.CardKind == HelmOverlayHost.HelmCardKind.None && frames < 1200);
+                    Assert.IsNotNull(_host.OwnStrip.Strip, file + ": her own strip is up");
+                    Assert.AreEqual(_host.BandController.PieceCount - 2 - (_host.BandController.ArtShown(_host.BandController.Band.IndexOf(HelmBandPieceKind.Drive)) ? 0 : 1),
+                                    ArtPieces(), file + ": and whole");
+                    Debug.Log($"[straight to the wheel] {file}: up after {frames} frames, the helm's longest {most.Ms:0.0} of {most.Allowed:0.0} ms (sum {most.Sum:0.00} ms), the longest whole frame {longest:0.0} ms");
+                    StaysUnderAFrame(most, file);
+                    if ((most.Over || longest > OneMissedFrameMs) && Tries(boats, file) < MostTries) { boats.Add(file); continue; }
+                    Assert.IsFalse(most.Over, $"{file}: the helm took {most.Ms:0.0} ms of a frame, each time over her {most.Allowed:0.0} ms");
+                    Assert.LessOrEqual(longest, OneMissedFrameMs, file + ": the longest whole frame, each time");
+                }
+            }
+            finally { _host.enabled = true; }
+        }
+
+        /// <summary>The way it goes in play: he comes near her berth, walks up and boards, and by then her helm is there.
+        /// It is drawn in the very frame he takes the wheel; one dash is held at a time, and none when he has gone.</summary>
+        [UnityTest]
+        public IEnumerator NearHerBerth_HerHelmIsMadeReady_AndIsThereAtTheWheel()
+        {
+            MethodInfo update = typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+            yield return Aboard("ConsoleSkiff");          // what every strip shares is loaded and compiled
+            string last = _host.Dash.Id;
+            var boats = new List<string> { "CapeIslander", "LobsterBoat", "LobsterOffshoreHardtopFundy", "MusselBoat" };
+            for (int n = 0; n < boats.Count; n++)
+            {
+                string file = boats[n];
+                GameServices.Helm.SetPilotedHull(null);
+                GameServices.Helm.SetPlayersBoat(null);
+                for (int i = 0; i < 3; i++) yield return null;
+                Assert.IsNull(_host.Dash, file + ": gone from her, nothing is held");
+                _boat.SetHull(Hull(file));
+
+                // The same frames without her dash first: what the boat and the machine take by themselves.
+                double without = 0;
+                var whole = System.Diagnostics.Stopwatch.StartNew();
+                for (int i = 0; i < FramesWithoutHer; i++)
+                {
+                    whole.Restart();
+                    yield return null;
+                    without = System.Math.Max(without, whole.Elapsed.TotalMilliseconds);
+                }
+
+                GameServices.Helm.SetBoatAtHand(_boat);          // on the wharf, near her
+                float from = Time.realtimeSinceStartup;
+                int frames = 0, sweeps = System.GC.CollectionCount(0);
+                double longest = 0, hers = 0, last2 = 0, waited = 0;
+                _host.enabled = false;                           // its frames are run and timed here
+                using (var placed = Counting(PuttingInPlace, Unity.Profiling.ProfilerRecorderOptions.None))
+                using (var files = Counting(WaitingForFiles, Unity.Profiling.ProfilerRecorderOptions.CollectOnlyOnCurrentThread))
+                {
+                    Assert.IsTrue(placed.Valid && files.Valid, "premise: both are counted");
+                    do
+                    {
+                        whole.Restart();
+                        update.Invoke(_host, null);
+                        double helm = whole.Elapsed.TotalMilliseconds;
+                        Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.None), file + ": nothing is drawn ashore");
+                        Assert.AreEqual(HelmFootprintKind.None, HelmFootprint.Current.Kind, file + ": nor any room taken");
+                        yield return null;
+                        longest = System.Math.Max(longest, whole.Elapsed.TotalMilliseconds);
+                        // The count is of the frame that ended last, which may be this one or the one before.
+                        hers = System.Math.Max(hers, System.Math.Max(helm, last2) + placed.LastValue / 1e6);
+                        waited = System.Math.Max(waited, files.LastValue / 1e6);
+                        last2 = helm;
+                        frames++;
+                    }
+                    while (!_host.HelmReady && Time.realtimeSinceStartup - from < SettleSeconds);
+                }
+                _host.enabled = true;
+                float seconds = Time.realtimeSinceStartup - from;
+                Debug.Log($"[walking up] {file}, try {Tries(boats.GetRange(0, n + 1), file)}: the longest whole frame {longest:0.0} ms, of it hers at most {hers:0.0} ms, waiting for the editor's files {waited:0.0} ms; without her dash {without:0.0} ms; {System.GC.CollectionCount(0) - sweeps} memory sweeps");
+                // The first time is the one he feels: no try may go over.
+                Assert.Less(hers, OneMissedFrameMs, file + ": what her dash takes of one frame while he walks up");
+                Assert.IsTrue(_host.HelmReady, file + ": ready while he is still on the wharf");
+                Assert.AreNotEqual(last, _host.Dash.Id, "hers, and only hers");
+                last = _host.Dash.Id;
+
+                GameServices.Helm.SetBoatAtHand(null);
+                GameServices.Helm.SetPlayersBoat(_boat);
+                yield return TakeTheWheel(update, file);
+                Longest wheel = _wheel;
+                Debug.Log($"[near her berth] {file}: ready after {frames} frames, {seconds:0.00} s, the longest {longest:0.0} ms; up {_shownAfter} frames after he takes the wheel, {wheel.Ms:0.0} of {wheel.Allowed:0.0} ms (sum {wheel.Sum:0.00} ms)");
+                longest = System.Math.Max(longest, _wholeFrame);
+                if ((wheel.Over || longest > OneMissedFrameMs) && Tries(boats, file) < MostTries) boats.Add(file);
+                else
+                {
+                    Assert.IsFalse(wheel.Over, $"{file}: taking the wheel took {wheel.Ms:0.0} ms, each time over {wheel.Allowed:0.0} ms");
+                    Assert.LessOrEqual(longest, OneMissedFrameMs, file + ": the longest whole frame, each time");
+                }
+                yield return null;
+            }
+
+            // Back on the wharf beside her she is kept; when he has gone she is let go.
+            HelmDashDef kept = _host.Dash;
+            GameServices.Helm.SetPilotedHull(null);
+            GameServices.Helm.SetPlayersBoat(null);
+            GameServices.Helm.SetBoatAtHand(_boat);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            yield return null;
+            Assert.AreSame(kept, _host.Dash, "stepped ashore beside her: not loaded over again");
+            GameServices.Helm.SetBoatAtHand(null);
+            yield return null;
+            yield return null;
+            Assert.IsNull(_host.Dash, "gone from her");
+        }
+
+        /// <summary>The frame she takes the wheel in from her deck, and what is held after.</summary>
         [UnityTest]
         public IEnumerator TakingTheWheel_FromTheDeck_WaitsForNothing_AndNoBoatMeansNoDash()
         {
             MethodInfo update = typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
             yield return Aboard("ConsoleSkiff");          // what every strip shares is loaded and compiled
-            var fromDeck = new List<double>();
-            foreach (string file in new[] { "CapeIslander", "LobsterBoat", "MusselBoat" })
+            var boats = new List<string> { "CapeIslander", "LobsterBoat", "MusselBoat" };
+            for (int n = 0; n < boats.Count; n++)
             {
-                double[] ms = new double[2];
-                for (int deck = 0; deck < 2; deck++)
+                string file = boats[n];
+                GameServices.Helm.SetPilotedHull(null);
+                GameServices.Helm.SetPlayersBoat(null);
+                for (int i = 0; i < 3; i++) yield return null;
+                Assert.IsNull(_host.Dash, "no boat, no dash: ashore, or back at the title");
+                _boat.SetHull(Hull(file));
+                GameServices.Helm.SetPlayersBoat(_boat);          // on her deck
+                int waited = 0;
+                while (_host.Dash == null && waited < 600) { waited++; yield return null; }
+                Assert.IsNotNull(_host.Dash, file + ": her dash comes while she is only aboard");
+                int sent = _host.BandController.UploadCount;
+                for (int i = 0; i < FramesToBeReady && !_host.HelmReady; i++)
                 {
-                    GameServices.Helm.SetPilotedHull(null);
-                    GameServices.Helm.SetPlayersBoat(null);
-                    for (int i = 0; i < 3; i++) yield return null;
-                    Assert.IsNull(_host.Dash, "no boat, no dash: ashore, or back at the title");
-                    _boat.SetHull(Hull(file));
-                    int waited = 0;
-                    if (deck == 1)
-                    {
-                        GameServices.Helm.SetPlayersBoat(_boat);          // on her deck
-                        while (_host.Dash == null && waited < 600) { waited++; yield return null; }
-                        Assert.IsNotNull(_host.Dash, file + ": her dash comes while she is only aboard");
-                        for (int i = 0; i < 30; i++) yield return null;
-                    }
-                    GameServices.Helm.SetPlayersBoat(_boat);
-                    GameServices.Helm.SetPilotedHull(_boat);
-                    var clock = System.Diagnostics.Stopwatch.StartNew();
-                    update.Invoke(_host, null);
-                    ms[deck] = clock.Elapsed.TotalMilliseconds;
-                    if (deck == 1) fromDeck.Add(ms[deck]);
-                    Assert.IsNotNull(_host.OwnStrip.Strip, file);
-                    Debug.Log($"[to the wheel] {file} {(deck == 1 ? $"from the deck, dash there after {waited} frames" : "at once, nothing loaded")}: {ms[deck]:0.0} ms");
                     yield return null;
+                    Assert.LessOrEqual(_host.BandController.UploadCount - sent, 1, file + ": one picture a frame while nobody waits for it");
+                    sent = _host.BandController.UploadCount;
                 }
+                Assert.IsTrue(_host.HelmReady, file + ": painted and sent while he stands on her deck");
+                yield return TakeTheWheel(update, file);
+                Longest wheel = _wheel;
+                Assert.IsNotNull(_host.OwnStrip.Strip, file);
+                Debug.Log($"[to the wheel] {file} from the deck, dash there after {waited} frames, up {_shownAfter} frames after he takes the wheel: {wheel.Ms:0.0} of {wheel.Allowed:0.0} ms (sum {wheel.Sum:0.00} ms), the longest whole frame {_wholeFrame:0.0} ms; {wheel.Sweeps} memory sweeps");
+                if ((wheel.Over || _wholeFrame > OneMissedFrameMs) && Tries(boats, file) < MostTries) boats.Add(file);
+                else
+                {
+                    Assert.IsFalse(wheel.Over, $"{file}: taking the wheel took {wheel.Ms:0.0} ms, each time over {wheel.Allowed:0.0} ms");
+                    Assert.LessOrEqual(_wholeFrame, OneMissedFrameMs, file + ": the longest whole frame, each time");
+                }
+                yield return null;
             }
             GameServices.Helm.SetPilotedHull(null);
             GameServices.Helm.SetPlayersBoat(null);
             yield return null;
             yield return null;
             Assert.IsNull(_host.Dash);
-            fromDeck.Sort();                 // one hiccup of the machine is no fault of hers
-            Assert.Less(fromDeck[1], 8.0, "taking the wheel from her deck is half a frame, ms");
             Assert.AreEqual(0, HelmPieceBlit.Copies);
         }
 
@@ -312,8 +583,7 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Helm.SetPlayersBoat(_boat);
             int reads = HelmPieceBlit.Reads;
             _boat.SetHull(Hull("CapeIslander"));
-            yield return null;
-            yield return null;
+            yield return Up();
             var hers = new HashSet<Texture2D>();
             for (int i = -1; i < _host.BandController.PieceCount; i++)
             {
@@ -374,6 +644,49 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 #endif
 
+#if UNITY_EDITOR
+        /// <summary>A change of region drops what nothing uses. The shared strips must still be known after it, or
+        /// stepping off the next boat would free the wheel and gauges they draw from.</summary>
+        [UnityTest]
+        public IEnumerator AfterAChangeOfRegion_SteppingOffStillLeavesTheSharedStripsTheirPieces()
+        {
+            yield return Aboard("CapeIslander");
+            yield return Ashore();
+
+            Scene before = SceneManager.GetActiveScene(), next = SceneManager.CreateScene("OwnTillerNextRegion");
+            SceneManager.SetActiveScene(next);
+            yield return Resources.UnloadUnusedAssets();
+
+            yield return Aboard("CapeIslander");
+            Assert.IsNotNull(_host.Dash, "premise: she has a dash of her own");
+            HelmBandLayoutDef[] strips = HelmBandLayoutDef.Shipped;
+            Assert.IsNotEmpty(strips, "premise: there are shared strips");
+            yield return Ashore();
+            Assert.IsNull(_host.Dash, "premise: her dash is let go");
+            foreach (HelmBandLayoutDef strip in strips)
+            {
+                Assert.IsTrue(System.Linq.Enumerable.Any(HelmBandLayoutDef.Loaded, l => ReferenceEquals(l, strip)), strip.Id + ": known");
+                Assert.AreEqual(1, LoadedTextures(strip.WheelArt.Body.name), strip.Id + ": her wheel is in memory");
+                foreach (HelmBandSlot slot in System.Linq.Enumerable.Concat(strip.LeftOfWheel, strip.RightOfWheel))
+                    Assert.IsTrue(ReferenceEquals(slot.Art, null) || slot.Art != null, $"{strip.Id} {slot.Kind}: her piece is in memory");
+            }
+            SceneManager.SetActiveScene(before);
+            yield return SceneManager.UnloadSceneAsync(next);
+        }
+
+        private IEnumerator Ashore()
+        {
+            GameServices.Helm.SetPilotedHull(null);
+            GameServices.Helm.SetPlayersBoat(null);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            yield return null;
+            foreach (GameObject go in _spawned) if (go != null && go != _host.gameObject) Object.Destroy(go);
+            _boat = null;
+            _relay = null;
+            yield return null;
+        }
+#endif
+
         [UnityTest]
         public IEnumerator AHullWithNoDash_KeepsTheSharedTillerCard()
         {
@@ -404,10 +717,16 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Helm.SetPilotedHull(_boat);
             GameServices.Helm.SetPlayersBoat(_boat);
             _boat.SetHull(Hull(file));
-            yield return null;
+            yield return Up();
+        }
+
+        // Her dash is loaded behind the scenes: until it is all there, nothing is drawn at the helm.
+        private IEnumerator Up()
+        {
             yield return null;
             float until = Time.realtimeSinceStartup + SettleSeconds;
             while (_host.CardKind == HelmOverlayHost.HelmCardKind.None && Time.realtimeSinceStartup < until) yield return null;
+            yield return null;
         }
 
         private GameObject Spawn(string name)

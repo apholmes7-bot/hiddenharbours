@@ -664,7 +664,7 @@ def rocker(sym, on, night, capped=False):
             # at night the fleet's amber backlight; red is kept for the warning lamps' alarms
             lens_c, sym_c = (AMB[6], AMB[1]) if night else (WHT[1], GRAPH[1])
         else:
-            lens_c, sym_c = (AMB[2], AMB[5]) if night else (RUBBER[2], CHR[2])
+            lens_c, sym_c = (AMB[2], AMB[5]) if night else (RUBBER[2], CHR[3])
         c.rrect(lx, ly, ls, ls, 2, lens_c)
         icon(c, sym, lx + ls // 2, ly + ls // 2, sym_c, centre=True)
     # paddle (right): two halves, the pressed half dark
@@ -1396,9 +1396,9 @@ def compass_card(heading, night=False, dark=False, white=False):
         b = k * 5 - heading
         dx, dy = dirv(b)
         if k % 18 == 0:
-            L, w = 11, 2
+            L, w = 9, 2
         elif k % 9 == 0:
-            L, w = 8, 2
+            L, w = 7, 2
         elif k % 2 == 0:
             # every 10 degrees: a 2x2 block on the rim, the same shape at every heading, so the ring does
             # not shimmer as the card turns (a one-pixel diagonal re-steps every frame). The two either
@@ -1412,24 +1412,26 @@ def compass_card(heading, night=False, dark=False, white=False):
             continue          # no 5 degree marks: at 32 px they would be single dots round the rim
         col = maj
         c.stroke(cx + dx * (CP_R - 1 - L), cy + dy * (CP_R - 1 - L), cx + dx * (CP_R - 1), cy + dy * (CP_R - 1), w, col)
-    # the rose: a thin four-point star
-    for q in range(4):
+    # the rose: three thin legs, and north as a whole red arrow from the middle. It stays inside the ticks and
+    # clear of the lubber line, so it is one shape at every heading (out at the rim it ran into both and read
+    # as a hook).
+    def spot(b, along, across):
+        (dx, dy), (px_, py_) = dirv(b), dirv(b + 90)
+        return (cx + dx * along + px_ * across, cy + dy * along + py_ * across)
+    for q in range(1, 4):
         b = q * 90 - heading
-        dx, dy = dirv(b)
-        px_, py_ = dirv(b + 90)
-        tip = (cx + dx * 26, cy + dy * 26)
-        c.poly([tip, (cx + px_ * 4, cy + py_ * 4), (cx, cy), (cx - px_ * 4, cy - py_ * 4)], rose)
-    # north: a filled red arrowhead (shape, so it reads at night too)
-    dx, dy = dirv(-heading)
-    px_, py_ = dirv(-heading + 90)
-    tip = (cx + dx * (CP_R - 2), cy + dy * (CP_R - 2))
-    base = (cx + dx * (CP_R - 19), cy + dy * (CP_R - 19))
-    c.poly([tip, (base[0] + px_ * 6, base[1] + py_ * 6), (cx + dx * (CP_R - 15), cy + dy * (CP_R - 15)),
-            (base[0] - px_ * 6, base[1] - py_ * 6)], north)
+        c.poly([spot(b, 24, 0), spot(b, 0, 4), spot(b, -2, 0), spot(b, 0, -4)], rose)
+    c.poly([spot(-heading, 0, -2), spot(-heading, 0, 2), spot(-heading, 14, 2), spot(-heading, 14, -2)], north)
+    c.poly([spot(-heading, 30, 0), spot(-heading, 13, 8), spot(-heading, 13, -8)], north)
     c.circle(cx, cy, 3, mnr if not white else maj)
     # fixed: the lubber line at the top, drawn into every frame so it is always over the card
-    c.rect(cx - 1, 0, 2, 11, RED[3] if not night else RED[5])
-    c.rect(cx - 2, 0, 4, 2, RED[3] if not night else RED[5])
+    # The ground round it is kept clear: a tick beside the line made a letter of the two (a J, a U).
+    for y in range(1, 12):
+        half = min(5, int(math.sqrt(CP_R * CP_R - (CP_R - y) * (CP_R - y))))
+        c.rect(cx - half, y, 2 * half + 1, 1, face)
+    for y in range(1, 10):
+        half = 4 - (y - 1) // 2
+        c.rect(cx - half, y, 2 * half + 1, 1, RED[3] if not night else RED[5])
     return c
 
 
@@ -1484,7 +1486,7 @@ def make_compass(white=False):
     p.meta['carried_by'] = ('the open boats: the console and twin skiffs and RIBs, the runabouts and the sloops'
                             if white else 'the wheelhouses: the Novi lobster boats, the Cape Islander, the sport '
                             'fishers\' lower helm, the draggers and the ships\' bridge')
-    p.meta['reads'] = 'the heading is the card under the red lubber line: a filled red arrowhead is north, long heavy ticks the cardinals'
+    p.meta['reads'] = 'the heading is the card under the red lubber line: the red arrow from the middle is north, long ticks the cardinals'
     return p
 
 
@@ -2494,6 +2496,21 @@ LV_NODES = [(0, 15.5, 1.00, 'arm', 0.0), (14, 14.4, 1.00, 'arm', 0.0), (34, 12.6
             (110, 10.0, 1.26, 'collar', -4.4), (117, 11.8, 1.46, 'collar', -4.8), (123, 14.6, 1.62, 'grip', -5.2),
             (133, 16.8, 1.68, 'grip', -5.6), (145, 17.4, 1.68, 'grip', -6.0), (156, 16.6, 1.64, 'grip', -6.2),
             (165, 13.8, 1.52, 'grip', -6.2), (173, 10.0, 1.34, 'cap', -6.2), (178, 6.0, 1.14, 'cap', -6.2)]
+# The arm and the grip at two thirds of the rig's thickness (at full size the grip hid what stood beside it). The
+# grip's middle stays where it was at every step, so the throw and the hand's place on it are the same.
+LV_THICK, LV_NECK, LV_MID = 2 / 3, 100, 145
+
+
+def _lv_slim(h, r, e, m, b):
+    if h <= LV_NECK:
+        h = h * (LV_MID - (LV_MID - LV_NECK) * LV_THICK) / LV_NECK
+    else:
+        h = LV_MID + (h - LV_MID) * LV_THICK
+    return h, r * LV_THICK, e, m, b
+
+
+LV_NODES = [_lv_slim(*n) for n in LV_NODES]
+LV_TOP = LV_NODES[-1][0]
 _LVL = (lambda v: (v[0] / math.hypot(*v), v[1] / math.hypot(*v), v[2] / math.hypot(*v)))((-0.50, 0.70, 0.51))
 
 
@@ -2518,7 +2535,7 @@ def lever_frame(sig, night, finish='chrome'):
     ys, xs = np.mgrid[0:H, 0:LV_W].astype(np.float64)
     img = c.a
     h = 0.0
-    while h <= 178.0:
+    while h <= LV_TOP:
         r, ell, mat, bend = _lv_at(h)
         y0, z0 = h * ct - bend * st, h * st + bend * ct
         vy, vz = y0 * cA - z0 * sA, y0 * sA + z0 * cA
@@ -2532,7 +2549,7 @@ def lever_frame(sig, night, finish='chrome'):
             if m.any():
                 nz = np.sqrt(np.clip(1 - q * q, 0, 1))
                 d = q * _LVL[0] + nz * (my * _LVL[1] + mz * _LVL[2])
-                if mat == 'cap' and h > 170:
+                if mat == 'cap' and h > LV_TOP - 5:
                     d = d * 0.6 + 0.4 * (dvy * _LVL[1] + dvz * _LVL[2])     # the cap's crown faces up
                 t = np.clip(0.18 + 0.82 * np.clip(d, 0, 1), 0, 1)
                 _paint(img, m, ramps[mat], t * dim)
@@ -2544,7 +2561,7 @@ def lever_grip(sig):
     th = math.radians(LV_TH0 - sig * LV_THROW)
     ct, st = math.cos(th), math.sin(th)
     cA, sA = math.cos(math.radians(LV_PITCH)), math.sin(math.radians(LV_PITCH))
-    y0, z0 = 145 * ct + 6 * st, 145 * st - 6 * ct
+    y0, z0 = LV_MID * ct + 6 * st, LV_MID * st - 6 * ct
     vy, vz = y0 * cA - z0 * sA, y0 * sA + z0 * cA
     k = LV_CAMD / (LV_CAMD - vz)
     return [LV_PX, int(rsnap(LV_PY - vy * k))]

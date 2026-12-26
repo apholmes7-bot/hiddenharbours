@@ -62,7 +62,7 @@
   // o: { state, list, width, values, blanks, variant, caps }
   function dash(d, Q, o) {
     var P = new Proxy({}, { get: function (t, k) { return Q['helm_piece.' + k]; } });
-    var L = [], st = o.state || 'day', W = o.width || 1280, v = Object.assign({}, VALUES, o.values || {}), x0 = Math.floor(W / 2) - 640, row = Math.min(ROW[st], (d.panel ? d.panel.states.length : 9) - 1), nt = st === 'night' || st === 'wet_night' ? 1 : 0, i;
+    var L = [], st = o.state || 'day', W = o.width || 1280, v = Object.assign({}, VALUES, o.values || {}), x0 = Math.floor(W / 2) - 640, rows = d.panel ? d.panel.states.length : 9, row = ROW[st] < rows ? ROW[st] : ROW[pieceState(st)], nt = st === 'night' || st === 'wet_night' ? 1 : 0, i;
     if (d.kind === 'card') { var cd = d.card; L.push({ sheet: cd.sheet, sx: 0, sy: row * cd.cell[1], w: cd.cell[0], h: cd.cell[1], dx: 0, dy: 0, own: 1 }); trim(L, cd.trim, nt, 0, 0); (d.lists[o.list || 'now'].pieces || []).forEach(function (s) { drawPiece(L, P[s.piece], st, s.at[0], s.at[1], v, s); }); if (cd.front) L.push({ sheet: cd.front, sx: 0, sy: row * cd.cell[1], w: cd.cell[0], h: cd.cell[1], dx: 0, dy: 0, own: 1 }); return L; }
     if (d.kind === 'stern') { var b = d.stern; if (b.behind !== false) { L.push({ sheet: b.sheet, sx: 0, sy: row * b.cell[1], w: b.cell[0], h: b.cell[1], dx: 0, dy: b.at[1], own: 1 }); trim(L, b.trim, nt, 0, b.at[1]); } (d.lists[o.list || 'now'].pieces || []).forEach(function (s) { if (!o.blanks) drawPiece(L, P[s.piece], st, s.at[0], s.at[1], v, s); }); tiller(L, P[d.tiller], st, b.pivot[0], b.pivot[1], v); return L; }
     var va = d.variants && d.variants[o.variant || 0], pn = va && va.panel ? va.panel : d.panel;
@@ -70,6 +70,8 @@
     L.push({ sheet: pn.sheet, sx: 0, sy: row * 144, w: 1280, h: 144, dx: x0, dy: 0, own: 1 });
     if (va && va.sill) L.push({ sheet: va.sill.sheet, sx: 0, sy: row * 8, w: 1280, h: 8, dx: x0, dy: 0, own: 1 });
     trim(L, pn.trim, nt, x0, 0);
+    if (d.line) { trim(L, d.line, nt, x0, 0); L[L.length - 1].trim = 0; L[L.length - 1].tint = o.hull || d.line.shows; }
+    if (d.ledge) { trim(L, o.neutral || !d.owned ? d.ledge : d.owned, nt, x0, 0); L[L.length - 1].trim = 0; }
     if (o.caps !== false) { L.push({ sheet: d.caps.sheet, sx: 0, sy: row * 144, w: 16, h: 144, dx: 0, dy: 0, own: 1 }); L.push({ sheet: d.caps.sheet, sx: 16, sy: row * 144, w: 16, h: 144, dx: W - 16, dy: 0, own: 1 }); }
     var list = (va && va.lists && va.lists[o.list || 'now']) || d.lists[o.list || 'now'];
     layout(list).forEach(function (s) {

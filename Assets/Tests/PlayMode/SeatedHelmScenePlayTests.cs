@@ -229,6 +229,7 @@ namespace HiddenHarbours.Tests.PlayMode
             HudScreen.Override(new Vector2Int(w, h));
             for (int i = 0; i < 4; i++) yield return null;
             HelmTillerCard card = HelmOverlayHost.Instance.TillerCard;
+            for (int i = 0; i < 600 && !card.Up; i++) yield return null;       // her dash is loaded behind the scenes
             Rect stands = card.Rect;
             bool up = card.Up, lamps = card.RunLampsLit;
             int steps = card.StepsLit;

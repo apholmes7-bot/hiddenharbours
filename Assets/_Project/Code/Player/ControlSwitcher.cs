@@ -1346,6 +1346,26 @@ namespace HiddenHarbours.Player
             // player from the deck, and stepping back from the wheel gives up the wheel, not the boat.
             GameServices.Helm.SetPlayersBoat(
                 _mode == ControlMode.Aboard || _mode == ControlMode.OnDeck ? _boatController : null);
+            PublishBoatAtHand();
+        }
+
+        // Her helm's pictures take a moment to load, so she is named as soon as he comes near her on foot, and
+        // he finds it there at the wheel. One distance a frame, no garbage.
+        private void PublishBoatAtHand()
+        {
+            HelmSlot slot = GameServices.Helm;
+            bool already = slot.BoatAtHand != null && ReferenceEquals(slot.BoatAtHand, _boatController);
+            slot.SetBoatAtHand(NearHisBoat(already) ? _boatController : null);
+        }
+
+        private bool NearHisBoat(bool already)
+        {
+            GameConfig cfg = GameServices.Config;
+            if (cfg == null || _mode != ControlMode.OnFoot || _carriedAboard) return false;
+            if (Player == null || Boat == null || _boatController == null || !Boat.gameObject.activeInHierarchy)
+                return false;
+            float reach = already ? Mathf.Max(cfg.HelmReadyMetres, cfg.HelmLetGoMetres) : cfg.HelmReadyMetres;
+            return ReachToHull() <= reach;
         }
 
         // ---- transitions --------------------------------------------------------------------
@@ -3451,6 +3471,8 @@ namespace HiddenHarbours.Player
                 GameServices.Helm.SetPilotedHull(null);
             if (ReferenceEquals(GameServices.Helm.PlayersBoat, _boatController))
                 GameServices.Helm.SetPlayersBoat(null);
+            if (ReferenceEquals(GameServices.Helm.BoatAtHand, _boatController))
+                GameServices.Helm.SetBoatAtHand(null);
         }
 
         /// <summary>
@@ -3502,6 +3524,8 @@ namespace HiddenHarbours.Player
 
         private void Update()
         {
+            PublishBoatAtHand();
+
             // The SHELL is holding the world — the title page is up, or the pause menu is (M1 §7.8).
             // Stronger than the interaction gate below: time itself is stopped, so the controls are parked
             // rather than merely deaf. A pause you can sail through is not a pause.

@@ -107,6 +107,8 @@ MonoBehaviour:
   SwimSlowFactor: 0.25
   RequireBoatRepairsBeforeBoarding: 0
   BoardReachMetres: 3.5
+  HelmReadyMetres: 10
+  HelmLetGoMetres: 14
   StepAshoreReachMetres: 1.5
   StepAshoreInsideEdgeMetres: 0.5
   StepAshoreFacingArcDegrees: 120
@@ -292,6 +294,7 @@ MonoBehaviour:
     DashScreenHz: 6
     DashChartSamplesPerFrame: 480
     DryTankRevShare: 0.1
+    PicturesSentAFrame: 3
   DepthSounder:
     ReadIntervalSec: 0.25
     DefaultAlarmMetres: 3
