@@ -14,7 +14,8 @@
     "d": 9.4,
     "h": 20.5
    },
-   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js",
+   "unlit": 1
   },
   "PublicHouse": {
    "file": "FinnigansPublicHouse.png",
@@ -45,106 +46,162 @@
   "Hardware": {
    "file": "FinnigansHardware.png",
    "w": 284,
-   "h": 413,
+   "h": 88,
    "px": 142,
-   "py": 403,
+   "py": 78,
    "metres": {
     "w": 8,
     "d": 9,
     "h": 9.05
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs",
+   "upper": {
+    "file": "FinnigansHardwareUpper.png",
+    "w": 284,
+    "h": 325,
+    "px": 142,
+    "py": 403
+   }
   },
   "FreightShed": {
    "file": "FinnigansFreightShed.png",
    "w": 913,
-   "h": 457,
+   "h": 127,
    "px": 479,
-   "py": 408,
+   "py": 78,
    "metres": {
     "w": 26,
     "d": 13,
     "h": 9.7
    },
-   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js",
+   "upper": {
+    "file": "FinnigansFreightShedUpper.png",
+    "w": 913,
+    "h": 330,
+    "px": 479,
+    "py": 408
+   }
   },
   "HarbourHotel": {
    "file": "FinnigansHarbourHotel.png",
    "w": 776,
-   "h": 731,
+   "h": 129,
    "px": 388,
-   "py": 680,
+   "py": 78,
    "metres": {
     "w": 24,
     "d": 14,
     "h": 19.8
    },
-   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js",
+   "upper": {
+    "file": "FinnigansHarbourHotelUpper.png",
+    "w": 776,
+    "h": 602,
+    "px": 388,
+    "py": 680
+   }
   },
   "Chapel": {
    "file": "FinnigansChapel.png",
    "w": 472,
-   "h": 858,
+   "h": 121,
    "px": 236,
-   "py": 815,
+   "py": 78,
    "metres": {
     "w": 14,
     "d": 22,
     "h": 31.05
    },
-   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js",
+   "upper": {
+    "file": "FinnigansChapelUpper.png",
+    "w": 472,
+    "h": 737,
+    "px": 236,
+    "py": 815
+   }
   },
   "Exchange": {
    "file": "FinnigansExchange.png",
    "w": 670,
-   "h": 719,
+   "h": 160,
    "px": 335,
-   "py": 637,
+   "py": 78,
    "metres": {
     "w": 20,
     "d": 12,
     "h": 20.9
    },
-   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js"
+   "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js",
+   "upper": {
+    "file": "FinnigansExchangeUpper.png",
+    "w": 670,
+    "h": 559,
+    "px": 335,
+    "py": 637
+   }
   },
   "PostOffice": {
    "file": "FinnigansPostOffice.png",
    "w": 298,
-   "h": 390,
+   "h": 89,
    "px": 149,
-   "py": 379,
+   "py": 78,
    "metres": {
     "w": 8.5,
     "d": 9,
     "h": 11.4
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs",
+   "upper": {
+    "file": "FinnigansPostOfficeUpper.png",
+    "w": 298,
+    "h": 301,
+    "px": 149,
+    "py": 379
+   }
   },
   "Chandlery": {
    "file": "FinnigansChandlery.png",
    "w": 288,
-   "h": 385,
+   "h": 89,
    "px": 144,
-   "py": 374,
+   "py": 78,
    "metres": {
     "w": 8.6,
     "d": 9,
     "h": 11.4
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs",
+   "upper": {
+    "file": "FinnigansChandleryUpper.png",
+    "w": 288,
+    "h": 296,
+    "px": 144,
+    "py": 374
+   }
   },
   "CornerGrocer": {
    "file": "FinnigansCornerGrocer.png",
    "w": 365,
-   "h": 531,
+   "h": 89,
    "px": 181,
-   "py": 520,
+   "py": 78,
    "metres": {
     "w": 11,
     "d": 11,
     "h": 13.1
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs",
+   "upper": {
+    "file": "FinnigansCornerGrocerUpper.png",
+    "w": 365,
+    "h": 442,
+    "px": 181,
+    "py": 520
+   }
   },
   "ChartShop": {
    "file": "FinnigansChartShop.png",
@@ -162,15 +219,22 @@
   "CustomsHouse": {
    "file": "FinnigansCustomsHouse.png",
    "w": 398,
-   "h": 538,
+   "h": 89,
    "px": 199,
-   "py": 527,
+   "py": 78,
    "metres": {
     "w": 12,
     "d": 10.5,
     "h": 14.7
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs",
+   "upper": {
+    "file": "FinnigansCustomsHouseUpper.png",
+    "w": 398,
+    "h": 449,
+    "px": 199,
+    "py": 527
+   }
   },
   "RopeWarehouse": {
    "file": "FinnigansRopeWarehouse.png",
@@ -201,28 +265,42 @@
   "SaltWarehouse": {
    "file": "FinnigansSaltWarehouse.png",
    "w": 492,
-   "h": 420,
+   "h": 89,
    "px": 246,
-   "py": 409,
+   "py": 78,
    "metres": {
     "w": 15,
     "d": 11,
     "h": 11.7
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs",
+   "upper": {
+    "file": "FinnigansSaltWarehouseUpper.png",
+    "w": 492,
+    "h": 331,
+    "px": 246,
+    "py": 409
+   }
   },
   "NetLoft": {
    "file": "FinnigansNetLoft.png",
    "w": 300,
-   "h": 415,
+   "h": 89,
    "px": 150,
-   "py": 404,
+   "py": 78,
    "metres": {
     "w": 9,
     "d": 9.5,
     "h": 12.4
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/scene/townExt.cjs",
+   "upper": {
+    "file": "FinnigansNetLoftUpper.png",
+    "w": 300,
+    "h": 326,
+    "px": 150,
+    "py": 404
+   }
   },
   "BrickTerrace": {
    "file": "FinnigansBrickTerrace.png",

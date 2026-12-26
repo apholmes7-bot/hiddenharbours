@@ -113,10 +113,16 @@ namespace HiddenHarbours.Fishing
             _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
+            LiveCount++;
         }
+
+        /// <summary>How many of these are awake. With none (his boat withheld, or in another region) nothing
+        /// here can say why a cast is refused; <see cref="AnothersDeckCastRefusal"/> then does.</summary>
+        public static int LiveCount { get; private set; }
 
         private void OnDisable()
         {
+            LiveCount--;
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }

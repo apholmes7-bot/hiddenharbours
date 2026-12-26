@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -180,6 +181,42 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>The mark excuses a person from having words and tastes, so only somebody made to walk by may wear it.</summary>
+        [Test]
+        public void PassersBy_AreMadeToWalkBy_AndNothingInTheGameSpeaksForThemOrGivesToThem()
+        {
+            string[] content = { "Assets/_Project/Data/", "Assets/_Project/Resources/", "Assets/_Project/Scenes/", "Assets/_Project/Prefabs/" };
+            var passers = LoadAll<NpcDef>().Where(n => n.PasserBy).ToArray();
+            Assert.That(passers, Is.Not.Empty);
+            foreach (var n in passers)
+            {
+                Assert.That(n.Id, Does.Match("^npc\\.[a-z0-9_]+_passer_by_[0-9]+$"), AssetDatabase.GetAssetPath(n));
+                Assert.That(n.Dialogue, Is.Null, n.Id + " has something to say");
+                Assert.That(string.IsNullOrEmpty(n.CompletionFlag), Is.True, n.Id);
+                var gifts = n.Gifts;
+                if (gifts != null)
+                    foreach (var tastes in new[] { gifts.LovedItemIds, gifts.LikedItemIds, gifts.DislikedItemIds, gifts.LovedTags, gifts.LikedTags, gifts.DislikedTags })
+                        Assert.That(tastes == null || tastes.Length == 0, Is.True, n.Id + " has tastes in gifts");
+            }
+            foreach (var n in LoadAll<NpcDef>().Where(n => n.Id.Contains("_passer_by_")))
+                Assert.That(n.PasserBy, Is.True, n.Id + " is named a passer-by and not marked as one");
+
+            // An Interactable names its person by the asset: only the routine may. Nor does any other content know the id.
+            var guids = passers.ToDictionary(n => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(n)), n => n.Id);
+            var wrong = new List<string>();
+            foreach (string path in AssetDatabase.GetAllAssetPaths().Where(p => content.Any(p.StartsWith) && (p.EndsWith(".unity") || p.EndsWith(".prefab") || p.EndsWith(".asset"))))
+            {
+                if (AssetDatabase.GetMainAssetTypeAtPath(path) is var type && (type == typeof(NpcDef) || type == typeof(RoutineDef) || type == typeof(Texture2D) || type == typeof(Mesh))) continue;
+                foreach (string line in System.IO.File.ReadLines(path))
+                {
+                    if (line.Contains("_passer_by_") && line.Contains("npc.")) wrong.Add(path + ": " + line.Trim());
+                    int at = line.IndexOf("guid: ", System.StringComparison.Ordinal);
+                    if (at >= 0 && line.Length >= at + 38 && guids.ContainsKey(line.Substring(at + 6, 32))) wrong.Add(path + " holds " + guids[line.Substring(at + 6, 32)]);
+                }
+            }
+            Assert.That(wrong, Is.Empty);
+        }
+
         [Test]
         public void Npcs_HaveNameAndResolvableDialogueWithLines()
         {
@@ -187,6 +224,11 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 string path = AssetDatabase.GetAssetPath(n);
                 Assert.IsFalse(string.IsNullOrWhiteSpace(n.DisplayName), $"{path}: NpcDef has an empty DisplayName");
+                if (n.PasserBy)
+                {
+                    Assert.IsFalse(n.HasDialogue, $"{path}: '{n.Id}' only walks by, and has something to say");
+                    continue;
+                }
                 Assert.IsTrue(n.HasDialogue, $"{path}: NpcDef '{n.Id}' has no DialogueDef — it would speak nothing");
                 Assert.IsNotEmpty(n.Dialogue.FirstLines, $"{path}: NpcDef '{n.Id}' points at an empty conversation");
             }

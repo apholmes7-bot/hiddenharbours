@@ -171,6 +171,25 @@ namespace HiddenHarbours.Tests.PlayMode
             return (trap, bait);
         }
 
+        [UnityTest]
+        public IEnumerator WhenTheGameIsLeft_TheBuoysOfItsPotsGoWithIt()
+        {
+            (TrapDef trap, BaitDef bait) = MakeContent(MakeDeckDef());
+            var go = new GameObject("PotService");
+            _spawned.Add(go);
+            var service = go.AddComponent<PlacedTrapService>();
+            service.Configure(new[] { trap }, new[] { bait }, null);
+            PlacedTrap pot = service.PlaceTrap(trap, bait, new Vector2(3f, 4f), "region.play_test");
+            string buoy = "TrapBuoy_" + pot.InstanceId;
+            yield return null;
+            Assert.IsNotNull(GameObject.Find(buoy), "a set pot shows her buoy");
+
+            Object.Destroy(go);
+            yield return null;
+            yield return null;
+            Assert.IsNull(GameObject.Find(buoy), "her buoy stayed behind after the game was left");
+        }
+
         /// <summary>One deck verb: clear any pending release, hold, release (the real key rhythm).</summary>
         private static void Work(PotDeckWorkController deck, float seconds)
         {

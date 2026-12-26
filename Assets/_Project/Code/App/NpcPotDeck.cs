@@ -849,9 +849,10 @@ namespace HiddenHarbours.App
                     for (int k = 0; k < animals.Count && slot < show; k++)
                     {
                         if (!animals[k].Keeper || animals[k].Grade != g || now < animals[k].DoneAt) continue;
-                        // The catch art's lay sprite at its own size; a species with none is not drawn.
+                        // The animal the player's own pot would show, by its size; else the catch art's lay sprite.
                         SpriteRenderer r = _crates[g][slot];
-                        Sprite laid = FishArtLibrary.LaidCatchSprite(animals[k].Item.SpeciesId, animals[k].Item.WeightKg, slot);
+                        Sprite laid = animals[k].Sprite != null ? animals[k].Sprite
+                            : FishArtLibrary.LaidCatchSprite(animals[k].Item.SpeciesId, animals[k].Item.WeightKg, slot);
                         slot++;
                         if (r.sprite != laid) r.sprite = laid;
                         if (r.enabled != (laid != null)) r.enabled = laid != null;

@@ -208,6 +208,57 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheSetKey_TakesThePotHeCanBait_AndNamesTheBaitThatIsMissing()
+        {
+            var crab = ScriptableObject.CreateInstance<TrapDef>();
+            crab.Id = "trap.crab"; crab.DisplayName = "Crab Pot"; crab.RequiredBaitId = "bait.fish_scrap";
+            _spawned.Add(crab);
+            var scrap = ScriptableObject.CreateInstance<BaitDef>();
+            scrap.Id = "bait.fish_scrap"; scrap.DisplayName = "Fish Scrap";
+            _spawned.Add(scrap);
+            PotLocker.AddOwned(_save, _trap.Id, 1);
+            PotLocker.AddOwned(_save, crab.Id, 1);
+            _save.BaitStock.Clear();
+            _save.BaitStock.Add(new BaitStock(scrap.Id, 1));
+
+            var go = new GameObject("PlacedTrapService"); _spawned.Add(go);
+            var svc = go.AddComponent<PlacedTrapService>();
+            svc.Configure(new[] { _trap, crab }, new[] { _bait, scrap }, go.transform);
+            Assert.AreSame(crab, svc.PotToSet(_trap, SavePlayerKeys.Local), "a lobster pot and no herring: the crab pot can go");
+
+            _save.BaitStock.Clear();
+            var dev = go.AddComponent<DevTrapInput>();
+            dev.Configure(svc, go.transform, _trap, _bait, "region.st_peters");
+            EventBus.Subscribe<DevNotice>(OnNotice);
+            Assert.AreEqual(PlacedTrapService.PlaceResult.NoBait, dev.DropTrap());
+            StringAssert.Contains("herring", _notices[_notices.Count - 1], "which bait, by name");
+        }
+
+        [Test]
+        public void APot_IsMarkedOnlyInTheWaterSheLiesIn()
+        {
+            var svc = MakeService();
+            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            PlacedTrap pot = svc.PlaceTrap(_trap, _bait, Vector2.zero, "region.nine_mile_creek");
+            int marks = 1;
+            void Up(TrapRemoved _) => marks--;
+            void Down(TrapPlaced _) => marks++;
+            EventBus.Subscribe<TrapRemoved>(Up);
+            EventBus.Subscribe<TrapPlaced>(Down);
+
+            GameServices.CurrentRegionId = "region.st_peters";
+            svc.OnRegionReported(default);
+            svc.OnRegionReported(default);
+            Assert.AreEqual(0, marks, "no buoy at the same spot in another region");
+            Assert.IsFalse(PlacedTrapService.IsInThisWater(pot));
+            Assert.AreEqual(1, _save.PlacedTraps.Count, "and she is still his, soaking where he left her");
+
+            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            svc.OnRegionReported(default);
+            Assert.AreEqual(1, marks, "back at the creek her buoy is there");
+        }
+
+        [Test]
         public void ASetPot_BelongsToTheRegionHeIsIn()
         {
             PotLocker.AddOwned(_save, _trap.Id, 1);
