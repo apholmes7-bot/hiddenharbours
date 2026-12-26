@@ -9,12 +9,14 @@ using UnityEngine;
 namespace HiddenHarbours.Tests.RigBaking
 {
     /// <summary>
-    /// <b>No large hull panel may begin with three corners on one line.</b>
+    /// <b>No large hull panel may be stored without a sound facing.</b>
     ///
     /// <para>The rig's painter and the mesh bake both take a panel's facing from its first three corners. On one line
-    /// they give none: the stored facing comes out empty or backwards, the panel is lit from the wrong side or not drawn
+    /// they gave none: the stored facing comes out empty or backwards, the panel is lit from the wrong side or not drawn
     /// at all, and the in-or-out-of-the-water marks around it follow. The sport fishers' and the 120's stern bands had it,
-    /// and three pictures of eight were wrong. The cure is in the rig: begin the panel at a true corner.</para>
+    /// and three pictures of eight were wrong. The cure is in the rig: begin the panel at a true corner.
+    /// Since then the bake also takes such a panel's facing from the whole panel (<c>RigMeshBuilder.FaceNormal</c>), so a
+    /// boat baked again is sound; the boats named below still carry what they were baked with before.</para>
     /// </summary>
     public class HullPanelCornerTests
     {
@@ -23,6 +25,9 @@ namespace HiddenHarbours.Tests.RigBaking
         /// <summary>Sine of the angle at the panel's first corner. The panels at fault measure below 1e-5 in stored
         /// single precision; the flattest sound start of a large panel in the fleet is about 8e-4.</summary>
         const float OnOneLine = 1e-4f;
+
+        /// <summary>A stored facing within about 2.5 degrees of the panel's own is sound, whatever its first corners.</summary>
+        const float SameFacing = 0.999f;
 
         const string WheelhouseFloor =
             "the wheelhouse floor, cut to the hull's side; it shows only with the house open; goes when she is redrawn";
@@ -35,7 +40,6 @@ namespace HiddenHarbours.Tests.RigBaking
         static readonly Dictionary<string, (int Count, string Why)> Known = new(StringComparer.Ordinal)
         {
             { "CapeIslanderIsoHullMesh", (1, WheelhouseFloor) },
-            { "LobsterBoatIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreHardtopFundyIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreHardtopNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreHardtopNorthumberlandIsoHullMesh", (1, WheelhouseFloor) },
@@ -45,8 +49,6 @@ namespace HiddenHarbours.Tests.RigBaking
             { "LobsterStandardHardtopNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterStandardOpenNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterStandardHardtopFundyIsoHullMesh", (2, BothFloors) },
-            { "LobsterStandardHardtopNorthumberlandIsoHullMesh", (2, BothFloors) },
-            { "LobsterStandardOpenFundyIsoHullMesh", (2, BothFloors) },
             { "LobsterStandardOpenNorthumberlandIsoHullMesh", (2, BothFloors) },
             { "LobsterOffshoreHardtopFundyIsoHullMesh", (2, BothFloors) },
             { "LobsterOffshoreHardtopNewfoundlandIsoHullMesh", (2, BothFloors) },
@@ -58,7 +60,7 @@ namespace HiddenHarbours.Tests.RigBaking
         };
 
         [Test]
-        public void NoLargePanel_BeginsWithThreeCornersOnOneLine()
+        public void NoLargePanel_IsStoredWithoutASoundFacing()
         {
             var wrong = new List<string>();
             int hulls = 0, panels = 0;
@@ -78,13 +80,13 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.Greater(hulls, 40, "the hull meshes were not found, so nothing was read");
             Assert.Greater(panels, 1000, "no large panels were read; the panel reader no longer fits the baked meshes");
             CollectionAssert.IsEmpty(wrong,
-                "These large panels begin with three corners on one line, so they have no sound facing and are lit wrongly " +
+                "These large panels begin with three corners on one line and are stored without a sound facing, so they are lit wrongly " +
                 "or not drawn. Let the rig begin them at a true corner (see fromCorner in sportFisherIsoRig2.js) and " +
                 "bake her again:\n" + string.Join("\n", wrong));
         }
 
         [Test]
-        public void TheReader_NamesAPanelOnOneLine_AndPassesTheSameOneFromATrueCorner()
+        public void TheReader_NamesAPanelWithNoFacing_AndPassesTheSameOneWithIts()
         {
             // A 2 m by 1 m board with an extra corner halfway along its lower edge.
             var ring = new[]
@@ -93,15 +95,18 @@ namespace HiddenHarbours.Tests.RigBaking
                 new Vector3(2f, 0f, 1f), new Vector3(0f, 0f, 1f),
             };
             int panels = 0;
-            Assert.AreEqual(1, Read(ring, ref panels).Count, "begins 0, 1, 2 along the lower edge");
-            Assert.AreEqual(0, Read(ring.Skip(2).Concat(ring.Take(2)).ToArray(), ref panels).Count, "begins at a true corner");
-            Assert.AreEqual(0, Read(ring.Select(p => p * 0.3f).ToArray(), ref panels).Count, "under the size that counts");
-            Assert.AreEqual(2, panels, "large panels read");
+            Vector3 none = Vector3.zero, own = Vector3.down;
+            Assert.AreEqual(1, Read(ring, none, ref panels).Count, "begins along the lower edge, stored with no facing");
+            Assert.AreEqual(1, Read(ring, -own, ref panels).Count, "begins along the lower edge, stored back to front");
+            Assert.AreEqual(0, Read(ring, own, ref panels).Count, "begins along the lower edge, stored with its own facing");
+            Assert.AreEqual(0, Read(ring.Skip(2).Concat(ring.Take(2)).ToArray(), own, ref panels).Count, "begins at a true corner");
+            Assert.AreEqual(0, Read(ring.Select(p => p * 0.3f).ToArray(), none, ref panels).Count, "under the size that counts");
+            Assert.AreEqual(4, panels, "large panels read");
         }
 
-        static List<string> Read(Vector3[] ring, ref int panels)
+        static List<string> Read(Vector3[] ring, Vector3 stored, ref int panels)
         {
-            var mesh = new Mesh { name = "board", vertices = ring };
+            var mesh = new Mesh { name = "board", vertices = ring, normals = Enumerable.Repeat(stored, ring.Length).ToArray() };
             mesh.triangles = Enumerable.Range(1, ring.Length - 2).SelectMany(k => new[] { 0, k, k + 1 }).ToArray();
             try { return PanelsOnOneLine(mesh, ref panels); }
             finally { UnityEngine.Object.DestroyImmediate(mesh); }
@@ -111,7 +116,7 @@ namespace HiddenHarbours.Tests.RigBaking
         static List<string> PanelsOnOneLine(Mesh mesh, ref int panels)
         {
             var found = new List<string>();
-            Vector3[] v = mesh.vertices;
+            Vector3[] v = mesh.vertices, n = mesh.normals;
             int[] ix = mesh.triangles;
             for (int i = 0; i < ix.Length;)
             {
@@ -126,6 +131,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (area <= LargePanelM2) continue;
                 panels++;
                 if (Vector3.Cross(a, b).magnitude > OnOneLine * a.magnitude * b.magnitude) continue;
+                if (Vector3.Dot(n[first], sum.normalized) > SameFacing) continue;
                 Vector3 c = Vector3.zero;
                 for (int k = first; k <= last; k++) c += v[k] / (last - first + 1);
                 found.Add(FormattableString.Invariant(

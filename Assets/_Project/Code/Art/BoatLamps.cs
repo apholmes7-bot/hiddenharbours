@@ -515,7 +515,11 @@ namespace HiddenHarbours.Art
                 if (GameServices.BoatLegacyCabinGlow || lamp.Kind == HullLampKind.CabinGlow)
                     BoatLampPresets.ApplyLegacy(light, lamp.Kind, lamp.SafeIntensityScale);
                 else
+                {
                     BoatLampPresets.Apply(light, lamp.Kind, lamp.SafeIntensityScale);
+                    Vector2 own = _hull.LampSize(i);
+                    if (own.x > 0f) { light.Range = own.x; light.CoreRadiusMetres = own.y; }
+                }
                 // The lamp's HEIGHT for the shadows it throws (ADR 0016, lights PR B): her rig's own z,
                 // metres up from the KEEL. The keel is the nearest thing her data offers to the plane
                 // her casters stand on — she floats about a metre above it, so a sidelight's rake is

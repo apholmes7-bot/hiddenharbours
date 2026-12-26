@@ -1207,3 +1207,91 @@ MonoBehaviour:
   - {fileID: 21301594, guid: 4ef889989a3c95978ab245a9e33261ad, type: 3}
   - {fileID: 21301596, guid: 4ef889989a3c95978ab245a9e33261ad, type: 3}
   - {fileID: 21301598, guid: 4ef889989a3c95978ab245a9e33261ad, type: 3}
+  Photo:
+  - State: fly
+    Pose: 2
+    Moment:
+  - State: glide
+    Pose: 2
+    Moment:
+  - State: splash
+    Pose: 2
+    Moment:
+  - State: patter
+    Pose: 2
+    Moment:
+  - State: land
+    Pose: 2
+    Moment:
+  - State: takeoff
+    Pose: 2
+    Moment:
+  - State: fly_hen
+    Pose: 2
+    Moment:
+  - State: patter_hen
+    Pose: 2
+    Moment:
+  - State: splash_hen
+    Pose: 2
+    Moment:
+  - State: float
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: surface
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: settle
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: preen_float
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: float_hen
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: surface_hen
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: preen_hen
+    Pose: 3
+    Moment: moment.eider_afloat
+  - State: dive
+    Pose: 3
+    Moment: moment.eider_dive
+  - State: dive_hen
+    Pose: 3
+    Moment: moment.eider_dive
+  - State: stretch
+    Pose: 3
+    Moment: moment.eider_stretch
+  - State: call
+    Pose: 3
+    Moment: moment.eider_call
+  - State: sleep_float
+    Pose: 0
+    Moment:
+  - State: sleep_hen
+    Pose: 0
+    Moment:
+  - State: stand
+    Pose: 1
+    Moment:
+  - State: walk
+    Pose: 1
+    Moment:
+  - State: alert_float
+    Pose: 1
+    Moment:
+  - State: alert
+    Pose: 1
+    Moment:
+  - State: crouch
+    Pose: 1
+    Moment:
+  - State: alarm
+    Pose: 1
+    Moment:
+  - State: alert_hen
+    Pose: 1
+    Moment:

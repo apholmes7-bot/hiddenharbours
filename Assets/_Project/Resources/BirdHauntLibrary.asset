@@ -82,3 +82,43 @@ MonoBehaviour:
     FleeReturnSeconds: 6
     VelocitySmoothingSeconds: 0.25
     FlushForPerson: 1
+  Photo:
+  - State: fly
+    Pose: 2
+    Moment:
+  - State: glide
+    Pose: 2
+    Moment:
+  - State: takeoff
+    Pose: 2
+    Moment:
+  - State: land
+    Pose: 2
+    Moment:
+  - State: swoop
+    Pose: 2
+    Moment: moment.gull_dive
+  - State: dive
+    Pose: 2
+    Moment: moment.gull_dive
+  - State: splash
+    Pose: 2
+    Moment: moment.gull_dive
+  - State: float
+    Pose: 3
+    Moment:
+  - State: stand
+    Pose: 0
+    Moment: moment.gull_standing
+  - State: walk
+    Pose: 0
+    Moment: moment.gull_standing
+  - State: perch
+    Pose: 0
+    Moment: moment.gull_standing
+  - State: preen
+    Pose: 0
+    Moment: moment.gull_standing
+  - State: peck
+    Pose: 0
+    Moment: moment.gull_standing

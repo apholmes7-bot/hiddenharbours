@@ -801,9 +801,11 @@ MonoBehaviour:
     StationShare: 0
   - HullId: hullmesh.dory_iso
     Kind: 1
-    Reason: 'A dory carries no wiring: a lantern on a short post on her forward thwart.'
-    ReachMetres: 0
-    StationShare: 0
+    Reason: 'A dory carries no wiring: a lantern on a short post on her middle thwart,
+      behind the rower''s back, near enough to light him.'
+    ReachMetres: 3.2
+    Strength: 1
+    StationShare: 0.6
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
     Reason: 'A working lobster boat: traps come over the rail aft of the house.'
@@ -937,7 +939,8 @@ MonoBehaviour:
     Kind: 1
     Reason: 'A canoe carries no wiring: a lantern on a short post on her forward
       seat.'
-    ReachMetres: 0
+    ReachMetres: 3.2
+    Strength: 1
     StationShare: 0
   WorkLights:
   - HullId: hullmesh.canoe_iso
@@ -950,8 +953,8 @@ MonoBehaviour:
     LensMetres: {x: 0, y: 0.28500083, z: 2.959}
   - HullId: hullmesh.dory_iso
     Kind: 1
-    MountMetres: {x: 0, y: 1.356, z: 0.38599992}
-    LensMetres: {x: 0, y: 1.356, z: 0.5659999}
+    MountMetres: {x: 0, y: 0.45599997, z: 0.30799997}
+    LensMetres: {x: 0, y: 0.45599997, z: 0.48799998}
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
     MountMetres: {x: 0, y: -1.4999977, z: 2.865}
@@ -1052,6 +1055,11 @@ MonoBehaviour:
     Kind: 0
     MountMetres: {x: 0, y: 0.56500286, z: 4.55}
     LensMetres: {x: 0, y: 0.56500286, z: 4.494}
+  LampSizes:
+  - HullId: hullmesh.dory_iso
+    Kind: 3
+    GlowRadiusMetres: 0.1875
+    MiddleRadiusMetres: 0.09375
   DeckLight:
     Mesh: {fileID: 11400000, guid: a9434d8038c65b94d910f0292e4c27c0, type: 2}
     BackMetres: 0.056

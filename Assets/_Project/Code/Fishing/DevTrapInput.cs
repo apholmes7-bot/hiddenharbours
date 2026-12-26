@@ -130,6 +130,10 @@ namespace HiddenHarbours.Fishing
         private const string NoticeDeckUnbanded = "Band the keepers first";
         private const string NoticeDeckUnbaited = "Bait her first";
 
+        // The boat goes from region to region with this component on her: a pot belongs to the water it is set
+        // in. The authored region stands in until one has reported.
+        private string RegionHere => ShoreCatchHandOver.ActiveRegionOr(_regionId);
+
         /// <summary>Set a baited trap at the drop point through the real Build-4 depth+bait gate. Public so a
         /// test/tool can drive it without input. Returns the placement result. Every outcome raises a Core
         /// <see cref="DevNotice"/> so the owner sees the refusal/success on screen, not in the Console.</summary>
@@ -150,7 +154,10 @@ namespace HiddenHarbours.Fishing
             var deck = DeckWork;
             if (deck != null && deck.HasPotAboard) return TrySetDeckPot(deck, pos);
 
-            var result = _service.TryPlaceGated(_trapDef, _bait, pos, _regionId, _setterKey, out _);
+            // The pot he HAS goes over, with the bait that kind takes: a new game's one pot is a crab pot.
+            TrapDef trap = _service.PotToSet(_trapDef, _setterKey);
+            BaitDef bait = trap == _trapDef ? _bait : _service.ResolveBait(trap.RequiredBaitId);
+            var result = _service.TryPlaceGated(trap, bait, pos, RegionHere, _setterKey, out _);
             EventBus.Publish(new DevNotice(result switch
             {
                 PlacedTrapService.PlaceResult.Placed => NoticePotSet,
@@ -183,7 +190,7 @@ namespace HiddenHarbours.Fishing
             }
 
             DeckPot pot = deck.Pot;
-            var result = _service.TryPlacePreBaited(pot.Trap, pot.LoadedBait, pos, _regionId, out _);
+            var result = _service.TryPlacePreBaited(pot.Trap, pot.LoadedBait, pos, RegionHere, out _);
             if (result == PlacedTrapService.PlaceResult.Placed)
             {
                 deck.ClearPot();   // she's back in the water — the deck is clear for the next haul
