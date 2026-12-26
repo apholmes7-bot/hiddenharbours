@@ -20,6 +20,7 @@ MonoBehaviour:
   RegionIds:
   - region.rice_point
   - region.cumberland
+  - region.finnigans_landing
   AllowedGear: 33
   Seasons: 6
   MinTide: -10

@@ -22,12 +22,12 @@ namespace HiddenHarbours.Art.Editor
     {
         /// <summary>Make <paramref name="go"/> the mature <paramref name="def"/> tree, variant
         /// <paramref name="variant"/>. Throws when a sheet the tree needs is missing.</summary>
-        public static TreeStateRenderer Configure(GameObject go, TreeSpeciesDef def, int variant)
+        public static TreeStateRenderer Configure(GameObject go, TreeSpeciesDef def, int variant, string stageKey = TreeKit6Catalog.MatureStage)
         {
             if (def == null) throw new ArgumentNullException(nameof(def));
             if (variant < 0 || variant >= def.Variants) throw new ArgumentOutOfRangeException(nameof(variant), $"{def.Id} has {def.Variants} variants");
-            TreeStageRow stage = def.Stage(TreeKit6Catalog.MatureStage)
-                                 ?? throw new InvalidOperationException($"{def.Id} has no mature stage.");
+            TreeStageRow stage = def.Stage(stageKey)
+                                 ?? throw new InvalidOperationException($"{def.Id} has no {stageKey} stage.");
             Material material = LoadOrCreateMaterial();
 
             var sr = go.GetComponent<SpriteRenderer>();
@@ -40,11 +40,11 @@ namespace HiddenHarbours.Art.Editor
             var tree = go.GetComponent<TreeStateRenderer>();
             if (tree == null) tree = go.AddComponent<TreeStateRenderer>();
             tree.Species = def;
-            tree.Stage = TreeKit6Catalog.MatureStage;
+            tree.Stage = stageKey;
             tree.Variant = variant;
             tree.Ramps = AssetDatabase.LoadAssetAtPath<Texture2D>(TreeKit6Catalog.SheetPath(TreeKit6Catalog.RampStem(def.SpeciesKey)))
                          ?? throw new InvalidOperationException($"{def.Id} has no ramp table: bake the pass-6 sheets first.");
-            tree.Shapes = def.Shapes.Select(shape => Sheets(def, shape, variant)).ToArray();
+            tree.Shapes = def.Shapes.Select(shape => Sheets(def, shape, variant, stageKey)).ToArray();
             // The rest pose is the summer one: what the tree draws before the driver's first day.
             TreeStateRenderer.ShapeSheets rest = tree.SheetsFor("full") ?? tree.Shapes[0];
             sr.sprite = rest.Sprite;
@@ -98,10 +98,10 @@ namespace HiddenHarbours.Art.Editor
             AssetDatabase.SaveAssetIfDirty(grove);
         }
 
-        static TreeStateRenderer.ShapeSheets Sheets(TreeSpeciesDef def, string shape, int variant)
+        static TreeStateRenderer.ShapeSheets Sheets(TreeSpeciesDef def, string shape, int variant, string stage = TreeKit6Catalog.MatureStage)
         {
             string P(TreeKit6Catalog.Channel c) =>
-                TreeKit6Catalog.SheetPath(TreeKit6Catalog.StemFor(def.SpeciesKey, TreeKit6Catalog.MatureStage, shape, c));
+                TreeKit6Catalog.SheetPath(TreeKit6Catalog.StemFor(def.SpeciesKey, stage, shape, c));
             string suffix = "_v" + variant;
             Sprite Cell(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
                                             .FirstOrDefault(s => s.name.EndsWith(suffix, StringComparison.Ordinal))
@@ -115,7 +115,7 @@ namespace HiddenHarbours.Art.Editor
                 Normal = AssetDatabase.LoadAssetAtPath<Texture2D>(P(TreeKit6Catalog.Channel.Normal))
                          ?? throw new InvalidOperationException("no " + P(TreeKit6Catalog.Channel.Normal)),
                 Shadow = Cell(P(TreeKit6Catalog.Channel.Shadow)),
-                LowestMassTrueM = LowestMassTrueM(form, variant, def.Stage(TreeKit6Catalog.MatureStage).CellW),
+                LowestMassTrueM = LowestMassTrueM(form, variant, def.Stage(stage).CellW),
             };
         }
 

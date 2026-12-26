@@ -65,7 +65,17 @@ namespace HiddenHarbours.Tests.PlayMode
             InteractionGate.Reset();
             ShellFlow.Reset();
             yield return null;
+
+            // The island goes too: left loaded, its walls and boats stand in the next test's world.
+            Scene island = SceneManager.GetSceneByName("StPeters");
+            if (!island.IsValid() || !island.isLoaded) yield break;
+            Scene clean = SceneManager.GetSceneByName(CleanupSceneName);
+            if (!clean.IsValid() || !clean.isLoaded) clean = SceneManager.CreateScene(CleanupSceneName);
+            SceneManager.SetActiveScene(clean);
+            yield return SceneSettle.Unload(island);
         }
+
+        private const string CleanupSceneName = "AfterBirdPhotographs";
 
         private static IEnumerator Settle(int frames = 4)
         {

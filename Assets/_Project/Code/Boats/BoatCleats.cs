@@ -189,15 +189,36 @@ namespace HiddenHarbours.Boats
         /// The same transform the deck-walk clamps the player with, so a player standing at a cleat and
         /// the cleat itself are measured in one frame.
         /// </summary>
-        public Vector2 WorldPositionOf(int index)
+        public Vector2 WorldPositionOf(int index) => At(index, transform.position, DrawnHeadingDegrees());
+
+        /// <summary>
+        /// Where one of her cleats is on her PICTURE, for the end of a drawn line: <see cref="WorldPositionOf"/>
+        /// but with the throw a hard wind gives the picture (<see cref="DrawnHull"/>). Never feed it to the line's
+        /// load or reach. False when the cleat is not one of hers.
+        /// </summary>
+        public bool TryPicturedAt(IMooringCleat cleat, out Vector2 at)
+        {
+            for (int i = 0; i < _cleats.Length; i++)
+            {
+                if (!ReferenceEquals(_cleats[i], cleat)) continue;
+                IBoatHullPresenter hull = LiveHull();
+                at = At(i, DrawnHull.RootOf(transform),
+                        DrawnHull.HeadingOf(hull, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up)));
+                return true;
+            }
+            at = default;
+            return false;
+        }
+
+        private Vector2 At(int index, Vector2 root, float heading)
         {
             DeckCleat c = CleatAt(index);
-            if (c == null) return transform.position;
+            if (c == null) return root;
 
             var local = new Vector2(c.PositionMeters.x, c.PositionMeters.y);
             Vector2 offset = DeckAreaMath.DeckToWorld(local, c.PositionMeters.z,
-                                                      DrawnHeadingDegrees(), BakeElevationDegrees());
-            return (Vector2)transform.position + offset;
+                                                      heading, BakeElevationDegrees());
+            return root + offset;
         }
 
         /// <summary>

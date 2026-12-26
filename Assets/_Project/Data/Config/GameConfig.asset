@@ -108,6 +108,7 @@ MonoBehaviour:
   RequireBoatRepairsBeforeBoarding: 0
   BoardReachMetres: 3.5
   StepAshoreReachMetres: 1.5
+  StepAshoreInsideEdgeMetres: 0.5
   StepAshoreFacingArcDegrees: 120
   WashboardWidthMetres: 0.45
   WashboardSlowFactor: 0.5
@@ -1189,6 +1190,7 @@ MonoBehaviour:
   FreezerFishOriginMeters: {x: -0.26, y: 0.3}
   FreezerFishPitchMeters: {x: 0.52, y: 0.2}
   RegionCrossingHysteresisMetres: 0.25
+  VehicleRegionEdgeMetres: 1.25
   RegionPreloadDistanceMetres: 40
   RegionPreloadMinHeadingSpeed: 0.5
   RegionPreloadHeadingSeconds: 0.25
@@ -1353,6 +1355,41 @@ MonoBehaviour:
     OrdersAboveFigure: 2
     ResampleSeconds: 1
     ShowBelowDecks: 0
+  GaleLook:
+    StartsAtWind: 6
+    FullAtWind: 12
+    PlantLeanMetres: 0.32
+    PlantShakeMetres: 0.12
+    TreeLeanMetres: 0.5
+    TreeShakeMetres: 0.15
+    SmokeBend: 3.5
+    BoatSurgeMetres: 0.35
+    BoatYawDegrees: 6
+    BoatBeatSeconds: 3.1
+    BoatEasePerSecond: 0.5
+    BoatSettlePerSecond: 4
+    LampSprayDim: 0.45
+    LampWatersideMetres: 7
+    StreakCount: 320
+    StreaksPerSecond: 320
+    StreakPixels: 12
+    StreakAlphaLit: 0.95
+    StreakAlphaUnlit: 0.85
+    SmokeHurry: 1
+    SmokeThickness: 1.5
+    WetByDay: {r: 0.72, g: 0.78, b: 0.8, a: 1}
+    WetByLamp: {r: 0.14, g: 0.13, b: 0.11, a: 1}
+    WetInTheDark: {r: 0.14, g: 0.18, b: 0.2, a: 1}
+    WetLampTint: 0.15
+    DropsPerSlap: 7
+    GustSeconds: 0.9
+    SlapGust: 0.22
+    SlapEverySeconds: 1.2
+    SlapSweepSeconds: 1
+    SlapSeconds: 0.45
+    SlapPlaces: 8
+    DropGravity: 7
+    SmokeCrowd: 4
   WashVisuals:
     Enabled: 1
     FillSeconds: 1.6

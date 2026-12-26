@@ -16,7 +16,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>Reads committed Force Text and existing Defs; never opens, rebuilds or saves a scene.</summary>
     public class RegionSeamAuditTests
     {
-        private static readonly string[] Scenes = { "EastWater", "Greywick", "NineMileCreek", "StPeters", "RicePoint", "Cumberland", "Greybox", "SouthWater" };
+        private static readonly string[] Scenes = { "EastWater", "Greywick", "NineMileCreek", "StPeters", "RicePoint", "Cumberland", "Greybox", "SouthWater", "FinnigansLanding" };
         private static readonly Dictionary<string, SceneYaml> Parsed = new(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> ScriptGuids = new(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> RegionScenes = Directory.GetFiles("Assets/_Project/Data/Regions", "*.asset")
@@ -188,6 +188,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["Cumberland"] = new[] { "door.cmb_route_91|NineMileCreek|cmb_route_91|Road|True", "door.cmb_north_beach|NineMileCreek|cmb_north_beach|Foot|True", "door.cmb_bay|NineMileCreek|cmb_bay|Sea|True" },
             ["Greybox"] = new[] { "PassageToPortGreywick|||Sea|True" },
             ["SouthWater"] = new[] { "PassageToRicePoint|RicePoint|south_water|Sea|True", "PassageToStPeters|StPeters|south_water|Sea|True", "PassageToEastWater|EastWater|south_water|Sea|True" },
+            ["FinnigansLanding"] = Array.Empty<string>(),
         };
 
         private static readonly Dictionary<string, string[]> ExpectedKeys = new(StringComparer.Ordinal)
@@ -200,6 +201,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["Cumberland"] = new[] { "nmc_route_91", "nmc_north_beach", "nmc_bay" },
             ["Greybox"] = Array.Empty<string>(),
             ["SouthWater"] = new[] { "rice_point", "st_peters", "east_water" },
+            ["FinnigansLanding"] = Array.Empty<string>(),
         };
 
         private static readonly Dictionary<string, string[]> ExpectedPoints = new(StringComparer.Ordinal)
@@ -208,10 +210,11 @@ namespace HiddenHarbours.Tests.EditMode
             ["Greywick"] = new[] { "default.boat|7.0|0.0|0.0", "default.foot|2.0|0.0|0.0" },
             ["NineMileCreek"] = new[] { "default.boat|86.2|83.1|0.0", "default.foot|86.2|87.35|0.0", "bar.foot|338.0|-197.7|0.0", "rpt_sea.boat|-366.0|-262.5|0.0", "rpt_sea.foot|-366.0|-190.0|0.0", "rpt_strand.foot|-366.0|-196.0|0.0" },
             ["StPeters"] = new[] { "default.boat|234.35|-0.266548|0.0", "default.foot|232.35|3.633452|0.0", "east_water.boat|316.0|40.0|0.0", "bar.foot|-344.0|0.0|0.0" },
-            ["RicePoint"] = new[] { "default.boat|-53.285|-109.825|0.0", "default.foot|-56.0|-108.4|0.0", "nmc_sea.boat|366.0|-162.5|0.0", "nmc_sea.foot|366.0|-90.0|0.0", "nmc_strand.foot|366.0|-96.0|0.0", "nmc_route_91.foot|366.0|-42.0|0.0", "south_water.boat|-46.0|-146.0|0.0", "south_water.foot|-56.0|-108.4|0.0" },
+            ["RicePoint"] = new[] { "default.boat|-68.74|-126.4|0.0", "default.foot|-68.68|-122.6|0.0", "nmc_sea.boat|366.0|-162.5|0.0", "nmc_sea.foot|366.0|-90.0|0.0", "nmc_strand.foot|366.0|-96.0|0.0", "nmc_route_91.foot|366.0|-42.0|0.0", "south_water.boat|-46.0|-146.0|0.0", "south_water.foot|-56.0|-108.4|0.0" },
             ["Cumberland"] = new[] { "default.boat|210.25|-128.25|0.0", "default.foot|210.25|-125.25|0.0", "nmc_route_91.foot|-186.0|-266.0|0.0", "nmc_north_beach.foot|67.0|-266.0|0.0", "nmc_bay.boat|240.0|-266.0|0.0", "nmc_bay.foot|45.25|-266.0|0.0" },
             ["Greybox"] = new[] { "default.boat|-2.5|-13.5|0.0", "default.foot|0.0|-10.5|0.0" },
             ["SouthWater"] = new[] { "default.boat|250.0|536.0|0.0", "rice_point.boat|-900.0|536.0|0.0", "st_peters.boat|250.0|536.0|0.0", "east_water.boat|950.0|536.0|0.0" },
+            ["FinnigansLanding"] = new[] { "default.boat|-180.0|-30.0|0.0", "default.foot|-402.0|-70.0|0.0" },
         };
 
 
@@ -223,6 +226,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Cumberland")]
         [TestCase("Greybox")]
         [TestCase("SouthWater")]
+        [TestCase("FinnigansLanding")]
         public void CommittedPassages_MatchTheDocumentedGraph(string name)
         {
             var actual = ReadEdges().Where(e => e.From == name).Select(e =>
@@ -238,6 +242,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Cumberland")]
         [TestCase("Greybox")]
         [TestCase("SouthWater")]
+        [TestCase("FinnigansLanding")]
         public void NamedArrivals_MatchTheDocumentedKeys(string name)
             => Assert.That(Named(Anchor(name)).Select(m => m.Groups[1].Value).OrderBy(s => s, StringComparer.Ordinal),
                 Is.EqualTo(ExpectedKeys[name].OrderBy(s => s, StringComparer.Ordinal)));
@@ -250,6 +255,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Cumberland")]
         [TestCase("Greybox")]
         [TestCase("SouthWater")]
+        [TestCase("FinnigansLanding")]
         public void ArrivalTransforms_MatchTheDocumentedCoordinates(string name)
         {
             var scene = Scene(name);
@@ -299,6 +305,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Cumberland")]
         [TestCase("Greybox")]
         [TestCase("SouthWater")]
+        [TestCase("FinnigansLanding")]
         public void ArrivalCentres_AreOutsideEveryEnabledPassageBand(string name)
         {
             var scene = Scene(name); var anchor = Anchor(name);
@@ -374,7 +381,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(BuildScenes().Contains("WestWater"), Is.False);
             Assert.That(File.Exists("Assets/_Project/Scenes/WestWater.unity"), Is.False);
             Assert.That(RegionScenes.Values.OrderBy(s => s, StringComparer.Ordinal), Is.EqualTo(new[] {
-                "Cumberland", "EastWater", "Greybox", "NineMileCreek", "RicePoint", "SouthWater", "StPeters", "WestWater" }));
+                "Cumberland", "EastWater", "FinnigansLanding", "Greybox", "NineMileCreek", "RicePoint", "SouthWater", "StPeters", "WestWater" }));
             Assert.That(Anchor("Greywick").Field("_regionId"), Is.EqualTo(SaveMigration.RenamedRegionFrom));
             Assert.That(Anchor("NineMileCreek").Field("_regionId"), Is.EqualTo(SaveMigration.RenamedRegionTo));
         }
@@ -468,11 +475,26 @@ namespace HiddenHarbours.Tests.EditMode
             // TreeStateRenderer, a shadow, a reflection and a trunk collider): no nested prefab and no travel
             // component. One for one: 56.
             // The tavern doorstep walk adds one floor sprite with no nested prefab or travel component (57).
+            // The city is reached over the map's edge alone, so its scene has no passage. It adds its road bridge: a RoadBridge, two
+            // sprites, their lamps and four edge colliders, no nested prefab and no travel component (58).
+            // Its buildings stand a prefab to a street row: per building a sprite, a YSortSprite, a footprint collider, its lit
+            // glass, window pools and lamps, no nested prefab and no travel component (61).
+            // What stands in its streets is five more: lamps, market, square and waterside pieces (as the buildings), and its
+            // trees (as the old apple). No nested prefab and no travel component (66).
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampPondCulvert.prefab",
+                "Assets/_Project/Prefabs/Bridges/FinnigansRoadBridge.prefab",
                 "Assets/_Project/Prefabs/Bridges/Route91RiverBridge.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansBackRow.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansFrontRow.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansLamps.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansMarket.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansSquare.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansTrees.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansUpperStreet.prefab",
+                "Assets/_Project/Prefabs/Buildings/Finnigans/FinnigansWaterside.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcChandlery.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab",

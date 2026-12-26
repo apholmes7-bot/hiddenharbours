@@ -244,6 +244,8 @@ namespace HiddenHarbours.Boats
             _heldSlots = slots;
 
             float heading = Heading(hull);
+            float shown = DrawnHull.HeadingOf(hull);
+            Vector2 thrown = DrawnHull.RootOf(transform) - (Vector2)transform.position;
             float elevation = Elevation(hull);
             bool drawn = hull != null && hull.SupportsContinuousRock && hull.Visual != null;
             Vector3 boatPos = transform.position;
@@ -252,15 +254,15 @@ namespace HiddenHarbours.Boats
             {
                 Entry e = _entries[i];
                 Vector2 level = LevelPoint(e.Spot, heading, elevation);
-                Vector3 world = new Vector3(level.x, level.y, boatPos.z);
+                Vector3 world = new Vector3(level.x + thrown.x, level.y + thrown.y, boatPos.z);
                 if (drawn &&
-                    MountedRockPoseMath.TryDrawnPoint(hull.Visual.position, e.Spot, heading,
+                    MountedRockPoseMath.TryDrawnPoint(hull.Visual.position, e.Spot, shown,
                                                       hull.AppliedRollDegrees, hull.AppliedPitchDegrees,
                                                       hull.AppliedHeaveMeters, elevation, out Vector2 p))
                     world = new Vector3(p.x, p.y, boatPos.z);
                 e.Transform.position = world;
 
-                e.Item.ShowDeckHeading(heading + e.Bearing);
+                e.Item.ShowDeckHeading(shown + e.Bearing);
 
                 if (e.Renderer != null)
                 {

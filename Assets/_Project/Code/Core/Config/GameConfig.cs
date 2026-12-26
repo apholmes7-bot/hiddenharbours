@@ -489,6 +489,9 @@ namespace HiddenHarbours.Core
                  "boat lying a little off her lines — while staying small enough that it never invents " +
                  "a step across open water to a pier you are not actually alongside.")]
         [Min(0.1f)] public float StepAshoreReachMetres = 1.5f;
+        [Tooltip("How far inside the DRAWN edge of a wharf a fisher is put down when he steps ashore, in metres. " +
+                 "Some wharves are drawn above their plan, so the first plank by plan is the wall's face on screen.")]
+        [Min(0f)] public float StepAshoreInsideEdgeMetres = 0.5f;
         [Tooltip("How wide the arc must be, in DEGREES of full width centred on the way she is looking, " +
                  "for a press on deck to mean 'step ashore' (owner playtest 2026-09-07: 'im also close " +
                  "to the dock so i understand why it happens but this will be an everyday occurance " +
@@ -1991,6 +1994,13 @@ namespace HiddenHarbours.Core
                  "through before the new scene appears.")]
         [Min(0f)] public float RegionCrossingHysteresisMetres = DefaultRegionCrossingHysteresisMetres;
 
+        /// <summary>Shipped room at a region's edge for a driven vehicle (m), also the fallback for a rig with no GameConfig.</summary>
+        public const float DefaultVehicleRegionEdgeMetres = 1.25f;
+
+        [Tooltip("How far (m) inside a region's edge the body of a vehicle the player drives is stopped. It leaves the " +
+                 "driver room to step out on the inside, whichever side the door is on.")]
+        [Min(0f)] public float VehicleRegionEdgeMetres = DefaultVehicleRegionEdgeMetres;
+
         /// <summary>Shipped preload distance (m), also the fallback for a rig with no GameConfig.</summary>
         public const float DefaultRegionPreloadDistanceMetres = 40f;
 
@@ -2117,6 +2127,12 @@ namespace HiddenHarbours.Core
                  "flushes, the player climbs into the bath, and suds froth while a soaped wash runs. The " +
                  "picture only; nothing here is saved. Read through WashVisualsSettings.Current.")]
         public WashVisualsSettings WashVisuals = WashVisualsSettings.Default;
+
+        [Header("A hard wind (the look, not the sea)")]
+        [Tooltip("From a fresh breeze up to a gale: plants lie over and shake, smoke is torn, boats jerk at their " +
+                 "lines, spray blows through the lamps by the water. Pictures only; nothing under its start wind. " +
+                 "Read through GameServices.GaleLook.")]
+        public GaleLookSettings GaleLook = GaleLookSettings.Default;
 
         public float SecondsPerHour => SecondsPerDay / 24f;
         public float SecondsPerWeek => SecondsPerDay * DaysPerWeek;

@@ -205,8 +205,10 @@ namespace HiddenHarbours.Boats
                 EvaluateGate();
             }
 
+            // The gate above looks only twice a second, so the services may be gone while a fleet still counts as active.
             var clock = GameServices.Clock;
-            if (clock == null) return;
+            var sea = GameServices.Environment;
+            if (clock == null || sea == null) return;
 
             // Game-time delta (the BoatWaveMotion pattern): a paused clock freezes the whole fleet.
             double time = clock.TotalSeconds;
@@ -219,15 +221,15 @@ namespace HiddenHarbours.Boats
             {
                 _nextSlowTick = Time.unscaledTime + SlowTickSeconds;
                 _tickTerrain = GameServices.TidalTerrain;
-                var env = GameServices.Environment;
-                _tickWaterLevel = env != null ? env.WaterLevelAt(time) : 0f;
+                _tickWaterLevel = sea.WaterLevelAt(time);
             }
 
+            var sea = GameServices.Environment;   // a scene on its way out can lose this before the clock
             for (int i = 0; i < _fleets.Count; i++)
             {
                 var fleet = _fleets[i];
                 if (!fleet.Active) continue;
-                if (clock.DayIndex != fleet.PlannedDayIndex || GameServices.Environment.WorldSeed != fleet.PlannedSeed)
+                if (clock.DayIndex != fleet.PlannedDayIndex || (sea != null && sea.WorldSeed != fleet.PlannedSeed))
                     PlanFleetDay(fleet);   // fishers shift grounds daily, and a new game is another sea
                 UpdateFleet(fleet, clock, dt, slowTick);
             }
