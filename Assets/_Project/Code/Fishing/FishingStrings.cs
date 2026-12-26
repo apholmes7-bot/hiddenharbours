@@ -32,6 +32,43 @@ namespace HiddenHarbours.Fishing
         /// landing, so the fish had nowhere to go. Said so the loss is never silent.</summary>
         public const string LandedNoRoom = "The hold's full — nowhere to stow it, so it went back over the side.";
 
+        // ---- the pots -----------------------------------------------------------------------------
+
+        /// <summary>A Def's name inside a sentence: in small letters.</summary>
+        public static string InASentence(string name)
+            => string.IsNullOrEmpty(name) ? "" : name.ToLowerInvariant();
+
+        /// <summary>A pot cannot be set: the bait it takes, by name.</summary>
+        public static string NoBaitFor(string bait, string potName)
+            => $"No {bait} aboard — the {InASentence(potName)} takes nothing else.";
+
+        /// <summary>The emptied pot on the deck cannot be baited: which bait, and what he can do with her.</summary>
+        public static string NoBaitForDeckPot(string bait)
+            => $"No {bait} aboard — HOLD over her to put her away empty.";
+
+        /// <summary>The empty pot is put away.</summary>
+        public static string PotPutAway(bool onTheStack)
+            => onTheStack ? "The empty pot goes back on the stack." : "The empty pot goes back with your others.";
+
+        /// <summary>Pots of an older game that lay where there is no water are his again.</summary>
+        public static string PotsBackFromDryGround(int pots, bool baited)
+            => (pots == 1 ? "One of your pots had ended up out of the water. She's back with your others"
+                          : pots + " of your pots had ended up out of the water. They're back with your others")
+               + (baited ? ", bait and all." : ".");
+
+        /// <summary>A keeper there is no room for, the first time he holds it.</summary>
+        public const string NoRoomForKeeper =
+            "No room for it — set a crate or a bucket close by, or HOLD again to let it go.";
+
+        /// <summary>The keeper he had no room for goes back.</summary>
+        public const string KeeperLetGo = "No room — over the side it goes.";
+
+        /// <summary>The hold is full and the keeper went into a container beside him.</summary>
+        public const string IntoTheContainer = "The hold's full — into the container beside you.";
+
+        /// <summary>A soaked pot with nothing in her.</summary>
+        public const string PotCameUpEmpty = "Nothing in her this time.";
+
         // ---- why she got away ---------------------------------------------------------------------
         // One short line per failure, so the line never comes back empty without a reason. Each names
         // what the PLAYER did (or what the water did), which is the thing they can change next cast.
