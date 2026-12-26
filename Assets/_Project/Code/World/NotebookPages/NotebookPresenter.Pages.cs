@@ -36,13 +36,18 @@ namespace HiddenHarbours.World
         /// and the album, <see cref="WireContent"/> alone leaves them off, so a book wired for an exact tab set
         /// keeps exactly that set.
         /// </summary>
-        public void WirePages(NotebookPageSource source) => _pageSource = source ?? NotebookPageSource.Game();
+        public void WirePages(NotebookPageSource source)
+        {
+            _pageSource = source ?? NotebookPageSource.Game();
+            _pageSource.Spot = _whereabouts.Now;
+        }
 
         /// <summary>The drawn spread showing, or null when the spread is written.</summary>
         public NotebookPageDrawing Drawing => SpreadIndex < _drawings.Count ? _drawings[SpreadIndex] : null;
 
         /// <summary>How many pictures the book holds loaded: none once it is shut.</summary>
-        public int PagePicturesHeld => _pageTextures.Count + _pageSprites.Count + _rasters.Count + _polaroids.Count;
+        public int PagePicturesHeld => _pageTextures.Count + _pageSprites.Count + _rasters.Count + _polaroids.Count +
+                                      (_markTexture != null ? 1 : 0);
 
         /// <summary>How many times a spread has been put on the screen. A test holds an open, still book to
         /// no change here.</summary>
@@ -240,6 +245,7 @@ namespace HiddenHarbours.World
         private void TakePiecesDown()
         {
             TimesDrawn++;
+            ForgetTheMap();
             for (int i = _bookRect.childCount - 1; i >= 0; i--)
             {
                 GameObject child = _bookRect.GetChild(i).gameObject;
@@ -277,6 +283,7 @@ namespace HiddenHarbours.World
         private void ReleasePagePictures()
         {
             ReleaseRasters();
+            ReleaseMarks();
             foreach (Sprite s in _pageSprites.Values) if (s != null) DestroyAsset(s);
             _pageSprites.Clear();
             foreach (Texture2D t in _pageTextures.Values) if (t != null) Resources.UnloadAsset(t);

@@ -136,6 +136,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(watch);
             Assert.IsFalse(watch.enabled, "the held hour hides the actual watch face");
             yield return Plate("opening-at-sea.png");
+            AssertMapSaysAboard();
 
             double held = clock.TotalSeconds;
             double flow = clock.FlowSeconds;
@@ -188,6 +189,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             AssertMesh(arrival);
             yield return Plate("opening-first-st-peters-frame.png");
+            AssertMapSaysAboard();
             while (!arrival.CanStepAshore)
             {
                 Assert.Less(Time.realtimeSinceStartupAsDouble, deadline, "the existing run-in did not reach the wharf");
@@ -202,6 +204,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.Greater(clock.TotalSeconds, held);
+            LocalMapSpot ashore = NotebookPresenter.Instance.Whereabouts.Now();
+            Assert.AreEqual(LocalMapStanding.Ashore, ashore.Standing, "stepped off, the notebook's map knows her");
+            Assert.AreEqual(def.HomeRegion.Id, ashore.Region);
             Assert.IsTrue(GameServices.Save.GetFlag(ArrivalOpening.ArrivedFlagKey));
 
             // The boot used this loader once already; coming home must leave its east door usable.
@@ -219,6 +224,14 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.IsTrue(watch.enabled, "the ordinary sea visit shows the watch again");
+        }
+
+        // The passage is somebody else's boat: her own controls still say on foot, and the map must not tell where she is.
+        static void AssertMapSaysAboard()
+        {
+            LocalMapSpot spot = NotebookPresenter.Instance.Whereabouts.Now();
+            Assert.AreEqual(LocalMapStanding.Aboard, spot.Standing);
+            Assert.IsFalse(spot.Known, "no shore she has stood on, no mark");
         }
 
         IEnumerator Plate(string name)

@@ -393,6 +393,7 @@ namespace HiddenHarbours.World
             EventBus.Subscribe<CatchSold>(OnCatchSold);
             EventBus.Subscribe<CatchLanded>(OnCatchLanded);
             EventBus.Subscribe<JuiceMomentCue>(OnMoment);
+            _whereabouts.Listen();
         }
 
         private void OnDisable()
@@ -402,6 +403,7 @@ namespace HiddenHarbours.World
             EventBus.Unsubscribe<CatchSold>(OnCatchSold);
             EventBus.Unsubscribe<CatchLanded>(OnCatchLanded);
             EventBus.Unsubscribe<JuiceMomentCue>(OnMoment);
+            _whereabouts.StopListening();
             if (IsOpen) Close();
         }
 
@@ -451,6 +453,7 @@ namespace HiddenHarbours.World
 
             SpreadIndex = 0;
             RebuildModel();
+            SpreadIndex = OpeningSpread();
             Rebuild();
             EventBus.Publish(new NotebookShown(true));   // the cover, heard (Audio); presentation only
         }
@@ -552,7 +555,7 @@ namespace HiddenHarbours.World
             int wrapped = ((index % _tabs.Count) + _tabs.Count) % _tabs.Count;
             if (wrapped == TabIndex) return;
 
-            OpenAt(wrapped, 0);
+            OpenAt(wrapped, Opening);
         }
 
         /// <summary>Turn a page. Clamped rather than wrapped: running off the end of a book puts you at
@@ -629,6 +632,8 @@ namespace HiddenHarbours.World
         private void Update()
         {
             WatchTheTasks();
+            _whereabouts.Tick(Time.unscaledDeltaTime);
+            _reachedNote.Tick(Time.unscaledDeltaTime, _whereabouts.ShoreRegion, _reachedFlags);
 
             Keyboard kb = Keyboard.current;
 
@@ -658,6 +663,7 @@ namespace HiddenHarbours.World
             DriveAxis(ReadAxis(kb, pad));
             ReadPointer();
             FollowTheTide();
+            FollowTheMark();
         }
 
         /// <summary>
@@ -759,6 +765,7 @@ namespace HiddenHarbours.World
             if (drawing != null) DrawMarks(drawing, left, right);
 
             DrawRibbon(inset + pageW + 1);
+            if (drawing != null && drawing.Map != null) DrawLocalMap(drawing.Map, right, inset, pageW);
             DrawTabs();
             DrawPageMarks(inset, inset, pageW, pageH);
             DrawPurse(inset + pageW + NotebookKit.Gutter, inset, pageW);

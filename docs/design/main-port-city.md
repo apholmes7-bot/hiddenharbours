@@ -198,6 +198,14 @@ The liner and the two large yachts are ships and belong to the fleet’s own cos
 
 The [kit README](../art/rigs/main-port-city-kit/README.md#the-working-harbour) has the cost by group, where each piece comes from and what still reads wrong.
 
+### Before it gets a paper map
+
+The notebook's map marks the player only where he stands or last stood ashore. At sea it shows no place, so that finding the way stays a matter of the compass, the chart and what he can see. "Ashore" is decided in `LocalMapWhereabouts`: he is on foot, not on a boat, and what is under his feet is dry.
+
+A scow or a ferry that carries people counts as ground today. Her deck is a standable surface (`HarbourScow.cs`), like a wharf, and she says nothing about being a boat. A passenger on her would see his mark move across the water. **Settle this before Finnigan's Landing gets a map.** The likely way is that a moving deck says that it moves, and that the map then treats him as aboard: "aboard", and the last shore he stood on.
+
+The scow's route itself is not a road and is not drawn on the map.
+
 ## Existing pieces to keep
 
 - Use the chandlery exterior and room, the post counter, shop shelving, till and food goods at their current size. Put the small freestanding shops on the side streets. A strip of detached cottages would leave the main shopping frontage too open.

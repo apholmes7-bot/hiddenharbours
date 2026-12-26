@@ -52,7 +52,8 @@ namespace HiddenHarbours.World
             switch (tab.Kind)
             {
                 case NotebookPageKind.Quests:
-                case NotebookPageKind.Done: return ToDo;
+                case NotebookPageKind.Done:
+                case NotebookPageKind.Map: return ToDo;
                 case NotebookPageKind.Tide: return Water;
                 case NotebookPageKind.Caught:
                 case NotebookPageKind.Seen:

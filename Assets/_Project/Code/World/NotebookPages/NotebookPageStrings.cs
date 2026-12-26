@@ -12,6 +12,13 @@ namespace HiddenHarbours.World
         public const string TabSeen = "SEEN";
         public const string TabHow = "HOW";
         public const string TabTide = "TIDE";
+        public const string TabMap = "MAP";
+
+        public const string MapHere = "you are here";
+        public const string MapAboard = "aboard";
+        public const string MapInTheWater = "in the water";
+        public const string MapOtherSheet = "on another sheet";
+        public const string MapOff = "off the sheet, this way";
 
         public const string ChapterFish = "FISH";
         public const string ChapterShells = "SHELLS";

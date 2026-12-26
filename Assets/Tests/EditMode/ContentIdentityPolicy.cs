@@ -251,6 +251,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.KnowledgePageDef", new[] { "knowledge" } },
             { "HiddenHarbours.World.LightPostDef", new[] { "light" } },
             { "HiddenHarbours.World.LightStationDef", new[] { "lightstation" } },
+            { "HiddenHarbours.World.LocalMapDef", new[] { "local_map" } },
+            { "HiddenHarbours.World.LocalPlaceDef", new[] { "place" } },
             { "HiddenHarbours.World.LotDef", new[] { "lot" } },
             { "HiddenHarbours.World.NeighbourDeedDef", new[] { "neighbour_deed" } },
             { "HiddenHarbours.World.NeighbourTalkDef", new[] { "neighbour_talk" } },

@@ -93,6 +93,9 @@ namespace HiddenHarbours.World
         /// <summary>Unruled paper, for photographs.</summary>
         public bool Plain;
 
+        /// <summary>A sheet of the local map pasted over both leaves, or null.</summary>
+        public LocalMapView Map;
+
         /// <summary>The spread whose drawing depends on the hour: where its red line stands, pixels from the
         /// curve's left edge, or -1 for a spread that does not change while it is open.</summary>
         public int NowPixel = -1;
