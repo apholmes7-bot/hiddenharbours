@@ -51,6 +51,8 @@ namespace HiddenHarbours.App.Editor
         public int WordsX, WordsY, WordsWidth, WordsHeight;
         /// <summary>Its number on a crowded sheet, with its words in the list; zero where they stand by the place itself.</summary>
         public int Number;
+        /// <summary>Where that number stands on the picture.</summary>
+        public int TagX, TagY, TagWidth, TagHeight;
         public int LiveX, LiveY, LiveWidth, LiveHeight;
         public int[] LivePixels;
     }

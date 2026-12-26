@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.cumberland_marina
   RegionId: region.cumberland
   SceneObject: CumberlandExteriors/keyscene.cmb_marina_ashore/structure.cmb_marina_office
-  Kind: 18
+  Kind: 0
   Name: Marina office

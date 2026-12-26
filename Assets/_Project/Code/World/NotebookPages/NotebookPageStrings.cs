@@ -16,7 +16,7 @@ namespace HiddenHarbours.World
 
         public const string MapHere = "you are here";
         public const string MapAboard = "aboard";
-        public const string MapAtSea = "at sea";
+        public const string MapInTheWater = "in the water";
         public const string MapOtherSheet = "on another sheet";
         public const string MapOff = "off the sheet, this way";
 

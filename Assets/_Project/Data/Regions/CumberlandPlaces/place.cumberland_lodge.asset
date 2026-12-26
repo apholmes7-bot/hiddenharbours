@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.cumberland_lodge
   RegionId: region.cumberland
   SceneObject: CumberlandExteriors/keyscene.cmb_resort/structure.cmb_resort_lodge
-  Kind: 20
+  Kind: 0
   Name: Lodge

@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.cumberland_store
   RegionId: region.cumberland
   SceneObject: CumberlandExteriors/keyscene.cmb_fork/structure.cmb_store
-  Kind: 1
+  Kind: 0
   Name: Store

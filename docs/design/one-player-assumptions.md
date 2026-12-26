@@ -396,6 +396,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.TrySpeak|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.Update|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.Update|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|World/NotebookPages/NotebookPresenter.Map.cs|NotebookPresenter.RegionNow|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation. The local map's one read of it.
 - `service-use|World/RegionPassage.cs|RegionPassage.Activate|GameServices.PendingArrivalKey` (2) -- PER PLAYER -- Keep the destination entry key on the travelling player's transition.
 - `service-use|World/RegionPassage.cs|RegionPassage.OnTriggerEnter2D|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/SlipDory.cs|SlipDory.Think|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.

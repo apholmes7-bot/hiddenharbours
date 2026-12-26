@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e99d06167f388b46af37a3f3902b999, type: 3}
-  m_Name: nine_mile_creek
+  m_Name: NineMileCreek
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LocalMapDef
   Id: local_map.nine_mile_creek
   RegionId: region.nine_mile_creek
   Title: Nine Mile Creek
   Sheets:
-  - Picture: LocalMaps/nine_mile_creek_map_1
+  - Picture: LocalMaps/NineMileCreek_map_1
     Origin: {x: -392, y: -19}
     MetresPerPixel: 1
     Width: 448
@@ -31,6 +31,11 @@ MonoBehaviour:
         width: 81
         height: 9
       Number: 4
+      Tag:
+        x: 237
+        y: 78
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -47,6 +52,11 @@ MonoBehaviour:
         width: 121
         height: 9
       Number: 1
+      Tag:
+        x: 89
+        y: 149
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -63,6 +73,11 @@ MonoBehaviour:
         width: 131
         height: 9
       Number: 3
+      Tag:
+        x: 235
+        y: 127
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -79,6 +94,11 @@ MonoBehaviour:
         width: 76
         height: 9
       Number: 2
+      Tag:
+        x: 179
+        y: 132
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -86,13 +106,13 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-  - Picture: LocalMaps/nine_mile_creek_map_2
+  - Picture: LocalMaps/NineMileCreek_map_2
     Origin: {x: -295, y: 56}
     MetresPerPixel: 1
     Width: 448
     Height: 236
     Signs:
-    - Kind: 1
+    - Kind: 0
       Name: Antiques
       At: {x: -249, y: 247.11}
       Words:
@@ -101,6 +121,11 @@ MonoBehaviour:
         width: 51
         height: 9
       Number: 9
+      Tag:
+        x: 48
+        y: 178
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -113,10 +138,15 @@ MonoBehaviour:
       At: {x: -148.4, y: 235.9}
       Words:
         x: 332
-        y: 118
+        y: 107
         width: 106
         height: 9
-      Number: 10
+      Number: 11
+      Tag:
+        x: 154
+        y: 188
+        width: 9
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -124,7 +154,28 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 1
+    - Kind: 0
+      Name: Chandlery
+      At: {x: -160, y: 236.00975}
+      Words:
+        x: 332
+        y: 118
+        width: 56
+        height: 9
+      Number: 10
+      Tag:
+        x: 131
+        y: 188
+        width: 9
+        height: 7
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 0
       Name: Flowers
       At: {x: -255, y: 246.63}
       Words:
@@ -133,6 +184,11 @@ MonoBehaviour:
         width: 46
         height: 9
       Number: 8
+      Tag:
+        x: 38
+        y: 177
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -140,7 +196,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 1
+    - Kind: 0
       Name: Gallery
       At: {x: -240, y: 275}
       Words:
@@ -149,6 +205,11 @@ MonoBehaviour:
         width: 46
         height: 9
       Number: 1
+      Tag:
+        x: 53
+        y: 215
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -156,7 +217,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 1
+    - Kind: 0
       Name: Outfitter
       At: {x: -262, y: 246.61}
       Words:
@@ -165,6 +226,11 @@ MonoBehaviour:
         width: 56
         height: 9
       Number: 7
+      Tag:
+        x: 31
+        y: 187
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -172,7 +238,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 1
+    - Kind: 0
       Name: Pharmacy
       At: {x: -228, y: 275}
       Words:
@@ -181,6 +247,11 @@ MonoBehaviour:
         width: 51
         height: 9
       Number: 2
+      Tag:
+        x: 65
+        y: 215
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -197,6 +268,11 @@ MonoBehaviour:
         width: 66
         height: 9
       Number: 5
+      Tag:
+        x: 96
+        y: 221
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -204,7 +280,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 17
+    - Kind: 0
       Name: Restaurant and bar
       At: {x: -225.44286, y: 248.95285}
       Words:
@@ -213,6 +289,11 @@ MonoBehaviour:
         width: 101
         height: 9
       Number: 6
+      Tag:
+        x: 67
+        y: 193
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -220,7 +301,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 10
+    - Kind: 0
       Name: Visitor centre
       At: {x: -207.75, y: 275}
       Words:
@@ -229,6 +310,11 @@ MonoBehaviour:
         width: 81
         height: 9
       Number: 4
+      Tag:
+        x: 85
+        y: 215
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -241,10 +327,15 @@ MonoBehaviour:
       At: {x: 92.68333, y: 127.7}
       Words:
         x: 332
-        y: 107
+        y: 96
         width: 71
         height: 9
-      Number: 11
+      Number: 12
+      Tag:
+        x: 383
+        y: 61
+        width: 9
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -252,7 +343,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 1
+    - Kind: 0
       Name: Wine and spirits
       At: {x: -218.5, y: 275}
       Words:
@@ -261,6 +352,11 @@ MonoBehaviour:
         width: 91
         height: 9
       Number: 3
+      Tag:
+        x: 74
+        y: 215
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -268,21 +364,26 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-  - Picture: LocalMaps/nine_mile_creek_map_3
+  - Picture: LocalMaps/NineMileCreek_map_3
     Origin: {x: -202, y: -66}
     MetresPerPixel: 1
     Width: 448
     Height: 236
     Signs:
-    - Kind: 1
+    - Kind: 5
       Name: Boatyard
-      At: {x: 198, y: 111}
+      At: {x: 197.8, y: 123.899994}
       Words:
         x: 39
-        y: 42
+        y: 53
         width: 51
         height: 9
-      Number: 4
+      Number: 1
+      Tag:
+        x: 407
+        y: 193
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -295,10 +396,15 @@ MonoBehaviour:
       At: {x: 87.08, y: 112.06}
       Words:
         x: 39
-        y: 64
+        y: 31
         width: 121
         height: 9
-      Number: 2
+      Number: 3
+      Tag:
+        x: 287
+        y: 181
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -306,15 +412,20 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 5
+    - Kind: 1
       Name: Hector's Barrel
-      At: {x: 198, y: 91}
+      At: {x: 198, y: 88.5}
       Words:
         x: 39
-        y: 20
+        y: 9
         width: 86
         height: 9
-      Number: 6
+      Number: 5
+      Tag:
+        x: 398
+        y: 143
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -322,7 +433,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-    - Kind: 17
+    - Kind: 0
       Name: Restaurant
       At: {x: 168, y: 136}
       Words:
@@ -331,6 +442,11 @@ MonoBehaviour:
         width: 61
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -343,10 +459,15 @@ MonoBehaviour:
       At: {x: -149.07333, y: 111.14375}
       Words:
         x: 39
-        y: 75
+        y: 42
         width: 131
         height: 9
-      Number: 1
+      Number: 2
+      Tag:
+        x: 45
+        y: 174
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -358,11 +479,16 @@ MonoBehaviour:
       Name: Showers
       At: {x: 90.2, y: 108.2}
       Words:
-        x: 39
-        y: 53
+        x: 282
+        y: 140
         width: 46
         height: 9
-      Number: 3
+      Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -374,11 +500,16 @@ MonoBehaviour:
       Name: Wharf
       At: {x: 137.05, y: 91}
       Words:
-        x: 39
-        y: 31
+        x: 334
+        y: 140
         width: 36
         height: 9
-      Number: 5
+      Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -388,13 +519,18 @@ MonoBehaviour:
         height: 0
     - Kind: 6
       Name: Wharf Pumps
-      At: {x: 64, y: 82}
+      At: {x: 60, y: 84}
       Words:
         x: 39
-        y: 9
+        y: 20
         width: 66
         height: 9
-      Number: 7
+      Number: 4
+      Tag:
+        x: 260
+        y: 133
+        width: 4
+        height: 7
       BedId: 
       Picture: 
       Area:
@@ -402,7 +538,7 @@ MonoBehaviour:
         y: 0
         width: 0
         height: 0
-  - Picture: LocalMaps/nine_mile_creek_map_4
+  - Picture: LocalMaps/NineMileCreek_map_4
     Origin: {x: -392, y: -213}
     MetresPerPixel: 1
     Width: 448
@@ -417,6 +553,11 @@ MonoBehaviour:
         width: 61
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -433,6 +574,11 @@ MonoBehaviour:
         width: 61
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:

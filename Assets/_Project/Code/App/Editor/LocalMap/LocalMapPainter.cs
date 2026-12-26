@@ -93,7 +93,8 @@ namespace HiddenHarbours.App.Editor
                 it.PlaceSigns();
                 if (again == 6 || !it.TooFar(numbered)) break;
             }
-            it.Report();            it.Trees();
+            it.Report();
+            it.Trees();
             it.DrawNumbers();
             it.DrawSigns(false);
             it.DrawFrame();
@@ -569,6 +570,7 @@ namespace HiddenHarbours.App.Editor
                 Words(number, s.WordsX - 4 - TextWidth(number), top - 1, Ink);
                 Row(s, s.WordsX, top);
                 if (!_tags.TryGetValue(n, out Box tag)) continue;
+                (s.TagX, s.TagY, s.TagWidth, s.TagHeight) = (tag.X, tag.Y, tag.W, tag.H);
                 bool inside = tag.Meets(OwnBox(s), 0);
                 if (_tagLines.TryGetValue(n, out Spot line))
                 {
@@ -892,7 +894,7 @@ namespace HiddenHarbours.App.Editor
                     return widest == 0 ? 0 : LocalMapSigns.Size + 4 + widest;
                 }
                 int first = WidthOf(0), second = WidthOf(deep);
-                Box key = Corner(first + (second > 0 ? Gap + second : 0) + 8, deep * Row + 5);
+                Box key = Corner(first + (second > 0 ? Gap + second : 0) + 8, deep * Row + 5, true);
                 for (int y = key.Y; y < key.Y + key.H; y++)
                     for (int x = key.X; x < key.X + key.W; x++)
                         Set(x, y, x == key.X || y == key.Y || x == key.X + key.W - 1 || y == key.Y + key.H - 1 ? Pencil : Paper);
@@ -968,11 +970,28 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>A place for a key, taken at once.</summary>
-        Box Corner(int w, int h)
+        Box Corner(int w, int h, bool underTheList = false)
         {
             Box box = BarePlace(w, h);
+            // Under the list of numbers it is read with it, wherever that hides no place.
+            if (underTheList && _numbered.Count > 0)
+                foreach (int x in new[] { _list.X, _list.X + _list.W - w })
+                {
+                    var under = new Box(x, _list.Y - h - 2, w, h);
+                    if (under.X < Frame + Margin || under.Y < Frame + Margin || _kept.Exists(k => k.Meets(under, 0)) || Hides(under)) continue;
+                    box = under;
+                    break;
+                }
             _kept.Add(box);
             return box;
+        }
+
+        bool Hides(Box box)
+        {
+            for (int y = box.Y; y < box.Y + box.H; y++)
+                for (int x = box.X; x < box.X + box.W; x++)
+                    if (_holds[y * _w + x] == Named || _holds[y * _w + x] == Building) return true;
+            return false;
         }
 
         /// <summary>Where a box of this size covers the least of the drawing, near a corner of the sheet if it can be:

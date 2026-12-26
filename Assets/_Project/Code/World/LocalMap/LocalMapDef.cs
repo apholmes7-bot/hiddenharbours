@@ -25,6 +25,8 @@ namespace HiddenHarbours.World
             public RectInt Words;
             /// <summary>On a crowded sheet its number, with the words in the sheet's list; zero where they stand by the place.</summary>
             public int Number;
+            /// <summary>Where that number stands on the picture, so it can be shown again beside a mark that hides it.</summary>
+            public RectInt Tag;
 
             [Header("Only for a sign that is not always true")]
             /// <summary>The bed it names. It is shown only while the player sleeps there.</summary>
@@ -62,7 +64,16 @@ namespace HiddenHarbours.World
         public string Title;
         public Sheet[] Sheets = Array.Empty<Sheet>();
 
-        public static string KeyFor(string regionId) =>
-            ResourcesFolder + "/" + (regionId ?? "").Replace("region.", "");
+        /// <summary>Written the way every other file of a region is, <c>region.rice_point</c> as <c>RicePoint</c>, because a
+        /// build with fewer regions leaves the others' files out by that name.</summary>
+        public static string FileFor(string regionId)
+        {
+            var name = new System.Text.StringBuilder();
+            foreach (string word in (regionId ?? "").Replace("region.", "").Split('_'))
+                if (word.Length > 0) name.Append(char.ToUpperInvariant(word[0])).Append(word, 1, word.Length - 1);
+            return name.ToString();
+        }
+
+        public static string KeyFor(string regionId) => ResourcesFolder + "/" + FileFor(regionId);
     }
 }

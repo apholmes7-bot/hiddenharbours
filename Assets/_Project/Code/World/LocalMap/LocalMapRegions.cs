@@ -5,32 +5,23 @@ namespace HiddenHarbours.World
 {
     /// <summary>
     /// <b>The one place that says which regions the player has reached</b>, for the local map: the notebook shows a
-    /// map for each and nothing at all for any other. The map always opens at the present one.
+    /// map for each and nothing at all for any other. The map always opens at the one she last stood ashore in.
     /// </summary>
     public interface ILocalMapRegions
     {
         /// <summary>The ids of the regions reached, in the order their maps are leafed through.</summary>
-        IReadOnlyList<string> Reached(string presentRegionId);
+        IReadOnlyList<string> Reached(string shoreRegionId);
     }
 
-    /// <summary>Which region is open on this machine. The scenes' side of the game says so, because the notebook lives in a
-    /// module that does not know them, and a second player on another machine may be in another region.</summary>
-    public static class LocalMapPresentRegion
-    {
-        /// <summary>Set once at the start of the game.</summary>
-        public static Func<string> Source;
-        public static string Id => Source?.Invoke();
-    }
-
-    /// <summary>Only the present region: for a book with no save behind it.</summary>
+    /// <summary>Only the region of that shore: for a book with no save behind it.</summary>
     public sealed class PresentRegionOnly : ILocalMapRegions
     {
-        public IReadOnlyList<string> Reached(string presentRegionId) =>
-            string.IsNullOrEmpty(presentRegionId) ? Array.Empty<string>() : new[] { presentRegionId };
+        public IReadOnlyList<string> Reached(string shoreRegionId) =>
+            string.IsNullOrEmpty(shoreRegionId) ? Array.Empty<string>() : new[] { shoreRegionId };
     }
 
     /// <summary>
-    /// The regions the save has a flag for, and the present one, always in the same order whichever she stands in.
+    /// The regions the save has a flag for, and the one of the shore, always in the same order whichever she stands in.
     /// The flag is one of the save's named flags, <c>region_reached.</c> and the region's id.
     /// </summary>
     public sealed class ReachedRegions : ILocalMapRegions
@@ -48,16 +39,16 @@ namespace HiddenHarbours.World
 
         public static string FlagFor(string regionId) => FlagPrefix + regionId;
 
-        public IReadOnlyList<string> Reached(string presentRegionId)
+        public IReadOnlyList<string> Reached(string shoreRegionId)
         {
             var reached = new List<string>();
             foreach (string region in _mapped)
-                if (region == presentRegionId || _flags.Get(FlagFor(region))) reached.Add(region);
+                if (region == shoreRegionId || _flags.Get(FlagFor(region))) reached.Add(region);
             return reached;
         }
     }
 
-    /// <summary>Writes down each region as she comes to it, once. Asked every frame, it looks only every other second
+    /// <summary>Writes down each region once she has stood ashore in it, once. Asked every frame, it looks only every other second
     /// and allocates only when the region changes.</summary>
     public sealed class RegionReachedNote
     {

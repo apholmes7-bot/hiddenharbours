@@ -632,8 +632,8 @@ namespace HiddenHarbours.World
         private void Update()
         {
             WatchTheTasks();
-            _whereabouts.Tick();
-            _reachedNote.Tick(Time.unscaledDeltaTime, LocalMapPresentRegion.Id, _reachedFlags);
+            _whereabouts.Tick(Time.unscaledDeltaTime);
+            _reachedNote.Tick(Time.unscaledDeltaTime, _whereabouts.ShoreRegion, _reachedFlags);
 
             Keyboard kb = Keyboard.current;
 

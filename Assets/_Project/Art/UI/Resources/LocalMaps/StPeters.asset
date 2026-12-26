@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e99d06167f388b46af37a3f3902b999, type: 3}
-  m_Name: st_peters
+  m_Name: StPeters
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LocalMapDef
   Id: local_map.st_peters
   RegionId: region.st_peters
   Title: St Peters Island
   Sheets:
-  - Picture: LocalMaps/st_peters_map
+  - Picture: LocalMaps/StPeters_map
     Origin: {x: -78, y: -84}
     MetresPerPixel: 0.8
     Width: 448
@@ -31,6 +31,11 @@ MonoBehaviour:
         width: 31
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -47,6 +52,11 @@ MonoBehaviour:
         width: 97
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -63,6 +73,11 @@ MonoBehaviour:
         width: 91
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -79,6 +94,11 @@ MonoBehaviour:
         width: 66
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -95,6 +115,11 @@ MonoBehaviour:
         width: 66
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -111,6 +136,11 @@ MonoBehaviour:
         width: 41
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -127,6 +157,11 @@ MonoBehaviour:
         width: 101
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -143,6 +178,11 @@ MonoBehaviour:
         width: 36
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: 
       Picture: 
       Area:
@@ -159,8 +199,13 @@ MonoBehaviour:
         width: 106
         height: 9
       Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
       BedId: fixture.ginnyCottage.bed_player
-      Picture: LocalMaps/st_peters_bed
+      Picture: LocalMaps/StPeters_bed
       Area:
         x: 150
         y: 88

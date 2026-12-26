@@ -22,21 +22,33 @@ namespace HiddenHarbours.App.Editor
 
         public const string Folder = "Assets/_Project/Art/UI/Resources/" + LocalMapDef.ResourcesFolder;
 
+        const string DrawnFolder = "Assets/_Project/Code/App/Editor/LocalMap/Drawn";
+
+        /// <summary>Where it is written down what stood in the region when its map was drawn.</summary>
+        public static string DrawnFrom(string regionId) => DrawnFolder + "/" + LocalMapDef.FileFor(regionId) + ".txt";
+
         [MenuItem("Hidden Harbours/World/Draw The Local Maps", priority = 120)]
         public static void DrawAll()
         {
             foreach (string region in Regions) Draw(region);
         }
 
-        public static LocalMapDef Draw(string regionId)
+        /// <summary>Opens the region's own scene, alone.</summary>
+        public static RegionDef Open(string regionId)
         {
             RegionDef region = WorldMap.LoadShipped().Regions.FirstOrDefault(r => r != null && r.Id == regionId);
             if (region == null) throw new InvalidOperationException($"[local map] no region '{regionId}' on the world map.");
             string scene = AssetDatabase.FindAssets(region.SceneName + " t:Scene").Select(AssetDatabase.GUIDToAssetPath)
                                         .First(p => Path.GetFileNameWithoutExtension(p) == region.SceneName);
             EditorSceneManager.OpenScene(scene);
-            List<LocalMapPlan> plans = LocalMapScene.Read(regionId);
-            string name = regionId.Replace("region.", "");
+            return region;
+        }
+
+        public static LocalMapDef Draw(string regionId)
+        {
+            RegionDef region = Open(regionId);
+            List<LocalMapPlan> plans = LocalMapScene.Read(regionId, out string stands);
+            string name = LocalMapDef.FileFor(regionId);
             Directory.CreateDirectory(Folder);
             var sheets = new List<LocalMapDef.Sheet>();
             var report = new StringBuilder();
@@ -62,13 +74,17 @@ namespace HiddenHarbours.App.Editor
             var def = AssetDatabase.LoadAssetAtPath<LocalMapDef>(asset);
             bool fresh = def == null;
             if (fresh) def = ScriptableObject.CreateInstance<LocalMapDef>();
-            def.Id = "local_map." + name;
+            def.name = name;
+            def.Id = regionId.Replace("region.", "local_map.");
             def.RegionId = regionId;
             def.Title = region.DisplayName;
             def.Sheets = sheets.ToArray();
             if (fresh) AssetDatabase.CreateAsset(def, asset);
             else EditorUtility.SetDirty(def);
             AssetDatabase.SaveAssetIfDirty(def);
+            Directory.CreateDirectory(DrawnFolder);
+            File.WriteAllText(DrawnFrom(regionId), stands);
+            AssetDatabase.ImportAsset(DrawnFrom(regionId));
             Debug.Log($"[local map] {region.DisplayName}: {plans.Count} sheet(s), {plans[0].Buildings.Count} buildings\n{report}");
             return def;
         }
@@ -78,7 +94,7 @@ namespace HiddenHarbours.App.Editor
             var sign = new LocalMapDef.Sign
             {
                 Kind = (LocalPlaceKind)s.Kind, Name = s.Name, At = new Vector2(s.At.X, s.At.Y),
-                Words = new RectInt(s.WordsX, s.WordsY, s.WordsWidth, s.WordsHeight), Number = s.Number, BedId = "", Picture = "",
+                Words = new RectInt(s.WordsX, s.WordsY, s.WordsWidth, s.WordsHeight), Number = s.Number, Tag = new RectInt(s.TagX, s.TagY, s.TagWidth, s.TagHeight), BedId = "", Picture = "",
             };
             if (s.Live == null) return sign;
             sign.BedId = s.Live;

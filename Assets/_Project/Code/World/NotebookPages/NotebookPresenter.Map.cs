@@ -12,18 +12,23 @@ namespace HiddenHarbours.World
     {
         public const string MapSheetPieceName = "MapSheet";
         public const string MapMarkPieceName = "MapMark";
+        public const string MapTagPieceName = "MapNumber";
 
-        private const int MarkPx = 15, Ways = 8, HollowMark = Ways + 1, MarkEdge = 7;
+        private const int MarkPx = 15, Ways = 8, HollowMark = Ways + 1, MarkEdge = 7, MarkReach = 6;
 
         private readonly RegionReachedNote _reachedNote = new RegionReachedNote();
         private readonly IFlagStore _reachedFlags = NotebookContentSource.Flags();
-        private readonly LocalMapWhereabouts _whereabouts = new LocalMapWhereabouts(() => LocalMapPresentRegion.Id);
+        private readonly LocalMapWhereabouts _whereabouts = new LocalMapWhereabouts(RegionNow);
         private LocalMapView _mapShown;
-        private RectTransform _mapMark;
+        private RectTransform _mapMark, _mapTag;    // the tag: a small number again, beside a mark that hides it
+        private int _mapTagged;                     // which sign it is of, or -1
+        private Vector2 _mapTaggedAt;
         private Image _mapMarkImage, _mapWordsMark;
         private Text _mapWords;
         private Sprite[] _markSprites;             // facing each way round from the north, then without a way, then hollow
         private Texture2D _markTexture;
+
+        private static string RegionNow() => GameServices.CurrentRegionId;
 
         /// <summary>Where the player is as the map knows it, for whoever draws or checks the page.</summary>
         public LocalMapWhereabouts Whereabouts => _whereabouts;
@@ -65,6 +70,9 @@ namespace HiddenHarbours.World
             _mapMark = AddPiece(sheet, MapMarkPieceName, _markSprites[0], 0, 0, MarkPx, MarkPx, Color.white);
             _mapMark.pivot = new Vector2(0.5f, 0.5f);
             _mapMarkImage = _mapMark.GetComponent<Image>();
+            _mapTag = AddPiece(sheet, MapTagPieceName, _markSprites[0], 0, 0, 1, 1, Color.white);
+            _mapTag.gameObject.SetActive(false);
+            _mapTagged = -1;
 
             RectTransform likeness = AddPiece(right, MapMarkPieceName, _markSprites[0], 0, 0, MarkPx, MarkPx, Color.white);
             likeness.localScale = new Vector3(view.Scale, view.Scale, 1f);
@@ -83,15 +91,17 @@ namespace HiddenHarbours.World
         {
             if (_mapShown == null || _mapMark == null) return;
             LocalMapSpot spot = _whereabouts.Now();
-            bool here = _mapShown.Map.RegionId == LocalMapPresentRegion.Id;
+            bool here = _mapShown.Map.RegionId == spot.Region;
             bool shown = here && spot.Known && _mapShown.Holds(spot.At);
             bool off = false;
             string words;
             if (!here) words = "";
-            else if (spot.Aboard) words = spot.AtSea ? NotebookPageStrings.MapAtSea : NotebookPageStrings.MapAboard;
+            else if (spot.Standing == LocalMapStanding.Aboard) words = NotebookPageStrings.MapAboard;
+            else if (spot.Standing == LocalMapStanding.InTheWater) words = NotebookPageStrings.MapInTheWater;
+            else if (!spot.Known) words = "";
             else if (shown) words = NotebookPageStrings.MapHere;
             else if (OnAnotherPage(spot)) words = NotebookPageStrings.MapOtherSheet;
-            else { words = NotebookPageStrings.MapOff; off = spot.Known; }
+            else { words = NotebookPageStrings.MapOff; off = true; }
 
             if (_mapMark.gameObject.activeSelf != (shown || off)) _mapMark.gameObject.SetActive(shown || off);
             if (shown || off)
@@ -102,15 +112,51 @@ namespace HiddenHarbours.World
                 at.y = Mathf.Clamp(Mathf.Floor(at.y), MarkEdge, _mapShown.Shown.height - MarkEdge - 1) + 0.5f;
                 var place = new Vector2(at.x, at.y - _mapShown.Shown.height);
                 if (_mapMark.anchoredPosition != place) _mapMark.anchoredPosition = place;
+                ShowTheHiddenNumber(at);
             }
+            else if (_mapTag.gameObject.activeSelf) _mapTag.gameObject.SetActive(false);
 
-            Sprite face = _markSprites[spot.Aboard ? HollowMark : WayOf(off ? spot.At - Middle(_mapShown) : spot.Facing)];
+            Sprite face = _markSprites[spot.Standing != LocalMapStanding.Ashore ? HollowMark : WayOf(off ? spot.At - Middle(_mapShown) : spot.Facing)];
             if (_mapMarkImage.sprite != face) _mapMarkImage.sprite = face;
             if (_mapWordsMark.sprite != face) _mapWordsMark.sprite = face;
             bool likeness = words.Length > 0;
             if (_mapWordsMark.enabled != likeness) _mapWordsMark.enabled = likeness;
             if (_mapWords != null && !ReferenceEquals(_mapWords.text, words)) _mapWords.text = words;
         }
+
+        /// <summary>A number of the list that the mark covers is shown again beside it, cut from the sheet itself.</summary>
+        private void ShowTheHiddenNumber(Vector2 at)
+        {
+            LocalMapDef.Sign[] signs = _mapShown.Paper.Signs;
+            RectInt shown = _mapShown.Shown;
+            var mark = new RectInt((int)at.x - MarkReach + shown.x, (int)at.y - MarkReach + shown.y, 2 * MarkReach + 1, 2 * MarkReach + 1);
+            int hidden = -1;
+            for (int n = 0; n < signs.Length && hidden < 0; n++)
+                if (signs[n].Tag.width > 0 && signs[n].Tag.Overlaps(mark)) hidden = n;
+
+            if (_mapTag.gameObject.activeSelf != hidden >= 0) _mapTag.gameObject.SetActive(hidden >= 0);
+            if (hidden < 0 || hidden == _mapTagged && at == _mapTaggedAt) return;
+            RectInt tag = Rim(signs[hidden].Tag);
+            if (hidden != _mapTagged) _mapTag.GetComponent<Image>().sprite = PagePicture(_mapShown.Paper.Picture, FromTop(tag, _mapShown.Paper.Height));
+            _mapTagged = hidden;
+            _mapTaggedAt = at;
+
+            // To the right of the mark, else to the left, above or below it: wherever it is on the sheet and hides no other number.
+            RectInt beside = tag;
+            for (int side = 0; side < 4; side++)
+            {
+                beside.x = side == 0 ? mark.xMax : side == 1 ? mark.xMin - tag.width : mark.xMin + (mark.width - tag.width) / 2;
+                beside.y = side == 2 ? mark.yMax : side == 3 ? mark.yMin - tag.height : mark.yMin + (mark.height - tag.height) / 2;
+                bool free = beside.xMin >= shown.xMin && beside.xMax <= shown.xMax && beside.yMin >= shown.yMin && beside.yMax <= shown.yMax;
+                for (int n = 0; n < signs.Length && free; n++)
+                    free = n == hidden || signs[n].Tag.width <= 0 || !signs[n].Tag.Overlaps(beside);
+                if (free) break;
+            }
+            _mapTag.sizeDelta = new Vector2(tag.width, tag.height);
+            _mapTag.anchoredPosition = new Vector2(beside.x - shown.x, beside.yMax - shown.yMax);
+        }
+
+        private static RectInt Rim(RectInt tag) => new RectInt(tag.x - 1, tag.y - 1, tag.width + 2, tag.height + 2);
 
         private static Vector2 Middle(LocalMapView view) =>
             view.Paper.Origin + ((Vector2)view.Shown.min + (Vector2)view.Shown.size * 0.5f) * view.Paper.MetresPerPixel;
@@ -177,7 +223,7 @@ namespace HiddenHarbours.World
         private void ForgetTheMap()
         {
             _mapShown = null;
-            _mapMark = null;
+            _mapMark = _mapTag = null;
             _mapMarkImage = _mapWordsMark = null;
             _mapWords = null;
         }

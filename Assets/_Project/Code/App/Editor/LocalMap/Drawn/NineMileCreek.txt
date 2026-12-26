@@ -1,0 +1,383 @@
+Footpath 10 dm wide: -143,-153 -143,-154 -142,-155 -142,-155
+Footpath 10 dm wide: -144,-155 -147,-156
+Footpath 10 dm wide: -165,-158 -166,-160
+Footpath 10 dm wide: -304,-125 -304,-125 -303,-124 -303,-123 -304,-122
+Footpath 10 dm wide: -306,-125 -306,-125 -307,-124 -307,-123 -307,-123
+Footpath 10 dm wide: -336,-131 -336,-130 -336,-129 -336,-128 -337,-127
+Footpath 10 dm wide: -354,-141 -353,-141 -353,-141 -351,-142 -349,-142 -348,-141 -347,-141
+Footpath 10 dm wide: -355,-136 -354,-136 -354,-136 -353,-136 -352,-136
+Footpath 11 dm wide: -277,162 -277,162 -276,163 -276,165 -276,165 -277,167
+Footpath 11 dm wide: -281,145 -281,147 -282,148 -282,151 -282,154 -282,155 -282,157 -282,158 -282,159 -281,161 -281,163
+Footpath 11 dm wide: -303,-130 -303,-130 -303,-129 -304,-127 -304,-125
+Footpath 11 dm wide: -307,-131 -307,-130 -307,-129 -306,-127 -306,-125
+Footpath 12 dm wide: -124,113 -124,123
+Footpath 12 dm wide: -130,113 -130,123
+Footpath 12 dm wide: -146,108 -146,114
+Footpath 12 dm wide: -154,108 -154,114
+Footpath 12 dm wide: -162,108 -162,114
+Footpath 12 dm wide: -189,33 -189,22
+Footpath 12 dm wide: -196,33 -196,22
+Footpath 12 dm wide: -203,33 -203,22
+Footpath 12 dm wide: -210,33 -210,22
+Footpath 12 dm wide: -270,214 -290,211 -306,216 -320,223 -338,228 -356,226 -380,232
+Footpath 12 dm wide: -282,170 -280,180 -276,188
+Footpath 12 dm wide: -355,-136 -352,-136 -351,-136 -349,-136 -348,-136 -347,-136
+Footpath 12 dm wide: -53,-107 -47,-112 -43,-130 -40,-150
+Footpath 12 dm wide: -74,2 -70,-22 -64,-40 -60,-58 -52,-80 -57,-102
+Footpath 13 dm wide: -152,71 -152,89
+Footpath 13 dm wide: -316,-117 -316,-109
+Footpath 13 dm wide: 60,-150 56,-130 50,-110 44,-88 38,-64 36,-40 34,-20 34,-8 35,1 34,8 33,18 32,40 33,64 34,88 36,104 40,112
+Footpath 14 dm wide: -166,-152 -166,-154 -166,-155 -167,-157 -167,-158 -167,-158
+Footpath 14 dm wide: -24,-79 -27,-79
+Footpath 14 dm wide: -26,-59 -30,-59
+Footpath 15 dm wide: -108,-150 -108,-163 -107,-174
+Footpath 15 dm wide: -16,-150 -16,-163 -15,-172
+Footpath 15 dm wide: -167,-150 -167,-151 -166,-155 -166,-157
+Footpath 15 dm wide: -185,54 -185,22
+Footpath 15 dm wide: -254,54 -254,22
+Footpath 15 dm wide: -284,54 -186,54
+Footpath 15 dm wide: 14,0 26,-4 32,-6
+Footpath 16 dm wide: -138,228 -121,228
+Footpath 16 dm wide: -190,22 -184,22
+Footpath 16 dm wide: -335,-136 -335,-136 -337,-132 -337,-130 -337,-129
+Footpath 16 dm wide: -356,-108 -356,-111
+Footpath 16 dm wide: -37,-67 -37,-71
+Footpath 17 dm wide: -349,-137 -347,-137 -346,-137 -342,-135 -341,-135 -337,-137 -337,-137 -336,-137
+Footpath 18 dm wide: -145,-151 -146,-153 -145,-154 -145,-155
+Footpath 18 dm wide: -232,28 -232,22
+Footpath 19 dm wide: -340,-136 -340,-134 -340,-134 -340,-133 -340,-131 -340,-130 -340,-129 -340,-128
+Footpath 20 dm wide: -187,230 -188,241 -189,254 -189,257
+Footpath 20 dm wide: -208,249 -208,262
+Footpath 21 dm wide: -167,132 -144,132
+Footpath 3 dm wide: -285,-148 -285,-149 -285,-150 -285,-150 -285,-151 -284,-152 -284,-153 -283,-153 -283,-154 -282,-154 -281,-155 -280,-156 -278,-156 -277,-156 -276,-157 -274,-157 -273,-158 -271,-158 -269,-158 -268,-158 -266,-158 -264,-158 -263,-158 -261,-158 -259,-158 -258,-157 -256,-157 -255,-156 -254,-156 -252,-156 -251,-155 -250,-154 -249,-154 -249,-153 -248,-153 -248,-152 -247,-151 -247,-150 -247,-150 -247,-149 -247,-148
+Footpath 8 dm wide: -145,-157 -150,-158 -155,-162
+Footpath 9 dm wide: -265,-107 -259,-106
+Footpath 9 dm wide: -267,-154 -271,-158 -272,-159
+Footpath 9 dm wide: -345,-160 -339,-162 -335,-162
+Lane 119 dm wide: -272,-131 -248,-131
+Lane 120 dm wide: -127,100 -127,124
+Lane 177 dm wide: -168,109 -140,109
+Lane 23 dm wide: -164,-150 -163,-152 -163,-153 -164,-156 -164,-156 -164,-158 -164,-158
+Lane 26 dm wide: -259,26 -259,22
+Lane 30 dm wide: -144,-151 -144,-155
+Lane 30 dm wide: -165,-150 -165,-158
+Lane 32 dm wide: -175,233 -166,232 -150,231 -142,229
+Lane 36 dm wide: -10,28 -30,31 -50,32 -62,30
+Lane 36 dm wide: -10,28 -4,8 2,-20 8,-48 14,-76 20,-104 16,-124 2,-128 -12,-118 -20,-92 -24,-64 -26,-36 -24,-8 -16,14 -10,28
+Lane 36 dm wide: -25,-64 -44,-66 -54,-66
+Lane 36 dm wide: -268,234 -268,262
+Lane 36 dm wide: -305,-130 -305,-122
+Lane 36 dm wide: -72,-68 -74,-68
+Lane 36 dm wide: -74,-68 -94,-76 -110,-96 -114,-120 -100,-138 -82,-137 -74,-120 -76,-96 -74,-68
+Lane 36 dm wide: -82,9 -76,14 -62,30 -80,42 -104,40 -120,27 -119,8 -106,-1 -90,2 -84,7
+Lane 36 dm wide: 18,30 4,30 -10,28
+Lane 40 dm wide: -338,-136 -338,-132 -338,-131 -338,-131 -338,-130 -338,-129 -338,-129 -338,-128 -338,-128 -339,-127
+Lane 44 dm wide: -255,-125 -255,-121
+Lane 46 dm wide: -136,101 -136,107
+Lane 50 dm wide: -116,94 -116,146 -104,154 -96,156
+Lane 50 dm wide: -158,128 -152,128
+Lane 60 dm wide: -279,142 -279,167
+Lane 60 dm wide: -355,-139 -336,-139
+Lane 74 dm wide: -216,246 -200,246
+Lane 84 dm wide: -271,237 -266,238 -240,238 -205,238 -184,237
+Road 10 dm wide: -10,-118 -11,-117 -11,-117 -11,-117 -11,-116
+Road 10 dm wide: -101,-135 -100,-135 -99,-136 -99,-136 -99,-137 -100,-137 -100,-137
+Road 10 dm wide: -112,-118 -112,-118 -112,-119 -112,-119 -113,-120 -113,-119
+Road 10 dm wide: -113,-120 -113,-119 -112,-120 -112,-120 -112,-121 -111,-121
+Road 10 dm wide: -123,94 -123,94 -122,95 -122,95 -120,95 -119,95 -119,94 -118,94
+Road 10 dm wide: -133,86 -133,85 -133,85 -133,84
+Road 10 dm wide: -133,90 -133,89 -133,88 -133,87 -133,87
+Road 10 dm wide: -134,84 -134,84 -133,84 -133,84
+Road 10 dm wide: -135,90 -134,89 -133,89 -133,90
+Road 10 dm wide: -146,276 -145,276 -145,276 -144,276
+Road 10 dm wide: -152,94 -151,94 -150,95 -148,95 -147,95 -145,95 -143,95 -142,95 -141,95 -140,95 -139,94 -138,94
+Road 10 dm wide: -156,-151 -155,-151 -154,-151 -153,-151 -149,-151 -147,-151
+Road 10 dm wide: -175,113 -175,112 -175,110 -174,108 -174,107 -174,106 -175,104 -175,102 -175,101 -175,100 -175,99
+Road 10 dm wide: -178,272 -177,272 -176,272 -175,272 -174,272 -172,272 -169,272 -168,272 -167,272 -166,272
+Road 10 dm wide: -18,-104 -18,-103 -19,-100 -20,-96 -21,-95 -21,-95 -21,-94
+Road 10 dm wide: -180,275 -178,275 -178,276 -177,276 -176,276 -173,276 -171,276 -168,276 -163,276 -162,276 -162,276 -160,276
+Road 10 dm wide: -180,99 -180,97 -180,96
+Road 10 dm wide: -181,229 -181,231 -182,232 -182,233 -183,235 -183,237 -184,239 -184,240 -184,241 -184,243 -184,243 -184,245
+Road 10 dm wide: -183,274 -183,275 -182,276 -183,277 -183,278 -183,280 -183,281
+Road 10 dm wide: -183,96 -182,96 -181,96 -181,96 -180,96
+Road 10 dm wide: -184,231 -183,231 -182,230
+Road 10 dm wide: -184,275 -183,275 -182,276 -181,276 -180,275 -179,275
+Road 10 dm wide: -185,253 -185,254 -185,254 -186,256 -186,258 -186,260 -186,262 -186,263 -186,263
+Road 10 dm wide: -186,263 -187,263 -187,262 -188,263
+Road 10 dm wide: -186,268 -187,268 -188,269 -188,269 -190,268 -190,268
+Road 10 dm wide: -187,268 -187,268 -187,269 -187,271 -187,272
+Road 10 dm wide: -190,86 -190,87 -190,87 -190,88
+Road 10 dm wide: -197,157 -198,157 -199,158
+Road 10 dm wide: -198,104 -198,105
+Road 10 dm wide: -202,156 -202,156 -201,156 -200,156 -198,156 -197,156 -197,156 -196,156
+Road 10 dm wide: -209,-137 -209,-137 -208,-138 -206,-139 -203,-141 -200,-142 -196,-144 -195,-145 -195,-145 -194,-145
+Road 10 dm wide: -22,-87 -22,-87 -22,-86 -23,-82 -24,-76 -24,-75 -24,-75
+Road 10 dm wide: -224,-106 -224,-107 -225,-108 -225,-109 -227,-110
+Road 10 dm wide: -228,155 -228,156 -228,157 -228,157 -228,158
+Road 10 dm wide: -229,156 -229,156 -228,156 -228,156
+Road 10 dm wide: -234,-109 -235,-109 -235,-109 -237,-110 -239,-111 -240,-112 -241,-112 -241,-112 -241,-112
+Road 10 dm wide: -257,167 -258,168 -259,168 -260,168 -263,169 -265,169 -266,169 -267,170 -269,170 -270,170 -272,170
+Road 10 dm wide: -26,-57 -26,-56 -27,-46 -27,-41 -27,-40
+Road 10 dm wide: -27,-34 -27,-33 -27,-33 -27,-30 -27,-28 -27,-24 -26,-23
+Road 10 dm wide: -278,-122 -279,-122 -281,-122 -282,-122
+Road 10 dm wide: -284,-117 -285,-117 -286,-117 -288,-117 -289,-117
+Road 10 dm wide: -286,-90 -285,-90 -285,-90 -284,-90 -284,-90
+Road 10 dm wide: -288,-93 -288,-92 -288,-93 -287,-93 -287,-92 -286,-91 -286,-90 -285,-90 -285,-89
+Road 10 dm wide: -288,-97 -288,-95 -287,-93 -287,-93 -287,-92 -288,-93 -287,-92
+Road 10 dm wide: -302,-117 -302,-117 -304,-117 -305,-117 -307,-118 -307,-118
+Road 10 dm wide: -306,-122 -307,-122 -308,-123 -309,-123 -310,-123 -311,-123 -313,-123 -314,-123 -314,-123
+Road 10 dm wide: -314,-118 -315,-118 -317,-118 -318,-118 -320,-118 -321,-118 -323,-119 -323,-119 -324,-119
+Road 10 dm wide: -332,-126 -334,-126 -335,-127 -336,-127 -337,-127 -338,-127
+Road 10 dm wide: -354,-134 -354,-134 -355,-134 -356,-135
+Road 10 dm wide: -7,22 -6,21 -6,19 -5,17 -5,16
+Road 10 dm wide: -79,-135 -79,-134 -78,-133 -78,-132 -78,-131
+Road 10 dm wide: -82,-136 -83,-136 -83,-135 -82,-134 -82,-134
+Road 10 dm wide: -85,-136 -85,-136 -84,-135 -83,-135 -82,-136 -83,-136
+Road 10 dm wide: -96,-139 -95,-139 -94,-139 -93,-139 -91,-139 -91,-139 -90,-139 -90,-139 -89,-139 -87,-139 -86,-139 -85,-138 -84,-138
+Road 10 dm wide: -99,-137 -100,-137 -99,-136 -99,-136 -98,-137 -97,-137
+Road 10 dm wide: 15,-121 15,-121 15,-122 15,-123 15,-123 15,-123
+Road 10 dm wide: 15,-123 15,-123 14,-123 14,-123 13,-123 12,-124
+Road 10 dm wide: 15,-126 14,-126 14,-126 13,-127 11,-127 10,-128 8,-128 8,-128 7,-128 6,-128 4,-129
+Road 10 dm wide: 15,35 14,37 14,37 17,70 17,70 18,72
+Road 10 dm wide: 19,35 19,37 19,38 20,39 20,41 20,42 20,45 20,49 20,50 20,51
+Road 10 dm wide: 19,97 20,97 20,97 21,97
+Road 10 dm wide: 20,-112 20,-113 19,-115 19,-117 19,-117 18,-118
+Road 10 dm wide: 20,97 21,98 21,98 22,98
+Road 10 dm wide: 3,-126 2,-126 2,-127
+Road 10 dm wide: 3,-127 2,-126 2,-126 1,-126
+Road 100 dm wide: -247,150 -247,162
+Road 11 dm wide: -182,267 -182,267 -182,268 -182,270 -182,270 -183,273 -183,274
+Road 11 dm wide: -184,272 -184,272 -181,271 -181,271 -178,272 -178,272
+Road 11 dm wide: -191,88 -189,88 -188,88 -187,88 -185,88 -183,87 -183,87 -181,88 -180,88 -179,88
+Road 11 dm wide: -226,-108 -226,-109 -227,-111 -228,-112 -229,-112 -231,-113 -232,-113
+Road 11 dm wide: -227,-111 -227,-112 -227,-113 -226,-113 -226,-114 -225,-115 -224,-117 -222,-119 -221,-122 -218,-126 -217,-128 -216,-129 -215,-130
+Road 11 dm wide: -272,166 -272,166 -275,166 -277,167 -278,167
+Road 11 dm wide: -289,-117 -289,-117 -292,-117 -292,-117 -294,-117 -295,-117 -296,-117 -296,-117 -298,-117
+Road 11 dm wide: -296,-117 -297,-117 -299,-117 -300,-117 -302,-117 -303,-118
+Road 11 dm wide: 14,25 14,25 13,27 13,28 14,30 14,31
+Road 115 dm wide: -192,104 -192,120
+Road 12 dm wide: -205,158 -207,158 -208,158 -210,158 -210,158 -211,158 -211,158 -212,158 -215,159
+Road 12 dm wide: -212,-132 -211,-133 -211,-133 -210,-133 -210,-133 -208,-135 -208,-135 -206,-136
+Road 12 dm wide: -218,155 -216,155 -215,155 -214,156 -212,156 -211,156 -211,156 -210,156 -210,156 -208,156 -207,155 -207,155
+Road 12 dm wide: -225,-110 -224,-113 -222,-114 -221,-115 -221,-116 -220,-117 -220,-118 -219,-119 -218,-121 -216,-124 -215,-127 -214,-129 -212,-130 -211,-132 -211,-133 -211,-133 -210,-134
+Road 12 dm wide: -350,-131 -352,-134 -352,-134 -355,-134 -356,-134
+Road 120 dm wide: -222,150 -222,159
+Road 120 dm wide: -364,-116 -348,-116
+Road 13 dm wide: -132,90 -131,90 -131,90 -128,89 -128,89 -124,90
+Road 13 dm wide: -288,-117 -288,-116 -288,-116 -288,-115 -288,-114 -287,-113 -287,-112 -287,-109 -287,-108 -287,-107 -287,-106 -288,-103 -288,-100
+Road 134 dm wide: -141,78 -121,78
+Road 14 dm wide: -283,-122 -286,-122 -287,-122 -289,-123 -290,-123 -291,-123 -292,-123 -293,-123 -296,-122 -298,-122 -300,-123 -301,-123 -302,-122 -302,-122 -303,-123 -304,-122 -306,-122
+Road 14 dm wide: -290,-95 -290,-92 -290,-91 -289,-89 -288,-88 -287,-87 -287,-87
+Road 14 dm wide: -3,9 -2,5 -2,5 -1,3 0,0 1,-3 1,-6 2,-10 2,-10 2,-14 2,-14
+Road 14 dm wide: -301,-117 -300,-116 -301,-114 -301,-114 -301,-111 -300,-108 -300,-107 -300,-105 -300,-104 -301,-100 -301,-98 -301,-96 -302,-95 -303,-95
+Road 14 dm wide: -344,-124 -347,-126 -350,-126 -352,-126 -352,-126 -354,-129 -355,-129 -355,-129
+Road 14 dm wide: -355,-122 -355,-123 -355,-123 -354,-124 -353,-126 -353,-126 -353,-128
+Road 14 dm wide: 16,-3 16,0 16,0 16,3 17,5 18,12 18,15 18,17 18,18 18,20 18,21 18,23 18,23 18,26
+Road 15 dm wide: -290,-117 -291,-116 -290,-114 -290,-112 -291,-111 -291,-110 -291,-108 -291,-107 -291,-105 -291,-102 -291,-100 -290,-98 -290,-96 -290,-94 -290,-93 -290,-92 -289,-91
+Road 15 dm wide: -301,-99 -301,-96 -302,-95 -304,-92 -304,-92
+Road 15 dm wide: -353,-128 -354,-128 -358,-129 -359,-131 -361,-132 -364,-134
+Road 15 dm wide: -363,-121 -359,-122 -355,-121 -355,-121
+Road 16 dm wide: -10,30 -10,30 -15,30 -15,30
+Road 16 dm wide: -23,-64 -23,-61 -23,-58 -23,-57 -23,-56 -23,-53 -23,-51 -23,-48 -23,-45 -24,-39 -24,-36 -25,-33 -25,-32 -24,-29
+Road 16 dm wide: -303,-117 -303,-116 -303,-116 -303,-115 -303,-114 -303,-113 -304,-112 -304,-109 -304,-108 -304,-106 -303,-104 -303,-102 -303,-102 -303,-98
+Road 16 dm wide: -358,-122 -358,-123 -358,-124 -358,-125 -358,-126 -357,-128 -357,-128 -356,-129
+Road 17 dm wide: -152,-150 -152,-150 -147,-152 -147,-152 -142,-151 -142,-151 -141,-151
+Road 17 dm wide: -17,-99 -18,-95 -18,-94 -18,-92 -19,-92 -19,-88 -19,-80 -20,-78 -20,-75 -20,-73 -20,-72 -21,-71 -21,-70 -23,-66 -23,-64 -23,-63
+Road 17 dm wide: 14,27 15,28 14,29 14,33 14,33 15,38 15,39
+Road 18 dm wide: -142,90 -141,90 -136,89 -136,89 -131,90 -131,90
+Road 18 dm wide: -24,-67 -25,-66 -25,-65 -27,-61 -27,-61 -25,-56 -26,-53
+Road 18 dm wide: -25,-62 -27,-62 -28,-62 -29,-63 -30,-63 -31,-62 -32,-62 -33,-63 -36,-63 -39,-63 -41,-63 -48,-64 -52,-65 -53,-65 -54,-65
+Road 180 dm wide: -256,68 -197,68
+Road 180 dm wide: -256,87 -197,87
+Road 19 dm wide: -142,-154 -142,-154 -141,-154 -136,-152
+Road 19 dm wide: -336,-126 -338,-127 -338,-127 -339,-127 -342,-130 -342,-130 -344,-130 -345,-130 -346,-130 -348,-131 -348,-130 -349,-131 -353,-132
+Road 20 dm wide: -129,92 -128,86 -128,86 -129,81 -129,80 -129,79
+Road 20 dm wide: -134,84 -132,84 -127,85 -127,85 -122,84 -121,84 -121,84
+Road 20 dm wide: -179,92 -179,91 -179,91 -181,86 -181,85 -181,85 -179,79
+Road 20 dm wide: -185,-147 -184,-150 -185,-155
+Road 20 dm wide: -190,-147 -188,-147 -188,-147 -182,-149 -182,-149 -178,-149 -173,-150 -171,-150 -169,-150 -168,-150 -164,-149 -164,-149 -161,-149
+Road 21 dm wide: -11,28 -10,24 -10,24 -10,19 -9,17 -9,16 -9,15 -8,13 -7,11 -4,3 -3,-1 -3,-2 -2,-7
+Road 22 dm wide: -169,-149 -168,-149 -167,-149 -161,-151 -161,-151 -156,-150 -155,-150 -153,-150
+Road 22 dm wide: -205,95 -199,97 -199,97 -197,96
+Road 22 dm wide: -254,-116 -258,-116 -258,-116 -264,-115 -265,-115 -266,-115 -267,-115 -269,-116 -274,-117 -274,-117 -279,-118
+Road 23 dm wide: -10,27 -15,26 -15,26 -19,28 -19,28 -27,29 -31,29 -34,30 -41,30 -45,30 -49,30 -50,30 -50,30 -53,31 -53,31 -57,30
+Road 23 dm wide: -23,-76 -23,-74 -23,-74 -26,-68 -26,-64 -25,-61 -25,-60 -25,-59
+Road 23 dm wide: -25,-16 -25,-13 -25,-12 -26,-10 -26,-9 -25,-7 -25,-5 -25,-4 -24,-2 -23,1 -17,14 -15,21 -14,25 -11,28
+Road 23 dm wide: -25,-66 -27,-67 -28,-67 -31,-66 -32,-67 -34,-67 -37,-67 -39,-67 -41,-67 -44,-67 -46,-67 -53,-67 -54,-67
+Road 23 dm wide: -9,28 -6,25 -6,24 -6,18 -6,18 -6,16
+Road 23 dm wide: 18,29 15,29 12,29 8,28 6,28 5,28 3,28 0,28 -1,28 -2,28 -5,26 -6,26 -10,27
+Road 23 dm wide: 18,31 17,31 17,31 12,32 12,32 8,33 5,33 3,33 2,32 1,32 -1,32 -3,32 -4,31 -7,31 -10,30 -10,30
+Road 235 dm wide: -258,144 -186,144
+Road 24 dm wide: -196,90 -196,91 -196,91 -198,97 -198,98 -198,99 -198,100 -198,101 -198,102 -197,105
+Road 24 dm wide: -197,161 -203,161 -204,161 -205,162 -207,162 -213,164 -215,164 -216,164 -217,164 -219,164 -224,163 -225,163 -229,164
+Road 25 dm wide: -191,90 -191,92 -189,99 -189,99 -191,105
+Road 26 dm wide: -194,96 -188,97 -180,95 -179,95
+Road 28 dm wide: -10,28 -13,29 -14,29 -20,32 -21,32 -21,32 -22,33 -24,33 -26,33 -29,33 -34,33 -39,32 -40,32 -47,32
+Road 28 dm wide: -23,-6 -20,1 -20,2 -15,9 -14,12 -14,13 -13,13 -13,14 -12,16 -12,17 -12,19 -12,19 -11,24 -10,28
+Road 30 dm wide: -302,-117 -302,-96 -306,-94
+Road 31 dm wide: -226,-110 -212,-134 -190,-146 -156,-150 -140,-150
+Road 32 dm wide: -289,-117 -289,-92 -286,-88
+Road 359 dm wide: -117,62 -73,62
+Road 366 dm wide: -171,113 -121,113
+Road 38 dm wide: -356,-122 -356,-122 -356,-124 -356,-125 -355,-126 -355,-128 -354,-128
+Road 42 dm wide: -128,222 -98,214 -60,208 -24,205 10,203 28,202
+Road 42 dm wide: -185,274 -170,274 -150,274 -130,274 -110,274 -70,274 -30,272 10,268 30,264
+Road 43 dm wide: -192,-144 -190,-145 -190,-145 -180,-146 -178,-146 -176,-146 -174,-147 -171,-147 -165,-148 -164,-148 -158,-147 -157,-147 -156,-147 -156,-147 -155,-147 -154,-147 -152,-147 -151,-147 -150,-147 -150,-147 -143,-149 -140,-149
+Road 440 dm wide: -171,117 -120,117
+Road 50 dm wide: -131,78 -95,62
+Road 50 dm wide: -131,92 -131,78
+Road 50 dm wide: -177,158 -205,160 -236,163 -262,166 -282,170
+Road 50 dm wide: 58,-146 36,-112 20,-56 14,0 20,78 14,92
+Road 54 dm wide: -271,229 -266,229 -240,230 -205,230 -177,228 -166,227 -150,226 -139,224 -128,222
+Road 55 dm wide: -141,131 -141,139
+Road 55 dm wide: -165,246 -156,246
+Road 55 dm wide: -200,259 -190,259
+Road 55 dm wide: -214,18 -191,18
+Road 55 dm wide: -268,259 -235,259
+Road 55 dm wide: -268,271 -247,271
+Road 55 dm wide: -286,18 -228,18
+Road 56 dm wide: -229,235 -223,235
+Road 56 dm wide: -262,235 -240,236 -238,235
+Road 58 dm wide: -177,187 -177,147 -177,92 -178,57 -181,10 -190,-40 -206,-82 -229,-109 -240,-115 -252,-118 -266,-119 -284,-120 -302,-120 -316,-120 -328,-122 -339,-125 -349,-129 -358,-133 -366,-137 -373,-141 -380,-142
+Road 58 dm wide: -177,92 -100,92 -40,92 14,92 22,95 27,101 29,108 30,114 34,118 40,118
+Road 58 dm wide: -178,223 -181,242 -186,281
+Road 60 dm wide: -221,64 -221,12
+Road 60 dm wide: -256,68 -279,68 -279,79
+Road 60 dm wide: -286,12 -191,12
+Road 60 dm wide: -287,-87 -276,-87
+Road 65 dm wide: -142,-150 -136,-150
+Road 65 dm wide: -186,265 -268,265
+Road 70 dm wide: -182,252 -147,252
+Road 70 dm wide: -194,150 -194,157
+Road 70 dm wide: -194,58 -194,105
+Road 75 dm wide: -127,123 -126,129 -123,134 -119,136 -117,136
+Road 80 dm wide: -139,135 -130,135
+Road 90 dm wide: -189,-147 -189,-155
+Road 90 dm wide: -194,92 -177,92
+Road 90 dm wide: -256,87 -262,87 -262,120
+building CreekFuel/Route91FuelStop/station.nmc_store: -164,133 -146,133 -146,145 -164,145
+building CreekHouses/redSaltbox: -149,200 -154,196 -147,192 -142,196
+building CreekHouses/sageCottage: -212,62 -212,58 -204,58 -204,62
+building NmcBuildings/NmcBoatGearWholesaler: -154,233 -142,233 -142,239 -154,239
+building NmcBuildings/NmcChandlery: -164,234 -156,234 -156,238 -164,238
+building NmcBuildings/NmcCommunityHall: -159,57 -147,57 -147,68 -159,68
+building NmcBuildings/NmcFishPlant: -289,-49 -241,-49 -241,-31 -289,-31
+building NmcBuildings/NmcFishingGearWholesaler: -310,121 -292,121 -292,129 -310,129
+building NmcBuildings/NmcHouseCentreGable: -236,-130 -224,-130 -224,-126 -236,-126
+building NmcBuildings/NmcHouseHipBungalow: -210,-126 -198,-126 -198,-122 -210,-122
+building NmcBuildings/NmcHouseShoreLaneSaltbox: -202,-165 -195,-165 -195,-159 -202,-159
+building NmcBuildings/NmcPostOffice: -201,270 -192,270 -192,276 -201,276
+building NmcKeyScene_nmc_campground/camper.nmc_camp_a20: -17,-82 -11,-82 -11,-79 -17,-79
+building NmcKeyScene_nmc_campground/camper.nmc_camp_a21: -21,-71 -11,-71 -11,-68 -21,-68
+building NmcKeyScene_nmc_campground/camper.nmc_camp_a22: -21,-59 -12,-59 -12,-57 -21,-57
+building NmcKeyScene_nmc_campground/camper.nmc_camp_a25: -21,-26 -13,-26 -13,-24 -21,-24
+building NmcKeyScene_nmc_campground/camper.nmc_camp_a7: -5,-48 5,-48 5,-45 -5,-45
+building NmcKeyScene_nmc_campground/structure.nmc_camp_comfort_a: -10,-69 -2,-69 -2,-63 -10,-63
+building NmcKeyScene_nmc_main_street/structure.nmc_bandstand: -208,253 -202,253 -202,259 -208,259
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_antiques: -252,242 -246,242 -246,253 -252,253
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_corner_block: -200,241 -189,241 -189,254 -200,254
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_captains: -130,231 -118,231 -118,242 -130,242
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_corner: -173,234 -165,234 -165,246 -173,246
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_decker: -139,231 -131,231 -131,243 -139,243
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_row: -172,258 -150,258 -150,268 -172,268
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_flowers: -258,241 -252,241 -252,252 -258,252
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_gallery: -246,270 -234,270 -234,280 -246,280
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_outfitter: -266,241 -258,241 -258,252 -266,252
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_pharmacy: -233,270 -223,270 -223,280 -233,280
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_visitor: -214,270 -202,270 -202,280 -214,280
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_west_block: -246,242 -233,242 -233,254 -246,254
+building NmcKeyScene_nmc_main_street/structure.nmc_main_street_wine: -222,270 -214,270 -214,280 -222,280
+building NmcKeyScene_nmc_main_street/structure.nmc_restaurant_bar: -233,245 -227,243 -225,243 -222,244 -219,245 -219,262 -233,262
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_6_garage: -27,216 -21,216 -21,224 -27,224
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_1: -79,260 -75,258 -69,258 -58,262 -58,269 -79,269
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_2: -52,259 -40,259 -36,260 -36,265 -40,267 -52,267
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_3: -30,255 -24,255 -14,256 -7,259 -7,266 -26,266 -30,264
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_4: -8,257 -2,254 4,253 10,253 14,254 14,263 -8,263
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_5: -72,217 -64,216 -52,216 -52,226 -64,226 -72,225
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_6: -38,214 -26,214 -26,223 -38,223
+building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_7: -12,212 0,212 6,214 6,222 -12,222
+building NmcKeyScene_nmc_shore_lane/structure.nmc_shore_lane_7: -176,-166 -168,-166 -168,-156 -176,-156
+building NmcKeyScene_nmc_shore_lane/structure.nmc_shore_lane_8: -155,-165 -145,-165 -142,-165 -142,-161 -145,-157 -155,-157
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_1: -358,-154 -337,-156 -334,-156 -332,-154 -332,-144 -353,-144 -358,-148
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_2: -320,-148 -312,-148 -298,-148 -292,-147 -291,-144 -291,-142 -292,-139 -298,-138 -312,-138 -320,-139
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_4: -371,-106 -363,-106 -335,-104 -335,-97 -340,-96 -349,-96 -363,-96 -371,-96
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_5: -323,-106 -309,-106 -303,-104 -303,-96 -309,-96 -323,-96
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_6: -284,-99 -277,-100 -269,-100 -263,-99 -263,-91 -269,-90 -277,-90 -284,-91
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_pool_2: -311,-159 -299,-159 -299,-154 -311,-154
+building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_pool_6: -278,-110 -268,-110 -268,-105 -278,-105
+building NmcTownFurniture/structure.nmc_bandstand.bare: -208,253 -202,253 -202,259 -208,259
+building NmcTownFurniture/structure.nmc_bandstand.midwinter: -208,253 -202,253 -202,259 -208,259
+building NmcWharfBoatYard/structure.nmc_yard_hard_a: 185,101 198,101 198,106 185,106
+building NmcWharfBoatYard/structure.nmc_yard_hard_b: 200,111 208,111 208,115 200,115
+building NmcWharfLandSide/structure.nmc_bait_shed: 133,128 140,128 140,134 133,134
+building NmcWharfLandSide/structure.nmc_cold_store: 59,94 69,94 69,104 59,104
+building NmcWharfLandSide/structure.nmc_fish_market: 88,125 94,125 96,127 96,129 94,130 88,130
+building NmcWharfLandSide/structure.nmc_harbourmaster: 82,111 84,110 86,110 92,112 92,114 90,114 82,114
+building NmcWharfLandSide/structure.nmc_shed_alma: 116,129 121,129 121,133 116,133
+building NmcWharfLandSide/structure.nmc_shed_celeste: 108,129 113,129 113,133 108,133
+building NmcWharfLandSide/structure.nmc_shed_dan: 124,129 128,129 128,133 124,133
+building NmcWharfLandSide/structure.nmc_shed_hughie: 158,100 162,100 162,104 158,104
+building NmcWharfLandSide/structure.nmc_shed_leo: 97,98 105,98 105,105 97,105
+building NmcWharfLandSide/structure.nmc_shed_marie: 116,100 121,100 121,104 116,104
+building NmcWharfLandSide/structure.nmc_shed_ross: 147,99 152,99 152,104 147,104
+building NmcWharfLandSide/structure.nmc_shed_yvette: 131,99 136,99 136,104 131,104
+building NmcWharfLandSide/structure.nmc_trap_store: 148,128 156,128 156,135 148,135
+sign BoatYard 'Boatyard' at 198,124
+sign Buyer 'Wharf Market' at 93,128
+sign Camp 'Campground' at -6,-66
+sign Fuel 'Route 91 Service Station' at -149,111
+sign Fuel 'Wharf Pumps' at 60,84
+sign Hall 'Community hall' at -153,62
+sign House 'Antiques' at -249,247
+sign House 'Chandlery' at -160,236
+sign House 'Flowers' at -255,247
+sign House 'Gallery' at -240,275
+sign House 'Outfitter' at -262,247
+sign House 'Pharmacy' at -228,275
+sign House 'Restaurant and bar' at -225,249
+sign House 'Restaurant' at 168,136
+sign House 'Visitor centre' at -208,275
+sign House 'Wine and spirits' at -218,275
+sign Office 'Harbourmaster's Office' at 87,112
+sign Post 'Post office' at -196,273
+sign Store 'Boat Gear Wholesale' at -148,236
+sign Store 'Fishing Gear Wholesale' at -301,125
+sign Store 'Hector's Barrel' at 198,88
+sign Store 'The Chandlery' at -206,116
+sign Washroom 'Showers' at 90,108
+sign Wharf 'Wharf' at 137,91
+sign Works 'Fish plant' at -265,-40
+wharf NineMileCreekBridges/CampBrookBridge: -73,-70 -53,-70 -53,-64 -73,-64
+wharf NineMileCreekBridges/CampPondCulvert: -85,6 -80,6 -80,11 -85,11
+wharf NineMileCreekBridges/Route91RiverBridge: -182,187 -172,187 -172,223 -182,223
+wharf NineMileCreekWharf/NorthWall: 78,86 212,86 212,86 78,86
+wharf NineMileCreekWharf/WestWall: 50,76 78,76 78,76 50,76
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_1/structure.nmc_creek_dock_1.walk: -76,249 -68,249 -68,251 -76,251
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_2/structure.nmc_creek_dock_2.walk: -50,246 -42,246 -42,248 -50,248
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_3/structure.nmc_creek_dock_3.walk: -24,243 -16,243 -16,245 -24,245
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_4/structure.nmc_creek_dock_4.walk: 2,241 10,241 10,243 2,243
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_5/structure.nmc_creek_dock_5.walk: -62,234 -54,234 -54,236 -62,236
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_6/structure.nmc_creek_dock_6.walk: -36,231 -28,231 -28,233 -36,233
+wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_7/structure.nmc_creek_dock_7.walk: -10,229 -2,229 -2,230 -10,230
+wharf NmcWharfBoatYard/pierE/walk0: 203,67 205,67 205,86 203,86
+wharf NmcWharfBoatYard/pierW/walk0: 191,67 193,67 193,86 191,86
+wharf NmcWharfBoatYard/shed/walk0: 194,126 204,126 204,137 194,137
+wharf NmcWharfBoatYard/slab/walk0: 184,96 212,96 212,126 184,126
+wharf NmcWharfBoatYard/yardFront/walk0: 184,86 212,86 212,96 184,96
+wharf NmcWharfWaterSide/apron.walk: 78,88 50,88 50,76 78,76
+wharf NmcWharfWaterSide/conc.walk: 162,96 112,96 112,86 162,86
+wharf NmcWharfWaterSide/crib.walk: 112,96 78,96 78,86 112,86
+wharf NmcWharfWaterSide/e0.walk: 208,86 208,53 216,53 216,86
+wharf NmcWharfWaterSide/e1.walk: 208,53 208,20 216,20 216,53
+wharf NmcWharfWaterSide/e2.walk: 210,24 183,11 187,3 214,16
+wharf NmcWharfWaterSide/e3.walk: 183,11 156,-2 160,-10 187,3
+wharf NmcWharfWaterSide/east.walk: 184,96 162,96 162,86 184,86
+wharf NmcWharfWaterSide/float.nmc_finger_a: 108,44 111,44 111,71 108,71
+wharf NmcWharfWaterSide/float.nmc_finger_b: 141,44 144,44 144,71 141,71
+wharf NmcWharfWaterSide/float.nmc_recreation: 165,69 186,69 186,71 165,71
+wharf NmcWharfWaterSide/float.nmc_working: 49,59 73,59 73,61 49,61
+wharf NmcWharfWaterSide/rampLower.walk: 42,66 42,46 46,46 46,66
+wharf NmcWharfWaterSide/rampUpper.walk: 42,86 42,66 46,66 46,86
+wharf NmcWharfWaterSide/w0.walk: 38,-2 64,-2 64,6 38,6
+wharf NmcWharfWaterSide/w1.walk: 64,-2 90,-2 90,6 64,6
+wharf NmcWharfWaterSide/w2.walk: 90,-2 116,-2 116,6 90,6

@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.cumberland_canteen
   RegionId: region.cumberland
   SceneObject: CumberlandExteriors/keyscene.cmb_north_beach/structure.cmb_beach_canteen
-  Kind: 17
+  Kind: 0
   Name: Canteen

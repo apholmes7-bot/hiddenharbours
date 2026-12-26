@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e3a9d1f7c2b4e86a0d4b9f16c7e2a51, type: 3}
-  m_Name: place.cumberland_fuel
+  m_Name: place.nine_mile_creek_chandlery
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LocalPlaceDef
-  Id: place.cumberland_fuel
-  RegionId: region.cumberland
-  SceneObject: CumberlandExteriors/keyscene.cmb_marina/structure.cmb_fuel_locker
-  Kind: 6
-  Name: Marina fuel
+  Id: place.nine_mile_creek_chandlery
+  RegionId: region.nine_mile_creek
+  SceneObject: NmcBuildings/NmcChandlery
+  Kind: 0
+  Name: Chandlery

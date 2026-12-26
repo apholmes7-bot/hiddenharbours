@@ -44,7 +44,10 @@ namespace HiddenHarbours.App.Editor
         const int WholeWidth = 72;
 
         /// <summary>The region's sheets, one or several, in reading order.</summary>
-        public static List<LocalMapPlan> Read(string regionId)
+        public static List<LocalMapPlan> Read(string regionId) => Read(regionId, out _);
+
+        /// <param name="stands">What it was drawn from, as <see cref="Stands"/> gives it.</param>
+        public static List<LocalMapPlan> Read(string regionId, out string stands)
         {
             _ground = null;
             var whole = new LocalMapPlan { Width = SheetWidth, Height = SheetHeight };
@@ -55,6 +58,7 @@ namespace HiddenHarbours.App.Editor
             ReadDecks(whole);
             ReadSigns(whole, regionId);
             ReadWays(whole, regionId);
+            stands = Lines(whole);
             ReadTrees(whole);
             if (Frame(whole))
             {
@@ -63,6 +67,28 @@ namespace HiddenHarbours.App.Editor
                 return new List<LocalMapPlan> { whole };
             }
             return Cut(whole);
+        }
+
+        /// <summary>What the map of the open scene is drawn from, one line for each sign, building, wharf and road, to the
+        /// metre: the same as when it was drawn, or the map must be drawn again.</summary>
+        public static string Stands(string regionId)
+        {
+            var plan = new LocalMapPlan { Width = SheetWidth, Height = SheetHeight };
+            ReadBuildings(plan);
+            ReadDecks(plan);
+            ReadSigns(plan, regionId);
+            ReadWays(plan, regionId);
+            return Lines(plan);
+        }
+
+        static string Lines(LocalMapPlan plan)
+        {
+            string Metres(params LocalMapPoint[] points) => string.Join(" ", points.Select(p => Mathf.RoundToInt(p.X) + "," + Mathf.RoundToInt(p.Y)));
+            IEnumerable<string> lines = plan.Signs.Select(s => $"sign {(LocalPlaceKind)s.Kind}{(s.Also > 0 ? "+" + (LocalPlaceKind)s.Also : "")} '{s.Name}' at {Metres(s.At)}")
+                .Concat(plan.Buildings.Select(b => "building " + b.Name + ": " + Metres(b.Corners)))
+                .Concat(plan.Decks.Select(d => "wharf " + d.Name + ": " + Metres(d.Corners)))
+                .Concat(plan.Ways.Select(w => $"{w.Kind} {Mathf.RoundToInt(w.Width * 10f)} dm wide: {Metres(w.Points)}"));
+            return string.Join("\n", lines.OrderBy(l => l, StringComparer.Ordinal)) + "\n";
         }
 
         // ---- the sheet ----
@@ -125,6 +151,8 @@ namespace HiddenHarbours.App.Editor
             // One whose every sign and building is on the others too is not needed.
             for (int n = frames.Count - 1; n >= 0; n--)
                 if (sites.All(s => frames.Where((f, k) => k != n).Any(f => Whole(f, s.Box)))) frames.RemoveAt(n);
+            // Nor one without a sign: nothing on it is worth a page.
+            frames.RemoveAll(f => !whole.Signs.Exists(s => Whole(f, new Rect(s.At.X - 8f, s.At.Y - 8f, 16f, 16f))));
             frames = frames.OrderByDescending(f => Mathf.Round(f.center.y / (high * 0.6f))).ThenBy(f => f.center.x).ToList();
 
             ReadWhole(whole);
@@ -388,7 +416,8 @@ namespace HiddenHarbours.App.Editor
                 float area = Area(ground), stands = drawn.bounds.max.y - ground.Max(p => p.y);
                 if (area < LeastFootprint || stands < (area < BigFootprint ? LeastStanding : BigStanding)) continue;
                 plan.Buildings.Add(new LocalMapShape { Name = PathOf(drawn.transform), Corners = ground.Select(P).ToArray() });
-            }            plan.Buildings.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
+            }
+            plan.Buildings.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
         }
 
         /// <summary>A thing standing about (a camper, a boat on trestles, a stack of pots), which its own name says.</summary>
@@ -460,6 +489,8 @@ namespace HiddenHarbours.App.Editor
 
         static void ReadSigns(LocalMapPlan plan, string regionId)
         {
+            // A store's sign says that one can buy there today, so it stands only where a counter does. What a counter is
+            // called and drawn as comes from its seller's own trade.
             Dictionary<string, SellerDef> sellers = Assets<SellerDef>().Where(s => !string.IsNullOrEmpty(s.Id)).ToDictionary(s => s.Id);
             var buyers = new List<Vector2>();
             var pumps = new Dictionary<Object, List<Vector2>>();
@@ -493,25 +524,24 @@ namespace HiddenHarbours.App.Editor
                 SerializedObject counter = new SerializedObject(part);
                 string id = (counter.FindProperty("_sellerId") ?? counter.FindProperty("_buyOnlySellerId"))?.stringValue;
                 if (string.IsNullOrEmpty(id) || !sellers.ContainsKey(id)) continue;
-                LocalPlaceKind kind = part is Shipwright ? LocalPlaceKind.BoatYard : part is LicenseVendor ? LocalPlaceKind.Office
-                    : counter.FindProperty("_sellerId") == null ? LocalPlaceKind.Buyer : LocalPlaceKind.Store;
-                // A store that also gives out licences is a store; an office that sells nothing else is an office.
-                if (!counters.TryGetValue(id, out var known) || known.Kind == LocalPlaceKind.Office) counters[id] = (kind, at);
+                if (!counters.ContainsKey(id)) counters[id] = (OfTrade(sellers[id].TradeId), at);
             }
             foreach (var counter in counters.OrderBy(c => c.Key, StringComparer.Ordinal)) AddSign(plan, counter.Value.Kind, sellers[counter.Key].DisplayName, counter.Value.At);
             foreach (var station in pumps)
                 AddSign(plan, LocalPlaceKind.Fuel, new SerializedObject(station.Key).FindProperty("DisplayName")?.stringValue,
-                        new Vector2(station.Value.Average(p => p.x), station.Value.Average(p => p.y)));            foreach (TavernDef tavern in Assets<TavernDef>())
+                        new Vector2(station.Value.Average(p => p.x), station.Value.Average(p => p.y)));
+            foreach (TavernDef tavern in Assets<TavernDef>())
                 if (tavern.RegionId == regionId) AddSign(plan, LocalPlaceKind.Tavern, tavern.DisplayName, FindByName(tavern.BuildingName).position);
             foreach (LocalPlaceDef place in Assets<LocalPlaceDef>())
             {
                 if (place.RegionId != regionId) continue;
                 if (string.IsNullOrWhiteSpace(place.Name)) throw new InvalidOperationException($"[local map] '{place.Id}' has no name.");
+                if (place.Kind == LocalPlaceKind.Store) throw new InvalidOperationException($"[local map] '{place.Id}' is drawn as a store, but only a seller's own counter may be.");
                 AddSign(plan, place.Kind, place.Name, WhereIs(FindByPath(place)));
             }
             foreach (Vector2 at in buyers)
             {
-                Vector2 stands = OnItsBuilding(plan, at);
+                Vector2 stands = OnIts(plan.Buildings, at);
                 LocalMapSign shop = plan.Signs.Find(s => s.Kind == (int)LocalPlaceKind.Store && Vector2.Distance(new Vector2(s.At.X, s.At.Y), stands) < 1f);
                 if (shop != null) shop.Also = (int)LocalPlaceKind.Buyer;
                 else if (!plan.Signs.Exists(s => s.Kind == (int)LocalPlaceKind.Buyer && Vector2.Distance(new Vector2(s.At.X, s.At.Y), stands) < 1f)) AddSign(plan, LocalPlaceKind.Buyer, LocalMapStrings.FishBuyer, at);
@@ -519,21 +549,30 @@ namespace HiddenHarbours.App.Editor
             plan.Signs.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
         }
 
+        static LocalPlaceKind OfTrade(string trade) => trade switch
+        {
+            "trade.boatyard" => LocalPlaceKind.BoatYard,
+            "trade.licensing" => LocalPlaceKind.Office,
+            "trade.fish_buyer" => LocalPlaceKind.Buyer,
+            _ => LocalPlaceKind.Store,
+        };
+
         static LocalMapSign AddSign(LocalMapPlan plan, LocalPlaceKind kind, string name, Vector2 at)
         {
             if (string.IsNullOrWhiteSpace(name) || plan.Signs.Exists(s => s.Kind == (int)kind && string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase))) return null;
-            var sign = new LocalMapSign { Kind = (int)kind, Name = char.ToUpperInvariant(name[0]) + name.Substring(1), At = P(OnItsBuilding(plan, at)) };
+            var sign = new LocalMapSign { Kind = (int)kind, Name = char.ToUpperInvariant(name[0]) + name.Substring(1), At = P(kind == LocalPlaceKind.Wharf ? ClearOf(plan, OnIts(plan.Decks, at)) : OnIts(plan.Buildings, at)) };
             plan.Signs.Add(sign);
             return sign;
         }
 
-        /// <summary>A counter or a bed inside a building, or just before its door, is that building on the map.</summary>
-        static Vector2 OnItsBuilding(LocalMapPlan plan, Vector2 at)
+        /// <summary>A counter or a bed inside a building, or just before its door, is that building on the map; a wharf's own
+        /// piece is the wharf. A thing that merely stands on a wharf stays where it stands.</summary>
+        static Vector2 OnIts(List<LocalMapShape> shapes, Vector2 at)
         {
             const float DoorStep = 2.5f;
             LocalMapShape best = null;
             float near = DoorStep;
-            foreach (LocalMapShape shape in plan.Buildings.Concat(plan.Decks))
+            foreach (LocalMapShape shape in shapes)
             {
                 float off = Off(shape.Corners, at);
                 if (off < near) { near = off; best = shape; }
@@ -544,6 +583,24 @@ namespace HiddenHarbours.App.Editor
             return new Vector2(best.Corners.Average(c => c.X), best.Corners.Average(c => c.Y));
         }
 
+        /// <summary>Where a building stands on the middle of a wharf, the wharf's sign goes to the nearest bare planks,
+        /// so that it does not point at the building.</summary>
+        static Vector2 ClearOf(LocalMapPlan plan, Vector2 at)
+        {
+            const float Bare = 6f;
+            LocalMapShape deck = plan.Decks.Find(d => Off(d.Corners, at) <= 0f);
+            if (deck == null || !plan.Buildings.Exists(b => Off(b.Corners, at) < Bare)) return at;
+            Vector2 best = at;
+            float near = float.MaxValue;
+            for (float y = deck.Corners.Min(c => c.Y); y <= deck.Corners.Max(c => c.Y); y++)
+                for (float x = deck.Corners.Min(c => c.X); x <= deck.Corners.Max(c => c.X); x++)
+                {
+                    var p = new Vector2(x, y);
+                    float far = Vector2.Distance(p, at);
+                    if (far < near && Off(deck.Corners, p) <= 0f && !plan.Buildings.Exists(b => Off(b.Corners, p) < Bare)) { near = far; best = p; }
+                }
+            return best;
+        }
         /// <summary>Metres from a point to a shape, zero inside it.</summary>
         static float Off(LocalMapPoint[] c, Vector2 p)
         {

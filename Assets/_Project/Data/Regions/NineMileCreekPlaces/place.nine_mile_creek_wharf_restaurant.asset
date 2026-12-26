@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.nine_mile_creek_wharf_restaurant
   RegionId: region.nine_mile_creek
   SceneObject: NmcWharfLandSide/structure.nmc_restaurant
-  Kind: 17
+  Kind: 0
   Name: Restaurant

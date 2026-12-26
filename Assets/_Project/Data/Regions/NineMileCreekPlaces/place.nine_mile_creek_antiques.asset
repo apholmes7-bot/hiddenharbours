@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.nine_mile_creek_antiques
   RegionId: region.nine_mile_creek
   SceneObject: NmcKeyScene_nmc_main_street/structure.nmc_main_street_antiques
-  Kind: 1
+  Kind: 0
   Name: Antiques

@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.cumberland_washrooms
   RegionId: region.cumberland
   SceneObject: CumberlandExteriors/keyscene.cmb_marina_ashore/structure.cmb_marina_washrooms
-  Kind: 10
+  Kind: 0
   Name: Washrooms

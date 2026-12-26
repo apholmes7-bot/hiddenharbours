@@ -28,7 +28,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// </summary>
     public class ZzLocalMapPlatePlayTests
     {
-        private sealed class MemorySave : ISaveService
+        internal sealed class MemorySave : ISaveService
         {
             private readonly Dictionary<string, bool> _flags = new Dictionary<string, bool>();
             public SaveData Current { get; } = SaveMigration.NewGame();
@@ -46,17 +46,22 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            if (_pad != null) InputSystem.RemoveDevice(_pad);
+            if (_original != null) InputSystem.settings = _original;
+            if (_temporary != null) Object.Destroy(_temporary);
+            _pad = null;
+            _original = _temporary = null;
+            yield return PutAway();
+        }
+
+        internal static IEnumerator PutAway()
+        {
             NotebookPresenter book = NotebookPresenter.Instance;
             if (book != null)
             {
                 book.Close();
                 book.ScreenPixelsOverride = null;
             }
-            if (_pad != null) InputSystem.RemoveDevice(_pad);
-            if (_original != null) InputSystem.settings = _original;
-            if (_temporary != null) Object.Destroy(_temporary);
-            _pad = null;
-            _original = _temporary = null;
             ShellRestart.DestroyPersistentCore();
             GameServices.Reset();
             ShellFlow.Reset();
@@ -73,18 +78,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Directory.CreateDirectory(_folder);
             LogAssert.ignoreFailingMessages = true;      // the regions log complaints of their own
 
-            ShellRestart.DestroyPersistentCore();
-            GameServices.Reset();
-            ShellFlow.Reset();
             var save = new MemorySave();
-            save.SetFlag(ArrivalOpening.ArrivedFlagKey, true);
-            GameServices.Save = save;
-            yield return HiddenHarbours.Tests.Support.SceneSettle.Load("StPeters", LoadSceneMode.Single);
-            yield return Frames(3);
-            ShellFlow.ContinueGame();
-            yield return new WaitForSecondsRealtime(1f);
-            GameServices.Clock.SeekTo((3 + 11.0 / 24.0) * GameServices.Config.SecondsPerDay);
-            GameServices.Clock.TimeScale = 0f;
+            yield return AtHome(save);
 
             _original = InputSystem.settings;
             _temporary = Object.Instantiate(_original);
@@ -149,26 +144,28 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsTrue(save.GetFlag("region_reached.region." + been), been);
             yield return Leafed("cumberland-4-leafed-on-by-gamepad");
 
-            yield return Travel("region.st_peters", "StPeters");
-            GameObject dory = GameObject.Find("Dory");
-            Put(dory, StPetersBuilder.DoryMooredPos);
-            Rect deck = StPetersWharf.WholeFootprint();
-            yield return Stand(new Vector2(deck.xMax - StPetersLandingLayout.StandingInset, deck.yMax - StPetersLandingLayout.StandingInset));
-            switcher.BeginInteract();
-            yield return Until(() => switcher.Mode == ControlMode.OnDeck);
-            Assert.AreEqual(ControlMode.OnDeck, switcher.Mode);
-            yield return Plate("st-peters-4-aboard-at-the-wharf");
-            Put(dory, StPetersBuilder.DoryMooredPos + new Vector3(60f, -70f, 0f));
-            yield return Frames(30);
-            yield return Plate("st-peters-5-at-sea");
-            yield return Travel("region.nine_mile_creek", "NineMileCreek");
-            yield return Plate("nine-mile-creek-7-aboard-as-she-arrives");
         }
 
-        private static LocalMapDef Map(string region) => AssetDatabase.FindAssets("t:LocalMapDef")
+        /// <summary>The island at eleven on her fourth day, with the clock stopped.</summary>
+        internal static IEnumerator AtHome(MemorySave save)
+        {
+            ShellRestart.DestroyPersistentCore();
+            GameServices.Reset();
+            ShellFlow.Reset();
+            save.SetFlag(ArrivalOpening.ArrivedFlagKey, true);
+            GameServices.Save = save;
+            yield return HiddenHarbours.Tests.Support.SceneSettle.Load("StPeters", LoadSceneMode.Single);
+            yield return Frames(3);
+            ShellFlow.ContinueGame();
+            yield return new WaitForSecondsRealtime(1f);
+            GameServices.Clock.SeekTo((3 + 11.0 / 24.0) * GameServices.Config.SecondsPerDay);
+            GameServices.Clock.TimeScale = 0f;
+        }
+
+        internal static LocalMapDef Map(string region) => AssetDatabase.FindAssets("t:LocalMapDef")
             .Select(g => AssetDatabase.LoadAssetAtPath<LocalMapDef>(AssetDatabase.GUIDToAssetPath(g))).First(m => m.RegionId == region);
 
-        private static Vector2 At(LocalMapDef map, string name)
+        internal static Vector2 At(LocalMapDef map, string name)
         {
             foreach (LocalMapDef.Sheet sheet in map.Sheets)
                 foreach (LocalMapDef.Sign sign in sheet.Signs)
@@ -177,23 +174,23 @@ namespace HiddenHarbours.Tests.PlayMode
             return default;
         }
 
-        private static IEnumerator Frames(int n) { while (n-- > 0) yield return null; }
+        internal static IEnumerator Frames(int n) { while (n-- > 0) yield return null; }
 
-        private static IEnumerator Until(System.Func<bool> done)
+        internal static IEnumerator Until(System.Func<bool> done)
         {
             float until = Time.realtimeSinceStartup + 60f;
             while (!done() && Time.realtimeSinceStartup < until) yield return null;
             yield return Frames(30);
         }
 
-        private static void Put(GameObject boat, Vector3 at)
+        internal static void Put(GameObject boat, Vector3 at)
         {
             boat.transform.position = new Vector3(at.x, at.y, boat.transform.position.z);
             var body = boat.GetComponent<Rigidbody2D>();
             if (body != null) { body.position = at; body.linearVelocity = Vector2.zero; body.angularVelocity = 0f; }
         }
 
-        private static IEnumerator Stand(Vector2 at)
+        internal static IEnumerator Stand(Vector2 at)
         {
             Transform player = GameServices.PlayerTransform;
             var body = player.GetComponent<Rigidbody2D>();
@@ -202,7 +199,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return new WaitForSecondsRealtime(1.5f);
         }
 
-        private static IEnumerator Travel(string regionId, string sceneName)
+        internal static IEnumerator Travel(string regionId, string sceneName)
         {
             RegionDef there = AssetDatabase.FindAssets("t:RegionDef")
                 .Select(g => AssetDatabase.LoadAssetAtPath<RegionDef>(AssetDatabase.GUIDToAssetPath(g))).First(r => r.Id == regionId);
@@ -214,18 +211,20 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Clock.TimeScale = 0f;
         }
 
-        private IEnumerator Plate(string name)
+        private IEnumerator Plate(string name) => Plate(_folder, name);
+
+        internal static IEnumerator Plate(string folder, string name)
         {
             NotebookPresenter book = OpenAtTheMap();
             LocalMapSpot spot = book.Whereabouts.Now();
-            Debug.Log($"[map plates] {name}: at {spot.At}, facing {spot.Facing}, aboard {spot.Aboard}, at sea {spot.AtSea}; " +
+            Debug.Log($"[map plates] {name}: at {spot.At} in {spot.Region}, facing {spot.Facing}, {spot.Standing}; " +
                       $"spread {book.SpreadIndex + 1} of {book.Spreads.Count}, words '{book.MapWords}'");
-            yield return ZzNotebookPagesPlatePlayTests.Plate(Camera.main, book, Screen720, 1, Path.Combine(_folder, name + ".png"));
+            yield return ZzNotebookPagesPlatePlayTests.Plate(Camera.main, book, Screen720, 1, Path.Combine(folder, name + ".png"));
             book.Close();
             yield return null;
         }
 
-        private static NotebookPresenter OpenAtTheMap()
+        internal static NotebookPresenter OpenAtTheMap()
         {
             NotebookPresenter book = NotebookPresenter.Instance;
             book.ScreenPixelsOverride = Screen720;

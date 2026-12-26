@@ -43,6 +43,50 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>The scene is read again as it was when its map was drawn. A building, road, wharf or signed place that has
+        /// moved, come or gone since makes the map wrong, and is named here.</summary>
+        [TestCase("region.st_peters"), TestCase("region.nine_mile_creek"), TestCase("region.rice_point"), TestCase("region.cumberland")]
+        public void TheMapShowsTheRegionAsItStandsNow(string region)
+        {
+            try
+            {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                LocalMapBaker.Open(region);
+                long opened = watch.ElapsedMilliseconds;
+                string[] now = Lines(LocalMapScene.Stands(region)), drawn = Lines(System.IO.File.ReadAllText(LocalMapBaker.DrawnFrom(region)));
+                Debug.Log($"[local map] {region}: opened in {opened} ms, read in {watch.ElapsedMilliseconds - opened} ms, {now.Length} things");
+                string[] gone = drawn.Except(now).ToArray(), come = now.Except(drawn).ToArray();
+                Assert.IsTrue(gone.Length + come.Length == 0, $"The map of {region} is out of date. Draw it again: menu Hidden Harbours > World > Draw The Local Maps.\n" +
+                    $"{gone.Length} drawn and no longer so:\n  {string.Join("\n  ", gone.Take(12))}\n{come.Length} not drawn yet:\n  {string.Join("\n  ", come.Take(12))}");
+            }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene); }
+
+            string[] Lines(string text) => text.Replace("\r", "").Split(new[] { '\n' }, System.StringSplitOptions.RemoveEmptyEntries);
+        }
+
+        [Test]
+        public void ABuildWithoutTheOtherRegions_LeavesTheirMapsOut()
+        {
+            string[] files = System.IO.Directory.GetFiles(LocalMapBaker.Folder).Select(f => f.Replace('\\', '/')).Where(f => !f.EndsWith(".meta")).ToArray();
+            System.Reflection.MethodInfo excluded = System.Type.GetType("HiddenHarbours.Tools.Editor.DemoPayload, HiddenHarbours.Tools.Editor", true).GetMethod("Excluded");
+            string[] kept = files.Where(f => !(bool)excluded.Invoke(null, new object[] { f })).ToArray();
+            CollectionAssert.AreEquivalent(files.Where(f => f.Contains("/StPeters")), kept);
+            Assert.AreEqual(3, kept.Length, "her map, its picture and her bed");
+        }
+
+        /// <summary>The store's sign promises that one can buy something there today.</summary>
+        [Test]
+        public void OnlySellersAreDrawnAsStores()
+        {
+            string[] sellers = UnityEditor.AssetDatabase.FindAssets("t:SellerDef")
+                .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Economy.SellerDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)).DisplayName).ToArray();
+            foreach (LocalMapDef.Sign sign in Maps.SelectMany(m => m.Sheets).SelectMany(s => s.Signs))
+                if (sign.Kind == LocalPlaceKind.Store || sign.Kind == LocalPlaceKind.BoatYard) CollectionAssert.Contains(sellers, sign.Name);
+            LocalPlaceKind Of(string name) => Maps.SelectMany(m => m.Sheets).SelectMany(s => s.Signs).First(s => s.Name == name).Kind;
+            Assert.AreEqual(LocalPlaceKind.BoatYard, Of("Boatyard"));
+            Assert.AreEqual(LocalPlaceKind.Store, Of("Hector's Barrel"));
+        }
+
         /// <summary>Words on a map never touch a road, a path, a building, a deck, a cliff or the shore line. The picture itself is
         /// read: round each sign's words, just outside the ground that was wiped for them, there is no pen line but
         /// the sign's own.</summary>

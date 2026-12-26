@@ -87,15 +87,15 @@ namespace HiddenHarbours.World
             return pages;
         }
 
-        /// <summary>The spread the map opens at: of the present region, the one with the player farthest from its
-        /// edge, or else nearest to her; without her, the one with the wharf.</summary>
-        public static int OpensAt(IReadOnlyList<LocalMapView> views, string region, in LocalMapSpot spot)
+        /// <summary>The spread the map opens at: of the region she last stood ashore in, the one with that place farthest
+        /// from its edge, or else nearest to it; where the place is not known, the one with the wharf.</summary>
+        public static int OpensAt(IReadOnlyList<LocalMapView> views, in LocalMapSpot spot)
         {
-            int best = -1;
+            int best = 0;
             float most = float.MinValue;
             for (int n = 0; n < views.Count; n++)
             {
-                if (views[n].Map.RegionId != region) continue;
+                if (views[n].Map.RegionId != spot.Region) continue;
                 float worth = spot.Known ? views[n].Inside(spot.At) : 0f;
                 if (!spot.Known)
                     foreach (LocalMapDef.Sign sign in views[n].Paper.Signs)
@@ -104,7 +104,7 @@ namespace HiddenHarbours.World
                 most = worth;
                 best = n;
             }
-            return Mathf.Max(0, best);
+            return best;
         }
 
         /// <summary>Is this the bed she sleeps in now? The last bed she slept in, or before her first night the one

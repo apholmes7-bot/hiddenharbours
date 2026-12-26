@@ -15,5 +15,5 @@ MonoBehaviour:
   Id: place.nine_mile_creek_pharmacy
   RegionId: region.nine_mile_creek
   SceneObject: NmcKeyScene_nmc_main_street/structure.nmc_main_street_pharmacy
-  Kind: 1
+  Kind: 0
   Name: Pharmacy
