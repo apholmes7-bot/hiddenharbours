@@ -134,7 +134,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _clock.SeekTo(_clock.TotalSeconds + 1800);
                 Assert.Positive(Read());
                 var loaded = SaveStore.Read(path);
-                Assert.AreEqual(33, loaded.SchemaVersion);
+                Assert.AreEqual(SaveMigration.CurrentVersion, loaded.SchemaVersion);
                 GameServices.Environment = new Calm { WorldSeed = loaded.WorldSeed };
                 _clock.SeekTo(loaded.GameTimeSeconds);
                 Assert.AreEqual(n, Read());

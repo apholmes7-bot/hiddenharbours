@@ -16,6 +16,43 @@ namespace HiddenHarbours.Tests.EditMode
         private const string Instance = "trap.lobster#5000.1";
         private const double Placed = 5000.0;
 
+        // ---- the gauge, the weight and the row -------------------------------------------------
+
+        [TestCase(36f, 36f, true)]
+        [TestCase(35.6f, 36f, true, TestName = "Told36AtALimitOf36_IsAKeeper")]
+        [TestCase(35.4f, 36f, false, TestName = "Told35AtALimitOf36_IsShort")]
+        public void TheSortComparesTheSizeHeIsTold(float mm, float limit, bool keeper)
+            => Assert.AreEqual(keeper, DeckWork.IsKeeper(mm, false, limit));
+
+        [Test]
+        public void ABigOneTakesLonger_AndARunOfWorkGoesQuicker_DownToAFloor()
+        {
+            Assert.Less(DeckWork.Handling(0f, 0.6f, 1f), DeckWork.Handling(1f, 0.6f, 1f));
+            Assert.Less(DeckWork.Handling(1f, 0.6f, 0.8f), 1f, "a crab is quicker in the hand");
+            Assert.AreEqual(1f, DeckWork.Handling(1f, 0.6f, 0f), 1e-6f, "an unauthored kind is an ordinary one");
+            Assert.AreEqual(1f, DeckWork.Pace01(0, 0.1f, 0.7f), 1e-6f);
+            Assert.Less(DeckWork.Pace01(2, 0.1f, 0.7f), DeckWork.Pace01(1, 0.1f, 0.7f));
+            Assert.AreEqual(0.7f, DeckWork.Pace01(50, 0.1f, 0.7f), 1e-6f);
+        }
+
+        [Test]
+        public void EveryKeeperLiesWithinReachOfThePot_AlongTheDeck_WhicheverWayTheBoatPoints()
+        {
+            for (int a = 0; a < 8; a++)
+            {
+                var axis = new UnityEngine.Vector2(UnityEngine.Mathf.Cos(a * UnityEngine.Mathf.PI / 4f), UnityEngine.Mathf.Sin(a * UnityEngine.Mathf.PI / 4f));
+                UnityEngine.Vector2 last = default;
+                for (int slot = 0; slot < 8; slot++)
+                {
+                    UnityEngine.Vector2 at = DeckWork.KeeperPlace(slot, axis, new UnityEngine.Vector2(0f, 0.55f),
+                        new UnityEngine.Vector2(0.45f, -0.25f), 0.3f, 0.55f, 1.2f);
+                    Assert.LessOrEqual(at.magnitude, 1.2001f, $"slot {slot}, heading {a}");
+                    if (slot > 0) Assert.Greater((at - last).magnitude, 0.1f, "no two in one place");
+                    last = at;
+                }
+            }
+        }
+
         // ---- determinism ---------------------------------------------------------------------
 
         [Test]

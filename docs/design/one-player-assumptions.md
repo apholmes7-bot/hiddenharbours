@@ -692,3 +692,14 @@ The stacks of a save stand in the world and are counted against the one pot lock
 - `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.AutoBind` (1) -- SHARED -- A fixture switch for the session wiring; selects no player.
 - `accessor|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.LoadDef` (1) -- SHARED -- Loads the shared stacks data asset from Resources; selects no player.
 - `lookup|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.FindTrap|FindFirstObjectByType<PlacedTrapService>` (1) -- SHARED -- Finds the trap registry service to read a trap's art and mass; resolve it from the region when two regions are live.
+- `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.BoardingRung|GameServices.Hands` (2) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
+- `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.SetDown|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
+- `service-use|Fishing/AnothersDeckCastRefusal.cs|AnothersDeckCastRefusal.Tick|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
+- `service-use|Fishing/PlacedTrapService.cs|PlacedTrapService.IsInThisWater|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Fishing/PlacedTrapService.cs|PlacedTrapService.ReturnPotsOutOfTheWater|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Fishing/PlacedTrapService.cs|PlacedTrapService.TickSpots|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Fishing/TrapHaulController.cs|TrapHaulController.ContextFor|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Asks only whether a region is reported at all; the catch list comes from the pot's own region.
+- `service-use|Player/CarryHands.Ground.cs|CarryHands.KeepGround|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Player/CarryHands.Ground.cs|CarryHands.KeepGround|GameServices.Hands` (1) -- PER PLAYER -- Lets one pair of hands lay the saved things back; with several players the world lays them back once per region.
+- `service-use|Player/CarryHands.Ground.cs|CarryHands.NoteSetDownAshore|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `static|Player/CarryHands.Ground.cs|CarryHands.NoCatch` (1) -- SHARED -- An empty list that never changes; selects no player.

@@ -89,7 +89,6 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(_def.GoodWord, _def.QualityWord(results[0].Score));
             Assert.AreEqual(tail, results[0].MomentId);
             var row = PhotoAlbumRows.Add(new SaveData(), Local, 0d, Region, results, 1, _def.AlbumCapacity);
-            Assert.AreEqual(33, SaveMigration.CurrentVersion);
             CollectionAssert.AreEquivalent(new[] { "SubjectId", "Count", "Pose", "Score" },
                 typeof(PhotoSubjectDto).GetFields().Select(f => f.Name));
             var saved = JsonUtility.FromJson<PhotoSubjectDto>(JsonUtility.ToJson(row.Subjects.Single()));

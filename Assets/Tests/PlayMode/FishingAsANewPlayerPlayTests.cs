@@ -59,7 +59,8 @@ namespace HiddenHarbours.Tests.PlayMode
         private int _filmFrame, _filmTick;
         private FishingState _rod;
         private int _caught, _sentBack;
-        private bool _autoBound;
+        private bool _autoBindWas;
+        private static string _ownSave;   // the file this class made for itself, when it was given none
         // The canvases that live on between cases, as they were before a picture was taken of them.
         private readonly List<(Canvas Canvas, int Order, int Layer, float Distance)> _overlays =
             new List<(Canvas, int, int, float)>();
@@ -110,6 +111,17 @@ namespace HiddenHarbours.Tests.PlayMode
             _out = System.Environment.GetEnvironmentVariable("HH_FISH_AUDIT");
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) _out = null;
             if (!string.IsNullOrEmpty(_out)) Directory.CreateDirectory(_out);
+            _autoBindWas = NpcPotBoats.AutoBind;
+            // Never the player's own file: with no redirect given, this class makes its own.
+            if (SaveStore.ActivePath == SaveStore.DefaultPath)
+            {
+                _ownSave = Path.Combine(Application.temporaryCachePath, "fishing-as-a-new-player", "savegame.json");
+                System.Environment.SetEnvironmentVariable(SaveStore.TestRunSaveVariable, _ownSave);
+                foreach (SaveService running in Object.FindObjectsByType<SaveService>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    running.Open(SaveStore.ActivePath);   // one already up would write where it was opened
+            }
+            Assert.AreNotEqual(SaveStore.DefaultPath, SaveStore.ActivePath, "this class never touches the player's save");
+            CastActionClaim.Reset();
             EventBus.Subscribe<DevNotice>(OnNotice);
             EventBus.Subscribe<InnerVoiceCue>(OnVoice);
             EventBus.Subscribe<FishCaught>(OnCaught);
@@ -123,7 +135,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TearDown()
         {
             Time.captureDeltaTime = 0f;
-            if (_autoBound) { NpcPotBoats.AutoBind = false; _autoBound = false; }
+            NpcPotBoats.AutoBind = _autoBindWas;
+            CastActionClaim.Reset();
             EventBus.Unsubscribe<DevNotice>(OnNotice);
             EventBus.Unsubscribe<InnerVoiceCue>(OnVoice);
             EventBus.Unsubscribe<FishCaught>(OnCaught);
@@ -166,6 +179,8 @@ namespace HiddenHarbours.Tests.PlayMode
             QuestNoteFootprint.Reset();
             InteractionGate.Reset();
             GameServices.Reset();
+            // A redirect this class made stays for the rest of the run: the quit writes too.
+            if (_ownSave != null && File.Exists(_ownSave)) File.Delete(_ownSave);
             LogAssert.ignoreFailingMessages = false;
             yield return null;
         }
@@ -182,7 +197,7 @@ namespace HiddenHarbours.Tests.PlayMode
         // ---- the days ---------------------------------------------------------------------------------
 
         /// <summary>The first morning ashore, his boat still broken on the slip.</summary>
-        [UnityTest, Timeout(1_800_000)]
+        [UnityTest, Timeout(300_000)]
         public IEnumerator TheFirstMorning_ClamsMusselsAndTheRodInHisHand()
         {
             yield return Begin(onTheSlip: true);
@@ -268,7 +283,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>The dory mended and afloat: the rod from her deck, and what becomes of the fish.</summary>
-        [UnityTest, Timeout(1_800_000)]
+        [UnityTest, Timeout(300_000)]
         public IEnumerator FromTheDory_ACastAStrikeAndAFish()
         {
             yield return Begin(onTheSlip: false);
@@ -289,7 +304,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Say($"cast {cast + 1}: hold {before} -> {hold.UsedUnits} of {hold.CapacityUnits}, hands {Held()}");
                 if (landed == 1 || cast == 3) StopFilm();
             }
-            Assert.Greater(landed, 0, "ten casts from her deck land a fish");
+            Assert.AreEqual(2, landed, "a second fish after the first, within ten casts");
 
             // The rod goes down on her deck and he takes it up again.
             yield return Tap(Key.E);
@@ -299,22 +314,20 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>The one pot a new game gives him, and then a lobster pot worked from set to set again.</summary>
-        [UnityTest, Timeout(1_800_000)]
+        [UnityTest, Timeout(300_000)]
         public IEnumerator FromTheDory_APotSetHauledAndWorked()
         {
             yield return Begin(onTheSlip: false);
             yield return BoardHer();
             yield return PutHerInDeepWater();
 
-            // As he starts: one crab pot, six herring, no fish scrap.
-            yield return Tap(Key.T);
-            yield return Frames(10);
-            Say($"T with the new game's kit: pots down {_save.Current.PlacedTraps.Count}");
-            _save.Current.BaitStock.Add(new BaitStock("bait.fish_scrap", 2));
+            // As he starts: one crab pot with fish scrap for it, and herring.
+            TasksNoteMode note = TasksNoteFold.Mode;
             yield return Tap(Key.T);
             yield return Frames(20);
-            Say($"T with fish scrap aboard: pots down {_save.Current.PlacedTraps.Count}");
-            Assert.AreEqual(1, _save.Current.PlacedTraps.Count, "the pot he was given can be set");
+            Say($"T with the new game's kit: pots down {_save.Current.PlacedTraps.Count}");
+            Assert.AreEqual(1, _save.Current.PlacedTraps.Count, "the pot he was given can be set at once");
+            Assert.AreEqual(note, TasksNoteFold.Mode, "and the same press leaves the tasks note alone");
             Assert.AreEqual("trap.crab", _save.Current.PlacedTraps[0].TrapDefId);
             yield return Shoot("30-crab-pot-set", _player.position);
             yield return WorkAPot("crab", 1f);
@@ -330,8 +343,30 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return WorkAPot("lobster", 2f);
         }
 
+        /// <summary>The last of the bait is in the pot he hauls: she is worked, put away empty and never in his way.
+        /// The one short case that also runs where nobody has set a save apart, if none is there to be hurt.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator FromTheDory_WithNoBaitLeft_ThePotIsPutAwayEmpty()
+        {
+            yield return Begin(onTheSlip: false);
+            yield return BoardHer();
+            yield return PutHerInDeepWater();
+            _save.Current.BaitStock.RemoveAll(b => b.BaitId == "bait.fish_scrap");
+            _save.Current.BaitStock.Add(new BaitStock("bait.fish_scrap", 1));
+            yield return Tap(Key.T);
+            yield return Frames(20);
+            Assert.AreEqual(1, _save.Current.PlacedTraps.Count);
+            yield return WorkAPot("crab-no-bait", 1f, baitAboard: false);
+            Assert.AreEqual(0, _save.Current.PlacedTraps.Count);
+            Assert.IsTrue(_said.Any(s => s.Contains("fish scrap")), "which bait is missing, by name");
+            _save.Current.BaitStock.Add(new BaitStock("bait.fish_scrap", 1));
+            yield return Tap(Key.T);
+            yield return Frames(20);
+            Assert.AreEqual(1, _save.Current.PlacedTraps.Count, "and with bait she can be set again");
+        }
+
         /// <summary>A rod set down at one harbour stays at that harbour.</summary>
-        [UnityTest, Timeout(1_800_000)]
+        [UnityTest, Timeout(300_000)]
         public IEnumerator ARodLeftAtTheCreek_IsNotAlsoAtStPeters()
         {
             yield return Begin(onTheSlip: false);
@@ -351,11 +386,14 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(rod.gameObject.activeInHierarchy, "he finds it where he left it");
         }
 
-        /// <summary>A morning on the island's lobster boat with him signed on: what he can put his hand to.</summary>
-        [UnityTest, Timeout(1_800_000)]
-        public IEnumerator AboardMoniquesBoat_WhatAHandCanDo()
+        /// <summary>Aboard the island's lobster boat with his rod: a cast is refused in words, whether or not his
+        /// own boat is there to say them.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator AboardMoniquesBoat_ACastIsRefusedInWords()
         {
             yield return Begin(onTheSlip: false);
+            CarriableTool rod = Thing<CarriableTool>(RodId);
+            yield return PickUp(rod.Id, rod.WorldPosition);
             float dayLength = GameServices.Config.SecondsPerDay;
             GameServices.Clock.SeekTo(dayLength * (1.0 + 5.6 / 24.0));
             yield return Frames(60);
@@ -363,7 +401,6 @@ namespace HiddenHarbours.Tests.PlayMode
             NpcPotBoats boats = Object.FindFirstObjectByType<NpcPotBoats>();
             Assert.IsNotNull(boats, "her boat is worked by the island's pot boats");
             NpcPotBoats.AutoBind = true;   // held off for the other cases; the game always has it on
-            _autoBound = true;
             yield return Frames(60);
             Assert.IsTrue(GameServices.CrewAboard.SignOnPlayer(def.OwnerId, SavePlayerKeys.Local).Allowed);
             yield return StandAt(def.LandingRoute[0]);
@@ -382,42 +419,35 @@ namespace HiddenHarbours.Tests.PlayMode
             Say($"at her berth: the key offers {InteractVerb.CurrentCandidateId}");
             yield return Shoot("40-at-her-berth", _player.position);
             yield return Tap(Key.E);
+            Assert.IsTrue(InteractChooser.IsOpen, "with the rod in his hand the press asks: aboard, or set it down here");
+            Assert.AreEqual(2, InteractChooser.Rows.Count);
+            StringAssert.Contains("down", InteractChooser.Rows[1].Label, "and setting it down is one of the two");
+            yield return Shoot("40b-aboard-or-down", _player.position);
+            yield return Tap(Key.E);
             yield return Frames(200);
             boats.TryGetBoat(def.Id, out _, out hull, out pose);
-            Say($"after E: stage {pose.Stage}, he is {Vector2.Distance(_player.position, hull.transform.position):0.0} m from her middle");
+            Say($"after E: stage {pose.Stage}, he is {Vector2.Distance(_player.position, hull.transform.position):0.0} m from her middle, hands {Held()}");
+            Assert.IsTrue(CarriedItem.InHand(rod.DefId), "he took his rod with him");
             yield return Shoot("41-aboard-her", _player.position);
-            float until = Time.time + 400f;
-            NpcPotBoatStage last = pose.Stage;
-            while (Time.time < until && pose.Stage != NpcPotBoatStage.Hauling)
-            {
-                yield return null;
-                boats.TryGetBoat(def.Id, out _, out _, out pose);
-                if (pose.Stage != last) { last = pose.Stage; Say($"  {GameServices.Clock.HourOfDay:0.00} h {last}"); }
-            }
-            VillagerRoutine ashore = Object.FindObjectsByType<VillagerRoutine>(FindObjectsInactive.Include, FindObjectsSortMode.None)
-                .FirstOrDefault(v => v.Routine != null && v.Routine.Id == "routine.monique_landry");
-            Film("hand");
-            float next = 0f, stop = Time.time + 50f;
-            while (Time.time < stop)
-            {
-                yield return null;
-                if (Time.time < next) continue;
-                next = Time.time + 6f;
-                boats.TryGetBoat(def.Id, out _, out _, out pose);
-                yield return Tap(Key.E);
-                Say($"  {GameServices.Clock.HourOfDay:0.00} h {pose.Stage}: E offers {InteractVerb.CurrentCandidateId ?? "nothing"}");
-            }
-            StopFilm();
-            yield return Shoot("42-hauling-beside-her", _player.position);
-            GameServices.Clock.SeekTo(dayLength * (1.0 + 8.0 / 24.0));
-            yield return Frames(60);
-            boats.TryGetBoat(def.Id, out _, out hull, out pose);
-            Say($"8 h: her boat is {pose.Stage} at {(Vector2)hull.transform.position}; ashore she is " +
-                (ashore == null ? "nowhere" : $"at {(Vector2)ashore.transform.position}, drawn {ashore.GetComponentsInChildren<Renderer>().Any(r => r.enabled && r.gameObject.activeInHierarchy)}, away {ashore.IsAway}"));
+
+            Assert.Greater(DevFishingInput.LiveCount, 0, "his own boat is in this harbour");
+            yield return CastIsRefused("with his own boat here");
+            foreach (DevFishingInput his in Object.FindObjectsByType<DevFishingInput>(FindObjectsSortMode.None)) his.enabled = false;
+            yield return CastIsRefused("with his own boat away");
         }
+
+        private IEnumerator CastIsRefused(string when)
+        {
+            _said.Clear();
+            yield return Flick(Vector2.up);
+            yield return Frames(30);
+            Assert.AreEqual(1, _said.Count(s => s == DevFishingInput.NoticeCastOnAnothersDeck), $"{when}: told once, in words");
+            Assert.AreEqual(FishingPhase.Idle, _rod.Phase, $"{when}: and no line goes out");
+        }
+
         // ---- the work ---------------------------------------------------------------------------------
 
-        private IEnumerator WorkAPot(string name, float days)
+        private IEnumerator WorkAPot(string name, float days, bool baitAboard = true)
         {
             GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + days * GameServices.Config.SecondsPerDay);
             yield return Frames(30);
@@ -442,40 +472,34 @@ namespace HiddenHarbours.Tests.PlayMode
             Say($"hauled in {Time.time - began:0.0} s of holding Space; pot aboard {pot != null}; in her: " +
                 (pot == null ? "nothing" : string.Join(", ", pot.Animals.Select(a => $"{a.Item.DisplayName} {a.SizeMm:0} mm keeper {a.Keeper} berried {a.Berried} fate {a.Fate}"))));
             yield return Shoot($"32-{name}-aboard", _player.position);
-            if (pot == null) { StopFilm(); yield break; }
+            Assert.IsNotNull(pot, $"the {name} pot comes aboard");
+            Assert.Greater(pot.Animals.Count, 0, "with something in her");
             began = Time.time;
-            // Beside her: her place on his deck is data, and he walks to it.
-            var walk = _player.GetComponent<DeckWalkController>();
-            walk.SnapTo(pot.Def.PotDeckOffset);
+            // Beside her: her place on his deck is data. He stands there and works; nothing calls him away from it.
+            _player.GetComponent<DeckWalkController>().SnapTo(pot.Def.PotDeckOffset);
             yield return Frames(5);
-            for (int n = 0; n < 24 && !pot.ReadyToSet; n++)
+            for (int n = 0; n < 40 && deck.HasPotAboard && !pot.ReadyToSet; n++)
             {
                 PotDeckWorkController.DeckVerb verb = deck.ResolveVerb();
-                if (verb == PotDeckWorkController.DeckVerb.None && pot.OnDeckCount > 0)
-                {
-                    // The last of a full pot waits out of reach from beside her: he steps along to it.
-                    walk.SnapTo(pot.Def.PotDeckOffset + pot.Def.KeeperRowOffset + Vector2.right * pot.NextOnDeck().Index * pot.Def.KeeperSpacingMeters);
-                    yield return Frames(5);
-                    verb = deck.ResolveVerb();
-                    Say($"  stepped along to the last of them at {(Vector2)_player.position}: {verb}");
-                }
-                else if (verb == PotDeckWorkController.DeckVerb.None)
-                {
-                    walk.SnapTo(pot.Def.PotDeckOffset);   // and back beside her, to bait
-                    yield return Frames(5);
-                    verb = deck.ResolveVerb();
-                }
-                Hold(Key.Space);
-                float until = Time.time + 1.2f;
-                while (Time.time < until) { Hold(Key.Space); yield return null; }
+                Assert.AreNotEqual(PotDeckWorkController.DeckVerb.None, verb, "there is always work in reach from beside her");
+                // A person's hand: down until the thing is done, or a second at most, then up a moment.
+                int before = Done(pot);
+                float pressed = Time.time;
+                while (Time.time < pressed + 1f && deck.HasPotAboard && Done(pot) == before) { Hold(Key.Space); yield return null; }
                 Hold();
-                yield return Frames(35);
-                Say($"  held Space 1.2 s ({verb}): in her {pot.InPotCount}, on deck {pot.OnDeckCount}, banded {pot.BandedCount}, back {pot.ReturnedCount}, baited {pot.Baited}");
+                Say($"  held Space {Time.time - pressed:0.00} s ({verb}): in her {pot.InPotCount}, on deck {pot.OnDeckCount}, banded {pot.BandedCount}, back {pot.ReturnedCount}, baited {pot.Baited}");
+                yield return Frames(6);
                 if (n == 0) yield return Shoot($"33-{name}-picking", _player.position);
-                if (verb == PotDeckWorkController.DeckVerb.None) break;
+                if (pot.OnDeckCount == 2 && pot.InPotCount == 0) yield return Shoot($"33-{name}-keepers", _player.position);
             }
             Say($"worked in {Time.time - began:0.0} s; ready to set {pot.ReadyToSet}");
             yield return Shoot($"34-{name}-worked", _player.position);
+            if (!baitAboard)
+            {
+                StopFilm();
+                Assert.IsFalse(deck.HasPotAboard, "no bait for her: she is put away");
+                yield break;
+            }
             int down = _save.Current.PlacedTraps.Count;
             yield return Tap(Key.T);
             yield return Frames(30);
@@ -483,6 +507,9 @@ namespace HiddenHarbours.Tests.PlayMode
             StopFilm();
             Assert.IsFalse(deck.HasPotAboard, $"the {name} pot goes back over");
         }
+
+        private static int Done(DeckPot pot) =>
+            pot.InPotCount * 1000 + pot.OnDeckCount * 100 + pot.BandedCount * 10 + (pot.Baited ? 1 : 0);
 
         /// <summary>One cast played as a person plays it: wind back, flick, wait, strike on the take, hold while the
         /// line is easy and let go while it is hard, leaning away from her run.</summary>
@@ -564,12 +591,12 @@ namespace HiddenHarbours.Tests.PlayMode
         private IEnumerator Begin(bool onTheSlip)
         {
             LogAssert.ignoreFailingMessages = true;   // the region logs decor complaints of its own
-            if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("HH_TEST_RUN_SAVE")))
-                Assert.Ignore("SKIPPED: HH_TEST_RUN_SAVE is not set, and this case leaves the title.");
+
             yield return SceneSettle.Load(StPeters, LoadSceneMode.Single);
             yield return Frames(4);
             foreach (ArrivalOpening o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsInactive.Include, FindObjectsSortMode.None)) o.enabled = false;
             GameServices.OpeningCinematicRunning = false;
+            Resources.Load<FishSpeciesLibrary>("FishSpeciesLibrary").RegisterAll();   // an earlier class may have emptied it
             _save = new MemorySave(SaveMigration.NewGame());
             if (onTheSlip) SlipDoryStory.BeginForNewGame(_save);
             else
