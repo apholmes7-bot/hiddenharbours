@@ -67,7 +67,21 @@ namespace HiddenHarbours.Tests.PlayMode
             ShellFlow.Reset();
             InteractionGate.Reset();
             yield return null;
+
+            // The regions go too: left loaded, their raised sea lifts the hulls of the next test, their walls stand in its way.
+            Scene clean = SceneManager.GetSceneByName(AfterTheMap);
+            if (!clean.IsValid() || !clean.isLoaded) clean = SceneManager.CreateScene(AfterTheMap);
+            SceneManager.SetActiveScene(clean);
+            for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+            {
+                Scene left = SceneManager.GetSceneAt(i);
+                if (left == clean || !left.isLoaded || left.name.StartsWith("InitTestScene")) continue;
+                yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(left);
+            }
+            Assert.IsFalse(DisplacedSea.TryGet(out _), "no region's sea is left behind");
         }
+
+        private const string AfterTheMap = "AfterTheNotebooksMap";
 
         [UnityTest, Timeout(1800000)]
         public IEnumerator TheMapInTheBook()
