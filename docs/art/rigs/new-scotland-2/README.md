@@ -48,7 +48,7 @@ trees, shore and land plants, people, vehicles, boats, marks, street furniture a
 - **The ferry through the telescope** is a wider window, 66 x 37 m, shown at a little over a third of true size. The game has no such view yet.
 - **The slip shows one hull.** Later orders would want others.
 - **The sounds** are a list of words.
-- **The airfield** is only room on the plan (sheet 1): its ground is not made and nothing of it is drawn. **The yacht quay and the marina** too (sheet 2): their bay is there, their pieces are not.
+- **The airfield** is only room on the plan (sheet 1): its ground is not made and nothing of it is drawn. **The yacht quay, the marina and the helicopters' landing place** too (sheet 2): their water and their ground are there, their pieces are not.
 
 ## What still reads wrong
 

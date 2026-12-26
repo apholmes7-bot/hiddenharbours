@@ -37,17 +37,25 @@ keeps for this city: a region of its own, 1,280 x 280 m, world x 4360 to 5640, y
 Planes come in from the west over the strait or from the east over forest. The spire, 71 m over the sea, stands 300 m south of the runway's line, and the crane and every mast at the quay stand further off. The shore of that
 region must lie west of x 4690, so that the runway's west end stands on rock.
 
-**Yachts have a place in the bay south of the great yard**, marked in gold on sheet 2 and not drawn. Land lies south and east of it, the yard north; only the west is open. The bed there is deep enough as it is today, and nothing
-of today's moves for it but some thirty trees on the path. In `ground/plan.json` under `yachts`; the check `room_for_yachts` holds it clear of the ferry, the cargo berths, the turning circle and the launch.
+**The three superyachts have their home port in the bay south of the great yard**, one of them at a time, with a marina for the town beside it. The yachts and their helicopters have pages of their own, `docs/design/superyachts.md` and
+`docs/art/superyachts-1-intake.md`, which come with pull request 2032. The place is marked in gold on sheet 2 and not drawn. It is a deck on piles that runs out from the
+east shore beside the slip. The bed is deep enough as it lies today, and nothing of today's moves for it but fifteen trees on the path, on the day it is built. In `ground/plan.json` under `yachts`; the check `room_for_yachts` holds every line of this table.
+It lay on the south shore at first; there the ships would have lain in the bad weather that closes the open south edge (signs from y -150, a push from y -180).
 
 | What | Region x and y | World x and y |
 |---|---|---|
-| the yacht quay, a face of 120 m with the water on its north side; 6.4 m of water or more at the lowest tide, 20 m out. One ship of up to 104 m, or two of up to 52 m | from (220, -199.2) to (337, -171.8) | from (5060, -1131.2) to (5177, -1103.8) |
-| the town marina, 34 berths: four for 25 m, six for 15 m, twenty-four for 10 m; 50 if the flat beside it is dug out | 343 to 420, -173 to -108 | 5183 to 5260, -1105 to -1040 |
-| its floating breakwater, against the west | 343 to 347, -146 to -108 | 5183 to 5187, -1078 to -1040 |
-| the path, 3 m wide, on foot only: about 300 m from the shore road's east end to the quay, 80 m of it on boards over the flat | from (469.5, 67) south to (330, -203) | from (5309.5, -865) to (5170, -1135) |
+| the yacht quay: a deck of 120 x 10 m, the ship on its north side, bow to the east. At least 5.8 m of water at the lowest tide; the largest yacht wants 115 m and 5.4 m. Or two ships of up to 52 m | the face from (294, -142) to (410.8, -114.7) | from (5134, -1074) to (5250.8, -1046.7) |
+| the water she turns in, 120 m across, 11 m deep or more at the lowest tide. The largest backs out and turns there clear of the ships' lane, the harbour's own turning circle, the ferry's way, the cargo berths and the straight way of the tanker to her berth | round (233, -119) | round (5073, -1051) |
+| the town marina on the deck's south side, 30 berths: two for 25 m, twelve for 12 m, sixteen for 10 m | 297 to 420, -179 to -124 | 5137 to 5260, -1111 to -1056 |
+| its floating breakwater, against the west | 286 to 290, -179 to -164 | 5126 to 5130, -1111 to -1096 |
+| the way into town, 3 m wide, on foot only: about 230 m from the deck to the shore road's east end, the first part on boards over the flat; then its pavement | from (411.9, -119.6) to (469.5, 67) | from (5251.9, -1051.6) to (5309.5, -865) |
 
-A ship at that quay lies open to a westerly blow; whether that is too much, only the game's own waves can tell. On a launch day the hull goes by about 20 m north of the marina.
+She joins the ships' lane only on her way out to sea, as every ship does. The tanker's margin is small: they pass each other's water by nothing more than the 10 m kept on either side of the tanker, so only one of them should move at a time. On a launch
+day the hull goes by 21 m north of the ship at the quay and straight through that turning water. A yacht there lies close beside a loud yard, and the upper part of her stands before its south wall in the picture.
+
+**The helicopters' landing place** is the one the yachts' own pages propose: raked gravel, 16 x 16 m, middle (-153, 147), world (4687, -785), on the open west heath. The ground there differs by half a metre. No house, wall, lamp, wire or street comes near: the nearest thing
+built is a lamp on the shore road, 43 m off, and the empty plot C begins 47 m off. Two of today's trees stood too close, one of them 5 m from the middle, and eleven stones and bushes lay on it: the plan now takes these away. A path of 1.8 m to the bend of the shore road is marked and not drawn.
+In `ground/plan.json` under `landing`; the check `room_to_land` holds it.
 
 ## What has to be built
 
@@ -120,7 +128,7 @@ The ten parts bring 426 of the 507 pieces. Of the others, 34 belong to one seaso
 
 **The ground goes in twice.** With part 1: everything but the yard's piece. With part 6: the harbour's files south of y 61 and east of x 230. Along that line nothing of today's ground is changed, so either piece can lie beside today's.
 
-`lists/placements.json` names the part of every thing, so a part can be switched on by its name. It also lists 877 things of today that give way, each with the part that needs its place: loose stacks, boulders, spruce, the yard's
+`lists/placements.json` names the part of every thing, so a part can be switched on by its name. It also lists 890 things of today that give way, each with the part that needs its place: loose stacks, boulders, spruce, the yard's
 old edge. The woods, 2,904 trees among 3,722 wild things, are in `lists/wild.json` and come with part 1. They are all today's own trees and stones, but for the 16 pieces of the new brook.
 
 ## Lists
@@ -173,7 +181,7 @@ We put one mistake into each check on purpose, and each time it was caught. The 
 
 | File | What it checks |
 |---|---|
-| `checks/ground2.cjs` | the frame; the strait's soundings, held against the strait's own list; no step at the seam; today's ground and today's water kept outside what is changed; nothing overlaps; the hill's view; every ship floats in her berth and on her way there at the lowest tide, 2.2 m below mean; the launch; every door reached dry (the crescent's by the pavement that is painted into its picture). **A lorry of 6 m with a trailer of 12** drives from the cargo quay, the ferry's ramp and the yard to the road out, and from the road out up to the quarry, round the hospital's green and down to the quay, in one go: every wheel on paving, clear of every post, stack and wall. Every way ends at another way or at something that ends it; every door has a way before it; no paved patch lies alone; the slopes |
+| `checks/ground2.cjs` | the frame; the strait's soundings, held against the strait's own list; no step at the seam; today's ground and today's water kept outside what is changed; nothing overlaps; the hill's view; every ship floats in her berth and on her way there at the lowest tide, 2.2 m below mean; the largest yacht backs out of her berth and turns clear of every other ship's way, and her quay is reached on foot; the helicopters' landing place is level and stands clear; the launch; every door reached dry (the crescent's by the pavement that is painted into its picture). **A lorry of 6 m with a trailer of 12** drives from the cargo quay, the ferry's ramp and the yard to the road out, and from the road out up to the quarry, round the hospital's green and down to the quay, in one go: every wheel on paving, clear of every post, stack and wall. Every way ends at another way or at something that ends it; every door has a way before it; no paved patch lies alone; the slopes |
 | `checks/joins2.cjs` | the two regions meet to the pixel, by day and in winter, at eight places along the line; no ruled line along the seam; blocks meet; where nothing changed, the ground is today's own picture |
 | `checks/art2.cjs` | every piece is drawn; no house stands twice; each fits its lot; nothing half see-through; normals and heights agree with the picture; the same seed gives the same picture (fourteen pieces drawn again). Nothing stands in a street, on a stair or in another thing; nothing hangs on a wall's face; **between two lamps on any street, stair or path there are at most 8 m of black** (10 on today's own streets), but for five ways in open country that are meant to be dark: the sea walk, the two allotment lanes, the quarry's track and the walk over the open hill; never 20 lamps in one view; the three plots stay empty; people stand on ground, never in a house or on the tram's rails; nobody is in two places at one hour; every part is whole: what it needs comes with it or before it |
 

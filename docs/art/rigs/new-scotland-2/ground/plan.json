@@ -13665,177 +13665,176 @@
  },
  "yachts": {
   "id": "room.nsc_yachts",
-  "status": "room only: nothing is drawn, the ground is not changed, and the shore's trees and stones stand there until it is built",
+  "status": "room only: nothing is drawn and the ground is not changed",
   "lowestTide": -2.2,
+  "weather": {
+   "signs": -150,
+   "pushes": -180
+  },
+  "homeOf": {
+   "rule": "one at a time",
+   "from": "docs/design/superyachts.md",
+   "ships": [
+    {
+     "length": 58,
+     "beam": 10.2,
+     "draws": 3,
+     "quay": 64,
+     "water": 4
+    },
+    {
+     "length": 78,
+     "beam": 13,
+     "draws": 3.8,
+     "quay": 86,
+     "water": 4.8
+    },
+    {
+     "length": 104,
+     "beam": 15.2,
+     "draws": 4.4,
+     "quay": 115,
+     "water": 5.4
+    }
+   ]
+  },
   "quay": {
    "id": "quay.nsc_yachts",
    "face": [
     [
-     220,
-     -199.2
+     294,
+     -142
     ],
     [
-     337,
-     -171.8
+     410.8,
+     -114.7
     ]
    ],
-   "length": 120.2,
+   "length": 120,
    "top": 3.4,
+   "deck": 10,
    "berth": {
-    "out": 20,
-    "length": 120,
-    "draught": 5,
-    "spare": 1,
-    "bed": -8.2
-   },
-   "takes": "one ship of up to 104 m, or two of up to 52 m",
-   "deck": 12,
-   "behind": "24 to 46 m of water between the face and the dry shore: a deck of 12 m on piles with two bridges first, filled ground later",
-   "bridges": [
-    [
-     [
-      328,
-      -203
-     ],
-     [
-      328,
-      -186.2
-     ]
+    "off": [
+     1,
+     17
     ],
-    [
-     [
-      252,
-      -235
+    "water": 5.8
+   },
+   "bow": "east-north-east",
+   "takes": "any one of the three, or two ships of up to 52 m"
+  },
+  "turning": {
+   "at": [
+    233,
+    -119
+   ],
+   "r": 60,
+   "what": "she backs out of her berth to the west, turns here and follows the ships' lane out; or she turns first and backs in",
+   "lanes": {
+    "tanker": {
+     "pts": [
+      [
+       40,
+       -135
+      ],
+      [
+       257,
+       -18
+      ]
      ],
-     [
-      252,
-      -204
-     ]
-    ]
-   ]
+     "also": [
+      [
+       40,
+       -135
+      ],
+      [
+       147,
+       -18
+      ]
+     ],
+     "half": 17
+    },
+    "ferry": {
+     "half": 25
+    }
+   }
   },
   "marina": {
    "id": "marina.nsc_town",
-   "box": [
-    343,
-    420,
-    -173,
-    -108
-   ],
-   "screen": {
-    "x": [
-     343,
-     347
-    ],
-    "y": [
-     -146,
-     -108
-    ],
-    "what": "a floating breakwater against the west, the only open side"
-   },
-   "gate": {
-    "x": 345,
-    "y": [
-     -160,
-     -146
-    ]
-   },
-   "piers": [
-    {
-     "x": [
-      350,
-      418
-     ],
-     "y": [
-      -136.25,
-      -133.75
-     ]
-    },
-    {
-     "x": [
-      350,
-      386
-     ],
-     "y": [
-      -172.75,
-      -170.25
-     ]
-    }
-   ],
-   "jetty": {
-    "x": [
-     418,
-     471
-    ],
-    "y": [
-     -136.25,
-     -133.75
-    ],
-    "what": "fixed, on posts, over the flat that falls dry"
-   },
-   "bridge": {
-    "x": [
-     366,
-     368
-    ],
-    "y": [
-     -195.5,
-     -172.75
-    ]
-   },
    "rows": [
     {
      "boats": 25,
-     "n": 4,
-     "slot": 7.6,
-     "x0": 351,
-     "y": [
-      -133.75,
-      -108.75
+     "n": 2,
+     "slot": 26.5,
+     "a0": 1,
+     "off": [
+      -17,
+      -10
      ],
-     "draught": 3.2
+     "draught": 3.2,
+     "lie": "along the deck"
     },
     {
-     "boats": 15,
-     "n": 6,
-     "slot": 5.6,
-     "x0": 382,
-     "y": [
-      -133.75,
-      -118.75
+     "boats": 12,
+     "n": 12,
+     "slot": 4.65,
+     "a0": 56,
+     "off": [
+      -22,
+      -10
      ],
-     "draught": 2.4
+     "draught": 2.1
     },
     {
      "boats": 10,
      "n": 16,
-     "slot": 4.1,
-     "x0": 351,
-     "y": [
-      -146.25,
-      -136.25
-     ],
-     "draught": 1.7
-    },
-    {
-     "boats": 10,
-     "n": 8,
-     "slot": 4.1,
-     "x0": 351,
-     "y": [
-      -170.25,
-      -160.25
+     "slot": 4.05,
+     "a0": 45,
+     "off": [
+      -46,
+      -36
      ],
      "draught": 1.7
     }
    ],
-   "berths": 34,
+   "berths": 30,
    "spare": 0.5,
-   "more": "up to 50 if the flat east of x 418 is dug out"
+   "pontoon": {
+    "a": [
+     45,
+     117
+    ],
+    "off": [
+     -48.5,
+     -46
+    ]
+   },
+   "link": {
+    "a": [
+     114,
+     116
+    ],
+    "off": [
+     -46,
+     -10
+    ]
+   },
+   "screen": {
+    "x": [
+     286,
+     290
+    ],
+    "y": [
+     -179,
+     -164
+    ],
+    "what": "a floating breakwater against the west"
+   },
+   "gate": "between the screen and the deck's end, 12 m"
   },
   "path": {
    "width": 3,
-   "from": "the shore road's east end",
+   "from": "the shore road's east end, and by its pavement into the town",
    "pts": [
     [
      469.5,
@@ -13862,66 +13861,76 @@
      -74
     ],
     [
-     472,
+     471.5,
      -90
     ],
     [
-     471,
-     -112
+     466,
+     -103
     ],
     [
-     471,
-     -138
-    ],
-    [
-     462,
-     -154
-    ],
-    [
-     446,
-     -167
-    ],
-    [
-     420,
-     -178
-    ],
-    [
-     390,
-     -190
-    ],
-    [
-     364,
-     -196
-    ],
-    [
-     346,
-     -199
-    ],
-    [
-     330,
-     -203
-    ],
-    [
-     290,
-     -218
-    ],
-    [
-     246,
-     -238
+     411.9,
+     -119.6
     ]
    ],
    "boards": {
     "y": [
-     -150,
+     -125,
      -72
     ],
     "z": 3.4,
-    "what": "boards on posts along the foot of the shore, over the flat"
+    "what": "boards on posts over the flat that falls dry"
    },
    "what": "on foot; east of the brook, outside the yard's wall"
   },
-  "way": "in past the light on the ferry's line, round in the harbour's own turning circle and on eastward; clear of the ferry's berth by 390 m and of the cargo berths by 120 m",
-  "mind": "on a launch day the hull goes by 20 m north of the marina, which must lie empty of moving boats; a ship at the quay lies open to wind and sea from the west"
+  "mind": "on a launch day the hull goes by 21 m north of the ship at the quay, straight through the turning water: nobody may turn there then"
+ },
+ "landing": {
+  "id": "room.nsc_landing",
+  "status": "room only: nothing is drawn; the loose stones and bushes on it, and the two trees too close to it, are gone",
+  "from": "docs/art/rigs/superyachts-1/landing",
+  "kind": "raked gravel",
+  "at": [
+   -153,
+   147
+  ],
+  "size": [
+   16,
+   16
+  ],
+  "clear": 12.2,
+  "trees": 15,
+  "ground": [
+   7.98,
+   8.46
+  ],
+  "gate": "on its north side",
+  "path": {
+   "width": 1.8,
+   "pts": [
+    [
+     -153,
+     155.5
+    ],
+    [
+     -163,
+     156
+    ],
+    [
+     -176,
+     151
+    ],
+    [
+     -192,
+     144
+    ],
+    [
+     -205,
+     141.5
+    ]
+   ],
+   "what": "down to the bend of the shore road; not drawn"
+  }
  },
  "day": [
   {

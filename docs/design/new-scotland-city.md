@@ -156,7 +156,7 @@ Points 2, 5 and 6 were left open by the brief. They follow my own recommendation
 2. **The rest of the new rectangle stays wild**: spruce to the north, heath and cliff to the west. It keeps the city on its hill and costs no new picture. There is room for more streets later.
    Three plots are kept empty on purpose, one of them by the water, two on a road and one 25 m from the end of one ([sheet 2](../art/rigs/new-scotland-2/review/02-map.png), in gold). An airfield does not fit on this hill; there is room for one
    right behind it, on level tops, with a runway of 890 m ([sheet 1](../art/rigs/new-scotland-2/review/01-two-ways.png)). The corners are in the intake page.
-   Private yachts have a place too, in the bay south of the great yard: a quay of 120 m for one ship of up to 104 m or two smaller ones, and a marina of 34 berths for the town. It is about 300 m on foot to the shore road, outside the yard's wall. It is marked on sheet 2 and not drawn.
+   The three superyachts have their home port here, one at a time: a quay of 120 m on piles beside the great yard, with water in front of it where the largest can turn, a marina of 30 berths for the town, and a way of about 230 m on foot to the shore road. The helicopters have a landing place on the west heath. Both are marked on sheet 2 and not drawn.
 3. **The yard's wall moves out.** It is the only part of today's harbour that moves.
 4. **The hull changes with the calendar at first**, one stage a season. Later, the player's own order decides how far she has grown.
 5. **The road up is Quarry Road**, one in ten at its steepest, so that a long lorry reaches High Street. It loads under the quarry's derrick, turns in one go
