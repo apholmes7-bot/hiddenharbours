@@ -2,7 +2,7 @@
      bank(which, hour)     which 'today' | 'new' -> image 768 x 512
    Soil at the left, then red-brown rock, then tan round the corner. The floor is a rock ledge with a knee-high step down to the beach.
    The weed that lies on the ledge and hangs over its step is the shore plant kit's (rig 6), called as it is and never copied here:
-   from ../plants-shore-6, or from the file named by PLANTS6 while that kit is on its own branch. Without it the scene has no weed. */
+   from ../plants-shore-6, or from the file named by PLANTS6. Without it the scene has no weed. */
 'use strict';
 const path = require('path'), fs = require('fs'), vm = require('vm');
 const PNG = require('./png11.js'), C = require('./coastRig11.js'), L = require('./light11.js'), { wallOf, tileOf, lipOf, step, villager, W, H } = require('./scene11.js');

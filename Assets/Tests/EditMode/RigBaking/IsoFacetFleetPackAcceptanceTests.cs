@@ -84,9 +84,23 @@ namespace HiddenHarbours.Tests.RigBaking
         const double MaxPercentUnmodelledDither = 30.0;
         const int MaxClusterUnmodelledDither = 900;
 
-        // Express cruiser's settee dither forms one 1170-pixel field at dir 0: artifacts/rec-boats-intake/phase-b/r10/cruiser-dir0-rig.png, artifacts/rec-boats-intake/phase-b/r10/cruiser-dir0-mesh.png, artifacts/rec-boats-intake/phase-b/r10/cruiser-dir0-diff.png.
-        static readonly Dictionary<string, int> ClusterAllowancesUnmodelledDither =
-            new Dictionary<string, int> { { "expressCruiser", 1200 } };
+        /// <summary>The express cruiser's rig finishes her sheet by darkening the cockpit under the hardtop, straight on
+        /// the picture, after the faces are drawn. That shade is in no face, so the mesh has never carried it, and it read
+        /// as one 1170-pixel patch end-on. The mesh is measured against her faces, so her rig draws without it here;
+        /// her worst patch is then about a hundred pixels. The rig has no switch for it, hence the edit in memory.</summary>
+        const string CruiserPaintedShade = "Object.assign({}, opts, {dir}), true, A.SH)";
+        const string CruiserNoPaintedShade = "Object.assign({}, opts, {dir}), true, [])";
+
+        static string RigSource(Subject s)
+        {
+            string source = System.IO.File.ReadAllText(System.IO.Path.Combine(RigCatalog.RepoRoot, s.ScriptPath));
+            if (s.Key != "expressCruiser") return source;
+            string plain = source.Replace(CruiserPaintedShade, CruiserNoPaintedShade);
+            Assert.AreEqual(source.Length - (CruiserPaintedShade.Length - CruiserNoPaintedShade.Length), plain.Length,
+                "The cruiser's rig no longer passes her painted roof shade in the one place this test takes it out. " +
+                "Find the new place, or drop this if the shade is gone.");
+            return plain;
+        }
 
         /// <summary>The hulls the bound above applies to. Their premise is CHECKED by
         /// <see cref="TheDitherExemption_StillDescribesTheseRigs"/>, so the exemption cannot outlive
@@ -181,7 +195,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void CaptureTheConfig()
         {
             _prevConfig = GameServices.Config;
-            _keylineConfig = ScriptableObject.CreateInstance<GameConfig>();
+            _keylineConfig = ClearGround.NewConfig();
             GameServices.Config = _keylineConfig;
         }
 
@@ -241,8 +255,7 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 HullMeshDef def = LoadDef(s.AssetName, s.Label);
                 using IRigScriptHost host = RigScriptHostFactory.Create();
-                host.Execute(System.IO.File.ReadAllText(
-                    System.IO.Path.Combine(RigCatalog.RepoRoot, s.ScriptPath)));
+                host.Execute(RigSource(s));
                 MatchKeylineTo(RigDrawsAKeyline(host, s.GlobalName));
 
                 foreach (double dir in new[] { 0.0, 2.0, 4.0, 6.0, 1.5, 3.25, 5.75, 7.125 })
@@ -290,10 +303,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "That is worse than the known gap explains — see MaxPercentUnmodelledDither.");
             foreach (var hull in worstDitherClusters)
             {
-                int bound = ClusterAllowancesUnmodelledDither.TryGetValue(hull.Key, out int allowance)
-                    ? allowance : MaxClusterUnmodelledDither;
-                Assert.LessOrEqual(hull.Value, bound,
-                    $"{hull.Key} exceeded its unmodelled-dither cluster bound {bound}:\n{report}");
+                Assert.LessOrEqual(hull.Value, MaxClusterUnmodelledDither,
+                    $"{hull.Key} exceeded its unmodelled-dither cluster bound {MaxClusterUnmodelledDither}:\n{report}");
             }
         }
 
@@ -398,8 +409,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.AreEqual(right.CellH, wrong.CellH, "same");
 
                 using IRigScriptHost host = RigScriptHostFactory.Create();
-                host.Execute(System.IO.File.ReadAllText(
-                    System.IO.Path.Combine(RigCatalog.RepoRoot, truthOf.ScriptPath)));
+                host.Execute(RigSource(truthOf));
                 MatchKeylineTo(RigDrawsAKeyline(host, truthOf.GlobalName));
 
                 const double dir = 2.0;                       // broadside: most hull on show

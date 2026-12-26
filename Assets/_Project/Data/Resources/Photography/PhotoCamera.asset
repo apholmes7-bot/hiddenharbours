@@ -15,6 +15,7 @@ MonoBehaviour:
   Id: photo_camera.box_camera
   DisplayName: 'box camera'
   OwnedWhileFlag:
+  MaxSightingsRead: 64
   AlbumCapacity: 60
   ThumbnailWidthPx: 96
   ThumbnailHeightPx: 68
@@ -33,8 +34,9 @@ MonoBehaviour:
   - SubjectId: wildlife.red_fox
     DisplayName: red fox
     PluralName: red foxes
-    CropWidthMetres: 0
-    CropHeightMetres: 0
+    CropWidthMetres: 3
+    CropHeightMetres: 2.125
+    CropRaiseMetres: 0.3
     PoseWords: ['', '', 'running', '', '']
     Moments:
     - Id: moment.fox_pounce
@@ -42,8 +44,9 @@ MonoBehaviour:
   - SubjectId: wildlife.snowshoe_hare
     DisplayName: snowshoe hare
     PluralName: snowshoe hares
-    CropWidthMetres: 0
-    CropHeightMetres: 0
+    CropWidthMetres: 3
+    CropHeightMetres: 2.125
+    CropRaiseMetres: 0.3
     PoseWords: ['', '', 'bounding', '', '']
     Moments: []
   - SubjectId: wildlife.harbour_porpoise
@@ -57,6 +60,80 @@ MonoBehaviour:
     - 'diving'
     CropWidthMetres: 4.5
     CropHeightMetres: 3.1875
+  - SubjectId: bird.great_blue_heron
+    DisplayName: great blue heron
+    PluralName: great blue herons
+    PoseWords: ['at rest', 'watching you', 'flying', 'fishing', '']
+    CropWidthMetres: 3
+    CropHeightMetres: 2.125
+    CropRaiseMetres: 0.5
+    FullQualityDistanceMetres: 10
+    FarDistanceMetres: 24
+    Moments:
+    - Id: moment.heron_fishing
+      Quality: 0.85
+    - Id: moment.heron_poise
+      Quality: 0.95
+    - Id: moment.heron_strike
+      Quality: 1
+  - SubjectId: bird.bald_eagle
+    DisplayName: bald eagle
+    PluralName: bald eagles
+    PoseWords: ['perched', 'watching you', 'passing over', 'on the water', '']
+    CropWidthMetres: 3
+    CropHeightMetres: 2.125
+    CropRaiseMetres: 0.3
+    FullQualityDistanceMetres: 0
+    FarDistanceMetres: 0
+    Moments:
+    - Id: moment.eagle_over
+      Quality: 0.85
+    - Id: moment.eagle_glide
+      Quality: 0.95
+  - SubjectId: bird.common_eider
+    DisplayName: common eider
+    PluralName: common eiders
+    PoseWords: ['asleep afloat', 'watching you', 'flying', 'afloat', '']
+    CropWidthMetres: 1.5
+    CropHeightMetres: 1.0625
+    CropRaiseMetres: 0.1
+    FullQualityDistanceMetres: 0
+    FarDistanceMetres: 0
+    Moments:
+    - Id: moment.eider_afloat
+      Quality: 0.8
+    - Id: moment.eider_dive
+      Quality: 0.95
+    - Id: moment.eider_call
+      Quality: 0.95
+    - Id: moment.eider_stretch
+      Quality: 1
+  - SubjectId: bird.herring_gull
+    DisplayName: herring gull
+    PluralName: herring gulls
+    PoseWords: ['on its feet', 'watching you', 'flying', 'afloat', '']
+    CropWidthMetres: 1.5
+    CropHeightMetres: 1.0625
+    CropRaiseMetres: 0.25
+    FullQualityDistanceMetres: 7
+    FarDistanceMetres: 18
+    Moments:
+    - Id: moment.gull_standing
+      Quality: 0.85
+    - Id: moment.gull_dive
+      Quality: 1
+  - SubjectId: bird.american_crow
+    DisplayName: American crow
+    PluralName: American crows
+    PoseWords: ['on the shore', 'watching you', 'flying', 'on the water', '']
+    CropWidthMetres: 1.5
+    CropHeightMetres: 1.0625
+    CropRaiseMetres: 0.2
+    FullQualityDistanceMetres: 8
+    FarDistanceMetres: 18
+    Moments:
+    - Id: moment.crow_shell
+      Quality: 1
   Places:
   - RegionId: region.st_peters
     Name: 'St Peters'

@@ -14,10 +14,10 @@ namespace HiddenHarbours.Core
         /// <summary>Out on its spot, head up, watching something come closer.</summary>
         Alert = 1,
 
-        /// <summary>Going from its spot into the water, or back up out of it.</summary>
+        /// <summary>Going from its spot into the water, or back up out of it. A bird: on the wing.</summary>
         Sliding = 2,
 
-        /// <summary>In the water with its head up: a bobbing head that looks about.</summary>
+        /// <summary>In the water with its head up: a bobbing head that looks about. A bird: afloat, or wading.</summary>
         Swimming = 3,
 
         /// <summary>Going under, or under: only the ring it left shows.</summary>
@@ -30,7 +30,7 @@ namespace HiddenHarbours.Core
     /// </summary>
     public readonly struct WildlifeSighting
     {
-        /// <summary>The kind of animal, as its species def id (<c>wildlife.grey_seal</c>): the
+        /// <summary>The kind of animal, as its species' id (<c>wildlife.grey_seal</c>, <c>bird.american_crow</c>): the
         /// SUBJECT a photo is of. Stable once merged.</summary>
         public readonly string SubjectId;
 
@@ -91,6 +91,19 @@ namespace HiddenHarbours.Core
     }
 
     /// <summary>
+    /// A producer that can also name the pictures an animal is drawn with, so the camera can keep the animal's own
+    /// outline sharp and can tell whether anything of it is to be seen. Every producer of the game gives them: an
+    /// animal without goes soft with the rest and counts even behind a wall.
+    /// FLAG lead-architect: additive Core contract.
+    /// </summary>
+    public interface IWildlifePictures
+    {
+        /// <summary>Adds the renderers of the animal <paramref name="key"/> to <paramref name="into"/> after the
+        /// first <paramref name="count"/>, as far as they fit, and returns the new count. No allocation.</summary>
+        int CopyPictures(string subjectId, int key, Renderer[] into, int count);
+    }
+
+    /// <summary>
     /// The registry and the one question a camera asks of it. Several producers may be live at once (one
     /// per haul-out host in a loaded region scene), so this is a list, not a slot.
     /// </summary>
@@ -135,6 +148,17 @@ namespace HiddenHarbours.Core
             }
         }
 
+        /// <summary>Adds the pictures of one animal to <paramref name="into"/> after the first
+        /// <paramref name="count"/>, from the producers that can name them, and returns the new count.</summary>
+        public static int CopyPictures(string subjectId, int key, Renderer[] into, int count)
+        {
+            if (into == null) return count;
+            for (int p = 0; p < _count; p++)
+                if (Producers[p] is IWildlifePictures pictures && !(pictures is Object unity && unity == null))
+                    count = pictures.CopyPictures(subjectId, key, into, count);
+            return count;
+        }
+
         /// <summary>Forgets every producer (the play-session reset).</summary>
         public static void Reset()
         {
@@ -169,9 +193,10 @@ namespace HiddenHarbours.Core
         /// not know in advance which kinds it will meet, so it cannot ask CountInFrame kind by kind.
         /// <paramref name="scratch"/> is the caller's reusable read buffer, as there. Pure over what the
         /// producers report; allocates nothing. Returns how many were written. (Added with the camera,
-        /// 2026-11-26: additive.)
+        /// 2026-11-26: additive.) With <paramref name="divingToo"/> also those under the water: they are no subject,
+        /// but they are drawn.
         /// </summary>
-        public static int CopyInFrame(Rect frame, WildlifeSighting[] scratch, WildlifeSighting[] into)
+        public static int CopyInFrame(Rect frame, WildlifeSighting[] scratch, WildlifeSighting[] into, bool divingToo = false)
         {
             if (scratch == null || into == null) return 0;
             int written = 0;
@@ -180,7 +205,7 @@ namespace HiddenHarbours.Core
                 IWildlifePresence producer = Producers[p];
                 if (producer == null || (producer is Object unity && unity == null)) continue;
                 int n = producer.CopySightings(scratch);
-                written += CopyInFrame(scratch, n, frame, into, written);
+                written += CopyInFrame(scratch, n, frame, into, written, divingToo);
             }
             return written;
         }
@@ -188,7 +213,7 @@ namespace HiddenHarbours.Core
         /// <summary>The same copy over a list the caller already holds, writing from
         /// <paramref name="startAt"/> in <paramref name="into"/>. Returns how many it added.</summary>
         public static int CopyInFrame(WildlifeSighting[] sightings, int count, Rect frame,
-                                      WildlifeSighting[] into, int startAt = 0)
+                                      WildlifeSighting[] into, int startAt = 0, bool divingToo = false)
         {
             if (sightings == null || into == null || startAt < 0) return 0;
             int added = 0;
@@ -196,7 +221,7 @@ namespace HiddenHarbours.Core
             for (int i = 0; i < n && startAt + added < into.Length; i++)
             {
                 WildlifeSighting s = sightings[i];
-                if (!s.Visible || !frame.Contains(s.WorldPosition)) continue;
+                if ((!s.Visible && !divingToo) || !frame.Contains(s.WorldPosition)) continue;
                 into[startAt + added] = s;
                 added++;
             }

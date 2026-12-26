@@ -948,6 +948,17 @@ namespace HiddenHarbours.Art
             return halo * Mathf.Clamp01(haloStrength);
         }
 
+        /// <summary>The most each channel of the night frame may be lifted before the ground passes
+        /// <paramref name="holdAt"/> of full day: the frame holds albedo x tint, so that is holdAt / tint, and never
+        /// under 1 (a pool never darkens).</summary>
+        public static Vector4 PoolHold(Color tint, float holdAt, bool linearFrame)
+        {
+            Color t = linearFrame ? tint.linear : tint;
+            return new Vector4(Mathf.Max(holdAt / Mathf.Max(t.r, MinIndoorTintChannel), 1f),
+                               Mathf.Max(holdAt / Mathf.Max(t.g, MinIndoorTintChannel), 1f),
+                               Mathf.Max(holdAt / Mathf.Max(t.b, MinIndoorTintChannel), 1f), 0f);
+        }
+
         /// <summary>The floor under the night's ambient luminance in <see cref="PoolBaseGain"/>. A tint of
         /// zero is a frame with no cycle running, not an infinitely dark one.</summary>
         public const float MinPoolAmbientLuminance = 0.02f;
