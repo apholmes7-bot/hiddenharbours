@@ -100,9 +100,9 @@ namespace HiddenHarbours.Art
         public float SwayAmp;
 
         [Header("Look")]
-        [Tooltip("Fraction of life spent fading IN (0..1) — puffs build at the flue.")]
+        [Tooltip("Fraction of life spent growing to full (0..1): puffs build at the flue.")]
         [Range(0f, 1f)] public float FadeIn;
-        [Tooltip("Fraction of life spent fading OUT (0..1) — puffs thin out aloft.")]
+        [Tooltip("Fraction of life spent shrinking away (0..1): puffs get smaller and fewer aloft.")]
         [Range(0f, 1f)] public float FadeOut;
         [Tooltip("Puff size at birth (m).")]
         [Min(0.01f)] public float StartSize;
@@ -110,9 +110,9 @@ namespace HiddenHarbours.Art
         [Min(1f)] public float Spread;
         [Tooltip("± deterministic variation in per-puff size (0..1 fraction).")]
         [Range(0f, 1f)] public float SizeJitter;
-        [Tooltip("Smoke tint. A warm-grey reads as a hearth plume; alpha is driven by life + day/night.")]
+        [Tooltip("Smoke tint. A warm-grey reads as a hearth plume. It is drawn solid, with a paler step at its edge.")]
         public Color Color;
-        [Tooltip("Peak opacity at birth (0..1) before the life envelope + day/night scale it.")]
+        [Tooltip("How thick the plume stands (0..1): thinner smoke is drawn in smaller puffs, never fainter ones.")]
         [Range(0f, 1f)] public float MaxAlpha;
 
         [Header("Day / night")]

@@ -123,6 +123,7 @@ Shader "HiddenHarbours/TreeStepped"
         float4 _SnowEdgeGrade;
         // GLOBAL shared wind (GrassWindBridge), outside the CBUFFER.
         float4 _WindWorld;
+        #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
             float4 _Color;
@@ -296,13 +297,13 @@ Shader "HiddenHarbours/TreeStepped"
                 float2 wdir = windStr > 1e-4 ? windVec / windStr : float2(1.0, 0.0);
                 float phase = ValueNoise(wp.xy * max(_PhaseScale, 1e-3)) * 6.2831853;
                 float travel = dot(wp.xy, wdir) * _GustScale;
-                float gust = sin(_Time.y * _SwaySpeed - travel + phase) * 0.6
-                           + sin(_Time.y * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
+                float gust = sin(_SwaySeconds * _SwaySpeed - travel + phase) * 0.6
+                           + sin(_SwaySeconds * _SwaySpeed * 1.7 - travel * 1.3 + phase) * 0.4;
                 float  swayMag = (_IdleSway + windStr * _SwayAmount) * share;
                 float  lean    = windStr * _WindLean;
                 float2 offset = wdir * ((lean + gust * _GustStrength) * swayMag) * bendW;
                 float  yDip   = -length(offset) * _BendY;
-                wp.xy += PixelSnap(offset);
+                wp.xy += PixelSnap(offset + GaleTreeBend(wp.xy, _SpriteRootWS, IN.uv.y, _WindWorld, _GaleBend.zw));
                 wp.y  += PixelSnap(float2(0.0, yDip)).y;
 
                 OUT.positionCS = TransformWorldToHClip(wp);
@@ -330,7 +331,7 @@ Shader "HiddenHarbours/TreeStepped"
             int2 TreeWindTexel(int2 t, float uvY)
             {
                 float hz = max(_TreeWindTickHz, 0.01);
-                float tq = floor(_Time.y * hz) / hz;
+                float tq = floor(_SwaySeconds * hz) / hz;
                 float u = _TreeSize.w;
                 // the shared wind (GrassWindBridge): direction times strength 0..1
                 float windX = _WindWorld.x;

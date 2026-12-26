@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa78a6b7f843beb163b5f42ea700ff, type: 3}
+  m_Name: RicePointEnd
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.PlayerBerth
+  Id: player_berth.rice_point_end
+  RegionId: region.rice_point
+  Approach:
+    serializedVersion: 2
+    x: -82
+    y: -138
+    width: 22
+    height: 19
+  Face: {x: -67.389, y: -123.86}
+  Gap: 0
+  NorthHead: 0
+  Heading: 129.46
+  Length: 12.9
+  HalfBeam: 2.55
+  Draught: 1.9
+  Roads: {x: -32, y: -92}
+  Deck:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  Working:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  LipElevation: 3.4
+  WallBearing: 117.9
+  WorkingBearing: 90
+  LaidAt: {fileID: 0}

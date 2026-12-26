@@ -43,6 +43,7 @@ Shader "HiddenHarbours/Plant"
             float4 _UnderWaterTint;
             CBUFFER_END
             float4 _WindWorld, _SunDir;
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             float4 _SnowGround;
             float4 _SnowEdgeGrade;
             float _FoliageSnow, _ShadowStrength, _SunElevation;
@@ -66,7 +67,7 @@ Shader "HiddenHarbours/Plant"
                 // Step 0 is "as drawn": the tint is exactly 1 and the table is never read.
                 float toneStep = floor(v.root.w * 0.5);
                 float foot = v.root.w - toneStep * 2;
-                float2 offset = PlantWindOffset(v.root.xy, _Time.y, _WindWorld.xy, _Sway);
+                float2 offset = PlantWindOffset(v.root.xy, _SwaySeconds, _WindWorld.xy, _Sway);
                 float best = 0; float2 direction = 0;
                 [loop] for (int w = 0; w < WALKERS_N; w++)
                 {
@@ -81,6 +82,8 @@ Shader "HiddenHarbours/Plant"
                         if (push > best) { best = push; direction = dist > 0.0001 ? delta / dist : float2(0, 1); }
                     }
                 }
+                wp.xy += GaleBend(v.root.xy, dot(v.root.xy, float2(12.9, 7.8)), _WindWorld, _GaleBend.xy)
+                       * (min(bend * 2.0, 1.5) * (1 - saturate(_FoliageSnow) * 0.8));
                 wp.xy += (offset + direction * best * _FootStrength * foot) * bend * (1 - saturate(_FoliageSnow) * 0.8);
                 o.tone = toneStep < 0.5 ? half3(1, 1, 1) : _PlantTone[(int)min(toneStep, TONES_N - 1)].rgb;
                 o.vertex = TransformWorldToHClip(wp); o.uv = v.uv; return o;
@@ -138,6 +141,7 @@ Shader "HiddenHarbours/Plant"
             #pragma vertex UnderWaterVert
             #pragma fragment UnderWaterFrag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
             float _Sway, _FootRadius, _FootStrength, _FootDirSoftness, _SkyAmount, _SunAmount, _Bounce;
@@ -174,7 +178,7 @@ Shader "HiddenHarbours/Plant"
                 // The pass above's bend: 0 at the holdfast, the full sway at the frond tips.
                 float bend = v.root.z * v.root.z;
                 float toneStep = floor(v.root.w * 0.5);
-                wp.xy += PlantUnderWaterSurge(v.root.xy, _Time.y, _WindWorld.xy, _UnderWaterSway,
+                wp.xy += PlantUnderWaterSurge(v.root.xy, _SwaySeconds, _WindWorld.xy, _UnderWaterSway,
                                               _UnderWaterSwayPeriod, _UnderWaterSwayWavelength) * bend;
                 o.tone = toneStep < 0.5 ? half3(1, 1, 1) : _PlantTone[(int)min(toneStep, TONES_N - 1)].rgb;
                 o.vertex = TransformWorldToHClip(wp); o.uv = v.uv; return o;

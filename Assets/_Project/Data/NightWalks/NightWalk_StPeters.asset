@@ -1,0 +1,472 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f544d3269a8c423dbc9ed516038d22eb, type: 3}
+  m_Name: NightWalk_StPeters
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NightWalkDef
+  Id: night_walk.st_peters
+  RegionId: region.st_peters
+  Ways:
+  - Id: path.stp_alder_fall_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'woods'
+  - Id: path.stp_bait_store_walk
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'wharf to the bait store'
+  - Id: path.stp_bar_head_road
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the flats begin here'
+  - Id: path.stp_bar_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the bar, at low water'
+  - Id: path.stp_barren_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the barrens'
+  - Id: path.stp_cliff_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the cliffs'
+  - Id: path.stp_east_gap_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the cliffs'
+  - Id: path.stp_ginnys_camper_walk
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the way home: the player''s own door is the camper'
+  - Id: path.stp_ginnys_garden_row
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'garden rows'
+  - Id: path.stp_ginnys_garden_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'garden rows'
+  - Id: path.stp_ginnys_hens_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the hens'
+  - Id: path.stp_ginnys_north_walk
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 12.2
+    Points: []
+    Why: 'the way home: the player''s own door is the camper'
+  - Id: path.stp_ginnys_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the plot path is the same walk'
+  - Id: path.stp_ginnys_track
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the fields'
+  - Id: path.stp_ginnys_woodshed_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the woodshed'
+  - Id: path.stp_heath_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'heath'
+  - Id: path.stp_lookout_spur
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the lookout'
+  - Id: path.stp_reef_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the reef'
+  - Id: path.stp_shore_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the shore'
+  - Id: path.stp_slip_road
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the village to the wharf'
+  - Id: path.stp_loft_spur
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'an empty loft'
+  - Id: path.stp_strand_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the strand'
+  - Id: path.stp_west_gap_path
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the cliffs'
+  - Id: path.stp_whelps_cottage_door
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'Odile''s door'
+  - Id: path.stp_whelps_cottage_yard
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a farm yard among fields'
+  - Id: path.stp_woods_track
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'woods'
+  - Id: route.stpeters.barren_gap
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'street to the teachers'' house'
+  - Id: route.stpeters.bluff_path
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'to the gable house'
+  - Id: route.stpeters.bluff_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'to the sage cottage'
+  - Id: route.stpeters.cream_saltbox_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a front door'
+  - Id: route.stpeters.cross_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'between the tavern and the green walk'
+  - Id: route.stpeters.cross_walk_east
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 28.7
+    Points: []
+    Why: 'the lower lane, past the farmhouse and the red saltbox'
+  - Id: route.stpeters.east_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'post office to the lane'
+  - Id: route.stpeters.farm_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'street to the farmhouse'
+  - Id: route.stpeters.garden_path
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'joins the garden walk'
+  - Id: route.stpeters.garden_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'behind the school to the gardens, between houses'
+  - Id: route.stpeters.general_store_walk
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the store'
+  - Id: route.stpeters.green_step
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the green'
+  - Id: route.stpeters.green_walk
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'store to green'
+  - Id: route.stpeters.harbour_gable_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a front door'
+  - Id: route.stpeters.plot_path
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the way home: the player''s own door is the camper'
+  - Id: route.stpeters.post_office_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the post office'
+  - Id: route.stpeters.red_saltbox_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a front door'
+  - Id: route.stpeters.sage_cottage_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a front door'
+  - Id: route.stpeters.school_lane
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the street'
+  - Id: route.stpeters.school_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the school'
+  - Id: route.stpeters.shore_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 13.5
+    ToMetres: 0
+    Points: []
+    Why: 'from the sage cottage''s gate; the rest runs out to the shore'
+  - Id: route.stpeters.white_farmhouse_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a front door'
+  - Id: route.stpeters.white_gable_walk
+    Lit: 1
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'a front door'
+  - Id: route.stpeters.cross_walk_east
+    Lit: 1
+    AllNight: 0
+    FromMetres: 28.7
+    ToMetres: 0
+    Points: []
+    Why: 'on to the farmhouse and the root cellar: dark once they sleep'
+  - Id: splat.stp_bar_road
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 34
+    Points: []
+    Why: 'past the tavern to Basil''s; the rest goes down to the bar'
+  - Id: wharf.stp_deck
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points:
+    - {x: 181.5, y: 1.5}
+    - {x: 184, y: 4.3}
+    - {x: 213, y: 4.3}
+    - {x: 234, y: 4.3}
+    Why: 'the planks'
+  - Id: wharf.stp_edge
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points:
+    - {x: 184.5, y: 2.7}
+    - {x: 213, y: 2.7}
+    - {x: 234, y: 2.7}
+    Why: 'the edge the boats lie at'
+  Sights:
+  - Id: door.camper
+    Position: {x: 84, y: 41.2}
+    AllNight: 1
+  - Id: door.ginny
+    Position: {x: 79.45, y: 27.6}
+    AllNight: 1
+  - Id: door.nurse
+    Position: {x: 66.19, y: 29.9}
+    AllNight: 1
+  - Id: door.general_store
+    Position: {x: 2.5, y: 32}
+    AllNight: 1
+  - Id: door.tavern
+    Position: {x: -7.25, y: 5.6}
+    AllNight: 1
+  - Id: door.light_tower
+    Position: {x: 206.5, y: 57}
+    AllNight: 1
+  - Id: door.keepers_house
+    Position: {x: 202.76, y: 58.8}
+    AllNight: 1
+  - Id: door.fuel_shed
+    Position: {x: 180.55, y: 3.4}
+    AllNight: 1
+  - Id: ladder.pier_head
+    Position: {x: 211, y: 2.8}
+    AllNight: 1
+  - Id: ladder.extension
+    Position: {x: 232.35, y: 2.8}
+    AllNight: 1
+  - Id: door.island_hall
+    Position: {x: 10.2, y: 17.8}
+    AllNight: 0
+  - Id: door.post_office
+    Position: {x: 18.18, y: 32.7}
+    AllNight: 0
+  - Id: door.school
+    Position: {x: -11.4, y: 32.7}
+    AllNight: 0
+  - Id: door.cream_saltbox
+    Position: {x: 28.5, y: 32.7}
+    AllNight: 0
+  - Id: door.white_gable
+    Position: {x: 53, y: 32.2}
+    AllNight: 1
+  - Id: door.red_saltbox
+    Position: {x: 23.4, y: 14.9}
+    AllNight: 0
+  - Id: door.white_farmhouse
+    Position: {x: 39.2, y: 13.4}
+    AllNight: 0
+  - Id: door.harbour_gable
+    Position: {x: -6.25, y: 43.7}
+    AllNight: 0
+  - Id: door.sage_cottage
+    Position: {x: -21.5, y: 38.8}
+    AllNight: 0
+  - Id: door.teachers_cape
+    Position: {x: 36.4, y: 41}
+    AllNight: 0
+  - Id: door.basil_house
+    Position: {x: -24, y: 5.6}
+    AllNight: 1
+  - Id: door.root_cellar
+    Position: {x: 51.3, y: 13.2}
+    AllNight: 0
+  - Id: door.ice_house
+    Position: {x: 158.4, y: 6.7}
+    AllNight: 1
+  - Id: door.bait_store
+    Position: {x: 186, y: -9.8}
+    AllNight: 1
+  - Id: door.odile
+    Position: {x: 166.35, y: -32.2}
+    AllNight: 0
+  Why: 'A village on an island: warm and modest, with dark between the lamps.'

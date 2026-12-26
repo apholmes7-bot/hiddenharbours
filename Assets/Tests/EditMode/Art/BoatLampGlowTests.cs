@@ -174,6 +174,45 @@ namespace HiddenHarbours.Tests.Art.EditMode
                                $"{id}: her deck light hangs higher over a longer deck and must reach further");
         }
 
+        /// <summary>The dory's lantern shows whoever has her: from the middle thwart it lights the rower and the hand on
+        /// her tiller two metres off, each measured at the chest (as flat deck he would sit in the dark), and it is
+        /// weaker than a working boat's flood.</summary>
+        [Test]
+        public void TheDorysLantern_LightsHerPeopleFromTheSide_AndIsWeakerThanAFlood()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            const string Dory = "hullmesh.dory_iso";
+            BoatLampFittingSet.WorkLight w = System.Array.Find(set.WorkLights, x => x.HullId == Dory);
+            float reach = set.WorkReachFor(Dory, w.Kind), strength = set.WorkStrengthFor(Dory, w.Kind);
+            Assert.Greater(strength, 0f, "her own strength");
+            Assert.Less(strength, look.ForWork(BoatLampFittingSet.WorkLightKind.PoleFlood, out _).Strength, "a lantern is not a flood");
+            var lamp = new Vector4(w.LensMetres.x, w.LensMetres.y, w.LensMetres.z, reach);
+            var round = new Vector4(0f, 0f, 0f, -2f);
+            foreach (Vector3 feet in new[] { new Vector3(0f, -0.76f, 0.13f), new Vector3(-0.1f, -1.54f, 0.13f) })
+            {
+                float side = BoatLampGlowSystem.BesideLevelAt(feet, lamp, round, look);
+                Assert.Greater(side, 0.4f, $"somebody at {feet} sits in the dark");
+                Assert.Greater(side, BoatLampGlowSystem.LevelAt(feet, Vector3.forward, lamp, round, look), "no better than the boards at his feet");
+            }
+        }
+
+        /// <summary>The canoe's lantern stands on her forward seat and reaches whoever has the paddle at her stern.</summary>
+        [Test]
+        public void TheCanoesLantern_ReachesWhoeverPaddlesHer()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            const string Canoe = "hullmesh.canoe_iso";
+            BoatLampFittingSet.WorkLight w = System.Array.Find(set.WorkLights, x => x.HullId == Canoe);
+            var feet = new Vector3(0f, -1.5f, 0.25f);   // her helm station (CanoeIso deck def)
+            var round = new Vector4(0f, 0f, 0f, -2f);
+            float Side(float reach) => BoatLampGlowSystem.BesideLevelAt(feet,
+                new Vector4(w.LensMetres.x, w.LensMetres.y, w.LensMetres.z, reach), round, look);
+            Assert.Greater(Side(set.WorkReachFor(Canoe, w.Kind)), 0f, "the paddler sits in the dark");
+            Assert.AreEqual(0f, Side(look.ForWork(w.Kind, out _).ReachMetres), "the look's own reach falls short: her row is what lights him");
+        }
+
         [Test]
         public void APoleFlood_LightsTheDeckUnderIt_FromOverHerCrewsHeads()
         {

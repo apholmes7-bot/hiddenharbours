@@ -158,6 +158,9 @@ namespace HiddenHarbours.Art
         [Tooltip("How gulls get out of the way of boats under way (and of a person on foot).")]
         public GullFlushTuning Flush = new GullFlushTuning();
 
+        [Tooltip("What each of the gull's clips is to his camera.")]
+        public BirdPhotoState[] Photo = Array.Empty<BirdPhotoState>();
+
         /// <summary>
         /// Fills <paramref name="into"/> (cleared first) with one region's places, in the library's
         /// order, and returns how many. No allocation once the list has grown to the region's size.
