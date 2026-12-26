@@ -1,0 +1,641 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "heliTwinIsoRig.js",
+ "exportSymbol": "HeliTwinIso",
+ "hull": "heli_twin",
+ "label": "Helicopter, two engines, pilot and six, 11 m",
+ "kind": "aircraft",
+ "derivedFromRigSha256": "794c34aaa7b6230bb91a6257fc10d07bab69e826d6cfa540bc911e0620892d60",
+ "authoring": "Written by the rig: HeliTwinIso.byId('heli_twin').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/superyachts-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y nose, +z up; origin on the ground under the mast; polygons counter-clockwise seen from above",
+ "loa_m": 11,
+ "beam_m": 2.45,
+ "DWL": 0,
+ "cockpitZ": 0.8,
+ "cell": {
+  "W": 488,
+  "H": 392,
+  "pivot": {
+   "x": 244,
+   "y": 250
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7,
+   "upper": 8,
+   "sun": 9,
+   "crown": 10
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis between a0 and a1. Polygons are player-centre: already inset by radius. An area with `when` exists only while that part is at its open end.",
+  "spawn": {
+   "x": 2,
+   "y": 1,
+   "area": "ground_star"
+  },
+  "areas": [
+   {
+    "holes": [],
+    "id": "ground_port",
+    "cut": "ground",
+    "z": 0,
+    "poly": [
+     [
+      -2.6,
+      -0.4
+     ],
+     [
+      -1.55,
+      -0.4
+     ],
+     [
+      -1.55,
+      2.7
+     ],
+     [
+      -2.6,
+      2.7
+     ]
+    ],
+    "note": "the ground beside her doors, port"
+   },
+   {
+    "holes": [],
+    "id": "ground_star",
+    "cut": "ground",
+    "z": 0,
+    "poly": [
+     [
+      1.55,
+      -0.4
+     ],
+     [
+      2.6,
+      -0.4
+     ],
+     [
+      2.6,
+      2.7
+     ],
+     [
+      1.55,
+      2.7
+     ]
+    ],
+    "note": "the ground beside her doors, starboard"
+   }
+  ]
+ },
+ "anchors": {
+  "helm": {
+   "x": 0.44,
+   "y": 1.98,
+   "z": 1.02
+  },
+  "wheel": null,
+  "pilot": {
+   "x": 0.44,
+   "y": 2.28,
+   "z": 0.8
+  },
+  "seats": [
+   {
+    "id": "helm",
+    "x": 0.44,
+    "y": 1.98,
+    "z": 1.02,
+    "face": 0
+   },
+   {
+    "id": "mate",
+    "x": -0.44,
+    "y": 1.98,
+    "z": 1.02,
+    "face": 0
+   },
+   {
+    "id": "fore_1",
+    "x": -0.44,
+    "y": 1.22,
+    "z": 1.02,
+    "face": 180
+   },
+   {
+    "id": "fore_2",
+    "x": 0.44,
+    "y": 1.22,
+    "z": 1.02,
+    "face": 180
+   },
+   {
+    "id": "back_1",
+    "x": -0.573,
+    "y": -0.5,
+    "z": 1.02,
+    "face": 0
+   },
+   {
+    "id": "back_2",
+    "x": 0,
+    "y": -0.5,
+    "z": 1.02,
+    "face": 0
+   },
+   {
+    "id": "back_3",
+    "x": 0.573,
+    "y": -0.5,
+    "z": 1.02,
+    "face": 0
+   }
+  ],
+  "lamps": [
+   {
+    "id": "cabin",
+    "kind": "room",
+    "lv": "hull",
+    "x": 0,
+    "y": -0.875,
+    "z": 1.93,
+    "dir": [
+     0,
+     0.45,
+     -0.89
+    ],
+    "colour": "warm",
+    "reach": 2.6,
+    "pool": true
+   },
+   {
+    "id": "landing_port",
+    "kind": "flood",
+    "lv": "hull",
+    "x": -0.072,
+    "y": 3.811,
+    "z": 1.123,
+    "dir": [
+     -0.08,
+     0.8,
+     -0.59
+    ],
+    "colour": "white",
+    "reach": 10,
+    "pool": true
+   },
+   {
+    "id": "nav_port",
+    "kind": "port",
+    "lv": "hull",
+    "x": -1.19,
+    "y": -5.3,
+    "z": 1.665,
+    "dir": [
+     -1,
+     0.3,
+     0
+    ],
+    "colour": "red",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "landing_star",
+    "kind": "flood",
+    "lv": "hull",
+    "x": 0.072,
+    "y": 3.811,
+    "z": 1.123,
+    "dir": [
+     0.08,
+     0.8,
+     -0.59
+    ],
+    "colour": "white",
+    "reach": 10,
+    "pool": true
+   },
+   {
+    "id": "nav_star",
+    "kind": "star",
+    "lv": "hull",
+    "x": 1.19,
+    "y": -5.3,
+    "z": 1.665,
+    "dir": [
+     1,
+     0.3,
+     0
+    ],
+    "colour": "green",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "nav_tail",
+    "kind": "stern",
+    "lv": "hull",
+    "x": 0,
+    "y": -6.76,
+    "z": 2.98,
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "colour": "white",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "beacon",
+    "kind": "mast",
+    "lv": "hull",
+    "x": 0,
+    "y": -6.52,
+    "z": 3.32,
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "colour": "white",
+    "reach": 1.2,
+    "pool": false
+   }
+  ],
+  "nav": {
+   "nav_port": {
+    "x": -1.19,
+    "y": -5.3,
+    "z": 1.665
+   },
+   "nav_star": {
+    "x": 1.19,
+    "y": -5.3,
+    "z": 1.665
+   },
+   "nav_tail": {
+    "x": 0,
+    "y": -6.76,
+    "z": 2.98
+   },
+   "beacon": {
+    "x": 0,
+    "y": -6.52,
+    "z": 3.32
+   }
+  },
+  "aboard": {
+   "behind": "top",
+   "seenThrough": "doors",
+   "cut": "cabin",
+   "rule": "While her roof is on, people aboard are drawn behind her roof and glass: they are seen only through a door that stands open, their picture cut to that opening, and with the doors shut not at all. In the cut named here the roof is lifted and they are drawn whole"
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Pilot’s seat",
+   "prompt": "Take the controls",
+   "at": {
+    "x": 0.44,
+    "y": 1.98,
+    "z": 1.02
+   },
+   "reach": {
+    "x": 1.681,
+    "y": 2.313,
+    "z": 0
+   },
+   "area": "ground_star",
+   "seat": {
+    "x": 0.44,
+    "y": 1.98,
+    "z": 1.02
+   }
+  },
+  {
+   "id": "seat_mate",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.44,
+    "y": 1.98,
+    "z": 1.02
+   },
+   "reach": {
+    "x": -1.681,
+    "y": 2.313,
+    "z": 0
+   },
+   "area": "ground_port"
+  },
+  {
+   "id": "seat_fore_1",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.44,
+    "y": 1.22,
+    "z": 1.02
+   },
+   "reach": {
+    "x": -1.666,
+    "y": 1.168,
+    "z": 0
+   },
+   "area": "ground_port"
+  },
+  {
+   "id": "seat_fore_2",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.44,
+    "y": 1.22,
+    "z": 1.02
+   },
+   "reach": {
+    "x": 1.666,
+    "y": 1.168,
+    "z": 0
+   },
+   "area": "ground_star"
+  },
+  {
+   "id": "seat_back_1",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.573,
+    "y": -0.5,
+    "z": 1.02
+   },
+   "reach": {
+    "x": -1.56,
+    "y": -0.369,
+    "z": 0
+   },
+   "area": "ground_port"
+  },
+  {
+   "id": "seat_back_2",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0,
+    "y": -0.5,
+    "z": 1.02
+   },
+   "reach": {
+    "x": 1.55,
+    "y": -0.4,
+    "z": 0
+   },
+   "area": "ground_star"
+  },
+  {
+   "id": "seat_back_3",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.573,
+    "y": -0.5,
+    "z": 1.02
+   },
+   "reach": {
+    "x": 1.55,
+    "y": -0.4,
+    "z": 0
+   },
+   "area": "ground_star"
+  },
+  {
+   "id": "board_pilot_port",
+   "action": "board",
+   "label": "Front door",
+   "prompt": "Climb in",
+   "at": {
+    "x": -0.98,
+    "y": 2.05,
+    "z": 0.85
+   },
+   "reach": {
+    "x": -1.681,
+    "y": 2.313,
+    "z": 0
+   },
+   "area": "ground_port"
+  },
+  {
+   "id": "board_cabin_port",
+   "action": "board",
+   "label": "Cabin door",
+   "prompt": "Climb in",
+   "at": {
+    "x": -0.98,
+    "y": 0.8,
+    "z": 0.85
+   },
+   "reach": {
+    "x": -1.801,
+    "y": 1.063,
+    "z": 0
+   },
+   "area": "ground_port"
+  },
+  {
+   "id": "board_pilot_star",
+   "action": "board",
+   "label": "Pilot’s door",
+   "prompt": "Climb in",
+   "at": {
+    "x": 0.98,
+    "y": 2.05,
+    "z": 0.85
+   },
+   "reach": {
+    "x": 1.681,
+    "y": 2.313,
+    "z": 0
+   },
+   "area": "ground_star"
+  },
+  {
+   "id": "board_cabin_star",
+   "action": "board",
+   "label": "Cabin door",
+   "prompt": "Climb in",
+   "at": {
+    "x": 0.98,
+    "y": 0.8,
+    "z": 0.85
+   },
+   "reach": {
+    "x": 1.801,
+    "y": 1.063,
+    "z": 0
+   },
+   "area": "ground_star"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "leg_port",
+   "type": "tie",
+   "pos": [
+    -0.73,
+    -0.7,
+    0.38
+   ]
+  },
+  {
+   "id": "leg_star",
+   "type": "tie",
+   "pos": [
+    0.73,
+    -0.7,
+    0.38
+   ]
+  },
+  {
+   "id": "leg_nose",
+   "type": "tie",
+   "pos": [
+    0,
+    2.7,
+    0.45
+   ]
+  },
+  {
+   "id": "tail",
+   "type": "tie",
+   "pos": [
+    0,
+    -6.14,
+    1.1
+   ]
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "none: an aircraft; one boards by her doors"
+  },
+  {
+   "id": "cabin_floor",
+   "of": "area",
+   "z": 0.8,
+   "reason": "one sits in her: 1.438 m from floor to roof, too low to stand; the seats are entered from the ground"
+  }
+ ],
+ "rock": {
+  "frames": 12,
+  "rollA": 1,
+  "pitchA": 0.7,
+  "heaveA": 1,
+  "period": 4.8
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "vertices": 0,
+   "outside": 0,
+   "worst": 0,
+   "worstAt": null,
+   "note": "an aircraft: no room faces to check"
+  },
+  "unreached": [],
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "walk_areas",
+     "what": "walk every area (2 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    }
+   ],
+   "waitsOn": []
+  }
+ }
+}

@@ -1,0 +1,3184 @@
+{
+ "schema": "hidden-harbours/landing-places@1",
+ "ppu": 32,
+ "note": "Places in metres from the middle of the circle, x east, y north, as on the map. pivotPx from the top left of a picture, or of a cell in a sheet; pivot01 from the bottom left, 0 to 1. Frames run left to right, then down. Every overlay lands by its own pivot on the place of its day picture. feet: what one cannot walk through, already pressed to the picture (docs/adr/0042). sortY: the line a thing sorts on.",
+ "layOrder": ["ground", "snow", "blown", "tieRing, flat", "everything that stands, by sortY"],
+ "overlayOrder": ["day", "snow", "lit"],
+ "wind": {
+  "dir": "the way it blows TO, as the game's own wind vector points",
+  "msToStrength": "strength by the wind in metres a second, windFromMs under pieces.sock"
+ },
+ "places": {
+  "field": {
+   "id": "landing.field",
+   "name": "a mown field",
+   "what": "A circle cut in longer grass, the ring and the H laid in flush limed stones, a worn way in from the south.",
+   "liesOn": "grass",
+   "sizeM": [16, 16],
+   "pivot": "the middle of the circle",
+   "ground": {
+    "spring": {
+     "file": "png/ground/field_spring.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "b99deb9552417dbd659753a29c0049a6e3fa9a9349b7b2161cc9b67e8c7f67ee"
+    },
+    "summer": {
+     "file": "png/ground/field_summer.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "8d348ddbcc42a92e1afd941c8e0a0e0b8f65d614c9190604b4f34daa4c5e9a00"
+    },
+    "autumn": {
+     "file": "png/ground/field_autumn.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "98d76dab482e9f58c61abefe7bd8a7cfd20d216456ec5ac44108f569007df2a4"
+    },
+    "winter": {
+     "file": "png/ground/field_winter.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "f33e2434a9ee5809e6bc3799342cece2fe15ec0f5792d390a71d1af7dbc13dd0"
+    }
+   },
+   "snow": {
+    "file": "png/ground/field_snow.png",
+    "w": 512,
+    "h": 512,
+    "pivotPx": [256, 256],
+    "pivot01": [0.5, 0.5],
+    "bytes": 1048576,
+    "rgbaSha256": "1ffc534e52c39e082373da5c7ae6488405e554f9229d3f86c9875ad8f0145fc8"
+   },
+   "blown": {
+    "spring": {
+     "file": "png/ground/field_blown_spring.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "f951f09c8e5d478399054212e33fbf47c895b01adce4f94915f6d05db2d2e78e"
+    },
+    "summer": {
+     "file": "png/ground/field_blown_summer.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "3197acd4eb49d998124cabcad13b81dd1beb52e1a1cb9581c9ee5f9f79ca563d"
+    },
+    "autumn": {
+     "file": "png/ground/field_blown_autumn.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "71b0f89b3bb54dde3ecbc1e48790c4241db5c174510e03f06b97998a41db6650"
+    },
+    "winter": {
+     "file": "png/ground/field_blown_winter.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "dc4cb1a4518def1b460b852ea1cfdb46b47bd70cfa073b09490a7bf2412f111d"
+    },
+    "frames": 6,
+    "fps": 9,
+    "play": {
+     "start": [0, 1],
+     "hold": [2, 3, 4],
+     "end": [5]
+    },
+    "from": "when her skids are 4 m over the ground, and until the blades have stopped driving air"
+   },
+   "clearCircle": {
+    "atM": [0, 0],
+    "radiusM": 6.6,
+    "acrossM": 13.2,
+    "nothingOverM": 0.5
+   },
+   "mayStand": [
+    {
+     "fromM": 0,
+     "toM": 6.6,
+     "heightM": 0.5,
+     "why": "the clear circle: the largest rotor, 5.6 m, and 1.0 m round it"
+    },
+    {
+     "fromM": 6.6,
+     "toM": 7.1,
+     "heightM": 0.5,
+     "why": "the largest helicopter's tail ends 7.0 m from the middle and swings low"
+    },
+    {
+     "fromM": 7.1,
+     "toM": 8,
+     "heightM": 1.8,
+     "why": "fence, gate, board, bench, buckets or reel"
+    },
+    {
+     "fromM": 8,
+     "toM": 12.2,
+     "heightM": 4.6,
+     "why": "the wind sock, beside the circle and within the player's window, its cloth counted at full stretch"
+    }
+   ],
+   "mark": {
+    "what": "the ring and the H of the yachts' own pads, and a short bar outside the ring that lies due north",
+    "ringM": [5.18, 5.62],
+    "letter": {
+     "uprightsM": [0.8, 1.28],
+     "halfHighM": 1.72,
+     "crossHalfM": 0.24
+    },
+    "northBarM": [5.7, 6.62],
+    "northBarWidthM": 0.56
+   },
+   "helicopter": {
+    "middle": [0, 0],
+    "headings": "any of the eight; the nose into the wind, so the way the sock streams FROM",
+    "skidsWithinM": 3,
+    "pilotOut": {
+     "how": "inHerFrame: x to starboard, y to the nose. onTheMap: the same point for each heading, N NE E SE S SW W NW, turned with her and pressed north to south as her picture is",
+     "heli_light": {
+      "inHerFrame": [1.45, 0.95],
+      "onTheMap": [[1.45, 0.611], [1.697, -0.227], [0.95, -0.932], [-0.354, -1.091], [-1.45, -0.611], [-1.697, 0.227], [-0.95, 0.932], [0.354, 1.091]]
+     },
+     "heli_shroud": {
+      "inHerFrame": [1.6, 1.55],
+      "onTheMap": [[1.6, 0.996], [2.227, -0.023], [1.55, -1.028], [-0.035, -1.432], [-1.6, -0.996], [-2.227, 0.023], [-1.55, 1.028], [0.035, 1.432]]
+     },
+     "heli_twin": {
+      "inHerFrame": [2, 1],
+      "onTheMap": [[2, 0.643], [2.121, -0.455], [1, -1.286], [-0.707, -1.364], [-2, -0.643], [-2.121, 0.455], [-1, 1.286], [0.707, 1.364]]
+     }
+    },
+    "walk": "from the door go out past the nose, never past the tail, then round the outside of the painted ring to the gate",
+    "keepAway": {
+     "why": "the tail rotor",
+     "when": "while the blades turn; once they stand still one may pass behind her",
+     "eachSideOfHerTailDeg": 45,
+     "withinM": 7.6
+    }
+   },
+   "gate": {
+    "atM": [0, -7.7],
+    "side": "S",
+    "wideM": 1.3,
+    "opens": "S",
+    "rule": "outward only: swung in, it would stand in the clear circle"
+   },
+   "seat": {
+    "atM": [-5.9, 6.1],
+    "faces": "SE",
+    "heightM": 0.47
+   },
+   "things": [
+    {
+     "id": "tie_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, 1.413],
+     "heightM": 0.06,
+     "sortY": 1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, -1.413],
+     "heightM": 0.06,
+     "sortY": -1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, 1.909],
+     "heightM": 0.06,
+     "sortY": 1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, -1.909],
+     "heightM": 0.06,
+     "sortY": -1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "light_1",
+     "piece": "edgeLight",
+     "at": [6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, 2.544], [6.525, 2.544], [6.525, 2.737], [6.225, 2.737]]
+    },
+    {
+     "id": "light_2",
+     "piece": "edgeLight",
+     "at": [2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, 6.278], [2.791, 6.278], [2.791, 6.471], [2.491, 6.471]]
+    },
+    {
+     "id": "light_3",
+     "piece": "edgeLight",
+     "at": [-2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, 6.278], [-2.491, 6.278], [-2.491, 6.471], [-2.791, 6.471]]
+    },
+    {
+     "id": "light_4",
+     "piece": "edgeLight",
+     "at": [-6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, 2.544], [-6.225, 2.544], [-6.225, 2.737], [-6.525, 2.737]]
+    },
+    {
+     "id": "light_5",
+     "piece": "edgeLight",
+     "at": [-6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, -2.737], [-6.225, -2.737], [-6.225, -2.544], [-6.525, -2.544]]
+    },
+    {
+     "id": "light_6",
+     "piece": "edgeLight",
+     "at": [-2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, -6.471], [-2.491, -6.471], [-2.491, -6.278], [-2.791, -6.278]]
+    },
+    {
+     "id": "light_7",
+     "piece": "edgeLight",
+     "at": [2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, -6.471], [2.791, -6.471], [2.791, -6.278], [2.491, -6.278]]
+    },
+    {
+     "id": "light_8",
+     "piece": "edgeLight",
+     "at": [6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, -2.737], [6.525, -2.737], [6.525, -2.544], [6.225, -2.544]]
+    },
+    {
+     "id": "sock",
+     "piece": "sock",
+     "at": [9.9, 1.4],
+     "heightM": 4.57,
+     "sortY": 1.4,
+     "nearestM": 9.815,
+     "blocks": true,
+     "feet": [[9.73, 1.291], [10.07, 1.291], [10.07, 1.509], [9.73, 1.509]]
+    },
+    {
+     "id": "fence_a1",
+     "piece": "fencePicketEW",
+     "at": [-6.65, -7.7],
+     "heightM": 1.01,
+     "sortY": -7.7,
+     "nearestM": 8.952,
+     "blocks": true,
+     "feet": [[-6.65, -7.751], [-4.65, -7.751], [-4.65, -7.649], [-6.65, -7.649]]
+    },
+    {
+     "id": "fence_a2",
+     "piece": "fencePicketEW",
+     "at": [-4.65, -7.7],
+     "heightM": 1.01,
+     "sortY": -7.7,
+     "nearestM": 8.095,
+     "blocks": true,
+     "feet": [[-4.65, -7.751], [-2.65, -7.751], [-2.65, -7.649], [-4.65, -7.649]]
+    },
+    {
+     "id": "fence_a3",
+     "piece": "fencePicketEW",
+     "at": [-2.65, -7.7],
+     "heightM": 1.01,
+     "sortY": -7.7,
+     "nearestM": 7.677,
+     "blocks": true,
+     "feet": [[-2.65, -7.751], [-0.65, -7.751], [-0.65, -7.649], [-2.65, -7.649]]
+    },
+    {
+     "id": "gate",
+     "piece": "gatePicketEW",
+     "at": [-0.65, -7.7],
+     "opens": "S",
+     "column": {
+      "shut": 0,
+      "half": 1,
+      "open": 2
+     },
+     "heightM": 1.17,
+     "sortY": -7.7,
+     "nearestM": 7.649,
+     "blocks": true,
+     "feet": [[-0.65, -7.751], [0.65, -7.751], [0.65, -7.649], [-0.65, -7.649]]
+    },
+    {
+     "id": "fence_b1",
+     "piece": "fencePicketEW",
+     "at": [0.65, -7.7],
+     "heightM": 1.01,
+     "sortY": -7.7,
+     "nearestM": 7.677,
+     "blocks": true,
+     "feet": [[0.65, -7.751], [2.65, -7.751], [2.65, -7.649], [0.65, -7.649]]
+    },
+    {
+     "id": "fence_b2",
+     "piece": "fencePicketEW",
+     "at": [2.65, -7.7],
+     "heightM": 1.01,
+     "sortY": -7.7,
+     "nearestM": 8.095,
+     "blocks": true,
+     "feet": [[2.65, -7.751], [4.65, -7.751], [4.65, -7.649], [2.65, -7.649]]
+    },
+    {
+     "id": "fence_end",
+     "piece": "postPicket",
+     "at": [4.65, -7.7],
+     "heightM": 1.01,
+     "sortY": -7.7,
+     "nearestM": 8.91,
+     "blocks": true,
+     "feet": [[4.57, -7.751], [4.73, -7.751], [4.73, -7.649], [4.57, -7.649]]
+    },
+    {
+     "id": "board",
+     "piece": "board",
+     "at": [2.25, -7.95],
+     "dir": 4,
+     "faces": "S",
+     "heightM": 1.74,
+     "sortY": -7.95,
+     "nearestM": 8.105,
+     "blocks": true,
+     "feet": [[2.77, -7.918], [1.73, -7.918], [1.73, -7.982], [2.77, -7.982]]
+    },
+    {
+     "id": "bench",
+     "piece": "bench",
+     "at": [-5.9, 6.1],
+     "dir": 3,
+     "faces": "SE",
+     "heightM": 0.88,
+     "sortY": 6.1,
+     "nearestM": 8.187,
+     "blocks": true,
+     "feet": [[-5.532, 6.609], [-6.692, 5.864], [-6.31, 5.618], [-5.15, 6.364]]
+    },
+    {
+     "id": "fire",
+     "piece": "buckets",
+     "at": [2.6, 7.5],
+     "dir": 4,
+     "faces": "S",
+     "heightM": 1.33,
+     "sortY": 7.5,
+     "nearestM": 7.541,
+     "blocks": true,
+     "feet": [[3.44, 7.654], [1.76, 7.654], [1.76, 7.333], [3.44, 7.333]]
+    }
+   ],
+   "lamps": [
+    {
+     "id": "lamp.landing_field_light_1",
+     "on": "light_1",
+     "fitting": "edgeLight",
+     "atM": [6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_2",
+     "on": "light_2",
+     "fitting": "edgeLight",
+     "atM": [2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_3",
+     "on": "light_3",
+     "fitting": "edgeLight",
+     "atM": [-2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_4",
+     "on": "light_4",
+     "fitting": "edgeLight",
+     "atM": [-6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_5",
+     "on": "light_5",
+     "fitting": "edgeLight",
+     "atM": [-6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_6",
+     "on": "light_6",
+     "fitting": "edgeLight",
+     "atM": [-2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_7",
+     "on": "light_7",
+     "fitting": "edgeLight",
+     "atM": [2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_light_8",
+     "on": "light_8",
+     "fitting": "edgeLight",
+     "atM": [6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_field_sock",
+     "on": "sock",
+     "fitting": "sock",
+     "atM": [9.9, 1.4],
+     "heightM": 4.42,
+     "colour": "#ffd39a",
+     "reachM": 3.4,
+     "strength": 0.55,
+     "burns": "from dusk to dawn"
+    }
+   ],
+   "lightPools": 9
+  },
+  "gravel": {
+   "id": "landing.gravel",
+   "name": "raked gravel",
+   "what": "Raked gravel inside flush timber boards, the ring and the H in crushed white shell, a trodden way in from the north.",
+   "liesOn": "grass",
+   "sizeM": [16, 16],
+   "pivot": "the middle of the circle",
+   "ground": {
+    "spring": {
+     "file": "png/ground/gravel_spring.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "47468c1a8782f2c984bab934841383868d300bce57831614097a0b039439d3db"
+    },
+    "summer": {
+     "file": "png/ground/gravel_summer.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "fe89856284cebc29ff9234e9f2869712ae0a79449b082aa0d9c1c8211078b803"
+    },
+    "autumn": {
+     "file": "png/ground/gravel_autumn.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "f63b9be0e11f48ee0da8af966404c69658a87d51914f91a239d8a08707c106e8"
+    },
+    "winter": {
+     "file": "png/ground/gravel_winter.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "c0ca8c93a896508900adba35be11236df7c274af0044a44d2524b53c0048a958"
+    }
+   },
+   "snow": {
+    "file": "png/ground/gravel_snow.png",
+    "w": 512,
+    "h": 512,
+    "pivotPx": [256, 256],
+    "pivot01": [0.5, 0.5],
+    "bytes": 1048576,
+    "rgbaSha256": "d0f66a33f58938c85c277ffe3b237a6dbc899ebab7722163b9380a76bbd7a6cf"
+   },
+   "blown": {
+    "all": {
+     "file": "png/ground/gravel_blown.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "5c14fbc22b601afea04f58a2abb2236505c43800661b87719e0cbc728e34697d"
+    },
+    "frames": 6,
+    "fps": 9,
+    "play": {
+     "start": [0, 1],
+     "hold": [2, 3, 4],
+     "end": [5]
+    },
+    "from": "when her skids are 4 m over the ground, and until the blades have stopped driving air"
+   },
+   "clearCircle": {
+    "atM": [0, 0],
+    "radiusM": 6.6,
+    "acrossM": 13.2,
+    "nothingOverM": 0.5
+   },
+   "mayStand": [
+    {
+     "fromM": 0,
+     "toM": 6.6,
+     "heightM": 0.5,
+     "why": "the clear circle: the largest rotor, 5.6 m, and 1.0 m round it"
+    },
+    {
+     "fromM": 6.6,
+     "toM": 7.1,
+     "heightM": 0.5,
+     "why": "the largest helicopter's tail ends 7.0 m from the middle and swings low"
+    },
+    {
+     "fromM": 7.1,
+     "toM": 8,
+     "heightM": 1.8,
+     "why": "fence, gate, board, bench, buckets or reel"
+    },
+    {
+     "fromM": 8,
+     "toM": 12.2,
+     "heightM": 4.6,
+     "why": "the wind sock, beside the circle and within the player's window, its cloth counted at full stretch"
+    }
+   ],
+   "mark": {
+    "what": "the ring and the H of the yachts' own pads, and a short bar outside the ring that lies due north",
+    "ringM": [5.18, 5.62],
+    "letter": {
+     "uprightsM": [0.8, 1.28],
+     "halfHighM": 1.72,
+     "crossHalfM": 0.24
+    },
+    "northBarM": [5.7, 6.62],
+    "northBarWidthM": 0.56
+   },
+   "helicopter": {
+    "middle": [0, 0],
+    "headings": "any of the eight; the nose into the wind, so the way the sock streams FROM",
+    "skidsWithinM": 3,
+    "pilotOut": {
+     "how": "inHerFrame: x to starboard, y to the nose. onTheMap: the same point for each heading, N NE E SE S SW W NW, turned with her and pressed north to south as her picture is",
+     "heli_light": {
+      "inHerFrame": [1.45, 0.95],
+      "onTheMap": [[1.45, 0.611], [1.697, -0.227], [0.95, -0.932], [-0.354, -1.091], [-1.45, -0.611], [-1.697, 0.227], [-0.95, 0.932], [0.354, 1.091]]
+     },
+     "heli_shroud": {
+      "inHerFrame": [1.6, 1.55],
+      "onTheMap": [[1.6, 0.996], [2.227, -0.023], [1.55, -1.028], [-0.035, -1.432], [-1.6, -0.996], [-2.227, 0.023], [-1.55, 1.028], [0.035, 1.432]]
+     },
+     "heli_twin": {
+      "inHerFrame": [2, 1],
+      "onTheMap": [[2, 0.643], [2.121, -0.455], [1, -1.286], [-0.707, -1.364], [-2, -0.643], [-2.121, 0.455], [-1, 1.286], [0.707, 1.364]]
+     }
+    },
+    "walk": "from the door go out past the nose, never past the tail, then round the outside of the painted ring to the gate",
+    "keepAway": {
+     "why": "the tail rotor",
+     "when": "while the blades turn; once they stand still one may pass behind her",
+     "eachSideOfHerTailDeg": 45,
+     "withinM": 7.6
+    }
+   },
+   "gate": {
+    "atM": [0, 7.75],
+    "side": "N",
+    "wideM": 1.3,
+    "opens": "N",
+    "rule": "outward only: swung in, it would stand in the clear circle"
+   },
+   "seat": {
+    "atM": [6.1, 6.3],
+    "faces": "SW",
+    "heightM": 0.47
+   },
+   "things": [
+    {
+     "id": "tie_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, 1.413],
+     "heightM": 0.06,
+     "sortY": 1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, -1.413],
+     "heightM": 0.06,
+     "sortY": -1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, 1.909],
+     "heightM": 0.06,
+     "sortY": 1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, -1.909],
+     "heightM": 0.06,
+     "sortY": -1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "light_1",
+     "piece": "edgeLight",
+     "at": [6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, 2.544], [6.525, 2.544], [6.525, 2.737], [6.225, 2.737]]
+    },
+    {
+     "id": "light_2",
+     "piece": "edgeLight",
+     "at": [2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, 6.278], [2.791, 6.278], [2.791, 6.471], [2.491, 6.471]]
+    },
+    {
+     "id": "light_3",
+     "piece": "edgeLight",
+     "at": [-2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, 6.278], [-2.491, 6.278], [-2.491, 6.471], [-2.791, 6.471]]
+    },
+    {
+     "id": "light_4",
+     "piece": "edgeLight",
+     "at": [-6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, 2.544], [-6.225, 2.544], [-6.225, 2.737], [-6.525, 2.737]]
+    },
+    {
+     "id": "light_5",
+     "piece": "edgeLight",
+     "at": [-6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, -2.737], [-6.225, -2.737], [-6.225, -2.544], [-6.525, -2.544]]
+    },
+    {
+     "id": "light_6",
+     "piece": "edgeLight",
+     "at": [-2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, -6.471], [-2.491, -6.471], [-2.491, -6.278], [-2.791, -6.278]]
+    },
+    {
+     "id": "light_7",
+     "piece": "edgeLight",
+     "at": [2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, -6.471], [2.791, -6.471], [2.791, -6.278], [2.491, -6.278]]
+    },
+    {
+     "id": "light_8",
+     "piece": "edgeLight",
+     "at": [6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, -2.737], [6.525, -2.737], [6.525, -2.544], [6.225, -2.544]]
+    },
+    {
+     "id": "sock",
+     "piece": "sock",
+     "at": [-9.9, 1.4],
+     "heightM": 4.57,
+     "sortY": 1.4,
+     "nearestM": 9.815,
+     "blocks": true,
+     "feet": [[-10.07, 1.291], [-9.73, 1.291], [-9.73, 1.509], [-10.07, 1.509]]
+    },
+    {
+     "id": "fence_a1",
+     "piece": "fenceRailEW",
+     "at": [-4.65, 7.75],
+     "heightM": 1,
+     "sortY": 7.75,
+     "nearestM": 8.142,
+     "blocks": true,
+     "feet": [[-4.65, 7.699], [-2.65, 7.699], [-2.65, 7.801], [-4.65, 7.801]]
+    },
+    {
+     "id": "fence_a2",
+     "piece": "fenceRailEW",
+     "at": [-2.65, 7.75],
+     "heightM": 1,
+     "sortY": 7.75,
+     "nearestM": 7.726,
+     "blocks": true,
+     "feet": [[-2.65, 7.699], [-0.65, 7.699], [-0.65, 7.801], [-2.65, 7.801]]
+    },
+    {
+     "id": "gate",
+     "piece": "gateRailEW",
+     "at": [-0.65, 7.75],
+     "opens": "N",
+     "column": {
+      "shut": 0,
+      "half": 3,
+      "open": 4
+     },
+     "heightM": 1.18,
+     "sortY": 7.75,
+     "nearestM": 7.699,
+     "blocks": true,
+     "feet": [[-0.65, 7.699], [0.65, 7.699], [0.65, 7.801], [-0.65, 7.801]]
+    },
+    {
+     "id": "fence_b1",
+     "piece": "fenceRailEW",
+     "at": [0.65, 7.75],
+     "heightM": 1,
+     "sortY": 7.75,
+     "nearestM": 7.726,
+     "blocks": true,
+     "feet": [[0.65, 7.699], [2.65, 7.699], [2.65, 7.801], [0.65, 7.801]]
+    },
+    {
+     "id": "fence_b2",
+     "piece": "fenceRailEW",
+     "at": [2.65, 7.75],
+     "heightM": 1,
+     "sortY": 7.75,
+     "nearestM": 8.142,
+     "blocks": true,
+     "feet": [[2.65, 7.699], [4.65, 7.699], [4.65, 7.801], [2.65, 7.801]]
+    },
+    {
+     "id": "fence_end",
+     "piece": "postRail",
+     "at": [4.65, 7.75],
+     "heightM": 1,
+     "sortY": 7.75,
+     "nearestM": 8.953,
+     "blocks": true,
+     "feet": [[4.57, 7.699], [4.73, 7.699], [4.73, 7.801], [4.57, 7.801]]
+    },
+    {
+     "id": "board",
+     "piece": "board",
+     "at": [-5.9, -6.1],
+     "dir": 4,
+     "faces": "S",
+     "heightM": 1.74,
+     "sortY": -6.1,
+     "nearestM": 8.11,
+     "blocks": true,
+     "feet": [[-5.38, -6.068], [-6.42, -6.068], [-6.42, -6.132], [-5.38, -6.132]]
+    },
+    {
+     "id": "bench",
+     "piece": "bench",
+     "at": [6.1, 6.3],
+     "dir": 5,
+     "faces": "SW",
+     "heightM": 0.88,
+     "sortY": 6.3,
+     "nearestM": 8.468,
+     "blocks": true,
+     "feet": [[6.892, 6.064], [5.732, 6.809], [5.35, 6.564], [6.51, 5.818]]
+    },
+    {
+     "id": "fire",
+     "piece": "buckets",
+     "at": [-6.1, 6.3],
+     "dir": 3,
+     "faces": "SE",
+     "heightM": 1.33,
+     "sortY": 6.3,
+     "nearestM": 8.45,
+     "blocks": true,
+     "feet": [[-5.676, 6.791], [-6.864, 6.027], [-6.51, 5.8], [-5.322, 6.564]]
+    }
+   ],
+   "lamps": [
+    {
+     "id": "lamp.landing_gravel_light_1",
+     "on": "light_1",
+     "fitting": "edgeLight",
+     "atM": [6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_2",
+     "on": "light_2",
+     "fitting": "edgeLight",
+     "atM": [2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_3",
+     "on": "light_3",
+     "fitting": "edgeLight",
+     "atM": [-2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_4",
+     "on": "light_4",
+     "fitting": "edgeLight",
+     "atM": [-6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_5",
+     "on": "light_5",
+     "fitting": "edgeLight",
+     "atM": [-6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_6",
+     "on": "light_6",
+     "fitting": "edgeLight",
+     "atM": [-2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_7",
+     "on": "light_7",
+     "fitting": "edgeLight",
+     "atM": [2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_light_8",
+     "on": "light_8",
+     "fitting": "edgeLight",
+     "atM": [6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_gravel_sock",
+     "on": "sock",
+     "fitting": "sock",
+     "atM": [-9.9, 1.4],
+     "heightM": 4.42,
+     "colour": "#ffd39a",
+     "reachM": 3.4,
+     "strength": 0.55,
+     "burns": "from dusk to dawn"
+    }
+   ],
+   "lightPools": 9
+  },
+  "quay": {
+   "id": "landing.quay",
+   "name": "the corner of a quay",
+   "what": "Stone flags with a timber cap along the water, the ring and the H in old paint, the gate on the land side to the north.",
+   "liesOn": "paving",
+   "sizeM": [16, 16],
+   "pivot": "the middle of the circle",
+   "ground": {
+    "se": {
+     "file": "png/ground/quay_se.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "2c9ec5a3e8354156f49fa09a54e532d4f853caac48d589390c2caf514f30939e"
+    },
+    "sw": {
+     "file": "png/ground/quay_sw.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "fbc03d0a0a6a80b6f8d38fbd8972d3acbf7feb9986a556c915709533564c4927"
+    },
+    "inland": {
+     "file": "png/ground/quay_inland.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "124cc6c6223173e689defb380ccb11b2c1c6f98e8465aeac00ba0c5ed455d590"
+    }
+   },
+   "corners": {
+    "se": "water to the south and the east",
+    "sw": "water to the south and the west: use thingsMirrored and lampsMirrored",
+    "inland": "no water: flags all round, places as for se"
+   },
+   "snow": {
+    "se": {
+     "file": "png/ground/quay_se_snow.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "dd51122217c5fe86d8940a486f7e52f93e3503f98a75d1ea9d1739dcb16a867d"
+    },
+    "sw": {
+     "file": "png/ground/quay_sw_snow.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "6d408eef12485e4d1f64b916eb9b6cb34afbeb2373baeb55aa9882760550f201"
+    },
+    "inland": {
+     "file": "png/ground/quay_inland_snow.png",
+     "w": 512,
+     "h": 512,
+     "pivotPx": [256, 256],
+     "pivot01": [0.5, 0.5],
+     "bytes": 1048576,
+     "rgbaSha256": "62357f34e98b7d5c50c9a71d0a97cc4151d6ed84f98f1b5e91125c839eabe9d2"
+    }
+   },
+   "blown": {
+    "se": {
+     "file": "png/ground/quay_blown_se.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "7347fad6d8fb5a652d0c87a97b7a9f259ad65b2ad6465221b1bf173a1c0fd7f6"
+    },
+    "sw": {
+     "file": "png/ground/quay_blown_sw.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "4dcb13ea47c68de84eccbb264352cb4592a46d796aeedc0080b91f7f56b23caa"
+    },
+    "inland": {
+     "file": "png/ground/quay_blown_inland.png",
+     "w": 1728,
+     "h": 1152,
+     "cell": [576, 576],
+     "cols": 3,
+     "rows": 2,
+     "pivotPx": [288, 288],
+     "pivot01": [0.5, 0.5],
+     "bytes": 7962624,
+     "rgbaSha256": "742d821029c0de94eda9221e56f1f98067e0d3f09053d5a30cfaf12168582ff0"
+    },
+    "frames": 6,
+    "fps": 9,
+    "play": {
+     "start": [0, 1],
+     "hold": [2, 3, 4],
+     "end": [5]
+    },
+    "from": "when her skids are 4 m over the ground, and until the blades have stopped driving air"
+   },
+   "clearCircle": {
+    "atM": [0, 0],
+    "radiusM": 6.6,
+    "acrossM": 13.2,
+    "nothingOverM": 0.5
+   },
+   "mayStand": [
+    {
+     "fromM": 0,
+     "toM": 6.6,
+     "heightM": 0.5,
+     "why": "the clear circle: the largest rotor, 5.6 m, and 1.0 m round it"
+    },
+    {
+     "fromM": 6.6,
+     "toM": 7.1,
+     "heightM": 0.5,
+     "why": "the largest helicopter's tail ends 7.0 m from the middle and swings low"
+    },
+    {
+     "fromM": 7.1,
+     "toM": 8,
+     "heightM": 1.8,
+     "why": "fence, gate, board, bench, buckets or reel"
+    },
+    {
+     "fromM": 8,
+     "toM": 12.2,
+     "heightM": 4.6,
+     "why": "the wind sock, beside the circle and within the player's window, its cloth counted at full stretch"
+    }
+   ],
+   "mark": {
+    "what": "the ring and the H of the yachts' own pads, and a short bar outside the ring that lies due north",
+    "ringM": [5.18, 5.62],
+    "letter": {
+     "uprightsM": [0.8, 1.28],
+     "halfHighM": 1.72,
+     "crossHalfM": 0.24
+    },
+    "northBarM": [5.7, 6.62],
+    "northBarWidthM": 0.56
+   },
+   "helicopter": {
+    "middle": [0, 0],
+    "headings": "any of the eight; the nose into the wind, so the way the sock streams FROM",
+    "skidsWithinM": 3,
+    "pilotOut": {
+     "how": "inHerFrame: x to starboard, y to the nose. onTheMap: the same point for each heading, N NE E SE S SW W NW, turned with her and pressed north to south as her picture is",
+     "heli_light": {
+      "inHerFrame": [1.45, 0.95],
+      "onTheMap": [[1.45, 0.611], [1.697, -0.227], [0.95, -0.932], [-0.354, -1.091], [-1.45, -0.611], [-1.697, 0.227], [-0.95, 0.932], [0.354, 1.091]]
+     },
+     "heli_shroud": {
+      "inHerFrame": [1.6, 1.55],
+      "onTheMap": [[1.6, 0.996], [2.227, -0.023], [1.55, -1.028], [-0.035, -1.432], [-1.6, -0.996], [-2.227, 0.023], [-1.55, 1.028], [0.035, 1.432]]
+     },
+     "heli_twin": {
+      "inHerFrame": [2, 1],
+      "onTheMap": [[2, 0.643], [2.121, -0.455], [1, -1.286], [-0.707, -1.364], [-2, -0.643], [-2.121, 0.455], [-1, 1.286], [0.707, 1.364]]
+     }
+    },
+    "walk": "from the door go out past the nose, never past the tail, then round the outside of the painted ring to the gate",
+    "keepAway": {
+     "why": "the tail rotor",
+     "when": "while the blades turn; once they stand still one may pass behind her",
+     "eachSideOfHerTailDeg": 45,
+     "withinM": 7.6
+    }
+   },
+   "gate": {
+    "atM": [0, 7.7],
+    "side": "N",
+    "wideM": 1.3,
+    "opens": "N",
+    "rule": "outward only: swung in, it would stand in the clear circle"
+   },
+   "seat": {
+    "atM": [-4.7, 6.72],
+    "faces": "S",
+    "heightM": 0.47
+   },
+   "things": [
+    {
+     "id": "tie_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, 1.413],
+     "heightM": 0.06,
+     "sortY": 1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, -1.413],
+     "heightM": 0.06,
+     "sortY": -1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, 1.909],
+     "heightM": 0.06,
+     "sortY": 1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, -1.909],
+     "heightM": 0.06,
+     "sortY": -1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "light_1",
+     "piece": "edgeLight",
+     "at": [6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, 2.544], [6.525, 2.544], [6.525, 2.737], [6.225, 2.737]]
+    },
+    {
+     "id": "light_2",
+     "piece": "edgeLight",
+     "at": [2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, 6.278], [2.791, 6.278], [2.791, 6.471], [2.491, 6.471]]
+    },
+    {
+     "id": "light_3",
+     "piece": "edgeLight",
+     "at": [-2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, 6.278], [-2.491, 6.278], [-2.491, 6.471], [-2.791, 6.471]]
+    },
+    {
+     "id": "light_4",
+     "piece": "edgeLight",
+     "at": [-6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, 2.544], [-6.225, 2.544], [-6.225, 2.737], [-6.525, 2.737]]
+    },
+    {
+     "id": "light_5",
+     "piece": "edgeLight",
+     "at": [-6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, -2.737], [-6.225, -2.737], [-6.225, -2.544], [-6.525, -2.544]]
+    },
+    {
+     "id": "light_6",
+     "piece": "edgeLight",
+     "at": [-2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, -6.471], [-2.491, -6.471], [-2.491, -6.278], [-2.791, -6.278]]
+    },
+    {
+     "id": "light_7",
+     "piece": "edgeLight",
+     "at": [2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, -6.471], [2.791, -6.471], [2.791, -6.278], [2.491, -6.278]]
+    },
+    {
+     "id": "light_8",
+     "piece": "edgeLight",
+     "at": [6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, -2.737], [6.525, -2.737], [6.525, -2.544], [6.225, -2.544]]
+    },
+    {
+     "id": "sock",
+     "piece": "sock",
+     "at": [-9.9, 1.4],
+     "heightM": 4.57,
+     "sortY": 1.4,
+     "nearestM": 9.815,
+     "blocks": true,
+     "feet": [[-10.07, 1.291], [-9.73, 1.291], [-9.73, 1.509], [-10.07, 1.509]]
+    },
+    {
+     "id": "fence_a1",
+     "piece": "fenceQuayEW",
+     "at": [-6.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.952,
+     "blocks": true,
+     "feet": [[-6.65, 7.649], [-4.65, 7.649], [-4.65, 7.751], [-6.65, 7.751]]
+    },
+    {
+     "id": "fence_a2",
+     "piece": "fenceQuayEW",
+     "at": [-4.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.095,
+     "blocks": true,
+     "feet": [[-4.65, 7.649], [-2.65, 7.649], [-2.65, 7.751], [-4.65, 7.751]]
+    },
+    {
+     "id": "fence_a3",
+     "piece": "fenceQuayEW",
+     "at": [-2.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 7.677,
+     "blocks": true,
+     "feet": [[-2.65, 7.649], [-0.65, 7.649], [-0.65, 7.751], [-2.65, 7.751]]
+    },
+    {
+     "id": "gate",
+     "piece": "gateQuayEW",
+     "at": [-0.65, 7.7],
+     "opens": "N",
+     "column": {
+      "shut": 0,
+      "half": 3,
+      "open": 4
+     },
+     "heightM": 1.24,
+     "sortY": 7.7,
+     "nearestM": 7.649,
+     "blocks": true,
+     "feet": [[-0.65, 7.649], [0.65, 7.649], [0.65, 7.751], [-0.65, 7.751]]
+    },
+    {
+     "id": "fence_b1",
+     "piece": "fenceQuayEW",
+     "at": [0.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 7.677,
+     "blocks": true,
+     "feet": [[0.65, 7.649], [2.65, 7.649], [2.65, 7.751], [0.65, 7.751]]
+    },
+    {
+     "id": "fence_b2",
+     "piece": "fenceQuayEW",
+     "at": [2.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.095,
+     "blocks": true,
+     "feet": [[2.65, 7.649], [4.65, 7.649], [4.65, 7.751], [2.65, 7.751]]
+    },
+    {
+     "id": "fence_b3",
+     "piece": "fenceQuayEW",
+     "at": [4.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.952,
+     "blocks": true,
+     "feet": [[4.65, 7.649], [6.65, 7.649], [6.65, 7.751], [4.65, 7.751]]
+    },
+    {
+     "id": "fence_end",
+     "piece": "postQuay",
+     "at": [6.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 10.083,
+     "blocks": true,
+     "feet": [[6.57, 7.649], [6.73, 7.649], [6.73, 7.751], [6.57, 7.751]]
+    },
+    {
+     "id": "board",
+     "piece": "board",
+     "at": [-7.45, 4.3],
+     "dir": 5,
+     "faces": "SW",
+     "heightM": 1.74,
+     "sortY": 4.3,
+     "nearestM": 8.146,
+     "blocks": true,
+     "feet": [[-7.047, 4.086], [-7.782, 4.559], [-7.853, 4.514], [-7.118, 4.041]]
+    },
+    {
+     "id": "bench",
+     "piece": "bench",
+     "at": [-4.7, 6.72],
+     "dir": 4,
+     "faces": "S",
+     "heightM": 0.88,
+     "sortY": 6.72,
+     "nearestM": 7.627,
+     "blocks": true,
+     "feet": [[-3.88, 6.913], [-5.52, 6.913], [-5.52, 6.566], [-3.88, 6.566]]
+    },
+    {
+     "id": "fire",
+     "piece": "reel",
+     "at": [-7.2, -4.7],
+     "dir": 3,
+     "faces": "SE",
+     "heightM": 0.94,
+     "sortY": -4.7,
+     "nearestM": 8.134,
+     "blocks": true,
+     "feet": [[-7.186, -4.364], [-7.836, -4.782], [-7.271, -5.145], [-6.62, -4.727]]
+    }
+   ],
+   "lamps": [
+    {
+     "id": "lamp.landing_quay_light_1",
+     "on": "light_1",
+     "fitting": "edgeLight",
+     "atM": [6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_2",
+     "on": "light_2",
+     "fitting": "edgeLight",
+     "atM": [2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_3",
+     "on": "light_3",
+     "fitting": "edgeLight",
+     "atM": [-2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_4",
+     "on": "light_4",
+     "fitting": "edgeLight",
+     "atM": [-6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_5",
+     "on": "light_5",
+     "fitting": "edgeLight",
+     "atM": [-6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_6",
+     "on": "light_6",
+     "fitting": "edgeLight",
+     "atM": [-2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_7",
+     "on": "light_7",
+     "fitting": "edgeLight",
+     "atM": [2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_8",
+     "on": "light_8",
+     "fitting": "edgeLight",
+     "atM": [6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_sock",
+     "on": "sock",
+     "fitting": "sock",
+     "atM": [-9.9, 1.4],
+     "heightM": 4.42,
+     "colour": "#ffd39a",
+     "reachM": 3.4,
+     "strength": 0.55,
+     "burns": "from dusk to dawn"
+    }
+   ],
+   "lightPools": 9,
+   "thingsMirrored": [
+    {
+     "id": "tie_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, 1.413],
+     "heightM": 0.06,
+     "sortY": 1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, 0.999],
+     "heightM": 0.06,
+     "sortY": 0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [2.198, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.028,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [0, -1.413],
+     "heightM": 0.06,
+     "sortY": -1.413,
+     "nearestM": 1.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_light", "heli_shroud"],
+     "at": [-1.554, -0.999],
+     "heightM": 0.06,
+     "sortY": -0.999,
+     "nearestM": 1.634,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_1",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_2",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_3",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, 1.909],
+     "heightM": 0.06,
+     "sortY": 1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_4",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, 1.35],
+     "heightM": 0.06,
+     "sortY": 1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_5",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.97, 0],
+     "heightM": 0.06,
+     "sortY": 0,
+     "nearestM": 2.8,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_6",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_7",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [0, -1.909],
+     "heightM": 0.06,
+     "sortY": -1.909,
+     "nearestM": 1.779,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "tie_far_8",
+     "piece": "tieRing",
+     "onlyFor": ["heli_twin"],
+     "at": [-2.1, -1.35],
+     "heightM": 0.06,
+     "sortY": -1.35,
+     "nearestM": 2.283,
+     "blocks": false,
+     "feet": []
+    },
+    {
+     "id": "light_1",
+     "piece": "edgeLight",
+     "at": [-6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, 2.544], [-6.225, 2.544], [-6.225, 2.737], [-6.525, 2.737]]
+    },
+    {
+     "id": "light_2",
+     "piece": "edgeLight",
+     "at": [-2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, 6.278], [-2.491, 6.278], [-2.491, 6.471], [-2.791, 6.471]]
+    },
+    {
+     "id": "light_3",
+     "piece": "edgeLight",
+     "at": [2.641, 6.375],
+     "heightM": 0.29,
+     "sortY": 6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, 6.278], [2.791, 6.278], [2.791, 6.471], [2.491, 6.471]]
+    },
+    {
+     "id": "light_4",
+     "piece": "edgeLight",
+     "at": [6.375, 2.641],
+     "heightM": 0.29,
+     "sortY": 2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, 2.544], [6.525, 2.544], [6.525, 2.737], [6.225, 2.737]]
+    },
+    {
+     "id": "light_5",
+     "piece": "edgeLight",
+     "at": [6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[6.225, -2.737], [6.525, -2.737], [6.525, -2.544], [6.225, -2.544]]
+    },
+    {
+     "id": "light_6",
+     "piece": "edgeLight",
+     "at": [2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[2.491, -6.471], [2.791, -6.471], [2.791, -6.278], [2.491, -6.278]]
+    },
+    {
+     "id": "light_7",
+     "piece": "edgeLight",
+     "at": [-2.641, -6.375],
+     "heightM": 0.29,
+     "sortY": -6.375,
+     "nearestM": 6.754,
+     "blocks": true,
+     "feet": [[-2.791, -6.471], [-2.491, -6.471], [-2.491, -6.278], [-2.791, -6.278]]
+    },
+    {
+     "id": "light_8",
+     "piece": "edgeLight",
+     "at": [-6.375, -2.641],
+     "heightM": 0.29,
+     "sortY": -2.641,
+     "nearestM": 6.725,
+     "blocks": true,
+     "feet": [[-6.525, -2.737], [-6.225, -2.737], [-6.225, -2.544], [-6.525, -2.544]]
+    },
+    {
+     "id": "sock",
+     "piece": "sock",
+     "at": [9.9, 1.4],
+     "heightM": 4.57,
+     "sortY": 1.4,
+     "nearestM": 9.815,
+     "blocks": true,
+     "feet": [[9.73, 1.291], [10.07, 1.291], [10.07, 1.509], [9.73, 1.509]]
+    },
+    {
+     "id": "fence_a1",
+     "piece": "fenceQuayEW",
+     "at": [-6.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.952,
+     "blocks": true,
+     "feet": [[-6.65, 7.649], [-4.65, 7.649], [-4.65, 7.751], [-6.65, 7.751]]
+    },
+    {
+     "id": "fence_a2",
+     "piece": "fenceQuayEW",
+     "at": [-4.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.095,
+     "blocks": true,
+     "feet": [[-4.65, 7.649], [-2.65, 7.649], [-2.65, 7.751], [-4.65, 7.751]]
+    },
+    {
+     "id": "fence_a3",
+     "piece": "fenceQuayEW",
+     "at": [-2.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 7.677,
+     "blocks": true,
+     "feet": [[-2.65, 7.649], [-0.65, 7.649], [-0.65, 7.751], [-2.65, 7.751]]
+    },
+    {
+     "id": "gate",
+     "piece": "gateQuayEW",
+     "at": [-0.65, 7.7],
+     "opens": "N",
+     "column": {
+      "shut": 0,
+      "half": 3,
+      "open": 4
+     },
+     "heightM": 1.24,
+     "sortY": 7.7,
+     "nearestM": 7.649,
+     "blocks": true,
+     "feet": [[-0.65, 7.649], [0.65, 7.649], [0.65, 7.751], [-0.65, 7.751]]
+    },
+    {
+     "id": "fence_b1",
+     "piece": "fenceQuayEW",
+     "at": [0.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 7.677,
+     "blocks": true,
+     "feet": [[0.65, 7.649], [2.65, 7.649], [2.65, 7.751], [0.65, 7.751]]
+    },
+    {
+     "id": "fence_b2",
+     "piece": "fenceQuayEW",
+     "at": [2.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.095,
+     "blocks": true,
+     "feet": [[2.65, 7.649], [4.65, 7.649], [4.65, 7.751], [2.65, 7.751]]
+    },
+    {
+     "id": "fence_b3",
+     "piece": "fenceQuayEW",
+     "at": [4.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 8.952,
+     "blocks": true,
+     "feet": [[4.65, 7.649], [6.65, 7.649], [6.65, 7.751], [4.65, 7.751]]
+    },
+    {
+     "id": "fence_end",
+     "piece": "postQuay",
+     "at": [6.65, 7.7],
+     "heightM": 1.08,
+     "sortY": 7.7,
+     "nearestM": 10.083,
+     "blocks": true,
+     "feet": [[6.57, 7.649], [6.73, 7.649], [6.73, 7.751], [6.57, 7.751]]
+    },
+    {
+     "id": "board",
+     "piece": "board",
+     "at": [7.45, 4.3],
+     "dir": 3,
+     "faces": "SE",
+     "heightM": 1.74,
+     "sortY": 4.3,
+     "nearestM": 8.146,
+     "blocks": true,
+     "feet": [[7.782, 4.559], [7.047, 4.086], [7.118, 4.041], [7.853, 4.514]]
+    },
+    {
+     "id": "bench",
+     "piece": "bench",
+     "at": [4.7, 6.72],
+     "dir": 4,
+     "faces": "S",
+     "heightM": 0.88,
+     "sortY": 6.72,
+     "nearestM": 7.627,
+     "blocks": true,
+     "feet": [[5.52, 6.913], [3.88, 6.913], [3.88, 6.566], [5.52, 6.566]]
+    },
+    {
+     "id": "fire",
+     "piece": "reel",
+     "at": [7.2, -4.7],
+     "dir": 5,
+     "faces": "SW",
+     "heightM": 0.94,
+     "sortY": -4.7,
+     "nearestM": 8.001,
+     "blocks": true,
+     "feet": [[7.723, -4.709], [7.073, -4.291], [6.507, -4.655], [7.158, -5.073]]
+    }
+   ],
+   "lampsMirrored": [
+    {
+     "id": "lamp.landing_quay_light_1",
+     "on": "light_1",
+     "fitting": "edgeLight",
+     "atM": [-6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_2",
+     "on": "light_2",
+     "fitting": "edgeLight",
+     "atM": [-2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_3",
+     "on": "light_3",
+     "fitting": "edgeLight",
+     "atM": [2.641, 6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_4",
+     "on": "light_4",
+     "fitting": "edgeLight",
+     "atM": [6.375, 2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_5",
+     "on": "light_5",
+     "fitting": "edgeLight",
+     "atM": [6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_6",
+     "on": "light_6",
+     "fitting": "edgeLight",
+     "atM": [2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_7",
+     "on": "light_7",
+     "fitting": "edgeLight",
+     "atM": [-2.641, -6.375],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_light_8",
+     "on": "light_8",
+     "fitting": "edgeLight",
+     "atM": [-6.375, -2.641],
+     "heightM": 0.17,
+     "colour": "#ffd39a",
+     "reachM": 1.7,
+     "strength": 0.5,
+     "burns": "from dusk to dawn"
+    },
+    {
+     "id": "lamp.landing_quay_sock",
+     "on": "sock",
+     "fitting": "sock",
+     "atM": [9.9, 1.4],
+     "heightM": 4.42,
+     "colour": "#ffd39a",
+     "reachM": 3.4,
+     "strength": 0.55,
+     "burns": "from dusk to dawn"
+    }
+   ]
+  }
+ },
+ "pieces": {
+  "sock": {
+   "what": "wind sock on a 4.3 m pole, a lamp at the head",
+   "heightM": 4.57,
+   "footM": [-0.17, 0.17, -0.17, 0.17],
+   "states": ["limp", "light", "fresh", "strong"],
+   "frames": 4,
+   "fps": {
+    "limp": 2,
+    "light": 4,
+    "fresh": 6,
+    "strong": 9
+   },
+   "rows": "four rows to a strength, limp light fresh strong, one row a frame; eight columns, the way the wind blows TO, N NE E SE S SW W NW. In the N and S columns the cloth is drawn a little to the east of the true line, so that it is seen beside its pole",
+   "windFromMs": {
+    "limp": 0,
+    "light": 1.5,
+    "fresh": 4,
+    "strong": 8
+   },
+   "reachesM": 2,
+   "lamp": {
+    "atM": [0, 0, 4.42],
+    "colour": "#ffd39a",
+    "reachM": 3.4,
+    "strength": 0.55
+   },
+   "day": {
+    "file": "png/things/sock.png",
+    "w": 960,
+    "h": 2224,
+    "cell": [120, 139],
+    "cols": 8,
+    "rows": 16,
+    "pivotPx": [60, 135],
+    "pivot01": [0.5, 0.029],
+    "bytes": 8540160,
+    "rgbaSha256": "2a974af94bdca53dc021e11d47afc7a5200c6d9ce9e0a5268694706cc128aa75"
+   },
+   "lit": {
+    "file": "png/things/sock_lit.png",
+    "w": 6,
+    "h": 2,
+    "cell": [6, 2],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 107],
+    "pivot01": [0.5, -52.5],
+    "bytes": 48,
+    "rgbaSha256": "d6091b674dffc6d74b5a144269a007e60eaf097ba2a20ae9a98d7a14f7905aa4"
+   }
+  },
+  "edgeLight": {
+   "what": "low light with an iron cap",
+   "heightM": 0.29,
+   "footM": [-0.15, 0.15, -0.15, 0.15],
+   "lamp": {
+    "atM": [0, 0, 0.17],
+    "colour": "#ffd39a",
+    "reachM": 1.7,
+    "strength": 0.5
+   },
+   "day": {
+    "file": "png/things/edgeLight.png",
+    "w": 8,
+    "h": 11,
+    "cell": [8, 11],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [4, 8],
+    "pivot01": [0.5, 0.273],
+    "bytes": 352,
+    "rgbaSha256": "d14e639757747df4f285533e5fb5533f63ca2d9d942bdbda5de383b57bee4591"
+   },
+   "lit": {
+    "file": "png/things/edgeLight_lit.png",
+    "w": 6,
+    "h": 3,
+    "cell": [6, 3],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 4],
+    "pivot01": [0.5, -0.333],
+    "bytes": 72,
+    "rgbaSha256": "4454631da7818114360344907800012d56a3f7eb14e4ddfaab07cc3a84141b16"
+   }
+  },
+  "fencePicketEW": {
+   "what": "white pickets, a 2 m length running east from its post",
+   "heightM": 1.01,
+   "footM": [0, 2, -0.08, 0.08],
+   "day": {
+    "file": "png/things/fencePicketEW.png",
+    "w": 67,
+    "h": 27,
+    "cell": [67, 27],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 26],
+    "pivot01": [0.045, 0.037],
+    "bytes": 7236,
+    "rgbaSha256": "5e92714f4b6b528644f7b38b5793d3ce0fc74dcf77667c81b5edef06015f4d2b"
+   },
+   "snow": {
+    "file": "png/things/fencePicketEW_snow.png",
+    "w": 67,
+    "h": 9,
+    "cell": [67, 9],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 26],
+    "pivot01": [0.045, -1.889],
+    "bytes": 2412,
+    "rgbaSha256": "ea0320158443b6d156d086e99c0a0028d0befd0a8123575fb73ebf4f3a1e107a"
+   }
+  },
+  "gatePicketEW": {
+   "what": "white pickets, a gate 1.3 m wide in a run going east",
+   "heightM": 1.17,
+   "footM": [0, 1.3, -0.08, 0.08],
+   "states": ["shut", "half", "open", "halfBack", "openBack"],
+   "day": {
+    "file": "png/things/gatePicketEW.png",
+    "w": 235,
+    "h": 67,
+    "cell": [47, 67],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [3, 46],
+    "pivot01": [0.064, 0.313],
+    "bytes": 62980,
+    "rgbaSha256": "98491f77dba404eff593f85c26c999ba8dfc858a4b72c2d8701c3e399175de00"
+   },
+   "snow": {
+    "file": "png/things/gatePicketEW_snow.png",
+    "w": 235,
+    "h": 64,
+    "cell": [47, 64],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [3, 46],
+    "pivot01": [0.064, 0.281],
+    "bytes": 60160,
+    "rgbaSha256": "ff2585ef3457f55b4c172a46bb114957b020194d10b68d33e747a43a54770759"
+   }
+  },
+  "fencePicketNS": {
+   "what": "white pickets, a 2 m length running north from its post",
+   "heightM": 1.01,
+   "footM": [-0.08, 0.08, 0, 2],
+   "day": {
+    "file": "png/things/fencePicketNS.png",
+    "w": 6,
+    "h": 85,
+    "cell": [6, 85],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 84],
+    "pivot01": [0.5, 0.012],
+    "bytes": 2040,
+    "rgbaSha256": "1045a076b17fb8dd149256338a9c62096ad75a22d9637bda89c6f35eb09c6699"
+   },
+   "snow": {
+    "file": "png/things/fencePicketNS_snow.png",
+    "w": 6,
+    "h": 61,
+    "cell": [6, 61],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 84],
+    "pivot01": [0.5, -0.377],
+    "bytes": 1464,
+    "rgbaSha256": "0107033b3bcebba42fd68cbb2979bde4036b7ca62984a411b343d674ed6e5d64"
+   }
+  },
+  "gatePicketNS": {
+   "what": "white pickets, a gate 1.3 m wide in a run going north",
+   "heightM": 1.17,
+   "footM": [-0.08, 0.08, 0, 1.3],
+   "states": ["shut", "half", "open", "halfBack", "openBack"],
+   "day": {
+    "file": "png/things/gatePicketNS.png",
+    "w": 405,
+    "h": 73,
+    "cell": [81, 73],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [40, 72],
+    "pivot01": [0.494, 0.014],
+    "bytes": 118260,
+    "rgbaSha256": "75904b07103bc120303d9b640d56b648dc39bec4629c2e50611dd3a4848e7caa"
+   },
+   "snow": {
+    "file": "png/things/gatePicketNS_snow.png",
+    "w": 400,
+    "h": 66,
+    "cell": [80, 66],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [40, 72],
+    "pivot01": [0.5, -0.091],
+    "bytes": 105600,
+    "rgbaSha256": "dc63d9c12208abfd4cd5667b1b811bebcde87f7491986f4033e8155d3124d280"
+   }
+  },
+  "postPicket": {
+   "what": "white pickets, the post that ends a run",
+   "heightM": 1.01,
+   "footM": [-0.08, 0.08, -0.08, 0.08],
+   "day": {
+    "file": "png/things/postPicket.png",
+    "w": 6,
+    "h": 27,
+    "cell": [6, 27],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 26],
+    "pivot01": [0.5, 0.037],
+    "bytes": 648,
+    "rgbaSha256": "e29a69ada1e8fb8f94cbeda92e869fc2894d099ab13981084272d5172ad0391d"
+   },
+   "snow": {
+    "file": "png/things/postPicket_snow.png",
+    "w": 6,
+    "h": 3,
+    "cell": [6, 3],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 26],
+    "pivot01": [0.5, -7.667],
+    "bytes": 72,
+    "rgbaSha256": "49ecdb9b284e628110f8475134d7b4b27811de3e90f7e43f6e3ae0d91320e29e"
+   }
+  },
+  "fenceRailEW": {
+   "what": "grey split rails, a 2 m length running east from its post",
+   "heightM": 1,
+   "footM": [0, 2, -0.08, 0.08],
+   "day": {
+    "file": "png/things/fenceRailEW.png",
+    "w": 67,
+    "h": 27,
+    "cell": [67, 27],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [2, 26],
+    "pivot01": [0.03, 0.037],
+    "bytes": 7236,
+    "rgbaSha256": "1818b594c26141cac48d5df7ff9fdfd651b1e0bec0a8747d6464f3409769bf90"
+   },
+   "snow": {
+    "file": "png/things/fenceRailEW_snow.png",
+    "w": 67,
+    "h": 15,
+    "cell": [67, 15],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [2, 26],
+    "pivot01": [0.03, -0.733],
+    "bytes": 4020,
+    "rgbaSha256": "c069ac77b85a81f975b52dc243fa4dfaf5b013dd381190b00153f6944bed4c45"
+   }
+  },
+  "gateRailEW": {
+   "what": "grey split rails, a gate 1.3 m wide in a run going east",
+   "heightM": 1.18,
+   "footM": [0, 1.3, -0.08, 0.08],
+   "states": ["shut", "half", "open", "halfBack", "openBack"],
+   "day": {
+    "file": "png/things/gateRailEW.png",
+    "w": 230,
+    "h": 67,
+    "cell": [46, 67],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [2, 46],
+    "pivot01": [0.043, 0.313],
+    "bytes": 61640,
+    "rgbaSha256": "7d9bca550ef1e3b2a81a5312a0e0263253c45d9631077a2c30d164914a027b7f"
+   },
+   "snow": {
+    "file": "png/things/gateRailEW_snow.png",
+    "w": 230,
+    "h": 62,
+    "cell": [46, 62],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [2, 44],
+    "pivot01": [0.043, 0.29],
+    "bytes": 57040,
+    "rgbaSha256": "839614887c6916eedc595e636429da5184eaf06386f57fde177ba16e0bdf569c"
+   }
+  },
+  "fenceRailNS": {
+   "what": "grey split rails, a 2 m length running north from its post",
+   "heightM": 1,
+   "footM": [-0.08, 0.08, 0, 2],
+   "day": {
+    "file": "png/things/fenceRailNS.png",
+    "w": 6,
+    "h": 87,
+    "cell": [6, 87],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 86],
+    "pivot01": [0.5, 0.011],
+    "bytes": 2088,
+    "rgbaSha256": "0c59075dde94941dbf5c43f25c094d7bf47b53a3bb8ec7af72e0e3570e40eb06"
+   },
+   "snow": {
+    "file": "png/things/fenceRailNS_snow.png",
+    "w": 6,
+    "h": 76,
+    "cell": [6, 76],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 86],
+    "pivot01": [0.5, -0.132],
+    "bytes": 1824,
+    "rgbaSha256": "17876fcb8fa5581b90cedc41d07c3e272c22ba2b5331a5d1de6daed8ef3e522c"
+   }
+  },
+  "gateRailNS": {
+   "what": "grey split rails, a gate 1.3 m wide in a run going north",
+   "heightM": 1.18,
+   "footM": [-0.08, 0.08, 0, 1.3],
+   "states": ["shut", "half", "open", "halfBack", "openBack"],
+   "day": {
+    "file": "png/things/gateRailNS.png",
+    "w": 405,
+    "h": 73,
+    "cell": [81, 73],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [40, 72],
+    "pivot01": [0.494, 0.014],
+    "bytes": 118260,
+    "rgbaSha256": "0bcd9521abe827dfb15801cacdd1dccafb455999e458314d2a7e21ecc4784f43"
+   },
+   "snow": {
+    "file": "png/things/gateRailNS_snow.png",
+    "w": 395,
+    "h": 66,
+    "cell": [79, 66],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [39, 72],
+    "pivot01": [0.494, -0.091],
+    "bytes": 104280,
+    "rgbaSha256": "18dde097e93cce27fd80c0b6e3d3a05b77f221bef3d614a6b99231bf524f6fd8"
+   }
+  },
+  "postRail": {
+   "what": "grey split rails, the post that ends a run",
+   "heightM": 1,
+   "footM": [-0.08, 0.08, -0.08, 0.08],
+   "day": {
+    "file": "png/things/postRail.png",
+    "w": 4,
+    "h": 27,
+    "cell": [4, 27],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [2, 26],
+    "pivot01": [0.5, 0.037],
+    "bytes": 432,
+    "rgbaSha256": "93c5c392e79ceef47a7e35f2a757cab252a8aa1d63e8728503377805114b7670"
+   },
+   "snow": {
+    "file": "png/things/postRail_snow.png",
+    "w": 4,
+    "h": 3,
+    "cell": [4, 3],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [2, 26],
+    "pivot01": [0.5, -7.667],
+    "bytes": 48,
+    "rgbaSha256": "ebc31c48984c487ebb4e52c7a3eb95a7cb1af397277e383dfd666bc458818f01"
+   }
+  },
+  "fenceQuayEW": {
+   "what": "iron posts and two bars, a 2 m length running east from its post",
+   "heightM": 1.08,
+   "footM": [0, 2, -0.08, 0.08],
+   "day": {
+    "file": "png/things/fenceQuayEW.png",
+    "w": 67,
+    "h": 29,
+    "cell": [67, 29],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 27],
+    "pivot01": [0.045, 0.069],
+    "bytes": 7772,
+    "rgbaSha256": "53bc0b7d3ed56d54d1c2c7416888ca8d09142b5cc65d8601f01cdfb62077df94"
+   },
+   "snow": {
+    "file": "png/things/fenceQuayEW_snow.png",
+    "w": 67,
+    "h": 28,
+    "cell": [67, 28],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 27],
+    "pivot01": [0.045, 0.036],
+    "bytes": 7504,
+    "rgbaSha256": "f2cc11909ba3a1d167da202b2007266c2aa777d909ac84b43f66f2ce08b1d820"
+   }
+  },
+  "gateQuayEW": {
+   "what": "iron posts and two bars, a gate 1.3 m wide in a run going east",
+   "heightM": 1.24,
+   "footM": [0, 1.3, -0.08, 0.08],
+   "states": ["shut", "half", "open", "halfBack", "openBack"],
+   "day": {
+    "file": "png/things/gateQuayEW.png",
+    "w": 240,
+    "h": 68,
+    "cell": [48, 68],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [3, 47],
+    "pivot01": [0.063, 0.309],
+    "bytes": 65280,
+    "rgbaSha256": "96fe9b168ba9d77ed5d8adef2a55472d14d9cf794bc80561569e8b11b1ffa062"
+   },
+   "snow": {
+    "file": "png/things/gateQuayEW_snow.png",
+    "w": 240,
+    "h": 66,
+    "cell": [48, 66],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [3, 47],
+    "pivot01": [0.063, 0.288],
+    "bytes": 63360,
+    "rgbaSha256": "924aad29a4c2292614d21851ccd43a8d18198d78b6c377214dd40a260e43414a"
+   }
+  },
+  "fenceQuayNS": {
+   "what": "iron posts and two bars, a 2 m length running north from its post",
+   "heightM": 1.08,
+   "footM": [-0.08, 0.08, 0, 2],
+   "day": {
+    "file": "png/things/fenceQuayNS.png",
+    "w": 6,
+    "h": 89,
+    "cell": [6, 89],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 87],
+    "pivot01": [0.5, 0.022],
+    "bytes": 2136,
+    "rgbaSha256": "5e2520a6ba845576ce3f4d4a304eb9a0e9f0663e06192598e5ac2075b964d056"
+   },
+   "snow": {
+    "file": "png/things/fenceQuayNS_snow.png",
+    "w": 6,
+    "h": 88,
+    "cell": [6, 88],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 87],
+    "pivot01": [0.5, 0.011],
+    "bytes": 2112,
+    "rgbaSha256": "a13f8807a66c14c184dddb49e6333396d2d20217629d3097ebc5ed3d9d39b515"
+   }
+  },
+  "gateQuayNS": {
+   "what": "iron posts and two bars, a gate 1.3 m wide in a run going north",
+   "heightM": 1.24,
+   "footM": [-0.08, 0.08, 0, 1.3],
+   "states": ["shut", "half", "open", "halfBack", "openBack"],
+   "day": {
+    "file": "png/things/gateQuayNS.png",
+    "w": 405,
+    "h": 74,
+    "cell": [81, 74],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [40, 72],
+    "pivot01": [0.494, 0.027],
+    "bytes": 119880,
+    "rgbaSha256": "4878d23b20e75cbf00357c508aba025dda9d4e6d751dff0367062bc7b3b0973b"
+   },
+   "snow": {
+    "file": "png/things/gateQuayNS_snow.png",
+    "w": 400,
+    "h": 73,
+    "cell": [80, 73],
+    "cols": 5,
+    "rows": 1,
+    "pivotPx": [39, 72],
+    "pivot01": [0.488, 0.014],
+    "bytes": 116800,
+    "rgbaSha256": "047a3d1e08f861ab33f90826d209003e569140020a2504a907fed8a8ad22a45b"
+   }
+  },
+  "postQuay": {
+   "what": "iron posts and two bars, the post that ends a run",
+   "heightM": 1.08,
+   "footM": [-0.08, 0.08, -0.08, 0.08],
+   "day": {
+    "file": "png/things/postQuay.png",
+    "w": 6,
+    "h": 29,
+    "cell": [6, 29],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 27],
+    "pivot01": [0.5, 0.069],
+    "bytes": 696,
+    "rgbaSha256": "d69fae3087443364bb54eb1e6772dda792cdf1e4940b2934c23d89e20eda5d25"
+   },
+   "snow": {
+    "file": "png/things/postQuay_snow.png",
+    "w": 6,
+    "h": 28,
+    "cell": [6, 28],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [3, 27],
+    "pivot01": [0.5, 0.036],
+    "bytes": 672,
+    "rgbaSha256": "f00d2ba8d87947fce4d6e1e19a9c45d3ab5510a03063a3df243d5b8cd9342183"
+   }
+  },
+  "bench": {
+   "what": "bench for two, broad oak boards on iron ends",
+   "heightM": 0.88,
+   "footM": [-0.82, 0.82, -0.3, 0.24],
+   "columns": "the way it faces, N NE E SE S SW W NW",
+   "day": {
+    "file": "png/things/bench.png",
+    "w": 416,
+    "h": 52,
+    "cell": [52, 52],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [26, 37],
+    "pivot01": [0.5, 0.288],
+    "bytes": 86528,
+    "rgbaSha256": "dfea1b6431ed04f43453eb8bca9ae47971893678c59ecb08092aee7d8447f515"
+   },
+   "snow": {
+    "file": "png/things/bench_snow.png",
+    "w": 416,
+    "h": 42,
+    "cell": [52, 42],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [26, 37],
+    "pivot01": [0.5, 0.119],
+    "bytes": 69888,
+    "rgbaSha256": "4d7314a34e1904e1cd73773bb9b8cc2a97c4efdecd347d45b473836f74891bac"
+   }
+  },
+  "board": {
+   "what": "board under a small roof: the ring and the H, no words",
+   "heightM": 1.74,
+   "footM": [-0.52, 0.52, -0.05, 0.05],
+   "columns": "the way it faces, N NE E SE S SW W NW",
+   "day": {
+    "file": "png/things/board.png",
+    "w": 320,
+    "h": 66,
+    "cell": [40, 66],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [20, 55],
+    "pivot01": [0.5, 0.167],
+    "bytes": 84480,
+    "rgbaSha256": "48dbfcd6524e3f7ac375d520353de63ee63377b61c82c92a67c291d7f6eab728"
+   },
+   "snow": {
+    "file": "png/things/board_snow.png",
+    "w": 320,
+    "h": 28,
+    "cell": [40, 28],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [20, 55],
+    "pivot01": [0.5, -0.964],
+    "bytes": 35840,
+    "rgbaSha256": "03942277c5c598f59f6ab618f51688afed15f1614a16dd3ede63b25d82b68935"
+   }
+  },
+  "buckets": {
+   "what": "three red buckets of sand on a roofed stand",
+   "heightM": 1.33,
+   "footM": [-0.84, 0.84, -0.24, 0.26],
+   "columns": "the way it faces, N NE E SE S SW W NW",
+   "day": {
+    "file": "png/things/buckets.png",
+    "w": 464,
+    "h": 68,
+    "cell": [58, 68],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [29, 51],
+    "pivot01": [0.5, 0.25],
+    "bytes": 126208,
+    "rgbaSha256": "cfab5656250f61b0e9e0b61d3b1d57145bc4c2c3b0258f52bcf410a654c80d89"
+   },
+   "snow": {
+    "file": "png/things/buckets_snow.png",
+    "w": 464,
+    "h": 67,
+    "cell": [58, 67],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [29, 51],
+    "pivot01": [0.5, 0.239],
+    "bytes": 124352,
+    "rgbaSha256": "349ef93fc5ac00725d178488f82d29352d2ccdf9d2b95306a8f6eda0ed4fabb8"
+   }
+  },
+  "reel": {
+   "what": "hose on a red reel, brass nozzle",
+   "heightM": 0.94,
+   "footM": [-0.38, 0.54, -0.36, 0.44],
+   "columns": "the way it faces, N NE E SE S SW W NW",
+   "day": {
+    "file": "png/things/reel.png",
+    "w": 272,
+    "h": 38,
+    "cell": [34, 38],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [17, 28],
+    "pivot01": [0.5, 0.263],
+    "bytes": 41344,
+    "rgbaSha256": "d74ebe1e9ef8c132d645361a61f74081f425e61eea4b31a2bca2664a8df27473"
+   },
+   "snow": {
+    "file": "png/things/reel_snow.png",
+    "w": 272,
+    "h": 37,
+    "cell": [34, 37],
+    "cols": 8,
+    "rows": 1,
+    "pivotPx": [17, 28],
+    "pivot01": [0.5, 0.243],
+    "bytes": 40256,
+    "rgbaSha256": "59f5a587add670ab6dfb669925e3688739e75a4d620f18403165d5373d6ad8a4"
+   }
+  },
+  "tieRing": {
+   "what": "iron ring in a flush plate, to lash her down by",
+   "heightM": 0.06,
+   "footM": [-0.17, 0.17, -0.13, 0.13],
+   "day": {
+    "file": "png/things/tieRing.png",
+    "w": 10,
+    "h": 9,
+    "cell": [10, 9],
+    "cols": 1,
+    "rows": 1,
+    "pivotPx": [5, 5],
+    "pivot01": [0.5, 0.444],
+    "bytes": 360,
+    "rgbaSha256": "5c2bdca99d9f5c3ea4f66d6b97f82d83accb83d2842769351195357557ebc243"
+   }
+  }
+ },
+ "rigs": {
+  "landingGroundRig": {
+   "file": "rigs/landingGroundRig.js",
+   "sha256": "45bd3d78e619eaf3206a580c9565d11f3f7e623d1523a30505c4cd2825a5b11c"
+  },
+  "landingThingsRig": {
+   "file": "rigs/landingThingsRig.js",
+   "sha256": "d4a2fd979661528532bef1f45094684ccc39f568db21791e8696848c51582c6c"
+  }
+ },
+ "memoryMB": {
+  "ground": 16,
+  "blown": 60.75,
+  "things": 9.779
+ }
+}
