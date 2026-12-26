@@ -145,6 +145,15 @@ namespace HiddenHarbours.Tools.RigBaking
                     HullLayoutJson.Text(c, "type", p);
                     HullLayoutJson.Triple(HullLayoutJson.Required(c, "pos", p), p + ".pos");
                 }
+                foreach (object item in root.ContainsKey("casings") ? HullLayoutJson.Array(root, "casings") : new List<object>())
+                {
+                    var b = HullLayoutJson.Object(item, "casings");
+                    string p = "casings." + HullLayoutJson.Text(b, "id", "casings");
+                    HullLayoutJson.Text(b, "kind", p);
+                    var min = HullLayoutJson.Triple(HullLayoutJson.Required(b, "min", p), p + ".min");
+                    var max = HullLayoutJson.Triple(HullLayoutJson.Required(b, "max", p), p + ".max");
+                    if (max.x <= min.x || max.y <= min.y || max.z <= min.z) throw new FormatException(p + ": max must lie beyond min");
+                }
                 var excluded = HullLayoutJson.Array(root, "_excluded");
                 foreach (object item in excluded)
                 {

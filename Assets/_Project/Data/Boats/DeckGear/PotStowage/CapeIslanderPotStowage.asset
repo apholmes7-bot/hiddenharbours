@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: potstowage.cape_islander
   Deck: {fileID: 11400000, guid: a74f7b0779036a473a3341ae3ce4951c, type: 2}
   SourceSidecar: docs/art/rigs/capeIslanderIsoRig.js (HY0, HAULER)
-  ReserveRule: 'House: y >= her house''s aft end. Walkway: the 0.6 m across the house front (the door), and a 0.6 m lane inboard of the starboard cockpit edge from the transom to the house (door to hauler to bait). Hauler station: 0.9 m inboard of her hauler anchor, 0.9 m fore and aft of it (where she stands and a pot lands). Bait and crates: the starboard 1.4 m of the 0.9 m forward of the transom. The lane is kept clear on the sole only; the washboard above it may take stacks. Read off the sidecar''s hull.houseSpan and ANCHORS.hauler and the deck''s own cockpit bounds.'
+  ReserveRule: 'House: y >= her house''s aft end. Walkway: the 0.6 m across the house front (the door), and a 0.6 m lane inboard of the starboard cockpit edge from the transom to the house (door to hauler to bait). Hauler station: 0.9 m inboard of her hauler anchor, 0.9 m fore and aft of it (where she stands and a pot lands). Bait and crates: the starboard 1.4 m of the 0.9 m forward of the transom. The lane is kept clear on the sole only; the washboard above it may take stacks. Read off the sidecar''s hull.houseSpan and ANCHORS.hauler and the deck''s own cockpit bounds. Engine casing: kept clear by the deck''s own Casings; one stack of four stands on its lid, loaded last and taken first, because the lid must be free if the engine is ever opened there.'
   AreaIds:
   - cockpit
   SoleOutlineMeters:
@@ -58,6 +58,8 @@ MonoBehaviour:
     Min: {x: 0.257, y: -99}
     Max: {x: 9, y: -5.5}
     DeckOnly: 0
+  LidCasingIds:
+  - engine_casing
   HaulerLocalMeters: {x: 1.3, y: -2.56}
   Orientation: 2
   WashboardAreaIds:

@@ -5,7 +5,7 @@
  "hull": "cape_islander",
  "label": "Cape boat",
  "kind": "cabin",
- "derivedFromRigSha256": "60f2aa5c52e8f0cf4cc125daf6e173ab2d93ee038c2480a37e5997e43b6992c6",
+ "derivedFromRigSha256": "56f6ba0a5681934b77bfa2a95eefbb0670ba5f9069fe215b294f6911d481deb8",
  "authoring": "Written by the rig: CapeIslanderIso.byId('cape_islander').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -2430,5 +2430,22 @@
     "stairUp"
    ]
   }
- }
+ },
+ "casings": [
+  {
+   "id": "engine_casing",
+   "kind": "engine",
+   "min": [
+    -0.66,
+    -2.01,
+    0.72
+   ],
+   "max": [
+    0.66,
+    -0.49,
+    1.17
+   ],
+   "note": "the engine under its lid: pots may stand on it, and it must be free if the engine is ever opened there"
+  }
+ ]
 }

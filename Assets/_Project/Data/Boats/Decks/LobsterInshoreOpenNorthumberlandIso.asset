@@ -176,6 +176,7 @@ MonoBehaviour:
   - Id: stern_star
     Type: cleat
     PositionMeters: {x: 1.264, y: -4.099, z: 1.077}
+  Casings: []
   HasHelmStation: 1
   HelmStationLocalMeters: {x: 0, y: 0.98, z: 0.46}
   HelmStationSource: anchors.helm

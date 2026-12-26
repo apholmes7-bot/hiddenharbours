@@ -34,7 +34,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             new Boat
             {
-                Stem = "CapeIslanderIso", Def = "CapeIslander", Sole = 0.72f, HouseFront = 2.54f, Pots = 64,
+                Stem = "CapeIslanderIso", Def = "CapeIslander", Sole = 0.72f, HouseFront = 2.54f, Pots = 45,
                 OldStations = new[] { -6.4f, -5.216f, -4.032f, -2.848f, -1.664f, -0.48f, 0.704f, 1.888f, 3.072f },
                 OldHalf = new[] { 1.186f, 1.404f, 1.546f, 1.626f, 1.657f, 1.629f, 1.543f, 1.387f, 1.13f },
             },
@@ -173,8 +173,9 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.Less(p.y, b.HouseFront, $"'{level.Id}' reaches forward of her house at {p}");
         }
 
+        /// <summary>As many as before she was redrawn; the cape 45, clear of her engine casing (she was 64, through it).</summary>
         [Test]
-        public void SheCarriesAsManyPotsAsBefore([ValueSource(nameof(Boats))] Boat b)
+        public void SheCarriesHerLoadOfPots([ValueSource(nameof(Boats))] Boat b)
         {
             var stowage = Load<DeckPotStowageDef>($"DeckGear/PotStowage/{b.Def}PotStowage.asset");
             var pot = AssetDatabase.FindAssets("t:PotStackDef").Select(AssetDatabase.GUIDToAssetPath)
