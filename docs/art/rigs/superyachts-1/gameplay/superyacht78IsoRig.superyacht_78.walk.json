@@ -5,7 +5,7 @@
  "hull": "superyacht_78",
  "label": "Superyacht, 78 m",
  "kind": "ship",
- "derivedFromRigSha256": "b30e7b9745d2dc2eed37f69836ff642cadac594ae65d10f5299d67046ff5d314",
+ "derivedFromRigSha256": "aa06706d9b47ed3cf517ea85e64323a5598da69c411a97625c251282312c0719",
  "authoring": "Written by the rig: Superyacht78Iso.byId('superyacht_78').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/superyachts-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -2015,7 +2015,7 @@
      "z0": 4.3,
      "z1": 6.8
     },
-    "zMid": 5.55,
+    "zMid": 4.9,
     "cutHi": "deck",
     "cutLo": "platform",
     "poly": [
@@ -2050,7 +2050,7 @@
      "z0": 4.3,
      "z1": 6.8
     },
-    "zMid": 5.55,
+    "zMid": 4.9,
     "cutHi": "deck",
     "cutLo": "platform",
     "poly": [
@@ -19820,8 +19820,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 13560,
-   "vertices": 57239,
+   "faces": 13502,
+   "vertices": 57007,
    "outside": 0,
    "worst": 0,
    "worstAt": null

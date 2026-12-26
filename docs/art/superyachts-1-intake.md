@@ -39,8 +39,8 @@ Berth length is her length and a tenth; water at a berth is what she draws and o
 
 |  | Triangles outside | Rooms | Mesh, about |
 |---|---|---|---|
-| Superyacht, 58 m | 11,218 | 15,465 | 2.46 MB |
-| Superyacht, 78 m | 18,585 | 30,119 | 4.47 MB |
+| Superyacht, 58 m | 11,286 | 15,465 | 2.47 MB |
+| Superyacht, 78 m | 18,645 | 30,003 | 4.47 MB |
 | Great yacht, 104 m | 24,110 | 30,738 | 5.07 MB |
 | Twin-hulled fast boat, 7.0 m | 2,093 | - | 0.2 MB |
 | Covered launch, 8.9 m | 2,755 | - | 0.25 MB |
@@ -176,6 +176,7 @@ Worked out from every part of each machine with her blades turning, in eight dir
 - **People in a helicopter.** A figure is a flat upright picture and taller on the screen than the room under a helicopter's roof. While the roof is on, draw people behind it: seen only through a door that stands open, cut to the opening. Draw them whole only in the cut `cabin`. The same rule stands in each walk under `anchors.aboard`. The saloon launch has the same need: sort whoever sits in her behind her roof while it is shut.
 - **An empty helicopter is dark.** Set her state `unlit` to 1 when nobody is aboard; otherwise her side panes glow at night. Never cover her with the blades turning or the doors open.
 - **What cannot be out with a tender door:** the 78’s port side stairs and port gangway both hang in front of hers. `notWith` at `anchors.garage` names the two. On the 58 and the 104 nothing overlaps.
+- **The stern stairs, seen from the swim platform.** With the pool deck lifted off they are drawn four steps high, with a low block ahead of them, so that nobody beside them is lost behind them. The pool deck comes back once a person is 0.6 m up (`zMid`).
 - **Side stairs or gangway, not both.** On each yacht the side stairs and the gangway of one side hang at the same gate. Put out one or the other.
 - **The name on her stern.** There is a plain place on each transom and no lettering anywhere.
 - **Clips that are missing:** eating at a table, showering, sitting in water, lying on a paddle board, holding a wheel while standing (the whole fleet waits on that one), climbing into a helicopter, and flying one. The dinghy's two seats ask for a pose with the legs out (`pose: 'legs_out'`, and `feet` where the shoes go); the ordinary sitting clip will do if it is set 0.38 m below the cushion.
@@ -183,7 +184,7 @@ Worked out from every part of each machine with her blades turning, in eight dir
 
 ## Landing places ashore
 
-Everything is in `landing/`: `landing-places.json` (sizes, clear circle, lamps, foot boxes, sorting lines), `sites.json` (seven spots, with what each was read from; Coddle Cove and Harbour Mouth are still to choose, and the six far ports have none yet) and the pictures. Three kinds, 16 x 16 m each, one mark. Nine pools of light at night. None of the spots has been walked in the game, and only Finnigan’s Landing, New Scotland and West River had a height sheet to read, so each needs a look at its ground first.
+Everything is in `landing/`: `landing-places.json` (sizes, clear circle, lamps, foot boxes, sorting lines), `sites.json` (seven spots, with what each was read from; Harbour Mouth is still to choose, and the six far ports have none yet) and the pictures. Three kinds, 16 x 16 m each, one mark. Nine pools of light at night. None of the spots has been walked in the game, and only Finnigan’s Landing, New Scotland and West River had a height sheet to read, so each needs a look at its ground first.
 
 ## What would have to change outside this folder
 
