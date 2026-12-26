@@ -466,7 +466,7 @@ namespace HiddenHarbours.App
         internal Vector2 PlayerPosition => _player != null ? (Vector2)_player.position : Vector2.zero;
 
         /// <summary><i>Step aboard</i> on one skipper's boat, for a hand signed on to her.</summary>
-        private sealed class StepAboardOffer : IInteractable
+        private sealed class StepAboardOffer : IInteractable, IMultiActionInteractable
         {
             private readonly NpcPotCrewRide _ride;
             private readonly string _id;
@@ -489,15 +489,47 @@ namespace HiddenHarbours.App
             public string VerbLabel => "Step aboard";
             public Vector2 WorldPosition => _atLadder ? _ladderTop : _ride.HullPositionOf(DefId);
             public float ReachMeters { get; }
-            public int Priority => InteractPriority.Fixture;
+            public int Priority => BoardingRung;
             public InteractContext Contexts => InteractContext.OnFoot;
             public bool RequiresFacing => false;
             public bool IsAvailable => _ride != null && _ride.CanBoard(DefId);
             public void Interact(in InteractActor actor) { if (_ride != null) _ride.TryBoard(DefId); }
+            public int ActionCount => 1 + SetDownCount;
+            public string ActionLabel(int index) => index == 0 ? VerbLabel : SetDown(index - 1)?.VerbLabel;
+            public bool ActionAvailable(int index) => index == 0 || SetDown(index - 1) != null;
+            public void Interact(in InteractActor actor, int index)
+            {
+                if (index == 0) Interact(actor);
+                else SetDown(index - 1)?.Interact(actor);
+            }
         }
 
+        /// <summary>With something in his hands the press at her side still means the boat first: he signed on, and the
+        /// rod or the pail comes with him (<see cref="InteractPriority.ToolTarget"/>). Setting it down here instead is
+        /// the next row of the same list (<see cref="SetDown"/>).</summary>
+        private static int BoardingRung =>
+            GameServices.Hands != null && GameServices.Hands.IsCarrying ? InteractPriority.ToolTarget : InteractPriority.Fixture;
+
+        /// <summary>How many of the things in his hands can be set down by their own press.</summary>
+        private static int SetDownCount => SetDown(1) != null ? 2 : SetDown(0) != null ? 1 : 0;
+
+        /// <summary>The <paramref name="index"/>-th thing in his hands whose own press sets it down, or null. A thing
+        /// held in both hands counts once. Allocation-free (read every frame).</summary>
+        private static IInteractable SetDown(int index)
+        {
+            if (GameServices.Hands is not IHandsCarrier hands || hands.Slots == null) return null;
+            IInteractable right = SetsDown(hands.Slots.Right);
+            IInteractable left = SetsDown(hands.Slots.Left);
+            if (ReferenceEquals(left, right)) left = null;
+            if (right == null) { right = left; left = null; }
+            return index == 0 ? right : index == 1 ? left : null;
+        }
+
+        private static IInteractable SetsDown(ICarriable held)
+            => held is IInteractable press && press.Priority == InteractPriority.Held ? press : null;
+
         /// <summary><i>Step ashore</i> from anywhere on her deck, only while she lies at her berth.</summary>
-        private sealed class CrewStepAshoreOffer : IInteractable
+        private sealed class CrewStepAshoreOffer : IInteractable, IMultiActionInteractable
         {
             private readonly NpcPotCrewRide _ride;
 
@@ -507,11 +539,19 @@ namespace HiddenHarbours.App
             public string VerbLabel => "Step ashore";
             public Vector2 WorldPosition => _ride.PlayerPosition;   // he carries the way off with him
             public float ReachMeters => GameServices.Config != null ? GameServices.Config.StepAshoreReachMetres : HeadlessReachMetres;
-            public int Priority => InteractPriority.Fixture;
+            public int Priority => BoardingRung;
             public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
             public bool RequiresFacing => false;
             public bool IsAvailable => _ride != null && _ride.CanStepAshore;
             public void Interact(in InteractActor actor) { if (_ride != null) _ride.TryStepAshore(); }
+            public int ActionCount => 1 + SetDownCount;
+            public string ActionLabel(int index) => index == 0 ? VerbLabel : SetDown(index - 1)?.VerbLabel;
+            public bool ActionAvailable(int index) => index == 0 || SetDown(index - 1) != null;
+            public void Interact(in InteractActor actor, int index)
+            {
+                if (index == 0) Interact(actor);
+                else SetDown(index - 1)?.Interact(actor);
+            }
         }
     }
 }

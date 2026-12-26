@@ -53,7 +53,8 @@ namespace HiddenHarbours.Economy
         }
 
         /// <summary>Pure grant into a save blob (testable): add each kit entry's count to the owned pot
-        /// stock (<see cref="PotLocker.AddOwned"/> — additive, merged per kind). Returns how many
+        /// stock (<see cref="PotLocker.AddOwned"/> — additive, merged per kind) with the bait that comes with
+        /// it (<see cref="TackleBox.AddBait"/>). Returns how many
         /// entries actually granted.</summary>
         public static int Grant(SaveData save, PotStarterEntry[] kit)
         {
@@ -63,6 +64,7 @@ namespace HiddenHarbours.Economy
             {
                 if (string.IsNullOrEmpty(kit[i].TrapDefId) || kit[i].Count <= 0) continue;
                 PotLocker.AddOwned(save, kit[i].TrapDefId, kit[i].Count);
+                TackleBox.AddBait(save, kit[i].BaitId, kit[i].BaitCount);   // a pot he cannot bait is no use to him
                 granted++;
             }
             return granted;

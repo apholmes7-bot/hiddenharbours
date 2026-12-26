@@ -599,6 +599,14 @@ the fallback if the support is missing or invalid. Goods remain on the same row.
 across the world. The v32 upgrade starts the list empty, leaving each vehicle at its authored pose.
 An older build loses vehicle poses and returns supported pallets to the ground.
 
+### Save schema v35 (ADR 0071)
+
+`SaveData.GroundItems` contains `GroundItemDto` rows: `RegionId`; `KindId`; `InstanceId` (the placed thing's
+authored id); `X`, `Y` (that region's metres); `Bearing` (compass degrees); `Litres` (a can). At most 64 rows, one
+per thing set down ashore; no row means the thing is at its scene spot. A hand row or a deck row for the same thing
+wins. A container's catch stays in `StoredContainers`, keyed by the same id. The upgrade starts the list empty.
+v34 is kept for the notebook's conversations.
+
 ## 5. ID & naming conventions
 
 - Def id format: `type.snake_case_name` → `fish.atlantic_cod`, `boat.cape_islander`,

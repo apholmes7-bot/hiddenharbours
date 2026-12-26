@@ -62,11 +62,8 @@ namespace HiddenHarbours.Fishing
         [SerializeField] private Transform _rail;
         [Tooltip("A GameObject carrying an IHold (the active boat's ShipHold) the surfaced catch lands into.")]
         [SerializeField] private GameObject _holdProvider;
-        [Tooltip("The region id passed in the haul's CatchContext — the pool is FILTERED by this (a species " +
-                 "must allow this region to be caught). It is the CATCH region, distinct from where the trap " +
-                 "physically sits: in the greybox the lobster/crab are authored for region.coddle_cove, so a " +
-                 "St-Peters-set pot uses that catch region until the species are region-tagged for St Peters " +
-                 "(an economy-sim/world follow-up). Determinism is unaffected — the region only filters the pool.")]
+        [Tooltip("The region whose catch list is read when no region has reported, or when the pot's own region " +
+                 "lists nothing this pot can take now. A pot is otherwise read against the region it was set in.")]
         [SerializeField] private string _catchRegionId = "region.coddle_cove";
 
         [Header("Reach (lay alongside the buoy to haul)")]
@@ -421,7 +418,7 @@ namespace HiddenHarbours.Fishing
                                   trap.transform.position, TidalRide.SurfaceRiseNow((Vector2)trap.transform.position));
 
             EnsureHold();
-            CatchContext ctx = BuildContext();
+            CatchContext ctx = ContextFor(trap);
 
             if (TryBringPotAboard(trap, in ctx))
             {
@@ -472,8 +469,11 @@ namespace HiddenHarbours.Fishing
         {
             if (trap == null || trap.Trap == null || trap.Trap.DeckWork == null) return false;
 
+            // Not soaked: she stays down. Soaked with nothing in her: she comes aboard all the same, to be baited
+            // or put away; left on the bottom she could never be brought back.
             int count = trap.ResolveCatches(NowSeconds(), in ctx, _catchScratch);
-            if (count == 0) return false;   // not soaked / empty pool → the legacy empty beat
+            if (count == 0 && !trap.IsReady(NowSeconds())) return false;
+            if (count == 0) _catchScratch.Clear();
 
             PotDeckWorkController deck = EnsureDeckWork();
             if (deck == null || deck.HasPotAboard) return false;   // deck busy → legacy land (defensive)
@@ -541,7 +541,7 @@ namespace HiddenHarbours.Fishing
             for (int i = 0; i < live.Count; i++)
             {
                 PlacedTrap t = live[i];
-                if (t == null) continue;
+                if (t == null || !PlacedTrapService.IsInThisWater(t)) continue;
                 float sqr = ((Vector2)t.transform.position - from).sqrMagnitude;
                 if (sqr <= bestSqr) { bestSqr = sqr; best = t; }
             }
@@ -552,14 +552,24 @@ namespace HiddenHarbours.Fishing
             => trap != null && ((Vector2)trap.transform.position - (Vector2)Rail.position).sqrMagnitude
                                <= _reachRadius * _reachRadius;
 
-        private CatchContext BuildContext()
+        /// <summary>What a pot fishes against: the catch list of the region she was set in. Where that region
+        /// lists nothing she can take, the authored list stands in, as it does with no region reported.</summary>
+        private CatchContext ContextFor(PlacedTrap trap)
+        {
+            if (string.IsNullOrEmpty(GameServices.CurrentRegionId) || string.IsNullOrEmpty(trap.RegionId))
+                return BuildContext(_catchRegionId);
+            CatchContext own = BuildContext(trap.RegionId);
+            return trap.ResolveCatches(NowSeconds(), in own, _catchScratch) > 0 ? own : BuildContext(_catchRegionId);
+        }
+
+        private CatchContext BuildContext(string regionId)
         {
             IGameClock clock = GameServices.Clock;
             IEnvironmentService env = GameServices.Environment;
             float tide = env != null ? env.Sample().TideHeight : 0f;
             float hour = clock != null ? clock.HourOfDay : 12f;
             Season season = clock != null ? clock.Season : Season.HighSummer;
-            return new CatchContext(_catchRegionId, tide, hour, season, Gear.Trap);
+            return new CatchContext(regionId, tide, hour, season, Gear.Trap);
         }
 
         private double NowSeconds() => GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0;

@@ -587,6 +587,7 @@ namespace HiddenHarbours.Player
             RememberParent(side, home);
             _lastTaken = container;
             container.OnLifted(this);
+            NoteTakenUp(container);
 
             container.Transform.SetParent(transform, worldPositionStays: false);
             ApplyCarriedPose();
@@ -658,6 +659,7 @@ namespace HiddenHarbours.Player
 
             thing.OnPlaced();
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
+            NoteSetDownAshore(thing, feet, DrawnHeadingDegrees);
             TakeBackSlung();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
             if (settles) BeginSettle(thing, feet);
@@ -766,6 +768,7 @@ namespace HiddenHarbours.Player
         private void LateUpdate()
         {
             KeepWaitingHeld();
+            KeepGround();
             KeepBag();
             PoseSettling();
             if (IsCarrying) ApplyCarriedPose();
