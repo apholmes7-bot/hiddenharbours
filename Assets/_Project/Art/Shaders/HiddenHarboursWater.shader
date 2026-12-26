@@ -7721,6 +7721,18 @@ Shader "HiddenHarbours/Water"
             // replays that colour while testing depth and hull interiors at native size.
             float _HHWaterStride;
 
+            // SHADED ONCE. The displaced sea is a mesh of 0.25 m triangles, and the card shades whole 2x2 blocks
+            // for every triangle: with triangles of 8 and 4 screen pixels the sea was worked out about 1.5 and
+            // 2 times for each pixel shown. Where art cells cannot be shared (_HHWaterStride 0), the mesh first
+            // writes only its ground point, lift, depth and screen steps (pass HHWaterGround); one triangle over
+            // the screen then shades each pixel once from those, and HHWaterResolve writes colour and depth.
+            // Above 0 this draw is that one triangle, and the value is the metres across one screen pixel (the camera
+            // looks straight on, so the ground's x step is that everywhere). 0 everywhere else.
+            float _HHWaterOnce;
+            static bool   hhHeld = false;
+            static float4 hhHeldWorld = 0.0;
+            static float2 hhHeldLift = 0.0;
+
             // Both the colour pass and the full-size cell lookup need the same
             // screen steps. The shown y step is the ground step plus the lift.
             float2 ArtCellGradients(Varyings IN)
@@ -7728,6 +7740,13 @@ Shader "HiddenHarbours/Water"
                 hhWorldDx = ddx(IN.worldXY);
                 hhWorldDy = ddy(IN.worldXY);
                 float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));
+                // SHADED ONCE (_HHWaterOnce): the steps the mesh had at this pixel, brought with it.
+                if (hhHeld)
+                {
+                    hhWorldDx = hhHeldWorld.xy;
+                    hhWorldDy = hhHeldWorld.zw;
+                    hhLiftD = hhHeldLift;
+                }
                 return hhLiftD;
             }
 
@@ -11251,77 +11270,6 @@ Shader "HiddenHarbours/Water"
                 if (leftFoamOnly) col.a = leftFoamA * _SurfColor.a;
                 return col;
             }
-        ENDHLSL
-
-        Pass
-        {
-            // Unlit transparent: the 2D renderer draws this; we light it ourselves (one implied sun, ADR 0006).
-            Tags { "LightMode" = "Universal2D" }
-            HLSLPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
-            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
-            // build would silently fall back to the off (uniform-deep) path.
-            #pragma multi_compile_local _ _USE_HEIGHTTEX
-            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
-            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
-            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
-            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
-            // every branch is still syntax-checked by the importer. One _local keyword per slot.
-            #pragma shader_feature_local _ _USE_SURFACETEX
-            #pragma shader_feature_local _ _USE_FOAMTEX
-            #pragma shader_feature_local _ _USE_CAUSTICTEX
-            #pragma shader_feature_local _ _USE_SPARKLETEX
-            #pragma shader_feature_local _ _USE_DEPTHRAMP
-            #pragma shader_feature_local _ _USE_WHITECAPTEX
-            #pragma shader_feature_local _ _USE_SEABEDTEX
-            #pragma multi_compile_instancing
-            ENDHLSL
-        }
-
-        // ==== PASS 2: THE DISPLACED SURFACE (ADR 0023 phase 2 — off-screen only) ==============
-        // The sea as a real displaced mesh, drawn ONLY by IsoFacetHullFeature's HHWater renderer
-        // list into the ADR 0022 off-screen recording: its own colour target (_HHWaterScreenTex;
-        // alpha = the water's own translucency) sharing the facet pass's PRIVATE depth buffer —
-        // never the scene depth buffer (a depth-writing mesh there punches holes in every later
-        // sprite that z-tests; the ADR 0022 lesson, verbatim). The in-scene face of this pass is
-        // the WaterOverlay quad (HiddenHarboursWaterOverlay.shader), which re-composes these
-        // pixels through a SortingGroup exactly where the flat sprite sorts. The 2D renderer
-        // never draws this pass (unknown LightMode) and the flat pass never draws off-screen —
-        // the A/B toggle (DisplacedWaterSurface) shows exactly one of the two.
-        // ZTest LEqual / clear-1 semantics on purpose: this is the STANDARD camera-matrices
-        // RenderGraph path, where URP handles reversed-Z. The GEqual / clear-0 convention
-        // belongs to raw hand-built command-buffer harnesses ONLY (ADR 0023's calibrated trap).
-        Pass
-        {
-            Name "HHWaterDisplaced"
-            Tags { "LightMode" = "HHWater" }
-            Blend Off
-            ZWrite On
-            ZTest LEqual
-            Cull Off
-
-            HLSLPROGRAM
-            #pragma vertex vertDisplaced
-            #pragma fragment fragDisplaced
-            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
-            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
-            // build would silently fall back to the off (uniform-deep) path.
-            #pragma multi_compile_local _ _USE_HEIGHTTEX
-            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
-            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
-            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
-            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
-            // every branch is still syntax-checked by the importer. One _local keyword per slot.
-            #pragma shader_feature_local _ _USE_SURFACETEX
-            #pragma shader_feature_local _ _USE_FOAMTEX
-            #pragma shader_feature_local _ _USE_CAUSTICTEX
-            #pragma shader_feature_local _ _USE_SPARKLETEX
-            #pragma shader_feature_local _ _USE_DEPTHRAMP
-            #pragma shader_feature_local _ _USE_WHITECAPTEX
-            #pragma shader_feature_local _ _USE_SEABEDTEX
-            #pragma multi_compile_instancing
 
             // ==== THE DISPLACED VERTEX STAGE (ADR 0023) ===============================================
             // Each vertex lifts by
@@ -11406,6 +11354,78 @@ Shader "HiddenHarbours/Water"
                 OUT.cellLift = lift;    // (the art grid reads it: frag's ON THE SCREEN'S ART CELLS)
                 return OUT;             // moves pixels, never the waterline contour.
             }
+        ENDHLSL
+
+        Pass
+        {
+            // Unlit transparent: the 2D renderer draws this; we light it ourselves (one implied sun, ADR 0006).
+            Tags { "LightMode" = "Universal2D" }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
+            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
+            // build would silently fall back to the off (uniform-deep) path.
+            #pragma multi_compile_local _ _USE_HEIGHTTEX
+            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
+            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
+            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
+            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
+            // every branch is still syntax-checked by the importer. One _local keyword per slot.
+            #pragma shader_feature_local _ _USE_SURFACETEX
+            #pragma shader_feature_local _ _USE_FOAMTEX
+            #pragma shader_feature_local _ _USE_CAUSTICTEX
+            #pragma shader_feature_local _ _USE_SPARKLETEX
+            #pragma shader_feature_local _ _USE_DEPTHRAMP
+            #pragma shader_feature_local _ _USE_WHITECAPTEX
+            #pragma shader_feature_local _ _USE_SEABEDTEX
+            #pragma multi_compile_instancing
+            ENDHLSL
+        }
+
+        // ==== PASS 2: THE DISPLACED SURFACE (ADR 0023 phase 2 — off-screen only) ==============
+        // The sea as a real displaced mesh, drawn ONLY by IsoFacetHullFeature's HHWater renderer
+        // list into the ADR 0022 off-screen recording: its own colour target (_HHWaterScreenTex;
+        // alpha = the water's own translucency) sharing the facet pass's PRIVATE depth buffer —
+        // never the scene depth buffer (a depth-writing mesh there punches holes in every later
+        // sprite that z-tests; the ADR 0022 lesson, verbatim). The in-scene face of this pass is
+        // the WaterOverlay quad (HiddenHarboursWaterOverlay.shader), which re-composes these
+        // pixels through a SortingGroup exactly where the flat sprite sorts. The 2D renderer
+        // never draws this pass (unknown LightMode) and the flat pass never draws off-screen —
+        // the A/B toggle (DisplacedWaterSurface) shows exactly one of the two.
+        // ZTest LEqual / clear-1 semantics on purpose: this is the STANDARD camera-matrices
+        // RenderGraph path, where URP handles reversed-Z. The GEqual / clear-0 convention
+        // belongs to raw hand-built command-buffer harnesses ONLY (ADR 0023's calibrated trap).
+        Pass
+        {
+            Name "HHWaterDisplaced"
+            Tags { "LightMode" = "HHWater" }
+            Blend Off
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vertShown
+            #pragma fragment fragDisplaced
+            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
+            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
+            // build would silently fall back to the off (uniform-deep) path.
+            #pragma multi_compile_local _ _USE_HEIGHTTEX
+            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
+            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
+            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
+            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
+            // every branch is still syntax-checked by the importer. One _local keyword per slot.
+            #pragma shader_feature_local _ _USE_SURFACETEX
+            #pragma shader_feature_local _ _USE_FOAMTEX
+            #pragma shader_feature_local _ _USE_CAUSTICTEX
+            #pragma shader_feature_local _ _USE_SPARKLETEX
+            #pragma shader_feature_local _ _USE_DEPTHRAMP
+            #pragma shader_feature_local _ _USE_WHITECAPTEX
+            #pragma shader_feature_local _ _USE_SEABEDTEX
+            #pragma multi_compile_instancing
+
 
             // ---- THE INTERIOR MASK (ADR 0023) -----------------------------------------------
             // The sea may not draw inside a boat. IsoFacetHullFeature's guard pass has already
@@ -11427,6 +11447,20 @@ Shader "HiddenHarbours/Water"
             // placeholder ~0.5 and this test becomes a coin flip on whether the whole sea vanishes.
             Texture2D<float> _HHHullGuardTex;
             Texture2D<half4> _HHWaterCells;
+            Texture2D<float4> _HHWaterGround;
+            Texture2D<float4> _HHWaterSteps;
+
+            Varyings vertShown(Attributes IN)
+            {
+                [branch] if (_HHWaterOnce > 0.0)
+                {
+                    // One triangle over the whole target; the fragment loads its place by pixel.
+                    Varyings OUT = (Varyings)0;
+                    OUT.positionCS = float4(IN.positionOS.xy, 0.5, 1.0);
+                    return OUT;
+                }
+                return vertDisplaced(IN);
+            }
 
             half4 fragDisplaced (Varyings IN) : SV_Target
             {
@@ -11450,7 +11484,76 @@ Shader "HiddenHarbours/Water"
                     if (shaded.a < 0.0) discard; // transparent wet pixels still write depth
                     return shaded;
                 }
+                [branch] if (_HHWaterOnce > 0.0)
+                {
+                    int3 at = int3(int2(IN.positionCS.xy), 0);
+                    float4 ground = _HHWaterGround.Load(at);
+                    if (ground.w < 0.0) discard;   // no sea here
+                    IN.worldXY = ground.xy;
+                    IN.cellLift = ground.z;
+                    float4 steps = _HHWaterSteps.Load(at);
+                    hhHeldWorld = float4(_HHWaterOnce, steps.x, 0.0, steps.y);
+                    hhHeldLift = steps.zw;
+                    hhHeld = true;
+                }
                 return frag(IN);
+            }
+            ENDHLSL
+        }
+
+        // The displaced sea's ground point, lift, depth and screen steps, nothing else (_HHWaterOnce).
+        Pass
+        {
+            Name "HHWaterGround"
+            Tags { "LightMode" = "HHWaterGround" }
+            Blend Off
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vertDisplaced
+            #pragma fragment fragGround
+            #pragma multi_compile_local _ _USE_HEIGHTTEX
+            #pragma multi_compile_instancing
+
+            void fragGround(Varyings IN, out float4 ground : SV_Target0, out float4 steps : SV_Target1)
+            {
+                float2 liftStep = ArtCellGradients(IN);
+                steps = float4(hhWorldDx.y, hhWorldDy.y, liftStep);
+                ground = float4(IN.worldXY, IN.cellLift, IN.positionCS.z);
+            }
+            ENDHLSL
+        }
+
+        // The shaded sea into its target with the mesh's own depth; a pixel the sea does not cover writes neither.
+        Pass
+        {
+            Name "HHWaterResolve"
+            Tags { "LightMode" = "HHWaterResolve" }
+            Blend Off
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vertResolve
+            #pragma fragment fragResolve
+            Texture2D<half4> _HHWaterCells;
+            Texture2D<float4> _HHWaterGround;
+
+            float4 vertResolve(float3 positionOS : POSITION) : SV_POSITION
+            {
+                return float4(positionOS.xy, 0.5, 1.0);
+            }
+
+            half4 fragResolve(float4 positionCS : SV_POSITION, out float depth : SV_Depth) : SV_Target
+            {
+                int3 at = int3(int2(positionCS.xy), 0);
+                half4 shaded = _HHWaterCells.Load(at);
+                depth = _HHWaterGround.Load(at).w;
+                if (shaded.a < 0.0) discard; // transparent wet pixels still write depth
+                return shaded;
             }
             ENDHLSL
         }

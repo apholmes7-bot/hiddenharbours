@@ -82,7 +82,9 @@ namespace HiddenHarbours.Tests.EditMode
         // The changes after that do move the breaker as drawn: its march step and sheet front bend by _SurfEdgeBend, the wash
         // lip stands in lobes (_WashLipLobes), a weak crest on a steep shore lays no sheet (_SurfWeakCrest), and old foam keeps
         // a least wash share at the breaker's outer edge (_SurfShoreResidue.w). Each dial at 0 is the arithmetic before it.
-        const string BaseWaterHash = "50d5917f751d12eb489c6fba62be9a0e35278091048661767acdef83c8bba4c4";
+        // The sea shaded once where art cells cannot be shared: the displaced vertex stage moved unchanged into the shared block,
+        // two passes added (HHWaterGround, HHWaterResolve). No surf, bore, march, clip or clock term moved.
+        const string BaseWaterHash = "063c1e8a7a1245ede4b1e229bf3eac18728405056e163e0abf57da40094f460f";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

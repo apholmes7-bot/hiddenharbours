@@ -168,6 +168,17 @@ namespace HiddenHarbours.Art
                 return _mpb.HasFloat(ArtPpuId) ? _mpb.GetFloat(ArtPpuId) : m.GetFloat(ArtPpuId);
             }
         }
+        // The shaded-once draw is one triangle over the screen with the chunks' own material and block.
+        internal Material ShownMaterial => _displacedMaterial;
+        internal bool ReadShownBlock(MaterialPropertyBlock into)
+        {
+            if (_chunkRenderers.Count == 0 || !_chunkRenderers[0]) return false;
+            // A block on the material slot wins over the renderer's own, as it does when a chunk draws itself.
+            _chunkRenderers[0].GetPropertyBlock(into, 0);
+            if (into.isEmpty) _chunkRenderers[0].GetPropertyBlock(into);
+            return true;
+        }
+
         private Material _displacedMaterial;
         private Material _runtimeOverlayMaterial;   // only when _overlayMaterial was left empty
         private GameObject _meshRoot;
